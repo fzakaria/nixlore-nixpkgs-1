@@ -1,35 +1,44 @@
 From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sdl3: init at 3.1.8
-Date: Fri, 13 Sep 2024 19:44:47 +0000
-Message-ID: <326699.rc1759407216@nixpkgs.nixlore.dev>
-In-Reply-To: <326699.patch.f8db37f3a1bb@nixpkgs.nixlore.dev>
-References: <326699@nixpkgs.nixlore.dev> <326699.patch.f8db37f3a1bb@nixpkgs.nixlore.dev>
+Date: Fri, 13 Sep 2024 20:10:16 +0000
+Message-ID: <326699.r2303970788@nixpkgs.nixlore.dev>
+In-Reply-To: <326699@nixpkgs.nixlore.dev>
+References: <326699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326699#discussion_r1759407216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326699#pullrequestreview-2303970788
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sd/sdl3/package.nix b/pkgs/by-name/sd/sdl3/package.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +      xorg.libX11
-> +      xorg.libXcursor
-> +      xorg.libXext
-> +      xorg.libXfixes
-> +      xorg.libXi
-> +      xorg.libXrandr
-> +    ]
-> +    ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [ Cocoa ]);
+Changes requested.
+
+Configure warns about some things that are still missing:
 
 ```
-FAILED: CMakeFiles/SDL3-shared.dir/src/camera/coremedia/SDL_camera_coremedia.m.o
-/nix/store/47q7yzcpvricxs04vj1skfazym9jcwx2-clang-wrapper-16.0.6/bin/clang -DDLL_EXPORT -DSDL_BUILD_MAJOR_VERSION=3 -DSDL_BUILD_MICRO_VERSION=2 -DSDL_BUILD_MINOR_VERSION=1 -DUSING_GENERATED_CONFIG_H -I/tmp/nix-build-sdl3-3.1.2-unstable-2024-08-01.drv-0/source/build/include-config-release -I/tmp/nix-build-sdl3-3.1.2-unstable-2024-08-01.drv-0/source/build/include -I/tmp/nix-build-sdl3-3.1.2-unstable-2024-08-01.drv-0/source/include -I/tmp/nix-build-sdl3-3.1.2-unstable-2024-08-01.drv-0/source/src -x objective-c -O3 -DNDEBUG -std=gnu17 -fPIC -fvisibility=hidden -Wall -Wundef -Wfloat-conversion -fno-strict-aliasing -Wdocumentation -Wdocumentation-unknown-command -fcomment-block-commands=threadsafety -Wshadow -Wno-unused-local-typedefs -Wimplicit-fallthrough -fcolor-diagnostics -idirafter/tmp/nix-build-sdl3-3.1.2-unstable-2024-08-01.drv-0/source/src/video/khronos -Wno-error=deprecated-declarations -D_REENTRANT -fobjc-arc  -x objective-c -MD -MT CMakeFiles/SDL3-shared.dir/src/camera/coremedia/SDL_camera_coremedia.m.o -MF CMakeFiles/SDL3-shared.dir/src/camera/coremedia/SDL_camera_coremedia.m.o.d -o CMakeFiles/SDL3-shared.dir/src/camera/coremedia/SDL_camera_coremedia.m.o -c /tmp/nix-build-sdl3-3.1.2-unstable-2024-08-01.drv-0/source/src/camera/coremedia/SDL_camera_coremedia.m
-/tmp/nix-build-sdl3-3.1.2-unstable-2024-08-01.drv-0/source/src/camera/coremedia/SDL_camera_coremedia.m:29:9: fatal error: 'AVFoundation/AVFoundation.h' file not found
-#import <AVFoundation/AVFoundation.h>
-        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
+-- Could NOT find OpenGL (missing: OPENGL_opengl_LIBRARY OPENGL_glx_LIBRARY OPENGL_INCLUDE_DIR)
+[...]
+-- Checking for modules 'wayland-client>=1.18;wayland-egl;wayland-cursor;egl;xkbcommon>=0.5.0'
+--   No package 'egl' found
+[...]
+-- Checking for modules 'libunwind;libunwind-generic'
+--   No package 'libunwind' found
+--   No package 'libunwind-generic' found
+-- Checking for module 'libusb-1.0>=1.0.16'
+--   No package 'libusb-1.0' found
+-- Could NOT find LibUSB (missing: LibUSB_LIBRARY LibUSB_INCLUDE_PATH) (found version "LibUSB_VERSION-NOTFOUND")
 ```
-Let me try to get it building locally, and I'll add what's needed.
+
+I think this also needs the [`dlopen` workaround from our SDL2 packaging](https://github.com/NixOS/nixpkgs/blob/4f807e8940284ad7925ebd0a0993d2a1791acb2f/pkgs/development/libraries/SDL2/default.nix#L192-L217), so `sdl3` users don't need to worry about adding all the `dlopen`ed dependencies to their `LD_LIBRARY_PATH` / `rpath`?
+
+There's also a test subdirectory with tests that we could run via
+```nix
+  cmakeFlags = [
+    (lib.cmakeBool "SDL_TESTS" finalAttrs.finalPackage.doCheck)
+  ];
+
+  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+```
+
+Can we get them working? (Though I don't think `sdl2` runs them either, so :woman_shrugging:)

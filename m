@@ -1,34 +1,32 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cc-wrapper: Use `getExe` for `expand-response-params`
-Date: Fri, 13 Sep 2024 15:41:14 +0000
-Message-ID: <341607.patch.e791a35b58b1@nixpkgs.nixlore.dev>
-In-Reply-To: <341607@nixpkgs.nixlore.dev>
-References: <341607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: deprecate latestCompatibleLinuxPackages
+Date: Fri, 13 Sep 2024 15:41:28 +0000
+Message-ID: <341596.c2349250357@nixpkgs.nixlore.dev>
+In-Reply-To: <341596@nixpkgs.nixlore.dev>
+References: <341596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341607/commits/e791a35b58b1324be6adbb2d1444a416f6986073
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341596#issuecomment-2349250357
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The binary in `expand-response-params` may have an extension like `.exe`
+This was shared with me by a community member as an alternative for those who *just want latest*. It likely has its problems at times, but we could add it to the wiki with a note about such.
 
-`expand-response-params` is `""` in bootstrapping
----
- pkgs/build-support/cc-wrapper/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+```nix
+  # THIS MIGHT EAT YOUR DATA. DO NOT USE WITH IMPORTANT ZPOOLS.
+  nixpkgs.overlays = [
+    (self: super: {
+      zfs = super.zfs.overrideAttrs ({ meta ? { }, ... }: {
+        meta = meta // { broken = false; };
+      });
 
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index 7717c5015cb7..f4a78254d3de 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -733,7 +733,7 @@ stdenvNoCC.mkDerivation {
- 
-     # for substitution in utils.bash
-     # TODO(@sternenseemann): invent something cleaner than passing in "" in case of absence
--    expandResponseParams = "${expand-response-params}/bin/expand-response-params";
-+    expandResponseParams = lib.optionalString (expand-response-params != "") (lib.getExe expand-response-params);
-     # TODO(@sternenseemann): rename env var via stdenv rebuild
-     shell = getBin runtimeShell + runtimeShell.shellPath or "";
-     gnugrep_bin = optionalString (!nativeTools) gnugrep;
+      linuxPackages_latest = super.linuxPackages_latest.extend (self: super: {
+        zfs = super.zfs.overrideAttrs ({ meta ? { }, ... }: {
+          meta = meta // { broken = false; };
+        });
+      });
+    })
+  ];
+```

@@ -1,20 +1,27 @@
-From: "akgrant43" <akgrant43@users.noreply.github.com>
+From: "rollf" <rollf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GlamorousToolkit does not work with the recent image
-Date: Fri, 13 Sep 2024 10:25:31 +0000
-Message-ID: <339328.c2348598493@nixpkgs.nixlore.dev>
-In-Reply-To: <339328@nixpkgs.nixlore.dev>
-References: <339328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nextflow: 22.10.6 -> 24.08.0-edge + remove buildFHSEnv + compile from source + add tests
+Date: Fri, 13 Sep 2024 10:43:19 +0000
+Message-ID: <339197.rc1758637862@nixpkgs.nixlore.dev>
+In-Reply-To: <339197.rc1746476920@nixpkgs.nixlore.dev>
+References: <339197@nixpkgs.nixlore.dev> <339197.rc1746476920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339328#issuecomment-2348598493
-X-GitHub-Login: akgrant43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339197#discussion_r1758637862
+X-GitHub-Login: rollf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @suhr,
-Can you try running the GT VM from NixOS master branch?
-This should be resolved now.
-(I know there's a 1.1.1 VM, I'll submit the PR soonish).
-Thanks!
-Alistair
+> diff --git a/pkgs/development/interpreters/nextflow/default.nix b/pkgs/development/interpreters/nextflow/default.nix
+> @@ -1,54 +1,102 @@
+> [...]
+> +    install -Dm755 build/releases/nextflow-${version}-dist $out/bin/nextflow
+>  
+>      runHook postInstall
+>    '';
+>  
+>    postFixup = ''
+>      wrapProgram $out/bin/nextflow \
+>        --prefix PATH : ${lib.makeBinPath nativeBuildInputs} \
+
+@SFrijters I adapted the code as you suggested and sucessfully run `nix build -L path:.#nextflow.tests.hello`. I have updated this PR now.

@@ -1,28 +1,27 @@
-From: "CnTeng" <CnTeng@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.kulala-nvim: init at 2024-09-30
-Date: Fri, 13 Sep 2024 05:40:09 +0000
-Message-ID: <332758.rc1758211193@nixpkgs.nixlore.dev>
-In-Reply-To: <332758.rc1758171516@nixpkgs.nixlore.dev>
-References: <332758@nixpkgs.nixlore.dev> <332758.rc1758171516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/taler: init module
+Date: Fri, 13 Sep 2024 08:35:32 +0000
+Message-ID: <332699.rc1758437103@nixpkgs.nixlore.dev>
+In-Reply-To: <332699.rc1757083613@nixpkgs.nixlore.dev>
+References: <332699@nixpkgs.nixlore.dev> <332699.rc1757083613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332758#discussion_r1758211193
-X-GitHub-Login: CnTeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332699#discussion_r1758437103
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -911,6 +911,15 @@
->      passthru.python3Dependencies = ps: [ ps.jupytext ];
->    };
->  
-> +  kulala-nvim = super.kulala-nvim.overrideAttrs {
-> +    dependencies = with self; [ (nvim-treesitter.withPlugins (p: [ p.http ])) ];
+> diff --git a/nixos/modules/services/libeufin/bank.nix b/nixos/modules/services/libeufin/bank.nix
+> @@ -0,0 +1,121 @@
+> [...]
+> +        };
+> +        requires = [ "${dbinitServiceName}.service" ];
+> +        after = [ "${dbinitServiceName}.service" ];
+> +        wantedBy = [ "multi-user.target" ]; # TODO slice?
+> +      };
+> +      ${dbinitServiceName} = {
+> +        path = [ config.services.postgresql.package ];
+> +        script =
 
-What is the right way? I don't known.
-https://github.com/NixOS/nixpkgs/blob/1355a0cbfeac61d785b7183c0caaec1f97361b43/pkgs/applications/editors/vim/plugins/overrides.nix#L1413
-https://github.com/NixOS/nixpkgs/blob/1355a0cbfeac61d785b7183c0caaec1f97361b43/pkgs/applications/editors/vim/plugins/overrides.nix#L1448
-https://github.com/NixOS/nixpkgs/blob/1355a0cbfeac61d785b7183c0caaec1f97361b43/pkgs/applications/editors/vim/plugins/overrides.nix#L1491
-
-If it overwrites user configuration, those plugins are all broken.
+You're right, an `ExecStart` is enough, here.

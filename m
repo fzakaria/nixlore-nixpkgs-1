@@ -1,43 +1,26 @@
-From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ipxe: 1.12.1-unstable-2024-08-15 -> 1.21.1-unstable-2024-09-13
-Date: Fri, 13 Sep 2024 20:14:55 +0000
-Message-ID: <341659.patch.345f1f93c297@nixpkgs.nixlore.dev>
-In-Reply-To: <341659@nixpkgs.nixlore.dev>
-References: <341659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] semantic-release: 24.1.0 -> 24.1.1
+Date: Fri, 13 Sep 2024 20:15:04 +0000
+Message-ID: <341602.c2350085825@nixpkgs.nixlore.dev>
+In-Reply-To: <341602@nixpkgs.nixlore.dev>
+References: <341602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341659/commits/345f1f93c297606513481562261a492b36599cc4
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341602#issuecomment-2350085825
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
----
- pkgs/by-name/ip/ipxe/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ip/ipxe/package.nix b/pkgs/by-name/ip/ipxe/package.nix
-index edbbe59268d8..c06072a41088 100644
---- a/pkgs/by-name/ip/ipxe/package.nix
-+++ b/pkgs/by-name/ip/ipxe/package.nix
-@@ -48,7 +48,7 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ipxe";
--  version = "1.21.1-unstable-2024-08-15";
-+  version = "1.21.1-unstable-2024-09-13";
- 
-   nativeBuildInputs = [
-     gnu-efi
-@@ -66,8 +66,8 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "ipxe";
-     repo = "ipxe";
--    rev = "950f6b5861d8d6b247b37e4e1401d26d8f908ee8";
--    hash = "sha256-Zf2ZblKUyKPo0YdzQFeCEAnYkvWDsmuTS9htvSybpXo=";
-+    rev = "c85ad1246890cf3c0c5f2ac6de06ab046ddd0043";
-+    hash = "sha256-Py0mXcCj/NhVW3crngR9ZLHvH9N0QJeVmykc3k+yi6Y=";
-   };
- 
-   # Calling syslinux on a FAT image isn't going to work on Aarch64.
+On aarch64-linux.
+```
+npm error Traceback (most recent call last):
+npm error   File "/build/source/node_modules/node-gyp/gyp/gyp_main.py", line 42, in <module>
+npm error     import gyp  # noqa: E402
+npm error     ^^^^^^^^^^
+npm error   File "/build/source/node_modules/node-gyp/gyp/pylib/gyp/__init__.py", line 9, in <module>
+npm error     import gyp.input
+npm error   File "/build/source/node_modules/node-gyp/gyp/pylib/gyp/input.py", line 19, in <module>
+npm error     from distutils.version import StrictVersion
+npm error ModuleNotFoundError: No module named 'distutils'
+```

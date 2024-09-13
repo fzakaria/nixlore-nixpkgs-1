@@ -1,17 +1,20 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tzdata: disable network access
-Date: Fri, 13 Sep 2024 00:09:17 +0000
-Message-ID: <341307.r2301608937@nixpkgs.nixlore.dev>
-In-Reply-To: <341307@nixpkgs.nixlore.dev>
-References: <341307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] netdata: fix darwin; cleanup; 1.47.0 -> 1.47.1
+Date: Fri, 13 Sep 2024 00:10:16 +0000
+Message-ID: <341472.c2347440066@nixpkgs.nixlore.dev>
+In-Reply-To: <341472@nixpkgs.nixlore.dev>
+References: <341472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341307#pullrequestreview-2301608937
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341472#issuecomment-2347440066
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 341472` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+  2 packages built:
+
+- netdata
+- netdataCloud

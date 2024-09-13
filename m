@@ -1,15 +1,26 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter: roll forward missed patches to v3.23 and v3.24
-Date: Fri, 13 Sep 2024 08:44:01 +0000
-Message-ID: <341133.c2348383167@nixpkgs.nixlore.dev>
-In-Reply-To: <341133@nixpkgs.nixlore.dev>
-References: <341133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.radian: 0.6.12 -> 0.6.13
+Date: Fri, 13 Sep 2024 08:45:52 +0000
+Message-ID: <341405.rc1758453963@nixpkgs.nixlore.dev>
+In-Reply-To: <341405.rc1758079576@nixpkgs.nixlore.dev>
+References: <341405@nixpkgs.nixlore.dev> <341405.rc1758079576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341133#issuecomment-2348383167
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341405#discussion_r1758453963
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will it be possible to merge this PR first to be able quickly to build apk using nixpkgs flutter and then look at how to improve the build system?
+> diff --git a/pkgs/development/python-modules/radian/default.nix b/pkgs/development/python-modules/radian/default.nix
+> @@ -19,7 +19,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "radian";
+> -  version = "0.6.12";
+> +  version = "0.6.13";
+>    format = "setuptools";
+>  
+>    disabled = pythonOlder "3.7";
+
+Pretty much. The author also tests it on 3.9.

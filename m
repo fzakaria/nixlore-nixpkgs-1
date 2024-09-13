@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "kuruczgy" <kuruczgy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: replace `stdenv.is` with `stdenv.hostPlatform.is`
-Date: Fri, 13 Sep 2024 17:16:55 +0000
-Message-ID: <341407.c2349519220@nixpkgs.nixlore.dev>
-In-Reply-To: <341407@nixpkgs.nixlore.dev>
-References: <341407@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: blender (aarch64-linux)
+Date: Fri, 13 Sep 2024 17:19:11 +0000
+Message-ID: <341446.c2349528925@nixpkgs.nixlore.dev>
+In-Reply-To: <341446@nixpkgs.nixlore.dev>
+References: <341446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341407#issuecomment-2349519220
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341446#issuecomment-2349528925
+X-GitHub-Login: kuruczgy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also did `clangStdenv` and `gccStdenv`
+Compiles and launches, thanks! :+1:
 
-There are also some cases of `buildStdenv`, `effectiveStdenv` and `originalStdenv`.
+(For reference: I built `/nix/store/g03zm1zxiz54zwh94y31wpimnwyqvr6l-blender-4.2.1` from 10ec0436bdbe4b1800fabeddedf981b8c3c452d2.)

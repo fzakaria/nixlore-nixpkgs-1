@@ -1,295 +1,64 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ml-dtypes: 0.4.0 -> 0.5.0
-Date: Fri, 13 Sep 2024 21:23:46 +0000
-Message-ID: <341642.c2350273736@nixpkgs.nixlore.dev>
-In-Reply-To: <341642@nixpkgs.nixlore.dev>
-References: <341642@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] raze: wrap vulkan-loader
+Date: Fri, 13 Sep 2024 21:32:56 +0000
+Message-ID: <341672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341642#issuecomment-2350273736
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341672
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341642` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  30 packages marked as broken and skipped:
+Vulkan wasn't actually being used.
 
-- python311Packages.aeppl
-- python311Packages.aeppl.dist
-- python311Packages.aesara
-- python311Packages.aesara.dist
-- python311Packages.bambi
-- python311Packages.bambi.dist
-- python311Packages.llama-index
-- python311Packages.llama-index-cli
-- python311Packages.llama-index-cli.dist
-- python311Packages.llama-index-vector-stores-chroma
-- python311Packages.llama-index-vector-stores-chroma.dist
-- python311Packages.llama-index.dist
-- python311Packages.mhcflurry
-- python311Packages.mhcflurry.dist
-- python311Packages.n3fit
-- python311Packages.n3fit.dist
-- python311Packages.objax
-- python311Packages.objax.dist
-- python311Packages.private-gpt
-- python311Packages.private-gpt.dist
-- python311Packages.tf2onnx
-- python311Packages.tf2onnx.dist
-- python311Packages.treeo
-- python311Packages.treeo.dist
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python312Packages.treeo
-- python312Packages.treeo.dist
+Before
+```
+GL_VENDOR: AMD
+GL_RENDERER: AMD Radeon RX 5700 XT (radeonsi, navi10, LLVM 18.1.8, DRM 3.57, 6.10.8)
+GL_VERSION: 4.6 (Core Profile) Mesa 24.2.1
+GL_SHADING_LANGUAGE_VERSION: 4.60
+GL Version parsed = 4.600000
+GL_MAX_TEXTURE_SIZE: 16384
+```
+After
+```
+Vulkan device: AMD Radeon RX 5700 XT (RADV NAVI10)
+Vulkan device type: discrete gpu
+Vulkan version: 1.3.289 (api) 24.2.1 (driver)
+```
+## Things done
 
-  12 packages failed to build:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- python311Packages.graphrag
-- python311Packages.graphrag.dist
-- python311Packages.lancedb
-- python311Packages.lancedb.dist
-- python311Packages.llama-index-readers-file
-- python311Packages.llama-index-readers-file.dist
-- python311Packages.llama-index-readers-s3
-- python311Packages.llama-index-readers-s3.dist
-- python312Packages.graphrag
-- python312Packages.graphrag.dist
-- python312Packages.lancedb
-- python312Packages.lancedb.dist
+---
 
-  229 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- aider-chat
-- aider-chat.dist
-- frigate
-- minari (python312Packages.minari)
-- minari.dist (python312Packages.minari.dist)
-- python311Packages.ale-py
-- python311Packages.ale-py.dist
-- python311Packages.array-api-compat
-- python311Packages.array-api-compat.dist
-- python311Packages.arviz
-- python311Packages.arviz.dist
-- python311Packages.augmax
-- python311Packages.augmax.dist
-- python311Packages.awkward
-- python311Packages.awkward.dist
-- python311Packages.blackjax
-- python311Packages.blackjax.dist
-- python311Packages.chex
-- python311Packages.chex.dist
-- python311Packages.cleanlab
-- python311Packages.cleanlab.dist
-- python311Packages.coffea
-- python311Packages.coffea.dist
-- python311Packages.corner
-- python311Packages.corner.dist
-- python311Packages.correctionlib
-- python311Packages.correctionlib.dist
-- python311Packages.dask-awkward
-- python311Packages.dask-awkward.dist
-- python311Packages.edward
-- python311Packages.edward.dist
-- python311Packages.equinox
-- python311Packages.equinox.dist
-- python311Packages.fastai
-- python311Packages.fastai.dist
-- python311Packages.gymnasium
-- python311Packages.gymnasium.dist
-- python311Packages.islpy
-- python311Packages.islpy.dist
-- python311Packages.jax
-- python311Packages.jax.dist
-- python311Packages.jaxlib (python311Packages.jaxlib-build ,python311Packages.jaxlibWithoutCuda)
-- python311Packages.jaxlib.dist (python311Packages.jaxlib-build.dist ,python311Packages.jaxlibWithoutCuda.dist)
-- python311Packages.jaxopt
-- python311Packages.jaxopt.dist
-- python311Packages.jmp
-- python311Packages.jmp.dist
-- python311Packages.k-diffusion
-- python311Packages.k-diffusion.dist
-- python311Packages.keras
-- python311Packages.keras.dist
-- python311Packages.llama-index-agent-openai
-- python311Packages.llama-index-agent-openai.dist
-- python311Packages.llama-index-core
-- python311Packages.llama-index-core.dist
-- python311Packages.llama-index-embeddings-gemini
-- python311Packages.llama-index-embeddings-gemini.dist
-- python311Packages.llama-index-embeddings-google
-- python311Packages.llama-index-embeddings-google.dist
-- python311Packages.llama-index-embeddings-huggingface
-- python311Packages.llama-index-embeddings-huggingface.dist
-- python311Packages.llama-index-embeddings-ollama
-- python311Packages.llama-index-embeddings-ollama.dist
-- python311Packages.llama-index-embeddings-openai
-- python311Packages.llama-index-embeddings-openai.dist
-- python311Packages.llama-index-graph-stores-nebula
-- python311Packages.llama-index-graph-stores-nebula.dist
-- python311Packages.llama-index-graph-stores-neo4j
-- python311Packages.llama-index-graph-stores-neo4j.dist
-- python311Packages.llama-index-graph-stores-neptune
-- python311Packages.llama-index-graph-stores-neptune.dist
-- python311Packages.llama-index-indices-managed-llama-cloud
-- python311Packages.llama-index-indices-managed-llama-cloud.dist
-- python311Packages.llama-index-legacy
-- python311Packages.llama-index-legacy.dist
-- python311Packages.llama-index-llms-ollama
-- python311Packages.llama-index-llms-ollama.dist
-- python311Packages.llama-index-llms-openai
-- python311Packages.llama-index-llms-openai-like
-- python311Packages.llama-index-llms-openai-like.dist
-- python311Packages.llama-index-llms-openai.dist
-- python311Packages.llama-index-multi-modal-llms-openai
-- python311Packages.llama-index-multi-modal-llms-openai.dist
-- python311Packages.llama-index-program-openai
-- python311Packages.llama-index-program-openai.dist
-- python311Packages.llama-index-question-gen-openai
-- python311Packages.llama-index-question-gen-openai.dist
-- python311Packages.llama-index-readers-database
-- python311Packages.llama-index-readers-database.dist
-- python311Packages.llama-index-readers-json
-- python311Packages.llama-index-readers-json.dist
-- python311Packages.llama-index-readers-llama-parse
-- python311Packages.llama-index-readers-llama-parse.dist
-- python311Packages.llama-index-readers-twitter
-- python311Packages.llama-index-readers-twitter.dist
-- python311Packages.llama-index-readers-txtai
-- python311Packages.llama-index-readers-txtai.dist
-- python311Packages.llama-index-readers-weather
-- python311Packages.llama-index-readers-weather.dist
-- python311Packages.llama-index-vector-stores-google
-- python311Packages.llama-index-vector-stores-google.dist
-- python311Packages.llama-index-vector-stores-postgres
-- python311Packages.llama-index-vector-stores-postgres.dist
-- python311Packages.llama-index-vector-stores-qdrant
-- python311Packages.llama-index-vector-stores-qdrant.dist
-- python311Packages.llama-parse
-- python311Packages.llama-parse.dist
-- python311Packages.loopy
-- python311Packages.loopy.dist
-- python311Packages.minari
-- python311Packages.minari.dist
-- python311Packages.ml-dtypes
-- python311Packages.ml-dtypes.dist
-- python311Packages.mplhep
-- python311Packages.mplhep.dist
-- python311Packages.nanobind
-- python311Packages.nanobind.dist
-- python311Packages.numpyro
-- python311Packages.numpyro.dist
-- python311Packages.optax
-- python311Packages.optax.dist
-- python311Packages.optax.testsout
-- python311Packages.pettingzoo
-- python311Packages.pettingzoo.dist
-- python311Packages.pylance
-- python311Packages.pylance.dist
-- python311Packages.pymc
-- python311Packages.pymc.dist
-- python311Packages.pyopencl
-- python311Packages.pyopencl.dist
-- python311Packages.pytensor
-- python311Packages.pytensor.dist
-- python311Packages.reikna
-- python311Packages.reikna.dist
-- python311Packages.sasmodels
-- python311Packages.sasmodels.dist
-- python311Packages.shimmy
-- python311Packages.shimmy.dist
-- python311Packages.skrl
-- python311Packages.skrl.dist
-- python311Packages.spacy
-- python311Packages.spacy-loggers
-- python311Packages.spacy-loggers.dist
-- python311Packages.spacy-lookups-data
-- python311Packages.spacy-lookups-data.dist
-- python311Packages.spacy-transformers
-- python311Packages.spacy-transformers.dist
-- python311Packages.spacy.dist
-- python311Packages.tensorflow-bin
-- python311Packages.tensorflow-bin.dist
-- python311Packages.tensorflow-probability
-- python311Packages.tensorflow-probability.dist
-- python311Packages.textacy
-- python311Packages.textacy.dist
-- python311Packages.textnets
-- python311Packages.textnets.dist
-- python311Packages.torchrl
-- python311Packages.torchrl.dist
-- python311Packages.uproot
-- python311Packages.uproot.dist
-- python311Packages.vector
-- python311Packages.vector.dist
-- python311Packages.wandb
-- python311Packages.wandb.dist
-- python312Packages.ale-py
-- python312Packages.ale-py.dist
-- python312Packages.array-api-compat
-- python312Packages.array-api-compat.dist
-- python312Packages.arviz
-- python312Packages.arviz.dist
-- python312Packages.augmax
-- python312Packages.augmax.dist
-- python312Packages.awkward
-- python312Packages.awkward.dist
-- python312Packages.blackjax
-- python312Packages.blackjax.dist
-- python312Packages.chex
-- python312Packages.chex.dist
-- python312Packages.coffea
-- python312Packages.coffea.dist
-- python312Packages.corner
-- python312Packages.corner.dist
-- python312Packages.correctionlib
-- python312Packages.correctionlib.dist
-- python312Packages.dask-awkward
-- python312Packages.dask-awkward.dist
-- python312Packages.equinox
-- python312Packages.equinox.dist
-- python312Packages.gymnasium
-- python312Packages.gymnasium.dist
-- python312Packages.islpy
-- python312Packages.islpy.dist
-- python312Packages.jax
-- python312Packages.jax.dist
-- python312Packages.jaxlib (python312Packages.jaxlib-build ,python312Packages.jaxlibWithoutCuda)
-- python312Packages.jaxlib.dist (python312Packages.jaxlib-build.dist ,python312Packages.jaxlibWithoutCuda.dist)
-- python312Packages.jaxopt
-- python312Packages.jaxopt.dist
-- python312Packages.jmp
-- python312Packages.jmp.dist
-- python312Packages.loopy
-- python312Packages.loopy.dist
-- python312Packages.ml-dtypes
-- python312Packages.ml-dtypes.dist
-- python312Packages.mplhep
-- python312Packages.mplhep.dist
-- python312Packages.nanobind
-- python312Packages.nanobind.dist
-- python312Packages.numpyro
-- python312Packages.numpyro.dist
-- python312Packages.optax
-- python312Packages.optax.dist
-- python312Packages.optax.testsout
-- python312Packages.pylance
-- python312Packages.pylance.dist
-- python312Packages.pyopencl
-- python312Packages.pyopencl.dist
-- python312Packages.reikna
-- python312Packages.reikna.dist
-- python312Packages.sasmodels
-- python312Packages.sasmodels.dist
-- python312Packages.tensorflow-bin
-- python312Packages.tensorflow-bin.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-- python312Packages.uproot
-- python312Packages.uproot.dist
-- python312Packages.vector
-- python312Packages.vector.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/341672
+base-commit: eb6d5dbabaeb6f69bade6309e5c24d94a06f46a2

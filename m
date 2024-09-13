@@ -1,36 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kuruczgy" <kuruczgy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.{polars,lancedb,pylance}: update and fix
-Date: Fri, 13 Sep 2024 17:38:44 +0000
-Message-ID: <341606.c2349612357@nixpkgs.nixlore.dev>
-In-Reply-To: <341606@nixpkgs.nixlore.dev>
-References: <341606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] blender: fix build, cleanup config, mark darwin as broken
+Date: Fri, 13 Sep 2024 17:38:49 +0000
+Message-ID: <341622.c2349612704@nixpkgs.nixlore.dev>
+In-Reply-To: <341622@nixpkgs.nixlore.dev>
+References: <341622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341606#issuecomment-2349612357
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341622#issuecomment-2349612704
+X-GitHub-Login: kuruczgy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341606` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  18 packages failed to build:
-
-- python311Packages.graphrag
-- python311Packages.graphrag.dist
-- python311Packages.jupysql
-- python311Packages.jupysql.dist
-- python311Packages.lancedb
-- python311Packages.lancedb.dist
-- python311Packages.polars
-- python311Packages.polars.dist
-- python311Packages.pylance
-- python311Packages.pylance.dist
-- python312Packages.graphrag
-- python312Packages.graphrag.dist
-- python312Packages.lancedb
-- python312Packages.lancedb.dist
-- python312Packages.polars
-- python312Packages.polars.dist
-- python312Packages.pylance
-- python312Packages.pylance.dist
+88bad969ac63e220055eea815ab35fdf248f9d30 builds on `aarch64-linux` (`/nix/store/389cf0rbgdvsb3sqckhxgwdgd664i9s1-blender-4.2.1`) and launches

@@ -1,41 +1,45 @@
-From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] raze: wrap vulkan-loader
-Date: Fri, 13 Sep 2024 21:32:57 +0000
-Message-ID: <341672.patch.3da9f7c1586c@nixpkgs.nixlore.dev>
-In-Reply-To: <341672@nixpkgs.nixlore.dev>
-References: <341672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.torchmetrics: 1.4.1 -> 1.4.2
+Date: Fri, 13 Sep 2024 21:33:10 +0000
+Message-ID: <341657.c2350309486@nixpkgs.nixlore.dev>
+In-Reply-To: <341657@nixpkgs.nixlore.dev>
+References: <341657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341672/commits/3da9f7c1586c2bad7d1faa1923eae9bf2940eb5e
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341657#issuecomment-2350309486
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/raze/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 341657` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/ra/raze/package.nix b/pkgs/by-name/ra/raze/package.nix
-index 8739aa1108a1..231f15bde4ce 100644
---- a/pkgs/by-name/ra/raze/package.nix
-+++ b/pkgs/by-name/ra/raze/package.nix
-@@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "ZDoom";
-     repo = "Raze";
--    rev = finalAttrs.version;
-+    rev = "refs/tags/${finalAttrs.version}";
-     hash = "sha256-R3Sm/cibg+D2QPS4UisRp91xvz3Ine2BUR8jF5Rbj1g=";
-     leaveDotGit = true;
-     postFetch = ''
-@@ -68,7 +68,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   postInstall = ''
-     mv $out/bin/raze $out/share/raze
--    makeWrapper $out/share/raze/raze $out/bin/raze
-+    makeWrapper $out/share/raze/raze $out/bin/raze \
-+      --set LD_LIBRARY_PATH ${lib.makeLibraryPath [ vulkan-loader ]}
-     install -Dm644 ../source/platform/posix/org.zdoom.Raze.256.png $out/share/pixmaps/org.zdoom.Raze.png
-     install -Dm644 ../source/platform/posix/org.zdoom.Raze.desktop $out/share/applications/org.zdoom.Raze.desktop
-     install -Dm644 ../soundfont/raze.sf2 $out/share/raze/soundfonts/raze.sf2
+  6 packages marked as broken and skipped:
+
+- piper-train
+- piper-train.dist
+- python311Packages.elegy
+- python311Packages.elegy.dist
+- python311Packages.treex
+- python311Packages.treex.dist
+
+  18 packages built:
+
+- python311Packages.finetuning-scheduler
+- python311Packages.finetuning-scheduler.dist
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+- python311Packages.pytorch-lightning
+- python311Packages.pytorch-lightning.dist
+- python311Packages.torchmetrics
+- python311Packages.torchmetrics.dist
+- python312Packages.finetuning-scheduler
+- python312Packages.finetuning-scheduler.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.pytorch-lightning
+- python312Packages.pytorch-lightning.dist
+- python312Packages.torchmetrics
+- python312Packages.torchmetrics.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist

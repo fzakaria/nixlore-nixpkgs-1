@@ -1,16 +1,17 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "kanashimia" <kanashimia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] turn-rs: init at 3.1.0
-Date: Fri, 13 Sep 2024 12:35:08 +0000
-Message-ID: <338928.c2348851182@nixpkgs.nixlore.dev>
-In-Reply-To: <338928@nixpkgs.nixlore.dev>
-References: <338928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nvidia: assert `open` option is manually set on drivers >= 560
+Date: Fri, 13 Sep 2024 14:13:16 +0000
+Message-ID: <339025.c2349062488@nixpkgs.nixlore.dev>
+In-Reply-To: <339025@nixpkgs.nixlore.dev>
+References: <339025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338928#issuecomment-2348851182
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339025#issuecomment-2349062488
+X-GitHub-Login: kanashimia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should probably wait for 3.1.0 (and update the module options if needed as well)
-https://github.com/mycrl/turn-rs/discussions/96
+> but with this change it will just default to `open` which may break systems with older GPUs.
+
+No, there is an assertion that tests `cfg.open != null`

@@ -1,54 +1,72 @@
-From: "eqfae" <eqfae@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Documentation:_podman_=E5=AE=B9=E5=99=A8=E5=BC=80=E6=9C=BA?= =?utf-8?q?=E8=87=AA=E5=90=AF=E5=8A=A8_Podman_container_booting_and_self-b?= =?utf-8?q?ooting?=
-Date: Fri, 13 Sep 2024 14:09:40 +0000
-Message-ID: <341589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] jupyter updates 2024-09-13
+Date: Fri, 13 Sep 2024 14:10:15 +0000
+Message-ID: <341588.c2349056085@nixpkgs.nixlore.dev>
+In-Reply-To: <341588@nixpkgs.nixlore.dev>
+References: <341588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341589
-X-GitHub-Login: eqfae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341588#issuecomment-2349056085
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Problem
+Result of `nixpkgs-review pr 341588` at 39167ccf run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-重启后容器需要手动切换到root启动
-Containers need to be manually switched to root boot after reboot
-```
-podman-compose up -d
-```
-通过systemd自启Self-boot via systemd
-```
-podman generate systemd --name your-container-name --files --new
+  22 packages built successfully:
 
-sudo mv container-your-container-name.service /etc/systemd/system/
-sudo systemctl daemon-reload
-sudo systemctl enable container-your-container-name.service
-sudo systemctl start container-your-container-name.service
-```
-但我想手动修改系统相关会被rebuild覆盖  怎么用nix flake配置呢
-But I want to manually change the system-related changes that will be overwritten by rebuild How do I configure it with nix flake?
-## Proposal
+- marimo (python312Packages.marimo)
+- nitrokey-app2
+- nitrokey-fido2-firmware
+- pynitrokey (python312Packages.pynitrokey)
+- python311Packages.ipycanvas
+- python311Packages.jupyterlab-execute-time
+- python311Packages.jupyterlab-git
+- python311Packages.marimo
+- python311Packages.mkdocs-jupyter
+- python311Packages.nbdime
+- python311Packages.oauthenticator
+- python311Packages.pynitrokey
+- python311Packages.pytest-notebook
+- python311Packages.spsdk
+- python312Packages.ipycanvas
+- python312Packages.jupyterlab-execute-time
+- python312Packages.jupyterlab-git
+- python312Packages.mkdocs-jupyter
+- python312Packages.nbdime
+- python312Packages.oauthenticator
+- python312Packages.pytest-notebook
+- python312Packages.spsdk
 
-## Checklist
+--------
 
-- [ ] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
-- [ ] checked [open documentation issues] for possible duplicates
-- [ ] checked [open documentation pull requests] for possible solutions
+Result of `nixpkgs-review pr 341588` at 39167ccf run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
-[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
-[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
-[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
-[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
-[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+  2 packages marked as broken and skipped:
 
----
+- python311Packages.oauthenticator
+- python312Packages.oauthenticator
 
-Add a :+1: [reaction] to [issues you find important].
+  20 packages built successfully:
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/341589
+- marimo (python312Packages.marimo)
+- nitrokey-app2
+- nitrokey-fido2-firmware
+- pynitrokey (python312Packages.pynitrokey)
+- python311Packages.ipycanvas
+- python311Packages.jupyterlab-execute-time
+- python311Packages.jupyterlab-git
+- python311Packages.marimo
+- python311Packages.mkdocs-jupyter
+- python311Packages.nbdime
+- python311Packages.pynitrokey
+- python311Packages.pytest-notebook
+- python311Packages.spsdk
+- python312Packages.ipycanvas
+- python312Packages.jupyterlab-execute-time
+- python312Packages.jupyterlab-git
+- python312Packages.mkdocs-jupyter
+- python312Packages.nbdime
+- python312Packages.pytest-notebook
+- python312Packages.spsdk

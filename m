@@ -1,273 +1,73 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.ml-dtypes: 0.4.0 -> 0.5.0
-Date: Sat, 14 Sep 2024 20:47:16 +0000
-Message-ID: <341642.c2351147837@nixpkgs.nixlore.dev>
+Date: Sat, 14 Sep 2024 20:49:45 +0000
+Message-ID: <341642.c2351148678@nixpkgs.nixlore.dev>
 In-Reply-To: <341642@nixpkgs.nixlore.dev>
 References: <341642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341642#issuecomment-2351147837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341642#issuecomment-2351148678
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341642` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Unfortunately, this seems to cause a regression on (aarch64-)darwin: `arviz`'s test crash:
+```
+============================= test session starts ==============================
+platform darwin -- Python 3.11.9, pytest-8.3.2, pluggy-1.5.0
+rootdir: /private/tmp/nix-build-python3.11-arviz-0.19.0.drv-0/source
+configfile: pytest.ini
+collecting ... Fatal Python error: Aborted
 
-  157 packages marked as broken and skipped:
+Current thread 0x00000001f1510f40 (most recent call first):
+  File "/nix/store/3f9483bhw7zsw8dyi73badm1lgaws5i3-python3.11-matplotlib-3.9.1/lib/python3.11/site-packages/matplotlib/backend_bases.py", line 2681 in create_with_canvas
+  File "/nix/store/3f9483bhw7zsw8dyi73badm1lgaws5i3-python3.11-matplotlib-3.9.1/lib/python3.11/site-packages/matplotlib/backend_bases.py", line 1797 in new_manager
+  File "/nix/store/3f9483bhw7zsw8dyi73badm1lgaws5i3-python3.11-matplotlib-3.9.1/lib/python3.11/site-packages/matplotlib/backend_bases.py", line 3512 in new_figure_manager_given_figure
+  File "/nix/store/3f9483bhw7zsw8dyi73badm1lgaws5i3-python3.11-matplotlib-3.9.1/lib/python3.11/site-packages/matplotlib/backend_bases.py", line 3507 in new_figure_manager
+  File "/nix/store/3f9483bhw7zsw8dyi73badm1lgaws5i3-python3.11-matplotlib-3.9.1/lib/python3.11/site-packages/matplotlib/pyplot.py", line 550 in new_figure_manager
+  File "/nix/store/3f9483bhw7zsw8dyi73badm1lgaws5i3-python3.11-matplotlib-3.9.1/lib/python3.11/site-packages/matplotlib/pyplot.py", line 1027 in figure
+  File "/nix/store/3f9483bhw7zsw8dyi73badm1lgaws5i3-python3.11-matplotlib-3.9.1/lib/python3.11/site-packages/matplotlib/pyplot.py", line 1759 in subplots
+  File "/private/tmp/nix-build-python3.11-arviz-0.19.0.drv-0/source/arviz/tests/base_tests/test_plots_matplotlib.py", line 139 in <module>
+  File "/nix/store/n41jwprvlfb06lj9sl2g03c7sc8cjvjc-python3.11-pytest-8.3.2/lib/python3.11/site-packages/_pytest/assertion/rewrite.py", line 174 in exec_module
+  File "<frozen importlib._bootstrap>", line 690 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1147 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1176 in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1204 in _gcd_import
+  File "/nix/store/sqb1x23n9wzjs9jb3c06cpajhxsmc9j8-python3-3.11.9/lib/python3.11/importlib/__init__.py", line 126 in import_module
+  File "/nix/store/n41jwprvlfb06lj9sl2g03c7sc8cjvjc-python3.11-pytest-8.3.2/lib/python3.11/site-packages/_pytest/pathlib.py", line 582 in import_path
+  File "/nix/store/n41jwprvlfb06lj9sl2g03c7sc8cjvjc-python3.11-pytest-8.3.2/lib/python3.11/site-packages/_pytest/python.py", line 493 in importtestmodule
+  File "/nix/store/n41jwprvlfb06lj9sl2g03c7sc8cjvjc-python3.11-pytest-8.3.2/lib/python3.11/site-packages/_pytest/python.py", line 546 in _getobj
+  File "/nix/store/n41jwprvlfb06lj9sl2g03c7sc8cjvjc-python3.11-pytest-8.3.2/lib/python3.11/site-packages/_pytest/python.py", line 284 in obj
+  File "/nix/store/n41jwprvlfb06lj9sl2g03c7sc8cjvjc-python3.11-pytest-8.3.2/lib/python3.11/site-packages/_pytest/python.py", line 562 in _register_setup_module_fixture
+  File "/nix/store/n41jwprvlfb06lj9sl2g03c7sc8cjvjc-python3.11-pytest-8.3.2/lib/python3.11/site-packages/_pytest/python.py", line 549 in collect
+  File "/nix/store/n41jwprvlfb06lj9sl2g03c7sc8cjvjc-python3.11-pytest-8.3.2/lib/python3.11/site-packages/_pytest/runner.py", line 389 in collect
+  File "/nix/store/n41jwprvlfb06lj9sl2g03c7sc8cjvjc-python3.11-pytest-8.3.2/lib/python3.11/site-packages/_pytest/runner.py", line 341 in from_call
+  File "/nix/store/n41jwprvlfb06lj9sl2g03c7sc8cjvjc-python3.11-pytest-8.3.2/lib/python3.11/site-packages/_pytest/runner.py", line 391 in pytest_make_collect_report
+  File "/nix/store/payrwffc5ha4vpm5p3fk8yjvhpx5did3-python3.11-pluggy-1.5.0/lib/python3.11/site-packages/pluggy/_callers.py", line 103 in _multicall
+  File "/nix/store/payrwffc5ha4vpm5p3fk8yjvhpx5did3-python3.11-pluggy-1.5.0/lib/python3.11/site-packages/pluggy/_manager.py", line 120 in _hookexec
+  File "/nix/store/payrwffc5ha4vpm5p3fk8yjvhpx5did3-python3.11-pluggy-1.5.0/lib/python3.11/site-packages/pluggy/_hooks.py", line 513 in __call__
+  File "/nix/store/n41jwprvlfb06lj9sl2g03c7sc8cjvjc-python3.11-pytest-8.3.2/lib/python3.11/site-packages/_pytest/runner.py", line 567 in collect_one_node
+  File "/nix/store/n41jwprvlfb06lj9sl2g03c7sc8cjvjc-python3.11-pytest-8.3.2/lib/python3.11/site-packages/_pytest/main.py", line 835 in _collect_one_node
+  File "/nix/store/n41jwprvlfb06lj9sl2g03c7sc8cjvjc-python3.11-pytest-8.3.2/lib/python3.11/site-packages/_pytest/main.py", line 970 in genitems
+  File "/nix/store/n41jwprvlfb06lj9sl2g03c7sc8cjvjc-python3.11-pytest-8.3.2/lib/python3.11/site-packages/_pytest/main.py", line 975 in genitems
+  File "/nix/store/n41jwprvlfb06lj9sl2g03c7sc8cjvjc-python3.11-pytest-8.3.2/lib/python3.11/site-packages/_pytest/main.py", line 809 in perform_collect
+  File "/nix/store/n41jwprvlfb06lj9sl2g03c7sc8cjvjc-python3.11-pytest-8.3.2/lib/python3.11/site-packages/_pytest/main.py", line 347 in pytest_collection
+  File "/nix/store/payrwffc5ha4vpm5p3fk8yjvhpx5did3-python3.11-pluggy-1.5.0/lib/python3.11/site-packages/pluggy/_callers.py", line 103 in _multicall
+  File "/nix/store/payrwffc5ha4vpm5p3fk8yjvhpx5did3-python3.11-pluggy-1.5.0/lib/python3.11/site-packages/pluggy/_manager.py", line 120 in _hookexec
+  File "/nix/store/payrwffc5ha4vpm5p3fk8yjvhpx5did3-python3.11-pluggy-1.5.0/lib/python3.11/site-packages/pluggy/_hooks.py", line 513 in __call__
+  File "/nix/store/n41jwprvlfb06lj9sl2g03c7sc8cjvjc-python3.11-pytest-8.3.2/lib/python3.11/site-packages/_pytest/main.py", line 336 in _main
+  File "/nix/store/n41jwprvlfb06lj9sl2g03c7sc8cjvjc-python3.11-pytest-8.3.2/lib/python3.11/site-packages/_pytest/main.py", line 283 in wrap_session
+  File "/nix/store/n41jwprvlfb06lj9sl2g03c7sc8cjvjc-python3.11-pytest-8.3.2/lib/python3.11/site-packages/_pytest/main.py", line 330 in pytest_cmdline_main
+  File "/nix/store/payrwffc5ha4vpm5p3fk8yjvhpx5did3-python3.11-pluggy-1.5.0/lib/python3.11/site-packages/pluggy/_callers.py", line 103 in _multicall
+  File "/nix/store/payrwffc5ha4vpm5p3fk8yjvhpx5did3-python3.11-pluggy-1.5.0/lib/python3.11/site-packages/pluggy/_manager.py", line 120 in _hookexec
+  File "/nix/store/payrwffc5ha4vpm5p3fk8yjvhpx5did3-python3.11-pluggy-1.5.0/lib/python3.11/site-packages/pluggy/_hooks.py", line 513 in __call__
+  File "/nix/store/n41jwprvlfb06lj9sl2g03c7sc8cjvjc-python3.11-pytest-8.3.2/lib/python3.11/site-packages/_pytest/config/__init__.py", line 175 in main
+  File "/nix/store/n41jwprvlfb06lj9sl2g03c7sc8cjvjc-python3.11-pytest-8.3.2/lib/python3.11/site-packages/_pytest/config/__init__.py", line 201 in console_main
+  File "/nix/store/n41jwprvlfb06lj9sl2g03c7sc8cjvjc-python3.11-pytest-8.3.2/lib/python3.11/site-packages/pytest/__main__.py", line 9 in <module>
+  File "<frozen runpy>", line 88 in _run_code
+  File "<frozen runpy>", line 198 in _run_module_as_main
 
-- frigate
-- python311Packages.bambi
-- python311Packages.bambi.dist
-- python311Packages.cleanlab
-- python311Packages.cleanlab.dist
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
-- python311Packages.distrax
-- python311Packages.distrax.dist
-- python311Packages.dm-haiku
-- python311Packages.dm-haiku.dist
-- python311Packages.edward
-- python311Packages.edward.dist
-- python311Packages.elegy
-- python311Packages.elegy.dist
-- python311Packages.evosax
-- python311Packages.evosax.dist
-- python311Packages.fastai
-- python311Packages.fastai.dist
-- python311Packages.flax
-- python311Packages.flax.dist
-- python311Packages.flowmc
-- python311Packages.flowmc.dist
-- python311Packages.k-diffusion
-- python311Packages.k-diffusion.dist
-- python311Packages.keras
-- python311Packages.keras.dist
-- python311Packages.llama-index
-- python311Packages.llama-index-agent-openai
-- python311Packages.llama-index-agent-openai.dist
-- python311Packages.llama-index-cli
-- python311Packages.llama-index-cli.dist
-- python311Packages.llama-index-core
-- python311Packages.llama-index-core.dist
-- python311Packages.llama-index-embeddings-gemini
-- python311Packages.llama-index-embeddings-gemini.dist
-- python311Packages.llama-index-embeddings-google
-- python311Packages.llama-index-embeddings-google.dist
-- python311Packages.llama-index-embeddings-huggingface
-- python311Packages.llama-index-embeddings-huggingface.dist
-- python311Packages.llama-index-embeddings-ollama
-- python311Packages.llama-index-embeddings-ollama.dist
-- python311Packages.llama-index-embeddings-openai
-- python311Packages.llama-index-embeddings-openai.dist
-- python311Packages.llama-index-graph-stores-nebula
-- python311Packages.llama-index-graph-stores-nebula.dist
-- python311Packages.llama-index-graph-stores-neo4j
-- python311Packages.llama-index-graph-stores-neo4j.dist
-- python311Packages.llama-index-graph-stores-neptune
-- python311Packages.llama-index-graph-stores-neptune.dist
-- python311Packages.llama-index-indices-managed-llama-cloud
-- python311Packages.llama-index-indices-managed-llama-cloud.dist
-- python311Packages.llama-index-legacy
-- python311Packages.llama-index-legacy.dist
-- python311Packages.llama-index-llms-ollama
-- python311Packages.llama-index-llms-ollama.dist
-- python311Packages.llama-index-llms-openai
-- python311Packages.llama-index-llms-openai-like
-- python311Packages.llama-index-llms-openai-like.dist
-- python311Packages.llama-index-llms-openai.dist
-- python311Packages.llama-index-multi-modal-llms-openai
-- python311Packages.llama-index-multi-modal-llms-openai.dist
-- python311Packages.llama-index-program-openai
-- python311Packages.llama-index-program-openai.dist
-- python311Packages.llama-index-question-gen-openai
-- python311Packages.llama-index-question-gen-openai.dist
-- python311Packages.llama-index-readers-database
-- python311Packages.llama-index-readers-database.dist
-- python311Packages.llama-index-readers-file
-- python311Packages.llama-index-readers-file.dist
-- python311Packages.llama-index-readers-json
-- python311Packages.llama-index-readers-json.dist
-- python311Packages.llama-index-readers-llama-parse
-- python311Packages.llama-index-readers-llama-parse.dist
-- python311Packages.llama-index-readers-s3
-- python311Packages.llama-index-readers-s3.dist
-- python311Packages.llama-index-readers-twitter
-- python311Packages.llama-index-readers-twitter.dist
-- python311Packages.llama-index-readers-txtai
-- python311Packages.llama-index-readers-txtai.dist
-- python311Packages.llama-index-readers-weather
-- python311Packages.llama-index-readers-weather.dist
-- python311Packages.llama-index-vector-stores-chroma
-- python311Packages.llama-index-vector-stores-chroma.dist
-- python311Packages.llama-index-vector-stores-google
-- python311Packages.llama-index-vector-stores-google.dist
-- python311Packages.llama-index-vector-stores-postgres
-- python311Packages.llama-index-vector-stores-postgres.dist
-- python311Packages.llama-index-vector-stores-qdrant
-- python311Packages.llama-index-vector-stores-qdrant.dist
-- python311Packages.llama-index.dist
-- python311Packages.llama-parse
-- python311Packages.llama-parse.dist
-- python311Packages.loopy
-- python311Packages.loopy.dist
-- python311Packages.mhcflurry
-- python311Packages.mhcflurry.dist
-- python311Packages.n3fit
-- python311Packages.n3fit.dist
-- python311Packages.objax
-- python311Packages.objax.dist
-- python311Packages.private-gpt
-- python311Packages.private-gpt.dist
-- python311Packages.pymc
-- python311Packages.pymc.dist
-- python311Packages.pyopencl
-- python311Packages.pyopencl.dist
-- python311Packages.pytensor
-- python311Packages.pytensor.dist
-- python311Packages.reikna
-- python311Packages.reikna.dist
-- python311Packages.rlax
-- python311Packages.rlax.dist
-- python311Packages.sasmodels
-- python311Packages.sasmodels.dist
-- python311Packages.skrl
-- python311Packages.skrl.dist
-- python311Packages.spacy
-- python311Packages.spacy-loggers
-- python311Packages.spacy-loggers.dist
-- python311Packages.spacy-lookups-data
-- python311Packages.spacy-lookups-data.dist
-- python311Packages.spacy-transformers
-- python311Packages.spacy-transformers.dist
-- python311Packages.spacy.dist
-- python311Packages.tensorflow-probability
-- python311Packages.tensorflow-probability.dist
-- python311Packages.textacy
-- python311Packages.textacy.dist
-- python311Packages.textnets
-- python311Packages.textnets.dist
-- python311Packages.tf2onnx
-- python311Packages.tf2onnx.dist
-- python311Packages.treeo
-- python311Packages.treeo.dist
-- python311Packages.treex
-- python311Packages.treex.dist
-- python311Packages.vqgan-jax
-- python311Packages.vqgan-jax.dist
-- python311Packages.wandb
-- python311Packages.wandb.dist
-- python312Packages.islpy
-- python312Packages.islpy.dist
-- python312Packages.loopy
-- python312Packages.loopy.dist
-- python312Packages.nanobind
-- python312Packages.nanobind.dist
-- python312Packages.pyopencl
-- python312Packages.pyopencl.dist
-- python312Packages.reikna
-- python312Packages.reikna.dist
-- python312Packages.sasmodels
-- python312Packages.sasmodels.dist
-- python312Packages.tensorflow-bin
-- python312Packages.tensorflow-bin.dist
-- python312Packages.treeo
-- python312Packages.treeo.dist
-
-  8 packages failed to build:
-
-- python311Packages.arviz
-- python311Packages.arviz.dist
-- python311Packages.corner
-- python311Packages.corner.dist
-- python312Packages.arviz
-- python312Packages.arviz.dist
-- python312Packages.corner
-- python312Packages.corner.dist
-
-  84 packages built:
-
-- minari (python312Packages.minari)
-- minari.dist (python312Packages.minari.dist)
-- python311Packages.aeppl
-- python311Packages.aeppl.dist
-- python311Packages.aesara
-- python311Packages.aesara.dist
-- python311Packages.array-api-compat
-- python311Packages.array-api-compat.dist
-- python311Packages.augmax
-- python311Packages.augmax.dist
-- python311Packages.blackjax
-- python311Packages.blackjax.dist
-- python311Packages.chex
-- python311Packages.chex.dist
-- python311Packages.equinox
-- python311Packages.equinox.dist
-- python311Packages.graphrag
-- python311Packages.graphrag.dist
-- python311Packages.islpy
-- python311Packages.islpy.dist
-- python311Packages.jax
-- python311Packages.jax.dist
-- python311Packages.jaxlib (python311Packages.jaxlib-bin ,python311Packages.jaxlibWithoutCuda)
-- python311Packages.jaxlib.dist (python311Packages.jaxlib-bin.dist ,python311Packages.jaxlibWithoutCuda.dist)
-- python311Packages.jaxopt
-- python311Packages.jaxopt.dist
-- python311Packages.jmp
-- python311Packages.jmp.dist
-- python311Packages.lancedb
-- python311Packages.lancedb.dist
-- python311Packages.minari
-- python311Packages.minari.dist
-- python311Packages.ml-dtypes
-- python311Packages.ml-dtypes.dist
-- python311Packages.nanobind
-- python311Packages.nanobind.dist
-- python311Packages.numpyro
-- python311Packages.numpyro.dist
-- python311Packages.optax
-- python311Packages.optax.dist
-- python311Packages.optax.testsout
-- python311Packages.orbax-checkpoint
-- python311Packages.orbax-checkpoint.dist
-- python311Packages.pylance
-- python311Packages.pylance.dist
-- python311Packages.tensorflow-bin
-- python311Packages.tensorflow-bin.dist
-- python311Packages.tensorstore
-- python311Packages.tensorstore.dist
-- python312Packages.array-api-compat
-- python312Packages.array-api-compat.dist
-- python312Packages.augmax
-- python312Packages.augmax.dist
-- python312Packages.blackjax
-- python312Packages.blackjax.dist
-- python312Packages.chex
-- python312Packages.chex.dist
-- python312Packages.equinox
-- python312Packages.equinox.dist
-- python312Packages.graphrag
-- python312Packages.graphrag.dist
-- python312Packages.jax
-- python312Packages.jax.dist
-- python312Packages.jaxlib (python312Packages.jaxlib-bin ,python312Packages.jaxlibWithoutCuda)
-- python312Packages.jaxlib.dist (python312Packages.jaxlib-bin.dist ,python312Packages.jaxlibWithoutCuda.dist)
-- python312Packages.jaxopt
-- python312Packages.jaxopt.dist
-- python312Packages.jmp
-- python312Packages.jmp.dist
-- python312Packages.lancedb
-- python312Packages.lancedb.dist
-- python312Packages.ml-dtypes
-- python312Packages.ml-dtypes.dist
-- python312Packages.numpyro
-- python312Packages.numpyro.dist
-- python312Packages.optax
-- python312Packages.optax.dist
-- python312Packages.optax.testsout
-- python312Packages.orbax-checkpoint
-- python312Packages.orbax-checkpoint.dist
-- python312Packages.pylance
-- python312Packages.pylance.dist
-- python312Packages.tensorstore
-- python312Packages.tensorstore.dist
+Extension modules: numpy.core._multiarray_umath, numpy.core._multiarray_tests, numpy.linalg._umath_linalg, numpy.fft._pocketfft_internal, numpy.random._common, numpy.random.bit_generator, numpy.random._bounded_integers, numpy.random._mt19937, numpy.random.mtrand, numpy.random._philox, numpy.random._pcg64, numpy.random._sfc64, numpy.random._generator, PIL._imaging, kiwisolver._cext, pandas._libs.tslibs.ccalendar, pandas._libs.tslibs.np_datetime, pandas._libs.tslibs.dtypes, pandas._libs.tslibs.base, pandas._libs.tslibs.nattype, pandas._libs.tslibs.timezones, pandas._libs.tslibs.fields, pandas._libs.tslibs.timedeltas, pandas._libs.tslibs.tzconversion, pandas._libs.tslibs.timestamps, pandas._libs.properties, pandas._libs.tslibs.offsets, pandas._libs.tslibs.strptime, pandas._libs.tslibs.parsing, pandas._libs.tslibs.conversion, pandas._libs.tslibs.period, pandas._libs.tslibs.vectorized, pandas._libs.ops_dispatch, pandas._libs.missing, pandas._libs.hashtable, pandas._libs.algos, pandas._libs.interval, pandas._libs.lib, pandas._libs.ops, pandas._libs.hashing, pandas._libs.arrays, pandas._libs.tslib, pandas._libs.sparse, pandas._libs.internals, pandas._libs.indexing, pandas._libs.index, pandas._libs.writers, pandas._libs.join, pandas._libs.window.aggregations, pandas._libs.window.indexers, pandas._libs.reshape, pandas._libs.groupby, pandas._libs.json, pandas._libs.parsers, pandas._libs.testing, yaml._yaml, scipy._lib._ccallback_c, scipy.sparse._sparsetools, _csparsetools, scipy.sparse._csparsetools, scipy.linalg._fblas, scipy.linalg._flapack, scipy.linalg.cython_lapack, scipy.linalg._cythonized_array_utils, scipy.linalg._solve_toeplitz, scipy.linalg._decomp_lu_cython, scipy.linalg._matfuncs_sqrtm_triu, scipy.linalg.cython_blas, scipy.linalg._matfuncs_expm, scipy.linalg._decomp_update, scipy.sparse.linalg._dsolve._superlu, scipy.sparse.linalg._eigen.arpack._arpack, scipy.sparse.linalg._propack._spropack, scipy.sparse.linalg._propack._dpropack, scipy.sparse.linalg._propack._cpropack, scipy.sparse.linalg._propack._zpropack, scipy.sparse.csgraph._tools, scipy.sparse.csgraph._shortest_path, scipy.sparse.csgraph._traversal, scipy.sparse.csgraph._min_spanning_tree, scipy.sparse.csgraph._flow, scipy.sparse.csgraph._matching, scipy.sparse.csgraph._reordering, scipy.spatial._ckdtree, scipy._lib.messagestream, scipy.spatial._qhull, scipy.spatial._voronoi, scipy.spatial._distance_wrap, scipy.spatial._hausdorff, scipy.special._ufuncs_cxx, scipy.special._ufuncs, scipy.special._specfun, scipy.special._comb, scipy.special._ellip_harm_2, scipy.spatial.transform._rotation, scipy.optimize._group_columns, scipy.optimize._trlib._trlib, scipy.optimize._lbfgsb, _moduleTNC, scipy.optimize._moduleTNC, scipy.optimize._cobyla, scipy.optimize._slsqp, scipy.optimize._minpack, scipy.optimize._lsq.givens_elimination, scipy.optimize._zeros, scipy.optimize._highs.cython.src._highs_wrapper, scipy.optimize._highs._highs_wrapper, scipy.optimize._highs.cython.src._highs_constants, scipy.optimize._highs._highs_constants, scipy.linalg._interpolative, scipy.optimize._bglu_dense, scipy.optimize._lsap, scipy.optimize._direct, scipy.integrate._odepack, scipy.integrate._quadpack, scipy.integrate._vode, scipy.integrate._dop, scipy.integrate._lsoda, scipy.interpolate._fitpack, scipy.interpolate._dfitpack, scipy.interpolate._bspl, scipy.interpolate._ppoly, scipy.interpolate.interpnd, scipy.interpolate._rbfinterp_pythran, scipy.interpolate._rgi_cython, scipy.special.cython_special, scipy.stats._stats, scipy.stats._biasedurn, scipy.stats._levy_stable.levyst, scipy.stats._stats_pythran, scipy._lib._uarray._uarray, scipy.stats._ansari_swilk_statistics, scipy.stats._sobol, scipy.stats._qmc_cy, scipy.stats._mvn, scipy.stats._rcont.rcont, scipy.stats._unuran.unuran_wrapper, scipy.ndimage._nd_image, _ni_label, scipy.ndimage._ni_label, scipy.fftpack.convolve, scipy.signal._sigtools, scipy.signal._max_len_seq_inner, scipy.signal._upfirdn_apply, scipy.signal._spline, scipy.signal._sosfilt, scipy.signal._spectral, scipy.signal._peak_finding_utils, numba.core.typeconv._typeconv, numba._helperlib, numba._dynfunc, numba._dispatcher, numba.core.runtime._nrt_python, numba.np.ufunc._internal, numba.experimental.jitclass._box, markupsafe._speedups, numcodecs.compat_ext, numcodecs.blosc, numcodecs.zstd, numcodecs.lz4, numcodecs._shuffle, msgpack._cmsgpack, numcodecs.jenkins, numcodecs.vlen, numcodecs.fletcher32, matplotlib.backends._macosx (total: 166)
+/nix/store/52qhn5ghi40irxsks1swj28czjd9mp0s-pytest-check-hook/nix-support/setup-hook: line 53: 20127 Abort trap: 6           /nix/store/sqb1x23n9wzjs9jb3c06cpajhxsmc9j8-python3-3.11.9/bin/python3.11 -m pytest -k "not test_plot_ppc_transposed and not test_plot_separation and not test_plot_trace_legend and not test_cov and not test_plot_kde and not test_plot_kde_2d and not test_plot_pair" arviz/tests/base_tests/
+```

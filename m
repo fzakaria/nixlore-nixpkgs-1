@@ -1,15 +1,15 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "HelgeGehring" <HelgeGehring@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] klayout: 0.28.12 -> 0.29.6
-Date: Sat, 14 Sep 2024 05:24:45 +0000
-Message-ID: <332860.c2350847386@nixpkgs.nixlore.dev>
+Date: Sat, 14 Sep 2024 06:55:29 +0000
+Message-ID: <332860.c2350881896@nixpkgs.nixlore.dev>
 In-Reply-To: <332860@nixpkgs.nixlore.dev>
 References: <332860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332860#issuecomment-2350847386
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332860#issuecomment-2350881896
+X-GitHub-Login: HelgeGehring
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's fine to just update this PR
+@knedlsepp updated!

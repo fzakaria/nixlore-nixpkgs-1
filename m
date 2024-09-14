@@ -1,97 +1,73 @@
 From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] emacs.pkgs.elpaPackages.jinx: move to common overrides
-Date: Sat, 14 Sep 2024 20:12:20 +0000
-Message-ID: <341912.patch.27ac4893992c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] emacs.pkgs.elpaPackages.plz: move to common overrides
+Date: Sat, 14 Sep 2024 20:12:21 +0000
+Message-ID: <341912.patch.2f63405c2e11@nixpkgs.nixlore.dev>
 In-Reply-To: <341912@nixpkgs.nixlore.dev>
 References: <341912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341912/commits/27ac4893992cb6ae02e96842686281446e0e0785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341912/commits/2f63405c2e11a54fc99e80c3635c6014c2118e23
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../elisp-packages/elpa-common-overrides.nix  | 29 +++++++++++++++++++
- .../emacs/elisp-packages/elpa-packages.nix    | 27 -----------------
- 2 files changed, 29 insertions(+), 27 deletions(-)
+ .../elisp-packages/elpa-common-overrides.nix   | 18 ++++++++++++++++++
+ .../emacs/elisp-packages/elpa-packages.nix     | 14 --------------
+ 2 files changed, 18 insertions(+), 14 deletions(-)
 
 diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-common-overrides.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-common-overrides.nix
-index 6115bb81fed3..2ecdf453abaf 100644
+index 2ecdf453abaf..a181f85ed61c 100644
 --- a/pkgs/applications/editors/emacs/elisp-packages/elpa-common-overrides.nix
 +++ b/pkgs/applications/editors/emacs/elisp-packages/elpa-common-overrides.nix
-@@ -68,6 +68,35 @@ in
-       '';
+@@ -97,6 +97,24 @@ in
+     };
    });
  
-+  jinx = super.jinx.overrideAttrs (old: {
++  plz = super.plz.overrideAttrs (old: {
 +    dontUnpack = false;
-+
-+    nativeBuildInputs = old.nativeBuildInputs or [ ] ++ [ pkgs.pkg-config ];
-+
-+    buildInputs = old.buildInputs or [ ] ++ [ pkgs.enchant2 ];
-+
-+    postBuild =
-+      old.postBuild or ""
++    postPatch =
++      old.postPatch or ""
 +      + "\n"
 +      + ''
-+        NIX_CFLAGS_COMPILE="$($PKG_CONFIG --cflags enchant-2) $NIX_CFLAGS_COMPILE"
-+        $CC -shared -o jinx-mod${libExt} jinx-mod.c -lenchant-2
++        substituteInPlace plz.el \
++          --replace-fail 'plz-curl-program "curl"' 'plz-curl-program "${lib.getExe pkgs.curl}"'
 +      '';
-+
-+    postInstall =
-+      old.postInstall or ""
++    preInstall =
++      old.preInstall or ""
 +      + "\n"
 +      + ''
-+        outd=$out/share/emacs/site-lisp/elpa/jinx-*
-+        install -m444 -t $outd jinx-mod${libExt}
-+        rm $outd/jinx-mod.c $outd/emacs-module.h
++        tar -cf "$ename-$version.tar" --transform "s,^,$ename-$version/," * .[!.]*
++        src="$ename-$version.tar"
 +      '';
-+
-+    meta = old.meta // {
-+      maintainers = [ lib.maintainers.DamienCassou ];
-+    };
 +  });
 +
    pq = super.pq.overrideAttrs (old: {
      buildInputs = old.buildInputs or [ ] ++ [ pkgs.postgresql ];
    });
 diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
-index 7452d513ef0f..a122211031b9 100644
+index a122211031b9..283c762bd2ae 100644
 --- a/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
 +++ b/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
-@@ -57,33 +57,6 @@ self: let
+@@ -57,20 +57,6 @@ self: let
          else super.org-transclusion;
        rcirc-menu = markBroken super.rcirc-menu; # Missing file header
  
--      jinx = super.jinx.overrideAttrs (old: let
--        libExt = pkgs.stdenv.hostPlatform.extensions.sharedLibrary;
--      in {
--        dontUnpack = false;
+-      plz = super.plz.overrideAttrs (
+-        old: {
+-          dontUnpack = false;
+-          postPatch = old.postPatch or "" + ''
+-            substituteInPlace ./plz.el \
+-              --replace 'plz-curl-program "curl"' 'plz-curl-program "${pkgs.curl}/bin/curl"'
+-          '';
+-          preInstall = ''
+-            tar -cf "$pname-$version.tar" --transform "s,^,$pname-$version/," * .[!.]*
+-            src="$pname-$version.tar"
+-          '';
+-        }
+-      );
 -
--        nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [
--            pkgs.pkg-config
--        ];
--
--        buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.enchant2 ];
--
--        postBuild = ''
--          NIX_CFLAGS_COMPILE="$($PKG_CONFIG --cflags enchant-2) $NIX_CFLAGS_COMPILE"
--          $CC -shared -o jinx-mod${libExt} jinx-mod.c -lenchant-2
--        '';
--
--        postInstall = (old.postInstall or "") + "\n" + ''
--          outd=$out/share/emacs/site-lisp/elpa/jinx-*
--          install -m444 -t $outd jinx-mod${libExt}
--          rm $outd/jinx-mod.c $outd/emacs-module.h
--        '';
--
--        meta = old.meta // {
--          maintainers = [ lib.maintainers.DamienCassou ];
--        };
--      });
--
-       plz = super.plz.overrideAttrs (
-         old: {
-           dontUnpack = false;
+ 
+     };
+ 

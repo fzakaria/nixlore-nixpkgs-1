@@ -1,32 +1,34 @@
-From: "Lin Jian" <me@linj.tech>
+From: "EricWardner" <EricWardner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] emacsPackages.xeft: remove redundant NIX_CFLAGS_COMPILE
-Date: Sat, 14 Sep 2024 20:12:22 +0000
-Message-ID: <341912.patch.043efd2f1952@nixpkgs.nixlore.dev>
-In-Reply-To: <341912@nixpkgs.nixlore.dev>
-References: <341912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cypress: lowercase symbolic link
+Date: Sat, 14 Sep 2024 20:16:28 +0000
+Message-ID: <341694.rc1759802043@nixpkgs.nixlore.dev>
+In-Reply-To: <341694.rc1759797605@nixpkgs.nixlore.dev>
+References: <341694@nixpkgs.nixlore.dev> <341694.rc1759797605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341912/commits/043efd2f19525fae68fea60a3eff380011103cf0
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341694#discussion_r1759802043
+X-GitHub-Login: EricWardner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NIX_CFLAGS_COMPILE will be added by the CXX wrapper.
----
- .../editors/emacs/elisp-packages/elpa-common-overrides.nix      | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/web/cypress/default.nix b/pkgs/development/web/cypress/default.nix
+> @@ -39,7 +40,7 @@ in stdenv.mkDerivation rec {
+>    # don't remove runtime deps
+>    dontPatchELF = true;
+>  
+> -  nativeBuildInputs = [ autoPatchelfHook wrapGAppsHook3 unzip ];
+> +  nativeBuildInputs = [ autoPatchelfHook wrapGAppsHook3 unzip makeWrapper];
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-common-overrides.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-common-overrides.nix
-index a181f85ed61c..1b33f0455316 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/elpa-common-overrides.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/elpa-common-overrides.nix
-@@ -140,7 +140,7 @@ in
-     buildPhase =
-       old.buildPhase or ""
-       + ''
--        $CXX -shared -o xapian-lite${libExt} xapian-lite.cc $NIX_CFLAGS_COMPILE -lxapian
-+        $CXX -shared -o xapian-lite${libExt} xapian-lite.cc -lxapian
-       '';
-     postInstall =
-       old.postInstall or ""
+```
+> Wrapping link: '/nix/store/ham2acsq0fmyl72vpsza6xhs8li9pz9q-cypress-13.13.2/bin/cypress'
+> checking for references to /build/ in /nix/store/ham2acsq0fmyl72vpsza6xhs8li9pz9q-cypress-13.13.2...
+> patchelf: cannot find section '.dynamic'. The input file is most likely statically linked
+> patching script interpreter paths in /nix/store/ham2acsq0fmyl72vpsza6xhs8li9pz9q-cypress-13.13.2
+> /nix/store/ham2acsq0fmyl72vpsza6xhs8li9pz9q-cypress-13.13.2/opt/cypress/resources/app/node_modules/jake/bin/bash_completion.sh: interpreter direc…
+> /nix/store/ham2acsq0fmyl72vpsza6xhs8li9pz9q-cypress-13.13.2/opt/cypress/resources/app/node_modules/open/xdg-open: interpreter directive changed f…
+> /nix/store/ham2acsq0fmyl72vpsza6xhs8li9pz9q-cypress-13.13.2/opt/cypress/resources/app/node_modules/fluent-ffmpeg/tools/test-travis.sh: interprete…
+> /nix/store/ham2acsq0fmyl72vpsza6xhs8li9pz9q-cypress-13.13.2/opt/cypress/resources/app/node_modules/better-sqlite3/deps/download.sh: interpreter d…
+> stripping (with command strip and flags -S -p) in  /nix/store/ham2acsq0fmyl72vpsza6xhs8li9pz9q-cypress-13.13.2/bin
+> /nix/store/91d27rjqlhkzx7mhzxrir1jcr40nyc7p-stdenv-linux/setup: eval: line 228: unexpected EOF while looking for matching `''
+```

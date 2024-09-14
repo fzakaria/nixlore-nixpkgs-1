@@ -1,17 +1,22 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: exclude test test_websocket_basic
-Date: Sat, 14 Sep 2024 15:56:12 +0000
-Message-ID: <341843.r2304693595@nixpkgs.nixlore.dev>
-In-Reply-To: <341843@nixpkgs.nixlore.dev>
-References: <341843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.coffea: add pytest-xdist to enable parallel testing
+Date: Sat, 14 Sep 2024 15:56:36 +0000
+Message-ID: <341839.c2351042995@nixpkgs.nixlore.dev>
+In-Reply-To: <341839@nixpkgs.nixlore.dev>
+References: <341839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341843#pullrequestreview-2304693595
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341839#issuecomment-2351042995
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 341839` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: LunNova <LunNova@users.noreply.github.com>
+  4 packages built:
+
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist

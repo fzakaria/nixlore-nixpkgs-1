@@ -1,15 +1,17 @@
-From: "gvvaughan" <gvvaughan@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `luarocks-packages-updater` script is flaky
-Date: Fri, 13 Sep 2024 23:04:02 +0000
-Message-ID: <339236.c2350664508@nixpkgs.nixlore.dev>
-In-Reply-To: <339236@nixpkgs.nixlore.dev>
-References: <339236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.lze: init at 0.1.1
+Date: Sat, 14 Sep 2024 07:00:59 +0000
+Message-ID: <339387.c2350883209@nixpkgs.nixlore.dev>
+In-Reply-To: <339387@nixpkgs.nixlore.dev>
+References: <339387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339236#issuecomment-2350664508
-X-GitHub-Login: gvvaughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339387#issuecomment-2350883209
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LPeg rockspec maintainer here.  i released a new revision of the rockspec earlier, updating all the URLs to https.
+> I also forgot about the --post option XD My PAT doesnt have permissions to post :( Guess I have to change that
+
+Btw, you don't have to use --post. For example, I am too lazy to configure my GitHub key, so I just do `cat report.md` in a shell created by nixpkgs-review

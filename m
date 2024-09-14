@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `luarocks-packages-updater` script is flaky
-Date: Sat, 14 Sep 2024 20:27:29 +0000
-Message-ID: <339236.c2351142468@nixpkgs.nixlore.dev>
-In-Reply-To: <339236@nixpkgs.nixlore.dev>
-References: <339236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/85] haskellPackages: update hackage
+Date: Sat, 14 Sep 2024 21:02:59 +0000
+Message-ID: <339272.c2351154118@nixpkgs.nixlore.dev>
+In-Reply-To: <339272@nixpkgs.nixlore.dev>
+References: <339272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339236#issuecomment-2351142468
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339272#issuecomment-2351154118
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LPeg rockspec maintainer here. i released a new revision of the rockspec earlier, updating all the URLs to https.
+The dhall etc. regressions are fixed by passing `--with-curses-*` again. I'll have to investigate if that's fine to do or causes other problems. Edit: proposed fix at #342018.
 
-Thank you for helping us with this !
-
-Unfortunately, `nix-prefetch-url` still complains as follows:
-```
-✗ nix-prefetch-url https://www.inf.puc-rio.br/~roberto/lpeg/lpeg-1.1.0.tar.gz
-warning: error: unable to download 'https://www.inf.puc-rio.br/~roberto/lpeg/lpeg-1.1.0.tar.gz': SSL peer certificate or SSH remote key was not OK (60); retrying in 254 ms
-warning: error: unable to download 'https://www.inf.puc-rio.br/~roberto/lpeg/lpeg-1.1.0.tar.gz': SSL peer certificate or SSH remote key was not OK (60); retrying in 503 ms
-warning: error: unable to download 'https://www.inf.puc-rio.br/~roberto/lpeg/lpeg-1.1.0.tar.gz': SSL peer certificate or SSH remote key was not OK (60); retrying in 1132 ms
-warning: error: unable to download 'https://www.inf.puc-rio.br/~roberto/lpeg/lpeg-1.1.0.tar.gz': SSL peer certificate or SSH remote key was not OK (60); retrying in 2676 ms
-error: unable to download 'https://www.inf.puc-rio.br/~roberto/lpeg/lpeg-1.1.0.tar.gz': SSL peer certificate or SSH remote key was not OK (60)
-```
+The pcg-random regression remains a mystery. `ExitFailure (-11)` may indicate a segmentation fault of some kind. I'll try bisecting.

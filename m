@@ -1,39 +1,19 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmanette: 0.2.7 -> 0.2.9
-Date: Sat, 14 Sep 2024 08:30:48 +0000
-Message-ID: <341774.patch.9ad9d8f628df@nixpkgs.nixlore.dev>
-In-Reply-To: <341774@nixpkgs.nixlore.dev>
-References: <341774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.playwrightcapture: 1.25.14 -> 1.25.15
+Date: Sat, 14 Sep 2024 08:31:51 +0000
+Message-ID: <341693.r2304407661@nixpkgs.nixlore.dev>
+In-Reply-To: <341693@nixpkgs.nixlore.dev>
+References: <341693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341774/commits/9ad9d8f628df42a3557312c40719140dc8848726
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341693#pullrequestreview-2304407661
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://gitlab.gnome.org/GNOME/libmanette/-/blob/0.2.9/NEWS
----
- pkgs/development/libraries/libmanette/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/libmanette/default.nix b/pkgs/development/libraries/libmanette/default.nix
-index cd30b61f1c1f..594ba202a6e1 100644
---- a/pkgs/development/libraries/libmanette/default.nix
-+++ b/pkgs/development/libraries/libmanette/default.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libmanette";
--  version = "0.2.7";
-+  version = "0.2.9";
- 
-   outputs = [ "out" "dev" ] ++ lib.optional withIntrospection "devdoc";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    hash = "sha256-zd1cAqExBywZxs3m8sss1X6ufay1DRTDN+/ZgLqlGlE=";
-+    hash = "sha256-KTZr5UUvYKdMZfxk/+LXTt3U5uaCTCzvpWekO9kraI8=";
-   };
- 
-   nativeBuildInputs = [
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

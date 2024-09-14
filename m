@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio-plugins.obs-text-pthread: 2.0.4 -> 2.0.5
-Date: Sat, 14 Sep 2024 10:50:28 +0000
-Message-ID: <341802.patch.f8afc980039d@nixpkgs.nixlore.dev>
-In-Reply-To: <341802@nixpkgs.nixlore.dev>
-References: <341802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.fastcore: 1.7.5 -> 1.7.8
+Date: Sat, 14 Sep 2024 10:55:50 +0000
+Message-ID: <341789.c2350950992@nixpkgs.nixlore.dev>
+In-Reply-To: <341789@nixpkgs.nixlore.dev>
+References: <341789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341802/commits/f8afc980039d347679f3d93b5382d9c9c85f7be9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341789#issuecomment-2350950992
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/obs-studio/plugins/obs-text-pthread.nix             | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 341789` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-text-pthread.nix b/pkgs/applications/video/obs-studio/plugins/obs-text-pthread.nix
-index 8819f4f53779..8ce601f08ea5 100644
---- a/pkgs/applications/video/obs-studio/plugins/obs-text-pthread.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-text-pthread.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "obs-text-pthread";
--  version = "2.0.4";
-+  version = "2.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "norihiro";
-     repo = "obs-text-pthread";
-     rev = version;
--    sha256 = "sha256-3Y++zpy5TEp8AtyRw+1fZDEFY9AuN7JpUNqUhM7h04U=";
-+    sha256 = "sha256-zrgxKs3jmrwQJiEgKfZz1BOVToTLauQXtFYcuFlV71o=";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config ];
+  24 packages built:
+
+- ghdorker
+- ghdorker.dist
+- python311Packages.execnb
+- python311Packages.execnb.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.fastcore
+- python311Packages.fastcore.dist
+- python311Packages.fastdownload
+- python311Packages.fastdownload.dist
+- python311Packages.ghapi
+- python311Packages.ghapi.dist
+- python311Packages.nbdev
+- python311Packages.nbdev.dist
+- python312Packages.execnb
+- python312Packages.execnb.dist
+- python312Packages.fastcore
+- python312Packages.fastcore.dist
+- python312Packages.fastdownload
+- python312Packages.fastdownload.dist
+- python312Packages.ghapi
+- python312Packages.ghapi.dist
+- python312Packages.nbdev
+- python312Packages.nbdev.dist

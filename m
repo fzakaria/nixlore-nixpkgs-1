@@ -1,85 +1,97 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python312Packages.taxii2-client: init at 2.3.0
-Date: Sat, 14 Sep 2024 15:01:06 +0000
-Message-ID: <341858.patch.6847ffb2ab52@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python312Packages.stix2-validator: init at 3.2.0
+Date: Sat, 14 Sep 2024 15:01:07 +0000
+Message-ID: <341858.patch.eb2bb25eba2b@nixpkgs.nixlore.dev>
 In-Reply-To: <341858@nixpkgs.nixlore.dev>
 References: <341858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341858/commits/6847ffb2ab5286e0208d64eb6d39c3b5ed0e91a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341858/commits/eb2bb25eba2b443a8f99a8bcf32df4763416fc68
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TAXII 2 client library
+Validator for STIX 2.0 JSON normative requirements and best practices
 
-https://github.com/oasis-open/cti-taxii-client/
+https://github.com/oasis-open/cti-stix-validator/
 ---
- .../python-modules/taxii2-client/default.nix  | 43 +++++++++++++++++++
+ .../stix2-validator/default.nix               | 55 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/taxii2-client/default.nix
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/stix2-validator/default.nix
 
-diff --git a/pkgs/development/python-modules/taxii2-client/default.nix b/pkgs/development/python-modules/taxii2-client/default.nix
+diff --git a/pkgs/development/python-modules/stix2-validator/default.nix b/pkgs/development/python-modules/stix2-validator/default.nix
 new file mode 100644
-index 000000000000..49ad9b891630
+index 000000000000..105e11713d0e
 --- /dev/null
-+++ b/pkgs/development/python-modules/taxii2-client/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/development/python-modules/stix2-validator/default.nix
+@@ -0,0 +1,55 @@
 +{
 +  lib,
 +  buildPythonPackage,
++  colorama,
++  cpe,
 +  fetchFromGitHub,
++  jsonschema,
++  python-dateutil,
 +  pythonOlder,
-+  pytz,
 +  requests,
 +  setuptools,
-+  six,
++  simplejson,
++  stix2-patterns,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "taxii2-client";
-+  version = "2.3.0";
++  pname = "stix2-validator";
++  version = "3.2.0";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.9";
 +
 +  src = fetchFromGitHub {
 +    owner = "oasis-open";
-+    repo = "cti-taxii-client";
++    repo = "cti-stix-validator";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-e22bJdLAlm30vv/xIgLSjcwmzfN0Pwt2JydLgEbA+Is=";
++    hash = "sha256-OI1SXILyCRGl1ZsoyYDl+/RsBhTP24eqECtW3uazS2k=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    pytz
++    colorama
++    cpe
++    jsonschema
++    python-dateutil
 +    requests
-+    six
++    simplejson
++    stix2-patterns
 +  ];
 +
-+  pythonImportsCheck = [ "taxii2client" ];
++  # Tests need more work
++  # Exception: Could not deserialize ATN with version  (expected 4).
++  doCheck = false;
++
++  # nativeCheckInputs = [ pytestCheckHook ];
 +
 +  meta = {
-+    description = "TAXII 2 client library";
-+    homepage = "https://github.com/oasis-open/cti-taxii-client/";
-+    changelog = "https://github.com/oasis-open/cti-taxii-client/blob/${src.rev}/CHANGES.txt";
++    description = "Validator for STIX 2.0 JSON normative requirements and best practices";
++    homepage = "https://github.com/oasis-open/cti-stix-validator/";
++    changelog = "https://github.com/oasis-open/cti-stix-validator/blob/${src.rev}/CHANGELOG";
 +    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fb1c6cdddf59..e7804f8a525b 100644
+index e7804f8a525b..51186052915d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15146,6 +15146,8 @@ self: super: with self; {
+@@ -14894,6 +14894,8 @@ self: super: with self; {
  
-   taxi = callPackage ../development/python-modules/taxi { };
+   stix2-patterns = callPackage ../development/python-modules/stix2-patterns { };
  
-+  taxii2-client = callPackage ../development/python-modules/taxii2-client { };
++  stix2-validator = callPackage ../development/python-modules/stix2-validator { };
 +
-   tbats = callPackage ../development/python-modules/tbats { };
+   stm32loader = callPackage ../development/python-modules/stm32loader { };
  
-   tblib = callPackage ../development/python-modules/tblib { };
+   stone = callPackage ../development/python-modules/stone { };

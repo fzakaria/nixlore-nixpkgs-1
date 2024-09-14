@@ -1,51 +1,78 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] video-compare: init at 20250223
-Date: Sat, 14 Sep 2024 07:55:18 +0000
-Message-ID: <341767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] video-compare: init at 20250223
+Date: Sat, 14 Sep 2024 07:55:19 +0000
+Message-ID: <341767.patch.2484da95b615@nixpkgs.nixlore.dev>
+In-Reply-To: <341767@nixpkgs.nixlore.dev>
+References: <341767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341767/commits/2484da95b615edd33a1b89722c3a45b11ffaa396
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add a tool to compare video files, particularly useful when choosing video compression settings.
-`20240818` is the actual tag (version), not just a date.
-https://github.com/pixop/video-compare
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/vi/video-compare/package.nix | 53 +++++++++++++++++++++++
+ 1 file changed, 53 insertions(+)
+ create mode 100644 pkgs/by-name/vi/video-compare/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341767
-base-commit: 2a6f5e82097461c4adaa93b6e84672badbdd4460
+diff --git a/pkgs/by-name/vi/video-compare/package.nix b/pkgs/by-name/vi/video-compare/package.nix
+new file mode 100644
+index 000000000000..fb50c72099ef
+--- /dev/null
++++ b/pkgs/by-name/vi/video-compare/package.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  SDL2,
++  SDL2_ttf,
++  ffmpeg,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "video-compare";
++  version = "20250223";
++
++  src = fetchFromGitHub {
++    owner = "pixop";
++    repo = "video-compare";
++    tag = version;
++    hash = "sha256-h74TWXPcbIjfejGfHnjKZqKzpV0DIkC5llSD1jmiDDY=";
++  };
++
++  postPatch = ''
++    # Fix build on Darwin by using $CXX set by setup-hook
++    substituteInPlace makefile \
++      --replace-fail 'CXX = g++' ""
++  '';
++
++  buildInputs = [
++    SDL2
++    SDL2_ttf
++    ffmpeg
++  ];
++
++  env.NIX_CFLAGS_COMPILE = "-I${lib.getDev SDL2}/include/SDL2";
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dt $out/bin video-compare
++
++    runHook postInstall
++  '';
++
++  enableParallelBuilding = true;
++
++  meta = {
++    homepage = "https://github.com/pixop/video-compare";
++    description = "Split screen video comparison tool";
++    maintainers = with lib.maintainers; [ orivej ];
++    license = lib.licenses.gpl2Only;
++    mainProgram = "video-compare";
++    platforms = lib.platforms.unix;
++  };
++}

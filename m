@@ -1,15 +1,17 @@
-From: "stephenstubbs" <stephenstubbs@users.noreply.github.com>
+From: "chairbender" <chairbender@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Another call for Darwin maintainers
-Date: Fri, 13 Sep 2024 23:06:46 +0000
-Message-ID: <323144.c2350674075@nixpkgs.nixlore.dev>
-In-Reply-To: <323144@nixpkgs.nixlore.dev>
-References: <323144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swap-keys: init at 1.0.0
+Date: Sat, 14 Sep 2024 17:47:48 +0000
+Message-ID: <323070.c2351082351@nixpkgs.nixlore.dev>
+In-Reply-To: <323070@nixpkgs.nixlore.dev>
+References: <323070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323144#issuecomment-2350674075
-X-GitHub-Login: stephenstubbs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323070#issuecomment-2351082351
+X-GitHub-Login: chairbender
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @toonn I have joined and will make sure to clean up other related issues/PRs going forward when needed.
+@drupol Should be fixed now to only be 2 commits.
+
+EDIT: I see there is a formatting issue, will address that and re-merge the commits

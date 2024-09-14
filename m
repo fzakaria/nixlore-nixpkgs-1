@@ -1,13 +1,13 @@
-From: "mnadareski" <mnadareski@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wiseunpacker: init at 1.3.3
-Date: Sat, 14 Sep 2024 19:47:21 +0000
-Message-ID: <336611.rc1759798860@nixpkgs.nixlore.dev>
+Date: Sat, 14 Sep 2024 20:02:04 +0000
+Message-ID: <336611.rc1759800454@nixpkgs.nixlore.dev>
 In-Reply-To: <336611.rc1727746037@nixpkgs.nixlore.dev>
 References: <336611@nixpkgs.nixlore.dev> <336611.rc1727746037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336611#discussion_r1759798860
-X-GitHub-Login: mnadareski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336611#discussion_r1759800454
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +let
 > +  version = "1.3.3";
 
-Hi, original dev here. Nothing was ever reported to me about anything being broken. Please open an issue and describe what you're running into. I only saw this because I know someone who uses Nix and happened to see this.
+I upgraded it locally to 1.4.2 and ran fetch-deps, and it builds okay.  There are no tests here though.  @Gigahawk do you remember what was wrong with it?

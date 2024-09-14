@@ -1,39 +1,26 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "BarrOff" <BarrOff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rcu: 2024.001p -> 2024.001q
-Date: Sat, 14 Sep 2024 16:03:46 +0000
-Message-ID: <341869.patch.1521f967829e@nixpkgs.nixlore.dev>
-In-Reply-To: <341869@nixpkgs.nixlore.dev>
-References: <341869@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libnss_nis: init at 3.2
+Date: Sat, 14 Sep 2024 16:08:47 +0000
+Message-ID: <341870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341869/commits/1521f967829e0ae11e63750bd8c0671f0385ee07
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341870
+X-GitHub-Login: BarrOff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rc/rcu/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This PR adds the *libnss_nis* NSS module package.
+It allows [NSS](https://en.wikipedia.org/wiki/Name_Service_Switch) to query [NIS](https://en.wikipedia.org/wiki/Network_Information_Service) for information.
+More information is available on the [project's homepage](https://github.com/thkukuk/libnss_nis)
 
-diff --git a/pkgs/by-name/rc/rcu/package.nix b/pkgs/by-name/rc/rcu/package.nix
-index 5f9bb9bb27e9..17d6d1c1e5b0 100644
---- a/pkgs/by-name/rc/rcu/package.nix
-+++ b/pkgs/by-name/rc/rcu/package.nix
-@@ -14,14 +14,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "rcu";
--  version = "2024.001p";
-+  version = "2024.001q";
- 
-   format = "other";
- 
-   src = let
-     src-tarball = requireFile {
-       name = "rcu-d${version}-source.tar.gz";
--      hash = "sha256-FtdPcv2JA/fJeD2jG/kadPhhDSbfH2QLjjvLdUZJpZQ=";
-+      hash = "sha256-Ywk28gJBMSSQL6jEcHE8h253KOsXIGwVOag6PBWs8kg=";
-       url = "http://www.davisr.me/projects/rcu/";
-     };
-   in runCommand "${src-tarball.name}-unpacked" {} ''
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- [x] tested the package against a real world NIS system
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/341870
+base-commit: d2b699551a5206ca6e9a17790e2e022aa957a537

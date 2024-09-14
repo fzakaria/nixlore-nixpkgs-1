@@ -1,94 +1,85 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] python312Packages.langsmith: 0.1.99 -> 0.1.120
-Date: Sat, 14 Sep 2024 22:19:15 +0000
-Message-ID: <341921.patch.f7d7fdc9112f@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] python312Packages.langchain-huggingface: 0.0.3 -> 0.1.0
+Date: Sat, 14 Sep 2024 22:19:16 +0000
+Message-ID: <341921.patch.5d4a97b02530@nixpkgs.nixlore.dev>
 In-Reply-To: <341921@nixpkgs.nixlore.dev>
 References: <341921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341921/commits/f7d7fdc9112f5c02426b3a799f6a3b66501295ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341921/commits/5d4a97b02530773c079336c11061233dc66942d5
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/langchain-ai/langsmith-sdk/compare/refs/tags/v0.1.99...v0.1.120
+Diff: https://github.com/langchain-ai/langchain/compare/refs/tags/langchain-huggingface==0.0.3...langchain-huggingface==0.1.0
 
-Changelog: https://github.com/langchain-ai/langsmith-sdk/releases/tag/v0.1.120
+Changelog: https://github.com/langchain-ai/langchain/releases/tag/langchain-huggingface==0.1.0
 ---
- .../python-modules/langsmith/default.nix      | 33 ++++++++++---------
- 1 file changed, 18 insertions(+), 15 deletions(-)
+ .../langchain-huggingface/default.nix         | 20 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langsmith/default.nix b/pkgs/development/python-modules/langsmith/default.nix
-index 16e3b19f71b3..c45edec702bc 100644
---- a/pkgs/development/python-modules/langsmith/default.nix
-+++ b/pkgs/development/python-modules/langsmith/default.nix
-@@ -1,37 +1,40 @@
- {
+diff --git a/pkgs/development/python-modules/langchain-huggingface/default.nix b/pkgs/development/python-modules/langchain-huggingface/default.nix
+index 774482e5bbcd..51f201ea694f 100644
+--- a/pkgs/development/python-modules/langchain-huggingface/default.nix
++++ b/pkgs/development/python-modules/langchain-huggingface/default.nix
+@@ -2,39 +2,44 @@
    lib,
-   stdenv,
--  anthropic,
--  attr,
    buildPythonPackage,
-+  fetchFromGitHub,
+   fetchFromGitHub,
+-  freezegun,
 +
 +  # build-system
 +  poetry-core,
 +
 +  # dependencies
-+  orjson,
-+  pydantic,
-+  requests,
+   huggingface-hub,
+   langchain-core,
+   sentence-transformers,
+   tokenizers,
+   transformers,
 +
 +  # tests
-+  anthropic,
-   dataclasses-json,
-   fastapi,
--  fetchFromGitHub,
-   freezegun,
-   httpx,
-   instructor,
--  orjson,
++  freezegun,
++  httpx,
+   lark,
+   pandas,
 -  poetry-core,
--  pydantic,
    pytest-asyncio,
+   pytest-mock,
+   pytest-socket,
    pytestCheckHook,
 -  pythonOlder,
--  requests,
-   uvicorn,
-+  attr,
+   requests-mock,
+   responses,
+   syrupy,
+   toml,
++
+   nix-update-script,
  }:
  
  buildPythonPackage rec {
-   pname = "langsmith";
--  version = "0.1.99";
-+  version = "0.1.120";
+   pname = "langchain-huggingface";
+-  version = "0.0.3";
++  version = "0.1.0";
    pyproject = true;
  
 -  disabled = pythonOlder "3.8";
 -
    src = fetchFromGitHub {
      owner = "langchain-ai";
-     repo = "langsmith-sdk";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-aN5HiQAXX7ZlVBzkit4DAw+7KQHI3ck1DLvBPDSKVhM=";
-+    hash = "sha256-K8QIlyQnaTKCBoRCsTQ26KovIIw8uK6HBynEplrB6wI=";
+     repo = "langchain";
+     rev = "refs/tags/langchain-huggingface==${version}";
+-    hash = "sha256-4k3C6T2N7SBM/wP8KAwMQqt9DkXDdYNt2i/OkZilWw0=";
++    hash = "sha256-ESWhhjWjCbBV/3KjeSwEQzvK6os1mmc3at+8gonfGt4=";
    };
  
-   sourceRoot = "${src.name}/python";
-@@ -89,12 +92,12 @@ buildPythonPackage rec {
+   sourceRoot = "${src.name}/libs/partners/huggingface";
+@@ -51,6 +56,7 @@ buildPythonPackage rec {
  
-   __darwinAllowLocalNetworking = true;
- 
--  meta = with lib; {
-+  meta = {
-     description = "Client library to connect to the LangSmith LLM Tracing and Evaluation Platform";
-     homepage = "https://github.com/langchain-ai/langsmith-sdk";
-     changelog = "https://github.com/langchain-ai/langsmith-sdk/releases/tag/v${version}";
--    license = licenses.mit;
--    maintainers = with maintainers; [ natsukium ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ natsukium ];
-     mainProgram = "langsmith";
-   };
- }
+   nativeCheckInputs = [
+     freezegun
++    httpx
+     lark
+     pandas
+     pytest-asyncio

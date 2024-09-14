@@ -1,17 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] [staging] perl: 5.38.2 -> 5.40.0
-Date: Sat, 14 Sep 2024 09:15:45 +0000
-Message-ID: <333286.c2350925631@nixpkgs.nixlore.dev>
-In-Reply-To: <333286@nixpkgs.nixlore.dev>
-References: <333286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sqlalchemy-utils: 0.41.2 -> 0.42.2
+Date: Sat, 14 Sep 2024 20:42:37 +0000
+Message-ID: <333516.c2351146227@nixpkgs.nixlore.dev>
+In-Reply-To: <333516@nixpkgs.nixlore.dev>
+References: <333516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333286#issuecomment-2350925631
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333516#issuecomment-2351146227
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emilazy my point is that disabling parallelism entirely is even worse for hydra.
-
-Making this tunable is only required for enabling load limits globally. It is not a requirement for applying it in targeted cases like this one.
+@ofborg build python312Packages.sqlalchemy-utils python311Packages.sqlalchemy-utils pacu python312Packages.starlette-admin

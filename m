@@ -1,13 +1,13 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] qemu: fix static build
-Date: Sat, 14 Sep 2024 20:05:08 +0000
-Message-ID: <333923.rc1759800758@nixpkgs.nixlore.dev>
+Date: Sat, 14 Sep 2024 20:20:47 +0000
+Message-ID: <333923.rc1759802522@nixpkgs.nixlore.dev>
 In-Reply-To: <333923.rc1759769003@nixpkgs.nixlore.dev>
 References: <333923@nixpkgs.nixlore.dev> <333923.rc1759769003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333923#discussion_r1759800758
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333923#discussion_r1759802522
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,10 +22,8 @@ Content-Transfer-Encoding: 8bit
 > +    # building statically
 > +    ./static_build_crc32c_duplicate_definition.patch
 
-> Do we really need whatever is enabling this? I'd rather not add another downstream patch unless there's a very clear need.
+> > Do we really need whatever is enabling this? I'd rather not add another downstream patch unless there's a very clear need.
+> 
+> what do you mean ?
 
-what do you mean ?
-
-> At the very least, this patch should be a lib.lists.optional conditional that checks for the static build. There's no need to enable this on every QEMU build.
-
-to the contrary patches should be eagerly applied otherwise they bitrot.
+I mean, given we can build a subset of static qemu without this (this is now used for binfmt), then whatever feature requires this must be optional.  So is it one that we need, or can we just disable it for static builds and avoid the patch?

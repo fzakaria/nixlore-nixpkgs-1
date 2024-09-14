@@ -1,17 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] qgroundcontrol: some small improvements
-Date: Fri, 13 Sep 2024 23:00:07 +0000
-Message-ID: <339867.c2350651337@nixpkgs.nixlore.dev>
-In-Reply-To: <339867@nixpkgs.nixlore.dev>
-References: <339867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] media-downloader: 5.0.1 -> 5.1.0
+Date: Sat, 14 Sep 2024 01:23:20 +0000
+Message-ID: <339870.r2304342867@nixpkgs.nixlore.dev>
+In-Reply-To: <339870@nixpkgs.nixlore.dev>
+References: <339870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339867#issuecomment-2350651337
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339870#pullrequestreview-2304342867
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whoops, I pushed an outdated copy at some point. Fixing...
+Approved.
 
-EDIT: Whoops, never mind, I forgot to `git add` my changes to QGC in the latest commit. It should be fixed now.
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

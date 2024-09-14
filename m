@@ -1,17 +1,32 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "LuNeder" <LuNeder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] alvr: build from source
-Date: Thu, 12 Sep 2024 21:12:31 +0000
-Message-ID: <308097.c2347252704@nixpkgs.nixlore.dev>
+Date: Sat, 14 Sep 2024 19:51:34 +0000
+Message-ID: <308097.c2351126910@nixpkgs.nixlore.dev>
 In-Reply-To: <308097@nixpkgs.nixlore.dev>
 References: <308097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308097#issuecomment-2347252704
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308097#issuecomment-2351126910
+X-GitHub-Login: LuNeder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, just fixed an issue with it not finding `libvulkan.so.1`
+Is it working for y'all?
 
-Edits: it's also failing to find `libnvtegrahv.so` which is has probably something to do with the NVIDIA issues, but I have no idea where to find that one.
+When I press launch SteamVR it crashes with this error, not very descriptive:
+
+```
+[16:44:03.207 INFO winit::platform_impl::platform::x11::window] Guessed window scale factor: 1
+[16:45:20.985 WARN alvr_dashboard::steamvr_launcher::linux_steamvr] For functioning VR you need insert following into SteamVR and ALL (!) games commandline options:
+[16:45:20.986 WARN alvr_dashboard::steamvr_launcher::linux_steamvr] __GLX_VENDOR_LIBRARY_NAME=nvidia __NV_PRIME_RENDER_OFFLOAD=1 __VK_LAYER_NV_optimus=NVIDIA_only VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json %command%
+[16:45:20.999 INFO alvr_dashboard::steamvr_launcher::linux_steamvr] GPU supports H264 profile.
+[16:45:20.999 INFO alvr_dashboard::steamvr_launcher::linux_steamvr] GPU supports HEVC profile.
+libva info: VA-API version 1.22.0
+libva info: Trying to open /run/opengl-driver/lib/dri/radeonsi_drv_video.so
+libva info: Found init function __vaDriverInit_1_22
+libva info: va_openDriver() returns 0
+[16:45:21.009 INFO alvr_dashboard::steamvr_launcher::linux_steamvr] GPU Encoder vendor: Mesa Gallium driver 24.1.5 for AMD Radeon Graphics (radeonsi, raphael_mendocino, LLVM 18.1.8, DRM 3.57, 6.10.6)
+[16:45:21.009 INFO alvr_dashboard::steamvr_launcher::linux_steamvr] AV1 profile does not contain encoding entrypoint. You unlikely to have hardware encoding for it.
+[1]    5831 segmentation fault (core dumped)  alvr_dashboard
+```

@@ -1,35 +1,52 @@
 From: "William G Underwood" <42812654+WGUNDERWOOD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add wgunderwood
-Date: Sat, 14 Sep 2024 12:07:23 +0000
-Message-ID: <341818.patch.c2b462c9f554@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tex-fmt: init at 0.4.3
+Date: Sat, 14 Sep 2024 12:07:24 +0000
+Message-ID: <341818.patch.86df9cf159a8@nixpkgs.nixlore.dev>
 In-Reply-To: <341818@nixpkgs.nixlore.dev>
 References: <341818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341818/commits/c2b462c9f554156f8a942391288efdddbf2aef10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341818/commits/86df9cf159a8564d414f1d062ce8db2304d2c214
 X-GitHub-Login: WGUNDERWOOD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/te/tex-fmt/package.nix | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+ create mode 100644 pkgs/by-name/te/tex-fmt/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index fe482a00e8a8..ec4c2ee2e5e6 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -22431,6 +22431,12 @@
-     githubId = 24979302;
-     name = "Vladimír Zahradník";
-   };
-+  wgunderwood = {
-+    email = "wg.underwood13@gmail.com";
-+    github = "WGUNDERWOOD";
-+    githubId = 42812654;
-+    name = "William Underwood";
+diff --git a/pkgs/by-name/te/tex-fmt/package.nix b/pkgs/by-name/te/tex-fmt/package.nix
+new file mode 100644
+index 000000000000..13a7195668d1
+--- /dev/null
++++ b/pkgs/by-name/te/tex-fmt/package.nix
+@@ -0,0 +1,27 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "tex-fmt";
++  version = "0.4.3";
++
++  src = fetchFromGitHub {
++    owner = "WGUNDERWOOD";
++    repo = "tex-fmt";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-Atq/eyvdAuaUEeYDIC5D9icD44mcvuhsyuctYAPrBSU=";
 +  };
-   wheelsandmetal = {
-     email = "jakob@schmutz.co.uk";
-     github = "wheelsandmetal";
++
++  cargoHash = "sha256-ShF2Z5Od/pgsNRM6WmxxFeE67pYZin1q4RR6nVmbrsA=";
++
++  meta = {
++    description = "LaTeX formatter written in Rust";
++    homepage = "https://github.com/WGUNDERWOOD/tex-fmt";
++    license = lib.licenses.mit;
++    mainProgram = "tex-fmt";
++    maintainers = with lib.maintainers; [ wgunderwood ];
++  };
++}

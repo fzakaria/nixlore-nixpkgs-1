@@ -1,15 +1,15 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shadps4: init at 0.3.0-unstable-2024-10-13
-Date: Sat, 14 Sep 2024 04:26:27 +0000
-Message-ID: <340215.c2350828078@nixpkgs.nixlore.dev>
-In-Reply-To: <340215@nixpkgs.nixlore.dev>
-References: <340215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texinfo7: 7.1 -> 7.1.1
+Date: Sat, 14 Sep 2024 06:10:10 +0000
+Message-ID: <340523.c2350866207@nixpkgs.nixlore.dev>
+In-Reply-To: <340523@nixpkgs.nixlore.dev>
+References: <340523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340215#issuecomment-2350828078
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340523#issuecomment-2350866207
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like #331649 exists for toml11, but zydis v5.0.0 doesn't exist 🤔 and not sure about vulkan memory allocator
+@Mastermindaxe if you have more time and resources available this PR has been updated to include the tzdata fix and is ready for another round of testing.

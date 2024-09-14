@@ -1,66 +1,210 @@
-From: "mjm" <mjm@users.noreply.github.com>
+From: "Matt Moriarity" <matt@mattmoriarity.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos: remove environment.noXlibs
-Date: Sat, 14 Sep 2024 01:57:50 +0000
-Message-ID: <341717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos: remove environment.noXlibs
+Date: Sat, 14 Sep 2024 01:57:51 +0000
+Message-ID: <341717.patch.768db4009ed0@nixpkgs.nixlore.dev>
+In-Reply-To: <341717@nixpkgs.nixlore.dev>
+References: <341717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341717/commits/768db4009ed0a6744304dbd44de90c20ad3409ca
 X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This removes the `environment.noXlibs` option, a common footgun for new/inexperienced users of NixOS who are tempted by the promise of a lighter, more minimal system. Instead, they end up with a system that can surprise them with unexpected rebuilds or even broken builds for reasons that aren't immediately obvious.
-
-This creates a frustrating experience for these users, but it also wastes the time of our volunteers and contributors as they try to determine why the user is experiencing a breakage that others aren't. It's always a frustrating outcome to eventually find it's because of the user enabling this option, either indirectly without knowing (such as a recent case of using an old version of microvm that enabled it) or directly, thinking it was well-supported and couldn't possibly be the cause of their issues.
-
-The option name is a poor description of what it does: it can't completely remove X11 libraries from the system, since many packages include them without flags to disable them (and even if they did, it would be a game of whack-a-mole trying to ensure the overlay included all of them). And it goes beyond removing X11 in some cases, disabling other graphics-related functionality like Wayland, Vulkan, and CUPS. This is a nasty surprise for users who enable this thinking it will help them achieve a pure Wayland desktop. And users who really want to get rid of X11 end up frustrated that a package not included in this overlay still pulls it in. Both of these types of users would probably be better served by more precise overlays targeting the packages they care about.
-
-The functionality this module provides could just as easily be provided out-of-tree, either in its own repo/flake or just copied into individual system configs. Having it in the tree makes users think it's more supported than it is and makes debugging its breakage become the responsibility of NixOS contributors. That's true of anything in nixpkgs, but because of that, we weigh the benefits of the options we provide against those costs. I firmly feel that `environment.noXlibs` being in nixpkgs does not give benefits to justify its cost.
-
-Some prior issues where this has come up (though I've personally witnessed many more on Matrix that never made it to GitHub issues):
-
-- https://github.com/NixOS/nixpkgs/issues/328397
-- https://github.com/NixOS/nixpkgs/issues/265675
-
-The one thing gained by having it in the tree is that someone looking to remove a package flag it overrides will likely do a search of the codebase and find that it is used by this. But that goal can just as easily be accomplished with a comment in the relevant packages, and doing so will avoid all the other problems this option introduces by its existence.
-
-In terms of considering alternatives, I don't think this is a problem that can be solved by documentation. It's too easy to skip over and not read it. Users will still find the option in other existing configs and cargo-cult it without realising what it actually does. The most practical option to ease the burden imposed by it is to remove it.
-
-cc @SuperSandro2000 @ElvishJerricco @emilazy @K900
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .github/CODEOWNERS                            |  3 -
+ .../configuration/profiles/minimal.section.md |  8 +-
+ .../manual/release-notes/rl-2411.section.md   |  3 +
+ nixos/modules/config/no-x-libs.nix            | 91 -------------------
+ nixos/modules/module-list.nix                 |  1 -
+ nixos/modules/rename.nix                      |  4 +
+ pkgs/by-name/he/hello/package.nix             |  6 --
+ 7 files changed, 10 insertions(+), 106 deletions(-)
+ delete mode 100644 nixos/modules/config/no-x-libs.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341717
-base-commit: 9753a257cfdae8ef23759763feb1a9fc8ebcd486
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index 586ff0ce7727..6521a59e6443 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -336,9 +336,6 @@ pkgs/by-name/fo/forgejo/                @adamcstephens @bendlas @emilylange
+ /pkgs/build-support/node/fetch-npm-deps         @winterqt
+ /doc/languages-frameworks/javascript.section.md @winterqt
+ 
+-# environment.noXlibs option aka NoX
+-/nixos/modules/config/no-x-libs.nix  @SuperSandro2000
+-
+ # OCaml
+ /pkgs/build-support/ocaml           @ulrikstrid
+ /pkgs/development/compilers/ocaml   @ulrikstrid
+diff --git a/nixos/doc/manual/configuration/profiles/minimal.section.md b/nixos/doc/manual/configuration/profiles/minimal.section.md
+index 76d9585a0bd3..5b72112477f7 100644
+--- a/nixos/doc/manual/configuration/profiles/minimal.section.md
++++ b/nixos/doc/manual/configuration/profiles/minimal.section.md
+@@ -1,8 +1,6 @@
+ # Minimal {#sec-profile-minimal}
+ 
+ This profile defines a small NixOS configuration. It does not contain any
+-graphical stuff. It's a very short file that enables
+-[noXlibs](#opt-environment.noXlibs), sets
+-[](#opt-i18n.supportedLocales) to
+-only support the user-selected locale,
+-and [disables packages' documentation](#opt-documentation.enable).
++graphical stuff. It's a very short file that sets [](#opt-i18n.supportedLocales)
++to only support the user-selected locale, and
++[disables packages' documentation](#opt-documentation.enable).
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 4f773fccd23a..93c3f4cc1818 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -232,6 +232,9 @@
+ 
+ - `pkgs.nextcloud27` has been removed since it's EOL.
+ 
++- The `environment.noXlibs` option has been removed. It was a common source of unexpected rebuilds and breakage that was often hard to diagnose.
++  If you need to disable certain libraries, you're encouraged to add your own overlay to your configuration that targets the packages you care about.
++
+ - `frigate` was updated past 0.14.0. This release includes various breaking changes, so please go read the [release notes](https://github.com/blakeblackshear/frigate/releases/tag/v0.14.0).
+    Most prominently access to the webinterface and API are now protected by authentication. Retrieve the auto-created
+    admin account from the `frigate.service` journal after upgrading.
+diff --git a/nixos/modules/config/no-x-libs.nix b/nixos/modules/config/no-x-libs.nix
+deleted file mode 100644
+index e3fd0b34ddf4..000000000000
+--- a/nixos/modules/config/no-x-libs.nix
++++ /dev/null
+@@ -1,91 +0,0 @@
+-# This module gets rid of all dependencies on X11 client libraries
+-# (including fontconfig).
+-{ config, lib, ... }:
+-{
+-  options = {
+-    environment.noXlibs = lib.mkOption {
+-      type = lib.types.bool;
+-      default = false;
+-      description = ''
+-        Switch off the options in the default configuration that
+-        require X11 libraries. This includes client-side font
+-        configuration and SSH forwarding of X11 authentication
+-        in. Thus, you probably do not want to enable this option if
+-        you want to run X11 programs on this machine via SSH.
+-      '';
+-    };
+-  };
+-
+-  config = lib.mkIf config.environment.noXlibs {
+-    programs.ssh.setXAuthLocation = false;
+-    security.pam.services.su.forwardXAuth = lib.mkForce false;
+-
+-    fonts.fontconfig.enable = false;
+-
+-    nixpkgs.overlays = lib.singleton (lib.const (super: {
+-      beam = super.beam_nox;
+-      cairo = super.cairo.override { x11Support = false; };
+-      dbus = super.dbus.override { x11Support = false; };
+-      fastfetch = super.fastfetch.override { vulkanSupport = false; waylandSupport = false; x11Support = false; };
+-      ffmpeg = super.ffmpeg.override { ffmpegVariant = "headless"; };
+-      ffmpeg_4 = super.ffmpeg_4.override { ffmpegVariant = "headless"; };
+-      ffmpeg_6 = super.ffmpeg_6.override { ffmpegVariant = "headless"; };
+-      ffmpeg_7 = super.ffmpeg_7.override { ffmpegVariant = "headless"; };
+-      # dep of graphviz, libXpm is optional for Xpm support
+-      gd = super.gd.override { withXorg = false; };
+-      ghostscript = super.ghostscript.override { cupsSupport = false; x11Support = false; };
+-      gjs = (super.gjs.override { installTests = false; }).overrideAttrs { doCheck = false; }; # avoid test dependency on gtk3
+-      gobject-introspection = super.gobject-introspection.override { x11Support = false; };
+-      gpg-tui = super.gpg-tui.override { x11Support = false; };
+-      gpsd = super.gpsd.override { guiSupport = false; };
+-      graphviz = super.graphviz-nox;
+-      gst_all_1 = super.gst_all_1 // {
+-        gst-plugins-bad = super.gst_all_1.gst-plugins-bad.override { guiSupport = false; };
+-        gst-plugins-base = super.gst_all_1.gst-plugins-base.override { enableGl = false; enableWayland = false; enableX11 = false; };
+-        gst-plugins-good = super.gst_all_1.gst-plugins-good.override { enableWayland = false; enableX11 = false; gtkSupport = false; qt5Support = false; qt6Support = false; };
+-        gst-plugins-rs = super.gst_all_1.gst-plugins-rs.override { withGtkPlugins = false; };
+-      };
+-      imagemagick = super.imagemagick.override { libX11Support = false; libXtSupport = false; };
+-      imagemagickBig = super.imagemagickBig.override { libX11Support = false; libXtSupport = false; };
+-      intel-vaapi-driver = super.intel-vaapi-driver.override { enableGui = false; };
+-      libdevil = super.libdevil-nox;
+-      libextractor = super.libextractor.override { gtkSupport = false; };
+-      libplacebo = super.libplacebo.override { vulkanSupport = false; };
+-      libva = super.libva-minimal;
+-      limesuite = super.limesuite.override { withGui = false; };
+-      mc = super.mc.override { x11Support = false; };
+-      mpv-unwrapped = super.mpv-unwrapped.override { drmSupport = false; screenSaverSupport = false; sdl2Support = false; vulkanSupport = false; waylandSupport = false; x11Support = false; };
+-      msmtp = super.msmtp.override { withKeyring = false; };
+-      mupdf = super.mupdf.override { enableGL = false; enableX11 = false; };
+-      neofetch = super.neofetch.override { x11Support = false; };
+-      networkmanager-fortisslvpn = super.networkmanager-fortisslvpn.override { withGnome = false; };
+-      networkmanager-iodine = super.networkmanager-iodine.override { withGnome = false; };
+-      networkmanager-l2tp = super.networkmanager-l2tp.override { withGnome = false; };
+-      networkmanager-openconnect = super.networkmanager-openconnect.override { withGnome = false; };
+-      networkmanager-openvpn = super.networkmanager-openvpn.override { withGnome = false; };
+-      networkmanager-sstp = super.networkmanager-vpnc.override { withGnome = false; };
+-      networkmanager-vpnc = super.networkmanager-vpnc.override { withGnome = false; };
+-      pango = super.pango.override { x11Support = false; };
+-      pinentry-curses = super.pinentry-curses.override { withLibsecret = false; };
+-      pinentry-tty = super.pinentry-tty.override { withLibsecret = false; };
+-      pipewire = super.pipewire.override { vulkanSupport = false; x11Support = false; };
+-      pythonPackagesExtensions = super.pythonPackagesExtensions ++ [
+-        (python-final: python-prev: {
+-          # tk feature requires wayland which fails to compile
+-          matplotlib = python-prev.matplotlib.override { enableTk = false; };
+-        })
+-      ];
+-      qemu = super.qemu.override { gtkSupport = false; spiceSupport = false; sdlSupport = false; };
+-      qrencode = super.qrencode.overrideAttrs (_: { doCheck = false; });
+-      qt5 = super.qt5.overrideScope (lib.const (super': {
+-        qtbase = super'.qtbase.override { withGtk3 = false; withQttranslation = false; };
+-      }));
+-      stoken = super.stoken.override { withGTK3 = false; };
+-      # translateManpages -> perlPackages.po4a -> texlive-combined-basic -> texlive-core-big -> libX11
+-      util-linux = super.util-linux.override { translateManpages = false; };
+-      vim-full = super.vim-full.override { guiSupport = false; };
+-      vte = super.vte.override { gtkVersion = null; };
+-      zbar = super.zbar.override { enableVideo = false; withXorg = false; };
+-    }));
+-  };
+-}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 66d82f2ab2d2..dc7956549617 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -20,7 +20,6 @@
+   ./config/nix-channel.nix
+   ./config/nix-flakes.nix
+   ./config/nix-remote-build.nix
+-  ./config/no-x-libs.nix
+   ./config/nsswitch.nix
+   ./config/power-management.nix
+   ./config/pulseaudio.nix
+diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
+index 6d2d1acb8e15..51de1b59f956 100644
+--- a/nixos/modules/rename.nix
++++ b/nixos/modules/rename.nix
+@@ -21,6 +21,10 @@ in
+ 
+     # Completely removed modules
+     (mkRemovedOptionModule [ "environment" "blcr" "enable" ] "The BLCR module has been removed")
++    (mkRemovedOptionModule [ "environment" "noXlibs" ] ''
++      The environment.noXlibs option was removed, as it often caused surprising breakages for new users.
++      If you need its functionality, you can apply similar overlays in your own config.
++    '')
+     (mkRemovedOptionModule [ "fonts" "fontconfig" "penultimate" ] "The corresponding package has removed from nixpkgs.")
+     (mkRemovedOptionModule [ "hardware" "brightnessctl" ] ''
+       The brightnessctl module was removed because newer versions of
+diff --git a/pkgs/by-name/he/hello/package.nix b/pkgs/by-name/he/hello/package.nix
+index 70cc95364afc..659899bd5f9b 100644
+--- a/pkgs/by-name/he/hello/package.nix
++++ b/pkgs/by-name/he/hello/package.nix
+@@ -31,12 +31,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   passthru.tests = {
+     version = testers.testVersion { package = hello; };
+-
+-    invariant-under-noXlibs =
+-      testers.testEqualDerivation
+-        "hello must not be rebuilt when environment.noXlibs is set."
+-        hello
+-        (nixos { environment.noXlibs = true; }).pkgs.hello;
+   };
+ 
+   passthru.tests.run = callPackage ./test.nix { hello = finalAttrs.finalPackage; };

@@ -1,36 +1,33 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/libreswan: fix test
-Date: Sat, 14 Sep 2024 09:39:54 +0000
-Message-ID: <341785@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/libreswan: fix test
+Date: Sat, 14 Sep 2024 09:39:55 +0000
+Message-ID: <341785.patch.f8ec1e4e824c@nixpkgs.nixlore.dev>
+In-Reply-To: <341785@nixpkgs.nixlore.dev>
+References: <341785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341785/commits/f8ec1e4e824c6b47a0ec0e50a4a2dc5c0e98b42b
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fix libreswan tests. It was broken by the introduction of automatic IPv6 addressing in the test infrastructure.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested with `nixosTests.libreswan`
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It was broken by the introduction of automatic IPv6 addressing in the
+test infrastructure.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/341785
-base-commit: 2e1c8b388322c82bb99c0a5e79abd2bf381caa95
+ nixos/tests/libreswan.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/tests/libreswan.nix b/nixos/tests/libreswan.nix
+index 6dd9a845d19a..1a25c1e6d9af 100644
+--- a/nixos/tests/libreswan.nix
++++ b/nixos/tests/libreswan.nix
+@@ -37,6 +37,8 @@ let
+     useDHCP = false;
+     interfaces.eth1.ipv4.addresses = lib.mkVMOverride [];
+     interfaces.eth2.ipv4.addresses = lib.mkVMOverride [];
++    interfaces.eth1.ipv6.addresses = lib.mkVMOverride [];
++    interfaces.eth2.ipv6.addresses = lib.mkVMOverride [];
+     # open a port for testing
+     firewall.allowedUDPPorts = [ 1234 ];
+   };

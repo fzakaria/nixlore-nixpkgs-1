@@ -1,30 +1,34 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "TheOddler" <TheOddler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nheko: clean up
-Date: Sat, 14 Sep 2024 15:04:25 +0000
-Message-ID: <341831.rc1759749619@nixpkgs.nixlore.dev>
-In-Reply-To: <341831.rc1759745813@nixpkgs.nixlore.dev>
-References: <341831@nixpkgs.nixlore.dev> <341831.rc1759745813@nixpkgs.nixlore.dev>
+Subject: Package request: openblack
+Date: Sat, 14 Sep 2024 15:11:32 +0000
+Message-ID: <341859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341831#discussion_r1759749619
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341859
+X-GitHub-Login: TheOddler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nh/nheko/package.nix b/pkgs/by-name/nh/nheko/package.nix
-> @@ -0,0 +1,103 @@
-> [...]
-> +      curl
-> +      kdsingleapplication
-> +      libevent
-> +      libsecret
-> +      lmdb
-> +      mtxclient
-> +      nlohmann_json
-> +      # See discussion at https://github.com/Nheko-Reborn/nheko/issues/1786
+**Project description**
 
-Well, I think it makes sense to have that warning:
+openblack is an open source reimplementation of [Black & White (2001)](https://en.wikipedia.org/wiki/Black_&_White_(video_game)) written in modern C++ and modern rendering engines (OpenGL, Vulkan).
 
-1. olm is not used exclusively for Matrix: though unlikely, other application may be vulnerable.
-2. the library is now unmaintained upstream.
+You still need to have the original game assets in order to use this. See further below for an explanation on how to extract them.
+
+**Metadata**
+
+* homepage URL: https://github.com/openblack/openblack
+* source URL: https://github.com/openblack/openblack
+* license: GPL-3.0 
+* platforms: linux, darwin, windows
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/341859

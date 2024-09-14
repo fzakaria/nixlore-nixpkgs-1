@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] protonvpn-gui: 4.3.0 -> 4.4.4
-Date: Fri, 13 Sep 2024 23:48:04 +0000
-Message-ID: <334674.c2350713596@nixpkgs.nixlore.dev>
-In-Reply-To: <334674@nixpkgs.nixlore.dev>
-References: <334674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gperftools: split output
+Date: Sat, 14 Sep 2024 07:36:59 +0000
+Message-ID: <334825.c2350895514@nixpkgs.nixlore.dev>
+In-Reply-To: <334825@nixpkgs.nixlore.dev>
+References: <334825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334674#issuecomment-2350713596
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334825#issuecomment-2350895514
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the ofborg darwin queue was recently wiped, lets wait for ci
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1953

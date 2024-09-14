@@ -1,56 +1,49 @@
-From: "Tomodachi94" <tomodachi94@protonmail.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc/packages/lhapdf: add documentation
-Date: Sat, 14 Sep 2024 06:22:36 +0000
-Message-ID: <341754.patch.1e71925b95df@nixpkgs.nixlore.dev>
-In-Reply-To: <341754@nixpkgs.nixlore.dev>
-References: <341754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kdePackages: Frameworks 6.5 -> 6.6
+Date: Sat, 14 Sep 2024 06:24:05 +0000
+Message-ID: <341755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341754/commits/1e71925b95df3240216753c6aec6efa4316343f5
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341755
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This documents:
-* The existence of the `lhapdf` package (not particularly important)
-* The existence of the `lhapdf.pdf_sets` attrset (important)
-* The setup hook used in all of the entries in `lhapdf.pdf_sets`
-  (slightly important)
+## Description of changes
 
-Part of #341479.
+https://kde.org/announcements/frameworks/6/6.6.0/
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- doc/packages/index.md          |  1 +
- doc/packages/lhapdf.section.md | 11 +++++++++++
- 2 files changed, 12 insertions(+)
- create mode 100644 doc/packages/lhapdf.section.md
 
-diff --git a/doc/packages/index.md b/doc/packages/index.md
-index d6c62770b381..89d7e477e76f 100644
---- a/doc/packages/index.md
-+++ b/doc/packages/index.md
-@@ -17,6 +17,7 @@ ibus.section.md
- kakoune.section.md
- krita.section.md
- linux.section.md
-+lhapdf.section.md
- locales.section.md
- etc-files.section.md
- nginx.section.md
-diff --git a/doc/packages/lhapdf.section.md b/doc/packages/lhapdf.section.md
-new file mode 100644
-index 000000000000..af07d4edd42a
---- /dev/null
-+++ b/doc/packages/lhapdf.section.md
-@@ -0,0 +1,11 @@
-+# LHAPDF {#lhapdf}
-+
-+[LHAPDF](https://lhapdf.hepforge.org/) is a tool for evaluating parton distribution functions (PDFs) in high-energy physics. LHAPDF is available in the `lhapdf` package.
-+
-+## PDF sets {#lhapdf-sets}
-+
-+All of [the PDF sets made available by the LHAPDF project](https://lhapdf.hepforge.org/pdfsets.html) are available through the `lhapdf.pdf_sets` attrset.
-+
-+### Setup hook {#lhapdf-sets-hook}
-+
-+Each package provided in the `lhapdf.pdf_sets` attrset contains a setup hook which adds itself to [the `LHAPDF_DATA_PATH` environment variable](https://lhapdf.hepforge.org/#sets).
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/341755
+base-commit: b82fe28a4d01c4e7cbc7f3e81444188e5058b7a6

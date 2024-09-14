@@ -1,12 +1,12 @@
 From: "JeremiahSecrist" <JeremiahSecrist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] snips-sh: init at 0.4.0
-Date: Sat, 14 Sep 2024 15:20:32 +0000
-Message-ID: <341494.rc1759751886@nixpkgs.nixlore.dev>
+Date: Sat, 14 Sep 2024 15:25:04 +0000
+Message-ID: <341494.rc1759752496@nixpkgs.nixlore.dev>
 In-Reply-To: <341494.rc1759697311@nixpkgs.nixlore.dev>
 References: <341494@nixpkgs.nixlore.dev> <341494.rc1759697311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341494#discussion_r1759751886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341494#discussion_r1759752496
 X-GitHub-Login: JeremiahSecrist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  snips-sh = callPackage ../by-name/sn/snips-sh/package.nix { withTensorflow = false; };
 
-The vet script fails if otherwise
+The new vet script would fail me otherwise.

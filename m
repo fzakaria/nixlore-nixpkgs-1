@@ -1,49 +1,57 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] django-simple-history: refactor
-Date: Sat, 14 Sep 2024 11:19:36 +0000
-Message-ID: <341806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] django-simple-history: refactor
+Date: Sat, 14 Sep 2024 11:19:37 +0000
+Message-ID: <341806.patch.f58ca7ca7b5e@nixpkgs.nixlore.dev>
+In-Reply-To: <341806@nixpkgs.nixlore.dev>
+References: <341806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341806/commits/f58ca7ca7b5ecbe4126e52fc469f6b7f80a176ca
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 fix build (https://hydra.nixos.org/build/271981979)
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/django-simple-history/default.nix      | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341806
-base-commit: df61c2acb5e583320b330399d4e50cc441c3d198
+diff --git a/pkgs/development/python-modules/django-simple-history/default.nix b/pkgs/development/python-modules/django-simple-history/default.nix
+index 0179760be698..45e1854de8d9 100644
+--- a/pkgs/development/python-modules/django-simple-history/default.nix
++++ b/pkgs/development/python-modules/django-simple-history/default.nix
+@@ -13,7 +13,7 @@
+ buildPythonPackage rec {
+   pname = "django-simple-history";
+   version = "3.7.0";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+@@ -24,13 +24,13 @@ buildPythonPackage rec {
+     hash = "sha256-bPdMdtiEDRvRD00ZBwUQkeCDKCx2SW65+FsbuMwVdK0=";
+   };
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     hatch-fancy-pypi-readme
+     hatchling
+     hatch-vcs
+   ];
+ 
+-  propagatedBuildInputs = [ django ];
++  dependencies = [ django ];
+ 
+   checkPhase = ''
+     runHook preCheck
+@@ -41,7 +41,7 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "simple_history" ];
+ 
+   meta = with lib; {
+-    description = "django-simple-history stores Django model state on every create/update/delete";
++    description = "Module to store Django model state on every create/update/delete";
+     homepage = "https://github.com/jazzband/django-simple-history/";
+     changelog = "https://github.com/jazzband/django-simple-history/releases/tag/${version}";
+     license = licenses.bsd3;

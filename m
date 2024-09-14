@@ -1,51 +1,70 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Tomodachi94" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc/hooks/haredo: add documentation
-Date: Sat, 14 Sep 2024 17:35:27 +0000
-Message-ID: <341886@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc/hooks/haredo: add documentation
+Date: Sat, 14 Sep 2024 17:35:28 +0000
+Message-ID: <341886.patch.6157b42ca70b@nixpkgs.nixlore.dev>
+In-Reply-To: <341886@nixpkgs.nixlore.dev>
+References: <341886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341886/commits/6157b42ca70bacfc249988398a65272874d3fe49
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Hook introduced in #269767 by @pbsds.
 
-Introduced in #269767 by @pbsds
-
-Part of #341479
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Part of #341479.
 ---
+ doc/hooks/haredo.section.md | 29 +++++++++++++++++++++++++++++
+ doc/hooks/index.md          |  1 +
+ 2 files changed, 30 insertions(+)
+ create mode 100644 doc/hooks/haredo.section.md
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341886
-base-commit: acdc6d79cf3c67fc22bf664b307e46ea25ffbe44
+diff --git a/doc/hooks/haredo.section.md b/doc/hooks/haredo.section.md
+new file mode 100644
+index 000000000000..e7ec269a7364
+--- /dev/null
++++ b/doc/hooks/haredo.section.md
+@@ -0,0 +1,29 @@
++# `haredo` {#haredo-hook}
++
++This hook uses [the `haredo` command runner](https://sr.ht/~autumnull/haredo/) to build, check, and install the package. It overrides `buildPhase`, `checkPhase`, and `installPhase` by default.
++
++The hook builds its targets in parallel if [`config.enableParallelBuilding`](#var-stdenv-enableParallelBuilding) is set to `true`.
++
++## `buildPhase` {#haredo-hook-buildPhase}
++
++This phase attempts to build the default target.
++
++[]{#haredo-hook-haredoBuildTargets} Targets can be explicitly set by adding a string to the `haredoBuildTargets` list.
++
++[]{#haredo-hook-dontUseHaredoBuild} This behavior can be disabled by setting `dontUseHaredoBuild` to `true`.
++
++## `checkPhase` {#haredo-hook-checkPhase}
++
++This phase searches for the `check.do` or `test.do` targets, running them if they exist.
++
++[]{#haredo-hook-haredoCheckTargets} Targets can be explicitly set by adding a string to the `haredoCheckTargets` list.
++
++[]{#haredo-hook-dontUseHaredoCheck} This behavior can be disabled by setting `dontUseHaredoCheck` to `true`.
++
++## `installPhase` {#haredo-hook-installPhase}
++
++This phase attempts to build the `install.do` target, if it exists.
++
++[]{#haredo-hook-haredoInstallTargets} Targets can be explicitly set by adding a string to the `haredoInstallTargets` list.
++
++[]{#haredo-hook-dontUseHaredoInstall} This behavior can be disabled by setting `dontUseHaredoInstall` to `true`.
+diff --git a/doc/hooks/index.md b/doc/hooks/index.md
+index 42a6553344b2..e49f470fffea 100644
+--- a/doc/hooks/index.md
++++ b/doc/hooks/index.md
+@@ -15,6 +15,7 @@ cmake.section.md
+ gdk-pixbuf.section.md
+ ghc.section.md
+ gnome.section.md
++haredo.section.md
+ installShellFiles.section.md
+ libiconv.section.md
+ libxml2.section.md

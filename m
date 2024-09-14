@@ -1,28 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mamba-ssm: init at 2.2.2
-Date: Sat, 14 Sep 2024 00:06:26 +0000
-Message-ID: <341195.rc1759620855@nixpkgs.nixlore.dev>
-In-Reply-To: <341195.rc1757971907@nixpkgs.nixlore.dev>
-References: <341195@nixpkgs.nixlore.dev> <341195.rc1757971907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruffle: nightly-2024-05-01 -> nightly-2024-09-12
+Date: Sat, 14 Sep 2024 00:17:27 +0000
+Message-ID: <341469.c2350732762@nixpkgs.nixlore.dev>
+In-Reply-To: <341469@nixpkgs.nixlore.dev>
+References: <341469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341195#discussion_r1759620855
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341469#issuecomment-2350732762
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/causal-conv1d/default.nix b/pkgs/development/python-modules/causal-conv1d/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +    rev = "refs/tags/v${version}";
-> +    hash = "sha256-p5x5u3zEmEMN3mWd88o3jmcpKUnovTvn7I9jIOj/ie0=";
-> +  };
-> +
-> +  build-system = [
-> +    ninja
-> +    which
-> +  ];
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-We are in the migration process and there is no difference in implementation between `build-system` and `nativeBuildInputs` for compatibility.
-Thanks for your understanding.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4573

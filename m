@@ -1,62 +1,103 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] {gcc6,gcc6Stdenv,gfortran6,gcj}: drop
-Date: Sat, 14 Sep 2024 01:48:36 +0000
-Message-ID: <341714@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] {gcc6,gcc6Stdenv,gfortran6,gcj}: drop
+Date: Sat, 14 Sep 2024 01:48:37 +0000
+Message-ID: <341714.patch.a42d18b4e601@nixpkgs.nixlore.dev>
+In-Reply-To: <341714@nixpkgs.nixlore.dev>
+References: <341714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341714/commits/a42d18b4e601cfa6ca76a34adb369a40e4a7f10c
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This release branch is 8½ years old and hasn’t received an update in 6 years. Nothing in the Nixpkgs tree uses it. We can simplify a lot of logic in the GCC and cc-wrapper derivations by removing this unsupported version.
-
-I’m working on removing GCC 7 through 9 as well, as they cause complications for macOS by requiring an SDK that can target *very* old versions of macOS, but that’s blocked on CUDA stuff until probably after branch‐off. GCC 10 is also technically out of support, but seems like it will be required for CUDA for longer, and doesn’t cause any issues for Darwin.
-
-Result of `nixpkgs-review` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- qmk
-- qmk.dist
-
-I also built `hello` with `gcc7Stdenv` and `gcc8Stdenv` for `x86_64-linux` on `aarch64-linux` to check that cross still works. No rebuilds other than for old cross GCCs, and I can drop that commit if people don’t like it. I’d still appreciate people looking over the conditionals in case I messed things up for some non‐standard configuration.
-
-cc @trofi @philiptaron @fabianhjr @RossComputerGuy
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This release branch is 8½ years old and hasn’t received an update
+in 6 years. Nothing in the Nixpkgs tree uses it. We can simplify a
+lot of logic in the GCC and cc-wrapper derivations by removing this
+unsupported version.
 ---
+ pkgs/by-name/gf/gfortran6/package.nix | 10 ----------
+ pkgs/top-level/aliases.nix            | 10 +++++++---
+ pkgs/top-level/all-packages.nix       | 15 +--------------
+ 3 files changed, 8 insertions(+), 27 deletions(-)
+ delete mode 100644 pkgs/by-name/gf/gfortran6/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341714
-base-commit: 127258692cd25952c6856a3d9ecac4b39ad60196
+diff --git a/pkgs/by-name/gf/gfortran6/package.nix b/pkgs/by-name/gf/gfortran6/package.nix
+deleted file mode 100644
+index c6a91e99bf54..000000000000
+--- a/pkgs/by-name/gf/gfortran6/package.nix
++++ /dev/null
+@@ -1,10 +0,0 @@
+-{ wrapCC, gcc6 }:
+-wrapCC (
+-  gcc6.cc.override {
+-    name = "gfortran";
+-    langFortran = true;
+-    langCC = false;
+-    langC = false;
+-    profiledCompiler = false;
+-  }
+-)
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 19bfd3ff3eef..59f337607331 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -510,10 +510,14 @@ mapAliases ({
+   garage_0_7_3 = throw "garage 0.7.x has been removed as it is EOL. Please upgrade to 0.8 series."; # Added 2023-10-10
+   garmin-plugin = throw "garmin-plugin has been removed, as it is unmaintained upstream and no longer works with modern browsers."; # Added 2024-01-12
+   garmindev = throw "'garmindev' has been removed as the dependent software 'qlandkartegt' has been removed"; # Added 2023-04-17
+-  gcc48 = throw "'gcc48' has been removed from nixpkgs"; # Added 2024-09-10
+-  gcc49 = throw "'gcc49' has been removed from nixpkgs"; # Added 2024-09-11
+-  gcc49Stdenv = throw "'gcc49Stdenv' has been removed from nixpkgs"; # Added 2024-09-11
++  gcc48 = throw "gcc48 has been removed from Nixpkgs, as it is unmaintained and obsolete"; # Added 2024-09-10
++  gcc49 = throw "gcc49 has been removed from Nixpkgs, as it is unmaintained and obsolete"; # Added 2024-09-11
++  gcc49Stdenv = throw "gcc49Stdenv has been removed from Nixpkgs, as it is unmaintained and obsolete"; # Added 2024-09-11
++  gcc6 = throw "gcc6 has been removed from Nixpkgs, as it is unmaintained and obsolete"; # Added 2024-09-13
++  gcc6Stdenv = throw "gcc6Stdenv has been removed from Nixpkgs, as it is unmaintained and obsolete"; # Added 2024-09-13
+   gcc10StdenvCompat = if stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.version "11" then gcc10Stdenv else stdenv; # Added 2024-03-21
++  gcj = gcj6; # Added 2024-09-13
++  gcj6 = throw "gcj6 has been removed from Nixpkgs, as it is unmaintained and obsolete"; # Added 2024-09-13
+   gcl_2_6_13_pre = throw "'gcl_2_6_13_pre' has been removed in favor of 'gcl'"; # Added 2024-01-11
+   geekbench4 = throw "'geekbench4' has been renamed to 'geekbench_4'"; # Added 2023-03-10
+   geekbench5 = throw "'geekbench5' has been renamed to 'geekbench_5'"; # Added 2023-03-10
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4b24f41323b2..b7ceea009780 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14910,7 +14910,6 @@ with pkgs;
+       extraBuildInputs = lib.optional stdenv.hostPlatform.isDarwin clang.cc;
+     };
+ 
+-  gcc6Stdenv = overrideCC gccStdenv buildPackages.gcc6;
+   gcc7Stdenv = overrideCC gccStdenv buildPackages.gcc7;
+   gcc8Stdenv = overrideCC gccStdenv buildPackages.gcc8;
+   gcc9Stdenv = overrideCC gccStdenv buildPackages.gcc9;
+@@ -15004,7 +15003,7 @@ with pkgs;
+   };
+ 
+   inherit (callPackage ../development/compilers/gcc/all.nix { inherit noSysDirs; })
+-    gcc6 gcc7 gcc8 gcc9 gcc10 gcc11 gcc12 gcc13 gcc14;
++    gcc7 gcc8 gcc9 gcc10 gcc11 gcc12 gcc13 gcc14;
+ 
+   gcc_latest = gcc14;
+ 
+@@ -15018,18 +15017,6 @@ with pkgs;
+     enableLTO = false;
+   };
+ 
+-  gcj = gcj6;
+-  gcj6 = wrapCC (gcc6.cc.override {
+-    name = "gcj";
+-    langJava = true;
+-    langFortran = false;
+-    langCC = false;
+-    langC = false;
+-    profiledCompiler = false;
+-    inherit zip unzip zlib boehmgc gettext pkg-config perl;
+-    inherit (gnome2) libart_lgpl;
+-  });
+-
+   gnat = gnat12; # When changing this, update also gnatPackages
+ 
+   gnat11 = wrapCC (gcc11.cc.override {

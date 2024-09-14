@@ -1,97 +1,96 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python312Packages.stix2-validator: init at 3.2.0
-Date: Sat, 14 Sep 2024 15:01:07 +0000
-Message-ID: <341858.patch.eb2bb25eba2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python312Packages.mixbox: init at 1.0.5
+Date: Sat, 14 Sep 2024 15:01:08 +0000
+Message-ID: <341858.patch.0b4ee8409ac6@nixpkgs.nixlore.dev>
 In-Reply-To: <341858@nixpkgs.nixlore.dev>
 References: <341858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341858/commits/eb2bb25eba2b443a8f99a8bcf32df4763416fc68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341858/commits/0b4ee8409ac6ab74e1dd1c5407896826f6dffce9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Validator for STIX 2.0 JSON normative requirements and best practices
+Library of common code leveraged by cybox, maec and stix
 
-https://github.com/oasis-open/cti-stix-validator/
+https://github.com/CybOXProject/mixbox
 ---
- .../stix2-validator/default.nix               | 55 +++++++++++++++++++
+ .../python-modules/mixbox/default.nix         | 54 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/stix2-validator/default.nix
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mixbox/default.nix
 
-diff --git a/pkgs/development/python-modules/stix2-validator/default.nix b/pkgs/development/python-modules/stix2-validator/default.nix
+diff --git a/pkgs/development/python-modules/mixbox/default.nix b/pkgs/development/python-modules/mixbox/default.nix
 new file mode 100644
-index 000000000000..105e11713d0e
+index 000000000000..7e348f8bc676
 --- /dev/null
-+++ b/pkgs/development/python-modules/stix2-validator/default.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/development/python-modules/mixbox/default.nix
+@@ -0,0 +1,54 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  colorama,
-+  cpe,
 +  fetchFromGitHub,
-+  jsonschema,
++  lxml,
++  ordered-set,
++  pytestCheckHook,
 +  python-dateutil,
 +  pythonOlder,
-+  requests,
 +  setuptools,
-+  simplejson,
-+  stix2-patterns,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "stix2-validator";
-+  version = "3.2.0";
++  pname = "mixbox";
++  version = "1.0.5";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.9";
 +
 +  src = fetchFromGitHub {
-+    owner = "oasis-open";
-+    repo = "cti-stix-validator";
++    owner = "CybOXProject";
++    repo = "mixbox";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-OI1SXILyCRGl1ZsoyYDl+/RsBhTP24eqECtW3uazS2k=";
++    hash = "sha256-qK3cKOf0s345M1pVFro5NFhDj4lch12UegOY1ZUEOBQ=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    colorama
-+    cpe
-+    jsonschema
++    lxml
++    ordered-set
 +    python-dateutil
-+    requests
-+    simplejson
-+    stix2-patterns
 +  ];
 +
-+  # Tests need more work
-+  # Exception: Could not deserialize ATN with version  (expected 4).
-+  doCheck = false;
++  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  # nativeCheckInputs = [ pytestCheckHook ];
++  pythonImportsCheck = [ "mixbox" ];
++
++  pytestFlagsArray = [ "test/*.py" ];
++
++  disabledTests = [
++    # Tests are out-dated
++    "test_serialize_datetime_as_date"
++    "test_preferred_prefixes"
++  ];
 +
 +  meta = {
-+    description = "Validator for STIX 2.0 JSON normative requirements and best practices";
-+    homepage = "https://github.com/oasis-open/cti-stix-validator/";
-+    changelog = "https://github.com/oasis-open/cti-stix-validator/blob/${src.rev}/CHANGELOG";
++    description = "Library of common code leveraged by cybox, maec and stix";
++    homepage = "https://github.com/CybOXProject/mixbox";
++    changelog = "https://github.com/CybOXProject/mixbox/releases/tag/v${version}";
 +    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e7804f8a525b..51186052915d 100644
+index 51186052915d..369756f6c9a0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14894,6 +14894,8 @@ self: super: with self; {
+@@ -7900,6 +7900,8 @@ self: super: with self; {
  
-   stix2-patterns = callPackage ../development/python-modules/stix2-patterns { };
+   mitogen = callPackage ../development/python-modules/mitogen { };
  
-+  stix2-validator = callPackage ../development/python-modules/stix2-validator { };
++  mixbox = callPackage ../development/python-modules/mixbox { };
 +
-   stm32loader = callPackage ../development/python-modules/stm32loader { };
+   mixins = callPackage ../development/python-modules/mixins { };
  
-   stone = callPackage ../development/python-modules/stone { };
+   mixpanel = callPackage ../development/python-modules/mixpanel { };

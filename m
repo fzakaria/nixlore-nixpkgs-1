@@ -1,21 +1,32 @@
-From: "figboy9" <figboy9@users.noreply.github.com>
+From: "xzfc" <xzfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Add veilid module
-Date: Sat, 14 Sep 2024 09:42:14 +0000
-Message-ID: <330585.c2350932521@nixpkgs.nixlore.dev>
-In-Reply-To: <330585@nixpkgs.nixlore.dev>
-References: <330585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add Collabora Online
+Date: Sat, 14 Sep 2024 21:23:15 +0000
+Message-ID: <330708.rc1759826549@nixpkgs.nixlore.dev>
+In-Reply-To: <330708.rc1703133490@nixpkgs.nixlore.dev>
+References: <330708@nixpkgs.nixlore.dev> <330708.rc1703133490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330585#issuecomment-2350932521
-X-GitHub-Login: figboy9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330708#discussion_r1759826549
+X-GitHub-Login: xzfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the late reply.
-> I think the firewall opening should be optional?
+> diff --git a/nixos/modules/services/web-apps/collabora-online.nix b/nixos/modules/services/web-apps/collabora-online.nix
+> @@ -0,0 +1,1638 @@
+> [...]
+> +          "${cfg.package}/bin/coolwsd-systemplate-setup"
+> +          "/var/lib/cool/systemplate"
+> +          "${cfg.package.libreoffice}/lib/collaboraoffice"
+> +        ];
+> +        RemainAfterExit = true;
+> +        StateDirectory = "cool";
+> +        Type = "oneshot";
+> +        User = "cool";
 
-Sure. I added the openFirewall option.
-> Also not sure it makes sense to put every single option in the module.
+`coolwsd-systemplate-setup.service` shares the same data dir as `coolwsd.service`. Yes, it is possible to use `DynamicUser = true`, but that would mean that systemd will move/chown the state dir back and forth.
 
-You are right, I left only the options that seemed important.
+I.e., after running `coolwsd-systemplate-setup.service`: `/var/lib/cool` is a symlink to `private/cool`, owned by `coolwsd-systemplate`.
+Then after running `coolwsd.service`: `/var/lib/cool` is a directory owned by `cool`.
+
+Could you please elaborate on why we might want `DynamicUser` here?

@@ -1,50 +1,79 @@
-From: "citrusmunch" <citrusmunch@users.noreply.github.com>
+From: "citrusmunch" <5790901+citrusmunch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haunt: 0.2.6 -> 0.3.0
-Date: Sat, 14 Sep 2024 18:12:13 +0000
-Message-ID: <341892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haunt: 0.2.6 -> 0.3.0
+Date: Sat, 14 Sep 2024 18:12:14 +0000
+Message-ID: <341892.patch.dcebfc2f25ce@nixpkgs.nixlore.dev>
+In-Reply-To: <341892@nixpkgs.nixlore.dev>
+References: <341892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341892/commits/dcebfc2f25ce769f8ed69908d6bdb7edb8758ec7
 X-GitHub-Login: citrusmunch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-update: many fixes and improvements
-https://dthompson.us/posts/haunt-0-3-0-released.html
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [X] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+bump version, update hash, remove old patches, and nixfmt.
 ---
+ pkgs/by-name/ha/haunt/package.nix | 43 ++++++++++---------------------
+ 1 file changed, 14 insertions(+), 29 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341892
-base-commit: d56bce1f04ef025729b332857d8c92e058b4be25
+diff --git a/pkgs/by-name/ha/haunt/package.nix b/pkgs/by-name/ha/haunt/package.nix
+index a4434ba1f480..6f39fed07bb9 100644
+--- a/pkgs/by-name/ha/haunt/package.nix
++++ b/pkgs/by-name/ha/haunt/package.nix
+@@ -1,41 +1,26 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, fetchpatch
+-, autoreconfHook
+-, callPackage
+-, guile
+-, guile-commonmark
+-, guile-reader
+-, makeWrapper
+-, pkg-config
++{
++  lib,
++  stdenv,
++  fetchurl,
++  fetchpatch,
++  autoreconfHook,
++  callPackage,
++  guile,
++  guile-commonmark,
++  guile-reader,
++  makeWrapper,
++  pkg-config,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "haunt";
+-  version = "0.2.6";
++  version = "0.3.0";
+ 
+   src = fetchurl {
+     url = "https://files.dthompson.us/haunt/haunt-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-vPKLQ9hDJdimEAXwIBGgRRlefM8/77xFQoI+0J/lkNs=";
++    hash = "sha256-mLq+0GvlSgZsPryUQQqR63zEg2fpTVKBMdO6JxSZmSs=";
+   };
+ 
+-  # Symbol not found: inotify_init
+-  patches = [
+-    (fetchpatch {
+-      url = "https://git.dthompson.us/haunt.git/patch/?id=ab0b722b0719e3370a21359e4d511af9c4f14e60";
+-      hash = "sha256-TPNJKGlbDkV9RpdN274qMLoN3HlwfH/yHpxlpqOPw58=";
+-    })
+-    (fetchpatch {
+-      url = "https://git.dthompson.us/haunt.git/patch/?id=7d0b71f6a3f0e714da5a5c43e52408e27f44c383";
+-      hash = "sha256-CW/h8CqsALKDuKRoN1bd/WEtFTvFj0VxtgmpatyrLm8=";
+-    })
+-    (fetchpatch {
+-      url = "https://git.dthompson.us/haunt.git/patch/?id=1a91f3d0568fc095d8b0875c6553ef15b76efa4c";
+-      hash = "sha256-+3wUlTuzbyGibAsCiYWKvzPqUrFs7VwdhnADjnPuWIY=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     autoreconfHook
+     makeWrapper

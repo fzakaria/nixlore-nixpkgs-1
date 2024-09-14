@@ -1,15 +1,17 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter: roll forward missed patches to v3.23 and v3.24
-Date: Sat, 14 Sep 2024 13:59:57 +0000
-Message-ID: <341133.merged.1726322397@nixpkgs.nixlore.dev>
-In-Reply-To: <341133@nixpkgs.nixlore.dev>
-References: <341133@nixpkgs.nixlore.dev>
+Subject: Re: `nix eval ".#pkgsCross.aarch64-multiplatform"` loops
+Date: Sat, 14 Sep 2024 14:31:16 +0000
+Message-ID: <341274.c2351012385@nixpkgs.nixlore.dev>
+In-Reply-To: <341274@nixpkgs.nixlore.dev>
+References: <341274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341133
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341274#issuecomment-2351012385
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 962f168c1a65f805634ecbbb4f3cf922ed62aa71.
+`nix-eval-jobs --flake ".#legacyPackages.x86_64-linux.pkgsCross.aarch64-multiplatform" --workers 1` doesn't loop
+
+Can someone on non lazy-trees branch nix try the command in the OP?

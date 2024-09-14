@@ -1,85 +1,53 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/15] python312Packages.langchain-huggingface: 0.0.3 -> 0.1.0
-Date: Sat, 14 Sep 2024 22:19:16 +0000
-Message-ID: <341921.patch.5d4a97b02530@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/15] python312Packages.langchain-standard-tests: update dependencies
+Date: Sat, 14 Sep 2024 22:19:17 +0000
+Message-ID: <341921.patch.a9e619e8c11e@nixpkgs.nixlore.dev>
 In-Reply-To: <341921@nixpkgs.nixlore.dev>
 References: <341921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341921/commits/5d4a97b02530773c079336c11061233dc66942d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341921/commits/a9e619e8c11e7556a6ccbf6a14e3c22bb45c493c
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/langchain-ai/langchain/compare/refs/tags/langchain-huggingface==0.0.3...langchain-huggingface==0.1.0
-
-Changelog: https://github.com/langchain-ai/langchain/releases/tag/langchain-huggingface==0.1.0
 ---
- .../langchain-huggingface/default.nix         | 20 ++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+ .../langchain-standard-tests/default.nix             | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/langchain-huggingface/default.nix b/pkgs/development/python-modules/langchain-huggingface/default.nix
-index 774482e5bbcd..51f201ea694f 100644
---- a/pkgs/development/python-modules/langchain-huggingface/default.nix
-+++ b/pkgs/development/python-modules/langchain-huggingface/default.nix
-@@ -2,39 +2,44 @@
+diff --git a/pkgs/development/python-modules/langchain-standard-tests/default.nix b/pkgs/development/python-modules/langchain-standard-tests/default.nix
+index 9b45f412f337..3bec0ee76be3 100644
+--- a/pkgs/development/python-modules/langchain-standard-tests/default.nix
++++ b/pkgs/development/python-modules/langchain-standard-tests/default.nix
+@@ -1,10 +1,19 @@
+ {
    lib,
    buildPythonPackage,
-   fetchFromGitHub,
--  freezegun,
 +
 +  # build-system
-+  poetry-core,
+   poetry-core,
 +
 +  # dependencies
-   huggingface-hub,
+   httpx,
    langchain-core,
-   sentence-transformers,
-   tokenizers,
-   transformers,
++  syrupy,
++
++  # buildInputs
+   pytest,
 +
 +  # tests
-+  freezegun,
-+  httpx,
-   lark,
-   pandas,
--  poetry-core,
+   numpy,
    pytest-asyncio,
-   pytest-mock,
-   pytest-socket,
    pytestCheckHook,
--  pythonOlder,
-   requests-mock,
-   responses,
-   syrupy,
-   toml,
-+
-   nix-update-script,
- }:
+@@ -23,8 +32,9 @@ buildPythonPackage rec {
+   build-system = [ poetry-core ];
  
- buildPythonPackage rec {
-   pname = "langchain-huggingface";
--  version = "0.0.3";
-+  version = "0.1.0";
-   pyproject = true;
+   dependencies = [
+-    langchain-core
+     httpx
++    langchain-core
++    syrupy
+   ];
  
--  disabled = pythonOlder "3.8";
--
-   src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langchain";
-     rev = "refs/tags/langchain-huggingface==${version}";
--    hash = "sha256-4k3C6T2N7SBM/wP8KAwMQqt9DkXDdYNt2i/OkZilWw0=";
-+    hash = "sha256-ESWhhjWjCbBV/3KjeSwEQzvK6os1mmc3at+8gonfGt4=";
-   };
- 
-   sourceRoot = "${src.name}/libs/partners/huggingface";
-@@ -51,6 +56,7 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     freezegun
-+    httpx
-     lark
-     pandas
-     pytest-asyncio
+   buildInputs = [ pytest ];

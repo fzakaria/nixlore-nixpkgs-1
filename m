@@ -1,53 +1,54 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/15] python312Packages.langchain-azure-dynamic-sessions: 0.1.0 -> 0.2.0
-Date: Sat, 14 Sep 2024 22:19:21 +0000
-Message-ID: <341921.patch.8f75a9e571c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/15] python312Packages.langchain-mongodb: 0.1.8 -> 0.2.0
+Date: Sat, 14 Sep 2024 22:19:22 +0000
+Message-ID: <341921.patch.4e835ba3b48e@nixpkgs.nixlore.dev>
 In-Reply-To: <341921@nixpkgs.nixlore.dev>
 References: <341921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341921/commits/8f75a9e571c83731f7d9e0d7eca7db9852240885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341921/commits/4e835ba3b48e947ae72e7bc51ea285b5084a43b9
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/langchain-ai/langchain/compare/refs/tags/langchain-azure-dynamic-sessions==0.1.0...langchain-azure-dynamic-sessions==0.2.0
+Diff: https://github.com/langchain-ai/langchain/compare/refs/tags/langchain-mongodb==0.1.8...langchain-mongodb==0.2.0
 
-Changelog: https://github.com/langchain-ai/langchain/releases/tag/langchain-azure-dynamic-sessions==0.2.0
+Changelog: https://github.com/langchain-ai/langchain/releases/tag/langchain-mongodb==0.2.0
 ---
- .../default.nix                               | 20 +++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+ .../langchain-mongodb/default.nix             | 33 ++++++++++---------
+ 1 file changed, 17 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-azure-dynamic-sessions/default.nix b/pkgs/development/python-modules/langchain-azure-dynamic-sessions/default.nix
-index 24c1fe66d5eb..0d9ce18648f6 100644
---- a/pkgs/development/python-modules/langchain-azure-dynamic-sessions/default.nix
-+++ b/pkgs/development/python-modules/langchain-azure-dynamic-sessions/default.nix
-@@ -1,38 +1,42 @@
- {
+diff --git a/pkgs/development/python-modules/langchain-mongodb/default.nix b/pkgs/development/python-modules/langchain-mongodb/default.nix
+index 0b0a6b22fd63..9d8f59e3c771 100644
+--- a/pkgs/development/python-modules/langchain-mongodb/default.nix
++++ b/pkgs/development/python-modules/langchain-mongodb/default.nix
+@@ -2,37 +2,42 @@
    lib,
--  azure-identity,
    buildPythonPackage,
    fetchFromGitHub,
 -  freezegun,
+-  langchain,
 +
 +  # build-system
 +  poetry-core,
 +
 +  # dependencies
-+  azure-identity,
    langchain-core,
-   langchain-openai,
++  numpy,
+   pymongo,
 +
-+  # tests
 +  freezegun,
++  httpx,
++  langchain,
    lark,
    pandas,
 -  poetry-core,
    pytest-asyncio,
++  pytestCheckHook,
    pytest-mock,
    pytest-socket,
-   pytestCheckHook,
+-  pytestCheckHook,
 -  pythonOlder,
    requests-mock,
    responses,
@@ -58,8 +59,8 @@ index 24c1fe66d5eb..0d9ce18648f6 100644
  }:
  
  buildPythonPackage rec {
-   pname = "langchain-azure-dynamic-sessions";
--  version = "0.1.0";
+   pname = "langchain-mongodb";
+-  version = "0.1.8";
 +  version = "0.2.0";
    pyproject = true;
  
@@ -68,9 +69,35 @@ index 24c1fe66d5eb..0d9ce18648f6 100644
    src = fetchFromGitHub {
      owner = "langchain-ai";
      repo = "langchain";
-     rev = "refs/tags/langchain-azure-dynamic-sessions==${version}";
--    hash = "sha256-jz4IBMnWuk8FsSsyfLN14B0xWZrmZrvEW95a45S+FOo=";
-+    hash = "sha256-tgvoOSr4tpi+tFBan+kw8FZUfUJHcQXv9e1nyeGP0so=";
+     rev = "refs/tags/langchain-mongodb==${version}";
+-    hash = "sha256-fjSvn9O/CrKBexcwuILXFR7AGx/tZtGDWjA0L6XV4Hk=";
++    hash = "sha256-Jd9toXkS9dGtSIrJQ/5W+swV1z2BJOJKBtkyGzj3oSc=";
    };
  
-   sourceRoot = "${src.name}/libs/partners/azure-dynamic-sessions";
+   sourceRoot = "${src.name}/libs/partners/mongodb";
+@@ -41,22 +46,18 @@ buildPythonPackage rec {
+ 
+   dependencies = [
+     langchain-core
++    numpy
+     pymongo
+   ];
+ 
+   nativeCheckInputs = [
+     freezegun
++    httpx
+     langchain
+-    lark
+-    pandas
+     pytest-asyncio
+-    pytest-mock
+-    pytest-socket
+     pytestCheckHook
+-    requests-mock
+-    responses
++    pytest-mock
+     syrupy
+-    toml
+   ];
+ 
+   pytestFlagsArray = [ "tests/unit_tests" ];

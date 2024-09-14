@@ -1,52 +1,31 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python312Packages.manimpango: add pytest-cov-stub to nativeCheckInputs
-Date: Sat, 14 Sep 2024 16:47:25 +0000
-Message-ID: <341877.patch.74b5aa68dc74@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python312Packages.manimpango: stop pname misuse
+Date: Sat, 14 Sep 2024 16:47:26 +0000
+Message-ID: <341877.patch.59053abdf687@nixpkgs.nixlore.dev>
 In-Reply-To: <341877@nixpkgs.nixlore.dev>
 References: <341877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341877/commits/74b5aa68dc7428d0f82da368343fa69b5cbbe57e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341877/commits/59053abdf68730d6a0cd7fed3d8db3602e58e625
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/manimpango/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/manimpango/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/manimpango/default.nix b/pkgs/development/python-modules/manimpango/default.nix
-index d16c1dd29e6f..383dfd40f327 100644
+index 383dfd40f327..9197d44043e8 100644
 --- a/pkgs/development/python-modules/manimpango/default.nix
 +++ b/pkgs/development/python-modules/manimpango/default.nix
-@@ -8,6 +8,7 @@
-   pango,
-   cython,
-   AppKit,
-+  pytest-cov-stub,
-   pytestCheckHook,
-   pythonOlder,
- }:
-@@ -35,17 +36,15 @@ buildPythonPackage rec {
-     cython
-   ];
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
  
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytest-cov-stub
-+    pytestCheckHook
-+  ];
- 
-   preCheck = ''
-     rm -r manimpango
-   '';
- 
--  postPatch = ''
--    substituteInPlace setup.cfg \
--      --replace "--cov --no-cov-on-fail" ""
--  '';
--
-   pythonImportsCheck = [ "manimpango" ];
- 
-   meta = with lib; {
+   src = fetchFromGitHub {
+     owner = "ManimCommunity";
+-    repo = pname;
++    repo = "manimpango";
+     rev = "refs/tags/v${version}";
+     hash = "sha256-nN+XOnki8fG7URMy2Fhs2X+yNi8Y7wDo53d61xaRa3w=";
+   };

@@ -1,25 +1,23 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] qemu: fix static build
-Date: Sat, 14 Sep 2024 17:22:53 +0000
-Message-ID: <333923.rc1759770150@nixpkgs.nixlore.dev>
-In-Reply-To: <333923.rc1759769003@nixpkgs.nixlore.dev>
-References: <333923@nixpkgs.nixlore.dev> <333923.rc1759769003@nixpkgs.nixlore.dev>
+Date: Sat, 14 Sep 2024 17:59:25 +0000
+Message-ID: <333923.rc1759783581@nixpkgs.nixlore.dev>
+In-Reply-To: <333923.rc1759769077@nixpkgs.nixlore.dev>
+References: <333923@nixpkgs.nixlore.dev> <333923.rc1759769077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333923#discussion_r1759770150
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333923#discussion_r1759783581
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-> @@ -143,6 +148,10 @@ stdenv.mkDerivation (finalAttrs: {
->        sha256 = "sha256-oC+bRjEHixv1QEFO9XAm4HHOwoiT+NkhknKGPydnZ5E=";
->        revert = true;
->      })
-> +
-> +    # qemu defined a crc32c function which clashes with one in libblkid when
-> +    # building statically
-> +    ./static_build_crc32c_duplicate_definition.patch
+> @@ -195,8 +206,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      ++ lib.optional capstoneSupport "--enable-capstone"
+>      ++ lib.optional (!pluginsSupport) "--disable-plugins"
+>      ++ lib.optional (!enableBlobs) "--disable-install-blobs"
+> -    ++ lib.optional userOnly "--disable-system"
+> -    ++ lib.optional stdenv.hostPlatform.isStatic "--static";
 
-Alternatively: can it be upstreamed?
+otherwise meson cannot find libaio

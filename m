@@ -1,29 +1,36 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] docs: improve go builder comments in `module.nix`
+Subject: [PATCH 1/1] questdb: 8.1.0 -> 8.1.1
 Date: Sat, 14 Sep 2024 04:07:31 +0000
-Message-ID: <341561.rc1759661273@nixpkgs.nixlore.dev>
-In-Reply-To: <341561.patch.9a6d7cc9f787@nixpkgs.nixlore.dev>
-References: <341561@nixpkgs.nixlore.dev> <341561.patch.9a6d7cc9f787@nixpkgs.nixlore.dev>
+Message-ID: <341739.patch.6c149a3e9ede@nixpkgs.nixlore.dev>
+In-Reply-To: <341739@nixpkgs.nixlore.dev>
+References: <341739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341561#discussion_r1759661273
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341739/commits/6c149a3e9ede976c8c640718170267f66730f70f
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
-> @@ -1,56 +1,62 @@
-> [...]
->  , modRoot ? "./"
->  
-> -  # vendorHash is the SRI hash of the vendored dependencies
-> -  #
-> -  # if vendorHash is null, then we won't fetch any dependencies and
-> -  # rely on the vendor folder within the source.
-> +  # The SRI hash of the vendored dependencies.
-> +  # If `vendorHash` is `nulL`, no dependencies are fetched and
+---
+ pkgs/servers/nosql/questdb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-```suggestion
-  # If `vendorHash` is `null`, no dependencies are fetched and
-```
+diff --git a/pkgs/servers/nosql/questdb/default.nix b/pkgs/servers/nosql/questdb/default.nix
+index 81973bba64c8..2fd43c1e2566 100644
+--- a/pkgs/servers/nosql/questdb/default.nix
++++ b/pkgs/servers/nosql/questdb/default.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "questdb";
+-  version = "8.1.0";
++  version = "8.1.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/questdb/questdb/releases/download/${finalAttrs.version}/questdb-${finalAttrs.version}-no-jre-bin.tar.gz";
+-    hash = "sha256-mqfL+boSCxktYT8pTq15i8bJL48ZxKmm1ygtBIhs0wg=";
++    hash = "sha256-modTynPY7NqzdOKekmSaMpYvRF5oSF0BCRT2xZEUMN0=";
+   };
+ 
+   nativeBuildInputs = [

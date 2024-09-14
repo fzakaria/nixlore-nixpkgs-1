@@ -1,39 +1,23 @@
-From: "koral" <mail@cmoreau.info>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fuzzel: 1.10.2 -> 1.11.1
-Date: Sat, 14 Sep 2024 09:41:34 +0000
-Message-ID: <341786.patch.271bd09d57d2@nixpkgs.nixlore.dev>
-In-Reply-To: <341786@nixpkgs.nixlore.dev>
-References: <341786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] busybox-static: init
+Date: Sat, 14 Sep 2024 09:41:40 +0000
+Message-ID: <341780.rc1759706509@nixpkgs.nixlore.dev>
+In-Reply-To: <341780.rc1759705146@nixpkgs.nixlore.dev>
+References: <341780@nixpkgs.nixlore.dev> <341780.rc1759705146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341786/commits/271bd09d57d26de7a67577bfdcdba3023090f922
-X-GitHub-Login: k0ral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341780#discussion_r1759706509
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/fuzzel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/docker/examples.nix b/pkgs/build-support/docker/examples.nix
+> @@ -401,7 +401,7 @@ rec {
+>      extraCommands = ''
+>        # This removes sharing of busybox and is not recommended. We do this
+>        # to make the example suitable as a test case with working binaries.
+> -      cp -r ${pkgs.pkgsStatic.busybox}/* .
+> +      cp -r ${pkgs.busybox-static}/* .
 
-diff --git a/pkgs/applications/misc/fuzzel/default.nix b/pkgs/applications/misc/fuzzel/default.nix
-index 0dc44c4eb647..96c363f6cf92 100644
---- a/pkgs/applications/misc/fuzzel/default.nix
-+++ b/pkgs/applications/misc/fuzzel/default.nix
-@@ -24,14 +24,14 @@ assert svgSupport -> enableCairo;
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fuzzel";
--  version = "1.10.2";
-+  version = "1.11.1";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "dnkl";
-     repo = "fuzzel";
-     rev = finalAttrs.version;
--    hash = "sha256-I+h93/I1Kra2S5QSi2XgICAVrcUmO9cmb8UttVuzjwg=";
-+    hash = "sha256-FM5HvPfLVmuKpS3/0m2QM/lSRcWsVpnwtJ++L3Uo5Dc=";
-   };
- 
-   depsBuildBuild = [
+So the difference here is, that the binaries are linked against glibc instead of musl - and that makes them have references to glibc in the nix store. Since the files are manually copied, it won't copy all those dependencies - but will the binary work?

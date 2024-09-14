@@ -1,8 +1,8 @@
 From: "sochotnicky" <sochotnicky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] winbox4: init at 4.0beta9
-Date: Sat, 14 Sep 2024 07:00:25 +0000
-Message-ID: <338351.closed.1726297225@nixpkgs.nixlore.dev>
+Date: Sat, 14 Sep 2024 07:00:27 +0000
+Message-ID: <338351.reopened.1726297227@nixpkgs.nixlore.dev>
 In-Reply-To: <338351@nixpkgs.nixlore.dev>
 References: <338351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

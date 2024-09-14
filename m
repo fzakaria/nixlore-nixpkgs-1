@@ -1,30 +1,17 @@
-From: "Ingolf Wagner" <contact@ingolf-wagner.de>
+From: "Faeranne" <Faeranne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/frigate: add rtmp nginx module
-Date: Sat, 14 Sep 2024 21:58:00 +0000
-Message-ID: <341918.patch.421c9a21aed2@nixpkgs.nixlore.dev>
-In-Reply-To: <341918@nixpkgs.nixlore.dev>
-References: <341918@nixpkgs.nixlore.dev>
+Subject: Re: Potentially deprecate or change source for Duckstation due to License Change
+Date: Sat, 14 Sep 2024 21:59:22 +0000
+Message-ID: <341915.c2351172680@nixpkgs.nixlore.dev>
+In-Reply-To: <341915@nixpkgs.nixlore.dev>
+References: <341915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341918/commits/421c9a21aed2cf56c58f5c3bfdacf9690550118b
-X-GitHub-Login: mrVanDalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341915#issuecomment-2351172680
+X-GitHub-Login: Faeranne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/video/frigate.nix | 1 +
- 1 file changed, 1 insertion(+)
+> Does it apply to scripts?
 
-diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
-index 5c259b7fa14d..2b816af49df8 100644
---- a/nixos/modules/services/video/frigate.nix
-+++ b/nixos/modules/services/video/frigate.nix
-@@ -167,6 +167,7 @@ in
-       enable = true;
-       additionalModules = with pkgs.nginxModules; [
-         develkit
-+        rtmp
-         secure-token
-         set-misc
-         vod
+Legally? Probably not.  Question there is, is that better than finding a fork, given the history of the project and the author's pretty "anti-packaging" stance, or does nixpkgs trust that this is sufficient to avoid any issues?  Probably short-term it's fine, but given the history (eg: duckstation vs swanstation & libretro), I wouldn't put my time into that significant of a process, given it very much could still result in conflict.  (Note: I'm also not directly linking anything to avoid triggering notifications.  The lead dev is their own person and welcome to do what they want, within reason.  I'd just rather not draw any drama around the choice into here, and historically, the lead author has been the center of a *lot* of drama.)

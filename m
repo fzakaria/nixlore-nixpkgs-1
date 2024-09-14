@@ -1,105 +1,142 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] psensor: remove
-Date: Sat, 14 Sep 2024 13:47:41 +0000
-Message-ID: <341837.patch.8d9d116f351d@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] gmpc: remove
+Date: Sat, 14 Sep 2024 13:47:42 +0000
+Message-ID: <341837.patch.dae90a0d2934@nixpkgs.nixlore.dev>
 In-Reply-To: <341837@nixpkgs.nixlore.dev>
 References: <341837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341837/commits/8d9d116f351dba71e459a0ddf40d8d7b76d54704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341837/commits/dae90a0d29343bbb9ffc5d3f7bcfb816fca3e639
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/psensor/default.nix | 51 ---------------------------
- pkgs/top-level/aliases.nix            |  1 +
- pkgs/top-level/all-packages.nix       |  4 ---
- 3 files changed, 1 insertion(+), 55 deletions(-)
- delete mode 100644 pkgs/tools/system/psensor/default.nix
+ pkgs/applications/audio/gmpc/default.nix      | 67 -------------------
+ .../gmpc/libmpd-11.8.17-remove-strndup.patch  | 15 -----
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 -
+ 4 files changed, 1 insertion(+), 84 deletions(-)
+ delete mode 100644 pkgs/applications/audio/gmpc/default.nix
+ delete mode 100644 pkgs/applications/audio/gmpc/libmpd-11.8.17-remove-strndup.patch
 
-diff --git a/pkgs/tools/system/psensor/default.nix b/pkgs/tools/system/psensor/default.nix
+diff --git a/pkgs/applications/audio/gmpc/default.nix b/pkgs/applications/audio/gmpc/default.nix
 deleted file mode 100644
-index 3d0fa0d62ac2..000000000000
---- a/pkgs/tools/system/psensor/default.nix
+index e3f5f4580d6f..000000000000
+--- a/pkgs/applications/audio/gmpc/default.nix
 +++ /dev/null
-@@ -1,51 +0,0 @@
--{ stdenv
--, lib
+@@ -1,67 +0,0 @@
+-{ lib
+-, stdenv
 -, fetchurl
+-, libtool
+-, intltool
 -, pkg-config
--, lm_sensors
--, libgtop
--, libatasmart
--, gtk3
--, libnotify
--, udisks2
--, libXNVCtrl
+-, glib
+-, gtk2
+-, curl
+-, libmpdclient
+-, libsoup
+-, gob2
+-, vala
+-, libunique
+-, libSM
+-, libICE
+-, sqlite
+-, hicolor-icon-theme
 -, wrapGAppsHook3
--, libappindicator
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "psensor";
+-  pname = "gmpc";
+-  version = "11.8.16";
 -
--  version = "1.2.1";
+-  libmpd = stdenv.mkDerivation {
+-    pname = "libmpd";
+-    version = "11.8.17";
+-    src = fetchurl {
+-      url = "https://download.sarine.nl/Programs/gmpc/${lib.versions.majorMinor version}/libmpd-${version}.tar.gz";
+-      sha256 = "10vspwsgr8pwf3qp2bviw6b2l8prgdiswgv7qiqiyr0h1mmk487y";
+-    };
+-    patches = [ ./libmpd-11.8.17-remove-strndup.patch ];
+-
+-    nativeBuildInputs = [ pkg-config ];
+-    buildInputs = [ glib ];
+-  };
 -
 -  src = fetchurl {
--    url = "https://wpitchoune.net/psensor/files/psensor-${version}.tar.gz";
--    sha256 = "1ark901va79gfq5p8h8dqypjgm3f8crmj37520q3slwz2rfphkq8";
+-    url = "http://download.sarine.nl/Programs/gmpc/11.8/gmpc-11.8.16.tar.gz";
+-    sha256 = "0b3bnxf98i5lhjyljvgxgx9xmb6p46cn3a9cccrng14nagri9556";
 -  };
 -
--  nativeBuildInputs = [ pkg-config wrapGAppsHook3 ];
--
+-  nativeBuildInputs = [ pkg-config libtool intltool gob2 vala wrapGAppsHook3 ];
 -  buildInputs = [
--    lm_sensors
--    libgtop
--    libatasmart
--    gtk3
--    libnotify
--    udisks2
--    libappindicator
+-    glib
+-    gtk2
+-    curl
+-    libmpdclient
+-    libsoup
+-    libunique
+-    libmpd
+-    libSM
+-    libICE
+-    sqlite
+-    hicolor-icon-theme
 -  ];
 -
--  preConfigure = ''
--    NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -I${libXNVCtrl}/include -Wno-error"
--    NIX_LDFLAGS="$NIX_LDFLAGS -L${libXNVCtrl}/lib"
--  '';
--
 -  meta = with lib; {
--    description = "Graphical hardware monitoring application for Linux";
--    homepage = "https://wpitchoune.net/psensor/";
--    license = licenses.mit;
--    platforms = platforms.linux;
+-    homepage = "https://gmpclient.org";
+-    description = "GTK2 frontend for Music Player Daemon";
+-    license = licenses.gpl2;
 -    maintainers = [ ];
--    mainProgram = "psensor";
+-    platforms = platforms.linux;
 -  };
 -}
+-# TODO: what is this libmpd derivation embedded above?
+diff --git a/pkgs/applications/audio/gmpc/libmpd-11.8.17-remove-strndup.patch b/pkgs/applications/audio/gmpc/libmpd-11.8.17-remove-strndup.patch
+deleted file mode 100644
+index ad4fdc02ef3e..000000000000
+--- a/pkgs/applications/audio/gmpc/libmpd-11.8.17-remove-strndup.patch
++++ /dev/null
+@@ -1,15 +0,0 @@
+-diff --git a/src/libmpd-internal.h b/src/libmpd-internal.h
+-index c84c3a4..51be441 100644
+---- a/src/libmpd-internal.h
+-+++ b/src/libmpd-internal.h
+-@@ -206,10 +206,6 @@ int mpd_unlock_conn(MpdObj *mi);
+- MpdData * mpd_misc_sort_tag_list(MpdData *data);
+- 
+- 
+--#ifndef HAVE_STRNDUP
+--char * 		strndup					(const char *s, size_t n);
+--#endif
+--
+- int mpd_server_get_allowed_commands(MpdObj *mi);
+- typedef enum _MpdSearchType {
+- 	MPD_SEARCH_TYPE_NONE,
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 7a416164e879..9caad6509e41 100644
+index 9caad6509e41..bb96a8f8455d 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1282,6 +1282,7 @@ mapAliases ({
-   protonup = protonup-ng; # Added 2022-11-06
-   proxmark3-rrg = proxmark3; # Added 2023-07-25
-   proxmark3-unstable = throw "removed in favor of rfidresearchgroup fork"; # Added 2023-07-25
-+  psensor = throw "'psensor' has been removed due to lack of maintenance upstream. Consider using 'mission-center', 'resources' or 'monitorets' instead"; # Added 2024-09-14
-   pyls-black = throw "pyls-black has been removed from nixpkgs. Use python-lsp-black instead."; # Added 2023-01-09
-   pyls-mypy = throw "pyls-mypy has been removed from nixpkgs. Use pylsp-mypy instead."; # Added 2023-01-09
-   pygmentex = throw "'pygmentex' has been renamed to/replaced by 'texlive.bin.pygmentex'"; # Converted to throw 2023-09-10
+@@ -520,6 +520,7 @@ mapAliases ({
+   gfortran48 = throw "'gfortran48' has been removed from nixpkgs"; # Added 2024-09-10
+   gfortran49 = throw "'gfortran49' has been removed from nixpkgs"; # Added 2024-09-11
+   ghostwriter = libsForQt5.kdeGear.ghostwriter; # Added 2023-03-18
++  gmpc = throw "'gmpc' has been removed due to lack of maintenance upstream. Consider using 'plattenalbum' instead"; # Added 2024-09-14
+   gmtk = throw "'gmtk' has been removed due to lack of maintenance upstream"; # Added 2024-09-14
+   gmtp = throw "'gmtp' has been removed due to lack of maintenance upstream. Consider using 'gnome-music' instead"; # Added 2024-09-14
+   go-dependency-manager = throw "'go-dependency-manager' is unmaintained and the go community now uses 'go.mod' mostly instead"; # Added 2023-10-04
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index da9beb6548b8..0b0110bd8bfe 100644
+index 0b0110bd8bfe..a4014bbb166b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11682,10 +11682,6 @@ with pkgs;
+@@ -30353,8 +30353,6 @@ with pkgs;
  
-   psudohash = callPackage ../tools/security/psudohash { };
+   gqview = callPackage ../applications/graphics/gqview { };
  
--  psensor = callPackage ../tools/system/psensor {
--    libXNVCtrl = linuxPackages.nvidia_x11.settings.libXNVCtrl;
--  };
+-  gmpc = callPackage ../applications/audio/gmpc { };
 -
-   pubs = callPackage ../tools/misc/pubs { };
+   gnomecast = callPackage ../applications/video/gnomecast { };
  
-   pulldown-cmark = callPackage ../tools/typesetting/pulldown-cmark { };
+   gnome-recipes = callPackage ../applications/misc/gnome-recipes { };

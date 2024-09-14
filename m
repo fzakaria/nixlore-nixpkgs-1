@@ -1,20 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aider-chat: fix build
-Date: Sat, 14 Sep 2024 08:05:39 +0000
-Message-ID: <341760.c2350903231@nixpkgs.nixlore.dev>
-In-Reply-To: <341760@nixpkgs.nixlore.dev>
-References: <341760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] auth0-cli: 1.4.0 -> 1.5.0
+Date: Sat, 14 Sep 2024 08:07:09 +0000
+Message-ID: <341593.r2304404249@nixpkgs.nixlore.dev>
+In-Reply-To: <341593@nixpkgs.nixlore.dev>
+References: <341593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341760#issuecomment-2350903231
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341593#pullrequestreview-2304404249
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341760` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Change looks good to me.
 
-- aider-chat
-- aider-chat.dist
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

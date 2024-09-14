@@ -1,71 +1,76 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.css-html-js-minify: refactor
-Date: Sat, 14 Sep 2024 11:32:59 +0000
-Message-ID: <341810.patch.302cf3818b7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.sphinx-material: refactor
+Date: Sat, 14 Sep 2024 11:33:00 +0000
+Message-ID: <341810.patch.36e343e8a113@nixpkgs.nixlore.dev>
 In-Reply-To: <341810@nixpkgs.nixlore.dev>
 References: <341810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341810/commits/302cf3818b7e3ca3035434b78378ad3c5903862b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341810/commits/36e343e8a113a454bf0d7e57216b77b072f065fe
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix build (https://hydra.nixos.org/build/271821834)
 ---
- .../css-html-js-minify/default.nix            | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+ .../sphinx-material/default.nix               | 20 ++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/css-html-js-minify/default.nix b/pkgs/development/python-modules/css-html-js-minify/default.nix
-index a1a26dd9eaa6..df6f74caa571 100644
---- a/pkgs/development/python-modules/css-html-js-minify/default.nix
-+++ b/pkgs/development/python-modules/css-html-js-minify/default.nix
-@@ -2,26 +2,36 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  distutils,
+diff --git a/pkgs/development/python-modules/sphinx-material/default.nix b/pkgs/development/python-modules/sphinx-material/default.nix
+index c7faabcd5d8d..752c15928d40 100644
+--- a/pkgs/development/python-modules/sphinx-material/default.nix
++++ b/pkgs/development/python-modules/sphinx-material/default.nix
+@@ -7,14 +7,16 @@
+   lxml,
+   python-slugify,
+   pythonOlder,
 +  setuptools,
-+  pythonOlder,
+   sphinx,
+   unidecode,
++  versioneer,
  }:
  
  buildPythonPackage rec {
-   pname = "css-html-js-minify";
-   version = "2.5.5";
+   pname = "sphinx-material";
+   version = "0.0.36";
 -  format = "setuptools";
 +  pyproject = true;
-+
-+  disabled = pythonOlder "3.9";
  
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "4a9f11f7e0496f5284d12111f3ba4ff5ff2023d12f15d195c9c48bd97013746c";
-+    hash = "sha256-Sp8R9+BJb1KE0SER87pP9f8gI9EvFdGVycSL2XATdGw=";
+   disabled = pythonOlder "3.7";
+ 
+@@ -24,7 +26,17 @@ buildPythonPackage rec {
+     hash = "sha256-7v9ffT3AFq8yuv33DGbmcdFch1Tb4GE9+9Yp++2RKGk=";
    };
  
--  doCheck = false; # Tests are useless and broken
+-  propagatedBuildInputs = [
++  postPatch = ''
++    # Remove vendorized versioneer.py
++    rm versioneer.py
++  '';
++
 +  build-system = [
-+    distutils
 +    setuptools
++    versioneer
 +  ];
 +
-+  # Tests are useless and broken
++  dependencies = [
+     sphinx
+     beautifulsoup4
+     python-slugify
+@@ -33,13 +45,15 @@ buildPythonPackage rec {
+     lxml
+   ];
+ 
+-  doCheck = false; # no tests
++  # Module has no tests
 +  doCheck = false;
  
-   pythonImportsCheck = [ "css_html_js_minify" ];
+   pythonImportsCheck = [ "sphinx_material" ];
  
    meta = with lib; {
-     description = "StandAlone Async cross-platform Minifier for the Web";
--    mainProgram = "css-html-js-minify";
-     homepage = "https://github.com/juancarlospaco/css-html-js-minify";
-     license = with licenses; [
-       gpl3Plus
-@@ -29,5 +39,6 @@ buildPythonPackage rec {
-       mit
-     ];
+     description = "Material-based, responsive theme inspired by mkdocs-material";
+     homepage = "https://bashtage.github.io/sphinx-material";
++    changelog = "https://github.com/bashtage/sphinx-material/releases/tag/v${version}";
+     license = licenses.mit;
      maintainers = with maintainers; [ FlorianFranzen ];
-+    mainProgram = "css-html-js-minify";
    };
- }

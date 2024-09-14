@@ -1,38 +1,43 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.coffea: add pytest-xdist to enable parallel testing
-Date: Sat, 14 Sep 2024 13:55:35 +0000
-Message-ID: <341839.patch.14ab2b349d1b@nixpkgs.nixlore.dev>
-In-Reply-To: <341839@nixpkgs.nixlore.dev>
-References: <341839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.{polars,lancedb,pylance}: update and fix
+Date: Sat, 14 Sep 2024 13:56:49 +0000
+Message-ID: <341606.c2351000894@nixpkgs.nixlore.dev>
+In-Reply-To: <341606@nixpkgs.nixlore.dev>
+References: <341606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341839/commits/14ab2b349d1b9dbbcf56aaa7c6f54fbbb9b41f99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341606#issuecomment-2351000894
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/coffea/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 341606` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/coffea/default.nix b/pkgs/development/python-modules/coffea/default.nix
-index b7713f9a025f..91e270c7046d 100644
---- a/pkgs/development/python-modules/coffea/default.nix
-+++ b/pkgs/development/python-modules/coffea/default.nix
-@@ -38,6 +38,7 @@
-   distributed,
-   pyinstrument,
-   pytestCheckHook,
-+  pytest-xdist,
- }:
- 
- buildPythonPackage rec {
-@@ -90,6 +91,7 @@ buildPythonPackage rec {
-     distributed
-     pyinstrument
-     pytestCheckHook
-+    pytest-xdist
-   ];
- 
-   pythonImportsCheck = [ "coffea" ];
+  18 packages failed to build:
+
+- python311Packages.graphrag
+- python311Packages.graphrag.dist
+- python311Packages.great-tables
+- python311Packages.great-tables.dist
+- python311Packages.jupysql
+- python311Packages.jupysql.dist
+- python311Packages.lancedb
+- python311Packages.lancedb.dist
+- python311Packages.pylance
+- python311Packages.pylance.dist
+- python312Packages.graphrag
+- python312Packages.graphrag.dist
+- python312Packages.great-tables
+- python312Packages.great-tables.dist
+- python312Packages.lancedb
+- python312Packages.lancedb.dist
+- python312Packages.pylance
+- python312Packages.pylance.dist
+
+  4 packages built:
+
+- python311Packages.polars
+- python311Packages.polars.dist
+- python312Packages.polars
+- python312Packages.polars.dist

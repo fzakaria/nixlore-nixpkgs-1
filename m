@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "idlip" <idlip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] you-have-mail-cli: init at 0.3.0
-Date: Sat, 14 Sep 2024 15:29:12 +0000
-Message-ID: <334403.merged.1726327752@nixpkgs.nixlore.dev>
-In-Reply-To: <334403@nixpkgs.nixlore.dev>
-References: <334403@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_swayimg_2.3_=E2=86=92_3.1?=
+Date: Sat, 14 Sep 2024 15:38:46 +0000
+Message-ID: <334142.c2351035983@nixpkgs.nixlore.dev>
+In-Reply-To: <334142@nixpkgs.nixlore.dev>
+References: <334142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334403
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334142#issuecomment-2351035983
+X-GitHub-Login: idlip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ea8aa25a19422de2c8ca86852f568a7df820bc4.
+Can be closed by #337114

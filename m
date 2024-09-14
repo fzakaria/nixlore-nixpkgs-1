@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvchecker: 2.14.1 -> 2.15.1
-Date: Sat, 14 Sep 2024 13:28:01 +0000
-Message-ID: <341790.merged.1726320481@nixpkgs.nixlore.dev>
-In-Reply-To: <341790@nixpkgs.nixlore.dev>
-References: <341790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ml-dtypes: 0.4.0 -> 0.5.0
+Date: Sat, 14 Sep 2024 13:31:48 +0000
+Message-ID: <341642.rc1759736977@nixpkgs.nixlore.dev>
+In-Reply-To: <341642.rc1759567475@nixpkgs.nixlore.dev>
+References: <341642@nixpkgs.nixlore.dev> <341642.rc1759567475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341790
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341642#discussion_r1759736977
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23819c0052409787c012fbad6649ed4fcdbce7f0.
+> diff --git a/pkgs/development/python-modules/ml-dtypes/default.nix b/pkgs/development/python-modules/ml-dtypes/default.nix
+> @@ -29,20 +32,21 @@ buildPythonPackage rec {
+> [...]
+> -      --replace "numpy~=1.26.0" "numpy" \
+> -      --replace "numpy==2.0.0rc1" "numpy" \
+> -      --replace "setuptools~=68.1.0" "setuptools"
+> +      --replace-fail "numpy>=1.21.2" "numpy" \
+> +      --replace-fail "numpy>=1.23.3" "numpy" \
+> +      --replace-fail "numpy>=1.26.0" "numpy" \
+> +      --replace-fail "numpy>=2.1.0" "numpy" \
+> +      --replace-fail "numpy~=2.0" "numpy" \
+
+Indeed, it works.

@@ -1,47 +1,105 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.dbt-common: 1.3.0 -> 1.8.0, python312Packages.dbt-adapters: 1.3.3 -> 1.6.0
-Date: Sat, 14 Sep 2024 21:45:08 +0000
-Message-ID: <341916@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.dbt-common: 1.3.0 -> 1.8.0
+Date: Sat, 14 Sep 2024 21:45:09 +0000
+Message-ID: <341916.patch.684fc6e79b83@nixpkgs.nixlore.dev>
+In-Reply-To: <341916@nixpkgs.nixlore.dev>
+References: <341916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341916/commits/684fc6e79b8365e9e99890e1150f81954459a3ab
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/dbt-labs/dbt-common/blob/1.8.0/CHANGELOG.md
 ---
+ .../python-modules/dbt-common/default.nix     | 35 +++++++++++--------
+ 1 file changed, 21 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341916
-base-commit: c60562f3643f6c1604cba0c7177834266bd35af9
+diff --git a/pkgs/development/python-modules/dbt-common/default.nix b/pkgs/development/python-modules/dbt-common/default.nix
+index bf9a93abafab..0bb43248db08 100644
+--- a/pkgs/development/python-modules/dbt-common/default.nix
++++ b/pkgs/development/python-modules/dbt-common/default.nix
+@@ -1,34 +1,37 @@
+ {
+   lib,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  hatchling,
+   agate,
++  buildPythonPackage,
+   colorama,
++  deepdiff,
++  fetchPypi,
++  hatchling,
+   isodate,
+   jinja2,
+   jsonschema,
+   mashumaro,
+   pathspec,
+   protobuf,
+-  python-dateutil,
+-  requests,
+-  typing-extensions,
+   pytest-mock,
+   pytest-xdist,
+   pytestCheckHook,
++  python-dateutil,
++  pythonOlder,
++  requests,
++  typing-extensions,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "dbt-common";
+-  version = "1.3.0";
++  version = "1.8.0";
+   pyproject = true;
+ 
+-  src = fetchFromGitHub {
+-    owner = "dbt-labs";
+-    repo = "dbt-common";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-3UjwQy257ks21fQV0uZNKu5EsuzjlIAEcVtRWkR9x/4=";
++  disabled = pythonOlder "3.8";
++
++  src = fetchPypi {
++    pname = "dbt_common";
++    inherit version;
++    hash = "sha256-ehZ+a3zznnWMY9NJx9LfRtkV1vHiIH0HEhsYWfMbmb4=";
+   };
+ 
+   build-system = [ hatchling ];
+@@ -38,6 +41,7 @@ buildPythonPackage rec {
+   dependencies = [
+     agate
+     colorama
++    deepdiff
+     isodate
+     jinja2
+     jsonschema
+@@ -49,7 +53,8 @@ buildPythonPackage rec {
+     typing-extensions
+   ] ++ mashumaro.optional-dependencies.msgpack;
+ 
+-  pythonImportsCheck = [ "dbt_common" ];
++  # Upstream stopped to tag the source fo rnow
++  doCheck = false;
+ 
+   nativeCheckInputs = [
+     pytest-mock
+@@ -57,10 +62,12 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
++  pythonImportsCheck = [ "dbt_common" ];
++
+   meta = {
+     description = "Shared common utilities for dbt-core and adapter implementations use";
+     homepage = "https://github.com/dbt-labs/dbt-common";
+-    changelog = "https://github.com/dbt-labs/dbt-common/blob/${src.rev}/CHANGELOG.md";
++    changelog = "https://github.com/dbt-labs/dbt-common/blob/${version}/CHANGELOG.md";
+     license = lib.licenses.asl20;
+     maintainers = [ ];
+   };

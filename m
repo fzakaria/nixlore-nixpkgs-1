@@ -1,53 +1,64 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Tomodachi94" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc/hooks/just: add documentation
-Date: Sat, 14 Sep 2024 16:14:01 +0000
-Message-ID: <341871@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc/hooks/just: add documentation
+Date: Sat, 14 Sep 2024 16:14:02 +0000
+Message-ID: <341871.patch.41b5974cb246@nixpkgs.nixlore.dev>
+In-Reply-To: <341871@nixpkgs.nixlore.dev>
+References: <341871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341871/commits/41b5974cb2469cdfc794160e6a6c9825b07b5bd8
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Introduced in #247147
 
 Part of #341479
-
-Requesting review from @alyssais, who added the setup hook.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ doc/hooks/index.md        |  1 +
+ doc/hooks/just.section.md | 23 +++++++++++++++++++++++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 doc/hooks/just.section.md
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341871
-base-commit: a601e334f4d32fcaf165879dc63602b4770c74a7
+diff --git a/doc/hooks/index.md b/doc/hooks/index.md
+index 42a6553344b2..b7de239c8b97 100644
+--- a/doc/hooks/index.md
++++ b/doc/hooks/index.md
+@@ -16,6 +16,7 @@ gdk-pixbuf.section.md
+ ghc.section.md
+ gnome.section.md
+ installShellFiles.section.md
++just.section.md
+ libiconv.section.md
+ libxml2.section.md
+ meson.section.md
+diff --git a/doc/hooks/just.section.md b/doc/hooks/just.section.md
+new file mode 100644
+index 000000000000..0eb4864ac74b
+--- /dev/null
++++ b/doc/hooks/just.section.md
+@@ -0,0 +1,23 @@
++# `just` {#just-hook}
++
++This setup hook attempts to use [the `just` command runner](https://just.systems/man/en/) to build, check, and install the package. The hook overrides `buildPhase`, `checkPhase`, and `installPhase` by default.
++
++[]{#just-hook-justFlags} The `justFlags` variable can be set to a list of strings to add additional flags passed to all invocations of `just`.
++
++## `buildPhase` {#just-hook-buildPhase}
++
++This phase attempts to invoke `just` with [the default recipe](https://just.systems/man/en/chapter_23.html).
++
++[]{#just-hook-dontUseJustBuild} This behavior can be disabled by setting `dontUseJustBuild` to `true`.
++
++## `checkPhase` {#just-hook-checkPhase}
++
++This phase attempts to invoke the `just test` recipe, if it is available. This can be overrided by setting `checkTarget` to a string.
++
++[]{#just-hook-dontUseJustCheck} This behavior can be disabled by setting `dontUseJustCheck` to `true`.
++
++## `installPhase` {#just-hook-installPhase}
++
++This phase attempts to invoke the `just install` recipe.
++
++[]{#just-hook-dontUseJustInstall} This behavior can be disabled by setting `dontUseJustInstall` to `true`.

@@ -1,17 +1,15 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python312Packages.aiogram: 3.12.0 -> 3.13.0
-Date: Sat, 14 Sep 2024 19:07:30 +0000
-Message-ID: <341517.r2305065546@nixpkgs.nixlore.dev>
+Date: Sat, 14 Sep 2024 19:07:59 +0000
+Message-ID: <341517.merged.1726340879@nixpkgs.nixlore.dev>
 In-Reply-To: <341517@nixpkgs.nixlore.dev>
 References: <341517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341517#pullrequestreview-2305065546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341517
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+Merged into master as 09df50469d1173d8af2bcb0d386c548ba13b921e.

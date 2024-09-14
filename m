@@ -1,93 +1,229 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] mtxclient: move to by-name and reformat
-Date: Sat, 14 Sep 2024 13:27:45 +0000
-Message-ID: <341831.patch.1b016ab476fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nheko: move to by-name and reformat
+Date: Sat, 14 Sep 2024 13:27:46 +0000
+Message-ID: <341831.patch.4312e5a93c75@nixpkgs.nixlore.dev>
 In-Reply-To: <341831@nixpkgs.nixlore.dev>
 References: <341831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341831/commits/1b016ab476fe6e07bdfe35c58153b1c28cb0845a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341831/commits/4312e5a93c75524c8f8bfe57eb74bbb25f5aaab8
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mt/mtxclient/package.nix         | 70 +++++++++++++++++++
- .../libraries/mtxclient/default.nix           | 65 -----------------
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 70 insertions(+), 67 deletions(-)
- create mode 100644 pkgs/by-name/mt/mtxclient/package.nix
- delete mode 100644 pkgs/development/libraries/mtxclient/default.nix
+ .../instant-messengers/nheko/default.nix      | 100 ------------------
+ pkgs/by-name/nh/nheko/package.nix             | 100 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 -
+ 3 files changed, 100 insertions(+), 102 deletions(-)
+ delete mode 100644 pkgs/applications/networking/instant-messengers/nheko/default.nix
+ create mode 100644 pkgs/by-name/nh/nheko/package.nix
 
-diff --git a/pkgs/by-name/mt/mtxclient/package.nix b/pkgs/by-name/mt/mtxclient/package.nix
+diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
+deleted file mode 100644
+index b60d68f2bc12..000000000000
+--- a/pkgs/applications/networking/instant-messengers/nheko/default.nix
++++ /dev/null
+@@ -1,100 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, cmake
+-, asciidoc
+-, pkg-config
+-, boost179
+-, cmark
+-, coeurl
+-, curl
+-, kdsingleapplication
+-, libevent
+-, libsecret
+-, lmdb
+-, lmdbxx
+-, mtxclient
+-, nlohmann_json
+-, olm
+-, qtbase
+-, qtimageformats
+-, qtkeychain
+-, qtmultimedia
+-, qttools
+-, qtwayland
+-, re2
+-, spdlog
+-, wrapQtAppsHook
+-, gst_all_1
+-, libnice
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "nheko";
+-  version = "0.12.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "Nheko-Reborn";
+-    repo = "nheko";
+-    rev = "v${version}";
+-    hash = "sha256-hQb+K8ogNj/s6ZO2kgS/sZZ35y4CwMeS3lVeMYNucYQ=";
+-  };
+-
+-  nativeBuildInputs = [
+-    asciidoc
+-    cmake
+-    lmdbxx
+-    pkg-config
+-    wrapQtAppsHook
+-  ];
+-
+-  buildInputs = [
+-    boost179
+-    cmark
+-    coeurl
+-    curl
+-    kdsingleapplication
+-    libevent
+-    libsecret
+-    lmdb
+-    mtxclient
+-    nlohmann_json
+-    olm
+-    qtbase
+-    qtimageformats
+-    qtkeychain
+-    qtmultimedia
+-    qttools
+-    qtwayland
+-    re2
+-    spdlog
+-  ]
+-  ++ (with gst_all_1; [
+-    gstreamer
+-    gst-plugins-base
+-    (gst-plugins-good.override { qt6Support = true; })
+-    gst-plugins-bad
+-    libnice
+-  ]);
+-
+-  cmakeFlags = [
+-    "-DCOMPILE_QML=ON" # see https://github.com/Nheko-Reborn/nheko/issues/389
+-  ];
+-
+-  preFixup = ''
+-    # add gstreamer plugins path to the wrapper
+-    qtWrapperArgs+=(--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0")
+-  '';
+-
+-  meta = with lib; {
+-    description = "Desktop client for the Matrix protocol";
+-    homepage = "https://github.com/Nheko-Reborn/nheko";
+-    license = licenses.gpl3Plus;
+-    mainProgram = "nheko";
+-    maintainers = with maintainers; [ ekleog fpletz rnhmjoj ];
+-    platforms = platforms.all;
+-    # Should be fixable if a higher clang version is used, see:
+-    # https://github.com/NixOS/nixpkgs/pull/85922#issuecomment-619287177
+-    broken = stdenv.hostPlatform.isDarwin;
+-  };
+-}
+diff --git a/pkgs/by-name/nh/nheko/package.nix b/pkgs/by-name/nh/nheko/package.nix
 new file mode 100644
-index 000000000000..2d47a07b2645
+index 000000000000..2e1bf3126d75
 --- /dev/null
-+++ b/pkgs/by-name/mt/mtxclient/package.nix
-@@ -0,0 +1,70 @@
++++ b/pkgs/by-name/nh/nheko/package.nix
+@@ -0,0 +1,100 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
 +  cmake,
++  asciidoc,
 +  pkg-config,
++  boost179,
++  cmark,
 +  coeurl,
 +  curl,
++  kdsingleapplication,
 +  libevent,
++  libsecret,
++  lmdb,
++  lmdbxx,
++  mtxclient,
 +  nlohmann_json,
 +  olm,
-+  openssl,
 +  re2,
 +  spdlog,
++  gst_all_1,
++  libnice,
++  qt6Packages,
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "mtxclient";
-+  version = "0.10.0";
++  pname = "nheko";
++  version = "0.12.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "Nheko-Reborn";
-+    repo = "mtxclient";
++    repo = "nheko";
 +    rev = "v${version}";
-+    hash = "sha256-luWcbYCv5OM3aidxiO7glqD+VYnCZMElZYaPKbtvMYI=";
++    hash = "sha256-hQb+K8ogNj/s6ZO2kgS/sZZ35y4CwMeS3lVeMYNucYQ=";
 +  };
 +
-+  postPatch = ''
-+    # See https://github.com/gabime/spdlog/issues/1897
-+    sed -i '1a add_compile_definitions(SPDLOG_FMT_EXTERNAL)' CMakeLists.txt
-+  '';
++  nativeBuildInputs = [
++    asciidoc
++    cmake
++    lmdbxx
++    pkg-config
++    qt6Packages.wrapQtAppsHook
++  ];
++
++  buildInputs =
++    [
++      boost179
++      cmark
++      coeurl
++      curl
++      kdsingleapplication
++      libevent
++      libsecret
++      lmdb
++      mtxclient
++      nlohmann_json
++      olm
++      qt6Packages.qtbase
++      qt6Packages.qtimageformats
++      qt6Packages.qtkeychain
++      qt6Packages.qtmultimedia
++      qt6Packages.qttools
++      qt6Packages.qtwayland
++      re2
++      spdlog
++    ]
++    ++ (with gst_all_1; [
++      gstreamer
++      gst-plugins-base
++      (gst-plugins-good.override { qt6Support = true; })
++      gst-plugins-bad
++      libnice
++    ]);
 +
 +  cmakeFlags = [
-+    # Network requiring tests can't be disabled individually:
-+    # https://github.com/Nheko-Reborn/mtxclient/issues/22
-+    "-DBUILD_LIB_TESTS=OFF"
-+    "-DBUILD_LIB_EXAMPLES=OFF"
++    "-DCOMPILE_QML=ON" # see https://github.com/Nheko-Reborn/nheko/issues/389
 +  ];
 +
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    coeurl
-+    curl
-+    libevent
-+    nlohmann_json
-+    olm
-+    openssl
-+    re2
-+    spdlog
-+  ];
++  preFixup = ''
++    # add gstreamer plugins path to the wrapper
++    qtWrapperArgs+=(--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0")
++  '';
 +
 +  meta = with lib; {
-+    description = "Client API library for the Matrix protocol";
-+    homepage = "https://github.com/Nheko-Reborn/mtxclient";
-+    license = licenses.mit;
++    description = "Desktop client for the Matrix protocol";
++    homepage = "https://github.com/Nheko-Reborn/nheko";
++    license = licenses.gpl3Plus;
++    mainProgram = "nheko";
 +    maintainers = with maintainers; [
++      ekleog
 +      fpletz
-+      pstn
 +      rnhmjoj
 +    ];
 +    platforms = platforms.all;
@@ -96,87 +232,16 @@ index 000000000000..2d47a07b2645
 +    broken = stdenv.hostPlatform.isDarwin;
 +  };
 +}
-diff --git a/pkgs/development/libraries/mtxclient/default.nix b/pkgs/development/libraries/mtxclient/default.nix
-deleted file mode 100644
-index 35d0f55675fe..000000000000
---- a/pkgs/development/libraries/mtxclient/default.nix
-+++ /dev/null
-@@ -1,65 +0,0 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, cmake
--, pkg-config
--, coeurl
--, curl
--, libevent
--, nlohmann_json
--, olm
--, openssl
--, re2
--, spdlog
--}:
--
--stdenv.mkDerivation rec {
--  pname = "mtxclient";
--  version = "0.10.0";
--
--  src = fetchFromGitHub {
--    owner = "Nheko-Reborn";
--    repo = "mtxclient";
--    rev = "v${version}";
--    hash = "sha256-luWcbYCv5OM3aidxiO7glqD+VYnCZMElZYaPKbtvMYI=";
--  };
--
--  postPatch = ''
--    # See https://github.com/gabime/spdlog/issues/1897
--    sed -i '1a add_compile_definitions(SPDLOG_FMT_EXTERNAL)' CMakeLists.txt
--  '';
--
--  cmakeFlags = [
--    # Network requiring tests can't be disabled individually:
--    # https://github.com/Nheko-Reborn/mtxclient/issues/22
--    "-DBUILD_LIB_TESTS=OFF"
--    "-DBUILD_LIB_EXAMPLES=OFF"
--  ];
--
--  nativeBuildInputs = [
--    cmake
--    pkg-config
--  ];
--
--  buildInputs = [
--    coeurl
--    curl
--    libevent
--    nlohmann_json
--    olm
--    openssl
--    re2
--    spdlog
--  ];
--
--  meta = with lib; {
--    description = "Client API library for the Matrix protocol";
--    homepage = "https://github.com/Nheko-Reborn/mtxclient";
--    license = licenses.mit;
--    maintainers = with maintainers; [ fpletz pstn rnhmjoj ];
--    platforms = platforms.all;
--    # Should be fixable if a higher clang version is used, see:
--    # https://github.com/NixOS/nixpkgs/pull/85922#issuecomment-619287177
--    broken = stdenv.hostPlatform.isDarwin;
--  };
--}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1bec0857df1a..c6ccf48da478 100644
+index c6ccf48da478..0524c9849c44 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -22160,8 +22160,6 @@ with pkgs;
+@@ -31589,8 +31589,6 @@ with pkgs;
  
-   mtpfs = callPackage ../tools/filesystems/mtpfs { };
+   ngt = callPackage ../development/libraries/ngt { };
  
--  mtxclient = callPackage ../development/libraries/mtxclient { };
+-  nheko = qt6Packages.callPackage ../applications/networking/instant-messengers/nheko { };
 -
-   mu = callPackage ../tools/networking/mu { };
+   notepad-next = libsForQt5.callPackage ../applications/editors/notepad-next { };
  
-   mueval = callPackage ../development/tools/haskell/mueval { };
+   notepadqq = libsForQt5.callPackage ../applications/editors/notepadqq { };

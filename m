@@ -1,17 +1,27 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] Handling multiple versions of CUDA libraries in the same closure
-Date: Sat, 14 Sep 2024 21:17:30 +0000
-Message-ID: <341650.c2351158310@nixpkgs.nixlore.dev>
-In-Reply-To: <341650@nixpkgs.nixlore.dev>
-References: <341650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nheko: clean up
+Date: Sat, 14 Sep 2024 21:23:00 +0000
+Message-ID: <341831.rc1759826458@nixpkgs.nixlore.dev>
+In-Reply-To: <341831.rc1759745813@nixpkgs.nixlore.dev>
+References: <341831@nixpkgs.nixlore.dev> <341831.rc1759745813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341650#issuecomment-2351158310
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341831#discussion_r1759826458
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is the thought that CUDA libraries are loading in a non-predictable fashion due to the use of dlopen or some source of non-determinism effecting the dynamic linker /lib/ld-linux.so.2?
+> diff --git a/pkgs/by-name/nh/nheko/package.nix b/pkgs/by-name/nh/nheko/package.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +      curl
+> +      kdsingleapplication
+> +      libevent
+> +      libsecret
+> +      lmdb
+> +      mtxclient
+> +      nlohmann_json
+> +      # See discussion at https://github.com/Nheko-Reborn/nheko/issues/1786
 
-That's my understanding. Other uses should be explicit in RUNPATH/RPATH.
+Using NixOS does not imply knowledge of the internals of a chat program or cryptography.

@@ -1,124 +1,105 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] gnome-dictionary: remove
-Date: Sat, 14 Sep 2024 13:47:40 +0000
-Message-ID: <341837.patch.9af58a2f4f71@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] psensor: remove
+Date: Sat, 14 Sep 2024 13:47:41 +0000
+Message-ID: <341837.patch.8d9d116f351d@nixpkgs.nixlore.dev>
 In-Reply-To: <341837@nixpkgs.nixlore.dev>
 References: <341837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341837/commits/9af58a2f4f7114954d6689290b2adf34efe6e895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341837/commits/8d9d116f351dba71e459a0ddf40d8d7b76d54704
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gn/gnome-dictionary/package.nix | 86 --------------------
- pkgs/top-level/aliases.nix                   |  1 +
- 2 files changed, 1 insertion(+), 86 deletions(-)
- delete mode 100644 pkgs/by-name/gn/gnome-dictionary/package.nix
+ pkgs/tools/system/psensor/default.nix | 51 ---------------------------
+ pkgs/top-level/aliases.nix            |  1 +
+ pkgs/top-level/all-packages.nix       |  4 ---
+ 3 files changed, 1 insertion(+), 55 deletions(-)
+ delete mode 100644 pkgs/tools/system/psensor/default.nix
 
-diff --git a/pkgs/by-name/gn/gnome-dictionary/package.nix b/pkgs/by-name/gn/gnome-dictionary/package.nix
+diff --git a/pkgs/tools/system/psensor/default.nix b/pkgs/tools/system/psensor/default.nix
 deleted file mode 100644
-index f0b600f58dc1..000000000000
---- a/pkgs/by-name/gn/gnome-dictionary/package.nix
+index 3d0fa0d62ac2..000000000000
+--- a/pkgs/tools/system/psensor/default.nix
 +++ /dev/null
-@@ -1,86 +0,0 @@
+@@ -1,51 +0,0 @@
 -{ stdenv
 -, lib
 -, fetchurl
--, fetchpatch
--, meson
--, ninja
 -, pkg-config
--, desktop-file-utils
--, appstream-glib
--, libxslt
--, libxml2
--, gettext
--, itstool
--, wrapGAppsHook3
--, docbook_xsl
--, docbook_xml_dtd_43
--, gnome
--, adwaita-icon-theme
+-, lm_sensors
+-, libgtop
+-, libatasmart
 -, gtk3
--, glib
--, gsettings-desktop-schemas
+-, libnotify
+-, udisks2
+-, libXNVCtrl
+-, wrapGAppsHook3
+-, libappindicator
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "gnome-dictionary";
--  version = "40.0";
+-  pname = "psensor";
+-
+-  version = "1.2.1";
 -
 -  src = fetchurl {
--    url = "mirror://gnome/sources/gnome-dictionary/${lib.versions.major version}/gnome-dictionary-${version}.tar.xz";
--    hash = "sha256-LmUMKkzqjMTQLUpYPEVsu8nRhx6RjH3E3ggd7R2DDbU=";
+-    url = "https://wpitchoune.net/psensor/files/psensor-${version}.tar.gz";
+-    sha256 = "1ark901va79gfq5p8h8dqypjgm3f8crmj37520q3slwz2rfphkq8";
 -  };
 -
--  patches = [
--    # Fix test dependencies with meson 0.57, can be removed on next bump
--    # We need to explicitly depend on the generated files.
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/Archive/gnome-dictionary/-/commit/87c026cfe4acbcfc62d15950f88a71d8d9678c7e.patch";
--      hash = "sha256-tKesWeOK3OqOxrXm4dZvCZHHdTD7AQbYDjtYDCsLd3A=";
--    })
--    # Fix build with meson 0.61, can be removed on next bump
--    # data/appdata/meson.build:3:5: ERROR: Function does not take positional arguments.
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/Archive/gnome-dictionary/-/commit/cf3f8a67cd6f3059c555ed9cf0f5fba10abb7f68.patch";
--      hash = "sha256-cIRM6ACqsnEo2JWYvr6EBye5o0BudugZMShCe1U5hz8=";
--    })
--  ];
--
--  nativeBuildInputs = [
--    meson
--    ninja
--    pkg-config
--    wrapGAppsHook3
--    libxml2
--    gettext
--    itstool
--    desktop-file-utils
--    appstream-glib
--    libxslt
--    docbook_xsl
--    docbook_xml_dtd_43
--  ];
+-  nativeBuildInputs = [ pkg-config wrapGAppsHook3 ];
 -
 -  buildInputs = [
+-    lm_sensors
+-    libgtop
+-    libatasmart
 -    gtk3
--    glib
--    gsettings-desktop-schemas
--    adwaita-icon-theme
+-    libnotify
+-    udisks2
+-    libappindicator
 -  ];
 -
--  doCheck = true;
--
--  passthru = {
--    updateScript = gnome.updateScript {
--      packageName = "gnome-dictionary";
--    };
--  };
+-  preConfigure = ''
+-    NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -I${libXNVCtrl}/include -Wno-error"
+-    NIX_LDFLAGS="$NIX_LDFLAGS -L${libXNVCtrl}/lib"
+-  '';
 -
 -  meta = with lib; {
--    homepage = "https://gitlab.gnome.org/Archive/gnome-dictionary";
--    description = "Dictionary is the GNOME application to look up definitions";
--    mainProgram = "gnome-dictionary";
+-    description = "Graphical hardware monitoring application for Linux";
+-    homepage = "https://wpitchoune.net/psensor/";
+-    license = licenses.mit;
+-    platforms = platforms.linux;
 -    maintainers = [ ];
--    license = licenses.gpl2;
--    platforms = platforms.unix;
+-    mainProgram = "psensor";
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 08ef844b4c5f..7a416164e879 100644
+index 7a416164e879..9caad6509e41 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -564,6 +564,7 @@ mapAliases ({
-   gnatcoll-xref     = gnatPackages.gnatcoll-xref; # Added 2024-02-25
-   gnatcoll-db2ada   = gnatPackages.gnatcoll-db2ada; # Added 2024-02-25
-   gnatinspect = gnatPackages.gnatinspect; # Added 2024-02-25
-+  gnome-dictionary = throw "'gnome-dictionary' has been removed as it has been archived upstream. Consider using 'wordbook' instead"; # Added 2024-09-14
-   gnome-firmware-updater = gnome-firmware; # added 2022-04-14
-   gnome-hexgl = throw "'gnome-hexgl' has been removed due to lack of maintenance upstream"; # Added 2024-09-14
-   gnome-passwordsafe = gnome-secrets; # added 2022-01-30
+@@ -1282,6 +1282,7 @@ mapAliases ({
+   protonup = protonup-ng; # Added 2022-11-06
+   proxmark3-rrg = proxmark3; # Added 2023-07-25
+   proxmark3-unstable = throw "removed in favor of rfidresearchgroup fork"; # Added 2023-07-25
++  psensor = throw "'psensor' has been removed due to lack of maintenance upstream. Consider using 'mission-center', 'resources' or 'monitorets' instead"; # Added 2024-09-14
+   pyls-black = throw "pyls-black has been removed from nixpkgs. Use python-lsp-black instead."; # Added 2023-01-09
+   pyls-mypy = throw "pyls-mypy has been removed from nixpkgs. Use pylsp-mypy instead."; # Added 2023-01-09
+   pygmentex = throw "'pygmentex' has been renamed to/replaced by 'texlive.bin.pygmentex'"; # Converted to throw 2023-09-10
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index da9beb6548b8..0b0110bd8bfe 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11682,10 +11682,6 @@ with pkgs;
+ 
+   psudohash = callPackage ../tools/security/psudohash { };
+ 
+-  psensor = callPackage ../tools/system/psensor {
+-    libXNVCtrl = linuxPackages.nvidia_x11.settings.libXNVCtrl;
+-  };
+-
+   pubs = callPackage ../tools/misc/pubs { };
+ 
+   pulldown-cmark = callPackage ../tools/typesetting/pulldown-cmark { };

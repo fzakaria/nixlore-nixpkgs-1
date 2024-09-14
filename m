@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rawkode" <rawkode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] power-profiles-daemon: 0.22 -> 0.23
-Date: Sat, 14 Sep 2024 10:42:12 +0000
-Message-ID: <341800.patch.85b0872fc926@nixpkgs.nixlore.dev>
-In-Reply-To: <341800@nixpkgs.nixlore.dev>
-References: <341800@nixpkgs.nixlore.dev>
+Subject: 1password unable to build
+Date: Sat, 14 Sep 2024 10:42:26 +0000
+Message-ID: <341801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341800/commits/85b0872fc926c0389f1b2e59cbb3afd57659b5b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341801
+X-GitHub-Login: rawkode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/power-profiles-daemon/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/by-name/po/power-profiles-daemon/package.nix b/pkgs/by-name/po/power-profiles-daemon/package.nix
-index 94028f106eab..7908e0e7b726 100644
---- a/pkgs/by-name/po/power-profiles-daemon/package.nix
-+++ b/pkgs/by-name/po/power-profiles-daemon/package.nix
-@@ -29,7 +29,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "power-profiles-daemon";
--  version = "0.22";
-+  version = "0.23";
- 
-   outputs = [
-     "out"
-@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "upower";
-     repo = "power-profiles-daemon";
-     rev = finalAttrs.version;
--    hash = "sha256-NzaneS/Za73HSK2abBZNmP+ZPbhIG+JXfBTPHm2vBeU=";
-+    hash = "sha256-kX8adu+GXxkaHtARUKp51K3Jf9xO+l12vctsJzIavyM=";
-   };
- 
-   nativeBuildInputs =
+This only happens on unstable.
+
+```
+❯ nix log /nix/store/x4s8fbgb14l2jqx2hq1si98bnxsi7r0q-security-wrapper-1Password-BrowserSupport-x86_64-unknown-linux-musl.drv
+warning: The interpretation of store paths arguments ending in `.drv` recently changed. If this command is now failing try again with '/nix/store/x4s8fbgb14l2jqx2hq1si98bnxsi7r0q-security-wrapper-1Password-BrowserSupport-x86_64-unknown-linux-musl.drv^*'
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: configurePhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+no configure script, doing nothing
+Running phase: buildPhase
+@nix { "action": "setPhase", "phase": "buildPhase" }
+no Makefile or custom buildPhase, doing nothing
+Running phase: installPhase
+@nix { "action": "setPhase", "phase": "installPhase" }
+/nix/store/kgc6yccw7qf063fyjjjql4qk4mnmscdd-x86_64-unknown-linux-musl-gcc-wrapper-13.3.0/bin/x86_64-unknown-linux-musl-gcc: line 182: NIX_LDFLAGS_BEFORE_x86_64_unknown_linux_musl: unbound variable
+```
+
+### Steps To Reproduce
+
+```nix
+programs._1password.enable = true;
+programs._1password-gui = {
+  enable = true;
+  package = pkgs._1password-gui;
+  polkitPolicyOwners = [ cfg.username ];
+};
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/341801

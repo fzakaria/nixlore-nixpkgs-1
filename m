@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lurk: 0.3.6 -> 0.3.7
+Subject: [PATCH 1/1] trurl: 0.14 -> 0.15.1
 Date: Sat, 14 Sep 2024 15:30:48 +0000
-Message-ID: <341860.patch.2495369d2b7d@nixpkgs.nixlore.dev>
-In-Reply-To: <341860@nixpkgs.nixlore.dev>
-References: <341860@nixpkgs.nixlore.dev>
+Message-ID: <341861.patch.5ba756691ac3@nixpkgs.nixlore.dev>
+In-Reply-To: <341861@nixpkgs.nixlore.dev>
+References: <341861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341860/commits/2495369d2b7d80458aee58217f4cd1fadf85a8a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341861/commits/5ba756691ac3bf970ec5c38c8feb5fd9261e101a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/lurk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/trurl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/lurk/default.nix b/pkgs/development/tools/lurk/default.nix
-index e82445b8a7f4..b9c8dcb36abc 100644
---- a/pkgs/development/tools/lurk/default.nix
-+++ b/pkgs/development/tools/lurk/default.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/tools/networking/trurl/default.nix b/pkgs/tools/networking/trurl/default.nix
+index eb05a666b42e..4e6cf705a741 100644
+--- a/pkgs/tools/networking/trurl/default.nix
++++ b/pkgs/tools/networking/trurl/default.nix
+@@ -2,13 +2,13 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "lurk";
--  version = "0.3.6";
-+  version = "0.3.7";
+ stdenv.mkDerivation rec {
+   pname = "trurl";
+-  version = "0.14";
++  version = "0.15.1";
  
    src = fetchFromGitHub {
-     owner = "jakwai01";
+     owner = "curl";
      repo = pname;
-     rev = "v${version}";
--    hash = "sha256-u37q5AJe6zsPNe5L+k3uVP7r92X4v3qhApPKYndZif4=";
-+    hash = "sha256-99WdRyE2avoH5Ea277Dx/HNcOdWxOamR41W7dQQadpo=";
+     rev = "${pname}-${version}";
+-    hash = "sha256-BzsDvEsUntVwTPY/+kIKOhznDIabfioT2y4cofD+eTg=";
++    hash = "sha256-moSoNPlJez/oYAbNMcx9IvKtNuNSJaR97ZkSTCHVzMY=";
    };
  
--  cargoHash = "sha256-1hKyrlCDsOe+F88lg4+I5JMxG44CN2MOLi4GlaDBctk=";
-+  cargoHash = "sha256-BUIMtJCzK//bZuvn9iptBd7lVMGyWFNJ/0oTfwPu0DE=";
- 
-   postPatch = ''
-     substituteInPlace src/lib.rs \
+   outputs = [ "out" "dev" "man" ];

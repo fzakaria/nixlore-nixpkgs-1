@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_modules/noXLibs:_rework_description_to_better_r?= =?utf-8?q?eflect_what_the_module=E2=80=A6?=
-Date: Sat, 14 Sep 2024 20:05:23 +0000
-Message-ID: <341682.closed.1726344323@nixpkgs.nixlore.dev>
-In-Reply-To: <341682@nixpkgs.nixlore.dev>
-References: <341682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.bc-detect-secrets: 1.5.15 -> 1.5.16
+Date: Sat, 14 Sep 2024 20:05:31 +0000
+Message-ID: <341908.c2351131921@nixpkgs.nixlore.dev>
+In-Reply-To: <341908@nixpkgs.nixlore.dev>
+References: <341908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341682
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341908#issuecomment-2351131921
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 341908` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- checkov
+- checkov.dist
+- python311Packages.bc-detect-secrets
+- python311Packages.bc-detect-secrets.dist
+- python312Packages.bc-detect-secrets
+- python312Packages.bc-detect-secrets.dist

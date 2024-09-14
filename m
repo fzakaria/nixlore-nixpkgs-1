@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vendir: 0.41.1 -> 0.42.0
-Date: Sat, 14 Sep 2024 06:56:11 +0000
-Message-ID: <341759.patch.4bf2deea67d5@nixpkgs.nixlore.dev>
-In-Reply-To: <341759@nixpkgs.nixlore.dev>
-References: <341759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] itstool: fix cross
+Date: Sat, 14 Sep 2024 07:07:49 +0000
+Message-ID: <341556.r2304396189@nixpkgs.nixlore.dev>
+In-Reply-To: <341556@nixpkgs.nixlore.dev>
+References: <341556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341759/commits/4bf2deea67d5da02c6fc582c6fd1c8a5a22d517f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341556#pullrequestreview-2304396189
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/vendir/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/vendir/default.nix b/pkgs/development/tools/vendir/default.nix
-index 8f09efcf8083..2e53aa6d35fa 100644
---- a/pkgs/development/tools/vendir/default.nix
-+++ b/pkgs/development/tools/vendir/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "vendir";
--  version = "0.41.1";
-+  version = "0.42.0";
- 
-   src = fetchFromGitHub {
-     owner = "vmware-tanzu";
-     repo = "carvel-vendir";
-     rev = "v${version}";
--    sha256 = "sha256-kWmv5ALEVSwJP47JuSNsAsMS+qaZbUgFtayE3nIEIFE=";
-+    sha256 = "sha256-/lbCSZZQensoPQbzs3ZC3H02CE6V/eOruiqPRS5vlTE=";
-   };
- 
-   vendorHash = null;
+I'd like to see
+
+> Fixes configure: error: Python module libxml2 is needed to run this package, for e.g. nix build .#pkgsCross.aarch64-multiplatform.itstool.
+
+in the commit message as well, because that's what goes into git. But it's not a blocker.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

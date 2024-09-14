@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MathiasSven" <MathiasSven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] circt: 1.84.0 -> 1.86.0
-Date: Sat, 14 Sep 2024 23:16:38 +0000
-Message-ID: <341932.patch.091353d722a1@nixpkgs.nixlore.dev>
-In-Reply-To: <341932@nixpkgs.nixlore.dev>
-References: <341932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gimp: Fix AVIF/HEIC support
+Date: Sat, 14 Sep 2024 23:24:18 +0000
+Message-ID: <341914.c2351215746@nixpkgs.nixlore.dev>
+In-Reply-To: <341914@nixpkgs.nixlore.dev>
+References: <341914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341932/commits/091353d722a14745dc3ec7ac594ceeb93b565841
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341914#issuecomment-2351215746
+X-GitHub-Login: MathiasSven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/circt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Perhaps we can use this PR to also enable support for HEIC files by adding `libde265` and `x265` to `buildInputs`.
+> 
+> Additionally, it would be great if you could rebase your PR on a recent revision of `master` to ease reviewing this locally, as this branch is currently about 60000 commits behind 👀
 
-diff --git a/pkgs/development/compilers/circt/default.nix b/pkgs/development/compilers/circt/default.nix
-index 0d70a64a2173..493a42613584 100644
---- a/pkgs/development/compilers/circt/default.nix
-+++ b/pkgs/development/compilers/circt/default.nix
-@@ -18,12 +18,12 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "circt";
--  version = "1.84.0";
-+  version = "1.86.0";
-   src = fetchFromGitHub {
-     owner = "llvm";
-     repo = "circt";
-     rev = "firtool-${version}";
--    hash = "sha256-9GOn0wnFQ9JidLf5qpz2xG0lf+cCqKMvZnAy4JDCFu4=";
-+    hash = "sha256-xV7vu3zdWBXgnCCUN9ge1GZemo0prmpQrZ1np86i3jI=";
-     fetchSubmodules = true;
-   };
- 
+Apologies, even for a small change like that I should have rebased! 
+
+Also, I tested against `sample1.heic` at https://filesampleshub.com/download/image/heic/sample1.heic, and it seems to work for `heic` files as well even without those, but perhaps they should be added anyway?
+
+> I wasn't able to make this work.
+
+That is actually the exact same image I tried using. I my case it worked fine, but more to your point about rebasing, I tried building it again on top of the master and now it indeed no longer works for both AVIF & HEIC.
+
+Nothing changed on `.../gimp/default.nix` between those 60000 commits (outside `meta.description`), so I am not sure what the problem is.

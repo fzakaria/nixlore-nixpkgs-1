@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] materialgram: 5.4.1.1 -> 5.5.4.1
-Date: Sat, 14 Sep 2024 14:40:51 +0000
-Message-ID: <341458.merged.1726324851@nixpkgs.nixlore.dev>
-In-Reply-To: <341458@nixpkgs.nixlore.dev>
-References: <341458@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking] Undocumented setup hooks
+Date: Sat, 14 Sep 2024 14:44:44 +0000
+Message-ID: <341479.c2351016775@nixpkgs.nixlore.dev>
+In-Reply-To: <341479@nixpkgs.nixlore.dev>
+References: <341479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341458
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341479#issuecomment-2351016775
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99f0ff6304ad7ce83c2ecfcb1210e0dafc045d68.
+> Many of the setup hooks just "do something", but don't provide any config option. Is it really worth documenting those?
+
+I think it is, though I'm interested in the opinions to the contrary. Setup hooks can introduce [surprising behavior](https://en.wikipedia.org/wiki/Principle_of_least_astonishment) (hopefully a good and wanted surprise, but still a surprise unless they already know about the hook). In my opinion, surprising behavior should always be documented.

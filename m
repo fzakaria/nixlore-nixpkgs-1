@@ -1,17 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Coda-Coda" <Coda-Coda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nexusmods-app: 0.4.1 -> 0.6.1
-Date: Fri, 13 Sep 2024 12:48:22 +0000
-Message-ID: <331150.c2348880658@nixpkgs.nixlore.dev>
-In-Reply-To: <331150@nixpkgs.nixlore.dev>
-References: <331150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lean4: 4.9.0 -> 4.9.1
+Date: Sat, 14 Sep 2024 01:53:42 +0000
+Message-ID: <331445.c2350776670@nixpkgs.nixlore.dev>
+In-Reply-To: <331445@nixpkgs.nixlore.dev>
+References: <331445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331150#issuecomment-2348880658
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331445#issuecomment-2350776670
+X-GitHub-Login: Coda-Coda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Otherwise the best option is to just document that these manual migration steps are necessary as upstream haven't added anything to handle these version migrations on their own.
-
-Where should this kinda thing be documented? Is `meta.longDescription` appropriate for this? Presumably wiki articles are also a good place for less formal documentation :thinking:
+Is it normal for it to take over 5 days in the queue for aarch64-darwin?
+![image](https://github.com/user-attachments/assets/f80c2f12-3bf7-40b9-8433-cddde8d7e319)
+See: https://github.com/NixOS/nixpkgs/pull/331445/checks?check_run_id=29832095883

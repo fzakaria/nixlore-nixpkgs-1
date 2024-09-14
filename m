@@ -1,13 +1,13 @@
-From: "endocrimes" <endocrimes@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/samba: migrate to structural settings (RFC42)
-Date: Fri, 13 Sep 2024 21:59:43 +0000
-Message-ID: <302681.rc1759558934@nixpkgs.nixlore.dev>
-In-Reply-To: <302681.patch.5eace9419485@nixpkgs.nixlore.dev>
-References: <302681@nixpkgs.nixlore.dev> <302681.patch.5eace9419485@nixpkgs.nixlore.dev>
+Date: Sat, 14 Sep 2024 08:27:24 +0000
+Message-ID: <302681.rc1759696063@nixpkgs.nixlore.dev>
+In-Reply-To: <302681.rc1759558934@nixpkgs.nixlore.dev>
+References: <302681@nixpkgs.nixlore.dev> <302681.rc1759558934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302681#discussion_r1759558934
-X-GitHub-Login: endocrimes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302681#discussion_r1759696063
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,12 @@ Content-Transfer-Encoding: 8bit
 > -    };
 > +  settingsFormat = pkgs.formats.ini { };
 
-Samba settings aren't strict INI so this breaks things - specifically configuring extensions like `fruit:appl = yes` for enabling the Darwin compatibility layer.
+Hello! Thank you for the feedback.
+
+Could you provide an example where this configuration isn’t working as expected, please?
+
+To configure `fruit:appl = yes` for `vfs_fruit`, you can use this syntax:
+
+```nix
+services.samba.settings.global."fruit:appl" = "yes";
+```

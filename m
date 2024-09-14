@@ -1,27 +1,25 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] qemu: fix static build
-Date: Sat, 14 Sep 2024 18:35:06 +0000
-Message-ID: <333923.rc1759788041@nixpkgs.nixlore.dev>
-In-Reply-To: <333923.rc1759769749@nixpkgs.nixlore.dev>
-References: <333923@nixpkgs.nixlore.dev> <333923.rc1759769749@nixpkgs.nixlore.dev>
+Date: Sat, 14 Sep 2024 19:45:31 +0000
+Message-ID: <333923.rc1759798559@nixpkgs.nixlore.dev>
+In-Reply-To: <333923.rc1759769003@nixpkgs.nixlore.dev>
+References: <333923@nixpkgs.nixlore.dev> <333923.rc1759769003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333923#discussion_r1759788041
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333923#discussion_r1759798559
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dtc/default.nix b/pkgs/development/compilers/dtc/default.nix
-> @@ -110,11 +110,23 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      # hostPlatform binaries during the configurePhase.
->      (with stdenv; buildPlatform.canExecute hostPlatform);
->  
-> +  strictDeps = true;
+> diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+> @@ -143,6 +148,10 @@ stdenv.mkDerivation (finalAttrs: {
+>        sha256 = "sha256-oC+bRjEHixv1QEFO9XAm4HHOwoiT+NkhknKGPydnZ5E=";
+>        revert = true;
+>      })
 > +
-> +  nativeCheckInputs = [ pkg-config ];
-> +  preCheck = ''
-> +    # remove on next release: https://github.com/dgibson/dtc/commit/dcef5f834ea34bcb9f8d0e86db1268fde52ead77
+> +    # qemu defined a crc32c function which clashes with one in libblkid when
+> +    # building statically
+> +    ./static_build_crc32c_duplicate_definition.patch
 
-In that case this is fine by mee.
+At the very least, this patch should be a `lib.lists.optional` conditional that checks for the static build. There's no need to enable this on every QEMU build.

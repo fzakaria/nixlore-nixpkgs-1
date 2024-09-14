@@ -1,42 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.fastcore: 1.7.5 -> 1.7.8
-Date: Sat, 14 Sep 2024 10:55:50 +0000
-Message-ID: <341789.c2350950992@nixpkgs.nixlore.dev>
-In-Reply-To: <341789@nixpkgs.nixlore.dev>
-References: <341789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove executable bit from .nix files
+Date: Sat, 14 Sep 2024 11:02:46 +0000
+Message-ID: <341771.r2304427776@nixpkgs.nixlore.dev>
+In-Reply-To: <341771@nixpkgs.nixlore.dev>
+References: <341771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341789#issuecomment-2350950992
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341771#pullrequestreview-2304427776
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341789` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  24 packages built:
+`maintainers/scripts/update.nix` is a script but it currently does not have a shebang.
 
-- ghdorker
-- ghdorker.dist
-- python311Packages.execnb
-- python311Packages.execnb.dist
-- python311Packages.fastai
-- python311Packages.fastai.dist
-- python311Packages.fastcore
-- python311Packages.fastcore.dist
-- python311Packages.fastdownload
-- python311Packages.fastdownload.dist
-- python311Packages.ghapi
-- python311Packages.ghapi.dist
-- python311Packages.nbdev
-- python311Packages.nbdev.dist
-- python312Packages.execnb
-- python312Packages.execnb.dist
-- python312Packages.fastcore
-- python312Packages.fastcore.dist
-- python312Packages.fastdownload
-- python312Packages.fastdownload.dist
-- python312Packages.ghapi
-- python312Packages.ghapi.dist
-- python312Packages.nbdev
-- python312Packages.nbdev.dist
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>

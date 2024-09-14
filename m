@@ -1,17 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Emacs: use --replace-warn instead of deprecated --replace
-Date: Sat, 14 Sep 2024 02:17:06 +0000
-Message-ID: <341656.c2350788135@nixpkgs.nixlore.dev>
-In-Reply-To: <341656@nixpkgs.nixlore.dev>
-References: <341656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiostreammagic: 2.2.5 -> 2.3.0
+Date: Sat, 14 Sep 2024 02:20:35 +0000
+Message-ID: <341627.r2304353769@nixpkgs.nixlore.dev>
+In-Reply-To: <341627@nixpkgs.nixlore.dev>
+References: <341627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341656#issuecomment-2350788135
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341627#pullrequestreview-2304353769
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Some changes touch the `make-emacs` code.
+Approved.
 
-I skimmed through the third commit "[wip] emacs30: init" and it seems factoring out changes about `--replace-fail` into another PR targeting staging is enough to avoid the massive rebuilds of this PR.
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

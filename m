@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] tetrio-plus: split into seperate derivation
-Date: Sat, 14 Sep 2024 18:26:18 +0000
-Message-ID: <341251.c2351093423@nixpkgs.nixlore.dev>
-In-Reply-To: <341251@nixpkgs.nixlore.dev>
-References: <341251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgee, libgda, zile: fix compiling with clang
+Date: Sat, 14 Sep 2024 18:46:22 +0000
+Message-ID: <341109.c2351102679@nixpkgs.nixlore.dev>
+In-Reply-To: <341109@nixpkgs.nixlore.dev>
+References: <341109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341251#issuecomment-2351093423
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341109#issuecomment-2351102679
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> trofi: What about zile which needs the same change?
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1954
+Great catch! Not sure how I missed it. Proposed the fix as:
+- https://github.com/NixOS/nixpkgs/pull/341899

@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.pylance: skip failing tests on darwin
-Date: Sat, 14 Sep 2024 16:56:46 +0000
-Message-ID: <341866.c2351060929@nixpkgs.nixlore.dev>
+Date: Sat, 14 Sep 2024 16:57:07 +0000
+Message-ID: <341866.c2351061019@nixpkgs.nixlore.dev>
 In-Reply-To: <341866@nixpkgs.nixlore.dev>
 References: <341866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341866#issuecomment-2351060929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341866#issuecomment-2351061019
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341866` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 341866` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   12 packages built:
 

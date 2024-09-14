@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btop: add rocm version
-Date: Sat, 14 Sep 2024 08:52:19 +0000
-Message-ID: <326273.c2350918569@nixpkgs.nixlore.dev>
-In-Reply-To: <326273@nixpkgs.nixlore.dev>
-References: <326273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stremio: 4.4.165 -> 4.4.168
+Date: Sat, 14 Sep 2024 09:26:10 +0000
+Message-ID: <326389.rc1759704020@nixpkgs.nixlore.dev>
+In-Reply-To: <326389.rc1759649540@nixpkgs.nixlore.dev>
+References: <326389@nixpkgs.nixlore.dev> <326389.rc1759649540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326273#issuecomment-2350918569
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326389#discussion_r1759704020
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/video/stremio/default.nix b/pkgs/applications/video/stremio/default.nix
+> @@ -13,19 +13,19 @@
+> [...]
+> -  version = "4.4.165";
+> +  version = "4.4.168";
+>  
+>    src = fetchFromGitHub {
+>      owner = "Stremio";
+>      repo = pname;
+> -    rev = "v${version}";
+> +    rev = "v${version}-qt6";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4575
+Good catch! For now I've converted the PR to update to the latest qt5 release.
+The qt6 will need more significant modifications, so it might be a good idea to track that in a separate commit.

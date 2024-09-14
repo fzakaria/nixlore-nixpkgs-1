@@ -1,17 +1,17 @@
-From: "mindstorms6" <mindstorms6@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.knocki: 0.3.1 -> 0.3.2
-Date: Sat, 14 Sep 2024 01:32:21 +0000
-Message-ID: <341630.r2304345308@nixpkgs.nixlore.dev>
-In-Reply-To: <341630@nixpkgs.nixlore.dev>
-References: <341630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neocmakelsp: 0.8.2 -> 0.8.4
+Date: Sat, 14 Sep 2024 01:38:18 +0000
+Message-ID: <341695.r2304346328@nixpkgs.nixlore.dev>
+In-Reply-To: <341695@nixpkgs.nixlore.dev>
+References: <341695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341630#pullrequestreview-2304345308
-X-GitHub-Login: mindstorms6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341695#pullrequestreview-2304346328
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: mindstorms6 <mindstorms6@users.noreply.github.com>
+Reviewed-by: wineee <wineee@users.noreply.github.com>

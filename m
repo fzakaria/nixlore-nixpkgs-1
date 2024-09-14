@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.{polars,lancedb,pylance}: update and fix
-Date: Sat, 14 Sep 2024 15:17:23 +0000
-Message-ID: <341606.merged.1726327043@nixpkgs.nixlore.dev>
-In-Reply-To: <341606@nixpkgs.nixlore.dev>
-References: <341606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdns-recursor: 5.0.6 -> 5.1.1
+Date: Sat, 14 Sep 2024 15:18:24 +0000
+Message-ID: <341817.merged.1726327104@nixpkgs.nixlore.dev>
+In-Reply-To: <341817@nixpkgs.nixlore.dev>
+References: <341817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341606
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341817
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10e219f3fc0b1470cdb36eb1abdb1b1e1b5168ea.
+Merged into master as c4ee3c1c8f65d83ce5dcbe8f99f680c70047b67e.

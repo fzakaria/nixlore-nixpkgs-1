@@ -1,22 +1,24 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snips-sh: init at 0.4.0
-Date: Sat, 14 Sep 2024 15:48:01 +0000
-Message-ID: <341494.rc1759756000@nixpkgs.nixlore.dev>
-In-Reply-To: <341494.rc1759697311@nixpkgs.nixlore.dev>
-References: <341494@nixpkgs.nixlore.dev> <341494.rc1759697311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tailscale: 1.72.1 -> 1.74.0
+Date: Sat, 14 Sep 2024 15:54:00 +0000
+Message-ID: <341474.c2351042317@nixpkgs.nixlore.dev>
+In-Reply-To: <341474@nixpkgs.nixlore.dev>
+References: <341474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341494#discussion_r1759756000
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341474#issuecomment-2351042317
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -25756,6 +25756,8 @@ with pkgs;
->      php = php81;
->    };
->  
-> +  snips-sh = callPackage ../by-name/sn/snips-sh/package.nix { withTensorflow = false; };
+Result of `nixpkgs-review pr 341474` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I believe you might have misunderstood the CI output: You can remove this line here entirely, no change to `all-packages.nix` necessary. Can you try that?
+  4 packages built:
+
+- tailscale
+- tailscale-gitops-pusher
+- tailscale-nginx-auth
+- trayscale
+
+Tested locally

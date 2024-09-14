@@ -1,25 +1,25 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] python312Packages.lang*: update
-Date: Sat, 14 Sep 2024 23:44:10 +0000
-Message-ID: <341921.c2351224165@nixpkgs.nixlore.dev>
+Date: Sat, 14 Sep 2024 23:46:07 +0000
+Message-ID: <341921.c2351225035@nixpkgs.nixlore.dev>
 In-Reply-To: <341921@nixpkgs.nixlore.dev>
 References: <341921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341921#issuecomment-2351224165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341921#issuecomment-2351225035
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341921` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 341921` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   2 packages marked as broken and skipped:
 
 - khoj
 - khoj.dist
 
-  62 packages failed to build:
+  60 packages failed to build:
 
 - open-webui
 - open-webui.dist
@@ -34,8 +34,6 @@ Result of `nixpkgs-review pr 341921` run on aarch64-darwin [1](https://github.co
 - python311Packages.langchain-chroma.dist
 - python311Packages.langchain-community
 - python311Packages.langchain-community.dist
-- python311Packages.langchain-core
-- python311Packages.langchain-core.dist
 - python311Packages.langchain-huggingface
 - python311Packages.langchain-huggingface.dist
 - python311Packages.langchain-mongodb
@@ -84,8 +82,10 @@ Result of `nixpkgs-review pr 341921` run on aarch64-darwin [1](https://github.co
 - python312Packages.langgraph-checkpoint.dist
 - python312Packages.langgraph.dist
 
-  6 packages built:
+  8 packages built:
 
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
 - python311Packages.langsmith
 - python311Packages.langsmith.dist
 - python312Packages.langchain-core

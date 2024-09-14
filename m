@@ -1,38 +1,19 @@
-From: "Mihai Fufezan" <mihai@fufexan.net>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprlandPlugins/hyprland-plugins: 0.42.0 -> 0.43.0
-Date: Sat, 14 Sep 2024 13:12:23 +0000
-Message-ID: <341830.patch.4349ea057145@nixpkgs.nixlore.dev>
-In-Reply-To: <341830@nixpkgs.nixlore.dev>
-References: <341830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.blis: 1.0.0 -> 1.0.1
+Date: Sat, 14 Sep 2024 13:12:34 +0000
+Message-ID: <341768.r2304443134@nixpkgs.nixlore.dev>
+In-Reply-To: <341768@nixpkgs.nixlore.dev>
+References: <341768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341830/commits/4349ea057145a8d811f91f4c1c63fae2d171f84a
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341768#pullrequestreview-2304443134
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../hyprwm/hyprland-plugins/hyprland-plugins.nix              | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprland-plugins.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprland-plugins.nix
-index e81537db800d..bb5a4dc9f6f6 100644
---- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprland-plugins.nix
-+++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprland-plugins.nix
-@@ -14,13 +14,13 @@ let
-             mkHyprlandPlugin,
-           }:
-           let
--            version = "0.42.0";
-+            version = "0.43.0";
- 
-             hyprland-plugins-src = fetchFromGitHub {
-               owner = "hyprwm";
-               repo = "hyprland-plugins";
-               rev = "refs/tags/v${version}";
--              hash = "sha256-aPzAbDgAyxJlUjyaFPDhjcL7WnyDP5uDZKOqlQRD8eM=";
-+              hash = "sha256-dPcWAeRJoG5CyWC32X3XX+Og0v/k1/S1N0T5dQWT32k=";
-             };
-           in
-           mkHyprlandPlugin hyprland {
+Diff: https://github.com/explosion/cython-blis/compare/release-v1.0.0...release-v1.0.1
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

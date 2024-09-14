@@ -1,15 +1,16 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/packages/lhapdf: add documentation
-Date: Sat, 14 Sep 2024 19:22:50 +0000
-Message-ID: <341754.merged.1726341770@nixpkgs.nixlore.dev>
-In-Reply-To: <341754@nixpkgs.nixlore.dev>
-References: <341754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nheko: clean up
+Date: Sat, 14 Sep 2024 19:22:54 +0000
+Message-ID: <341831.c2351117047@nixpkgs.nixlore.dev>
+In-Reply-To: <341831@nixpkgs.nixlore.dev>
+References: <341831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341754
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341831#issuecomment-2351117047
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05fc2e816263c56c55475cf43fbb7b8ec7f705a1.
+Removed the controversial overrides and added an exception in `pkgs/top-level/release-lib.nix`.
+I guess this is what @emilazy is proposing we should be doing instead.

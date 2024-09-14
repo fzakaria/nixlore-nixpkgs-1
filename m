@@ -1,107 +1,65 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.accelerate: 0.34.0 -> 0.34.2
-Date: Sat, 14 Sep 2024 18:43:00 +0000
-Message-ID: <341898.patch.c0c7df1288fc@nixpkgs.nixlore.dev>
-In-Reply-To: <341898@nixpkgs.nixlore.dev>
-References: <341898@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zile: fix the eval
+Date: Sat, 14 Sep 2024 18:45:53 +0000
+Message-ID: <341899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341898/commits/c0c7df1288fc83746a0e3c0b1afc4ee6e7a6640e
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341899
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff:
-https://github.com/huggingface/accelerate/compare/refs/tags/v0.34.0...v0.34.2
+    $ nix build --no-link -f. zile
+    error:
+       … while calling the 'derivationStrict' builtin
+         at <nix/derivation-internal.nix>:34:12:
+           33|
+           34|   strict = derivationStrict drvAttrs;
+             |            ^
+           35|
 
-Changelog:
-https://github.com/huggingface/accelerate/releases/tag/v0.34.2
+       … while evaluating derivation 'zile-2.6.2'
+         whose name attribute is located at pkgs/stdenv/generic/make-derivation.nix:336:7
+
+       … while evaluating attribute 'NIX_CFLAGS_COMPILE' of derivation 'zile-2.6.2'
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: The `env` attribute set can only contain derivation, string, boolean or integer attributes. The `NIX_CFLAGS_COMPILE` attribute is of type list.
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/accelerate/default.nix     | 35 +++++++++++++------
- 1 file changed, 24 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/accelerate/default.nix b/pkgs/development/python-modules/accelerate/default.nix
-index 9b143bd3a121..566908cfa3b5 100644
---- a/pkgs/development/python-modules/accelerate/default.nix
-+++ b/pkgs/development/python-modules/accelerate/default.nix
-@@ -4,35 +4,40 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   pythonAtLeast,
--  pythonOlder,
-+
-+  # buildInputs
-   llvmPackages,
--  pytest7CheckHook,
-+
-+  # build-system
-   setuptools,
-+
-+  # dependencies
-   numpy,
-   packaging,
-   psutil,
-   pyyaml,
-   safetensors,
-   torch,
--  config,
--  cudatoolkit,
-+
-+  # tests
-   evaluate,
-   parameterized,
-+  pytest7CheckHook,
-   transformers,
-+  config,
-+  cudatoolkit,
- }:
- 
- buildPythonPackage rec {
-   pname = "accelerate";
--  version = "0.34.0";
-+  version = "0.34.2";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
--
-   src = fetchFromGitHub {
-     owner = "huggingface";
-     repo = "accelerate";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-MyV1GKxD43QSzS8jea8amt8Xe1h0Xm0WdtUNGkYHfvw=";
-+    hash = "sha256-4kDNLta6gGev16A4hNOArTpoD8p6LMRwqwHS/DZjtz0=";
-   };
- 
-   buildInputs = [ llvmPackages.openmp ];
-@@ -101,6 +106,14 @@ buildPythonPackage rec {
-       # requires ptxas from cudatoolkit, which is unfree
-       "test_dynamo_extract_model"
-     ]
-+    ++ lib.optionals (stdenv.isDarwin) [
-+      # RuntimeError: 'accelerate-launch /nix/store/a7vhm7b74a7bmxc35j26s9iy1zfaqjs...
-+      "test_accelerate_test"
-+      "test_init_trackers"
-+      "test_init_trackers"
-+      "test_log"
-+      "test_log_with_tensor"
-+    ]
-     ++ lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
-       # RuntimeError: torch_shm_manager: execl failed: Permission denied
-       "CheckpointTest"
-@@ -118,12 +131,12 @@ buildPythonPackage rec {
- 
-   __darwinAllowLocalNetworking = true;
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://huggingface.co/docs/accelerate";
-     description = "Simple way to train and use PyTorch models with multi-GPU, TPU, mixed-precision";
-     changelog = "https://github.com/huggingface/accelerate/releases/tag/v${version}";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ bcdarwin ];
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ bcdarwin ];
-     mainProgram = "accelerate";
-   };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/341899
+base-commit: b9c12ca51b478dc804c84f356f2a71445b24a583

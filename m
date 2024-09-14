@@ -1,32 +1,51 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.asteval: 1.0.2 -> 1.0.3
-Date: Sat, 14 Sep 2024 14:00:32 +0000
-Message-ID: <341558.c2351002122@nixpkgs.nixlore.dev>
-In-Reply-To: <341558@nixpkgs.nixlore.dev>
-References: <341558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] octoscan: init at 0-unstable-2024-08-25
+Date: Sat, 14 Sep 2024 14:02:23 +0000
+Message-ID: <341841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341558#issuecomment-2351002122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341841
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341558` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Static vulnerability scanner for GitHub action workflows
 
-  14 packages built:
+https://github.com/synacktiv/octoscan
 
-- hledger-utils (python312Packages.hledger-utils)
-- hledger-utils.dist (python312Packages.hledger-utils.dist)
-- jrnl
-- jrnl.dist
-- python311Packages.asteval
-- python311Packages.asteval.dist
-- python311Packages.hledger-utils
-- python311Packages.hledger-utils.dist
-- python311Packages.lmfit
-- python311Packages.lmfit.dist
-- python312Packages.asteval
-- python312Packages.asteval.dist
-- python312Packages.lmfit
-- python312Packages.lmfit.dist
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/341841
+base-commit: 962f168c1a65f805634ecbbb4f3cf922ed62aa71

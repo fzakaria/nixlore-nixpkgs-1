@@ -1,15 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages: Frameworks 6.5 -> 6.6
-Date: Sat, 14 Sep 2024 08:04:11 +0000
-Message-ID: <341755.merged.1726301051@nixpkgs.nixlore.dev>
-In-Reply-To: <341755@nixpkgs.nixlore.dev>
-References: <341755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aider-chat: fix build
+Date: Sat, 14 Sep 2024 08:05:39 +0000
+Message-ID: <341760.c2350903231@nixpkgs.nixlore.dev>
+In-Reply-To: <341760@nixpkgs.nixlore.dev>
+References: <341760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341755
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341760#issuecomment-2350903231
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b691eaf018276883c4f385a8147860e3273e3bf.
+Result of `nixpkgs-review pr 341760` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- aider-chat
+- aider-chat.dist

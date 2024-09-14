@@ -1,13 +1,13 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "timbertson" <timbertson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] treewide: support NIX_SSL_CERT_FILE as an impureEnvVar
-Date: Wed, 11 Sep 2024 18:36:36 +0000
-Message-ID: <303307.rc1755309164@nixpkgs.nixlore.dev>
-In-Reply-To: <303307.patch.911aa1440f40@nixpkgs.nixlore.dev>
-References: <303307@nixpkgs.nixlore.dev> <303307.patch.911aa1440f40@nixpkgs.nixlore.dev>
+Date: Sat, 14 Sep 2024 06:10:45 +0000
+Message-ID: <303307.rc1759677278@nixpkgs.nixlore.dev>
+In-Reply-To: <303307.rc1755309164@nixpkgs.nixlore.dev>
+References: <303307@nixpkgs.nixlore.dev> <303307.rc1755309164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303307#discussion_r1755309164
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303307#discussion_r1759677278
+X-GitHub-Login: timbertson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -17,7 +17,12 @@ Content-Transfer-Encoding: 8bit
 > -export NIX_SSL_CERT_FILE=@out@/etc/ssl/certs/ca-bundle.crt
 > +export NIX_SSL_CERT_FILE="${NIX_SSL_CERT_FILE:-@out@/etc/ssl/certs/ca-bundle.crt}"
 
-Would it make sense to check that the path in the env var is readable first before prioritizing its value over the built one?
-I believe this change requires it to now be included in `extra-sandbox-paths`, which is unlikely to be the case in existing deployments using `NIX_SSL_CERT_FILE` prior to this change - and thus will suddenly point to something that doesn't exist as far as the builder is concerned.
+> Would it make sense to check that the path in the env var is readable first before prioritizing its value over the built one?
 
-It's worth noting that in recent versions, nix appears to [bind-mount the file at `NIX_SSL_CERT_FILE` to `/etc/ssl/certs/ca-certificates.crt`](https://github.com/NixOS/nix/blob/48477d4a3e7130c89b2ded4496c00ef74601091f/src/libstore/unix/build/local-derivation-goal.cc#L1856), which means the builder may indeed have access to it but not at the path specified in the variable. There also may be interactions with remote builders to consider too?
+Maybe? It wouldn't hurt, but I'm also surprised that you'd need to.
+
+> I believe this change requires it to now be included in extra-sandbox-paths, which is unlikely to be the case in existing deployments using NIX_SSL_CERT_FILE prior to this change
+
+For build-daemon use cases, I've needed to work hard to set NIX_SSL_CERT_FILE. Either add it to the builder's env intentionally, or use the [`inpure-env` config](https://nix.dev/manual/nix/2.22/command-ref/conf-file#conf-impure-env). So I assumed it wouldn't be accidentally set.
+
+Maybe this is more common in a nixos deployment? It might be good to understand your use case and what happens after these changes, to confirm whether the right fix is "ignore NIX_SSL_CERT_FILE when it's not readable", or "don't do that thing you're doing". Maybe raise an issue and link it here for better visibility?

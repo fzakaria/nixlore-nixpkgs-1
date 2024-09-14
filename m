@@ -1,15 +1,23 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tandoor-recipes: Fix formatting string
-Date: Sat, 14 Sep 2024 08:18:35 +0000
-Message-ID: <341353.merged.1726301915@nixpkgs.nixlore.dev>
-In-Reply-To: <341353@nixpkgs.nixlore.dev>
-References: <341353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pydiscovergy: 3.0.1 -> 3.0.2
+Date: Sat, 14 Sep 2024 08:22:02 +0000
+Message-ID: <341449.c2350910252@nixpkgs.nixlore.dev>
+In-Reply-To: <341449@nixpkgs.nixlore.dev>
+References: <341449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341353
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341449#issuecomment-2350910252
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4539b91ab39b4bcd600e69f0c0ce557cf6ab12de.
+Result of `nixpkgs-review pr 341449` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- home-assistant-component-tests.discovergy
+- python311Packages.pydiscovergy
+- python311Packages.pydiscovergy.dist
+- python312Packages.pydiscovergy
+- python312Packages.pydiscovergy.dist

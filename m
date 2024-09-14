@@ -1,17 +1,25 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] qemu: fix static build
-Date: Sat, 14 Sep 2024 17:19:59 +0000
-Message-ID: <333923.r2304841182@nixpkgs.nixlore.dev>
-In-Reply-To: <333923@nixpkgs.nixlore.dev>
-References: <333923@nixpkgs.nixlore.dev>
+Date: Sat, 14 Sep 2024 17:22:53 +0000
+Message-ID: <333923.rc1759770150@nixpkgs.nixlore.dev>
+In-Reply-To: <333923.rc1759769003@nixpkgs.nixlore.dev>
+References: <333923@nixpkgs.nixlore.dev> <333923.rc1759769003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333923#pullrequestreview-2304841182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333923#discussion_r1759770150
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+> @@ -143,6 +148,10 @@ stdenv.mkDerivation (finalAttrs: {
+>        sha256 = "sha256-oC+bRjEHixv1QEFO9XAm4HHOwoiT+NkhknKGPydnZ5E=";
+>        revert = true;
+>      })
+> +
+> +    # qemu defined a crc32c function which clashes with one in libblkid when
+> +    # building statically
+> +    ./static_build_crc32c_duplicate_definition.patch
 
-This is cool, but it's pretty hacky as-is.  I don't think it _needs_ to be hacky, though — shouldn't be too difficult to clean up.
+Alternatively: can it be upstreamed?

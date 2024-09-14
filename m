@@ -1,39 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.{polars,lancedb,pylance}: update and fix
-Date: Sat, 14 Sep 2024 03:49:49 +0000
-Message-ID: <341606.c2350817817@nixpkgs.nixlore.dev>
-In-Reply-To: <341606@nixpkgs.nixlore.dev>
-References: <341606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: remove environment.noXlibs
+Date: Sat, 14 Sep 2024 03:51:29 +0000
+Message-ID: <341717.c2350818191@nixpkgs.nixlore.dev>
+In-Reply-To: <341717@nixpkgs.nixlore.dev>
+References: <341717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341606#issuecomment-2350817817
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341717#issuecomment-2350818191
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341606` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> I've created two PRs today to update the descriptions and remove it from the minimal profile where it doesn't really belong but I would like to keep it.
 
-  14 packages failed to build:
+This option is causing quite a bit of avoidable problems, and rarely what people actually want. @mjm provided solid reasoning as to why it would possibly be better to remove.
 
-- python311Packages.graphrag
-- python311Packages.graphrag.dist
-- python311Packages.jupysql
-- python311Packages.jupysql.dist
-- python311Packages.lancedb
-- python311Packages.lancedb.dist
-- python311Packages.pylance
-- python311Packages.pylance.dist
-- python312Packages.graphrag
-- python312Packages.graphrag.dist
-- python312Packages.lancedb
-- python312Packages.lancedb.dist
-- python312Packages.pylance
-- python312Packages.pylance.dist
-
-  4 packages built:
-
-- python311Packages.polars
-- python311Packages.polars.dist
-- python312Packages.polars
-- python312Packages.polars.dist
+I'm personally not sure it's a good idea to just not answer with solid reasoning on why it should stay. If that would become standard then within no time nixpkgs would become a big mess and minefield with personal preferences.

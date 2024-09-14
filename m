@@ -1,162 +1,49 @@
-From: "Lin Jian" <me@linj.tech>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] emacs: factor out common overrides for nongnu packages
-Date: Sat, 14 Sep 2024 05:45:05 +0000
-Message-ID: <341745.patch.e2479ad6d8ef@nixpkgs.nixlore.dev>
-In-Reply-To: <341745@nixpkgs.nixlore.dev>
-References: <341745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefly-iii-data-importer: 1.5.5 -> 1.5.6
+Date: Sat, 14 Sep 2024 05:45:59 +0000
+Message-ID: <341746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341745/commits/e2479ad6d8efc470cf6e20fa81893ad5c26695f3
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341746
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../nongnu-common-overrides.nix               | 21 +++++++++++++
- .../elisp-packages/nongnu-devel-packages.nix  | 31 +++++++------------
- .../emacs/elisp-packages/nongnu-packages.nix  | 25 ++++-----------
- pkgs/top-level/emacs-packages.nix             |  4 +--
- 4 files changed, 41 insertions(+), 40 deletions(-)
- create mode 100644 pkgs/applications/editors/emacs/elisp-packages/nongnu-common-overrides.nix
+## Description of changes
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/nongnu-common-overrides.nix b/pkgs/applications/editors/emacs/elisp-packages/nongnu-common-overrides.nix
-new file mode 100644
-index 000000000000..d6ac00a3a817
---- /dev/null
-+++ b/pkgs/applications/editors/emacs/elisp-packages/nongnu-common-overrides.nix
-@@ -0,0 +1,21 @@
-+pkgs:
-+
-+self: super:
-+
-+{
-+  p4-16-mode = super.p4-16-mode.overrideAttrs {
-+    # workaround https://github.com/NixOS/nixpkgs/issues/301795
-+    prePatch = ''
-+      mkdir tmp-untar-dir
-+      pushd tmp-untar-dir
-+
-+      tar --extract --verbose --file=$src
-+      content_directory=$(echo p4-16-mode-*)
-+      cp --verbose $content_directory/p4-16-mode-pkg.el $content_directory/p4-pkg.el
-+      src=$PWD/$content_directory.tar
-+      tar --create --verbose --file=$src $content_directory
-+
-+      popd
-+    '';
-+  };
-+}
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/nongnu-devel-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/nongnu-devel-packages.nix
-index 7b156aeaaa49..8cbcd0a71119 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/nongnu-devel-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/nongnu-devel-packages.nix
-@@ -10,7 +10,11 @@
-   3. Run `git commit -m "nongnu-devel-packages $(date -Idate)" -- nongnu-devel-generated.nix`
- */
- 
--{ lib, buildPackages }:
-+{
-+  lib,
-+  pkgs,
-+  buildPackages,
-+}:
- 
- self:
- let
-@@ -35,26 +39,15 @@ let
- 
-       super = imported;
- 
--      overrides = {
--        p4-16-mode = super.p4-16-mode.overrideAttrs {
--          # workaround https://github.com/NixOS/nixpkgs/issues/301795
--          prePatch = ''
--            mkdir tmp-untar-dir
--            pushd tmp-untar-dir
--
--            tar --extract --verbose --file=$src
--            content_directory=$(echo p4-16-mode-*)
--            cp --verbose $content_directory/p4-16-mode-pkg.el $content_directory/p4-pkg.el
--            src=$PWD/$content_directory.tar
--            tar --create --verbose --file=$src $content_directory
--
--            popd
--          '';
--        };
--      };
-+      commonOverrides = import ./nongnu-common-overrides.nix pkgs;
-+
-+      overrides = self: super: { };
- 
-     in
--    super // overrides
-+    let
-+      super' = super // (commonOverrides self super);
-+    in
-+    super' // (overrides self super')
-   );
- 
- in
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/nongnu-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/nongnu-packages.nix
-index ce13179ca1ea..4466621b3926 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/nongnu-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/nongnu-packages.nix
-@@ -12,7 +12,7 @@ To update the list of packages from nongnu (ELPA),
- 
- */
- 
--{ lib, buildPackages }:
-+{ lib, pkgs, buildPackages }:
- 
- self: let
- 
-@@ -29,24 +29,11 @@ self: let
- 
-     super = imported;
- 
--    overrides = {
--      p4-16-mode = super.p4-16-mode.overrideAttrs {
--        # workaround https://github.com/NixOS/nixpkgs/issues/301795
--        prePatch = ''
--          mkdir tmp-untar-dir
--          pushd tmp-untar-dir
--
--          tar --extract --verbose --file=$src
--          content_directory=$(echo p4-16-mode-*)
--          cp --verbose $content_directory/p4-16-mode-pkg.el $content_directory/p4-pkg.el
--          src=$PWD/$content_directory.tar
--          tar --create --verbose --file=$src $content_directory
--
--          popd
--        '';
--      };
--    };
-+    commonOverrides = import ./nongnu-common-overrides.nix pkgs;
-+
-+    overrides = self: super: { };
- 
--  in super // overrides);
-+  in
-+  let super' = super // (commonOverrides self super); in super' // (overrides self super'));
- 
- in generateNongnu { }
-diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
-index 837155a55407..968bf2a2800a 100644
---- a/pkgs/top-level/emacs-packages.nix
-+++ b/pkgs/top-level/emacs-packages.nix
-@@ -34,12 +34,12 @@ let
-   };
- 
-   mkNongnuDevelPackages = { pkgs, lib }: import ../applications/editors/emacs/elisp-packages/nongnu-devel-packages.nix {
--    inherit (pkgs) buildPackages;
-+    inherit (pkgs) pkgs buildPackages;
-     inherit lib;
-   };
- 
-   mkNongnuPackages = { pkgs, lib }: import ../applications/editors/emacs/elisp-packages/nongnu-packages.nix {
--    inherit (pkgs) buildPackages;
-+    inherit (pkgs) pkgs buildPackages;
-     inherit lib;
-   };
- 
+Changes: https://github.com/firefly-iii/data-importer/compare/v1.5.5...v1.5.6
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/341746
+base-commit: 6ed345de43ae0e5d6b5adea86cde97fb1b3abd54

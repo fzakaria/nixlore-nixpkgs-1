@@ -1,41 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord-development: 0.0.27 -> 0.0.28
-Date: Sat, 14 Sep 2024 08:24:05 +0000
-Message-ID: <341770.patch.14cb97791552@nixpkgs.nixlore.dev>
-In-Reply-To: <341770@nixpkgs.nixlore.dev>
-References: <341770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] canokey-usbip: init at unstable-2024-03-11
+Date: Sat, 14 Sep 2024 08:24:25 +0000
+Message-ID: <341670.rc1759695433@nixpkgs.nixlore.dev>
+In-Reply-To: <341670.patch.a40acaa2b626@nixpkgs.nixlore.dev>
+References: <341670@nixpkgs.nixlore.dev> <341670.patch.a40acaa2b626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341770/commits/14cb97791552c04e1852bea41859d6debc5898aa
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341670#discussion_r1759695433
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7ff689061ea1641a1394c692078434e8a556af3d)
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ca/canokey-usbip/package.nix b/pkgs/by-name/ca/canokey-usbip/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  lib,
+> +  python3,
+> +  stdenv,
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "canokey-usbip";
+> +  version = "unstable-2024-03-11";
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 720ed0af7bcb..891bc2423b98 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -5,7 +5,7 @@ let
-       stable = "0.0.67";
-       ptb = "0.0.103";
-       canary = "0.0.483";
--      development = "0.0.27";
-+      development = "0.0.28";
-     } else {
-       stable = "0.0.318";
-       ptb = "0.0.133";
-@@ -29,7 +29,7 @@ let
-       };
-       development = fetchurl {
-         url = "https://dl-development.discordapp.net/apps/linux/${version}/discord-development-${version}.tar.gz";
--        hash = "sha256-0AfATkHqw5gfbQ27DvM+QoLZgspYWKG09jWWNWERnmQ=";
-+        hash = "sha256-326KAuqt3VQSgyJAdsdc7YgrdF3vCVoJoKUCVC2UdaU=";
-       };
-     };
-     x86_64-darwin = {
+```suggestion
+  version = "0-unstable-2024-03-11";
+```
+
+This would be better (If you are not using that git updater?)

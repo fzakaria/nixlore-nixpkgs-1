@@ -1,30 +1,32 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/15] python312Packages.langchain-openai: 0.1.23 -> 0.2.0
-Date: Sat, 14 Sep 2024 22:19:20 +0000
-Message-ID: <341921.patch.de804d0b229b@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/15] python312Packages.langchain-azure-dynamic-sessions: 0.1.0 -> 0.2.0
+Date: Sat, 14 Sep 2024 22:19:21 +0000
+Message-ID: <341921.patch.8f75a9e571c8@nixpkgs.nixlore.dev>
 In-Reply-To: <341921@nixpkgs.nixlore.dev>
 References: <341921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341921/commits/de804d0b229be6dd6ee18cf7e06a6dcdb4f23930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341921/commits/8f75a9e571c83731f7d9e0d7eca7db9852240885
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/langchain-ai/langchain/compare/refs/tags/langchain-openai==0.1.23...langchain-openai==0.2.0
+Diff: https://github.com/langchain-ai/langchain/compare/refs/tags/langchain-azure-dynamic-sessions==0.1.0...langchain-azure-dynamic-sessions==0.2.0
 
-Changelog: https://github.com/langchain-ai/langchain/releases/tag/langchain-openai==0.2.0
+Changelog: https://github.com/langchain-ai/langchain/releases/tag/langchain-azure-dynamic-sessions==0.2.0
 ---
- .../langchain-openai/default.nix              | 24 +++++++++++--------
- 1 file changed, 14 insertions(+), 10 deletions(-)
+ .../default.nix                               | 20 +++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-openai/default.nix b/pkgs/development/python-modules/langchain-openai/default.nix
-index 5bb20007a7ed..1410e72aeac1 100644
---- a/pkgs/development/python-modules/langchain-openai/default.nix
-+++ b/pkgs/development/python-modules/langchain-openai/default.nix
-@@ -2,38 +2,42 @@
+diff --git a/pkgs/development/python-modules/langchain-azure-dynamic-sessions/default.nix b/pkgs/development/python-modules/langchain-azure-dynamic-sessions/default.nix
+index 24c1fe66d5eb..0d9ce18648f6 100644
+--- a/pkgs/development/python-modules/langchain-azure-dynamic-sessions/default.nix
++++ b/pkgs/development/python-modules/langchain-azure-dynamic-sessions/default.nix
+@@ -1,38 +1,42 @@
+ {
    lib,
+-  azure-identity,
    buildPythonPackage,
    fetchFromGitHub,
 -  freezegun,
@@ -33,22 +35,19 @@ index 5bb20007a7ed..1410e72aeac1 100644
 +  poetry-core,
 +
 +  # dependencies
++  azure-identity,
    langchain-core,
--  langchain-standard-tests,
-   openai,
-   tiktoken,
+   langchain-openai,
 +
 +  # tests
 +  freezegun,
-+  langchain-standard-tests,
    lark,
    pandas,
 -  poetry-core,
    pytest-asyncio,
-+  pytestCheckHook,
    pytest-mock,
    pytest-socket,
--  pytestCheckHook,
+   pytestCheckHook,
 -  pythonOlder,
    requests-mock,
    responses,
@@ -59,8 +58,8 @@ index 5bb20007a7ed..1410e72aeac1 100644
  }:
  
  buildPythonPackage rec {
-   pname = "langchain-openai";
--  version = "0.1.23";
+   pname = "langchain-azure-dynamic-sessions";
+-  version = "0.1.0";
 +  version = "0.2.0";
    pyproject = true;
  
@@ -69,20 +68,9 @@ index 5bb20007a7ed..1410e72aeac1 100644
    src = fetchFromGitHub {
      owner = "langchain-ai";
      repo = "langchain";
-     rev = "refs/tags/langchain-openai==${version}";
--    hash = "sha256-j+oaC0xmvDBsAREXwKF+kmFlplN43ROH6n9j1+H1ufk=";
-+    hash = "sha256-3wTSvvPOMZciEqPxpcjrcqEpK//qwsEmvZnlZBfjltQ=";
+     rev = "refs/tags/langchain-azure-dynamic-sessions==${version}";
+-    hash = "sha256-jz4IBMnWuk8FsSsyfLN14B0xWZrmZrvEW95a45S+FOo=";
++    hash = "sha256-tgvoOSr4tpi+tFBan+kw8FZUfUJHcQXv9e1nyeGP0so=";
    };
  
-   sourceRoot = "${src.name}/libs/partners/openai";
-@@ -57,9 +61,9 @@ buildPythonPackage rec {
-     lark
-     pandas
-     pytest-asyncio
-+    pytestCheckHook
-     pytest-mock
-     pytest-socket
--    pytestCheckHook
-     requests-mock
-     responses
-     syrupy
+   sourceRoot = "${src.name}/libs/partners/azure-dynamic-sessions";

@@ -1,38 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tbox: 1.7.5 -> 1.7.6
-Date: Sat, 14 Sep 2024 18:24:29 +0000
-Message-ID: <341894.patch.7a6cda8a98d4@nixpkgs.nixlore.dev>
-In-Reply-To: <341894@nixpkgs.nixlore.dev>
-References: <341894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.sentence-transformers: 2.7.0 -> 3.1.0
+Date: Sat, 14 Sep 2024 18:26:57 +0000
+Message-ID: <341872.c2351093676@nixpkgs.nixlore.dev>
+In-Reply-To: <341872@nixpkgs.nixlore.dev>
+References: <341872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341894/commits/7a6cda8a98d4b0000efaffab57c3d1fab780798b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341872#issuecomment-2351093676
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/tbox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 341872` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/tbox/default.nix b/pkgs/development/libraries/tbox/default.nix
-index b2406d19e701..9d1afcec84e1 100644
---- a/pkgs/development/libraries/tbox/default.nix
-+++ b/pkgs/development/libraries/tbox/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tbox";
--  version = "1.7.5";
-+  version = "1.7.6";
- 
-   src = fetchFromGitHub {
-     owner = "tboox";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-VM6LOTVwM47caXYiH+6c7t174i0W5MY1dg2Y5yutlcc=";
-+    hash = "sha256-cwpZ7F8WzT/46HrckHe0Aug2mxirCkNA68aCxg/FcsE=";
-   };
- 
-   configureFlags = [
+  2 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+
+  20 packages failed to build:
+
+- aider-chat
+- aider-chat.dist
+- open-webui
+- open-webui.dist
+- python311Packages.langchain-huggingface
+- python311Packages.langchain-huggingface.dist
+- python311Packages.llama-index-embeddings-huggingface
+- python311Packages.llama-index-embeddings-huggingface.dist
+- python311Packages.manifest-ml
+- python311Packages.manifest-ml.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+- python311Packages.sentence-transformers
+- python311Packages.sentence-transformers.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.manifest-ml
+- python312Packages.manifest-ml.dist
+- python312Packages.sentence-transformers
+- python312Packages.sentence-transformers.dist

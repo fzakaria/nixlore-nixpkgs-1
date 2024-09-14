@@ -1,22 +1,27 @@
-From: "JeremiahSecrist" <JeremiahSecrist@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snips-sh: init at 0.4.0
-Date: Sat, 14 Sep 2024 17:49:26 +0000
-Message-ID: <341494.rc1759782351@nixpkgs.nixlore.dev>
-In-Reply-To: <341494.rc1759697311@nixpkgs.nixlore.dev>
-References: <341494@nixpkgs.nixlore.dev> <341494.rc1759697311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.linien-common: fix build
+Date: Sat, 14 Sep 2024 18:24:40 +0000
+Message-ID: <341388.rc1759786600@nixpkgs.nixlore.dev>
+In-Reply-To: <341388.rc1758632193@nixpkgs.nixlore.dev>
+References: <341388@nixpkgs.nixlore.dev> <341388.rc1758632193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341494#discussion_r1759782351
-X-GitHub-Login: JeremiahSecrist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341388#discussion_r1759786600
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -25756,6 +25756,8 @@ with pkgs;
->      php = php81;
->    };
+> diff --git a/pkgs/development/python-modules/linien-common/tests.nix b/pkgs/development/python-modules/linien-common/tests.nix
+> @@ -1,26 +1,44 @@
+> [...]
+>    dontBuild = true;
+>    dontInstall = true;
 >  
-> +  snips-sh = callPackage ../by-name/sn/snips-sh/package.nix { withTensorflow = false; };
+>    nativeCheckInputs = [
+> -    linien-common
+> +    cma
+>      linien-client
+> +    linien-common
 
-I didn't notice it's no longer required :smile:
+it works since `linien-common` in turn don't depend on the test. `pkgs` is a lazy-eval fix point, which is how this works

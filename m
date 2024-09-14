@@ -1,17 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/85] haskellPackages: update hackage
-Date: Sat, 14 Sep 2024 21:02:59 +0000
-Message-ID: <339272.c2351154118@nixpkgs.nixlore.dev>
-In-Reply-To: <339272@nixpkgs.nixlore.dev>
-References: <339272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aiken: 1.0.29-alpha -> 1.1.2
+Date: Sat, 14 Sep 2024 22:35:06 +0000
+Message-ID: <339394.c2351200121@nixpkgs.nixlore.dev>
+In-Reply-To: <339394@nixpkgs.nixlore.dev>
+References: <339394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339272#issuecomment-2351154118
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339394#issuecomment-2351200121
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The dhall etc. regressions are fixed by passing `--with-curses-*` again. I'll have to investigate if that's fine to do or causes other problems. Edit: proposed fix at #342018.
+Result of `nixpkgs-review pr 339394` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-The pcg-random regression remains a mystery. `ExitFailure (-11)` may indicate a segmentation fault of some kind. I'll try bisecting.
+  1 package built:
+
+- aiken

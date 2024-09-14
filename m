@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liquibase: 4.29.1 -> 4.29.2
-Date: Sat, 14 Sep 2024 10:26:18 +0000
-Message-ID: <340549.merged.1726309578@nixpkgs.nixlore.dev>
-In-Reply-To: <340549@nixpkgs.nixlore.dev>
-References: <340549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312: 3.12.5 -> 3.12.6; python311: 3.11.9 -> 3.11.10
+Date: Sat, 14 Sep 2024 11:36:26 +0000
+Message-ID: <340252.c2350960778@nixpkgs.nixlore.dev>
+In-Reply-To: <340252@nixpkgs.nixlore.dev>
+References: <340252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340549
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340252#issuecomment-2350960778
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be760cca18a7e23682cc903e9d599bc86d1b0e4e.
+Also twisted: https://github.com/twisted/twisted/pull/12314

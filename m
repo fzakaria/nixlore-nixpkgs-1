@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: apply patch for CVE-2024-8096
-Date: Sun, 15 Sep 2024 17:08:24 +0000
-Message-ID: <342030.c2351681765@nixpkgs.nixlore.dev>
-In-Reply-To: <342030@nixpkgs.nixlore.dev>
-References: <342030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] python312Packages.lang*: update
+Date: Sun, 15 Sep 2024 17:08:36 +0000
+Message-ID: <341921.c2351681831@nixpkgs.nixlore.dev>
+In-Reply-To: <341921@nixpkgs.nixlore.dev>
+References: <341921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342030#issuecomment-2351681765
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341921#issuecomment-2351681831
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@risicle, already on 24.05 via https://github.com/NixOS/nixpkgs/pull/341260
+@GaetanLepage thank you! Updating this stuff is indeed a lot of work.

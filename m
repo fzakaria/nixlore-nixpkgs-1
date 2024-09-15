@@ -1,203 +1,84 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/15] lib.fetchers: add tests
-Date: Sun, 15 Sep 2024 13:40:16 +0000
-Message-ID: <342072.patch.0aa52428290e@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/15] lib.fetchers.normalizeHash: more implementation comment and clearer variable names
+Date: Sun, 15 Sep 2024 13:40:17 +0000
+Message-ID: <342072.patch.09eb3c64e802@nixpkgs.nixlore.dev>
 In-Reply-To: <342072@nixpkgs.nixlore.dev>
 References: <342072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342072/commits/0aa52428290ee1c8fa4b366373edfb604925abc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342072/commits/09eb3c64e8025e86d838e7624ac3063e9c698d5c
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/tests/fetchers.nix      | 165 ++++++++++++++++++++++++++++++++++++
- lib/tests/test-with-nix.nix |   1 +
- 2 files changed, 166 insertions(+)
- create mode 100644 lib/tests/fetchers.nix
+ lib/fetchers.nix | 23 ++++++++++++-----------
+ 1 file changed, 12 insertions(+), 11 deletions(-)
 
-diff --git a/lib/tests/fetchers.nix b/lib/tests/fetchers.nix
-new file mode 100644
-index 000000000000..c36da35673a7
---- /dev/null
-+++ b/lib/tests/fetchers.nix
-@@ -0,0 +1,165 @@
-+let
-+  lib = import ./..;
-+
-+  inherit (lib)
-+    fakeHash
-+    fakeSha256
-+    fakeSha512
-+    flip
-+    functionArgs
-+    runTests
-+    ;
-+  inherit (lib.fetchers) normalizeHash withNormalizedHash;
-+
-+  testingThrow = expr: {
-+    expr = with builtins; tryEval (seq expr "didn't throw");
-+    expected = {
-+      success = false;
-+      value = false;
-+    };
-+  };
-+
-+  # hashes of empty
-+  sri256 = "sha256-d6xi4mKdjkX2JFicDIv5niSzpyI0m/Hnm8GGAIU04kY=";
-+  sri512 = "sha512-AXFyVo7jiZ5we10fxZ5E9qfPjSfqkizY2apCzORKFVYZaNhCIVbooY+J4cYST00ztLf0EjivIBPPdtIYFUMfzQ==";
-+
-+  unionOfDisjoints = lib.foldl lib.attrsets.unionOfDisjoint { };
-+
-+  genTests = n: f: {
-+    "test${n}AlreadyNormalized" = {
-+      expr = f { } {
-+        outputHash = "";
-+        outputHashAlgo = "md42";
-+      };
-+      expected = {
-+        outputHash = "";
-+        outputHashAlgo = "md42";
-+      };
-+    };
-+
-+    "test${n}EmptySha256" = {
-+      expr = f { } { sha256 = ""; };
-+      expected = {
-+        outputHash = fakeSha256;
-+        outputHashAlgo = "sha256";
-+      };
-+    };
-+
-+    "test${n}EmptySha512" = {
-+      expr = f { hashTypes = [ "sha512" ]; } { sha512 = ""; };
-+      expected = {
-+        outputHash = fakeSha512;
-+        outputHashAlgo = "sha512";
-+      };
-+    };
-+
-+    "test${n}EmptyHash" = {
-+      expr = f { } { hash = ""; };
-+      expected = {
-+        outputHash = fakeHash;
-+        outputHashAlgo = null;
-+      };
-+    };
-+
-+    "test${n}Sri256" = {
-+      expr = f { } { hash = sri256; };
-+      expected = {
-+        outputHash = sri256;
-+        outputHashAlgo = null;
-+      };
-+    };
-+
-+    "test${n}Sri512" = {
-+      expr = f { } { hash = sri512; };
-+      expected = {
-+        outputHash = sri512;
-+        outputHashAlgo = null;
-+      };
-+    };
-+
-+    "test${n}PreservesAttrs" = {
-+      expr = f { } {
-+        hash = "aaaa";
-+        destination = "Earth";
-+      };
-+      expected = {
-+        outputHash = "aaaa";
-+        outputHashAlgo = null;
-+        destination = "Earth";
-+      };
-+    };
-+
-+    "test${n}RejectsSha1ByDefault" = testingThrow (f { } { sha1 = ""; });
-+    "test${n}RejectsSha512ByDefault" = testingThrow (f { } { sha512 = ""; });
-+
-+    "test${n}ThrowsOnMissing" = testingThrow (f { } { gibi = false; });
-+  };
-+in
-+runTests (unionOfDisjoints [
-+  (genTests "NormalizeHash" normalizeHash)
-+  (genTests "WithNormalized" (
-+    flip withNormalizedHash ({ outputHash, outputHashAlgo, ... }@args: args)
-+  ))
-+  {
-+    testNormalizeNotRequiredEquivalent = {
-+      expr = normalizeHash { required = false; } {
-+        hash = "";
-+        prof = "shadoko";
-+      };
-+      expected = normalizeHash { } {
-+        hash = "";
-+        prof = "shadoko";
-+      };
-+    };
-+
-+    testNormalizeNotRequiredPassthru = {
-+      expr = normalizeHash { required = false; } { "ga bu" = "zo meu"; };
-+      expected."ga bu" = "zo meu";
-+    };
-+
-+    testOptionalArg = {
-+      expr = withNormalizedHash { } (
-+        {
-+          outputHash ? "",
-+          outputHashAlgo ? null,
-+          ...
-+        }@args:
-+        args
-+      ) { author = "Jacques Rouxel"; };
-+      expected.author = "Jacques Rouxel";
-+    };
-+
-+    testOptionalArgMetadata = {
-+      expr = functionArgs (
-+        withNormalizedHash { } (
-+          {
-+            outputHash ? "",
-+            outputHashAlgo ? null,
-+          }:
-+          { }
-+        )
-+      );
-+      expected.hash = true;
-+    };
-+
-+    testPreservesArgsMetadata = {
-+      expr = functionArgs (
-+        withNormalizedHash { } (
-+          {
-+            outputHash,
-+            outputHashAlgo,
-+            pumping ? true,
-+          }:
-+          { }
-+        )
-+      );
-+      expected = {
-+        hash = false;
-+        pumping = true;
-+      };
-+    };
-+
-+    testRejectsMissingHashArg = testingThrow (withNormalizedHash { } ({ outputHashAlgo }: { }));
-+    testRejectsMissingAlgoArg = testingThrow (withNormalizedHash { } ({ outputHash }: { }));
-+  }
-+])
-diff --git a/lib/tests/test-with-nix.nix b/lib/tests/test-with-nix.nix
-index 63b4b10bae8c..1316aaa49b88 100644
---- a/lib/tests/test-with-nix.nix
-+++ b/lib/tests/test-with-nix.nix
-@@ -17,6 +17,7 @@
- pkgs.runCommand "nixpkgs-lib-tests-nix-${nix.version}" {
-   buildInputs = [
-     (import ./check-eval.nix)
-+    (import ./fetchers.nix)
-     (import ./maintainers.nix {
-       inherit pkgs;
-       lib = import ../.;
+diff --git a/lib/fetchers.nix b/lib/fetchers.nix
+index 0cb96c5b310d..cd6d5d7916d3 100644
+--- a/lib/fetchers.nix
++++ b/lib/fetchers.nix
+@@ -2,8 +2,8 @@
+ { lib }:
+ let
+   commonH = hashTypes: rec {
+-      hNames = [ "hash" ] ++ hashTypes;
+-      hAttrs = lib.genAttrs hNames (lib.const {});
++      hashNames = [ "hash" ] ++ hashTypes;
++      hashSet = lib.genAttrs hashNames (lib.const {});
+   };
+ 
+   fakeH = {
+@@ -85,7 +85,7 @@ in rec {
+       inherit (lib) concatMapStringsSep head tail throwIf;
+       inherit (lib.attrsets) attrsToList intersectAttrs removeAttrs optionalAttrs;
+ 
+-      inherit (commonH hashTypes) hAttrs hNames;
++      inherit (commonH hashTypes) hashNames hashSet;
+     in
+       args:
+         if args ? "outputHash" then
+@@ -94,16 +94,17 @@ in rec {
+           let
+             # The argument hash, as a {name, value} pair
+             h =
+-              let _h = attrsToList (intersectAttrs hAttrs args); in
+-              if _h == [] then
++              # All hashes passed in arguments (possibly 0 or >1) as a list of {name, value} pairs
++              let hashesAsNVPairs = attrsToList (intersectAttrs hashSet args); in
++              if hashesAsNVPairs == [] then
+                 throwIf required "fetcher called without `hash`" null
+-              else if tail _h != [] then
+-                throw "fetcher called with mutually-incompatible arguments: ${concatMapStringsSep ", " (a: a.name) _h}"
++              else if tail hashesAsNVPairs != [] then
++                throw "fetcher called with mutually-incompatible arguments: ${concatMapStringsSep ", " (a: a.name) hashesAsNVPairs}"
+               else
+-                head _h
++                head hashesAsNVPairs
+             ;
+           in
+-            removeAttrs args hNames // (optionalAttrs (h != null) {
++            removeAttrs args hashNames // (optionalAttrs (h != null) {
+               outputHashAlgo = if h.name == "hash" then null else h.name;
+               outputHash =
+                 if h.value == "" then
+@@ -170,7 +171,7 @@ in rec {
+       inherit (lib.attrsets) genAttrs intersectAttrs removeAttrs;
+       inherit (lib.trivial) const functionArgs setFunctionArgs;
+ 
+-      inherit (commonH hashTypes) hAttrs;
++      inherit (commonH hashTypes) hashSet;
+       fArgs = functionArgs fetcher;
+ 
+       normalize = normalizeHash {
+@@ -180,7 +181,7 @@ in rec {
+     in
+     # The o.g. fetcher must *only* accept outputHash and outputHashAlgo
+     assert fArgs ? outputHash && fArgs ? outputHashAlgo;
+-    assert intersectAttrs fArgs hAttrs == {};
++    assert intersectAttrs fArgs hashSet == {};
+ 
+     setFunctionArgs
+       (args: fetcher (normalize args))

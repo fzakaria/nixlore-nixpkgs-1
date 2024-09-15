@@ -1,66 +1,51 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] attr: backport patch for musl 1.2.5
-Date: Sun, 15 Sep 2024 08:22:43 +0000
-Message-ID: <342008.patch.690c6edc0eb8@nixpkgs.nixlore.dev>
-In-Reply-To: <342008@nixpkgs.nixlore.dev>
-References: <342008@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.django-allauth: 0.61.1 -> 64.2.1
+Date: Sun, 15 Sep 2024 08:22:56 +0000
+Message-ID: <342009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342008/commits/690c6edc0eb8e38723cccf46d2bed88f41e5792e
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342009
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/attr/default.nix |  2 ++
- pkgs/development/libraries/attr/musl.patch  | 27 +++++++++++++++++++++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/libraries/attr/musl.patch
+Diff: https://github.com/pennersr/django-allauth/compare/refs/tags/0.61.1...64.2.1
 
-diff --git a/pkgs/development/libraries/attr/default.nix b/pkgs/development/libraries/attr/default.nix
-index eb8f0d1c3b97..dfc8a5cdb82b 100644
---- a/pkgs/development/libraries/attr/default.nix
-+++ b/pkgs/development/libraries/attr/default.nix
-@@ -18,6 +18,8 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ gettext ];
- 
-+  patches = [ ./musl.patch ];
-+
-   postPatch = ''
-     for script in install-sh include/install-sh; do
-       patchShebangs $script
-diff --git a/pkgs/development/libraries/attr/musl.patch b/pkgs/development/libraries/attr/musl.patch
-new file mode 100644
-index 000000000000..818161f15243
---- /dev/null
-+++ b/pkgs/development/libraries/attr/musl.patch
-@@ -0,0 +1,27 @@
-+From 8a80d895dfd779373363c3a4b62ecce5a549efb2 Mon Sep 17 00:00:00 2001
-+From: "Haelwenn (lanodan) Monnier" <contact@hacktivis.me>
-+Date: Sat, 30 Mar 2024 10:17:10 +0100
-+Subject: tools/attr.c: Add missing libgen.h include for basename(3)
-+
-+Fixes compilation issue with musl and modern C99 compilers.
-+
-+See: https://bugs.gentoo.org/926294
-+---
-+ tools/attr.c | 1 +
-+ 1 file changed, 1 insertion(+)
-+
-+diff --git a/tools/attr.c b/tools/attr.c
-+index f12e4af..6a3c1e9 100644
-+--- a/tools/attr.c
-++++ b/tools/attr.c
-+@@ -28,6 +28,7 @@
-+ #include <errno.h>
-+ #include <string.h>
-+ #include <locale.h>
-++#include <libgen.h>
-+ 
-+ #include <attr/attributes.h>
-+ 
-+-- 
-+cgit v1.1
-+
+Changelog: https://github.com/pennersr/django-allauth/blob/64.2.1/ChangeLog.rst
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/342009
+base-commit: 96bf45e4c6427f9152afed99dde5dc16319ddbd6

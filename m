@@ -1,22 +1,27 @@
-From: "shombando" <shombando@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] halloy: 2024.08 -> 2024.11
-Date: Sun, 15 Sep 2024 21:13:02 +0000
-Message-ID: <341510.rc1760335138@nixpkgs.nixlore.dev>
-In-Reply-To: <341510.rc1759872306@nixpkgs.nixlore.dev>
-References: <341510@nixpkgs.nixlore.dev> <341510.rc1759872306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faiss: 1.8.0->1.9.0
+Date: Sun, 15 Sep 2024 22:33:41 +0000
+Message-ID: <341418.rc1760367316@nixpkgs.nixlore.dev>
+In-Reply-To: <341418.patch.aa0078020ac8@nixpkgs.nixlore.dev>
+References: <341418@nixpkgs.nixlore.dev> <341418.patch.aa0078020ac8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341510#discussion_r1760335138
-X-GitHub-Login: shombando
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341418#discussion_r1760367316
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/halloy/package.nix b/pkgs/by-name/ha/halloy/package.nix
-> @@ -43,6 +44,7 @@ rustPlatform.buildRustPackage rec {
->  
->    buildInputs =
->      [
-> +      alsa-lib.dev
+> diff --git a/pkgs/development/libraries/science/math/faiss/default.nix b/pkgs/development/libraries/science/math/faiss/default.nix
+> @@ -54,18 +54,18 @@ stdenv.mkDerivation {
+> [...]
+> -  postPatch = ''
+> -    substituteInPlace faiss/python/swigfaiss.swig \
+> -      --replace-fail '#ifdef SWIGWORDSIZE64' '#if (__SIZEOF_LONG__ == 8)'
+> -  '';
+> +  # postPatch = ''
+> +  #   substituteInPlace faiss/python/swigfaiss.swig \
+> +  #     --replace-fail '#ifdef SWIGWORDSIZE64' '#if (__SIZEOF_LONG__ == 8)'
+> +  # '';
 
-@Scrumplex thank you, I have made the change and amended the commit.
+Might as well delete

@@ -1,47 +1,70 @@
-From: "ThoFrank" <ThoFrank@users.noreply.github.com>
+From: "ThoFrank" <thomas@franks-im-web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ravedude: add darwin support
-Date: Sun, 15 Sep 2024 06:35:20 +0000
-Message-ID: <341988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ravedude: add darwin support
+Date: Sun, 15 Sep 2024 06:35:21 +0000
+Message-ID: <341988.patch.ee8e2d9ac51c@nixpkgs.nixlore.dev>
+In-Reply-To: <341988@nixpkgs.nixlore.dev>
+References: <341988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341988/commits/ee8e2d9ac51c94f97fc96f2837c9d39e4711fff1
 X-GitHub-Login: ThoFrank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/rust/ravedude/default.nix | 10 +++++++---
+ pkgs/top-level/all-packages.nix                  |  4 +++-
+ 2 files changed, 10 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341988
-base-commit: b369be325a5063a1b14a94d2167c71544ed6d10f
+diff --git a/pkgs/development/tools/rust/ravedude/default.nix b/pkgs/development/tools/rust/ravedude/default.nix
+index 36777a2075a7..6fcc43a2a79b 100644
+--- a/pkgs/development/tools/rust/ravedude/default.nix
++++ b/pkgs/development/tools/rust/ravedude/default.nix
+@@ -8,6 +8,8 @@
+ , nix-update-script
+ , testers
+ , ravedude
++, stdenv
++, IOKit
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -21,9 +23,11 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoHash = "sha256-HeFmQsgr6uHrWi6s5sMQ6n63a44Msarb5p0+wUzKFkE=";
+ 
+-  nativeBuildInputs = [ pkg-config makeBinaryWrapper ];
++  nativeBuildInputs = [ makeBinaryWrapper ] ++ lib.optionals stdenv.hostPlatform.isLinux [ pkg-config ];
+ 
+-  buildInputs = [ udev ];
++  buildInputs =
++    lib.optionals stdenv.hostPlatform.isLinux [ udev ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [ IOKit ];
+ 
+   postInstall = ''
+     wrapProgram $out/bin/ravedude --suffix PATH : ${lib.makeBinPath [ avrdude ]}
+@@ -41,7 +45,7 @@ rustPlatform.buildRustPackage rec {
+     description = "Tool to easily flash code onto an AVR microcontroller with avrdude";
+     homepage = "https://crates.io/crates/ravedude";
+     license = with licenses; [ mit /* or */ asl20 ];
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+     maintainers = with maintainers; [ rvarago liff ];
+     mainProgram = "ravedude";
+   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 92bc0ac82acb..5781520223de 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15663,7 +15663,9 @@ with pkgs;
+ 
+   pest-ide-tools = callPackage ../development/tools/misc/pest-ide-tools { };
+ 
+-  ravedude = callPackage ../development/tools/rust/ravedude { };
++  ravedude = callPackage ../development/tools/rust/ravedude {
++    inherit (darwin.apple_sdk.frameworks) IOKit;
++  };
+ 
+   ra-multiplex = callPackage ../development/tools/rust/ra-multiplex {};
+ 

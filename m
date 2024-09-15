@@ -1,31 +1,55 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_13/15]_althttpd:_`sha256`_=E2=86=92_`hash`?=
-Date: Sun, 15 Sep 2024 23:50:12 +0000
-Message-ID: <342173.patch.a8c21f4c11e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/15] fetchsvnssh: support `hash` attribute
+Date: Sun, 15 Sep 2024 23:50:13 +0000
+Message-ID: <342173.patch.30361c578fb4@nixpkgs.nixlore.dev>
 In-Reply-To: <342173@nixpkgs.nixlore.dev>
 References: <342173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342173/commits/a8c21f4c11e922da13b34f15cb2515fb5317c242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342173/commits/30361c578fb4ece9def77ed5f6f2083f58a80e54
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/althttpd/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/build-support/fetchsvnssh/default.nix | 28 ++++++++++++----------
+ 1 file changed, 15 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/servers/althttpd/default.nix b/pkgs/servers/althttpd/default.nix
-index 70c2fbcaa323..229082d6c1a3 100644
---- a/pkgs/servers/althttpd/default.nix
-+++ b/pkgs/servers/althttpd/default.nix
-@@ -7,7 +7,7 @@ stdenv.mkDerivation rec {
-   src = fetchfossil {
-     url = "https://sqlite.org/althttpd/";
-     rev = "c0bdc68e6c56ef25";
--    sha256 = "sha256-VoDR5MlVlvar9wYA0kUhvDQVjxDwsZlqrNR3u4Tqw5c=";
-+    hash = "sha256-VoDR5MlVlvar9wYA0kUhvDQVjxDwsZlqrNR3u4Tqw5c=";
-   };
+diff --git a/pkgs/build-support/fetchsvnssh/default.nix b/pkgs/build-support/fetchsvnssh/default.nix
+index ef72de61fe21..e798044e2ea1 100644
+--- a/pkgs/build-support/fetchsvnssh/default.nix
++++ b/pkgs/build-support/fetchsvnssh/default.nix
+@@ -1,17 +1,19 @@
+-{stdenvNoCC, subversion, sshSupport ? true, openssh ? null, expect}:
+-{username, password, url, rev ? "HEAD", sha256 ? ""}:
++{lib, stdenvNoCC, subversion, sshSupport ? true, openssh ? null, expect}:
++{username, password
++, url, rev ? "HEAD"
++, outputHash ? lib.fakeHash, outputHashAlgo ? null}:
  
-   buildInputs = [ openssl ];
++lib.fetchers.withNormalizedHash { } (
++  stdenvNoCC.mkDerivation {
++    name = "svn-export-ssh";
++    builder = ./builder.sh;
++    nativeBuildInputs = [subversion expect];
+ 
+-stdenvNoCC.mkDerivation {
+-  name = "svn-export-ssh";
+-  builder = ./builder.sh;
+-  nativeBuildInputs = [subversion expect];
++    inherit outputHash outputHashAlgo;
++    outputHashMode = "recursive";
+ 
+-  outputHashAlgo = "sha256";
+-  outputHashMode = "recursive";
+-  outputHash = sha256;
++    sshSubversion = ./sshsubversion.exp;
+ 
+-  sshSubversion = ./sshsubversion.exp;
+-
+-  inherit username password url rev sshSupport openssh;
+-}
++    inherit username password url rev sshSupport openssh;
++  }
++)

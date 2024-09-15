@@ -1,38 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MinerSebas" <MinerSebas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bngblaster: 0.9.6 -> 0.9.7
-Date: Sun, 15 Sep 2024 12:02:43 +0000
-Message-ID: <342048.patch.f63b2e7401e4@nixpkgs.nixlore.dev>
-In-Reply-To: <342048@nixpkgs.nixlore.dev>
-References: <342048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefly-iii-data-importer: 1.5.5 -> 1.5.6
+Date: Sun, 15 Sep 2024 12:03:15 +0000
+Message-ID: <341746.c2351562051@nixpkgs.nixlore.dev>
+In-Reply-To: <341746@nixpkgs.nixlore.dev>
+References: <341746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342048/commits/f63b2e7401e4af42603d64cee273b04373a3cac9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341746#issuecomment-2351562051
+X-GitHub-Login: MinerSebas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bn/bngblaster/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+For me accessing the importer i get a `502 Bad Gateway` error from nginx.
 
-diff --git a/pkgs/by-name/bn/bngblaster/package.nix b/pkgs/by-name/bn/bngblaster/package.nix
-index 40c2d9d630ba..5fb86282c392 100644
---- a/pkgs/by-name/bn/bngblaster/package.nix
-+++ b/pkgs/by-name/bn/bngblaster/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bngblaster";
--  version = "0.9.6";
-+  version = "0.9.7";
- 
-   src = fetchFromGitHub {
-     owner = "rtbrick";
-     repo = "bngblaster";
-     rev = finalAttrs.version;
--    hash = "sha256-VPzlORjLcsHY/rSYFlzKb5dh9D7j302dcRFULVjQSa0=";
-+    hash = "sha256-h4m/tPiLFRi3Dwh6QPmnCCZR4XNOZaz9xoDhOXAcIEQ=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+From journalctl:
+```
+Sep 15 13:52:10 firefly-importer cj70z5drbmr01msd8j23bfb6g5d29zzv-data-importer-maintenance.sh[258]: Warning: require(/nix/store/3l7zg36vyvgxjyqm3f4i2dbybgpwc7w0-firefly-iii-data-importer-1.5.6/vendor/composer/../symfony/polyfill-mbstring/bootstrap.php): Failed to open stream: No such file or directory in /nix/store/3l7zg36vyvgxjyqm3f4i2dbybgpwc7w0-firefly-iii-data-importer-1.5.6/vendor/composer/autoload_real.php on line 41
+Sep 15 13:52:10 firefly-importer cj70z5drbmr01msd8j23bfb6g5d29zzv-data-importer-maintenance.sh[258]: Fatal error: Uncaught Error: Failed opening required '/nix/store/3l7zg36vyvgxjyqm3f4i2dbybgpwc7w0-firefly-iii-data-importer-1.5.6/vendor/composer/../symfony/polyfill-mbstring/bootstrap.php' (include_path='.:/nix/store/jv2c0ycnxx39s5bgx09s6hsildibpiwp-php-8.3.11/lib/php') in /nix/store/3l7zg36vyvgxjyqm3f4i2dbybgpwc7w0-firefly-iii-data-importer-1.5.6/vendor/composer/autoload_real.php:41
+Sep 15 13:52:10 firefly-importer cj70z5drbmr01msd8j23bfb6g5d29zzv-data-importer-maintenance.sh[258]: Stack trace:
+Sep 15 13:52:10 firefly-importer cj70z5drbmr01msd8j23bfb6g5d29zzv-data-importer-maintenance.sh[258]: #0 /nix/store/3l7zg36vyvgxjyqm3f4i2dbybgpwc7w0-firefly-iii-data-importer-1.5.6/vendor/composer/autoload_real.php(45): {closure}('0e6d7bf4a5811bf...', '/nix/store/3l7z...')
+Sep 15 13:52:10 firefly-importer cj70z5drbmr01msd8j23bfb6g5d29zzv-data-importer-maintenance.sh[258]: #1 /nix/store/3l7zg36vyvgxjyqm3f4i2dbybgpwc7w0-firefly-iii-data-importer-1.5.6/vendor/autoload.php(25): ComposerAutoloaderInit5e97d14bc220a6acc1d0cdb90b71ee13::getLoader()
+Sep 15 13:52:10 firefly-importer cj70z5drbmr01msd8j23bfb6g5d29zzv-data-importer-maintenance.sh[258]: #2 /nix/store/3l7zg36vyvgxjyqm3f4i2dbybgpwc7w0-firefly-iii-data-importer-1.5.6/artisan(18): require('/nix/store/3l7z...')
+Sep 15 13:52:10 firefly-importer cj70z5drbmr01msd8j23bfb6g5d29zzv-data-importer-maintenance.sh[258]: #3 {main}
+Sep 15 13:52:10 firefly-importer cj70z5drbmr01msd8j23bfb6g5d29zzv-data-importer-maintenance.sh[258]:   thrown in /nix/store/3l7zg36vyvgxjyqm3f4i2dbybgpwc7w0-firefly-iii-data-importer-1.5.6/vendor/composer/autoload_real.php on line 41
+Sep 15 13:52:10 firefly-importer cj70z5drbmr01msd8j23bfb6g5d29zzv-data-importer-maintenance.sh[262]: Warning: require(/nix/store/3l7zg36vyvgxjyqm3f4i2dbybgpwc7w0-firefly-iii-data-importer-1.5.6/vendor/composer/../symfony/polyfill-mbstring/bootstrap.php): Failed to open stream: No such file or directory in /nix/store/3l7zg36vyvgxjyqm3f4i2dbybgpwc7w0-firefly-iii-data-importer-1.5.6/vendor/composer/autoload_real.php on line 41
+Sep 15 13:52:10 firefly-importer cj70z5drbmr01msd8j23bfb6g5d29zzv-data-importer-maintenance.sh[262]: Fatal error: Uncaught Error: Failed opening required '/nix/store/3l7zg36vyvgxjyqm3f4i2dbybgpwc7w0-firefly-iii-data-importer-1.5.6/vendor/composer/../symfony/polyfill-mbstring/bootstrap.php' (include_path='.:/nix/store/jv2c0ycnxx39s5bgx09s6hsildibpiwp-php-8.3.11/lib/php') in /nix/store/3l7zg36vyvgxjyqm3f4i2dbybgpwc7w0-firefly-iii-data-importer-1.5.6/vendor/composer/autoload_real.php:41
+Sep 15 13:52:10 firefly-importer cj70z5drbmr01msd8j23bfb6g5d29zzv-data-importer-maintenance.sh[262]: Stack trace:
+Sep 15 13:52:10 firefly-importer cj70z5drbmr01msd8j23bfb6g5d29zzv-data-importer-maintenance.sh[262]: #0 /nix/store/3l7zg36vyvgxjyqm3f4i2dbybgpwc7w0-firefly-iii-data-importer-1.5.6/vendor/composer/autoload_real.php(45): {closure}('0e6d7bf4a5811bf...', '/nix/store/3l7z...')
+Sep 15 13:52:10 firefly-importer cj70z5drbmr01msd8j23bfb6g5d29zzv-data-importer-maintenance.sh[262]: #1 /nix/store/3l7zg36vyvgxjyqm3f4i2dbybgpwc7w0-firefly-iii-data-importer-1.5.6/vendor/autoload.php(25): ComposerAutoloaderInit5e97d14bc220a6acc1d0cdb90b71ee13::getLoader()
+Sep 15 13:52:10 firefly-importer cj70z5drbmr01msd8j23bfb6g5d29zzv-data-importer-maintenance.sh[262]: #2 /nix/store/3l7zg36vyvgxjyqm3f4i2dbybgpwc7w0-firefly-iii-data-importer-1.5.6/artisan(18): require('/nix/store/3l7z...')
+Sep 15 13:52:10 firefly-importer cj70z5drbmr01msd8j23bfb6g5d29zzv-data-importer-maintenance.sh[262]: #3 {main}
+Sep 15 13:52:10 firefly-importer cj70z5drbmr01msd8j23bfb6g5d29zzv-data-importer-maintenance.sh[262]:   thrown in /nix/store/3l7zg36vyvgxjyqm3f4i2dbybgpwc7w0-firefly-iii-data-importer-1.5.6/vendor/composer/autoload_real.php on line 41
+Sep 15 13:52:10 firefly-importer cj70z5drbmr01msd8j23bfb6g5d29zzv-data-importer-maintenance.sh[263]: Warning: require(/nix/store/3l7zg36vyvgxjyqm3f4i2dbybgpwc7w0-firefly-iii-data-importer-1.5.6/vendor/composer/../symfony/polyfill-mbstring/bootstrap.php): Failed to open stream: No such file or directory in /nix/store/3l7zg36vyvgxjyqm3f4i2dbybgpwc7w0-firefly-iii-data-importer-1.5.6/vendor/composer/autoload_real.php on line 41
+Sep 15 13:52:10 firefly-importer cj70z5drbmr01msd8j23bfb6g5d29zzv-data-importer-maintenance.sh[263]: Fatal error: Uncaught Error: Failed opening required '/nix/store/3l7zg36vyvgxjyqm3f4i2dbybgpwc7w0-firefly-iii-data-importer-1.5.6/vendor/composer/../symfony/polyfill-mbstring/bootstrap.php' (include_path='.:/nix/store/jv2c0ycnxx39s5bgx09s6hsildibpiwp-php-8.3.11/lib/php') in /nix/store/3l7zg36vyvgxjyqm3f4i2dbybgpwc7w0-firefly-iii-data-importer-1.5.6/vendor/composer/autoload_real.php:41
+Sep 15 13:52:10 firefly-importer cj70z5drbmr01msd8j23bfb6g5d29zzv-data-importer-maintenance.sh[263]: Stack trace:
+Sep 15 13:52:10 firefly-importer cj70z5drbmr01msd8j23bfb6g5d29zzv-data-importer-maintenance.sh[263]: #0 /nix/store/3l7zg36vyvgxjyqm3f4i2dbybgpwc7w0-firefly-iii-data-importer-1.5.6/vendor/composer/autoload_real.php(45): {closure}('0e6d7bf4a5811bf...', '/nix/store/3l7z...')
+Sep 15 13:52:10 firefly-importer cj70z5drbmr01msd8j23bfb6g5d29zzv-data-importer-maintenance.sh[263]: #1 /nix/store/3l7zg36vyvgxjyqm3f4i2dbybgpwc7w0-firefly-iii-data-importer-1.5.6/vendor/autoload.php(25): ComposerAutoloaderInit5e97d14bc220a6acc1d0cdb90b71ee13::getLoader()
+Sep 15 13:52:10 firefly-importer cj70z5drbmr01msd8j23bfb6g5d29zzv-data-importer-maintenance.sh[263]: #2 /nix/store/3l7zg36vyvgxjyqm3f4i2dbybgpwc7w0-firefly-iii-data-importer-1.5.6/artisan(18): require('/nix/store/3l7z...')
+Sep 15 13:52:10 firefly-importer cj70z5drbmr01msd8j23bfb6g5d29zzv-data-importer-maintenance.sh[263]: #3 {main}
+Sep 15 13:52:10 firefly-importer cj70z5drbmr01msd8j23bfb6g5d29zzv-data-importer-maintenance.sh[263]:   thrown in /nix/store/3l7zg36vyvgxjyqm3f4i2dbybgpwc7w0-firefly-iii-data-importer-1.5.6/vendor/composer/autoload_real.php on line 41
+```
+
+BUT, i also get the same error for 1.5.5 of the data-importer and the main firefly package.
+All my testing was done on a aarch64-linux machine.

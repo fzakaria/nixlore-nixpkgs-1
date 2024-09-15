@@ -1,17 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] netbird: 0.29.0 -> 0.29.2
-Date: Sun, 15 Sep 2024 16:59:58 +0000
-Message-ID: <341978.r2305433203@nixpkgs.nixlore.dev>
+Date: Sun, 15 Sep 2024 17:01:09 +0000
+Message-ID: <341978.r2305433721@nixpkgs.nixlore.dev>
 In-Reply-To: <341978@nixpkgs.nixlore.dev>
 References: <341978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341978#pullrequestreview-2305433203
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341978#pullrequestreview-2305433721
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

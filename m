@@ -1,61 +1,17 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/doc: update `Installing` section (#341995)
-Date: Sun, 15 Sep 2024 18:49:06 +0000
-Message-ID: <342125.patch.b84014a57262@nixpkgs.nixlore.dev>
-In-Reply-To: <342125@nixpkgs.nixlore.dev>
-References: <342125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcachefs-tools: remove johnrtitor as maintainer
+Date: Sun, 15 Sep 2024 18:51:18 +0000
+Message-ID: <342123.r2305555269@nixpkgs.nixlore.dev>
+In-Reply-To: <342123@nixpkgs.nixlore.dev>
+References: <342123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342125/commits/b84014a57262c4dfc662545826f207a0d753253e
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342123#pullrequestreview-2305555269
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mention how to set a user password right after installation.
-Also don't suggest to use `useradd` to add users.
+Approved.
 
-(cherry picked from commit 4c1d53818b5766629cfb4c4dce890a4571a7abd9)
----
- .../manual/installation/installing.chapter.md | 20 +++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
-
-diff --git a/nixos/doc/manual/installation/installing.chapter.md b/nixos/doc/manual/installation/installing.chapter.md
-index b6db40878ba7..ebe75844f777 100644
---- a/nixos/doc/manual/installation/installing.chapter.md
-+++ b/nixos/doc/manual/installation/installing.chapter.md
-@@ -500,6 +500,12 @@ Use the following commands:
-     Retype new password: ***
-     ```
- 
-+    If you have a user account declared in your `configuration.nix` and plan to log in using this user, set a password before rebooting, e.g. for the `alice` user:
-+
-+    ```ShellSession
-+    # nixos-enter --root /mnt -c 'passwd alice'
-+    ```
-+
-     ::: {.note}
-     For unattended installations, it is possible to use
-     `nixos-install --no-root-passwd` in order to disable the password
-@@ -519,15 +525,13 @@ Use the following commands:
-     menu. This allows you to easily roll back to a previous
-     configuration if something goes wrong.
- 
--    You should log in and change the `root` password with `passwd`.
--
--    You'll probably want to create some user accounts as well, which can
--    be done with `useradd`:
-+    Use your declared user account to log in.
-+    If you didn’t declare one, you should still be able to log in using the `root` user.
- 
--    ```ShellSession
--    $ useradd -c 'Eelco Dolstra' -m eelco
--    $ passwd eelco
--    ```
-+    ::: {.note}
-+    Some graphical display managers such as SDDM do not allow `root` login by default, so you might need to switch to TTY.
-+    Refer to [](#sec-user-management) for details on declaring user accounts.
-+    :::
- 
-     You may also want to install some software. This will be covered in
-     [](#sec-package-management).
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

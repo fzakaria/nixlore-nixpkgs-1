@@ -1,40 +1,25 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.sqlmap: 1.8.8 -> 1.8.9
-Date: Sun, 15 Sep 2024 08:31:12 +0000
-Message-ID: <342015.patch.fb639d7daff6@nixpkgs.nixlore.dev>
-In-Reply-To: <342015@nixpkgs.nixlore.dev>
-References: <342015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.django-celery-beat: 2.6.0 -> 2.7.0
+Date: Sun, 15 Sep 2024 08:32:30 +0000
+Message-ID: <342012.c2351464242@nixpkgs.nixlore.dev>
+In-Reply-To: <342012@nixpkgs.nixlore.dev>
+References: <342012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342015/commits/fb639d7daff6c83ecb1aa721403b1746d29aabc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342012#issuecomment-2351464242
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/sqlmapproject/sqlmap/releases/tag/1.8.9
----
- pkgs/development/python-modules/sqlmap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 342012` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/sqlmap/default.nix b/pkgs/development/python-modules/sqlmap/default.nix
-index 2a1a3f42593a..f7632133b545 100644
---- a/pkgs/development/python-modules/sqlmap/default.nix
-+++ b/pkgs/development/python-modules/sqlmap/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "sqlmap";
--  version = "1.8.8";
-+  version = "1.8.9";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-TtJF6IHQdpx9OZ6wACmON1HQXhvvi67QZU/gI+zsy2Q=";
-+    hash = "sha256-0ARkSUzmrqyRSPl3EXU7NzcnaWf+Zbt4zQZ626gvfEs=";
-   };
- 
-   postPatch = ''
+  7 packages built:
+
+- python311Packages.django-celery-beat
+- python311Packages.django-celery-beat.dist
+- python312Packages.django-celery-beat
+- python312Packages.django-celery-beat.dist
+- weblate
+- weblate.dist
+- weblate.static

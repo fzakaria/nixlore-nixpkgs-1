@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pysigma: 0.11.13 -> 0.11.14
+Subject: Re: [PATCH 0/1] doc/stdenv/stdenv: document runHook function
 Date: Sun, 15 Sep 2024 07:40:10 +0000
-Message-ID: <341857.merged.1726386010@nixpkgs.nixlore.dev>
-In-Reply-To: <341857@nixpkgs.nixlore.dev>
-References: <341857@nixpkgs.nixlore.dev>
+Message-ID: <341972.r2305303156@nixpkgs.nixlore.dev>
+In-Reply-To: <341972@nixpkgs.nixlore.dev>
+References: <341972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341857
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341972#pullrequestreview-2305303156
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c0f0ac0dd9b52b438229e211f11a76e55373c7d.
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

@@ -1,15 +1,35 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.linien-common: fix build
-Date: Sun, 15 Sep 2024 08:08:12 +0000
-Message-ID: <341388.c2351452297@nixpkgs.nixlore.dev>
-In-Reply-To: <341388@nixpkgs.nixlore.dev>
-References: <341388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sgdboop: init at 1.2.8
+Date: Sun, 15 Sep 2024 08:09:53 +0000
+Message-ID: <341468.rc1759991291@nixpkgs.nixlore.dev>
+In-Reply-To: <341468.patch.7db19a922e76@nixpkgs.nixlore.dev>
+References: <341468@nixpkgs.nixlore.dev> <341468.patch.7db19a922e76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341388#issuecomment-2351452297
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341468#discussion_r1759991291
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your review!
+> diff --git a/pkgs/by-name/ca/canvasdraw/package.nix b/pkgs/by-name/ca/canvasdraw/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +    url = "mirror://sourceforge/canvasdraw/${version}/Docs%20and%20Sources/cd-${version}_Sources.tar.gz";
+> +    sha256 = "sha256-xE7cBBExyaakKTPIeaZE1r2CjWCyikuFWpzeYV/Fr08=";
+> +  };
+> +
+> +  buildInputs = [
+> +    lsb-release
+> +    which
+> +    pkg-config
+
+```suggestion
+  nativeBuildInputs = [
+    lsb-release
+    which
+    pkg-config
+  ];
+
+  buildInputs = [
+```

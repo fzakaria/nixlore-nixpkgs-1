@@ -1,68 +1,48 @@
-From: "David Flanagan" <david@rawkode.dev>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] runme: 3.0.2 -> 3.7.1
-Date: Sun, 15 Sep 2024 21:42:01 +0000
-Message-ID: <342152.patch.99684d17aec7@nixpkgs.nixlore.dev>
-In-Reply-To: <342152@nixpkgs.nixlore.dev>
-References: <342152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ember-cli: remove mkYarnPackage usage
+Date: Sun, 15 Sep 2024 21:50:25 +0000
+Message-ID: <342153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342152/commits/99684d17aec7891ee77a696e043a25e5dc794262
-X-GitHub-Login: rawkode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342153
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/runme/default.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+## Description of changes
+Tracking issue: https://github.com/NixOS/nixpkgs/issues/324246
 
-diff --git a/pkgs/development/tools/misc/runme/default.nix b/pkgs/development/tools/misc/runme/default.nix
-index 8299ceba5395..07f24c3917a3 100644
---- a/pkgs/development/tools/misc/runme/default.nix
-+++ b/pkgs/development/tools/misc/runme/default.nix
-@@ -12,16 +12,16 @@
- 
- buildGoModule rec {
-   pname = "runme";
--  version = "3.0.2";
-+  version = "3.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "stateful";
-     repo = "runme";
-     rev = "v${version}";
--    hash = "sha256-a+7Gff3Z1V17uaywoUE+nLVeVprB50Gslarcle/NPB8=";
-+    hash = "sha256-b1HP5JCtQFA0+GIkMswb8o3k9zbD5sLrLR7yz8UivLk=";
-   };
- 
--  vendorHash = "sha256-QoZzEq1aC7cjY/RVp5Z5HhSuTFf2BSYQnfg0jSaeTJU=";
-+  vendorHash = "sha256-qOM66jiSjAU5e6eGrM8kgJxWJzxwgHpLadx5pTjNFOs=";
- 
-   nativeBuildInputs = [
-     installShellFiles
-@@ -39,17 +39,21 @@ buildGoModule rec {
-   ldflags = [
-     "-s"
-     "-w"
--    "-X=github.com/stateful/runme/internal/version.BuildDate=1970-01-01T00:00:00Z"
--    "-X=github.com/stateful/runme/internal/version.BuildVersion=${version}"
--    "-X=github.com/stateful/runme/internal/version.Commit=${src.rev}"
-+    "-X=github.com/stateful/runme/v3/internal/version.BuildDate=1970-01-01T00:00:00Z"
-+    "-X=github.com/stateful/runme/v3/internal/version.BuildVersion=${version}"
-+    "-X=github.com/stateful/runme/v3/internal/version.Commit=${src.rev}"
-   ];
- 
-+  # checkFlags = [
-+  #   "-ldflags=-X=github.com/stateful/runme/v3/internal/version.BuildVersion=${version}"
-+  # ];
-+
-   # tests fail to access /etc/bashrc on darwin
-   doCheck = !stdenv.isDarwin;
- 
-   postPatch = ''
-     substituteInPlace testdata/{categories/basic,runall/basic,script/basic}.txtar \
--      --replace /bin/bash "${runtimeShell}"
-+      --replace-fail /bin/bash "${runtimeShell}"
-   '';
- 
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/342153
+base-commit: 223f611353f687cc301b0285f4fabe015d100754

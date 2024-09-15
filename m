@@ -1,51 +1,37 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "Andrea Ciceri" <andrea.ciceri@autistici.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cntb: fix darwin
-Date: Sun, 15 Sep 2024 10:23:40 +0000
-Message-ID: <342036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cntb: fix darwin
+Date: Sun, 15 Sep 2024 10:23:41 +0000
+Message-ID: <342036.patch.e1973e0aa244@nixpkgs.nixlore.dev>
+In-Reply-To: <342036@nixpkgs.nixlore.dev>
+References: <342036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342036/commits/e1973e0aa2443f25c4421a6c7647e37250672f25
 X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Necessary workaround for darwin re-implemented, [here](https://github.com/NixOS/nixpkgs/pull/341455#issuecomment-2349999554) some context.
-Haven't tested it on darwin though.
-
-@NickCao @sedlund
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cn/cntb/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342036
-base-commit: 36e512b95210863c3527d9a117707f4f14eb217f
+diff --git a/pkgs/by-name/cn/cntb/package.nix b/pkgs/by-name/cn/cntb/package.nix
+index c54695abf703..75efd4e0727c 100644
+--- a/pkgs/by-name/cn/cntb/package.nix
++++ b/pkgs/by-name/cn/cntb/package.nix
+@@ -9,7 +9,13 @@
+     owner = "contabo";
+     repo = "cntb";
+     rev = "v${version}";
+-    hash = "sha256-clDIrZdvEy4oO0ZvqDNLJbr4Ij8D5dcyZPxey6zLV6Q=";
++    hash = "sha256-5JOO9tWMjy81wSB9Vq/gBYZ0xfrhES0dm/cTqXP8HiI";
++    # docs contains two files with the same name but different cases,
++    # this leads to a different hash on case insensitive filesystems (e.g. darwin)
++    # https://github.com/contabo/cntb/issues/34
++    postFetch = ''
++      rm -rf $out/openapi/docs
++    '';
+   };
+ 
+   subPackages = [ "." ];

@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audiobookshelf: 2.13.3 -> 2.13.4
-Date: Sun, 15 Sep 2024 12:26:04 +0000
-Message-ID: <341998.merged.1726403164@nixpkgs.nixlore.dev>
-In-Reply-To: <341998@nixpkgs.nixlore.dev>
-References: <341998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kexec-tools: 2.0.28 -> 2.0.29
+Date: Sun, 15 Sep 2024 12:27:13 +0000
+Message-ID: <342004.merged.1726403233@nixpkgs.nixlore.dev>
+In-Reply-To: <342004@nixpkgs.nixlore.dev>
+References: <342004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341998
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342004
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3a722f3db5b58a75a91bb67b528f14e8e2d5050.
+Merged into staging as 0d10cf983204627e27a2478c8665f3eb819959a5.

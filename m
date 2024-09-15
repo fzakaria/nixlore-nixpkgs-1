@@ -1,51 +1,217 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "sarahec" <sarahec@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.langchain*: Move dependencies of langchain-core to a common update script
-Date: Sun, 15 Sep 2024 17:48:31 +0000
-Message-ID: <342114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.langchain*: Move dependencies of langchain-core to a common update script
+Date: Sun, 15 Sep 2024 17:48:32 +0000
+Message-ID: <342114.patch.1b414a4a0be3@nixpkgs.nixlore.dev>
+In-Reply-To: <342114@nixpkgs.nixlore.dev>
+References: <342114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342114/commits/1b414a4a0be338d6d2cab1bf9a2934b44846c3fd
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Set all dependencies of `langchain-core` to use a common update script (that lists all of them) . Rationale: a core update tends to triger updates across the whole set. (This also provides guidance to anyone who updates langchain-core manually to check the rest of the set.)
-
-Note: This shouldn't trigger any rebuilds.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable: (n/a as there are no rebuilds)
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/langchain-aws/default.nix           |  4 ++++
+ .../langchain-azure-dynamic-sessions/default.nix       |  9 ++-------
+ .../python-modules/langchain-chroma/default.nix        |  8 ++------
+ .../python-modules/langchain-community/default.nix     |  2 +-
+ .../python-modules/langchain-core/default.nix          | 10 ++++++++++
+ .../python-modules/langchain-huggingface/default.nix   |  9 ++-------
+ .../python-modules/langchain-mongodb/default.nix       |  9 ++-------
+ .../python-modules/langchain-openai/default.nix        |  9 ++-------
+ 8 files changed, 25 insertions(+), 35 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342114
-base-commit: d6ef7833cc421fa4c506c097cd2765b9e4506207
+diff --git a/pkgs/development/python-modules/langchain-aws/default.nix b/pkgs/development/python-modules/langchain-aws/default.nix
+index 83e063e9cc54..767f2262c287 100644
+--- a/pkgs/development/python-modules/langchain-aws/default.nix
++++ b/pkgs/development/python-modules/langchain-aws/default.nix
+@@ -55,6 +55,10 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "langchain_aws" ];
+ 
++  passthru = {
++    inherit (langchain-core) updateScript;
++  };
++
+   meta = {
+     changelog = "https://github.com/langchain-ai/langchain-aws/releases/tag/v${version}";
+     description = "Build LangChain application on AWS";
+diff --git a/pkgs/development/python-modules/langchain-azure-dynamic-sessions/default.nix b/pkgs/development/python-modules/langchain-azure-dynamic-sessions/default.nix
+index 0d9ce18648f6..9bf287ea2c34 100644
+--- a/pkgs/development/python-modules/langchain-azure-dynamic-sessions/default.nix
++++ b/pkgs/development/python-modules/langchain-azure-dynamic-sessions/default.nix
+@@ -23,8 +23,6 @@
+   responses,
+   syrupy,
+   toml,
+-
+-  nix-update-script,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -67,11 +65,8 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "langchain_azure_dynamic_sessions" ];
+ 
+-  passthru.updateScript = nix-update-script {
+-    extraArgs = [
+-      "--version-regex"
+-      "langchain-azure-dynamic-sessions==(.*)"
+-    ];
++  passthru = {
++    inherit (langchain-core) updateScript;
+   };
+ 
+   meta = {
+diff --git a/pkgs/development/python-modules/langchain-chroma/default.nix b/pkgs/development/python-modules/langchain-chroma/default.nix
+index d5a5a53ac90f..f9a35e759c8e 100644
+--- a/pkgs/development/python-modules/langchain-chroma/default.nix
++++ b/pkgs/development/python-modules/langchain-chroma/default.nix
+@@ -7,7 +7,6 @@
+   numpy,
+   poetry-core,
+   pytestCheckHook,
+-  nix-update-script,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -38,11 +37,8 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+-  passthru.updateScript = nix-update-script {
+-    extraArgs = [
+-      "--version-regex"
+-      "langchain-chroma==(.*)"
+-    ];
++  passthru = {
++    inherit (langchain-core) updateScript;
+   };
+ 
+   meta = {
+diff --git a/pkgs/development/python-modules/langchain-community/default.nix b/pkgs/development/python-modules/langchain-community/default.nix
+index 8f42413117ae..54de5416be18 100644
+--- a/pkgs/development/python-modules/langchain-community/default.nix
++++ b/pkgs/development/python-modules/langchain-community/default.nix
+@@ -91,7 +91,7 @@ buildPythonPackage rec {
+   pytestFlagsArray = [ "tests/unit_tests" ];
+ 
+   passthru = {
+-    updateScript = langchain-core.updateScript;
++    inherit (langchain-core) updateScript;
+   };
+ 
+   __darwinAllowLocalNetworking = true;
+diff --git a/pkgs/development/python-modules/langchain-core/default.nix b/pkgs/development/python-modules/langchain-core/default.nix
+index 0d835c4078c5..1149c31f382e 100644
+--- a/pkgs/development/python-modules/langchain-core/default.nix
++++ b/pkgs/development/python-modules/langchain-core/default.nix
+@@ -83,15 +83,25 @@ buildPythonPackage rec {
+   '';
+ 
+   passthru = {
++    # Updates to core tend to drive updates in everything else
+     updateScript = writeScript "update.sh" ''
+       #!/usr/bin/env nix-shell
+       #!nix-shell -i bash -p nix-update
+ 
+       set -u -o pipefail +e
++      # Common core
+       nix-update --commit --version-regex 'langchain-core==(.*)' python3Packages.langchain-core
+       nix-update --commit --version-regex 'langchain-text-splitters==(.*)' python3Packages.langchain-text-splitters
+       nix-update --commit --version-regex 'langchain==(.*)' python3Packages.langchain
+       nix-update --commit --version-regex 'langchain-community==(.*)' python3Packages.langchain-community
++
++      # Extensions
++      nix-update --commit --version-regex 'langchain-aws==(.*)' python3Packages.langchain-aws
++      nix-update --commit --version-regex 'langchain-azure-dynamic-sessions==(.*)' python3Packages.langchain-azure-dynamic-sessions
++      nix-update --commit --version-regex 'langchain-chroma==(.*)' python3Packages.langchain-chroma
++      nix-update --commit --version-regex 'langchain-huggingface==(.*)' python3Packages.langchain-huggingface
++      nix-update --commit --version-regex 'langchain-mongodb==(.*)' python3Packages.langchain-mongodb
++      nix-update --commit --version-regex 'langchain-openai==(.*)' python3Packages.langchain-openai
+     '';
+   };
+ 
+diff --git a/pkgs/development/python-modules/langchain-huggingface/default.nix b/pkgs/development/python-modules/langchain-huggingface/default.nix
+index 51f201ea694f..91866b412112 100644
+--- a/pkgs/development/python-modules/langchain-huggingface/default.nix
++++ b/pkgs/development/python-modules/langchain-huggingface/default.nix
+@@ -26,8 +26,6 @@
+   responses,
+   syrupy,
+   toml,
+-
+-  nix-update-script,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -73,11 +71,8 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "langchain_huggingface" ];
+ 
+-  passthru.updateScript = nix-update-script {
+-    extraArgs = [
+-      "--version-regex"
+-      "langchain-huggingface==(.*)"
+-    ];
++  passthru = {
++    inherit (langchain-core) updateScript;
+   };
+ 
+   meta = {
+diff --git a/pkgs/development/python-modules/langchain-mongodb/default.nix b/pkgs/development/python-modules/langchain-mongodb/default.nix
+index cf99e1fdf16d..0a064621887c 100644
+--- a/pkgs/development/python-modules/langchain-mongodb/default.nix
++++ b/pkgs/development/python-modules/langchain-mongodb/default.nix
+@@ -18,8 +18,6 @@
+   pytestCheckHook,
+   pytest-mock,
+   syrupy,
+-
+-  nix-update-script,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -58,11 +56,8 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "langchain_mongodb" ];
+ 
+-  passthru.updateScript = nix-update-script {
+-    extraArgs = [
+-      "--version-regex"
+-      "langchain-mongodb==(.*)"
+-    ];
++  passthru = {
++    inherit (langchain-core) updateScript;
+   };
+ 
+   meta = {
+diff --git a/pkgs/development/python-modules/langchain-openai/default.nix b/pkgs/development/python-modules/langchain-openai/default.nix
+index 1410e72aeac1..82f0a776208a 100644
+--- a/pkgs/development/python-modules/langchain-openai/default.nix
++++ b/pkgs/development/python-modules/langchain-openai/default.nix
+@@ -24,8 +24,6 @@
+   responses,
+   syrupy,
+   toml,
+-
+-  nix-update-script,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -89,11 +87,8 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "langchain_openai" ];
+ 
+-  passthru.updateScript = nix-update-script {
+-    extraArgs = [
+-      "--version-regex"
+-      "langchain-openai==(.*)"
+-    ];
++  passthru = {
++    inherit (langchain-core) updateScript;
+   };
+ 
+   meta = {

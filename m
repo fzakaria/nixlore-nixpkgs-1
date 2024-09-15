@@ -1,31 +1,50 @@
-From: "BashBandito" <BashBandito@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Plex-Desktop: Clicking sign-in or sign-up does nothing.
-Date: Sun, 15 Sep 2024 04:10:14 +0000
-Message-ID: <341968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nextcloud-client: 3.13.4 -> 3.14.0
+Date: Sun, 15 Sep 2024 04:10:22 +0000
+Message-ID: <341969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341968
-X-GitHub-Login: BashBandito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341969
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When clicking 'sign-in' inside the Plex-Desktop application, nothing happens. I clicked 'sign-up' as well, and same result.
+## Description of changes
+Diff: https://github.com/nextcloud-releases/desktop/compare/v3.13.4...v3.14.0
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Download [plex-desktop](https://search.nixos.org/packages?channel=unstable&show=plex-desktop&from=0&size=50&sort=relevance&type=packages&query=plex+desktop) from nixpkgs unstable channel
-2. Click sign-in or sign-up inside the application.
+Changelog: https://github.com/nextcloud/desktop/releases/tag/v3.14.0
 
-### Expected behavior
-I would expect clicking sign in to load a new prompt to sign in with my account credentials.
+## Things done
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Playing built-in ad supported media in Plex works, so it seems like it's just a sign-in and sign-up button issue.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/341968
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/341969
+base-commit: 0d2d9cf31d60e73dddc6eff5b3c113b77a67c4d5

@@ -1,15 +1,15 @@
 From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lxqt-build-tools: fix invalid setup-hook
-Date: Sun, 15 Sep 2024 01:23:30 +0000
-Message-ID: <341934.c2351272641@nixpkgs.nixlore.dev>
-In-Reply-To: <341934@nixpkgs.nixlore.dev>
-References: <341934@nixpkgs.nixlore.dev>
+Subject: Re: Some setup hooks attempt to add phases to nonexistent `postHooks` array
+Date: Sun, 15 Sep 2024 01:27:06 +0000
+Message-ID: <341930.c2351274428@nixpkgs.nixlore.dev>
+In-Reply-To: <341930@nixpkgs.nixlore.dev>
+References: <341930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341934#issuecomment-2351272641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341930#issuecomment-2351274428
 X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've actually determined my PR in fact causes the postHook to **no longer function**. It seems that using "postHooks+=` is actually correct, although I cannot understand why that's the case.
+While attempting a "fix" for the lxqt-build-tools, I noticed that the fix actually somehow god rid of the cmake flags. This immediately signals to me that somehow, `postHooks` _was_ in fact activating, though I cannot find **any** mention of it anywhere in nixpkgs besides the above package. This definitely seems like a documentation problem more than anything now.

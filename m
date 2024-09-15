@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oidc-agent: 5.2.1 -> 5.2.2
-Date: Sun, 15 Sep 2024 03:29:49 +0000
-Message-ID: <341965.patch.3444ef7b6cb9@nixpkgs.nixlore.dev>
-In-Reply-To: <341965@nixpkgs.nixlore.dev>
-References: <341965@nixpkgs.nixlore.dev>
+Subject: Re: Potentially deprecate or change source for Duckstation due to License Change
+Date: Sun, 15 Sep 2024 03:33:36 +0000
+Message-ID: <341915.c2351337361@nixpkgs.nixlore.dev>
+In-Reply-To: <341915@nixpkgs.nixlore.dev>
+References: <341915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341965/commits/3444ef7b6cb9e1c89046e314ec9deb73dde1f6a6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341915#issuecomment-2351337361
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oi/oidc-agent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Disclaimer: IANAL.
 
-diff --git a/pkgs/by-name/oi/oidc-agent/package.nix b/pkgs/by-name/oi/oidc-agent/package.nix
-index 2be9a24f7db6..27947780fcb2 100644
---- a/pkgs/by-name/oi/oidc-agent/package.nix
-+++ b/pkgs/by-name/oi/oidc-agent/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "oidc-agent";
--  version = "5.2.1";
-+  version = "5.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "indigo-dc";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-SjpCD/x93kYB5759e/D0btLO48d6g4SkEUAX7PYfm2w=";
-+    sha256 = "sha256-OW0hCDVC+AqmXP1dQK/7lnXeG8RbXzFLbKLEvc/8spY=";
-   };
- 
-   nativeBuildInputs = [
+There has been no such license change. You cannot change the license of other people's code without their explicit consent or revoke the GPL on your own. The only thing the author can do is dual-license their own parts of the code but they must still obey the GPL for any new code until they actually relicense their project by either getting all other past contributors to consent to relicensing or removing their code.
+
+The code therefore remains GPL and the primary author is in violation of it due to their "relicensing" attempt 2 weeks ago. Any code newer than https://github.com/stenzek/duckstation/commit/25bc8a64803df7e702db66e0f11d7b7d0fdc99f2 is in violation of the GPL. Since they're in violation, we'd be in violation too if we shipped their code. There is no legal way to ship the "relicensed" Duckstation I'm afraid.
+
+Our current options are to either remove the package which isn't too far fetched as upstream is clearly an malicious actor or to ship the last version not in violation of the GPLv3. I'd favour the latter as there will surely be a new upstream or a massive backpedal of the current upstream in the coming weeks.

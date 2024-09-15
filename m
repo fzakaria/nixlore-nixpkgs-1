@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] function-runner: 6.0.0 -> 6.2.1
-Date: Sun, 15 Sep 2024 16:54:39 +0000
-Message-ID: <342049.merged.1726419279@nixpkgs.nixlore.dev>
-In-Reply-To: <342049@nixpkgs.nixlore.dev>
-References: <342049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.6.4 -> 0.6.5
+Date: Sun, 15 Sep 2024 16:58:24 +0000
+Message-ID: <341674.r2305432959@nixpkgs.nixlore.dev>
+In-Reply-To: <341674@nixpkgs.nixlore.dev>
+References: <341674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342049
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341674#pullrequestreview-2305432959
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e15c633630073194591e558e5912d186ed77e17.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

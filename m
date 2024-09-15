@@ -1,36 +1,31 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] sgdboop: init at 1.2.8
-Date: Sun, 15 Sep 2024 07:54:34 +0000
-Message-ID: <341468.rc1759988638@nixpkgs.nixlore.dev>
-In-Reply-To: <341468.patch.7db19a922e76@nixpkgs.nixlore.dev>
-References: <341468@nixpkgs.nixlore.dev> <341468.patch.7db19a922e76@nixpkgs.nixlore.dev>
+Date: Sun, 15 Sep 2024 07:58:53 +0000
+Message-ID: <341468.rc1759989411@nixpkgs.nixlore.dev>
+In-Reply-To: <341468.patch.2a4a651d79cf@nixpkgs.nixlore.dev>
+References: <341468@nixpkgs.nixlore.dev> <341468.patch.2a4a651d79cf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341468#discussion_r1759988638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341468#discussion_r1759989411
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/canvasdraw/package.nix b/pkgs/by-name/ca/canvasdraw/package.nix
-> @@ -0,0 +1,58 @@
+> diff --git a/pkgs/by-name/sg/sgdboop/package.nix b/pkgs/by-name/sg/sgdboop/package.nix
+> @@ -0,0 +1,50 @@
 > [...]
+> +    "USER_LIB_PATH=ignored"
+> +
+> +    # The Flakepak install just copies things to /app - otherwise wants to do things with XDG
+> +    "FLATPAK_ID=fake"
 > +  ];
 > +
-> +  installPhase = ''
-> +    install -m755 -d "$out/lib"
-> +    install -m644 ../lib/*/lib*.so "$out/lib"
-> +    install -m755 -d "$out/include"
-> +    install -m644 ../include/* "$out/include"
-> +  '';
+> +  postPatch = ''
+> +    sed -i "s|Exec=|Exec=$out/bin/|" linux-release/com.steamgriddb.SGDBoop.desktop
 
 ```suggestion
-  installPhase = ''
-    runHook preInstall
-    install -m755 -d "$out/lib"
-    install -m644 ../lib/*/lib*.so "$out/lib"
-    install -m755 -d "$out/include"
-    install -m644 ../include/* "$out/include"
-    runHook postInstall
-  '';
+    sed -i "s|Exec=|Exec=$out/bin/|" linux-release/com.steamgriddb.SGDBoop.desktop
+    substituteInPlace linux-release/com.steamgriddb.SGDBoop.desktop \
+      --replace-fail "Exec=" "Exec=$out/bin/"
 ```

@@ -1,19 +1,28 @@
-From: "aarnphm" <aarnphm@users.noreply.github.com>
+From: "ttrei" <ttrei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vimPlugins.avante-nvim: Init at 2024-09-15
-Date: Sun, 15 Sep 2024 13:38:46 +0000
-Message-ID: <339921.r2305363266@nixpkgs.nixlore.dev>
-In-Reply-To: <339921@nixpkgs.nixlore.dev>
-References: <339921@nixpkgs.nixlore.dev>
+Date: Sun, 15 Sep 2024 16:09:04 +0000
+Message-ID: <339921.rc1760105914@nixpkgs.nixlore.dev>
+In-Reply-To: <339921.rc1760049602@nixpkgs.nixlore.dev>
+References: <339921@nixpkgs.nixlore.dev> <339921.rc1760049602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339921#pullrequestreview-2305363266
-X-GitHub-Login: aarnphm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339921#discussion_r1760105914
+X-GitHub-Login: ttrei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/vim/plugins/avante-nvim/default.nix b/pkgs/applications/editors/vim/plugins/avante-nvim/default.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +
+> +  avante-nvim-lib = rustPlatform.buildRustPackage {
+> +    pname = "avante-nvim-lib";
+> +    inherit version src meta;
+> +    cargoLock = {
+> +      lockFile = ./Cargo.lock;
+> +      outputHashes = {
+> +        "mlua-0.10.0-beta.1" = "sha256-ZEZFATVldwj0pmlmi0s5VT0eABA15qKhgjmganrhGBY=";
 
-This LGTM on the first pass. Since we are adding a few more rust crates it would need some updates with that as well (but overall it is a good starting points, thanks a lot for your work).
-
-Reviewed-by: aarnphm <aarnphm@users.noreply.github.com>
+it's specified in Cargo.lock
+mlua is special here because it's fetched straight from git repo instead from crates.io

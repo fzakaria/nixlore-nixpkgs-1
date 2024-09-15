@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csound-qt: 1.1.1 -> 1.1.2
-Date: Sun, 15 Sep 2024 07:06:38 +0000
-Message-ID: <339938.merged.1726383998@nixpkgs.nixlore.dev>
-In-Reply-To: <339938@nixpkgs.nixlore.dev>
-References: <339938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] qgroundcontrol: some small improvements
+Date: Sun, 15 Sep 2024 08:43:19 +0000
+Message-ID: <339867.merged.1726389799@nixpkgs.nixlore.dev>
+In-Reply-To: <339867@nixpkgs.nixlore.dev>
+References: <339867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339938
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339867
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e448d1b6b61816f1a00b08cd953f1c8c63fc7898.
+Merged into master as 948d8eafbee6f610ad092c0cbe76a84977dc77ee.

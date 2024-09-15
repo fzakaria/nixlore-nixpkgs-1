@@ -1,177 +1,188 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/15] lib.fetchers: add `normalizeHash` and `withNormalizedHash`
-Date: Sun, 15 Sep 2024 13:40:03 +0000
-Message-ID: <342072.patch.ac177dff933c@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/15] fetchRepoProject: support `hash` attribute, wrapping in `withnormalizedHash`
+Date: Sun, 15 Sep 2024 13:40:04 +0000
+Message-ID: <342072.patch.80cafd06e612@nixpkgs.nixlore.dev>
 In-Reply-To: <342072@nixpkgs.nixlore.dev>
 References: <342072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342072/commits/ac177dff933cfa8de4ba87a7367e0efe80877958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342072/commits/80cafd06e612e5e06e6599c964d2dace4cdcb1ce
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/fetchers.nix | 144 ++++++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 143 insertions(+), 1 deletion(-)
+ .../fetchrepoproject/default.nix              | 164 +++++++++---------
+ 1 file changed, 82 insertions(+), 82 deletions(-)
 
-diff --git a/lib/fetchers.nix b/lib/fetchers.nix
-index b2fe7872a12b..20e2914db919 100644
---- a/lib/fetchers.nix
-+++ b/lib/fetchers.nix
-@@ -1,6 +1,6 @@
- # snippets that can be shared by multiple fetchers (pkgs/build-support)
- { lib }:
--{
-+rec {
- 
-   proxyImpureEnvVars = [
-     # We borrow these environment variables from the caller to allow
-@@ -14,4 +14,146 @@
-     "NIX_SSL_CERT_FILE"
-   ];
- 
-+  /**
-+    Converts an attrset containing one of `hash`, `sha256` or `sha512`,
-+    into one containing `outputHash{,Algo}` as accepted by `mkDerivation`.
+diff --git a/pkgs/build-support/fetchrepoproject/default.nix b/pkgs/build-support/fetchrepoproject/default.nix
+index a5e79c8d4ef9..354913574b0f 100644
+--- a/pkgs/build-support/fetchrepoproject/default.nix
++++ b/pkgs/build-support/fetchrepoproject/default.nix
+@@ -1,83 +1,83 @@
+ { lib, stdenvNoCC, gitRepo, cacert, copyPathsToStore }:
+-
+-{ name, manifest, rev ? "HEAD", sha256
+-# Optional parameters:
+-, repoRepoURL ? "", repoRepoRev ? "", referenceDir ? "", manifestName ? ""
+-, localManifests ? [], createMirror ? false, useArchive ? false
+-}:
+-
+-assert repoRepoRev != "" -> repoRepoURL != "";
+-assert createMirror -> !useArchive;
+-
+-let
+-  inherit (lib)
+-    concatMapStringsSep
+-    concatStringsSep
+-    fetchers
+-    optionalString
+-    ;
+-
+-  extraRepoInitFlags = [
+-    (optionalString (repoRepoURL != "") "--repo-url=${repoRepoURL}")
+-    (optionalString (repoRepoRev != "") "--repo-branch=${repoRepoRev}")
+-    (optionalString (referenceDir != "") "--reference=${referenceDir}")
+-    (optionalString (manifestName != "") "--manifest-name=${manifestName}")
+-  ];
+-
+-  repoInitFlags = [
+-    "--manifest-url=${manifest}"
+-    "--manifest-branch=${rev}"
+-    "--depth=1"
+-    (optionalString createMirror "--mirror")
+-    (optionalString useArchive "--archive")
+-  ] ++ extraRepoInitFlags;
+-
+-  local_manifests = copyPathsToStore localManifests;
+-
+-in stdenvNoCC.mkDerivation {
+-  inherit name;
+-
+-  inherit cacert manifest rev repoRepoURL repoRepoRev referenceDir; # TODO
+-
+-  outputHashAlgo = "sha256";
+-  outputHashMode = "recursive";
+-  outputHash = sha256;
+-
+-  preferLocalBuild = true;
+-  enableParallelBuilding = true;
+-
+-  impureEnvVars = fetchers.proxyImpureEnvVars ++ [
+-    "GIT_PROXY_COMMAND" "SOCKS_SERVER"
+-  ];
+-
+-  nativeBuildInputs = [ gitRepo cacert ];
+-
+-  GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+-
+-  buildCommand = ''
+-    # Path must be absolute (e.g. for GnuPG: ~/.repoconfig/gnupg/pubring.kbx)
+-    export HOME="$(pwd)"
+-
+-    mkdir $out
+-    cd $out
+-
+-    mkdir .repo
+-    ${optionalString (local_manifests != []) ''
+-      mkdir .repo/local_manifests
+-      for local_manifest in ${concatMapStringsSep " " toString local_manifests}; do
+-        cp $local_manifest .repo/local_manifests/$(stripHash $local_manifest)
+-      done
+-    ''}
+-
+-    repo init ${concatStringsSep " " repoInitFlags}
+-    repo sync --jobs=$NIX_BUILD_CORES --current-branch
+-
+-    # TODO: The git-index files (and probably the files in .repo as well) have
+-    # different contents each time and will therefore change the final hash
+-    # (i.e. creating a mirror probably won't work).
+-    ${optionalString (!createMirror) ''
+-      rm -rf .repo
+-      find -type d -name '.git' -prune -exec rm -rf {} +
+-    ''}
+-  '';
+-}
++lib.fetchers.withNormalizedHash { } (
++  { name, manifest, rev ? "HEAD", outputHash, outputHashAlgo
++  # Optional parameters:
++  , repoRepoURL ? "", repoRepoRev ? "", referenceDir ? "", manifestName ? ""
++  , localManifests ? [], createMirror ? false, useArchive ? false
++  }:
 +
-+    All other attributes in the set remain as-is.
++  assert repoRepoRev != "" -> repoRepoURL != "";
++  assert createMirror -> !useArchive;
 +
-+    # Example
-+
-+    ```nix
-+    normalizeHash { } { hash = lib.fakeHash; foo = "bar"; }
-+    =>
-+    {
-+      outputHash = lib.fakeHash;
-+      outputHashAlgo = null;
-+      foo = "bar";
-+    }
-+    ```
-+
-+    ```nix
-+    normalizeHash { } { sha256 = lib.fakeSha256; }
-+    =>
-+    {
-+      outputHash = lib.fakeSha256;
-+      outputHashAlgo = "sha256";
-+    }
-+    ```
-+
-+    ```nix
-+    normalizeHash { } { sha512 = lib.fakeSha512; }
-+    =>
-+    {
-+      outputHash = lib.fakeSha512;
-+      outputHashAlgo = "sha512";
-+    }
-+    ```
-+
-+    # Type
-+    ```
-+    normalizeHash :: { hashTypes :: List String, required :: Bool } -> AttrSet -> AttrSet
-+    ```
-+
-+    # Arguments
-+
-+    hashTypes
-+    : the set of attribute names accepted as hash inputs, in addition to `hash`
-+
-+    required
-+    : whether to throw if no hash was present in the input; otherwise returns the original input, unmodified
-+  */
-+  normalizeHash = {
-+    hashTypes ? [ "sha256" ],
-+    required ? true,
-+  }: args:
-+    with builtins; with lib;
-+    let
-+      hNames = [ "hash" ] ++ hashTypes;
-+
-+      # The argument hash, as a {name, value} pair
-+      h =
-+        let _h = attrsToList (intersectAttrs (genAttrs hNames (const {})) args); in
-+        if _h == [] then
-+          throw "fetcher called without `hash`"
-+        else if tail _h != [] then
-+          throw "fetcher called with mutually-incompatible arguments: ${concatMapStringsSep ", " (a: a.name) _h}"
-+        else
-+          head _h
++  let
++    inherit (lib)
++      concatMapStringsSep
++      concatStringsSep
++      fetchers
++      optionalString
 +      ;
-+    in
-+      if args ? "outputHash" then
-+        args
-+      else
-+        removeAttrs args hNames // {
-+          outputHash = h.value;
-+          outputHashAlgo = if h.name == "hash" then null else h.name;
-+        }
-+  ;
 +
-+  /**
-+    Wraps a function which accepts `outputHash{,Algo}` into one which accepts `hash` or `sha{256,512}`
++    extraRepoInitFlags = [
++      (optionalString (repoRepoURL != "") "--repo-url=${repoRepoURL}")
++      (optionalString (repoRepoRev != "") "--repo-branch=${repoRepoRev}")
++      (optionalString (referenceDir != "") "--reference=${referenceDir}")
++      (optionalString (manifestName != "") "--manifest-name=${manifestName}")
++    ];
 +
-+    # Example
-+    ```nix
-+    withNormalizedHash { hashTypes = [ "sha256" "sha512" ]; } (
-+      { outputHash, outputHashAlgo, ... }:
-+      ...
-+    )
-+    ```
-+    is a function which accepts one of `hash`, `sha256`, or `sha512` (or the original's `outputHash` and `outputHashAlgo`).
++    repoInitFlags = [
++      "--manifest-url=${manifest}"
++      "--manifest-branch=${rev}"
++      "--depth=1"
++      (optionalString createMirror "--mirror")
++      (optionalString useArchive "--archive")
++    ] ++ extraRepoInitFlags;
 +
-+    Its `functionArgs` metadata only lists `hash` as a parameter, optional iff. `outputHash` was an optional parameter of
-+    the original function.  `sha256`, `sha512`, `outputHash`, or `outputHashAlgo` are not mentioned in the `functionArgs`
-+    metadata.
++    local_manifests = copyPathsToStore localManifests;
 +
-+    # Type
-+    ```
-+    withNormalizedHash :: { hashTypes :: List String } -> (AttrSet -> T) -> (AttrSet -> T)
-+    ```
++  in stdenvNoCC.mkDerivation {
++    inherit name;
 +
-+    # Arguments
++    inherit cacert manifest rev repoRepoURL repoRepoRev referenceDir; # TODO
 +
-+    hashTypes
-+    : the set of attribute names accepted as hash inputs, in addition to `hash`
-+    : they must correspond to a valid value for `outputHashAlgo`, currently one of: `md5`, `sha1`, `sha256`, or `sha512`.
++    inherit outputHash outputHashAlgo;
++    outputHashMode = "recursive";
 +
-+    f
-+    : the function to be wrapped
++    preferLocalBuild = true;
++    enableParallelBuilding = true;
 +
-+    ::: {.note}
-+    In nixpkgs, `mkDerivation` rejects MD5 `outputHash`es, and SHA-1 is being deprecated.
++    impureEnvVars = fetchers.proxyImpureEnvVars ++ [
++      "GIT_PROXY_COMMAND" "SOCKS_SERVER"
++    ];
 +
-+    As such, there is no reason to add `md5` to `hashTypes`, and
-+    `sha1` should only ever be included for backwards compatibility.
-+    :::
++    nativeBuildInputs = [ gitRepo cacert ];
 +
-+    # Output
++    GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
 +
-+    `withNormalizedHash { inherit hashTypes; } f` is functionally equivalent to
-+    ```nix
-+    args: f (normalizeHash {
-+      inherit hashTypes;
-+      required = !(lib.functionArgs f).outputHash;
-+    } args)
-+    ```
++    buildCommand = ''
++      # Path must be absolute (e.g. for GnuPG: ~/.repoconfig/gnupg/pubring.kbx)
++      export HOME="$(pwd)"
 +
-+    However, `withNormalizedHash` preserves `functionArgs` metadata insofar as possible,
-+    and is implemented somewhat more efficiently.
-+  */
-+  withNormalizedHash = {
-+    hashTypes ? [ "sha256" ]
-+  }: fetcher:
-+    with builtins; with lib;
-+    let
-+      hAttrs = genAttrs ([ "hash" ] ++ hashTypes) (const {});
-+      fArgs = functionArgs fetcher;
-+    in
-+    # The o.g. fetcher must *only* accept outputHash and outputHashAlgo
-+    assert !fArgs.outputHash && !fArgs.outputHashAlgo;
-+    assert intersectAttrs fArgs hAttrs == {};
++      mkdir $out
++      cd $out
 +
-+    setFunctionArgs
-+      (args: fetcher (normalizeHash { inherit hashTypes; } args))
-+      (removeAttrs fArgs [ "outputHash" "outputHashAlgo" ] // { hash = false; });
- }
++      mkdir .repo
++      ${optionalString (local_manifests != []) ''
++        mkdir .repo/local_manifests
++        for local_manifest in ${concatMapStringsSep " " toString local_manifests}; do
++          cp $local_manifest .repo/local_manifests/$(stripHash $local_manifest)
++        done
++      ''}
++
++      repo init ${concatStringsSep " " repoInitFlags}
++      repo sync --jobs=$NIX_BUILD_CORES --current-branch
++
++      # TODO: The git-index files (and probably the files in .repo as well) have
++      # different contents each time and will therefore change the final hash
++      # (i.e. creating a mirror probably won't work).
++      ${optionalString (!createMirror) ''
++        rm -rf .repo
++        find -type d -name '.git' -prune -exec rm -rf {} +
++      ''}
++    '';
++  }
++)

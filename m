@@ -1,31 +1,44 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_03/15]_amdvlk:_`sha256`_=E2=86=92_`hash`?=
-Date: Sun, 15 Sep 2024 13:40:05 +0000
-Message-ID: <342072.patch.50ca073e52de@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/15] buildBazelPackage: support `fetchAttrs.hash`
+Date: Sun, 15 Sep 2024 13:40:06 +0000
+Message-ID: <342072.patch.c361b3f7c813@nixpkgs.nixlore.dev>
 In-Reply-To: <342072@nixpkgs.nixlore.dev>
 References: <342072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342072/commits/50ca073e52de000affae314f75612bed0227f4cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342072/commits/c361b3f7c8137cb64b16c82cf3707d2ef355cb30
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/am/amdvlk/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/build-support/build-bazel-package/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/am/amdvlk/package.nix b/pkgs/by-name/am/amdvlk/package.nix
-index 8adf2b030d52..a50e51685f91 100644
---- a/pkgs/by-name/am/amdvlk/package.nix
-+++ b/pkgs/by-name/am/amdvlk/package.nix
-@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
-     name = "amdvlk-src";
-     manifest = "https://github.com/GPUOpen-Drivers/AMDVLK.git";
-     rev = "refs/tags/v-${finalAttrs.version}";
--    sha256 = "1Svdr93ShjhaWJUTLn5y1kBM4hHey1dUVDiHqFIKgrU=";
-+    hash = "sha256-1Svdr93ShjhaWJUTLn5y1kBM4hHey1dUVDiHqFIKgrU=";
+diff --git a/pkgs/build-support/build-bazel-package/default.nix b/pkgs/build-support/build-bazel-package/default.nix
+index 3ffff74f70e2..e752ccdb7dfc 100644
+--- a/pkgs/build-support/build-bazel-package/default.nix
++++ b/pkgs/build-support/build-bazel-package/default.nix
+@@ -64,7 +64,7 @@ let
+       ;
    };
+   fBuildAttrs = fArgs // buildAttrs;
+-  fFetchAttrs = fArgs // removeAttrs fetchAttrs [ "sha256" ];
++  fFetchAttrs = fArgs // removeAttrs fetchAttrs [ "hash" "sha256" ];
+   bazelCmd = { cmd, additionalFlags, targets, targetRunFlags ? [ ] }:
+     lib.optionalString (targets != [ ]) ''
+       # See footnote called [USER and BAZEL_USE_CPP_ONLY_TOOLCHAIN variables]
+@@ -197,8 +197,10 @@ stdenv.mkDerivation (fBuildAttrs // {
+     dontFixup = true;
+     allowedRequisites = [];
  
-   buildInputs =
+-    outputHashAlgo = "sha256";
+-    outputHash = fetchAttrs.sha256;
++    inherit (lib.fetchers.normalizeHash { hashTypes = [ "sha256" ]; } fetchAttrs)
++      outputHash
++      outputHashAlgo
++    ;
+   });
+ 
+   nativeBuildInputs = fBuildAttrs.nativeBuildInputs or [] ++ [ (bazel.override { enableNixHacks = true; }) ];

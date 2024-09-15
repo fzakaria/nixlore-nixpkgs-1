@@ -1,59 +1,84 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "Rebecca Turner" <rbt@sent.as>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lowdown: patch to fix macOS and UTF-8 bugs
-Date: Sun, 15 Sep 2024 23:36:59 +0000
-Message-ID: <342169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lowdown: patch to fix macOS and UTF-8 bugs
+Date: Sun, 15 Sep 2024 23:37:00 +0000
+Message-ID: <342169.patch.45b3e8c9dedc@nixpkgs.nixlore.dev>
+In-Reply-To: <342169@nixpkgs.nixlore.dev>
+References: <342169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342169/commits/45b3e8c9dedcb606f53be8d3ebbaf3abab92c104
 X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+- Improve UTF-8 handling by not treating bytes >=0x80, which tend to be
+  UTF-8 continuation bytes, as control characters.
 
-- Improve UTF-8 handling by not treating bytes >=0x80, which tend to be UTF-8 continuation bytes, as control characters.
-
-  This leaves control characters U+0080 through U+009F in the output (incorrectly) but doesn't mangle other UTF-8 characters, so it's a net win.
+  This leaves control characters U+0080 through U+009F in the output
+  (incorrectly) but doesn't mangle other UTF-8 characters, so it's a net
+  win.
 
   See: https://github.com/kristapsdz/lowdown/pull/140
 
 - Don't output a newline between a `.SH` and a heading.
 
-  This fixes `makewhatis` output on macOS and (as a result) `man` completions for `fish` on macOS.
+  This fixes `makewhatis` output on macOS and (as a result) `man`
+  completions for `fish` on macOS.
 
   See: https://github.com/kristapsdz/lowdown/pull/138
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/typesetting/lowdown/default.nix | 35 ++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342169
-base-commit: 4d3269da01740e016001947b4f498dd806961262
+diff --git a/pkgs/tools/typesetting/lowdown/default.nix b/pkgs/tools/typesetting/lowdown/default.nix
+index 189ba55838b6..bf9e06deca34 100644
+--- a/pkgs/tools/typesetting/lowdown/default.nix
++++ b/pkgs/tools/typesetting/lowdown/default.nix
+@@ -1,4 +1,5 @@
+ { lib, stdenv, fetchurl, fixDarwinDylibNames, which, dieHook
++, fetchpatch
+ , enableShared ? !stdenv.hostPlatform.isStatic
+ , enableStatic ? stdenv.hostPlatform.isStatic
+ # for passthru.tests
+@@ -16,6 +17,40 @@ stdenv.mkDerivation rec {
+     hash = "sha512-EpAWTz7Zy+2qqJGgzLrt0tK7WEZ+hHbdyqzAmMiaqc6uNXscR88git6/UbTjvB9Yanvetvw9huSuyhcORCEIug==";
+   };
+ 
++  patches = [
++    # Improve UTF-8 handling on macOS by not treating bytes >=0x80, which tend to be
++    # UTF-8 continuation bytes, as control characters.
++    #
++    # This leaves control characters U+0080 through U+009F in the output
++    # (incorrectly) but doesn't mangle other UTF-8 characters, so it's a net
++    # win.
++    #
++    # See: https://github.com/kristapsdz/lowdown/pull/140
++    (fetchpatch {
++      url = "https://github.com/kristapsdz/lowdown/commit/5a02866dd682363a8e4f6b344c223cfe8b597da9.diff";
++      hash = "sha256-7tGhZJQQySeBv4h6A4r69BBbQkPRX/3JTw/80A8YXjQ=";
++    })
++    (fetchpatch {
++      url = "https://github.com/kristapsdz/lowdown/commit/c033a6886e4d6efb948782fbc389fe5f673acf36.diff";
++      hash = "sha256-7DvKFerAMoPifuTn7rOX4ru888HfBkpspH1opIbzj08=";
++    })
++
++    # Don't output a newline after .SH
++    #
++    # This fixes `makewhatis` output on macOS and (as a result) `man`
++    # completions for `fish` on macOS.
++    #
++    # See: https://github.com/kristapsdz/lowdown/pull/138
++    (fetchpatch {
++      url = "https://github.com/kristapsdz/lowdown/commit/e05929a09a697de3d2eb14d0f0a087a6fae22e11.diff";
++      hash = "sha256-P03W+hFeBKwfJB+DhGCPq0DtiOiLLc+0ZvWrWqXFvVU=";
++    })
++    (fetchpatch {
++      url = "https://github.com/kristapsdz/lowdown/commit/9906f8ceac586c54eb39ae78105fd84653a89c33.diff";
++      hash = "sha256-nBnAgTb8RDe/QpUhow3lyeR7UIVJX2o4lmP78e2fw/E=";
++    })
++  ];
++
+   nativeBuildInputs = [ which dieHook ]
+     ++ lib.optionals stdenv.isDarwin [ fixDarwinDylibNames ];
+ 

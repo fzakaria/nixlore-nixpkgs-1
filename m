@@ -1,24 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.4.8 -> 0.4.10
-Date: Sun, 15 Sep 2024 09:08:04 +0000
-Message-ID: <342001.c2351484251@nixpkgs.nixlore.dev>
-In-Reply-To: <342001@nixpkgs.nixlore.dev>
-References: <342001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages: Reinstate overriding across whole package set
+Date: Sun, 15 Sep 2024 09:19:25 +0000
+Message-ID: <341855.c2351487653@nixpkgs.nixlore.dev>
+In-Reply-To: <341855@nixpkgs.nixlore.dev>
+References: <341855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342001#issuecomment-2351484251
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341855#issuecomment-2351487653
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 342001` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+I ran `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"` which successfully dropped me into a shell, and I've tested this works for my purposes.
 
-  6 packages built:
-
-- hatch
-- hatch.dist
-- python311Packages.uv
-- python311Packages.uv.dist
-- uv (python312Packages.uv)
-- uv.dist (python312Packages.uv.dist)
+/cc other reviewers of #325175 who may me interested: @paparodeo @reckenrode @alyssais

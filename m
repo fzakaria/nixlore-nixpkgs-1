@@ -1,38 +1,49 @@
-From: "TheRedScreen64" <TheRedScreen64@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Restic_service_doesn=E2=80=99t_use_security_wrapper_binary?=
-Date: Sun, 15 Sep 2024 08:10:43 +0000
-Message-ID: <341999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.pydantic-settings: 2.3.4 -> 2.5.2
+Date: Sun, 15 Sep 2024 08:12:28 +0000
+Message-ID: <342000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341999
-X-GitHub-Login: TheRedScreen64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342000
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-According to the [wiki](https://nixos.wiki/wiki/Restic) a security wrapper is used to create a binary that doesn’t run as root user but has full file access. But when creating a restic service through services.restic.backups it doesn’t use this wrapper. Instead it will run as root user unless a user is specified. It doesn’t seem like there is an option to make it run the wrapper binary.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Create a security wrapper according to the wiki
-2. Create a restic backup service
+Changelog: https://github.com/pydantic/pydantic-settings/tree/v2.0.3
 
-### Expected behavior
-There should be an option, or even by default, to make the service run the wrapper binary with the wrapper user so that it has full file access without running as root.
+## Things done
 
-### Additional context
-I want to backup a dir that includes files owned by different users, some even by the root user. From my understanding the security wrapper should allow me to backup this dir without running the service as root.
-
-### Notify maintainers
-@kai-tub
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/341999
+GitHub: https://github.com/NixOS/nixpkgs/pull/342000
+base-commit: 4122982c6ea886ecbdee3464421760368b175c72

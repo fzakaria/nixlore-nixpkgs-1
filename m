@@ -1,12 +1,12 @@
 From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] maintainers/scripts/activity: review management tool
-Date: Sun, 15 Sep 2024 21:42:37 +0000
-Message-ID: <340663.rc1760347024@nixpkgs.nixlore.dev>
-In-Reply-To: <340663.rc1759722787@nixpkgs.nixlore.dev>
-References: <340663@nixpkgs.nixlore.dev> <340663.rc1759722787@nixpkgs.nixlore.dev>
+Date: Sun, 15 Sep 2024 21:59:25 +0000
+Message-ID: <340663.rc1760353952@nixpkgs.nixlore.dev>
+In-Reply-To: <340663.rc1759722674@nixpkgs.nixlore.dev>
+References: <340663@nixpkgs.nixlore.dev> <340663.rc1759722674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340663#discussion_r1760347024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340663#discussion_r1760353952
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,10 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/maintainers/scripts/activity/activity.bb b/maintainers/scripts/activity/activity.bb
 > @@ -0,0 +1,425 @@
-> +#!/usr/bin/env bb
+> [...]
+> +(def repo-map (edn/read (java.io.PushbackReader.
+> +                         (io/reader (io/file graphql-path
+> +                                             "repos.edn")))))
+> +
+> +(def interesting-repo?
+> +  (into #{}
+> +        (map repo-map)
+> +        #_["nix" "nixpkgs"] ; to scope down which repos to look at
 
-I know.
+> Otherwise this script becomes way more complicated than it should.
 
-In fact, I've already had the nix-shell shebang. I got rid of it again, because it's inconvenient at this stage of development and makes a bad first impression (arguably worse than having to nix-shell into a thing).
+How so? Can you think of a case that would be complicated?
 
-Also, frankly, at this point in time, I have no interest in this level of improvement. What I'm looking for, right now, are substantial workflows to be implemented, that can actually enable use cases. IOW, the shebang won't make or break the concept, and we are very much in the concept stage right now, where we need to find out if this thing is worth having at all. The shebang is going on the backlog. Please respect.
+Making this decision feels like a political one, and I don't feel comfortable making it as part of this PR, but I can implement a `--nixpkgs-only` flag, if to make it easier to play around with this option.

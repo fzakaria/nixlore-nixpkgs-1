@@ -1,13 +1,13 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "philipmw" <philipmw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] amazon-cloudwatch-agent: init at 1.300049.1
-Date: Sun, 15 Sep 2024 03:45:17 +0000
-Message-ID: <337212.rc1759957667@nixpkgs.nixlore.dev>
+Date: Sun, 15 Sep 2024 03:57:00 +0000
+Message-ID: <337212.rc1759958878@nixpkgs.nixlore.dev>
 In-Reply-To: <337212.rc1730298524@nixpkgs.nixlore.dev>
 References: <337212@nixpkgs.nixlore.dev> <337212.rc1730298524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337212#discussion_r1759957667
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337212#discussion_r1759958878
+X-GitHub-Login: philipmw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    platforms = lib.platforms.unix;
 > +  };
 
-(cc: @philipmw as a possible maintainer since they opened a [separate PR](https://github.com/NixOS/nixpkgs/pull/341688) for the CloudWatch Agent yesterday)
+Nice! I'd be happy to be a maintainer.
+
+I see this PR has been open for weeks; do you know what's blocking it?

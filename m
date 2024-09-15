@@ -1,32 +1,19 @@
-From: "Kommynct" <Kommynct@users.noreply.github.com>
+From: "ProducerMatt" <ProducerMatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: chatall
-Date: Sun, 15 Sep 2024 23:27:56 +0000
-Message-ID: <342168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tere: 1.5.1-unstable-2024-04-01 -> v1.6.0
+Date: Sun, 15 Sep 2024 23:35:07 +0000
+Message-ID: <342160.c2351834176@nixpkgs.nixlore.dev>
+In-Reply-To: <342160@nixpkgs.nixlore.dev>
+References: <342160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342168
-X-GitHub-Login: Kommynct
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342160#issuecomment-2351834176
+X-GitHub-Login: ProducerMatt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> I somehow managed to squash a lot of nixpkgs into one commit.
 
-Lets you chat with various AI models at the same time for free
+Sounds exactly like what I did! The worst thing is it's not obvious it happened until it's pushed.
 
-**Metadata**
-
-* homepage URL: https://github.com/ai-shifu/ChatALL
-* source URL: https://github.com/ai-shifu/ChatALL
-* license: Apache 2.0
-* platforms: linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/342168
+Personally when I'm unsure, I make a new branch and `git cherry-pick <old>`. Now that I think about it, I bet `git commit --amend` would work and be easier, but I haven't tested it yet.

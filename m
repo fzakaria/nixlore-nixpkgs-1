@@ -1,13 +1,13 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] maintainers/scripts/activity: review management tool
-Date: Sun, 15 Sep 2024 22:51:22 +0000
-Message-ID: <340663.rc1760375104@nixpkgs.nixlore.dev>
+Date: Sun, 15 Sep 2024 22:56:28 +0000
+Message-ID: <340663.rc1760377052@nixpkgs.nixlore.dev>
 In-Reply-To: <340663.rc1759722787@nixpkgs.nixlore.dev>
 References: <340663@nixpkgs.nixlore.dev> <340663.rc1759722787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340663#discussion_r1760375104
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340663#discussion_r1760377052
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,6 +16,10 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,425 @@
 > +#!/usr/bin/env bb
 
-(For anyone that thinks this is an overreaction, see PR https://github.com/NixOS/nixpkgs/pull/337478, and if you want to see an opinion about a third party, see https://github.com/NixOS/nixpkgs/pull/337478#issuecomment-2311319721).
+I didn't say you disrespected me. Though you are coming close. Again.
 
-I am out, feel free to "resolve" this conversation for it to not appear to other reviewers.
+I asked you to respect that my decision to have the shebang to my liking during the draft phase, while I'm working on it.
+
+I also asked you to respect what kind of feedback I was soliciting at this point. I thought I was very specific about this from the start, and nitpicking the shebang was decidedly not among it.
+
+If you decide to come back, please lay off this or get muted. Bye.

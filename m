@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libcap: remove attr dependency
-Date: Sat, 14 Sep 2024 09:43:52 +0000
-Message-ID: <339835.merged.1726307032@nixpkgs.nixlore.dev>
-In-Reply-To: <339835@nixpkgs.nixlore.dev>
-References: <339835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tryton: 7.2.4 -> 7.2.5
+Date: Sun, 15 Sep 2024 02:37:30 +0000
+Message-ID: <339773.merged.1726367850@nixpkgs.nixlore.dev>
+In-Reply-To: <339773@nixpkgs.nixlore.dev>
+References: <339773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339835
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339773
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 98b8a9369be3cac7d5e7e746c8a2651901d8cc5b.
+Merged into master as 2a19dcb80a65a06c42fa336e66516287062202a7.

@@ -1,31 +1,30 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] sgdboop: init at 1.2.8
-Date: Sun, 15 Sep 2024 07:58:53 +0000
-Message-ID: <341468.rc1759989411@nixpkgs.nixlore.dev>
-In-Reply-To: <341468.patch.2a4a651d79cf@nixpkgs.nixlore.dev>
-References: <341468@nixpkgs.nixlore.dev> <341468.patch.2a4a651d79cf@nixpkgs.nixlore.dev>
+Date: Sun, 15 Sep 2024 08:06:11 +0000
+Message-ID: <341468.rc1759990637@nixpkgs.nixlore.dev>
+In-Reply-To: <341468.patch.7db19a922e76@nixpkgs.nixlore.dev>
+References: <341468@nixpkgs.nixlore.dev> <341468.patch.7db19a922e76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341468#discussion_r1759989411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341468#discussion_r1759990637
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sg/sgdboop/package.nix b/pkgs/by-name/sg/sgdboop/package.nix
-> @@ -0,0 +1,50 @@
+> diff --git a/pkgs/by-name/ca/canvasdraw/package.nix b/pkgs/by-name/ca/canvasdraw/package.nix
+> @@ -0,0 +1,58 @@
 > [...]
-> +    "USER_LIB_PATH=ignored"
+> +  sourceRoot = "cd/src";
 > +
-> +    # The Flakepak install just copies things to /app - otherwise wants to do things with XDG
-> +    "FLATPAK_ID=fake"
-> +  ];
-> +
-> +  postPatch = ''
-> +    sed -i "s|Exec=|Exec=$out/bin/|" linux-release/com.steamgriddb.SGDBoop.desktop
+> +  makeFlags = [
+> +    "USE_PKGCONFIG=Yes"
+> +    "USE_GTK3=Yes"
+> +    "cd"
+> +    "cdgl"
+> +    "cdcontextplus"
 
-```suggestion
-    sed -i "s|Exec=|Exec=$out/bin/|" linux-release/com.steamgriddb.SGDBoop.desktop
-    substituteInPlace linux-release/com.steamgriddb.SGDBoop.desktop \
-      --replace-fail "Exec=" "Exec=$out/bin/"
+What about other targets:
+```makefile
+do_all:        cd cdpdf cdgl cdim cdcontextplus cdlua5 cdluapdf5 cdluagl5 cdluacontextplus5 cdluaim5
 ```

@@ -1,53 +1,73 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spotube: 3.8.0 -> 3.8.1, fix webview
-Date: Sun, 15 Sep 2024 14:25:13 +0000
-Message-ID: <342081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spotube: 3.8.0 -> 3.8.1, fix webview
+Date: Sun, 15 Sep 2024 14:25:14 +0000
+Message-ID: <342081.patch.d6725bb4e318@nixpkgs.nixlore.dev>
+In-Reply-To: <342081@nixpkgs.nixlore.dev>
+References: <342081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342081/commits/d6725bb4e318c25f5d6f909cad7ea3e7688ab238
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/KRTirtho/spotube/releases/tag/v3.8.1
-
-Also add `glib-networking` to `buildInputs` for `wrapGAppsHook3`.
-This fixes the webview not being able to load.
-See discussion: https://github.com/NixOS/nixpkgs/pull/339705#issuecomment-2339090270
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sp/spotube/package.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342081
-base-commit: 015b6667efb0c21f5c71938d120fffaef0db2511
+diff --git a/pkgs/by-name/sp/spotube/package.nix b/pkgs/by-name/sp/spotube/package.nix
+index 0ddb42d15805..38be57a23ebe 100644
+--- a/pkgs/by-name/sp/spotube/package.nix
++++ b/pkgs/by-name/sp/spotube/package.nix
+@@ -9,19 +9,20 @@
+   makeWrapper,
+   undmg,
+   wrapGAppsHook3,
+-  gtk3,
+-  libsoup_3,
+-  webkitgtk_4_1,
+ 
++  glib-networking,
++  gtk3,
+   libappindicator,
+   libnotify,
++  libsoup_3,
+   mpv-unwrapped,
+   xdg-user-dirs,
++  webkitgtk_4_1,
+ }:
+ 
+ let
+   pname = "spotube";
+-  version = "3.8.0";
++  version = "3.8.1";
+ 
+   meta = {
+     description = "Open source, cross-platform Spotify client compatible across multiple platforms";
+@@ -55,7 +56,7 @@ let
+ 
+     src = fetchArtifact {
+       filename = "Spotube-macos-universal.dmg";
+-      hash = "sha256-qQDbGRnia8JAclm2AgT2FCxhYS6WoNuDWIMbG76pDB0=";
++      hash = "sha256-NbKFvg50n/GByVU6/vNLmTTV9bhIhl3AxlwAcG60KVY=";
+     };
+ 
+     sourceRoot = ".";
+@@ -79,7 +80,7 @@ let
+ 
+     src = fetchArtifact {
+       filename = "Spotube-linux-x86_64.deb";
+-      hash = "sha256-xgwHRaFeQ182kRhUzCEvMx56WyPnHu8aCDyQ5wzVKRw=";
++      hash = "sha256-R/yHXx29T/7NNc1L1AmevzXp1k98qnmvOEd3cfSlJuA=";
+     };
+ 
+     nativeBuildInputs = [
+@@ -90,6 +91,7 @@ let
+     ];
+ 
+     buildInputs = [
++      glib-networking
+       gtk3
+       libappindicator
+       libnotify

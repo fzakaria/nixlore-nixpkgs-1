@@ -1,39 +1,75 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.ipython: 8.26.0 -> 8.27.0
-Date: Sun, 15 Sep 2024 10:43:41 +0000
-Message-ID: <342039.patch.a9e319e296f6@nixpkgs.nixlore.dev>
-In-Reply-To: <342039@nixpkgs.nixlore.dev>
-References: <342039@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvmPackages.*: Add devExtraCmakeFlags parameter
+Date: Sun, 15 Sep 2024 10:47:36 +0000
+Message-ID: <342040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342039/commits/a9e319e296f63de89248b2e24cdf7a10a6e321bd
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342040
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ipython/ipython/blob/8.27.0/docs/source/whatsnew/version8.rst
----
- pkgs/development/python-modules/ipython/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/ipython/default.nix b/pkgs/development/python-modules/ipython/default.nix
-index e13f14a2411e..019fe61ca5d4 100644
---- a/pkgs/development/python-modules/ipython/default.nix
-+++ b/pkgs/development/python-modules/ipython/default.nix
-@@ -42,13 +42,13 @@
- 
- buildPythonPackage rec {
-   pname = "ipython";
--  version = "8.26.0";
-+  version = "8.27.0";
-   pyproject = true;
-   disabled = pythonOlder "3.10";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-HOwPu6hASvE/rOvoPQRDanQ0x0AOWfR6z0Z8ZKvQlWw=";
-+    hash = "sha256-C5mi3J8V/WhpLomOVWhyXG1JxSfTap+1lg/73qqC/34=";
-   };
- 
-   build-system = [ setuptools ];
+cmake flags have a 'last flag wins' logic, so by appending to the end of
+the flags it is possible to override any cmake flag.
+
+It also ignores (and warns) if a flag is unused, so passing flags across
+all packages should be safe if you want to ~target one package~ pass flags which aren't supported by all packages.
+
+In combination with #320261, this PR allows consistently overriding all
+packages within LLVM with additional cmake arguments. Consistency here
+means for example 'if you override LLVM, then all dependencies on it
+also see the overridden LLVM in their input'. Consistency is hard to
+achieve with the other obvious way of implementing this as a user: if
+you use overrideAttrs then you have to write a big mess of override code
+in order to override all dependents, and this can be very difficult in a
+cross-compilation scenario using crossSystem and useLLVM, for example.
+
+With this PR it is possible to write an overlay which overlays
+`llvmPackages` with `super.llvmPackages.override { devExtraCmakeFlags = [ ... ]; }`,
+and then the toolchain used with useLLVM in effect should respect
+these flags.
+
+This is useful in development for experimenting with the effect of
+various flags, hence the chosen name `devCmakeFlags`.
+
+This won't work out of the box without #341855 applied, which fixes
+override passthrough.
+
+See-Also: #320261, #341855
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/342040
+base-commit: 76d7694a3f681b0b750c01783df5d2177ef39fe7

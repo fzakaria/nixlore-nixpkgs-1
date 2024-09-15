@@ -1,15 +1,30 @@
-From: "Smaug123" <Smaug123@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dotnet: fetch-deps permission denied when moving into Nix store
-Date: Sun, 15 Sep 2024 22:14:29 +0000
-Message-ID: <342007.c2351810230@nixpkgs.nixlore.dev>
-In-Reply-To: <342007@nixpkgs.nixlore.dev>
-References: <342007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] itstool: fix cross
+Date: Sun, 15 Sep 2024 22:15:06 +0000
+Message-ID: <341556.rc1760359973@nixpkgs.nixlore.dev>
+In-Reply-To: <341556.patch.6ac6165f2775@nixpkgs.nixlore.dev>
+References: <341556@nixpkgs.nixlore.dev> <341556.patch.6ac6165f2775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342007#issuecomment-2351810230
-X-GitHub-Login: Smaug123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341556#discussion_r1760359973
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's a perfectly fine restriction in my book! I'll leave this open and retry it when #336824 goes in.
+> diff --git a/pkgs/by-name/it/itstool/package.nix b/pkgs/by-name/it/itstool/package.nix
+> @@ -16,23 +19,22 @@ stdenv.mkDerivation rec {
+> [...]
+> -    python3.pkgs.wrapPython
+> -  ];
+> -
+> -  buildInputs = [
+> -    python3
+> -    python3.pkgs.libxml2
+> +    buildPackages.python3
+> +    buildPackages.python3Packages.libxml2
+
+```suggestion
+    python3Packages.python
+    python3Packages.libxml2
+```

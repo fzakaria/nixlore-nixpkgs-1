@@ -1,33 +1,32 @@
-From: "Saturn745" <Saturn745@users.noreply.github.com>
+From: "medanisjbara" <medanisjbara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sgdboop: init at 1.2.8
-Date: Sun, 15 Sep 2024 16:43:40 +0000
-Message-ID: <341468.rc1760127010@nixpkgs.nixlore.dev>
-In-Reply-To: <341468.rc1759990637@nixpkgs.nixlore.dev>
-References: <341468@nixpkgs.nixlore.dev> <341468.rc1759990637@nixpkgs.nixlore.dev>
+Subject: Re: Flutter app build error, Cmake PkgConfig::GTK and graphite2 include missing.
+Date: Sun, 15 Sep 2024 17:29:55 +0000
+Message-ID: <341147.c2351689763@nixpkgs.nixlore.dev>
+In-Reply-To: <341147@nixpkgs.nixlore.dev>
+References: <341147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341468#discussion_r1760127010
-X-GitHub-Login: Saturn745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341147#issuecomment-2351689763
+X-GitHub-Login: medanisjbara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/canvasdraw/package.nix b/pkgs/by-name/ca/canvasdraw/package.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +  sourceRoot = "cd/src";
-> +
-> +  makeFlags = [
-> +    "USE_PKGCONFIG=Yes"
-> +    "USE_GTK3=Yes"
-> +    "cd"
-> +    "cdgl"
-> +    "cdcontextplus"
+So this is indeed a bug ? I thought I'm just too stupid to do this correctly!
 
-> What about other targets:
-> 
-> ```makefile
-> do_all:        cd cdpdf cdgl cdim cdcontextplus cdlua5 cdluapdf5 cdluagl5 cdluacontextplus5 cdluaim5
-> ```
+For anyone looking for a workaround, here's a temporary solution I have been using:
 
-I figure that they weren't added originally because they weren't needed but I am not sure. Should I add those other targets?
+- Add `pkg-config` and `gtk3` to your `buildInputs`
+- `nix develop`
+- `flutter clean`
+- `flutter run`
+
+Should work with no problems, if you ignore the repetitive warning on the first run, which seems to only appear in the first run.
+
+The warning is as follows
+```
+Package libpcre2-8 was not found in the pkg-config search path.
+Perhaps you should add the directory containing `libpcre2-8.pc'
+to the PKG_CONFIG_PATH environment variable
+```
+but does not seem to affect anything as far as I can tell.

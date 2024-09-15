@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] curl: 8.9.1 -> 8.10.1
-Date: Sun, 15 Sep 2024 14:08:19 +0000
-Message-ID: <341259.c2351609369@nixpkgs.nixlore.dev>
-In-Reply-To: <341259@nixpkgs.nixlore.dev>
-References: <341259@nixpkgs.nixlore.dev>
+Subject: Re: zfs root snapshot not found after updating to zfs 2.2.6
+Date: Sun, 15 Sep 2024 14:14:22 +0000
+Message-ID: <341542.c2351611921@nixpkgs.nixlore.dev>
+In-Reply-To: <341542@nixpkgs.nixlore.dev>
+References: <341542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341259#issuecomment-2351609369
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341542#issuecomment-2351611921
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built `pkgsStatic.curl.tests.withCheck`, `pkgsMusl.curl.tests.withCheck`, `pkgsCross.aarch64-multiplatform.curl` & `pkgsi686Linux.curl.tests.withCheck` on nixos x86_64.
+that fixed the part where it cannot find the blank snapshot but it still says "leaked file descriptor in lvm invocation"

@@ -1,17 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] thonny: 4.1.4 -> 4.1.6
-Date: Sun, 15 Sep 2024 11:02:41 +0000
-Message-ID: <341989.r2305336785@nixpkgs.nixlore.dev>
-In-Reply-To: <341989@nixpkgs.nixlore.dev>
-References: <341989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages.*: Add devExtraCmakeFlags parameter
+Date: Sun, 15 Sep 2024 11:08:19 +0000
+Message-ID: <342040.c2351539877@nixpkgs.nixlore.dev>
+In-Reply-To: <342040@nixpkgs.nixlore.dev>
+References: <342040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341989#pullrequestreview-2305336785
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342040#issuecomment-2351539877
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+/cc potentially interested @RossComputerGuy @Ericson2314 @reckenrode @paparodeo @alyssais

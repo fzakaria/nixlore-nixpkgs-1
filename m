@@ -1,17 +1,31 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wpa_supplicant secretsFile changes wrt special characters
-Date: Sun, 15 Sep 2024 23:02:41 +0000
-Message-ID: <342140.c2351823937@nixpkgs.nixlore.dev>
-In-Reply-To: <342140@nixpkgs.nixlore.dev>
-References: <342140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs.pkgs.gn-mode: init
+Date: Sun, 15 Sep 2024 23:03:54 +0000
+Message-ID: <342124.rc1760380131@nixpkgs.nixlore.dev>
+In-Reply-To: <342124@nixpkgs.nixlore.dev>
+References: <342124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342140#issuecomment-2351823937
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342124#discussion_r1760380131
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uhm, If your password has special characters, did you unescape them? 
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/gn-mode/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/gn-mode/package.nix
+> @@ -0,0 +1,18 @@
+> +{
+> +  gn,
+> +  melpaBuild,
+> +}:
+> +
+> +melpaBuild {
+> +  pname = "gn-mode";
+> +  inherit (gn) src version;
 
-Previously we used `environmentFile` for secrets, which is bound by the rules of `EnvironmentFile` setting of systemd, so some characters had to be escaped (see `EnvironmentFile=` from the `systemd.exec(5)` man page). `secretsFile` instead interprets any character literally.
+`gn.version` is "2020-03-09", but Emacs wants "2020.03.09".
+
+```suggestion
+  inherit (gn) src;
+  version = "0-unstable-${gn.version}";
+```

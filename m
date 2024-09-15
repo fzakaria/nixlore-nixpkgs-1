@@ -1,15 +1,17 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Nextpnr: add himbaechel target
-Date: Sun, 15 Sep 2024 18:01:30 +0000
-Message-ID: <341890.merged.1726423290@nixpkgs.nixlore.dev>
-In-Reply-To: <341890@nixpkgs.nixlore.dev>
-References: <341890@nixpkgs.nixlore.dev>
+Subject: Re: [24.05] zfs.latestCompatibleLinuxPackages selects linux-libre; unable to load proprietary firmware
+Date: Sun, 15 Sep 2024 18:02:21 +0000
+Message-ID: <341867.c2351704618@nixpkgs.nixlore.dev>
+In-Reply-To: <341867@nixpkgs.nixlore.dev>
+References: <341867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341890
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341867#issuecomment-2351704618
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dbfe1b17a208c5715acd6586ca0e28879aa1339c.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/non-free-firmware-not-loaded-after-update/52183/1

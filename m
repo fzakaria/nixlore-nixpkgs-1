@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libapparmor: 4.0.1 -> 4.0.3
-Date: Sun, 15 Sep 2024 08:25:37 +0000
-Message-ID: <334954.merged.1726388737@nixpkgs.nixlore.dev>
-In-Reply-To: <334954@nixpkgs.nixlore.dev>
-References: <334954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rerun: 0.13.0 -> 0.18.2
+Date: Sun, 15 Sep 2024 11:42:04 +0000
+Message-ID: <334854.c2351552447@nixpkgs.nixlore.dev>
+In-Reply-To: <334854@nixpkgs.nixlore.dev>
+References: <334854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334954
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334854#issuecomment-2351552447
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 14eeeb307c3ac1bd2411587a31786ad770f1dac9.
+I didn't do much thorough testing but `nix run github:RobWalt/nixpkgs/rerun-0.17#rerun` works as expected. Thank you @RobWalt!

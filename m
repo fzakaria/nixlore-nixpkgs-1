@@ -1,17 +1,17 @@
-From: "michojel" <michojel@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goldendict-ng: 24.05.05 -> 24.09.0
-Date: Sun, 15 Sep 2024 18:22:18 +0000
-Message-ID: <342086.r2305516243@nixpkgs.nixlore.dev>
-In-Reply-To: <342086@nixpkgs.nixlore.dev>
-References: <342086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nautilus-open-any-terminal: make module function properly
+Date: Sun, 15 Sep 2024 18:25:27 +0000
+Message-ID: <342104.c2351718970@nixpkgs.nixlore.dev>
+In-Reply-To: <342104@nixpkgs.nixlore.dev>
+References: <342104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342086#pullrequestreview-2305516243
-X-GitHub-Login: michojel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342104#issuecomment-2351718970
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: michojel <michojel@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4581

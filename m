@@ -1,23 +1,16 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "michojel" <michojel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_6_11: init at 6.11
-Date: Sun, 15 Sep 2024 18:19:20 +0000
-Message-ID: <342117.rc1760219438@nixpkgs.nixlore.dev>
-In-Reply-To: <342117.rc1760216850@nixpkgs.nixlore.dev>
-References: <342117@nixpkgs.nixlore.dev> <342117.rc1760216850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goldendict-ng: 24.05.05 -> 24.09.0
+Date: Sun, 15 Sep 2024 18:21:59 +0000
+Message-ID: <342086.c2351716698@nixpkgs.nixlore.dev>
+In-Reply-To: <342086@nixpkgs.nixlore.dev>
+References: <342086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342117#discussion_r1760219438
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342086#issuecomment-2351716698
+X-GitHub-Login: michojel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/perf/default.nix b/pkgs/os-specific/linux/kernel/perf/default.nix
-> @@ -63,7 +63,7 @@ stdenv.mkDerivation {
->  
->    # Fix 6.10.0 holding pkg-config completely wrong.
->    # Patches from perf-tools-next, should be in 6.11 or hopefully backported.
-> -  patches = lib.optionals (lib.versionAtLeast kernel.version "6.10") [
-> +  patches = lib.optionals (lib.versions.majorMinor kernel.version == "6.10") [
-
-Not really AFAIK.
+Works for me on 24.05, Gnome 46 + Wayland. Built with `nixpkgs-review pr 342086`.
+Thanks!

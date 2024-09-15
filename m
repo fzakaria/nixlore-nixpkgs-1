@@ -1,72 +1,164 @@
 From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.django-registration: init at 5.1.0
-Date: Sun, 15 Sep 2024 03:00:15 +0000
-Message-ID: <341963.patch.39fc872dac93@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] linkding: init at 1.36.0
+Date: Sun, 15 Sep 2024 03:00:16 +0000
+Message-ID: <341963.patch.548563bd0e12@nixpkgs.nixlore.dev>
 In-Reply-To: <341963@nixpkgs.nixlore.dev>
 References: <341963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341963/commits/39fc872dac936c76dbad674e8d18d1530c1c05d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341963/commits/548563bd0e1260cef9ef6fc39a5d8e9cfac64458
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Helps with #341665.
+
+Co-authored-by: Pol Dellaiera <pol.dellaiera@protonmail.com>
+Co-authored-by: Arne Keller <2012gdwu+github@posteo.de>
 Co-authored-by: Gaétan Lepage <33058747+GaetanLepage@users.noreply.github.com>
 ---
- .../python-modules/django-registration/default.nix       | 9 +++++++++
- pkgs/top-level/python-packages.nix                       | 2 ++
- 2 files changed, 11 insertions(+)
+ pkgs/by-name/li/linkding/package.nix | 134 +++++++++++++++++++++++++++
+ 1 file changed, 134 insertions(+)
+ create mode 100644 pkgs/by-name/li/linkding/package.nix
 
-diff --git a/pkgs/development/python-modules/django-registration/default.nix b/pkgs/development/python-modules/django-registration/default.nix
-index b2fb52042cf8..f23b079c30e9 100644
---- a/pkgs/development/python-modules/django-registration/default.nix
-+++ b/pkgs/development/python-modules/django-registration/default.nix
-@@ -6,6 +6,11 @@
-   confusable-homoglyphs,
-   coverage,
-   django,
+diff --git a/pkgs/by-name/li/linkding/package.nix b/pkgs/by-name/li/linkding/package.nix
+new file mode 100644
+index 000000000000..a39fe4d2e061
+--- /dev/null
++++ b/pkgs/by-name/li/linkding/package.nix
+@@ -0,0 +1,134 @@
++{
++  lib,
 +  fetchFromGitHub,
-+  nox,
-+  pdm-backend,
-+  pythonAtLeast,
-+  pythonOlder,
- }:
- 
- buildPythonPackage rec {
-@@ -13,6 +18,8 @@ buildPythonPackage rec {
-   version = "5.1.0";
-   pyproject = true;
- 
-+  disabled = pythonOlder "3.9" || pythonAtLeast "3.13";
++  fetchNpmDeps,
++  lib,
++  nix-update-script,
++  nixosTests,
++  nodejs,
++  npmHooks,
++  playwright-driver,
++  python3Packages,
++  uwsgi,
++}:
++let
++  pname = "linkding";
++  version = "1.36.0";
 +
-   src = fetchFromGitHub {
-     owner = "ubernostrum";
-     repo = "django-registration";
-@@ -24,11 +31,13 @@ buildPythonPackage rec {
- 
-   dependencies = [
-     confusable-homoglyphs
-+    django
-   ];
- 
-   nativeCheckInputs = [
-     coverage
-     django
-+    nox
-   ];
- 
-   installCheckPhase = ''
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d6f0da38edec..a99df01cc9e2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3981,6 +3981,8 @@ self: super: with self; {
- 
-   django-pydantic-field = callPackage ../development/python-modules/django-pydantic-field { };
- 
-+  django-registration = callPackage ../development/python-modules/django-registration { };
++  src = fetchFromGitHub {
++    owner = "sissbruecker";
++    repo = "linkding";
++    tag = "v${version}";
++    hash = "sha256-AePxd7uc1DvMwzhWluYIzXnFDlH/kiWNjBMzj/p68Mk=";
++  };
 +
-   django-q2 = callPackage ../development/python-modules/django-q2 { };
- 
-   django-ranged-response = callPackage ../development/python-modules/django-ranged-response { };
++  npmDeps = fetchNpmDeps {
++    inherit src;
++    name = "${pname}-npm-deps";
++    hash = "sha256-BA7PurUcB5glgaBIpuZLPRSg3GDdi4CLniUjoa/32yc=";
++  };
++
++in
++python3Packages.buildPythonApplication {
++  inherit
++    npmDeps
++    pname
++    src
++    version
++    ;
++
++  build-system = [
++    python3Packages.setuptools
++  ];
++
++  dependencies = [
++    python3Packages.asgiref
++    python3Packages.beautifulsoup4
++    python3Packages.bleach
++    python3Packages.bleach-allowlist
++    python3Packages.certifi
++    python3Packages.cffi
++    python3Packages.charset-normalizer
++    python3Packages.click
++    python3Packages.confusable-homoglyphs
++    python3Packages.cryptography
++    python3Packages.django
++    python3Packages.django-registration
++    python3Packages.django-widget-tweaks
++    python3Packages.djangorestframework
++    python3Packages.huey
++    python3Packages.idna
++    python3Packages.josepy
++    python3Packages.markdown
++    python3Packages.mozilla-django-oidc
++    python3Packages.psycopg2
++    python3Packages.pycparser
++    python3Packages.pyopenssl
++    python3Packages.python-dateutil
++    python3Packages.requests
++    python3Packages.setuptools
++    python3Packages.six
++    python3Packages.soupsieve
++    python3Packages.sqlparse
++    python3Packages.supervisor
++    python3Packages.urllib3
++    python3Packages.waybackpy
++    python3Packages.webencodings
++    uwsgi
++  ];
++
++  nativeBuildInputs = [
++    nodejs
++    npmHooks.npmConfigHook
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    # Based on $src/docker/alpine.Dockerfile
++    # node-build stage
++    npm run build
++
++    mkdir --parents data/{assets,favicons,previews} dist
++
++    npm run build
++
++    python manage.py collectstatic
++
++    cp --no-preserve=all --recursive . "$out/"
++
++    runHook postBuild
++  '';
++
++  nativeCheckInputs = [
++    python3Packages.django-debug-toolbar
++    python3Packages.playwright
++  ];
++
++  checkPhase = ''
++    runHook preCheck
++
++    python manage.py test bookmarks.tests
++
++    export PLAYWRIGHT_BROWSERS_PATH=${playwright-driver.browsers}
++    python manage.py test bookmarks.e2e --pattern="e2e_test_*.py"
++
++    runHook postCheck
++  '';
++
++  passthru = {
++    tests = {
++      nixos = nixosTests.linkding;
++    };
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Self-hosted bookmark manager";
++    homepage = "https://github.com/sissbruecker/linkding";
++    changelog = "https://github.com/sissbruecker/linkding/blob/v${version}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.linux;
++    maintainers = [ lib.maintainers.l0b0 ];
++  };
++}

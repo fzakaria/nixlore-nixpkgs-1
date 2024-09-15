@@ -1,17 +1,24 @@
-From: "roblabla" <roblabla@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm: Enable CURL so llvm-symbolizer supports debuginfod lookups
-Date: Fri, 13 Sep 2024 15:23:49 +0000
-Message-ID: <336550.c2349214250@nixpkgs.nixlore.dev>
-In-Reply-To: <336550@nixpkgs.nixlore.dev>
-References: <336550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] llvmPackages_19: fix building libclc, add aliases
+Date: Sun, 15 Sep 2024 06:47:39 +0000
+Message-ID: <336465.rc1759977726@nixpkgs.nixlore.dev>
+In-Reply-To: <336465.patch.db45f307513c@nixpkgs.nixlore.dev>
+References: <336465@nixpkgs.nixlore.dev> <336465.patch.db45f307513c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336550#issuecomment-2349214250
-X-GitHub-Login: roblabla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336465#discussion_r1759977726
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Still needs to be [re-targeted to staging](https://github.com/NixOS/nixpkgs/blob/c960ba48d1b84714b29e8fa1157e4ef77d7e848f/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging).
+> diff --git a/pkgs/development/compilers/spirv-llvm-translator/default.nix b/pkgs/development/compilers/spirv-llvm-translator/default.nix
+> @@ -96,7 +100,8 @@ stdenv.mkDerivation {
+>      "-DLLVM_SPIRV_BUILD_EXTERNAL=YES"
+>      # RPATH of binary /nix/store/.../bin/llvm-spirv contains a forbidden reference to /build/
+>      "-DCMAKE_SKIP_BUILD_RPATH=ON"
+> -  ] ++ lib.optional (llvmMajor != "11") "-DLLVM_EXTERNAL_SPIRV_HEADERS_SOURCE_DIR=${spirv-headers.src}";
+> +  ] ++ lib.optional (llvmMajor != "11") "-DLLVM_EXTERNAL_SPIRV_HEADERS_SOURCE_DIR=${spirv-headers.src}"
+> +    ++ lib.optional (llvmMajor == "19") "-DBASE_LLVM_VERSION=${lib.versions.majorMinor llvm.version}.0";
 
-Done
+Should this be `>`, or is there a reason to expect it will change for 20?

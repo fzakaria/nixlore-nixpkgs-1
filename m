@@ -1,24 +1,30 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] lib.fetchers: add hash-normalization helpers
-Date: Sun, 15 Sep 2024 21:38:22 +0000
-Message-ID: <342072.c2351799982@nixpkgs.nixlore.dev>
-In-Reply-To: <342072@nixpkgs.nixlore.dev>
-References: <342072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.python-bidi: add missing dependency libiconv to fix darwin build
+Date: Sun, 15 Sep 2024 21:40:40 +0000
+Message-ID: <342149.c2351800623@nixpkgs.nixlore.dev>
+In-Reply-To: <342149@nixpkgs.nixlore.dev>
+References: <342149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342072#issuecomment-2351799982
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342149#issuecomment-2351800623
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 342072` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 342149` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package blacklisted:
+  12 packages built:
 
-- nixos-install-tools
-
-  2 packages built:
-
-- disko
-- nixpkgs-manual
+- easyocr (python312Packages.easyocr)
+- easyocr.dist (python312Packages.easyocr.dist)
+- pretix
+- pretix.dist
+- python311Packages.easyocr
+- python311Packages.easyocr.dist
+- python311Packages.python-bidi
+- python311Packages.python-bidi.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- python312Packages.python-bidi
+- python312Packages.python-bidi.dist

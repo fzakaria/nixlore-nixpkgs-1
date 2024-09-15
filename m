@@ -1,17 +1,21 @@
-From: "Saturn745" <Saturn745@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird: 0.29.0 -> 0.29.2
-Date: Sun, 15 Sep 2024 14:30:47 +0000
-Message-ID: <341978.c2351618814@nixpkgs.nixlore.dev>
-In-Reply-To: <341978@nixpkgs.nixlore.dev>
-References: <341978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: apply patch for CVE-2024-8096
+Date: Sun, 15 Sep 2024 14:32:06 +0000
+Message-ID: <342030.r2305372972@nixpkgs.nixlore.dev>
+In-Reply-To: <342030@nixpkgs.nixlore.dev>
+References: <342030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341978#issuecomment-2351618814
-X-GitHub-Login: Saturn745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342030#pullrequestreview-2305372972
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks! Please squash your changes to a single commit.
+Approved.
 
-Done!
+Patch looks correct, `nixpkgs-review` happy, macos 12 x86_64 & nixos x86_64. Built `curlWithGnuTls.tests.withCheck` on both platforms.
+
+Also built `pkgsMusl.curlWithGnuTls.tests.withCheck`, `pkgsCross.aarch64-multiplatform.curlWithGnuTls`, `pkgsi686Linux.curlWithGnuTls.tests.withCheck`.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

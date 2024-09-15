@@ -1,19 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/85] haskellPackages: update hackage
-Date: Sun, 15 Sep 2024 10:47:03 +0000
-Message-ID: <339272.c2351531658@nixpkgs.nixlore.dev>
-In-Reply-To: <339272@nixpkgs.nixlore.dev>
-References: <339272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cato-client: init at 5.2.1.1, nixos/cato-client: init
+Date: Sun, 15 Sep 2024 11:11:02 +0000
+Message-ID: <339533.rc1760023271@nixpkgs.nixlore.dev>
+In-Reply-To: <339533@nixpkgs.nixlore.dev>
+References: <339533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339272#issuecomment-2351531658
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339533#discussion_r1760023271
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Bisect claims [cd31b04](https://github.com/NixOS/nixpkgs/commit/cd31b044130aa79baf368c5c3adb799cf5e3f00b) is the first bad commit which is kind of bizarre.
+> diff --git a/pkgs/by-name/ca/cato/package.nix b/pkgs/by-name/ca/cato/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Cato";
+> +    homepage = "https://www.catonetworks.com/";
+> +    license = licenses.unfree;
+> +    maintainers = with maintainers; [ yarekt ];
+> +    platforms = [ platforms.linux ];
 
-This is beginning to make sense: The built GHCs now retain a reference to the binary GHC used for stage0 in the rpaths of the executables. Whether this is responsible for the segfault I'm not sure about yet. We should get rid of them either way.
-
-Edit: This seems likely the cause! 9.6.6 is the only compiler that will incur this erroneous reference via the rpath. GHC 9.4 and 9.8 are unaffected.
+Since this is a prebuilt package (https://github.com/NixOS/nixpkgs/pull/339533#discussion_r1746808083), I assume it was built for `x86_64-linux`? In this case, `platforms` should not be set to _all_ Linux platforms.

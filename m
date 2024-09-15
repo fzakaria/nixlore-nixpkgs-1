@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [24.05] zfs.latestCompatibleLinuxPackages selects linux-libre; unable to load proprietary firmware
-Date: Sun, 15 Sep 2024 18:02:21 +0000
-Message-ID: <341867.c2351704618@nixpkgs.nixlore.dev>
-In-Reply-To: <341867@nixpkgs.nixlore.dev>
-References: <341867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gimp: Fix AVIF/HEIC support
+Date: Sun, 15 Sep 2024 18:05:21 +0000
+Message-ID: <341914.rc1760209975@nixpkgs.nixlore.dev>
+In-Reply-To: <341914.patch.496c416b6650@nixpkgs.nixlore.dev>
+References: <341914@nixpkgs.nixlore.dev> <341914.patch.496c416b6650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341867#issuecomment-2351704618
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341914#discussion_r1760209975
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/graphics/gimp/default.nix b/pkgs/applications/graphics/gimp/default.nix
+> @@ -85,6 +94,7 @@ in stdenv.mkDerivation (finalAttrs: {
+>      gettext
+>      makeWrapper
+>      gtk-doc
+> +    libxslt
 
-https://discourse.nixos.org/t/non-free-firmware-not-loaded-after-update/52183/1
+Why is libxslt needed?

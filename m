@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Faster SquashFS decompression of Nix Store
-Date: Sun, 15 Sep 2024 11:16:22 +0000
-Message-ID: <341149.c2351544184@nixpkgs.nixlore.dev>
-In-Reply-To: <341149@nixpkgs.nixlore.dev>
-References: <341149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] gitlab: 17.2.4 -> 17.2.5
+Date: Sun, 15 Sep 2024 11:19:56 +0000
+Message-ID: <341502.c2351545843@nixpkgs.nixlore.dev>
+In-Reply-To: <341502@nixpkgs.nixlore.dev>
+References: <341502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341149#issuecomment-2351544184
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341502#issuecomment-2351545843
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this make the output dependant upon the amount of threads of the build host?
+`passthru.tests` successful for me, nixos x86_64.

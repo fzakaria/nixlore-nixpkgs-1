@@ -1,104 +1,49 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.compiler.*: pass --with-curses-* flags again
-Date: Sun, 15 Sep 2024 09:19:52 +0000
-Message-ID: <342018.patch.c1d2fbf8a8e8@nixpkgs.nixlore.dev>
-In-Reply-To: <342018@nixpkgs.nixlore.dev>
-References: <342018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] util-linux: backport patch for musl 1.2.5
+Date: Sun, 15 Sep 2024 09:23:33 +0000
+Message-ID: <342019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342018/commits/c1d2fbf8a8e8977c7daea68e64d1ddebd323c4c2
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342019
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We reuse the targetLibs logic for this since it is more or less the same
-story. However, the terminfo library is only built when GHC is neither a
-cross-compiler nor being cross-compiled. Therefore ncurses (if used)
-will only ever come from pkgsHostTarget. In the other cases ncurses is
-still passed via depsBuildBuild for the stage1 compiler.
+## Description of changes
 
-This commit tries to resolve the problem that the package-db doesn't
-include library and include dirs of ncurses for the terminfo package,
-causing library loading and linking problems in downstream packages,
-e.g. dhall-docs and dhall-toml. This problem was introduced in
-4b00fbf16307a1501bd57370cf334a905554ee90. With this in mind, not passing
---with-curses-* – as long as the terminfo package isn't built – seems
-fine.
+#229439
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/compilers/ghc/8.10.7.nix                   | 5 ++++-
- pkgs/development/compilers/ghc/common-hadrian.nix           | 6 +++++-
- .../development/compilers/ghc/common-make-native-bignum.nix | 6 +++++-
- 3 files changed, 14 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
-index 81ec3eb84d11..da6ec060ce03 100644
---- a/pkgs/development/compilers/ghc/8.10.7.nix
-+++ b/pkgs/development/compilers/ghc/8.10.7.nix
-@@ -228,7 +228,7 @@ let
-         else pkgsHostTarget;
-     in
-       {
--        inherit (basePackageSet) gmp;
-+        inherit (basePackageSet) gmp ncurses;
-         # dynamic inherits are not possible in Nix
-         libffi = basePackageSet.${libffi_name};
-       };
-@@ -394,6 +394,9 @@ stdenv.mkDerivation (rec {
-   # `--with` flags for libraries needed for RTS linker
-   configureFlags = [
-     "--datadir=$doc/share/doc/ghc"
-+  ] ++ lib.optionals enableTerminfo [
-+    "--with-curses-includes=${lib.getDev targetLibs.ncurses}/include"
-+    "--with-curses-libraries=${lib.getLib targetLibs.ncurses}/lib"
-   ] ++ lib.optionals (args.${libffi_name} != null) [
-     "--with-system-libffi"
-     "--with-ffi-includes=${targetLibs.libffi.dev}/include"
-diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-index 6a95bf009ac8..f9c81dd4b203 100644
---- a/pkgs/development/compilers/ghc/common-hadrian.nix
-+++ b/pkgs/development/compilers/ghc/common-hadrian.nix
-@@ -362,7 +362,8 @@ let
-       (if hostPlatform != targetPlatform then targetPackages else pkgsHostTarget)
-       elfutils
-       gmp
--      libffi;
-+      libffi
-+      ncurses;
-   };
- 
-   # Our Cabal compiler name
-@@ -492,6 +493,9 @@ stdenv.mkDerivation ({
-   # `--with` flags for libraries needed for RTS linker
-   configureFlags = [
-     "--datadir=$doc/share/doc/ghc"
-+  ] ++ lib.optionals enableTerminfo [
-+    "--with-curses-includes=${lib.getDev targetLibs.ncurses}/include"
-+    "--with-curses-libraries=${lib.getLib targetLibs.ncurses}/lib"
-   ] ++ lib.optionals (libffi != null && !targetPlatform.isGhcjs) [
-     "--with-system-libffi"
-     "--with-ffi-includes=${targetLibs.libffi.dev}/include"
-diff --git a/pkgs/development/compilers/ghc/common-make-native-bignum.nix b/pkgs/development/compilers/ghc/common-make-native-bignum.nix
-index b1b139a290d8..66e38154e979 100644
---- a/pkgs/development/compilers/ghc/common-make-native-bignum.nix
-+++ b/pkgs/development/compilers/ghc/common-make-native-bignum.nix
-@@ -225,7 +225,8 @@ let
-     inherit
-       (if hostPlatform != targetPlatform then targetPackages else pkgsHostTarget)
-       gmp
--      libffi;
-+      libffi
-+      ncurses;
-   };
- 
- in
-@@ -407,6 +408,9 @@ stdenv.mkDerivation (rec {
-   # `--with` flags for libraries needed for RTS linker
-   configureFlags = [
-     "--datadir=$doc/share/doc/ghc"
-+  ] ++ lib.optionals enableTerminfo [
-+    "--with-curses-includes=${lib.getDev targetLibs.ncurses}/include"
-+    "--with-curses-libraries=${lib.getLib targetLibs.ncurses}/lib"
-   ] ++ lib.optionals (libffi != null) [
-     "--with-system-libffi"
-     "--with-ffi-includes=${targetLibs.libffi.dev}/include"
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/342019
+base-commit: 888bf6922bdb7faee5efffec3d1beffeaf64ef2e

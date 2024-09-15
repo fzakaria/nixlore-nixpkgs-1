@@ -1,29 +1,39 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages_{10*,11*}: warn about upcoming removal
-Date: Sun, 15 Sep 2024 21:57:31 +0000
-Message-ID: <342112.rc1760353366@nixpkgs.nixlore.dev>
-In-Reply-To: <342112.rc1760263389@nixpkgs.nixlore.dev>
-References: <342112@nixpkgs.nixlore.dev> <342112.rc1760263389@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python312Packages.expecttest:_0.1.4_=E2=86=92_0?= =?utf-8?q?.2.1?=
+Date: Sun, 15 Sep 2024 21:57:36 +0000
+Message-ID: <342150.c2351805176@nixpkgs.nixlore.dev>
+In-Reply-To: <342150@nixpkgs.nixlore.dev>
+References: <342150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342112#discussion_r1760353366
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342150#issuecomment-2351805176
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
-> @@ -123,4 +123,6 @@ let
->      fixedPoints.extends composedExtension passthruFunction
->    );
->  in
-> -cudaPackages
-> +lib.warnIf (lib.versionOlder cudaVersion "12.0" && config.allowAliases)
+Result of `nixpkgs-review pr 342150` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I see. I must say I couldn't find any explicit information about gcc11's projected end of life, but I agree we don't need to support it any longer than upstream does.
+  6 packages marked as broken and skipped:
 
-Regarding updates for cuda11, maybe it doesn't needs any (EDIT: well, except for supporting modern toolchains 🤡): the stack is somewhat rigid and stable, slow to evolve, the newer releases tend to just add support for new devices/features, and most applications (hpc) aren't security-critical...
+- python311Packages.open-clip-torch
+- python311Packages.open-clip-torch.dist
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
+- rclip
+- rclip.dist
 
-Regarding users of cuda11, I'm afraid we (I) were rather hasty about discarding e.g. 1<=torch<2 which is used by a substantial amount of research code, and I don't think one could easily build it against cuda12.
+  12 packages built:
 
-Regarding tensorflow... nobody wants to deal with bazel
+- python311Packages.effdet
+- python311Packages.effdet.dist
+- python311Packages.expecttest
+- python311Packages.expecttest.dist
+- python311Packages.timm
+- python311Packages.timm.dist
+- python312Packages.effdet
+- python312Packages.effdet.dist
+- python312Packages.expecttest
+- python312Packages.expecttest.dist
+- python312Packages.timm
+- python312Packages.timm.dist

@@ -1,25 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [Backport release-24.05] gauge: fix ruby and dotnet plugins, unbreak darwin
-Date: Sun, 15 Sep 2024 20:37:03 +0000
-Message-ID: <340687.c2351783931@nixpkgs.nixlore.dev>
+Date: Sun, 15 Sep 2024 20:37:50 +0000
+Message-ID: <340687.merged.1726432670@nixpkgs.nixlore.dev>
 In-Reply-To: <340687@nixpkgs.nixlore.dev>
 References: <340687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340687#issuecomment-2351783931
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340687
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 340687` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  7 packages built:
-
-- gaugePlugins.dotnet
-- gaugePlugins.go
-- gaugePlugins.html-report
-- gaugePlugins.java
-- gaugePlugins.ruby
-- gaugePlugins.screenshot
-- gaugePlugins.xml-report
+Merged into release-24.05 as e621297acb1d47548c1a6251d12fe4d77c9f65c4.

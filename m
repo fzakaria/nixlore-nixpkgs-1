@@ -1,22 +1,17 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.great-tables: add python312Packages.shiny for tests
-Date: Sun, 15 Sep 2024 09:42:56 +0000
-Message-ID: <342017.c2351501050@nixpkgs.nixlore.dev>
+Date: Sun, 15 Sep 2024 09:45:30 +0000
+Message-ID: <342017.r2305324384@nixpkgs.nixlore.dev>
 In-Reply-To: <342017@nixpkgs.nixlore.dev>
 References: <342017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342017#issuecomment-2351501050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342017#pullrequestreview-2305324384
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 342017` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
-
-- python311Packages.great-tables
-- python311Packages.great-tables.dist
-- python312Packages.great-tables
-- python312Packages.great-tables.dist
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

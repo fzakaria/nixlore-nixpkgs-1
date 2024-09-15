@@ -1,24 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghstack: init at 0.9.3
-Date: Sun, 15 Sep 2024 22:03:51 +0000
-Message-ID: <341572.c2351806793@nixpkgs.nixlore.dev>
-In-Reply-To: <341572@nixpkgs.nixlore.dev>
-References: <341572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] muse-sounds-manager: init at 1.1.0.587
+Date: Sun, 15 Sep 2024 22:13:31 +0000
+Message-ID: <341856.rc1760359440@nixpkgs.nixlore.dev>
+In-Reply-To: <341856.rc1760070555@nixpkgs.nixlore.dev>
+References: <341856@nixpkgs.nixlore.dev> <341856.rc1760070555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341572#issuecomment-2351806793
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341856#discussion_r1760359440
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests can be enabled with:
-```nix
-  nativeCheckInputs = with python3.pkgs; [ pytestCheckHook expecttest graphql-core ufmt git ];
+> diff --git a/pkgs/by-name/mu/muse-sounds-manager/package.nix b/pkgs/by-name/mu/muse-sounds-manager/package.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +    mkdir -p $out
+> +    mv usr/* opt $out/
+> +    substituteInPlace $out/bin/muse-sounds-manager --replace-fail /opt/ $out/opt/
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
 
-  preCheck = ''
-    export HOME=$TMPDIR
-  '';
-```
-
-But it requires https://github.com/NixOS/nixpkgs/pull/342150
+OK

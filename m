@@ -1,22 +1,24 @@
-From: "ttrei" <ttrei@users.noreply.github.com>
+From: "MathiasSven" <MathiasSven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.avante-nvim: init at 2024-09-14
-Date: Sun, 15 Sep 2024 20:23:22 +0000
-Message-ID: <341927.c2351780423@nixpkgs.nixlore.dev>
-In-Reply-To: <341927@nixpkgs.nixlore.dev>
-References: <341927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gimp: Fix AVIF/HEIC support
+Date: Sun, 15 Sep 2024 20:23:31 +0000
+Message-ID: <341914.rc1760316192@nixpkgs.nixlore.dev>
+In-Reply-To: <341914.rc1760209975@nixpkgs.nixlore.dev>
+References: <341914@nixpkgs.nixlore.dev> <341914.rc1760209975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341927#issuecomment-2351780423
-X-GitHub-Login: ttrei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341914#discussion_r1760316192
+X-GitHub-Login: MathiasSven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The require check is failing:
-> 
-> ```
-> Check whether the following module can be imported: avante
-> ...
-> ```
+> diff --git a/pkgs/applications/graphics/gimp/default.nix b/pkgs/applications/graphics/gimp/default.nix
+> @@ -85,6 +94,7 @@ in stdenv.mkDerivation (finalAttrs: {
+>      gettext
+>      makeWrapper
+>      gtk-doc
+> +    libxslt
 
-This was a bug in the check hook, fixed in https://github.com/NixOS/nixpkgs/pull/339921
+Not entirely sure what you mean, the source is the gimp tarball. I tried building it as well without `xsltproc` and it did not work. The tarball seems to come with pre-generated `xml` files under `./menus`, but when we add AVIF/HEIC, those (some?) must be regenerated. 
+
+I will split the PR into two commits, but it does seem that `xsltproc` is required. I couldn't follow the Makefile completely, so I am not sure.

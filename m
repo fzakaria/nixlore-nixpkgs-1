@@ -1,27 +1,16 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "ThanePatrol" <ThanePatrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus-kafka-adapter: init at 1.9.0
-Date: Wed, 11 Sep 2024 13:51:54 +0000
-Message-ID: <293953.rc1754621969@nixpkgs.nixlore.dev>
-In-Reply-To: <293953.rc1527629052@nixpkgs.nixlore.dev>
-References: <293953@nixpkgs.nixlore.dev> <293953.rc1527629052@nixpkgs.nixlore.dev>
+Subject: Re: Feature Request: Improve workflow for adding Vim plugins
+Date: Sun, 15 Sep 2024 01:07:13 +0000
+Message-ID: <294029.c2351263848@nixpkgs.nixlore.dev>
+In-Reply-To: <294029@nixpkgs.nixlore.dev>
+References: <294029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293953#discussion_r1754621969
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294029#issuecomment-2351263848
+X-GitHub-Login: ThanePatrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/prometheus-kafka-adapter/package.nix b/pkgs/by-name/pr/prometheus-kafka-adapter/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "Prometheus remote write adapter for Apache Kafka";
-> +    homepage = "https://github.com/Telefonica/prometheus-kafka-adapter";
-> +    changelog = "https://github.com/Telefonica/prometheus-kafka-adapter/releases/tag/${src.rev}";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ illustris ];
-> +    mainProgram = pname;
-
-I'll take that as a no
+This is definitely something that would benefit from some work. There are multiple suggested methods to run the plugin update script which leads to confusion when an error results on a fresh repo. 
+I personally cannot get the script to execute successfully with a fresh clone of master on aarch64 darwin.

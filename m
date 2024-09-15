@@ -1,735 +1,107 @@
 From: =?utf-8?q?Aurimas_Bla=C5=BEulionis?= <0x60@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] nixosTests.syncthing: move tests to their own directory
-Date: Sun, 15 Sep 2024 20:16:09 +0000
-Message-ID: <342138.patch.3dcbfdcade5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] nixosTests.syncthing: define test for declarative folders
+Date: Sun, 15 Sep 2024 20:16:10 +0000
+Message-ID: <342138.patch.137b008b5e5b@nixpkgs.nixlore.dev>
 In-Reply-To: <342138@nixpkgs.nixlore.dev>
 References: <342138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342138/commits/3dcbfdcade5d64ea83054b0bba9afa4303b58610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342138/commits/137b008b5e5b31c08cbc56e15ae86cdf5880393d
 X-GitHub-Login: h33p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix              |   8 +-
- nixos/tests/syncthing-init.nix         |  31 ----
- nixos/tests/syncthing-many-devices.nix | 203 -------------------------
- nixos/tests/syncthing-no-settings.nix  |  18 ---
- nixos/tests/syncthing.nix              |  65 --------
- nixos/tests/syncthing/default.nix      |  65 ++++++++
- nixos/tests/syncthing/init.nix         |  31 ++++
- nixos/tests/syncthing/many-devices.nix | 203 +++++++++++++++++++++++++
- nixos/tests/syncthing/no-settings.nix  |  18 +++
- 9 files changed, 321 insertions(+), 321 deletions(-)
- delete mode 100644 nixos/tests/syncthing-init.nix
- delete mode 100644 nixos/tests/syncthing-many-devices.nix
- delete mode 100644 nixos/tests/syncthing-no-settings.nix
- delete mode 100644 nixos/tests/syncthing.nix
- create mode 100644 nixos/tests/syncthing/default.nix
- create mode 100644 nixos/tests/syncthing/init.nix
- create mode 100644 nixos/tests/syncthing/many-devices.nix
- create mode 100644 nixos/tests/syncthing/no-settings.nix
+ nixos/tests/all-tests.nix         |  1 +
+ nixos/tests/syncthing/folders.nix | 69 +++++++++++++++++++++++++++++++
+ 2 files changed, 70 insertions(+)
+ create mode 100644 nixos/tests/syncthing/folders.nix
 
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 6c9ff9fb9c20..9787f2814ed4 100644
+index 9787f2814ed4..7ce5818b50ef 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -941,10 +941,10 @@ in {
-   switchTestNg = handleTest ./switch-test.nix { ng = true; };
-   sx = handleTest ./sx.nix {};
-   sympa = handleTest ./sympa.nix {};
--  syncthing = handleTest ./syncthing.nix {};
--  syncthing-no-settings = handleTest ./syncthing-no-settings.nix {};
--  syncthing-init = handleTest ./syncthing-init.nix {};
--  syncthing-many-devices = handleTest ./syncthing-many-devices.nix {};
-+  syncthing = handleTest ./syncthing/default.nix {};
-+  syncthing-no-settings = handleTest ./syncthing/no-settings.nix {};
-+  syncthing-init = handleTest ./syncthing/init.nix {};
-+  syncthing-many-devices = handleTest ./syncthing/many-devices.nix {};
+@@ -945,6 +945,7 @@ in {
+   syncthing-no-settings = handleTest ./syncthing/no-settings.nix {};
+   syncthing-init = handleTest ./syncthing/init.nix {};
+   syncthing-many-devices = handleTest ./syncthing/many-devices.nix {};
++  syncthing-folders = handleTest ./syncthing/folders.nix {};
    syncthing-relay = handleTest ./syncthing-relay.nix {};
    sysinit-reactivation = runTest ./sysinit-reactivation.nix;
    systemd = handleTest ./systemd.nix {};
-diff --git a/nixos/tests/syncthing-init.nix b/nixos/tests/syncthing-init.nix
-deleted file mode 100644
-index 97fcf2ad28d1..000000000000
---- a/nixos/tests/syncthing-init.nix
-+++ /dev/null
-@@ -1,31 +0,0 @@
--import ./make-test-python.nix ({ lib, pkgs, ... }: let
--
--  testId = "7CFNTQM-IMTJBHJ-3UWRDIU-ZGQJFR6-VCXZ3NB-XUH3KZO-N52ITXR-LAIYUAU";
--
--in {
--  name = "syncthing-init";
--  meta.maintainers = with pkgs.lib.maintainers; [ lassulus ];
--
--  nodes.machine = {
--    services.syncthing = {
--      enable = true;
--      settings.devices.testDevice = {
--        id = testId;
--      };
--      settings.folders.testFolder = {
--        path = "/tmp/test";
--        devices = [ "testDevice" ];
--      };
--      settings.gui.user = "guiUser";
--    };
--  };
--
--  testScript = ''
--    machine.wait_for_unit("syncthing-init.service")
--    config = machine.succeed("cat /var/lib/syncthing/.config/syncthing/config.xml")
--
--    assert "testFolder" in config
--    assert "${testId}" in config
--    assert "guiUser" in config
--  '';
--})
-diff --git a/nixos/tests/syncthing-many-devices.nix b/nixos/tests/syncthing-many-devices.nix
-deleted file mode 100644
-index 2251bf077453..000000000000
---- a/nixos/tests/syncthing-many-devices.nix
-+++ /dev/null
-@@ -1,203 +0,0 @@
--import ./make-test-python.nix ({ lib, pkgs, ... }:
--
--# This nixosTest is supposed to check the following:
--#
--# - Whether syncthing's API handles multiple requests for many devices, see
--#   https://github.com/NixOS/nixpkgs/issues/260262
--#
--# - Whether syncthing-init.service generated bash script removes devices and
--#   folders that are not present in the user's configuration, which is partly
--#   injected into the script. See also:
--#   https://github.com/NixOS/nixpkgs/issues/259256
--#
--
--let
--  # Just a long path not to copy paste
--  configPath = "/var/lib/syncthing/.config/syncthing/config.xml";
--
--  # We will iterate this and more attribute sets defined here, later in the
--  # testScript. Start with this, and distinguish these settings from other
--  # settings, as we check these differently with xmllint, due to the ID.
--  settingsWithId = {
--    devices = {
--      # All of the device IDs used here were generated by the following command:
--      #
--      #    (${pkgs.syncthing}/bin/syncthing generate --home /tmp/foo\
--      #       | grep ID: | sed 's/.*ID: *//') && rm -rf /tmp/foo
--      #
--      # See also discussion at:
--      # https://forum.syncthing.net/t/how-to-generate-dummy-device-ids/20927/8
--      test_device1.id  = "IVTZ5XF-EF3GKFT-GS4AZLG-IT6H2ZP-6WK75SF-AFXQXJJ-BNRZ4N6-XPDKVAU";
--      test_device2.id  = "5C35H56-Z2GFF4F-F3IVD4B-GJYVWIE-SMDBJZN-GI66KWP-52JIQGN-4AVLYAM";
--      test_device3.id  = "XKLSKHE-BZOHV7B-WQZACEF-GTH36NP-6JSBB6L-RXS3M7C-EEVWO2L-C5B4OAJ";
--      test_device4.id  = "APN5Q7J-35GZETO-5KCLF35-ZA7KBWK-HGWPBNG-FERF24R-UTLGMEX-4VJ6PQX";
--      test_device5.id  = "D4YXQEE-5MK6LIK-BRU5QWM-ZRXJCK2-N3RQBJE-23JKTQQ-LYGDPHF-RFPZIQX";
--      test_device6.id  = "TKMCH64-T44VSLI-6FN2YLF-URBZOBR-ATO4DYX-GEDRIII-CSMRQAI-UAQMDQG";
--      test_device7.id  = "472EEBG-Q4PZCD4-4CX6PGF-XS3FSQ2-UFXBZVB-PGNXWLX-7FKBLER-NJ3EMAR";
--      test_device8.id  = "HW6KUMK-WTBG24L-2HZQXLO-TGJSG2M-2JG3FHX-5OGYRUJ-T6L5NN7-L364QAZ";
--      test_device9.id  = "YAE24AP-7LSVY4T-J74ZSEM-A2IK6RB-FGA35TP-AG4CSLU-ED4UYYY-2J2TDQU";
--      test_device10.id = "277XFSB-OFMQOBI-3XGNGUE-Y7FWRV3-QQDADIY-QIIPQ26-EOGTYKW-JP2EXAI";
--      test_device11.id = "2WWXVTN-Q3QWAAY-XFORMRM-2FDI5XZ-OGN33BD-XOLL42R-DHLT2ML-QYXDQAU";
--    };
--    # Generates a few folders with IDs and paths as written...
--    folders = lib.pipe 6 [
--      (builtins.genList (x: {
--        name = "/var/lib/syncthing/test_folder${builtins.toString x}";
--        value = {
--          id = "DontDeleteMe${builtins.toString x}";
--        };
--      }))
--      builtins.listToAttrs
--    ];
--  };
--  # Non default options that we check later if were applied
--  settingsWithoutId = {
--    options = {
--      autoUpgradeIntervalH = 0;
--      urAccepted = -1;
--    };
--    gui = {
--      theme = "dark";
--    };
--  };
--  # Used later when checking whether settings were set in config.xml:
--  checkSettingWithId = { t # t for type
--  , id
--  , not ? false
--  }: ''
--    print("Searching for a ${t} with id ${id}")
--    configVal_${t} = machine.succeed(
--        "${pkgs.libxml2}/bin/xmllint "
--        "--xpath 'string(//${t}[@id=\"${id}\"]/@id)' ${configPath}"
--    )
--    print("${t}.id = {}".format(configVal_${t}))
--    assert "${id}" ${if not then "not" else ""} in configVal_${t}
--  '';
--  # Same as checkSettingWithId, but for 'options' and 'gui'
--  checkSettingWithoutId = { t # t for type
--  , n # n for name
--  , v # v for value
--  , not ? false
--  }: ''
--    print("checking whether setting ${t}.${n} is set to ${v}")
--    configVal_${t}_${n} = machine.succeed(
--        "${pkgs.libxml2}/bin/xmllint "
--        "--xpath 'string(/configuration/${t}/${n})' ${configPath}"
--    )
--    print("${t}.${n} = {}".format(configVal_${t}_${n}))
--    assert "${v}" ${if not then "not" else ""} in configVal_${t}_${n}
--  '';
--  # Removes duplication a bit to define this function for the IDs to delete -
--  # we check whether they were added after our script ran, and before the
--  # systemd unit's bash script ran, and afterwards - whether the systemd unit
--  # worked.
--  checkSettingsToDelete = {
--    not
--  }: lib.pipe IDsToDelete [
--    (lib.mapAttrsToList (t: id:
--      checkSettingWithId {
--        inherit t id;
--        inherit not;
--      }
--    ))
--    lib.concatStrings
--  ];
--  # These IDs are added to syncthing using the API, similarly to how the
--  # generated systemd unit's bash script does it. Only we add it and expect the
--  # systemd unit bash script to remove them when executed.
--  IDsToDelete = {
--    # Also created using the syncthing generate command above
--    device = "LZ2CTHT-3W2M7BC-CMKDFZL-DLUQJFS-WJR73PA-NZGODWG-DZBHCHI-OXTQXAK";
--    # Intentionally this is a substring of the IDs of the 'test_folder's, as
--    # explained in: https://github.com/NixOS/nixpkgs/issues/259256
--    folder = "DeleteMe";
--  };
--  addDeviceToDeleteScript = pkgs.writers.writeBash "syncthing-add-device-to-delete.sh" ''
--    set -euo pipefail
--
--    export RUNTIME_DIRECTORY=/tmp
--
--    curl() {
--        # get the api key by parsing the config.xml
--        while
--            ! ${pkgs.libxml2}/bin/xmllint \
--                --xpath 'string(configuration/gui/apikey)' \
--                ${configPath} \
--                >"$RUNTIME_DIRECTORY/api_key"
--        do sleep 1; done
--
--        (printf "X-API-Key: "; cat "$RUNTIME_DIRECTORY/api_key") >"$RUNTIME_DIRECTORY/headers"
--
--        ${pkgs.curl}/bin/curl -sSLk -H "@$RUNTIME_DIRECTORY/headers" \
--            --retry 1000 --retry-delay 1 --retry-all-errors \
--            "$@"
--    }
--    curl -d ${lib.escapeShellArg (builtins.toJSON { deviceID = IDsToDelete.device;})} \
--        -X POST 127.0.0.1:8384/rest/config/devices
--    curl -d ${lib.escapeShellArg (builtins.toJSON { id = IDsToDelete.folder;})} \
--        -X POST 127.0.0.1:8384/rest/config/folders
--  '';
--in {
--  name = "syncthing-init";
--  meta.maintainers = with lib.maintainers; [ doronbehar ];
--
--  nodes.machine = {
--    services.syncthing = {
--      enable = true;
--      overrideDevices = true;
--      overrideFolders = true;
--      settings = settingsWithoutId // settingsWithId;
--    };
--  };
--  testScript = ''
--    machine.wait_for_unit("syncthing-init.service")
--  '' + (lib.pipe settingsWithId [
--    # Check that folders and devices were added properly and that all IDs exist
--    (lib.mapAttrsRecursive (path: id:
--      checkSettingWithId {
--        # plural -> solitary
--        t = (lib.removeSuffix "s" (builtins.elemAt path 0));
--        inherit id;
--      }
--    ))
--    # Get all the values we applied the above function upon
--    (lib.collect builtins.isString)
--    lib.concatStrings
--  ]) + (lib.pipe settingsWithoutId [
--    # Check that all other syncthing.settings were added properly with correct
--    # values
--    (lib.mapAttrsRecursive (path: value:
--      checkSettingWithoutId {
--        t = (builtins.elemAt path 0);
--        n = (builtins.elemAt path 1);
--        v = (builtins.toString value);
--      }
--    ))
--    # Get all the values we applied the above function upon
--    (lib.collect builtins.isString)
--    lib.concatStrings
--  ]) + ''
--    # Run the script on the machine
--    machine.succeed("${addDeviceToDeleteScript}")
--  '' + (checkSettingsToDelete {
--    not = false;
--  }) + ''
--    # Useful for debugging later
--    machine.copy_from_vm("${configPath}", "before")
--
--    machine.systemctl("restart syncthing-init.service")
--    machine.wait_for_unit("syncthing-init.service")
--  '' + (checkSettingsToDelete {
--    not = true;
--  }) + ''
--    # Useful for debugging later
--    machine.copy_from_vm("${configPath}", "after")
--
--    # Copy the systemd unit's bash script, to inspect it for debugging.
--    mergeScript = machine.succeed(
--        "systemctl cat syncthing-init.service | "
--        "${pkgs.initool}/bin/initool g - Service ExecStart --value-only"
--    ).strip() # strip from new lines
--    machine.copy_from_vm(mergeScript, "")
--  '';
--})
-diff --git a/nixos/tests/syncthing-no-settings.nix b/nixos/tests/syncthing-no-settings.nix
-deleted file mode 100644
-index fee122b5e35c..000000000000
---- a/nixos/tests/syncthing-no-settings.nix
-+++ /dev/null
-@@ -1,18 +0,0 @@
--import ./make-test-python.nix ({ lib, pkgs, ... }: {
--  name = "syncthing";
--  meta.maintainers = with pkgs.lib.maintainers; [ chkno ];
--
--  nodes = {
--    a = {
--      environment.systemPackages = with pkgs; [ curl libxml2 syncthing ];
--      services.syncthing = {
--        enable = true;
--      };
--    };
--  };
--  # Test that indeed a syncthing-init.service systemd service is not created.
--  #
--  testScript = /* python */ ''
--    a.succeed("systemctl list-unit-files | awk '$1 == \"syncthing-init.service\" {exit 1;}'")
--  '';
--})
-diff --git a/nixos/tests/syncthing.nix b/nixos/tests/syncthing.nix
-deleted file mode 100644
-index aff1d8744130..000000000000
---- a/nixos/tests/syncthing.nix
-+++ /dev/null
-@@ -1,65 +0,0 @@
--import ./make-test-python.nix ({ lib, pkgs, ... }: {
--  name = "syncthing";
--  meta.maintainers = with pkgs.lib.maintainers; [ chkno ];
--
--  nodes = rec {
--    a = {
--      environment.systemPackages = with pkgs; [ curl libxml2 syncthing ];
--      services.syncthing = {
--        enable = true;
--        openDefaultPorts = true;
--      };
--    };
--    b = a;
--  };
--
--  testScript = ''
--    import json
--    import shlex
--
--    confdir = "/var/lib/syncthing/.config/syncthing"
--
--
--    def addPeer(host, name, deviceID):
--        APIKey = host.succeed(
--            "xmllint --xpath 'string(configuration/gui/apikey)' %s/config.xml" % confdir
--        ).strip()
--        oldConf = host.succeed(
--            "curl -Ssf -H 'X-API-Key: %s' 127.0.0.1:8384/rest/config" % APIKey
--        )
--        conf = json.loads(oldConf)
--        conf["devices"].append({"deviceID": deviceID, "id": name})
--        conf["folders"].append(
--            {
--                "devices": [{"deviceID": deviceID}],
--                "id": "foo",
--                "path": "/var/lib/syncthing/foo",
--                "rescanIntervalS": 1,
--            }
--        )
--        newConf = json.dumps(conf)
--        host.succeed(
--            "curl -Ssf -H 'X-API-Key: %s' 127.0.0.1:8384/rest/config -X PUT -d %s"
--            % (APIKey, shlex.quote(newConf))
--        )
--
--
--    start_all()
--    a.wait_for_unit("syncthing.service")
--    b.wait_for_unit("syncthing.service")
--    a.wait_for_open_port(22000)
--    b.wait_for_open_port(22000)
--
--    aDeviceID = a.succeed("syncthing -home=%s -device-id" % confdir).strip()
--    bDeviceID = b.succeed("syncthing -home=%s -device-id" % confdir).strip()
--    addPeer(a, "b", bDeviceID)
--    addPeer(b, "a", aDeviceID)
--
--    a.wait_for_file("/var/lib/syncthing/foo")
--    b.wait_for_file("/var/lib/syncthing/foo")
--    a.succeed("echo a2b > /var/lib/syncthing/foo/a2b")
--    b.succeed("echo b2a > /var/lib/syncthing/foo/b2a")
--    a.wait_for_file("/var/lib/syncthing/foo/b2a")
--    b.wait_for_file("/var/lib/syncthing/foo/a2b")
--  '';
--})
-diff --git a/nixos/tests/syncthing/default.nix b/nixos/tests/syncthing/default.nix
+diff --git a/nixos/tests/syncthing/folders.nix b/nixos/tests/syncthing/folders.nix
 new file mode 100644
-index 000000000000..996ceb9c24c7
+index 000000000000..5914aacf0b2a
 --- /dev/null
-+++ b/nixos/tests/syncthing/default.nix
-@@ -0,0 +1,65 @@
-+import ../make-test-python.nix ({ lib, pkgs, ... }: {
-+  name = "syncthing";
-+  meta.maintainers = with pkgs.lib.maintainers; [ chkno ];
++++ b/nixos/tests/syncthing/folders.nix
+@@ -0,0 +1,69 @@
++import ../make-test-python.nix (
++  { lib, pkgs, ... }:
++  let
++    genNodeId =
++      name:
++      pkgs.runCommand "syncthing-test-certs-${name}" { } ''
++        mkdir -p $out
++        ${pkgs.syncthing}/bin/syncthing generate --config=$out
++        ${pkgs.libxml2}/bin/xmllint --xpath 'string(configuration/device/@id)' $out/config.xml > $out/id
++      '';
++    idA = genNodeId "a";
++    idB = genNodeId "b";
++  in
++  {
++    name = "syncthing";
++    meta.maintainers = with pkgs.lib.maintainers; [ zarelit ];
 +
-+  nodes = rec {
-+    a = {
-+      environment.systemPackages = with pkgs; [ curl libxml2 syncthing ];
-+      services.syncthing = {
-+        enable = true;
-+        openDefaultPorts = true;
-+      };
-+    };
-+    b = a;
-+  };
-+
-+  testScript = ''
-+    import json
-+    import shlex
-+
-+    confdir = "/var/lib/syncthing/.config/syncthing"
-+
-+
-+    def addPeer(host, name, deviceID):
-+        APIKey = host.succeed(
-+            "xmllint --xpath 'string(configuration/gui/apikey)' %s/config.xml" % confdir
-+        ).strip()
-+        oldConf = host.succeed(
-+            "curl -Ssf -H 'X-API-Key: %s' 127.0.0.1:8384/rest/config" % APIKey
-+        )
-+        conf = json.loads(oldConf)
-+        conf["devices"].append({"deviceID": deviceID, "id": name})
-+        conf["folders"].append(
-+            {
-+                "devices": [{"deviceID": deviceID}],
-+                "id": "foo",
-+                "path": "/var/lib/syncthing/foo",
-+                "rescanIntervalS": 1,
-+            }
-+        )
-+        newConf = json.dumps(conf)
-+        host.succeed(
-+            "curl -Ssf -H 'X-API-Key: %s' 127.0.0.1:8384/rest/config -X PUT -d %s"
-+            % (APIKey, shlex.quote(newConf))
-+        )
-+
-+
-+    start_all()
-+    a.wait_for_unit("syncthing.service")
-+    b.wait_for_unit("syncthing.service")
-+    a.wait_for_open_port(22000)
-+    b.wait_for_open_port(22000)
-+
-+    aDeviceID = a.succeed("syncthing -home=%s -device-id" % confdir).strip()
-+    bDeviceID = b.succeed("syncthing -home=%s -device-id" % confdir).strip()
-+    addPeer(a, "b", bDeviceID)
-+    addPeer(b, "a", aDeviceID)
-+
-+    a.wait_for_file("/var/lib/syncthing/foo")
-+    b.wait_for_file("/var/lib/syncthing/foo")
-+    a.succeed("echo a2b > /var/lib/syncthing/foo/a2b")
-+    b.succeed("echo b2a > /var/lib/syncthing/foo/b2a")
-+    a.wait_for_file("/var/lib/syncthing/foo/b2a")
-+    b.wait_for_file("/var/lib/syncthing/foo/a2b")
-+  '';
-+})
-diff --git a/nixos/tests/syncthing/init.nix b/nixos/tests/syncthing/init.nix
-new file mode 100644
-index 000000000000..234c55654603
---- /dev/null
-+++ b/nixos/tests/syncthing/init.nix
-@@ -0,0 +1,31 @@
-+import ../make-test-python.nix ({ lib, pkgs, ... }: let
-+
-+  testId = "7CFNTQM-IMTJBHJ-3UWRDIU-ZGQJFR6-VCXZ3NB-XUH3KZO-N52ITXR-LAIYUAU";
-+
-+in {
-+  name = "syncthing-init";
-+  meta.maintainers = with pkgs.lib.maintainers; [ lassulus ];
-+
-+  nodes.machine = {
-+    services.syncthing = {
-+      enable = true;
-+      settings.devices.testDevice = {
-+        id = testId;
-+      };
-+      settings.folders.testFolder = {
-+        path = "/tmp/test";
-+        devices = [ "testDevice" ];
-+      };
-+      settings.gui.user = "guiUser";
-+    };
-+  };
-+
-+  testScript = ''
-+    machine.wait_for_unit("syncthing-init.service")
-+    config = machine.succeed("cat /var/lib/syncthing/.config/syncthing/config.xml")
-+
-+    assert "testFolder" in config
-+    assert "${testId}" in config
-+    assert "guiUser" in config
-+  '';
-+})
-diff --git a/nixos/tests/syncthing/many-devices.nix b/nixos/tests/syncthing/many-devices.nix
-new file mode 100644
-index 000000000000..9090a52af8a0
---- /dev/null
-+++ b/nixos/tests/syncthing/many-devices.nix
-@@ -0,0 +1,203 @@
-+import ../make-test-python.nix ({ lib, pkgs, ... }:
-+
-+# This nixosTest is supposed to check the following:
-+#
-+# - Whether syncthing's API handles multiple requests for many devices, see
-+#   https://github.com/NixOS/nixpkgs/issues/260262
-+#
-+# - Whether syncthing-init.service generated bash script removes devices and
-+#   folders that are not present in the user's configuration, which is partly
-+#   injected into the script. See also:
-+#   https://github.com/NixOS/nixpkgs/issues/259256
-+#
-+
-+let
-+  # Just a long path not to copy paste
-+  configPath = "/var/lib/syncthing/.config/syncthing/config.xml";
-+
-+  # We will iterate this and more attribute sets defined here, later in the
-+  # testScript. Start with this, and distinguish these settings from other
-+  # settings, as we check these differently with xmllint, due to the ID.
-+  settingsWithId = {
-+    devices = {
-+      # All of the device IDs used here were generated by the following command:
-+      #
-+      #    (${pkgs.syncthing}/bin/syncthing generate --home /tmp/foo\
-+      #       | grep ID: | sed 's/.*ID: *//') && rm -rf /tmp/foo
-+      #
-+      # See also discussion at:
-+      # https://forum.syncthing.net/t/how-to-generate-dummy-device-ids/20927/8
-+      test_device1.id  = "IVTZ5XF-EF3GKFT-GS4AZLG-IT6H2ZP-6WK75SF-AFXQXJJ-BNRZ4N6-XPDKVAU";
-+      test_device2.id  = "5C35H56-Z2GFF4F-F3IVD4B-GJYVWIE-SMDBJZN-GI66KWP-52JIQGN-4AVLYAM";
-+      test_device3.id  = "XKLSKHE-BZOHV7B-WQZACEF-GTH36NP-6JSBB6L-RXS3M7C-EEVWO2L-C5B4OAJ";
-+      test_device4.id  = "APN5Q7J-35GZETO-5KCLF35-ZA7KBWK-HGWPBNG-FERF24R-UTLGMEX-4VJ6PQX";
-+      test_device5.id  = "D4YXQEE-5MK6LIK-BRU5QWM-ZRXJCK2-N3RQBJE-23JKTQQ-LYGDPHF-RFPZIQX";
-+      test_device6.id  = "TKMCH64-T44VSLI-6FN2YLF-URBZOBR-ATO4DYX-GEDRIII-CSMRQAI-UAQMDQG";
-+      test_device7.id  = "472EEBG-Q4PZCD4-4CX6PGF-XS3FSQ2-UFXBZVB-PGNXWLX-7FKBLER-NJ3EMAR";
-+      test_device8.id  = "HW6KUMK-WTBG24L-2HZQXLO-TGJSG2M-2JG3FHX-5OGYRUJ-T6L5NN7-L364QAZ";
-+      test_device9.id  = "YAE24AP-7LSVY4T-J74ZSEM-A2IK6RB-FGA35TP-AG4CSLU-ED4UYYY-2J2TDQU";
-+      test_device10.id = "277XFSB-OFMQOBI-3XGNGUE-Y7FWRV3-QQDADIY-QIIPQ26-EOGTYKW-JP2EXAI";
-+      test_device11.id = "2WWXVTN-Q3QWAAY-XFORMRM-2FDI5XZ-OGN33BD-XOLL42R-DHLT2ML-QYXDQAU";
-+    };
-+    # Generates a few folders with IDs and paths as written...
-+    folders = lib.pipe 6 [
-+      (builtins.genList (x: {
-+        name = "/var/lib/syncthing/test_folder${builtins.toString x}";
-+        value = {
-+          id = "DontDeleteMe${builtins.toString x}";
++    nodes = {
++      a = {
++        services.syncthing = {
++          enable = true;
++          openDefaultPorts = true;
++          cert = "${idA}/cert.pem";
++          key = "${idA}/key.pem";
++          settings = {
++            devices.b = {
++              id = lib.fileContents "${idB}/id";
++            };
++            folders.foo = {
++              path = "/var/lib/syncthing/foo";
++              devices = [ "b" ];
++            };
++          };
 +        };
-+      }))
-+      builtins.listToAttrs
-+    ];
-+  };
-+  # Non default options that we check later if were applied
-+  settingsWithoutId = {
-+    options = {
-+      autoUpgradeIntervalH = 0;
-+      urAccepted = -1;
-+    };
-+    gui = {
-+      theme = "dark";
-+    };
-+  };
-+  # Used later when checking whether settings were set in config.xml:
-+  checkSettingWithId = { t # t for type
-+  , id
-+  , not ? false
-+  }: ''
-+    print("Searching for a ${t} with id ${id}")
-+    configVal_${t} = machine.succeed(
-+        "${pkgs.libxml2}/bin/xmllint "
-+        "--xpath 'string(//${t}[@id=\"${id}\"]/@id)' ${configPath}"
-+    )
-+    print("${t}.id = {}".format(configVal_${t}))
-+    assert "${id}" ${if not then "not" else ""} in configVal_${t}
-+  '';
-+  # Same as checkSettingWithId, but for 'options' and 'gui'
-+  checkSettingWithoutId = { t # t for type
-+  , n # n for name
-+  , v # v for value
-+  , not ? false
-+  }: ''
-+    print("checking whether setting ${t}.${n} is set to ${v}")
-+    configVal_${t}_${n} = machine.succeed(
-+        "${pkgs.libxml2}/bin/xmllint "
-+        "--xpath 'string(/configuration/${t}/${n})' ${configPath}"
-+    )
-+    print("${t}.${n} = {}".format(configVal_${t}_${n}))
-+    assert "${v}" ${if not then "not" else ""} in configVal_${t}_${n}
-+  '';
-+  # Removes duplication a bit to define this function for the IDs to delete -
-+  # we check whether they were added after our script ran, and before the
-+  # systemd unit's bash script ran, and afterwards - whether the systemd unit
-+  # worked.
-+  checkSettingsToDelete = {
-+    not
-+  }: lib.pipe IDsToDelete [
-+    (lib.mapAttrsToList (t: id:
-+      checkSettingWithId {
-+        inherit t id;
-+        inherit not;
-+      }
-+    ))
-+    lib.concatStrings
-+  ];
-+  # These IDs are added to syncthing using the API, similarly to how the
-+  # generated systemd unit's bash script does it. Only we add it and expect the
-+  # systemd unit bash script to remove them when executed.
-+  IDsToDelete = {
-+    # Also created using the syncthing generate command above
-+    device = "LZ2CTHT-3W2M7BC-CMKDFZL-DLUQJFS-WJR73PA-NZGODWG-DZBHCHI-OXTQXAK";
-+    # Intentionally this is a substring of the IDs of the 'test_folder's, as
-+    # explained in: https://github.com/NixOS/nixpkgs/issues/259256
-+    folder = "DeleteMe";
-+  };
-+  addDeviceToDeleteScript = pkgs.writers.writeBash "syncthing-add-device-to-delete.sh" ''
-+    set -euo pipefail
-+
-+    export RUNTIME_DIRECTORY=/tmp
-+
-+    curl() {
-+        # get the api key by parsing the config.xml
-+        while
-+            ! ${pkgs.libxml2}/bin/xmllint \
-+                --xpath 'string(configuration/gui/apikey)' \
-+                ${configPath} \
-+                >"$RUNTIME_DIRECTORY/api_key"
-+        do sleep 1; done
-+
-+        (printf "X-API-Key: "; cat "$RUNTIME_DIRECTORY/api_key") >"$RUNTIME_DIRECTORY/headers"
-+
-+        ${pkgs.curl}/bin/curl -sSLk -H "@$RUNTIME_DIRECTORY/headers" \
-+            --retry 1000 --retry-delay 1 --retry-all-errors \
-+            "$@"
-+    }
-+    curl -d ${lib.escapeShellArg (builtins.toJSON { deviceID = IDsToDelete.device;})} \
-+        -X POST 127.0.0.1:8384/rest/config/devices
-+    curl -d ${lib.escapeShellArg (builtins.toJSON { id = IDsToDelete.folder;})} \
-+        -X POST 127.0.0.1:8384/rest/config/folders
-+  '';
-+in {
-+  name = "syncthing-init";
-+  meta.maintainers = with lib.maintainers; [ doronbehar ];
-+
-+  nodes.machine = {
-+    services.syncthing = {
-+      enable = true;
-+      overrideDevices = true;
-+      overrideFolders = true;
-+      settings = settingsWithoutId // settingsWithId;
-+    };
-+  };
-+  testScript = ''
-+    machine.wait_for_unit("syncthing-init.service")
-+  '' + (lib.pipe settingsWithId [
-+    # Check that folders and devices were added properly and that all IDs exist
-+    (lib.mapAttrsRecursive (path: id:
-+      checkSettingWithId {
-+        # plural -> solitary
-+        t = (lib.removeSuffix "s" (builtins.elemAt path 0));
-+        inherit id;
-+      }
-+    ))
-+    # Get all the values we applied the above function upon
-+    (lib.collect builtins.isString)
-+    lib.concatStrings
-+  ]) + (lib.pipe settingsWithoutId [
-+    # Check that all other syncthing.settings were added properly with correct
-+    # values
-+    (lib.mapAttrsRecursive (path: value:
-+      checkSettingWithoutId {
-+        t = (builtins.elemAt path 0);
-+        n = (builtins.elemAt path 1);
-+        v = (builtins.toString value);
-+      }
-+    ))
-+    # Get all the values we applied the above function upon
-+    (lib.collect builtins.isString)
-+    lib.concatStrings
-+  ]) + ''
-+    # Run the script on the machine
-+    machine.succeed("${addDeviceToDeleteScript}")
-+  '' + (checkSettingsToDelete {
-+    not = false;
-+  }) + ''
-+    # Useful for debugging later
-+    machine.copy_from_vm("${configPath}", "before")
-+
-+    machine.systemctl("restart syncthing-init.service")
-+    machine.wait_for_unit("syncthing-init.service")
-+  '' + (checkSettingsToDelete {
-+    not = true;
-+  }) + ''
-+    # Useful for debugging later
-+    machine.copy_from_vm("${configPath}", "after")
-+
-+    # Copy the systemd unit's bash script, to inspect it for debugging.
-+    mergeScript = machine.succeed(
-+        "systemctl cat syncthing-init.service | "
-+        "${pkgs.initool}/bin/initool g - Service ExecStart --value-only"
-+    ).strip() # strip from new lines
-+    machine.copy_from_vm(mergeScript, "")
-+  '';
-+})
-diff --git a/nixos/tests/syncthing/no-settings.nix b/nixos/tests/syncthing/no-settings.nix
-new file mode 100644
-index 000000000000..addb033a508a
---- /dev/null
-+++ b/nixos/tests/syncthing/no-settings.nix
-@@ -0,0 +1,18 @@
-+import ../make-test-python.nix ({ lib, pkgs, ... }: {
-+  name = "syncthing";
-+  meta.maintainers = with pkgs.lib.maintainers; [ chkno ];
-+
-+  nodes = {
-+    a = {
-+      environment.systemPackages = with pkgs; [ curl libxml2 syncthing ];
-+      services.syncthing = {
-+        enable = true;
++      };
++      b = {
++        services.syncthing = {
++          enable = true;
++          openDefaultPorts = true;
++          cert = "${idB}/cert.pem";
++          key = "${idB}/key.pem";
++          settings = {
++            devices.a = {
++              id = lib.fileContents "${idA}/id";
++            };
++            folders.foo = {
++              path = "/var/lib/syncthing/foo";
++              devices = [ "a" ];
++            };
++          };
++        };
 +      };
 +    };
-+  };
-+  # Test that indeed a syncthing-init.service systemd service is not created.
-+  #
-+  testScript = /* python */ ''
-+    a.succeed("systemctl list-unit-files | awk '$1 == \"syncthing-init.service\" {exit 1;}'")
-+  '';
-+})
++
++    testScript = ''
++      start_all()
++      a.wait_for_unit("syncthing.service")
++      b.wait_for_unit("syncthing.service")
++      a.wait_for_open_port(22000)
++      b.wait_for_open_port(22000)
++      a.wait_for_file("/var/lib/syncthing/foo")
++      b.wait_for_file("/var/lib/syncthing/foo")
++      a.succeed("echo a2b > /var/lib/syncthing/foo/a2b")
++      b.succeed("echo b2a > /var/lib/syncthing/foo/b2a")
++      a.wait_for_file("/var/lib/syncthing/foo/b2a")
++      b.wait_for_file("/var/lib/syncthing/foo/a2b")
++    '';
++  }
++)

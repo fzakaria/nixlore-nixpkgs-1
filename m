@@ -1,24 +1,64 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING.md: discourage nitpicking
-Date: Sat, 14 Sep 2024 00:33:20 +0000
-Message-ID: <336200.rc1759626973@nixpkgs.nixlore.dev>
-In-Reply-To: <336200.rc1758441379@nixpkgs.nixlore.dev>
-References: <336200@nixpkgs.nixlore.dev> <336200.rc1758441379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.txtorcon: 23.11.0 -> 24.8.0
+Date: Sun, 15 Sep 2024 07:33:22 +0000
+Message-ID: <336229.c2351437288@nixpkgs.nixlore.dev>
+In-Reply-To: <336229@nixpkgs.nixlore.dev>
+References: <336229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336200#discussion_r1759626973
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336229#issuecomment-2351437288
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -317,6 +317,8 @@ GitHub provides reactions as a simple and quick way to provide feedback to pull
->  
->  Pull request reviews should include a list of what has been reviewed in a comment, so other reviewers and mergers can know the state of the review.
->  
-> +Please be considerate about posting reviews that _only_ ask for changes that are stylistic in nature or easily fixed in treewides, so as to avoid stalling the PR.
+Result of `nixpkgs-review pr 336229` at 60bb2537 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The suggestion adds an escape hatch that will IMO only serve to work against the goal reducing review cycles. If a reviewer does post a nit review, what you're then left to argue is its lack of pleasantries to satisfy guidelines, which will in turn spark further arguments.
+  10 packages failed to build:
 
-I'd rather we redirect the nit energy to something more productive, like "express the desired changes in your own PRs.". But adding this to the guideline makes it wordy and unwieldy.
+- gnome-keysign
+- magic-wormhole (python312Packages.magic-wormhole)
+- python311Packages.foolscap
+- python311Packages.magic-wormhole
+- python311Packages.txtorcon <https://gist.github.com/natsukium/b6510fa8077dbfa19842dba312e3b2cb>
+- python312Packages.foolscap
+- python312Packages.txtorcon <https://gist.github.com/natsukium/ef29c35cb0894231683b7de8561130dd>
+- tahoe-lafs
+- tahoe-lafs.doc
+- tahoe-lafs.info
+
+--------
+
+Result of `nixpkgs-review pr 336229` at 3134d8e0 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- python311Packages.foolscap <https://gist.github.com/natsukium/efacd28eb81c37a289ea039af0cc535c>
+- python312Packages.foolscap <https://gist.github.com/natsukium/a4591e63267807cd4e29ade5d78fc823>
+
+  4 packages built successfully:
+
+- magic-wormhole (python312Packages.magic-wormhole)
+- python311Packages.magic-wormhole
+- python311Packages.txtorcon
+- python312Packages.txtorcon
+
+--------
+
+Result of `nixpkgs-review pr 336229` at 3134d8e0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages failed to build:
+
+- tahoe-lafs <https://gist.github.com/natsukium/321b8f95b611e80083ada6de10a43b2d>
+- tahoe-lafs.doc <https://gist.github.com/natsukium/5198552008c8ea9f3191b87d05439bf8>
+- tahoe-lafs.info <https://gist.github.com/natsukium/79ed8292cd4272538c39ecf843569bed>
+
+  7 packages built successfully:
+
+- gnome-keysign
+- magic-wormhole (python312Packages.magic-wormhole)
+- python311Packages.foolscap
+- python311Packages.magic-wormhole
+- python311Packages.txtorcon
+- python312Packages.foolscap
+- python312Packages.txtorcon

@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sphinxcontrib-jquery: fix build with doCheck=false
-Date: Sun, 15 Sep 2024 08:13:27 +0000
-Message-ID: <339346.merged.1726388007@nixpkgs.nixlore.dev>
-In-Reply-To: <339346@nixpkgs.nixlore.dev>
-References: <339346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/85] haskellPackages: update hackage
+Date: Sun, 15 Sep 2024 08:43:32 +0000
+Message-ID: <339272.c2351468288@nixpkgs.nixlore.dev>
+In-Reply-To: <339272@nixpkgs.nixlore.dev>
+References: <339272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339346
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339272#issuecomment-2351468288
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f76b95e1f20f97a4e703d44eea111db755e6d899.
+The symptom is indeed that `System.Random.PCG.Single.initFrozen 0` segfaults in GHCi (at least in the way cabal-doctest ends up invoking it).

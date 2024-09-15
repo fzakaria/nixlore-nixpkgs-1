@@ -1,36 +1,62 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fetchRepoProject: support `hash` attribute
-Date: Sun, 15 Sep 2024 10:11:41 +0000
-Message-ID: <342031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fetchRepoProject: support `hash` attribute
+Date: Sun, 15 Sep 2024 10:11:42 +0000
+Message-ID: <342031.patch.e98796f2a4da@nixpkgs.nixlore.dev>
+In-Reply-To: <342031@nixpkgs.nixlore.dev>
+References: <342031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342031/commits/e98796f2a4dacbe4439d77f92607843454945c0b
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- `fetchRepoProject`: support the modern `hash` attribute ;
-  see #325892 
-- `amdvlk`: convert `sha256` to `hash`, as a working example.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-- [x] Tested compilation of all effected packages using `nixpkgs-review`
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/fetchrepoproject/default.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342031
-base-commit: b4c20e3d800838a0ded845c753047abd3d01fdc9
+diff --git a/pkgs/build-support/fetchrepoproject/default.nix b/pkgs/build-support/fetchrepoproject/default.nix
+index a5e79c8d4ef9..44d54a249926 100644
+--- a/pkgs/build-support/fetchrepoproject/default.nix
++++ b/pkgs/build-support/fetchrepoproject/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenvNoCC, gitRepo, cacert, copyPathsToStore }:
+ 
+-{ name, manifest, rev ? "HEAD", sha256
++{ name, manifest, rev ? "HEAD", sha256 ? null, hash ? null
+ # Optional parameters:
+ , repoRepoURL ? "", repoRepoRev ? "", referenceDir ? "", manifestName ? ""
+ , localManifests ? [], createMirror ? false, useArchive ? false
+@@ -8,6 +8,7 @@
+ 
+ assert repoRepoRev != "" -> repoRepoURL != "";
+ assert createMirror -> !useArchive;
++assert lib.assertMsg ((sha256 != null) != (hash != null)) "exactly one of `sha256` or `hash` must be set";
+ 
+ let
+   inherit (lib)
+@@ -34,14 +35,21 @@ let
+ 
+   local_manifests = copyPathsToStore localManifests;
+ 
++  h = if hash != null then {
++    outputHash = hash;
++    outputHashAlgo = null;
++  } else {
++    outputHash = sha256;
++    outputHashAlgo = "sha256";
++  };
++
+ in stdenvNoCC.mkDerivation {
+   inherit name;
+ 
+   inherit cacert manifest rev repoRepoURL repoRepoRev referenceDir; # TODO
+ 
+-  outputHashAlgo = "sha256";
++  inherit (h) outputHash outputHashAlgo;
+   outputHashMode = "recursive";
+-  outputHash = sha256;
+ 
+   preferLocalBuild = true;
+   enableParallelBuilding = true;

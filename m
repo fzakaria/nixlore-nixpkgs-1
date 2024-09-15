@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] add unrar license and use
-Date: Sun, 15 Sep 2024 11:31:07 +0000
-Message-ID: <341115.rc1760026524@nixpkgs.nixlore.dev>
+Date: Sun, 15 Sep 2024 11:54:23 +0000
+Message-ID: <341115.rc1760030962@nixpkgs.nixlore.dev>
 In-Reply-To: <341115.rc1754370617@nixpkgs.nixlore.dev>
 References: <341115@nixpkgs.nixlore.dev> <341115.rc1754370617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341115#discussion_r1760026524
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341115#discussion_r1760030962
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,9 @@ Content-Transfer-Encoding: 8bit
 > +    license = [ lib.licenses.gpl3Plus ]
 > +      ++ lib.optional unrarSupport lib.licenses.unrar;
 
-Relevant: https://github.com/NixOS/nixpkgs/issues/283706
+Like this?
+
+```suggestion
+      # the extra unfree is because gpl license cannot legally be combined with unfree licenses
+      ++ lib.optionals unrarSupport [ lib.licenses.unrar lib.licenses.unfree];
+```

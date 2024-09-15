@@ -1,48 +1,141 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs: factor out elisp package override helpers
-Date: Sun, 15 Sep 2024 03:15:52 +0000
-Message-ID: <341964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs: factor out elisp package override helpers
+Date: Sun, 15 Sep 2024 03:15:53 +0000
+Message-ID: <341964.patch.980f840859cf@nixpkgs.nixlore.dev>
+In-Reply-To: <341964@nixpkgs.nixlore.dev>
+References: <341964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341964/commits/980f840859cfe91b6702440d36c40d7a83a46c0f
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-This should cause 0 rebuilds.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../elisp-packages/elpa-devel-packages.nix    |  8 ++---
+ .../emacs/elisp-packages/elpa-packages.nix    |  8 ++---
+ .../elisp-packages/lib-override-helper.nix    | 28 +++++++++++++++
+ .../emacs/elisp-packages/melpa-packages.nix   | 36 ++++---------------
+ 4 files changed, 41 insertions(+), 39 deletions(-)
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/lib-override-helper.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341964
-base-commit: 70588ccb781ed141bcbc54ea163cacb35ed7636d
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix
+index 5f9a2196f9c3..5744eaa4e5a1 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix
+@@ -26,11 +26,9 @@ formats commits for you.
+ 
+ self: let
+ 
+-  markBroken = pkg: pkg.override {
+-    elpaBuild = args: self.elpaBuild (args // {
+-      meta = (args.meta or {}) // { broken = true; };
+-    });
+-  };
++  inherit (import ./lib-override-helper.nix pkgs)
++    markBroken
++    ;
+ 
+   # Use custom elpa url fetcher with fallback/uncompress
+   fetchurl = buildPackages.callPackage ./fetchelpa.nix { };
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
+index 283c762bd2ae..d20a2249703b 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
+@@ -26,11 +26,9 @@ formats commits for you.
+ 
+ self: let
+ 
+-  markBroken = pkg: pkg.override {
+-    elpaBuild = args: self.elpaBuild (args // {
+-      meta = (args.meta or {}) // { broken = true; };
+-    });
+-  };
++  inherit (import ./lib-override-helper.nix pkgs)
++    markBroken
++    ;
+ 
+   # Use custom elpa url fetcher with fallback/uncompress
+   fetchurl = buildPackages.callPackage ./fetchelpa.nix { };
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/lib-override-helper.nix b/pkgs/applications/editors/emacs/elisp-packages/lib-override-helper.nix
+new file mode 100644
+index 000000000000..74d185641e3d
+--- /dev/null
++++ b/pkgs/applications/editors/emacs/elisp-packages/lib-override-helper.nix
+@@ -0,0 +1,28 @@
++pkgs:
++
++rec {
++  buildWithGit =
++    pkg:
++    pkg.overrideAttrs (previousAttrs: {
++      nativeBuildInputs = previousAttrs.nativeBuildInputs or [ ] ++ [ pkgs.git ];
++    });
++
++  dontConfigure = pkg: pkg.overrideAttrs { dontConfigure = true; };
++
++  externalSrc =
++    pkg: epkg:
++    pkg.overrideAttrs (previousAttrs: {
++      inherit (epkg) src version;
++      propagatedUserEnvPkgs = previousAttrs.propagatedUserEnvPkgs or [ ] ++ [ epkg ];
++    });
++
++  fix-rtags = pkg: dontConfigure (externalSrc pkg pkgs.rtags);
++
++  markBroken =
++    pkg:
++    pkg.overrideAttrs (previousAttrs: {
++      meta = previousAttrs.meta or { } // {
++        broken = true;
++      };
++    });
++}
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+index 2a31b8d97cc8..a8285a4d790c 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+@@ -30,35 +30,13 @@ in
+ 
+ { lib, pkgs }: variant: self:
+ let
+-  dontConfigure = pkg:
+-    pkg.override (args: {
+-      melpaBuild = drv: args.melpaBuild (drv // {
+-        dontConfigure = true;
+-      });
+-    });
+-
+-  markBroken = pkg:
+-    pkg.override (args: {
+-      melpaBuild = drv: args.melpaBuild (drv // {
+-        meta = (drv.meta or { }) // { broken = true; };
+-      });
+-    });
+-
+-  externalSrc = pkg: epkg:
+-    pkg.override (args: {
+-      melpaBuild = drv: args.melpaBuild (drv // {
+-        inherit (epkg) src version;
+-
+-        propagatedUserEnvPkgs = [ epkg ];
+-      });
+-    });
+-
+-  buildWithGit = pkg: pkg.overrideAttrs (attrs: {
+-    nativeBuildInputs =
+-      (attrs.nativeBuildInputs or [ ]) ++ [ pkgs.git ];
+-  });
+-
+-  fix-rtags = pkg: dontConfigure (externalSrc pkg pkgs.rtags);
++  inherit (import ./lib-override-helper.nix pkgs)
++    buildWithGit
++    dontConfigure
++    externalSrc
++    fix-rtags
++    markBroken
++    ;
+ 
+   generateMelpa = lib.makeOverridable ({ archiveJson ? defaultArchive
+                                        }:

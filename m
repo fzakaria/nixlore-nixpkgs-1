@@ -1,32 +1,34 @@
-From: "medanisjbara" <medanisjbara@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flutter app build error, Cmake PkgConfig::GTK and graphite2 include missing.
-Date: Sun, 15 Sep 2024 17:29:55 +0000
-Message-ID: <341147.c2351689763@nixpkgs.nixlore.dev>
-In-Reply-To: <341147@nixpkgs.nixlore.dev>
-References: <341147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dogecoin: restore
+Date: Sun, 15 Sep 2024 17:34:28 +0000
+Message-ID: <341302.rc1760173682@nixpkgs.nixlore.dev>
+In-Reply-To: <341302.rc1756874999@nixpkgs.nixlore.dev>
+References: <341302@nixpkgs.nixlore.dev> <341302.rc1756874999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341147#issuecomment-2351689763
-X-GitHub-Login: medanisjbara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341302#discussion_r1760173682
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So this is indeed a bug ? I thought I'm just too stupid to do this correctly!
+> diff --git a/pkgs/applications/blockchains/dogecoin/default.nix b/pkgs/applications/blockchains/dogecoin/default.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +  withWallet ? true,
+> +  withZmq ? true,
+> +  zeromq,
+> +  util-linux ? null,
+> +  Cocoa ? null,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
 
-For anyone looking for a workaround, here's a temporary solution I have been using:
+> i didnt really write that rec part, and i do personally try to avoid it
+> if you look at each commit seperately, youll see the first one is a revert of somebody deleting dogecoin entirel
 
-- Add `pkg-config` and `gtk3` to your `buildInputs`
-- `nix develop`
-- `flutter clean`
-- `flutter run`
+You could argue that `rec` is not worse than `finalAttrs` (which [I might say](https://github.com/NixOS/nixpkgs/issues/310373)). But your reason does not seem valid to me. "It is written by someone else" or "it used to be in nixpkgs" does not imply it meets the current practice. Legacy means legacy for a reason.
 
-Should work with no problems, if you ignore the repetitive warning on the first run, which seems to only appear in the first run.
+This should be reviewed as a new-package PR, because it adds a package which did not exist. You could reference the previous commit, but now that code is under your contribution and you are responsible for it.
 
-The warning is as follows
-```
-Package libpcre2-8 was not found in the pkg-config search path.
-Perhaps you should add the directory containing `libpcre2-8.pc'
-to the PKG_CONFIG_PATH environment variable
-```
-but does not seem to affect anything as far as I can tell.
+But anyway, I think `rec` or `finalAttrs` are both acceptable for this PR.

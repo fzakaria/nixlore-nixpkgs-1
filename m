@@ -1,15 +1,21 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] gitlab: 17.2.4 -> 17.2.5
-Date: Sun, 15 Sep 2024 12:34:58 +0000
-Message-ID: <341502.c2351573584@nixpkgs.nixlore.dev>
-In-Reply-To: <341502@nixpkgs.nixlore.dev>
-References: <341502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: migrate packages to by-name
+Date: Sun, 15 Sep 2024 13:02:28 +0000
+Message-ID: <341412.c2351584192@nixpkgs.nixlore.dev>
+In-Reply-To: <341412@nixpkgs.nixlore.dev>
+References: <341412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341502#issuecomment-2351573584
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341412#issuecomment-2351584192
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build gitlab gitlab-container-registry gitlab.passthru.tests gitlab-container-registry.passthru.tests
+```
+Nothing to be built.
+
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/341412
+
+```

@@ -1,27 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.avante-nvim: init at 2024-09-14
-Date: Sun, 15 Sep 2024 12:55:21 +0000
-Message-ID: <341927.rc1760042050@nixpkgs.nixlore.dev>
-In-Reply-To: <341927.patch.9cbf4aac144b@nixpkgs.nixlore.dev>
-References: <341927@nixpkgs.nixlore.dev> <341927.patch.9cbf4aac144b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.groq: init at 0.11.0
+Date: Sun, 15 Sep 2024 12:55:42 +0000
+Message-ID: <341587.rc1760042094@nixpkgs.nixlore.dev>
+In-Reply-To: <341587.patch.8ff2225756a4@nixpkgs.nixlore.dev>
+References: <341587@nixpkgs.nixlore.dev> <341587.patch.8ff2225756a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341927#discussion_r1760042050
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341587#discussion_r1760042094
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -154,6 +155,66 @@
+> diff --git a/pkgs/development/python-modules/groq/default.nix b/pkgs/development/python-modules/groq/default.nix
+> @@ -0,0 +1,51 @@
 > [...]
-> +        dressing-nvim
-> +        nui-nvim
-> +        plenary-nvim
-> +      ];
+> +  pythonImportsCheck = [
+> +    "groq"
+> +  ];
 > +
-> +      postInstall = let
-> +        extension = if stdenv.isDarwin then "dylib" else "so";
-> +      in ''
+> +  meta = {
+> +    description = "The official Python library for the groq API";
+> +    homepage = "https://pypi.org/project/groq/";
+> +    license = lib.licenses.asl20;
 
-We have stdenv.hostPlatform.extensions.sharedLibrary for that. I think there is another occurrence of this in the file. Could you update that as well?
+```suggestion
+    changelog = "https://github.com/groq/groq-python/blob/v${version}/CHANGELOG.md";
+    license = lib.licenses.asl20;
+```
+Adding `meta.changelog` is useful for future updates.

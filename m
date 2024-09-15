@@ -1,19 +1,43 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/udev: only restart on actual udev rule change
-Date: Sun, 15 Sep 2024 18:10:21 +0000
-Message-ID: <341740.c2351709227@nixpkgs.nixlore.dev>
-In-Reply-To: <341740@nixpkgs.nixlore.dev>
-References: <341740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.sentence-transformers: 2.7.0 -> 3.1.0
+Date: Sun, 15 Sep 2024 18:11:54 +0000
+Message-ID: <341872.c2351709684@nixpkgs.nixlore.dev>
+In-Reply-To: <341872@nixpkgs.nixlore.dev>
+References: <341872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341740#issuecomment-2351709227
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341872#issuecomment-2351709684
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Commit message has been updated.
+Result of `nixpkgs-review pr 341872` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks.
+  4 packages marked as broken and skipped:
 
-One more nit: It's customary for git commit messages to be wrapped at 72 chars.
+- khoj
+- khoj.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+
+  18 packages failed to build:
+
+- aider-chat
+- aider-chat.dist
+- open-webui
+- open-webui.dist
+- python311Packages.langchain-huggingface
+- python311Packages.langchain-huggingface.dist
+- python311Packages.llama-index-embeddings-huggingface
+- python311Packages.llama-index-embeddings-huggingface.dist
+- python311Packages.manifest-ml
+- python311Packages.manifest-ml.dist
+- python311Packages.sentence-transformers
+- python311Packages.sentence-transformers.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.manifest-ml
+- python312Packages.manifest-ml.dist
+- python312Packages.sentence-transformers
+- python312Packages.sentence-transformers.dist

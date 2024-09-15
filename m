@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.spython: 0.3.12 -> 0.3.14
-Date: Sun, 15 Sep 2024 10:30:16 +0000
-Message-ID: <341962.merged.1726396216@nixpkgs.nixlore.dev>
-In-Reply-To: <341962@nixpkgs.nixlore.dev>
-References: <341962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.great-tables: add python312Packages.shiny for tests
+Date: Sun, 15 Sep 2024 10:30:50 +0000
+Message-ID: <342017.merged.1726396250@nixpkgs.nixlore.dev>
+In-Reply-To: <342017@nixpkgs.nixlore.dev>
+References: <342017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341962
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342017
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3a8ca3050643bf26d42bab8c864677106e447ce.
+Merged into master as 79ce0bb95ab155cd3cac7894c618302b85eb8934.

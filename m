@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "johannwagner" <johannwagner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthingtray-minimal: 1.6.1 -> 1.6.2
-Date: Sun, 15 Sep 2024 14:59:41 +0000
-Message-ID: <341819.closed.1726412381@nixpkgs.nixlore.dev>
-In-Reply-To: <341819@nixpkgs.nixlore.dev>
-References: <341819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bngblaster: 0.9.6 -> 0.9.7
+Date: Sun, 15 Sep 2024 15:04:18 +0000
+Message-ID: <342048.r2305378331@nixpkgs.nixlore.dev>
+In-Reply-To: <342048@nixpkgs.nixlore.dev>
+References: <342048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341819
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342048#pullrequestreview-2305378331
+X-GitHub-Login: johannwagner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: johannwagner <johannwagner@users.noreply.github.com>

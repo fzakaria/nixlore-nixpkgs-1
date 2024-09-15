@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "niklasmohrin" <niklasmohrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `system.etc.overlay` doesn't create /etc/NIXOS file
-Date: Sun, 15 Sep 2024 09:36:42 +0000
-Message-ID: <341453.c2351496341@nixpkgs.nixlore.dev>
-In-Reply-To: <341453@nixpkgs.nixlore.dev>
-References: <341453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musescore: Add wrapGAppsHook3
+Date: Sun, 15 Sep 2024 09:42:53 +0000
+Message-ID: <341222.c2351501008@nixpkgs.nixlore.dev>
+In-Reply-To: <341222@nixpkgs.nixlore.dev>
+References: <341222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341453#issuecomment-2351496341
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341222#issuecomment-2351501008
+X-GitHub-Login: niklasmohrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But it also seems we are not actually relying anymore on `/etc/NIXOS` in-tree.
+@Aleksanaa So now you merged it without the no-gui change, so is it correct like this?

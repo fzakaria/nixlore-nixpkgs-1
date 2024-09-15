@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] linux_6_11: init at 6.11
-Date: Sun, 15 Sep 2024 20:19:09 +0000
-Message-ID: <342117.c2351778944@nixpkgs.nixlore.dev>
+Date: Sun, 15 Sep 2024 20:19:10 +0000
+Message-ID: <342117.c2351778949@nixpkgs.nixlore.dev>
 In-Reply-To: <342117@nixpkgs.nixlore.dev>
 References: <342117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342117#issuecomment-2351778944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342117#issuecomment-2351778949
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

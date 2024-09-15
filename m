@@ -1,17 +1,17 @@
-From: "kylecarbs" <kylecarbs@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coder: 2.14.2 -> 2.14.3
-Date: Sun, 15 Sep 2024 23:08:22 +0000
-Message-ID: <342165.r2305633530@nixpkgs.nixlore.dev>
-In-Reply-To: <342165@nixpkgs.nixlore.dev>
-References: <342165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.catppuccin: 2.3.1 -> 2.3.4
+Date: Sun, 15 Sep 2024 23:09:04 +0000
+Message-ID: <342068.r2305633636@nixpkgs.nixlore.dev>
+In-Reply-To: <342068@nixpkgs.nixlore.dev>
+References: <342068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342165#pullrequestreview-2305633530
-X-GitHub-Login: kylecarbs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342068#pullrequestreview-2305633636
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: kylecarbs <kylecarbs@users.noreply.github.com>
+Reviewed-by: fufexan <fufexan@users.noreply.github.com>

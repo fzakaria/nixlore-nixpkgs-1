@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault-bin: 1.16.2 -> 1.17.5
-Date: Sun, 15 Sep 2024 10:32:01 +0000
-Message-ID: <341233.merged.1726396321@nixpkgs.nixlore.dev>
-In-Reply-To: <341233@nixpkgs.nixlore.dev>
-References: <341233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] curl: 8.9.1 -> 8.10.1
+Date: Sun, 15 Sep 2024 10:34:34 +0000
+Message-ID: <341259.c2351527230@nixpkgs.nixlore.dev>
+In-Reply-To: <341259@nixpkgs.nixlore.dev>
+References: <341259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341233
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341259#issuecomment-2351527230
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58867d7c2cc7fb6edb3930d5f8c1a80ea334cb41.
+No failures other than `curlpp` and `pycurl` building `curl.tests` on macos 12 x86_64.

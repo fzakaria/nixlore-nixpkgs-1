@@ -1,26 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aiormq: 6.8.0 -> 6.8.1
-Date: Sun, 15 Sep 2024 10:09:22 +0000
-Message-ID: <342028.c2351511618@nixpkgs.nixlore.dev>
-In-Reply-To: <342028@nixpkgs.nixlore.dev>
-References: <342028@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fetchRepoProject: support `hash` attribute
+Date: Sun, 15 Sep 2024 10:11:41 +0000
+Message-ID: <342031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342028#issuecomment-2351511618
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342031
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 342028` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  8 packages built:
+- `fetchRepoProject`: support the modern `hash` attribute ;
+  see #325892 
+- `amdvlk`: convert `sha256` to `hash`, as a working example.
 
-- python311Packages.aio-pika
-- python311Packages.aio-pika.dist
-- python311Packages.aiormq
-- python311Packages.aiormq.dist
-- python312Packages.aio-pika
-- python312Packages.aio-pika.dist
-- python312Packages.aiormq
-- python312Packages.aiormq.dist
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- [x] Tested compilation of all effected packages using `nixpkgs-review`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/342031
+base-commit: b4c20e3d800838a0ded845c753047abd3d01fdc9

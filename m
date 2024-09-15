@@ -1,36 +1,29 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rectangle: 0.82 -> 0.83
-Date: Sun, 15 Sep 2024 22:40:20 +0000
-Message-ID: <342163.patch.ea61eda12fd9@nixpkgs.nixlore.dev>
-In-Reply-To: <342163@nixpkgs.nixlore.dev>
-References: <342163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages_{10*,11*}: warn about upcoming removal
+Date: Sun, 15 Sep 2024 22:42:12 +0000
+Message-ID: <342112.rc1760371332@nixpkgs.nixlore.dev>
+In-Reply-To: <342112.rc1760263389@nixpkgs.nixlore.dev>
+References: <342112@nixpkgs.nixlore.dev> <342112.rc1760263389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342163/commits/ea61eda12fd99227347c7c58258bb20c2fa4ce0f
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342112#discussion_r1760371332
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/rectangle/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
+> @@ -123,4 +123,6 @@ let
+>      fixedPoints.extends composedExtension passthruFunction
+>    );
+>  in
+> -cudaPackages
+> +lib.warnIf (lib.versionOlder cudaVersion "12.0" && config.allowAliases)
 
-diff --git a/pkgs/by-name/re/rectangle/package.nix b/pkgs/by-name/re/rectangle/package.nix
-index 503358c565ed..4b0ccc0109aa 100644
---- a/pkgs/by-name/re/rectangle/package.nix
-+++ b/pkgs/by-name/re/rectangle/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "rectangle";
--  version = "0.82";
-+  version = "0.83";
- 
-   src = fetchurl {
-     url = "https://github.com/rxhanson/Rectangle/releases/download/v${version}/Rectangle${version}.dmg";
--    hash = "sha256-Uwo98Mf7Ce6vbRRoNSsxtJh1zS5/p8Sicd/vcjczmVk=";
-+    hash = "sha256-R364m1X0NQky/W9NzszUzP+2f06ZqBuJKh5m2uOXLmo=";
-   };
- 
-   sourceRoot = ".";
+> would these users be decently served by simply continuing to use old Nixpkgs versions
+
+That's the baseline and the answer mostly is yes. "Mostly" because what, in fact, hasn't been "slow and stable" is nixpkgs' `cudaPackages` which has gone through several refactorings and still occasionally suffers from e.g. various dynamic loading issues
+
+> Sounds like a challenge :) I’d hope that it’s as simple as just giving it a higher version,
+
+It's slightly more complicated than that and my impression is that several people have already burned out on this one (e.g. I don't suppose @zeuner feels particularly enthusiastic about this exercise)

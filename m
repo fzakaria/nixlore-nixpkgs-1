@@ -1,123 +1,82 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] bless: remove
-Date: Sun, 15 Sep 2024 02:31:09 +0000
-Message-ID: <341960.patch.9a8664473c9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] gqview: remove
+Date: Sun, 15 Sep 2024 02:31:10 +0000
+Message-ID: <341960.patch.6ef6c33e8711@nixpkgs.nixlore.dev>
 In-Reply-To: <341960@nixpkgs.nixlore.dev>
 References: <341960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341960/commits/9a8664473c9df7dda5808af4ad83aa44d89cae5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341960/commits/6ef6c33e8711fdcb9560a28e080c2949c79792ce
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/bless/default.nix | 71 ---------------------
- pkgs/top-level/aliases.nix                  |  1 +
- pkgs/top-level/all-packages.nix             |  2 -
- 3 files changed, 1 insertion(+), 73 deletions(-)
- delete mode 100644 pkgs/applications/editors/bless/default.nix
+ pkgs/applications/graphics/gqview/default.nix | 29 -------------------
+ pkgs/top-level/aliases.nix                    |  2 +-
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 1 insertion(+), 32 deletions(-)
+ delete mode 100644 pkgs/applications/graphics/gqview/default.nix
 
-diff --git a/pkgs/applications/editors/bless/default.nix b/pkgs/applications/editors/bless/default.nix
+diff --git a/pkgs/applications/graphics/gqview/default.nix b/pkgs/applications/graphics/gqview/default.nix
 deleted file mode 100644
-index 2ac885683eb1..000000000000
---- a/pkgs/applications/editors/bless/default.nix
+index b3556cf27846..000000000000
+--- a/pkgs/applications/graphics/gqview/default.nix
 +++ /dev/null
-@@ -1,71 +0,0 @@
--{ stdenv
--, lib
--, fetchFromGitHub
--, pkg-config
--, mono
--, meson
--, ninja
--, gtk-sharp-2_0
--, gettext
--, makeWrapper
--, glib
--, gtk2-x11
--, libxslt
--, docbook_xsl
--, python3
--, itstool
--}:
+@@ -1,29 +0,0 @@
+-{ lib, stdenv, fetchurl, pkg-config, gtk2, libpng }:
 -
 -stdenv.mkDerivation rec {
--  pname = "bless";
--  version = "0.6.3";
+-  pname = "gqview";
+-  version = "2.1.5";
 -
--  src = fetchFromGitHub {
--    owner = "afrantzis";
--    repo = pname;
--    rev = "v${version}";
--    hash = "sha256-rS+vJX0y9v1TiPsRfABroHiTuENQKEOxNsyKwagRuHM=";
+-  src = fetchurl {
+-    url = "mirror://sourceforge/gqview/gqview-${version}.tar.gz";
+-    sha256 = "0ilm5s7ps9kg4f5hzgjhg0xhn6zg0v9i7jnd67zrx9h7wsaa9zhj";
 -  };
 -
--  buildInputs = [
--    gtk-sharp-2_0
--    mono
--    # runtime only deps
--    glib
--    gtk2-x11
--  ];
+-  nativeBuildInputs = [ pkg-config ];
 -
--  nativeBuildInputs = [
--    pkg-config
--    meson
--    ninja
--    gettext
--    makeWrapper
--    libxslt
--    docbook_xsl
--    python3
--    itstool
--  ];
+-  buildInputs = [ gtk2 libpng ];
 -
--  mesonFlags = [
--    "-Dtests=false" # requires NUnit
--  ];
+-  hardeningDisable = [ "format" ];
 -
--  postPatch = ''
--    patchShebangs .
--  '';
--
--  preFixup = ''
--    MPATH="${gtk-sharp-2_0}/lib/mono/gtk-sharp-2.0:${glib.out}/lib:${gtk2-x11}/lib:${gtk-sharp-2_0}/lib"
--    wrapProgram $out/bin/bless --prefix MONO_PATH : "$MPATH" --prefix LD_LIBRARY_PATH : "$MPATH" --prefix PATH : ${lib.makeBinPath [ mono ]}
--  '';
+-  env.NIX_CFLAGS_COMPILE = "-fcommon";
+-  NIX_LDFLAGS = "-lm";
 -
 -  meta = with lib; {
--    homepage = "https://github.com/afrantzis/bless";
--    description = "Gtk# Hex Editor";
--    maintainers = [ maintainers.mkg20001 ];
+-    description = "Fast image viewer";
+-    homepage = "https://gqview.sourceforge.net";
 -    license = licenses.gpl2;
--    platforms = platforms.linux;
--    mainProgram = "bless";
+-    platforms = platforms.unix;
+-    maintainers = [ ];
+-    mainProgram = "gqview";
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 1848466fb075..3288523ff256 100644
+index 3288523ff256..e9c6e02c32d1 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -172,6 +172,7 @@ mapAliases {
-     lib.warn "blender-with-packages is deprecated in favor of blender.withPackages, e.g. `blender.withPackages(ps: [ ps.foobar ])`"
-       (blender.withPackages (_: args.packages)).overrideAttrs
-       (lib.optionalAttrs (args ? name) { pname = "blender-" + args.name; }); # Added 2023-10-30
-+  bless = throw "'bless' has been removed due to lack of maintenance upstream and depending on gtk2. Consider using 'imhex' or 'ghex' instead"; # Added 2024-09-15
-   blockbench-electron = blockbench; # Added 2024-03-16
-   bluezFull = throw "'bluezFull' has been renamed to/replaced by 'bluez'"; # Converted to throw 2023-09-10
-   bmap-tools = bmaptool; # Added 2024-08-05
+@@ -636,7 +636,7 @@ mapAliases {
+   gprbuild-boot = gnatPackages.gprbuild-boot; # Added 2024-02-25;
+ 
+   gpt4all-chat = throw "gpt4all-chat has been renamed to gpt4all"; # Added 2024-02-27
+-
++  gqview = throw "'gqview' has been removed due to lack of maintenance upstream and depending on gtk2. Consider using 'gthumb' instead";
+   graalvm11-ce = throw "graalvm11-ce has been removed because upstream dropped support to different JDK versions for each GraalVM release. Please use graalvm-ce instead"; # Added 2023-09-26
+   graalvm17-ce = throw "graalvm17-ce has been removed because upstream dropped support to different JDK versions for each GraalVM release. Please use graalvm-ce instead"; # Added 2023-09-26
+   graalvm19-ce = throw "graalvm19-ce has been removed because upstream dropped support to different JDK versions for each GraalVM release. Please use graalvm-ce instead"; # Added 2023-09-26
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4633902e83a4..8e060d0d6ce3 100644
+index 8e060d0d6ce3..548ae61ad967 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4133,8 +4133,6 @@ with pkgs;
+@@ -30021,8 +30021,6 @@ with pkgs;
  
-   bfetch = callPackage ../tools/misc/bfetch { };
+   gigedit = callPackage ../applications/audio/gigedit { };
  
--  bless = callPackage ../applications/editors/bless { };
+-  gqview = callPackage ../applications/graphics/gqview { };
 -
-   blink = darwin.apple_sdk_11_0.callPackage ../applications/emulators/blink { };
+   gnomecast = callPackage ../applications/video/gnomecast { };
  
-   blink1-tool = callPackage ../tools/misc/blink1-tool { };
+   gnome-recipes = callPackage ../applications/misc/gnome-recipes { };

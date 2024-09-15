@@ -1,19 +1,19 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pkgs/by-name: rewrite hashes in SRI format
-Date: Sun, 15 Sep 2024 10:03:16 +0000
-Message-ID: <341924.c2351509350@nixpkgs.nixlore.dev>
-In-Reply-To: <341924@nixpkgs.nixlore.dev>
-References: <341924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: remove environment.noXlibs
+Date: Sun, 15 Sep 2024 10:05:04 +0000
+Message-ID: <341717.r2305327406@nixpkgs.nixlore.dev>
+In-Reply-To: <341717@nixpkgs.nixlore.dev>
+References: <341717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341924#issuecomment-2351509350
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341717#pullrequestreview-2305327406
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341924` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+I've said it before and I'll say it again: "it's good enough for some specific setups and everything else explodes horribly" is not the standard of quality we want in nixpkgs.
 
-- vimPluginsUpdater
+Reviewed-by: K900 <K900@users.noreply.github.com>

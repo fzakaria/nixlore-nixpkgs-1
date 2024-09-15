@@ -1,46 +1,19 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scrcpy: 2.6.1 -> 2.7
-Date: Sun, 15 Sep 2024 20:40:10 +0000
-Message-ID: <342143.patch.1acbc708787e@nixpkgs.nixlore.dev>
-In-Reply-To: <342143@nixpkgs.nixlore.dev>
-References: <342143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotube: 3.8.0 -> 3.8.1, fix webview
+Date: Sun, 15 Sep 2024 20:42:54 +0000
+Message-ID: <342081.c2351785269@nixpkgs.nixlore.dev>
+In-Reply-To: <342081@nixpkgs.nixlore.dev>
+References: <342081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342143/commits/1acbc708787e8dbc2c1a4421c7b90c57059d6a7b
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342081#issuecomment-2351785269
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scrcpy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 342081` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/sc/scrcpy/package.nix b/pkgs/by-name/sc/scrcpy/package.nix
-index 347f2559c962..06779e7c761d 100644
---- a/pkgs/by-name/sc/scrcpy/package.nix
-+++ b/pkgs/by-name/sc/scrcpy/package.nix
-@@ -16,12 +16,12 @@
- }:
- 
- let
--  version = "2.6.1";
-+  version = "2.7";
-   prebuilt_server = fetchurl {
-     name = "scrcpy-server";
-     inherit version;
-     url = "https://github.com/Genymobile/scrcpy/releases/download/v${version}/scrcpy-server-v${version}";
--    hash = "sha256-ynq1Cy4loOWvdZnDA4PjZZg/pbgI5lzi4cG7pb/o3Ds=";
-+    hash = "sha256-ojxWWfNsJg8QXAItJ7yz6v/6JgcOe6qe2mbQE3ehrbo=";
-   };
- in
- stdenv.mkDerivation rec {
-@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
-     owner = "Genymobile";
-     repo = "scrcpy";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-p5OQKi6JEam+bmtMKUY9WsQlI7tpExsIZQgGdgOj2sE=";
-+    hash = "sha256-OBMm/GkiIdZaJd9X62vY4M6FVKiHTBwqRtH220bYej4=";
-   };
- 
-   #   display.c: When run without a hardware accelerator, this allows the command to continue working rather than failing unexpectedly.
+  1 package built:
+
+- spotube

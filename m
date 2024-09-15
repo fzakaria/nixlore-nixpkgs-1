@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "commiterate" <commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluez: substitute --replace with --replace-fail
-Date: Sat, 14 Sep 2024 18:08:54 +0000
-Message-ID: <337280.merged.1726337334@nixpkgs.nixlore.dev>
-In-Reply-To: <337280@nixpkgs.nixlore.dev>
-References: <337280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-cloudwatch-agent: init at 1.300049.1
+Date: Sun, 15 Sep 2024 03:45:17 +0000
+Message-ID: <337212.rc1759957667@nixpkgs.nixlore.dev>
+In-Reply-To: <337212.rc1730298524@nixpkgs.nixlore.dev>
+References: <337212@nixpkgs.nixlore.dev> <337212.rc1730298524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337280
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337212#discussion_r1759957667
+X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as eeb076b7eda8683d7e37b66c8eed83c86e3b329a.
+> diff --git a/pkgs/by-name/am/amazon-cloudwatch-agent/package.nix b/pkgs/by-name/am/amazon-cloudwatch-agent/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "CloudWatch Agent enables you to collect and export host-level metrics and logs on instances running Linux or Windows server.";
+> +    homepage = "https://github.com/aws/amazon-cloudwatch-agent";
+> +    license = lib.licenses.mit;
+> +    mainProgram = "amazon-cloudwatch-agent";
+> +    platforms = lib.platforms.unix;
+> +  };
+
+(cc: @philipmw as a possible maintainer since they opened a [separate PR](https://github.com/NixOS/nixpkgs/pull/341688) for the CloudWatch Agent yesterday)

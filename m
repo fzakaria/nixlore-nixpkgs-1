@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.groq: init at 0.11.0
-Date: Sun, 15 Sep 2024 12:58:21 +0000
-Message-ID: <341587.r2305355599@nixpkgs.nixlore.dev>
-In-Reply-To: <341587@nixpkgs.nixlore.dev>
-References: <341587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype: 0.42.6 -> 0.42.8
+Date: Sun, 15 Sep 2024 13:00:29 +0000
+Message-ID: <341832.r2305357025@nixpkgs.nixlore.dev>
+In-Reply-To: <341832@nixpkgs.nixlore.dev>
+References: <341832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341587#pullrequestreview-2305355599
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341832#pullrequestreview-2305357025
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

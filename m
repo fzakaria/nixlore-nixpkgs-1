@@ -1,79 +1,60 @@
-From: "FZDSLR" <FZDSLR@users.noreply.github.com>
+From: "Duckle29" <Duckle29@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: opencv4: Cross-compilation fails to generate Python bindings due to missing CMake flags
-Date: Sun, 15 Sep 2024 11:12:57 +0000
-Message-ID: <342044@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.sopel: add missing packaging dependency and mainProgram
+Date: Sun, 15 Sep 2024 11:14:26 +0000
+Message-ID: <342045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342044
-X-GitHub-Login: FZDSLR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342045
+X-GitHub-Login: Duckle29
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When cross-compiling the opencv4 package (for remote deploy), the Python bindings are not generated. This results in the import cv2 statement failing in Python because the cv2 module is not available.
+## Description of changes
 
-When checking the build log, found:
+The package was missing a dependency.
+`<Rutherther>` on IRC helped me test with an override, and I got it working through that.
 
+In addition I'm working on a service for this that I plan to upstream, and was suggested to use lib.getExe, which warned about a missing meta.mainProgram field, so I added this too.
+
+I have not been able to test this, and if that is a strong requirement, I will definitely try and get a VM running on my desktop to run the tests in.
+
+## Things done
+
+Got the package working and running with
 ```
--- Found PythonLibs: /nix/store/l7jf5fk2prvjisdwwkfaqgvrslg9cm89-python3-loongarch64-unknown-linux-gnu-3.11.9/lib/libpython3.11.so>
--- Cannot probe for Python/Numpy support (because we are cross-compiling OpenCV)
--- If you want to enable Python/Numpy support, set the following variables:
---   PYTHON2_INCLUDE_PATH
---   PYTHON2_LIBRARIES (optional on Unix-like systems)
---   PYTHON2_NUMPY_INCLUDE_DIRS
---   PYTHON3_INCLUDE_PATH
---   PYTHON3_LIBRARIES (optional on Unix-like systems)
---   PYTHON3_NUMPY_INCLUDE_DIRS
--- Looking for ccache - not found
+(python312Packages.sopel.overridePythonAttrs(o: { dependencies = o.dependencies ++ [ pkgs.python312Packages.packaging ];
 ```
-And adding
+in my systemPackages
 
-```
-cmakeFlags = old.cmakeFlags ++ [
-        "-DPYTHON3_INCLUDE_PATH=${python-self.python}/include/${python-self.python.libPrefix}"
-        "-DPYTHON3_NUMPY_INCLUDE_DIRS=${python-self.numpy}/${python-self.python.sitePackages}/numpy/core/include"
-      ];
-```
-to the pythonOverrides solves the problem.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-
-1. Set up a cross-compilation environment for the target platform
-2. Attempt to cross-compile python with opencv4 package
-3. After the build completes, try to import the cv2 module in Python
-
-### Expected behavior
-The opencv4 package should be cross-compiled with Python bindings, allowing import cv2 to succeed.
-
-### Additional context
-
-The message exists in https://github.com/opencv/opencv/blob/e1fec1562714eb41ae48f97310b254618a26d248/cmake/OpenCVDetectPython.cmake#L209
-
-### Notify maintainers
-
-@basvandijk
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.48, NixOS, 24.11 (Vicuna), 24.11.20240904.ad416d0`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - nixpkgs: `/nix/store/6inj491lsap4ia7mmvn2gbh53jb27zq0-source`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/342044
+GitHub: https://github.com/NixOS/nixpkgs/pull/342045
+base-commit: 5083ec887760adfe12af64830a66807423a859a7

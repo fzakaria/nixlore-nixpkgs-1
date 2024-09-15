@@ -1,47 +1,145 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] elvis: modernize
-Date: Sun, 15 Sep 2024 01:48:23 +0000
-Message-ID: <341950@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] elvis: migrate to by-name
+Date: Sun, 15 Sep 2024 01:48:24 +0000
+Message-ID: <341950.patch.bd780a504001@nixpkgs.nixlore.dev>
+In-Reply-To: <341950@nixpkgs.nixlore.dev>
+References: <341950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341950/commits/bd780a504001c9a81140cc02b2c84bb43f1f6693
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/elvis/default.nix | 49 ---------------------
+ pkgs/by-name/el/elvis/package.nix           | 49 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 -
+ 3 files changed, 49 insertions(+), 51 deletions(-)
+ delete mode 100644 pkgs/applications/editors/elvis/default.nix
+ create mode 100644 pkgs/by-name/el/elvis/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341950
-base-commit: 0d225baf85691bc591a6cfbe823ec35ec806cb4c
+diff --git a/pkgs/applications/editors/elvis/default.nix b/pkgs/applications/editors/elvis/default.nix
+deleted file mode 100644
+index 046aac459b53..000000000000
+--- a/pkgs/applications/editors/elvis/default.nix
++++ /dev/null
+@@ -1,49 +0,0 @@
+-{ fetchurl, fetchpatch, lib, stdenv, ncurses }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "elvis";
+-  version = "2.2_0";
+-
+-  src = fetchurl {
+-    url = "http://www.the-little-red-haired-girl.org/pub/elvis/elvis-${version}.tar.gz";
+-    sha256 = "182fj9qzyq6cjq1r849gpam6nq9smwv9f9xwaq84961p56r6d14s";
+-  };
+-
+-  buildInputs = [ ncurses ];
+-
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/mbert/elvis/commit/076cf4ad5cc993be0c6195ec0d5d57e5ad8ac1eb.patch";
+-      sha256 = "0yzkc1mxjwg09mfmrk20ksa0vfnb2x83ndybwvawq4xjm1qkcahc";
+-    })
+-  ];
+-
+-  postPatch = ''
+-    substituteInPlace configure \
+-      --replace '-lcurses' '-lncurses'
+-  '';
+-
+-  preConfigure = ''
+-    mkdir -p $out/share/man/man1
+-  '';
+-
+-  installPhase = ''
+-    mkdir -p $out/bin $out/share/elvis $out/share/elvis/doc
+-    cp elvis ref elvtags elvfmt $out/bin
+-    cp -R data/* $out/share/elvis
+-    cp doc/* $out/share/elvis/doc
+-
+-    mkdir -p $out/share/man/man1
+-    for a in doc/*.man; do
+-      cp $a $out/share/man/man1/`basename $a .man`.1
+-    done
+-  '';
+-
+-  configureFlags = [ "--ioctl=termios" ];
+-
+-  meta = {
+-    homepage = "http://elvis.the-little-red-haired-girl.org/";
+-    description = "Vi clone for Unix and other operating systems";
+-    license = lib.licenses.free;
+-  };
+-}
+diff --git a/pkgs/by-name/el/elvis/package.nix b/pkgs/by-name/el/elvis/package.nix
+new file mode 100644
+index 000000000000..046aac459b53
+--- /dev/null
++++ b/pkgs/by-name/el/elvis/package.nix
+@@ -0,0 +1,49 @@
++{ fetchurl, fetchpatch, lib, stdenv, ncurses }:
++
++stdenv.mkDerivation rec {
++  pname = "elvis";
++  version = "2.2_0";
++
++  src = fetchurl {
++    url = "http://www.the-little-red-haired-girl.org/pub/elvis/elvis-${version}.tar.gz";
++    sha256 = "182fj9qzyq6cjq1r849gpam6nq9smwv9f9xwaq84961p56r6d14s";
++  };
++
++  buildInputs = [ ncurses ];
++
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/mbert/elvis/commit/076cf4ad5cc993be0c6195ec0d5d57e5ad8ac1eb.patch";
++      sha256 = "0yzkc1mxjwg09mfmrk20ksa0vfnb2x83ndybwvawq4xjm1qkcahc";
++    })
++  ];
++
++  postPatch = ''
++    substituteInPlace configure \
++      --replace '-lcurses' '-lncurses'
++  '';
++
++  preConfigure = ''
++    mkdir -p $out/share/man/man1
++  '';
++
++  installPhase = ''
++    mkdir -p $out/bin $out/share/elvis $out/share/elvis/doc
++    cp elvis ref elvtags elvfmt $out/bin
++    cp -R data/* $out/share/elvis
++    cp doc/* $out/share/elvis/doc
++
++    mkdir -p $out/share/man/man1
++    for a in doc/*.man; do
++      cp $a $out/share/man/man1/`basename $a .man`.1
++    done
++  '';
++
++  configureFlags = [ "--ioctl=termios" ];
++
++  meta = {
++    homepage = "http://elvis.the-little-red-haired-girl.org/";
++    description = "Vi clone for Unix and other operating systems";
++    license = lib.licenses.free;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7686e7424890..7c4d82f04ae2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29210,8 +29210,6 @@ with pkgs;
+     autoreconfHook = buildPackages.autoreconfHook269;
+   };
+ 
+-  elvis = callPackage ../applications/editors/elvis { };
+-
+   inherit (recurseIntoAttrs (callPackage ../applications/editors/emacs { }))
+     emacs28
+     emacs28-gtk2

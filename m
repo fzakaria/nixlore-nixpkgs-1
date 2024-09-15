@@ -1,13 +1,13 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Playwright: browser improvements, update
-Date: Sun, 15 Sep 2024 13:48:09 +0000
-Message-ID: <298944.rc1760051859@nixpkgs.nixlore.dev>
-In-Reply-To: <298944.patch.01fd62f37ad2@nixpkgs.nixlore.dev>
-References: <298944@nixpkgs.nixlore.dev> <298944.patch.01fd62f37ad2@nixpkgs.nixlore.dev>
+Date: Sun, 15 Sep 2024 13:52:50 +0000
+Message-ID: <298944.rc1760052625@nixpkgs.nixlore.dev>
+In-Reply-To: <298944.rc1760051859@nixpkgs.nixlore.dev>
+References: <298944@nixpkgs.nixlore.dev> <298944.rc1760051859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298944#discussion_r1760051859
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298944#discussion_r1760052625
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        browsers = playwright-driver.browsers;
 > +      inherit (nixosTests) playwright-python;
 
-I am not familiar with this pattern of inheriting tests from nixosTests but it seems quite widespread so it's probably the correct way. @SuperSandro2000 do you confirm ?
+I also just got this from other examples in nixpkgs. Also need to disable the tests on darwin and, most importantly, make the chromium test work as it still times out.

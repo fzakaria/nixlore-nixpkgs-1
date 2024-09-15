@@ -1,15 +1,22 @@
 From: "aarnphm" <aarnphm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vimPlugins.avante-nvim: Init at 2024-09-15
-Date: Sun, 15 Sep 2024 21:14:56 +0000
-Message-ID: <339921.c2351793900@nixpkgs.nixlore.dev>
-In-Reply-To: <339921@nixpkgs.nixlore.dev>
-References: <339921@nixpkgs.nixlore.dev>
+Date: Sun, 15 Sep 2024 21:15:58 +0000
+Message-ID: <339921.rc1760336175@nixpkgs.nixlore.dev>
+In-Reply-To: <339921.r2305615701@nixpkgs.nixlore.dev>
+References: <339921@nixpkgs.nixlore.dev> <339921.r2305615701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339921#issuecomment-2351793900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339921#discussion_r1760336175
 X-GitHub-Login: aarnphm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also feel free to add me as maintainer. I can keep an eye on this
+> diff --git a/pkgs/applications/editors/vim/plugins/neovim-require-check-hook.sh b/pkgs/applications/editors/vim/plugins/neovim-require-check-hook.sh
+> @@ -10,7 +10,7 @@ neovimRequireCheckHook () {
+>  		# editorconfig-checker-disable
+>          export HOME="$TMPDIR"
+>          @nvimBinary@ -es --headless -n -u NONE -i NONE --clean -V1 \
+> -            --cmd "set rtp+=$out,${dependencies/ /,}" \
+
+hmm can you explain why we need to do this?

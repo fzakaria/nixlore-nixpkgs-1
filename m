@@ -1,32 +1,17 @@
-From: "mmorley0395" <mmorley0395@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: megamek
-Date: Sun, 15 Sep 2024 23:24:06 +0000
-Message-ID: <342167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] envoy: 1.31.0 -> 1.31.1
+Date: Sun, 15 Sep 2024 23:24:16 +0000
+Message-ID: <342061.r2305636324@nixpkgs.nixlore.dev>
+In-Reply-To: <342061@nixpkgs.nixlore.dev>
+References: <342061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342167
-X-GitHub-Login: mmorley0395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342061#pullrequestreview-2305636324
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-The MegaMek organization maintains a series of programs that try to implement the published rules for the tabletop BattleTech game published by Catalyst Game Labs as faithfully as is practical. These programs are designed with the idea of being accessible, both in portability across various operating systems and across various hardware configurations. 
-
-**Metadata**
-
-* homepage URL: https://megamek.org/
-* source URL: https://megamek.org/downloads.html
-* license: GPL
-* platforms: linux darwin
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/342167
+Reviewed-by: lukegb <lukegb@users.noreply.github.com>

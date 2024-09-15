@@ -1,17 +1,17 @@
-From: "mjm" <mjm@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: remove environment.noXlibs
-Date: Sun, 15 Sep 2024 14:12:37 +0000
-Message-ID: <341717.c2351611165@nixpkgs.nixlore.dev>
-In-Reply-To: <341717@nixpkgs.nixlore.dev>
-References: <341717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] {gcc6,gcc6Stdenv,gfortran6,gcj}: drop
+Date: Sun, 15 Sep 2024 14:13:12 +0000
+Message-ID: <341714.c2351611420@nixpkgs.nixlore.dev>
+In-Reply-To: <341714@nixpkgs.nixlore.dev>
+References: <341714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341717#issuecomment-2351611165
-X-GitHub-Login: mjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341714#issuecomment-2351611420
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've updated to remove the CODEOWNERS, so I think this is in mergable state now.
+Result of `nixpkgs-review pr 341714` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I appreciate everyone's input on this. It seems we've reached something of a consensus here, with several committers agreeing that this should be removed. I don't think it makes sense for anyone to have an absolute veto on a shared commons like Nixpkgs, so @SuperSandro2000 would you be willing to remove your blocking review here so this can be merged?
+I also verified the cross‐compilation test from the PR message on `x86_64-darwin` through Rosetta 2, as those compiler versions don’t support `aarch64-darwin` anyway (at least for cross).

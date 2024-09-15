@@ -1,171 +1,19 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: apply patch for CVE-2024-8096
-Date: Sun, 15 Sep 2024 17:03:39 +0000
-Message-ID: <342030.c2351679680@nixpkgs.nixlore.dev>
-In-Reply-To: <342030@nixpkgs.nixlore.dev>
-References: <342030@nixpkgs.nixlore.dev>
+Subject: Re: Potentially deprecate or change source for Duckstation due to License Change
+Date: Sun, 15 Sep 2024 17:04:31 +0000
+Message-ID: <341915.c2351680151@nixpkgs.nixlore.dev>
+In-Reply-To: <341915@nixpkgs.nixlore.dev>
+References: <341915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342030#issuecomment-2351679680
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341915#issuecomment-2351680151
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 342030` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Emily meant that, in order to comply with the GPL, we technically must prominently state that we "modified" the licensed code because building a binary counts as a derivative work in the current western copyright system and the GPL requires all derivative works to carry "prominent notices" of modifications.
 
-  2 packages marked as broken and skipped:
+Yes, but also the derivative work must retain the copyright/warranty notice and GPL text, and we don’t currently copy licence files. This is something I’d like to work on, preferably with as much automation as possible, but obviously it’s pretty thankless work and we rely on general FOSS community goodwill as a package distribution.
 
-- fspy
-- golden-cheetah-bin
-
-  1 package blacklisted:
-
-- appimage-run-tests
-
-  1 package failed to build:
-
-- pureref
-
-  140 packages built:
-
-- altair
-- alvr
-- anki-bin
-- anytype
-- appimage-run
-- archipelago
-- archipelago-minecraft
-- arduino-ide
-- badlion-client
-- bazecor
-- beekeeper-studio
-- beeper
-- betterdiscord-installer
-- bloomrpc
-- bootstrap-studio
-- buttercup-desktop
-- caido
-- caprine-bin
-- chatzone-desktop
-- chrysalis
-- cider
-- clash-nyanpasu
-- clboss
-- clickup
-- clockify
-- code-cursor
-- codux
-- cozy-drive
-- crypto-org-wallet
-- curlWithGnuTls
-- curlWithGnuTls.bin
-- curlWithGnuTls.debug
-- curlWithGnuTls.dev
-- curlWithGnuTls.devdoc
-- curlWithGnuTls.man
-- davinci-resolve
-- davinci-resolve-studio
-- dbgate
-- deskreen
-- devdocs-desktop
-- dopamine
-- electron-mail
-- electronplayer
-- everdo
-- fflogs
-- filebot
-- firefly-desktop
-- flexoptix-app
-- fluent-reader
-- framesh
-- gearlever
-- gitkraken
-- hamrs
-- hamsket
-- heptabase
-- hifile
-- hoppscotch
-- httpie-desktop
-- immersed-vr
-- insomnia
-- irccloud
-- jan
-- jbrowse
-- jetbrains-toolbox
-- joplin-desktop
-- kchat
-- keet
-- kmeet
-- lbry
-- ldtk
-- ledger-live-desktop
-- lens
-- librewolf-bin
-- listen1
-- lmstudio
-- losslesscut-bin
-- lunar-client
-- lunatask
-- marktext
-- mathpix-snipping-tool
-- mendeley
-- miru
-- mobilecoin-wallet
-- mockoon
-- molotov
-- motrix
-- mqttx
-- muffon
-- museeks
-- mycrypto
-- neo4j-desktop
-- nosql-workbench
-- notable
-- notesnook
-- notion-app-enhanced
-- nuclear
-- osu-lazer-bin
-- p3x-onenote
-- paperlib
-- parsify
-- pinokio
-- plexamp
-- polypane
-- protonup-qt
-- quba
-- railway-wallet
-- rambox
-- raven-reader
-- remnote
-- requestly
-- robo3t
-- rquickshare
-- saleae-logic-2
-- session-desktop
-- simplex-chat-desktop
-- snipaste
-- sonixd
-- sozi
-- spotify
-- spotifywm
-- ssb-patchwork
-- station
-- status-im
-- steam-rom-manager
-- sylk
-- taler-sync
-- timeular
-- todoist-electron
-- trezor-suite
-- tusk
-- tutanota-desktop
-- upscayl
-- via
-- vial
-- wootility
-- wowup-cf
-- xlights
-- zecwallet-lite
-- zettlr
-- zulip
+I don’t think it’s a problem for our Nix expressions, although it’s possible that a court could look askance at shipping software that can only be used by violating other people’s copyright (so at least in the case of DuckStation I’d be wary given the maintainer’s established stance on packages violating the GPL). I think our patches, as derivative works of the upstream projects that we don’t MIT‐license, may be a source of chronic licence violations, though…

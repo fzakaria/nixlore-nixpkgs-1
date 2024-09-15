@@ -1,24 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.4.8 -> 0.4.10
-Date: Sun, 15 Sep 2024 08:40:04 +0000
-Message-ID: <342001.c2351466865@nixpkgs.nixlore.dev>
-In-Reply-To: <342001@nixpkgs.nixlore.dev>
-References: <342001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.obspy: 1.2.2 -> 1.4.1
+Date: Sun, 15 Sep 2024 08:40:08 +0000
+Message-ID: <341905.rc1759996490@nixpkgs.nixlore.dev>
+In-Reply-To: <341905.patch.7294205acdc0@nixpkgs.nixlore.dev>
+References: <341905@nixpkgs.nixlore.dev> <341905.patch.7294205acdc0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342001#issuecomment-2351466865
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341905#discussion_r1759996490
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 342001` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/obspy/default.nix b/pkgs/development/python-modules/obspy/default.nix
+> @@ -39,10 +47,11 @@ buildPythonPackage rec {
+> [...]
+> -  meta = with lib; {
+> +  meta = {
+>      description = "Python framework for seismological observatories";
+>      homepage = "https://www.obspy.org";
+> -    license = licenses.lgpl3;
+> -    maintainers = [ maintainers.ametrine ];
+> +    changelog = "https://github.com/obspy/obspy/releases/tag/${version}";
+> +    license = lib.licenses.lgpl3;
 
-  6 packages built:
-
-- hatch
-- hatch.dist
-- python311Packages.uv
-- python311Packages.uv.dist
-- uv (python312Packages.uv)
-- uv.dist (python312Packages.uv.dist)
+```suggestion
+    license = lib.licenses.lgpl3Only;
+```
+besides this, lgtm

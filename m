@@ -1,59 +1,66 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/15] lib.fetchers: factor-out definitions common to `normalizeHash` and `withNormalizedHash`
-Date: Sun, 15 Sep 2024 13:40:14 +0000
-Message-ID: <342072.patch.4e59b77c7099@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/15] lib.fetchers.normalizeHash: replace `""` with `lib.fake*`
+Date: Sun, 15 Sep 2024 13:40:15 +0000
+Message-ID: <342072.patch.4c991b74d39a@nixpkgs.nixlore.dev>
 In-Reply-To: <342072@nixpkgs.nixlore.dev>
 References: <342072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342072/commits/4e59b77c7099f6459619d11131855010c555e5de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342072/commits/4c991b74d39a470111d8c73f82c5b60476eabed5
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/fetchers.nix | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ lib/fetchers.nix | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
 diff --git a/lib/fetchers.nix b/lib/fetchers.nix
-index ed2340b80322..07ed09669c7c 100644
+index 07ed09669c7c..0cb96c5b310d 100644
 --- a/lib/fetchers.nix
 +++ b/lib/fetchers.nix
-@@ -1,6 +1,11 @@
- # snippets that can be shared by multiple fetchers (pkgs/build-support)
- { lib }:
--rec {
-+let
-+  commonH = hashTypes: rec {
-+      hNames = [ "hash" ] ++ hashTypes;
-+      hAttrs = lib.genAttrs hNames (lib.const {});
+@@ -5,6 +5,12 @@ let
+       hNames = [ "hash" ] ++ hashTypes;
+       hAttrs = lib.genAttrs hNames (lib.const {});
+   };
++
++  fakeH = {
++    hash = lib.fakeHash;
++    sha256 = lib.fakeSha256;
++    sha512 = lib.fakeSha512;
 +  };
-+in rec {
+ in rec {
  
    proxyImpureEnvVars = [
-     # We borrow these environment variables from the caller to allow
-@@ -68,11 +73,10 @@ rec {
-     required ? true,
-   }:
-     let
--      inherit (lib) concatMapStringsSep const head tail throwIf;
--      inherit (lib.attrsets) attrsToList genAttrs intersectAttrs removeAttrs optionalAttrs;
-+      inherit (lib) concatMapStringsSep head tail throwIf;
-+      inherit (lib.attrsets) attrsToList intersectAttrs removeAttrs optionalAttrs;
+@@ -23,12 +29,15 @@ in rec {
+     Converts an attrset containing one of `hash`, `sha256` or `sha512`,
+     into one containing `outputHash{,Algo}` as accepted by `mkDerivation`.
  
--      hNames = [ "hash" ] ++ hashTypes;
--      hAttrs = genAttrs hNames (const {});
-+      inherit (commonH hashTypes) hAttrs hNames;
-     in
-       args:
-         if args ? "outputHash" then
-@@ -153,7 +157,7 @@ rec {
-       inherit (lib.attrsets) genAttrs intersectAttrs removeAttrs;
-       inherit (lib.trivial) const functionArgs setFunctionArgs;
++    An appropriate “fake hash” is substituted when the hash value is `""`,
++    as is the [convention for fetchers](#sec-pkgs-fetchers-updating-source-hashes-fakehash-method).
++
+     All other attributes in the set remain as-is.
  
--      hAttrs = genAttrs ([ "hash" ] ++ hashTypes) (const {});
-+      inherit (commonH hashTypes) hAttrs;
-       fArgs = functionArgs fetcher;
+     # Example
  
-       normalize = normalizeHash {
+     ```nix
+-    normalizeHash { } { hash = lib.fakeHash; foo = "bar"; }
++    normalizeHash { } { hash = ""; foo = "bar"; }
+     =>
+     {
+       outputHash = lib.fakeHash;
+@@ -95,8 +104,12 @@ in rec {
+             ;
+           in
+             removeAttrs args hNames // (optionalAttrs (h != null) {
+-              outputHash = h.value;
+               outputHashAlgo = if h.name == "hash" then null else h.name;
++              outputHash =
++                if h.value == "" then
++                  fakeH.${h.name} or (throw "no “fake hash” defined for ${h.name}")
++                else
++                  h.value;
+             })
+   ;
+ 

@@ -1,55 +1,53 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs.pkgs.gn-mode: init
-Date: Sun, 15 Sep 2024 18:45:03 +0000
-Message-ID: <342124@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs.pkgs.gn-mode-from-sources: init
+Date: Sun, 15 Sep 2024 18:45:04 +0000
+Message-ID: <342124.patch.93424a6ca57b@nixpkgs.nixlore.dev>
+In-Reply-To: <342124@nixpkgs.nixlore.dev>
+References: <342124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342124/commits/93424a6ca57b33f118a9f46f3ec6683f4f998c34
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Picking the work from https://github.com/NixOS/nixpkgs/pull/333261
-
-~~Fails with `Package lacks a file header` message.~~
-
-Here is the source:
-
-https://gn.googlesource.com/gn/+/20806f79c6b4ba295274e3a589d85db41a02fdaa/misc/emacs/gn-mode.el
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../gn-mode-from-sources/package.nix          | 28 +++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/manual-packages/gn-mode-from-sources/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342124
-base-commit: 395d3350e4628550d067d713f514361f916df1e6
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/gn-mode-from-sources/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/gn-mode-from-sources/package.nix
+new file mode 100644
+index 000000000000..adae6e51625e
+--- /dev/null
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/gn-mode-from-sources/package.nix
+@@ -0,0 +1,28 @@
++{
++  lib,
++  gn,
++  melpaBuild,
++}:
++
++melpaBuild {
++  pname = "gn-mode-from-sources";
++  ename = "gn-mode";
++  version = "0-unstable-${gn.version}";
++  inherit (gn) src;
++
++  files = ''("misc/emacs/gn-mode.el")'';
++
++  # Fixes the malformed header error
++  postPatch = ''
++    substituteInPlace misc/emacs/gn-mode.el \
++      --replace-fail ";;; gn-mode.el - " ";;; gn-mode.el --- "
++  '';
++
++  ignoreCompilationError = false;
++
++  meta = {
++    inherit (gn.meta) homepage license;
++    maintainers = with lib.maintainers; [ ];
++    description = "Major mode for editing GN files; taken from GN sources";
++  };
++}

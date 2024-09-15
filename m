@@ -1,40 +1,17 @@
-From: "Philip White" <philip@0xfff.me>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oink: 1.1.1 -> 1.3.0
-Date: Sun, 15 Sep 2024 21:22:17 +0000
-Message-ID: <342148.patch.e3537f969812@nixpkgs.nixlore.dev>
-In-Reply-To: <342148@nixpkgs.nixlore.dev>
-References: <342148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] lib.fetchers: add hash-normalization helpers
+Date: Sun, 15 Sep 2024 21:27:13 +0000
+Message-ID: <342072.c2351797082@nixpkgs.nixlore.dev>
+In-Reply-To: <342072@nixpkgs.nixlore.dev>
+References: <342072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342148/commits/e3537f96981225fb0c3ffaf9831a56c7b50306ab
-X-GitHub-Login: philipmw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342072#issuecomment-2351797082
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a backport from unstable to 24.05. The version on 24.05 is suffering from
-https://github.com/RLado/Oink/issues/7 , making it unusable (at least for me).
----
- pkgs/by-name/oi/oink/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I can plonk the wrapper on `fetchgit` or such and see how ofborg's eval performance report looks like.
 
-diff --git a/pkgs/by-name/oi/oink/package.nix b/pkgs/by-name/oi/oink/package.nix
-index b7198abacc54..405e807e4c33 100644
---- a/pkgs/by-name/oi/oink/package.nix
-+++ b/pkgs/by-name/oi/oink/package.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "oink";
--  version = "1.1.1";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "rlado";
-     repo = "oink";
-     rev = "v${version}";
--    hash = "sha256-nSLoochU0mRxD83EXH3xsrfBBg4SnvIyf5qUiwSeh0c=";
-+    hash = "sha256-nA1M+TIj2mWhaftS5y4D2zIs7HAI4eDRjSdmLUifGKg=";
-   };
- 
-   vendorHash = null;
+Done, `nixpkgs-review` is running, and let's see the performance impact as measured by ofborg.

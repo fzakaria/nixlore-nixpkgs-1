@@ -1,47 +1,17 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pycparser: change to pyproject
-Date: Sun, 15 Sep 2024 10:59:42 +0000
-Message-ID: <342043.patch.754ce5caaafe@nixpkgs.nixlore.dev>
-In-Reply-To: <342043@nixpkgs.nixlore.dev>
-References: <342043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] thonny: 4.1.4 -> 4.1.6
+Date: Sun, 15 Sep 2024 11:02:41 +0000
+Message-ID: <341989.r2305336785@nixpkgs.nixlore.dev>
+In-Reply-To: <341989@nixpkgs.nixlore.dev>
+References: <341989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342043/commits/754ce5caaafeaf47951a0a27b4c2a64136829716
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341989#pullrequestreview-2305336785
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pycparser/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pycparser/default.nix b/pkgs/development/python-modules/pycparser/default.nix
-index 67bbfa1c3d97..4372afb0efe1 100644
---- a/pkgs/development/python-modules/pycparser/default.nix
-+++ b/pkgs/development/python-modules/pycparser/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  setuptools,
-   unittestCheckHook,
-   pythonOlder,
- }:
-@@ -9,13 +10,15 @@
- buildPythonPackage rec {
-   pname = "pycparser";
-   version = "2.22";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-SRyL6cBA9TkPW/RKWwd1K9B/Vu35kjgbBccBQ57sEPY=";
-   };
- 
-+  build-system = [ setuptools ];
-+
-   nativeCheckInputs = [ unittestCheckHook ];
-   disabled = pythonOlder "3.8";
- 
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

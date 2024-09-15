@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Potentially deprecate or change source for Duckstation due to License Change
-Date: Sun, 15 Sep 2024 14:45:51 +0000
-Message-ID: <341915.c2351623425@nixpkgs.nixlore.dev>
-In-Reply-To: <341915@nixpkgs.nixlore.dev>
-References: <341915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wikitextparser: 0.55.13 -> 0.56.2
+Date: Sun, 15 Sep 2024 14:47:23 +0000
+Message-ID: <342050.merged.1726411643@nixpkgs.nixlore.dev>
+In-Reply-To: <342050@nixpkgs.nixlore.dev>
+References: <342050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341915#issuecomment-2351623425
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342050
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> technically violate the GPL on a mass scale by not clearly marking our derivative works and reproducing the copyright and licence notices with all derivative works
-
-Is this a problem for the git repo? Technically the repo provides scripts to modify code, the Hydra caches are more of a useful add-on.
+Merged into master as 1469a5a6fbf8ced24c0d31bc81ea883b55d21981.

@@ -1,52 +1,156 @@
-From: "ein-shved" <ein-shved@users.noreply.github.com>
+From: "Yury Shvedov" <yury.shvedov@kaspersky.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ondsel: init at 2024.2.2
-Date: Sun, 15 Sep 2024 07:43:50 +0000
-Message-ID: <341993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ondsel: init at 2024.2.2
+Date: Sun, 15 Sep 2024 07:43:51 +0000
+Message-ID: <341993.patch.5db5ca895892@nixpkgs.nixlore.dev>
+In-Reply-To: <341993@nixpkgs.nixlore.dev>
+References: <341993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341993/commits/5db5ca895892188816ab8599de213ec5ed280954
 X-GitHub-Login: ein-shved
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 [Ondsel](https://ondsel.com/) is commercial fork of general purpose Open Source
-    3D CAD/MCAD/CAx/CAE/PLM modeler FreeCAD
+3D CAD/MCAD/CAx/CAE/PLM modeler FreeCAD
 
-This is fork of patch #292995
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Change-Id: Ic88b03e4724ea4937d877e36b14d9abc3ed925ed
 ---
+ .../0001-NIXOS-don-t-ignore-PYTHONPATH.patch  | 44 +++++++++++
+ pkgs/by-name/on/ondsel/package.nix            | 75 +++++++++++++++++++
+ 2 files changed, 119 insertions(+)
+ create mode 100644 pkgs/by-name/on/ondsel/0001-NIXOS-don-t-ignore-PYTHONPATH.patch
+ create mode 100644 pkgs/by-name/on/ondsel/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341993
-base-commit: b8a7598b8714159828236fd5fd88112f8da39669
+diff --git a/pkgs/by-name/on/ondsel/0001-NIXOS-don-t-ignore-PYTHONPATH.patch b/pkgs/by-name/on/ondsel/0001-NIXOS-don-t-ignore-PYTHONPATH.patch
+new file mode 100644
+index 000000000000..d09ab9de40df
+--- /dev/null
++++ b/pkgs/by-name/on/ondsel/0001-NIXOS-don-t-ignore-PYTHONPATH.patch
+@@ -0,0 +1,44 @@
++From 1bc3d5306d591bf1892324ec76575f88e1f23796 Mon Sep 17 00:00:00 2001
++From: Andreas Rammhold <andreas@rammhold.de>
++Date: Sat, 14 Sep 2024 20:13:28 +0300
++Subject: [PATCH] NIXOS: don't ignore PYTHONPATH
++
++On NixOS or rather within nixpkgs we provide the runtime Python
++packages via the PYTHONPATH environment variable. FreeCAD tries its
++best to ignore Python environment variables that are being inherited
++from the environment.
++
++Upstream has purposely isolated the environments AFAIK and thus
++shouldn't accept this patch (as is). What they might accept (once
++support for older Python versions has been dropped) is removing the
++PYTHONPATH specific putenv calls.
++---
++ src/Main/MainGui.cpp | 3 ---
++ 1 file changed, 3 deletions(-)
++
++diff --git a/src/Main/MainGui.cpp b/src/Main/MainGui.cpp
++index 36087cffd6..89d49d2cc6 100644
++--- a/src/Main/MainGui.cpp
+++++ b/src/Main/MainGui.cpp
++@@ -114,10 +114,8 @@ int main(int argc, char** argv)
++     // See https://forum.freecad.org/viewtopic.php?f=18&t=20600
++     // See Gui::Application::runApplication()
++     putenv("LC_NUMERIC=C");
++-    putenv("PYTHONPATH=");
++ #elif defined(FC_OS_MACOSX)
++     (void)QLocale::system();
++-    putenv("PYTHONPATH=");
++ #elif defined(__MINGW32__)
++     const char* mingw_prefix = getenv("MINGW_PREFIX");
++     const char* py_home = getenv("PYTHONHOME");
++@@ -125,7 +123,6 @@ int main(int argc, char** argv)
++         _putenv_s("PYTHONHOME", mingw_prefix);
++     }
++ #else
++-    _putenv("PYTHONPATH=");
++     // https://forum.freecad.org/viewtopic.php?f=4&t=18288
++     // https://forum.freecad.org/viewtopic.php?f=3&t=20515
++     const char* fc_py_home = getenv("FC_PYTHONHOME");
++-- 
++2.44.1
++
+diff --git a/pkgs/by-name/on/ondsel/package.nix b/pkgs/by-name/on/ondsel/package.nix
+new file mode 100644
+index 000000000000..41b50cb5136a
+--- /dev/null
++++ b/pkgs/by-name/on/ondsel/package.nix
+@@ -0,0 +1,75 @@
++{
++  lib,
++  cmake,
++  fetchFromGitHub,
++  freecad,
++  gfortran,
++  makeDesktopItem,
++  ninja,
++  pkg-config,
++  yaml-cpp,
++}:
++freecad.overrideAttrs (
++  finalAttrs: previousAttrs: {
++    pname = "ondsel";
++    version = "2024.2.2";
++
++    src = fetchFromGitHub {
++      owner = "Ondsel-Development";
++      repo = "FreeCAD";
++      rev = finalAttrs.version;
++      hash = "sha256-mruDZnh00UPUEGNPDQ0/agJVOunKi57mECwJmqVFo1M=";
++      fetchSubmodules = true;
++    };
++    feedstock = fetchFromGitHub {
++      owner = "Ondsel-Development";
++      repo = "ondsel-es-feedstock";
++      rev = "386fab80c8aaa3bb1b9454aee8695c959d642bac";
++      hash = "sha256-H5LbcK5iXS+QFhMayvCDSfXk2ulc6BJXWVwv97nPH9o=";
++      fetchSubmodules = true;
++    };
++
++    nativeBuildInputs = previousAttrs.nativeBuildInputs ++ [
++      cmake
++      ninja
++      pkg-config
++      gfortran
++      yaml-cpp
++    ];
++
++    patches = [
++      ./0001-NIXOS-don-t-ignore-PYTHONPATH.patch
++    ];
++
++    cmakeFlags = previousAttrs.cmakeFlags ++ [ "-DINSTALL_TO_SITEPACKAGES=OFF" ];
++
++    postPatch = ''
++      substituteInPlace src/3rdParty/OndselSolver/OndselSolver.pc.in \
++        --replace-fail "\''${exec_prefix}/@CMAKE_INSTALL_LIBDIR@" "@CMAKE_INSTALL_FULL_LIBDIR@" \
++        --replace-fail "\''${prefix}/@CMAKE_INSTALL_INCLUDEDIR@" "@CMAKE_INSTALL_FULL_INCLUDEDIR@"
++    '';
++
++    postFixup = ''
++      cp $feedstock/recipe/branding/branding.xml $out/bin
++      cp -r $feedstock/recipe/branding $out/share/Gui/Ondsel
++
++      mv $out/share/doc $out
++      mv $out/bin/FreeCAD $out/bin/Ondsel
++      mv $out/bin/FreeCADCmd $out/bin/OndselCmd
++      ln -s $out/bin/Ondsel $out/bin/ondsel
++      ln -s $out/bin/OndselCmd $out/bin/ondcelcmd
++    '';
++
++    meta = with lib; {
++      # mainProgram = "freecad";
++      homepage = "https://ondsel.com/";
++      description = "General purpose Open Source 3D CAD/MCAD/CAx/CAE/PLM modeler (Fork of FreeCAD)";
++      license = lib.licenses.lgpl2Plus;
++      maintainers = with lib.maintainers; [
++        shved
++        pinpox
++      ];
++      platforms = platforms.linux;
++    };
++  }
++)

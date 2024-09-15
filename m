@@ -1,15 +1,31 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oink: 1.2.1 -> 1.3.0
-Date: Sun, 15 Sep 2024 12:53:21 +0000
-Message-ID: <341862.merged.1726404801@nixpkgs.nixlore.dev>
-In-Reply-To: <341862@nixpkgs.nixlore.dev>
-References: <341862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.groq: init at 0.11.0
+Date: Sun, 15 Sep 2024 12:54:02 +0000
+Message-ID: <341587.rc1760041715@nixpkgs.nixlore.dev>
+In-Reply-To: <341587.patch.8ff2225756a4@nixpkgs.nixlore.dev>
+References: <341587@nixpkgs.nixlore.dev> <341587.patch.8ff2225756a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341862
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341587#discussion_r1760041715
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3090ffb22c8580a774c9ae94a12e3f5968b15476.
+> diff --git a/pkgs/development/python-modules/groq/default.nix b/pkgs/development/python-modules/groq/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  ];
+> +
+> +  pythonImportsCheck = [
+> +    "groq"
+> +  ];
+> +
+> +  meta = {
+> +    description = "The official Python library for the groq API";
+
+```suggestion
+    description = "Official Python library for the groq API";
+```
+> Not start with definite (“The”) or indefinite (“A”/“An”) article.
+https://nixos.org/manual/nixpkgs/unstable/#var-meta-description

@@ -1,38 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] janet: 1.35.2 -> 1.36.0
-Date: Sun, 15 Sep 2024 00:52:01 +0000
-Message-ID: <341936.patch.9ecb30a5337b@nixpkgs.nixlore.dev>
-In-Reply-To: <341936@nixpkgs.nixlore.dev>
-References: <341936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ipxe: modernise and update
+Date: Sun, 15 Sep 2024 00:52:04 +0000
+Message-ID: <341659.c2351258041@nixpkgs.nixlore.dev>
+In-Reply-To: <341659@nixpkgs.nixlore.dev>
+References: <341659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341936/commits/9ecb30a5337b9852be377b575e0d4a15a9f74075
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341659#issuecomment-2351258041
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/janet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 341659` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/interpreters/janet/default.nix b/pkgs/development/interpreters/janet/default.nix
-index 34388c8c033b..f8c923333170 100644
---- a/pkgs/development/interpreters/janet/default.nix
-+++ b/pkgs/development/interpreters/janet/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "janet";
--  version = "1.35.2";
-+  version = "1.36.0";
- 
-   src = fetchFromGitHub {
-     owner = "janet-lang";
-     repo = "janet";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-iqexxlBFM4ffxDsOdKMRJs/ufhKV0jvzqgZ3tH9S/k0=";
-+    hash = "sha256-lAasSRQwqkc86jobSejLFGAiaCu+EM+2sc92Kc2KxMs=";
-   };
- 
-   postPatch = ''
+  29 packages built:
+
+- ipxe
+- libvmi
+- libvmi.dev
+- libvmi.lib
+- qemu_xen (qemu_xen_4_19)
+- qemu_xen.debug (qemu_xen_4_19.debug)
+- qemu_xen.ga (qemu_xen_4_19.ga)
+- qemu_xen_4_17
+- qemu_xen_4_17.debug
+- qemu_xen_4_17.ga
+- qemu_xen_4_18
+- qemu_xen_4_18.debug
+- qemu_xen_4_18.ga
+- xen-guest-agent
+- xen-slim (xenPackages.xen_4_19-slim)
+- xen-slim.boot (xenPackages.xen_4_19-slim.boot)
+- xen-slim.dev (xenPackages.xen_4_19-slim.dev)
+- xen-slim.doc (xenPackages.xen_4_19-slim.doc)
+- xen-slim.man (xenPackages.xen_4_19-slim.man)
+- xenPackages.xen_4_17-slim
+- xenPackages.xen_4_17-slim.boot
+- xenPackages.xen_4_17-slim.dev
+- xenPackages.xen_4_17-slim.doc
+- xenPackages.xen_4_17-slim.man
+- xenPackages.xen_4_18-slim
+- xenPackages.xen_4_18-slim.boot
+- xenPackages.xen_4_18-slim.dev
+- xenPackages.xen_4_18-slim.doc
+- xenPackages.xen_4_18-slim.man

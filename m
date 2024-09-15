@@ -1,27 +1,15 @@
-From: "judgeNotFound" <judgeNotFound@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-zulip-bridge: init at 0.4.1
-Date: Sun, 15 Sep 2024 12:13:21 +0000
-Message-ID: <337953.rc1760034764@nixpkgs.nixlore.dev>
-In-Reply-To: <337953.rc1760025429@nixpkgs.nixlore.dev>
-References: <337953@nixpkgs.nixlore.dev> <337953.rc1760025429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] olm: update vulnerability description
+Date: Sun, 15 Sep 2024 13:04:28 +0000
+Message-ID: <338006.c2351584891@nixpkgs.nixlore.dev>
+In-Reply-To: <338006@nixpkgs.nixlore.dev>
+References: <338006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337953#discussion_r1760034764
-X-GitHub-Login: judgeNotFound
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338006#issuecomment-2351584891
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zu/zulip-emoji-mapping/package.nix b/pkgs/by-name/zu/zulip-emoji-mapping/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +    owner = "GearKite";
-> +    repo = "zulip-emoji-mapping";
-> +    rev = "v${version}";
-> +    hash = "sha256-logm5uAnLAcFqI7mUxKEO9ZmHqRkd6CFiCW4B5tqZzg=";
-> +  };
-> +
-> +  buildInputs = with python3Packages; [
-> +    setuptools
-
-You are right, that also works perfectly fine! I added it.
+(Replied in https://github.com/NixOS/nixpkgs/pull/341831#issuecomment-2351584809.)

@@ -1,33 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.4.8 -> 0.4.10
-Date: Sun, 15 Sep 2024 08:40:17 +0000
-Message-ID: <342001.c2351466943@nixpkgs.nixlore.dev>
-In-Reply-To: <342001@nixpkgs.nixlore.dev>
-References: <342001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.spython: 0.3.12 -> 0.3.14
+Date: Sun, 15 Sep 2024 08:43:03 +0000
+Message-ID: <341962.c2351468073@nixpkgs.nixlore.dev>
+In-Reply-To: <341962@nixpkgs.nixlore.dev>
+References: <341962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342001#issuecomment-2351466943
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341962#issuecomment-2351468073
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 342001` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 341962` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages marked as broken and skipped:
+  6 packages built:
 
-- python311Packages.bentoml
-- python311Packages.bentoml.dist
-- python312Packages.bentoml
-- python312Packages.bentoml.dist
-
-  8 packages built:
-
-- hatch
-- hatch.dist
-- openllm
-- openllm.dist
-- python311Packages.uv
-- python311Packages.uv.dist
-- uv (python312Packages.uv)
-- uv.dist (python312Packages.uv.dist)
+- cwltool
+- cwltool.dist
+- python311Packages.spython
+- python311Packages.spython.dist
+- python312Packages.spython
+- python312Packages.spython.dist

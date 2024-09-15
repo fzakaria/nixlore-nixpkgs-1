@@ -1,62 +1,24 @@
-From: "Martin Joerg" <martin.joerg@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pdf-parser: 0.7.4 -> 0.7.9
-Date: Sun, 15 Sep 2024 08:16:22 +0000
-Message-ID: <342003.patch.f23cdfedfa6c@nixpkgs.nixlore.dev>
-In-Reply-To: <342003@nixpkgs.nixlore.dev>
-References: <342003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-dist: 0.22.0 -> 0.22.1
+Date: Sun, 15 Sep 2024 08:16:55 +0000
+Message-ID: <341990.c2351458815@nixpkgs.nixlore.dev>
+In-Reply-To: <341990@nixpkgs.nixlore.dev>
+References: <341990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342003/commits/f23cdfedfa6ce783fa97edfa88f63bb49e4a8cb3
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341990#issuecomment-2351458815
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/DidierStevens/DidierStevensSuite/compare/5f81a8f7a8aac15b580413f6f3a2ec3d72c5d10c..91faa8f5d101e9216de0206af44d9864818ba233#diff-901accb21b87dbbf58011e6c337f4f45cd040ed7b65e61cbc266089767e3fb38
----
- pkgs/tools/misc/pdf-parser/default.nix | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/tools/misc/pdf-parser/default.nix b/pkgs/tools/misc/pdf-parser/default.nix
-index 614bb9d30826..b083ebd3e4ed 100644
---- a/pkgs/tools/misc/pdf-parser/default.nix
-+++ b/pkgs/tools/misc/pdf-parser/default.nix
-@@ -7,16 +7,26 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "pdf-parser";
--  version = "0.7.4";
-+  version = "0.7.9";
-+  pyproject = false;
- 
-   src = fetchzip {
-     url = "https://didierstevens.com/files/software/pdf-parser_V${
-       lib.replaceStrings [ "." ] [ "_" ] version
-     }.zip";
--    hash = "sha256-sIprS2vp7z+rmtZn69yea0EmC3WftNfRVoxQLzj3acg=";
-+    hash = "sha256-1mFThtTe1LKkM/MML44RgskGv3FZborNVBsTqSKanks=";
-   };
- 
--  format = "other";
-+  postPatch = ''
-+    # quote regular expressions correctly
-+    substituteInPlace pdf-parser.py \
-+      --replace-fail \
-+        "re.sub('" \
-+        "re.sub(r'" \
-+      --replace-fail \
-+        "re.match('" \
-+        "re.match(r'"
-+  '';
- 
-   installPhase = ''
-     install -Dm555 pdf-parser.py $out/bin/pdf-parser.py
-@@ -24,7 +34,7 @@ python3Packages.buildPythonApplication rec {
- 
-   preFixup = ''
-     substituteInPlace $out/bin/pdf-parser.py \
--      --replace '/usr/bin/python' '${python3Packages.python}/bin/python'
-+      --replace-fail '/usr/bin/python' '${python3Packages.python}/bin/python'
-   '';
- 
-   passthru.updateScript = writeScript "update-pdf-parser" ''
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-341990-to-release-24.05 origin/release-24.05
+cd .worktree/backport-341990-to-release-24.05
+git switch --create backport-341990-to-release-24.05
+git cherry-pick -x c804a3f931abd10f5c16cb53588787655e3a2f90
+```

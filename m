@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird: 0.29.0 -> 0.29.2
-Date: Sun, 15 Sep 2024 14:54:46 +0000
-Message-ID: <341978.r2305376765@nixpkgs.nixlore.dev>
-In-Reply-To: <341978@nixpkgs.nixlore.dev>
-References: <341978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthingtray: 1.6.1 -> 1.6.2
+Date: Sun, 15 Sep 2024 14:59:13 +0000
+Message-ID: <341816.merged.1726412353@nixpkgs.nixlore.dev>
+In-Reply-To: <341816@nixpkgs.nixlore.dev>
+References: <341816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341978#pullrequestreview-2305376765
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341816
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Merged into master as f95f035ff96eb44a7c66a58e2cd5c8c396146a2c.

@@ -1,31 +1,17 @@
-From: "nicoo" <nicoo@mur.at>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_amdvlk:_`sha256`_=E2=86=92_`hash`?=
-Date: Sun, 15 Sep 2024 10:11:43 +0000
-Message-ID: <342031.patch.acb242523e20@nixpkgs.nixlore.dev>
-In-Reply-To: <342031@nixpkgs.nixlore.dev>
-References: <342031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.datafusion: 38.0.1 -> 40.1.0
+Date: Sun, 15 Sep 2024 10:13:19 +0000
+Message-ID: <341997.r2305328880@nixpkgs.nixlore.dev>
+In-Reply-To: <341997@nixpkgs.nixlore.dev>
+References: <341997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342031/commits/acb242523e20200be93e88016501b415e2baeeb6
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341997#pullrequestreview-2305328880
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/am/amdvlk/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/am/amdvlk/package.nix b/pkgs/by-name/am/amdvlk/package.nix
-index 8adf2b030d52..a50e51685f91 100644
---- a/pkgs/by-name/am/amdvlk/package.nix
-+++ b/pkgs/by-name/am/amdvlk/package.nix
-@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
-     name = "amdvlk-src";
-     manifest = "https://github.com/GPUOpen-Drivers/AMDVLK.git";
-     rev = "refs/tags/v-${finalAttrs.version}";
--    sha256 = "1Svdr93ShjhaWJUTLn5y1kBM4hHey1dUVDiHqFIKgrU=";
-+    hash = "sha256-1Svdr93ShjhaWJUTLn5y1kBM4hHey1dUVDiHqFIKgrU=";
-   };
- 
-   buildInputs =
+Reviewed-by: cpcloud <cpcloud@users.noreply.github.com>

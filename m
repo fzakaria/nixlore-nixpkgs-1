@@ -1,48 +1,29 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] llvm{17,18}: fix build w/ glibc-2.40
-Date: Sun, 15 Sep 2024 13:41:24 +0000
-Message-ID: <342073.patch.92f4286cd892@nixpkgs.nixlore.dev>
-In-Reply-To: <342073@nixpkgs.nixlore.dev>
-References: <342073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] lib.fetchers: add hash-normalization helpers
+Date: Sun, 15 Sep 2024 13:41:49 +0000
+Message-ID: <342072.rc1760050873@nixpkgs.nixlore.dev>
+In-Reply-To: <342072.patch.09eb3c64e802@nixpkgs.nixlore.dev>
+References: <342072@nixpkgs.nixlore.dev> <342072.patch.09eb3c64e802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342073/commits/92f4286cd892b29b594c76193e76e8e3f3583da3
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342072#discussion_r1760050873
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/llvm/llvm-project/pull/100804 for further
-context.
+> diff --git a/lib/fetchers.nix b/lib/fetchers.nix
+> @@ -14,4 +14,41 @@
+>      "NIX_SSL_CERT_FILE"
+>    ];
+>  
+> +  /**
+> +    Wraps a function which accepts `outputHash{,Algo}` into one which accepts `hash` or `sha{1,256,512}`
+> +  */
+> +  normalizeHashes = {
 
-Tests for LLVM 12 to 16 pass fine without this change (the entire
-section of the test doesn't exist there), our LLVM 19 already has the
-patch applied.
----
- pkgs/development/compilers/llvm/common/default.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
-index 1c56e0f6f4c1..0369b7186974 100644
---- a/pkgs/development/compilers/llvm/common/default.nix
-+++ b/pkgs/development/compilers/llvm/common/default.nix
-@@ -480,7 +480,18 @@ let
-               stripLen = 1;
-               hash = "sha256-fqw5gTSEOGs3kAguR4tINFG7Xja1RAje+q67HJt2nGg=";
-             })
--          ];
-+          ]
-+          ++
-+            lib.optionals
-+              (lib.versionAtLeast metadata.release_version "17" && lib.versionOlder metadata.release_version "19")
-+              [
-+                # Fixes test-suite on glibc 2.40 (https://github.com/llvm/llvm-project/pull/100804)
-+                (fetchpatch2 {
-+                  url = "https://github.com/llvm/llvm-project/commit/1e8df9e85a1ff213e5868bd822877695f27504ad.patch";
-+                  hash = "sha256-EX+PYGicK73lsL/J0kSZ4S5y1/NHIclBddhsnV6NPPI=";
-+                  stripLen = 1;
-+                })
-+              ];
-         pollyPatches =
-           [ (metadata.getVersionFile "llvm/gnu-install-dirs-polly.patch") ]
-           ++ lib.optional (lib.versionAtLeast metadata.release_version "15")
+I probably shouldn't invite the bikeshedding, but
+```suggestion
+  withNormalizedHashes = {
+```
+might be a more-consistent name: I'd expect `normalizeHashes` to transform an attrset rather than a function.

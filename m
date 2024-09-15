@@ -1,43 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.sentence-transformers: 2.7.0 -> 3.1.0
-Date: Sun, 15 Sep 2024 18:11:54 +0000
-Message-ID: <341872.c2351709684@nixpkgs.nixlore.dev>
-In-Reply-To: <341872@nixpkgs.nixlore.dev>
-References: <341872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] xcodeenv: accept version & perform runtime checks
+Date: Sun, 15 Sep 2024 18:23:31 +0000
+Message-ID: <341608.c2351717712@nixpkgs.nixlore.dev>
+In-Reply-To: <341608@nixpkgs.nixlore.dev>
+References: <341608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341872#issuecomment-2351709684
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341608#issuecomment-2351717712
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341872` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages marked as broken and skipped:
-
-- khoj
-- khoj.dist
-- python311Packages.private-gpt
-- python311Packages.private-gpt.dist
-
-  18 packages failed to build:
-
-- aider-chat
-- aider-chat.dist
-- open-webui
-- open-webui.dist
-- python311Packages.langchain-huggingface
-- python311Packages.langchain-huggingface.dist
-- python311Packages.llama-index-embeddings-huggingface
-- python311Packages.llama-index-embeddings-huggingface.dist
-- python311Packages.manifest-ml
-- python311Packages.manifest-ml.dist
-- python311Packages.sentence-transformers
-- python311Packages.sentence-transformers.dist
-- python312Packages.langchain-huggingface
-- python312Packages.langchain-huggingface.dist
-- python312Packages.manifest-ml
-- python312Packages.manifest-ml.dist
-- python312Packages.sentence-transformers
-- python312Packages.sentence-transformers.dist
+@Aleksanaa, I do believe it is a breaking change, yes. I'm not sure it should actually be backported with 24.11 getting close.

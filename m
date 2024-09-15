@@ -1,17 +1,29 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] by-name-overlay: don't include empty directories
-Date: Sun, 15 Sep 2024 12:38:06 +0000
-Message-ID: <340778.c2351574668@nixpkgs.nixlore.dev>
-In-Reply-To: <340778@nixpkgs.nixlore.dev>
-References: <340778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad-vpn: package from source
+Date: Sun, 15 Sep 2024 13:18:18 +0000
+Message-ID: <340829.rc1760045945@nixpkgs.nixlore.dev>
+In-Reply-To: <340829.rc1750816640@nixpkgs.nixlore.dev>
+References: <340829@nixpkgs.nixlore.dev> <340829.rc1750816640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340778#issuecomment-2351574668
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340829#discussion_r1760045945
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I assume this is superseded by #341041?
+> diff --git a/pkgs/applications/networking/mullvad-vpn/default.nix b/pkgs/applications/networking/mullvad-vpn/default.nix
+> @@ -1,145 +1,81 @@
+> [...]
+> -    platforms = [ "x86_64-linux" "aarch64-linux" ];
+> -    maintainers = with maintainers; [ Br1ght0ne ymarkus ataraxiasjel ];
+> +    changelog = "https://github.com/mullvad/mullvadvpn-app/blob/${src.rev}/CHANGELOG.md";
+> +    license = lib.licenses.gpl3Only;
+> +    platforms = [
+> +      "x86_64-linux"
+> +      "aarch64-linux"
+> +    ];
 
-Essentially, although it would likely make sense to create a more generic fix if possible (without performance regressions)
+Thanks, I'll just set it to `electron.meta.platforms`.
+
+(I might take a look at which dependency fails on darwin to try to fix it)

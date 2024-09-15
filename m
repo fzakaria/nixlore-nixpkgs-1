@@ -1,17 +1,17 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] proj: 9.4.1 -> 9.5.0
-Date: Sun, 15 Sep 2024 23:14:06 +0000
-Message-ID: <342101.c2351827420@nixpkgs.nixlore.dev>
-In-Reply-To: <342101@nixpkgs.nixlore.dev>
-References: <342101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] backrest: init at 1.5.0
+Date: Sun, 15 Sep 2024 23:17:17 +0000
+Message-ID: <342141.r2305635048@nixpkgs.nixlore.dev>
+In-Reply-To: <342141@nixpkgs.nixlore.dev>
+References: <342141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342101#issuecomment-2351827420
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342141#pullrequestreview-2305635048
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `meta.changelog` needs to be updated
+Approved.
 
-Done in #342166.
+Reviewed-by: stv0g <stv0g@users.noreply.github.com>

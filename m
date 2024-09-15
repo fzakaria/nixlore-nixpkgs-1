@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gosec: 2.21.1 -> 2.21.2
-Date: Sun, 15 Sep 2024 12:52:08 +0000
-Message-ID: <342063.patch.2da68035ff2c@nixpkgs.nixlore.dev>
-In-Reply-To: <342063@nixpkgs.nixlore.dev>
-References: <342063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.opower: 0.7.0 -> 0.8.0
+Date: Sun, 15 Sep 2024 13:08:32 +0000
+Message-ID: <342060.c2351586322@nixpkgs.nixlore.dev>
+In-Reply-To: <342060@nixpkgs.nixlore.dev>
+References: <342060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342063/commits/2da68035ff2cb894a6c98afc2e5cd0d596edf783
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342060#issuecomment-2351586322
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/gosec/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 342060` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/gosec/default.nix b/pkgs/development/tools/gosec/default.nix
-index d9937e56764a..a2c6cd85e5ed 100644
---- a/pkgs/development/tools/gosec/default.nix
-+++ b/pkgs/development/tools/gosec/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "gosec";
--  version = "2.21.1";
-+  version = "2.21.2";
- 
-   src = fetchFromGitHub {
-     owner = "securego";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-0YSDeJEX7dAxIxW+dTiZtsieafzDRADggMBnJ3Sjjow=";
-+    hash = "sha256-1lVyIytIorxxipDZAf2AYqtO1Slz9aUw6MpC40ji89w=";
-   };
- 
--  vendorHash = "sha256-3O3uk/KB348++FAuH0WKTlqTK+RsDXkAXL3y4xud0r4=";
-+  vendorHash = "sha256-jxbGAEvkjvuK878nkl8TGbZmBzS7n9nG4hH9BL3UGwE=";
- 
-   subPackages = [
-     "cmd/gosec"
+  5 packages built:
+
+- home-assistant-component-tests.opower
+- python311Packages.opower
+- python311Packages.opower.dist
+- python312Packages.opower
+- python312Packages.opower.dist

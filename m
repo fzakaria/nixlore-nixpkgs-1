@@ -1,71 +1,50 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bluez: 5.76 -> 5.78
-Date: Sun, 15 Sep 2024 07:49:53 +0000
-Message-ID: <341994.patch.c4ba2c64b4d8@nixpkgs.nixlore.dev>
-In-Reply-To: <341994@nixpkgs.nixlore.dev>
-References: <341994@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/doc: update `Installing` section
+Date: Sun, 15 Sep 2024 07:50:54 +0000
+Message-ID: <341995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341994/commits/c4ba2c64b4d875b3e98ff2e0311f6521ca668ff2
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341995
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes building for musl with GCC 14.
+## Description of changes
+Mention how to set a user password right after installation. Also don't suggest to use `useradd` to add users.
 
-Closes: https://github.com/NixOS/nixpkgs/pull/334891
+Closes: https://github.com/NixOS/nixpkgs/issues/97422
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/bl/bluez/package.nix | 27 ++++++++++-----------------
- 1 file changed, 10 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/by-name/bl/bluez/package.nix b/pkgs/by-name/bl/bluez/package.nix
-index 9b305b7d7fb6..1345ecc5e27a 100644
---- a/pkgs/by-name/bl/bluez/package.nix
-+++ b/pkgs/by-name/bl/bluez/package.nix
-@@ -24,28 +24,20 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bluez";
--  version = "5.76";
-+  version = "5.78";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/bluetooth/bluez-${finalAttrs.version}.tar.xz";
--    hash = "sha256-VeLGRZCa2C2DPELOhewgQ04O8AcJQbHqtz+s3SQLvWM=";
-+    hash = "sha256-gw/tGRXF03W43g9eb0X83qDcxf9f+z0x227Q8A1zxeM=";
-   };
- 
--  patches = [
--    # hog-lib: Fix passing wrong parameters to bt_uhid_get_report_reply
--    (fetchpatch {
--      url = "https://github.com/bluez/bluez/commit/5ebaeab4164f80539904b9a520d9b7a8307e06e2.patch";
--      hash = "sha256-f1A8DmRPfm+zid4XMj1zsfcLZ0WTEax3YPbydKZF9RE=";
--    })
--  ]
--    # Disable one failing test with musl libc, also seen by alpine
--    # https://github.com/bluez/bluez/issues/726
--    ++ lib.optional (stdenv.hostPlatform.isMusl && stdenv.hostPlatform.isx86_64)
--      (fetchurl {
--        url = "https://git.alpinelinux.org/aports/plain/main/bluez/disable_aics_unit_testcases.patch?id=8e96f7faf01a45f0ad8449c1cd825db63a8dfd48";
--        hash = "sha256-1PJkipqBO3qxxOqRFQKfpWlne1kzTCgtnTFYI1cFQt4=";
--      })
--  ;
-+  # Disable one failing test with musl libc, also seen by alpine
-+  # https://github.com/bluez/bluez/issues/726
-+  patches = lib.optional (stdenv.hostPlatform.isMusl && stdenv.hostPlatform.isx86_64)
-+    (fetchurl {
-+      url = "https://git.alpinelinux.org/aports/plain/main/bluez/disable_aics_unit_testcases.patch?id=8e96f7faf01a45f0ad8449c1cd825db63a8dfd48";
-+      hash = "sha256-1PJkipqBO3qxxOqRFQKfpWlne1kzTCgtnTFYI1cFQt4=";
-+    });
- 
-   buildInputs = [
-     alsa-lib
-@@ -62,6 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     docutils
-     pkg-config
-+    python3Packages.pygments
-     python3Packages.wrapPython
-   ];
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/341995
+base-commit: b8a7598b8714159828236fd5fd88112f8da39669

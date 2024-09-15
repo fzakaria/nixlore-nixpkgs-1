@@ -1,27 +1,22 @@
 From: "judgeNotFound" <judgeNotFound@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] matrix-zulip-bridge: init at 0.4.1
-Date: Sun, 15 Sep 2024 09:11:34 +0000
-Message-ID: <337953.rc1760002156@nixpkgs.nixlore.dev>
-In-Reply-To: <337953.rc1755174091@nixpkgs.nixlore.dev>
-References: <337953@nixpkgs.nixlore.dev> <337953.rc1755174091@nixpkgs.nixlore.dev>
+Date: Sun, 15 Sep 2024 10:11:32 +0000
+Message-ID: <337953.c2351512611@nixpkgs.nixlore.dev>
+In-Reply-To: <337953@nixpkgs.nixlore.dev>
+References: <337953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337953#discussion_r1760002156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337953#issuecomment-2351512611
 X-GitHub-Login: judgeNotFound
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/matrixzulipbridge/package.nix b/pkgs/by-name/ma/matrixzulipbridge/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "atrix puppeting appservice bridge for Zulip";
-> +    homepage = "https://github.com/GearKite/MatrixZulipBridge";
-> +    changelog = "https://github.com/GearKite/MatrixZulipBridge/releases/tag/v${version}";
-> +    license = lib.licenses.agpl3Only;
-> +    maintainers = with lib.maintainers; [ robertrichter ];
-> +    mainProgram = "matrix-zulip-bridge";
+Result of `nixpkgs-review pr 337953` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-But when you inspect the results, the "binary" is called `matrix-zulip-bridge`. Wouldn't that then apply better?
+  4 packages built:
+
+- matrix-zulip-bridge
+- matrix-zulip-bridge.dist
+- zulip-emoji-mapping
+- zulip-emoji-mapping.dist

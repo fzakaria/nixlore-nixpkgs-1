@@ -1,29 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sgdboop: init at 1.2.8
-Date: Sun, 15 Sep 2024 08:15:04 +0000
-Message-ID: <341468.rc1759992186@nixpkgs.nixlore.dev>
-In-Reply-To: <341468.patch.c81f0ea7da88@nixpkgs.nixlore.dev>
-References: <341468@nixpkgs.nixlore.dev> <341468.patch.c81f0ea7da88@nixpkgs.nixlore.dev>
+Subject: Re: zfs root snapshot not found after updating to zfs 2.2.6
+Date: Sun, 15 Sep 2024 08:42:16 +0000
+Message-ID: <341542.c2351467725@nixpkgs.nixlore.dev>
+In-Reply-To: <341542@nixpkgs.nixlore.dev>
+References: <341542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341468#discussion_r1759992186
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341542#issuecomment-2351467725
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/imtoolkit/package.nix b/pkgs/by-name/im/imtoolkit/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "imtoolkit";
-> +  version = "3.15";
-> +
-> +  src = fetchurl {
-> +    url = "mirror://sourceforge/imtoolkit/${version}/Docs%20and%20Sources/im-${version}_Sources.tar.gz";
-> +    sha256 = "sha256-NsxCV/j1+BEouFS7O+KcXL3QkUdlKPMVr2ZtCTC5tX4=";
-
-```suggestion
-    hash = "sha256-NsxCV/j1+BEouFS7O+KcXL3QkUdlKPMVr2ZtCTC5tX4=";
-```
+thank you ~ I must have somehow missed this commit, I could not find any commits otherwise related to this so I assumed it must have been 2.2.6 since I tried it out with different kernels etc.

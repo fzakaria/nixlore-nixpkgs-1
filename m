@@ -1,50 +1,84 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] waylock: 1.1.0 -> 1.2.1
-Date: Sun, 15 Sep 2024 16:16:57 +0000
-Message-ID: <342097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waylock: 1.1.0 -> 1.2.1
+Date: Sun, 15 Sep 2024 16:16:58 +0000
+Message-ID: <342097.patch.169238672910@nixpkgs.nixlore.dev>
+In-Reply-To: <342097@nixpkgs.nixlore.dev>
+References: <342097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342097/commits/16923867291060d6aeeb6b65e616845817c73859
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://codeberg.org/ifreund/waylock/releases/tag/v1.2.0
-https://codeberg.org/ifreund/waylock/releases/tag/v1.2.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wa/waylock/build.zig.zon.nix | 12 ++++++------
+ pkgs/by-name/wa/waylock/package.nix       |  8 ++++----
+ 2 files changed, 10 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342097
-base-commit: 6a151ca9569ca6e03633754505c503933015b311
+diff --git a/pkgs/by-name/wa/waylock/build.zig.zon.nix b/pkgs/by-name/wa/waylock/build.zig.zon.nix
+index a0d4d9ac0971..2ee83bc20cec 100644
+--- a/pkgs/by-name/wa/waylock/build.zig.zon.nix
++++ b/pkgs/by-name/wa/waylock/build.zig.zon.nix
+@@ -4,17 +4,17 @@
+ 
+ linkFarm "zig-packages" [
+   {
+-    name = "1220840390382c88caf9b0887f6cebbba3a7d05960b8b2ee6d80567b2950b71e5017";
++    name = "1220687c8c47a48ba285d26a05600f8700d37fc637e223ced3aa8324f3650bf52242";
+     path = fetchzip {
+-      url = "https://codeberg.org/ifreund/zig-xkbcommon/archive/v0.1.0.tar.gz";
+-      hash = "sha256-xilmsDGWlkfpTiGff+/nb76jx87ANdr4zqYy6rKOBMg=";
++      url = "https://codeberg.org/ifreund/zig-wayland/archive/v0.2.0.tar.gz";
++      hash = "sha256-dvit+yvc0MnipqWjxJdfIsA6fJaJZOaIpx4w4woCxbE=";
+     };
+   }
+   {
+-    name = "1220b0f8f822c1625af7aae4cb3ab2c4ec1a4c0e99ef32867b2a8d88bb070b3e7f6d";
++    name = "1220c90b2228d65fd8427a837d31b0add83e9fade1dcfa539bb56fd06f1f8461605f";
+     path = fetchzip {
+-      url = "https://codeberg.org/ifreund/zig-wayland/archive/v0.1.0.tar.gz";
+-      hash = "sha256-VLEx8nRgmJZWgLNBRqrR7bZEkW0m5HTRv984HKwoIfA=";
++      url = "https://codeberg.org/ifreund/zig-xkbcommon/archive/v0.2.0.tar.gz";
++      hash = "sha256-T+EZiStBfmxFUjaX05WhYkFJ8tRok/UQtpc9QY9NxZk=";
+     };
+   }
+ ]
+diff --git a/pkgs/by-name/wa/waylock/package.nix b/pkgs/by-name/wa/waylock/package.nix
+index fe5d024585a3..42e5df06185c 100644
+--- a/pkgs/by-name/wa/waylock/package.nix
++++ b/pkgs/by-name/wa/waylock/package.nix
+@@ -10,12 +10,12 @@
+   wayland,
+   wayland-scanner,
+   wayland-protocols,
+-  zig_0_12,
++  zig_0_13,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "waylock";
+-  version = "1.1.0";
++  version = "1.2.1";
+ 
+   src = fetchFromGitea {
+     domain = "codeberg.org";
+@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
+     repo = "waylock";
+     rev = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-U8xJucLpmeLdmSUc+AVSH/mlv6UOXsxotJPTMK7lnkA=";
++    hash = "sha256-i1Nd39666xrkzi7r08ZRIXJXvK9wmzb8zdmvmWEQaHE=";
+   };
+ 
+   deps = callPackage ./build.zig.zon.nix { };
+@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
+     scdoc
+     wayland-scanner
+-    zig_0_12.hook
++    zig_0_13.hook
+   ];
+ 
+   buildInputs = [

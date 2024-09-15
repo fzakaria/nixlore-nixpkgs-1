@@ -1,17 +1,19 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: messages about fd8 and fd9 leaking during stage 1
-Date: Sun, 15 Sep 2024 18:34:36 +0000
-Message-ID: <342082.c2351738354@nixpkgs.nixlore.dev>
-In-Reply-To: <342082@nixpkgs.nixlore.dev>
-References: <342082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powermode-indicator: init at unstable-2024-07-13
+Date: Sun, 15 Sep 2024 18:37:05 +0000
+Message-ID: <342080.c2351739342@nixpkgs.nixlore.dev>
+In-Reply-To: <342080@nixpkgs.nixlore.dev>
+References: <342080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342082#issuecomment-2351738354
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342080#issuecomment-2351739342
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lvm just does that sometimes, not sure when.
+Result of `nixpkgs-review pr 342080` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-IMO this is an upstream issue.
+  1 package built:
+
+- powermode-indicator

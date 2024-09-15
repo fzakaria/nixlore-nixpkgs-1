@@ -1,16 +1,24 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] itstool: fix cross
-Date: Sun, 15 Sep 2024 22:01:41 +0000
-Message-ID: <341556.c2351806224@nixpkgs.nixlore.dev>
-In-Reply-To: <341556@nixpkgs.nixlore.dev>
-References: <341556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghstack: init at 0.9.3
+Date: Sun, 15 Sep 2024 22:03:51 +0000
+Message-ID: <341572.c2351806793@nixpkgs.nixlore.dev>
+In-Reply-To: <341572@nixpkgs.nixlore.dev>
+References: <341572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341556#issuecomment-2351806224
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341572#issuecomment-2351806793
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I thought I had disabled binfmt in my config for just this reason, but it may have required a reboot to apply?
-When I build `itstool` now I do get your list of paths, including the build python :(.
+Tests can be enabled with:
+```nix
+  nativeCheckInputs = with python3.pkgs; [ pytestCheckHook expecttest graphql-core ufmt git ];
+
+  preCheck = ''
+    export HOME=$TMPDIR
+  '';
+```
+
+But it requires https://github.com/NixOS/nixpkgs/pull/342150

@@ -1,17 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Chili-Man" <Chili-Man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faiss: 1.8.0->1.9.0
-Date: Sun, 15 Sep 2024 22:35:13 +0000
-Message-ID: <341418.c2351816118@nixpkgs.nixlore.dev>
-In-Reply-To: <341418@nixpkgs.nixlore.dev>
-References: <341418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helm: 3.15.4 -> 3.16.1
+Date: Sun, 15 Sep 2024 23:15:15 +0000
+Message-ID: <341294.r2305634679@nixpkgs.nixlore.dev>
+In-Reply-To: <341294@nixpkgs.nixlore.dev>
+References: <341294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341418#issuecomment-2351816118
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341294#pullrequestreview-2305634679
+X-GitHub-Login: Chili-Man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build faiss python3Packages.faiss
+Approved.
 
-(needs a commit message in the `${attrPath}: ${message}` format for automation)
+Reviewed-by: Chili-Man <Chili-Man@users.noreply.github.com>

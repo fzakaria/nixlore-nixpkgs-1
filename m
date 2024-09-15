@@ -1,49 +1,65 @@
-From: "aacebedo" <aacebedo@users.noreply.github.com>
+From: "Alexandre Acebedo" <alexandre@acebedo.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] powermode-indicator: init at unstable-2024-07-13
-Date: Sun, 15 Sep 2024 14:24:30 +0000
-Message-ID: <342080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] powermode-indicator: init at unstable-2024-07-13
+Date: Sun, 15 Sep 2024 14:24:31 +0000
+Message-ID: <342080.patch.6bc64ac03ad0@nixpkgs.nixlore.dev>
+In-Reply-To: <342080@nixpkgs.nixlore.dev>
+References: <342080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342080/commits/6bc64ac03ad09dd388e5b1dc27fa20c6398c3c97
 X-GitHub-Login: aacebedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add the powermode-indicator tool
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../po/powermode-indicator/package.nix        | 40 +++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/po/powermode-indicator/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342080
-base-commit: 8873e0a3143d67058b51bc8a916202cd5cdef62e
+diff --git a/pkgs/by-name/po/powermode-indicator/package.nix b/pkgs/by-name/po/powermode-indicator/package.nix
+new file mode 100644
+index 000000000000..b4d5781b5535
+--- /dev/null
++++ b/pkgs/by-name/po/powermode-indicator/package.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  gtkmm3,
++  glibmm,
++  libappindicator,
++}:
++stdenv.mkDerivation {
++  pname = "powermode-indicator";
++  version = "0-unstable-2024-07-13";
++
++  src = fetchFromGitHub {
++    owner = "PiyushXCoder";
++    repo = "powermode-indicator";
++    rev = "0a67f63290b087f1eeff2c6c6869c2122ac78e6f";
++    hash = "sha256-qqV99s+uNYCUx/xGY3gQL38eG9siuKTRT0bA2UoN6Sk=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++  buildInputs = [
++    libappindicator
++    gtkmm3
++    glibmm
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/PiyushXCoder/powermode-indicator";
++    description = "Tray tool for power profiles management";
++    license = licenses.mit;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.aacebedo ];
++    mainProgram = "powermode-indicator";
++  };
++}

@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvas-scanner: 23.8.5 -> 23.9.0
-Date: Sun, 15 Sep 2024 08:43:39 +0000
-Message-ID: <341955.merged.1726389819@nixpkgs.nixlore.dev>
-In-Reply-To: <341955@nixpkgs.nixlore.dev>
-References: <341955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.obspy: 1.2.2 -> 1.4.1
+Date: Sun, 15 Sep 2024 08:48:26 +0000
+Message-ID: <341905.rc1759998075@nixpkgs.nixlore.dev>
+In-Reply-To: <341905.rc1759996490@nixpkgs.nixlore.dev>
+References: <341905@nixpkgs.nixlore.dev> <341905.rc1759996490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341955
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341905#discussion_r1759998075
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87ad80ef3bbd17725ed1d3da73d366b4c67513b6.
+> diff --git a/pkgs/development/python-modules/obspy/default.nix b/pkgs/development/python-modules/obspy/default.nix
+> @@ -39,10 +47,11 @@ buildPythonPackage rec {
+> [...]
+> -  meta = with lib; {
+> +  meta = {
+>      description = "Python framework for seismological observatories";
+>      homepage = "https://www.obspy.org";
+> -    license = licenses.lgpl3;
+> -    maintainers = [ maintainers.ametrine ];
+> +    changelog = "https://github.com/obspy/obspy/releases/tag/${version}";
+> +    license = lib.licenses.lgpl3;
+
+Good catch, fixed.

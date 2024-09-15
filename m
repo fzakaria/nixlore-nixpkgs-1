@@ -1,15 +1,17 @@
-From: "hughobrien" <hughobrien@users.noreply.github.com>
+From: "Endle" <Endle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: signal-desktop not using wayland when available
-Date: Mon, 22 Apr 2024 19:36:06 +0000
-Message-ID: <261101.closed.1713814566@nixpkgs.nixlore.dev>
-In-Reply-To: <261101@nixpkgs.nixlore.dev>
-References: <261101@nixpkgs.nixlore.dev>
+Subject: Re: mpv crashed on macOS 14 Sonoma (aarch64-darwin)
+Date: Sun, 15 Sep 2024 13:31:31 +0000
+Message-ID: <261072.c2351595588@nixpkgs.nixlore.dev>
+In-Reply-To: <261072@nixpkgs.nixlore.dev>
+References: <261072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261101
-X-GitHub-Login: hughobrien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261072#issuecomment-2351595588
+X-GitHub-Login: Endle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This is fixed by https://github.com/NixOS/nixpkgs/pull/265529
+
+I tested the last mpv package, and it worked well

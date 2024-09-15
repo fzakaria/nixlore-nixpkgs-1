@@ -1,15 +1,19 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "adam248" <adam248@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some setup hooks attempt to add phases to nonexistent `postHooks` array
-Date: Sun, 15 Sep 2024 01:27:06 +0000
-Message-ID: <341930.c2351274428@nixpkgs.nixlore.dev>
-In-Reply-To: <341930@nixpkgs.nixlore.dev>
-References: <341930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] muse-sounds-manager: init at 1.1.0.587
+Date: Sun, 15 Sep 2024 01:27:45 +0000
+Message-ID: <341856.c2351274695@nixpkgs.nixlore.dev>
+In-Reply-To: <341856@nixpkgs.nixlore.dev>
+References: <341856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341930#issuecomment-2351274428
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341856#issuecomment-2351274695
+X-GitHub-Login: adam248
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While attempting a "fix" for the lxqt-build-tools, I noticed that the fix actually somehow god rid of the cmake flags. This immediately signals to me that somehow, `postHooks` _was_ in fact activating, though I cannot find **any** mention of it anywhere in nixpkgs besides the above package. This definitely seems like a documentation problem more than anything now.
+hey, thanks so much @orivej 
+
+also note this [old issue](https://github.com/thilobillerbeck/muse-sounds-manager-nix/issues/1) that appears that is muse's problem. hopefully they have fixed it already but if not someone patched the issue by downgading the opus package to version 1.4
+
+I am not able to test right now as I am afk

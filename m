@@ -1,21 +1,22 @@
-From: "happyalu" <happyalu@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [24.05] zfs.latestCompatibleLinuxPackages selects linux-libre; unable to load proprietary firmware
-Date: Sun, 15 Sep 2024 09:42:54 +0000
-Message-ID: <341867.c2351501021@nixpkgs.nixlore.dev>
-In-Reply-To: <341867@nixpkgs.nixlore.dev>
-References: <341867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.great-tables: add python312Packages.shiny for tests
+Date: Sun, 15 Sep 2024 09:42:56 +0000
+Message-ID: <342017.c2351501050@nixpkgs.nixlore.dev>
+In-Reply-To: <342017@nixpkgs.nixlore.dev>
+References: <342017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341867#issuecomment-2351501021
-X-GitHub-Login: happyalu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342017#issuecomment-2351501050
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. 
+Result of `nixpkgs-review pr 342017` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I had this in the config which was causing trouble.
+  4 packages built:
 
-```
-boot.kernelPackages = config.boot.zfs.package.latestCompatibleLinuxPackages;
-```
+- python311Packages.great-tables
+- python311Packages.great-tables.dist
+- python312Packages.great-tables
+- python312Packages.great-tables.dist

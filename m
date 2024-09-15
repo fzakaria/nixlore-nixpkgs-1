@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove kfears
-Date: Sun, 15 Sep 2024 22:57:14 +0000
-Message-ID: <342128.merged.1726441034@nixpkgs.nixlore.dev>
-In-Reply-To: <342128@nixpkgs.nixlore.dev>
-References: <342128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs.pkgs.gn-mode: init
+Date: Sun, 15 Sep 2024 23:01:50 +0000
+Message-ID: <342124.rc1760379254@nixpkgs.nixlore.dev>
+In-Reply-To: <342124@nixpkgs.nixlore.dev>
+References: <342124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342128
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342124#discussion_r1760379254
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad11a7357b6cedf22b27e8df1ed26ba97f74cb71.
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/gn-mode/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/gn-mode/package.nix
+
+What about not replacing the existing `gn-mdoe` from `melpaPackages` by changing the attr name (directory name) of this package from `gn-mode` to `gn-mode-google` (or something else)?

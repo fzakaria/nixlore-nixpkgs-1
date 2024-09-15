@@ -1,27 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] muse-sounds-manager: init at 1.1.0.587
-Date: Sun, 15 Sep 2024 22:13:31 +0000
-Message-ID: <341856.rc1760359440@nixpkgs.nixlore.dev>
-In-Reply-To: <341856.rc1760070555@nixpkgs.nixlore.dev>
-References: <341856@nixpkgs.nixlore.dev> <341856.rc1760070555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.avante-nvim: init at 2024-09-14
+Date: Sun, 15 Sep 2024 22:14:18 +0000
+Message-ID: <341927.c2351810182@nixpkgs.nixlore.dev>
+In-Reply-To: <341927@nixpkgs.nixlore.dev>
+References: <341927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341856#discussion_r1760359440
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341927#issuecomment-2351810182
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/muse-sounds-manager/package.nix b/pkgs/by-name/mu/muse-sounds-manager/package.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +    mkdir -p $out
-> +    mv usr/* opt $out/
-> +    substituteInPlace $out/bin/muse-sounds-manager --replace-fail /opt/ $out/opt/
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = with lib; {
-
-OK
+Closing in favor of #339921

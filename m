@@ -1,19 +1,29 @@
 From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Playwright: browser improvements, update
-Date: Sun, 15 Sep 2024 19:01:34 +0000
-Message-ID: <298944.c2351747676@nixpkgs.nixlore.dev>
-In-Reply-To: <298944@nixpkgs.nixlore.dev>
-References: <298944@nixpkgs.nixlore.dev>
+Date: Sun, 15 Sep 2024 19:09:46 +0000
+Message-ID: <298944.rc1760275778@nixpkgs.nixlore.dev>
+In-Reply-To: <298944.rc1538042329@nixpkgs.nixlore.dev>
+References: <298944@nixpkgs.nixlore.dev> <298944.rc1538042329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298944#issuecomment-2351747676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298944#discussion_r1760275778
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Test "Render Nix Manual in firefox" failed with error: "command `test_playwright firefox $NIX_MANUAL_DOCROOT` failed (exit code 1)"
+> diff --git a/pkgs/development/web/playwright/firefox.nix b/pkgs/development/web/playwright/firefox.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +}:
+> +let
+> +  suffix' = if suffix == "linux"
+> +            then "ubuntu-22.04"
+> +            else suffix;
+> +in
+> +stdenv.mkDerivation {
+> +  name = "firefox";
 
-Hm..I hadn't seen firefox failing in local testing, only chromium.
+Are you concern due to disk space usage? We are not building from src, we are downloading a pre-built binary and running patchelf on it. 
 
-Chromium seems to work now, due to adding `--disable-gpu` to the wrapper. This would ideally be optional? Not sure yet what the best pattern for something like this would be.
+Would be nice to experiment with upstream browsers here, but as playwright is quite sensitive w.r.t. to browser versions (and at least historically they sometimes patched browsers iirc, don't know if they still do) i believe their binaries are a good default

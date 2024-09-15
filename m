@@ -1,82 +1,65 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Smaug123" <Smaug123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.django-appconf: 1.0.5 -> 1.0.6
-Date: Sun, 15 Sep 2024 08:21:55 +0000
-Message-ID: <342006.patch.4af71f27b608@nixpkgs.nixlore.dev>
-In-Reply-To: <342006@nixpkgs.nixlore.dev>
-References: <342006@nixpkgs.nixlore.dev>
+Subject: dotnet: fetch-deps permission denied when moving into Nix store
+Date: Sun, 15 Sep 2024 08:22:38 +0000
+Message-ID: <342007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342006/commits/4af71f27b60894d6408c8f3dde01803e59ca6a0f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342007
+X-GitHub-Login: Smaug123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/django-compressor/django-appconf/compare/refs/tags/v1.0.5...1.0.6
+### Describe the bug
 
-Changelog: https://github.com/django-compressor/django-appconf/blob/v1.0.6/docs/changelog.rst
+Some time in the last week, the passthru `fetch-deps` for NuGet has started doing this:
+
+```
+  Restored /private/tmp/tmp.GGeTvdwebS/v5y700rk8i6d4jk60aa2ydb45pn3l6lp-source/WoofWare.Myriad.Plugins/WoofWare.Myriad.Plugins.fsproj (in 147 ms).
+  Restored /private/tmp/tmp.GGeTvdwebS/v5y700rk8i6d4jk60aa2ydb45pn3l6lp-source/ConsumePlugin/ConsumePlugin.fsproj (in 145 ms).
+  Restored /private/tmp/tmp.GGeTvdwebS/v5y700rk8i6d4jk60aa2ydb45pn3l6lp-source/WoofWare.Myriad.Plugins.Attributes/WoofWare.Myriad.Plugins.Attributes.fsproj (in 145 ms).
+  Restored /private/tmp/tmp.GGeTvdwebS/v5y700rk8i6d4jk60aa2ydb45pn3l6lp-source/WoofWare.Myriad.Plugins.Test/WoofWare.Myriad.Plugins.Test.fsproj (in 154 ms).
+Finished dotnetConfigureHook
+configurePhase completed in 1 minutes 3 seconds
+fantomas 6.3.12 is available at https://api.nuget.org/v3-flatcontainer/fantomas/6.3.12/fantomas.6.3.12.nupkg, but was restored from null
+fsharp-analyzers 0.27.0 is available at https://api.nuget.org/v3-flatcontainer/fsharp-analyzers/0.27.0/fsharp-analyzers.0.27.0.nupkg, but was restored from null
+mv: replace '/nix/store/v5y700rk8i6d4jk60aa2ydb45pn3l6lp-source/nix/deps.nix', overriding mode 0444 (r--r--r--)? ^C
+```
+
+In my non-interactive pipelines, this was immediately fatal (https://github.com/Smaug123/WoofWare.Myriad/actions/runs/10866966813/job/30155191667). Nixpkgs revision 9bb1e7571aadf31ddb4af77fc64b2d59580f9a39 was fine; revision 01f064c99c792715054dc7a70e4c1626dbbec0c3 had the problem.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `git clone https://github.com/Smaug123/WoofWare.DotnetRuntimeLocator` and `git checkout a72db2a820fe92080018d623893a48a54f96038b`
+2. `nix build .#default.passthru.fetch-deps && ./result`
+
+### Expected behavior
+
+The usual upgrade, resulting in a `deps.nix` file in in `/tmp`.
+
+### Notify maintainers
+
+@corngood 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.5.0, macOS 14.5`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
 ---
- .../python-modules/django-appconf/default.nix | 22 +++++++++++++------
- 1 file changed, 15 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-appconf/default.nix b/pkgs/development/python-modules/django-appconf/default.nix
-index 2715638ed959..4c9712305ea0 100644
---- a/pkgs/development/python-modules/django-appconf/default.nix
-+++ b/pkgs/development/python-modules/django-appconf/default.nix
-@@ -1,27 +1,30 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchFromGitHub,
--  pythonOlder,
-   django,
-+  fetchFromGitHub,
-   python,
-+  pythonOlder,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "django-appconf";
--  version = "1.0.5";
--  format = "setuptools";
-+  version = "1.0.6";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "django-compressor";
-     repo = "django-appconf";
--    rev = "v${version}";
--    hash = "sha256-nS4Hwp/NYg1XGvZO1tiE9mzJA7WFifyvgAjyp3YpqS4=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-H9MwX5LtHkYN6TshP7rRKlX/iOJZHbQVsZeki95yks4=";
-   };
- 
--  propagatedBuildInputs = [ django ];
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ django ];
- 
-   preCheck = ''
-     # prove we're running tests against installed package, not build dir
-@@ -30,13 +33,18 @@ buildPythonPackage rec {
- 
-   checkPhase = ''
-     runHook preCheck
-+
-     ${python.interpreter} -m django test --settings=tests.test_settings
-+
-     runHook postCheck
-   '';
- 
-+  pythonImportsCheck = [ "appconf" ];
-+
-   meta = with lib; {
-     description = "Helper class for handling configuration defaults of packaged apps gracefully";
-     homepage = "https://django-appconf.readthedocs.org/";
-+    changelog = "https://github.com/django-compressor/django-appconf/blob/v${version}/docs/changelog.rst";
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ desiderius ];
-   };
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/342007

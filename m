@@ -1,50 +1,62 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/doc: update `Installing` section
-Date: Sun, 15 Sep 2024 07:50:54 +0000
-Message-ID: <341995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/doc: update `Installing` section
+Date: Sun, 15 Sep 2024 07:50:55 +0000
+Message-ID: <341995.patch.e4e537980e1b@nixpkgs.nixlore.dev>
+In-Reply-To: <341995@nixpkgs.nixlore.dev>
+References: <341995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341995/commits/e4e537980e1b3bbc19f76ac8dd9b6f549dfdca41
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Mention how to set a user password right after installation. Also don't suggest to use `useradd` to add users.
-
-Closes: https://github.com/NixOS/nixpkgs/issues/97422
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Mention how to set a user password right after installation.
+Also don't suggest to use `useradd` to add users.
 ---
+ .../manual/installation/installing.chapter.md | 23 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341995
-base-commit: b8a7598b8714159828236fd5fd88112f8da39669
+diff --git a/nixos/doc/manual/installation/installing.chapter.md b/nixos/doc/manual/installation/installing.chapter.md
+index 9f3ff2ac6bac..edf305fb04b1 100644
+--- a/nixos/doc/manual/installation/installing.chapter.md
++++ b/nixos/doc/manual/installation/installing.chapter.md
+@@ -496,6 +496,14 @@ Use the following commands:
+     Retype new password: ***
+     ```
+ 
++    If you have a user account declared in your `configuration.nix`
++    and plan to log in using this user, you should set a password
++    before rebooting, e.g. for the `alice` user:
++
++    ```ShellSession
++    # nixos-enter --root /mnt -c 'passwd alice'
++    ```
++
+     ::: {.note}
+     For unattended installations, it is possible to use
+     `nixos-install --no-root-passwd` in order to disable the password
+@@ -515,15 +523,14 @@ Use the following commands:
+     menu. This allows you to easily roll back to a previous
+     configuration if something goes wrong.
+ 
+-    You should log in and change the `root` password with `passwd`.
++    Use your declared user account to log in. If you didn’t
++    declare one, you should still be able to log in using
++    the `root` user.
+ 
+-    You'll probably want to create some user accounts as well, which can
+-    be done with `useradd`:
+-
+-    ```ShellSession
+-    $ useradd -c 'Eelco Dolstra' -m eelco
+-    $ passwd eelco
+-    ```
++    Note that some graphical display managers like SDDM do not
++    allow `root` login by default so you might
++    need to switch to TTY. Head to [](#sec-user-management)
++    for more info regarding declaring user accounts.
+ 
+     You may also want to install some software. This will be covered in
+     [](#sec-package-management).

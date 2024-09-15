@@ -1,36 +1,38 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SpiderUnderUrBed" <SpiderUnderUrBed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] box2d: 2.4.2 -> 3.1.0
-Date: Sat, 14 Sep 2024 21:33:16 +0000
-Message-ID: <340470.c2351163949@nixpkgs.nixlore.dev>
-In-Reply-To: <340470@nixpkgs.nixlore.dev>
-References: <340470@nixpkgs.nixlore.dev>
+Subject: Re: OpenGL GLX extension not supported by display (Steam does not launch) (gpu issues)
+Date: Sun, 15 Sep 2024 00:07:49 +0000
+Message-ID: <340397.c2351235416@nixpkgs.nixlore.dev>
+In-Reply-To: <340397@nixpkgs.nixlore.dev>
+References: <340397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340470#issuecomment-2351163949
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340397#issuecomment-2351235416
+X-GitHub-Login: SpiderUnderUrBed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Did you try `glfw3`?
+ there is a issue where a secondary display only works on another user and not my primary user, my primary user causes the display connection to flicker or more recently it just ignores the display (On wayland) and x11 does not work at all, im interested in getting wayland working. After alot of troubleshooting, and running a script on a bare tty to start KDE directly, i get this error. I dont get this error on my newly created user:
 
-It works better thanks, but still fails with:
 ```
-/build/source/samples/settings.cpp: In function 'bool ReadFile(char*&, int&, const char*)':
-/build/source/samples/settings.cpp:35:14: error: ignoring return value of 'size_t fread(void*, size_t, size_t, FILE*)' declared with attribute 'warn_unused_result' [-Werror=unused-result]
-   35 |         fread( data, size, 1, file );
-      |         ~~~~~^~~~~~~~~~~~~~~~~~~~~~~
-/build/source/samples/shader.cpp: In function 'GLuint sCreateShaderFromFile(const char*, GLenum)':
-/build/source/samples/shader.cpp:153:14: error: ignoring return value of 'size_t fread(void*, size_t, size_t, FILE*)' declared with attribute 'warn_unused_result' [-Werror=unused-result]
-  153 |         fread( source, size, 1, file );
-      |         ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
-cc1plus: all warnings being treated as errors
-make[2]: *** [samples/CMakeFiles/samples.dir/build.make:345: samples/CMakeFiles/samples.dir/shader.cpp.o] Error 1
-make[2]: *** Waiting for unfinished jobs....
-cc1plus: all warnings being treated as errors
-make[2]: *** [samples/CMakeFiles/samples.dir/build.make:331: samples/CMakeFiles/samples.dir/settings.cpp.o] Error 1
-make[2]: Leaving directory '/build/source/build'
-make[1]: *** [CMakeFiles/Makefile2:338: samples/CMakeFiles/samples.dir/all] Error 2
-make[1]: Leaving directory '/build/source/build'
-make: *** [Makefile:139: all] Error 2
+[spiderunderurbed@daspidercave:~]$ cat kwin.log
+No backend specified, automatically choosing drm
+Accepting client connections on sockets: QList("wayland-0")
+"applications.menu" not found in QList("/etc/profiles/per-user/spiderunderurbed/etc/xdg/menus", "/run/current-system/sw/etc/xdg/menus")
+"applications.menu" not found in QList("/etc/profiles/per-user/spiderunderurbed/etc/xdg/menus", "/run/current-system/sw/etc/xdg/menus")
+kwin_wayland: ../src/dispatch_common.c:885: epoxy_get_proc_address: Assertion \0 && "Couldn't find current GLX or EGL context.\n"' failed.`
 ```
+
+Here is the script:
+```
+unset DISPLAY
+export XDG_RUNTIME_DIR=/run/user/$(id -u)
+#unset DISPLAY
+
+/nix/store/f03ripcsq7lkgwmngv6akbivbzbsi22b-kwin-6.1.5/bin/kwin_wayland --no-global-shortcuts --no-kactivities --no-lockscreen --locale1 > /home/spiderunderurbed/kwin.l
+og 2>&1
+
+```
+I am thinking its some old dependency, mesa related or driver related issue but its due to no fault of any system-wide configuration if its affecting a specific user, etc/profiles/per-user/spiderunderurbed/, there is only this for spiderunderurbed, there is no profile for my other user, called jellyfin. I tried renaming it so it would create a new profile, it didnt make a new profile, i mean upon boot. but it didnt fix my issue. there is also a profile in /etc/static.
+
+Any ideas on how to fix it?

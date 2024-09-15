@@ -1,18 +1,18 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] python312Packages.lang*: update
-Date: Sat, 14 Sep 2024 23:59:34 +0000
-Message-ID: <341921.c2351231161@nixpkgs.nixlore.dev>
+Date: Sun, 15 Sep 2024 00:00:47 +0000
+Message-ID: <341921.c2351231760@nixpkgs.nixlore.dev>
 In-Reply-To: <341921@nixpkgs.nixlore.dev>
 References: <341921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341921#issuecomment-2351231161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341921#issuecomment-2351231760
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341921` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 341921` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   2 packages marked as broken and skipped:
 

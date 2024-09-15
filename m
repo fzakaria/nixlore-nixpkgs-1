@@ -1,53 +1,30 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.6.4 -> 0.6.5
-Date: Sun, 15 Sep 2024 11:52:28 +0000
-Message-ID: <341674.c2351556752@nixpkgs.nixlore.dev>
-In-Reply-To: <341674@nixpkgs.nixlore.dev>
-References: <341674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] python312Packages.lang*: update
+Date: Sun, 15 Sep 2024 11:53:59 +0000
+Message-ID: <341921.c2351557539@nixpkgs.nixlore.dev>
+In-Reply-To: <341921@nixpkgs.nixlore.dev>
+References: <341921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341674#issuecomment-2351556752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341921#issuecomment-2351557539
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341674` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 341921` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages marked as broken and skipped:
+  2 packages marked as broken and skipped:
 
 - khoj
 - khoj.dist
-- nbqa
-- nbqa.dist
 
-  14 packages failed to build:
+  68 packages built:
 
 - open-webui
 - open-webui.dist
-- python311Packages.langchain-huggingface
-- python311Packages.langchain-huggingface.dist
-- python311Packages.langgraph
-- python311Packages.langgraph.dist
-- python311Packages.pyhanko
-- python311Packages.pyhanko.dist
-- python311Packages.xhtml2pdf
-- python311Packages.xhtml2pdf.dist
-- python312Packages.langchain-huggingface
-- python312Packages.langchain-huggingface.dist
-- python312Packages.langgraph
-- python312Packages.langgraph.dist
-
-  87 packages built:
-
-- dmarc-metrics-exporter
-- dmarc-metrics-exporter.dist
-- marimo (python312Packages.marimo)
-- marimo.dist (python312Packages.marimo.dist)
 - pentestgpt
 - pentestgpt.dist
-- python311Packages.instructor
-- python311Packages.instructor.dist
 - python311Packages.langchain
 - python311Packages.langchain-aws
 - python311Packages.langchain-aws.dist
@@ -59,6 +36,8 @@ Result of `nixpkgs-review pr 341674` run on x86_64-darwin [1](https://github.com
 - python311Packages.langchain-community.dist
 - python311Packages.langchain-core
 - python311Packages.langchain-core.dist
+- python311Packages.langchain-huggingface
+- python311Packages.langchain-huggingface.dist
 - python311Packages.langchain-mongodb
 - python311Packages.langchain-mongodb.dist
 - python311Packages.langchain-openai
@@ -68,24 +47,16 @@ Result of `nixpkgs-review pr 341674` run on x86_64-darwin [1](https://github.com
 - python311Packages.langchain-text-splitters
 - python311Packages.langchain-text-splitters.dist
 - python311Packages.langchain.dist
+- python311Packages.langgraph
 - python311Packages.langgraph-checkpoint
 - python311Packages.langgraph-checkpoint-postgres
 - python311Packages.langgraph-checkpoint-postgres.dist
 - python311Packages.langgraph-checkpoint-sqlite
 - python311Packages.langgraph-checkpoint-sqlite.dist
 - python311Packages.langgraph-checkpoint.dist
+- python311Packages.langgraph.dist
 - python311Packages.langsmith
 - python311Packages.langsmith.dist
-- python311Packages.marimo
-- python311Packages.marimo.dist
-- python311Packages.pytest-examples
-- python311Packages.pytest-examples.dist
-- python311Packages.python-lsp-ruff
-- python311Packages.python-lsp-ruff.dist
-- python311Packages.xsdata
-- python311Packages.xsdata.dist
-- python312Packages.instructor
-- python312Packages.instructor.dist
 - python312Packages.langchain
 - python312Packages.langchain-aws
 - python312Packages.langchain-aws.dist
@@ -97,6 +68,8 @@ Result of `nixpkgs-review pr 341674` run on x86_64-darwin [1](https://github.com
 - python312Packages.langchain-community.dist
 - python312Packages.langchain-core
 - python312Packages.langchain-core.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
 - python312Packages.langchain-mongodb
 - python312Packages.langchain-mongodb.dist
 - python312Packages.langchain-openai
@@ -106,24 +79,13 @@ Result of `nixpkgs-review pr 341674` run on x86_64-darwin [1](https://github.com
 - python312Packages.langchain-text-splitters
 - python312Packages.langchain-text-splitters.dist
 - python312Packages.langchain.dist
+- python312Packages.langgraph
 - python312Packages.langgraph-checkpoint
 - python312Packages.langgraph-checkpoint-postgres
 - python312Packages.langgraph-checkpoint-postgres.dist
 - python312Packages.langgraph-checkpoint-sqlite
 - python312Packages.langgraph-checkpoint-sqlite.dist
 - python312Packages.langgraph-checkpoint.dist
+- python312Packages.langgraph.dist
 - python312Packages.langsmith
 - python312Packages.langsmith.dist
-- python312Packages.pytest-examples
-- python312Packages.pytest-examples.dist
-- python312Packages.python-lsp-ruff
-- python312Packages.python-lsp-ruff.dist
-- python312Packages.xsdata
-- python312Packages.xsdata.dist
-- ruff
-- ruff-lsp
-- ruff-lsp.dist
-- shell-gpt
-- shell-gpt.dist
-- vunnel
-- vunnel.dist

@@ -1,23 +1,43 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.opower: 0.7.0 -> 0.8.0
-Date: Sun, 15 Sep 2024 13:08:32 +0000
-Message-ID: <342060.c2351586322@nixpkgs.nixlore.dev>
-In-Reply-To: <342060@nixpkgs.nixlore.dev>
-References: <342060@nixpkgs.nixlore.dev>
+Subject: nixos: It would be nice if `hashedPasswordFile` could be set to a path
+Date: Sun, 15 Sep 2024 13:13:46 +0000
+Message-ID: <342064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342060#issuecomment-2351586322
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342064
+X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 342060` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Issue description
 
-  5 packages built:
+At the moment, [`users.users.<name>.hashedPasswordFile` has to be set to either `null` or a `string`](https://github.com/NixOS/nixpkgs/blob/2505777e0c90e4ae553b40033dfd931aaa442ea5/nixos/modules/config/users-groups.nix#L299-L300):
+```nix
+      hashedPasswordFile = mkOption {
+        type = with types; nullOr str;
+```
+As a result, I end up doing this in my config:
+```nix
+{
+  users.users.root.hashedPasswordFile = builtins.toString pathToFile;
+}
+```
+It would be nice if I didn’t have to do `builtins.toString` here. It’s kind of weird that you have to represent this particular path as a string because the Nix expression language already has a data type specifically for paths.
 
-- home-assistant-component-tests.opower
-- python311Packages.opower
-- python311Packages.opower.dist
-- python312Packages.opower
-- python312Packages.opower.dist
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.10.9, NixOS, 24.05 (Uakari), 24.05.4847.44a71ff39c18`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(root): `"nixos-24.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/342064

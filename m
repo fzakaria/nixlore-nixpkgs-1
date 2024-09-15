@@ -1,131 +1,31 @@
 From: =?utf-8?q?Aurimas_Bla=C5=BEulionis?= <0x60@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nixosTests.syncthing: create encrypted device test
-Date: Sun, 15 Sep 2024 20:16:11 +0000
-Message-ID: <342138.patch.3c04dffb094b@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] doc: 24.11: release note for syncthing changes
+Date: Sun, 15 Sep 2024 20:16:12 +0000
+Message-ID: <342138.patch.3018b7de6a5e@nixpkgs.nixlore.dev>
 In-Reply-To: <342138@nixpkgs.nixlore.dev>
 References: <342138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342138/commits/3c04dffb094bc836931f889c31ff15f1281ccab3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342138/commits/3018b7de6a5e864f6cb4d1395387129ae81b5d0e
 X-GitHub-Login: h33p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/syncthing/folders.nix | 63 ++++++++++++++++++++++++++++---
- 1 file changed, 57 insertions(+), 6 deletions(-)
+ nixos/doc/manual/release-notes/rl-2411.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/tests/syncthing/folders.nix b/nixos/tests/syncthing/folders.nix
-index 5914aacf0b2a..46985b4709a6 100644
---- a/nixos/tests/syncthing/folders.nix
-+++ b/nixos/tests/syncthing/folders.nix
-@@ -10,6 +10,8 @@ import ../make-test-python.nix (
-       '';
-     idA = genNodeId "a";
-     idB = genNodeId "b";
-+    idC = genNodeId "c";
-+    testPasswordFile = pkgs.writeText "syncthing-test-password" "it's a secret";
-   in
-   {
-     name = "syncthing";
-@@ -23,13 +25,16 @@ import ../make-test-python.nix (
-           cert = "${idA}/cert.pem";
-           key = "${idA}/key.pem";
-           settings = {
--            devices.b = {
--              id = lib.fileContents "${idB}/id";
--            };
-+            devices.b.id = lib.fileContents "${idB}/id";
-+            devices.c.id = lib.fileContents "${idC}/id";
-             folders.foo = {
-               path = "/var/lib/syncthing/foo";
-               devices = [ "b" ];
-             };
-+            folders.bar = {
-+              path = "/var/lib/syncthing/bar";
-+              devices.c.encryptionPassword = "${testPasswordFile}";
-+            };
-           };
-         };
-       };
-@@ -40,13 +45,36 @@ import ../make-test-python.nix (
-           cert = "${idB}/cert.pem";
-           key = "${idB}/key.pem";
-           settings = {
--            devices.a = {
--              id = lib.fileContents "${idA}/id";
--            };
-+            devices.a.id = lib.fileContents "${idA}/id";
-+            devices.c.id = lib.fileContents "${idC}/id";
-             folders.foo = {
-               path = "/var/lib/syncthing/foo";
-               devices = [ "a" ];
-             };
-+            folders.bar = {
-+              path = "/var/lib/syncthing/bar";
-+              devices.c.encryptionPassword = "${testPasswordFile}";
-+            };
-+          };
-+        };
-+      };
-+      c = {
-+        services.syncthing = {
-+          enable = true;
-+          openDefaultPorts = true;
-+          cert = "${idC}/cert.pem";
-+          key = "${idC}/key.pem";
-+          settings = {
-+            devices.a.id = lib.fileContents "${idA}/id";
-+            devices.b.id = lib.fileContents "${idB}/id";
-+            folders.bar = {
-+              path = "/var/lib/syncthing/bar";
-+              devices = [
-+                "a"
-+                "b"
-+              ];
-+              type = "receiveencrypted";
-+            };
-           };
-         };
-       };
-@@ -54,16 +82,39 @@ import ../make-test-python.nix (
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index e609253950f1..d5e279bfd536 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -518,6 +518,8 @@
+ - `nix.channel.enable = false` no longer implies `nix.settings.nix-path = []`.
+   Since Nix 2.13, a `nix-path` set in `nix.conf` cannot be overriden by the `NIX_PATH` configuration variable.
  
-     testScript = ''
-       start_all()
++- `services.syncthing` now accepts an `attrSet` for `folders[<folder>].devices`, allowing to set `encryptionPassword` file for a device.
 +
-       a.wait_for_unit("syncthing.service")
-       b.wait_for_unit("syncthing.service")
-+      c.wait_for_unit("syncthing.service")
-       a.wait_for_open_port(22000)
-       b.wait_for_open_port(22000)
-+      c.wait_for_open_port(22000)
-+
-+      # Test foo
-+
-       a.wait_for_file("/var/lib/syncthing/foo")
-       b.wait_for_file("/var/lib/syncthing/foo")
-+
-       a.succeed("echo a2b > /var/lib/syncthing/foo/a2b")
-       b.succeed("echo b2a > /var/lib/syncthing/foo/b2a")
-+
-       a.wait_for_file("/var/lib/syncthing/foo/b2a")
-       b.wait_for_file("/var/lib/syncthing/foo/a2b")
-+
-+      # Test bar
-+
-+      a.wait_for_file("/var/lib/syncthing/bar")
-+      b.wait_for_file("/var/lib/syncthing/bar")
-+      c.wait_for_file("/var/lib/syncthing/bar")
-+
-+      a.succeed("echo plaincontent > /var/lib/syncthing/bar/plainname")
-+
-+      # B should be able to decrypt, check that content of file matches
-+      b.wait_for_file("/var/lib/syncthing/bar/plainname")
-+      b.succeed("grep plaincontent /var/lib/syncthing/bar/plainname")
-+
-+      # Bar on C is untrusted, check that content is not in cleartext
-+      c.fail("grep -R plaincontent /var/lib/syncthing/bar")
-     '';
-   }
- )
+ ## Detailed migration information {#sec-release-24.11-migration}
+ 
+ ### `sound` options removal {#sec-release-24.11-migration-sound}

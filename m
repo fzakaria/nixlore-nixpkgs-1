@@ -1,39 +1,32 @@
-From: "kilianar" <mail@kilianar.de>
+From: "istudyatuni" <istudyatuni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hugo: 0.134.0 -> 0.134.2
-Date: Sun, 15 Sep 2024 13:33:33 +0000
-Message-ID: <342070.patch.61fcdd9ca160@nixpkgs.nixlore.dev>
-In-Reply-To: <342070@nixpkgs.nixlore.dev>
-References: <342070@nixpkgs.nixlore.dev>
+Subject: Package request: rinf
+Date: Sun, 15 Sep 2024 13:36:51 +0000
+Message-ID: <342071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342070/commits/61fcdd9ca1607e4b47cd3ed77e84e00c60a709c5
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342071
+X-GitHub-Login: istudyatuni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/gohugoio/hugo/releases/tag/v0.134.2
----
- pkgs/by-name/hu/hugo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/by-name/hu/hugo/package.nix b/pkgs/by-name/hu/hugo/package.nix
-index 1c605b06eed2..439bc97d7a2d 100644
---- a/pkgs/by-name/hu/hugo/package.nix
-+++ b/pkgs/by-name/hu/hugo/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGo123Module rec {
-   pname = "hugo";
--  version = "0.134.0";
-+  version = "0.134.2";
- 
-   src = fetchFromGitHub {
-     owner = "gohugoio";
-     repo = "hugo";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-XglHrV+MD9Nq1qwJB63eATuS+6SwjZVF5u6H5EejEow=";
-+    hash = "sha256-/jq8YMBgADC2Y98HzZNcDYZ9xhh6am6+G/dgouOGowE=";
-   };
- 
-   vendorHash = "sha256-oDa5uWQ/vFSmTNwZ3zsYtsuLCzddV9DeaEGx5krwWRE=";
+Whole project is a framework for using rust and flutter together, but requested tool is a cli for this (available with `cargo install rinf`)
+
+**Metadata**
+
+* homepage URL: https://github.com/cunarist/rinf
+* source URL: https://github.com/cunarist/rinf
+* license: mit
+* platforms: linux, darwin. Not sure about unix
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/342071

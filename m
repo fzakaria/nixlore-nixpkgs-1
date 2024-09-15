@@ -1,17 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/xen: init guest-agent module
-Date: Sun, 15 Sep 2024 00:47:53 +0000
-Message-ID: <341129.c2351256308@nixpkgs.nixlore.dev>
-In-Reply-To: <341129@nixpkgs.nixlore.dev>
-References: <341129@nixpkgs.nixlore.dev>
+Subject: Re: zfs root snapshot not found after updating to zfs 2.2.6
+Date: Sun, 15 Sep 2024 01:31:40 +0000
+Message-ID: <341542.c2351276397@nixpkgs.nixlore.dev>
+In-Reply-To: <341542@nixpkgs.nixlore.dev>
+References: <341542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341129#issuecomment-2351256308
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341542#issuecomment-2351276397
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @ElvishJerricco as the latest ISO maintainer to be touched by the *nixpkgs curse*.
+The culprit here appears to be https://github.com/nixos/nixpkgs/pull/208037, as that moved zpool import to `postResumeCommands`. Changing the snapshot rollback to happen there instead of in `postDeviceCommands` resolves the issue.
 
-https://github.com/NixOS/nixpkgs/pull/341129/commits/97cdedffa76f6343ed7aecb453249a77582491e9
+I’m trying to figure out if there are any ill effects from that, but initially I don’t think so.

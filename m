@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teams-for-linux: 1.9.6 -> 1.10.2
-Date: Sun, 15 Sep 2024 07:53:21 +0000
-Message-ID: <341996.patch.183a96374e9d@nixpkgs.nixlore.dev>
-In-Reply-To: <341996@nixpkgs.nixlore.dev>
-References: <341996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monero-cli: update submodule version; disable aarch64-darwin
+Date: Sun, 15 Sep 2024 07:53:38 +0000
+Message-ID: <341980.rc1759988497@nixpkgs.nixlore.dev>
+In-Reply-To: <341980.rc1759980282@nixpkgs.nixlore.dev>
+References: <341980@nixpkgs.nixlore.dev> <341980.rc1759980282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341996/commits/183a96374e9df0f38ed5a4d5931dcbfea6c29112
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341980#discussion_r1759988497
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/teams-for-linux/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/blockchains/monero-cli/default.nix b/pkgs/applications/blockchains/monero-cli/default.nix
+> @@ -112,14 +109,24 @@ stdenv.mkDerivation rec {
+> [...]
+>      homepage = "https://getmonero.org/";
+>      license = lib.licenses.bsd3;
+> -    platforms = lib.platforms.all;
+> -    maintainers = with lib.maintainers; [ rnhmjoj ];
+> +
+> +    # linux is known to work fully.
+> +    # macOS/ARM has a working `monerod` (at least), but `monero-wallet-cli` segfaults on start after entering the wallet password.
+> +    platforms = with lib.platforms; darwin ++ linux;
 
-diff --git a/pkgs/by-name/te/teams-for-linux/package.nix b/pkgs/by-name/te/teams-for-linux/package.nix
-index 367c845d34c3..4c532f453800 100644
---- a/pkgs/by-name/te/teams-for-linux/package.nix
-+++ b/pkgs/by-name/te/teams-for-linux/package.nix
-@@ -15,13 +15,13 @@
- 
- buildNpmPackage rec {
-   pname = "teams-for-linux";
--  version = "1.9.6";
-+  version = "1.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "IsmaelMartinez";
-     repo = "teams-for-linux";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-VonydbN7EiXnQIArOSKgNsIV7zIZQsLihZ41geSx1AA=";
-+    hash = "sha256-AcKjh3DAUoIpsMr+K/T0FT5knbBx54pZmJKCK9HRZVQ=";
-   };
- 
-   npmDepsHash = "sha256-vDRFFxkIQo5qU9gmkSwUhPz4FG2XbUNkTw6SCuvMqCc=";
+So, le'ts recap: before updating the submodule aarch64-darwin wouldn't build, after it does build, but the wallet segfaults pretty soon. Is this even with trezor turned off?

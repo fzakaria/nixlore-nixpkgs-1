@@ -1,54 +1,48 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.python-bidi: add missing dependency libiconv to fix darwin build
-Date: Sun, 15 Sep 2024 21:32:20 +0000
-Message-ID: <342149.patch.678de7fd6a35@nixpkgs.nixlore.dev>
-In-Reply-To: <342149@nixpkgs.nixlore.dev>
-References: <342149@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_python312Packages.expecttest:_0.1.4_=E2=86=92_0.2.1?=
+Date: Sun, 15 Sep 2024 21:35:44 +0000
+Message-ID: <342150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342149/commits/678de7fd6a35904429ee8c511a2f7f2b218d0add
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342150
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-bidi/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+## Description of changes
+* repo moved to https://github.com/pytorch/expecttest
+* [![PyPI version](https://badge.fury.io/py/expecttest.svg)](https://badge.fury.io/py/expecttest), no tags
 
-diff --git a/pkgs/development/python-modules/python-bidi/default.nix b/pkgs/development/python-modules/python-bidi/default.nix
-index 0c35e6579696..f2b52b1cbc70 100644
---- a/pkgs/development/python-modules/python-bidi/default.nix
-+++ b/pkgs/development/python-modules/python-bidi/default.nix
-@@ -3,6 +3,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   rustPlatform,
-+  libiconv,
-   pytestCheckHook,
- }:
- 
-@@ -24,6 +25,8 @@ buildPythonPackage rec {
-     hash = "sha256-34R8T8cXiX1iRx/Zb51Eb/nf0wLpN38hz0VnsmzPzws=";
-   };
- 
-+  buildInputs = [ libiconv ];
-+
-   build-system = [
-     rustPlatform.cargoSetupHook
-     rustPlatform.maturinBuildHook
-@@ -35,11 +38,11 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/MeirKriheli/python-bidi";
-     description = "Pure python implementation of the BiDi layout algorithm";
-     mainProgram = "pybidi";
--    platforms = platforms.unix;
--    maintainers = with maintainers; [ freezeboy ];
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ freezeboy ];
-   };
- }
+## Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/342150
+base-commit: d109b34ab69e3492124000291c178ef6ebe7f67a

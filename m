@@ -1,15 +1,24 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [24.05] zfs.latestCompatibleLinuxPackages selects linux-libre; unable to load proprietary firmware
-Date: Sun, 15 Sep 2024 09:01:40 +0000
-Message-ID: <341867.closed.1726390900@nixpkgs.nixlore.dev>
-In-Reply-To: <341867@nixpkgs.nixlore.dev>
-References: <341867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.4.8 -> 0.4.10
+Date: Sun, 15 Sep 2024 09:05:23 +0000
+Message-ID: <342001.c2351483221@nixpkgs.nixlore.dev>
+In-Reply-To: <342001@nixpkgs.nixlore.dev>
+References: <342001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341867
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342001#issuecomment-2351483221
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Result of `nixpkgs-review pr 342001` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- hatch
+- hatch.dist
+- python311Packages.uv
+- python311Packages.uv.dist
+- uv (python312Packages.uv)
+- uv.dist (python312Packages.uv.dist)

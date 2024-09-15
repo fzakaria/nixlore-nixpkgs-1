@@ -1,24 +1,28 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pytorch-pfn-extras: 0.7.6 -> 0.7.7
-Date: Sun, 15 Sep 2024 20:06:20 +0000
-Message-ID: <342135.c2351775037@nixpkgs.nixlore.dev>
-In-Reply-To: <342135@nixpkgs.nixlore.dev>
-References: <342135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: add cuda-merged to buildInputs
+Date: Sun, 15 Sep 2024 20:06:24 +0000
+Message-ID: <342127.rc1760312297@nixpkgs.nixlore.dev>
+In-Reply-To: <342127.rc1760276102@nixpkgs.nixlore.dev>
+References: <342127@nixpkgs.nixlore.dev> <342127.rc1760276102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342135#issuecomment-2351775037
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342127#discussion_r1760312297
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 342135` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+> @@ -141,6 +141,7 @@ goBuild (
+>      buildInputs =
+>        lib.optionals enableRocm (rocmLibs ++ [ libdrm ])
+>        ++ lib.optionals enableCuda [
+> +        cudaToolkit
 
-  6 packages built:
+> Also note that this cudaToolkit is local to this file and does not come from elsewhere in nixpkgs, 
 
-- python311Packages.ffcv
-- python311Packages.ffcv.dist
-- python311Packages.pytorch-pfn-extras
-- python311Packages.pytorch-pfn-extras.dist
-- python312Packages.pytorch-pfn-extras
-- python312Packages.pytorch-pfn-extras.dist
+Sure this reimplements a part of `cudaPackages.cudatoolkit` from scratch, but the point remains: this only duplicates what is already listed in `buildInputs` right below
+
+> Leaving out a necessary dependency to reduce storage usage defeats the purpose of having ollama-cuda in the first place.
+
+I'm not suggesting to "leave out a necessary dependency", I'm suggesting that all the necessary dependencies had already been provided to the build process, and that there remains a bug in the build process that makes ollama forget some of these dependencies unless you supply the redundant symlinkJoin. This is a bug 🤷🏻

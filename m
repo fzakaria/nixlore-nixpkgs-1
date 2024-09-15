@@ -1,34 +1,22 @@
-From: "Shawn8901" <shawn8901@googlemail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] linux_xanmod_latest: 6.10.9 -> 6.10.10
-Date: Sun, 15 Sep 2024 09:31:16 +0000
-Message-ID: <342025.patch.436f3e0111ca@nixpkgs.nixlore.dev>
-In-Reply-To: <342025@nixpkgs.nixlore.dev>
-References: <342025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.great-tables: add python312Packages.shiny for tests
+Date: Sun, 15 Sep 2024 09:32:17 +0000
+Message-ID: <342017.c2351493101@nixpkgs.nixlore.dev>
+In-Reply-To: <342017@nixpkgs.nixlore.dev>
+References: <342017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342025/commits/436f3e0111caa2d04aa8d3aec23a024086ef0800
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342017#issuecomment-2351493101
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 14dec03c8760e74f220b5f1a4fcc88b64a7e63ae)
----
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 342017` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 6805aae09291..67410b592c3e 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -12,8 +12,8 @@ let
-   };
- 
-   mainVariant = {
--    version = "6.10.9";
--    hash = "sha256-hzSWeyJF2JeP12M1PP+CgcFKMahjTw4pE7PcAuozksw=";
-+    version = "6.10.10";
-+    hash = "sha256-abxhlF0zmY9WvcQ+FnkR5fNMvrw+oTCIMaCs8DFJ+oA=";
-     variant = "main";
-   };
- 
+  4 packages built:
+
+- python311Packages.great-tables
+- python311Packages.great-tables.dist
+- python312Packages.great-tables
+- python312Packages.great-tables.dist

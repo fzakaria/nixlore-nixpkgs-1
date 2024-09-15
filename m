@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "judgeNotFound" <judgeNotFound@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] matrix-zulip-bridge: init at 0.4.1
-Date: Sun, 15 Sep 2024 11:25:00 +0000
-Message-ID: <337953.rc1760025429@nixpkgs.nixlore.dev>
-In-Reply-To: <337953@nixpkgs.nixlore.dev>
-References: <337953@nixpkgs.nixlore.dev>
+Date: Sun, 15 Sep 2024 11:27:43 +0000
+Message-ID: <337953.rc1760025969@nixpkgs.nixlore.dev>
+In-Reply-To: <337953.rc1760025429@nixpkgs.nixlore.dev>
+References: <337953@nixpkgs.nixlore.dev> <337953.rc1760025429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337953#discussion_r1760025429
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337953#discussion_r1760025969
+X-GitHub-Login: judgeNotFound
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  buildInputs = with python3Packages; [
 > +    setuptools
 
-Just ask for clarification, this isn't working in `build-system` or `dependencies`?
+I'm not sure what you mean. Do you mean that we could also use `dependencies = [ ... ]`?

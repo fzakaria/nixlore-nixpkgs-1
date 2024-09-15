@@ -1,17 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libselinux: 3.6 -> 3.7
-Date: Sun, 15 Sep 2024 14:01:04 +0000
-Message-ID: <341765.r2305367583@nixpkgs.nixlore.dev>
-In-Reply-To: <341765@nixpkgs.nixlore.dev>
-References: <341765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: fix regress tests after tzdata update
+Date: Sun, 15 Sep 2024 14:01:48 +0000
+Message-ID: <342026.c2351606683@nixpkgs.nixlore.dev>
+In-Reply-To: <342026@nixpkgs.nixlore.dev>
+References: <342026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341765#pullrequestreview-2305367583
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342026#issuecomment-2351606683
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Applying the patch from github via fetchurl is not possible, because the upstream patch includes some doc changes, which cause our build to fail.
 
-Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
+We can't use `fetchpatch`'s `exclude` argument?

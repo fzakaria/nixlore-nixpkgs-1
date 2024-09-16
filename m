@@ -1,24 +1,19 @@
-From: "archer-65" <archer-65@users.noreply.github.com>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rust 1.80.0 breaks some packages
-Date: Mon, 16 Sep 2024 11:31:42 +0000
-Message-ID: <332957.c2352662997@nixpkgs.nixlore.dev>
-In-Reply-To: <332957@nixpkgs.nixlore.dev>
-References: <332957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fyi: init at 1.0.4
+Date: Mon, 16 Sep 2024 15:15:07 +0000
+Message-ID: <332964.c2353211873@nixpkgs.nixlore.dev>
+In-Reply-To: <332964@nixpkgs.nixlore.dev>
+References: <332964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332957#issuecomment-2352662997
-X-GitHub-Login: archer-65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332964#issuecomment-2353211873
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais 
+Result of `nixpkgs-review pr 332964` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- mpris-notifier :: https://github.com/NixOS/nixpkgs/pull/340897
-- sn0int :: https://github.com/NixOS/nixpkgs/pull/342093
-- svdtools :: https://github.com/NixOS/nixpkgs/pull/333760
-- lorri :: https://github.com/NixOS/nixpkgs/pull/335154
-- rathole :: https://github.com/NixOS/nixpkgs/pull/337095
-- rune-languageserver :: https://github.com/NixOS/nixpkgs/pull/340336
-- cargo-semver-checks :: https://github.com/NixOS/nixpkgs/pull/334718
-- garage :: https://github.com/NixOS/nixpkgs/pull/335280
+  1 package built:
+
+- fyi

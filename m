@@ -1,27 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresql: improve fake pg_config in default output
-Date: Mon, 16 Sep 2024 20:02:12 +0000
-Message-ID: <341421.rc1761805145@nixpkgs.nixlore.dev>
-In-Reply-To: <341421.rc1760323453@nixpkgs.nixlore.dev>
-References: <341421@nixpkgs.nixlore.dev> <341421.rc1760323453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] modules/virtualisation: add shared options, merge various diskSize options
+Date: Mon, 16 Sep 2024 20:02:58 +0000
+Message-ID: <341058.rc1761806176@nixpkgs.nixlore.dev>
+In-Reply-To: <341058@nixpkgs.nixlore.dev>
+References: <341058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341421#discussion_r1761805145
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341058#discussion_r1761806176
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-> @@ -188,10 +188,17 @@ let
-> [...]
-> -        exit 1
-> +        my_path="$(readlink -f -- "$0")"
-> +        on_path="$(readlink -f -- "$(which pg_config)")"
-> +        if [[ "$my_path" == "$on_path" ]]; then
-> +          echo The real pg_config can be found in the -dev output.
-> +          exit 1
-> +        else
-> +          # There is a different pg_config in PATH, let's call this instead.
+> diff --git a/nixos/modules/virtualisation/virtualisation-options.nix b/nixos/modules/virtualisation/virtualisation-options.nix
 
-Ah, I confirmed it works on master that way, instead. Builds fine!
+Why is this an attrset containing a module instead of just a module? Couldn't this just be a normal module?

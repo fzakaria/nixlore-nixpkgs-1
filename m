@@ -1,27 +1,427 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING.md: document review request channels
-Date: Mon, 16 Sep 2024 21:47:58 +0000
-Message-ID: <342287.rc1762004582@nixpkgs.nixlore.dev>
-In-Reply-To: <342287.rc1761989534@nixpkgs.nixlore.dev>
-References: <342287@nixpkgs.nixlore.dev> <342287.rc1761989534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] luaPackages/vimPlugins: update on 2024-09-16
+Date: Mon, 16 Sep 2024 21:48:48 +0000
+Message-ID: <342196.c2354087057@nixpkgs.nixlore.dev>
+In-Reply-To: <342196@nixpkgs.nixlore.dev>
+References: <342196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342287#discussion_r1762004582
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342196#issuecomment-2354087057
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -301,6 +301,17 @@ To manually create a backport pull request, follow [the standard pull request pr
-> [...]
->    This way maintainers can keep track of missing backports easier.
->  
-> +## How to request review of pull requests
-> +[pr-review-request]: #how-to-request-review-of-pull-requests
-> +
-> +Due to the large number of pull requests that need to be handled, some of them may be overlooked by the reviewer, may not receive feedback after completing the requested changes, or may be ignored by committers and remain unmerged for a long time. You can remedy this situation but notifying reviewers and committers through the following channels:
-> +
-> +- [NixOS Discourse: PRs ready for review](https://discourse.nixos.org/t/prs-ready-for-review/3032) for pull requests not yet receiving any reviews, already approved or made requested changes.
+Result of `nixpkgs-review pr 342196` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I've been toying with the idea of recommending RSSHub to subscribe to [pull](https://docs.rsshub.app/routes/programming#repo-pull-requests) and [issue](https://docs.rsshub.app/routes/programming#repo-issues) labels
+  30 packages marked as broken and skipped:
+
+- lua51Packages.digestif
+- lua52Packages.digestif
+- lua52Packages.gitsigns-nvim
+- lua52Packages.neotest
+- lua52Packages.nfd
+- lua52Packages.telescope-manix
+- lua52Packages.telescope-nvim
+- lua53Packages.gitsigns-nvim
+- lua53Packages.neotest
+- lua53Packages.nfd
+- lua53Packages.telescope-manix
+- lua53Packages.telescope-nvim
+- lua54Packages.gitsigns-nvim
+- lua54Packages.http
+- lua54Packages.lush-nvim
+- lua54Packages.neotest
+- lua54Packages.nfd
+- lua54Packages.plenary-nvim
+- lua54Packages.sqlite
+- lua54Packages.telescope-manix
+- lua54Packages.telescope-nvim
+- luaPackages.digestif
+- luaPackages.gitsigns-nvim
+- luaPackages.neotest
+- luaPackages.nfd
+- luaPackages.telescope-manix
+- luaPackages.telescope-nvim
+- luajitPackages.digestif
+- luajitPackages.neotest
+- vimPlugins.sg-nvim
+
+  376 packages built:
+
+- knot-resolver
+- knot-resolver.dev
+- lua51Packages.argparse
+- lua51Packages.busted
+- lua51Packages.compat53
+- lua51Packages.cyan
+- lua51Packages.fzf-lua
+- lua51Packages.fzy
+- lua51Packages.gitsigns-nvim
+- lua51Packages.haskell-tools-nvim
+- lua51Packages.http
+- lua51Packages.llscheck
+- lua51Packages.luacheck
+- lua51Packages.luaprompt
+- lua51Packages.luarocks-build-treesitter-parser
+- lua51Packages.luarocks-build-treesitter-parser-cpp
+- lua51Packages.luasystem
+- lua51Packages.lush-nvim
+- lua51Packages.lz-n
+- lua51Packages.lze
+- lua51Packages.lzn-auto-require
+- lua51Packages.moonscript
+- lua51Packages.neotest
+- lua51Packages.nfd
+- lua51Packages.pathlib-nvim
+- lua51Packages.plenary-nvim
+- lua51Packages.rest-nvim
+- lua51Packages.rocks-config-nvim
+- lua51Packages.rocks-dev-nvim
+- lua51Packages.rocks-git-nvim
+- lua51Packages.rocks-nvim
+- lua51Packages.rtp-nvim
+- lua51Packages.rustaceanvim
+- lua51Packages.sqlite
+- lua51Packages.teal-language-server
+- lua51Packages.telescope-manix
+- lua51Packages.telescope-nvim
+- lua51Packages.tl
+- lua51Packages.tree-sitter-norg
+- lua51Packages.vusted
+- luaPackages.argparse (lua52Packages.argparse)
+- luaPackages.busted (lua52Packages.busted)
+- luaPackages.compat53 (lua52Packages.compat53)
+- luaPackages.cyan (lua52Packages.cyan)
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.fzy (lua52Packages.fzy)
+- luaPackages.haskell-tools-nvim (lua52Packages.haskell-tools-nvim)
+- luaPackages.http (lua52Packages.http)
+- luaPackages.llscheck (lua52Packages.llscheck)
+- luaPackages.luacheck (lua52Packages.luacheck)
+- luaPackages.luaprompt (lua52Packages.luaprompt)
+- luaPackages.luarocks-build-treesitter-parser (lua52Packages.luarocks-build-treesitter-parser)
+- luaPackages.luarocks-build-treesitter-parser-cpp (lua52Packages.luarocks-build-treesitter-parser-cpp)
+- luaPackages.luasystem (lua52Packages.luasystem)
+- luaPackages.lush-nvim (lua52Packages.lush-nvim)
+- luaPackages.lz-n (lua52Packages.lz-n)
+- luaPackages.lzn-auto-require (lua52Packages.lzn-auto-require)
+- luaPackages.moonscript (lua52Packages.moonscript)
+- luaPackages.pathlib-nvim (lua52Packages.pathlib-nvim)
+- luaPackages.plenary-nvim (lua52Packages.plenary-nvim)
+- luaPackages.rest-nvim (lua52Packages.rest-nvim)
+- luaPackages.rocks-config-nvim (lua52Packages.rocks-config-nvim)
+- luaPackages.rocks-dev-nvim (lua52Packages.rocks-dev-nvim)
+- luaPackages.rocks-git-nvim (lua52Packages.rocks-git-nvim)
+- luaPackages.rocks-nvim (lua52Packages.rocks-nvim)
+- luaPackages.rtp-nvim (lua52Packages.rtp-nvim)
+- luaPackages.rustaceanvim (lua52Packages.rustaceanvim)
+- luaPackages.sqlite (lua52Packages.sqlite)
+- luaPackages.teal-language-server (lua52Packages.teal-language-server)
+- luaPackages.tl (lua52Packages.tl)
+- luaPackages.tree-sitter-norg (lua52Packages.tree-sitter-norg)
+- luaPackages.vusted (lua52Packages.vusted)
+- lua53Packages.argparse
+- lua53Packages.busted
+- lua53Packages.compat53
+- lua53Packages.cyan
+- lua53Packages.digestif
+- lua53Packages.fzf-lua
+- lua53Packages.fzy
+- lua53Packages.haskell-tools-nvim
+- lua53Packages.http
+- lua53Packages.llscheck
+- lua53Packages.luacheck
+- lua53Packages.luaprompt
+- lua53Packages.luarocks-build-treesitter-parser
+- lua53Packages.luarocks-build-treesitter-parser-cpp
+- lua53Packages.luasystem
+- lua53Packages.lush-nvim
+- lua53Packages.lz-n
+- lua53Packages.lzn-auto-require
+- lua53Packages.moonscript
+- lua53Packages.pathlib-nvim
+- lua53Packages.plenary-nvim
+- lua53Packages.rest-nvim
+- lua53Packages.rocks-config-nvim
+- lua53Packages.rocks-dev-nvim
+- lua53Packages.rocks-git-nvim
+- lua53Packages.rocks-nvim
+- lua53Packages.rtp-nvim
+- lua53Packages.rustaceanvim
+- lua53Packages.sqlite
+- lua53Packages.teal-language-server
+- lua53Packages.tl
+- lua53Packages.tree-sitter-norg
+- lua53Packages.vusted
+- lua54Packages.argparse
+- lua54Packages.busted
+- lua54Packages.compat53
+- lua54Packages.cyan
+- lua54Packages.digestif
+- lua54Packages.fzf-lua
+- lua54Packages.fzy
+- lua54Packages.haskell-tools-nvim
+- lua54Packages.llscheck
+- lua54Packages.luacheck
+- lua54Packages.luaprompt
+- lua54Packages.luarocks-build-treesitter-parser
+- lua54Packages.luarocks-build-treesitter-parser-cpp
+- lua54Packages.luasystem
+- lua54Packages.lz-n
+- lua54Packages.lzn-auto-require
+- lua54Packages.moonscript
+- lua54Packages.pathlib-nvim
+- lua54Packages.rest-nvim
+- lua54Packages.rocks-config-nvim
+- lua54Packages.rocks-dev-nvim
+- lua54Packages.rocks-git-nvim
+- lua54Packages.rocks-nvim
+- lua54Packages.rtp-nvim
+- lua54Packages.rustaceanvim
+- lua54Packages.teal-language-server
+- lua54Packages.tl
+- lua54Packages.tree-sitter-norg
+- lua54Packages.vusted
+- luajitPackages.argparse
+- luajitPackages.busted
+- luajitPackages.compat53
+- luajitPackages.cyan
+- luajitPackages.fzf-lua
+- luajitPackages.fzy
+- luajitPackages.gitsigns-nvim
+- luajitPackages.haskell-tools-nvim
+- luajitPackages.http
+- luajitPackages.llscheck
+- luajitPackages.luacheck
+- luajitPackages.luaprompt
+- luajitPackages.luarocks-build-treesitter-parser
+- luajitPackages.luarocks-build-treesitter-parser-cpp
+- luajitPackages.luasystem
+- luajitPackages.lush-nvim
+- luajitPackages.lz-n
+- luajitPackages.lze
+- luajitPackages.lzn-auto-require
+- luajitPackages.moonscript
+- luajitPackages.nfd
+- luajitPackages.pathlib-nvim
+- luajitPackages.plenary-nvim
+- luajitPackages.rest-nvim
+- luajitPackages.rocks-config-nvim
+- luajitPackages.rocks-dev-nvim
+- luajitPackages.rocks-git-nvim
+- luajitPackages.rocks-nvim
+- luajitPackages.rtp-nvim
+- luajitPackages.rustaceanvim
+- luajitPackages.sqlite
+- luajitPackages.teal-language-server
+- luajitPackages.telescope-manix
+- luajitPackages.telescope-nvim
+- luajitPackages.tl
+- luajitPackages.tree-sitter-norg
+- luajitPackages.vusted
+- mpvScripts.mpv-webm
+- nelua
+- nvimpager
+- rehex
+- tests.writers.simple.luaNoLibs
+- vimPlugins.ChatGPT-nvim
+- vimPlugins.CopilotChat-nvim
+- vimPlugins.LeaderF
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.YouCompleteMe
+- vimPlugins.advanced-git-search-nvim
+- vimPlugins.aerial-nvim
+- vimPlugins.alpha-nvim
+- vimPlugins.astrotheme
+- vimPlugins.auto-session
+- vimPlugins.autosave-nvim
+- vimPlugins.avante-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.catppuccin-nvim
+- vimPlugins.cmake-tools-nvim
+- vimPlugins.cmp-ai
+- vimPlugins.cmp-clippy
+- vimPlugins.cmp-dap
+- vimPlugins.cmp-fuzzy-buffer
+- vimPlugins.cmp-fuzzy-path
+- vimPlugins.cmp-git
+- vimPlugins.cmp-npm
+- vimPlugins.cmp-pandoc-nvim
+- vimPlugins.cmp-snippy
+- vimPlugins.cmp-tabnine
+- vimPlugins.cmp_yanky
+- vimPlugins.codeium-nvim
+- vimPlugins.codeium-vim
+- vimPlugins.competitest-nvim
+- vimPlugins.compiler-explorer-nvim
+- vimPlugins.compiler-nvim
+- vimPlugins.completion-treesitter
+- vimPlugins.conform-nvim
+- vimPlugins.copilot-lua
+- vimPlugins.coq_nvim
+- vimPlugins.crates-nvim
+- vimPlugins.csharpls-extended-lsp-nvim
+- vimPlugins.cyberdream-nvim
+- vimPlugins.ddc-filter-matcher_head
+- vimPlugins.ddc-filter-sorter_rank
+- vimPlugins.ddc-source-lsp
+- vimPlugins.ddc-ui-native
+- vimPlugins.ddc-ui-pum
+- vimPlugins.ddc-vim
+- vimPlugins.denops-vim
+- vimPlugins.diagram-nvim
+- vimPlugins.diffview-nvim
+- vimPlugins.executor-nvim
+- vimPlugins.fuzzy-nvim
+- vimPlugins.fzf-lua
+- vimPlugins.git-blame-nvim
+- vimPlugins.git-worktree-nvim
+- vimPlugins.gitlinker-nvim
+- vimPlugins.gitsigns-nvim
+- vimPlugins.glance-nvim
+- vimPlugins.go-nvim
+- vimPlugins.grug-far-nvim
+- vimPlugins.hardhat-nvim
+- vimPlugins.harpoon
+- vimPlugins.harpoon2
+- vimPlugins.haskell-scope-highlighting-nvim
+- vimPlugins.haskell-snippets-nvim
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.headlines-nvim
+- vimPlugins.idris2-nvim
+- vimPlugins.image-nvim
+- vimPlugins.lazy-lsp-nvim
+- vimPlugins.lean-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.limelight-vim
+- vimPlugins.lir-nvim
+- vimPlugins.live-command-nvim
+- vimPlugins.lsp_signature-nvim
+- vimPlugins.lspkind-nvim
+- vimPlugins.luasnip
+- vimPlugins.lz-n
+- vimPlugins.lze
+- vimPlugins.lzn-auto-require
+- vimPlugins.markview-nvim
+- vimPlugins.mason-lspconfig-nvim
+- vimPlugins.mini-nvim
+- vimPlugins.molten-nvim
+- vimPlugins.monokai-pro-nvim
+- vimPlugins.multicursors-nvim
+- vimPlugins.neo-tree-nvim
+- vimPlugins.neoconf-nvim
+- vimPlugins.neogit
+- vimPlugins.neorg
+- vimPlugins.neotest
+- vimPlugins.neotest-gradle
+- vimPlugins.neotest-gtest
+- vimPlugins.neotest-haskell
+- vimPlugins.neotest-playwright
+- vimPlugins.neotest-plenary
+- vimPlugins.nfnl
+- vimPlugins.night-owl-nvim
+- vimPlugins.nlsp-settings-nvim
+- vimPlugins.noice-nvim
+- vimPlugins.none-ls-nvim
+- vimPlugins.nui-nvim
+- vimPlugins.null-ls-nvim
+- vimPlugins.nvchad
+- vimPlugins.nvim-autopairs
+- vimPlugins.nvim-coverage
+- vimPlugins.nvim-dap
+- vimPlugins.nvim-dap-python
+- vimPlugins.nvim-dap-rr
+- vimPlugins.nvim-dap-ui
+- vimPlugins.nvim-dbee
+- vimPlugins.nvim-genghis
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-navbuddy
+- vimPlugins.nvim-navic
+- vimPlugins.nvim-snippy
+- vimPlugins.nvim-spectre
+- vimPlugins.nvim-spider
+- vimPlugins.nvim-teal-maker
+- vimPlugins.nvim-tree-lua
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-context
+- vimPlugins.nvim-treesitter-parsers.glsl
+- vimPlugins.nvim-treesitter-parsers.gomod
+- vimPlugins.nvim-treesitter-parsers.hlsl
+- vimPlugins.nvim-treesitter-parsers.hurl
+- vimPlugins.nvim-treesitter-parsers.latex
+- vimPlugins.nvim-treesitter-parsers.markdown
+- vimPlugins.nvim-treesitter-parsers.markdown_inline
+- vimPlugins.nvim-treesitter-parsers.perl
+- vimPlugins.nvim-treesitter-parsers.r
+- vimPlugins.nvim-treesitter-parsers.scala
+- vimPlugins.nvim-treesitter-parsers.slang
+- vimPlugins.nvim-treesitter-parsers.v
+- vimPlugins.nvim-treesitter-refactor
+- vimPlugins.nvim-various-textobjs
+- vimPlugins.nvim-web-devicons
+- vimPlugins.obsidian-nvim
+- vimPlugins.octo-nvim
+- vimPlugins.oil-nvim
+- vimPlugins.ollama-nvim
+- vimPlugins.orgmode
+- vimPlugins.otter-nvim
+- vimPlugins.overseer-nvim
+- vimPlugins.persisted-nvim
+- vimPlugins.playground
+- vimPlugins.plenary-nvim
+- vimPlugins.qmk-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.render-markdown
+- vimPlugins.rest-nvim
+- vimPlugins.rocks-config-nvim
+- vimPlugins.rocks-nvim
+- vimPlugins.roslyn-nvim
+- vimPlugins.rtp-nvim
+- vimPlugins.rustaceanvim
+- vimPlugins.scnvim
+- vimPlugins.smart-open-nvim
+- vimPlugins.smart-splits-nvim
+- vimPlugins.ssr
+- vimPlugins.startup-nvim
+- vimPlugins.supermaven-nvim
+- vimPlugins.tabby-nvim
+- vimPlugins.telescope-cheat-nvim
+- vimPlugins.telescope-file-browser-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-manix
+- vimPlugins.telescope-media-files-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.telescope-symbols-nvim
+- vimPlugins.telescope-undo-nvim
+- vimPlugins.telescope-z-nvim
+- vimPlugins.telescope-zf-native-nvim
+- vimPlugins.telescope-zoxide
+- vimPlugins.tiny-inline-diagnostic-nvim
+- vimPlugins.todo-comments-nvim
+- vimPlugins.triptych-nvim
+- vimPlugins.typescript-tools-nvim
+- vimPlugins.ultimate-autopair-nvim
+- vimPlugins.unison
+- vimPlugins.vifm-vim
+- vimPlugins.vim-elixir
+- vimPlugins.vim-html-template-literals
+- vimPlugins.vim-matchup
+- vimPlugins.vim-pets
+- vimPlugins.vim-pluto
+- vimPlugins.vim-puppet
+- vimPlugins.vim-shellcheck
+- vimPlugins.vim-tmux-navigator
+- vimPlugins.vim-tpipeline
+- vimPlugins.vimade
+- vimPlugins.vimtex
+- vimPlugins.wiki-vim
+- vimPlugins.wtf-nvim
+- vimPlugins.yazi-nvim
+- vimPlugins.zarchive-vim-fsharp
+- vimPlugins.zenbones-nvim
+- vimPluginsUpdater

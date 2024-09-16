@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "timon-schelling" <timon-schelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtorrent: 0.9.8-unstable-2024-08-31 -> 0.9.8-unstable-2024-09-07
-Date: Mon, 16 Sep 2024 07:31:16 +0000
-Message-ID: <342224.merged.1726471876@nixpkgs.nixlore.dev>
-In-Reply-To: <342224@nixpkgs.nixlore.dev>
-References: <342224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tere: 1.5.1-unstable-2024-04-01 -> v1.6.0
+Date: Mon, 16 Sep 2024 07:34:16 +0000
+Message-ID: <342160.c2352201393@nixpkgs.nixlore.dev>
+In-Reply-To: <342160@nixpkgs.nixlore.dev>
+References: <342160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342224
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342160#issuecomment-2352201393
+X-GitHub-Login: timon-schelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b451fa683f66d6fa21c58a5897ea5b0f5bcd62bb.
+> Personally when I'm unsure, I make a new branch and `git cherry-pick <old>`. Now that I think about it, I bet `git commit --amend` would work and be easier, but I haven't tested it yet.
+
+I used --amend, I don't know how that can lead to squashing so many commits.

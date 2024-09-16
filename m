@@ -1,19 +1,25 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imgui: add pkgsCross.mingwW64 support
-Date: Mon, 16 Sep 2024 11:49:14 +0000
-Message-ID: <342271.r2306419829@nixpkgs.nixlore.dev>
-In-Reply-To: <342271@nixpkgs.nixlore.dev>
-References: <342271@nixpkgs.nixlore.dev>
+Subject: Package request: ecapture
+Date: Mon, 16 Sep 2024 11:56:24 +0000
+Message-ID: <342280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342271#pullrequestreview-2306419829
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342280
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-LGTM!
+Capture SSL/TLS text content without CA certificate Using eBPF.
 
-Reviewed-by: Frontear <Frontear@users.noreply.github.com>
+**Metadata**
+
+* homepage URL: https://ecapture.cc/
+* source URL: https://github.com/gojue/ecapture
+* license: apache-2.0
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/342280

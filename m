@@ -1,32 +1,27 @@
-From: "rcmlz" <19784049+rcmlz@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wireworld: fix desktopItems exec
-Date: Mon, 16 Sep 2024 16:10:53 +0000
-Message-ID: <342340.patch.7a132bf1c799@nixpkgs.nixlore.dev>
-In-Reply-To: <342340@nixpkgs.nixlore.dev>
-References: <342340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsPackages.gn-mode-from-sources: add maintainer
+Date: Mon, 16 Sep 2024 16:13:02 +0000
+Message-ID: <342253.rc1761448999@nixpkgs.nixlore.dev>
+In-Reply-To: <342253.rc1761318567@nixpkgs.nixlore.dev>
+References: <342253@nixpkgs.nixlore.dev> <342253.rc1761318567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342340/commits/7a132bf1c799e5e25cb7c3969d61ce5830daeba8
-X-GitHub-Login: rcmlz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342253#discussion_r1761448999
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The desktopItem is not working, because the binary is "bin/Wireworld" (Capital W) but in the "share/applications/Wireworld.desktop" it is linked to "wireworld" (small W)
----
- pkgs/games/wireworld/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -17635,6 +17635,13 @@
+> [...]
+>      githubId = 11363539;
+>    };
+> +  rennsax = {
+> +    name = "Bojun Ren";
+> +    email = "bj.ren.coding@outlook.com";
+> +    github = "rennsax";
+> +    githubId = 93167100;
+> +    keys = [ { fingerprint = "9075 CEF8 9850 D261 6599  641A A2C9 36D5 B88C 139C"; } ];
 
-diff --git a/pkgs/games/wireworld/default.nix b/pkgs/games/wireworld/default.nix
-index 2b23144c00b5..00c69cf7d7a9 100644
---- a/pkgs/games/wireworld/default.nix
-+++ b/pkgs/games/wireworld/default.nix
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-   desktopItems = [
-     (makeDesktopItem {
-       name = "Wireworld";
--      exec = pname;
-+      exec = "Wireworld";
-       comment = "";
-       desktopName = "Wireworld";
-       genericName = "Wireworld";
+I guess so.

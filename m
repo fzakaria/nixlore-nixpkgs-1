@@ -1,27 +1,19 @@
-From: "PixelSergey" <PixelSergey@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] meow: init at 2.1.3
-Date: Mon, 16 Sep 2024 16:04:05 +0000
-Message-ID: <342323.rc1761436355@nixpkgs.nixlore.dev>
-In-Reply-To: <342323.rc1761425790@nixpkgs.nixlore.dev>
-References: <342323@nixpkgs.nixlore.dev> <342323.rc1761425790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-melt: 0.1.2 -> 0.1.3
+Date: Mon, 16 Sep 2024 16:04:49 +0000
+Message-ID: <342334.c2353334032@nixpkgs.nixlore.dev>
+In-Reply-To: <342334@nixpkgs.nixlore.dev>
+References: <342334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342323#discussion_r1761436355
-X-GitHub-Login: PixelSergey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342334#issuecomment-2353334032
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/meow/package.nix b/pkgs/by-name/me/meow/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  meow_repo = "meow";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = meow_owner;
-> +    repo = meow_repo;
-> +    rev = version;
-> +    hash = "sha256-PB871c137uxxPaYbV6NB8kECVUrQWTeVz0ciVLHrph4=";
-> +  };
+Result of `nixpkgs-review pr 342334` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The package does not build without the `pname` parameter. Suggestion partially implemented in baff1d
+  1 package built:
+
+- nix-melt

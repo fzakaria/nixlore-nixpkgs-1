@@ -1,31 +1,27 @@
-From: "Aos Dabbagh" <25783780+aos@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc(livebook): Fix small spelling mistake
-Date: Mon, 16 Sep 2024 18:57:08 +0000
-Message-ID: <342373.patch.44a4c266c3ed@nixpkgs.nixlore.dev>
-In-Reply-To: <342373@nixpkgs.nixlore.dev>
-References: <342373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/{assertions,warnings}: implement as tree-like attrs
+Date: Mon, 16 Sep 2024 18:58:43 +0000
+Message-ID: <342372.rc1761701140@nixpkgs.nixlore.dev>
+In-Reply-To: <342372.patch.2f1bfe7b6e9e@nixpkgs.nixlore.dev>
+References: <342372@nixpkgs.nixlore.dev> <342372.patch.2f1bfe7b6e9e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342373/commits/44a4c266c3ed54494a559e22a05a96b14043f44c
-X-GitHub-Login: aos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342372#discussion_r1761701140
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/development/livebook.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
+> @@ -61,11 +61,17 @@ let
+> [...]
+> -  failedAssertions = map (x: x.message) (filter (x: !x.assertion) config.assertions);
+> +  failedAssertions = let
+> +    assertions = lib.collect' (x: builtins.isAttrs x && x ? message && !(x.assertion or true) && (x.enable or false)) config.assertions;
+> +  in map (x: "assertions." + (lib.concatStringsSep "." x.path) + ":\n" + x.value.message) assertions;
+> +
+> +  failedWarnings = let
+> +    warnings = lib.collect' (x: builtins.isAttrs x && x ? message && (x.condition or false) && (x.enable or false)) config.warnings;
+> +  in map (x: "warnings." (lib.concatStringsSep "." x.path) + ":\n" + x.value.message) warnings;
 
-diff --git a/nixos/modules/services/development/livebook.nix b/nixos/modules/services/development/livebook.nix
-index 3861d18e4ab5..ca227e2ad22c 100644
---- a/nixos/modules/services/development/livebook.nix
-+++ b/nixos/modules/services/development/livebook.nix
-@@ -46,7 +46,7 @@ in
-       type = with lib.types; nullOr lib.types.path;
-       default = null;
-       description = ''
--        Additional dnvironment file as defined in {manpage}`systemd.exec(5)`.
-+        Additional environment file as defined in {manpage}`systemd.exec(5)`.
- 
-         Secrets like {env}`LIVEBOOK_PASSWORD` (which is used to specify the
-         password needed to access the livebook site) or {env}`LIVEBOOK_COOKIE`
+These have a bit of a problem at the moment. For a path like `[ "services" "asdf" "thing with spaces" "settings" ]`, it will print `services.asdf.thing with spaces.settings`, while it optimally should've been `services.asdf."thing with spaces".settings`. I'm not sure if it would be reasonable to add a function `showPath :: [String] -> String` to either `lib.strings` or `lib.attrsets`, or maybe we have something like it already?

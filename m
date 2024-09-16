@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinny-unwrapped, cinny-desktop: 4.1.0 -> 4.2.1
-Date: Mon, 16 Sep 2024 15:31:18 +0000
-Message-ID: <341229.merged.1726500678@nixpkgs.nixlore.dev>
-In-Reply-To: <341229@nixpkgs.nixlore.dev>
-References: <341229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] halloy: 2024.08 -> 2024.11
+Date: Mon, 16 Sep 2024 15:48:44 +0000
+Message-ID: <341510.r2307064755@nixpkgs.nixlore.dev>
+In-Reply-To: <341510@nixpkgs.nixlore.dev>
+References: <341510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341229
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341510#pullrequestreview-2307064755
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e4ee16ddd2b62d7e8a10ae44a9aa6e80964f1e3.
+Approved.
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

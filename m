@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite, sqlite-analyzer: 3.46.0 -> 3.46.1
-Date: Mon, 16 Sep 2024 21:22:41 +0000
-Message-ID: <335207.c2354055805@nixpkgs.nixlore.dev>
-In-Reply-To: <335207@nixpkgs.nixlore.dev>
-References: <335207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librsvg: 2.58.2 -> 2.58.3
+Date: Mon, 16 Sep 2024 21:22:42 +0000
+Message-ID: <335524.c2354055820@nixpkgs.nixlore.dev>
+In-Reply-To: <335524@nixpkgs.nixlore.dev>
+References: <335524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335207#issuecomment-2354055805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335524#issuecomment-2354055820
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

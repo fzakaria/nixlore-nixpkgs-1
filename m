@@ -1,33 +1,19 @@
-From: "mdehollander" <mdehollander@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: Mailspring 1.13.3 -> 1.14.0
-Date: Mon, 16 Sep 2024 08:09:06 +0000
-Message-ID: <342232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.plugwise: 1.3.1 -> 1.4.0
+Date: Mon, 16 Sep 2024 08:10:01 +0000
+Message-ID: <342108.r2305989920@nixpkgs.nixlore.dev>
+In-Reply-To: <342108@nixpkgs.nixlore.dev>
+References: <342108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342232
-X-GitHub-Login: mdehollander
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342108#pullrequestreview-2305989920
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Approved.
 
-Steps to reproduce the behavior:
-1. build *X*
+Change looks good to me.
 
-### Build log
-https://r.ryantm.com/log/mailspring/2024-09-15.log
-
-```
-Hashes equal; no update necessary
-```
-
-### Additional context
-
-the @r-ryantm bot detected a new release, but it did not create a new nix package. 
-
-### Notify maintainers
-@toschmidt
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/342232
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

@@ -1,19 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] package overrides using a mini module system
-Date: Mon, 16 Sep 2024 11:20:33 +0000
-Message-ID: <312432.c2352641467@nixpkgs.nixlore.dev>
-In-Reply-To: <312432@nixpkgs.nixlore.dev>
-References: <312432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libsForQt5.qwt: 6.2.0 -> 6.3.0
+Date: Mon, 16 Sep 2024 13:46:15 +0000
+Message-ID: <312289.c2352972179@nixpkgs.nixlore.dev>
+In-Reply-To: <312289@nixpkgs.nixlore.dev>
+References: <312289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312432#issuecomment-2352641467
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312289#issuecomment-2352972179
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Steam does this for instance:
-
-https://github.com/NixOS/nixpkgs/blob/8c9630d265fa4665bd2ad86e39eadcb930470544/nixos/modules/programs/steam.nix#L45-L65
-
-As you can see, it also needs to take great care of overriding in a composable manner but that's only necessary when composing values of arguments; composing top-level arguments themselves without "deeper" values is trivial.
+Testing once again gplates build. Should be good to go now that https://github.com/gnuradio/gnuradio/releases/tag/v3.10.11.0 is updated in Nixpkgs.

@@ -1,34 +1,17 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] meow: init at 2.1.3
-Date: Mon, 16 Sep 2024 15:54:34 +0000
-Message-ID: <342323.rc1761422133@nixpkgs.nixlore.dev>
-In-Reply-To: <342323.patch.bfdf2d54fc10@nixpkgs.nixlore.dev>
-References: <342323@nixpkgs.nixlore.dev> <342323.patch.bfdf2d54fc10@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libaom,libvmaf: pin to GCC 13 on aarch64
+Date: Mon, 16 Sep 2024 15:56:20 +0000
+Message-ID: <342306.r2307081453@nixpkgs.nixlore.dev>
+In-Reply-To: <342306@nixpkgs.nixlore.dev>
+References: <342306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342323#discussion_r1761422133
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342306#pullrequestreview-2307081453
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/meow/package.nix b/pkgs/by-name/me/meow/package.nix
-> @@ -0,0 +1,36 @@
-> +{
-> +  config,
-> +  pkgs,
-> +  lib,
-> +  fetchFromGitHub,
-> +  rustPlatform,
-> +  ...
-> +}:
+Approved.
 
-The additional arguments (`pkgs`, `config`, `...`) are not used and should be removed.
-
-```suggestion
-{
-  lib,
-  fetchFromGitHub,
-  rustPlatform,
-}:
-```
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>

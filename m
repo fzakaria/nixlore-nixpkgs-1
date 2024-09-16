@@ -1,36 +1,25 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] geo-activity-playground: init and init several deps for it
-Date: Mon, 16 Sep 2024 21:21:40 +0000
-Message-ID: <277386.c2354054832@nixpkgs.nixlore.dev>
+Date: Mon, 16 Sep 2024 21:23:36 +0000
+Message-ID: <277386.c2354056690@nixpkgs.nixlore.dev>
 In-Reply-To: <277386@nixpkgs.nixlore.dev>
 References: <277386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277386#issuecomment-2354054832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277386#issuecomment-2354056690
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 277386` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  18 packages built:
-
-- geo-activity-playground
-- geo-activity-playground.dist
-- python311Packages.fitdecode
-- python311Packages.fitdecode.dist
-- python311Packages.vegafusion
-- python311Packages.vegafusion-embed
-- python311Packages.vegafusion-embed.dist
-- python311Packages.vegafusion.dist
-- python311Packages.vl-convert-python
-- python311Packages.vl-convert-python.dist
-- python312Packages.fitdecode
-- python312Packages.fitdecode.dist
-- python312Packages.vegafusion
-- python312Packages.vegafusion-embed
-- python312Packages.vegafusion-embed.dist
-- python312Packages.vegafusion.dist
-- python312Packages.vl-convert-python
-- python312Packages.vl-convert-python.dist
+```sh
+$ results/geo-activity-playground/bin/geo-activity-playground -h
+Traceback (most recent call last):
+  File "/nix/store/l3wfljsrn4jna6xzajwm5qvcy1lc916l-python3.11-numpy-1.26.4/lib/python3.11/site-packages/numpy/core/__init__.py", line 24, in <module>
+    from . import multiarray
+  File "/nix/store/l3wfljsrn4jna6xzajwm5qvcy1lc916l-python3.11-numpy-1.26.4/lib/python3.11/site-packages/numpy/core/multiarray.py", line 10, in <module>
+    from . import overrides
+  File "/nix/store/l3wfljsrn4jna6xzajwm5qvcy1lc916l-python3.11-numpy-1.26.4/lib/python3.11/site-packages/numpy/core/overrides.py", line 8, in <module>
+    from numpy.core._multiarray_umath import (
+ModuleNotFoundError: No module named 'numpy.core._multiarray_umath'
+```

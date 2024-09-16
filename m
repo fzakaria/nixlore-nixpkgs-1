@@ -1,17 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sql-studio: init at 0.1.27
-Date: Mon, 16 Sep 2024 22:25:06 +0000
-Message-ID: <341807.r2307940578@nixpkgs.nixlore.dev>
-In-Reply-To: <341807@nixpkgs.nixlore.dev>
-References: <341807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Emacs: use --replace-warn instead of deprecated --replace
+Date: Mon, 16 Sep 2024 22:28:57 +0000
+Message-ID: <341656.c2354140186@nixpkgs.nixlore.dev>
+In-Reply-To: <341656@nixpkgs.nixlore.dev>
+References: <341656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341807#pullrequestreview-2307940578
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341656#issuecomment-2354140186
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+I am "duplicating" it at https://github.com/NixOS/nixpkgs/pull/342408 in order to split the probable mass-rebuild thing.

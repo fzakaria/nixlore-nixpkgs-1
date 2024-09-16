@@ -1,42 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imgproxy: 3.25.0 -> 3.26.0
-Date: Mon, 16 Sep 2024 17:35:20 +0000
-Message-ID: <342359.patch.459587eaa309@nixpkgs.nixlore.dev>
-In-Reply-To: <342359@nixpkgs.nixlore.dev>
-References: <342359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/doc: recommend usage of `--use-remote-sudo` when switching configurations
+Date: Mon, 16 Sep 2024 17:36:57 +0000
+Message-ID: <342338.rc1761583532@nixpkgs.nixlore.dev>
+In-Reply-To: <342338.patch.8bf0396bf6c6@nixpkgs.nixlore.dev>
+References: <342338@nixpkgs.nixlore.dev> <342338.patch.8bf0396bf6c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342359/commits/459587eaa3092e8c44b85e3b71cc2cf40886112d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342338#discussion_r1761583532
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/imgproxy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/doc/manual/installation/changing-config.chapter.md b/nixos/doc/manual/installation/changing-config.chapter.md
+> @@ -19,14 +20,16 @@ user services.
+> [...]
+>  
+>  ::: {.warning}
+> -These commands must be executed as root, so you should either run them
+> -from a root shell or by prefixing them with `sudo -i`.
+> +Applying a configuration must be executed by the root user, so you should run
+> +commands that apply configurations (`switch`, `boot`) with the
+> +`--use-remote-sudo` flag, or as the root user by prefixing the command with
+> +`sudo -E`.
 
-diff --git a/pkgs/servers/imgproxy/default.nix b/pkgs/servers/imgproxy/default.nix
-index 5388376720c9..c410264726e8 100644
---- a/pkgs/servers/imgproxy/default.nix
-+++ b/pkgs/servers/imgproxy/default.nix
-@@ -3,16 +3,16 @@
- 
- buildGoModule rec {
-   pname = "imgproxy";
--  version = "3.25.0";
-+  version = "3.26.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
--    hash = "sha256-TkfyhePilOwuW6+MtTqYUYvpP/FnFhpsHt2APMFNbvo=";
-+    hash = "sha256-sjgSbKKTUq6HL7QZ3LNU1Eo+2n/KnlY7Yt80lXAR26k=";
-     rev = "v${version}";
-   };
- 
--  vendorHash = "sha256-LlVZRHotJcHtgeGXIDnbIwpO8iCrBB8nXBnqzHcrJWk=";
-+  vendorHash = "sha256-YxZuAo8l3fhCGCEQVPzKeVdL7i4jWe8rZ5pILI4NVP4=";
- 
-   nativeBuildInputs = [ pkg-config gobject-introspection ];
- 
+this is just an example, feel free to write it in a better way
+```suggestion
+Applying a configuration must be executed by the root user, so you should run
+commands that apply configurations (`switch`, `boot`) with the confusingly named
+`--use-remote-sudo` flag, which runs the activation script with elevated permissions (regardless of whether or not it is remote).
+
+Alternatively run the command as root while preserving user env vars by prefixing the command with `sudo -E`.
+```

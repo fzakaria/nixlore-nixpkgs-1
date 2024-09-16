@@ -1,15 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "raylas" <raylas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devcontainer: 0.65.0 -> 0.71.0
-Date: Mon, 16 Sep 2024 21:13:34 +0000
-Message-ID: <342341.c2354045247@nixpkgs.nixlore.dev>
-In-Reply-To: <342341@nixpkgs.nixlore.dev>
-References: <342341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wstunnel: exclude TLS arguments when `enableHTTPS` is false
+Date: Mon, 16 Sep 2024 21:14:06 +0000
+Message-ID: <342203.rc1761973135@nixpkgs.nixlore.dev>
+In-Reply-To: <342203.rc1761768700@nixpkgs.nixlore.dev>
+References: <342203@nixpkgs.nixlore.dev> <342203.rc1761768700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342341#issuecomment-2354045247
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342203#discussion_r1761973135
+X-GitHub-Login: raylas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please amend commit message to `devcontainer: 0.65.0 -> 0.71.0`, otherwise LGTM.
+> diff --git a/nixos/modules/services/networking/wstunnel.nix b/nixos/modules/services/networking/wstunnel.nix
+> @@ -316,13 +316,19 @@ let
+> [...]
+> +                  (
+> +                    lib.optionalAttrs (enableHTTPS) {
+> +                      tls-certificate =
+> +                        if useACMEHost != null then "${certConfig.directory}/fullchain.pem" else "${tlsCertificate}";
+> +                      tls-private-key = if useACMEHost != null then "${certConfig.directory}/key.pem" else "${tlsKey}";
+> +                    }
+> +                    // extraArgs
+> +                  )
+
+Nice, I like this suggestion. Will implement and re-tag you!

@@ -1,53 +1,58 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] musescore: use wrapGAppsHook3 on Linux
-Date: Mon, 16 Sep 2024 12:35:37 +0000
-Message-ID: <342296@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] musescore: use wrapGAppsHook3 on Linux
+Date: Mon, 16 Sep 2024 12:35:38 +0000
+Message-ID: <342296.patch.87512e3a053a@nixpkgs.nixlore.dev>
+In-Reply-To: <342296@nixpkgs.nixlore.dev>
+References: <342296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342296/commits/87512e3a053ad5ce849937f1834e24099cf0cb92
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Since https://github.com/musescore/MuseScore/pull/13847/commits/685ac998 GTK3 is needed for file dialogs.
+Since https://github.com/musescore/MuseScore/pull/13847/commits/685ac998
+GTK3 is needed for file dialogs.
 
 Without this MuseScores crashes when I do File -> Open
-
-/cc @doronbehar
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/musescore/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342296
-base-commit: 989bc023bc8f16959bd3ec182ab581c307ec1844
+diff --git a/pkgs/applications/audio/musescore/default.nix b/pkgs/applications/audio/musescore/default.nix
+index fbfc50a1a684..3777bee0033d 100644
+--- a/pkgs/applications/audio/musescore/default.nix
++++ b/pkgs/applications/audio/musescore/default.nix
+@@ -3,6 +3,7 @@
+ , fetchFromGitHub
+ , fetchpatch
+ , cmake
++, wrapGAppsHook3
+ , wrapQtAppsHook
+ , pkg-config
+ , ninja
+@@ -101,6 +102,10 @@ in stdenv'.mkDerivation (finalAttrs: {
+     qttools
+     pkg-config
+     ninja
++  ] ++ lib.optionals stdenv.isLinux [
++    # Since https://github.com/musescore/MuseScore/pull/13847/commits/685ac998
++    # GTK3 is needed for file dialogs.
++    wrapGAppsHook3
+   ];
+ 
+   buildInputs = [
+@@ -140,6 +145,12 @@ in stdenv'.mkDerivation (finalAttrs: {
+     ln -s $out/Applications/mscore.app/Contents/MacOS/mscore $out/bin/mscore
+   '';
+ 
++  # Move gapps wrapper args to qt wrapper args to make a single wrapper (#78792).
++  dontWrapGApps = stdenv.isLinux;
++  preFixup = lib.optionalString stdenv.isLinux ''
++    qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  '';
++
+   # Don't run bundled upstreams tests, as they require a running X window system.
+   doCheck = false;
+ 

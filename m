@@ -1,23 +1,27 @@
-From: "cizra" <cizra@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tome2: 2.4 -> 2.4-unstable-2025-02-17
-Date: Mon, 16 Sep 2024 09:30:14 +0000
-Message-ID: <338189.rc1760817186@nixpkgs.nixlore.dev>
-In-Reply-To: <338189.rc1760694447@nixpkgs.nixlore.dev>
-References: <338189@nixpkgs.nixlore.dev> <338189.rc1760694447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fscryptctl: 1.0.0 -> 1.2.0
+Date: Mon, 16 Sep 2024 10:57:34 +0000
+Message-ID: <338344.rc1760936408@nixpkgs.nixlore.dev>
+In-Reply-To: <338344.patch.840e9ca127fe@nixpkgs.nixlore.dev>
+References: <338344@nixpkgs.nixlore.dev> <338344.patch.840e9ca127fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338189#discussion_r1760817186
-X-GitHub-Login: cizra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338344#discussion_r1760936408
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/tome2/default.nix b/pkgs/games/tome2/default.nix
-> @@ -17,13 +17,13 @@ let
+> diff --git a/pkgs/by-name/fs/fscryptctl/package.nix b/pkgs/by-name/fs/fscryptctl/package.nix
+> @@ -1,21 +1,28 @@
+> [...]
+> +{
+> +  lib,
+> +  stdenv,
+> +  fetchFromGitHub,
+> +  pandoc,
+> +}:
 >  
->  in stdenv.mkDerivation {
->    inherit pname;
-> -  version = "2.4";
-> +  version = "2.4-unstable-2023-02-10";
+>  stdenv.mkDerivation rec {
 
-I already made this change, but I forgot it in my Git index :)
+maybe we could take the opportunity to switch finalAttrs

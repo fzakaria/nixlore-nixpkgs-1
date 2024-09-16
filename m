@@ -1,19 +1,37 @@
-From: "BashBandito" <BashBandito@users.noreply.github.com>
+From: "detroyejr" <detroyejr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Plex-Desktop: Clicking sign-in or sign-up does nothing.
-Date: Mon, 16 Sep 2024 02:56:23 +0000
-Message-ID: <341968.c2351943146@nixpkgs.nixlore.dev>
+Date: Mon, 16 Sep 2024 03:21:02 +0000
+Message-ID: <341968.c2351957987@nixpkgs.nixlore.dev>
 In-Reply-To: <341968@nixpkgs.nixlore.dev>
 References: <341968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341968#issuecomment-2351943146
-X-GitHub-Login: BashBandito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341968#issuecomment-2351957987
+X-GitHub-Login: detroyejr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @detroyejr 
+A quick test seems to confirm that setting `xdg.portal.xdgOpenUsePortal` to `false` prevented plex from opening links  (after a reboot). Switching back to true causes them to work again. Does using and enabling that setting have any effect for you?
 
-Actually, I'm using KDE Plasma 6 while experiencing this issue. 
+Here's my full kde specific settings with working links, but xdgOpenUsePortal is mostly likely the setting you need.
+```
+{ pkgs, ... }:
+{
+  services = {
+    displayManager.sddm.enable = true;
+    desktopManager.plasma6.enable = true;
+    xserver = {
+      enable = true;
+    };
 
-Let me know if there's anything I can do to help you further investigate this.
+  };
+
+  xdg.portal.enable = true;
+  xdg.portal.xdgOpenUsePortal = true;
+  xdg.portal.extraPortals = [
+    pkgs.xdg-desktop-portal-kde
+    pkgs.xdg-desktop-portal-gtk
+  ];
+}
+```

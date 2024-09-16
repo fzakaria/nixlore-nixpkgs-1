@@ -1,15 +1,17 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simdutf: 5.4.15 -> 5.5.0
-Date: Mon, 16 Sep 2024 00:36:01 +0000
-Message-ID: <342126.merged.1726446961@nixpkgs.nixlore.dev>
-In-Reply-To: <342126@nixpkgs.nixlore.dev>
-References: <342126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] silverbullet: 0.9.2 -> 0.9.4
+Date: Mon, 16 Sep 2024 00:36:20 +0000
+Message-ID: <342120.r2305653674@nixpkgs.nixlore.dev>
+In-Reply-To: <342120@nixpkgs.nixlore.dev>
+References: <342120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342126
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342120#pullrequestreview-2305653674
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 072a683017ab0e63ddcae3d6d38cc4be7e64fd0f.
+Approved.
+
+Reviewed-by: stv0g <stv0g@users.noreply.github.com>

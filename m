@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacectl: 1.0.1 -> 1.5.0
-Date: Mon, 16 Sep 2024 07:06:36 +0000
-Message-ID: <342198.c2352154857@nixpkgs.nixlore.dev>
-In-Reply-To: <342198@nixpkgs.nixlore.dev>
-References: <342198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtorrent: 0.9.8-unstable-2024-08-31 -> 0.9.8-unstable-2024-09-07
+Date: Mon, 16 Sep 2024 07:28:54 +0000
+Message-ID: <342224.r2305916177@nixpkgs.nixlore.dev>
+In-Reply-To: <342224@nixpkgs.nixlore.dev>
+References: <342224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342198#issuecomment-2352154857
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342224#pullrequestreview-2305916177
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

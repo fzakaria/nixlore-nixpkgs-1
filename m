@@ -1,29 +1,15 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] meow: init at 2.1.3
-Date: Mon, 16 Sep 2024 15:30:31 +0000
-Message-ID: <342323.rc1761381772@nixpkgs.nixlore.dev>
-In-Reply-To: <342323.patch.bfdf2d54fc10@nixpkgs.nixlore.dev>
-References: <342323@nixpkgs.nixlore.dev> <342323.patch.bfdf2d54fc10@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet: 9.0.0-preview.7 -> 9.0.0-rc.1
+Date: Mon, 16 Sep 2024 15:30:56 +0000
+Message-ID: <342299.merged.1726500656@nixpkgs.nixlore.dev>
+In-Reply-To: <342299@nixpkgs.nixlore.dev>
+References: <342299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342323#discussion_r1761381772
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342299
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/meow/package.nix b/pkgs/by-name/me/meow/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +
-> +  cargoPatches = [
-> +    ./Cargo.lock.patch
-> +    ./Cargo.toml.patch
-> +  ];
-> +
-> +  meta = {
-> +    description = "Print ASCII cats to your terminal ";
-
-```suggestion
-    description = "Print ASCII cats to your terminal";
-```
+Merged into master as 310ee0019c249a5e8a49a2b6b170ec0c7cf8c975.

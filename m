@@ -1,19 +1,27 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "PixelSergey" <PixelSergey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-melt: 0.1.2 -> 0.1.3
-Date: Mon, 16 Sep 2024 16:06:27 +0000
-Message-ID: <342334.r2307104677@nixpkgs.nixlore.dev>
-In-Reply-To: <342334@nixpkgs.nixlore.dev>
-References: <342334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] meow: init at 2.1.3
+Date: Mon, 16 Sep 2024 16:07:10 +0000
+Message-ID: <342323.rc1761440479@nixpkgs.nixlore.dev>
+In-Reply-To: <342323.rc1761427876@nixpkgs.nixlore.dev>
+References: <342323@nixpkgs.nixlore.dev> <342323.rc1761427876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342334#pullrequestreview-2307104677
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342323#discussion_r1761440479
+X-GitHub-Login: PixelSergey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/me/meow/package.nix b/pkgs/by-name/me/meow/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    ./Cargo.toml.patch
+> +  ];
+> +
+> +  meta = {
+> +    description = "Print ASCII cats to your terminal";
+> +    homepage = "https://github.com/PixelSergey/meow";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ pixelsergey ];
 
-Builds and works. LGTM
-
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+Thanks, fixed

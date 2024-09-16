@@ -1,27 +1,15 @@
-From: "mksafavi" <mksafavi@users.noreply.github.com>
+From: "mirkolenz" <mirkolenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lms: 3.56.0 -> 3.57.0
-Date: Mon, 16 Sep 2024 17:45:45 +0000
-Message-ID: <340390.c2353538085@nixpkgs.nixlore.dev>
-In-Reply-To: <340390@nixpkgs.nixlore.dev>
-References: <340390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texinfo7: 7.1 -> 7.1.1
+Date: Mon, 16 Sep 2024 18:55:00 +0000
+Message-ID: <340523.c2353678921@nixpkgs.nixlore.dev>
+In-Reply-To: <340523@nixpkgs.nixlore.dev>
+References: <340523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340390#issuecomment-2353538085
-X-GitHub-Login: mksafavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340523#issuecomment-2353678921
+X-GitHub-Login: mirkolenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> r-ryantm does automatic updates, here are the logs: https://r.ryantm.com/log/lms/
-> 
-> If the default updater does not work, consider:
-> 
-> ```nix
-> passthru.updateScript = nix-update-script { };
-> ```
-> 
-> but i do not think that fixes this case.
-
-I didn't know that. cool!
-yeah, it probably won't work for this package as it is. but at least I know where to look at. 
-Thanks 👍
+Could the failure on x86_64 be a simple name mismatch: The `nixpkgs-review` run of @gshpychka says that `texinfo` could be built, mine said that `texinfo7` could not be built. And as I said, I did not observe a single build failure. I'll let it run overnight and see if that was the issue...

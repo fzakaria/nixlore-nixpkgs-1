@@ -1,47 +1,50 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/syncoid: use local escapeUnitName instead of lib
-Date: Mon, 16 Sep 2024 16:45:56 +0000
-Message-ID: <342347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/syncoid: don't prepend escapeUnitName
+Date: Mon, 16 Sep 2024 16:45:57 +0000
+Message-ID: <342347.patch.224510cec2a4@nixpkgs.nixlore.dev>
+In-Reply-To: <342347@nixpkgs.nixlore.dev>
+References: <342347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342347/commits/224510cec2a4095e3e7f23d2af20f15b68a6f8f9
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/backup/syncoid.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342347
-base-commit: 931494da4b60fb26719e231d6de4b2c96167a1ce
+diff --git a/nixos/modules/services/backup/syncoid.nix b/nixos/modules/services/backup/syncoid.nix
+index 97d39544d5bb..4a59336fbdec 100644
+--- a/nixos/modules/services/backup/syncoid.nix
++++ b/nixos/modules/services/backup/syncoid.nix
+@@ -312,7 +312,7 @@ in
+ 
+     systemd.services = lib.mapAttrs'
+       (name: c:
+-        lib.nameValuePair "syncoid-${lib.escapeUnitName name}" (lib.mkMerge [
++        lib.nameValuePair "syncoid-${escapeUnitName name}" (lib.mkMerge [
+           {
+             description = "Syncoid ZFS synchronization from ${c.source} to ${c.target}";
+             after = [ "zfs.target" ];
+@@ -376,15 +376,15 @@ in
+               RestrictNamespaces = true;
+               RestrictRealtime = true;
+               RestrictSUIDSGID = true;
+-              RootDirectory = "/run/syncoid/${lib.escapeUnitName name}";
++              RootDirectory = "/run/syncoid/${escapeUnitName name}";
+               RootDirectoryStartOnly = true;
+               BindPaths = [ "/dev/zfs" ];
+               BindReadOnlyPaths = [ builtins.storeDir "/etc" "/run" "/bin/sh" ];
+               # Avoid useless mounting of RootDirectory= in the own RootDirectory= of ExecStart='s mount namespace.
+-              InaccessiblePaths = [ "-+/run/syncoid/${lib.escapeUnitName name}" ];
++              InaccessiblePaths = [ "-+/run/syncoid/${escapeUnitName name}" ];
+               MountAPIVFS = true;
+               # Create RootDirectory= in the host's mount namespace.
+-              RuntimeDirectory = [ "syncoid/${lib.escapeUnitName name}" ];
++              RuntimeDirectory = [ "syncoid/${escapeUnitName name}" ];
+               RuntimeDirectoryMode = "700";
+               SystemCallFilter = [
+                 "@system-service"

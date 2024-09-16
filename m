@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "loicreynier" <loicreynier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.05] linux_6_11: init at 6.11
-Date: Mon, 16 Sep 2024 19:28:09 +0000
-Message-ID: <342134.c2353743657@nixpkgs.nixlore.dev>
-In-Reply-To: <342134@nixpkgs.nixlore.dev>
-References: <342134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-f: 1.1.5 -> 1.1.6
+Date: Mon, 16 Sep 2024 19:30:47 +0000
+Message-ID: <342357.r2307600223@nixpkgs.nixlore.dev>
+In-Reply-To: <342357@nixpkgs.nixlore.dev>
+References: <342357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342134#issuecomment-2353743657
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342357#pullrequestreview-2307600223
+X-GitHub-Login: loicreynier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/no-sound-after-upgrade-dell-xps/52085/4
+Reviewed-by: loicreynier <loicreynier@users.noreply.github.com>

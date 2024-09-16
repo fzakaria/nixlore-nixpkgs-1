@@ -1,49 +1,36 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "SomeoneSerge" <else@someonex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: update SomeoneSerge
-Date: Mon, 16 Sep 2024 10:07:19 +0000
-Message-ID: <342263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: update SomeoneSerge
+Date: Mon, 16 Sep 2024 10:07:20 +0000
+Message-ID: <342263.patch.a751025715db@nixpkgs.nixlore.dev>
+In-Reply-To: <342263@nixpkgs.nixlore.dev>
+References: <342263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342263/commits/a751025715dbeab372cdbbfb9d19f6d261ed957a
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updates the email
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342263
-base-commit: 66cce057556012450cece468e2f8e46cab367c3b
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index eabddaab16c0..0f8e4c7318bb 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -19701,11 +19701,11 @@
+     name = "Kylie McClain";
+   };
+   SomeoneSerge = {
+-    email = "sergei.kozlukov@aalto.fi";
++    email = "else+nixpkgs@someonex.net";
+     matrix = "@ss:someonex.net";
+     github = "SomeoneSerge";
+     githubId = 9720532;
+-    name = "Sergei K";
++    name = "Else Someone";
+   };
+   sontek = {
+     email = "sontek@gmail.com";

@@ -1,15 +1,17 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helmfile: 0.167.1 -> 0.168.0
-Date: Mon, 16 Sep 2024 18:47:24 +0000
-Message-ID: <341546.merged.1726512444@nixpkgs.nixlore.dev>
-In-Reply-To: <341546@nixpkgs.nixlore.dev>
-References: <341546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] granted: 0.32.0 -> 0.33.0
+Date: Mon, 16 Sep 2024 19:09:41 +0000
+Message-ID: <341547.r2307534136@nixpkgs.nixlore.dev>
+In-Reply-To: <341547@nixpkgs.nixlore.dev>
+References: <341547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341546
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341547#pullrequestreview-2307534136
+X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0256009d284be86fd42d368761f4b730099ba377.
+Approved.
+
+Reviewed-by: ivankovnatsky <ivankovnatsky@users.noreply.github.com>

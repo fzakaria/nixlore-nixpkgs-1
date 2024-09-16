@@ -1,13 +1,13 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nautilus-typeahead: init at 46.2
-Date: Mon, 16 Sep 2024 12:49:36 +0000
-Message-ID: <335779.rc1761087109@nixpkgs.nixlore.dev>
-In-Reply-To: <335779.patch.61d1927a9b06@nixpkgs.nixlore.dev>
-References: <335779@nixpkgs.nixlore.dev> <335779.patch.61d1927a9b06@nixpkgs.nixlore.dev>
+Date: Mon, 16 Sep 2024 13:12:16 +0000
+Message-ID: <335779.rc1761121979@nixpkgs.nixlore.dev>
+In-Reply-To: <335779.rc1761087109@nixpkgs.nixlore.dev>
+References: <335779@nixpkgs.nixlore.dev> <335779.rc1761087109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335779#discussion_r1761087109
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335779#discussion_r1761121979
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    git fetch --filter=blob:none --tags upstream
 > +    git format-patch "${nautilus.version}".."${finalAttrs.rev}" --output="$out"
 
-This is a very dirty way of doing this. And I am not sure if we wanna even want this fork in Nixpkgs. CC @NixOS/gnome
+I do not want to maintain this and each Nautilus bump will break it.

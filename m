@@ -1,62 +1,96 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.huggingface-hub: 0.24.6 -> 0.24.7
-Date: Mon, 16 Sep 2024 06:11:32 +0000
-Message-ID: <341646.c2352084237@nixpkgs.nixlore.dev>
+Date: Mon, 16 Sep 2024 06:21:29 +0000
+Message-ID: <341646.c2352095666@nixpkgs.nixlore.dev>
 In-Reply-To: <341646@nixpkgs.nixlore.dev>
 References: <341646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341646#issuecomment-2352084237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341646#issuecomment-2352095666
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341646` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 341646` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  16 packages marked as broken and skipped:
+  64 packages marked as broken and skipped:
 
 - khoj
 - khoj.dist
+- libretranslate
+- libretranslate.dist
+- open-interpreter
+- open-interpreter.dist
+- openllm
+- openllm.dist
+- python311Packages.cleanlab
+- python311Packages.cleanlab.dist
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
 - python311Packages.dm-sonnet
 - python311Packages.dm-sonnet.dist
 - python311Packages.haystack-ai
 - python311Packages.haystack-ai.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.libretranslate
+- python311Packages.libretranslate.dist
 - python311Packages.llama-index
+- python311Packages.llama-index-cli
+- python311Packages.llama-index-cli.dist
+- python311Packages.llama-index-embeddings-huggingface
+- python311Packages.llama-index-embeddings-huggingface.dist
+- python311Packages.llama-index-llms-openai-like
+- python311Packages.llama-index-llms-openai-like.dist
+- python311Packages.llama-index-vector-stores-chroma
+- python311Packages.llama-index-vector-stores-chroma.dist
 - python311Packages.llama-index.dist
+- python311Packages.open-interpreter
+- python311Packages.open-interpreter.dist
 - python311Packages.private-gpt
 - python311Packages.private-gpt.dist
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
 - python311Packages.tensorflow-datasets
 - python311Packages.tensorflow-datasets.dist
-- python312Packages.haystack-ai
-- python312Packages.haystack-ai.dist
-- python312Packages.txtai
-- python312Packages.txtai.dist
-
-  4 packages failed to build:
-
+- python311Packages.tinygrad
+- python311Packages.tinygrad.dist
+- python311Packages.txtai
+- python311Packages.txtai.dist
 - python311Packages.vllm
 - python311Packages.vllm.dist
+- python311Packages.vqgan-jax
+- python311Packages.vqgan-jax.dist
+- python312Packages.haystack-ai
+- python312Packages.haystack-ai.dist
+- python312Packages.libretranslate
+- python312Packages.libretranslate.dist
+- python312Packages.open-interpreter
+- python312Packages.open-interpreter.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.tinygrad
+- python312Packages.tinygrad.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
 - python312Packages.vllm
 - python312Packages.vllm.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
 
-  261 packages built:
+  220 packages built:
 
 - aider-chat
 - aider-chat.dist
 - datatrove
 - datatrove.dist
-- home-assistant-component-tests.anthropic
-- libretranslate (python312Packages.libretranslate)
-- libretranslate.dist (python312Packages.libretranslate.dist)
 - mokuro
 - mokuro.dist
-- open-interpreter (python312Packages.open-interpreter)
-- open-interpreter.dist (python312Packages.open-interpreter.dist)
 - open-webui
 - open-webui.dist
-- openllm
-- openllm.dist
 - pentestgpt
 - pentestgpt.dist
 - python311Packages.accelerate
@@ -69,14 +103,10 @@ Result of `nixpkgs-review pr 341646` run on x86_64-linux [1](https://github.com/
 - python311Packages.argostranslate.dist
 - python311Packages.chromadb
 - python311Packages.chromadb.dist
-- python311Packages.cleanlab
-- python311Packages.cleanlab.dist
 - python311Packages.cohere
 - python311Packages.cohere.dist
 - python311Packages.ctranslate2
 - python311Packages.ctranslate2.dist
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
 - python311Packages.datasets
 - python311Packages.datasets.dist
 - python311Packages.diffusers
@@ -99,8 +129,6 @@ Result of `nixpkgs-review pr 341646` run on x86_64-linux [1](https://github.com/
 - python311Packages.huggingface-hub.dist
 - python311Packages.instructor
 - python311Packages.instructor.dist
-- python311Packages.k-diffusion
-- python311Packages.k-diffusion.dist
 - python311Packages.langchain
 - python311Packages.langchain-aws
 - python311Packages.langchain-aws.dist
@@ -133,18 +161,8 @@ Result of `nixpkgs-review pr 341646` run on x86_64-linux [1](https://github.com/
 - python311Packages.langgraph.dist
 - python311Packages.langsmith
 - python311Packages.langsmith.dist
-- python311Packages.libretranslate
-- python311Packages.libretranslate.dist
 - python311Packages.litellm
 - python311Packages.litellm.dist
-- python311Packages.llama-index-cli
-- python311Packages.llama-index-cli.dist
-- python311Packages.llama-index-embeddings-huggingface
-- python311Packages.llama-index-embeddings-huggingface.dist
-- python311Packages.llama-index-llms-openai-like
-- python311Packages.llama-index-llms-openai-like.dist
-- python311Packages.llama-index-vector-stores-chroma
-- python311Packages.llama-index-vector-stores-chroma.dist
 - python311Packages.llmx
 - python311Packages.llmx.dist
 - python311Packages.manga-ocr
@@ -153,30 +171,22 @@ Result of `nixpkgs-review pr 341646` run on x86_64-linux [1](https://github.com/
 - python311Packages.manifest-ml.dist
 - python311Packages.open-clip-torch
 - python311Packages.open-clip-torch.dist
-- python311Packages.open-interpreter
-- python311Packages.open-interpreter.dist
 - python311Packages.optimum
 - python311Packages.optimum.dist
 - python311Packages.outlines
 - python311Packages.outlines.dist
 - python311Packages.peft
 - python311Packages.peft.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
 - python311Packages.sentence-transformers
 - python311Packages.sentence-transformers.dist
 - python311Packages.skops
 - python311Packages.skops.dist
-- python311Packages.spacy-transformers
-- python311Packages.spacy-transformers.dist
 - python311Packages.speechbrain
 - python311Packages.speechbrain.dist
 - python311Packages.stanza
 - python311Packages.stanza.dist
 - python311Packages.timm
 - python311Packages.timm.dist
-- python311Packages.tinygrad
-- python311Packages.tinygrad.dist
 - python311Packages.tokenizers
 - python311Packages.tokenizers.dist
 - python311Packages.torchinfo
@@ -185,10 +195,6 @@ Result of `nixpkgs-review pr 341646` run on x86_64-linux [1](https://github.com/
 - python311Packages.transformers.dist
 - python311Packages.translatehtml
 - python311Packages.translatehtml.dist
-- python311Packages.txtai
-- python311Packages.txtai.dist
-- python311Packages.vqgan-jax
-- python311Packages.vqgan-jax.dist
 - python312Packages.accelerate
 - python312Packages.accelerate.dist
 - python312Packages.anthropic
@@ -273,8 +279,6 @@ Result of `nixpkgs-review pr 341646` run on x86_64-linux [1](https://github.com/
 - python312Packages.outlines.dist
 - python312Packages.peft
 - python312Packages.peft.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
 - python312Packages.sentence-transformers
 - python312Packages.sentence-transformers.dist
 - python312Packages.skops
@@ -285,8 +289,6 @@ Result of `nixpkgs-review pr 341646` run on x86_64-linux [1](https://github.com/
 - python312Packages.stanza.dist
 - python312Packages.timm
 - python312Packages.timm.dist
-- python312Packages.tinygrad
-- python312Packages.tinygrad.dist
 - python312Packages.tokenizers
 - python312Packages.tokenizers.dist
 - python312Packages.torchinfo
@@ -299,7 +301,5 @@ Result of `nixpkgs-review pr 341646` run on x86_64-linux [1](https://github.com/
 - rclip.dist
 - shell-gpt
 - shell-gpt.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
 - wyoming-faster-whisper
 - wyoming-faster-whisper.dist

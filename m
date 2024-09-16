@@ -1,19 +1,29 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nautilus-typeahead: init at 46.2
-Date: Mon, 16 Sep 2024 18:18:00 +0000
-Message-ID: <335779.c2353597792@nixpkgs.nixlore.dev>
-In-Reply-To: <335779@nixpkgs.nixlore.dev>
-References: <335779@nixpkgs.nixlore.dev>
+Date: Mon, 16 Sep 2024 18:26:31 +0000
+Message-ID: <335779.rc1761651382@nixpkgs.nixlore.dev>
+In-Reply-To: <335779.rc1761087109@nixpkgs.nixlore.dev>
+References: <335779@nixpkgs.nixlore.dev> <335779.rc1761087109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335779#issuecomment-2353597792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335779#discussion_r1761651382
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> there is a hash mismatch from the FOD, that it because the AUR people have released a new patch. Running the `updateScript` should fix it. I will push a commit soon.
+> diff --git a/pkgs/by-name/na/nautilus-typeahead/patch.nix b/pkgs/by-name/na/nautilus-typeahead/patch.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +
+> +    cd nautilus
+> +    git fetch origin "${finalAttrs.rev}"
+> +    git remote add upstream \
+> +      https://gitlab.gnome.org/GNOME/nautilus.git
+> +
+> +    git fetch --filter=blob:none --tags upstream
+> +    git format-patch "${nautilus.version}".."${finalAttrs.rev}" --output="$out"
 
-You are pinning the Git commit so it must be something else – either the Nautilus version changed after you made the PR (not likely since it was [last updated](https://github.com/NixOS/nixpkgs/commit/ca3b765cfbb69f5324ce07266ad471522c7423bb) 4 months ago) or the patch generation is non-deterministic.
+Main issue I see is that the FOD is coupled to `nautilus.version` attribute. So you might not even get a build failure, you might get a FOD mismatch or a possibly incorrect patch. This kind of spooky action at a distance is confusing and cursed.
 
-Try going back to the previous version and compare the patch output with the original hash against the one you get if you set a new hash (set the hash to an empty string and then let Nix tell you the new hash).
+You could mitigate it by adding `assert nautilus.version == removeRev finalAttrs.version;` to `outputHash` or including `nautilus.version` in the name.

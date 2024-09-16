@@ -1,20 +1,15 @@
-From: "leana8959" <leana8959@users.noreply.github.com>
+From: "flurie" <flurie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: JavaFX can not find glassgtk3
-Date: Mon, 16 Sep 2024 16:10:26 +0000
-Message-ID: <338165.c2353346957@nixpkgs.nixlore.dev>
-In-Reply-To: <338165@nixpkgs.nixlore.dev>
-References: <338165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] bazel 7.1 -> 7.3
+Date: Mon, 16 Sep 2024 23:05:33 +0000
+Message-ID: <338264.c2354180934@nixpkgs.nixlore.dev>
+In-Reply-To: <338264@nixpkgs.nixlore.dev>
+References: <338264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338165#issuecomment-2353346957
-X-GitHub-Login: leana8959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338264#issuecomment-2354180934
+X-GitHub-Login: flurie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had the same problem and I managed to make it work, here's my devshell.
-https://github.com/leana8959/.files/blob/68e8298ffd6c6173812fa2bcc80bd5b6e1cfd81b/nix/devShells/default.nix#L8-L16
-
-Hope this helps ^^
-
-source: [discord thread](https://discord.com/channels/568306982717751326/1269736687387414642/1269737767169032299)
+I was able to figure out the platform discrepancy, and unfortunately, it's probably too cumbersome to handle by plucking it out. However, I decided to see how much simpler the deps would be if we vendored just for the single bazel build target we care about, and the results were quite significant (~900MB vs ~16GB). At that reduced size, I don't feel so bad having a per-platform set of deps, even if it's for a handful of changes.

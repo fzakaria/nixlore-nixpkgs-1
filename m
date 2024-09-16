@@ -1,54 +1,58 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] syn2mas: 0.10.0 -> 0.12.0
-Date: Mon, 16 Sep 2024 13:05:41 +0000
-Message-ID: <342300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] syn2mas: 0.10.0 -> 0.12.0
+Date: Mon, 16 Sep 2024 13:05:42 +0000
+Message-ID: <342300.patch.75d3a0f1ff49@nixpkgs.nixlore.dev>
+In-Reply-To: <342300@nixpkgs.nixlore.dev>
+References: <342300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342300/commits/75d3a0f1ff492c5e76da1d50d455ab1c53fe70e5
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Updated version, links and license after:
-- https://matrix.org/blog/2024/08/heart-of-matrix/
-- https://element.io/blog/sustainable-licensing-at-element-with-agpl/
-
 Diff: https://github.com/element-hq/matrix-authentication-service/compare/v0.10.0...v0.12.0
-
-Closes: #341961
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sy/syn2mas/package.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342300
-base-commit: 107b787d201c792c41c2d716eecc480194b8b3fe
+diff --git a/pkgs/by-name/sy/syn2mas/package.nix b/pkgs/by-name/sy/syn2mas/package.nix
+index 5143a9c8f128..667134361d53 100644
+--- a/pkgs/by-name/sy/syn2mas/package.nix
++++ b/pkgs/by-name/sy/syn2mas/package.nix
+@@ -5,26 +5,26 @@
+ 
+ buildNpmPackage rec {
+   pname = "syn2mas";
+-  version = "0.10.0";
++  version = "0.12.0";
+ 
+   src = fetchFromGitHub {
+-    owner = "matrix-org";
++    owner = "element-hq";
+     repo = "matrix-authentication-service";
+     rev = "v${version}";
+-    hash = "sha256-cZJ9ibBtxVBBVCBTGhtfM6lQTFvgUnO1WPO1WmDGuks=";
++    hash = "sha256-QLtyYxV2yXHJtwWgGcyi7gRcKypYoy9Z8bkEuTopVXc=";
+   };
+ 
+   sourceRoot = "${src.name}/tools/syn2mas";
+ 
+-  npmDepsHash = "sha256-Dk/aSkCbuHiZN5H/f692/Yef+f5SJDSXuSMbePkU66g=";
++  npmDepsHash = "sha256-pRa5qqLsI8Hx9v5tMPDkehczXZjWWAOjfDfLLh2V6Q4=";
+ 
+   dontBuild = true;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Tool to help with the migration of a Matrix Synapse installation to the Matrix Authentication Service";
+-    homepage = "https://github.com/matrix-org/matrix-authentication-service/tree/main/tools/syn2mas";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ teutat3s ];
++    homepage = "https://github.com/element-hq/matrix-authentication-service/tree/main/tools/syn2mas";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ teutat3s ];
+     mainProgram = "syn2mas";
+   };
+ }

@@ -1,21 +1,25 @@
-From: "tu-maurice" <tu-maurice@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] security-wrapper: Fix dependencies
-Date: Sun, 15 Sep 2024 22:14:19 +0000
-Message-ID: <338432.c2351810186@nixpkgs.nixlore.dev>
-In-Reply-To: <338432@nixpkgs.nixlore.dev>
-References: <338432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tome2: 2.4 -> 2.4-unstable-2025-02-17
+Date: Mon, 16 Sep 2024 07:58:53 +0000
+Message-ID: <338189.rc1760694447@nixpkgs.nixlore.dev>
+In-Reply-To: <338189@nixpkgs.nixlore.dev>
+References: <338189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338432#issuecomment-2351810186
-X-GitHub-Login: tu-maurice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338189#discussion_r1760694447
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let me maybe explain why I called the idea a hot patch and you can tell me where I misunderstood.
+> diff --git a/pkgs/games/tome2/default.nix b/pkgs/games/tome2/default.nix
+> @@ -17,13 +17,13 @@ let
+>  
+>  in stdenv.mkDerivation {
+>    inherit pname;
+> -  version = "2.4";
+> +  version = "2.4-unstable-2023-02-10";
 
-As far as I understand it @Aleksanaa 's suggestion to remove nix-support/propagated-build-inputs concerns only the security-wrappers derivation, which imho **is** a hot patch at best, since it just mitigates the issue here, but nowhere else. Unless only the security-wrappers ever use  pkgStatic, which I tend to doubt, there are probably more such incorrect runtime dependencies.
-
-So imho there seems to be underlying issue here in which statically build derivations for linking reasons need to assume all buildInputs have to be propagated instead of just those that are libraries and propagated by all derivations instead of just those that are libraries.
-
-So I am asking: does this all-inclusive propagation include all types of outputs or maybe just those named "out" or "lib", because then my earlier idea of linuxHeaders having only a dev output might not be so wrong after all, right?
+```suggestion
+  version = "2.4-unstable-2024-09-12";
+```

@@ -1,15 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.packages.ghc910 05/09 fixes of some packages
-Date: Mon, 16 Sep 2024 21:29:49 +0000
-Message-ID: <340116.merged.1726522189@nixpkgs.nixlore.dev>
-In-Reply-To: <340116@nixpkgs.nixlore.dev>
-References: <340116@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_duplicati:_2.0.7.1_=E2=86=92_2.0.8.1?=
+Date: Mon, 16 Sep 2024 22:04:05 +0000
+Message-ID: <340085.r2307920741@nixpkgs.nixlore.dev>
+In-Reply-To: <340085@nixpkgs.nixlore.dev>
+References: <340085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340116
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340085#pullrequestreview-2307920741
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 798d365060ddf2e61892d5b7ba0adc27d3c4da8f.
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

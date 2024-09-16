@@ -1,17 +1,27 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.average: init at 2.3.4
-Date: Mon, 16 Sep 2024 09:04:32 +0000
-Message-ID: <341571.r2306096385@nixpkgs.nixlore.dev>
-In-Reply-To: <341571@nixpkgs.nixlore.dev>
-References: <341571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prettierd: remove mkYarnPackage usage
+Date: Mon, 16 Sep 2024 09:04:46 +0000
+Message-ID: <341902.rc1760782130@nixpkgs.nixlore.dev>
+In-Reply-To: <341902.patch.bda399c7e842@nixpkgs.nixlore.dev>
+References: <341902@nixpkgs.nixlore.dev> <341902.patch.bda399c7e842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341571#pullrequestreview-2306096385
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341902#discussion_r1760782130
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pr/prettierd/package.nix b/pkgs/by-name/pr/prettierd/package.nix
+> @@ -1,55 +1,49 @@
+> [...]
+> +  yarnConfigHook,
+> +  yarnBuildHook,
+> +  yarnInstallHook,
+> +  nodejs,
+>  }:
+> -mkYarnPackage rec {
+> +
+> +stdenv.mkDerivation (finalAttrs: {
 
-Reviewed-by: pinpox <pinpox@users.noreply.github.com>
+Could we use stdenvNoCC here? I do not think we need CC & friends in this case.

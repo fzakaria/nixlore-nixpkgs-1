@@ -1,29 +1,27 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numbat: 1.12.0 -> 1.13.0
-Date: Mon, 16 Sep 2024 19:34:37 +0000
-Message-ID: <341128.rc1761773035@nixpkgs.nixlore.dev>
-In-Reply-To: <341128.patch.9dbdff0f9356@nixpkgs.nixlore.dev>
-References: <341128@nixpkgs.nixlore.dev> <341128.patch.9dbdff0f9356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresql: improve fake pg_config in default output
+Date: Mon, 16 Sep 2024 19:58:11 +0000
+Message-ID: <341421.rc1761800913@nixpkgs.nixlore.dev>
+In-Reply-To: <341421.rc1760323684@nixpkgs.nixlore.dev>
+References: <341421@nixpkgs.nixlore.dev> <341421.rc1760323684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341128#discussion_r1761773035
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341421#discussion_r1761800913
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nu/numbat/package.nix b/pkgs/by-name/nu/numbat/package.nix
-> @@ -5,20 +5,28 @@
+> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
+> @@ -188,10 +188,17 @@ let
 > [...]
-> -  cargoHash = "sha256-t6vxJ0UIQJILCGv4PO5V4/QF5de/wtMQDkb8gPtE70E=";
-> +  cargoHash = "sha256-rK9RPd/hww2F87l/dd14pB4izE58NuqaewYaqMimV1M=";
-> +
-> +  patches = [
-> +    # Evaluating the currencies module (caused by referencing any non-euro Money
-> +    # unit) requires network access. See sharkdp/numbat#560.
-> +    # Remove this when updating to 1.14.0.
-> +    ./test_xkcd_2812.patch
+>          # pg_config in the default output.
+> -        cat << EOF > "$out/bin/pg_config" && chmod +x "$out/bin/pg_config"
+> +        cat << 'EOF' > "$out/bin/pg_config" && chmod +x "$out/bin/pg_config"
+>          #!${stdenv'.shell}
+> -        echo The real pg_config can be found in the -dev output.
+> -        exit 1
+> +        my_path="$(readlink -f -- "$0")"
+> +        on_path="$(readlink -f -- "$(which pg_config)")"
 
-Wouldn't the upstream patch be preferable?
-
-https://github.com/sharkdp/numbat/commit/272c2455136b6e8debc3003b22db18fba6442822.patch
+Used `type -P`, thanks!

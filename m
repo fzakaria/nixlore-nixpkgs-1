@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvmi: 0.14.0-unstable-2024-08-06 -> 0.14.0-unstable-2024-09-04
-Date: Mon, 16 Sep 2024 13:24:04 +0000
-Message-ID: <342209.c2352911712@nixpkgs.nixlore.dev>
-In-Reply-To: <342209@nixpkgs.nixlore.dev>
-References: <342209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build(deps): bump peter-evans/create-pull-request from 7.0.1 to 7.0.3
+Date: Mon, 16 Sep 2024 13:24:27 +0000
+Message-ID: <342273.merged.1726493067@nixpkgs.nixlore.dev>
+In-Reply-To: <342273@nixpkgs.nixlore.dev>
+References: <342273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342209#issuecomment-2352911712
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342273
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will. Thank you for hearing my reservations!
+Merged into master as fbc59729e0fc950c0744b967df0c6bf566df66a2.

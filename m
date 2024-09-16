@@ -1,45 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crowdsec: 1.6.2 -> 1.6.3
-Date: Mon, 16 Sep 2024 21:30:20 +0000
-Message-ID: <342405.patch.6681ebfabb5d@nixpkgs.nixlore.dev>
-In-Reply-To: <342405@nixpkgs.nixlore.dev>
-References: <342405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING.md: document review request channels
+Date: Mon, 16 Sep 2024 21:31:22 +0000
+Message-ID: <342287.rc1761989534@nixpkgs.nixlore.dev>
+In-Reply-To: <342287.patch.da59c3163aef@nixpkgs.nixlore.dev>
+References: <342287@nixpkgs.nixlore.dev> <342287.patch.da59c3163aef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342405/commits/6681ebfabb5dcea8cd97ca57671db77b47a80766
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342287#discussion_r1761989534
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/crowdsecurity/crowdsec/compare/refs/tags/v1.6.2...v1.6.3
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -301,6 +301,17 @@ To manually create a backport pull request, follow [the standard pull request pr
+> [...]
+>    This way maintainers can keep track of missing backports easier.
+>  
+> +## How to request review of pull requests
+> +[pr-review-request]: #how-to-request-review-of-pull-requests
+> +
+> +Due to the large number of pull requests that need to be handled, some of them may be overlooked by the reviewer, may not receive feedback after completing the requested changes, or may be ignored by committers and remain unmerged for a long time. You can remedy this situation but notifying reviewers and committers through the following channels:
+> +
+> +- [NixOS Discourse: PRs ready for review](https://discourse.nixos.org/t/prs-ready-for-review/3032) for pull requests not yet receiving any reviews, already approved or made requested changes.
 
-Changelog: https://github.com/crowdsecurity/crowdsec/releases/tag/v1.6.3
----
- pkgs/tools/security/crowdsec/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/security/crowdsec/default.nix b/pkgs/tools/security/crowdsec/default.nix
-index d53fbce80800..567caef0558e 100644
---- a/pkgs/tools/security/crowdsec/default.nix
-+++ b/pkgs/tools/security/crowdsec/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "crowdsec";
--  version = "1.6.2";
-+  version = "1.6.3";
- 
-   src = fetchFromGitHub {
-     owner = "crowdsecurity";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-3GpSpADtCNvekR7gjbIlqzog7PMog6Sra5tpcnUf/gk=";
-+    hash = "sha256-JN2siYUUFPSz+SyQwkX6DZ9k82SGHEQ1QHBEIfEV4EM=";
-   };
- 
--  vendorHash = "sha256-kkQYKiOSmFHjhOrYV40YRZX9w6rUue0NSKfw+Bqxb9s=";
-+  vendorHash = "sha256-fl5LkRz69QOq4aPyAhMFxw1FWozLzofDBUGvRptuyZY=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+I know this is used by many people, but this thread for me is an indicator that something is very wrong with our tooling. Can't we fix that instead of sending even more people to a yet another, different medium?

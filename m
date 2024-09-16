@@ -1,17 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] llvmPackages_19: fix building libclc, add aliases
-Date: Mon, 16 Sep 2024 11:18:33 +0000
-Message-ID: <336465.r2306361275@nixpkgs.nixlore.dev>
-In-Reply-To: <336465@nixpkgs.nixlore.dev>
-References: <336465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freetype: 2.13.2 -> 2.13.3
+Date: Mon, 16 Sep 2024 21:22:44 +0000
+Message-ID: <336402.c2354055861@nixpkgs.nixlore.dev>
+In-Reply-To: <336402@nixpkgs.nixlore.dev>
+References: <336402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336465#pullrequestreview-2306361275
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336402#issuecomment-2354055861
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4584

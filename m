@@ -1,27 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] musescore: support Muse Sounds
-Date: Mon, 16 Sep 2024 12:54:06 +0000
-Message-ID: <342291.rc1761093604@nixpkgs.nixlore.dev>
-In-Reply-To: <342291.rc1761086525@nixpkgs.nixlore.dev>
-References: <342291@nixpkgs.nixlore.dev> <342291.rc1761086525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvmi: 0.14.0-unstable-2024-08-06 -> 0.14.0-unstable-2024-09-04
+Date: Mon, 16 Sep 2024 12:54:10 +0000
+Message-ID: <342209.merged.1726491250@nixpkgs.nixlore.dev>
+In-Reply-To: <342209@nixpkgs.nixlore.dev>
+References: <342209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342291#discussion_r1761093604
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342209
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/musescore/default.nix b/pkgs/applications/audio/musescore/default.nix
-> @@ -140,6 +140,26 @@ in stdenv'.mkDerivation (finalAttrs: {
-> [...]
-> +  #
-> +  # wrapQtAppsHook uses wrapQtApp -> wrapProgram -> makeBinaryWrapper --inherit-argv0
-> +  # so we disable it and explicitly use makeQtWrapper.
-> +  dontWrapQtApps = stdenv.isLinux;
-> +  postFixup = lib.optionalString stdenv.isLinux ''
-> +    mv $out/bin/mscore $out
-> +    makeQtWrapper $out/mscore $out/bin/mscore
-> +  '';
-
-I'd still like to put that wrapped `mscore` somewhere else - how about `$out/libexec/mscore`?
+Merged into master as afbd82ae94c6fee42f876bc91c7d71b8c23978b2.

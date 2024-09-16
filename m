@@ -1,15 +1,15 @@
-From: "cavearr" <cavearr@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] NWJS OSX ARM cpu support
-Date: Sun, 15 Sep 2024 20:33:35 +0000
-Message-ID: <327195.c2351783064@nixpkgs.nixlore.dev>
-In-Reply-To: <327195@nixpkgs.nixlore.dev>
-References: <327195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/frr: refactor
+Date: Mon, 16 Sep 2024 10:51:20 +0000
+Message-ID: <327099.c2352585364@nixpkgs.nixlore.dev>
+In-Reply-To: <327099@nixpkgs.nixlore.dev>
+References: <327099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327195#issuecomment-2351783064
-X-GitHub-Login: cavearr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327099#issuecomment-2352585364
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! i'll try to fix the conflicts and check it! thanks!
+I'm really tired from rebasing this again and again

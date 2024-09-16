@@ -1,24 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Rutherther" <Rutherther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.tailwind-tools-nvim: init at 2024-09-15
-Date: Mon, 16 Sep 2024 19:01:08 +0000
-Message-ID: <342363.rc1761709386@nixpkgs.nixlore.dev>
-In-Reply-To: <342363.rc1761696473@nixpkgs.nixlore.dev>
-References: <342363@nixpkgs.nixlore.dev> <342363.rc1761696473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mautrix-meta: update to 0.4.0
+Date: Mon, 16 Sep 2024 19:02:21 +0000
+Message-ID: <342374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342363#discussion_r1761709386
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342374
+X-GitHub-Login: Rutherther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-> @@ -17975,5 +17975,17 @@ final: prev:
->      meta.homepage = "https://github.com/jhradilek/vim-snippets/";
->    };
->  
-> +  tailwind-tools-nvim = buildVimPlugin {
-> +    pname = "tailwind-tools-nvim";
-> +    version = "2024-09-16";
+This update cannot be done by the nixpkgs bot, as
+the structure of the project has been changed, so why wait.
 
-It doesn't matter too much, but it is still better to get it right :)
+The mautrix-meta project has been moved under "cmd/mautrix-meta" There is also "cmd/lscli", but since this package is mainly about mautrix-meta, I think we can stay with this specific cmd. If we wanted, we could switch to both of them by removing this `subPackages` attribute.
+
+CC: @eyJhb
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/342374
+base-commit: bff640bbd7eb7ebec2a7a9d99291fbbc7b3177ba

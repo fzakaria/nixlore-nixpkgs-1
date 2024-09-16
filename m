@@ -1,15 +1,17 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `system.etc.overlay` doesn't create /etc/NIXOS file
-Date: Mon, 16 Sep 2024 10:14:55 +0000
-Message-ID: <341453.c2352512376@nixpkgs.nixlore.dev>
-In-Reply-To: <341453@nixpkgs.nixlore.dev>
-References: <341453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wakapi: add database options; gate db creation behind database.createLocally
+Date: Mon, 16 Sep 2024 10:31:33 +0000
+Message-ID: <341176.r2306273006@nixpkgs.nixlore.dev>
+In-Reply-To: <341176@nixpkgs.nixlore.dev>
+References: <341176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341453#issuecomment-2352512376
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341176#pullrequestreview-2306273006
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We could probably just set it via `environment.etc`, right? I don't see a reason why we couldn't.
+Approved.
+
+Reviewed-by: imnotpoz <imnotpoz@users.noreply.github.com>

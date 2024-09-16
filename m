@@ -1,27 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "rennsax" <rennsax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] emacsPackages.gn-mode-from-sources: add maintainer
-Date: Mon, 16 Sep 2024 16:13:02 +0000
-Message-ID: <342253.rc1761448999@nixpkgs.nixlore.dev>
-In-Reply-To: <342253.rc1761318567@nixpkgs.nixlore.dev>
-References: <342253@nixpkgs.nixlore.dev> <342253.rc1761318567@nixpkgs.nixlore.dev>
+Date: Mon, 16 Sep 2024 16:13:21 +0000
+Message-ID: <342253.rc1761449420@nixpkgs.nixlore.dev>
+In-Reply-To: <342253.rc1761325315@nixpkgs.nixlore.dev>
+References: <342253@nixpkgs.nixlore.dev> <342253.rc1761325315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342253#discussion_r1761448999
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342253#discussion_r1761449420
+X-GitHub-Login: rennsax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -17635,6 +17635,13 @@
-> [...]
->      githubId = 11363539;
->    };
-> +  rennsax = {
-> +    name = "Bojun Ren";
-> +    email = "bj.ren.coding@outlook.com";
-> +    github = "rennsax";
-> +    githubId = 93167100;
-> +    keys = [ { fingerprint = "9075 CEF8 9850 D261 6599  641A A2C9 36D5 B88C 139C"; } ];
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/gn-mode-from-sources/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/gn-mode-from-sources/package.nix
 
-I guess so.
+Thanks for your suggestion. I did so.

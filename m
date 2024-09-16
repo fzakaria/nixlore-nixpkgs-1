@@ -1,22 +1,36 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] meow: init at 2.1.3
-Date: Mon, 16 Sep 2024 15:56:29 +0000
-Message-ID: <342323.rc1761425122@nixpkgs.nixlore.dev>
-In-Reply-To: <342323@nixpkgs.nixlore.dev>
-References: <342323@nixpkgs.nixlore.dev>
+Date: Mon, 16 Sep 2024 15:56:56 +0000
+Message-ID: <342323.rc1761425790@nixpkgs.nixlore.dev>
+In-Reply-To: <342323.patch.bfdf2d54fc10@nixpkgs.nixlore.dev>
+References: <342323@nixpkgs.nixlore.dev> <342323.patch.bfdf2d54fc10@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342323#discussion_r1761425122
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342323#discussion_r1761425790
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-> @@ -126,6 +126,8 @@
->  
->  - [ToDesk](https://www.todesk.com/linux.html), a remote desktop applicaton. Available as [services.todesk.enable](#opt-services.todesk.enable).
->  
-> +- [meow](https://github.com/PixelSergey/meow), a command-line application to print ASCII cats to your terminal
+> diff --git a/pkgs/by-name/me/meow/package.nix b/pkgs/by-name/me/meow/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  meow_repo = "meow";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = meow_owner;
+> +    repo = meow_repo;
+> +    rev = version;
+> +    hash = "sha256-PB871c137uxxPaYbV6NB8kECVUrQWTeVz0ciVLHrph4=";
+> +  };
 
-This is for NixOS modules, not every packages, otherwise we'll have tons of them
+```suggestion
+  version = "2.1.3";
+
+  src = fetchFromGitHub {
+    owner = "PixelSergey";
+    repo = "meow";
+    rev = "v${version}";
+    hash = "sha256-PB871c137uxxPaYbV6NB8kECVUrQWTeVz0ciVLHrph4=";
+  };
+```

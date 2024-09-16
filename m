@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mubeng: 0.17.0 -> 0.18.0
+Subject: [PATCH 1/1] mediamtx: 1.9.0 -> 1.9.1
 Date: Mon, 16 Sep 2024 02:23:55 +0000
-Message-ID: <342190.patch.18a45a613d89@nixpkgs.nixlore.dev>
-In-Reply-To: <342190@nixpkgs.nixlore.dev>
-References: <342190@nixpkgs.nixlore.dev>
+Message-ID: <342191.patch.b247b0435192@nixpkgs.nixlore.dev>
+In-Reply-To: <342191@nixpkgs.nixlore.dev>
+References: <342191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342190/commits/18a45a613d89f993a355fe4f7f58323e2e6603d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342191/commits/b247b04351921e86bda3f30a4edfd6859a78cab7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/mubeng/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/mediamtx/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/mubeng/default.nix b/pkgs/tools/networking/mubeng/default.nix
-index a2ea2b5dab49..9289285b2446 100644
---- a/pkgs/tools/networking/mubeng/default.nix
-+++ b/pkgs/tools/networking/mubeng/default.nix
-@@ -5,13 +5,13 @@
- 
+diff --git a/pkgs/servers/mediamtx/default.nix b/pkgs/servers/mediamtx/default.nix
+index ef30a8772f9a..58c3bab2b160 100644
+--- a/pkgs/servers/mediamtx/default.nix
++++ b/pkgs/servers/mediamtx/default.nix
+@@ -15,16 +15,16 @@ in
  buildGoModule rec {
-   pname = "mubeng";
--  version = "0.17.0";
-+  version = "0.18.0";
+   pname = "mediamtx";
+   # check for hls.js version updates in internal/servers/hls/hlsjsdownloader/VERSION
+-  version = "1.9.0";
++  version = "1.9.1";
  
    src = fetchFromGitHub {
-     owner = "kitabisa";
+     owner = "bluenviron";
      repo = pname;
      rev = "v${version}";
--    hash = "sha256-xfoYUcnCwrJ3SM+Xr+dsf4NnisN5K4UehT9T2US5p/s=";
-+    hash = "sha256-V+0XPuMM2Jg2LEpWzxRNLZ44YRoEnf/Fvbj51p9hwL4=";
+-    hash = "sha256-iCUCQLMWB0cH9SuudP1KvSD1X58hvYgE30nIh2FpKlY=";
++    hash = "sha256-DCt0P0DHlWFAQ5i4+7U5+Q2XcCPlSZrlj+Ljcyg/Wj0=";
    };
  
-   vendorHash = "sha256-TZDQCvcwsCa08bBBb8Zs8W0OFDYb+ZWN85+VCelFgyc=";
+-  vendorHash = "sha256-TiI02M6k1zN/iWJntOfc9EY5xFo3ESOtdDSumxYmSU0=";
++  vendorHash = "sha256-YKNNQPEdO8K7Lpm/S86GKD3QcNcyvwZSrBspZJMJ78Y=";
+ 
+   postPatch = ''
+     cp ${hlsJs} internal/servers/hls/hls.min.js

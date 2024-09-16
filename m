@@ -1,10 +1,12 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plasma-pa: drop GConf dependency
-Date: Mon, 16 Sep 2024 19:55:27 +0000
-Message-ID: <342384@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plasma-pa: drop GConf dependency
+Date: Mon, 16 Sep 2024 19:55:28 +0000
+Message-ID: <342384.patch.a0187a2a2107@nixpkgs.nixlore.dev>
+In-Reply-To: <342384@nixpkgs.nixlore.dev>
+References: <342384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342384/commits/a0187a2a2107affa2d70a3e6346f43fb68f02555
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,41 +17,62 @@ Removed from upsteam at 5.24.90/5.25.0
 Sources:
 - https://invent.kde.org/plasma/plasma-pa/-/merge_requests/117
 - https://invent.kde.org/plasma/plasma-pa/-/commit/36d6eb9c2bac53cc6653b4aa45a1ac42f0ce68c7
-
-Part of https://github.com/NixOS/nixpkgs/issues/39976 and https://github.com/NixOS/nixpkgs/pull/340612
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/plasma-5/default.nix   | 3 +--
+ pkgs/desktops/plasma-5/plasma-pa.nix | 2 --
+ pkgs/top-level/qt5-packages.nix      | 1 -
+ 3 files changed, 1 insertion(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342384
-base-commit: 7b06041f77c07d47a7c1de74c1964b10c2dc78db
+diff --git a/pkgs/desktops/plasma-5/default.nix b/pkgs/desktops/plasma-5/default.nix
+index b1fa8a7068a1..20c7904f9c0a 100644
+--- a/pkgs/desktops/plasma-5/default.nix
++++ b/pkgs/desktops/plasma-5/default.nix
+@@ -28,7 +28,6 @@
+ , lib
+ , config
+ , fetchurl
+-, gconf
+ , gsettings-desktop-schemas
+ }:
+ 
+@@ -156,7 +155,7 @@ let
+       plasma-mobile = callPackage ./plasma-mobile { };
+       plasma-nano = callPackage ./plasma-nano { };
+       plasma-nm = callPackage ./plasma-nm { };
+-      plasma-pa = callPackage ./plasma-pa.nix { inherit gconf; };
++      plasma-pa = callPackage ./plasma-pa.nix { };
+       plasma-remotecontrollers = callPackage ./plasma-remotecontrollers.nix { };
+       plasma-sdk = callPackage ./plasma-sdk.nix { };
+       plasma-systemmonitor = callPackage ./plasma-systemmonitor.nix { };
+diff --git a/pkgs/desktops/plasma-5/plasma-pa.nix b/pkgs/desktops/plasma-5/plasma-pa.nix
+index 0256461db94c..40a05ed6fe14 100644
+--- a/pkgs/desktops/plasma-5/plasma-pa.nix
++++ b/pkgs/desktops/plasma-5/plasma-pa.nix
+@@ -11,7 +11,6 @@
+ , plasma-framework
+ , qtbase
+ , qtdeclarative
+-, gconf
+ , glib
+ , libcanberra-gtk3
+ , libpulseaudio
+@@ -22,7 +21,6 @@ mkDerivation {
+   pname = "plasma-pa";
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+   buildInputs = [
+-    gconf
+     glib
+     libcanberra-gtk3
+     libpulseaudio
+diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
+index 2e746d5c7d5d..b0091a16f3da 100644
+--- a/pkgs/top-level/qt5-packages.nix
++++ b/pkgs/top-level/qt5-packages.nix
+@@ -40,7 +40,6 @@ makeScopeWithSplicing' {
+     attrs = {
+       inherit libsForQt5;
+       inherit (pkgs) config lib fetchurl;
+-      gconf = pkgs.gnome2.GConf;
+       inherit (pkgs) gsettings-desktop-schemas;
+     };
+   in (lib.makeOverridable mkPlasma5 attrs);

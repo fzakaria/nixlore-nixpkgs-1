@@ -1,15 +1,19 @@
-From: "dunxen" <dunxen@users.noreply.github.com>
+From: "arximboldi" <arximboldi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lianad: init at 6.0
-Date: Mon, 16 Sep 2024 14:56:52 +0000
-Message-ID: <323696.r2306926348@nixpkgs.nixlore.dev>
-In-Reply-To: <323696@nixpkgs.nixlore.dev>
-References: <323696@nixpkgs.nixlore.dev>
+Subject: Re: Emscripten missing some required npm dependencies for size optimizations
+Date: Mon, 16 Sep 2024 16:40:46 +0000
+Message-ID: <323598.c2353411125@nixpkgs.nixlore.dev>
+In-Reply-To: <323598@nixpkgs.nixlore.dev>
+References: <323598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323696#pullrequestreview-2306926348
-X-GitHub-Login: dunxen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323598#issuecomment-2353411125
+X-GitHub-Login: arximboldi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First commit message should be ｀lianad: init at 5.0｀
+Alternative workaround:
+```
+    -s MINIFY_HTML=0
+```
+This doesn't result in a huge binary.

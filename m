@@ -1,40 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.python-calamine: Fix Darwin build
-Date: Mon, 16 Sep 2024 20:16:22 +0000
-Message-ID: <342382.c2353867649@nixpkgs.nixlore.dev>
-In-Reply-To: <342382@nixpkgs.nixlore.dev>
-References: <342382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libaom,libvmaf: pin to GCC 13 on aarch64
+Date: Mon, 16 Sep 2024 20:17:56 +0000
+Message-ID: <342306.merged.1726517876@nixpkgs.nixlore.dev>
+In-Reply-To: <342306@nixpkgs.nixlore.dev>
+References: <342306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342382#issuecomment-2353867649
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342306
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 342382` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  22 packages built:
-
-- python311Packages.layoutparser
-- python311Packages.layoutparser.dist
-- python311Packages.pandantic
-- python311Packages.pandantic.dist
-- python311Packages.pandas-stubs
-- python311Packages.pandas-stubs.dist
-- python311Packages.pdfplumber
-- python311Packages.pdfplumber.dist
-- python311Packages.python-calamine
-- python311Packages.python-calamine.dist
-- python312Packages.layoutparser
-- python312Packages.layoutparser.dist
-- python312Packages.pandantic
-- python312Packages.pandantic.dist
-- python312Packages.pandas-stubs
-- python312Packages.pandas-stubs.dist
-- python312Packages.pdfplumber
-- python312Packages.pdfplumber.dist
-- python312Packages.python-calamine
-- python312Packages.python-calamine.dist
-- tocpdf
-- tocpdf.dist
+Merged into master as c11091c267fe3c8be389fc3e87100bab379fd4cf.

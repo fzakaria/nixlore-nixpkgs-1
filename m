@@ -1,22 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages.libunwind: add fake libgcc
-Date: Mon, 16 Sep 2024 07:54:38 +0000
-Message-ID: <330037.rc1760688990@nixpkgs.nixlore.dev>
-In-Reply-To: <330037@nixpkgs.nixlore.dev>
-References: <330037@nixpkgs.nixlore.dev>
+Subject: Re: cassandra cqlsh is not working
+Date: Mon, 16 Sep 2024 14:07:14 +0000
+Message-ID: <329864.closed.1726495634@nixpkgs.nixlore.dev>
+In-Reply-To: <329864@nixpkgs.nixlore.dev>
+References: <329864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330037#discussion_r1760688990
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329864
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/rustc-wrapper/rustc-wrapper.sh b/pkgs/build-support/rust/rustc-wrapper/rustc-wrapper.sh
-> @@ -26,4 +26,5 @@ if (( "${NIX_DEBUG:-0}" >= 1 )); then
->      printf "  %q\n" "${extraAfter[@]}" >&2
->  fi
->  
-> +export NIX_LDFLAGS="@ldflags@ $NIX_LDFLAGS"
-
-`NIX_LDFLAGS_@suffixSalt@` is sometimes used for cross compiling, but it's not clear to me if we need it here.
+Closed.

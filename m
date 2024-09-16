@@ -1,27 +1,15 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ifcopenshell: 240611 -> 0.7.10, fix build and activate most tests
-Date: Mon, 16 Sep 2024 19:43:25 +0000
-Message-ID: <312381.rc1761784021@nixpkgs.nixlore.dev>
-In-Reply-To: <312381.rc1761396172@nixpkgs.nixlore.dev>
-References: <312381@nixpkgs.nixlore.dev> <312381.rc1761396172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libsForQt5.qwt: 6.2.0 -> 6.3.0
+Date: Mon, 16 Sep 2024 20:21:53 +0000
+Message-ID: <312289.merged.1726518113@nixpkgs.nixlore.dev>
+In-Reply-To: <312289@nixpkgs.nixlore.dev>
+References: <312289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312381#discussion_r1761784021
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312289
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ifcopenshell/default.nix b/pkgs/development/python-modules/ifcopenshell/default.nix
-> @@ -1,62 +1,178 @@
-> [...]
-> +    hash = "sha256-cRzv07T5VN5aTjMtAlLGbvI3c4SL0lfzCn/W6f/vdBY=";
->    };
->  
->    nativeBuildInputs = [
-> -    gcc10
-> +    # c++
->      cmake
-> +    gcc10
-
-No it's not, I removed it.
+Merged into master as 7633dba4e939f7ddcfad1e96e5c6cca5d989f726.

@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.average: init at 2.3.4
-Date: Mon, 16 Sep 2024 10:05:13 +0000
-Message-ID: <341571.merged.1726481113@nixpkgs.nixlore.dev>
-In-Reply-To: <341571@nixpkgs.nixlore.dev>
-References: <341571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: broaden `useCcForLibs` condition
+Date: Mon, 16 Sep 2024 10:09:31 +0000
+Message-ID: <341715.c2352501412@nixpkgs.nixlore.dev>
+In-Reply-To: <341715@nixpkgs.nixlore.dev>
+References: <341715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341571
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341715#issuecomment-2352501412
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5faf0c782c6193045d59a24fabf1a86f8146475.
+That makes sense – so I guess you reckon this conditional should stay for the long‐term and maybe just the comment updated?
+
+My hope is that we can get to a place where we’re packaging only the versions of GCC supported by upstream, which seems to be about ~4 at a time, if that changes the calculus any.

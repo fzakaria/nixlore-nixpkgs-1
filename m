@@ -1,24 +1,17 @@
-From: "laycookie" <laycookie@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Pep9
-Date: Mon, 16 Sep 2024 06:54:02 +0000
-Message-ID: <342225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtorrent: 0.9.8-unstable-2024-08-31 -> 0.9.8-unstable-2024-09-07
+Date: Mon, 16 Sep 2024 06:57:40 +0000
+Message-ID: <342224.r2305858749@nixpkgs.nixlore.dev>
+In-Reply-To: <342224@nixpkgs.nixlore.dev>
+References: <342224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342225
-X-GitHub-Login: laycookie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342224#pullrequestreview-2305858749
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Pep/9 is a 16-bit computer emulator, designed to teach computer architecture, assembly language programming, and computer organization principles as described in the text Computer Systems, J. Stanley Warford, 5th edition.
+Approved.
 
-**Metadata**
-* homepage URL: https://computersystemsbook.com/5th-edition/pep9/
-* source URL: https://github.com/StanWarford/pep9suite
-* license: GNU Version 3
-* platforms: Window, Linux, MacOS
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/342225
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdr10plus_tool: 1.6.0 -> 1.6.1
-Date: Mon, 16 Sep 2024 14:58:00 +0000
-Message-ID: <342279.merged.1726498680@nixpkgs.nixlore.dev>
-In-Reply-To: <342279@nixpkgs.nixlore.dev>
-References: <342279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsPackages.gn-mode-from-sources: add maintainer
+Date: Mon, 16 Sep 2024 14:58:48 +0000
+Message-ID: <342253.r2306916845@nixpkgs.nixlore.dev>
+In-Reply-To: <342253@nixpkgs.nixlore.dev>
+References: <342253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342279
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342253#pullrequestreview-2306916845
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as addc170fced30732fb80fcb4223dc484a885e17b.
+Thanks for becoming a maintainer.  Some context: https://github.com/NixOS/nixpkgs/pull/342124#discussion_r1760382308

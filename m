@@ -1,27 +1,38 @@
-From: "raylas" <raylas@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wstunnel: exclude TLS arguments when `enableHTTPS` is false
-Date: Mon, 16 Sep 2024 21:14:06 +0000
-Message-ID: <342203.rc1761973135@nixpkgs.nixlore.dev>
-In-Reply-To: <342203.rc1761768700@nixpkgs.nixlore.dev>
-References: <342203@nixpkgs.nixlore.dev> <342203.rc1761768700@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/3]_doc:_`sha256`_=E2=86=92_`hash`?=
+Date: Mon, 16 Sep 2024 21:14:11 +0000
+Message-ID: <342399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342203#discussion_r1761973135
-X-GitHub-Login: raylas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342399
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/wstunnel.nix b/nixos/modules/services/networking/wstunnel.nix
-> @@ -316,13 +316,19 @@ let
-> [...]
-> +                  (
-> +                    lib.optionalAttrs (enableHTTPS) {
-> +                      tls-certificate =
-> +                        if useACMEHost != null then "${certConfig.directory}/fullchain.pem" else "${tlsCertificate}";
-> +                      tls-private-key = if useACMEHost != null then "${certConfig.directory}/key.pem" else "${tlsKey}";
-> +                    }
-> +                    // extraArgs
-> +                  )
+## Description of changes
 
-Nice, I like this suggestion. Will implement and re-tag you!
+Uniformize (as much as currently possible) the use of hashes in the documentation.
+
+See #253291
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested compilation of all affected packages using `nixpkgs-review`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/342399
+base-commit: ea15a9fbb4171f095068a3d40f4b068f3af46e90

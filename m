@@ -1,17 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] flarum: fix installation and migration logic
-Date: Mon, 16 Sep 2024 07:05:04 +0000
-Message-ID: <342226.c2352152636@nixpkgs.nixlore.dev>
-In-Reply-To: <342226@nixpkgs.nixlore.dev>
-References: <342226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacectl: 1.0.1 -> 1.5.0
+Date: Mon, 16 Sep 2024 07:06:14 +0000
+Message-ID: <342198.r2305870881@nixpkgs.nixlore.dev>
+In-Reply-To: <342198@nixpkgs.nixlore.dev>
+References: <342198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342226#issuecomment-2352152636
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342198#pullrequestreview-2305870881
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build flarum
+Approved.
 
-~~edit: not sure why ofborg doesn't build anything~~
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

@@ -1,13 +1,13 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "adam248" <adam248@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] muse-sounds-manager: init at 1.1.0.587
-Date: Mon, 16 Sep 2024 01:29:32 +0000
-Message-ID: <341856.rc1760439089@nixpkgs.nixlore.dev>
+Date: Mon, 16 Sep 2024 01:41:28 +0000
+Message-ID: <341856.rc1760443828@nixpkgs.nixlore.dev>
 In-Reply-To: <341856.rc1760435386@nixpkgs.nixlore.dev>
 References: <341856@nixpkgs.nixlore.dev> <341856.rc1760435386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341856#discussion_r1760439089
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341856#discussion_r1760443828
+X-GitHub-Login: adam248
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +  meta = {
 > +    description = "Manage MuseScore Libraries";
 
-Thanks! I've copied that description from .deb, but it is really not clear. Done!
+Sorry, I just realized that adding the word Hub to the desccription would be a good idea as well.
+As some might search for Muse Hub because they don't know the name for the linux version.
+So maybe 
+
+"Manage Muse Hub Sounds libraries for MuseScore"
+
+Thanks for listening. :heart:

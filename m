@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flarum: fix installation and migration logic
-Date: Mon, 16 Sep 2024 06:53:06 +0000
-Message-ID: <341340.c2352136404@nixpkgs.nixlore.dev>
+Date: Mon, 16 Sep 2024 06:58:19 +0000
+Message-ID: <341340.merged.1726469899@nixpkgs.nixlore.dev>
 In-Reply-To: <341340@nixpkgs.nixlore.dev>
 References: <341340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341340#issuecomment-2352136404
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341340
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4582
+Merged into master as 51b7b3bddfaa8a845ca606813d69da06fd672a83.

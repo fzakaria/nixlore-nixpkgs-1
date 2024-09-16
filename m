@@ -1,27 +1,15 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dlib: Inherit stdenv and build flags from main derivation, fix tests
-Date: Thu, 29 Aug 2024 05:31:50 +0000
-Message-ID: <273665.rc1735590588@nixpkgs.nixlore.dev>
-In-Reply-To: <273665.rc1711547600@nixpkgs.nixlore.dev>
-References: <273665@nixpkgs.nixlore.dev> <273665.rc1711547600@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: llm-ls for aarch64-darwin
+Date: Mon, 16 Sep 2024 07:44:34 +0000
+Message-ID: <273596.closed.1726472674@nixpkgs.nixlore.dev>
+In-Reply-To: <273596@nixpkgs.nixlore.dev>
+References: <273596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273665#discussion_r1735590588
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273596
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dlib/default.nix b/pkgs/development/python-modules/dlib/default.nix
-> @@ -20,17 +23,25 @@ buildPythonPackage {
-> [...]
-> +      # with AVX support.
-> +      || dlib.avxSupport
-> +  );
-> +
-> +  checkPhase = ''
-> +    ${python.interpreter} nix_run_setup test
-> +  '';
-> +} // lib.optionalAttrs dlib.cudaSupport { stdenv = dlib.cudaPackages.backendStdenv; })
-
-Done
+Closed.

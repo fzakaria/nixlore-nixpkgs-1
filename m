@@ -1,28 +1,29 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet: 9.0.0-preview.7 -> 9.0.0-rc.1
-Date: Mon, 16 Sep 2024 13:03:19 +0000
-Message-ID: <342299.c2352861069@nixpkgs.nixlore.dev>
-In-Reply-To: <342299@nixpkgs.nixlore.dev>
-References: <342299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musescore: support Muse Sounds
+Date: Mon, 16 Sep 2024 13:05:14 +0000
+Message-ID: <342291.rc1761110843@nixpkgs.nixlore.dev>
+In-Reply-To: <342291.rc1761086525@nixpkgs.nixlore.dev>
+References: <342291@nixpkgs.nixlore.dev> <342291.rc1761086525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342299#issuecomment-2352861069
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342291#discussion_r1761110843
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 342299` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/audio/musescore/default.nix b/pkgs/applications/audio/musescore/default.nix
+> @@ -140,6 +140,26 @@ in stdenv'.mkDerivation (finalAttrs: {
+> [...]
+> +  #
+> +  # wrapQtAppsHook uses wrapQtApp -> wrapProgram -> makeBinaryWrapper --inherit-argv0
+> +  # so we disable it and explicitly use makeQtWrapper.
+> +  dontWrapQtApps = stdenv.isLinux;
+> +  postFixup = lib.optionalString stdenv.isLinux ''
+> +    mv $out/bin/mscore $out
+> +    makeQtWrapper $out/mscore $out/bin/mscore
+> +  '';
 
-  10 packages built:
+`makeQtWrapper --argv0 $out/mscore` (we need argv0 to end with "/mscore") would be equivalent, but then `--argv0` is unnecessary because this is how executing programs by absolute path normally works: their argv0 is that absolute path.
 
-- dotnetCorePackages.aspnetcore_9_0
-- dotnetCorePackages.dotnet_9.aspnetcore
-- dotnetCorePackages.dotnet_9.runtime
-- dotnetCorePackages.dotnet_9.sdk
-- dotnetCorePackages.dotnet_9.sdk.artifacts
-- dotnetCorePackages.dotnet_9.sdk.packages
-- dotnetCorePackages.dotnet_9.vmr
-- dotnetCorePackages.runtime_9_0
-- dotnetCorePackages.sdk_9_0
-- roslyn-ls
+Moving `$out/bin/mscore` out of `$out/bin` is necessary because both the end-user wrapper and the wrapped binary must be named `mscore`, and the wrapper should be left in `$out/bin/mscore`.

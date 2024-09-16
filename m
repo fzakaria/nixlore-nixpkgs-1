@@ -1,17 +1,16 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] tetrio-plus: split into seperate derivation
-Date: Mon, 16 Sep 2024 17:57:11 +0000
-Message-ID: <341251.c2353559441@nixpkgs.nixlore.dev>
+Date: Mon, 16 Sep 2024 17:57:16 +0000
+Message-ID: <341251.c2353559600@nixpkgs.nixlore.dev>
 In-Reply-To: <341251@nixpkgs.nixlore.dev>
 References: <341251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341251#issuecomment-2353559441
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341251#issuecomment-2353559600
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
-
-Edit: oooh that's how it works, that makes a lot of sense... that's kinda cool
+@huantianad merge not permitted (#305350): 
+pr author is not in restricted authors list, in the list are: r-ryantm

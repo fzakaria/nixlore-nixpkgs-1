@@ -1,23 +1,26 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musescore: do not build unit tests without doCheck
-Date: Mon, 16 Sep 2024 14:26:17 +0000
-Message-ID: <342315.rc1761270365@nixpkgs.nixlore.dev>
-In-Reply-To: <342315.rc1761247852@nixpkgs.nixlore.dev>
-References: <342315@nixpkgs.nixlore.dev> <342315.rc1761247852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: Make latestCompatibleLinuxPackages always point at a vanilla kernel
+Date: Mon, 16 Sep 2024 14:26:51 +0000
+Message-ID: <342176.rc1761271455@nixpkgs.nixlore.dev>
+In-Reply-To: <342176.rc1761217504@nixpkgs.nixlore.dev>
+References: <342176@nixpkgs.nixlore.dev> <342176.rc1761217504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342315#discussion_r1761270365
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342176#discussion_r1761271455
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/musescore/default.nix b/pkgs/applications/audio/musescore/default.nix
-> @@ -83,6 +83,8 @@ in stdenv'.mkDerivation (finalAttrs: {
->      # Don't bundle qt qml files, relevant really only for darwin, but we set
->      # this for all platforms anyway.
->      "-DMUE_COMPILE_INSTALL_QTQML_FILES=OFF"
-> +    # Don't build unit tests unless we are going to run them.
-> +    (lib.cmakeBool "MUSE_ENABLE_UNIT_TESTS" finalAttrs.doCheck)
+> diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
+> @@ -200,8 +200,8 @@ let
+>      outputs = [ "out" ] ++ optionals buildUser [ "dev" ];
+>  
+>      passthru = {
+> -      inherit enableMail kernelModuleAttribute;
+> -      latestCompatibleLinuxPackages = lib.pipe linuxKernel.packages [
+> +      inherit enableMail kernelModuleAttribute kernelCompatible;
 
-Wow, thanks!
+see PR description
+
+https://github.com/NixOS/nixpkgs/pull/342176#:~:text=This%20also%20exposes%20the%20kernelCompatible%20function%20so%20that%20someone%20could%20find%20the%20best%20linux_rt%20if%20they%20wanted%20to.

@@ -1,17 +1,19 @@
-From: "stv0g" <stv0g@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.dissect-btrfs: 1.4 -> 1.5
-Date: Mon, 16 Sep 2024 00:42:07 +0000
-Message-ID: <341052.r2305655061@nixpkgs.nixlore.dev>
-In-Reply-To: <341052@nixpkgs.nixlore.dev>
-References: <341052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] sonarr: 4.0.4.1491 -> 4.0.9.2244
+Date: Mon, 16 Sep 2024 00:42:47 +0000
+Message-ID: <340745.c2351866749@nixpkgs.nixlore.dev>
+In-Reply-To: <340745@nixpkgs.nixlore.dev>
+References: <340745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341052#pullrequestreview-2305655061
-X-GitHub-Login: stv0g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340745#issuecomment-2351866749
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 340745` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: stv0g <stv0g@users.noreply.github.com>
+  1 package built:
+
+- sonarr

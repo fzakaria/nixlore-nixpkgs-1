@@ -1,74 +1,49 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] workout-tracker: add assets
-Date: Mon, 16 Sep 2024 17:20:49 +0000
-Message-ID: <342355.patch.47d2cf0c885b@nixpkgs.nixlore.dev>
-In-Reply-To: <342355@nixpkgs.nixlore.dev>
-References: <342355@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Firefox: 130.0 -> 130.0.1
+Date: Mon, 16 Sep 2024 17:21:32 +0000
+Message-ID: <342356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342355/commits/47d2cf0c885b141cafa9027de969784b7f2decd4
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342356
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From server log:
-```sh
-12:58PM WRN Not Found app=workout-tracker version=local sha=local module=webserver request.time="2024-09-15 12:58:39.875195 +0400 +04" request.method=GET request.host=localhost:8080 request.path=/assets/dist/htmx.min.js request.query="" request.params=map[*:/dist/htmx.min.js] request.route=/assets* request.ip=127.0.0.1 request.referer=http://localhost:8080/user/signin request.length=0 response.time="2024-09-15 12:58:39.875636 +0400 +04" response.latency=441.574µs response.status=404 response.length=0 error="map[code:404 internal:<nil> message:Not Found]"
-```
----
- pkgs/by-name/wo/workout-tracker/package.nix | 27 +++++++++++++++++++--
- 1 file changed, 25 insertions(+), 2 deletions(-)
+https://www.mozilla.org/en-US/firefox/130.0.1/releasenotes/
 
-diff --git a/pkgs/by-name/wo/workout-tracker/package.nix b/pkgs/by-name/wo/workout-tracker/package.nix
-index 533f85a3f4a3..51b68e65a280 100644
---- a/pkgs/by-name/wo/workout-tracker/package.nix
-+++ b/pkgs/by-name/wo/workout-tracker/package.nix
-@@ -1,13 +1,13 @@
- {
-   lib,
-   buildGoModule,
-+  buildNpmPackage,
-   fetchFromGitHub,
-   nix-update-script,
-   nixosTests,
-   ...
- }:
--
--buildGoModule rec {
-+let
-   pname = "workout-tracker";
-   version = "1.18.1";
- 
-@@ -18,8 +18,31 @@ buildGoModule rec {
-     hash = "sha256-Sn6SOHrsp1ZgsPntc2+cmlAEPVBUrYv1vKLKAQvT9m4=";
-   };
- 
-+  assets = buildNpmPackage {
-+    pname = "${pname}-assets";
-+    inherit version src;
-+    npmDepsHash = "sha256-jHpvCMgjGvaAOfbslaIKfIRiPafScpn3WLnYamm+lbs=";
-+    dontNpmBuild = true;
-+    postPatch = ''
-+      rm Makefile
-+    '';
-+    installPhase = ''
-+      runHook preInstall
-+      cp -r . "$out"
-+      runHook postInstall
-+    '';
-+  };
-+in
-+buildGoModule rec {
-+  inherit pname version src;
-+
-   vendorHash = null;
- 
-+  postPatch = ''
-+    ln -s ${assets}/node_modules ./node_modules
-+    make build-dist
-+  '';
-+
-   passthru.updateScript = nix-update-script { };
- 
-   passthru.tests = {
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/342356
+base-commit: da56df9400568dabba6d61ea876714bf2ac3b1fb

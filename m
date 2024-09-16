@@ -1,19 +1,27 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] lib.fetchers: add hash-normalization helpers
-Date: Mon, 16 Sep 2024 09:46:03 +0000
-Message-ID: <342072.c2352452932@nixpkgs.nixlore.dev>
-In-Reply-To: <342072@nixpkgs.nixlore.dev>
-References: <342072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pytorch-pfn-extras: 0.7.6 -> 0.7.7
+Date: Mon, 16 Sep 2024 09:46:30 +0000
+Message-ID: <342135.rc1760839094@nixpkgs.nixlore.dev>
+In-Reply-To: <342135.rc1760831827@nixpkgs.nixlore.dev>
+References: <342135@nixpkgs.nixlore.dev> <342135.rc1760831827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342072#issuecomment-2352452932
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342135#discussion_r1760839094
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 342072` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/pytorch-pfn-extras/default.nix b/pkgs/development/python-modules/pytorch-pfn-extras/default.nix
+> @@ -54,10 +52,24 @@ buildPythonPackage rec {
+> [...]
+>    pythonImportsCheck = [ "pytorch_pfn_extras" ];
+> 
+> +  disabledTests = [
+> +    # AssertionError: assert 4 == 0
+> +    # where 4 = <MagicMock id='140733587469184'>.call_count
+> +    "test_lr_scheduler_wait_for_first_optimizer_step"
+> +
+> +    # torch.distributed is not available on darwin
 
-  1 package built:
-
-- nixpkgs-manual
+It should indeed. Fixed.

@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "414owen" <414owen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.tensorflow-probability: 0.21.0 -> 0.24.0
-Date: Fri, 13 Sep 2024 05:50:09 +0000
-Message-ID: <268911.merged.1726206609@nixpkgs.nixlore.dev>
-In-Reply-To: <268911@nixpkgs.nixlore.dev>
-References: <268911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.llama-cpp-python: init at 0.2.18
+Date: Mon, 16 Sep 2024 13:10:11 +0000
+Message-ID: <268712.c2352877880@nixpkgs.nixlore.dev>
+In-Reply-To: <268712@nixpkgs.nixlore.dev>
+References: <268712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268911
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268712#issuecomment-2352877880
+X-GitHub-Login: 414owen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a4e7d66374e5b1e109f0e3d98de04e1d42923a0.
+@elohmeier are you still seeing an issue here? llama-cpp-python has moved on a bit, and the patches no longer apply.

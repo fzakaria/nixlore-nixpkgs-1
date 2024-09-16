@@ -1,49 +1,89 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sshx: unstable-2023-11-23 -> 0.2.4
-Date: Mon, 16 Sep 2024 21:31:59 +0000
-Message-ID: <342406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sshx: unstable-2023-11-23 -> 0.2.4
+Date: Mon, 16 Sep 2024 21:32:00 +0000
+Message-ID: <342406.patch.3c3e6d155d60@nixpkgs.nixlore.dev>
+In-Reply-To: <342406@nixpkgs.nixlore.dev>
+References: <342406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342406/commits/3c3e6d155d601d7f4f6f1c95dbac4b36ee8e4478
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/ekzhang/sshx/releases/tag/v0.2.4
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/sshx/default.nix | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342406
-base-commit: 97ca40d3cab84754d5e53ae1731599a56d6f8d72
+diff --git a/pkgs/tools/misc/sshx/default.nix b/pkgs/tools/misc/sshx/default.nix
+index 9ae65dcaee1c..1daddeb8182a 100644
+--- a/pkgs/tools/misc/sshx/default.nix
++++ b/pkgs/tools/misc/sshx/default.nix
+@@ -8,13 +8,13 @@
+ , buildNpmPackage
+ }:
+ let
+-  version = "unstable-2023-11-23";
++  version = "0.2.4";
+ 
+   src = fetchFromGitHub {
+     owner = "ekzhang";
+     repo = "sshx";
+-    rev = "2677f7e1fa3b369132cc7f27f6028a04b92ba5cf";
+-    hash = "sha256-9fo8hNUzJr4gse0J2tw7j+alqE82+y8McADzTkxryWk=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-RIQRX4sXlMl73Opi6hK2WD/erdAMNrm40IasHasikuw=";
+   };
+ 
+   mkSshxPackage = { pname, cargoHash, ... }@args:
+@@ -26,14 +26,17 @@ let
+         cargoHash;
+ 
+       nativeBuildInputs = [ protobuf ];
++
+       buildInputs = lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
+ 
+       cargoBuildFlags = [ "--package" pname ];
++
+       cargoTestFlags = cargoBuildFlags;
+ 
+       meta = {
+         description = "Fast, collaborative live terminal sharing over the web";
+         homepage = "https://github.com/ekzhang/sshx";
++        changelog = "https://github.com/ekzhang/sshx/releases/tag/v${version}";
+         license = lib.licenses.mit;
+         maintainers = with lib.maintainers; [ pinpox kranzes ];
+         mainProgram = pname;
+@@ -43,17 +46,17 @@ in
+ {
+   sshx = mkSshxPackage {
+     pname = "sshx";
+-    cargoHash = "sha256-dA5Aen/qANW8si75pj/RsBknvOo3KDyU5UISAmmcfRE=";
++    cargoHash = "sha256-PMSKhlHSjXKh/Jxvl2z+c1zDDyuVPzQapvdCdcuaFYc=";
+   };
+ 
+   sshx-server = mkSshxPackage rec {
+     pname = "sshx-server";
+-    cargoHash = "sha256-1GRWCMXsOzqvORgtwfuywV4wLyX3r4nURhM3Dl5V9Ss=";
++    cargoHash = "sha256-ySsTjNoI/nuz2qtZ4M2Fd9zy239+E61hUCq1r/ahgsA=";
+ 
+     postPatch = ''
+       substituteInPlace crates/sshx-server/src/web.rs \
+-        --replace 'ServeDir::new("build")' 'ServeDir::new("${passthru.web.outPath}")' \
+-        --replace 'ServeFile::new("build/spa.html")' 'ServeFile::new("${passthru.web.outPath}/spa.html")'
++        --replace-fail 'ServeDir::new("build")' 'ServeDir::new("${passthru.web.outPath}")' \
++        --replace-fail 'ServeFile::new("build/spa.html")' 'ServeFile::new("${passthru.web.outPath}/spa.html")'
+     '';
+ 
+     passthru.web = buildNpmPackage {
+@@ -65,7 +68,7 @@ in
+ 
+       postPatch = ''
+         substituteInPlace vite.config.ts \
+-          --replace 'execSync("git rev-parse --short HEAD").toString().trim()' '"${src.rev}"'
++          --replace-fail 'execSync("git rev-parse --short HEAD").toString().trim()' '"${src.rev}"'
+       '';
+ 
+       npmDepsHash = "sha256-bKePCxo6+n0EG+4tbbMimPedJ0Hu1O8yZsgspmhobOs=";

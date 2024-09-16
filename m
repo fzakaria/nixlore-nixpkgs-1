@@ -1,64 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitstatus: add prompt scripts and share helper
-Date: Mon, 16 Sep 2024 12:22:14 +0000
-Message-ID: <342032.rc1761045037@nixpkgs.nixlore.dev>
-In-Reply-To: <342032.patch.003a8a41e33f@nixpkgs.nixlore.dev>
-References: <342032@nixpkgs.nixlore.dev> <342032.patch.003a8a41e33f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: deprecate latestCompatibleLinuxPackages
+Date: Mon, 16 Sep 2024 12:29:07 +0000
+Message-ID: <341596.c2352780011@nixpkgs.nixlore.dev>
+In-Reply-To: <341596@nixpkgs.nixlore.dev>
+References: <341596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342032#discussion_r1761045037
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341596#issuecomment-2352780011
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/gitstatus/default.nix b/pkgs/applications/version-management/gitstatus/default.nix
-> @@ -11,7 +18,7 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-b+9bwJ87VV6rbOPobkwMkDXGH34STjYPlt8wCRR5tEc=";
->    };
->  
-> -  buildInputs = [ (callPackage ./romkatv_libgit2.nix { }) ];
-> +  buildInputs = [(callPackage ./romkatv_libgit2.nix {})];
+To give a more detailed breakdown on how an LTS option would work.
 
-We are using nixfmt-rfc-style for formatting which undo this again.
+2022/12/12 - kernel 6.1 added to nixpkgs
+2023/01/21 - zfs 2.1.8 updated in nixpkgs, adding kernel 6.1 support
+2023/02/10 - kernel 6.1 becomes default in nixpkgs
 
-```
-diff --git a/pkgs/applications/version-management/gitstatus/default.nix b/pkgs/applications/version-management/gitstatus/default.nix
-index 931acbefb597..1d885bd5bb42 100644
---- a/pkgs/applications/version-management/gitstatus/default.nix
-+++ b/pkgs/applications/version-management/gitstatus/default.nix
-@@ -18,7 +18,7 @@
-     sha256 = "sha256-b+9bwJ87VV6rbOPobkwMkDXGH34STjYPlt8wCRR5tEc=";
-   };
+2023/10/30 - kernel 6.6 released and added to nixpkgs
+2023/11/26 - zfs 2.2.1 updated in nixpkgs, adding kernel 6.6 support
+2024/02/02 - kernel 6.6 becomes default in nixpkgs
 
--  buildInputs = [(callPackage ./romkatv_libgit2.nix {})];
-+  buildInputs = [ (callPackage ./romkatv_libgit2.nix { }) ];
+This means that during the 6.1 cycle, an option pinning to latest LTS (which does not appear to be actually codified and would likely require changes to the kernel), would get you:
 
-   postPatch = ''
-     sed -i '1i GITSTATUS_AUTO_INSTALL=''${GITSTATUS_AUTO_INSTALL-0}' gitstatus.plugin.sh
-@@ -64,7 +64,10 @@
-   # that the script was sourced successfully and that the "gitstatus_query"
-   # command ran successfully. This tests the binary itself and the zsh
-   # integration.
--  nativeInstallCheckInputs = [git zsh];
-+  nativeInstallCheckInputs = [
-+    git
-+    zsh
-+  ];
-   doInstallCheck = true;
-   installCheckPhase = ''
-     TEMP=$(mktemp -d)
-@@ -121,7 +124,11 @@
-     '';
-     homepage = "https://github.com/romkatv/gitstatus";
-     license = licenses.gpl3Only;
--    maintainers = with maintainers; [mmlb hexa SuperSandro2000];
-+    maintainers = with maintainers; [
-+      mmlb
-+      hexa
-+      SuperSandro2000
-+    ];
-     platforms = platforms.all;
-     mainProgram = "gitstatusd";
-   };
-```
+20 days on 6.1 before it became the default
+2 months on 6.6 before it became the default
+
+For the rest of the time, an option for tracking latest LTS supported by zfs would provide no benefit over the defaults.
+
+---
+
+For non-LTS users, the current option is definitely much more aggressive and provides larger coverage, but it comes with the downsides listed above.

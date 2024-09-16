@@ -1,17 +1,25 @@
-From: "stv0g" <stv0g@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gosec: 2.21.1 -> 2.21.2
-Date: Mon, 16 Sep 2024 00:39:12 +0000
-Message-ID: <342063.r2305654309@nixpkgs.nixlore.dev>
-In-Reply-To: <342063@nixpkgs.nixlore.dev>
-References: <342063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proj: 9.4.1 -> 9.5.0
+Date: Mon, 16 Sep 2024 00:40:58 +0000
+Message-ID: <342166.rc1760419955@nixpkgs.nixlore.dev>
+In-Reply-To: <342166.patch.38a6e6007eab@nixpkgs.nixlore.dev>
+References: <342166@nixpkgs.nixlore.dev> <342166.patch.38a6e6007eab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342063#pullrequestreview-2305654309
-X-GitHub-Login: stv0g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342166#discussion_r1760419955
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/proj/default.nix b/pkgs/development/libraries/proj/default.nix
+> @@ -67,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    };
+>  
+>    meta = with lib; {
+> -    changelog = "https://github.com/OSGeo/PROJ/blob/${finalAttrs.src.rev}/NEWS";
+> +    changelog = "https://github.com/OSGeo/PROJ/releases/tag/${finalAttrs.src.rev}";
 
-Reviewed-by: stv0g <stv0g@users.noreply.github.com>
+```suggestion
+    changelog = "https://github.com/OSGeo/PROJ/blob/${finalAttrs.src.rev}/NEWS.md";
+```

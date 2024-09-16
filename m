@@ -1,24 +1,23 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysimplegui: remove
-Date: Mon, 16 Sep 2024 16:46:18 +0000
-Message-ID: <342332.rc1761493796@nixpkgs.nixlore.dev>
-In-Reply-To: <342332.patch.991b21f9df4c@nixpkgs.nixlore.dev>
-References: <342332@nixpkgs.nixlore.dev> <342332.patch.991b21f9df4c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages_{10*,11*}: warn about upcoming removal
+Date: Mon, 16 Sep 2024 16:47:31 +0000
+Message-ID: <342112.rc1761495360@nixpkgs.nixlore.dev>
+In-Reply-To: <342112.rc1760263389@nixpkgs.nixlore.dev>
+References: <342112@nixpkgs.nixlore.dev> <342112.rc1760263389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342332#discussion_r1761493796
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342112#discussion_r1761495360
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-> @@ -468,6 +468,7 @@ mapAliases ({
->    pyruckus = throw "pyruckus has been removed, it was deprecrated in favor of aioruckus."; # added 2023-09-07
->    py_scrypt = py-scrypt; # added 2024-01-07
->    pysha3 = throw "pysha3 has been removed, use safe-pysha3 instead"; # added 2023-05-20
-> +  pysimplegui = throw "update to v5 broke the package, it now needs rsa and is trying to access an X11 socket?";
+> diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
+> @@ -123,4 +123,6 @@ let
+>      fixedPoints.extends composedExtension passthruFunction
+>    );
+>  in
+> -cudaPackages
+> +lib.warnIf (lib.versionOlder cudaVersion "12.0" && config.allowAliases)
 
-```suggestion
-  pysimplegui = throw "broke since v5 upgrade, code is obfuscated and needs a license to be used";
-```
+Consider using our handy `cudaPackages.cudaOlder` instead of the calls to `lib` :)

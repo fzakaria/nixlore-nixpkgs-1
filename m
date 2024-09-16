@@ -1,17 +1,16 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] villain: 2.1.0 -> 2.2.0
-Date: Mon, 16 Sep 2024 18:44:35 +0000
-Message-ID: <342350.r2307465368@nixpkgs.nixlore.dev>
-In-Reply-To: <342350@nixpkgs.nixlore.dev>
-References: <342350@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_freecad:_0.21.2_=E2=86=92_1.0?=
+Date: Mon, 16 Sep 2024 18:45:17 +0000
+Message-ID: <342286.c2353657384@nixpkgs.nixlore.dev>
+In-Reply-To: <342286@nixpkgs.nixlore.dev>
+References: <342286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342350#pullrequestreview-2307465368
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342286#issuecomment-2353657384
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: luftmensch-luftmensch <luftmensch-luftmensch@users.noreply.github.com>
+@GrahamcOfBorg build freecad
+@ofborg

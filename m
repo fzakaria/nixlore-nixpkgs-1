@@ -1,41 +1,32 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] disko: depend on nixos-install rather than nixos-install-tools
-Date: Mon, 16 Sep 2024 14:47:40 +0000
-Message-ID: <342320.patch.44b9691b378a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos-enter: set PATH
+Date: Mon, 16 Sep 2024 14:47:41 +0000
+Message-ID: <342320.patch.4cf4459eb6ec@nixpkgs.nixlore.dev>
 In-Reply-To: <342320@nixpkgs.nixlore.dev>
 References: <342320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342320/commits/44b9691b378a2a255020ca90d4f9c856213ffa64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342320/commits/4cf4459eb6ec4b869291f6db9eab4fca2c295598
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this avoids rebuilds.
+otherwise util-linux may be missing.
 ---
- pkgs/by-name/di/disko/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ni/nixos-enter/nixos-enter.sh | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/di/disko/package.nix b/pkgs/by-name/di/disko/package.nix
-index 1436404bd9a1..068194ec9491 100644
---- a/pkgs/by-name/di/disko/package.nix
-+++ b/pkgs/by-name/di/disko/package.nix
-@@ -4,7 +4,7 @@
- , fetchFromGitHub
- , bash
- , nix
--, nixos-install-tools
-+, nixos-install
- , coreutils
- }:
+diff --git a/pkgs/by-name/ni/nixos-enter/nixos-enter.sh b/pkgs/by-name/ni/nixos-enter/nixos-enter.sh
+index 9141cc285702..214ab7dfbda4 100755
+--- a/pkgs/by-name/ni/nixos-enter/nixos-enter.sh
++++ b/pkgs/by-name/ni/nixos-enter/nixos-enter.sh
+@@ -3,6 +3,8 @@
  
-@@ -27,7 +27,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     for i in disko disko-install; do
-       sed -e "s|libexec_dir=\".*\"|libexec_dir=\"$out/share/disko\"|" "$i" > "$out/bin/$i"
-       chmod 755 "$out/bin/$i"
--      wrapProgram "$out/bin/$i" --prefix PATH : ${lib.makeBinPath [ nix coreutils nixos-install-tools ]}
-+      wrapProgram "$out/bin/$i" --prefix PATH : ${lib.makeBinPath [ nix coreutils nixos-install ]}
-     done
-     runHook postInstall
-   '';
+ set -e
+ 
++export PATH=@path@:$PATH
++
+ # Re-exec ourselves in a private mount namespace so that our bind
+ # mounts get cleaned up automatically.
+ if [ -z "$NIXOS_ENTER_REEXEC" ]; then

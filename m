@@ -1,49 +1,72 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs: drop GConf dependency
-Date: Mon, 16 Sep 2024 18:47:23 +0000
-Message-ID: <342368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs: drop GConf dependency
+Date: Mon, 16 Sep 2024 18:47:24 +0000
+Message-ID: <342368.patch.a284754bae8a@nixpkgs.nixlore.dev>
+In-Reply-To: <342368@nixpkgs.nixlore.dev>
+References: <342368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342368/commits/a284754bae8ab37bfdbd3e939ae3a26d8f6a8c1d
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Part of https://github.com/NixOS/nixpkgs/issues/39976 and https://github.com/NixOS/nixpkgs/pull/340612
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/emacs/default.nix    | 3 ---
+ pkgs/applications/editors/emacs/make-emacs.nix | 5 -----
+ 2 files changed, 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342368
-base-commit: 94de23383494ead715a1a26b573cf8fefa7b1e32
+diff --git a/pkgs/applications/editors/emacs/default.nix b/pkgs/applications/editors/emacs/default.nix
+index 8181b69d335d..c65961b275d6 100644
+--- a/pkgs/applications/editors/emacs/default.nix
++++ b/pkgs/applications/editors/emacs/default.nix
+@@ -2,11 +2,8 @@
+ 
+ lib.makeScope pkgs.newScope (self:
+   let
+-    gconf = pkgs.gnome2.GConf;
+     inherit (self) callPackage;
+     inheritedArgs = {
+-      inherit gconf;
+-
+       inherit (pkgs.darwin) sigtool;
+       inherit (pkgs.darwin.apple_sdk.frameworks)
+         Accelerate AppKit Carbon Cocoa GSS ImageCaptureCore ImageIO IOKit OSAKit
+diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
+index f995b073d377..ad77abc0c44f 100644
+--- a/pkgs/applications/editors/emacs/make-emacs.nix
++++ b/pkgs/applications/editors/emacs/make-emacs.nix
+@@ -16,7 +16,6 @@
+ , dbus
+ , emacsPackagesFor
+ , fetchpatch
+-, gconf
+ , gettext
+ , giflib
+ , glib-networking
+@@ -73,7 +72,6 @@
+ , withDbus ? stdenv.isLinux
+ , withGTK2 ? false
+ , withGTK3 ? withPgtk && !noGui
+-, withGconf ? false
+ , withGlibNetworking ? withPgtk || withGTK3 || (withX && withXwidgets)
+ , withGpm ? stdenv.isLinux
+ , withImageMagick ? lib.versionOlder version "27" && (withX || withNS)
+@@ -126,7 +124,6 @@ assert withAcl -> stdenv.isLinux;
+ assert withAlsaLib -> stdenv.isLinux;
+ assert withGTK2 -> !(withGTK3 || withPgtk);
+ assert withGTK3 -> !withGTK2 || withPgtk;
+-assert withGconf -> withX;
+ assert withGpm -> stdenv.isLinux;
+ assert withNS -> stdenv.isDarwin && !(withX || variant == "macport");
+ assert withPgtk -> withGTK3 && !withX;
+@@ -224,8 +221,6 @@ mkDerivation (finalAttrs: {
+     jansson
+     libxml2
+     ncurses
+-  ] ++ lib.optionals withGconf [
+-    gconf
+   ] ++ lib.optionals withAcl [
+     acl
+   ] ++ lib.optionals withAlsaLib [

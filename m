@@ -1,46 +1,51 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresql_jit.pkgs.postgis: fix build on darwin
-Date: Mon, 16 Sep 2024 18:48:09 +0000
-Message-ID: <342369.patch.cd85a62bc257@nixpkgs.nixlore.dev>
-In-Reply-To: <342369@nixpkgs.nixlore.dev>
-References: <342369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/services.cloudflared: fix filterConfig
+Date: Mon, 16 Sep 2024 18:48:12 +0000
+Message-ID: <342370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342369/commits/cd85a62bc257b4177823359a20986deddaa4dc0b
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342370
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We introduced LTO in #294504. At that time, we still needed to use LLVM
-/ lld to make this work on darwin. For this to work for extensions, they
-would need to set CFLAGS=-fuse-ld=lld, too. However, since #307880
-landed, we don't need to do this anymore in the first place, LTO just
-works out of the box on darwin.
+## Description of changes
 
-Resolves #342362
+followup #335631
+
+ping @caffineehacker
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/servers/sql/postgresql/generic.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-index dcb286dd3077..474ca2563ba1 100644
---- a/pkgs/servers/sql/postgresql/generic.nix
-+++ b/pkgs/servers/sql/postgresql/generic.nix
-@@ -47,7 +47,7 @@ let
-     pname = "postgresql";
- 
-     stdenv' =
--      if jitSupport then
-+      if jitSupport && !stdenv.cc.isClang then
-         overrideCC llvmPackages.stdenv (llvmPackages.stdenv.cc.override {
-           # LLVM bintools are not used by default, but are needed to make -flto work below.
-           bintools = llvmPackages.bintools;
-@@ -126,7 +126,6 @@ let
-     # and allows splitting them cleanly.
-     env.CFLAGS = "-fdata-sections -ffunction-sections"
-       + (if stdenv'.cc.isClang then " -flto" else " -fmerge-constants -Wl,--gc-sections")
--      + lib.optionalString (stdenv'.isDarwin && jitSupport) " -fuse-ld=lld"
-       # Makes cross-compiling work when xml2-config can't be executed on the host.
-       # Fixed upstream in https://github.com/postgres/postgres/commit/0bc8cebdb889368abdf224aeac8bc197fe4c9ae6
-       + lib.optionalString (olderThan "13") " -I${libxml2.dev}/include/libxml2";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/342370
+base-commit: 0256009d284be86fd42d368761f4b730099ba377

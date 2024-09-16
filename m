@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [24.05] python311Packages.jupyterlab: 4.2.0 -> 4.2.5
-Date: Mon, 16 Sep 2024 08:21:12 +0000
-Message-ID: <342053.merged.1726474872@nixpkgs.nixlore.dev>
-In-Reply-To: <342053@nixpkgs.nixlore.dev>
-References: <342053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.mtac2: init at 1.4-coq8.19
+Date: Mon, 16 Sep 2024 08:22:12 +0000
+Message-ID: <341597.c2352284897@nixpkgs.nixlore.dev>
+In-Reply-To: <341597@nixpkgs.nixlore.dev>
+References: <341597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342053
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341597#issuecomment-2352284897
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as f5173c0827d19dc1a46003a9df9de653b1285173.
+Thanks!

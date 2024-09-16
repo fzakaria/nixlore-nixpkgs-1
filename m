@@ -1,37 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "PixelSergey" <PixelSergey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos: some systemd options are too strict
-Date: Mon, 16 Sep 2024 15:46:06 +0000
-Message-ID: <342337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] meow: init at 2.1.3
+Date: Mon, 16 Sep 2024 15:46:35 +0000
+Message-ID: <342323.rc1761410494@nixpkgs.nixlore.dev>
+In-Reply-To: <342323.rc1761381448@nixpkgs.nixlore.dev>
+References: <342323@nixpkgs.nixlore.dev> <342323.rc1761381448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342337
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342323#discussion_r1761410494
+X-GitHub-Login: PixelSergey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-For example, systemd.services.NAME.serviceConfig.ReadWritePaths doesn't
-support "-" or "+" qualifiers, unlike upstream systemd (see `man systemd.exec`).
+> diff --git a/pkgs/by-name/me/meow/package.nix b/pkgs/by-name/me/meow/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    ./Cargo.toml.patch
+> +  ];
+> +
+> +  meta = {
+> +    description = "Print ASCII cats to your terminal ";
+> +    homepage = "https://github.com/PixelSergey/meow";
+> +    license = lib.licenses.mit;
+> +    maintainers = [ "PixelSergey <sergey.ichtchenko@gmail.com>" ];
 
-### Expected behavior
-NixOS systemd options should allow everything that upstream allows.
-
-### Additional context
-I tried to fix the issue myself but got lost in the abstractions :-)
-
-### Notify maintainers
-@NixOS/systemd 
-
-### Metadata
-NixOS 24.05
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/342337
+Thanks, fixed!

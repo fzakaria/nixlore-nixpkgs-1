@@ -1,15 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: QGis fails to start with an exception
-Date: Mon, 16 Sep 2024 11:48:04 +0000
-Message-ID: <341351.c2352694452@nixpkgs.nixlore.dev>
-In-Reply-To: <341351@nixpkgs.nixlore.dev>
-References: <341351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librealsense: 2.55.1 -> 2.56.1
+Date: Mon, 16 Sep 2024 11:58:25 +0000
+Message-ID: <341406.merged.1726487905@nixpkgs.nixlore.dev>
+In-Reply-To: <341406@nixpkgs.nixlore.dev>
+References: <341406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341351#issuecomment-2352694452
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341406
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, this looks look like a GPU drivers problem. As said above nixGL should fix that. https://geospatial-nix.today/ has built in support for nixGL (enable openGL in OTHER tab).
+Merged into master as fba6fa36be9ca0635f94c61d1c590303b3aff069.

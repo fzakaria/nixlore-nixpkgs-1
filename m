@@ -1,53 +1,76 @@
-From: "brprice" <brprice@users.noreply.github.com>
+From: "brprice" <ben@brprice.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] papertrail: 0.10.1 -> 0.11.2
-Date: Mon, 16 Sep 2024 12:30:48 +0000
-Message-ID: <342289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] papertrail: 0.10.1 -> 0.11.2
+Date: Mon, 16 Sep 2024 12:30:49 +0000
+Message-ID: <342289.patch.ebb35da60b9c@nixpkgs.nixlore.dev>
+In-Reply-To: <342289@nixpkgs.nixlore.dev>
+References: <342289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342289/commits/ebb35da60b9c89323812315a530b2ccbe728e697
 X-GitHub-Login: brprice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Bump version, add a sanity check.
-
-This package was broken by https://github.com/NixOS/nixpkgs/pull/319558. We add a simple test to help catch similar breakage in the future.
-
-Note that this package has an update script (which was run to do the update), but it had not automatically run (https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#automatic-package-updates says "Nixpkgs periodically tries to update all packages that have a passthru.updateScript attribute") -- perhaps there is something broken here?
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/text/papertrail/Gemfile.lock |  4 ++--
+ pkgs/tools/text/papertrail/gemset.nix   | 11 +++++++++--
+ 2 files changed, 11 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342289
-base-commit: d6ef7833cc421fa4c506c097cd2765b9e4506207
+diff --git a/pkgs/tools/text/papertrail/Gemfile.lock b/pkgs/tools/text/papertrail/Gemfile.lock
+index 37cd23eab6f5..5c3d3f0aa3c5 100644
+--- a/pkgs/tools/text/papertrail/Gemfile.lock
++++ b/pkgs/tools/text/papertrail/Gemfile.lock
+@@ -3,7 +3,7 @@ GEM
+   specs:
+     ansi (1.5.0)
+     chronic (0.10.2)
+-    papertrail (0.10.1)
++    papertrail (0.11.2)
+       ansi (~> 1.5)
+       chronic (~> 0.10)
+ 
+@@ -14,4 +14,4 @@ DEPENDENCIES
+   papertrail
+ 
+ BUNDLED WITH
+-   2.1.4
++   2.5.16
+diff --git a/pkgs/tools/text/papertrail/gemset.nix b/pkgs/tools/text/papertrail/gemset.nix
+index dcdfcdf7ea58..abfbed17a987 100644
+--- a/pkgs/tools/text/papertrail/gemset.nix
++++ b/pkgs/tools/text/papertrail/gemset.nix
+@@ -1,5 +1,7 @@
+ {
+   ansi = {
++    groups = ["default"];
++    platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+       sha256 = "14ims9zfal4gs2wpx2m5rd8zsrl2k794d359shkrsgg3fhr2a22l";
+@@ -8,6 +10,8 @@
+     version = "1.5.0";
+   };
+   chronic = {
++    groups = ["default"];
++    platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+       sha256 = "1hrdkn4g8x7dlzxwb1rfgr8kw3bp4ywg5l4y4i9c2g5cwv62yvvn";
+@@ -16,11 +20,14 @@
+     version = "0.10.2";
+   };
+   papertrail = {
++    dependencies = ["ansi" "chronic"];
++    groups = ["default"];
++    platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "0vb7bh7qh5hr4v3w711bl0yrr3rlhz5c3h3qx3fq31dr5y4100v7";
++      sha256 = "170zhgahrgpwj4cb9xj8104yqcf9gva8qk5vqpmw3g8rq29jxshy";
+       type = "gem";
+     };
+-    version = "0.10.1";
++    version = "0.11.2";
+   };
+ }

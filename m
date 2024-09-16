@@ -1,15 +1,24 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "archer-65" <archer-65@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-dnsmasq-exporter: unstable-2024-05-06 -> 0.3.0
-Date: Sun, 15 Sep 2024 14:12:45 +0000
-Message-ID: <332725.closed.1726409565@nixpkgs.nixlore.dev>
-In-Reply-To: <332725@nixpkgs.nixlore.dev>
-References: <332725@nixpkgs.nixlore.dev>
+Subject: Re: Rust 1.80.0 breaks some packages
+Date: Mon, 16 Sep 2024 11:31:42 +0000
+Message-ID: <332957.c2352662997@nixpkgs.nixlore.dev>
+In-Reply-To: <332957@nixpkgs.nixlore.dev>
+References: <332957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332725
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332957#issuecomment-2352662997
+X-GitHub-Login: archer-65
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@alyssais 
+
+- mpris-notifier :: https://github.com/NixOS/nixpkgs/pull/340897
+- sn0int :: https://github.com/NixOS/nixpkgs/pull/342093
+- svdtools :: https://github.com/NixOS/nixpkgs/pull/333760
+- lorri :: https://github.com/NixOS/nixpkgs/pull/335154
+- rathole :: https://github.com/NixOS/nixpkgs/pull/337095
+- rune-languageserver :: https://github.com/NixOS/nixpkgs/pull/340336
+- cargo-semver-checks :: https://github.com/NixOS/nixpkgs/pull/334718
+- garage :: https://github.com/NixOS/nixpkgs/pull/335280

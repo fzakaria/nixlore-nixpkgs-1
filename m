@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] postgresql: improve fake pg_config in default output
-Date: Mon, 16 Sep 2024 20:00:03 +0000
-Message-ID: <341421.rc1761802860@nixpkgs.nixlore.dev>
+Date: Mon, 16 Sep 2024 20:02:12 +0000
+Message-ID: <341421.rc1761805145@nixpkgs.nixlore.dev>
 In-Reply-To: <341421.rc1760323453@nixpkgs.nixlore.dev>
 References: <341421@nixpkgs.nixlore.dev> <341421.rc1760323453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341421#discussion_r1761802860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341421#discussion_r1761805145
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        else
 > +          # There is a different pg_config in PATH, let's call this instead.
 
-True. I wasn't happy with the inline script via `cat >` anyway, so I refactored that a bit. The script in `./pg_config.sh` now has a lengthy explanation of what we're doing here.
-
-I'm still rebuilding the world to check it actually works, but it should be good.
+Ah, I confirmed it works on master that way, instead. Builds fine!

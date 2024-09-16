@@ -1,26 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: Make latestCompatibleLinuxPackages always point at a vanilla kernel
-Date: Mon, 16 Sep 2024 14:26:51 +0000
-Message-ID: <342176.rc1761271455@nixpkgs.nixlore.dev>
-In-Reply-To: <342176.rc1761217504@nixpkgs.nixlore.dev>
-References: <342176@nixpkgs.nixlore.dev> <342176.rc1761217504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musescore: support Muse Sounds
+Date: Mon, 16 Sep 2024 14:30:04 +0000
+Message-ID: <342291.c2353092991@nixpkgs.nixlore.dev>
+In-Reply-To: <342291@nixpkgs.nixlore.dev>
+References: <342291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342176#discussion_r1761271455
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342291#issuecomment-2353092991
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
-> @@ -200,8 +200,8 @@ let
->      outputs = [ "out" ] ++ optionals buildUser [ "dev" ];
->  
->      passthru = {
-> -      inherit enableMail kernelModuleAttribute;
-> -      latestCompatibleLinuxPackages = lib.pipe linuxKernel.packages [
-> +      inherit enableMail kernelModuleAttribute kernelCompatible;
+> Also none of the panels that dock appear when I try to toggle it (like Timeline, Mixer, etc) but this seems unrelated also since it also happens with nixpkgs's 4.4.1.
 
-see PR description
-
-https://github.com/NixOS/nixpkgs/pull/342176#:~:text=This%20also%20exposes%20the%20kernelCompatible%20function%20so%20that%20someone%20could%20find%20the%20best%20linux_rt%20if%20they%20wanted%20to.
+This affects me too. Seems like incompatibility with our version of Qt. I hope to fix this as well, but I've made no clear progress so far

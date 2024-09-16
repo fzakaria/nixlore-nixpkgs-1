@@ -1,17 +1,20 @@
-From: "kai-tub" <kai-tub@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefly-iii & firefly-iii-data-importer NixOS Module fail to start
-Date: Mon, 16 Sep 2024 20:40:16 +0000
-Message-ID: <342285.c2353988357@nixpkgs.nixlore.dev>
-In-Reply-To: <342285@nixpkgs.nixlore.dev>
-References: <342285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] badkeys: 0.0.11 -> 0.0.12
+Date: Mon, 16 Sep 2024 20:43:29 +0000
+Message-ID: <342393.c2353994233@nixpkgs.nixlore.dev>
+In-Reply-To: <342393@nixpkgs.nixlore.dev>
+References: <342393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342285#issuecomment-2353988357
-X-GitHub-Login: kai-tub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342393#issuecomment-2353994233
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, never mind. I got confused with firefly-iii and firefly-iii-data-importer error messages.
-One can simply overlay `firefly-iii-data-importer` with the git commit from the previous version and it works.
-Sorry for the noise :bow:
+Result of `nixpkgs-review pr 342393` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- badkeys
+- badkeys.dist

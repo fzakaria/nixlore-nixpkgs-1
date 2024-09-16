@@ -1,33 +1,25 @@
-From: "jwakely" <jwakely@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: broaden `useCcForLibs` condition
-Date: Mon, 16 Sep 2024 14:15:01 +0000
-Message-ID: <341715.c2353051852@nixpkgs.nixlore.dev>
-In-Reply-To: <341715@nixpkgs.nixlore.dev>
-References: <341715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: deprecate latestCompatibleLinuxPackages
+Date: Mon, 16 Sep 2024 14:17:48 +0000
+Message-ID: <341596.c2353060072@nixpkgs.nixlore.dev>
+In-Reply-To: <341596@nixpkgs.nixlore.dev>
+References: <341596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341715#issuecomment-2353051852
-X-GitHub-Login: jwakely
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341596#issuecomment-2353060072
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The best supported states are: a. `old-gcc` / `old-libstdc++-headers` / `old-libstdc++.so` b. `old-gcc` / `old-libstdc++-headers` / `new-libstdc++.so` c. `new-gcc` / `new-libstdc++-headers` / `new-libstdc++.so`
+> so actually, it should be called zfs_staging
 
-Yes.
+I’m not opposed to that name, but I also don’t think it’s much better than what we have. I assume the current name is to match Nixpkgs version nomenclature with regard to “unstable” (see below).
 
-> AFAIU with this change `nixpkgs` will get the following mixes time to time:
->
->     1. `old-gcc`, `new-libstdc++-headers`, `new-libstdc++.so`: ok-ish, best effort(?) but might break on parsing of unguarded new features in headers added for new `gcc`.
+> (and perhaps have a version set to e.g. 2.2.7-staging)?
 
-For the latest releases, in theory, there should be no unguarded features. Use of new built-ins should always be guarded by a `__has_builtin` check or similar. Because otherwise it might not work with Clang. But no guarantees. It's not supported to mix headers from one GCC release with the `g++` from another GCC release.
+No, as no such version exists upstream. [Nixpkgs version policy](https://github.com/NixOS/nixpkgs/blob/38aad8a814740981babd83bbf7676a1f3891bac4/pkgs/README.md#versioning) is that pre-release versions lacking an assigned version are named `x.y.z-unstable-YYYY-MM-DD`, where `x.y.z` is the expected next version. This is not only for consistency but also to ensure version comparison works as expected.
 
->     2. `new-gcc`, `old-libstdc++-headers`, `old-libstdc++.so`: bad, breaks when new `gcc` expects fresh `c++` symbols out of `libstdc++.so`.
+---
 
-Probably won't work. Likely to fail at link time. Might fail at compile time (e.g. if GCC adds a new built-in like `__is_function` which uses a name that was previously used for a normal identifier, like a class template in `<type_traits>`. The old header might not compile, because the name of the class template is now treated as a reserved compiler built-in.
-
->
->
-> @jwakely, does `a/b/c` and `1/2` sound about right WRT `gcc` support and `libstdc++` version mismatch?
-
-Yeah. Technically, no mismatch is supported **at all**. You're on your own if you do this.
+Nevertheless, I think the above two points are mostly orthogonal to this PR (though the feedback and discussion is still worthwhile in general).

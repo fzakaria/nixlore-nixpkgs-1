@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] busybox-sandbox-shell: replace pkgsStatic with useMusl
-Date: Sat, 14 Sep 2024 10:09:38 +0000
-Message-ID: <314845.c2350939769@nixpkgs.nixlore.dev>
-In-Reply-To: <314845@nixpkgs.nixlore.dev>
-References: <314845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sanjuuni: add run-on-nixos-artwork test
+Date: Mon, 16 Sep 2024 23:08:40 +0000
+Message-ID: <314690.merged.1726528120@nixpkgs.nixlore.dev>
+In-Reply-To: <314690@nixpkgs.nixlore.dev>
+References: <314690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314845#issuecomment-2350939769
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314690
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still think we should go ahead with this PR and merge it. The only objections to it was about `useMusl`, but this argument already exists and it's merely used here. Whether to change that to a more generic approach or not, can be a question for a different PR. Replacing pkgsStatic and the whole related toolchain here is a good thing regardless.
+Merged into master as 0657c4ba880cd2af5e8e2558ff130b4009dea376.

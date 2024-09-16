@@ -1,17 +1,21 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] halloy: 2024.08 -> 2024.11
-Date: Mon, 16 Sep 2024 15:48:44 +0000
-Message-ID: <341510.r2307064755@nixpkgs.nixlore.dev>
-In-Reply-To: <341510@nixpkgs.nixlore.dev>
-References: <341510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: migrate packages to by-name
+Date: Mon, 16 Sep 2024 16:18:45 +0000
+Message-ID: <341412.rc1761456719@nixpkgs.nixlore.dev>
+In-Reply-To: <341412.patch.43cadda12716@nixpkgs.nixlore.dev>
+References: <341412@nixpkgs.nixlore.dev> <341412.patch.43cadda12716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341510#pullrequestreview-2307064755
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341412#discussion_r1761456719
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -429,8 +425,6 @@ with pkgs;
+>    };
+>  
+>    cereal = cereal_1_3_0;
 
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+Move this to `aliases.nix` maybe?

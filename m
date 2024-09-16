@@ -1,15 +1,25 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluez: add patch for musl 1.2.5
-Date: Mon, 16 Sep 2024 15:34:33 +0000
-Message-ID: <342281.merged.1726500873@nixpkgs.nixlore.dev>
-In-Reply-To: <342281@nixpkgs.nixlore.dev>
-References: <342281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] disko: depend on nixos-install directly
+Date: Mon, 16 Sep 2024 15:35:07 +0000
+Message-ID: <342320.rc1761389075@nixpkgs.nixlore.dev>
+In-Reply-To: <342320.rc1761345639@nixpkgs.nixlore.dev>
+References: <342320@nixpkgs.nixlore.dev> <342320.rc1761345639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342281
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342320#discussion_r1761389075
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3052d8e23003c1bb16e5b875ba952079ac34bf54.
+> diff --git a/pkgs/tools/nix/nixos-install-tools/default.nix b/pkgs/tools/nix/nixos-install-tools/default.nix
+> @@ -18,9 +20,8 @@ in
+>    name = "nixos-install-tools-${version}";
+>    paths = lib.attrValues {
+>      # See nixos/modules/installer/tools/tools.nix
+> -    inherit (config.system.build)
+> -      nixos-install nixos-generate-config nixos-enter;
+> -
+> +    inherit (config.system.build) nixos-generate-config;
+
+Ok. This one is actually difficult.

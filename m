@@ -1,17 +1,27 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvmi: 0.14.0-unstable-2024-08-06 -> 0.14.0-unstable-2024-09-04
-Date: Mon, 16 Sep 2024 13:06:12 +0000
-Message-ID: <342209.c2352868078@nixpkgs.nixlore.dev>
-In-Reply-To: <342209@nixpkgs.nixlore.dev>
-References: <342209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musescore: support Muse Sounds
+Date: Mon, 16 Sep 2024 13:07:14 +0000
+Message-ID: <342291.rc1761113885@nixpkgs.nixlore.dev>
+In-Reply-To: <342291.rc1761085170@nixpkgs.nixlore.dev>
+References: <342291@nixpkgs.nixlore.dev> <342291.rc1761085170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342209#issuecomment-2352868078
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342291#discussion_r1761113885
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh. Sure. I was still in the middle of testing this (particularly the Xen changes in https://github.com/libvmi/libvmi/commit/033a0ec5468c29a93888385fd722798a2ca639b7).
+> diff --git a/pkgs/applications/audio/musescore/default.nix b/pkgs/applications/audio/musescore/default.nix
+> @@ -140,6 +140,26 @@ in stdenv'.mkDerivation (finalAttrs: {
+> [...]
+> +  #    the target of /self/proc/exe, which in Nixpkgs was "{...}/.mscore-wrapped"
+> +  #
+> +  # In order to achieve (2) we install the final binary as $out/mscore, and
+> +  # in order to achieve (1) we use makeWrapper without --inherit-argv0.
+> +  #
+> +  # wrapQtAppsHook uses wrapQtApp -> wrapProgram -> makeBinaryWrapper --inherit-argv0
+> +  # so we disable it and explicitly use makeQtWrapper.
+> +  dontWrapQtApps = stdenv.isLinux;
 
-@NickCao Did you successfully retrieve a domain's status through introspection?
+macOS needs wrapQtAppsHook for the same reason Linux does: Qt has to find its plugins with the help of QT_PLUGIN_PATH and NIXPKGS_QT6_QML_IMPORT_PATH environment variables.

@@ -1,17 +1,27 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "jatcwang" <jatcwang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kando: init at 1.4.0
-Date: Mon, 16 Sep 2024 12:32:55 +0000
-Message-ID: <337555.c2352790544@nixpkgs.nixlore.dev>
-In-Reply-To: <337555@nixpkgs.nixlore.dev>
-References: <337555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] instant-scala: init at 0.1.0
+Date: Mon, 16 Sep 2024 20:39:14 +0000
+Message-ID: <337451.rc1761934857@nixpkgs.nixlore.dev>
+In-Reply-To: <337451.rc1757688745@nixpkgs.nixlore.dev>
+References: <337451@nixpkgs.nixlore.dev> <337451.rc1757688745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337555#issuecomment-2352790544
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337451#discussion_r1761934857
+X-GitHub-Login: jatcwang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe I saw a PR recently that reorganized how wayland-scanner is packaged (iirc it's no longer part of the wayland pacakage)
+> diff --git a/pkgs/by-name/in/instant-scala/package.nix b/pkgs/by-name/in/instant-scala/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    owner = "jatcwang";
+> +    repo = "instant-scala";
+> +    rev = "/refs/tags/v${finalAttrs.version}";
+> +    sha256 = "jqSvKTL8NzqjwqDj/+55YWecx2bnzuArP8RdfH5q/1U=";
+> +  };
+> +
+> +  buildInputs = with pkgs; [
+> +    bash
 
-I'll swap it out when I get back home
+I see I didn't know that. Removed

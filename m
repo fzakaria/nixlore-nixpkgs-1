@@ -1,19 +1,41 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devcontainer: 0.65.0 -> 0.71.0
-Date: Mon, 16 Sep 2024 21:19:41 +0000
-Message-ID: <342341.c2354052986@nixpkgs.nixlore.dev>
-In-Reply-To: <342341@nixpkgs.nixlore.dev>
-References: <342341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dockerTools.pullImage: accept `hash` parameter
+Date: Mon, 16 Sep 2024 21:20:13 +0000
+Message-ID: <342400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342341#issuecomment-2354052986
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342400
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 342341` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  1 package built:
+Follow-up on #342072, contains its commits.
 
-- devcontainer
+- [x] accept `hash` parameter in `dockerTools.pullImage`
+- [x] produce a `hash` parameter in SRI format, from `nix-prefetch-docker`
+- [x] update `doc/dockertools`
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] Tested compilation of all affected packages using `nixpkgs-review`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/342400
+base-commit: 416d8e80911d99f75b0b6082dee1473a3445e631

@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flarum: fix installation and migration logic
-Date: Mon, 16 Sep 2024 07:00:14 +0000
-Message-ID: <341340.c2352145616@nixpkgs.nixlore.dev>
-In-Reply-To: <341340@nixpkgs.nixlore.dev>
-References: <341340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warzone2100: 4.5.2 -> 4.5.3
+Date: Mon, 16 Sep 2024 08:11:25 +0000
+Message-ID: <341525.merged.1726474285@nixpkgs.nixlore.dev>
+In-Reply-To: <341525@nixpkgs.nixlore.dev>
+References: <341525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341340#issuecomment-2352145616
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341525
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #342226
+Merged into master as 68784b40efddab24a7119776ad85ade7c6fccf31.

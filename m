@@ -1,17 +1,27 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] lib.fetchers: add hash-normalization helpers
-Date: Mon, 16 Sep 2024 08:57:36 +0000
-Message-ID: <342072.c2352352965@nixpkgs.nixlore.dev>
-In-Reply-To: <342072@nixpkgs.nixlore.dev>
-References: <342072@nixpkgs.nixlore.dev>
+Date: Mon, 16 Sep 2024 09:00:37 +0000
+Message-ID: <342072.rc1760776335@nixpkgs.nixlore.dev>
+In-Reply-To: <342072.patch.09eb3c64e802@nixpkgs.nixlore.dev>
+References: <342072@nixpkgs.nixlore.dev> <342072.patch.09eb3c64e802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342072#issuecomment-2352352965
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342072#discussion_r1760776335
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the evaluation perf. report, this didn't have a significant impact on memory use, but *may* have made nixpkgs 4% slower to eval, though IDK what's the measurement noise on that metric.
+> diff --git a/lib/fetchers.nix b/lib/fetchers.nix
+> @@ -14,4 +14,59 @@
+> [...]
+> +
+> +    All other attributes in the set remain as-is.
+> +  */
+> +  normalizeHashes = {
+> +    hashTypes ? [ "sha256" ],
+> +    required ? true,
+> +  }: args:
+> +    with builtins; with lib;
 
-There's a couple potential optimizations I can try, though.
+Try not using these two `with`? I know it has a negative impact on eval speed, and these patterns are not seen in lib now (except two shell scripts)

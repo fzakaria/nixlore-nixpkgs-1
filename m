@@ -1,17 +1,17 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "fdnt7" <fdnt7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: MuseScore does not detect Muse Sounds Manager
-Date: Mon, 16 Sep 2024 09:39:25 +0000
-Message-ID: <318210.c2352439635@nixpkgs.nixlore.dev>
+Date: Mon, 16 Sep 2024 12:45:09 +0000
+Message-ID: <318210.c2352819185@nixpkgs.nixlore.dev>
 In-Reply-To: <318210@nixpkgs.nixlore.dev>
 References: <318210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318210#issuecomment-2352439635
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318210#issuecomment-2352819185
+X-GitHub-Login: fdnt7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I wonder why upstream decided to add that "check argv[0]` in the first place.
+> The reason `mscore`, `nix-shell -p mscore` etc. do not load `libMuseSamplerCoreLib.so` is that the latter contains a shady function `checkWhoCallsMe` that prevents this library from loading when the calling process name (`argv[0]`) does not end with `/mscore` or `/MuseScore-4`. When you run MuseScore in the console from PATH, the process name is simply `mscore` (without `/`), and the library declines to load. Similarly when you open a new score from MuseScore, it launches another instance of the program with the name `/nix/store/*-musescore-*/bin/.mscore-wrapped` which also does not end with `/mscore`.
 
-The API of `libMuseSamplerCoreLib.so` is easy to learn from [MuseScore source code](https://github.com/musescore/MuseScore/blob/v4.4.2/src/framework/musesampler/internal/apitypes.h), which makes it technically simple to use MuseSampler without MuseScore. For example, someone writing a VST plugin could just load `libMuseSamplerCoreLib.so` and use it as a virtual instrument player in any DAW, without MuseScore. I guess that Muse Sounds authors wanted it to be tied to MuseScore, so they made it fail to initialize when loaded into a program with a different name. This is particularly clever against VSTs since a VST can't change argv0 - the user of such a plugin would have to rename their DAW to `mscore`!
+Wow, thank you so much for the debugging efforts you did! I'm available to do some testing if you need any.

@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cudaPackages_{10*,11*}: warn about upcoming removal
-Date: Mon, 16 Sep 2024 17:32:43 +0000
-Message-ID: <342112.rc1761576736@nixpkgs.nixlore.dev>
+Date: Mon, 16 Sep 2024 17:34:23 +0000
+Message-ID: <342112.rc1761580173@nixpkgs.nixlore.dev>
 In-Reply-To: <342112.rc1760263389@nixpkgs.nixlore.dev>
 References: <342112@nixpkgs.nixlore.dev> <342112.rc1760263389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342112#discussion_r1761576736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342112#discussion_r1761580173
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,10 +20,8 @@ Content-Transfer-Encoding: 8bit
 > -cudaPackages
 > +lib.warnIf (lib.versionOlder cudaVersion "12.0" && config.allowAliases)
 
-Let's proof read I guess.
+![image](https://github.com/user-attachments/assets/65547846-eac0-43b1-bca2-581160aa14ca)
 
->  we list cuDNN 8.9 as supporting CUDA 12.2 at most, 
+https://www.tensorflow.org/install/source#gpu
 
-Seems to check out:
-
-https://docs.nvidia.com/deeplearning/cudnn/archives/cudnn-897/support-matrix/index.html
+...well, yes

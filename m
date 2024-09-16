@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.psycopg: 3.2.1 -> 3.2.2
-Date: Mon, 16 Sep 2024 10:13:04 +0000
-Message-ID: <342175.merged.1726481584@nixpkgs.nixlore.dev>
-In-Reply-To: <342175@nixpkgs.nixlore.dev>
-References: <342175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pytorch-pfn-extras: 0.7.6 -> 0.7.7
+Date: Mon, 16 Sep 2024 10:13:27 +0000
+Message-ID: <342135.c2352509421@nixpkgs.nixlore.dev>
+In-Reply-To: <342135@nixpkgs.nixlore.dev>
+References: <342135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342175
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342135#issuecomment-2352509421
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13bc37ef9ddd712b6f0ad34c6e72d89b79ddd964.
+Result of `nixpkgs-review pr 342135` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- python311Packages.ffcv
+- python311Packages.ffcv.dist
+
+  4 packages built:
+
+- python311Packages.pytorch-pfn-extras
+- python311Packages.pytorch-pfn-extras.dist
+- python312Packages.pytorch-pfn-extras
+- python312Packages.pytorch-pfn-extras.dist

@@ -1,12 +1,12 @@
 From: "ttrei" <ttrei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vimPlugins.avante-nvim: Init at 2024-09-15
-Date: Mon, 16 Sep 2024 07:16:52 +0000
-Message-ID: <339921.rc1760642137@nixpkgs.nixlore.dev>
+Date: Mon, 16 Sep 2024 08:50:17 +0000
+Message-ID: <339921.rc1760762518@nixpkgs.nixlore.dev>
 In-Reply-To: <339921.rc1760552335@nixpkgs.nixlore.dev>
 References: <339921@nixpkgs.nixlore.dev> <339921.rc1760552335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339921#discussion_r1760642137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339921#discussion_r1760762518
 X-GitHub-Login: ttrei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,5 @@ Content-Transfer-Encoding: 8bit
 > -            --cmd "set rtp+=$out,${dependencies/ /,}" \
 > +            --cmd "set rtp+=$out,${dependencies// /,}" \
 
-I will extract into separate pr
+https://github.com/NixOS/nixpkgs/pull/342240
+will disable the check hook while the fix is not merged

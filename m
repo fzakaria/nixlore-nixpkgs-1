@@ -1,45 +1,55 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ciscoPacketTracer{7,8}: re-add `with maintainers`
-Date: Mon, 16 Sep 2024 17:03:45 +0000
-Message-ID: <342352.patch.1c79bffa2911@nixpkgs.nixlore.dev>
-In-Reply-To: <342352@nixpkgs.nixlore.dev>
-References: <342352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/doc: mention "No such file or directory" error on Nextcloud
+Date: Mon, 16 Sep 2024 17:04:55 +0000
+Message-ID: <342353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342352/commits/1c79bffa2911c65014d0fc0470527c46bc4d115e
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342353
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ci/ciscoPacketTracer7/package.nix | 2 +-
- pkgs/by-name/ci/ciscoPacketTracer8/package.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ci/ciscoPacketTracer7/package.nix b/pkgs/by-name/ci/ciscoPacketTracer7/package.nix
-index 9ffd363405ea..5b29306396c0 100644
---- a/pkgs/by-name/ci/ciscoPacketTracer7/package.nix
-+++ b/pkgs/by-name/ci/ciscoPacketTracer7/package.nix
-@@ -84,7 +84,7 @@ in stdenv.mkDerivation {
-     homepage = "https://www.netacad.com/courses/packet-tracer";
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     license = licenses.unfree;
--    maintainers = [];
-+    maintainers = with maintainers; [ ];
-     platforms = [ "x86_64-linux" ];
-   };
- }
-diff --git a/pkgs/by-name/ci/ciscoPacketTracer8/package.nix b/pkgs/by-name/ci/ciscoPacketTracer8/package.nix
-index f197b5c60c21..8c29081bf79e 100644
---- a/pkgs/by-name/ci/ciscoPacketTracer8/package.nix
-+++ b/pkgs/by-name/ci/ciscoPacketTracer8/package.nix
-@@ -106,7 +106,7 @@ stdenvNoCC.mkDerivation (args: {
-     homepage = "https://www.netacad.com/courses/packet-tracer";
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     license = licenses.unfree;
--    maintainers = [];
-+    maintainers = with maintainers; [ ];
-     platforms = [ "x86_64-linux" ];
-     mainProgram = "packettracer8";
-   };
+## Description of changes
+That was... interesting to debug. It took a me a bit of reading C code until I realized that the realpath cache is internally used for `file_get_contents`, but not for `file_exists` 🙃
+
+I'm not comfortable on doing the workaround in the module, but I think it's good to have this documented in the manual.
+
+---
+
+cc @dotlambda @SuperSandro2000 @bachp
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/342353
+base-commit: 7cc3d690e2b52b27600082edebb37a65b9a7be1d

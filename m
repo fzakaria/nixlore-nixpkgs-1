@@ -1,36 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/20] yamlscript: 0.1.74 -> 0.1.75
-Date: Mon, 16 Sep 2024 08:13:38 +0000
-Message-ID: <342233.patch.47d799399626@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/20] spacectl: 1.0.1 -> 1.5.0
+Date: Mon, 16 Sep 2024 08:13:39 +0000
+Message-ID: <342233.patch.f15b995651e0@nixpkgs.nixlore.dev>
 In-Reply-To: <342233@nixpkgs.nixlore.dev>
 References: <342233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342233/commits/47d79939962694aabe0c178751a0bd490f639a44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342233/commits/f15b995651e06bdc2730368856659dabdeee6ae7
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ya/yamlscript/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/sp/spacectl/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ya/yamlscript/package.nix b/pkgs/by-name/ya/yamlscript/package.nix
-index 0a27a3cfd54a..4e5f29bd9f98 100644
---- a/pkgs/by-name/ya/yamlscript/package.nix
-+++ b/pkgs/by-name/ya/yamlscript/package.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/by-name/sp/spacectl/package.nix b/pkgs/by-name/sp/spacectl/package.nix
+index 7afba8a8abd7..7fe0fc2bbf0a 100644
+--- a/pkgs/by-name/sp/spacectl/package.nix
++++ b/pkgs/by-name/sp/spacectl/package.nix
+@@ -6,16 +6,16 @@
  
- buildGraalvmNativeImage rec {
-   pname = "yamlscript";
--  version = "0.1.74";
-+  version = "0.1.75";
+ buildGoModule rec {
+   pname = "spacectl";
+-  version = "1.0.1";
++  version = "1.5.0";
  
-   src = fetchurl {
-     url = "https://github.com/yaml/yamlscript/releases/download/${version}/yamlscript.cli-${version}-standalone.jar";
--    hash = "sha256-kAuUXOc3QQ9gxBO+HKZDGm5Y4H/lKeFzyiDlz+GMjv8=";
-+    hash = "sha256-GdnrEHVdJmwcs6l1Fw3pXJ8hS+spcNpDQ346d6F0OTM=";
+   src = fetchFromGitHub {
+     owner = "spacelift-io";
+     repo = "spacectl";
+     rev = "v${version}";
+-    hash = "sha256-w49nsPzEWfYeYxWNOl4VrWdQvL3zGafLxL5kUH4YaqM=";
++    hash = "sha256-wEu7AmFn1782XTKKb7JxQWn/ZSHrQbuZ/SDldn6pUNo=";
    };
  
-   executable = "ys";
+-  vendorHash = "sha256-hVAQaM8Xank+l283D1Tq9TA/yiOiLGO7/3IyZkXj15Q=";
++  vendorHash = "sha256-SYfXG6YM0Q2rCnoTM2tYvE17uBCD8yQiW/5DTCxMPWo=";
+ 
+   meta = {
+     homepage = "https://github.com/spacelift-io/spacectl";

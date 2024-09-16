@@ -1,39 +1,17 @@
-From: "trueNAHO" <trueNAHO@users.noreply.github.com>
+From: "kiike" <kiike@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildEnv: ignore empty `paths` derivations containing an empty file
-Date: Mon, 16 Sep 2024 18:14:48 +0000
-Message-ID: <325140.c2353591287@nixpkgs.nixlore.dev>
-In-Reply-To: <325140@nixpkgs.nixlore.dev>
-References: <325140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnu-cobol: 3.1.2 -> 3.2, rename, reformat, add NIST tests
+Date: Mon, 16 Sep 2024 19:20:31 +0000
+Message-ID: <325294.c2353730068@nixpkgs.nixlore.dev>
+In-Reply-To: <325294@nixpkgs.nixlore.dev>
+References: <325294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325140#issuecomment-2353591287
-X-GitHub-Login: trueNAHO
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325294#issuecomment-2353730068
+X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > unintuitively
->
-> I think this is where we disagree:
+> @kiike my appologies for missing this PR before submitting mine. I can resubmit this PR on your behalf if you'd like.
 
-Yes.
-
-> I think it's unintuitive to put a file into a builder that's supposed to operate on directories.
->
-> [...]
->
-> And making a distinction between whether a file is empty (you can put it in there) and non-empty (you can't) really seems like a good candidate for another Nix quirk. I mean, the difference to directories is: you can put non-empty directories in there, but you can't do the same with files.
-
-Indeed. Maybe Nix should promote shifting the best practice from `touch $out` to `mkdir $out` to better express the intention of an "empty" derivation?
-
-> > For reference, Nixpkgs extensively uses touch $out:
->
-> Yes. What I fail to understand is why any of these are supposed to belong into a `buildEnv` invocation.
-
-This PR aims to "simplify" potential `buildEnv` usage.
-
-Either way, you are understandably skeptical of this proposal. Unless you expect your stance to change, feel free to close this PR. Or should we `Cc:`/ping more people in this conversation?
-
----
-
-Thanks for all the insightful feedback.
+Sorry for the delay. Please do feel free to submit the changes again.

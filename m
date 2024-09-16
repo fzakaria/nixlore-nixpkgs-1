@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sql-formatter: 15.4.2 -> 15.4.3, migrate from nodePackages
-Date: Sun, 15 Sep 2024 15:15:31 +0000
-Message-ID: <323304.c2351633873@nixpkgs.nixlore.dev>
-In-Reply-To: <323304@nixpkgs.nixlore.dev>
-References: <323304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stash: refactor; 0.25.1 -> 0.27.2; nixos/stash: init
+Date: Mon, 16 Sep 2024 09:43:52 +0000
+Message-ID: <323231.c2352448440@nixpkgs.nixlore.dev>
+In-Reply-To: <323231@nixpkgs.nixlore.dev>
+References: <323231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323304#issuecomment-2351633873
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323231#issuecomment-2352448440
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-how long does this take to build on your system? linux ofborg times out after 1 hour, and darwin fails with `       > error Error: EACCES: permission denied, open '/tmp/home/.yarnrc'`
+Please familiarize yourself with the contributing guide https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md especially on how to name commits. It is appreciated that you try to do tiny commits but probably some of those 24 commits could be combined to make this PR not look as daunting.

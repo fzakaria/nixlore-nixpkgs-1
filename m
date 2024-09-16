@@ -1,17 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libaom,libvmaf: pin to GCC 13 on aarch64
-Date: Mon, 16 Sep 2024 15:43:39 +0000
-Message-ID: <342306.r2307052926@nixpkgs.nixlore.dev>
-In-Reply-To: <342306@nixpkgs.nixlore.dev>
-References: <342306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gruvbox-gtk-theme: 0-unstable-2024-07-22 -> 0-unstable-2024-09-12
+Date: Mon, 16 Sep 2024 15:45:01 +0000
+Message-ID: <342283.r2307055949@nixpkgs.nixlore.dev>
+In-Reply-To: <342283@nixpkgs.nixlore.dev>
+References: <342283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342306#pullrequestreview-2307052926
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342283#pullrequestreview-2307055949
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+Reviewed-by: D3vil0p3r <D3vil0p3r@users.noreply.github.com>

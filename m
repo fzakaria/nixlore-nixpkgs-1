@@ -1,49 +1,53 @@
-From: "mrene" <mrene@users.noreply.github.com>
+From: "Mathieu Rene" <mathieu.rene@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fetch-yarn-deps: handle packages that are locally linked
-Date: Mon, 16 Sep 2024 01:52:24 +0000
-Message-ID: <342186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fetch-yarn-deps: handle packages that are locally linked
+Date: Mon, 16 Sep 2024 01:52:25 +0000
+Message-ID: <342186.patch.2462edca106c@nixpkgs.nixlore.dev>
+In-Reply-To: <342186@nixpkgs.nixlore.dev>
+References: <342186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342186/commits/2462edca106cc9cd56dd033464592d2f831c8103
 X-GitHub-Login: mrene
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-#339265 fails to build because the upstream package has a locally linked node dependency, this fixes `fetch-yarn-deps` to allow locally linked (vendored) node modules.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../build-support/node/fetch-yarn-deps/index.js | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342186
-base-commit: af61785ba3d73e6c2e20baea4f702ee334f2722a
+diff --git a/pkgs/build-support/node/fetch-yarn-deps/index.js b/pkgs/build-support/node/fetch-yarn-deps/index.js
+index 6bcc70837138..c961365becf1 100755
+--- a/pkgs/build-support/node/fetch-yarn-deps/index.js
++++ b/pkgs/build-support/node/fetch-yarn-deps/index.js
+@@ -42,7 +42,7 @@ const downloadFileHttps = (fileName, url, expectedHash, hashType = 'sha1') => {
+ 				} else if (h != expectedHash) return reject(new Error(`hash mismatch, expected ${expectedHash}, got ${h} for ${url}`))
+ 				resolve()
+ 			})
+-                        res.on('error', e => reject(e))
++			res.on('error', e => reject(e))
+ 		})
+ 		get(url)
+ 	})
+@@ -88,13 +88,14 @@ const isGitUrl = pattern => {
+ }
+ 
+ const downloadPkg = (pkg, verbose) => {
+-	const fileMarker = '@file:'
+-	const split = pkg.key.split(fileMarker)
+-	if (split.length == 2) {
+-		console.info(`ignoring lockfile entry "${split[0]}" which points at path "${split[1]}"`)
+-		return
+-	} else if (split.length > 2) {
+-		throw new Error(`The lockfile entry key "${pkg.key}" contains "${fileMarker}" more than once. Processing is not implemented.`)
++	for (let marker of ['@file:', '@link:']) {
++		const split = pkg.key.split(marker)
++		if (split.length == 2) {
++			console.info(`ignoring lockfile entry "${split[0]}" which points at path "${split[1]}"`)
++			return
++		} else if (split.length > 2) {
++			throw new Error(`The lockfile entry key "${pkg.key}" contains "${marker}" more than once. Processing is not implemented.`)
++		}
+ 	}
+ 
+ 	if (pkg.resolved === undefined) {

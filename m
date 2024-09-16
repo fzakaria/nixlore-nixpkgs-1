@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nautilus-open-any-terminal: make module function properly
-Date: Mon, 16 Sep 2024 14:21:07 +0000
-Message-ID: <342104.merged.1726496467@nixpkgs.nixlore.dev>
-In-Reply-To: <342104@nixpkgs.nixlore.dev>
-References: <342104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renode-unstable: 1.15.2+20240905git62115c2c3 -> 1.15.2+20240914gitcb658f346
+Date: Mon, 16 Sep 2024 14:21:27 +0000
+Message-ID: <342288.c2353070600@nixpkgs.nixlore.dev>
+In-Reply-To: <342288@nixpkgs.nixlore.dev>
+References: <342288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342104
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342288#issuecomment-2353070600
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a01706964f2af4db4c5743067b7c429b81b3a05.
+@NixOS/nixpkgs-merge-bot merge

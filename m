@@ -1,22 +1,27 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "rennsax" <rennsax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rename `openzfs_unstable` to `openzfs_staging`
-Date: Mon, 16 Sep 2024 16:10:06 +0000
-Message-ID: <342339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsPackages.gn-mode-from-sources: add maintainer
+Date: Mon, 16 Sep 2024 16:10:51 +0000
+Message-ID: <342253.rc1761446025@nixpkgs.nixlore.dev>
+In-Reply-To: <342253.rc1761318567@nixpkgs.nixlore.dev>
+References: <342253@nixpkgs.nixlore.dev> <342253.rc1761318567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342339
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342253#discussion_r1761446025
+X-GitHub-Login: rennsax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -17635,6 +17635,13 @@
+> [...]
+>      githubId = 11363539;
+>    };
+> +  rennsax = {
+> +    name = "Bojun Ren";
+> +    email = "bj.ren.coding@outlook.com";
+> +    github = "rennsax";
+> +    githubId = 93167100;
+> +    keys = [ { fingerprint = "9075 CEF8 9850 D261 6599  641A A2C9 36D5 B88C 139C"; } ];
 
-Currently, the naming of `openzfs_unstable` doesn't actually reflect any upstream convention. Besides, it's updated to reflect the latest staging branch version in openzfs, making naming that reflects this much clearer.
-
-Personally, when I started using `openzfs_unstable`, I found the naming confusing, and finding adequate documentation to explain it's functioning was hard. I think by naming the package after what it targets upstream, we make it much easier for users to understand the intention of the package.
-
-See additional discussion here: #341596
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/342339
+Yes. Is that Okay?

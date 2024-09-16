@@ -1,15 +1,17 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/macos-builder: pin `stateVersion`
-Date: Mon, 16 Sep 2024 19:26:14 +0000
-Message-ID: <342380.c2353740438@nixpkgs.nixlore.dev>
-In-Reply-To: <342380@nixpkgs.nixlore.dev>
-References: <342380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] linux_6_11: init at 6.11
+Date: Mon, 16 Sep 2024 19:28:09 +0000
+Message-ID: <342134.c2353743657@nixpkgs.nixlore.dev>
+In-Reply-To: <342134@nixpkgs.nixlore.dev>
+References: <342134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342380#issuecomment-2353740438
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342134#issuecomment-2353743657
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 342380` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/no-sound-after-upgrade-dell-xps/52085/4

@@ -1,17 +1,29 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastly: 10.14.0 -> 10.14.1
-Date: Mon, 16 Sep 2024 15:30:21 +0000
-Message-ID: <342325.r2307013256@nixpkgs.nixlore.dev>
-In-Reply-To: <342325@nixpkgs.nixlore.dev>
-References: <342325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] meow: init at 2.1.3
+Date: Mon, 16 Sep 2024 15:30:31 +0000
+Message-ID: <342323.rc1761381772@nixpkgs.nixlore.dev>
+In-Reply-To: <342323.patch.bfdf2d54fc10@nixpkgs.nixlore.dev>
+References: <342323@nixpkgs.nixlore.dev> <342323.patch.bfdf2d54fc10@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342325#pullrequestreview-2307013256
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342323#discussion_r1761381772
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/me/meow/package.nix b/pkgs/by-name/me/meow/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +  cargoPatches = [
+> +    ./Cargo.lock.patch
+> +    ./Cargo.toml.patch
+> +  ];
+> +
+> +  meta = {
+> +    description = "Print ASCII cats to your terminal ";
 
-Reviewed-by: ereslibre <ereslibre@users.noreply.github.com>
+```suggestion
+    description = "Print ASCII cats to your terminal";
+```

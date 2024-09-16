@@ -1,63 +1,137 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] nixos/doc: document new assertions/warnings format
-Date: Mon, 16 Sep 2024 18:52:19 +0000
-Message-ID: <342372.patch.b1c5332264a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] lib/modules: use new assertions/warnings format
+Date: Mon, 16 Sep 2024 18:52:20 +0000
+Message-ID: <342372.patch.f4c8651d4e12@nixpkgs.nixlore.dev>
 In-Reply-To: <342372@nixpkgs.nixlore.dev>
 References: <342372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342372/commits/b1c5332264a284caba139b2d86a466f06b13559e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342372/commits/f4c8651d4e12417530c0f7cacefc1e954d3e7ccb
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/development/assertions.section.md  | 27 ++++++++-----------
- 1 file changed, 11 insertions(+), 16 deletions(-)
+ lib/modules.nix                         | 47 ++++++++++++++-----------
+ lib/tests/modules/doRename-warnings.nix | 27 ++++++++++++--
+ 2 files changed, 51 insertions(+), 23 deletions(-)
 
-diff --git a/nixos/doc/manual/development/assertions.section.md b/nixos/doc/manual/development/assertions.section.md
-index ad68398bf830..46ba1458a069 100644
---- a/nixos/doc/manual/development/assertions.section.md
-+++ b/nixos/doc/manual/development/assertions.section.md
-@@ -12,16 +12,13 @@ This is an example of using `warnings`.
- { config, lib, ... }:
- {
-   config = lib.mkIf config.services.foo.enable {
--    warnings =
--      if config.services.foo.bar then
+diff --git a/lib/modules.nix b/lib/modules.nix
+index a206ed6ed8e2..4c2d342f6ade 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -1697,19 +1697,18 @@ let
+           x:
+           throw "The option `${showOption optionName}' can no longer be used since it's been removed. ${replacementInstructions}";
+       });
+-      config.assertions =
++      config.assertions = setAttrByPath (optionName ++ [ "removed" ]) (
+         let
+           opt = getAttrFromPath optionName options;
+         in
 -        [
--          ''
--            You have enabled the bar feature of the foo service.
--                           This is known to cause some specific problems in certain situations.
--          ''
--        ]
--      else
--        [ ];
-+    warnings.services.foo.beCarefulWithBar = {
-+      condition = config.services.foo.bar;
-+      message = ''
-+        You have enabled the bar feature of the foo service.
-+        This is known to cause some specific problems in certain situations.
-+      '';
+-          {
+-            assertion = !opt.isDefined;
+-            message = ''
+-              The option definition `${showOption optionName}' in ${showFiles opt.files} no longer has any effect; please remove it.
+-              ${replacementInstructions}
+-            '';
+-          }
+-        ];
++        {
++          assertion = !opt.isDefined;
++          message = ''
++            The option definition `${showOption optionName}' in ${showFiles opt.files} no longer has any effect; please remove it.
++            ${replacementInstructions}
++          '';
++        }
++      );
+     };
+ 
+   /**
+@@ -1837,15 +1836,20 @@ let
+       );
+ 
+       config = {
+-        warnings = filter (x: x != "") (
++        warnings = foldl' recursiveUpdate { } (
+           map (
+-            f:
+-            let
+-              val = getAttrFromPath f config;
+-              opt = getAttrFromPath f options;
+-            in
+-            optionalString (val != "_mkMergedOptionModule")
+-              "The option `${showOption f}' defined in ${showFiles opt.files} has been changed to `${showOption to}' that has a different type. Please read `${showOption to}' documentation and update your configuration accordingly."
++            path:
++            setAttrByPath (path ++ [ "mergedOption" ]) {
++              condition = (getAttrFromPath path config) != "_mkMergedOptionModule";
++              message =
++                let
++                  opt = getAttrFromPath path options;
++                in
++                ''
++                  The option `${showOption path}' defined in ${showFiles opt.files} has been changed to `${showOption to}' that has a different type.
++                  Please read `${showOption to}' documentation and update your configuration accordingly.
++                '';
++            }
+           ) from
+         );
+       }
+@@ -2050,9 +2054,10 @@ let
+       );
+       config = mkIf condition (mkMerge [
+         (optionalAttrs (options ? warnings) {
+-          warnings =
+-            optional (warn && fromOpt.isDefined)
+-              "The option `${showOption from}' defined in ${showFiles fromOpt.files} has been renamed to `${showOption to}'.";
++          warnings = setAttrByPath (from ++ [ "aliased" ]) {
++            condition = warn && fromOpt.isDefined;
++            message = "The option `${showOption from}' defined in ${showFiles fromOpt.files} has been renamed to `${showOption to}'.";
++          };
+         })
+         (
+           if withPriority then
+diff --git a/lib/tests/modules/doRename-warnings.nix b/lib/tests/modules/doRename-warnings.nix
+index c0150ce4349c..7342d5807fb4 100644
+--- a/lib/tests/modules/doRename-warnings.nix
++++ b/lib/tests/modules/doRename-warnings.nix
+@@ -17,12 +17,35 @@
+     })
+   ];
+   options = {
+-    warnings = lib.mkOption { type = lib.types.listOf lib.types.str; };
++    warnings = lib.mkOption {
++      type =
++        let
++          checkedWarningItemType =
++            let
++              check = x: x ? condition && x ? message;
++            in
++            lib.types.addCheck (lib.types.attrsOf lib.types.anything) check;
++
++          nestedWarningAttrsType =
++            let
++              nestedWarningItemType = lib.types.either checkedWarningItemType (
++                lib.types.attrsOf nestedWarningItemType
++              );
++            in
++            nestedWarningItemType;
++        in
++        lib.types.submodule { freeformType = nestedWarningAttrsType; };
 +    };
++
+     c.d.e = lib.mkOption { };
+     result = lib.mkOption { };
+   };
+   config = {
+     a.b = 1234;
+-    result = lib.concatStringsSep "%" config.warnings;
++    result =
++      let
++        warning = config.warnings.a.b.aliased;
++      in
++      lib.optionalString warning.condition warning.message;
    };
  }
- ```
-@@ -34,12 +31,10 @@ This example, extracted from the [`syslogd` module](https://github.com/NixOS/nix
- { config, lib, ... }:
- {
-   config = lib.mkIf config.services.syslogd.enable {
--    assertions = [
--      {
--        assertion = !config.services.rsyslogd.enable;
--        message = "rsyslogd conflicts with syslogd";
--      }
--    ];
-+    assertions.services.syslogd.rsyslogdConflict = {
-+      assertion = !config.services.rsyslogd.enable;
-+      message = "rsyslogd conflicts with syslogd";
-+    };
-   };
- }
- ```

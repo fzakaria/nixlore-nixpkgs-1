@@ -1,15 +1,19 @@
-From: "nwjsmith" <nwjsmith@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aider-chat: skip version check in tests
-Date: Mon, 16 Sep 2024 14:40:44 +0000
-Message-ID: <341441.c2353121132@nixpkgs.nixlore.dev>
-In-Reply-To: <341441@nixpkgs.nixlore.dev>
-References: <341441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Faster SquashFS decompression of Nix Store
+Date: Mon, 16 Sep 2024 14:57:49 +0000
+Message-ID: <341149.r2306929181@nixpkgs.nixlore.dev>
+In-Reply-To: <341149@nixpkgs.nixlore.dev>
+References: <341149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341441#issuecomment-2353121132
-X-GitHub-Login: nwjsmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341149#pullrequestreview-2306929181
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@taha-yassine when you get a chance, could you merge this?
+Approved.
+
+Much appreciated!
+
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>

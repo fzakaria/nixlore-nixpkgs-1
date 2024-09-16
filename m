@@ -1,53 +1,76 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/20] xorg.libXpm: provide gzip path for cross
-Date: Mon, 16 Sep 2024 08:13:31 +0000
-Message-ID: <342233@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/20] gomplate: 3.11.8 -> 4.0.1
+Date: Mon, 16 Sep 2024 08:13:32 +0000
+Message-ID: <342233.patch.121127d295ee@nixpkgs.nixlore.dev>
+In-Reply-To: <342233@nixpkgs.nixlore.dev>
+References: <342233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342233/commits/121127d295eee0acdb99e7fe9c8d4f6ec63ed9e3
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the manual, libXpm "deals with compressed files by forking an uncompress or gzip process" and "writes to a piped compress or gzip process".
-
-Before this commit a path to the host version of `uncompress` is provided, but the build picks up the build version of `gzip`, so the build doesn't fail, but it uses the wrong `gzip`.
-
-This commit adds the correct paths.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
+ pkgs/development/tools/gomplate/default.nix | 29 ++++++++++-----------
+ 1 file changed, 14 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342233
-base-commit: 1c4acc409ee1747035b0aeeb29365b29779e49dd
+diff --git a/pkgs/development/tools/gomplate/default.nix b/pkgs/development/tools/gomplate/default.nix
+index c8deb9292d46..e048c572c582 100644
+--- a/pkgs/development/tools/gomplate/default.nix
++++ b/pkgs/development/tools/gomplate/default.nix
+@@ -5,38 +5,37 @@
+ 
+ buildGoModule rec {
+   pname = "gomplate";
+-  version = "3.11.8";
++  version = "4.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "hairyhenderson";
+-    repo = pname;
++    repo = "gomplate";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-pE9TLEBY1KQvgMFwVJfn5kojESqZURcbCwRt4jrexhk=";
++    hash = "sha256-+oc7/CFqLA1xvA1c5opKBUa+6AJ2SK7SwFeaNqw3x08=";
+   };
+ 
+-  vendorHash = "sha256-09QUEudbWnO11iwJafF9zoYqbTr7SVBUiPWTHGnZ06Q=";
++  vendorHash = "sha256-xifJNyw8BCRoQVyBvyRRA1S03e3x5/ORwjpmGlKcA0g=";
+ 
+-  postPatch = ''
++  ldflags = [
++    "-s"
++    "-X github.com/${src.owner}/${pname}/v4/version.Version=${version}"
++  ];
++
++  preCheck = ''
+     # some tests require network access
+     rm net/net_test.go \
+       internal/tests/integration/datasources_blob_test.go \
+-      internal/tests/integration/datasources_git_test.go
++      internal/tests/integration/datasources_git_test.go \
++      render_test.go
+     # some tests rely on external tools we'd rather not depend on
+     rm internal/tests/integration/datasources_consul_test.go \
+       internal/tests/integration/datasources_vault*_test.go
+   '';
+ 
+-  # TestInputDir_RespectsUlimit
+-  preCheck = ''
+-    ulimit -n 1024
++  postInstall = ''
++    rm $out/bin/gen
+   '';
+ 
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X github.com/${src.owner}/${pname}/v3/version.Version=${version}"
+-  ];
+-
+   meta = with lib; {
+     description = "Flexible commandline tool for template rendering";
+     mainProgram = "gomplate";

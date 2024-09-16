@@ -1,27 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ArdaXi" <ArdaXi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nautilus-typeahead: init at 46.2
-Date: Mon, 16 Sep 2024 13:12:16 +0000
-Message-ID: <335779.rc1761121979@nixpkgs.nixlore.dev>
-In-Reply-To: <335779.rc1761087109@nixpkgs.nixlore.dev>
-References: <335779@nixpkgs.nixlore.dev> <335779.rc1761087109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] treewide/nixos: remove `with lib;` part 4
+Date: Mon, 16 Sep 2024 16:29:12 +0000
+Message-ID: <335631.rc1761471317@nixpkgs.nixlore.dev>
+In-Reply-To: <335631.patch.8442ed34aca5@nixpkgs.nixlore.dev>
+References: <335631@nixpkgs.nixlore.dev> <335631.patch.8442ed34aca5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335779#discussion_r1761121979
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631#discussion_r1761471317
+X-GitHub-Login: ArdaXi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/na/nautilus-typeahead/patch.nix b/pkgs/by-name/na/nautilus-typeahead/patch.nix
-> @@ -0,0 +1,45 @@
+> diff --git a/nixos/modules/services/backup/syncoid.nix b/nixos/modules/services/backup/syncoid.nix
+> @@ -308,14 +305,14 @@ in
 > [...]
-> +
-> +    cd nautilus
-> +    git fetch origin "${finalAttrs.rev}"
-> +    git remote add upstream \
-> +      https://gitlab.gnome.org/GNOME/nautilus.git
-> +
-> +    git fetch --filter=blob:none --tags upstream
-> +    git format-patch "${nautilus.version}".."${finalAttrs.rev}" --output="$out"
+>        };
+>      };
+>  
+> -    systemd.services = mapAttrs'
+> +    systemd.services = lib.mapAttrs'
+>        (name: c:
+> -        nameValuePair "syncoid-${escapeUnitName name}" (mkMerge [
+> +        lib.nameValuePair "syncoid-${lib.escapeUnitName name}" (lib.mkMerge [
 
-I do not want to maintain this and each Nautilus bump will break it.
+Not quite able to create a PR to fix right now so just leaving a note here. `escapeUnitName` is defined in this file itself, it doesn't seem to be in lib.

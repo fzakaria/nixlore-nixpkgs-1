@@ -1,19 +1,17 @@
-From: "gshpychka" <gshpychka@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texinfo7: 7.1 -> 7.1.1
-Date: Mon, 16 Sep 2024 13:14:03 +0000
-Message-ID: <340523.c2352887266@nixpkgs.nixlore.dev>
-In-Reply-To: <340523@nixpkgs.nixlore.dev>
-References: <340523@nixpkgs.nixlore.dev>
+Subject: Re: Electron apps don't launch: Cannot find target for triple amdgcn
+Date: Mon, 16 Sep 2024 15:14:10 +0000
+Message-ID: <340196.c2353209589@nixpkgs.nixlore.dev>
+In-Reply-To: <340196@nixpkgs.nixlore.dev>
+References: <340196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340523#issuecomment-2352887266
-X-GitHub-Login: gshpychka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340196#issuecomment-2353209589
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Result of `nixpkgs-review pr 340523 --checkout commit` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-> 
-> 1 package built:
+I see my issue was mentioned. This happens to me with `dwl` and 1Password's GUI. If I switch the 1Password package to `nixpkgs-unstable`'s `_1password-gui-beta` package, it works.
 
-This is before your latest force-push. Building again now
+But it's a bit annoying I have this happen randomly.

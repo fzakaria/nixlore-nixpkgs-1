@@ -1,28 +1,29 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] lib.fetchers: add hash-normalization helpers
+Subject: [PATCH 1/1] ocamlPackages.ocamlbuild: use version 0.14.3 with OCaml 4.07
 Date: Mon, 16 Sep 2024 14:51:39 +0000
-Message-ID: <342072.c2353150937@nixpkgs.nixlore.dev>
-In-Reply-To: <342072@nixpkgs.nixlore.dev>
-References: <342072@nixpkgs.nixlore.dev>
+Message-ID: <342322.patch.70fb09fb6aac@nixpkgs.nixlore.dev>
+In-Reply-To: <342322@nixpkgs.nixlore.dev>
+References: <342322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342072#issuecomment-2353150937
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342322/commits/70fb09fb6aacf3e1f663b9a2e4c2a900ab50511e
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nevermind, the change in `cpuTime` seems to be within the measurement noise, given that the new eval report has a “before” value almost as good as the “after” value of the previous report.
+---
+ pkgs/development/tools/ocaml/ocamlbuild/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-I'm currently running the same performance measurements on my workstation, on an isolated (physical) core to minimize measurement noise; if anyone is curious and/or wants to reproduce this at home:
-- I wrote a quick [measurement script] to easily (re)run future measurements ;
-- it must be ran within a checkout of nixpkgs, with ofborg's [`outpaths.nix`] in the working directory
-- the relevant options on the kernel's cmdline are `isolcpus=10,22`, `nohz_full=10,22`, and `rcu_nocbs=10,22`
-  10 and 22 being the logical cores exposed by one physical core on that machine
-
-[measurement script]: https://gist.github.com/nbraud/f3f77e48172ef1db15527cb07ae97ade
-[`outpaths.nix`]: https://raw.githubusercontent.com/NixOS/ofborg/5a4e743f192fb151915fcbe8789922fa401ecf48/ofborg/src/outpaths.nix
-
-PS: That may take a while though, my workstation apparently doesn't have quite enough RAM to comfortably do this.
-
-PS: I guess that may be a worthy addition to `maintainers/scripts/` ?
+diff --git a/pkgs/development/tools/ocaml/ocamlbuild/default.nix b/pkgs/development/tools/ocaml/ocamlbuild/default.nix
+index 6696a99977a0..194ea1c8a023 100644
+--- a/pkgs/development/tools/ocaml/ocamlbuild/default.nix
++++ b/pkgs/development/tools/ocaml/ocamlbuild/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchFromGitHub, ocaml, findlib
+-, version ? if lib.versionAtLeast ocaml.version "4.07" then "0.15.0" else "0.14.3"
++, version ? if lib.versionAtLeast ocaml.version "4.08" then "0.15.0" else "0.14.3"
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {

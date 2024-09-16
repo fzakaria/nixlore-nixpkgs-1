@@ -1,15 +1,15 @@
-From: "baduhai" <baduhai@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasticity: 24.1.8 -> 24.2.0
-Date: Mon, 16 Sep 2024 18:51:53 +0000
-Message-ID: <340999.c2353671761@nixpkgs.nixlore.dev>
-In-Reply-To: <340999@nixpkgs.nixlore.dev>
-References: <340999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syslogng: add option to enable grpc module
+Date: Mon, 16 Sep 2024 19:36:11 +0000
+Message-ID: <341055.merged.1726515371@nixpkgs.nixlore.dev>
+In-Reply-To: <341055@nixpkgs.nixlore.dev>
+References: <341055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340999#issuecomment-2353671761
-X-GitHub-Login: baduhai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341055
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Plasticity removed version 24.1.8 from their github releases, so it's no longer building on nix. Merging this, or even better the latest 24.2.3, would fix that.
+Merged into master as 08eab35e5f045fecf386ea462e9b6bf79fc71b77.

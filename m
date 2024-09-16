@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librsvg: 2.58.2 -> 2.58.3
+Subject: Re: [PATCH 0/2] gcc11: update darwin support patch to 11.5.0
 Date: Mon, 16 Sep 2024 21:22:42 +0000
-Message-ID: <335524.c2354055820@nixpkgs.nixlore.dev>
-In-Reply-To: <335524@nixpkgs.nixlore.dev>
-References: <335524@nixpkgs.nixlore.dev>
+Message-ID: <335554.c2354055828@nixpkgs.nixlore.dev>
+In-Reply-To: <335554@nixpkgs.nixlore.dev>
+References: <335554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335524#issuecomment-2354055820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335554#issuecomment-2354055828
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

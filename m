@@ -1,15 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hydra: 0-unstable-2024-08-27 -> 0-unstable-2024-09-15
-Date: Mon, 16 Sep 2024 05:08:36 +0000
-Message-ID: <342194.merged.1726463316@nixpkgs.nixlore.dev>
-In-Reply-To: <342194@nixpkgs.nixlore.dev>
-References: <342194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pytorch-pfn-extras: 0.7.6 -> 0.7.7
+Date: Mon, 16 Sep 2024 05:20:14 +0000
+Message-ID: <342135.rc1760545113@nixpkgs.nixlore.dev>
+In-Reply-To: <342135.rc1760397359@nixpkgs.nixlore.dev>
+References: <342135@nixpkgs.nixlore.dev> <342135.rc1760397359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342194
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342135#discussion_r1760545113
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99dc8785f6a0adac95f5e2ab05cc2e1bf666d172.
+> diff --git a/pkgs/development/python-modules/pytorch-pfn-extras/default.nix b/pkgs/development/python-modules/pytorch-pfn-extras/default.nix
+> @@ -1,39 +1,47 @@
+> [...]
+>    src = fetchFromGitHub {
+>      owner = "pfnet";
+>      repo = "pytorch-pfn-extras";
+>      rev = "refs/tags/v${version}";
+> -    hash = "sha256-vSon/0GxQfaRtSPsQbYAvE3s/F0HEN59VpzE3w1PnVE=";
+> +    hash = "sha256-0+ltkm7OH18hlpHYyZCmy1rRleF52IM2BjLoW44tJUY=";
+>    };
+> +  # src = /home/gaetan/pytorch-pfn-extras;
+
+Oops.

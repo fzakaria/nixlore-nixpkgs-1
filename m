@@ -1,27 +1,27 @@
 From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musescore: use wrapGAppsHook3 on Linux only
-Date: Mon, 16 Sep 2024 14:30:59 +0000
-Message-ID: <342316.rc1761278633@nixpkgs.nixlore.dev>
-In-Reply-To: <342316.rc1761237118@nixpkgs.nixlore.dev>
-References: <342316@nixpkgs.nixlore.dev> <342316.rc1761237118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musescore: support Muse Sounds
+Date: Mon, 16 Sep 2024 14:34:15 +0000
+Message-ID: <342291.rc1761284828@nixpkgs.nixlore.dev>
+In-Reply-To: <342291.rc1761128202@nixpkgs.nixlore.dev>
+References: <342291@nixpkgs.nixlore.dev> <342291.rc1761128202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342316#discussion_r1761278633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342291#discussion_r1761284828
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/audio/musescore/default.nix b/pkgs/applications/audio/musescore/default.nix
-> @@ -103,14 +103,16 @@ in stdenv'.mkDerivation (finalAttrs: {
+> @@ -140,6 +140,27 @@ in stdenv'.mkDerivation (finalAttrs: {
 > [...]
->      cmake
->      qttools
->      pkg-config
->      ninja
-> +  ] ++ lib.optionals stdenv.isLinux [
-> +    # Since https://github.com/musescore/MuseScore/pull/13847/commits/685ac998
-> +    # GTK3 is needed for file dialogs. Fixes crash with No GSettings schemas error.
-> +    wrapGAppsHook3
+> +  #
+> +  # In order to achieve (2) we install the final binary as $out/libexec/mscore, and
+> +  # in order to achieve (1) we use makeWrapper without --inherit-argv0.
+> +  #
+> +  # wrapQtAppsHook uses wrapQtApp -> wrapProgram -> makeBinaryWrapper --inherit-argv0
+> +  # so we disable it and explicitly use makeQtWrapper.
+> +  dontWrapQtApps = stdenv.isLinux;
+> +  postFixup = lib.optionalString stdenv.isLinux ''
 
-Oops, that was an oversight
+Added TODO

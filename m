@@ -1,27 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "leana8959" <leana8959@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fscryptctl: 1.0.0 -> 1.2.0
-Date: Mon, 16 Sep 2024 15:15:24 +0000
-Message-ID: <338344.rc1761356976@nixpkgs.nixlore.dev>
-In-Reply-To: <338344.patch.840e9ca127fe@nixpkgs.nixlore.dev>
-References: <338344@nixpkgs.nixlore.dev> <338344.patch.840e9ca127fe@nixpkgs.nixlore.dev>
+Subject: Re: JavaFX can not find glassgtk3
+Date: Mon, 16 Sep 2024 16:10:26 +0000
+Message-ID: <338165.c2353346957@nixpkgs.nixlore.dev>
+In-Reply-To: <338165@nixpkgs.nixlore.dev>
+References: <338165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338344#discussion_r1761356976
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338165#issuecomment-2353346957
+X-GitHub-Login: leana8959
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fs/fscryptctl/package.nix b/pkgs/by-name/fs/fscryptctl/package.nix
-> @@ -32,10 +39,10 @@ stdenv.mkDerivation rec {
-> [...]
->      '';
-> -    inherit (src.meta) homepage;
-> -    changelog = "https://github.com/google/fscryptctl/releases/tag/v${version}";
-> -    license = licenses.asl20;
-> -    platforms = platforms.linux;
-> -    maintainers = with maintainers; [ primeos ];
-> +    inherit (finalAttrs.src.meta) homepage;
-> +    changelog = "https://github.com/google/fscryptctl/blob/master/NEWS.md";
+I had the same problem and I managed to make it work, here's my devshell.
+https://github.com/leana8959/.files/blob/68e8298ffd6c6173812fa2bcc80bd5b6e1cfd81b/nix/devShells/default.nix#L8-L16
 
-We should put src.rev into the URL so that it matches with the version we have. Also maybe add the anchor.
+Hope this helps ^^
+
+source: [discord thread](https://discord.com/channels/568306982717751326/1269736687387414642/1269737767169032299)

@@ -1,13 +1,13 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] maintainers/scripts/activity: review management tool
-Date: Mon, 16 Sep 2024 02:22:28 +0000
-Message-ID: <340663.rc1760460578@nixpkgs.nixlore.dev>
+Date: Mon, 16 Sep 2024 06:38:03 +0000
+Message-ID: <340663.rc1760602408@nixpkgs.nixlore.dev>
 In-Reply-To: <340663.rc1759722787@nixpkgs.nixlore.dev>
 References: <340663@nixpkgs.nixlore.dev> <340663.rc1759722787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340663#discussion_r1760460578
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340663#discussion_r1760602408
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,15 +16,10 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,425 @@
 > +#!/usr/bin/env bb
 
-Just for the record, and in case this comes up later:
+I also gave multiple times my reason for unsolving this: the issue was not solved, OP itself said that this was going to backlog, other reviewers seem to concur this is a good idea (since the reaction), so there is no reason to solve unless the issue is actually solved OR there is a good explanation on why not to do so (that OP still didn't give a good explanation why not to, except for speed that I answered, some non-technical ones, and also in my opinion unnecessary harshly replies for a feedback).
 
-- They started unresolving this thread, beginning with their first response https://github.com/NixOS/nixpkgs/pull/340663#discussion_r1760305136
-- They stopped unresolving this thread only after I asked them to in https://github.com/NixOS/nixpkgs/pull/340663#discussion_r1760396722
-  - I asked them to stop, because they started unresolving, without even adding messages
-- I did mark https://github.com/NixOS/nixpkgs/pull/340663#discussion_r1760375104 as off-topic, which they reverted
-  - this moderation action, I fully stand behind, as there was nothing in that message pertaining to this PR
-- I did mark https://github.com/NixOS/nixpkgs/pull/340663#discussion_r1760391565 as spam, which they also reverted
-  -  I did that, because they pinged a third party into the conversation, unsolicited, which qualifies as spam IMO; also because I wanted to make good on my promise to mute any further engagement on this thread
-  -  still, I can't fully stand behind that moderation action, because they also said something pertaining to the PR in that message
+I would definitely not escalate this or react as badly if OP didn't start implying that his decision to "solve" the issue is "respect" while my decision of trying to get an issue more visibility is "nitpicking". Marking messages as off-topic or spam was definitely the cherry on top, as far I know this always should be done by a third-party otherwise this is a good way to just make the whole discussion more heated.
 
-In addition to the facts on the outer indentation, I added some of my reasoning one level in, so that I'm committed to it. Happy to give more reasoning to what happened here, but .. let's be honest .. who's actually trying to hear it 🥲
+Finally, I only pinged a third party because I didn't know we had a direct ping to the moderation team, so thanks `@emilylazy` for doing so.
+
+I am also happy to give my reasoning here. I think I was unnecessarily harsh (and one of the reasons why is because the big storm OP caused in the other PR, that is why I don't consider my comment off-topic; but even if it was, as I said, OP shouldn't abuse moderation powers in this way, it sets a bad precedent), but OP definitely needs to handle feedback from other peers better. "Solving" an issue after giving a big text after receiving feedback seems to me a big no-no, not sure why OP couldn't just leave the issue open considering they decided to fix this, just later.

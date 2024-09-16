@@ -1,46 +1,56 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "jfroche" <jfroche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/20] xorg.libXpm: provide gzip path for cross
-Date: Mon, 16 Sep 2024 08:13:51 +0000
-Message-ID: <342233.patch.b9eb7670d4a7@nixpkgs.nixlore.dev>
-In-Reply-To: <342233@nixpkgs.nixlore.dev>
-References: <342233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] nixos/systemd-boot: Fix regression in builder script
+Date: Mon, 16 Sep 2024 08:14:22 +0000
+Message-ID: <342234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342233/commits/b9eb7670d4a7a88a6ef4d37807a6c8d4814df35d
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342234
+X-GitHub-Login: jfroche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the manual, libXpm "deals with compressed files by forking an uncompress or gzip process"
-and "writes to a piped compress or gzip process".
+Avoid running Python scripts in the root of the package, as this triggers `os.listdir` on the Nix store directory during import. This operation can be time-consuming on large store directories (see issue #283795 for more details).
 
-Before this commit a path to the host version of `uncompress` is provided, but the build picks up the build version of `gzip`,
-so the build doesn't fail, but it uses the wrong `gzip`.
+The issue was initially fixed in #284153 but was reverted in #306339.
 
-This commit adds the correct paths.
+Backport of #323962
+
+Co-authored-by: Sönke Hahn <soenkehahn@gmail.com>
+(cherry picked from commit 251b0c958fe97380fdbca35f329de2419c9bb010)
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/servers/x11/xorg/overrides.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index b3eb0e74dc68..b4610bfbdcf6 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -1,6 +1,6 @@
- { callPackage,
-   lib, stdenv, makeWrapper, fetchurl, fetchpatch, fetchFromGitLab, buildPackages,
--  automake, autoconf, libiconv, libtool, intltool, gettext, python3, perl,
-+  automake, autoconf, libiconv, libtool, intltool, gettext, gzip, python3, perl,
-   freetype, tradcpp, fontconfig, meson, ninja, ed, fontforge,
-   libGL, spice-protocol, zlib, libGLU, dbus, libunwind, libdrm, netbsd,
-   ncompress, updateAutotoolsGnuConfigScriptsHook,
-@@ -397,6 +397,8 @@ self: super:
-     outputs = [ "bin" "dev" "out" ]; # tiny man in $bin
-     patchPhase = "sed -i '/USE_GETTEXT_TRUE/d' sxpm/Makefile.in cxpm/Makefile.in";
-     XPM_PATH_COMPRESS = lib.makeBinPath [ ncompress ];
-+    XPM_PATH_GZIP = lib.makeBinPath [ gzip ];
-+    XPM_PATH_UNCOMPRESS = lib.makeBinPath [ gzip ];
-     meta = attrs.meta // { mainProgram = "sxpm"; };
-   });
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/342234
+base-commit: 086b448a5d54fd117f4dc2dee55c9f0ff461bdc1

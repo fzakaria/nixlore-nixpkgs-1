@@ -1,47 +1,60 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python312Packages.cloudsplaining: 0.6.3 -> 0.7.0
-Date: Mon, 16 Sep 2024 09:28:26 +0000
-Message-ID: <342260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python312Packages.policy-sentry: 0.12.12 -> 0.13.1
+Date: Mon, 16 Sep 2024 09:28:27 +0000
+Message-ID: <342260.patch.b3cc247b6f70@nixpkgs.nixlore.dev>
+In-Reply-To: <342260@nixpkgs.nixlore.dev>
+References: <342260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342260/commits/b3cc247b6f70de000c188eb656480e2af46722ec
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/salesforce/policy_sentry/releases/tag/0.13.1
 ---
+ pkgs/development/python-modules/policy-sentry/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342260
-base-commit: e5f3f618716a6f6de262ca1df788bf895a34b45f
+diff --git a/pkgs/development/python-modules/policy-sentry/default.nix b/pkgs/development/python-modules/policy-sentry/default.nix
+index 09e909eaa142..d83761083c8a 100644
+--- a/pkgs/development/python-modules/policy-sentry/default.nix
++++ b/pkgs/development/python-modules/policy-sentry/default.nix
+@@ -4,6 +4,7 @@
+   buildPythonPackage,
+   click,
+   fetchFromGitHub,
++  orjson,
+   pytestCheckHook,
+   pythonOlder,
+   pyyaml,
+@@ -14,7 +15,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "policy-sentry";
+-  version = "0.12.12";
++  version = "0.13.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+@@ -23,7 +24,7 @@ buildPythonPackage rec {
+     owner = "salesforce";
+     repo = "policy_sentry";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-1LYcUlGoSalbdo4tiNIYbdA04IHRTImhdWScpiCZk50=";
++    hash = "sha256-OUe6NAz4w9/OXWQg4W+TmEI5qiSdEp+/tspQnIISTnc=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -31,8 +32,9 @@ buildPythonPackage rec {
+   dependencies = [
+     beautifulsoup4
+     click
+-    requests
++    orjson
+     pyyaml
++    requests
+     schema
+   ];
+ 

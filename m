@@ -1,50 +1,24 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/syncoid: don't prepend escapeUnitName
-Date: Mon, 16 Sep 2024 16:45:57 +0000
-Message-ID: <342347.patch.224510cec2a4@nixpkgs.nixlore.dev>
-In-Reply-To: <342347@nixpkgs.nixlore.dev>
-References: <342347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysimplegui: remove
+Date: Mon, 16 Sep 2024 16:46:18 +0000
+Message-ID: <342332.rc1761493796@nixpkgs.nixlore.dev>
+In-Reply-To: <342332.patch.991b21f9df4c@nixpkgs.nixlore.dev>
+References: <342332@nixpkgs.nixlore.dev> <342332.patch.991b21f9df4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342347/commits/224510cec2a4095e3e7f23d2af20f15b68a6f8f9
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342332#discussion_r1761493796
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/backup/syncoid.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -468,6 +468,7 @@ mapAliases ({
+>    pyruckus = throw "pyruckus has been removed, it was deprecrated in favor of aioruckus."; # added 2023-09-07
+>    py_scrypt = py-scrypt; # added 2024-01-07
+>    pysha3 = throw "pysha3 has been removed, use safe-pysha3 instead"; # added 2023-05-20
+> +  pysimplegui = throw "update to v5 broke the package, it now needs rsa and is trying to access an X11 socket?";
 
-diff --git a/nixos/modules/services/backup/syncoid.nix b/nixos/modules/services/backup/syncoid.nix
-index 97d39544d5bb..4a59336fbdec 100644
---- a/nixos/modules/services/backup/syncoid.nix
-+++ b/nixos/modules/services/backup/syncoid.nix
-@@ -312,7 +312,7 @@ in
- 
-     systemd.services = lib.mapAttrs'
-       (name: c:
--        lib.nameValuePair "syncoid-${lib.escapeUnitName name}" (lib.mkMerge [
-+        lib.nameValuePair "syncoid-${escapeUnitName name}" (lib.mkMerge [
-           {
-             description = "Syncoid ZFS synchronization from ${c.source} to ${c.target}";
-             after = [ "zfs.target" ];
-@@ -376,15 +376,15 @@ in
-               RestrictNamespaces = true;
-               RestrictRealtime = true;
-               RestrictSUIDSGID = true;
--              RootDirectory = "/run/syncoid/${lib.escapeUnitName name}";
-+              RootDirectory = "/run/syncoid/${escapeUnitName name}";
-               RootDirectoryStartOnly = true;
-               BindPaths = [ "/dev/zfs" ];
-               BindReadOnlyPaths = [ builtins.storeDir "/etc" "/run" "/bin/sh" ];
-               # Avoid useless mounting of RootDirectory= in the own RootDirectory= of ExecStart='s mount namespace.
--              InaccessiblePaths = [ "-+/run/syncoid/${lib.escapeUnitName name}" ];
-+              InaccessiblePaths = [ "-+/run/syncoid/${escapeUnitName name}" ];
-               MountAPIVFS = true;
-               # Create RootDirectory= in the host's mount namespace.
--              RuntimeDirectory = [ "syncoid/${lib.escapeUnitName name}" ];
-+              RuntimeDirectory = [ "syncoid/${escapeUnitName name}" ];
-               RuntimeDirectoryMode = "700";
-               SystemCallFilter = [
-                 "@system-service"
+```suggestion
+  pysimplegui = throw "broke since v5 upgrade, code is obfuscated and needs a license to be used";
+```

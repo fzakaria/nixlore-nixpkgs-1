@@ -1,30 +1,31 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet: 9.0.0-preview.7 -> 9.0.0-rc.1
-Date: Mon, 16 Sep 2024 15:29:01 +0000
-Message-ID: <342299.c2353243927@nixpkgs.nixlore.dev>
-In-Reply-To: <342299@nixpkgs.nixlore.dev>
-References: <342299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] meow: init at 2.1.3
+Date: Mon, 16 Sep 2024 15:30:19 +0000
+Message-ID: <342323.rc1761381448@nixpkgs.nixlore.dev>
+In-Reply-To: <342323.patch.bfdf2d54fc10@nixpkgs.nixlore.dev>
+References: <342323@nixpkgs.nixlore.dev> <342323.patch.bfdf2d54fc10@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342299#issuecomment-2353243927
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342323#discussion_r1761381448
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/me/meow/package.nix b/pkgs/by-name/me/meow/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    ./Cargo.toml.patch
+> +  ];
+> +
+> +  meta = {
+> +    description = "Print ASCII cats to your terminal ";
+> +    homepage = "https://github.com/PixelSergey/meow";
+> +    license = lib.licenses.mit;
+> +    maintainers = [ "PixelSergey <sergey.ichtchenko@gmail.com>" ];
 
-  10 packages built:
+You should add yourself to the list of maintainers here: [maintainer-list.nix](https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix). After that, include your name in the `meta.maintainers` list like this:
 
-- dotnetCorePackages.aspnetcore_9_0
-- dotnetCorePackages.dotnet_9.aspnetcore
-- dotnetCorePackages.dotnet_9.runtime
-- dotnetCorePackages.dotnet_9.sdk
-- dotnetCorePackages.dotnet_9.sdk.artifacts
-- dotnetCorePackages.dotnet_9.sdk.packages
-- dotnetCorePackages.dotnet_9.vmr
-- dotnetCorePackages.runtime_9_0
-- dotnetCorePackages.sdk_9_0
-- roslyn-ls
-
-*note: roslyn-ls fails to build in the sandbox (https://github.com/NixOS/nix/issues/4119).  everything else works
+```nix
+maintainers = with lib.maintainers; [ pixelsergey ];
+```

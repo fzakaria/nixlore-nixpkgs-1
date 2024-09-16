@@ -1,47 +1,66 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "Aidan Gauland" <aidalgol@fastmail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nile: 1.1.1 -> 1.1.2
-Date: Mon, 16 Sep 2024 22:36:25 +0000
-Message-ID: <342414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nile: use gitUpdater
+Date: Mon, 16 Sep 2024 22:36:26 +0000
+Message-ID: <342414.patch.a32efffecd49@nixpkgs.nixlore.dev>
+In-Reply-To: <342414@nixpkgs.nixlore.dev>
+References: <342414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342414/commits/a32efffecd498651a83277b8edbd7dd425a376b7
 X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Update package `nile` to latest upstream release.
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Upstream tags releases, so we should not be using gitUnstableUpdater
+when tracking release tags.
 ---
+ pkgs/games/nile/default.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342414
-base-commit: 3f2270a36054b1ef65aafcdb16405ca09c50a280
+diff --git a/pkgs/games/nile/default.nix b/pkgs/games/nile/default.nix
+index d5c64f8a696b..cc1b4a9f8fe6 100644
+--- a/pkgs/games/nile/default.nix
++++ b/pkgs/games/nile/default.nix
+@@ -1,5 +1,5 @@
+ { lib
+-, unstableGitUpdater
++, gitUpdater
+ , buildPythonApplication
+ , fetchFromGitHub
+ , pythonOlder
+@@ -10,18 +10,20 @@
+ , zstandard
+ , json5
+ , platformdirs
+-, cacert
+ }:
+ 
+-buildPythonApplication rec {
++let
++  version = "1.1.1";
++in
++buildPythonApplication {
+   pname = "nile";
+-  version = "1.1.1-unstable-2024-09-05";
++  inherit version;
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "imLinguin";
+     repo = "nile";
+-    rev = "aefa5dd9c3a5146669da22317c8e0e3c12665f64";
++    rev = "v${version}";
+     hash = "sha256-wZdiUJH4sGYJqJ7Ssjl+30MiUbXupLzbSpiOU1M/3Fg=";
+   };
+ 
+@@ -56,7 +58,7 @@ buildPythonApplication rec {
+     maintainers = with maintainers; [ aidalgol ];
+   };
+ 
+-  passthru.updateScript = unstableGitUpdater {
+-    tagPrefix = "v";
++  passthru.updateScript = gitUpdater {
++    rev-prefix = "v";
+   };
+ }

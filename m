@@ -1,49 +1,84 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.sniprun: 1.3.15 -> 1.3.16
-Date: Mon, 16 Sep 2024 17:59:43 +0000
-Message-ID: <342361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.sniprun: 1.3.15 -> 1.3.16
+Date: Mon, 16 Sep 2024 17:59:44 +0000
+Message-ID: <342361.patch.e6c375f30517@nixpkgs.nixlore.dev>
+In-Reply-To: <342361@nixpkgs.nixlore.dev>
+References: <342361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342361/commits/e6c375f30517af8df9b7868f3950069771250e54
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: https://github.com/michaelb/sniprun/compare/refs/tags/v1.3.15...v1.3.16
 
 Changelog: https://github.com/michaelb/sniprun/releases/tag/v1.3.16
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/overrides.nix    |  8 ++++----
+ .../vim/plugins/patches/sniprun/fix-paths.patch        | 10 +++++-----
+ 2 files changed, 9 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342361
-base-commit: 02dd5fd1ca5e310aa4c6da4cbf8c67d316d1b274
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index d7b81e8880eb..9edd19b6b971 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -1575,12 +1575,12 @@
+ 
+   sniprun =
+     let
+-      version = "1.3.15";
++      version = "1.3.16";
+       src = fetchFromGitHub {
+         owner = "michaelb";
+         repo = "sniprun";
+         rev = "refs/tags/v${version}";
+-        hash = "sha256-8N+KUawQ6RI6sG8m9wpvJTMQyJ5j/43PRkrTPrWAREQ=";
++        hash = "sha256-2rVeBUkdLXUiHkd8slyiLTYQBKwgMQvIi/uyCToVBYA=";
+       };
+       sniprun-bin = rustPlatform.buildRustPackage {
+         pname = "sniprun-bin";
+@@ -1590,7 +1590,7 @@
+           darwin.apple_sdk.frameworks.Security
+         ];
+ 
+-        cargoHash = "sha256-bLki+6uMKJtk/bu+LNf2E1m/HpEG8zmnM3JI89IjmNs=";
++        cargoHash = "sha256-eZcWS+DWec0V9G6hBnZRUNcb3uZeSiBhn4Ed9KodFV8=";
+ 
+         nativeBuildInputs = [ makeWrapper ];
+ 
+@@ -1615,7 +1615,7 @@
+ 
+       meta = {
+         homepage = "https://github.com/michaelb/sniprun/";
+-        changelog = "https://github.com/michaelb/sniprun/releases/tag/v${version}";
++        changelog = "https://github.com/michaelb/sniprun/blob/v${version}/CHANGELOG.md";
+         maintainers = with lib.maintainers; [ GaetanLepage ];
+       };
+     };
+diff --git a/pkgs/applications/editors/vim/plugins/patches/sniprun/fix-paths.patch b/pkgs/applications/editors/vim/plugins/patches/sniprun/fix-paths.patch
+index 97f1824ea623..f444a80437bc 100644
+--- a/pkgs/applications/editors/vim/plugins/patches/sniprun/fix-paths.patch
++++ b/pkgs/applications/editors/vim/plugins/patches/sniprun/fix-paths.patch
+@@ -1,15 +1,15 @@
+ diff --git a/lua/sniprun.lua b/lua/sniprun.lua
+-index fe29d1e..92d4729 100644
++index 49be442..1834566 100644
+ --- a/lua/sniprun.lua
+ +++ b/lua/sniprun.lua
+-@@ -4,9 +4,7 @@ M.custom_highlight=false
++@@ -3,9 +3,7 @@ M.ping_anwsered = 0
+  M.info_floatwin = {}
+  
+  -- See https://github.com/tjdevries/rofl.nvim/blob/632c10f2ec7c56882a3f7eda8849904bcac6e8af/lua/rofl.lua
+ -local binary_path = vim.fn.fnamemodify(
+--  vim.api.nvim_get_runtime_file("lua/sniprun.lua", false)[1], ":h:h")
+--  .. "/target/release/sniprun"
++-        vim.api.nvim_get_runtime_file("lua/sniprun.lua", false)[1], ":h:h")
++-    .. "/target/release/sniprun"
+ +local binary_path = "@sniprun_bin@/bin/sniprun"
+  
+- local sniprun_path = vim.fn.fnamemodify( vim.api.nvim_get_runtime_file("lua/sniprun.lua", false)[1], ":p:h") .. "/.."
++ local sniprun_path = vim.fn.fnamemodify(vim.api.nvim_get_runtime_file("lua/sniprun.lua", false)[1], ":p:h") .. "/.."
+  

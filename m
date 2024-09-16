@@ -1,26 +1,27 @@
-From: "PixelSergey" <PixelSergey@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] meow: init at 2.1.3
-Date: Mon, 16 Sep 2024 16:05:49 +0000
-Message-ID: <342323.rc1761438647@nixpkgs.nixlore.dev>
-In-Reply-To: <342323.rc1761427230@nixpkgs.nixlore.dev>
-References: <342323@nixpkgs.nixlore.dev> <342323.rc1761427230@nixpkgs.nixlore.dev>
+Date: Mon, 16 Sep 2024 16:06:14 +0000
+Message-ID: <342323.rc1761439213@nixpkgs.nixlore.dev>
+In-Reply-To: <342323.rc1761425790@nixpkgs.nixlore.dev>
+References: <342323@nixpkgs.nixlore.dev> <342323.rc1761425790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342323#discussion_r1761438647
-X-GitHub-Login: PixelSergey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342323#discussion_r1761439213
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/meow/Cargo.toml.patch b/pkgs/by-name/me/meow/Cargo.toml.patch
-> @@ -0,0 +1,5 @@
-> +--- a/Cargo.toml
-> ++++ b/Cargo.toml
-> +@@ -2 +2 @@
-> +-name = "meow-cli"
-> ++name = "meow"
+> diff --git a/pkgs/by-name/me/meow/package.nix b/pkgs/by-name/me/meow/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  meow_repo = "meow";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = meow_owner;
+> +    repo = meow_repo;
+> +    rev = version;
+> +    hash = "sha256-PB871c137uxxPaYbV6NB8kECVUrQWTeVz0ciVLHrph4=";
+> +  };
 
-I want the command-line application to be run using the `meow` command, not using the `meow-cli` command.
-I could not find a way to do this without patching the Cargo.toml file; changing it in the original file would not work since the Cargo package name `meow` is already taken and I would not be able to run `cargo publish`.
-
-If you have a better solution to this, I would really appreciate it :)
+Yes, that's a mistake

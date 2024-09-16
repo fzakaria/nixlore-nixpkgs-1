@@ -1,63 +1,62 @@
-From: "nicoo" <nicoo@mur.at>
+From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nix-prefetch-docker: provide `hash` in SRI format
-Date: Mon, 16 Sep 2024 21:20:15 +0000
-Message-ID: <342400.patch.5720f42c329d@nixpkgs.nixlore.dev>
-In-Reply-To: <342400@nixpkgs.nixlore.dev>
-References: <342400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] msmtp: add passthru.binlore
+Date: Mon, 16 Sep 2024 21:23:27 +0000
+Message-ID: <342401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342400/commits/5720f42c329d990dd7c7b6012ab163af6ce6409f
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342401
+X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/build-helpers/images/dockertools.section.md | 2 +-
- pkgs/build-support/docker/nix-prefetch-docker   | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/doc/build-helpers/images/dockertools.section.md b/doc/build-helpers/images/dockertools.section.md
-index bd89c73c174c..199d93ae48fa 100644
---- a/doc/build-helpers/images/dockertools.section.md
-+++ b/doc/build-helpers/images/dockertools.section.md
-@@ -909,7 +909,7 @@ Writing manifest to image destination
- {
-   imageName = "nixos/nix";
-   imageDigest = "sha256:498fa2d7f2b5cb3891a4edf20f3a8f8496e70865099ba72540494cd3e2942634";
--  sha256 = "1q6cf2pdrasa34zz0jw7pbs6lvv52rq2aibgxccbwcagwkg2qj1q";
-+  hash = "sha256-OEgs3uRPMb4Y629FJXAWZW9q9LqHS/A/GUqr3K5wzOA=";
-   finalImageName = "nixos/nix";
-   finalImageTag = "latest";
- }
-diff --git a/pkgs/build-support/docker/nix-prefetch-docker b/pkgs/build-support/docker/nix-prefetch-docker
-index f551d37cda96..058c0be66ae4 100755
---- a/pkgs/build-support/docker/nix-prefetch-docker
-+++ b/pkgs/build-support/docker/nix-prefetch-docker
-@@ -133,7 +133,7 @@ else
- fi
- 
- # Compute the hash.
--imageHash=$(nix-hash --flat --type $hashType --base32 "$tmpFile")
-+imageHash=$(nix-hash --flat --type $hashType --sri "$tmpFile")
- 
- # Add the downloaded file to Nix store.
- finalPath=$(nix-store --add-fixed "$hashType" "$tmpFile")
-@@ -152,7 +152,7 @@ cat <<EOF
- {
-   imageName = "$imageName";
-   imageDigest = "$imageDigest";
--  sha256 = "$imageHash";
-+  hash = "$imageHash";
-   finalImageName = "$finalImageName";
-   finalImageTag = "$finalImageTag";
- }
-@@ -164,7 +164,7 @@ cat <<EOF
- {
-   "imageName": "$imageName",
-   "imageDigest": "$imageDigest",
--  "sha256": "$imageHash",
-+  "hash": "$imageHash",
-   "finalImageName": "$finalImageName",
-   "finalImageTag": "$finalImageTag"
- }
+Consider this Nix expression:
+```nix
+let
+  pkgs = import /path/to/nixpkgs { };
+in
+
+pkgs.resholve.writeScript "msmtp-binlore-test" {
+  inputs = [ pkgs.msmtp ];
+  interpreter = "${pkgs.lib.getExe pkgs.bash}";
+} ''
+  msmtp --version
+''
+```
+At the moment, that expression will fail to build because resholve thinks that msmtp might be able to execute its arguments. This commit fixes that problem.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/342401
+base-commit: d43d78b0b0fe6124c8ac77ee515cff54118cb0bf

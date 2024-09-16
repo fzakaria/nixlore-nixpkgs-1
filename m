@@ -1,19 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musescore: fix crash accessing uninitialized properties
-Date: Mon, 16 Sep 2024 12:42:37 +0000
-Message-ID: <342292.r2306534642@nixpkgs.nixlore.dev>
-In-Reply-To: <342292@nixpkgs.nixlore.dev>
-References: <342292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pynmeagps: 1.0.39 -> 1.0.41
+Date: Mon, 16 Sep 2024 12:43:23 +0000
+Message-ID: <342095.r2306536493@nixpkgs.nixlore.dev>
+In-Reply-To: <342095@nixpkgs.nixlore.dev>
+References: <342095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342292#pullrequestreview-2306534642
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342095#pullrequestreview-2306536493
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Should be good to go when CI is green.
-
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

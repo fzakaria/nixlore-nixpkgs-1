@@ -1,27 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waybar: 0.10.4 -> 0.11.0
-Date: Mon, 16 Sep 2024 09:09:38 +0000
-Message-ID: <341520.rc1760788867@nixpkgs.nixlore.dev>
-In-Reply-To: <341520.rc1760771218@nixpkgs.nixlore.dev>
-References: <341520@nixpkgs.nixlore.dev> <341520.rc1760771218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wakapi: add database options; gate db creation behind database.createLocally
+Date: Mon, 16 Sep 2024 09:30:46 +0000
+Message-ID: <341176.rc1760817923@nixpkgs.nixlore.dev>
+In-Reply-To: <341176.rc1754121246@nixpkgs.nixlore.dev>
+References: <341176@nixpkgs.nixlore.dev> <341176.rc1754121246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341520#discussion_r1760788867
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341176#discussion_r1760817923
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/waybar/package.nix b/pkgs/by-name/wa/waybar/package.nix
-> @@ -3,46 +3,55 @@
-> [...]
-> -  wayland-scanner,
->    wireplumber,
-> -  wrapGAppsHook3,
-> +  pipewire,
-> +  libinotify-kqueue,
-> +
-> +  # nativeCheckInputs
-> +  catch2_3,
+> diff --git a/nixos/modules/services/web-apps/wakapi.nix b/nixos/modules/services/web-apps/wakapi.nix
+> @@ -134,6 +188,10 @@ in
+>          assertion = cfg.smtpPassword != null -> cfg.smtpPasswordFile != null;
+>          message = "Both `services.wakapi.smtpPassword` `services.wakapi.smtpPasswordFile` should not be set at the same time.";
+>        }
+> +      {
+> +        assertion = cfg.db.createLocally -> cfg.db.dialect != null;
+> +        message = "`services.wakapi.database.createLocally` is true, but a database dialect is not set!";
 
-Sure, I reverted this change.
+I've added a warning to get around this. It's probably not worth an assertion anyway.

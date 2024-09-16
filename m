@@ -1,27 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] musescore: support Muse Sounds
-Date: Mon, 16 Sep 2024 12:49:09 +0000
-Message-ID: <342291.rc1761086525@nixpkgs.nixlore.dev>
-In-Reply-To: <342291.patch.3fc425d7fcc5@nixpkgs.nixlore.dev>
-References: <342291@nixpkgs.nixlore.dev> <342291.patch.3fc425d7fcc5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: 0.2024.09.03.08.02.stable_03 -> 0.2024.09.10.08.02.stable_01
+Date: Mon, 16 Sep 2024 12:50:23 +0000
+Message-ID: <342293.r2306552569@nixpkgs.nixlore.dev>
+In-Reply-To: <342293@nixpkgs.nixlore.dev>
+References: <342293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342291#discussion_r1761086525
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342293#pullrequestreview-2306552569
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/musescore/default.nix b/pkgs/applications/audio/musescore/default.nix
-> @@ -140,6 +140,26 @@ in stdenv'.mkDerivation (finalAttrs: {
-> [...]
-> +  #
-> +  # wrapQtAppsHook uses wrapQtApp -> wrapProgram -> makeBinaryWrapper --inherit-argv0
-> +  # so we disable it and explicitly use makeQtWrapper.
-> +  dontWrapQtApps = stdenv.isLinux;
-> +  postFixup = lib.optionalString stdenv.isLinux ''
-> +    mv $out/bin/mscore $out
-> +    makeQtWrapper $out/mscore $out/bin/mscore
-> +  '';
+Approved.
 
-It feels a bit odd to do that. If I understand correctly, using `makeQtWrapper` with `--argv mscore` should be equivalent?
+LGTM!
+
+Result of `nixpkgs-review pr 342293` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- warp-terminal
+
+![Screenshot from 2024-09-16 15-48-59](https://github.com/user-attachments/assets/a290f1d2-244d-4398-83c3-bd587ffea423)
+
+Reviewed-by: 4evy <4evy@users.noreply.github.com>

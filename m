@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ifcopenshell: 240611 -> 0.7.10, fix build and activate most tests
-Date: Mon, 16 Sep 2024 08:58:25 +0000
-Message-ID: <312381.c2352354521@nixpkgs.nixlore.dev>
-In-Reply-To: <312381@nixpkgs.nixlore.dev>
-References: <312381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] package overrides using a mini module system
+Date: Mon, 16 Sep 2024 08:58:46 +0000
+Message-ID: <312432.c2352355186@nixpkgs.nixlore.dev>
+In-Reply-To: <312432@nixpkgs.nixlore.dev>
+References: <312432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312381#issuecomment-2352354521
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312432#issuecomment-2352355186
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> > Which would just be a thin wrapper around `.override { configuration = ...; }`?
+> 
+> It'd work as described in the OP.
+> 
+> Though implementing it could be tricky because an override functions' scope is not local to the package.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4583
+Hmm OK I see. Now I read in the OP that it is only an issue with multiple overrides? Why would someone need to do that?

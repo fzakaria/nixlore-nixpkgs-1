@@ -1,13 +1,13 @@
-From: "ArdaXi" <ArdaXi@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] treewide/nixos: remove `with lib;` part 4
-Date: Mon, 16 Sep 2024 16:29:12 +0000
-Message-ID: <335631.rc1761471317@nixpkgs.nixlore.dev>
-In-Reply-To: <335631.patch.8442ed34aca5@nixpkgs.nixlore.dev>
-References: <335631@nixpkgs.nixlore.dev> <335631.patch.8442ed34aca5@nixpkgs.nixlore.dev>
+Date: Mon, 16 Sep 2024 16:48:15 +0000
+Message-ID: <335631.rc1761496478@nixpkgs.nixlore.dev>
+In-Reply-To: <335631.rc1761471317@nixpkgs.nixlore.dev>
+References: <335631@nixpkgs.nixlore.dev> <335631.rc1761471317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631#discussion_r1761471317
-X-GitHub-Login: ArdaXi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631#discussion_r1761496478
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -        nameValuePair "syncoid-${escapeUnitName name}" (mkMerge [
 > +        lib.nameValuePair "syncoid-${lib.escapeUnitName name}" (lib.mkMerge [
 
-Not quite able to create a PR to fix right now so just leaving a note here. `escapeUnitName` is defined in this file itself, it doesn't seem to be in lib.
+https://github.com/NixOS/nixpkgs/pull/342347

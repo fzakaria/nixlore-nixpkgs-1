@@ -1,44 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GardenerGeralt" <GardenerGeralt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] e1s: 1.0.38 -> 1.0.39
-Date: Mon, 16 Sep 2024 13:42:52 +0000
-Message-ID: <342312.patch.5614147535c7@nixpkgs.nixlore.dev>
-In-Reply-To: <342312@nixpkgs.nixlore.dev>
-References: <342312@nixpkgs.nixlore.dev>
+Subject: Package request: ultralytics
+Date: Mon, 16 Sep 2024 13:43:48 +0000
+Message-ID: <342313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342312/commits/5614147535c7a1fe82c985cd986fbfc7e285fdf4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342313
+X-GitHub-Login: GardenerGeralt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/e1/e1s/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Project description**
 
-diff --git a/pkgs/by-name/e1/e1s/package.nix b/pkgs/by-name/e1/e1s/package.nix
-index d6759b57deea..edab9766f4a0 100644
---- a/pkgs/by-name/e1/e1s/package.nix
-+++ b/pkgs/by-name/e1/e1s/package.nix
-@@ -1,7 +1,7 @@
- { lib, buildGoModule, fetchFromGitHub }:
- let
-   pname = "e1s";
--  version = "1.0.38";
-+  version = "1.0.39";
- in
- buildGoModule {
-   inherit pname version;
-@@ -10,10 +10,10 @@ buildGoModule {
-     owner = "keidarcy";
-     repo = "e1s";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-OFnriW+rerVTyonuXe9qilR78Qok6QUYQvTDbsTi5L0=";
-+    hash = "sha256-kfG9Nkt5L2YokTLPzPuIAmjCHlZvr3FqZiYLr8bU+K4=";
-   };
- 
--  vendorHash = "sha256-oQVZ1SNXaXOngZazUVeWLvtZu17XvtIcrx+XC6PvGH0=";
-+  vendorHash = "sha256-u6h/sqI0Rqs3ZmVXtMNVuL3h9Cj15+mM+QnIaylzlHI=";
- 
-   meta = with lib; {
-     description = "Easily Manage AWS ECS Resources in Terminal 🐱";
+A python package that provides cutting-edge machine learning algorithms for computer vision.
+
+**Metadata**
+
+* homepage URL: https://www.ultralytics.com/ & https://pypi.org/project/ultralytics/
+* source URL: https://github.com/ultralytics/ultralytics
+* license: AGPL-3.0
+* platforms: any platform with python/pip
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/342313

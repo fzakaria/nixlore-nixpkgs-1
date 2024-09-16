@@ -1,16 +1,19 @@
-From: "ThanePatrol" <ThanePatrol@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feature Request: Improve workflow for adding Vim plugins
-Date: Sun, 15 Sep 2024 01:07:13 +0000
-Message-ID: <294029.c2351263848@nixpkgs.nixlore.dev>
-In-Reply-To: <294029@nixpkgs.nixlore.dev>
-References: <294029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpd-notification: add systemd to buildInputs
+Date: Mon, 16 Sep 2024 22:44:51 +0000
+Message-ID: <293883.c2354158472@nixpkgs.nixlore.dev>
+In-Reply-To: <293883@nixpkgs.nixlore.dev>
+References: <293883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294029#issuecomment-2351263848
-X-GitHub-Login: ThanePatrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293883#issuecomment-2354158472
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is definitely something that would benefit from some work. There are multiple suggested methods to run the plugin update script which leads to confusion when an error results on a fresh repo. 
-I personally cannot get the script to execute successfully with a fresh clone of master on aarch64 darwin.
+Result of `nixpkgs-review pr 293883` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- mpd-notification

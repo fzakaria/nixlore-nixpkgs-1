@@ -1,27 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] meow: init at 2.1.3
-Date: Mon, 16 Sep 2024 16:06:14 +0000
-Message-ID: <342323.rc1761439213@nixpkgs.nixlore.dev>
-In-Reply-To: <342323.rc1761425790@nixpkgs.nixlore.dev>
-References: <342323@nixpkgs.nixlore.dev> <342323.rc1761425790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-melt: 0.1.2 -> 0.1.3
+Date: Mon, 16 Sep 2024 16:06:27 +0000
+Message-ID: <342334.r2307104677@nixpkgs.nixlore.dev>
+In-Reply-To: <342334@nixpkgs.nixlore.dev>
+References: <342334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342323#discussion_r1761439213
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342334#pullrequestreview-2307104677
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/meow/package.nix b/pkgs/by-name/me/meow/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  meow_repo = "meow";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = meow_owner;
-> +    repo = meow_repo;
-> +    rev = version;
-> +    hash = "sha256-PB871c137uxxPaYbV6NB8kECVUrQWTeVz0ciVLHrph4=";
-> +  };
+Approved.
 
-Yes, that's a mistake
+Builds and works. LGTM
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

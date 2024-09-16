@@ -1,24 +1,20 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: Make latestCompatibleLinuxPackages always point at a vanilla kernel
-Date: Mon, 16 Sep 2024 15:00:38 +0000
-Message-ID: <342176.rc1761331399@nixpkgs.nixlore.dev>
-In-Reply-To: <342176.rc1761217504@nixpkgs.nixlore.dev>
-References: <342176@nixpkgs.nixlore.dev> <342176.rc1761217504@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] hdr10plus_tool: init at 1.6.0
+Date: Mon, 16 Sep 2024 15:03:16 +0000
+Message-ID: <342327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342176#discussion_r1761331399
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342327
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
-> @@ -200,8 +200,8 @@ let
->      outputs = [ "out" ] ++ optionals buildUser [ "dev" ];
->  
->      passthru = {
-> -      inherit enableMail kernelModuleAttribute;
-> -      latestCompatibleLinuxPackages = lib.pipe linuxKernel.packages [
-> +      inherit enableMail kernelModuleAttribute kernelCompatible;
+Bot-based backport to `release-24.05`, triggered by a label in #339715.
 
-Ah yes. I would rather do this separately. I’m not ready to make `kernelCompatible` an API for users as it’s probably going to get modified (again) soon to facilitate verifying it against the `META` from ZFS src.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/342327
+base-commit: 68f19df4809ea68e782cddc5f3e9827cb5db65cb

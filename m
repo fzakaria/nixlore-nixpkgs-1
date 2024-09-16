@@ -1,29 +1,17 @@
-From: "Gautier DI FOLCO" <gautier.difolco@gmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vlc: add meta.mainProgram
-Date: Mon, 16 Sep 2024 21:05:30 +0000
-Message-ID: <342398.patch.d404b22161e8@nixpkgs.nixlore.dev>
-In-Reply-To: <342398@nixpkgs.nixlore.dev>
-References: <342398@nixpkgs.nixlore.dev>
+Subject: Re: `ollama` fails to launch CUDA runner with `libcublas.so` not found
+Date: Mon, 16 Sep 2024 21:10:51 +0000
+Message-ID: <342385.c2354042137@nixpkgs.nixlore.dev>
+In-Reply-To: <342385@nixpkgs.nixlore.dev>
+References: <342385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342398/commits/d404b22161e83f44be78a4c1c34558363ed013da
-X-GitHub-Login: blackheaven
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342385#issuecomment-2354042137
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vl/vlc/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+I'm not actually a maintainer of ollama, but there are three others who should have received the ping.
 
-diff --git a/pkgs/by-name/vl/vlc/package.nix b/pkgs/by-name/vl/vlc/package.nix
-index 83154aa24906..100d4661dec4 100644
---- a/pkgs/by-name/vl/vlc/package.nix
-+++ b/pkgs/by-name/vl/vlc/package.nix
-@@ -304,5 +304,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.lgpl21Plus;
-     maintainers = with lib.maintainers; [ AndersonTorres alois31 ];
-     platforms = lib.platforms.linux;
-+    mainProgram = "vlc";
-   };
- })
+That said, I wonder if this is fixed by https://github.com/NixOS/nixpkgs/pull/342127

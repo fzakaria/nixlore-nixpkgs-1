@@ -1,17 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] meow: init at 2.1.3
-Date: Mon, 16 Sep 2024 17:06:16 +0000
-Message-ID: <342323.r2307231698@nixpkgs.nixlore.dev>
-In-Reply-To: <342323@nixpkgs.nixlore.dev>
-References: <342323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk4-layer-shell: add `wayland-protocols` as a dependency to fix segfault
+Date: Mon, 16 Sep 2024 17:10:02 +0000
+Message-ID: <342284.merged.1726506602@nixpkgs.nixlore.dev>
+In-Reply-To: <342284@nixpkgs.nixlore.dev>
+References: <342284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342323#pullrequestreview-2307231698
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342284
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+Merged into master as da56df9400568dabba6d61ea876714bf2ac3b1fb.

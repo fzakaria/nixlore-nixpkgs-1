@@ -1,38 +1,32 @@
-From: "tiecia" <tiecia@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_firefoxpwa_2.12.3_=E2=86=92_2.12.4?=
-Date: Mon, 16 Sep 2024 22:23:32 +0000
-Message-ID: <342413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] lib.fetchers: add hash-normalization helpers
+Date: Mon, 16 Sep 2024 22:24:33 +0000
+Message-ID: <342072.rc1762034029@nixpkgs.nixlore.dev>
+In-Reply-To: <342072.patch.09eb3c64e802@nixpkgs.nixlore.dev>
+References: <342072@nixpkgs.nixlore.dev> <342072.patch.09eb3c64e802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342413
-X-GitHub-Login: tiecia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342072#discussion_r1762034029
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: firefoxpwa
-- Latest released version: 2.12.4
+> diff --git a/lib/fetchers.nix b/lib/fetchers.nix
+> @@ -14,4 +19,157 @@
+> [...]
+> +
+> +    hashTypes
+> +    : the set of attribute names accepted as hash inputs, in addition to `hash`
+> +
+> +    required
+> +    : whether to throw if no hash was present in the input; otherwise returns the original input, unmodified
+> +  */
+> +  normalizeHashes = {
 
-- Current version on the unstable channel: 2.12.1
-- Current version on the stable/release channel: 2.12.1
+Thinking about it, this should likely be singular
+```suggestion
+  normalizeHash = {
+```
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-@pasqui23
-@adamcstephens
-@camillemndn
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/342413
+What do you think?

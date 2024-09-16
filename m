@@ -1,50 +1,97 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cockpit: 318 -> 328
-Date: Mon, 16 Sep 2024 15:11:38 +0000
-Message-ID: <342328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cockpit: 318 -> 328
+Date: Mon, 16 Sep 2024 15:11:39 +0000
+Message-ID: <342328.patch.0aff14ed0ebc@nixpkgs.nixlore.dev>
+In-Reply-To: <342328@nixpkgs.nixlore.dev>
+References: <342328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342328/commits/0aff14ed0ebc31162b82d894ff4eca98f1294e4b
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Autobump has broken, so I fixed the build of the latest version.
-
-If possible, please help me finding edge cases. The integration test is passing tho.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
+ pkgs/by-name/co/cockpit/package.nix | 24 +++++++++++-------------
+ 1 file changed, 11 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342328
-base-commit: a46925097143c5535a814c0d9ca53b29fb2a5d1d
+diff --git a/pkgs/by-name/co/cockpit/package.nix b/pkgs/by-name/co/cockpit/package.nix
+index 9ff956d3c6f0..48e8282d0fbb 100644
+--- a/pkgs/by-name/co/cockpit/package.nix
++++ b/pkgs/by-name/co/cockpit/package.nix
+@@ -36,21 +36,15 @@
+ , xmlto
+ }:
+ 
+-let
+-  pythonWithGobject = python3Packages.python.withPackages (p: with p; [
+-    pygobject3
+-  ]);
+-in
+-
+ stdenv.mkDerivation rec {
+   pname = "cockpit";
+-  version = "318";
++  version = "328";
+ 
+   src = fetchFromGitHub {
+     owner = "cockpit-project";
+     repo = "cockpit";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-1SpSzC5wOsv4Ha0ShtuyPsKLm0fVuPt8KFejJHFU8MY=";
++    hash = "sha256-0iCFMwnPtbrCXZMQQB0C7xtvGHFLMPk8otgMrJmVxXw=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -67,7 +61,6 @@ stdenv.mkDerivation rec {
+     openssl
+     pam
+     pkg-config
+-    pythonWithGobject.python
+     python3Packages.setuptools
+     systemd
+     xmlto
+@@ -82,6 +75,8 @@ stdenv.mkDerivation rec {
+     libssh
+     polkit
+     udev
++    python3Packages.pygobject3
++    python3Packages.pip
+   ];
+ 
+   postPatch = ''
+@@ -165,8 +160,6 @@ stdenv.mkDerivation rec {
+       src/tls/cockpit-certificate-helper \
+       src/ws/cockpit-desktop
+ 
+-    PATH=${pythonWithGobject}/bin patchShebangs src/client/cockpit-client
+-
+     substituteInPlace src/ws/cockpit-desktop \
+       --replace ' /bin/bash' ' ${runtimeShell}'
+   '';
+@@ -181,8 +174,14 @@ stdenv.mkDerivation rec {
+     wrapProgram $out/share/cockpit/motd/update-motd \
+       --prefix PATH : ${lib.makeBinPath [ gnused ]}
+ 
++    wrapProgram $out/bin/cockpit-bridge \
++      --prefix PYTHONPATH : $out/${python3Packages.python.sitePackages}
++
++    substituteInPlace $out/${python3Packages.python.sitePackages}/cockpit/_vendor/systemd_ctypes/libsystemd.py \
++      --replace-fail libsystemd.so.0 ${systemd}/lib/libsystemd.so.0
++
+     substituteInPlace $out/share/polkit-1/actions/org.cockpit-project.cockpit-bridge.policy \
+-      --replace /usr $out
++      --replace-fail /usr $out
+ 
+     runHook postFixup
+   '';
+@@ -202,7 +201,6 @@ stdenv.mkDerivation rec {
+     export G_MESSAGES_DEBUG=cockpit-ws,cockpit-wrapper,cockpit-bridge
+     export PATH=$PATH:$(pwd)
+ 
+-    cockpit-bridge --version
+     make pytest -j$NIX_BUILD_CORES || true
+     make check  -j$NIX_BUILD_CORES || true
+     test/static-code

@@ -1,15 +1,17 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "motiejus" <motiejus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onedrive: 2.5.0-rc3 -> 2.5.0
-Date: Mon, 16 Sep 2024 15:22:49 +0000
-Message-ID: <342277.c2353229981@nixpkgs.nixlore.dev>
-In-Reply-To: <342277@nixpkgs.nixlore.dev>
-References: <342277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] undocker: 1.2.2 -> 1.2.3
+Date: Mon, 16 Sep 2024 15:23:34 +0000
+Message-ID: <342298.r2306996787@nixpkgs.nixlore.dev>
+In-Reply-To: <342298@nixpkgs.nixlore.dev>
+References: <342298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342277#issuecomment-2353229981
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342298#pullrequestreview-2306996787
+X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully tested using cherry-pick on stable.
+Approved.
+
+Reviewed-by: motiejus <motiejus@users.noreply.github.com>

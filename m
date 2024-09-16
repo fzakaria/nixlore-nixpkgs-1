@@ -1,29 +1,15 @@
-From: "yunfachi" <yunfachi@users.noreply.github.com>
+From: "Kitt3120" <Kitt3120@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] responsively-app: init at 1.15.0
-Date: Sat, 14 Sep 2024 09:45:06 +0000
-Message-ID: <307444.rc1759706975@nixpkgs.nixlore.dev>
-In-Reply-To: <307444@nixpkgs.nixlore.dev>
-References: <307444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] inputmodule: init inputmodule-control (pkg), init inputmodule (module)
+Date: Mon, 16 Sep 2024 21:42:34 +0000
+Message-ID: <307293.c2354078421@nixpkgs.nixlore.dev>
+In-Reply-To: <307293@nixpkgs.nixlore.dev>
+References: <307293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307444#discussion_r1759706975
-X-GitHub-Login: yunfachi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307293#issuecomment-2354078421
+X-GitHub-Login: Kitt3120
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/responsively-desktop/package.nix b/pkgs/by-name/re/responsively-desktop/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/512x512/apps/responsivelyapp.png \
-> +      $out/share/icons/hicolor/512x512/apps/responsivelyapp.png
-> +    substituteInPlace $out/share/applications/responsivelyapp.desktop \
-> +      --replace 'Exec=AppRun' 'Exec=${pname}'
-> +  '';
-> +
-> +  meta = {
-> +    description = "modified web browser that helps in responsive web development";
-
-```suggestion
-    description = "Modified web browser that helps in responsive web development";
-```
+Rebased

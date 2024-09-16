@@ -1,25 +1,28 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imgui: add pkgsCross.mingwW64 support
-Date: Mon, 16 Sep 2024 13:02:54 +0000
-Message-ID: <342271.rc1761107175@nixpkgs.nixlore.dev>
-In-Reply-To: <342271.rc1760938071@nixpkgs.nixlore.dev>
-References: <342271@nixpkgs.nixlore.dev> <342271.rc1760938071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet: 9.0.0-preview.7 -> 9.0.0-rc.1
+Date: Mon, 16 Sep 2024 13:03:19 +0000
+Message-ID: <342299.c2352861069@nixpkgs.nixlore.dev>
+In-Reply-To: <342299@nixpkgs.nixlore.dev>
+References: <342299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342271#discussion_r1761107175
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342299#issuecomment-2352861069
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gl/glfw3/package.nix b/pkgs/by-name/gl/glfw3/package.nix
-> @@ -26,7 +26,7 @@ stdenv.mkDerivation {
->      ./0009-Defer-setting-cursor-position-until-the-cursor-is-lo.patch
->    ];
->  
-> -  propagatedBuildInputs = [ libGL ];
-> +  propagatedBuildInputs = lib.optionals (!stdenv.hostPlatform.isWindows) [ libGL ];
+Result of `nixpkgs-review pr 342299` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  propagatedBuildInputs = lib.optionals (lib.meta.availableOn stdenv.hostPlatform libGL) [ libGL ];
-```
+  10 packages built:
+
+- dotnetCorePackages.aspnetcore_9_0
+- dotnetCorePackages.dotnet_9.aspnetcore
+- dotnetCorePackages.dotnet_9.runtime
+- dotnetCorePackages.dotnet_9.sdk
+- dotnetCorePackages.dotnet_9.sdk.artifacts
+- dotnetCorePackages.dotnet_9.sdk.packages
+- dotnetCorePackages.dotnet_9.vmr
+- dotnetCorePackages.runtime_9_0
+- dotnetCorePackages.sdk_9_0
+- roslyn-ls

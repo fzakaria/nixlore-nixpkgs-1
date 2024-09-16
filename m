@@ -1,27 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages_{10*,11*}: warn about upcoming removal
-Date: Mon, 16 Sep 2024 17:34:23 +0000
-Message-ID: <342112.rc1761580173@nixpkgs.nixlore.dev>
-In-Reply-To: <342112.rc1760263389@nixpkgs.nixlore.dev>
-References: <342112@nixpkgs.nixlore.dev> <342112.rc1760263389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs: make sure native compilation output dir is in $out
+Date: Mon, 16 Sep 2024 17:34:49 +0000
+Message-ID: <342212.rc1761580692@nixpkgs.nixlore.dev>
+In-Reply-To: <342212.patch.13e80707b2e8@nixpkgs.nixlore.dev>
+References: <342212@nixpkgs.nixlore.dev> <342212.patch.13e80707b2e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342112#discussion_r1761580173
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342212#discussion_r1761580692
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
-> @@ -123,4 +123,6 @@ let
->      fixedPoints.extends composedExtension passthruFunction
->    );
->  in
-> -cudaPackages
-> +lib.warnIf (lib.versionOlder cudaVersion "12.0" && config.allowAliases)
+> diff --git a/pkgs/applications/editors/emacs/build-support/generic.nix b/pkgs/applications/editors/emacs/build-support/generic.nix
+> @@ -90,6 +90,7 @@ libBuildHelper.extendMkDerivation' stdenv.mkDerivation (finalAttrs:
+>        | xargs --verbose -0 -I {} -n 1 -P $NIX_BUILD_CORES sh -c \
+>            "emacs \
+>               --batch \
+> +             --eval '(setq native-comp-eln-load-path (cdr native-comp-eln-load-path))' \
 
-![image](https://github.com/user-attachments/assets/65547846-eac0-43b1-bca2-581160aa14ca)
+To be clear, the alternative method is adding the following lines to `mkHome`, which is worse than the current implementation.
 
-https://www.tensorflow.org/install/source#gpu
-
-...well, yes
+```bash
+mkdir -p $HOME/.emacs.d/eln-cache
+chmod a-w $HOME/.emacs.d/eln-cache
+```

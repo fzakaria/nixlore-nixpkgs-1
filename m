@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] uwsm: 0.18.2 -> 0.19.0
-Date: Mon, 16 Sep 2024 14:45:12 +0000
-Message-ID: <342290.merged.1726497912@nixpkgs.nixlore.dev>
-In-Reply-To: <342290@nixpkgs.nixlore.dev>
-References: <342290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musescore: support Muse Sounds
+Date: Mon, 16 Sep 2024 14:46:49 +0000
+Message-ID: <342291.c2353136765@nixpkgs.nixlore.dev>
+In-Reply-To: <342291@nixpkgs.nixlore.dev>
+References: <342291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342290
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342291#issuecomment-2353136765
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 68f19df4809ea68e782cddc5f3e9827cb5db65cb.
+BTW @orivej would you like to join the maintainers list of `musescore`? Please don't do that in a separate PR haha I will lose my patience if I had to wait for another ofborg evaluation.

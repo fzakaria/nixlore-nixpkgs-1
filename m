@@ -1,15 +1,28 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvmi: 0.14.0-unstable-2024-08-06 -> 0.14.0-unstable-2024-09-04
-Date: Mon, 16 Sep 2024 13:16:22 +0000
-Message-ID: <342209.c2352893067@nixpkgs.nixlore.dev>
-In-Reply-To: <342209@nixpkgs.nixlore.dev>
-References: <342209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musescore: support Muse Sounds
+Date: Mon, 16 Sep 2024 13:17:03 +0000
+Message-ID: <342291.rc1761129444@nixpkgs.nixlore.dev>
+In-Reply-To: <342291.rc1761086525@nixpkgs.nixlore.dev>
+References: <342291@nixpkgs.nixlore.dev> <342291.rc1761086525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342209#issuecomment-2352893067
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342291#discussion_r1761129444
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have reservations about merging update commits without proper testing, especially when a committer overrides the maintainers of the package after just a few hours, and the package has no automated testing. This is exactly why people think `unstable` means `untested`.
+> diff --git a/pkgs/applications/audio/musescore/default.nix b/pkgs/applications/audio/musescore/default.nix
+> @@ -140,6 +140,26 @@ in stdenv'.mkDerivation (finalAttrs: {
+> [...]
+> +  #
+> +  # wrapQtAppsHook uses wrapQtApp -> wrapProgram -> makeBinaryWrapper --inherit-argv0
+> +  # so we disable it and explicitly use makeQtWrapper.
+> +  dontWrapQtApps = stdenv.isLinux;
+> +  postFixup = lib.optionalString stdenv.isLinux ''
+> +    mv $out/bin/mscore $out
+> +    makeQtWrapper $out/mscore $out/bin/mscore
+> +  '';
+
+No, I did not think of it myself but libexec is exactly the right place, thank you for the suggestion!
+wrap-qt-apps-hook touches it exactly because it is a place for executables, but we are not concerned with that because we use dontWrapQtApps.

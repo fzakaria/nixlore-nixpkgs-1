@@ -1,117 +1,166 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] nixos/filesystems: use new assertions/warnings format
-Date: Mon, 16 Sep 2024 18:52:22 +0000
-Message-ID: <342372.patch.7e40b6fa0ba9@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] nixos/networking: use new assertions/warnings format
+Date: Mon, 16 Sep 2024 18:52:23 +0000
+Message-ID: <342372.patch.ea8d27f4d1ac@nixpkgs.nixlore.dev>
 In-Reply-To: <342372@nixpkgs.nixlore.dev>
 References: <342372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342372/commits/7e40b6fa0ba96efd5df0fc739697aef8346b8efa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342372/commits/ea8d27f4d1ac781a83f4cfdb6eb42a923f3b2b23
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/tasks/filesystems.nix | 70 +++++++++++++++--------------
- 1 file changed, 36 insertions(+), 34 deletions(-)
+ .../tasks/network-interfaces-scripted.nix     | 24 ++---
+ nixos/modules/tasks/network-interfaces.nix    | 94 ++++++++++---------
+ 2 files changed, 65 insertions(+), 53 deletions(-)
 
-diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
-index c2798d38ac02..5c220e38a8cb 100644
---- a/nixos/modules/tasks/filesystems.nix
-+++ b/nixos/modules/tasks/filesystems.nix
-@@ -17,6 +17,7 @@ let
-     flip
-     head
-     literalExpression
-+    mapAttrs
-     mkDefault
-     mkEnableOption
-     mkIf
-@@ -435,7 +436,7 @@ in
+diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
+index 7b96e1efc025..929ff1c7c07c 100644
+--- a/nixos/modules/tasks/network-interfaces-scripted.nix
++++ b/nixos/modules/tasks/network-interfaces-scripted.nix
+@@ -129,17 +129,19 @@ let
+       bond: (filterAttrs (attrName: attr: elem attrName deprecated && attr != null) bond);
+   };
+ 
+-  bondWarnings =
+-    let
+-      oneBondWarnings =
+-        bondName: bond: mapAttrsToList (bondText bondName) (bondDeprecation.filterDeprecated bond);
+-      bondText =
+-        bondName: optName: _:
+-        "${bondName}.${optName} is deprecated, use ${bondName}.driverOptions";
+-    in
+-    {
+-      warnings = flatten (mapAttrsToList oneBondWarnings cfg.bonds);
+-    };
++  bondWarnings = {
++    warnings.networking.bonds.deprecatedOptions = lib.mapAttrs (
++      bondName: bond:
++      lib.mergeAttrsList (
++        map (optName: {
++          ${optName} = {
++            condition = (cfg.bonds.${bondName}.${optName} or null) != null;
++            message = "${bondName}.${optName} is deprecated, use ${bondName}.driverOptions";
++          };
++        }) bondDeprecation.deprecated
++      )
++    ) cfg.bonds;
++  };
+ 
+   normalConfig = {
+     systemd.network.links =
+diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
+index 1cb9df1f500b..d10ca0fa69fe 100644
+--- a/nixos/modules/tasks/network-interfaces.nix
++++ b/nixos/modules/tasks/network-interfaces.nix
+@@ -32,8 +32,6 @@ let
+       )
+     ) (attrValues cfg.vswitches);
+ 
+-  slaveIfs = map (i: cfg.interfaces.${i}) (filter (i: cfg.interfaces ? ${i}) slaves);
+-
+   rstpBridges = flip filterAttrs cfg.bridges (_: { rstp, ... }: rstp);
+ 
+   needsMstpd = rstpBridges != { };
+@@ -1722,46 +1720,58 @@ in
+   meta.maintainers = with lib.maintainers; [ rnhmjoj ];
  
    config = {
- 
+-    warnings =
+-      (concatMap (i: i.warnings) interfaces)
+-      ++ (lib.optional (config.systemd.network.enable && cfg.useDHCP && !cfg.useNetworkd) ''
+-        The combination of `systemd.network.enable = true`, `networking.useDHCP = true` and `networking.useNetworkd = false` can cause both networkd and dhcpcd to manage the same interfaces. This can lead to loss of networking. It is recommended you choose only one of networkd (by also enabling `networking.useNetworkd`) or scripting (by disabling `systemd.network.enable`)
+-      '');
+-
 -    assertions =
-+    assertions.fileSystems =
-       let
-         ls = sep: concatMapStringsSep sep (x: x.mountPoint);
-         resizableFSes = [
-@@ -444,43 +445,44 @@ in
-           "btrfs"
-           "xfs"
-         ];
--        notAutoResizable = fs: fs.autoResize && !(builtins.elem fs.fsType resizableFSes);
-       in
--      [
--        {
-+      {
-+        topologicallySorted = {
-           assertion = !(fileSystems' ? cycle);
--          message = "The ‘fileSystems’ option can't be topologically sorted: mountpoint dependency path ${ls " -> " fileSystems'.cycle} loops to ${ls ", " fileSystems'.loops}";
--        }
--        {
--          assertion = !(any notAutoResizable fileSystems);
--          message =
--            let
--              fs = head (filter notAutoResizable fileSystems);
--            in
--            ''
--              Mountpoint '${fs.mountPoint}': 'autoResize = true' is not supported for 'fsType = "${fs.fsType}"'
--              ${optionalString (fs.fsType == "auto") "fsType has to be explicitly set and"}
--              only the following support it: ${lib.concatStringsSep ", " resizableFSes}.
--            '';
--        }
--        {
--          assertion = !(any (fs: fs.formatOptions != null) fileSystems);
-           message = ''
--            'fileSystems.<name>.formatOptions' has been removed, since
--            systemd-makefs does not support any way to provide formatting
--            options.
-+            The ‘fileSystems’ option can't be topologically sorted:
-+            mountpoint dependency path ${ls " -> " fileSystems'.cycle or [ ]} loops to ${
-+              ls ", " fileSystems'.loops or [ ]
-+            }
-           '';
--        }
--      ]
--      ++ lib.map (fs: {
--        assertion = fs.label != null -> fs.device == "/dev/disk/by-label/${escape fs.label}";
+-      (forEach interfaces (i: {
+-        # With the linux kernel, interface name length is limited by IFNAMSIZ
+-        # to 16 bytes, including the trailing null byte.
+-        # See include/linux/if.h in the kernel sources
+-        assertion = stringLength i.name < 16;
 -        message = ''
--          The filesystem with mount point ${fs.mountPoint} has its label and device set to inconsistent values:
--            label: ${toString fs.label}
--            device: ${toString fs.device}
--          'filesystems.<name>.label' and 'filesystems.<name>.device' are mutually exclusive. Please set only one.
+-          The name of networking.interfaces."${i.name}" is too long, it needs to be less than 16 characters.
 -        '';
--      }) fileSystems;
+-      }))
+-      ++ (forEach slaveIfs (i: {
+-        assertion = i.ipv4.addresses == [ ] && i.ipv6.addresses == [ ];
+-        message = ''
+-          The networking.interfaces."${i.name}" must not have any defined ips when it is a slave.
+-        '';
+-      }))
+-      ++ (forEach interfaces (i: {
+-        assertion = i.tempAddress != "disabled" -> cfg.enableIPv6;
+-        message = ''
+-          Temporary addresses are only needed when IPv6 is enabled.
+-        '';
+-      }))
+-      ++ (forEach interfaces (i: {
+-        assertion = (i.virtual && i.virtualType == "tun") -> i.macAddress == null;
+-        message = ''
+-          Setting a MAC Address for tun device ${i.name} isn't supported.
+-        '';
+-      }))
+-      ++ [
+-        {
+-          assertion = cfg.hostId == null || (stringLength cfg.hostId == 8 && isHexString cfg.hostId);
+-          message = "Invalid value given to the networking.hostId option.";
+-        }
+-      ];
++    warnings.networking.interfaces = lib.mapAttrs (
++      _: i: removeAttrs i.warnings [ "__flattened" ]
++    ) cfg.interfaces;
++    warnings.networking.systemdNetworkdDhcpdClash = {
++      condition = config.systemd.network.enable && cfg.useDHCP && !cfg.useNetworkd;
++      message = ''
++        The combination of `systemd.network.enable = true`, `networking.useDHCP = true` and `networking.useNetworkd = false`
++        can cause both networkd and dhcpcd to manage the same interfaces. This can lead to loss of networking.
++        It is recommended you choose only one of networkd (by also enabling `networking.useNetworkd`) or scripting
++        (by disabling `systemd.network.enable`)
++      '';
++    };
++
++    assertions.networking.interfaces = lib.flip lib.mapAttrs cfg.interfaces (
++      iName: iCfg: {
++        nameLessThan16Chars = {
++          # With the linux kernel, interface name length is limited by IFNAMSIZ
++          # to 16 bytes, including the trailing null byte.
++          # See include/linux/if.h in the kernel sources
++          assertion = stringLength iName < 16;
++          message = ''
++            The name of networking.interfaces."${iName}" is too long, it needs to be less than 16 characters.
++          '';
 +        };
-+        resizable = mapAttrs (name: fs: {
-+          assertion = fs.autoResize -> builtins.elem fs.fsType resizableFSes;
++
++        slaveInterfacesMustNotHaveIpAddresses = {
++          assertion = elem iName slaves -> (iCfg.ipv4.addresses == [ ] && iCfg.ipv6.addresses == [ ]);
 +          message = ''
-+            Mountpoint '${fs.mountPoint}': 'autoResize = true' is not supported for 'fsType = "${fs.fsType}"'
-+            ${optionalString (fs.fsType == "auto") "fsType has to be explicitly set and"}
-+            only the following support it: ${lib.concatStringsSep ", " resizableFSes}.
++            The networking.interfaces."${iName}" must not have any defined ips when it is a slave.
 +          '';
-+        }) config.fileSystems;
-+        formatOptionsDeprecated = mapAttrs (name: fs: {
-+          assertion = fs.formatOptions == null;
++        };
++
++        tempAddressOnlyForIpv6 = {
++          assertion = iCfg.tempAddress != "disabled" -> cfg.enableIPv6;
 +          message = ''
-+            The filesystem with mount point ${fs.mountPoint} has its label and device set to inconsistent values:
-+              label: ${toString fs.label}
-+              device: ${toString fs.device}
-+            'filesystems.<name>.label' and 'filesystems.<name>.device' are mutually exclusive. Please set only one.
++            Temporary addresses are only needed when IPv6 is enabled.
 +          '';
-+        }) config.fileSystems;
-+        consistentDeviceLabelMountPoint = mapAttrs (name: fs: {
-+          assertion = fs.label != null -> fs.device == "/dev/disk/by-label/${escape fs.label}";
++        };
++
++        noMacAddressForTunDevices = {
++          assertion = (iCfg.virtual && iCfg.virtualType == "tun") -> iCfg.macAddress == null;
 +          message = ''
-+            The filesystem with mount point ${fs.mountPoint} has its label and device set to inconsistent values:
-+              label: ${toString fs.label}
-+              device: ${toString fs.device}
-+            'filesystems.<name>.label' and 'filesystems.<name>.device' are mutually exclusive. Please set only one.
++            Setting a MAC Address for tun device ${iName} isn't supported.
 +          '';
-+        }) config.fileSystems;
-+      };
++        };
++      }
++    );
++
++    assertions.networking.validHostId = {
++      assertion = cfg.hostId == null || (stringLength cfg.hostId == 8 && isHexString cfg.hostId);
++      message = "Invalid value given to the networking.hostId option.";
++    };
  
-     # Export for use in other modules
-     system.build.fileSystems = fileSystems;
+     boot.kernelModules =
+       [ ]

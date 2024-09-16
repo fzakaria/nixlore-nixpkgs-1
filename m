@@ -1,19 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.*: pass --with-curses-* flags again
-Date: Mon, 16 Sep 2024 21:19:09 +0000
-Message-ID: <342018.r2307870554@nixpkgs.nixlore.dev>
-In-Reply-To: <342018@nixpkgs.nixlore.dev>
-References: <342018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20240910 -> 20240913
+Date: Mon, 16 Sep 2024 21:40:07 +0000
+Message-ID: <341700.merged.1726522807@nixpkgs.nixlore.dev>
+In-Reply-To: <341700@nixpkgs.nixlore.dev>
+References: <341700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342018#pullrequestreview-2307870554
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341700
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Seems reasonable.
-
-Reviewed-by: maralorn <maralorn@users.noreply.github.com>
+Merged into master as eebd27a6c605ec27b5fdb41b4699897d16c558b4.

@@ -1,59 +1,56 @@
-From: "PixelSergey" <PixelSergey@users.noreply.github.com>
+From: "PixelSergey" <sergey.ichtchenko@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] meow: init at 2.1.3
-Date: Mon, 16 Sep 2024 14:51:51 +0000
-Message-ID: <342323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] meow: init at 2.1.3
+Date: Mon, 16 Sep 2024 14:51:52 +0000
+Message-ID: <342323.patch.bfdf2d54fc10@nixpkgs.nixlore.dev>
+In-Reply-To: <342323@nixpkgs.nixlore.dev>
+References: <342323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342323/commits/bfdf2d54fc103576dc622199693f782e7445215b
 X-GitHub-Login: PixelSergey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`meow` -  Print ASCII cats to your terminal
-
-This is a simple package that outputs a random ASCII drawing of a cat when executed.
-```
-Usage: meow [OPTIONS]
-
-Options:
-  -c, --count <COUNT>  How many cats to print [default: 1]
-  -l, --literally      Are you literally this cat?
-  -h, --help           Print help
-  -V, --version        Print version
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/me/meow/package.nix | 31 +++++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/me/meow/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342323
-base-commit: 09b875f827e35f1a4fe2dec0a9ab2ab63ddbc494
+diff --git a/pkgs/by-name/me/meow/package.nix b/pkgs/by-name/me/meow/package.nix
+new file mode 100644
+index 000000000000..afadac89b9b8
+--- /dev/null
++++ b/pkgs/by-name/me/meow/package.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "meow";
++  version = "2.1.3";
++
++  src = fetchFromGitHub {
++    owner = "PixelSergey";
++    repo = "meow";
++    rev = "v${version}";
++    hash = "sha256-PB871c137uxxPaYbV6NB8kECVUrQWTeVz0ciVLHrph4=";
++  };
++
++  cargoHash = "sha256-4BoKZUgt4jf8jy2HU3J6RuT0GXNqkJnBUR09wNlNm7E=";
++
++  postInstall = ''
++    ln -s $out/bin/meow-cli $out/bin/meow
++  '';
++
++  meta = {
++    description = "Print ASCII cats to your terminal";
++    homepage = "https://github.com/PixelSergey/meow";
++    license = lib.licenses.mit;
++    mainProgram = "meow";
++    maintainers = with lib.maintainers; [ pixelsergey ];
++  };
++}

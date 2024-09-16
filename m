@@ -1,186 +1,47 @@
-From: "h7x4" <h7x4@nani.wtf>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lib: add `lib.attrsets.collect'`
-Date: Mon, 16 Sep 2024 15:21:47 +0000
-Message-ID: <342330.patch.bbf2f01bf0c3@nixpkgs.nixlore.dev>
-In-Reply-To: <342330@nixpkgs.nixlore.dev>
-References: <342330@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.twisted: backport Python 3.12.6 fix
+Date: Mon, 16 Sep 2024 15:22:26 +0000
+Message-ID: <342331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342330/commits/bbf2f01bf0c36506595da0d8df6ce416fd837c2d
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342331
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/attrsets.nix   | 64 +++++++++++++++++++++++++++++++++++++++++++---
- lib/default.nix    |  1 +
- lib/tests/misc.nix | 53 ++++++++++++++++++++++++++++++++++++++
- 3 files changed, 114 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-index 8482887023f7..2396f20375ba 100644
---- a/lib/attrsets.nix
-+++ b/lib/attrsets.nix
-@@ -492,11 +492,11 @@ rec {
-                 + "update an attribute inside of it."
-               );
- 
--          # We get the final result by applying all the updates on this level
--          # after having applied all the nested updates
--          # We use foldl instead of foldl' so that in case of multiple updates,
--          # intermediate values aren't evaluated if not needed
-         in
-+        # We get the final result by applying all the updates on this level
-+        # after having applied all the nested updates
-+        # We use foldl instead of foldl' so that in case of multiple updates,
-+        # intermediate values aren't evaluated if not needed
-         foldl (acc: el: el.update acc) withNestedMods split.right;
- 
-     in
-@@ -871,6 +871,62 @@ rec {
-     else
-       [ ];
- 
-+  /**
-+    Recursively collect sets that verify a given predicate named `pred`
-+    from the set `attrs`. The recursion is stopped when the predicate is
-+    verified. This version of `collect` also collects the attribute paths
-+    of the items.
-+
-+    # Inputs
-+
-+    `pred`
-+
-+    : Given an attribute's value, determine if recursion should stop.
-+
-+    `attrs`
-+
-+    : The attribute set to recursively collect.
-+
-+    # Type
-+
-+    ```
-+    collect' :: (AttrSet -> Bool) -> AttrSet -> [{ path :: [ String ], value :: x }]
-+    ```
-+
-+    # Examples
-+    :::{.example}
-+    ## `lib.attrsets.collect'` usage example
-+
-+    ```nix
-+    collect' isList { a = { b = ["b"]; }; c = [1]; }
-+    => [
-+      { path = [ "a" "b" ]; value = [ "b" ];
-+      { path = [ "c" ]; value = [ 1 ]; }
-+    ]
-+
-+    collect (x: x ? outPath)
-+       { a = { outPath = "a/"; }; b = { outPath = "b/"; }; }
-+    => [
-+      { path = [ "a" ]; value = { outPath = "a/"; }; }
-+      { path = [ "b" ]; value = { outPath = "b/"; }; }
-+    ]
-+    ```
-+
-+    :::
-+  */
-+  collect' =
-+    let
-+      collect'' =
-+        path: pred: value:
-+        if pred value then
-+          [ { inherit path value; } ]
-+        else if isAttrs value then
-+          concatMap ({ name, value }: collect'' (path ++ [ name ]) pred value) (attrsToList value)
-+        else
-+          [ ];
-+    in
-+    collect'' [ ];
-+
-   /**
-     Return the cartesian product of attribute set value combinations.
- 
-diff --git a/lib/default.nix b/lib/default.nix
-index e671fcf9546d..f13b74959029 100644
---- a/lib/default.nix
-+++ b/lib/default.nix
-@@ -198,6 +198,7 @@ let
-         foldlAttrs
-         foldAttrs
-         collect
-+        collect'
-         nameValuePair
-         mapAttrs
-         mapAttrs'
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index 9c85991829c7..7ff37cbe3fcd 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -36,6 +36,7 @@ let
-     cartesianProduct
-     cli
-     collect
-+    collect'
-     composeExtensions
-     composeManyExtensions
-     concatLines
-@@ -323,6 +324,58 @@ runTests {
-     ];
-   };
- 
-+  testCollect' = {
-+    expr = [
-+      (collect' (x: x ? special) {
-+        a.b.c.special = true;
-+        x.y.z.special = false;
-+      })
-+      (collect' (x: x == 1) {
-+        a = 1;
-+        b = 2;
-+        c = 3;
-+        d.inner = 1;
-+      })
-+    ];
-+    expected = [
-+      [
-+        {
-+          path = [
-+            "a"
-+            "b"
-+            "c"
-+          ];
-+          value = {
-+            special = true;
-+          };
-+        }
-+        {
-+          path = [
-+            "x"
-+            "y"
-+            "z"
-+          ];
-+          value = {
-+            special = false;
-+          };
-+        }
-+      ]
-+      [
-+        {
-+          path = [ "a" ];
-+          value = 1;
-+        }
-+        {
-+          path = [
-+            "d"
-+            "inner"
-+          ];
-+          value = 1;
-+        }
-+      ]
-+    ];
-+  };
-+
-   testComposeExtensions = {
-     expr =
-       let
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/342331
+base-commit: 4a16af92feaed55170b20daff45e369c78237b66

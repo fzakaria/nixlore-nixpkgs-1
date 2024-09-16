@@ -1,19 +1,19 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "BashBandito" <BashBandito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages.*: Add devExtraCmakeFlags parameter
-Date: Mon, 16 Sep 2024 02:29:00 +0000
-Message-ID: <342040.r2305685506@nixpkgs.nixlore.dev>
-In-Reply-To: <342040@nixpkgs.nixlore.dev>
-References: <342040@nixpkgs.nixlore.dev>
+Subject: Re: Plex-Desktop: Clicking sign-in or sign-up does nothing.
+Date: Mon, 16 Sep 2024 02:56:23 +0000
+Message-ID: <341968.c2351943146@nixpkgs.nixlore.dev>
+In-Reply-To: <341968@nixpkgs.nixlore.dev>
+References: <341968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342040#pullrequestreview-2305685506
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341968#issuecomment-2351943146
+X-GitHub-Login: BashBandito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hi @detroyejr 
 
-Any improvements we can make to the dev shell experience, the better.
+Actually, I'm using KDE Plasma 6 while experiencing this issue. 
 
-Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
+Let me know if there's anything I can do to help you further investigate this.

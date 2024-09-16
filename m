@@ -1,23 +1,27 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] dotnet: infrastructure improvements
-Date: Mon, 16 Sep 2024 21:34:29 +0000
-Message-ID: <336824.rc1761992337@nixpkgs.nixlore.dev>
-In-Reply-To: <336824.rc1761208018@nixpkgs.nixlore.dev>
-References: <336824@nixpkgs.nixlore.dev> <336824.rc1761208018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pid-fan-controller: init at 0.1.1, nixos/pid-fan-controller: init
+Date: Mon, 16 Sep 2024 21:40:52 +0000
+Message-ID: <336849.rc1761998089@nixpkgs.nixlore.dev>
+In-Reply-To: <336849.rc1761411956@nixpkgs.nixlore.dev>
+References: <336849@nixpkgs.nixlore.dev> <336849.rc1761411956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336824#discussion_r1761992337
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336849#discussion_r1761998089
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/av/avalonia/package.nix b/pkgs/by-name/av/avalonia/package.nix
+> diff --git a/nixos/modules/services/hardware/pid-fan-controller.nix b/nixos/modules/services/hardware/pid-fan-controller.nix
+> @@ -0,0 +1,182 @@
+> [...]
+> +        default = 500;
+> +        type = lib.types.int;
+> +        description = "Interval between controller cycles.";
+> +      };
+> +      heat_srcs = lib.mkOption {
+> +        type = lib.types.listOf (lib.types.submodule heatSource);
+> +        description = "list of heat sources";
+> +        example = ''
 
->  Maybe this will only work when we have Avalonia and its dependencies packaged in nixpkgs.
-
-Yeah, this is a whole thing I started to investigate.  I imagined something along the lines of `pkgs/development/haskell-modules/hackage-packages.nix`, but for nuget.
-
-The fact that almost nothing has real version constraints makes this quite difficult without just forcing everything to bleeding edge.  Then after version-hell, you run into `TargetFramework` hell, where something is being compiled against `netcore1.3`, but newer versions of its dependencies don't support that framework version.
-
-So my hacky attempt at `nuget2nix` was becoming quite a beast, and I was in the middle of trying to figure out how to use the dependency resolution library in the nuget sdk.
+I just halved the length of the example. Is there some example of the limits search.nixos.org is able to display?

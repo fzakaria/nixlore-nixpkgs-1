@@ -1,17 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cassandra: fix cqlsh not working
-Date: Mon, 16 Sep 2024 11:13:57 +0000
-Message-ID: <335084.c2352629016@nixpkgs.nixlore.dev>
-In-Reply-To: <335084@nixpkgs.nixlore.dev>
-References: <335084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] framework-laptop-kmod: 0-unstable-2024-01-02 -> 0-unstable-2024-09-15
+Date: Mon, 16 Sep 2024 12:33:36 +0000
+Message-ID: <335482.merged.1726490016@nixpkgs.nixlore.dev>
+In-Reply-To: <335482@nixpkgs.nixlore.dev>
+References: <335482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335084#issuecomment-2352629016
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335482
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's also here: https://github.com/NixOS/nixpkgs/blob/8c9630d265fa4665bd2ad86e39eadcb930470544/pkgs/development/interpreters/spidermonkey/common.nix#L89
-
-Try using python311Packages instead.
+Merged into master as 2ee1de47d4937bebf5039c093520e5a381d2b316.

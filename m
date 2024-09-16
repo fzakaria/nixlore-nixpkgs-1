@@ -1,25 +1,29 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/doc: recommend usage of `--use-remote-sudo` when switching configurations
-Date: Mon, 16 Sep 2024 17:31:27 +0000
-Message-ID: <342338.rc1761572772@nixpkgs.nixlore.dev>
-In-Reply-To: <342338.rc1761492532@nixpkgs.nixlore.dev>
-References: <342338@nixpkgs.nixlore.dev> <342338.rc1761492532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages_{10*,11*}: warn about upcoming removal
+Date: Mon, 16 Sep 2024 17:32:43 +0000
+Message-ID: <342112.rc1761576736@nixpkgs.nixlore.dev>
+In-Reply-To: <342112.rc1760263389@nixpkgs.nixlore.dev>
+References: <342112@nixpkgs.nixlore.dev> <342112.rc1760263389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342338#discussion_r1761572772
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342112#discussion_r1761576736
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/installation/changing-config.chapter.md b/nixos/doc/manual/installation/changing-config.chapter.md
-> @@ -5,12 +5,13 @@ configuration of your machine. Whenever you've [changed
->  something](#ch-configuration) in that file, you should do
->  
->  ```ShellSession
-> -# nixos-rebuild switch
-> +$ nixos-rebuild switch --use-remote-sudo
+> diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
+> @@ -123,4 +123,6 @@ let
+>      fixedPoints.extends composedExtension passthruFunction
+>    );
+>  in
+> -cudaPackages
+> +lib.warnIf (lib.versionOlder cudaVersion "12.0" && config.allowAliases)
 
-modifying the flag is mildly expensive since it's a breaking change, may be possible to just create another flag that aliases it and name it e.g. `--sudo`?
+Let's proof read I guess.
 
-I feel like this adding such a flag should be taken up in a separate issue, but I do agree that a slight explanation of the flag name being so odd would be helpful to include in this PR.
+>  we list cuDNN 8.9 as supporting CUDA 12.2 at most, 
+
+Seems to check out:
+
+https://docs.nvidia.com/deeplearning/cudnn/archives/cudnn-897/support-matrix/index.html

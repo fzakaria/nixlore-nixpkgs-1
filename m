@@ -1,31 +1,19 @@
-From: "Bojun Ren" <bj.ren.coding@outlook.com>
+From: "Naxdy" <Naxdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] emacsPackages.gn-mode-from-sources: add rennsax to maintainers
-Date: Mon, 16 Sep 2024 09:16:14 +0000
-Message-ID: <342253.patch.53944b1be1d3@nixpkgs.nixlore.dev>
-In-Reply-To: <342253@nixpkgs.nixlore.dev>
-References: <342253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackmagic-desktop-video: use `gcc`, not `gcc7`
+Date: Mon, 16 Sep 2024 09:16:41 +0000
+Message-ID: <342235.c2352392904@nixpkgs.nixlore.dev>
+In-Reply-To: <342235@nixpkgs.nixlore.dev>
+References: <342235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342253/commits/53944b1be1d31f07a06137dbbf032d4cbe755966
-X-GitHub-Login: rennsax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342235#issuecomment-2352392904
+X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual-packages/gn-mode-from-sources/package.nix            | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 342235` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/gn-mode-from-sources/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/gn-mode-from-sources/package.nix
-index adae6e51625e..8b554081d1fd 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/gn-mode-from-sources/package.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/gn-mode-from-sources/package.nix
-@@ -22,7 +22,7 @@ melpaBuild {
- 
-   meta = {
-     inherit (gn.meta) homepage license;
--    maintainers = with lib.maintainers; [ ];
-+    maintainers = with lib.maintainers; [ rennsax ];
-     description = "Major mode for editing GN files; taken from GN sources";
-   };
- }
+  1 package built:
+
+- blackmagic-desktop-video

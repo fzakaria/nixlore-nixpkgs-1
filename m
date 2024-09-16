@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] draupnir: init at 2.0.0
-Date: Mon, 16 Sep 2024 00:07:49 +0000
-Message-ID: <274052.rc1760406083@nixpkgs.nixlore.dev>
-In-Reply-To: <274052.rc1703782289@nixpkgs.nixlore.dev>
-References: <274052@nixpkgs.nixlore.dev> <274052.rc1703782289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llm-ls: fix darwin build (in progress)
+Date: Mon, 16 Sep 2024 07:44:34 +0000
+Message-ID: <274012.closed.1726472674@nixpkgs.nixlore.dev>
+In-Reply-To: <274012@nixpkgs.nixlore.dev>
+References: <274012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274052#discussion_r1760406083
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274012
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dr/draupnir/package.nix b/pkgs/by-name/dr/draupnir/package.nix
-> @@ -0,0 +1,96 @@
-> [...]
-> +    offlineCache = fetchYarnDeps {
-> +      name = "${pname}-yarn-offline-cache";
-> +      yarnLock = src + "/yarn.lock";
-> +      hash = hashesFile.yarn_offline_cache_hash;
-> +    };
-> +
-> +    yarnLock = src + "/yarn.lock";
-> +    packageJSON = ./package.json;
-
-No, that would be scope creep at this point.
+Closed without merging.

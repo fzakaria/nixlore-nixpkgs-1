@@ -1,43 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.tencentcloud-sdk-python: 3.0.1231 -> 3.0.1232
-Date: Mon, 16 Sep 2024 09:05:28 +0000
-Message-ID: <342246.patch.02d0336f35c5@nixpkgs.nixlore.dev>
-In-Reply-To: <342246@nixpkgs.nixlore.dev>
-References: <342246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elogind: 246.10 -> 255.5
+Date: Mon, 16 Sep 2024 09:06:15 +0000
+Message-ID: <342236.rc1760784135@nixpkgs.nixlore.dev>
+In-Reply-To: <342236.patch.b3d4a78413bd@nixpkgs.nixlore.dev>
+References: <342236@nixpkgs.nixlore.dev> <342236.patch.b3d4a78413bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342246/commits/02d0336f35c5e76275b3516293a80d876b0f550d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342236#discussion_r1760784135
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/refs/tags/3.0.1231...3.0.1232
+> diff --git a/pkgs/applications/misc/elogind/default.nix b/pkgs/applications/misc/elogind/default.nix
+> @@ -48,12 +55,41 @@ stdenv.mkDerivation rec {
+> [...]
+> +    (fetchurl {
+> +      url = "https://github.com/chimera-linux/cports/raw/49d65fe38be815b9918a15ac2d2ff2b123fc559a/main/elogind/patches/strerror_r.patch";
+> +      hash = "sha256-amqXP12mLtrkWuAURb3/aoQeeTSRYlYqL2q2zrKbhxk=";
+> +    })
+> +    (fetchurl {
+> +      url = "https://github.com/chimera-linux/cports/raw/49d65fe38be815b9918a15ac2d2ff2b123fc559a/main/elogind/patches/strerror_r_1.patch";
+> +      hash = "sha256-tVUlmPValUPApqRX+Cqkzn7bkIILYSuCouvgRsdl9XE=";
+> +    })
 
-Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.0.1232/CHANGELOG.md
----
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index 3de63ae5ecb4..794d11c090a3 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "tencentcloud-sdk-python";
--  version = "3.0.1231";
-+  version = "3.0.1232";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
-     rev = "refs/tags/${version}";
--    hash = "sha256-XDFAUIP/oA71dK+QMUrh9ZmusJFzrpuI+0ExW+A6FIU=";
-+    hash = "sha256-aPqhdOJH+cOqohf6zvo5X5nf+Kb6HLZ+UCc3SQ13C6w=";
-   };
- 
-   build-system = [ setuptools ];
+I don't understand the upstream-status trailer in those. musl specific patches are not upstream relevant for a program that support musl? That doesn't really make sense

@@ -1,35 +1,27 @@
-From: "PixelSergey" <sergey.ichtchenko@gmail.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add pixelsergey
-Date: Mon, 16 Sep 2024 14:51:53 +0000
-Message-ID: <342323.patch.4885b662cc5c@nixpkgs.nixlore.dev>
-In-Reply-To: <342323@nixpkgs.nixlore.dev>
-References: <342323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsPackages.gn-mode-from-sources: add maintainer
+Date: Mon, 16 Sep 2024 14:53:27 +0000
+Message-ID: <342253.rc1761318567@nixpkgs.nixlore.dev>
+In-Reply-To: <342253.patch.85c1a1f3abad@nixpkgs.nixlore.dev>
+References: <342253@nixpkgs.nixlore.dev> <342253.patch.85c1a1f3abad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342323/commits/4885b662cc5cccb449b640820fbf91fb6483851e
-X-GitHub-Login: PixelSergey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342253#discussion_r1761318567
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -17635,6 +17635,13 @@
+> [...]
+>      githubId = 11363539;
+>    };
+> +  rennsax = {
+> +    name = "Bojun Ren";
+> +    email = "bj.ren.coding@outlook.com";
+> +    github = "rennsax";
+> +    githubId = 93167100;
+> +    keys = [ { fingerprint = "9075 CEF8 9850 D261 6599  641A A2C9 36D5 B88C 139C"; } ];
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 0f8e4c7318bb..8c8e37e9e62f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -16465,6 +16465,12 @@
-     githubId = 20472367;
-     name = "Peter Hebden";
-   };
-+  pixelsergey = {
-+    email = "sergey.ichtchenko@gmail.com";
-+    github = "PixelSergey";
-+    githubId = 14542417;
-+    name = "Sergey Ichtchenko";
-+  };
-   pjbarnoy = {
-     email = "pjbarnoy@gmail.com";
-     github = "waaamb";
+This fingerprint does not match the one signing commits.  I guess you use a subkey to sign commits, right?

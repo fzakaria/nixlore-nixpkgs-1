@@ -1,39 +1,25 @@
-From: "Tracy Wadleigh" <tracy.wadleigh@gmail.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Enable cdio_paranoia in mpd.
-Date: Mon, 16 Sep 2024 17:28:28 +0000
-Message-ID: <342358.patch.c2933f4ca4a2@nixpkgs.nixlore.dev>
-In-Reply-To: <342358@nixpkgs.nixlore.dev>
-References: <342358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/doc: recommend usage of `--use-remote-sudo` when switching configurations
+Date: Mon, 16 Sep 2024 17:31:27 +0000
+Message-ID: <342338.rc1761572772@nixpkgs.nixlore.dev>
+In-Reply-To: <342338.rc1761492532@nixpkgs.nixlore.dev>
+References: <342338@nixpkgs.nixlore.dev> <342338.rc1761492532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342358/commits/c2933f4ca4a2b7e1e1a9976d3227ef52a4bc57d4
-X-GitHub-Login: twadleigh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342338#discussion_r1761572772
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mpd/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/nixos/doc/manual/installation/changing-config.chapter.md b/nixos/doc/manual/installation/changing-config.chapter.md
+> @@ -5,12 +5,13 @@ configuration of your machine. Whenever you've [changed
+>  something](#ch-configuration) in that file, you should do
+>  
+>  ```ShellSession
+> -# nixos-rebuild switch
+> +$ nixos-rebuild switch --use-remote-sudo
 
-diff --git a/pkgs/servers/mpd/default.nix b/pkgs/servers/mpd/default.nix
-index 57178da7297f..829df9c427ba 100644
---- a/pkgs/servers/mpd/default.nix
-+++ b/pkgs/servers/mpd/default.nix
-@@ -2,7 +2,7 @@
- # Darwin inputs
- , AudioToolbox, AudioUnit
- # Inputs
--, curl, libmms, libnfs, liburing, samba
-+, curl, libcdio, libcdio-paranoia, libmms, libnfs, liburing, samba
- # Archive support
- , bzip2, zziplib
- # Codecs
-@@ -37,6 +37,7 @@ let
-     udisks        = [ dbus ];
-     webdav        = [ curl expat ];
-     # Input plugins
-+    cdio_paranoia = [ libcdio libcdio-paranoia ];
-     curl          = [ curl ];
-     io_uring      = [ liburing ];
-     mms           = [ libmms ];
+modifying the flag is mildly expensive since it's a breaking change, may be possible to just create another flag that aliases it and name it e.g. `--sudo`?
+
+I feel like this adding such a flag should be taken up in a separate issue, but I do agree that a slight explanation of the flag name being so odd would be helpful to include in this PR.

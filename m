@@ -1,15 +1,19 @@
-From: "magneticflux-" <magneticflux-@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `ollama` fails to launch CUDA runner with `libcublas.so` not found
-Date: Mon, 16 Sep 2024 21:19:34 +0000
-Message-ID: <342385.c2354052889@nixpkgs.nixlore.dev>
-In-Reply-To: <342385@nixpkgs.nixlore.dev>
-References: <342385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devcontainer: 0.65.0 -> 0.71.0
+Date: Mon, 16 Sep 2024 21:19:41 +0000
+Message-ID: <342341.c2354052986@nixpkgs.nixlore.dev>
+In-Reply-To: <342341@nixpkgs.nixlore.dev>
+References: <342341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342385#issuecomment-2354052889
-X-GitHub-Login: magneticflux-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342341#issuecomment-2354052986
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the ping, I saw your PR and thought the same thing. I've tried with and without the changes from that PR and it doesn't fix the issue.
+Result of `nixpkgs-review pr 342341` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- devcontainer

@@ -1,17 +1,15 @@
-From: "earldouglas" <earldouglas@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] archi: 5.3.0 -> 5.4.3
-Date: Mon, 16 Sep 2024 12:35:55 +0000
-Message-ID: <342229.r2306518912@nixpkgs.nixlore.dev>
-In-Reply-To: <342229@nixpkgs.nixlore.dev>
-References: <342229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scrcpy: 2.6.1 -> 2.7
+Date: Mon, 16 Sep 2024 12:36:10 +0000
+Message-ID: <342143.c2352798392@nixpkgs.nixlore.dev>
+In-Reply-To: <342143@nixpkgs.nixlore.dev>
+References: <342143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342229#pullrequestreview-2306518912
-X-GitHub-Login: earldouglas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342143#issuecomment-2352798392
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: earldouglas <earldouglas@users.noreply.github.com>
+Tested basic functionality.

@@ -1,225 +1,49 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] proj: 9.4.1 -> 9.5.0
-Date: Mon, 16 Sep 2024 08:42:20 +0000
-Message-ID: <342101.c2352323123@nixpkgs.nixlore.dev>
-In-Reply-To: <342101@nixpkgs.nixlore.dev>
-References: <342101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.sounddevice: 0.4.7 -> 0.5.0, convert to pyproject, fix cross
+Date: Mon, 16 Sep 2024 08:43:58 +0000
+Message-ID: <342238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342101#issuecomment-2352323123
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342238
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 342101` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  8 packages marked as broken and skipped:
+Cross compilation tested by cross building a Python env with this module, copying the closure to a raspberry pi, and importing the module.
 
-- python311Packages.worldengine
-- python311Packages.worldengine.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python312Packages.worldengine
-- python312Packages.worldengine.dist
-- worldengine-cli
-- worldengine-cli.dist
+## Things done
 
-  176 packages failed to build:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- apacheHttpdPackages.mod_tile (apacheHttpdPackages_2_4.mod_tile)
-- cloudcompare
-- entwine
-- gdal (python312Packages.gdal)
-- gdalMinimal
-- gmt
-- gplates
-- grass
-- haskellPackages.hgdal
-- haskellPackages.hgdal.doc
-- librasterlite2
-- mapcache
-- mapnik
-- mapproxy
-- mapproxy.dist
-- mapserver
-- merkaartor
-- mysql-workbench
-- octavePackages.mapping
-- openorienteering-mapper
-- paraview
-- pdal
-- perl536Packages.Tirex
-- perl536Packages.Tirex.devdoc
-- perl538Packages.Tirex
-- perl538Packages.Tirex.devdoc
-- postgresql12JitPackages.postgis
-- postgresql12JitPackages.postgis.doc
-- postgresql12Packages.postgis
-- postgresql12Packages.postgis.doc
-- postgresql13JitPackages.postgis
-- postgresql13JitPackages.postgis.doc
-- postgresql13Packages.postgis
-- postgresql13Packages.postgis.doc
-- postgresql14JitPackages.postgis
-- postgresql14JitPackages.postgis.doc
-- postgresql14Packages.postgis
-- postgresql14Packages.postgis.doc
-- postgresql15JitPackages.postgis
-- postgresql15JitPackages.postgis.doc
-- postgresql15Packages.postgis
-- postgresql15Packages.postgis.doc
-- postgresqlJitPackages.postgis (postgresql16JitPackages.postgis)
-- postgresqlJitPackages.postgis.doc (postgresql16JitPackages.postgis.doc)
-- postgresqlPackages.postgis (postgresql16Packages.postgis)
-- postgresqlPackages.postgis.doc (postgresql16Packages.postgis.doc)
-- python311Packages.basemap
-- python311Packages.basemap.dist
-- python311Packages.bsuite
-- python311Packages.bsuite.dist
-- python311Packages.cartopy
-- python311Packages.cartopy.dist
-- python311Packages.django-bootstrap4
-- python311Packages.django-bootstrap4.dist
-- python311Packages.django-bootstrap5
-- python311Packages.django-bootstrap5.dist
-- python311Packages.fiona
-- python311Packages.fiona.dist
-- python311Packages.folium
-- python311Packages.folium.dist
-- python311Packages.gdal
-- python311Packages.geodatasets
-- python311Packages.geodatasets.dist
-- python311Packages.geopandas
-- python311Packages.geopandas.dist
-- python311Packages.geoparquet
-- python311Packages.geoparquet.dist
-- python311Packages.inequality
-- python311Packages.inequality.dist
-- python311Packages.labelbox
-- python311Packages.labelbox.dist
-- python311Packages.libpysal
-- python311Packages.libpysal.dist
-- python311Packages.mapclassify
-- python311Packages.mapclassify.dist
-- python311Packages.momepy
-- python311Packages.momepy.dist
-- python311Packages.morecantile
-- python311Packages.morecantile.dist
-- python311Packages.opensfm
-- python311Packages.opensfm.dist
-- python311Packages.osmnx
-- python311Packages.osmnx.dist
-- python311Packages.owslib
-- python311Packages.owslib.dist
-- python311Packages.plotnine
-- python311Packages.plotnine.dist
-- python311Packages.pygmt
-- python311Packages.pygmt.dist
-- python311Packages.pyogrio
-- python311Packages.pyogrio.dist
-- python311Packages.pyproj
-- python311Packages.pyproj.dist
-- python311Packages.python-mapnik
-- python311Packages.python-mapnik.dist
-- python311Packages.rasterio
-- python311Packages.rasterio.dist
-- python311Packages.rio-tiler
-- python311Packages.rio-tiler.dist
-- python311Packages.rioxarray
-- python311Packages.rioxarray.dist
-- python311Packages.shimmy
-- python311Packages.shimmy.dist
-- python311Packages.wktutils
-- python311Packages.wktutils.dist
-- python311Packages.wrf-python
-- python311Packages.wrf-python.dist
-- python312Packages.basemap
-- python312Packages.basemap.dist
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
-- python312Packages.cartopy
-- python312Packages.cartopy.dist
-- python312Packages.django-bootstrap4
-- python312Packages.django-bootstrap4.dist
-- python312Packages.django-bootstrap5
-- python312Packages.django-bootstrap5.dist
-- python312Packages.fiona
-- python312Packages.fiona.dist
-- python312Packages.folium
-- python312Packages.folium.dist
-- python312Packages.geodatasets
-- python312Packages.geodatasets.dist
-- python312Packages.geopandas
-- python312Packages.geopandas.dist
-- python312Packages.geoparquet
-- python312Packages.geoparquet.dist
-- python312Packages.inequality
-- python312Packages.inequality.dist
-- python312Packages.labelbox
-- python312Packages.labelbox.dist
-- python312Packages.libpysal
-- python312Packages.libpysal.dist
-- python312Packages.mapclassify
-- python312Packages.mapclassify.dist
-- python312Packages.momepy
-- python312Packages.momepy.dist
-- python312Packages.morecantile
-- python312Packages.morecantile.dist
-- python312Packages.opensfm
-- python312Packages.opensfm.dist
-- python312Packages.osmnx
-- python312Packages.osmnx.dist
-- python312Packages.owslib
-- python312Packages.owslib.dist
-- python312Packages.plotnine
-- python312Packages.plotnine.dist
-- python312Packages.pygmt
-- python312Packages.pygmt.dist
-- python312Packages.pyogrio
-- python312Packages.pyogrio.dist
-- python312Packages.pyproj
-- python312Packages.pyproj.dist
-- python312Packages.python-mapnik
-- python312Packages.python-mapnik.dist
-- python312Packages.rasterio
-- python312Packages.rasterio.dist
-- python312Packages.rio-tiler
-- python312Packages.rio-tiler.dist
-- python312Packages.rioxarray
-- python312Packages.rioxarray.dist
-- python312Packages.wktutils
-- python312Packages.wktutils.dist
-- python312Packages.wrf-python
-- python312Packages.wrf-python.dist
-- pytrainer
-- pytrainer.dist
-- qgis
-- qgis-ltr
-- qmapshack
-- saga
-- spatialite_gui
-- sumo
-- t-rex
-- udig
-- vpv
+---
 
-  17 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- gnudatalanguage
-- libLAS
-- libgeotiff
-- libgeotiff.dev
-- libspatialite
-- libspatialite.dev
-- octavePackages.octproj
-- osm2pgsql
-- osmscout-server
-- proj
-- proj.dev
-- spatialite_tools
-- survex
-- therion
-- tunnelx
-- valhalla
-- xastir
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/342238
+base-commit: 823e0674aba1fb0de6eff8af2c530690ee7d2327

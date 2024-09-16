@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-melt: 0.1.2 -> 0.1.3
-Date: Mon, 16 Sep 2024 15:35:55 +0000
-Message-ID: <342334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-melt: 0.1.2 -> 0.1.3
+Date: Mon, 16 Sep 2024 15:35:56 +0000
+Message-ID: <342334.patch.4e56dc29b58a@nixpkgs.nixlore.dev>
+In-Reply-To: <342334@nixpkgs.nixlore.dev>
+References: <342334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342334/commits/4e56dc29b58a2f67f7525a3580fde90644830188
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,299 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/nix-community/nix-melt/compare/v0.1.2...v0.1.3
 
 Changelog: https://github.com/nix-community/nix-melt/blob/v0.1.3/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../0001-fix-build-for-rust-1.80.patch        | 256 ------------------
+ pkgs/tools/nix/nix-melt/default.nix           |  10 +-
+ 2 files changed, 3 insertions(+), 263 deletions(-)
+ delete mode 100644 pkgs/tools/nix/nix-melt/0001-fix-build-for-rust-1.80.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342334
-base-commit: 6df58ccb18005c0f51fc33a0da4fee353df85aba
+diff --git a/pkgs/tools/nix/nix-melt/0001-fix-build-for-rust-1.80.patch b/pkgs/tools/nix/nix-melt/0001-fix-build-for-rust-1.80.patch
+deleted file mode 100644
+index cfea37c75f74..000000000000
+--- a/pkgs/tools/nix/nix-melt/0001-fix-build-for-rust-1.80.patch
++++ /dev/null
+@@ -1,256 +0,0 @@
+-From b85cef7cd9a3d7367c41b7deca8264652e88014a Mon Sep 17 00:00:00 2001
+-From: Bryan Lai <bryanlais@gmail.com>
+-Date: Fri, 16 Aug 2024 20:14:28 +0800
+-Subject: [PATCH] deps: bump `time`, fix build for rust 1.80
+-
+-With: cargo update time --recursive
+-
+-Note that `cargo update` without the `--recursive` flag would be
+-executed "conservatively". Basically, `cargo update time` will try
+-its best to _not_ bump the dependencies of `time`. This restricts
+-the amount that `time` itself can be updated.
+-
+-To really get the latest version, one has to add a `--recursive` flag.
+-Only by doing this can we ensure that time is updated to the latest
+-semver compatible version. In our case,
+-
+-- without `--recursive`, time only gets updated to 0.3.26
+-- with `--recursive`, time gets updated to the latest 0.3.36,
+-  with a couple of other dependencies updated
+----
+- Cargo.lock | 84 +++++++++++++++++++++++++++++++++++-------------------
+- 1 file changed, 55 insertions(+), 29 deletions(-)
+-
+-diff --git a/Cargo.lock b/Cargo.lock
+-index 5bd0f35..a7c7cf8 100644
+---- a/Cargo.lock
+-+++ b/Cargo.lock
+-@@ -200,7 +200,7 @@ dependencies = [
+-  "heck",
+-  "proc-macro2",
+-  "quote",
+-- "syn 2.0.15",
+-+ "syn 2.0.74",
+- ]
+- 
+- [[package]]
+-@@ -317,7 +317,7 @@ dependencies = [
+-  "proc-macro2",
+-  "quote",
+-  "scratch",
+-- "syn 2.0.15",
+-+ "syn 2.0.74",
+- ]
+- 
+- [[package]]
+-@@ -334,7 +334,7 @@ checksum = "2345488264226bf682893e25de0769f3360aac9957980ec49361b083ddaa5bc5"
+- dependencies = [
+-  "proc-macro2",
+-  "quote",
+-- "syn 2.0.15",
+-+ "syn 2.0.74",
+- ]
+- 
+- [[package]]
+-@@ -372,6 +372,16 @@ dependencies = [
+-  "syn 1.0.109",
+- ]
+- 
+-+[[package]]
+-+name = "deranged"
+-+version = "0.3.11"
+-+source = "registry+https://github.com/rust-lang/crates.io-index"
+-+checksum = "b42b6fa04a440b495c8b04d0e71b707c585f83cb9cb28cf8cd0d976c315e31b4"
+-+dependencies = [
+-+ "powerfmt",
+-+ "serde",
+-+]
+-+
+- [[package]]
+- name = "errno"
+- version = "0.3.1"
+-@@ -511,9 +521,9 @@ dependencies = [
+- 
+- [[package]]
+- name = "itoa"
+--version = "1.0.6"
+-+version = "1.0.11"
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+--checksum = "453ad9f582a441959e5f0d088b02ce04cfe8d51a8eaf077f12ac6d3e94164ca6"
+-+checksum = "49f1f14873335454500d59611f1cf4a4b0f786f9ac11f4312a78e4cf2566695b"
+- 
+- [[package]]
+- name = "js-sys"
+-@@ -532,9 +542,9 @@ checksum = "e2abad23fbc42b3700f2f279844dc832adb2b2eb069b2df918f455c4e18cc646"
+- 
+- [[package]]
+- name = "libc"
+--version = "0.2.142"
+-+version = "0.2.156"
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+--checksum = "6a987beff54b60ffa6d51982e1aa1146bc42f19bd26be28b0586f252fccf5317"
+-+checksum = "a5f43f184355eefb8d17fc948dbecf6c13be3c141f20d834ae842193a448c72a"
+- 
+- [[package]]
+- name = "link-cplusplus"
+-@@ -618,6 +628,12 @@ dependencies = [
+-  "time",
+- ]
+- 
+-+[[package]]
+-+name = "num-conv"
+-+version = "0.1.0"
+-+source = "registry+https://github.com/rust-lang/crates.io-index"
+-+checksum = "51d515d32fb182ee37cda2ccdcb92950d6a3c2893aa280e540671c2cd0f3b1d9"
+-+
+- [[package]]
+- name = "num-integer"
+- version = "0.1.45"
+-@@ -639,9 +655,9 @@ dependencies = [
+- 
+- [[package]]
+- name = "num_threads"
+--version = "0.1.6"
+-+version = "0.1.7"
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+--checksum = "2819ce041d2ee131036f4fc9d6ae7ae125a3a40e97ba64d04fe799ad9dabbb44"
+-+checksum = "5c7398b9c8b70908f6371f47ed36737907c87c52af34c268fed0bf0ceb92ead9"
+- dependencies = [
+-  "libc",
+- ]
+-@@ -722,20 +738,26 @@ version = "0.2.9"
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+- checksum = "e0a7ae3ac2f1173085d398531c705756c94a4c56843785df85a60c1a0afac116"
+- 
+-+[[package]]
+-+name = "powerfmt"
+-+version = "0.2.0"
+-+source = "registry+https://github.com/rust-lang/crates.io-index"
+-+checksum = "439ee305def115ba05938db6eb1644ff94165c5ab5e9420d1c1bcedbba909391"
+-+
+- [[package]]
+- name = "proc-macro2"
+--version = "1.0.56"
+-+version = "1.0.86"
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+--checksum = "2b63bdb0cd06f1f4dedf69b254734f9b45af66e4a031e42a7480257d9898b435"
+-+checksum = "5e719e8df665df0d1c8fbfd238015744736151d4445ec0836b8e628aae103b77"
+- dependencies = [
+-  "unicode-ident",
+- ]
+- 
+- [[package]]
+- name = "quote"
+--version = "1.0.26"
+-+version = "1.0.36"
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+--checksum = "4424af4bf778aae2051a77b60283332f386554255d722233d09fbfc7e30da2fc"
+-+checksum = "0fa76aaf39101c457836aec0ce2316dbdc3ab723cdda1c6bd4e6ad4208acaca7"
+- dependencies = [
+-  "proc-macro2",
+- ]
+-@@ -837,22 +859,22 @@ checksum = "1792db035ce95be60c3f8853017b3999209281c24e2ba5bc8e59bf97a0c590c1"
+- 
+- [[package]]
+- name = "serde"
+--version = "1.0.160"
+-+version = "1.0.208"
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+--checksum = "bb2f3770c8bce3bcda7e149193a069a0f4365bda1fa5cd88e03bca26afc1216c"
+-+checksum = "cff085d2cb684faa248efb494c39b68e522822ac0de72ccf08109abde717cfb2"
+- dependencies = [
+-  "serde_derive",
+- ]
+- 
+- [[package]]
+- name = "serde_derive"
+--version = "1.0.160"
+-+version = "1.0.208"
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+--checksum = "291a097c63d8497e00160b166a967a4a79c64f3facdd01cbd7502231688d77df"
+-+checksum = "24008e81ff7613ed8e5ba0cfaf24e2c2f1e5b8a0495711e44fcd4882fca62bcf"
+- dependencies = [
+-  "proc-macro2",
+-  "quote",
+-- "syn 2.0.15",
+-+ "syn 2.0.74",
+- ]
+- 
+- [[package]]
+-@@ -981,9 +1003,9 @@ dependencies = [
+- 
+- [[package]]
+- name = "syn"
+--version = "2.0.15"
+-+version = "2.0.74"
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+--checksum = "a34fcf3e8b60f57e6a14301a2e916d323af98b0ea63c599441eec8558660c822"
+-+checksum = "1fceb41e3d546d0bd83421d3409b1460cc7444cd389341a4c880fe7a042cb3d7"
+- dependencies = [
+-  "proc-macro2",
+-  "quote",
+-@@ -1026,7 +1048,7 @@ checksum = "f9456a42c5b0d803c8cd86e73dd7cc9edd429499f37a3550d286d5e86720569f"
+- dependencies = [
+-  "proc-macro2",
+-  "quote",
+-- "syn 2.0.15",
+-+ "syn 2.0.74",
+- ]
+- 
+- [[package]]
+-@@ -1041,13 +1063,16 @@ dependencies = [
+- 
+- [[package]]
+- name = "time"
+--version = "0.3.20"
+-+version = "0.3.36"
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+--checksum = "cd0cbfecb4d19b5ea75bb31ad904eb5b9fa13f21079c3b92017ebdf4999a5890"
+-+checksum = "5dfd88e563464686c916c7e46e623e520ddc6d79fa6641390f2e3fa86e83e885"
+- dependencies = [
+-+ "deranged",
+-  "itoa",
+-  "libc",
+-+ "num-conv",
+-  "num_threads",
+-+ "powerfmt",
+-  "serde",
+-  "time-core",
+-  "time-macros",
+-@@ -1055,16 +1080,17 @@ dependencies = [
+- 
+- [[package]]
+- name = "time-core"
+--version = "0.1.0"
+-+version = "0.1.2"
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+--checksum = "2e153e1f1acaef8acc537e68b44906d2db6436e2b35ac2c6b42640fff91f00fd"
+-+checksum = "ef927ca75afb808a4d64dd374f00a2adf8d0fcff8e7b184af886c3c87ec4a3f3"
+- 
+- [[package]]
+- name = "time-macros"
+--version = "0.2.8"
+-+version = "0.2.18"
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+--checksum = "fd80a657e71da814b8e5d60d3374fc6d35045062245d80224748ae522dd76f36"
+-+checksum = "3f252a68540fde3a3877aeea552b832b40ab9a69e318efd078774a01ddee1ccf"
+- dependencies = [
+-+ "num-conv",
+-  "time-core",
+- ]
+- 
+-@@ -1121,9 +1147,9 @@ dependencies = [
+- 
+- [[package]]
+- name = "unicode-ident"
+--version = "1.0.8"
+-+version = "1.0.12"
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+--checksum = "e5464a87b239f13a63a501f2701565754bae92d243d4bb7eb12f6d57d2269bf4"
+-+checksum = "3354b9ac3fae1ff6755cb6db53683adb661634f67557942dea4facebec0fee4b"
+- 
+- [[package]]
+- name = "unicode-segmentation"
+--- 
+-2.45.2
+-
+diff --git a/pkgs/tools/nix/nix-melt/default.nix b/pkgs/tools/nix/nix-melt/default.nix
+index 239a3a156462..e39ae415d038 100644
+--- a/pkgs/tools/nix/nix-melt/default.nix
++++ b/pkgs/tools/nix/nix-melt/default.nix
+@@ -6,20 +6,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "nix-melt";
+-  version = "0.1.2";
++  version = "0.1.3";
+ 
+   src = fetchFromGitHub {
+     owner = "nix-community";
+     repo = "nix-melt";
+     rev = "v${version}";
+-    hash = "sha256-5V9sPbBb9t4B6yiLrYF+hx6YokGDH6+UsVQBhgqxMbY=";
++    hash = "sha256-jx7g9GOFAjOlJyNsGOUTLh2qWII9u0prOoBEvNPmdj8=";
+   };
+ 
+-  cargoPatches = [
+-    ./0001-fix-build-for-rust-1.80.patch
+-  ];
+-
+-  cargoHash = "sha256-oEZTBb9dwnZvByULtgCm17KbWc9hjURLB0KDkqRRCr0=";
++  cargoHash = "sha256-CVMQPnSwGErZnf5/iAcVy37VlJjZdO/BkO3C/rlpl/w=";
+ 
+   nativeBuildInputs = [
+     installShellFiles

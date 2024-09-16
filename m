@@ -1,31 +1,17 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: withCFlags doesn't work for musl stdenv
-Date: Mon, 16 Sep 2024 18:43:30 +0000
-Message-ID: <342201.c2353654135@nixpkgs.nixlore.dev>
-In-Reply-To: <342201@nixpkgs.nixlore.dev>
-References: <342201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] villain: 2.1.0 -> 2.2.0
+Date: Mon, 16 Sep 2024 18:44:35 +0000
+Message-ID: <342350.r2307465368@nixpkgs.nixlore.dev>
+In-Reply-To: <342350@nixpkgs.nixlore.dev>
+References: <342350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342201#issuecomment-2353654135
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342350#pullrequestreview-2307465368
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is something even simpler that fails:
-```
-{
-  pkgs ?
-  import (builtins.fetchTarball {
-    name = "nixos-unstable";
-    url = https://github.com/NixOS/nixpkgs/archive/nixos-unstable.tar.gz;
-  }) {
-      overlays = [
-        (self: super: {
-          stdenv = super.withCFlags ["-fno-plt"] super.stdenv;
-        })
-      ];
-    },
-}:
-pkgs.pkgsMusl.python3
-```
+Approved.
+
+Reviewed-by: luftmensch-luftmensch <luftmensch-luftmensch@users.noreply.github.com>

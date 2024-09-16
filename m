@@ -1,15 +1,16 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.datafusion: 38.0.1 -> 40.1.0
-Date: Mon, 16 Sep 2024 03:38:17 +0000
-Message-ID: <341997.merged.1726457897@nixpkgs.nixlore.dev>
-In-Reply-To: <341997@nixpkgs.nixlore.dev>
-References: <341997@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_tailscale_1.72.1_=E2=86=92_1.74.0?=
+Date: Mon, 16 Sep 2024 04:09:07 +0000
+Message-ID: <341868.c2351987463@nixpkgs.nixlore.dev>
+In-Reply-To: <341868@nixpkgs.nixlore.dev>
+References: <341868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341997
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341868#issuecomment-2351987463
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6227cadb5123c7e4cb159bf6f9f5705ae081a47.
+Closed via:
+- https://github.com/NixOS/nixpkgs/pull/341474

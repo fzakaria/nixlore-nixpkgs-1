@@ -1,15 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] OpenSSL maintenance 2024/09
-Date: Mon, 16 Sep 2024 10:07:54 +0000
-Message-ID: <339614.merged.1726481274@nixpkgs.nixlore.dev>
-In-Reply-To: <339614@nixpkgs.nixlore.dev>
-References: <339614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubecolor: 0.3.3 -> 0.4.0, and fix included packages
+Date: Mon, 16 Sep 2024 12:31:11 +0000
+Message-ID: <339640.rc1761058866@nixpkgs.nixlore.dev>
+In-Reply-To: <339640.patch.aa675a6c32d4@nixpkgs.nixlore.dev>
+References: <339640@nixpkgs.nixlore.dev> <339640.patch.aa675a6c32d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339614
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339640#discussion_r1761058866
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3fbe70f3befb4acd368d4d14ecd3fd38fe46b019.
+> diff --git a/pkgs/applications/networking/cluster/kubecolor/default.nix b/pkgs/applications/networking/cluster/kubecolor/default.nix
+> @@ -2,19 +2,23 @@
+> [...]
+>  buildGoModule rec {
+>    pname = "kubecolor";
+> -  version = "0.3.3";
+> +  version = "0.4.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = pname;
+>      repo = pname;
+
+We should replace pname here with the kubecolor string literal with the next update

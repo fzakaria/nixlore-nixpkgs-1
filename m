@@ -1,15 +1,15 @@
-From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpt4all-cuda: fix CUDA initialization
-Date: Mon, 16 Sep 2024 17:39:25 +0000
-Message-ID: <342251.c2353526541@nixpkgs.nixlore.dev>
-In-Reply-To: <342251@nixpkgs.nixlore.dev>
-References: <342251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icu: set pname+version
+Date: Mon, 16 Sep 2024 17:57:05 +0000
+Message-ID: <342317.merged.1726509425@nixpkgs.nixlore.dev>
+In-Reply-To: <342317@nixpkgs.nixlore.dev>
+References: <342317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342251#issuecomment-2353526541
-X-GitHub-Login: Titaniumtown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342317
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@VeilSilence Since you reported the original issue. Do you have a sec to test this? Lmk if you need an explanation on how to :)
+Merged into staging as e98885737b8b050a5241795df0a6fe3dfaddcf5a.

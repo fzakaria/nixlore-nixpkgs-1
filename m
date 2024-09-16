@@ -1,82 +1,57 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.sounddevice: 0.5.0 -> 0.5.1
-Date: Mon, 16 Sep 2024 09:21:24 +0000
-Message-ID: <342258.patch.590380dc9dff@nixpkgs.nixlore.dev>
-In-Reply-To: <342258@nixpkgs.nixlore.dev>
-References: <342258@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] frr: 10.0.1 -> 10.1
+Date: Mon, 16 Sep 2024 09:22:58 +0000
+Message-ID: <342259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342258/commits/590380dc9dffa99d64efccb54b7a3a5837624d74
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342259
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/sounddevice/default.nix    |  4 ++--
- .../fix-portaudio-library-path.patch          | 21 +++++++++++--------
- 2 files changed, 14 insertions(+), 11 deletions(-)
+Some important fixes:
+* bgpd: Fix route leaking from the default l3vrf
+* isisd: Fix crash when deactivating ISIS adjacency on the interface
+* ospfd: Fix crash in OSPF TE parsing
 
-diff --git a/pkgs/development/python-modules/sounddevice/default.nix b/pkgs/development/python-modules/sounddevice/default.nix
-index 61f1f822020c..f90e2f7a3064 100644
---- a/pkgs/development/python-modules/sounddevice/default.nix
-+++ b/pkgs/development/python-modules/sounddevice/default.nix
-@@ -13,13 +13,13 @@
- 
- buildPythonPackage rec {
-   pname = "sounddevice";
--  version = "0.5.0";
-+  version = "0.5.1";
-   pyproject = true;
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-DelSd2VLPUA9nBXe08bO3zB+myfMnOe9mVookdDJVa8=";
-+    hash = "sha256-CcqZHa7ajOS+mskeFamoHI+B76a2laNIyRceoMFssEE=";
-   };
- 
-   build-system = [ setuptools ];
-diff --git a/pkgs/development/python-modules/sounddevice/fix-portaudio-library-path.patch b/pkgs/development/python-modules/sounddevice/fix-portaudio-library-path.patch
-index a5761764fdbb..6ec399e25d5f 100644
---- a/pkgs/development/python-modules/sounddevice/fix-portaudio-library-path.patch
-+++ b/pkgs/development/python-modules/sounddevice/fix-portaudio-library-path.patch
-@@ -1,11 +1,11 @@
--diff --git i/sounddevice.py w/sounddevice.py
--index c7c1d62..aabcb12 100644
----- i/sounddevice.py
--+++ w/sounddevice.py
--@@ -58,29 +58,7 @@ from ctypes.util import find_library as _find_library
-+diff --git a/sounddevice.py b/sounddevice.py
-+index 0974289..2d56c28 100644
-+--- a/sounddevice.py
-++++ b/sounddevice.py
-+@@ -58,32 +58,7 @@ from ctypes.util import find_library as _find_library
-  from _sounddevice import ffi as _ffi
--
--
-+ 
-+ 
- -try:
- -    for _libname in (
- -            'portaudio',  # Default name on POSIX systems
-@@ -22,7 +22,10 @@ index c7c1d62..aabcb12 100644
- -    if _platform.system() == 'Darwin':
- -        _libname = 'libportaudio.dylib'
- -    elif _platform.system() == 'Windows':
---        _libname = 'libportaudio' + _platform.architecture()[0] + '.dll'
-+-        if 'SD_ENABLE_ASIO' in _os.environ:
-+-            _libname = 'libportaudio' + _platform.architecture()[0] + '-asio.dll'
-+-        else:
-+-            _libname = 'libportaudio' + _platform.architecture()[0] + '.dll'
- -    else:
- -        raise
- -    import _sounddevice_data
-@@ -30,6 +33,6 @@ index c7c1d62..aabcb12 100644
- -        next(iter(_sounddevice_data.__path__)), 'portaudio-binaries', _libname)
- -    _lib = _ffi.dlopen(_libname)
- +_lib = _ffi.dlopen('@portaudio@')
--
-+ 
-  _sampleformats = {
-      'float32': _lib.paFloat32,
+Full changelog: https://github.com/FRRouting/frr/releases/tag/frr-10.1
+
+* Add zeromq as new dependency
+* Remove datacenter option, which is now deprecated and enabeld by default
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/342259
+base-commit: 6c8472276a36b0cc34dd3e70a39c90b262200546

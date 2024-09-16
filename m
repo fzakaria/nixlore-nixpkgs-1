@@ -1,15 +1,27 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aiken: 1.0.29-alpha -> 1.1.2
-Date: Mon, 16 Sep 2024 19:39:58 +0000
-Message-ID: <339394.merged.1726515598@nixpkgs.nixlore.dev>
-In-Reply-To: <339394@nixpkgs.nixlore.dev>
-References: <339394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix-daemon: Enable cgroups delegation
+Date: Mon, 16 Sep 2024 20:00:00 +0000
+Message-ID: <339310.c2353802300@nixpkgs.nixlore.dev>
+In-Reply-To: <339310@nixpkgs.nixlore.dev>
+References: <339310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339394
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339310#issuecomment-2353802300
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b06041f77c07d47a7c1de74c1964b10c2dc78db.
+Reading the systemd source code and oomd man page I need  to slightly correct myself:
+
+> Note that only descendant cgroups are eligible candidates for killing; the unit with its property set to kill is not a candidate (unless one of its ancestors set their property to kill). Also only leaf cgroups and cgroups with memory.oom.group set to 1 are eligible candidates; see OOMPolicy= in [systemd.service(5)](https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html#).
+
+For Delegate=yes units OOMPolicy defaults to continue instead of kill.
+
+So the end result is oomd and the kernel OOM killer will work as follows:
+
+1. It is always a leaf cgroup that is killed 
+2. The unit itself will never get killed (nix-daemon)
+3. Only the leaf cgroup is killed ant not the whole cgroup tree (due to OOMPolicy=continue being default when Delegate=yes).
+
+So this configuration is valid and works as expected.

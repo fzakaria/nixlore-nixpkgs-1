@@ -1,22 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] treewide/nixos: remove `with lib;` part 4
-Date: Mon, 16 Sep 2024 19:06:05 +0000
-Message-ID: <335631.c2353702412@nixpkgs.nixlore.dev>
-In-Reply-To: <335631@nixpkgs.nixlore.dev>
-References: <335631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] treewide/nixos: remove `with lib;` part 3
+Date: Mon, 16 Sep 2024 20:24:47 +0000
+Message-ID: <335623.r2307746316@nixpkgs.nixlore.dev>
+In-Reply-To: <335623@nixpkgs.nixlore.dev>
+References: <335623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631#issuecomment-2353702412
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623#pullrequestreview-2307746316
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is how I computed the diff to prevent this issue in future:
+AFAIK this is done by some automation: https://github.com/NixOS/nixpkgs/pull/335603#issuecomment-2326936584
 
-
-```
-git diff a15394d51a40315f749ee87728a2e5b6461456f3..b4b8ef5bb6f1d8b31aedf33b0962fd31fc2e09a9 | grep -o -E 'lib\.[^ ;)]+' | sed -e 's/lib\.//' | sort -u > /tmp/func
-nix eval --json -f . --apply builtins.attrNames lib | jq -r '.[]' | sort -u > /tmp/actual
-diff /tmp/func /tmp/actual | grep '-'
-```
+Given that this has always caused a notable fallout that maintainers had to fix afterwards, did you fix the script or are we expecting a different result this time?

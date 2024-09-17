@@ -1,15 +1,32 @@
-From: "zilti" <zilti@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] [Backport release-24.05] zfs{2_2,unstable}: 2.2.4 -> 2.2.5 (#340074)
-Date: Tue, 17 Sep 2024 11:26:04 +0000
-Message-ID: <342513.patch.0a4cf032465b@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] olm: fix typo in `knownVulnerabilities` message
+Date: Tue, 17 Sep 2024 11:26:05 +0000
+Message-ID: <342513.patch.d7aa3208b77b@nixpkgs.nixlore.dev>
 In-Reply-To: <342513@nixpkgs.nixlore.dev>
 References: <342513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342513/commits/0a4cf032465babf4c5ad440d97de7d653d133032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342513/commits/d7aa3208b77b05f1f0ac7f5480badd8c736c4ee5
 X-GitHub-Login: zilti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 0a4cf032465babf4c5ad440d97de7d653d133032 is a merge and has no patch of its own.]
+(cherry picked from commit ad35d0cda7cafe8535b50b32bfbfe26ddcc7a76d)
+---
+ pkgs/development/libraries/olm/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/olm/default.nix b/pkgs/development/libraries/olm/default.nix
+index f0a6c47d4ca7..c83b84fe71e1 100644
+--- a/pkgs/development/libraries/olm/default.nix
++++ b/pkgs/development/libraries/olm/default.nix
+@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+       It is not known if the issues can be exploited over the network in
+       practical conditions. Upstream does not believe such an attack is
+       feasible, but has stated that the library should not be used going
+-      forward, and there are no plans to move to a another cryptography
++      forward, and there are no plans to move to another cryptography
+       implementation or otherwise further maintain the library at all.
+ 
+       You should make an informed decision about whether to override this

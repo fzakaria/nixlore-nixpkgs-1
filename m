@@ -1,56 +1,80 @@
-From: "AlexandreTunstall" <AlexandreTunstall@users.noreply.github.com>
+From: "Alex Tunstall" <alex@tunstall.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskell.compiler.ghc9*: fix rpath on aarch64
-Date: Tue, 17 Sep 2024 11:06:30 +0000
-Message-ID: <342511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskell.compiler.ghc9*: fix rpath on aarch64-linux
+Date: Tue, 17 Sep 2024 11:06:31 +0000
+Message-ID: <342511.patch.cc7c9e218818@nixpkgs.nixlore.dev>
+In-Reply-To: <342511@nixpkgs.nixlore.dev>
+References: <342511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342511/commits/cc7c9e21881898d242cb662ebaa2ad1fd356fb14
 X-GitHub-Login: AlexandreTunstall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+In #339272, an elusive regression was found where the stage 2 binaries
+held a reference to the boot compiler in their rpath. This issue only
+affected GHC 9.6 versions built on aarch64-linux.
 
-Fix a regression reported in #339272. See the commit message for details.
+For still unknown reason, this issue goes away when using a source built
+GHC instead of the binary GHC we derive from upstream's bindists.
+Knowing more would be great, obviously, but at least this issue goes
+away with GHC 9.8.*…
 
-I'm not sure about which approach to take to update the compiler. I see the following possibilities:
-
-* Change to `ghc928`.
-* Add a `ghc928Binary` and use that instead (maybe even for other platforms?)
-
-I chose the first approach here.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux (binfmt emulation)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: sternenseemann <sternenseemann@systemli.org>
 ---
+ pkgs/top-level/haskell-packages.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342511
-base-commit: 6c00c676f1cf0aa0aedd3c77e77d93b4c912356a
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index 2d54063e0074..168a1baaf851 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -270,6 +270,11 @@ in {
+           bb.packages.ghc928
+         else if stdenv.buildPlatform.isPower64 && stdenv.buildPlatform.isLittleEndian then
+           bb.packages.ghc928
++        else if stdenv.buildPlatform.isAarch64 && stdenv.buildPlatform.isLinux then
++          # For unknown reasons, compiling with a bindist GHC causes the final
++          # GHC's rpaths to contain the boot compiler on aarch64-linux / GHC 9.6.*.
++          # Note: Unclear if this is due to host or build aarch64-linux.
++          bb.packages.ghc928
+         else
+           bb.packages.ghc924Binary;
+       inherit (buildPackages.python3Packages) sphinx;
+@@ -288,6 +293,11 @@ in {
+           bb.packages.ghc928
+         else if stdenv.buildPlatform.isPower64 && stdenv.buildPlatform.isLittleEndian then
+           bb.packages.ghc928
++        else if stdenv.buildPlatform.isAarch64 && stdenv.buildPlatform.isLinux then
++          # For unknown reasons, compiling with a bindist GHC causes the final
++          # GHC's rpaths to contain the boot compiler on aarch64-linux / GHC 9.6.*.
++          # Note: Unclear if this is due to host or build aarch64-linux.
++          bb.packages.ghc928
+         else
+           bb.packages.ghc924Binary;
+       inherit (buildPackages.python3Packages) sphinx;
+@@ -306,6 +316,11 @@ in {
+           bb.packages.ghc928
+         else if stdenv.buildPlatform.isPower64 && stdenv.buildPlatform.isLittleEndian then
+           bb.packages.ghc928
++        else if stdenv.buildPlatform.isAarch64 && stdenv.buildPlatform.isLinux then
++          # For unknown reasons, compiling with a bindist GHC causes the final
++          # GHC's rpaths to contain the boot compiler on aarch64-linux / GHC 9.6.*.
++          # Note: Unclear if this is due to host or build aarch64-linux.
++          bb.packages.ghc928
+         else
+           bb.packages.ghc924Binary;
+       inherit (buildPackages.python3Packages) sphinx;
+@@ -324,6 +339,11 @@ in {
+           bb.packages.ghc928
+         else if stdenv.buildPlatform.isPower64 && stdenv.buildPlatform.isLittleEndian then
+           bb.packages.ghc928
++        else if stdenv.buildPlatform.isAarch64 && stdenv.buildPlatform.isLinux then
++          # For unknown reasons, compiling with a bindist GHC causes the final
++          # GHC's rpaths to contain the boot compiler on aarch64-linux / GHC 9.6.*.
++          # Note: Unclear if this is due to host or build aarch64-linux.
++          bb.packages.ghc928
+         else
+           bb.packages.ghc924Binary;
+       inherit (buildPackages.python3Packages) sphinx;

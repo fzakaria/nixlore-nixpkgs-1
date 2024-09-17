@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-24.05] davinci-resolve: fix desktop item, fix mainProgram for studio variant
-Date: Tue, 17 Sep 2024 20:31:53 +0000
-Message-ID: <342620.c2356867049@nixpkgs.nixlore.dev>
-In-Reply-To: <342620@nixpkgs.nixlore.dev>
-References: <342620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiny-cuda-nn: mark as broken on aarch64-linux
+Date: Tue, 17 Sep 2024 20:53:28 +0000
+Message-ID: <342568.merged.1726606408@nixpkgs.nixlore.dev>
+In-Reply-To: <342568@nixpkgs.nixlore.dev>
+References: <342568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342620#issuecomment-2356867049
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342568
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Force pushed last commit (checkout && `git commit --amend --no-edit`) to force GHA jobs to run, as they weren't triggering before.
+Merged into master as 9f7d5835b6f859f314e314e35a3567ee1c5bf723.

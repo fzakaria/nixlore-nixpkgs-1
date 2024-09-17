@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.labelbox: 3.78.0 -> 4.0.0
-Date: Tue, 17 Sep 2024 06:16:21 +0000
-Message-ID: <342466.patch.13e8ccc0b87e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.labelbox: update changelog URL
+Date: Tue, 17 Sep 2024 06:16:22 +0000
+Message-ID: <342466.patch.eace90ea8463@nixpkgs.nixlore.dev>
 In-Reply-To: <342466@nixpkgs.nixlore.dev>
 References: <342466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342466/commits/13e8ccc0b87e110733c72335bf3065961041d005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342466/commits/eace90ea8463051941ebea80978693b0312bac2b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/labelbox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/labelbox/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/labelbox/default.nix b/pkgs/development/python-modules/labelbox/default.nix
-index 837bc1ee7a60..2b8e2704e04c 100644
+index 2b8e2704e04c..759923d78c23 100644
 --- a/pkgs/development/python-modules/labelbox/default.nix
 +++ b/pkgs/development/python-modules/labelbox/default.nix
-@@ -31,7 +31,7 @@
- 
- buildPythonPackage rec {
-   pname = "labelbox";
--  version = "3.78.0";
-+  version = "4.0.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -40,7 +40,7 @@ buildPythonPackage rec {
-     owner = "Labelbox";
-     repo = "labelbox-python";
-     rev = "refs/tags/v.${version}";
--    hash = "sha256-P/yhN1DdUWuQ4UtqRtvJxdjgTAh2IAs5oS0zxFLunuU=";
-+    hash = "sha256-jIbSKT/jRWVyN2LH6Ih0VFc5QKICR7cYONzGpZ9bJvM=";
+@@ -99,7 +99,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Platform API for LabelBox";
+     homepage = "https://github.com/Labelbox/labelbox-python";
+-    changelog = "https://github.com/Labelbox/labelbox-python/blob/v.${version}/CHANGELOG.md";
++    changelog = "https://github.com/Labelbox/labelbox-python/releases/tag/v.${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ rakesh4g ];
    };
- 
-   sourceRoot = "${src.name}/libs/labelbox";

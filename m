@@ -1,17 +1,17 @@
-From: "Patricol" <Patricol@users.noreply.github.com>
+From: "therishidesai" <therishidesai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wpa_supplicant secretsFile changes wrt special characters
-Date: Tue, 17 Sep 2024 21:02:24 +0000
-Message-ID: <342140.c2356930453@nixpkgs.nixlore.dev>
-In-Reply-To: <342140@nixpkgs.nixlore.dev>
-References: <342140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] moq-relay: init at v0.6.2
+Date: Tue, 17 Sep 2024 21:16:43 +0000
+Message-ID: <342442.c2356951144@nixpkgs.nixlore.dev>
+In-Reply-To: <342442@nixpkgs.nixlore.dev>
+References: <342442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342140#issuecomment-2356930453
-X-GitHub-Login: Patricol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342442#issuecomment-2356951144
+X-GitHub-Login: therishidesai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to be a `wpa_supplicant` bug rather than a NixOS bug, but NixOS should imo at least allow using the old secure method until this is fixed.
+> Can't you just have one PR and init the package in one commit and init the module in the other 2 commits?
 
-Edit: Unless we can find a workaround to document; still testing escaping different combinations of symbols.
+Was just basing this off of other packages where the package was added in an init PR and the nixos module was in another PR

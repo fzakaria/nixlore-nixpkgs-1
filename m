@@ -1,38 +1,74 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] miracle-wm: 0.3.5 -> 0.3.6
-Date: Tue, 17 Sep 2024 20:01:57 +0000
-Message-ID: <342624.patch.6e5674091b01@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] mir*: nixfmt
+Date: Tue, 17 Sep 2024 20:01:58 +0000
+Message-ID: <342624.patch.443e1337c47c@nixpkgs.nixlore.dev>
 In-Reply-To: <342624@nixpkgs.nixlore.dev>
 References: <342624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342624/commits/6e5674091b01c99d37437dfadd303d08d0d692d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342624/commits/443e1337c47caf46130c1cfd84994f64eefdab4b
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mi/miracle-wm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/mir/common.nix | 39 ++++++++++++++++++-------------------
+ 1 file changed, 19 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/by-name/mi/miracle-wm/package.nix b/pkgs/by-name/mi/miracle-wm/package.nix
-index 27cc4ecd5902..2a6ff5f5c53e 100644
---- a/pkgs/by-name/mi/miracle-wm/package.nix
-+++ b/pkgs/by-name/mi/miracle-wm/package.nix
-@@ -27,13 +27,13 @@
+diff --git a/pkgs/servers/mir/common.nix b/pkgs/servers/mir/common.nix
+index 37a428361018..87dd45711047 100644
+--- a/pkgs/servers/mir/common.nix
++++ b/pkgs/servers/mir/common.nix
+@@ -192,9 +192,7 @@ stdenv.mkDerivation (finalAttrs: {
+       #   does not know about preferred terminal
+       "mir-shell"
+     ];
+-  } // lib.optionalAttrs (!pinned) {
+-    updateScript = ./update.sh;
+-  };
++  } // lib.optionalAttrs (!pinned) { updateScript = ./update.sh; };
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "miracle-wm";
--  version = "0.3.5";
-+  version = "0.3.6";
- 
-   src = fetchFromGitHub {
-     owner = "mattkae";
-     repo = "miracle-wm";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-2OoMkD4ChNXzqqzdOvzYRL0UYU7Uecm5yTXCvG45jCI=";
-+    hash = "sha256-fK/g6DhcxJMvxujZDZXs1yXRu2FGZQKmhxw7/czAQiY=";
+   meta = {
+     description = "Display server and Wayland compositor developed by Canonical";
+@@ -206,22 +204,23 @@ stdenv.mkDerivation (finalAttrs: {
+       OPNA2608
+     ];
+     platforms = lib.platforms.linux;
+-    pkgConfigModules = [
+-      "miral"
+-      "mircommon"
+-      "mircore"
+-      "miroil"
+-      "mirplatform"
+-      "mir-renderer-gl-dev"
+-      "mirrenderer"
+-      "mirserver"
+-      "mirtest"
+-      "mirwayland"
+-    ] ++ lib.optionals (lib.strings.versionOlder version "2.17.0") [
+-      "mircookie"
+-    ] ++ lib.optionals (lib.strings.versionAtLeast version "2.17.0") [
+-      "mircommon-internal"
+-      "mirserver-internal"
+-    ];
++    pkgConfigModules =
++      [
++        "miral"
++        "mircommon"
++        "mircore"
++        "miroil"
++        "mirplatform"
++        "mir-renderer-gl-dev"
++        "mirrenderer"
++        "mirserver"
++        "mirtest"
++        "mirwayland"
++      ]
++      ++ lib.optionals (lib.strings.versionOlder version "2.17.0") [ "mircookie" ]
++      ++ lib.optionals (lib.strings.versionAtLeast version "2.17.0") [
++        "mircommon-internal"
++        "mirserver-internal"
++      ];
    };
- 
-   patches = [
+ })

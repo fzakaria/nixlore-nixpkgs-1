@@ -1,17 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stage2: ensure / is owned by root
-Date: Wed, 11 Sep 2024 01:27:10 +0000
-Message-ID: <320643.c2342435944@nixpkgs.nixlore.dev>
-In-Reply-To: <320643@nixpkgs.nixlore.dev>
-References: <320643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kops: 1.28.5, add kops_1_29
+Date: Tue, 17 Sep 2024 22:47:32 +0000
+Message-ID: <320978.c2357062091@nixpkgs.nixlore.dev>
+In-Reply-To: <320978@nixpkgs.nixlore.dev>
+References: <320978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320643#issuecomment-2342435944
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320978#issuecomment-2357062091
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This sounds like a weird thing to happen.
-
-Would only happen if you do the NixOS install using Nix in another distro.
+It seems the update script is still broken ref: #336900. Also, we should have dropped `kops_1_26` in this PR. I'll shore things up for 1.30.

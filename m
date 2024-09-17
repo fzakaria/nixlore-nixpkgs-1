@@ -1,42 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alexanderkjeldaas" <alexanderkjeldaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steampipePackages.steampipe-plugin-github: 0.43.0 -> 0.44.0
-Date: Tue, 17 Sep 2024 12:17:59 +0000
-Message-ID: <342522.patch.ef270d885a4c@nixpkgs.nixlore.dev>
-In-Reply-To: <342522@nixpkgs.nixlore.dev>
-References: <342522@nixpkgs.nixlore.dev>
+Subject: aider dependency issue causes crash
+Date: Tue, 17 Sep 2024 12:20:53 +0000
+Message-ID: <342523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342522/commits/ef270d885a4c7522720c83a0292b0239fdb6fd29
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342523
+X-GitHub-Login: alexanderkjeldaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../steampipe-packages/steampipe-plugin-github/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/tools/misc/steampipe-packages/steampipe-plugin-github/default.nix b/pkgs/tools/misc/steampipe-packages/steampipe-plugin-github/default.nix
-index 641a0c045827..d09191633c4a 100644
---- a/pkgs/tools/misc/steampipe-packages/steampipe-plugin-github/default.nix
-+++ b/pkgs/tools/misc/steampipe-packages/steampipe-plugin-github/default.nix
-@@ -8,16 +8,16 @@
+A small difference in the dependencies used by aider and nixpkgs causes aider to crash.
+
+### Steps To Reproduce
+
+1. run aider 0.56.0
+2. type something
+3. it should get a stack overflow
+
+See https://github.com/paul-gauthier/aider/issues/1557
+
+@taha-yassine
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.10.6, NixOS, 24.11 (Vicuna), 24.11.20240821.c374d94`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - nixpkgs: `/nix/store/j8pbrsb3nybdap3hhg9kw0ffqd4rlbx6-source`
  
- buildGoModule rec {
-   pname = "steampipe-plugin-github";
--  version = "0.43.0";
-+  version = "0.44.0";
- 
-   src = fetchFromGitHub {
-     owner = "turbot";
-     repo = "steampipe-plugin-github";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Kr9JXVLd0E7IG5dq9liS5uQNAX535urETwZytKRaZIA=";
-+    hash = "sha256-XscJqrtnvA4poCcUspPIsYIrfI22o/PLeNPBl8WSl/E=";
-   };
- 
--  vendorHash = "sha256-UivLueePtstJtAWbl7li8FzZ41Q2kF9FYzVYdQ4172g=";
-+  vendorHash = "sha256-EVcPpFzRd9EmyuPqZBQjSNEB4BEbU8Km6Y/f+ulfK5s=";
- 
-   ldflags = [
-     "-s"
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/342523

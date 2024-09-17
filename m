@@ -1,53 +1,139 @@
-From: "name-snrl" <name-snrl@users.noreply.github.com>
+From: "name_snrl" <Demogorgon-74@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos-rebuild: fix for NIX_SSHOPTS
-Date: Tue, 17 Sep 2024 17:56:07 +0000
-Message-ID: <342596@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos-rebuild: move $SSHOPTS declaration after fun definitions
+Date: Tue, 17 Sep 2024 17:56:08 +0000
+Message-ID: <342596.patch.0c5367161c56@nixpkgs.nixlore.dev>
+In-Reply-To: <342596@nixpkgs.nixlore.dev>
+References: <342596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342596/commits/0c5367161c560f5e3dd10021182630a0dafdf258
 X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+When I tried to update a node with a specific ssh key using the ssh `-i`
+flag. It threw an error:
 
-Reopening #326636. Apologies to anyone I mistakenly mentioned in that thread.
+```
+Permission denied (publickey)
+```
 
-Note that if the target system does not include this patch, you should use the `--fast` option, otherwise `nixos-rebuild` from the target system will be used.
-
-@roberth I added a test case to `nixos-rebuild-target-host`, I think this is an appropriate place. I've also added some commits that group some pieces of code together. I'm not sure if this is really necessary, but I wanted to bring more clarity to the mess.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+But the path and key were correct, I could connect via ssh directly. The
+problem is that in #283634 we have started running the remote command to
+get the hostname, but $SSHOPTS is declared below that line, causing them
+to be ignored.
 ---
+ nixos/tests/nixos-rebuild-target-host.nix     | 21 ++++++++++
+ .../linux/nixos-rebuild/nixos-rebuild.sh      | 39 +++++++++----------
+ 2 files changed, 40 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342596
-base-commit: 95798647f17fc4588c686abe2562e84b90d886a6
+diff --git a/nixos/tests/nixos-rebuild-target-host.nix b/nixos/tests/nixos-rebuild-target-host.nix
+index 0e4c3e5f3999..4e220f213689 100644
+--- a/nixos/tests/nixos-rebuild-target-host.nix
++++ b/nixos/tests/nixos-rebuild-target-host.nix
+@@ -77,6 +77,18 @@
+         StrictHostKeyChecking=no
+       '';
+ 
++      sshConfigNoPass = builtins.toFile "ssh.conf" ''
++        UserKnownHostsFile=/dev/null
++        StrictHostKeyChecking=no
++        PasswordAuthentication=no
++        KbdInteractiveAuthentication=no
++      '';
++
++      sshOpts = toString [
++        "-i"
++        "/root/.ssh/id_ssh_opts"
++      ];
++
+       targetConfigJSON = hostPkgs.writeText "target-configuration.json"
+         (builtins.toJSON nodes.target.system.build.targetConfig);
+ 
+@@ -111,6 +123,7 @@
+ 
+       deployer.wait_until_succeeds("ping -c1 target")
+       deployer.succeed("install -Dm 600 ${nodes.deployer.system.build.privateKey} ~root/.ssh/id_ecdsa")
++      deployer.succeed("install -Dm 600 ${nodes.deployer.system.build.privateKey} /root/.ssh/id_ssh_opts")
+       deployer.succeed("install ${sshConfig} ~root/.ssh/config")
+ 
+       target.succeed("nixos-generate-config")
+@@ -145,5 +158,13 @@
+         tmp_dir = "/var/folder/veryveryveryveryverylongpathnamethatdoesnotworkwithcontrolpath"
+         deployer.succeed(f"mkdir -p {tmp_dir}")
+         deployer.succeed(f"TMPDIR={tmp_dir} nixos-rebuild switch -I nixos-config=/root/configuration-1.nix --target-host root@target &>/dev/console")
++        target_hostname = deployer.succeed("ssh alice@target cat /etc/hostname").rstrip()
++        assert target_hostname == "config-1-deployed", f"{target_hostname=}"
++
++      # This removes the ssh private key and changes ssh_config
++      with subtest("Deploy with NIX_SSHOPTS variable"):
++        deployer.succeed("rm -f ~root/.ssh/id_ecdsa")
++        deployer.succeed("install ${sshConfigNoPass} ~root/.ssh/config")
++        deployer.succeed("NIX_SSHOPTS='${sshOpts}' nixos-rebuild switch -I nixos-config=/root/configuration-2.nix --target-host root@target &>/dev/console")
+     '';
+ }
+diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+index 1ab5c8346f33..1cdd6aaf25df 100755
+--- a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
++++ b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+@@ -370,6 +370,25 @@ nixFlakeBuild() {
+     fi
+ }
+ 
++# See cleanup function below
++tmpDir=$(mktemp -t -d nixos-rebuild.XXXXXX)
++
++if [[ ${#tmpDir} -ge 60 ]]; then
++    # Very long tmp dirs lead to "too long for Unix domain socket"
++    # SSH ControlPath errors. Especially macOS sets long TMPDIR paths.
++    rmdir "$tmpDir"
++    tmpDir=$(TMPDIR= mktemp -t -d nixos-rebuild.XXXXXX)
++fi
++
++cleanup() {
++    for ctrl in "$tmpDir"/ssh-*; do
++        ssh -o ControlPath="$ctrl" -O exit dummyhost 2>/dev/null || true
++    done
++    rm -rf "$tmpDir"
++}
++trap cleanup EXIT
++
++SSHOPTS="$NIX_SSHOPTS -o ControlMaster=auto -o ControlPath=$tmpDir/ssh-%n -o ControlPersist=60"
+ 
+ if [ -z "$action" ]; then showSyntax; fi
+ 
+@@ -450,24 +469,6 @@ if [[ ! -z "$specialisation" && ! "$action" = switch && ! "$action" = test ]]; t
+     exit 1
+ fi
+ 
+-tmpDir=$(mktemp -t -d nixos-rebuild.XXXXXX)
+-
+-if [[ ${#tmpDir} -ge 60 ]]; then
+-    # Very long tmp dirs lead to "too long for Unix domain socket"
+-    # SSH ControlPath errors. Especially macOS sets long TMPDIR paths.
+-    rmdir "$tmpDir"
+-    tmpDir=$(TMPDIR= mktemp -t -d nixos-rebuild.XXXXXX)
+-fi
+-
+-cleanup() {
+-    for ctrl in "$tmpDir"/ssh-*; do
+-        ssh -o ControlPath="$ctrl" -O exit dummyhost 2>/dev/null || true
+-    done
+-    rm -rf "$tmpDir"
+-}
+-trap cleanup EXIT
+-
+-
+ # Re-execute nixos-rebuild from the Nixpkgs tree.
+ if [[ -z $_NIXOS_REBUILD_REEXEC && -n $canRun && -z $fast ]]; then
+     if [[ -z $buildingAttribute ]]; then
+@@ -510,8 +511,6 @@ if [ "$action" = edit ]; then
+     exit 1
+ fi
+ 
+-SSHOPTS="$NIX_SSHOPTS -o ControlMaster=auto -o ControlPath=$tmpDir/ssh-%n -o ControlPersist=60"
+-
+ # First build Nix, since NixOS may require a newer version than the
+ # current one.
+ if [[ -n "$rollback" || "$action" = dry-build ]]; then

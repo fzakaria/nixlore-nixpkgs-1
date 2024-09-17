@@ -1,15 +1,19 @@
 From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc(livebook): Fix small spelling mistake
-Date: Tue, 17 Sep 2024 14:55:30 +0000
-Message-ID: <342373.c2356124901@nixpkgs.nixlore.dev>
-In-Reply-To: <342373@nixpkgs.nixlore.dev>
-References: <342373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] lib.fetchers: add hash-normalization helpers
+Date: Tue, 17 Sep 2024 14:56:37 +0000
+Message-ID: <342072.c2356129248@nixpkgs.nixlore.dev>
+In-Reply-To: <342072@nixpkgs.nixlore.dev>
+References: <342072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342373#issuecomment-2356124901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342072#issuecomment-2356129248
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the fix, @aos :heart:
+Result of `nixpkgs-review pr 342072` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- nixpkgs-manual

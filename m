@@ -1,15 +1,19 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "pjones" <pjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-connect-es: 1.4.0 -> 1.5.0
-Date: Tue, 17 Sep 2024 17:01:48 +0000
-Message-ID: <342239.merged.1726592508@nixpkgs.nixlore.dev>
-In-Reply-To: <342239@nixpkgs.nixlore.dev>
-References: <342239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sassc: enable parallel building
+Date: Tue, 17 Sep 2024 17:14:14 +0000
+Message-ID: <342336.r2310359777@nixpkgs.nixlore.dev>
+In-Reply-To: <342336@nixpkgs.nixlore.dev>
+References: <342336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342239
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342336#pullrequestreview-2310359777
+X-GitHub-Login: pjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eec332b15da047813dfd28a6971ff6737ca6acd5.
+Approved.
+
+Thanks!
+
+Reviewed-by: pjones <pjones@users.noreply.github.com>

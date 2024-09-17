@@ -1,27 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nrfutil: reinit at 7.11.1
-Date: Tue, 17 Sep 2024 22:46:19 +0000
-Message-ID: <327945.rc1764107073@nixpkgs.nixlore.dev>
-In-Reply-To: <327945.patch.3289ebc9eaf5@nixpkgs.nixlore.dev>
-References: <327945@nixpkgs.nixlore.dev> <327945.patch.3289ebc9eaf5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update riseup-vpn: 0.21.11 -> 0.24.5-unstable-2024-07-08
+Date: Tue, 17 Sep 2024 22:50:44 +0000
+Message-ID: <327838.c2357065494@nixpkgs.nixlore.dev>
+In-Reply-To: <327838@nixpkgs.nixlore.dev>
+References: <327838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327945#discussion_r1764107073
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327838#issuecomment-2357065494
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nr/nrfutil/package.nix b/pkgs/by-name/nr/nrfutil/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out
-> +    mv data/* $out/
-> +
-> +    wrapProgram $out/bin/nrfutil \
-
-Could you use `patchelf --add-needed` instead? That way we wouldn't need any wrapping.
+The changes look good, but could you tidy up the commits a bit? Assuming this is all part of the package upgrade, maybe a single commit with message `riseup-vpn: 0.21.11 -> 0.24.5-unstable-2024-07-08` would be good? https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions

@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.ray: 2.35.0 -> 2.36.0
-Date: Tue, 17 Sep 2024 22:09:25 +0000
-Message-ID: <342664.c2357022042@nixpkgs.nixlore.dev>
+Date: Tue, 17 Sep 2024 22:11:10 +0000
+Message-ID: <342664.c2357024253@nixpkgs.nixlore.dev>
 In-Reply-To: <342664@nixpkgs.nixlore.dev>
 References: <342664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342664#issuecomment-2357022042
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342664#issuecomment-2357024253
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

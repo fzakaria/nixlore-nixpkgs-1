@@ -1,25 +1,108 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "poperigby" <poperigby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] maintainers/scripts/activity: review management tool
-Date: Mon, 16 Sep 2024 21:05:03 +0000
-Message-ID: <340663.rc1761963961@nixpkgs.nixlore.dev>
-In-Reply-To: <340663.rc1759722787@nixpkgs.nixlore.dev>
-References: <340663@nixpkgs.nixlore.dev> <340663.rc1759722787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocis: init at 5.0.9
+Date: Tue, 17 Sep 2024 02:54:51 +0000
+Message-ID: <340706.c2354408143@nixpkgs.nixlore.dev>
+In-Reply-To: <340706@nixpkgs.nixlore.dev>
+References: <340706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340663#discussion_r1761963961
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340706#issuecomment-2354408143
+X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/activity/activity.bb b/maintainers/scripts/activity/activity.bb
-> @@ -0,0 +1,425 @@
-> +#!/usr/bin/env bb
+I'm getting this error on startup:
 
-Hey, moderation team hat on. 
+```json
+{"level":"fatal","service":"idp","error":"open identifier/index.html: file does not exist","time":"2024-09-16T19:53:11-07:00","message":"Could not open index template"
+```
 
-We're all humans, we're all have emotions. Let's all take that into account for a minute.
+This is my configuration:
 
-bendlas expressed he's mostly looking for overall feedback at this time. Debating over this shebang is unnecessarily heating the conversation for now. 
+```nix
+{ config, inputs, system, ... }:
 
-Let's stop getting back to this shebang point up until this PR gets in a ready state and gets undrafted. It'll help this conflict cool down a bit and improve the overall collaboration here.
+let
+    cfg = config.services.ocis;
+in
+{
+    services = {
+        ocis = {
+            enable = true;
+            package = inputs.ocis.legacyPackages.${system}.ocis;
+            environment = {
+                NOTIFICATIONS_SMTP_HOST = "smtp.sendgrid.net";
+                NOTIFICATIONS_SMTP_PORT = "587";
+                NOTIFICATIONS_SMTP_SENDER = "ocis@haddock.cc";
+                NOTIFICATIONS_SMTP_USERNAME = "apikey";
+            };
+            environmentFile = config.sops.templates.ocis-secrets.path;
+        };
+        caddy.virtualHosts."files.haddock.cc".extraConfig = ''
+            import auth
+            reverse_proxy :${toString cfg.port}
+        '';
+    };
+
+    sops = {
+        templates.ocis-secrets = {
+            content = # bash
+            ''
+                # IDs & passwords
+                GATEWAY_STORAGE_USERS_MOUNT_ID=${config.sops.placeholder."haddock/ocis/gateway_storage_users_mount_id"}
+                GRAPH_APPLICATION_ID=${config.sops.placeholder."haddock/ocis/graph_application_id"}
+                IDM_IDPSVC_PASSWORD=${config.sops.placeholder."haddock/ocis/idm_idpsvc_password"}
+                IDM_REVASVC_PASSWORD=${config.sops.placeholder."haddock/ocis/idm_revasvc_password"}
+                IDM_SVC_PASSWORD=${config.sops.placeholder."haddock/ocis/idm_svc_password"}
+                OCIS_JWT_SECRET=${config.sops.placeholder."haddock/ocis/jwt_secret"}
+                OCIS_LDAP_BIND_PASSWORD=${config.sops.placeholder."haddock/ocis/ldap_bind_password"}
+                OCIS_MACHINE_AUTH_API_KEY=${config.sops.placeholder."haddock/ocis/machine_auth_api_key"}
+                OCIS_SERVICE_ACCOUNT_ID=${config.sops.placeholder."haddock/ocis/service_account_id"}
+                OCIS_SERVICE_ACCOUNT_SECRET=${config.sops.placeholder."haddock/ocis/service_account_secret"}
+                OCIS_SYSTEM_USER_API_KEY=${config.sops.placeholder."haddock/ocis/system_user_api_key"}
+                OCIS_SYSTEM_USER_ID=${config.sops.placeholder."haddock/ocis/system_user_id"}
+                OCIS_TRANSFER_SECRET=${config.sops.placeholder."haddock/ocis/transfer_secret"}
+                STORAGE_USERS_MOUNT_ID=${config.sops.placeholder."haddock/ocis/storage_users_mount_id"}
+                # Mail
+                NOTIFICATIONS_SMTP_PASSWORD=${config.sops.placeholder.sendgrid-api-key_ocis}
+            '';
+            owner = cfg.user;
+        };
+        secrets = {
+            "haddock/ocis/gateway_storage_users_mount_id".owner = cfg.user;
+            "haddock/ocis/graph_application_id".owner = cfg.user;
+            "haddock/ocis/jwt_secret".owner = cfg.user;
+            "haddock/ocis/ldap_bind_password".owner = cfg.user;
+            "haddock/ocis/machine_auth_api_key".owner = cfg.user;
+            "haddock/ocis/service_account_id".owner = cfg.user;
+            "haddock/ocis/service_account_secret".owner = cfg.user;
+            "haddock/ocis/storage_users_mount_id".owner = cfg.user;
+            "haddock/ocis/system_user_api_key".owner = cfg.user;
+            "haddock/ocis/system_user_id".owner = cfg.user;
+            "haddock/ocis/transfer_secret".owner = cfg.user;
+            "haddock/ocis/idm_idpsvc_password".owner = cfg.user;
+            "haddock/ocis/idm_revasvc_password".owner = cfg.user;
+            "haddock/ocis/idm_svc_password".owner = cfg.user;
+            ocis-oidc-client-id_ocis = {
+                key = "haddock/ocis/oidc_client_id";
+                owner = cfg.user;
+            };
+            ocis-oidc-client-id_authelia = {
+                key = "haddock/ocis/oidc_client_id";
+                owner = "authelia-haddock";
+            };
+            ocis-oidc-client-secret_authelia = {
+                key = "haddock/ocis/oidc_client_secret/authelia";
+                owner = "authelia-haddock";
+            };
+            sendgrid-api-key_ocis = {
+                key = "common/sendgrid/api_key";
+                owner = cfg.user;
+            };
+        };
+    };
+}
+```
+
+Did you forget to copy `identifier/index.html` over?

@@ -1,15 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "terrorbyte" <terrorbyte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2024-09-13
-Date: Mon, 16 Sep 2024 23:36:50 +0000
-Message-ID: <342029.c2354213855@nixpkgs.nixlore.dev>
-In-Reply-To: <342029@nixpkgs.nixlore.dev>
-References: <342029@nixpkgs.nixlore.dev>
+Subject: Re: [24.05] zfs.latestCompatibleLinuxPackages selects linux-libre; unable to load proprietary firmware
+Date: Tue, 17 Sep 2024 00:41:10 +0000
+Message-ID: <341867.c2354273268@nixpkgs.nixlore.dev>
+In-Reply-To: <341867@nixpkgs.nixlore.dev>
+References: <341867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342029#issuecomment-2354213855
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341867#issuecomment-2354273268
+X-GitHub-Login: terrorbyte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[6.11.0-xanmod](https://github.com/xanmod/linux/releases/tag/6.11.0-xanmod1) released a few hours ago. I'm currently building it and I'm gonna test it tomorrow.
+Also happened to me with with `https://releases.nixos.org/nixos/24.05/nixos-24.05.4974.8f7492cce289/nixexprs.tar.xz` and with the `boot.kernelPackages = config.boot.zfs.package.latestCompatibleLinuxPackages;`
+
+jeff84s comment of manually selecting the package version appears to be a temporary fix: https://github.com/NixOS/nixpkgs/issues/341867#issuecomment-2353605065

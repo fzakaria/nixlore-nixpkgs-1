@@ -1,15 +1,26 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] meshcentral: 1.1.29 -> 1.1.30
-Date: Tue, 17 Sep 2024 19:49:38 +0000
-Message-ID: <342496.merged.1726602578@nixpkgs.nixlore.dev>
-In-Reply-To: <342496@nixpkgs.nixlore.dev>
-References: <342496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dupe-krill: remove Cargo.lock, fix hashes
+Date: Tue, 17 Sep 2024 19:49:50 +0000
+Message-ID: <342348.rc1763833250@nixpkgs.nixlore.dev>
+In-Reply-To: <342348.rc1763805203@nixpkgs.nixlore.dev>
+References: <342348@nixpkgs.nixlore.dev> <342348.rc1763805203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342496
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342348#discussion_r1763833250
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as d17bf227844fd5a222ee135c566af82084ce0afc.
+> diff --git a/pkgs/tools/filesystems/dupe-krill/default.nix b/pkgs/tools/filesystems/dupe-krill/default.nix
+> @@ -8,13 +8,10 @@ rustPlatform.buildRustPackage rec {
+>      owner = "kornelski";
+>      repo = pname;
+>      rev = "v${version}";
+> -    sha256 = "sha256-ceeKG45OQLxiYcwq2Kumbpd+lkyY+W/og1/6Zdpd3zo=";
+> -    postFetch = ''
+> -      cp ${./Cargo.lock} $out/Cargo.lock
+> -    '';
+> +    sha256 = "sha256-ze9OQHNtujzn2rY24bmFUkz5AYsjoMrwqm4jyQoF53Y=";
+
+done

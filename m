@@ -1,17 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] workout-tracker: add assets
-Date: Tue, 17 Sep 2024 19:52:31 +0000
-Message-ID: <342510.r2310761086@nixpkgs.nixlore.dev>
-In-Reply-To: <342510@nixpkgs.nixlore.dev>
-References: <342510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nsc: 2.8.8 -> 2.8.9
+Date: Tue, 17 Sep 2024 19:52:35 +0000
+Message-ID: <342066.r2310761312@nixpkgs.nixlore.dev>
+In-Reply-To: <342066@nixpkgs.nixlore.dev>
+References: <342066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342510#pullrequestreview-2310761086
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342066#pullrequestreview-2310761312
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

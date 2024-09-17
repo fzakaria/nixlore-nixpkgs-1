@@ -1,27 +1,25 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "sestrella" <sestrella@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.groq: init at 0.11.0
-Date: Tue, 17 Sep 2024 01:57:51 +0000
-Message-ID: <341587.rc1762172122@nixpkgs.nixlore.dev>
-In-Reply-To: <341587.patch.8ff2225756a4@nixpkgs.nixlore.dev>
-References: <341587@nixpkgs.nixlore.dev> <341587.patch.8ff2225756a4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] semantic-release: 24.1.0 -> 24.1.1
+Date: Tue, 17 Sep 2024 02:21:13 +0000
+Message-ID: <341602.r2308128708@nixpkgs.nixlore.dev>
+In-Reply-To: <341602@nixpkgs.nixlore.dev>
+References: <341602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341587#discussion_r1762172122
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341602#pullrequestreview-2308128708
+X-GitHub-Login: sestrella
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/groq/default.nix b/pkgs/development/python-modules/groq/default.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +
-> +  pytestFlagsArray = [
-> +    "--ignore=tests/api_resources"
-> +    "--ignore=tests/test_client.py"
-> +  ];
-> +
-> +  disabledTests = [
-> +    "test_response"
+Approved.
 
-Could you leave a comment on why we disabled them?
+Works well on `aarch64-darwin`:
+
+```sh
+> nix-build -A semantic-release https://github.com/r-ryantm/nixpkgs/archive/01153a9c4ff7d2388254417121bc7384e7ea87f8.tar.gz
+> ./result/bin/semantic-release --version
+24.1.1
+```
+
+Reviewed-by: sestrella <sestrella@users.noreply.github.com>

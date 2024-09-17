@@ -1,17 +1,17 @@
-From: "calavera" <calavera@users.noreply.github.com>
+From: "pca006132" <pca006132@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-lambda: 1.3.0 -> 1.4.0
-Date: Tue, 17 Sep 2024 17:58:05 +0000
-Message-ID: <342505.r2310454409@nixpkgs.nixlore.dev>
-In-Reply-To: <342505@nixpkgs.nixlore.dev>
-References: <342505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] manifold: 2.5.1-unstable-2024-09-06 -> 2.5.1-unstable-2024-09-15
+Date: Tue, 17 Sep 2024 17:59:50 +0000
+Message-ID: <342211.c2356570733@nixpkgs.nixlore.dev>
+In-Reply-To: <342211@nixpkgs.nixlore.dev>
+References: <342211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342505#pullrequestreview-2310454409
-X-GitHub-Login: calavera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342211#issuecomment-2356570733
+X-GitHub-Login: pca006132
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Interesting, I don't think we are explicitly using aligned allocation in our code, just tbb does that internally. Will it work if we change to older version of tbb?
 
-Reviewed-by: calavera <calavera@users.noreply.github.com>
+And not sure why the issue is triggering now instead of earlier when we did the thrust removal...

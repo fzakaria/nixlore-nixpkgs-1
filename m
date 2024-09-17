@@ -1,27 +1,19 @@
 From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/doc: recommend usage of `--use-remote-sudo` when switching configurations
-Date: Tue, 17 Sep 2024 04:05:31 +0000
-Message-ID: <342338.rc1762253530@nixpkgs.nixlore.dev>
-In-Reply-To: <342338.rc1761583532@nixpkgs.nixlore.dev>
-References: <342338@nixpkgs.nixlore.dev> <342338.rc1761583532@nixpkgs.nixlore.dev>
+Date: Tue, 17 Sep 2024 04:07:39 +0000
+Message-ID: <342338.r2308211901@nixpkgs.nixlore.dev>
+In-Reply-To: <342338@nixpkgs.nixlore.dev>
+References: <342338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342338#discussion_r1762253530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342338#pullrequestreview-2308211901
 X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/installation/changing-config.chapter.md b/nixos/doc/manual/installation/changing-config.chapter.md
-> @@ -19,14 +20,16 @@ user services.
-> [...]
->  
->  ::: {.warning}
-> -These commands must be executed as root, so you should either run them
-> -from a root shell or by prefixing them with `sudo -i`.
-> +Applying a configuration must be executed by the root user, so you should run
-> +commands that apply configurations (`switch`, `boot`) with the
-> +`--use-remote-sudo` flag, or as the root user by prefixing the command with
-> +`sudo -E`.
+Approved.
 
-This is super nice, thanks :+1:
+I think all issues have been addressed, thanks for improving the docs!
+
+Reviewed-by: cafkafk <cafkafk@users.noreply.github.com>

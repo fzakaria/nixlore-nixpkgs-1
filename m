@@ -1,50 +1,47 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] python312Packages.aiohappyeyeballs: 2.3.6 -> 2.4.2
-Date: Tue, 17 Sep 2024 21:40:20 +0000
-Message-ID: <342653.patch.bb52842d6297@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] python312Packages.hass-nabucasa: backport aiohttp 3.10.6 compat patch
+Date: Tue, 17 Sep 2024 21:40:21 +0000
+Message-ID: <342653.patch.c4a12396e526@nixpkgs.nixlore.dev>
 In-Reply-To: <342653@nixpkgs.nixlore.dev>
 References: <342653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342653/commits/bb52842d62976b9cb402a0d7e5a9188d82ae056c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342653/commits/c4a12396e52640f43076ce6f1e0781b60427f7bb
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bdraco/aiohappyeyeballs/blob/v2.4.2/CHANGELOG.md
 ---
- .../development/python-modules/aiohappyeyeballs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/hass-nabucasa/default.nix           | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/aiohappyeyeballs/default.nix b/pkgs/development/python-modules/aiohappyeyeballs/default.nix
-index 9ff8b61feed8..51b923c86df6 100644
---- a/pkgs/development/python-modules/aiohappyeyeballs/default.nix
-+++ b/pkgs/development/python-modules/aiohappyeyeballs/default.nix
-@@ -21,7 +21,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiohappyeyeballs";
--  version = "2.3.6";
-+  version = "2.4.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "bdraco";
-     repo = "aiohappyeyeballs";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-3cin755WD3e75l+mm//KG+g2UEkHvdYYEFvkJ9j9D6s=";
-+    hash = "sha256-ZHxAup3Qf+ejW5Lz9ucuiWAQAwSG0Rf5giPSwk9A0ww=";
+diff --git a/pkgs/development/python-modules/hass-nabucasa/default.nix b/pkgs/development/python-modules/hass-nabucasa/default.nix
+index 62ccb7ef91d0..c0ea7712615d 100644
+--- a/pkgs/development/python-modules/hass-nabucasa/default.nix
++++ b/pkgs/development/python-modules/hass-nabucasa/default.nix
+@@ -8,6 +8,7 @@
+   ciso8601,
+   cryptography,
+   fetchFromGitHub,
++  fetchpatch2,
+   pycognito,
+   pyjwt,
+   pytest-aiohttp,
+@@ -34,8 +35,15 @@ buildPythonPackage rec {
+     hash = "sha256-/sY/JijBCcGcbMjoX0yuhFIWvU+TFVN8sRxBx+CDVVs=";
    };
  
-   outputs = [
-@@ -38,7 +38,7 @@ buildPythonPackage rec {
-     "doc"
-   ];
+-  pythonRelaxDeps = [ "acme" ];
++  patches = [
++    (fetchpatch2 {
++      name = "aiohttp-3.10.6-compat.patch";
++      url = "https://github.com/NabuCasa/hass-nabucasa/commit/b53bc12924ca6260583e250f49f663b2d1c11541.patch";
++      hash = "sha256-Z5vTl0zuidFIo92Po8oLB0VfMC7c6mlq/mJkeHXOSpQ=";
++    })
++  ];
  
--  nativeBuildInputs = [ poetry-core ] ++ optional-dependencies.docs;
-+  build-system = [ poetry-core ] ++ optional-dependencies.docs;
++  pythonRelaxDeps = [ "acme" ];
  
-   optional-dependencies = {
-     docs = [
+   build-system = [ setuptools ];
+ 

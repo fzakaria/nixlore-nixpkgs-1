@@ -1,36 +1,47 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "alexanderkjeldaas" <alexanderkjeldaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iproute: 6.10.0 -> 6.11.0
-Date: Tue, 17 Sep 2024 16:04:53 +0000
-Message-ID: <342571.patch.6f6672d3c90d@nixpkgs.nixlore.dev>
-In-Reply-To: <342571@nixpkgs.nixlore.dev>
-References: <342571@nixpkgs.nixlore.dev>
+Subject: aider dependency issue causes crash
+Date: Tue, 17 Sep 2024 16:09:04 +0000
+Message-ID: <342572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342571/commits/6f6672d3c90d7a1c149348695d194496d1ad3826
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342572
+X-GitHub-Login: alexanderkjeldaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/iproute/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/os-specific/linux/iproute/default.nix b/pkgs/os-specific/linux/iproute/default.nix
-index 57adaf06438b..506b9126e6f1 100644
---- a/pkgs/os-specific/linux/iproute/default.nix
-+++ b/pkgs/os-specific/linux/iproute/default.nix
-@@ -6,11 +6,11 @@
+A small difference in the dependencies used by aider and nixpkgs causes aider to crash.
+
+### Steps To Reproduce
+
+1. run aider 0.56.0
+2. type something
+3. it should get a stack overflow
+
+See https://github.com/paul-gauthier/aider/issues/1557
+
+@taha-yassine
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.10.6, NixOS, 24.11 (Vicuna), 24.11.20240821.c374d94`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - nixpkgs: `/nix/store/j8pbrsb3nybdap3hhg9kw0ffqd4rlbx6-source`
  
- stdenv.mkDerivation rec {
-   pname = "iproute2";
--  version = "6.10.0";
-+  version = "6.11.0";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/utils/net/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-kaYvgnN7RJBaAPqAM2nER9VJ6RTpoqQBj911sdVOjc4=";
-+    hash = "sha256-H3lTmKBK6qzQao9qziz9kTwz+llTypnaroO7XFNGEcM=";
-   };
- 
-   postPatch = ''
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/342572

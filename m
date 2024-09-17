@@ -1,51 +1,52 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zed-editor: 0.152.3 -> 0.152.4
-Date: Tue, 17 Sep 2024 00:51:15 +0000
-Message-ID: <342426@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zed-editor: 0.152.3 -> 0.152.4
+Date: Tue, 17 Sep 2024 00:51:16 +0000
+Message-ID: <342426.patch.7bed2fedd8f2@nixpkgs.nixlore.dev>
+In-Reply-To: <342426@nixpkgs.nixlore.dev>
+References: <342426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342426/commits/7bed2fedd8f2c79f2c48ad2dd1b94c517191585b
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-> Fixed a performance problem that happened after opening and closing many editors with vim mode enabled.
-
-https://github.com/zed-industries/zed/releases/tag/v0.152.4
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ze/zed-editor/Cargo.lock  | 2 +-
+ pkgs/by-name/ze/zed-editor/package.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342426
-base-commit: 02b583705c8c9e4abe09b5c4123bf9185c33507b
+diff --git a/pkgs/by-name/ze/zed-editor/Cargo.lock b/pkgs/by-name/ze/zed-editor/Cargo.lock
+index 7b37eb85391b..4a6bdbddb433 100644
+--- a/pkgs/by-name/ze/zed-editor/Cargo.lock
++++ b/pkgs/by-name/ze/zed-editor/Cargo.lock
+@@ -14197,7 +14197,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zed"
+-version = "0.152.3"
++version = "0.152.4"
+ dependencies = [
+  "activity_indicator",
+  "anyhow",
+diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
+index d3e5ac0cba5d..d9e240d6c1a9 100644
+--- a/pkgs/by-name/ze/zed-editor/package.nix
++++ b/pkgs/by-name/ze/zed-editor/package.nix
+@@ -85,13 +85,13 @@ let
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "zed";
+-  version = "0.152.3";
++  version = "0.152.4";
+ 
+   src = fetchFromGitHub {
+     owner = "zed-industries";
+     repo = "zed";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-0goeDz0mrZGPxsU51WGJz0mG5hdbY/75l/1Dyg2JLl4=";
++    hash = "sha256-nmnhJQ8DDKuy0DBfQCEj9FsVXre/gTkIsr5UjiiWasU=";
+     fetchSubmodules = true;
+   };
+ 

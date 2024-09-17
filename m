@@ -1,17 +1,15 @@
-From: "terrorbyte" <terrorbyte@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [24.05] zfs.latestCompatibleLinuxPackages selects linux-libre; unable to load proprietary firmware
-Date: Tue, 17 Sep 2024 00:41:10 +0000
-Message-ID: <341867.c2354273268@nixpkgs.nixlore.dev>
-In-Reply-To: <341867@nixpkgs.nixlore.dev>
-References: <341867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ipython: 8.26.0 -> 8.27.0
+Date: Tue, 17 Sep 2024 01:15:51 +0000
+Message-ID: <342039.merged.1726535751@nixpkgs.nixlore.dev>
+In-Reply-To: <342039@nixpkgs.nixlore.dev>
+References: <342039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341867#issuecomment-2354273268
-X-GitHub-Login: terrorbyte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342039
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also happened to me with with `https://releases.nixos.org/nixos/24.05/nixos-24.05.4974.8f7492cce289/nixexprs.tar.xz` and with the `boot.kernelPackages = config.boot.zfs.package.latestCompatibleLinuxPackages;`
-
-jeff84s comment of manually selecting the package version appears to be a temporary fix: https://github.com/NixOS/nixpkgs/issues/341867#issuecomment-2353605065
+Merged into staging as ecd12b4043818a5a1c65380be8784b050d4f9837.

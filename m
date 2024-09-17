@@ -1,28 +1,28 @@
 From: "Valter Nazianzeno" <manipuladordedados@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] emiluaPlugins.botan: init at 1.1.0
-Date: Tue, 17 Sep 2024 17:51:07 +0000
-Message-ID: <342594.patch.253688541aa3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] emiluaPlugins.secp256k1: init at 0.5.0
+Date: Tue, 17 Sep 2024 17:51:08 +0000
+Message-ID: <342594.patch.7308690e9aa5@nixpkgs.nixlore.dev>
 In-Reply-To: <342594@nixpkgs.nixlore.dev>
 References: <342594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342594/commits/253688541aa3bd6033d68e83c22cfc3b353fe53e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342594/commits/7308690e9aa549c841b184dc5c4bd99c23cde3f1
 X-GitHub-Login: manipuladordedados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emilua-plugins/botan/default.nix          | 62 +++++++++++++++++++
+ .../emilua-plugins/secp256k1/default.nix      | 62 +++++++++++++++++++
  pkgs/top-level/emilua-plugins.nix             |  3 +
  2 files changed, 65 insertions(+)
- create mode 100644 pkgs/development/emilua-plugins/botan/default.nix
+ create mode 100644 pkgs/development/emilua-plugins/secp256k1/default.nix
 
-diff --git a/pkgs/development/emilua-plugins/botan/default.nix b/pkgs/development/emilua-plugins/botan/default.nix
+diff --git a/pkgs/development/emilua-plugins/secp256k1/default.nix b/pkgs/development/emilua-plugins/secp256k1/default.nix
 new file mode 100644
-index 000000000000..895e40028198
+index 000000000000..6b83ed573dc1
 --- /dev/null
-+++ b/pkgs/development/emilua-plugins/botan/default.nix
++++ b/pkgs/development/emilua-plugins/secp256k1/default.nix
 @@ -0,0 +1,62 @@
 +{
 +  lib,
@@ -41,25 +41,25 @@ index 000000000000..895e40028198
 +  liburing,
 +  openssl,
 +  fmt,
-+  botan3,
++  secp256k1,
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "emilua-botan";
-+  version = "1.1.0";
++  pname = "emilua-secp256k1";
++  version = "0.5.0";
 +
 +  src = fetchFromGitLab {
 +    owner = "emilua";
-+    repo = "botan";
++    repo = "secp256k1";
 +    rev = "v${version}";
-+    hash = "sha256-5/vcm6vNucBhl1Aki+OFNjAU7Hvc7OLAAH4CYchlBIY=";
++    hash = "sha256-xbyDKxuU03U0k4YSD7Sahw2Z4ZSpQHwrpWcSN0F5CCw=";
 +  };
 +
 +  buildInputs = [
 +    emilua
 +    liburing
 +    fmt
-+    botan3
++    secp256k1
 +    luajit_openresty
 +    openssl
 +    boost
@@ -79,7 +79,7 @@ index 000000000000..895e40028198
 +  };
 +
 +  meta = with lib; {
-+    description = "Securely clears secrets from memory in Emilua";
++    description = "Emilua bindings to libsecp256k1";
 +    homepage = "https://emilua.org/";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ manipuladordedados ];
@@ -87,16 +87,14 @@ index 000000000000..895e40028198
 +  };
 +}
 diff --git a/pkgs/top-level/emilua-plugins.nix b/pkgs/top-level/emilua-plugins.nix
-index eb220d4b3ab7..34c74f89c175 100644
+index 34c74f89c175..9706ef5ce9a8 100644
 --- a/pkgs/top-level/emilua-plugins.nix
 +++ b/pkgs/top-level/emilua-plugins.nix
-@@ -9,6 +9,9 @@ emilua:
- (lib.makeScope newScope (self: {
-   inherit emilua;
-   beast = self.callPackage ../development/emilua-plugins/beast { };
-+  botan = self.callPackage ../development/emilua-plugins/botan {
-+    inherit (pkgs) botan3;
-+  };
+@@ -14,4 +14,7 @@ emilua:
+   };
    qt5 = self.callPackage ../development/emilua-plugins/qt5 { };
    qt6 = self.callPackage ../development/emilua-plugins/qt6 { };
++  secp256k1 = self.callPackage ../development/emilua-plugins/secp256k1 {
++    inherit (pkgs) secp256k1;
++  };
  }))

@@ -1,15 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "anpin" <anpin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gomplate: 3.11.8 -> 4.1.0
-Date: Mon, 16 Sep 2024 06:13:33 +0000
-Message-ID: <325009.merged.1726467213@nixpkgs.nixlore.dev>
-In-Reply-To: <325009@nixpkgs.nixlore.dev>
-References: <325009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Elasticsearch 8.14.1 (including ELK stack.)
+Date: Tue, 17 Sep 2024 17:53:39 +0000
+Message-ID: <324787.c2356560344@nixpkgs.nixlore.dev>
+In-Reply-To: <324787@nixpkgs.nixlore.dev>
+References: <324787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325009
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324787#issuecomment-2356560344
+X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c8203436897b2d6de8091e65b0c02d962c6e508.
+great job @messemar! Since kibana now is under APGL 3.0  https://github.com/elastic/kibana/pull/192025 perhaps you can bring it back as a part of this PR. It has been removed in https://github.com/NixOS/nixpkgs/pull/264358
+
+EDIT: fixed link to PR where kibana was dropped

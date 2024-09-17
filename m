@@ -1,49 +1,59 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grafana-image-renderer: 3.11.4 -> 3.11.5
-Date: Tue, 17 Sep 2024 09:18:08 +0000
-Message-ID: <342494@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grafana-image-renderer: 3.11.4 -> 3.11.5
+Date: Tue, 17 Sep 2024 09:18:09 +0000
+Message-ID: <342494.patch.bbb0c1a57b7b@nixpkgs.nixlore.dev>
+In-Reply-To: <342494@nixpkgs.nixlore.dev>
+References: <342494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342494/commits/bbb0c1a57b7b39ec83dc3b01d183468b1575b5c7
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
 ChangeLog: https://github.com/grafana/grafana-image-renderer/releases/tag/v3.11.5
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/monitoring/grafana-image-renderer/default.nix  | 6 +++---
+ pkgs/servers/monitoring/grafana-image-renderer/package.json | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342494
-base-commit: 274206a1f103c7dc5a54deb2a2a25c2ae263aabb
+diff --git a/pkgs/servers/monitoring/grafana-image-renderer/default.nix b/pkgs/servers/monitoring/grafana-image-renderer/default.nix
+index a714031e43b1..0c949ed7ce9f 100644
+--- a/pkgs/servers/monitoring/grafana-image-renderer/default.nix
++++ b/pkgs/servers/monitoring/grafana-image-renderer/default.nix
+@@ -7,18 +7,18 @@
+ 
+ mkYarnPackage rec {
+   pname = "grafana-image-renderer";
+-  version = "3.11.4";
++  version = "3.11.5";
+ 
+   src = fetchFromGitHub {
+     owner = "grafana";
+     repo = "grafana-image-renderer";
+     rev = "v${version}";
+-    hash = "sha256-ob+YSHuu8vnj3TeAeXa9vTaRJouWpgsdq0gvdKV3BnA=";
++    hash = "sha256-ARrK6eL5G/IdJ4AgcpgyfCNA0cDBdj4bM1elFuXDCmM=";
+   };
+ 
+   offlineCache = fetchYarnDeps {
+     yarnLock = src + "/yarn.lock";
+-    hash = "sha256-ZrP3cLGyA8I1EhYrQPkqUwUk52FvVxR8Wg4OGllNRmg=";
++    hash = "sha256-+WxZ5gJgRBhKy9igkw8r/J7r1R/L/EYL3AGjCuwmMb0=";
+   };
+ 
+   packageJSON = ./package.json;
+diff --git a/pkgs/servers/monitoring/grafana-image-renderer/package.json b/pkgs/servers/monitoring/grafana-image-renderer/package.json
+index 686783d1820c..48e49521f942 100644
+--- a/pkgs/servers/monitoring/grafana-image-renderer/package.json
++++ b/pkgs/servers/monitoring/grafana-image-renderer/package.json
+@@ -31,7 +31,7 @@
+     "@puppeteer/browsers": "^2.3.1",
+     "chokidar": "^3.5.2",
+     "dompurify": "^2.4.0",
+-    "express": "^4.19.2",
++    "express": "^4.21.0",
+     "express-prom-bundle": "^6.5.0",
+     "jimp": "^0.22.12",
+     "jsdom": "20.0.0",

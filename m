@@ -1,17 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to deal with license compliance?
-Date: Tue, 17 Sep 2024 18:24:41 +0000
-Message-ID: <342570.c2356615770@nixpkgs.nixlore.dev>
-In-Reply-To: <342570@nixpkgs.nixlore.dev>
-References: <342570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] previewqt: adopt and modernize
+Date: Tue, 17 Sep 2024 18:27:12 +0000
+Message-ID: <342586.rc1763711962@nixpkgs.nixlore.dev>
+In-Reply-To: <342586.patch.62030f7bdd6f@nixpkgs.nixlore.dev>
+References: <342586@nixpkgs.nixlore.dev> <342586.patch.62030f7bdd6f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342570#issuecomment-2356615770
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342586#discussion_r1763711962
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> unless we apply patches
+> diff --git a/pkgs/by-name/pr/previewqt/package.nix b/pkgs/by-name/pr/previewqt/package.nix
+> @@ -1,64 +1,98 @@
+> [...]
+> +      libarchive
+> +      libdevil
+> +      libraw
+> +      mpv
+> +      resvg
+> +      vips
+> +    ]
+> +    ++ [
 
-Patches from what exactly? Made by us/third party contributors or cherry-picked from upstream?
+This is ugly in so many levels...

@@ -1,15 +1,20 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "aos" <aos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] moq-relay: init at v0.6.2
-Date: Tue, 17 Sep 2024 18:44:54 +0000
-Message-ID: <342442.c2356649132@nixpkgs.nixlore.dev>
-In-Reply-To: <342442@nixpkgs.nixlore.dev>
-References: <342442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raffi: 0.4.0 -> 0.5.1
+Date: Tue, 17 Sep 2024 18:45:47 +0000
+Message-ID: <342392.rc1763731999@nixpkgs.nixlore.dev>
+In-Reply-To: <342392.rc1763321712@nixpkgs.nixlore.dev>
+References: <342392@nixpkgs.nixlore.dev> <342392.rc1763321712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342442#issuecomment-2356649132
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342392#discussion_r1763731999
+X-GitHub-Login: aos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't you just have one PR and init the package in one commit and init the module in the other 2 commits?
+> diff --git a/pkgs/by-name/ra/raffi/package.nix b/pkgs/by-name/ra/raffi/package.nix
+> @@ -8,16 +8,16 @@
+>  
+>  rustPlatform.buildRustPackage rec {
+
+Good call - thanks. I'm going to send a PR for the fix since I can't amend this PR.

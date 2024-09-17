@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.aiortm: 0.8.27 -> 0.8.29
-Date: Tue, 17 Sep 2024 07:40:56 +0000
-Message-ID: <342473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.aiortm: 0.8.27 -> 0.8.29
+Date: Tue, 17 Sep 2024 07:40:57 +0000
+Message-ID: <342473.patch.9a7ae2e2c24d@nixpkgs.nixlore.dev>
+In-Reply-To: <342473@nixpkgs.nixlore.dev>
+References: <342473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342473/commits/9a7ae2e2c24dd9378293387de29a5a2ade96f02f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,29 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/MartinHjelmare/aiortm/compare/refs/tags/v0.8.27...v0.8.29
 
 Changelog: https://github.com/MartinHjelmare/aiortm/blob/v0.8.29/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/aiortm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342473
-base-commit: 02dd5fd1ca5e310aa4c6da4cbf8c67d316d1b274
+diff --git a/pkgs/development/python-modules/aiortm/default.nix b/pkgs/development/python-modules/aiortm/default.nix
+index d5c73e9a52d7..404bd12e15b7 100644
+--- a/pkgs/development/python-modules/aiortm/default.nix
++++ b/pkgs/development/python-modules/aiortm/default.nix
+@@ -16,7 +16,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "aiortm";
+-  version = "0.8.27";
++  version = "0.8.29";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "MartinHjelmare";
+     repo = "aiortm";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-87v1A2FlgM4z0jv4Ii9/ZO3DcLYDAFpnlI5r+UVmzzA=";
++    hash = "sha256-mhtU+M4kjKdvmNFr0+HoZjDj1Hf2qYk3nPOWtdPRP/0=";
+   };
+ 
+   postPatch = ''

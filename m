@@ -1,35 +1,37 @@
 From: "TLATER" <TLATER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] edopro: init
-Date: Tue, 17 Sep 2024 21:57:19 +0000
-Message-ID: <342365.rc1764066705@nixpkgs.nixlore.dev>
-In-Reply-To: <342365.patch.4c518a525d4d@nixpkgs.nixlore.dev>
-References: <342365@nixpkgs.nixlore.dev> <342365.patch.4c518a525d4d@nixpkgs.nixlore.dev>
+Date: Tue, 17 Sep 2024 22:06:05 +0000
+Message-ID: <342365.rc1764079509@nixpkgs.nixlore.dev>
+In-Reply-To: <342365.rc1763513796@nixpkgs.nixlore.dev>
+References: <342365@nixpkgs.nixlore.dev> <342365.rc1763513796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342365#discussion_r1764066705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342365#discussion_r1764079509
 X-GitHub-Login: TLATER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/ed/edopro/package.nix b/pkgs/by-name/ed/edopro/package.nix
-> @@ -0,0 +1,262 @@
+> @@ -0,0 +1,264 @@
 > [...]
-> +  edopro-version = "40.1.4";
-> +
-> +  # the assets repo has a font instead
-> +  font = "${noto-fonts-cjk-sans}/share/fonts/opentype/noto-cjk/NotoSansCJK-VF.otf.ttc";
-> +
-> +  covers_url = "";
-> +  fields_url = "";
-> +  pics_url = "http://images.ygoprodeck.com/images/cards/{}.jpg";
+> +        "sound"
+> +        "textures"
+> +        "WindBot"
+> +      ];
+> +    in
+> +    writeShellScriptBin "EDOPro" ''
+> +      set -eu
+> +      EDOPRO_DIR="$HOME/.local/share/edopro"
 
-There is some risk that people's IPs get blacklisted from this: https://ygoprodeck.com/api-guide/#card-images
+Does the snippet I pointed out to you earlier not work? Here's a test case directly from my shell:
 
-edopro doesn't spam image downloads *too* much, since it downloads images on demand, but just scrolling through the deck editor may hammer the API quite a bit since there is also no rate limiting.
+```console
+tlater ~ $ echo "${XDG_DATA_HOME:-$HOME/.local/share}/edopro"
+/home/tlater/.local/share/edopro
+tlater ~ $ export XDG_DATA_HOME=/
+tlater ~ $ echo "${XDG_DATA_HOME:-$HOME/.local/share}/edopro"
+//edopro
+```
 
-Users *can* set a custom download URL in their configuration, at least.
-
-This is, effectively:
-
-> optional: card asset discussion
+Note that bash will automatically collapse double `/`.

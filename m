@@ -1,74 +1,74 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] zulu8: 8.0.{392,402} -> 8.0.422
-Date: Tue, 17 Sep 2024 21:39:38 +0000
-Message-ID: <342653.patch.44cdf2fe1c1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] zulu11: 11.0.22 -> 11.0.24
+Date: Tue, 17 Sep 2024 21:39:39 +0000
+Message-ID: <342653.patch.72f2e946d74f@nixpkgs.nixlore.dev>
 In-Reply-To: <342653@nixpkgs.nixlore.dev>
 References: <342653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342653/commits/44cdf2fe1c1f40fd1a453e41248a4e9f605619ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342653/commits/72f2e946d74f7c7559ea359789373d99eb163389
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/zulu/8.nix | 32 +++++++++++++--------------
+ pkgs/development/compilers/zulu/11.nix | 32 +++++++++++++-------------
  1 file changed, 16 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/compilers/zulu/8.nix b/pkgs/development/compilers/zulu/8.nix
-index 05411149da68..175519bb8ab4 100644
---- a/pkgs/development/compilers/zulu/8.nix
-+++ b/pkgs/development/compilers/zulu/8.nix
+diff --git a/pkgs/development/compilers/zulu/11.nix b/pkgs/development/compilers/zulu/11.nix
+index afe33634820c..ce4d15629b81 100644
+--- a/pkgs/development/compilers/zulu/11.nix
++++ b/pkgs/development/compilers/zulu/11.nix
 @@ -8,35 +8,35 @@ callPackage ./common.nix ({
    # Note that the latest build may differ by platform
    dists = {
      x86_64-linux = {
--      zuluVersion = "8.76.0.17";
--      jdkVersion = "8.0.402";
-+      zuluVersion = "8.80.0.17";
-+      jdkVersion = "8.0.422";
+-      zuluVersion = "11.70.15";
+-      jdkVersion = "11.0.22";
++      zuluVersion = "11.74.15";
++      jdkVersion = "11.0.24";
        hash =
--        if enableJavaFX then "sha256-29aDAu8WVYQFSpMUFq4gG64BBz/ei/VDMg72xrpB9w4="
--        else "sha256-34DI6O7T8iqDHsX63S3xk+BKDu8IHRRWNvtxpsnUJEk=";
-+        if enableJavaFX then "sha256-Ls2sHCtP9htBIDwq5fNDRA3/bGN0bzaMp6nNkjU1zx8="
-+        else "sha256-YNxnNOFvTc0S3jt4F3UREi2196W7wSBmwieNJl7qamo=";
+-        if enableJavaFX then "sha256-FxTHgng7/oDY3n3qy8j1ztbpBQeoGcEBJbEXqaE4Zr4="
+-        else "sha256-V41ZRrJtkle3joKhwoID5bvWkN5I4gFjmbEnTD7no8U=";
++        if enableJavaFX then "sha256-eP2BCD77uRmukd48+pDlIlhos9RjL9VYx8tpQdq2uNo="
++        else "sha256-p6rA5pqZv2Sho+yW8IFJrAaaW72q766SLuOnRl/ZGLM=";
      };
  
      aarch64-linux = {
--      zuluVersion = "8.74.0.17";
--      jdkVersion = "8.0.392";
-+      zuluVersion = "8.80.0.17";
-+      jdkVersion = "8.0.422";
+-      zuluVersion = "11.70.15";
+-      jdkVersion = "11.0.22";
++      zuluVersion = "11.74.15";
++      jdkVersion = "11.0.24";
        hash =
 -        if enableJavaFX then throw "JavaFX is not available for aarch64-linux"
--        else "sha256-xESdKEmfkiE657X/xclwsJR5M+P72BpWErtAcYMcK0Y=";
-+        if enableJavaFX then "sha256-aVBleFrj4OpUJh82rM8XQGy9SzGqjaeOBo20nAbtpJo="
-+        else "sha256-C5ebWtKAyKexOuEf4yM1y5tQZ2ICxREObwvMrcz5TXE=";
+-        else "sha256-u6XWMXAArUhMMb6j3KFOhkIxpVYR1oYLF0Wde7/tI0k=";
++        if enableJavaFX then "sha256-nAUjPk9gktO0UJk7gAKygq+ztSJY5wk+EoG1LgJidJ8="
++        else "sha256-T0c+YwfEZcA3iJmBriyzxBM2SECcczG25XVApIlgM+E=";
      };
  
      x86_64-darwin = {
--      zuluVersion = "8.76.0.17";
--      jdkVersion = "8.0.402";
-+      zuluVersion = "8.80.0.17";
-+      jdkVersion = "8.0.422";
+-      zuluVersion = "11.70.15";
+-      jdkVersion = "11.0.22";
++      zuluVersion = "11.74.15";
++      jdkVersion = "11.0.24";
        hash =
--        if enableJavaFX then "sha256-oqFpKeWwfiXr3oX78LGvAyDGAAS2GON2gAm6fHGH7Ow="
--        else "sha256-edZqDEsydQCDEwC1ZCDF/MjWVTnuQNWcKR2k/RjaIEI=";
-+        if enableJavaFX then "sha256-7NB0OH194nZdpIGyX8gLxJzjJdi2UIxmGsGI5M0yqJ4="
-+        else "sha256-vyB1Fepnpwsi9KjwFjEF+YbiCgmqZcirZu0zmRAp8PA=";
+-        if enableJavaFX then "sha256-JkJZwk+D28wHWqwUoLo7WW5ypwTrT5biSoP+70YI3eQ="
+-        else "sha256-ca/ttkPe2tbcm1ruguDgPsxKWbEdKcICsKCDXaup9N4=";
++        if enableJavaFX then "sha256-hanQw2FWbqsmGR1WixbM0BNWGeXmS2vt9tbaaEY7D1c="
++        else "sha256-CH6pVui0PInHMt+AJOE0T2hrAmEcLFRJvmR4KZuanaw=";
      };
  
      aarch64-darwin = {
--      zuluVersion = "8.76.0.17";
--      jdkVersion = "8.0.402";
-+      zuluVersion = "8.80.0.17";
-+      jdkVersion = "8.0.422";
+-      zuluVersion = "11.70.15";
+-      jdkVersion = "11.0.22";
++      zuluVersion = "11.74.15";
++      jdkVersion = "11.0.24";
        hash =
--        if enableJavaFX then "sha256-UCWRXCz4v381IWzWPDYzwJwbhsmZOYxKPLGJBQGjPmc="
--        else "sha256-0VPlOuNB39gDnU+pK0DGTSUjTHTtYoxaRg3YD2LyLXg=";
-+        if enableJavaFX then "sha256-JuQkY923tizx5HQo4WC3YCk75a4qHJYNRFKpZ8XES58="
-+        else "sha256-Q/hU2ICVwmJehrXmACm4/X48ULTqM6WSc55JDVgkBvM=";
+-        if enableJavaFX then "sha256-bAgH4lCxPvvFOeif5gI2aoLt1aC4EXPzb2YmiS9bQsU="
+-        else "sha256-PWQOF+P9djZarjAJaE3I0tuI1E4H/9584VN04BMzmvM=";
++        if enableJavaFX then "sha256-WbzpfPgoT3CTazKBnI1Fg+q+YQP6MwCWkon6VOeLZsA="
++        else "sha256-+KxFgHbBDxN1O3NCAzqqBztxXveYAjrPFVuoFL/2dRQ=";
      };
    };
  } // builtins.removeAttrs args [ "callPackage" ])

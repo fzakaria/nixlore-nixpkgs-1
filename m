@@ -1,40 +1,31 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package: go-neb: it's been discontinued
-Date: Tue, 17 Sep 2024 21:58:27 +0000
-Message-ID: <342663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.universal-pathlib: 0.2.4 -> 0.2.5
+Date: Tue, 17 Sep 2024 21:58:52 +0000
+Message-ID: <342661.c2357008208@nixpkgs.nixlore.dev>
+In-Reply-To: <342661@nixpkgs.nixlore.dev>
+References: <342661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342663
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342661#issuecomment-2357008208
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if there is some policy around this topic (haven't found it or an template) so going a bit free style.
+Result of `nixpkgs-review pr 342661` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- Package name: [go-neb](https://github.com/NixOS/nixpkgs/blob/261a20d9080cfc1bd7730c6ab1e1d6491d68cf15/pkgs/applications/networking/instant-messengers/go-neb/default.nix)
-- Archived: [2023-06-23](https://github.com/matrix-org/go-neb/commit/3ba3d4600f42d913824ae36cf98d113d6a0d1099)
+  2 packages marked as broken and skipped:
 
-The go-neb project was archived/discontinued by the developer last year. Currently it seems to work still but with it beeing abandoned sofware i think a removal/marking as insecure or whatever should be considered at some point.
+- browsr
+- browsr.dist
 
-It doesn't look like there are viable forks to switch to. Or i haven't quickly found them.
+  8 packages built:
 
-On a side node there is at least one [prominent](https://github.com/NixOS/infra/blob/51f10849692e56914cd5f344e6fd38812801f14c/build/pluto/prometheus/alertmanager.nix#L75-L135) deployment.
-
-
-**Notify maintainers**
-@mweinelt @maralorn
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/342663
+- python311Packages.textual-universal-directorytree
+- python311Packages.textual-universal-directorytree.dist
+- python311Packages.universal-pathlib
+- python311Packages.universal-pathlib.dist
+- python312Packages.textual-universal-directorytree
+- python312Packages.textual-universal-directorytree.dist
+- python312Packages.universal-pathlib
+- python312Packages.universal-pathlib.dist

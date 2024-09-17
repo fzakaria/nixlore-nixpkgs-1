@@ -1,53 +1,57 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Vladyslav Pekker" <agilesteel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.std2: unstable-2023-10-07 -> 0-unstable-2024-09-02
+Subject: [PATCH 1/1] bloop: 2.0.0 -> 2.0.2 and aarch64-apple-darwin support
 Date: Tue, 17 Sep 2024 21:13:58 +0000
-Message-ID: <342643.patch.3aea9d6aaa32@nixpkgs.nixlore.dev>
-In-Reply-To: <342643@nixpkgs.nixlore.dev>
-References: <342643@nixpkgs.nixlore.dev>
+Message-ID: <342644.patch.0a7b13393777@nixpkgs.nixlore.dev>
+In-Reply-To: <342644@nixpkgs.nixlore.dev>
+References: <342644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342643/commits/3aea9d6aaa32125a53950a8ed65bbdca73fe43f5
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342644/commits/0a7b133937771556fc330bf7fb2c2d8d52f01ae2
+X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff:
-https://github.com/ms-jpq/std2/compare/6332e559ee51c3a7c956804afdd7e1cc6ad47965...205d1f52e9b5438ef2b732c77e1144847cafa8d0
 ---
- pkgs/development/python-modules/std2/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../development/tools/build-managers/bloop/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/std2/default.nix b/pkgs/development/python-modules/std2/default.nix
-index aa46ad29dd9f..f25c28601d12 100644
---- a/pkgs/development/python-modules/std2/default.nix
-+++ b/pkgs/development/python-modules/std2/default.nix
-@@ -7,22 +7,22 @@
+diff --git a/pkgs/development/tools/build-managers/bloop/default.nix b/pkgs/development/tools/build-managers/bloop/default.nix
+index 5a97ad797f91..01308d89050c 100644
+--- a/pkgs/development/tools/build-managers/bloop/default.nix
++++ b/pkgs/development/tools/build-managers/bloop/default.nix
+@@ -10,11 +10,12 @@
  
- buildPythonPackage {
-   pname = "std2";
--  version = "unstable-2023-10-07";
-+  version = "0-unstable-2024-09-02";
-   pyproject = true;
+ stdenv.mkDerivation rec {
+   pname = "bloop";
+-  version = "2.0.0";
++  version = "2.0.2";
  
-   src = fetchFromGitHub {
-     owner = "ms-jpq";
-     repo = "std2";
--    rev = "6332e559ee51c3a7c956804afdd7e1cc6ad47965";
--    hash = "sha256-huN7P/Ws6anrFXDG7L5xxMenS25BHquV9cMi1s7WFJ4=";
-+    rev = "205d1f52e9b5438ef2b732c77e1144847cafa8d0";
-+    hash = "sha256-WdUefadEk92cGnDI+KbQBpjg+d7KgI6bjlQlyhRRRFA=";
+   platform =
+     if stdenv.isLinux && stdenv.isx86_64 then "x86_64-pc-linux"
+     else if stdenv.isDarwin && stdenv.isx86_64 then "x86_64-apple-darwin"
++    else if stdenv.isDarwin && stdenv.isAarch64 then "aarch64-apple-darwin"
+     else throw "unsupported platform";
+ 
+   bloop-bash = fetchurl {
+@@ -35,8 +36,9 @@ stdenv.mkDerivation rec {
+   bloop-binary = fetchurl rec {
+     url = "https://github.com/scalacenter/bloop/releases/download/v${version}/bloop-${platform}";
+     sha256 =
+-      if stdenv.isLinux && stdenv.isx86_64 then "sha256-SnDXAkNu//Dn24FaQcACEBEJODlrhvpQ8uNbge99nGA="
+-      else if stdenv.isDarwin && stdenv.isx86_64 then "sha256-MfenrNbL1UBC4t/0w9MTDI+kz2HKv7xJcmA57qBbMFw="
++      if stdenv.isLinux && stdenv.isx86_64 then "sha256-xYVfgi3ANjBiuf4/5FDgSYDL/fPsvuJn4jFxAEVYct4="
++      else if stdenv.isDarwin && stdenv.isx86_64 then "sha256-lq0S2AsulcUUYDd3qnWonwd/W0/gb7lJwC+QTYTlTdg="
++      else if stdenv.isDarwin && stdenv.isAarch64 then "sha256-e+9Q7xIEsHloaKOj13vZnGs2vulkOJv7tCOuACobHvk="
+       else throw "unsupported platform";
    };
  
-   nativeBuildInputs = [ setuptools ];
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/ms-jpq/std2";
-     description = "Dependency to chadtree and coq_nvim plugins";
--    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ GaetanLepage ];
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
+@@ -67,7 +69,7 @@ stdenv.mkDerivation rec {
+     license = licenses.asl20;
+     description = "Scala build server and command-line tool to make the compile and test developer workflows fast and productive in a build-tool-agnostic way";
+     mainProgram = "bloop";
+-    platforms = [ "x86_64-linux" "x86_64-darwin" ];
++    platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin" ];
+     maintainers = with maintainers; [ kubukoz tomahna ];
    };
  }

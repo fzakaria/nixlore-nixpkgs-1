@@ -1,34 +1,15 @@
-From: "flintflump" <flintflump@users.noreply.github.com>
+From: "eqfae" <eqfae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [24.05] zfs.latestCompatibleLinuxPackages selects linux-libre; unable to load proprietary firmware
-Date: Tue, 17 Sep 2024 08:22:59 +0000
-Message-ID: <341867.c2354864709@nixpkgs.nixlore.dev>
-In-Reply-To: <341867@nixpkgs.nixlore.dev>
-References: <341867@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Documentation:_podman_=E5=AE=B9=E5=99=A8=E5=BC=80=E6=9C=BA?= =?utf-8?q?=E8=87=AA=E5=90=AF=E5=8A=A8_Podman_container_booting_and_self-b?= =?utf-8?q?ooting?=
+Date: Tue, 17 Sep 2024 08:24:12 +0000
+Message-ID: <341589.c2354867378@nixpkgs.nixlore.dev>
+In-Reply-To: <341589@nixpkgs.nixlore.dev>
+References: <341589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341867#issuecomment-2354864709
-X-GitHub-Login: flintflump
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341589#issuecomment-2354867378
+X-GitHub-Login: eqfae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As suggested in https://github.com/NixOS/nixpkgs/issues/341867#issuecomment-2353605065, it seems that the new logic for zfs' latestCompatibleLinuxKernel (introduced in https://github.com/NixOS/nixpkgs/commit/27b52adcb4c933be136b802af32765ca0dc4b75d) chooses a libre Kernel:
-
-Working commit (f4c846a)
-```console
-nix-repl> pkgs.zfs_2_2.passthru.latestCompatibleLinuxPackages.kernel.isLibre
-false
-
-nix-repl> pkgs.zfs_2_2.passthru.latestCompatibleLinuxPackages.kernel.name
-"linux-6.6.50"
-```
-Non-working commit (8f7492c):
-```console
-nix-repl> pkgs.zfs_2_2.passthru.latestCompatibleLinuxPackages.kernel.isLibre
-true
-
-nix-repl> pkgs.zfs_2_2.passthru.latestCompatibleLinuxPackages.kernel.name
-"linux-6.10.10"
-```
-
-It seems https://github.com/NixOS/nixpkgs/commit/34e1748391b028788b14a30740309e1739293c77 might be the culprit.
+nice

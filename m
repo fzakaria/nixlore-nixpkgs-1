@@ -1,10 +1,12 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <git@atemu.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [24.05] Revert "zfs: dynamically determine latestCompatibleLinuxPackages"
-Date: Tue, 17 Sep 2024 09:23:36 +0000
-Message-ID: <342495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "zfs: dynamically determine latestCompatibleLinuxPackages"
+Date: Tue, 17 Sep 2024 09:23:37 +0000
+Message-ID: <342495.patch.f89495011d24@nixpkgs.nixlore.dev>
+In-Reply-To: <342495@nixpkgs.nixlore.dev>
+References: <342495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342495/commits/f89495011d2482ccb4fb641dceba31fc276cc7e0
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,42 +16,128 @@ This reverts commit 27b52adcb4c933be136b802af32765ca0dc4b75d.
 
 Fixes https://github.com/NixOS/nixpkgs/issues/341867
 
-We could select linux_6_10 now if we wanted but I opted for linux_6_6 instead because this will be removed anyways.
+We could select linux_6_10 now if we wanted but I opted for linux_6_6 instead
+because this will be removed anyways.
 
-This is technically a breaking change but latestCompatibleLinuxPackages has no expectancy of stability in the first place.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is technically a breaking change but latestCompatibleLinuxPackages has no
+expectancy of stability in the first place.
 ---
+ pkgs/os-specific/linux/zfs/2_1.nix      |  5 ++++-
+ pkgs/os-specific/linux/zfs/2_2.nix      |  5 ++++-
+ pkgs/os-specific/linux/zfs/generic.nix  | 12 +++---------
+ pkgs/os-specific/linux/zfs/unstable.nix |  5 ++++-
+ 4 files changed, 15 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342495
-base-commit: 48cf717aff30b6d47b1a0b13b7f3c45077509bee
+diff --git a/pkgs/os-specific/linux/zfs/2_1.nix b/pkgs/os-specific/linux/zfs/2_1.nix
+index d950f5cac15d..97173a5154a5 100644
+--- a/pkgs/os-specific/linux/zfs/2_1.nix
++++ b/pkgs/os-specific/linux/zfs/2_1.nix
+@@ -1,6 +1,7 @@
+ { callPackage
+ , kernel ? null
+ , stdenv
++, linuxKernel
+ , lib
+ , nixosTests
+ , ...
+@@ -14,7 +15,9 @@ callPackage ./generic.nix args {
+   # this attribute is the correct one for this package.
+   kernelModuleAttribute = "zfs_2_1";
+   # check the release notes for compatible kernels
+-  kernelCompatible = kernel: kernel.kernelOlder "6.8";
++  kernelCompatible = kernel.kernelOlder "6.8";
++
++  latestCompatibleLinuxPackages = linuxKernel.packages.linux_6_6;
+ 
+   # This is a fixed version to the 2.1.x series, move only
+   # if the 2.1.x series moves.
+diff --git a/pkgs/os-specific/linux/zfs/2_2.nix b/pkgs/os-specific/linux/zfs/2_2.nix
+index befb83b20569..3e3d48808732 100644
+--- a/pkgs/os-specific/linux/zfs/2_2.nix
++++ b/pkgs/os-specific/linux/zfs/2_2.nix
+@@ -2,6 +2,7 @@
+ , kernel ? null
+ , stdenv
+ , lib
++, linuxKernel
+ , nixosTests
+ , ...
+ } @ args:
+@@ -14,7 +15,9 @@ callPackage ./generic.nix args {
+   # this attribute is the correct one for this package.
+   kernelModuleAttribute = "zfs_2_2";
+   # check the release notes for compatible kernels
+-  kernelCompatible = kernel: kernel.kernelOlder "6.11";
++  kernelCompatible = kernel.kernelOlder "6.11";
++
++  latestCompatibleLinuxPackages = linuxKernel.packages.linux_6_6;
+ 
+   # this package should point to the latest release.
+   version = "2.2.6";
+diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
+index 0973cd2a95c4..63340bdffd8c 100644
+--- a/pkgs/os-specific/linux/zfs/generic.nix
++++ b/pkgs/os-specific/linux/zfs/generic.nix
+@@ -2,7 +2,6 @@ let
+   genericBuild =
+   { pkgs, lib, stdenv, fetchFromGitHub, fetchpatch
+   , autoreconfHook269, util-linux, nukeReferences, coreutils
+-  , linuxKernel
+   , perl
+   , configFile ? "all"
+ 
+@@ -28,6 +27,7 @@ let
+   , kernelModuleAttribute
+   , extraPatches ? []
+   , rev ? "zfs-${version}"
++  , latestCompatibleLinuxPackages
+   , kernelCompatible ? null
+   , maintainers ? (with lib.maintainers; [ amarshall ])
+   , tests
+@@ -200,13 +200,7 @@ let
+     outputs = [ "out" ] ++ optionals buildUser [ "dev" ];
+ 
+     passthru = {
+-      inherit enableMail kernelModuleAttribute;
+-      latestCompatibleLinuxPackages = lib.pipe linuxKernel.packages [
+-        builtins.attrValues
+-        (builtins.filter (kPkgs: (builtins.tryEval kPkgs).success && kPkgs ? kernel && kPkgs.kernel.pname == "linux" && kernelCompatible kPkgs.kernel))
+-        (builtins.sort (a: b: (lib.versionOlder a.kernel.version b.kernel.version)))
+-        lib.last
+-      ];
++      inherit enableMail latestCompatibleLinuxPackages kernelModuleAttribute;
+       # The corresponding userspace tools to this instantiation
+       # of the ZFS package set.
+       userspaceTools = genericBuild (outerArgs // {
+@@ -243,7 +237,7 @@ let
+       mainProgram = "zfs";
+       # If your Linux kernel version is not yet supported by zfs, try zfs_unstable.
+       # On NixOS set the option `boot.zfs.package = pkgs.zfs_unstable`.
+-      broken = buildKernel && (kernelCompatible != null) && !(kernelCompatible kernel);
++      broken = buildKernel && (kernelCompatible != null) && !kernelCompatible;
+     };
+   };
+ in
+diff --git a/pkgs/os-specific/linux/zfs/unstable.nix b/pkgs/os-specific/linux/zfs/unstable.nix
+index e635c8950c0e..90111e924fb7 100644
+--- a/pkgs/os-specific/linux/zfs/unstable.nix
++++ b/pkgs/os-specific/linux/zfs/unstable.nix
+@@ -1,6 +1,7 @@
+ { callPackage
+ , kernel ? null
+ , stdenv
++, linuxKernel
+ , nixosTests
+ , ...
+ } @ args:
+@@ -13,7 +14,9 @@ callPackage ./generic.nix args {
+   # this attribute is the correct one for this package.
+   kernelModuleAttribute = "zfs_unstable";
+   # check the release notes for compatible kernels
+-  kernelCompatible = kernel: kernel.kernelOlder "6.11";
++  kernelCompatible = kernel.kernelOlder "6.11";
++
++  latestCompatibleLinuxPackages = linuxKernel.packages.linux_6_10;
+ 
+   # this package should point to a version / git revision compatible with the latest kernel release
+   # IMPORTANT: Always use a tagged release candidate or commits from the

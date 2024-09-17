@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastly: 10.14.0 -> 10.14.1
-Date: Tue, 17 Sep 2024 06:19:31 +0000
-Message-ID: <342467.patch.c72443544014@nixpkgs.nixlore.dev>
-In-Reply-To: <342467@nixpkgs.nixlore.dev>
-References: <342467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] power-profiles-daemon: update homepage url
+Date: Tue, 17 Sep 2024 06:19:39 +0000
+Message-ID: <342219.merged.1726553979@nixpkgs.nixlore.dev>
+In-Reply-To: <342219@nixpkgs.nixlore.dev>
+References: <342219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342467/commits/c724435440145459d6cb72adf88444d6041b77a2
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342219
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9288b05f5db7bca67dd65153cb3968b78c5a39e3)
----
- pkgs/misc/fastly/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/misc/fastly/default.nix b/pkgs/misc/fastly/default.nix
-index e656d68d6356..abeda56f5165 100644
---- a/pkgs/misc/fastly/default.nix
-+++ b/pkgs/misc/fastly/default.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule rec {
-   pname = "fastly";
--  version = "10.14.0";
-+  version = "10.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "fastly";
-     repo = "cli";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-bYxA/+bzbam7fT9kAPZ7W5gLDu8l5vowL26OrD+qlCA=";
-+    hash = "sha256-7awNvXlumeY6GXB91rUs8/rWIon0ig3C6S11fBdRj6Y=";
-     # The git commit is part of the `fastly version` original output;
-     # leave that output the same in nixpkgs. Use the `.git` directory
-     # to retrieve the commit SHA, and remove the directory afterwards,
+Merged into master as 58c41ea50f8d1c898a339df11bc8b4cccdebb049.

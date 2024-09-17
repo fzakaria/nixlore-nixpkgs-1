@@ -1,62 +1,15 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] duckdb: 1.0.0 -> 1.1.1
-Date: Tue, 17 Sep 2024 15:17:57 +0000
-Message-ID: <341169.c2356209555@nixpkgs.nixlore.dev>
-In-Reply-To: <341169@nixpkgs.nixlore.dev>
-References: <341169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gnu-cobol: move to pkgs/by-name, rename to gnucobol, nixfmt, add NIST test suite
+Date: Tue, 17 Sep 2024 15:37:47 +0000
+Message-ID: <341303.c2356276868@nixpkgs.nixlore.dev>
+In-Reply-To: <341303@nixpkgs.nixlore.dev>
+References: <341303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341169#issuecomment-2356209555
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341303#issuecomment-2356276868
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341169` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  18 packages failed to build:
-
-- python311Packages.duckdb-engine
-- python311Packages.duckdb-engine.dist
-- python311Packages.graphrag
-- python311Packages.graphrag.dist
-- python311Packages.jupysql
-- python311Packages.jupysql.dist
-- python311Packages.lancedb
-- python311Packages.lancedb.dist
-- python311Packages.pylance
-- python311Packages.pylance.dist
-- python312Packages.duckdb-engine
-- python312Packages.duckdb-engine.dist
-- python312Packages.graphrag
-- python312Packages.graphrag.dist
-- python312Packages.lancedb
-- python312Packages.lancedb.dist
-- python312Packages.pylance
-- python312Packages.pylance.dist
-
-  23 packages built:
-
-- azure-cli-extensions.rdbms-connect
-- azure-cli-extensions.rdbms-connect.dist
-- duckdb
-- duckdb.dev
-- duckdb.lib
-- mycli
-- mycli.dist
-- python311Packages.datafusion
-- python311Packages.datafusion.dist
-- python311Packages.duckdb
-- python311Packages.duckdb.dist
-- python311Packages.ibis-framework
-- python311Packages.ibis-framework.dist
-- python311Packages.sqlglot
-- python311Packages.sqlglot.dist
-- python312Packages.datafusion
-- python312Packages.datafusion.dist
-- python312Packages.duckdb
-- python312Packages.duckdb.dist
-- python312Packages.ibis-framework
-- python312Packages.ibis-framework.dist
-- python312Packages.sqlglot
-- python312Packages.sqlglot.dist
+Thanks for the suggestion, @lovesegfault. I split up some changes in that PR into separate commits, so instead of cherry-picking, I adjusted the author field of the new commits. I hope this is a suitable approach, as I very much want to ensure that appropriate credit due is accounted for.

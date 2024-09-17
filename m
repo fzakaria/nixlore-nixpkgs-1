@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.python-calamine: add missing dependency libiconv
-Date: Tue, 17 Sep 2024 15:15:03 +0000
-Message-ID: <342563.c2356198443@nixpkgs.nixlore.dev>
+Date: Tue, 17 Sep 2024 15:17:03 +0000
+Message-ID: <342563.c2356206108@nixpkgs.nixlore.dev>
 In-Reply-To: <342563@nixpkgs.nixlore.dev>
 References: <342563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342563#issuecomment-2356198443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342563#issuecomment-2356206108
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 342563` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 342563` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   22 packages built:
 

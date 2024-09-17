@@ -1,17 +1,18 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicle-explorer: init at 0.17.0
-Date: Tue, 17 Sep 2024 15:23:22 +0000
-Message-ID: <342164.r2310094543@nixpkgs.nixlore.dev>
-In-Reply-To: <342164@nixpkgs.nixlore.dev>
-References: <342164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] framework-laptop-kmod: 0-unstable-2024-01-02 -> 0-unstable-2024-09-15
+Date: Tue, 17 Sep 2024 15:45:50 +0000
+Message-ID: <342294.c2356302694@nixpkgs.nixlore.dev>
+In-Reply-To: <342294@nixpkgs.nixlore.dev>
+References: <342294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342164#pullrequestreview-2310094543
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342294#issuecomment-2356302694
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+> Getting this as an issue with `pkgs.linuxPackages_latest` now referring to kernel 6.11 on stable, would love to see this merged.
+
+Exactly, let's merge this.

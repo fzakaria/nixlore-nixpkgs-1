@@ -1,13 +1,13 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/xen: refactor dom0 configuration
-Date: Tue, 17 Sep 2024 21:20:27 +0000
-Message-ID: <324911.rc1764030440@nixpkgs.nixlore.dev>
+Date: Tue, 17 Sep 2024 21:20:49 +0000
+Message-ID: <324911.rc1764030787@nixpkgs.nixlore.dev>
 In-Reply-To: <324911.rc1764008592@nixpkgs.nixlore.dev>
 References: <324911@nixpkgs.nixlore.dev> <324911.rc1764008592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324911#discussion_r1764030440
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324911#discussion_r1764030787
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        assertion = config.boot.loader.grub.enable -> !config.boot.loader.grub.enableEfi;
 > +        message = "Booting Xen on legacy BIOS systems has been deprecated.";
 
-Wait, grub.enable can't be true, because we already have this assertion, that only works when systemd-boot is used:
-```nix
-        assertion = config.boot.loader.systemd-boot.enable || (config.boot ? lanzaboote) && config.boot.lanzaboote.enable;
-```
+The GRUB builder for Xen is broken, and should not be used.
+
+However, I also want the assertion to be smart enough to tell BIOS users that Xen is not supported on BIOS, and to tell GRUB-efi users to use `systemd-boot` / Lanzaboote.

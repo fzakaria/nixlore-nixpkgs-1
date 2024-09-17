@@ -1,15 +1,20 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package: go-neb: it's been discontinued
-Date: Tue, 17 Sep 2024 23:50:47 +0000
-Message-ID: <342663.c2357216215@nixpkgs.nixlore.dev>
-In-Reply-To: <342663@nixpkgs.nixlore.dev>
-References: <342663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnet: add packages.lock.json support
+Date: Tue, 17 Sep 2024 23:51:20 +0000
+Message-ID: <342670.r2311358590@nixpkgs.nixlore.dev>
+In-Reply-To: <342670@nixpkgs.nixlore.dev>
+References: <342670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342663#issuecomment-2357216215
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342670#pullrequestreview-2311358590
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not neccessarily against a removal but I am currently using this very successfully for alertmanager notifications and would appreciate finding an alternative before we drop it. 😆
+I'll try to find some time to look into this in more detail.  It seems like a good idea.
+
+- does the lock file contain all dependencies for all RIDs we might want to build?
+- does it contain dependencies that might also be in `dotnet-sdk.packages`?
+
+Cc: @NixOS/dotnet

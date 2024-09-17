@@ -1,15 +1,46 @@
-From: "zilti" <zilti@users.noreply.github.com>
+From: "Sean Buckley" <sean.bck@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_049/100]_[Backport_release-24.05]_mbedtls:_3.6.0_->_3.6.?= =?utf-8?q?1,_mbedtls=5F2:_2.28.8_-=E2=80=A6?=
-Date: Tue, 17 Sep 2024 11:26:17 +0000
-Message-ID: <342513.patch.0f3e959e2b54@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] brave: 1.69.153 -> 1.69.162
+Date: Tue, 17 Sep 2024 11:26:18 +0000
+Message-ID: <342513.patch.cb10bebd311b@nixpkgs.nixlore.dev>
 In-Reply-To: <342513@nixpkgs.nixlore.dev>
 References: <342513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342513/commits/0f3e959e2b5488d94cf886a42a208c1155d11a47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342513/commits/cb10bebd311b49c92ff12301723a49a94c89258f
 X-GitHub-Login: zilti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 0f3e959e2b5488d94cf886a42a208c1155d11a47 is a merge and has no patch of its own.]
+https://community.brave.com/t/release-channel-1-69-162/566686
+(cherry picked from commit 2ae2daf06948b36babe5ca232e9bcc61942994ad)
+---
+ pkgs/applications/networking/browsers/brave/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
+index e73772ce4155..caddc7e0be62 100644
+--- a/pkgs/applications/networking/browsers/brave/default.nix
++++ b/pkgs/applications/networking/browsers/brave/default.nix
+@@ -6,17 +6,17 @@ callPackage ./make-brave.nix (removeAttrs args [ "callPackage" ])
+     if stdenv.isAarch64 then
+       rec {
+         pname = "brave";
+-        version = "1.69.153";
++        version = "1.69.162";
+         url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_arm64.deb";
+-        hash = "sha256-4j5Byts8mawq3Z7pgVhtujE+RR/uOb5MIC4iip0GtEw=";
++        hash = "sha256-uG3I91XyuEn/ZFjlv84041ZTCslkC5XElag/4R7MBHc=";
+         platform = "aarch64-linux";
+       }
+     else if stdenv.isx86_64 then
+       rec {
+         pname = "brave";
+-        version = "1.69.153";
++        version = "1.69.162";
+         url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
+-        hash = "sha256-a5Hg7DoasbTQ7NOcx6XZ9zQosT5Y+TgQW5XCyYmIZDw=";
++        hash = "sha256-O8sf0sw6ljemNdSJwHyX2JjqQWEuKvSP9hj0H2VXQC8=";
+         platform = "x86_64-linux";
+       }
+     else

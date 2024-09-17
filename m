@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codeium: 1.14.15 -> 1.16.11
-Date: Tue, 17 Sep 2024 22:54:41 +0000
-Message-ID: <341730.merged.1726613681@nixpkgs.nixlore.dev>
-In-Reply-To: <341730@nixpkgs.nixlore.dev>
-References: <341730@nixpkgs.nixlore.dev>
+Subject: Re: Reaper's "Show REAPER resource path in finder/explorer" button is non-functional
+Date: Tue, 17 Sep 2024 23:42:29 +0000
+Message-ID: <341752.c2357209392@nixpkgs.nixlore.dev>
+In-Reply-To: <341752@nixpkgs.nixlore.dev>
+References: <341752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341730
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341752#issuecomment-2357209392
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3385d787246104ee021b4ec850d5dd18439400be.
+(I would ask for it to be committed but the forum registration is being strange so I don't think I can do it)

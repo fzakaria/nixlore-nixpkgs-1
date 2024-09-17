@@ -1,48 +1,52 @@
 From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] zfs_2_2: 2.2.4 -> 2.2.5
-Date: Tue, 17 Sep 2024 11:25:38 +0000
-Message-ID: <342513.patch.33cd2ebbc098@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] zfs-unstable: 2.2.4-unstable-2024-07-15 -> 2.2.5
+Date: Tue, 17 Sep 2024 11:25:39 +0000
+Message-ID: <342513.patch.0d62076169c8@nixpkgs.nixlore.dev>
 In-Reply-To: <342513@nixpkgs.nixlore.dev>
 References: <342513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342513/commits/33cd2ebbc098f25b356a1f2c6007dcba6f36245f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342513/commits/0d62076169c86d4f34cdb709c6d6293efa6e3e9e
 X-GitHub-Login: zilti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/openzfs/zfs/compare/zfs-2.2.4...zfs-2.2.5
+While not in the cherry-picked commit, this updates the Kernel version
+bits to match the state there. Essentially this squashes a few previous
+commits that have now-superfluous intermediate state.
 
-Changelog: https://github.com/openzfs/zfs/releases/tag/zfs-2.2.5
-
-(cherry picked from commit 8d0db928289e0d3fd8fbefad0a15b3e6c734fb2e)
+(cherry picked from commit fde7c3afb37e7a9d4be39e112b4b8f0bd6f75352)
 ---
- pkgs/os-specific/linux/zfs/2_2.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/zfs/unstable.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/zfs/2_2.nix b/pkgs/os-specific/linux/zfs/2_2.nix
-index 5873a73bf9db..9e3fde0780f0 100644
---- a/pkgs/os-specific/linux/zfs/2_2.nix
-+++ b/pkgs/os-specific/linux/zfs/2_2.nix
-@@ -15,12 +15,12 @@ callPackage ./generic.nix args {
+diff --git a/pkgs/os-specific/linux/zfs/unstable.nix b/pkgs/os-specific/linux/zfs/unstable.nix
+index eb1591e04632..59667d981319 100644
+--- a/pkgs/os-specific/linux/zfs/unstable.nix
++++ b/pkgs/os-specific/linux/zfs/unstable.nix
+@@ -14,15 +14,15 @@ callPackage ./generic.nix args {
    # this attribute is the correct one for this package.
-   kernelModuleAttribute = "zfs_2_2";
+   kernelModuleAttribute = "zfs_unstable";
    # check the release notes for compatible kernels
 -  kernelCompatible = kernel.kernelOlder "6.9";
-+  kernelCompatible = kernel.kernelOlder "6.10";
++  kernelCompatible = kernel.kernelOlder "6.11";
  
-   latestCompatibleLinuxPackages = linuxKernel.packages.linux_6_6;
+-  latestCompatibleLinuxPackages = linuxKernel.packages.linux_6_6;
++  latestCompatibleLinuxPackages = linuxKernel.packages.linux_6_10;
  
-   # this package should point to the latest release.
+   # this package should point to a version / git revision compatible with the latest kernel release
+   # IMPORTANT: Always use a tagged release candidate or commits from the
+   # zfs-<version>-staging branch, because this is tested by the OpenZFS
+   # maintainers.
 -  version = "2.2.4";
 +  version = "2.2.5";
+   # rev = "";
  
-   tests = [
-     nixosTests.zfs.installer
-@@ -29,5 +29,5 @@ callPackage ./generic.nix args {
- 
-   maintainers = with lib.maintainers; [ adamcstephens amarshall ];
+   isUnstable = true;
+@@ -30,5 +30,5 @@ callPackage ./generic.nix args {
+     nixosTests.zfs.unstable
+   ];
  
 -  hash = "sha256-SSp/1Tu1iGx5UDcG4j0k2fnYxK05cdE8gzfSn8DU5Z4=";
 +  hash = "sha256-BkwcNPk+jX8CXp5xEVrg4THof7o/5j8RY2SY6+IPNTg=";

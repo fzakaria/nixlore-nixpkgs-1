@@ -1,20 +1,26 @@
-From: "aos" <aos@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raffi: 0.4.0 -> 0.5.1
-Date: Tue, 17 Sep 2024 18:45:47 +0000
-Message-ID: <342392.rc1763731999@nixpkgs.nixlore.dev>
-In-Reply-To: <342392.rc1763321712@nixpkgs.nixlore.dev>
-References: <342392@nixpkgs.nixlore.dev> <342392.rc1763321712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] moq-relay: init at v0.6.2
+Date: Tue, 17 Sep 2024 18:46:03 +0000
+Message-ID: <342442.rc1763732238@nixpkgs.nixlore.dev>
+In-Reply-To: <342442.r2310579182@nixpkgs.nixlore.dev>
+References: <342442@nixpkgs.nixlore.dev> <342442.r2310579182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342392#discussion_r1763731999
-X-GitHub-Login: aos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342442#discussion_r1763732238
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/raffi/package.nix b/pkgs/by-name/ra/raffi/package.nix
-> @@ -8,16 +8,16 @@
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -5828,6 +5828,10 @@ with pkgs;
 >  
->  rustPlatform.buildRustPackage rec {
+>    mousetweaks = callPackage ../applications/accessibility/mousetweaks { };
+>  
+> +  moq-relay = callPackage ../by-name/mo/moq-relay/package.nix {
+> +    inherit libressl pkg-config;
+> +  };
+> +
 
-Good call - thanks. I'm going to send a PR for the fix since I can't amend this PR.
+IIRC, this isn't required for packages in ``by-name``.
+Feel free to correct me if I'm wrong tho :P

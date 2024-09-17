@@ -1,18 +1,25 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] verapdf: init at 1.26.2
-Date: Tue, 17 Sep 2024 12:13:02 +0000
-Message-ID: <342508.c2355551889@nixpkgs.nixlore.dev>
-In-Reply-To: <342508@nixpkgs.nixlore.dev>
-References: <342508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alpaca: 1.1.1 -> 2.0.2
+Date: Tue, 17 Sep 2024 12:14:07 +0000
+Message-ID: <342515.c2355555402@nixpkgs.nixlore.dev>
+In-Reply-To: <342515@nixpkgs.nixlore.dev>
+References: <342515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342508#issuecomment-2355551889
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342515#issuecomment-2355555402
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kilianar Can I use your desktop file definition and add you as a co-author?
-Edit: funny "race condition"
-
-Should I add you as a co-maintainer?
+```
+Traceback (most recent call last):
+  File "/nix/store/gqrsn8v42fjzlx1g206lsywlawrkm3dd-alpaca-2.0.2/share/Alpaca/alpaca/dialogs.py", line 328, in <lambda>
+    file_dialog.open(self, None, lambda file_dialog, result: attach_file_response(self, file_dialog, result))
+                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/gqrsn8v42fjzlx1g206lsywlawrkm3dd-alpaca-2.0.2/share/Alpaca/alpaca/dialogs.py", line 321, in attach_file_response
+    if file_type == 'image' and not self.verify_if_image_can_be_used():
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'AlpacaWindow' object has no attribute 'verify_if_image_can_be_used'
+```
+When trying to upload a file. This version should be skipped.

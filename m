@@ -1,15 +1,16 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] power-profiles-daemon: update homepage url
-Date: Tue, 17 Sep 2024 06:19:39 +0000
-Message-ID: <342219.merged.1726553979@nixpkgs.nixlore.dev>
-In-Reply-To: <342219@nixpkgs.nixlore.dev>
-References: <342219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tinygrad: 0.9.0 -> 0.9.2
+Date: Tue, 17 Sep 2024 06:19:47 +0000
+Message-ID: <342231.c2354626845@nixpkgs.nixlore.dev>
+In-Reply-To: <342231@nixpkgs.nixlore.dev>
+References: <342231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342219
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342231#issuecomment-2354626845
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58c41ea50f8d1c898a339df11bc8b4cccdebb049.
+According to upstream, files under `extra/` are not considered as conventional tests and should not be included in the test suite.
+I then dropped the related patches and references to `extra` in the derivation.

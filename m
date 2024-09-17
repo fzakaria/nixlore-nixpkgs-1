@@ -1,43 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "srd424" <srd424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.tencentcloud-sdk-python: 3.0.1232 -> 3.0.1233
-Date: Tue, 17 Sep 2024 21:29:44 +0000
-Message-ID: <342649.patch.a558d61ae5a2@nixpkgs.nixlore.dev>
-In-Reply-To: <342649@nixpkgs.nixlore.dev>
-References: <342649@nixpkgs.nixlore.dev>
+Subject: seabios: build non-CSM version for use by incus, lxd, etc?
+Date: Tue, 17 Sep 2024 21:31:08 +0000
+Message-ID: <342650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342649/commits/a558d61ae5a26af4ebf496b1627ce80d78b40799
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342650
+X-GitHub-Login: srd424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/refs/tags/3.0.1232...3.0.1233
+#291963 removed CSM support from OVMF because upstream had removed/deprecated it. However we currently only seem to build a CSM-compatible version of seabios, which is of no use now OVMF will not use it. Could we build a normal non-CSM version instead for use by incus, lxd, and any other packages that don't grab a prebuilt version from somewhere?
 
-Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.0.1233/CHANGELOG.md
+This seems to be the config that incus upstream uses for their debian / ubuntu packages:
+https://github.com/zabbly/incus/blob/032a0da6f606c53e393cd98b952582bde1507462/.github/workflows/builds.yml#L455-L468
+(though note apparent typo of `>` instead of `>>` on one line)
+
+@AndersonTorres @adamcstephens @RaitoBezarius
+
 ---
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index 794d11c090a3..72deddbe1421 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "tencentcloud-sdk-python";
--  version = "3.0.1232";
-+  version = "3.0.1233";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
-     rev = "refs/tags/${version}";
--    hash = "sha256-aPqhdOJH+cOqohf6zvo5X5nf+Kb6HLZ+UCc3SQ13C6w=";
-+    hash = "sha256-PGchoNGaynhKSRxWtW/vV6q1+9mZFTqNOi8hksbIlw0=";
-   };
- 
-   build-system = [ setuptools ];
+GitHub: https://github.com/NixOS/nixpkgs/issues/342650

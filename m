@@ -1,49 +1,76 @@
-From: "therishidesai" <therishidesai@users.noreply.github.com>
+From: "Rishi Desai" <rishi@saronic.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] moq-relay: init at v0.6.0
-Date: Tue, 17 Sep 2024 17:40:44 +0000
-Message-ID: <342588@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] moq-relay: init at v0.6.0
+Date: Tue, 17 Sep 2024 17:40:45 +0000
+Message-ID: <342588.patch.cc2159ffd498@nixpkgs.nixlore.dev>
+In-Reply-To: <342588@nixpkgs.nixlore.dev>
+References: <342588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342588/commits/cc2159ffd498cf1bb9fc1d28b59fd8c7b5ccff21
 X-GitHub-Login: therishidesai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add the moq-relay rust project to run a Media over QUIC relay server.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mo/moq-relay/package.nix | 35 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  4 +++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/mo/moq-relay/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342588
-base-commit: f2c38f7cfc3a40d172699400a8294751ebfbd1c9
+diff --git a/pkgs/by-name/mo/moq-relay/package.nix b/pkgs/by-name/mo/moq-relay/package.nix
+new file mode 100644
+index 000000000000..055b5fc052e9
+--- /dev/null
++++ b/pkgs/by-name/mo/moq-relay/package.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  libressl,
++  pkg-config,
++  rustPlatform,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "moq-relay";
++  version = "0.6.0";
++
++  src = fetchFromGitHub {
++    owner = "kixelated";
++    repo = "moq-rs";
++    rev = "moq-relay-v${version}";
++    hash = "sha256-J9f+opePgvtsi7LfK7cH0kScB5xfZttY0Nrg89cypMs=";
++  };
++
++  cargoHash = "sha256-34bvlV7IJ0bn6Ghr6qH8Yh08xt2v17Mnj2Ej0h1pHM4=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ libressl ];
++
++  meta = with lib; {
++    description = "Media Over QUIC relay server";
++    mainProgram = "moq-relay";
++    homepage = "https://quic.video/";
++    license = licenses.asl20;
++    changelog = "https://github.com/kixelated/moq-rs/releases/tag/moq-relay-v${version}";
++    maintainers = with maintainers; [ therishidesai ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6bdcb54718e7..4be771e91b40 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5828,6 +5828,10 @@ with pkgs;
+ 
+   mousetweaks = callPackage ../applications/accessibility/mousetweaks { };
+ 
++  moq-relay = callPackage ../by-name/mo/moq-relay/package.nix {
++    inherit libressl pkg-config;
++  };
++
+   mp3blaster = callPackage ../applications/audio/mp3blaster { };
+ 
+   mp3cat = callPackage ../tools/audio/mp3cat { };

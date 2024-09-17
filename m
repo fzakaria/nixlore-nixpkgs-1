@@ -1,35 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mujoco: 3.2.2 -> 3.2.3
-Date: Tue, 17 Sep 2024 06:30:36 +0000
-Message-ID: <342456.c2354643756@nixpkgs.nixlore.dev>
-In-Reply-To: <342456@nixpkgs.nixlore.dev>
-References: <342456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.fiona: 1.10.0 -> 1.10.1
+Date: Tue, 17 Sep 2024 06:31:30 +0000
+Message-ID: <342404.r2308491094@nixpkgs.nixlore.dev>
+In-Reply-To: <342404@nixpkgs.nixlore.dev>
+References: <342404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342456#issuecomment-2354643756
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342404#pullrequestreview-2308491094
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 342456` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  17 packages marked as broken and skipped:
+Change looks good to me.
 
-- mujoco
-- python311Packages.dm-control
-- python311Packages.dm-control.dist
-- python311Packages.mujoco
-- python311Packages.mujoco.dist
-- python311Packages.shimmy
-- python311Packages.shimmy.dist
-- python311Packages.torchrl
-- python311Packages.torchrl.dist
-- python312Packages.dm-control
-- python312Packages.dm-control.dist
-- python312Packages.mujoco
-- python312Packages.mujoco.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

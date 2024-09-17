@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/services.cloudflared: fix syntax errors
-Date: Tue, 17 Sep 2024 22:43:17 +0000
-Message-ID: <342585.merged.1726612997@nixpkgs.nixlore.dev>
-In-Reply-To: <342585@nixpkgs.nixlore.dev>
-References: <342585@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_python312Packages.std2_2023-10-07_=E2=86=92?= =?utf-8?q?_2024-09-01?=
+Date: Tue, 17 Sep 2024 23:38:10 +0000
+Message-ID: <342590.closed.1726616290@nixpkgs.nixlore.dev>
+In-Reply-To: <342590@nixpkgs.nixlore.dev>
+References: <342590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342585
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342590
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87902f3613625a8beb860fe33d12f42cdecdcb4c.
+Closed.

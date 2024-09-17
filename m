@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "greed-d" <greed-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tocpdf: init at 0.3.3
-Date: Mon, 16 Sep 2024 00:22:49 +0000
-Message-ID: <319145.merged.1726446169@nixpkgs.nixlore.dev>
-In-Reply-To: <319145@nixpkgs.nixlore.dev>
-References: <319145@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_tokyonight-gtk-theme_unstable-2023-05-31_?= =?utf-8?q?=E2=86=92_unstable-2024-06-12?=
+Date: Tue, 17 Sep 2024 04:01:15 +0000
+Message-ID: <319382.c2354457667@nixpkgs.nixlore.dev>
+In-Reply-To: <319382@nixpkgs.nixlore.dev>
+References: <319382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319145
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319382#issuecomment-2354457667
+X-GitHub-Login: greed-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7226dd4070a1466961a99db78a676d6cf885d176.
+Any update on this?

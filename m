@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nsc: 2.8.8 -> 2.8.9
-Date: Tue, 17 Sep 2024 19:52:43 +0000
-Message-ID: <342066.merged.1726602763@nixpkgs.nixlore.dev>
-In-Reply-To: <342066@nixpkgs.nixlore.dev>
-References: <342066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] workout-tracker: add assets
+Date: Tue, 17 Sep 2024 19:52:54 +0000
+Message-ID: <342510.merged.1726602774@nixpkgs.nixlore.dev>
+In-Reply-To: <342510@nixpkgs.nixlore.dev>
+References: <342510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342066
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342510
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3dd3008e4f0e26fc754e42cdfa57e3110578d158.
+Merged into release-24.05 as 9fd525fa188ac32d4f634eed877b1e39c2b78ad4.

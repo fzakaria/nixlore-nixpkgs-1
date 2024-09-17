@@ -1,48 +1,35 @@
 From: "Raphael Robatsch" <raphael-git@tapesoftware.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] mbedtls: 3.6.0 -> 3.6.1
-Date: Tue, 17 Sep 2024 11:26:10 +0000
-Message-ID: <342513.patch.eff8fa7c4855@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] mbedtls_2: 2.28.8 -> 2.28.9
+Date: Tue, 17 Sep 2024 11:26:11 +0000
+Message-ID: <342513.patch.bf24ba2812a6@nixpkgs.nixlore.dev>
 In-Reply-To: <342513@nixpkgs.nixlore.dev>
 References: <342513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342513/commits/eff8fa7c48553a54f5494a200aac8eb7dc0bc421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342513/commits/bf24ba2812a6a2961cdd77abb66edfd1530aed13
 X-GitHub-Login: zilti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Mbed-TLS/mbedtls/releases/tag/mbedtls-3.6.1
-Fixes CVE-2024-45157, CVE-2024-45158, CVE-2024-45159
+Changelog: https://github.com/Mbed-TLS/mbedtls/releases/tag/mbedtls-2.28.9
+Fixes CVE-2024-45157
 
-(cherry picked from commit e15a8972864d48442ae298646f74da3a2e019c68)
+(cherry picked from commit a1452a97701fb582019c72a8c213b6cc12c0e5dd)
 ---
- pkgs/development/libraries/mbedtls/3.nix | 18 +++---------------
- 1 file changed, 3 insertions(+), 15 deletions(-)
+ pkgs/development/libraries/mbedtls/2.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/mbedtls/3.nix b/pkgs/development/libraries/mbedtls/3.nix
-index d672e218f577..f8f53522db13 100644
---- a/pkgs/development/libraries/mbedtls/3.nix
-+++ b/pkgs/development/libraries/mbedtls/3.nix
-@@ -1,18 +1,6 @@
--{ callPackage
--, fetchpatch
--}:
-+{ callPackage }:
+diff --git a/pkgs/development/libraries/mbedtls/2.nix b/pkgs/development/libraries/mbedtls/2.nix
+index 42fb6edae78f..1d0291552713 100644
+--- a/pkgs/development/libraries/mbedtls/2.nix
++++ b/pkgs/development/libraries/mbedtls/2.nix
+@@ -1,6 +1,6 @@
+ { callPackage }:
  
  callPackage ./generic.nix {
--  version = "3.6.0";
--  hash = "sha256-tCwAKoTvY8VCjcTPNwS3DeitflhpKHLr6ygHZDbR6wQ=";
--
--  patches = [
--    # https://github.com/Mbed-TLS/mbedtls/pull/9000
--    # Remove at next version update
--    (fetchpatch {
--      name = "fix-darwin-memcpy-error.patch";
--      url = "https://github.com/Mbed-TLS/mbedtls/commit/b32d7ae0fee2f906be59780b42a0cd4468a39bd1.patch";
--      hash = "sha256-BTkJs9NEkCl+/Q8EwB/LW9uwF95jQOKWmoCK4B/7/sU=";
--    })
--  ];
-+  version = "3.6.1";
-+  hash = "sha256-SVWz2uOvGIplnBr4g6nwfxKMWVpzdZjusseAhw6GOJ8=";
+-  version = "2.28.8";
+-  hash = "sha256-A1DYZrvJ8SRujroVwqPfcTOSgLnT5xRat/RVdq2fL/o=";
++  version = "2.28.9";
++  hash = "sha256-/Bm05CvS9t7WSh4qoMconCaD7frlmA/H9YDyJOuGuFE=";
  }

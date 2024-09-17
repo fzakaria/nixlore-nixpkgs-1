@@ -1,15 +1,15 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] gitlab: 17.2.4 -> 17.2.5
-Date: Tue, 17 Sep 2024 01:30:34 +0000
-Message-ID: <341502.merged.1726536634@nixpkgs.nixlore.dev>
-In-Reply-To: <341502@nixpkgs.nixlore.dev>
-References: <341502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.gpy: 1.13.1 -> 1.13.2
+Date: Tue, 17 Sep 2024 02:15:21 +0000
+Message-ID: <341238.c2354370546@nixpkgs.nixlore.dev>
+In-Reply-To: <341238@nixpkgs.nixlore.dev>
+References: <341238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341502
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341238#issuecomment-2354370546
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as fda9a0a93f1dd8a07ce776ad47e1e9983a870abd.
+FP to keep up with `HEAD`

@@ -1,47 +1,64 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/home-assistant: hard to compose `package` with an overriden Python interpreter and `customComponents` options
-Date: Tue, 17 Sep 2024 11:22:34 +0000
-Message-ID: <341366.c2355406555@nixpkgs.nixlore.dev>
-In-Reply-To: <341366@nixpkgs.nixlore.dev>
-References: <341366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] duckdb: 1.0.0 -> 1.1.1
+Date: Tue, 17 Sep 2024 12:57:27 +0000
+Message-ID: <341169.c2355695033@nixpkgs.nixlore.dev>
+In-Reply-To: <341169@nixpkgs.nixlore.dev>
+References: <341169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341366#issuecomment-2355406555
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341169#issuecomment-2355695033
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How would one add custom packages in this case?
+Result of `nixpkgs-review pr 341169` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The "function" form of the option should not limit you from including components that are not part of the set that function receives. E.g.:
+  18 packages failed to build:
 
-```nix
-{ lib, pkgs, ... }:
-let
-  home-assistant = pkgs.home-assistant.override {
-    python312 = pkgs.python312Full;
-  };
-  # Build custom components with the overridden Home Assistant,
-  # avoid conflicting Pythons.
-  haCallPackage = lib.callPackageWith (pkgs // home-assistant.python.pkgs // {
-    buildHomeAssistantComponent = pkgs.buildHomeAssistantComponent.override {
-      inherit home-assistant;
-    };
-    callPackage = haCallPackage;
-  });
-  my-custom-component = haCallPackage ./my-custom-component.nix { };
-in
-{
-  services.home-assistant = {
-    enable = true;
-    customComponents = hc: [
-      hc.some-component
-      my-custom-component
-    ];
-    package = home-assistant;
-  };
-}
-```
+- python311Packages.duckdb-engine
+- python311Packages.duckdb-engine.dist
+- python311Packages.graphrag
+- python311Packages.graphrag.dist
+- python311Packages.jupysql
+- python311Packages.jupysql.dist
+- python311Packages.lancedb
+- python311Packages.lancedb.dist
+- python311Packages.pylance
+- python311Packages.pylance.dist
+- python312Packages.duckdb-engine
+- python312Packages.duckdb-engine.dist
+- python312Packages.graphrag
+- python312Packages.graphrag.dist
+- python312Packages.lancedb
+- python312Packages.lancedb.dist
+- python312Packages.pylance
+- python312Packages.pylance.dist
 
-It just means that if you're overriding HA's Python interpreter, you still need to do the whole thing where you override what `home-assistant` you're building the component with.
+  25 packages built:
+
+- azure-cli-extensions.rdbms-connect
+- azure-cli-extensions.rdbms-connect.dist
+- duckdb
+- duckdb.dev
+- duckdb.lib
+- mycli
+- mycli.dist
+- python311Packages.datafusion
+- python311Packages.datafusion.dist
+- python311Packages.duckdb
+- python311Packages.duckdb.dist
+- python311Packages.ibis-framework
+- python311Packages.ibis-framework.dist
+- python311Packages.sqlglot
+- python311Packages.sqlglot.dist
+- python312Packages.datafusion
+- python312Packages.datafusion.dist
+- python312Packages.duckdb
+- python312Packages.duckdb.dist
+- python312Packages.ibis-framework
+- python312Packages.ibis-framework.dist
+- python312Packages.sqlglot
+- python312Packages.sqlglot.dist
+- sbclPackages.duckdb
+- vimPlugins.nvim-dbee

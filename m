@@ -1,15 +1,15 @@
 From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] Merge staging-next into staging
-Date: Tue, 17 Sep 2024 21:40:34 +0000
-Message-ID: <342653.patch.50b103c35a02@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] Merge staging-next into staging
+Date: Tue, 17 Sep 2024 21:40:35 +0000
+Message-ID: <342653.patch.4a1f411e5d59@nixpkgs.nixlore.dev>
 In-Reply-To: <342653@nixpkgs.nixlore.dev>
 References: <342653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342653/commits/50b103c35a0282a5140d1c14d919c2931d68d748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342653/commits/4a1f411e5d59b2deb2bdde9183d795d7caeecd77
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 50b103c35a0282a5140d1c14d919c2931d68d748 is a merge and has no patch of its own.]
+[nixlore: commit 4a1f411e5d59b2deb2bdde9183d795d7caeecd77 is a merge and has no patch of its own.]

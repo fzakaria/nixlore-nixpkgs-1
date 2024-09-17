@@ -1,17 +1,25 @@
-From: "ahuston-0" <ahuston-0@users.noreply.github.com>
+From: "therishidesai" <therishidesai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wpa_supplicant secretsFile changes wrt special characters
-Date: Tue, 17 Sep 2024 21:29:57 +0000
-Message-ID: <342140.c2356970735@nixpkgs.nixlore.dev>
-In-Reply-To: <342140@nixpkgs.nixlore.dev>
-References: <342140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] moq-relay: init at v0.6.2
+Date: Tue, 17 Sep 2024 21:34:50 +0000
+Message-ID: <342442.rc1764047218@nixpkgs.nixlore.dev>
+In-Reply-To: <342442.rc1763732238@nixpkgs.nixlore.dev>
+References: <342442@nixpkgs.nixlore.dev> <342442.rc1763732238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342140#issuecomment-2356970735
-X-GitHub-Login: ahuston-0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342442#discussion_r1764047218
+X-GitHub-Login: therishidesai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I need to test (super busy work week so it might take me a minute) but I'm reasonably sure I already tried that and it also failed.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -5828,6 +5828,10 @@ with pkgs;
+>  
+>    mousetweaks = callPackage ../applications/accessibility/mousetweaks { };
+>  
+> +  moq-relay = callPackage ../by-name/mo/moq-relay/package.nix {
+> +    inherit libressl pkg-config;
+> +  };
+> +
 
-Edit: let me see if I can get you a log when I quote it when I get home
+fixed

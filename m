@@ -1,15 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gimp: Fix AVIF/HEIC support
-Date: Tue, 17 Sep 2024 06:41:56 +0000
-Message-ID: <341914.merged.1726555316@nixpkgs.nixlore.dev>
-In-Reply-To: <341914@nixpkgs.nixlore.dev>
-References: <341914@nixpkgs.nixlore.dev>
+Subject: Re: [24.05] zfs.latestCompatibleLinuxPackages selects linux-libre; unable to load proprietary firmware
+Date: Tue, 17 Sep 2024 07:26:00 +0000
+Message-ID: <341867.c2354749513@nixpkgs.nixlore.dev>
+In-Reply-To: <341867@nixpkgs.nixlore.dev>
+References: <341867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341914
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341867#issuecomment-2354749513
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea15a9fbb4171f095068a3d40f4b068f3af46e90.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/non-free-firmware-not-loaded-after-update/52183/3

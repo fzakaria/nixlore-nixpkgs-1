@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Pharo: version update
-Date: Tue, 17 Sep 2024 11:46:49 +0000
-Message-ID: <342513.c2355474887@nixpkgs.nixlore.dev>
-In-Reply-To: <342513@nixpkgs.nixlore.dev>
-References: <342513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Chicken egg updates
+Date: Tue, 17 Sep 2024 11:47:10 +0000
+Message-ID: <342360.merged.1726573630@nixpkgs.nixlore.dev>
+In-Reply-To: <342360@nixpkgs.nixlore.dev>
+References: <342360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342513#issuecomment-2355474887
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342360
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mass ping, please resubmit.
+Merged into master as 06e78ca76feaa97082b905d330265d495eefc9f7.

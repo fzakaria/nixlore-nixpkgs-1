@@ -1,15 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-authentication-service: 0.10.0 -> 0.12.0
-Date: Tue, 17 Sep 2024 19:23:58 +0000
-Message-ID: <342301.c2356720342@nixpkgs.nixlore.dev>
-In-Reply-To: <342301@nixpkgs.nixlore.dev>
-References: <342301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snac2: 2.58 -> 2.59
+Date: Tue, 17 Sep 2024 19:24:47 +0000
+Message-ID: <342488.r2310659014@nixpkgs.nixlore.dev>
+In-Reply-To: <342488@nixpkgs.nixlore.dev>
+References: <342488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342301#issuecomment-2356720342
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342488#pullrequestreview-2310659014
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,20 +1,47 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresql: improve fake pg_config in default output
-Date: Tue, 17 Sep 2024 09:47:57 +0000
-Message-ID: <341421.r2309188509@nixpkgs.nixlore.dev>
-In-Reply-To: <341421@nixpkgs.nixlore.dev>
-References: <341421@nixpkgs.nixlore.dev>
+Subject: Re: nixos/home-assistant: hard to compose `package` with an overriden Python interpreter and `customComponents` options
+Date: Tue, 17 Sep 2024 11:22:34 +0000
+Message-ID: <341366.c2355406555@nixpkgs.nixlore.dev>
+In-Reply-To: <341366@nixpkgs.nixlore.dev>
+References: <341366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341421#pullrequestreview-2309188509
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341366#issuecomment-2355406555
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking good now, except for one remark.
-Currently testing the change.
+> How would one add custom packages in this case?
 
-If no further issues arise during testing, we can merge as soon as this is fixed.
+The "function" form of the option should not limit you from including components that are not part of the set that function receives. E.g.:
 
-Thank you for your work!
+```nix
+{ lib, pkgs, ... }:
+let
+  home-assistant = pkgs.home-assistant.override {
+    python312 = pkgs.python312Full;
+  };
+  # Build custom components with the overridden Home Assistant,
+  # avoid conflicting Pythons.
+  haCallPackage = lib.callPackageWith (pkgs // home-assistant.python.pkgs // {
+    buildHomeAssistantComponent = pkgs.buildHomeAssistantComponent.override {
+      inherit home-assistant;
+    };
+    callPackage = haCallPackage;
+  });
+  my-custom-component = haCallPackage ./my-custom-component.nix { };
+in
+{
+  services.home-assistant = {
+    enable = true;
+    customComponents = hc: [
+      hc.some-component
+      my-custom-component
+    ];
+    package = home-assistant;
+  };
+}
+```
+
+It just means that if you're overriding HA's Python interpreter, you still need to do the whole thing where you override what `home-assistant` you're building the component with.

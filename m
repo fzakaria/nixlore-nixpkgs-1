@@ -1,15 +1,23 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] curl-impersonate: 0.6.1 -> 0.7.0
-Date: Mon, 16 Sep 2024 17:51:40 +0000
-Message-ID: <333589.c2353548861@nixpkgs.nixlore.dev>
-In-Reply-To: <333589@nixpkgs.nixlore.dev>
-References: <333589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.codecompanion.nvim: init at 2024-10-09
+Date: Tue, 17 Sep 2024 09:22:49 +0000
+Message-ID: <334011.rc1762791533@nixpkgs.nixlore.dev>
+In-Reply-To: <334011.patch.e2b00fcccce4@nixpkgs.nixlore.dev>
+References: <334011@nixpkgs.nixlore.dev> <334011.patch.e2b00fcccce4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333589#issuecomment-2353548861
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334011#discussion_r1762791533
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh sorry, I messed up tracking the tag, it seemed to me that release was before curl bump. You are absolutely right, not worth the hassle.
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -341,6 +341,10 @@
+>      src = "${nodePackages."@yaegassy/coc-nginx"}/lib/node_modules/@yaegassy/coc-nginx";
+>    };
+>  
+> +  codecompanion-nvim = super.codecompanion-nvim.overrideAttrs {
+> +    dependencies = with self; [ curl plenary-nvim nvim-treesitter ];
+
+I would be surprised if this works, could you send a `nixpkgs-review` report?

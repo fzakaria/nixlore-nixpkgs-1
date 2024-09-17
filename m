@@ -1,10 +1,12 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] previewqt: adopt and modernize
-Date: Tue, 17 Sep 2024 17:23:08 +0000
-Message-ID: <342586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] previewqt: adopt and modernize
+Date: Tue, 17 Sep 2024 17:23:09 +0000
+Message-ID: <342586.patch.62030f7bdd6f@nixpkgs.nixlore.dev>
+In-Reply-To: <342586@nixpkgs.nixlore.dev>
+References: <342586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342586/commits/62030f7bdd6f395ebd8b999da4d743ce4654f7ca
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,146 @@ Content-Transfer-Encoding: 8bit
 
 - finalAttrs
 - strictDeps
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pr/previewqt/package.nix | 106 +++++++++++++++++---------
+ 1 file changed, 70 insertions(+), 36 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342586
-base-commit: d77ffb1e58b742fb77163d55c834a9cefbe7de3b
+diff --git a/pkgs/by-name/pr/previewqt/package.nix b/pkgs/by-name/pr/previewqt/package.nix
+index 82508c4df5d3..4014fa91050e 100644
+--- a/pkgs/by-name/pr/previewqt/package.nix
++++ b/pkgs/by-name/pr/previewqt/package.nix
+@@ -1,64 +1,98 @@
+ {
+   lib,
+-  vips,
+-  resvg,
+-  mpv,
+-  libraw,
+-  imagemagick,
+-  libdevil,
+-  stdenv,
+-  fetchFromGitLab,
+   cmake,
++  exiv2,
++  extra-cmake-modules,
++  fetchFromGitLab,
++  imagemagick,
+   libarchive,
++  libdevil,
++  libraw,
++  mpv,
++  pkg-config,
+   qt6Packages,
+-  extra-cmake-modules,
+-  exiv2,
++  resvg,
++  stdenv,
++  vips,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "previewqt";
+   version = "3.0";
+ 
+   src = fetchFromGitLab {
++    name = "previewqt-sources-${finalAttrs.version}";
+     owner = "lspies";
+     repo = "previewqt";
+-    rev = "refs/tags/v${version}";
++    rev = "refs/tags/v${finalAttrs.version}";
+     hash = "sha256-cDtqgezKGgSdhw8x1mM4cZ0H3SfUPEyWP6rRD+kRwXc=";
+   };
+ 
+-  # can't find qtquick3d
+-  strictDeps = false;
+-
+   nativeBuildInputs = [
+     cmake
+-    extra-cmake-modules
++    pkg-config
+     qt6Packages.wrapQtAppsHook
+   ];
+ 
+-  buildInputs = [
+-    exiv2
+-    imagemagick
+-    qt6Packages.poppler
+-    qt6Packages.qtmultimedia
+-    qt6Packages.qtquick3d
+-    qt6Packages.qtsvg
+-    qt6Packages.qttools
+-    qt6Packages.qtwebengine
+-    libarchive
+-    libdevil
+-    libraw
+-    mpv
+-    resvg
+-    vips
+-  ];
++  buildInputs =
++    [
++      exiv2
++      extra-cmake-modules
++      imagemagick
++      libarchive
++      libdevil
++      libraw
++      mpv
++      resvg
++      vips
++    ]
++    ++ [
++      qt6Packages.poppler
++      qt6Packages.qtmultimedia
++      qt6Packages.qtquick3d
++      qt6Packages.qtsvg
++      qt6Packages.qttools
++      qt6Packages.qtwebengine
++    ];
++
++  strictDeps = true;
+ 
+   meta = {
++    homepage = "https://previewqt.org/";
+     description = "Qt-based file previewer";
+-    homepage = "https://photoqt.org/previewqt";
+-    changelog = "https://gitlab.com/lspies/previewqt/-/blob/v${version}/CHANGELOG";
++    longDescription = ''
++      PhotoQt is an image viewer that provides a simple and uncluttered
++      interface. Yet, hidden beneath the surface awaits a large array of
++      features. Here are some of its main features (not an exhaustive
++      list). Suggestions for new features are always welcome.
++
++      - Support of ImageMagick/GraphicsMagick, Libraw, FreeImage, DevIL,
++        libvips, Poppler, libarchive, and video files.
++      - Touchscreen support
++      - Support for Motion Photos and Apple Live Photos
++      - Support for (partial) photo spheres and 360 degree panoramas using
++        equirectangular projection
++      - Explore images on an interactive map according to their embedded GPS
++        location
++      - Chromecast support
++      - Basic image manipulations
++      - Convert images between formats
++      - Keyboard and mouse shortcuts
++      - Upload images directly to imgur.com
++      - Set image as wallpaper directly from inside PhotoQt
++      - Slideshow feature
++      - Display Exif information (including tagging of faces)
++      - Detect and display bar codes and QR codes in images
++      - Thumbnail Cache
++      - System Tray Usage
++      - Command Line Options
++      - Several translations available (help wanted)
++      - and much more...
++    '';
++    changelog = "https://gitlab.com/lspies/previewqt/-/blob/v${finalAttrs.version}/CHANGELOG";
+     license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [ ];
+     mainProgram = "previewqt";
++    maintainers = with lib.maintainers; [ AndersonTorres ];
+     platforms = lib.platforms.linux;
+   };
+-}
++})

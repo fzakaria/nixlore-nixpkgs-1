@@ -1,50 +1,32 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "VeilSilence" <VeilSilence@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.awkward: 2.6.7 -> 2.6.8
-Date: Tue, 17 Sep 2024 12:50:04 +0000
-Message-ID: <342525.c2355670626@nixpkgs.nixlore.dev>
-In-Reply-To: <342525@nixpkgs.nixlore.dev>
-References: <342525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpt4all-cuda: fix CUDA initialization
+Date: Tue, 17 Sep 2024 12:51:14 +0000
+Message-ID: <342251.c2355674766@nixpkgs.nixlore.dev>
+In-Reply-To: <342251@nixpkgs.nixlore.dev>
+References: <342251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342525#issuecomment-2355670626
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342251#issuecomment-2355674766
+X-GitHub-Login: VeilSilence
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 342525` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> @VeilSilence Since you reported the original issue. Do you have a sec to test this? Lmk if you need an explanation on how to :)
 
-  32 packages built:
-
-- python311Packages.awkward
-- python311Packages.awkward-cpp
-- python311Packages.awkward-cpp.dist
-- python311Packages.awkward.dist
-- python311Packages.coffea
-- python311Packages.coffea.dist
-- python311Packages.correctionlib
-- python311Packages.correctionlib.dist
-- python311Packages.dask-awkward
-- python311Packages.dask-awkward.dist
-- python311Packages.mplhep
-- python311Packages.mplhep.dist
-- python311Packages.uproot
-- python311Packages.uproot.dist
-- python311Packages.vector
-- python311Packages.vector.dist
-- python312Packages.awkward
-- python312Packages.awkward-cpp
-- python312Packages.awkward-cpp.dist
-- python312Packages.awkward.dist
-- python312Packages.coffea
-- python312Packages.coffea.dist
-- python312Packages.correctionlib
-- python312Packages.correctionlib.dist
-- python312Packages.dask-awkward
-- python312Packages.dask-awkward.dist
-- python312Packages.mplhep
-- python312Packages.mplhep.dist
-- python312Packages.uproot
-- python312Packages.uproot.dist
-- python312Packages.vector
-- python312Packages.vector.dist
+```nix
+{
+  pkgs ?
+    import (fetchTarball {
+      url = "https://github.com/haras-unicorn/nixpkgs/archive/06c5b53ca56092bc65c2f6f30e31c8eeb87cbb7e.tar.gz";
+    }) {
+      config = {
+        allowUnfree = true;
+      };
+    },
+}:
+pkgs.mkShell {
+  buildInputs = [pkgs.gpt4all-cuda];
+}
+```
+I made this shell, and build/launched gpt4all inside shell. gpt4all see cuda device, so if my test is correct, this merge request indeed fix this issue.

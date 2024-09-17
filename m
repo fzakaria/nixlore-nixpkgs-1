@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "gwg313" <gwg313@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireworld: fix Wireworld.desktop exec value to match binary
-Date: Tue, 17 Sep 2024 16:15:22 +0000
-Message-ID: <342340.c2356370310@nixpkgs.nixlore.dev>
-In-Reply-To: <342340@nixpkgs.nixlore.dev>
-References: <342340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sesh: 2.1.0 -> 2.2.0
+Date: Tue, 17 Sep 2024 16:26:37 +0000
+Message-ID: <342465.c2356392185@nixpkgs.nixlore.dev>
+In-Reply-To: <342465@nixpkgs.nixlore.dev>
+References: <342465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342340#issuecomment-2356370310
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342465#issuecomment-2356392185
+X-GitHub-Login: gwg313
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, I quit nixpkgs and thus won't be reviewing this #323901
+@NixOS/nixpkgs-merge-bot merge

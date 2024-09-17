@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tippecanoe: 2.62.0 -> 2.62.2
-Date: Tue, 17 Sep 2024 13:53:29 +0000
-Message-ID: <342464.merged.1726581209@nixpkgs.nixlore.dev>
-In-Reply-To: <342464@nixpkgs.nixlore.dev>
-References: <342464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ikos: 3.2 -> 3.3
+Date: Tue, 17 Sep 2024 13:55:43 +0000
+Message-ID: <342417.c2355897648@nixpkgs.nixlore.dev>
+In-Reply-To: <342417@nixpkgs.nixlore.dev>
+References: <342417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342464
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342417#issuecomment-2355897648
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91a5f19e3c6a61aae84cc6bfee1cae84cac6fc73.
+Tested the program on a toy C++ example, works.

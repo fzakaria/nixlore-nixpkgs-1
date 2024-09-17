@@ -1,15 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.tensorflow-bin: Use CUDA 12, add Jetson support
-Date: Mon, 16 Sep 2024 17:29:50 +0000
-Message-ID: <334996.c2353507362@nixpkgs.nixlore.dev>
-In-Reply-To: <334996@nixpkgs.nixlore.dev>
-References: <334996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluez: 5.76 -> 5.77
+Date: Tue, 17 Sep 2024 20:36:22 +0000
+Message-ID: <334891.c2356874197@nixpkgs.nixlore.dev>
+In-Reply-To: <334891@nixpkgs.nixlore.dev>
+References: <334891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334996#issuecomment-2353507362
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334891#issuecomment-2356874197
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Superseded by #341994

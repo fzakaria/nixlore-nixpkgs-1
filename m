@@ -1,13 +1,13 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/xen: refactor dom0 configuration
-Date: Tue, 17 Sep 2024 21:22:26 +0000
-Message-ID: <324911.rc1764032163@nixpkgs.nixlore.dev>
+Date: Tue, 17 Sep 2024 21:23:22 +0000
+Message-ID: <324911.rc1764033026@nixpkgs.nixlore.dev>
 In-Reply-To: <324911.rc1764008592@nixpkgs.nixlore.dev>
 References: <324911@nixpkgs.nixlore.dev> <324911.rc1764008592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324911#discussion_r1764032163
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324911#discussion_r1764033026
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,16 @@ Content-Transfer-Encoding: 8bit
 > +        assertion = config.boot.loader.grub.enable -> !config.boot.loader.grub.enableEfi;
 > +        message = "Booting Xen on legacy BIOS systems has been deprecated.";
 
-I think systemd-boot assertion is enough, you can include statement about legacy boot/grub in here
+> Wait, grub.enable can't be true, because we already have this assertion, that only works when systemd-boot is used:
+> 
+> ```nix
+>         assertion = config.boot.loader.systemd-boot.enable || (config.boot ? lanzaboote) && config.boot.lanzaboote.enable;
+> ```
+
+Actually, I might just be overengineering things for no reason. By rephrasing the EFI assertion, it fits both use cases:
+```nix
+      {
+        assertion = config.boot.loader.systemd-boot.enable || (config.boot ? lanzaboote) && config.boot.lanzaboote.enable;
+        message = "Xen only supports booting on systemd-boot or Lanzaboote.";
+      }
+```

@@ -1,55 +1,71 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] open-web-calendar: init at 1.41, add module
-Date: Tue, 17 Sep 2024 11:55:26 +0000
-Message-ID: <342518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.flask-allowed-hosts: init at 1.1.2
+Date: Tue, 17 Sep 2024 11:55:27 +0000
+Message-ID: <342518.patch.27615bd44e7a@nixpkgs.nixlore.dev>
+In-Reply-To: <342518@nixpkgs.nixlore.dev>
+References: <342518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342518/commits/27615bd44e7aa2e34b235ba37119b5c731cd8578
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://open-web-calendar.quelltext.eu/
-
-Addresses https://github.com/ngi-nix/projects/issues/2081
-
-This is probably comparatively easy to review, as the module has little moving parts.
-
-A demo deployment is available at https://open-web-calendar.erictapen.name/
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../flask-allowed-hosts/default.nix           | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flask-allowed-hosts/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342518
-base-commit: 6e17454c31dde901565b848326de097b06dd0892
+diff --git a/pkgs/development/python-modules/flask-allowed-hosts/default.nix b/pkgs/development/python-modules/flask-allowed-hosts/default.nix
+new file mode 100644
+index 000000000000..0d50d9fda344
+--- /dev/null
++++ b/pkgs/development/python-modules/flask-allowed-hosts/default.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools,
++  flask,
++}:
++
++buildPythonPackage rec {
++  pname = "flask-allowed-hosts";
++  version = "1.1.2";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit version;
++    pname = "flask_allowed_hosts";
++    hash = "sha256-l25bZlJkOVI+S+HtAK22ZGULP95evx2NASA9ViIax7Q=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [ flask ];
++
++  pythonImportsCheck = [ "flask_allowed_hosts" ];
++
++  meta = with lib; {
++    description = "Flask extension that helps you limit access to your API endpoints";
++    homepage = "https://github.com/riad-azz/flask-allowedhosts";
++    license = licenses.mit;
++    maintainers = with maintainers; [ erictapen ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9e898838e9c6..7cbaa4b090f1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4600,6 +4600,8 @@ self: super: with self; {
+ 
+   flask-admin = callPackage ../development/python-modules/flask-admin { };
+ 
++  flask-allowed-hosts = callPackage ../development/python-modules/flask-allowed-hosts { };
++
+   flask-api = callPackage ../development/python-modules/flask-api { };
+ 
+   flask-appbuilder = callPackage ../development/python-modules/flask-appbuilder { };

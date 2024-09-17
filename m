@@ -1,12 +1,12 @@
 From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] ani-cli: only add the player to the PATH as a fallback, format, add diniamo as a maintainer
-Date: Tue, 17 Sep 2024 21:00:25 +0000
-Message-ID: <339034.rc1764011161@nixpkgs.nixlore.dev>
+Date: Tue, 17 Sep 2024 21:01:43 +0000
+Message-ID: <339034.rc1764012367@nixpkgs.nixlore.dev>
 In-Reply-To: <339034@nixpkgs.nixlore.dev>
 References: <339034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339034#discussion_r1764011161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339034#discussion_r1764012367
 X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,24 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/video/ani-cli/default.nix b/pkgs/applications/video/ani-cli/default.nix
 > @@ -1,63 +1,72 @@
 > [...]
-> +  runtimeInputs = [
-> +    gnugrep
-> +    gnused
-> +    curl
-> +    fzf
-> +    ffmpeg
-> +    aria2
-> +  ] ++ lib.optional chromecastSupport catt ++ lib.optional syncSupport syncplay;
+>      runHook preInstall
+>  
+>      install -Dm755 ani-cli $out/bin/ani-cli
+>  
+>      wrapProgram $out/bin/ani-cli \
+> -      --prefix PATH : ${lib.makeBinPath runtimeDependencies}
+> +      --prefix PATH : ${lib.makeBinPath finalAttrs.runtimeInputs} \
+> +      ${lib.optionalString (builtins.length players > 0) "--suffix PATH : ${lib.makeBinPath players}"}
 
-```suggestion
-  runtimeInputs = lib.flatten [
-    gnugrep
-    gnused
-    curl
-    fzf
-    ffmpeg
-    aria2
-    (lib.optional chromecastSupport calt)
-    (lib.optional syncSupport syncplay)
-  ];
-```
+Doesn't this break if all players are disabled due to the trailing `\`?

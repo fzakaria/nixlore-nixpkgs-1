@@ -1,80 +1,80 @@
-From: "Alex Tunstall" <alex@tunstall.xyz>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] haskell.compiler.ghc9*: fix rpath on aarch64-linux
-Date: Tue, 17 Sep 2024 11:06:31 +0000
-Message-ID: <342511.patch.cc7c9e218818@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] haskell.compiler.*: check that there are no references to stage0
+Date: Tue, 17 Sep 2024 11:06:32 +0000
+Message-ID: <342511.patch.a3431ee15d8b@nixpkgs.nixlore.dev>
 In-Reply-To: <342511@nixpkgs.nixlore.dev>
 References: <342511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342511/commits/cc7c9e21881898d242cb662ebaa2ad1fd356fb14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342511/commits/a3431ee15d8bb9cafa67ae2b97e576ea686c97d4
 X-GitHub-Login: AlexandreTunstall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In #339272, an elusive regression was found where the stage 2 binaries
-held a reference to the boot compiler in their rpath. This issue only
-affected GHC 9.6 versions built on aarch64-linux.
+This is a safeguard against a problem we had with 9.6. Unfortunately,
+since the cc wrapper emits `-L` and `-rpath` flags based on platform
+config (e.g. aarch64-unknown-linux), not platform role (e.g. build),
+stdenv itself doesn't prevent ghc from being linked against the boot
+compiler when building a native or cross-compiling GHC (since host ==
+build).
 
-For still unknown reason, this issue goes away when using a source built
-GHC instead of the binary GHC we derive from upstream's bindists.
-Knowing more would be great, obviously, but at least this issue goes
-away with GHC 9.8.*…
-
-Co-authored-by: sternenseemann <sternenseemann@systemli.org>
+With disallowedReferences, the build will fail if such a problem is
+re-introduced.
 ---
- pkgs/top-level/haskell-packages.nix | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+ pkgs/development/compilers/ghc/8.10.7.nix                   | 6 ++++++
+ pkgs/development/compilers/ghc/common-hadrian.nix           | 6 ++++++
+ .../development/compilers/ghc/common-make-native-bignum.nix | 6 ++++++
+ 3 files changed, 18 insertions(+)
 
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 2d54063e0074..168a1baaf851 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -270,6 +270,11 @@ in {
-           bb.packages.ghc928
-         else if stdenv.buildPlatform.isPower64 && stdenv.buildPlatform.isLittleEndian then
-           bb.packages.ghc928
-+        else if stdenv.buildPlatform.isAarch64 && stdenv.buildPlatform.isLinux then
-+          # For unknown reasons, compiling with a bindist GHC causes the final
-+          # GHC's rpaths to contain the boot compiler on aarch64-linux / GHC 9.6.*.
-+          # Note: Unclear if this is due to host or build aarch64-linux.
-+          bb.packages.ghc928
-         else
-           bb.packages.ghc924Binary;
-       inherit (buildPackages.python3Packages) sphinx;
-@@ -288,6 +293,11 @@ in {
-           bb.packages.ghc928
-         else if stdenv.buildPlatform.isPower64 && stdenv.buildPlatform.isLittleEndian then
-           bb.packages.ghc928
-+        else if stdenv.buildPlatform.isAarch64 && stdenv.buildPlatform.isLinux then
-+          # For unknown reasons, compiling with a bindist GHC causes the final
-+          # GHC's rpaths to contain the boot compiler on aarch64-linux / GHC 9.6.*.
-+          # Note: Unclear if this is due to host or build aarch64-linux.
-+          bb.packages.ghc928
-         else
-           bb.packages.ghc924Binary;
-       inherit (buildPackages.python3Packages) sphinx;
-@@ -306,6 +316,11 @@ in {
-           bb.packages.ghc928
-         else if stdenv.buildPlatform.isPower64 && stdenv.buildPlatform.isLittleEndian then
-           bb.packages.ghc928
-+        else if stdenv.buildPlatform.isAarch64 && stdenv.buildPlatform.isLinux then
-+          # For unknown reasons, compiling with a bindist GHC causes the final
-+          # GHC's rpaths to contain the boot compiler on aarch64-linux / GHC 9.6.*.
-+          # Note: Unclear if this is due to host or build aarch64-linux.
-+          bb.packages.ghc928
-         else
-           bb.packages.ghc924Binary;
-       inherit (buildPackages.python3Packages) sphinx;
-@@ -324,6 +339,11 @@ in {
-           bb.packages.ghc928
-         else if stdenv.buildPlatform.isPower64 && stdenv.buildPlatform.isLittleEndian then
-           bb.packages.ghc928
-+        else if stdenv.buildPlatform.isAarch64 && stdenv.buildPlatform.isLinux then
-+          # For unknown reasons, compiling with a bindist GHC causes the final
-+          # GHC's rpaths to contain the boot compiler on aarch64-linux / GHC 9.6.*.
-+          # Note: Unclear if this is due to host or build aarch64-linux.
-+          bb.packages.ghc928
-         else
-           bb.packages.ghc924Binary;
-       inherit (buildPackages.python3Packages) sphinx;
+diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
+index da6ec060ce03..21e19837757b 100644
+--- a/pkgs/development/compilers/ghc/8.10.7.nix
++++ b/pkgs/development/compilers/ghc/8.10.7.nix
+@@ -444,6 +444,12 @@ stdenv.mkDerivation (rec {
+   # For building runtime libs
+   depsBuildTarget = toolsForTarget;
+ 
++  # Prevent stage0 ghc from leaking into the final result. This was an issue
++  # with GHC 9.6.
++  disallowedReferences = [
++    bootPkgs.ghc
++  ];
++
+   buildInputs = [ perl bash ] ++ (libDeps hostPlatform);
+ 
+   depsTargetTarget = map lib.getDev (libDeps targetPlatform);
+diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+index f9c81dd4b203..ff22a07e9e4a 100644
+--- a/pkgs/development/compilers/ghc/common-hadrian.nix
++++ b/pkgs/development/compilers/ghc/common-hadrian.nix
+@@ -557,6 +557,12 @@ stdenv.mkDerivation ({
+     ncurses
+   ];
+ 
++  # Prevent stage0 ghc from leaking into the final result. This was an issue
++  # with GHC 9.6.
++  disallowedReferences = [
++    bootPkgs.ghc
++  ];
++
+   buildInputs = [ perl bash ] ++ (libDeps hostPlatform);
+ 
+   depsTargetTarget = map lib.getDev (libDeps targetPlatform);
+diff --git a/pkgs/development/compilers/ghc/common-make-native-bignum.nix b/pkgs/development/compilers/ghc/common-make-native-bignum.nix
+index 66e38154e979..29c68c8373d2 100644
+--- a/pkgs/development/compilers/ghc/common-make-native-bignum.nix
++++ b/pkgs/development/compilers/ghc/common-make-native-bignum.nix
+@@ -462,6 +462,12 @@ stdenv.mkDerivation (rec {
+   # For building runtime libs
+   depsBuildTarget = toolsForTarget;
+ 
++  # Prevent stage0 ghc from leaking into the final result. This was an issue
++  # with GHC 9.6.
++  disallowedReferences = [
++    bootPkgs.ghc
++  ];
++
+   buildInputs = [ perl bash ] ++ (libDeps hostPlatform);
+ 
+   depsTargetTarget = map lib.getDev (libDeps targetPlatform);

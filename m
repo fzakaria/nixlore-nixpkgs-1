@@ -1,25 +1,25 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] nextcloud28Packages: update
-Date: Tue, 17 Sep 2024 12:06:10 +0000
-Message-ID: <342521.patch.5ba6fc5dd54d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] nextcloud29Packages: update
+Date: Tue, 17 Sep 2024 12:06:11 +0000
+Message-ID: <342521.patch.1f148e3f128f@nixpkgs.nixlore.dev>
 In-Reply-To: <342521@nixpkgs.nixlore.dev>
 References: <342521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342521/commits/5ba6fc5dd54d026f6e5175e420803dedf7b030e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342521/commits/1f148e3f128fb649fb635bda6a95a6d65276591d
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/nextcloud/packages/28.json | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/servers/nextcloud/packages/29.json | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/servers/nextcloud/packages/28.json b/pkgs/servers/nextcloud/packages/28.json
-index 99905d159711..cecc9b7dea3b 100644
---- a/pkgs/servers/nextcloud/packages/28.json
-+++ b/pkgs/servers/nextcloud/packages/28.json
+diff --git a/pkgs/servers/nextcloud/packages/29.json b/pkgs/servers/nextcloud/packages/29.json
+index a5601194ab07..78450ca2f041 100644
+--- a/pkgs/servers/nextcloud/packages/29.json
++++ b/pkgs/servers/nextcloud/packages/29.json
 @@ -30,9 +30,9 @@
      ]
    },
@@ -33,17 +33,6 @@ index 99905d159711..cecc9b7dea3b 100644
      "description": "A library for all your recipes. It uses JSON files following the schema.org recipe format. To add a recipe to the collection, you can paste in the URL of the recipe, and the provided web page will be parsed and downloaded to whichever folder you specify in the app settings.",
      "homepage": "https://github.com/nextcloud/cookbook/",
      "licenses": [
-@@ -140,8 +140,8 @@
-     ]
-   },
-   "maps": {
--    "hash": "sha256-FmRhpPRpMnCHkJFaVvQuR6Y7Pd7vpP+tUVih919g/fQ=",
--    "url": "https://github.com/nextcloud/maps/releases/download/v1.4.0-1-nightly/maps-1.4.0-1-nightly.tar.gz",
-+    "hash": "sha256-BmXs6Oepwnm+Cviy4awm3S8P9AiJTt1BnAQNb4TxVYE=",
-+    "url": "https://github.com/nextcloud/maps/releases/download/v1.4.0/maps-1.4.0.tar.gz",
-     "version": "1.4.0",
-     "description": "**The whole world fits inside your cloud!**\n\n- **🗺 Beautiful map:** Using [OpenStreetMap](https://www.openstreetmap.org) and [Leaflet](https://leafletjs.com), you can choose between standard map, satellite, topographical, dark mode or even watercolor! 🎨\n- **⭐ Favorites:** Save your favorite places, privately! Sync with [GNOME Maps](https://github.com/nextcloud/maps/issues/30) and mobile apps is planned.\n- **🧭 Routing:** Possible using either [OSRM](http://project-osrm.org), [GraphHopper](https://www.graphhopper.com) or [Mapbox](https://www.mapbox.com).\n- **🖼 Photos on the map:** No more boring slideshows, just show directly where you were!\n- **🙋 Contacts on the map:** See where your friends live and plan your next visit.\n- **📱 Devices:** Lost your phone? Check the map!\n- **〰 Tracks:** Load GPS tracks or past trips. Recording with [PhoneTrack](https://f-droid.org/en/packages/net.eneiluj.nextcloud.phonetrack/) or [OwnTracks](https://owntracks.org) is planned.",
-     "homepage": "https://github.com/nextcloud/maps",
 @@ -210,9 +210,9 @@
      ]
    },
@@ -56,4 +45,17 @@ index 99905d159711..cecc9b7dea3b 100644
 +    "version": "7.2.3",
      "description": "A polls app, similar to Doodle/Dudle with the possibility to restrict access (members, certain groups/users, hidden and public).",
      "homepage": "https://github.com/nextcloud/polls",
+     "licenses": [
+@@ -240,9 +240,9 @@
+     ]
+   },
+   "registration": {
+-    "hash": "sha256-4MLNKwYx/3hqnrcF2TpTCKOMveWINvWo71aOXcBO79E=",
+-    "url": "https://github.com/nextcloud-releases/registration/releases/download/v2.4.0/registration-v2.4.0.tar.gz",
+-    "version": "2.4.0",
++    "hash": "sha256-LHrs6kCawIj7Te/OftUOEw8khgGnAP0nm9y/JaP8KkE=",
++    "url": "https://github.com/nextcloud-releases/registration/releases/download/v2.5.0/registration-v2.5.0.tar.gz",
++    "version": "2.5.0",
+     "description": "User registration\n\nThis app allows users to register a new account.\n\n# Features\n\n- Add users to a given group\n- Allow-list with email domains (including wildcard) to register with\n- Administrator will be notified via email for new user creation or require approval\n- Supports Nextcloud's Client Login Flow v1 and v2 - allowing registration in the mobile Apps and Desktop clients\n\n# Web form registration flow\n\n1. User enters their email address\n2. Verification link is sent to the email address\n3. User clicks on the verification link\n4. User is lead to a form where they can choose their username and password\n5. New account is created and is logged in automatically",
+     "homepage": "https://github.com/nextcloud/registration",
      "licenses": [

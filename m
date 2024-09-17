@@ -1,63 +1,59 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ocamlPackages.httpun-types: init at 0.2.0
-Date: Tue, 17 Sep 2024 15:18:40 +0000
-Message-ID: <342565.patch.50fb52b84540@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/3]_ocamlPackages.hpack:_0.11.0_=E2=86=92_0.13.0?=
+Date: Tue, 17 Sep 2024 15:18:41 +0000
+Message-ID: <342565.patch.7fb027869e7c@nixpkgs.nixlore.dev>
 In-Reply-To: <342565@nixpkgs.nixlore.dev>
 References: <342565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342565/commits/50fb52b84540b58c837b7a1ee250a9629896b162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342565/commits/7fb027869e7c19d1450e0183dd7d7b3e00f47a96
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/httpun/types.nix            | 24 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/httpun/types.nix
+ pkgs/development/ocaml-modules/h2/default.nix    | 4 ++--
+ pkgs/development/ocaml-modules/hpack/default.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/httpun/types.nix b/pkgs/development/ocaml-modules/httpun/types.nix
-new file mode 100644
-index 000000000000..f69535129a31
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/httpun/types.nix
-@@ -0,0 +1,24 @@
-+{ lib
-+, buildDunePackage
-+, fetchurl
-+, faraday
-+}:
-+
-+buildDunePackage rec {
-+  pname = "httpun-types";
-+  version = "0.2.0";
-+
-+  src = fetchurl {
-+    url = "https://github.com/anmonteiro/httpun/releases/download/${version}/httpun-${version}.tbz";
-+    hash = "sha256-os4n70yFro4cEAjR49Xok9ayEbk0WGod0pQvfbaHvSw=";
-+  };
-+
-+  propagatedBuildInputs = [ faraday ];
-+
-+  meta = {
-+    description = "Common HTTP/1.x types";
-+    homepage = "https://github.com/anmonteiro/httpun";
-+    license = lib.licenses.bsd3;
-+    maintainers = [ lib.maintainers.vbgl ];
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 51163610fe95..6cf16add6230 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -689,6 +689,8 @@ let
+diff --git a/pkgs/development/ocaml-modules/h2/default.nix b/pkgs/development/ocaml-modules/h2/default.nix
+index f65aeaf0e461..12aebd57774d 100644
+--- a/pkgs/development/ocaml-modules/h2/default.nix
++++ b/pkgs/development/ocaml-modules/h2/default.nix
+@@ -5,7 +5,7 @@
+ , faraday
+ , base64
+ , psq
+-, httpaf
++, httpun-types
+ , alcotest
+ , yojson
+ , hex
+@@ -34,7 +34,7 @@ buildDunePackage rec {
+     base64
+     psq
+     hpack
+-    httpaf
++    httpun-types
+   ];
  
-     httpaf-lwt-unix = callPackage ../development/ocaml-modules/httpaf/lwt-unix.nix { };
+   doCheck = true;
+diff --git a/pkgs/development/ocaml-modules/hpack/default.nix b/pkgs/development/ocaml-modules/hpack/default.nix
+index eb42f5158589..c6c52a38dffd 100644
+--- a/pkgs/development/ocaml-modules/hpack/default.nix
++++ b/pkgs/development/ocaml-modules/hpack/default.nix
+@@ -7,11 +7,11 @@
  
-+    httpun-types = callPackage ../development/ocaml-modules/httpun/types.nix { };
-+
-     hxd = callPackage ../development/ocaml-modules/hxd { };
+ buildDunePackage rec {
+   pname = "hpack";
+-  version = "0.11.0";
++  version = "0.13.0";
  
-     ### I ###
+   src = fetchurl {
+     url = "https://github.com/anmonteiro/ocaml-h2/releases/download/${version}/h2-${version}.tbz";
+-    hash = "sha256-GdXwazlgDurjzy7ekLpuMkCii8W+F/jl/IBv/WTHgFM=";
++    hash = "sha256-DYm28XgXUpTnogciO+gdW4P8Mbl1Sb7DTwQyo7KoBw8=";
+   };
+ 
+   minimalOCamlVersion = "4.08";

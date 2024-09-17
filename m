@@ -1,46 +1,48 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] brave: 1.69.153 -> 1.69.162
-Date: Tue, 17 Sep 2024 11:26:18 +0000
-Message-ID: <342513.patch.cb10bebd311b@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] pantalaimon: fix startup
+Date: Tue, 17 Sep 2024 11:26:19 +0000
+Message-ID: <342513.patch.8a55c7312e70@nixpkgs.nixlore.dev>
 In-Reply-To: <342513@nixpkgs.nixlore.dev>
 References: <342513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342513/commits/cb10bebd311b49c92ff12301723a49a94c89258f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342513/commits/8a55c7312e70099c3b8e74a0658eb51897dba421
 X-GitHub-Login: zilti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://community.brave.com/t/release-channel-1-69-162/566686
-(cherry picked from commit 2ae2daf06948b36babe5ca232e9bcc61942994ad)
+Fixes: ImportError: cannot import name GLib, introspection typelib not found
+(cherry picked from commit 750a94a55122cb65426d067c13f93c388de18702)
 ---
- pkgs/applications/networking/browsers/brave/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../instant-messengers/pantalaimon/default.nix         | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index e73772ce4155..caddc7e0be62 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -6,17 +6,17 @@ callPackage ./make-brave.nix (removeAttrs args [ "callPackage" ])
-     if stdenv.isAarch64 then
-       rec {
-         pname = "brave";
--        version = "1.69.153";
-+        version = "1.69.162";
-         url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_arm64.deb";
--        hash = "sha256-4j5Byts8mawq3Z7pgVhtujE+RR/uOb5MIC4iip0GtEw=";
-+        hash = "sha256-uG3I91XyuEn/ZFjlv84041ZTCslkC5XElag/4R7MBHc=";
-         platform = "aarch64-linux";
-       }
-     else if stdenv.isx86_64 then
-       rec {
-         pname = "brave";
--        version = "1.69.153";
-+        version = "1.69.162";
-         url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--        hash = "sha256-a5Hg7DoasbTQ7NOcx6XZ9zQosT5Y+TgQW5XCyYmIZDw=";
-+        hash = "sha256-O8sf0sw6ljemNdSJwHyX2JjqQWEuKvSP9hj0H2VXQC8=";
-         platform = "x86_64-linux";
-       }
-     else
+diff --git a/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix b/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix
+index edf0eeea8941..54ca7fce912d 100644
+--- a/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix
++++ b/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix
+@@ -5,6 +5,7 @@
+ , installShellFiles
+ , nixosTests
+ , enableDbusUi ? true
++, wrapGAppsHook3
+ }:
+ 
+ python3Packages.buildPythonApplication rec {
+@@ -61,6 +62,15 @@ python3Packages.buildPythonApplication rec {
+   ]
+   ++ lib.flatten (lib.attrValues optional-dependencies);
+ 
++  nativeBuildInputs = lib.optionals enableDbusUi [
++    wrapGAppsHook3
++  ];
++
++  dontWrapGApps = enableDbusUi;
++  makeWrapperArgs = lib.optionals enableDbusUi [
++    "\${gappsWrapperArgs[@]}"
++  ];
++
+   # darwin has difficulty communicating with server, fails some integration tests
+   doCheck = !stdenv.isDarwin;
+ 

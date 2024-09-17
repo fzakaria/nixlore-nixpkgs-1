@@ -1,76 +1,24 @@
-From: "Rishi Desai" <rishi@saronic.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moq-relay: init at v0.6.0
-Date: Tue, 17 Sep 2024 17:40:45 +0000
-Message-ID: <342588.patch.cc2159ffd498@nixpkgs.nixlore.dev>
-In-Reply-To: <342588@nixpkgs.nixlore.dev>
-References: <342588@nixpkgs.nixlore.dev>
+Subject: Re: How to deal with license compliance?
+Date: Tue, 17 Sep 2024 17:43:56 +0000
+Message-ID: <342570.c2356543903@nixpkgs.nixlore.dev>
+In-Reply-To: <342570@nixpkgs.nixlore.dev>
+References: <342570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342588/commits/cc2159ffd498cf1bb9fc1d28b59fd8c7b5ccff21
-X-GitHub-Login: therishidesai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342570#issuecomment-2356543903
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/moq-relay/package.nix | 35 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  4 +++
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/mo/moq-relay/package.nix
+In case of 1, I still prefer a separate output for this, at least by the typical rationale we provide for splitting outputs in the Nixpkgs manual.
 
-diff --git a/pkgs/by-name/mo/moq-relay/package.nix b/pkgs/by-name/mo/moq-relay/package.nix
-new file mode 100644
-index 000000000000..055b5fc052e9
---- /dev/null
-+++ b/pkgs/by-name/mo/moq-relay/package.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  libressl,
-+  pkg-config,
-+  rustPlatform,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "moq-relay";
-+  version = "0.6.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "kixelated";
-+    repo = "moq-rs";
-+    rev = "moq-relay-v${version}";
-+    hash = "sha256-J9f+opePgvtsi7LfK7cH0kScB5xfZttY0Nrg89cypMs=";
-+  };
-+
-+  cargoHash = "sha256-34bvlV7IJ0bn6Ghr6qH8Yh08xt2v17Mnj2Ej0h1pHM4=";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ libressl ];
-+
-+  meta = with lib; {
-+    description = "Media Over QUIC relay server";
-+    mainProgram = "moq-relay";
-+    homepage = "https://quic.video/";
-+    license = licenses.asl20;
-+    changelog = "https://github.com/kixelated/moq-rs/releases/tag/moq-relay-v${version}";
-+    maintainers = with maintainers; [ therishidesai ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6bdcb54718e7..4be771e91b40 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5828,6 +5828,10 @@ with pkgs;
- 
-   mousetweaks = callPackage ../applications/accessibility/mousetweaks { };
- 
-+  moq-relay = callPackage ../by-name/mo/moq-relay/package.nix {
-+    inherit libressl pkg-config;
-+  };
-+
-   mp3blaster = callPackage ../applications/audio/mp3blaster { };
- 
-   mp3cat = callPackage ../tools/audio/mp3cat { };
+Further, I have some conceptual concerns. Maybe it is too much perfectionism from my side, but oh well.
+
+First, license metadata should be provided for all inputs of an expression - sources, patches, our own machinery etc.
+Second, we should have something like a mathematical function that receives all the input above and output the appropriate course of action - things like "GPL requires interactive programs to display some info; create a compliance wrapper that accepts a --print-meta flag".
+
+Third:
+According to the manual, `meta` and `passthru` can't rebuild the expression.
+However, some programs require further action according to their licensing info.

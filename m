@@ -1,19 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] dotnet: infrastructure improvements
-Date: Tue, 17 Sep 2024 17:22:35 +0000
-Message-ID: <336824.c2356494319@nixpkgs.nixlore.dev>
-In-Reply-To: <336824@nixpkgs.nixlore.dev>
-References: <336824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kops: 1.29.2 -> 1.30.1
+Date: Tue, 17 Sep 2024 22:41:02 +0000
+Message-ID: <336900.c2357055595@nixpkgs.nixlore.dev>
+In-Reply-To: <336900@nixpkgs.nixlore.dev>
+References: <336900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336824#issuecomment-2356494319
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336900#issuecomment-2357055595
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@huantianad possibly.  I found a few others that did the same thing.  It's not really _wrong_ exactly, it's just depending on the user's global nuget configuration.  It's pretty easy to hack around in nixpkgs, and might even be worthy of a shared hook/option.
-
-A lot of projects are explicit about package sources like this: https://github.com/AvaloniaUI/Avalonia/blob/master/NuGet.Config.  Other projects don't even specify a nuget configuration.  In those cases we create a default config which includes nuget.org.
-
-Maybe we should be adding nuget.org when there isn't a `<clear/>` in the root config?
+It builds and runs as expected on x86_64-linux and there are no breaking changes in the release notes. We'll want to drop `kops_1_27` and make `kops_1_30` the default. Not sure why we still have `kops_1_26` so probably we'll wanna drop that one too.

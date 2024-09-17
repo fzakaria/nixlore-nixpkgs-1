@@ -1,50 +1,53 @@
-From: "ovitus" <ovitus@users.noreply.github.com>
+From: "bobby3605" <bobby3605@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: bitsandbytes 0.43.1
-Date: Tue, 17 Sep 2024 05:43:44 +0000
-Message-ID: <342458@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glslang: build shared libraries
+Date: Tue, 17 Sep 2024 05:47:50 +0000
+Message-ID: <342459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342458
-X-GitHub-Login: ovitus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342459
+X-GitHub-Login: bobby3605
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm on the following nixpkg commit: 4f807e8940284ad7925ebd0a0993d2a1791acb2f
+## Description of changes
 
-The patch for this derivation isn't relevant to the newer versions of bitsandbytes and the build fails:
-```
-[wright@nixos:~/nixos]$ nix log /nix/store/zh5x0w37nhmp7qlj57710fjdpq7bsljj-python3.12-bitsandbytes-0.43.1.drv
-warning: The interpretation of store paths arguments ending in `.drv` recently changed. If this command is now failing try again with '/nix/store/zh5x0w37nhmp7qlj57710fjdpq7bsljj-python3.12-bitsandbytes-0.43.1.drv^*'
-Sourcing python-remove-tests-dir-hook
-Sourcing python-catch-conflicts-hook.sh
-Sourcing python-remove-bin-bytecode-hook.sh
-Sourcing pypa-build-hook
-Using pypaBuildPhase
-Sourcing python-runtime-deps-check-hook
-Using pythonRuntimeDepsCheckHook
-Sourcing pypa-install-hook
-Using pypaInstallPhase
-Sourcing python-imports-check-hook.sh
-Using pythonImportsCheckPhase
-Sourcing python-namespaces-hook
-Sourcing python-catch-conflicts-hook.sh
-Sourcing setup-cuda-hook
-Running phase: unpackPhase
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking source archive /nix/store/742rqjwycc77jkai3czrkx8515vapzld-source
-source root is source
-setting SOURCE_DATE_EPOCH to timestamp 315619200 of file source/tests/test_triton.py
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "patchPhase" }
-substitute(): ERROR: file 'Makefile' does not exist
-```
+Build shared glslang libraries.
+For reference, view the [arch pkgbuild](https://gitlab.archlinux.org/archlinux/packaging/packages/glslang/-/blob/main/PKGBUILD?ref_type=heads), which correctly builds the shared libraries.
+I ran into linker errors with my application, which depends on glslang, and the lack of shared libraries was the culprit.
 
-https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/python-modules/bitsandbytes/default.nix
+## Things done
 
-https://github.com/bitsandbytes-foundation/bitsandbytes/tree/0.43.1
+Added -DBUILD_SHARED_LIBS=ON to cmakeFlags.
 
-The newest version of bitsandbytes is 0.43.3.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/342458
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/342459
+base-commit: f006df27c230a3a8d5ce799adfbb02d25302f1f1

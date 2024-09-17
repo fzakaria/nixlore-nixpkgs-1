@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-pa: drop GConf dependency
-Date: Tue, 17 Sep 2024 04:30:55 +0000
-Message-ID: <342384.merged.1726547455@nixpkgs.nixlore.dev>
-In-Reply-To: <342384@nixpkgs.nixlore.dev>
-References: <342384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] badkeys: 0.0.11 -> 0.0.12
+Date: Tue, 17 Sep 2024 04:33:05 +0000
+Message-ID: <342393.r2308232754@nixpkgs.nixlore.dev>
+In-Reply-To: <342393@nixpkgs.nixlore.dev>
+References: <342393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342384
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342393#pullrequestreview-2308232754
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 762dd3d899e1c3dbde61212e454afc54ec579f7a.
+Approved.
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

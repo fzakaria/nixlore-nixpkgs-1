@@ -1,41 +1,41 @@
 From: "Nicolas Benes" <nbenes.gh@xandea.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.pyqtchart: 5.15.6 -> 5.15.7
-Date: Tue, 17 Sep 2024 00:51:57 +0000
-Message-ID: <342427.patch.40ff3d3c84d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.pyqtdatavisualization: 5.15.5 -> 5.15.6
+Date: Tue, 17 Sep 2024 00:51:58 +0000
+Message-ID: <342427.patch.60390cffa15a@nixpkgs.nixlore.dev>
 In-Reply-To: <342427@nixpkgs.nixlore.dev>
 References: <342427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342427/commits/40ff3d3c84d96c476f71bc46e10856bc214cd856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342427/commits/60390cffa15a12d388ac68fd16ff8b24b5c21d9b
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2958b7e3e463eb13afb7dace1cc85e7be9463ba4)
+(cherry picked from commit 8a6a68ec60f1a7e50a9d549eb7edefb059566339)
 ---
- pkgs/development/python-modules/pyqtchart/default.nix | 4 ++--
+ .../python-modules/pyqtdatavisualization/default.nix          | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyqtchart/default.nix b/pkgs/development/python-modules/pyqtchart/default.nix
-index db7e24eabcb6..fdb951005934 100644
---- a/pkgs/development/python-modules/pyqtchart/default.nix
-+++ b/pkgs/development/python-modules/pyqtchart/default.nix
+diff --git a/pkgs/development/python-modules/pyqtdatavisualization/default.nix b/pkgs/development/python-modules/pyqtdatavisualization/default.nix
+index 09d1ad6c752e..0d6514761f3b 100644
+--- a/pkgs/development/python-modules/pyqtdatavisualization/default.nix
++++ b/pkgs/development/python-modules/pyqtdatavisualization/default.nix
 @@ -14,7 +14,7 @@
  
  buildPythonPackage rec {
-   pname = "pyqtchart";
--  version = "5.15.6";
-+  version = "5.15.7";
+   pname = "pyqtdatavisualization";
+-  version = "5.15.5";
++  version = "5.15.6";
    format = "pyproject";
  
    disabled = pythonOlder "3.7";
 @@ -22,7 +22,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "PyQtChart";
+     pname = "PyQtDataVisualization";
      inherit version;
--    hash = "sha256-JpF5b+kqKUphdZKlxcNeeF3JH3dZ3vnrItp532N2Izk=";
-+    hash = "sha256-vJ8dJscl6CCw//jbbpBuiyhhKKFLOpjFmgzQw9mSQJU=";
+-    hash = "sha256-iSf496pwhX7wDFHj379vg92fOFX0FuDVMVknYcu53H8=";
++    hash = "sha256-ntM7IOdHvGnh1hnxR7sWJcwA1u9ATb8Ha6E6n/b2Bh0=";
    };
  
    postPatch = ''

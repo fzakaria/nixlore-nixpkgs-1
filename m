@@ -1,50 +1,64 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/22] datefmt: use finalAttrs.finalPackage
-Date: Tue, 17 Sep 2024 01:35:16 +0000
-Message-ID: <342431.patch.13cd33392a37@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/22] detekt: use finalAttrs.finalPackage
+Date: Tue, 17 Sep 2024 01:35:17 +0000
+Message-ID: <342431.patch.fe7de85938f8@nixpkgs.nixlore.dev>
 In-Reply-To: <342431@nixpkgs.nixlore.dev>
 References: <342431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342431/commits/13cd33392a373c3ddab3652bb7928e7bb044ee09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342431/commits/fe7de85938f8f7dd9b44a5cb2dfaf18393b7b98e
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/datefmt/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/tools/detekt/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/tools/misc/datefmt/default.nix b/pkgs/tools/misc/datefmt/default.nix
-index 36fdf9fcfebb..1c1efd792a20 100644
---- a/pkgs/tools/misc/datefmt/default.nix
-+++ b/pkgs/tools/misc/datefmt/default.nix
-@@ -1,17 +1,17 @@
--{ lib, stdenv, fetchurl, datefmt, testers }:
-+{ lib, stdenv, fetchurl, testers }:
- 
+diff --git a/pkgs/development/tools/detekt/default.nix b/pkgs/development/tools/detekt/default.nix
+index 75ac8e45e4ae..45ef24e4b1f7 100644
+--- a/pkgs/development/tools/detekt/default.nix
++++ b/pkgs/development/tools/detekt/default.nix
+@@ -1,12 +1,12 @@
+-{ detekt, lib, stdenv, fetchurl, makeWrapper, jre_headless, testers }:
 -stdenv.mkDerivation rec {
++{ lib, stdenv, fetchurl, makeWrapper, jre_headless, testers }:
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "datefmt";
-   version = "0.2.2";
+   pname = "detekt";
+   version = "1.23.7";
+ 
+-  jarfilename = "${pname}-${version}-executable.jar";
++  jarfilename = "detekt-${finalAttrs.version}-executable.jar";
  
    src = fetchurl {
--    url = "https://cdn.jb55.com/tarballs/datefmt/datefmt-${version}.tar.gz";
-+    url = "https://cdn.jb55.com/tarballs/datefmt/datefmt-${finalAttrs.version}.tar.gz";
-     sha256 = "sha256-HgW/vOGVEmAbm8k3oIwIa+cogq7qmX7MfTmHqxv9lhY=";
+-    url = "https://github.com/detekt/detekt/releases/download/v${version}/detekt-cli-${version}-all.jar";
++    url = "https://github.com/detekt/detekt/releases/download/v${finalAttrs.version}/detekt-cli-${finalAttrs.version}-all.jar";
+     sha256 = "sha256-hL7e0oMBLLKzi8rvSZZFL81gadLpynS1Dqp54K0hiX4=";
    };
  
-   makeFlags = [ "PREFIX=$(out)" ];
+@@ -17,15 +17,15 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     runHook preInstall
  
--  passthru.tests.version = testers.testVersion { package = datefmt; };
+-    install -D "$src" "$out/share/java/${jarfilename}"
++    install -D "$src" "$out/share/java/${finalAttrs.jarfilename}"
+ 
+     makeWrapper ${jre_headless}/bin/java $out/bin/detekt \
+-      --add-flags "-jar $out/share/java/${jarfilename}"
++      --add-flags "-jar $out/share/java/${finalAttrs.jarfilename}"
+ 
+     runHook postInstall
+   '';
+ 
+-  passthru.tests.version = testers.testVersion { package = detekt; };
 +  passthru.tests.version = testers.testVersion { package = finalAttrs.finalPackage; };
  
    meta = with lib; {
-     homepage = "https://jb55.com/datefmt";
-@@ -21,4 +21,4 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ jb55 ];
-     mainProgram = "datefmt";
+     description = "Static code analysis for Kotlin";
+@@ -36,4 +36,4 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ mdr ];
+     sourceProvenance = with sourceTypes; [ binaryBytecode ];
    };
 -}
 +})

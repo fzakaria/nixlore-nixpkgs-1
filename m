@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "myclevorname" <myclevorname@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.std2: unstable-2023-10-07 -> 0-unstable-2024-09-02
-Date: Tue, 17 Sep 2024 23:38:09 +0000
-Message-ID: <342643.merged.1726616289@nixpkgs.nixlore.dev>
-In-Reply-To: <342643@nixpkgs.nixlore.dev>
-References: <342643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klevernotes: init at 1.0.0
+Date: Tue, 17 Sep 2024 23:40:41 +0000
+Message-ID: <342645.c2357207889@nixpkgs.nixlore.dev>
+In-Reply-To: <342645@nixpkgs.nixlore.dev>
+References: <342645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342643
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342645#issuecomment-2357207889
+X-GitHub-Login: myclevorname
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c569434559b00b51286720526a8deed2b43154de.
+What about putting the package in `by-name/kl`? That is recommended with new packages.

@@ -1,15 +1,26 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] verapdf: init at 1.26.2
-Date: Tue, 17 Sep 2024 11:23:48 +0000
-Message-ID: <342508.c2355409787@nixpkgs.nixlore.dev>
-In-Reply-To: <342508@nixpkgs.nixlore.dev>
-References: <342508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pgmpy: 0.1.25 -> 0.1.26
+Date: Tue, 17 Sep 2024 11:24:22 +0000
+Message-ID: <342500.c2355411548@nixpkgs.nixlore.dev>
+In-Reply-To: <342500@nixpkgs.nixlore.dev>
+References: <342500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342508#issuecomment-2355409787
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342500#issuecomment-2355411548
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for taking the initiative to build this from source. I'm glad to see that you succeeded! I ran a quick test, and everything builds smoothly and appears to run without any issues.
+Result of `nixpkgs-review pr 342500` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- python311Packages.flyingsquid
+- python311Packages.flyingsquid.dist
+- python311Packages.pgmpy
+- python311Packages.pgmpy.dist
+- python312Packages.flyingsquid
+- python312Packages.flyingsquid.dist
+- python312Packages.pgmpy
+- python312Packages.pgmpy.dist

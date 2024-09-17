@@ -1,23 +1,32 @@
-From: "josvazg" <josvazg@users.noreply.github.com>
+From: "xzfc" <xzfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-controller-tools: 0.16.1 -> 0.16.3
-Date: Tue, 17 Sep 2024 14:56:40 +0000
-Message-ID: <342562.c2356129450@nixpkgs.nixlore.dev>
-In-Reply-To: <342562@nixpkgs.nixlore.dev>
-References: <342562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-verge: remove
+Date: Tue, 17 Sep 2024 15:06:53 +0000
+Message-ID: <342557.rc1763421813@nixpkgs.nixlore.dev>
+In-Reply-To: <342557.patch.fe0d4615feab@nixpkgs.nixlore.dev>
+References: <342557@nixpkgs.nixlore.dev> <342557.patch.fe0d4615feab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342562#issuecomment-2356129450
-X-GitHub-Login: josvazg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342557#discussion_r1763421813
+X-GitHub-Login: xzfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test:
-```shell
-$ nix-build -A pkgs.kubernetes-controller-tools   
-...
-/nix/store/24sqlf1gyalqyk2snz3z8v1anf93dlhv-controller-tools-0.16.3
+> diff --git a/nixos/modules/programs/clash-verge.nix b/nixos/modules/programs/clash-verge.nix
+> @@ -1,9 +1,14 @@
+> [...]
+> +  ...
+> +}:
+>  
+>  {
+>    options.programs.clash-verge = {
+>      enable = lib.mkEnableOption "Clash Verge";
+> -    package = lib.mkPackageOption pkgs "clash-verge" {};
+> +    package = lib.mkPackageOption pkgs "clash-verge-rev" { };
 
-$ /nix/store/24sqlf1gyalqyk2snz3z8v1anf93dlhv-controller-tools-0.16.3/bin/controller-gen --version
-Version: v0.16.3
+```suggestion
+    package = lib.mkPackageOption pkgs "Clash Verge" {
+      default = "clash-verge-rev";
+      example = "clash-nyanpasu";
+    };
 ```

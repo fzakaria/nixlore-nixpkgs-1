@@ -1,15 +1,17 @@
-From: "zilti" <zilti@users.noreply.github.com>
+From: "alapshin" <alapshin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] [24.05] vivaldi: 6.8.3381.46 -> 6.9.3447.37 (#336151)
-Date: Tue, 17 Sep 2024 11:26:48 +0000
-Message-ID: <342513.patch.dd9327968811@nixpkgs.nixlore.dev>
-In-Reply-To: <342513@nixpkgs.nixlore.dev>
-References: <342513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidStudioPackages.beta: 2024.2.1.6 -> 2024.2.1.7
+Date: Tue, 17 Sep 2024 11:26:49 +0000
+Message-ID: <342507.r2309472313@nixpkgs.nixlore.dev>
+In-Reply-To: <342507@nixpkgs.nixlore.dev>
+References: <342507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342513/commits/dd93279688118b79d50f7e65051c5f2ff3c487b2
-X-GitHub-Login: zilti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342507#pullrequestreview-2309472313
+X-GitHub-Login: alapshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit dd93279688118b79d50f7e65051c5f2ff3c487b2 is a merge and has no patch of its own.]
+Approved.
+
+Reviewed-by: alapshin <alapshin@users.noreply.github.com>

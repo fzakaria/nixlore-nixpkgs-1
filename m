@@ -1,19 +1,22 @@
-From: "agilesteel" <agilesteel@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bloop: 2.0.0 -> 2.0.2 and aarch64-apple-darwin support
-Date: Tue, 17 Sep 2024 21:50:20 +0000
-Message-ID: <342644.c2356997180@nixpkgs.nixlore.dev>
-In-Reply-To: <342644@nixpkgs.nixlore.dev>
-References: <342644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.std2: unstable-2023-10-07 -> 0-unstable-2024-09-02
+Date: Tue, 17 Sep 2024 21:50:31 +0000
+Message-ID: <342643.c2356997494@nixpkgs.nixlore.dev>
+In-Reply-To: <342643@nixpkgs.nixlore.dev>
+References: <342643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342644#issuecomment-2356997180
-X-GitHub-Login: agilesteel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342643#issuecomment-2356997494
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 342644` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 342643` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  4 packages built:
 
-- bloop
+- python311Packages.std2
+- python311Packages.std2.dist
+- python312Packages.std2
+- python312Packages.std2.dist

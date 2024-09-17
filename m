@@ -1,17 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] luaPackages/vimPlugins: update on 2024-09-16
-Date: Tue, 17 Sep 2024 09:27:23 +0000
-Message-ID: <342196.c2355021632@nixpkgs.nixlore.dev>
-In-Reply-To: <342196@nixpkgs.nixlore.dev>
-References: <342196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meshcentral: 1.1.29 -> 1.1.30
+Date: Tue, 17 Sep 2024 09:27:50 +0000
+Message-ID: <342266.c2355022613@nixpkgs.nixlore.dev>
+In-Reply-To: <342266@nixpkgs.nixlore.dev>
+References: <342266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342196#issuecomment-2355021632
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342266#issuecomment-2355022613
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @PerchunPak what was the plenary regression you tested before?
-
-Tests were failing on plenary, if they run simultaneously. I added `sequential = true` flag for debugging and it started to work correctly
+Has a few security updates in its dependencies, hence the label.

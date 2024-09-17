@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i-pi: add missing, non-declared scipy dependency for the socket driver
-Date: Tue, 17 Sep 2024 16:08:38 +0000
-Message-ID: <342499.merged.1726589318@nixpkgs.nixlore.dev>
-In-Reply-To: <342499@nixpkgs.nixlore.dev>
-References: <342499@nixpkgs.nixlore.dev>
+Subject: Re: `ollama` fails to launch CUDA runner with `libcublas.so` not found
+Date: Tue, 17 Sep 2024 16:08:59 +0000
+Message-ID: <342385.c2356355749@nixpkgs.nixlore.dev>
+In-Reply-To: <342385@nixpkgs.nixlore.dev>
+References: <342385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342499
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342385#issuecomment-2356355749
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 839e56fb7b9facb0286f3a23c26f34c95e623731.
+I wonder if my change could be resolved by putting in LD_LIBRARY_PATH. I'll try and do some testing in the next couple days

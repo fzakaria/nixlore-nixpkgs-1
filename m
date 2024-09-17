@@ -1,17 +1,15 @@
-From: "mogeko" <mogeko@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RKE2 crashes on startup because of incorrect image
-Date: Tue, 17 Sep 2024 19:11:36 +0000
-Message-ID: <342593.c2356698289@nixpkgs.nixlore.dev>
-In-Reply-To: <342593@nixpkgs.nixlore.dev>
-References: <342593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hostapd: set default channel to auto
+Date: Tue, 17 Sep 2024 19:15:06 +0000
+Message-ID: <342573.c2356705012@nixpkgs.nixlore.dev>
+In-Reply-To: <342573@nixpkgs.nixlore.dev>
+References: <342573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342593#issuecomment-2356698289
-X-GitHub-Login: mogeko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342573#issuecomment-2356705012
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This bug occurred because the upstream RKE2 modified `scripts/version.sh`, and I will modify `update-script.sh` to fix this bug.
-
-https://github.com/rancher/rke2/pull/6062/files#diff-d9002f82f23cc9b3c1545ec7d5ddfc3911aec8ba24d4e3d21c73f40355da2a16
+My router with mt7915e/mt7622 can do ACS on both interfaces. Maybe those old USB chips can't, though that's weird.

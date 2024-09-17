@@ -1,15 +1,15 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] dotnet: infrastructure improvements
-Date: Tue, 17 Sep 2024 17:09:40 +0000
-Message-ID: <336824.c2356471110@nixpkgs.nixlore.dev>
-In-Reply-To: <336824@nixpkgs.nixlore.dev>
-References: <336824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/dhcpcd: harden and run as unprivileged user
+Date: Tue, 17 Sep 2024 17:21:12 +0000
+Message-ID: <336988.merged.1726593672@nixpkgs.nixlore.dev>
+In-Reply-To: <336988@nixpkgs.nixlore.dev>
+References: <336988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336824#issuecomment-2356471110
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336988
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, sorry just saw this and the changes for Scarab, should I be making a PR upstream to include this change?
+Merged into staging as e3191b8deda4cfa2e44deec602ca0458aca9260c.

@@ -1,21 +1,17 @@
 From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] villain: 2.1.0 -> 2.2.0
-Date: Tue, 17 Sep 2024 04:09:02 +0000
-Message-ID: <342350.c2354464961@nixpkgs.nixlore.dev>
+Date: Tue, 17 Sep 2024 04:09:07 +0000
+Message-ID: <342350.r2308212958@nixpkgs.nixlore.dev>
 In-Reply-To: <342350@nixpkgs.nixlore.dev>
 References: <342350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342350#issuecomment-2354464961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342350#pullrequestreview-2308212958
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+Approved.
 
-Result of `nixpkgs-review pr 342350` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- villain
+Reviewed-by: gador <gador@users.noreply.github.com>

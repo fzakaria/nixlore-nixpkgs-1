@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moq-relay: init at v0.6.0
-Date: Tue, 17 Sep 2024 13:01:31 +0000
-Message-ID: <342437.c2355709130@nixpkgs.nixlore.dev>
-In-Reply-To: <342437@nixpkgs.nixlore.dev>
-References: <342437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluent-bit: 3.1.7 -> 3.1.8
+Date: Tue, 17 Sep 2024 13:01:33 +0000
+Message-ID: <342446.merged.1726578093@nixpkgs.nixlore.dev>
+In-Reply-To: <342446@nixpkgs.nixlore.dev>
+References: <342446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342437#issuecomment-2355709130
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342446
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You just pinged thousands of people. Please don't do that.
+Merged into master as ecc84ee17dbe4e4e6e78ce270dc449b0a3e99c3a.

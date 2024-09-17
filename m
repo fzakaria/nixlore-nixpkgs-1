@@ -1,47 +1,102 @@
-From: "manipuladordedados" <manipuladordedados@users.noreply.github.com>
+From: "Valter Nazianzeno" <manipuladordedados@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] emiluaPlugins: introduce botan and secp256k1
-Date: Tue, 17 Sep 2024 17:51:06 +0000
-Message-ID: <342594@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] emiluaPlugins.botan: init at 1.1.0
+Date: Tue, 17 Sep 2024 17:51:07 +0000
+Message-ID: <342594.patch.253688541aa3@nixpkgs.nixlore.dev>
+In-Reply-To: <342594@nixpkgs.nixlore.dev>
+References: <342594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342594/commits/253688541aa3bd6033d68e83c22cfc3b353fe53e
 X-GitHub-Login: manipuladordedados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../emilua-plugins/botan/default.nix          | 62 +++++++++++++++++++
+ pkgs/top-level/emilua-plugins.nix             |  3 +
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/development/emilua-plugins/botan/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342594
-base-commit: 486a51606758e58da9a376c839948ea2e9af75f4
+diff --git a/pkgs/development/emilua-plugins/botan/default.nix b/pkgs/development/emilua-plugins/botan/default.nix
+new file mode 100644
+index 000000000000..895e40028198
+--- /dev/null
++++ b/pkgs/development/emilua-plugins/botan/default.nix
+@@ -0,0 +1,62 @@
++{
++  lib,
++  stdenv,
++  meson,
++  ninja,
++  fetchFromGitLab,
++  gperf,
++  gawk,
++  gitUpdater,
++  pkg-config,
++  boost,
++  luajit_openresty,
++  asciidoctor,
++  emilua,
++  liburing,
++  openssl,
++  fmt,
++  botan3,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "emilua-botan";
++  version = "1.1.0";
++
++  src = fetchFromGitLab {
++    owner = "emilua";
++    repo = "botan";
++    rev = "v${version}";
++    hash = "sha256-5/vcm6vNucBhl1Aki+OFNjAU7Hvc7OLAAH4CYchlBIY=";
++  };
++
++  buildInputs = [
++    emilua
++    liburing
++    fmt
++    botan3
++    luajit_openresty
++    openssl
++    boost
++  ];
++
++  nativeBuildInputs = [
++    gperf
++    gawk
++    pkg-config
++    asciidoctor
++    meson
++    ninja
++  ];
++
++  passthru = {
++    updateScript = gitUpdater { rev-prefix = "v"; };
++  };
++
++  meta = with lib; {
++    description = "Securely clears secrets from memory in Emilua";
++    homepage = "https://emilua.org/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ manipuladordedados ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/emilua-plugins.nix b/pkgs/top-level/emilua-plugins.nix
+index eb220d4b3ab7..34c74f89c175 100644
+--- a/pkgs/top-level/emilua-plugins.nix
++++ b/pkgs/top-level/emilua-plugins.nix
+@@ -9,6 +9,9 @@ emilua:
+ (lib.makeScope newScope (self: {
+   inherit emilua;
+   beast = self.callPackage ../development/emilua-plugins/beast { };
++  botan = self.callPackage ../development/emilua-plugins/botan {
++    inherit (pkgs) botan3;
++  };
+   qt5 = self.callPackage ../development/emilua-plugins/qt5 { };
+   qt6 = self.callPackage ../development/emilua-plugins/qt6 { };
+ }))

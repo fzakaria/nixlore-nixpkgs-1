@@ -1,15 +1,38 @@
-From: "zilti" <zilti@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_090/100]_[Backport_release-24.05]_linuxPackages.nvidia?= =?utf-8?q?=5Fx11=5Flegacy535:_init_at_=E2=80=A6?=
-Date: Tue, 17 Sep 2024 11:26:58 +0000
-Message-ID: <342513.patch.075d83b556ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] frr: add patch for CVE-2024-44070
+Date: Tue, 17 Sep 2024 11:26:59 +0000
+Message-ID: <342513.patch.f37f3c87f372@nixpkgs.nixlore.dev>
 In-Reply-To: <342513@nixpkgs.nixlore.dev>
 References: <342513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342513/commits/075d83b556ad70f12f82bbd54eb019f5657dd371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342513/commits/f37f3c87f372efade5dbbfddc6c6635b15bd8c9d
 X-GitHub-Login: zilti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 075d83b556ad70f12f82bbd54eb019f5657dd371 is a merge and has no patch of its own.]
+(cherry picked from commit 1d2c529431c87bdb8b86bbe0a73d15b1150ca9d2)
+---
+ pkgs/servers/frr/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/servers/frr/default.nix b/pkgs/servers/frr/default.nix
+index ce2e349afdb2..d1f8272bd2f8 100644
+--- a/pkgs/servers/frr/default.nix
++++ b/pkgs/servers/frr/default.nix
+@@ -95,6 +95,14 @@ stdenv.mkDerivation rec {
+     hash = "sha256-bY5SSF/fmKQc8ECPik0v/ZlUiFsbZhwG2C5pbmoMzwQ=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2024-44070.patch";
++      url = "https://github.com/FRRouting/frr/commit/fea4ed5043b4a523921f970a39a565d2c1ca381f.patch";
++      hash = "sha256-X9FjQeOvo92+mL1z3u5W0LBhhePDAyhFAqh8sAtNNm8=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     autoreconfHook
+     bison

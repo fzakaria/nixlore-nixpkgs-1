@@ -1,34 +1,50 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python312Packages.lammps: disable tests if GPU package is enabled
-Date: Tue, 17 Sep 2024 12:47:59 +0000
-Message-ID: <342532.patch.794bec4609bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] lammps: use PYTHON package by default
+Date: Tue, 17 Sep 2024 12:48:00 +0000
+Message-ID: <342532.patch.b9d665c1fcdf@nixpkgs.nixlore.dev>
 In-Reply-To: <342532@nixpkgs.nixlore.dev>
 References: <342532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342532/commits/794bec4609bf82743ad30b8b848dd15b28e2b2a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342532/commits/b9d665c1fcdff407ee5ae59b4de8c9dda89ec50b
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/lammps/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Makes this warning by PyLammps go away:
 
-diff --git a/pkgs/development/python-modules/lammps/default.nix b/pkgs/development/python-modules/lammps/default.nix
-index b9e0f45402d0..1267792855b0 100644
---- a/pkgs/development/python-modules/lammps/default.nix
-+++ b/pkgs/development/python-modules/lammps/default.nix
-@@ -12,8 +12,11 @@ buildPythonPackage {
-   inherit (lammps) pname version src;
+> WARNING: run thermo data not captured since PYTHON LAMMPS package is not enabled
+---
+ .../science/molecular-dynamics/lammps/default.nix             | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/science/molecular-dynamics/lammps/default.nix b/pkgs/applications/science/molecular-dynamics/lammps/default.nix
+index 40529487b655..bd88387a1ce8 100644
+--- a/pkgs/applications/science/molecular-dynamics/lammps/default.nix
++++ b/pkgs/applications/science/molecular-dynamics/lammps/default.nix
+@@ -6,6 +6,7 @@
+ , fftw
+ , blas
+ , lapack
++, python3
+ , cmake
+ , autoAddDriverRunpath
+ , pkg-config
+@@ -36,6 +37,7 @@
+   ML-SNAP = true;
+   SRD = true;
+   REAXFF = true;
++  PYTHON = true;
+ }
+ # Extra cmakeFlags to add as "-D${attr}=${value}"
+ , extraCmakeFlags ? {}
+@@ -87,7 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
+     blas
+     lapack
+     gzip
+-  ] ++ extraBuildInputs
++  ] ++ lib.optionals packages.PYTHON [ python3 ] ++ extraBuildInputs
+   ;
  
-   env = {
-+    # Needed for tests
-     inherit LAMMPS_SHARED_LIB;
-   };
-+  # Don't perform checks if GPU is enabled - because libcuda.so cannot be opened in the sandbox
-+  doCheck = if lammps.passthru.packages ? GPU then !lammps.passthru.packages.GPU else true;
-   preConfigure = ''
-     cd python
-     # Upstream assumes that the shared library is located in the same directory
+   postInstall = ''

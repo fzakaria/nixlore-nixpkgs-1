@@ -1,27 +1,17 @@
 From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ani-cli: only add the player to the PATH as a fallback, format, add diniamo as a maintainer
-Date: Tue, 17 Sep 2024 21:01:43 +0000
-Message-ID: <339034.rc1764012367@nixpkgs.nixlore.dev>
-In-Reply-To: <339034@nixpkgs.nixlore.dev>
-References: <339034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ani-skip: init at 1.0.1
+Date: Tue, 17 Sep 2024 21:04:25 +0000
+Message-ID: <339027.r2311066886@nixpkgs.nixlore.dev>
+In-Reply-To: <339027@nixpkgs.nixlore.dev>
+References: <339027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339034#discussion_r1764012367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339027#pullrequestreview-2311066886
 X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/ani-cli/default.nix b/pkgs/applications/video/ani-cli/default.nix
-> @@ -1,63 +1,72 @@
-> [...]
->      runHook preInstall
->  
->      install -Dm755 ani-cli $out/bin/ani-cli
->  
->      wrapProgram $out/bin/ani-cli \
-> -      --prefix PATH : ${lib.makeBinPath runtimeDependencies}
-> +      --prefix PATH : ${lib.makeBinPath finalAttrs.runtimeInputs} \
-> +      ${lib.optionalString (builtins.length players > 0) "--suffix PATH : ${lib.makeBinPath players}"}
+Approved.
 
-Doesn't this break if all players are disabled due to the trailing `\`?
+Reviewed-by: fufexan <fufexan@users.noreply.github.com>

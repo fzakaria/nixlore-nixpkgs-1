@@ -1,57 +1,59 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/22] komorebi: use finalAttrs.finalPackage
-Date: Tue, 17 Sep 2024 01:35:25 +0000
-Message-ID: <342431.patch.76acfdb15dcd@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/22] lgogdownloader: use finalAttrs.finalPackage
+Date: Tue, 17 Sep 2024 01:35:26 +0000
+Message-ID: <342431.patch.6038b25d0ea5@nixpkgs.nixlore.dev>
 In-Reply-To: <342431@nixpkgs.nixlore.dev>
 References: <342431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342431/commits/76acfdb15dcdfee8e20326f7e86a9a09f97e3449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342431/commits/6038b25d0ea5e53d1fd66712b29b9033a4e1ac76
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/komorebi/default.nix | 9 ++++-----
+ pkgs/by-name/lg/lgogdownloader/package.nix | 9 ++++-----
  1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/graphics/komorebi/default.nix b/pkgs/applications/graphics/komorebi/default.nix
-index 4d60cde30cd3..f98549cb14ff 100644
---- a/pkgs/applications/graphics/komorebi/default.nix
-+++ b/pkgs/applications/graphics/komorebi/default.nix
-@@ -13,17 +13,16 @@
- , ninja
- , wrapGAppsHook3
- , testers
--, komorebi
+diff --git a/pkgs/by-name/lg/lgogdownloader/package.nix b/pkgs/by-name/lg/lgogdownloader/package.nix
+index e0a3d022163e..bdd32121a5c0 100644
+--- a/pkgs/by-name/lg/lgogdownloader/package.nix
++++ b/pkgs/by-name/lg/lgogdownloader/package.nix
+@@ -15,19 +15,18 @@
+   html-tidy,
+   libsForQt5,
+   testers,
+-  lgogdownloader,
+ 
+   enableGui ? true,
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "komorebi";
-   version = "2.2.1";
+   pname = "lgogdownloader";
+   version = "3.15";
  
    src = fetchFromGitHub {
-     owner = "Komorebi-Fork";
-     repo = "komorebi";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-vER69dSxu4JuWNAADpkxHE/zjOMhQp+Fc21J+JHQ8xk=";
+     owner = "Sude-";
+     repo = "lgogdownloader";
+-    rev = "refs/tags/v${version}";
++    rev = "refs/tags/v${finalAttrs.version}";
+     hash = "sha256-h2N5pRwwZZ3jAvRrT4Ebk4N5WO9tQjDrp8KRqriwUi4=";
    };
  
-@@ -44,7 +43,7 @@ stdenv.mkDerivation rec {
-     clutter-gst
-   ];
+@@ -56,7 +55,7 @@ stdenv.mkDerivation rec {
+   cmakeFlags = lib.optional enableGui "-DUSE_QT_GUI=ON";
  
--  passthru.tests.version = testers.testVersion { package = komorebi; };
-+  passthru.tests.version = testers.testVersion { package = finalAttrs.finalPackage; };
+   passthru.tests = {
+-    version = testers.testVersion { package = lgogdownloader; };
++    version = testers.testVersion { package = finalAttrs.finalPackage; };
+   };
  
-   meta = with lib; {
-     description = "Beautiful and customizable wallpaper manager for Linux";
-@@ -53,4 +52,4 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ kranzes ];
-     platforms = platforms.linux;
+   meta = {
+@@ -67,4 +66,4 @@ stdenv.mkDerivation rec {
+     maintainers = with lib.maintainers; [ _0x4A6F ];
+     platforms = lib.platforms.linux;
    };
 -}
 +})

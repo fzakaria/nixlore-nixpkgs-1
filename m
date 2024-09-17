@@ -1,20 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dpc" <dpc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.sniprun: 1.3.15 -> 1.3.16
-Date: Tue, 17 Sep 2024 06:35:36 +0000
-Message-ID: <342361.c2354655535@nixpkgs.nixlore.dev>
-In-Reply-To: <342361@nixpkgs.nixlore.dev>
-References: <342361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fedimint: 0.4.1 -> 0.4.2
+Date: Tue, 17 Sep 2024 06:37:01 +0000
+Message-ID: <342441.r2308511078@nixpkgs.nixlore.dev>
+In-Reply-To: <342441@nixpkgs.nixlore.dev>
+References: <342441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342361#issuecomment-2354655535
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342441#pullrequestreview-2308511078
+X-GitHub-Login: dpc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 342361` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- vimPlugins.sniprun
-- vimPluginsUpdater
+Reviewed-by: dpc <dpc@users.noreply.github.com>

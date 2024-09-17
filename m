@@ -1,15 +1,22 @@
-From: "eqfae" <eqfae@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Documentation:_podman_=E5=AE=B9=E5=99=A8=E5=BC=80=E6=9C=BA?= =?utf-8?q?=E8=87=AA=E5=90=AF=E5=8A=A8_Podman_container_booting_and_self-b?= =?utf-8?q?ooting?=
-Date: Tue, 17 Sep 2024 08:24:12 +0000
-Message-ID: <341589.closed.1726561452@nixpkgs.nixlore.dev>
-In-Reply-To: <341589@nixpkgs.nixlore.dev>
-References: <341589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: deprecate latestCompatibleLinuxPackages
+Date: Tue, 17 Sep 2024 09:00:20 +0000
+Message-ID: <341596.rc1762690132@nixpkgs.nixlore.dev>
+In-Reply-To: <341596.rc1758990165@nixpkgs.nixlore.dev>
+References: <341596@nixpkgs.nixlore.dev> <341596.rc1758990165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341589
-X-GitHub-Login: eqfae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341596#discussion_r1762690132
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
+> @@ -206,6 +206,7 @@ let
+>          (builtins.filter (kPkgs: (builtins.tryEval kPkgs).success && kPkgs ? kernel && kPkgs.kernel.pname == "linux" && kernelCompatible kPkgs.kernel))
+>          (builtins.sort (a: b: (lib.versionOlder a.kernel.version b.kernel.version)))
+>          lib.last
+> +        (lib.warn "zfs.latestCompatibleLinuxPackages is deprecated and will be removed prior to 25.05. If using the stable LTS kernel is not possible then you should explicitly pin a specific kernel release. For example, `boot.kernelPackages = pkgs.linuxPackages_6_6`.")
+
+Could you remove all the complex selection machinery and just make it point to the default `linuxPackages`?

@@ -1,15 +1,15 @@
 From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocketchat-desktop: 4.0.2 -> 4.1.0
-Date: Tue, 17 Sep 2024 06:32:48 +0000
-Message-ID: <342027.merged.1726554768@nixpkgs.nixlore.dev>
-In-Reply-To: <342027@nixpkgs.nixlore.dev>
-References: <342027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circt: 1.84.0 -> 1.86.0
+Date: Tue, 17 Sep 2024 06:33:38 +0000
+Message-ID: <341932.merged.1726554818@nixpkgs.nixlore.dev>
+In-Reply-To: <341932@nixpkgs.nixlore.dev>
+References: <341932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341932
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc20c5762da964377344170ef501d0f53d9e70ca.
+Merged into master as 863904ee5d7e6b16beeca04ca083e4cf97cdbccc.

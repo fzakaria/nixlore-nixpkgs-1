@@ -1,26 +1,32 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Iorvethe" <Iorvethe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to deal with license compliance?
-Date: Tue, 17 Sep 2024 19:26:27 +0000
-Message-ID: <342570.c2356724931@nixpkgs.nixlore.dev>
-In-Reply-To: <342570@nixpkgs.nixlore.dev>
-References: <342570@nixpkgs.nixlore.dev>
+Subject: Package request: KleverNotes
+Date: Tue, 17 Sep 2024 19:27:12 +0000
+Message-ID: <342618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342570#issuecomment-2356724931
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342618
+X-GitHub-Login: Iorvethe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disclaimer: IANAL yet.
+**Project description**
 
-> In fact I suspect that we may be obligated to include the licence and copyright notice in all outputs.
+A note-taking and management application using markdown.
 
-Among the reason we split outputs, is saving some bytes and finer garbage-collection.
-The location of the files in the filesystem does not look relevant, in the worst case we can just symlink them and/or force the installation of `prog.licenses` output.
+**Metadata**
 
-> add code to stdenv that tries to automatically find and copy LICENSE and COPYING files
+* homepage URL: https://apps.kde.org/klevernotes/
+* source URL: https://invent.kde.org/office/klevernotes
+* license: gpl3+
+* platforms: linux
 
-Well, we can add a `installLicense {licenseFiles}` function to `installShellFiles`.
+---
 
-On the other hand I am not a fan of hidden automation.
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/342618

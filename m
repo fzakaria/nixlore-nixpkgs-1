@@ -1,63 +1,52 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/22] gummy: use finalAttrs.finalPackage
-Date: Tue, 17 Sep 2024 01:35:21 +0000
-Message-ID: <342431.patch.eba30179f408@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/22] infisical: use finalAttrs.finalPackage
+Date: Tue, 17 Sep 2024 01:35:22 +0000
+Message-ID: <342431.patch.039acd3e8ba8@nixpkgs.nixlore.dev>
 In-Reply-To: <342431@nixpkgs.nixlore.dev>
 References: <342431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342431/commits/eba30179f408f0c57315c940ade22a62334e02db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342431/commits/039acd3e8ba8bce8e7ed61d39fcb1c286bb8f7af
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/gummy/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/development/tools/infisical/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/misc/gummy/default.nix b/pkgs/tools/misc/gummy/default.nix
-index e2d600d8e2ee..628d5e9e7d16 100644
---- a/pkgs/tools/misc/gummy/default.nix
-+++ b/pkgs/tools/misc/gummy/default.nix
-@@ -2,7 +2,6 @@
- , stdenv
- , fetchFromGitea
- , testers
--, gummy
- , cmake
- , libX11
- , libXext
-@@ -17,7 +16,7 @@
- , spdlog
- }:
+diff --git a/pkgs/development/tools/infisical/default.nix b/pkgs/development/tools/infisical/default.nix
+index 665dda06b2fc..675334b14e39 100644
+--- a/pkgs/development/tools/infisical/default.nix
++++ b/pkgs/development/tools/infisical/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, testers, infisical, installShellFiles }:
++{ stdenv, lib, fetchurl, testers, installShellFiles }:
  
--stdenv.mkDerivation rec {
+ # this expression is mostly automated, and you are STRONGLY
+ # RECOMMENDED to use to nix-update for updating this expression when new
+@@ -36,7 +36,7 @@ let
+     fetchurl { inherit name url hash; };
+ 
+ in
+-stdenv.mkDerivation {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "gummy";
-   version = "0.6.0";
+   pname = "infisical";
+   version = version;
+   inherit src;
+@@ -63,7 +63,7 @@ stdenv.mkDerivation {
  
-@@ -25,7 +24,7 @@ stdenv.mkDerivation rec {
-     domain = "codeberg.org";
-     owner = "fusco";
-     repo = "gummy";
--    rev = version;
-+    rev = finalAttrs.version;
-     hash = "sha256-kATieFf+dEpcYgSEPoETacP7R+u2dOrg7rOhIkNQ1uE=";
+   passthru = {
+     updateScript = ./update.sh;
+-    tests.version = testers.testVersion { package = infisical; };
++    tests.version = testers.testVersion { package = finalAttrs.finalPackage; };
    };
  
-@@ -65,7 +64,7 @@ stdenv.mkDerivation rec {
-     ln -s $out/libexec/gummyd $out/bin/gummyd
-   '';
- 
--  passthru.tests.version = testers.testVersion { package = gummy; };
-+  passthru.tests.version = testers.testVersion { package = finalAttrs.finalPackage; };
- 
    meta = with lib; {
-     homepage = "https://codeberg.org/fusco/gummy";
-@@ -77,4 +76,4 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl3Only;
-     maintainers = [ ];
+@@ -84,4 +84,4 @@ stdenv.mkDerivation {
+       "x86_64-darwin"
+     ];
    };
 -}
 +})

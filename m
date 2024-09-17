@@ -1,26 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pgmpy: 0.1.25 -> 0.1.26
-Date: Tue, 17 Sep 2024 11:24:23 +0000
-Message-ID: <342500.c2355411616@nixpkgs.nixlore.dev>
-In-Reply-To: <342500@nixpkgs.nixlore.dev>
-References: <342500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nh: 3.5.25 -> 3.5.26
+Date: Tue, 17 Sep 2024 11:24:55 +0000
+Message-ID: <342482.merged.1726572295@nixpkgs.nixlore.dev>
+In-Reply-To: <342482@nixpkgs.nixlore.dev>
+References: <342482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342500#issuecomment-2355411616
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342482
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 342500` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages built:
-
-- python311Packages.flyingsquid
-- python311Packages.flyingsquid.dist
-- python311Packages.pgmpy
-- python311Packages.pgmpy.dist
-- python312Packages.flyingsquid
-- python312Packages.flyingsquid.dist
-- python312Packages.pgmpy
-- python312Packages.pgmpy.dist
+Merged into master as 0dc933aa07e970865c16fe0e1b614af8069cc60d.

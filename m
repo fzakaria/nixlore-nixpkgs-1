@@ -1,19 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresql: improve fake pg_config in default output
-Date: Tue, 17 Sep 2024 18:53:46 +0000
-Message-ID: <341421.rc1763740976@nixpkgs.nixlore.dev>
-In-Reply-To: <341421.rc1762886794@nixpkgs.nixlore.dev>
-References: <341421@nixpkgs.nixlore.dev> <341421.rc1762886794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] curl: 8.9.1 -> 8.10.1
+Date: Tue, 17 Sep 2024 19:05:13 +0000
+Message-ID: <341259.c2356686844@nixpkgs.nixlore.dev>
+In-Reply-To: <341259@nixpkgs.nixlore.dev>
+References: <341259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341421#discussion_r1763740976
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341259#issuecomment-2356686844
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/pg_config.sh b/pkgs/servers/sql/postgresql/pg_config.sh
-> @@ -0,0 +1,34 @@
-> +#!/bin/bash
-
-Ah, ok. I only read that the shebang would be "replaced", so I thought it needed to be there. Removed!
+I reported the pycurl issue upstream https://github.com/pycurl/pycurl/issues/856

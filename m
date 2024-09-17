@@ -1,15 +1,26 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `steam-run` fails to start Team Fortress 2 dedicated server (regression)
-Date: Tue, 17 Sep 2024 08:23:00 +0000
-Message-ID: <342481.c2354864738@nixpkgs.nixlore.dev>
-In-Reply-To: <342481@nixpkgs.nixlore.dev>
-References: <342481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cohere: 5.9.1 -> 5.9.2
+Date: Tue, 17 Sep 2024 08:25:20 +0000
+Message-ID: <342475.c2354869783@nixpkgs.nixlore.dev>
+In-Reply-To: <342475@nixpkgs.nixlore.dev>
+References: <342475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342481#issuecomment-2354864738
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342475#issuecomment-2354869783
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It can, use `+app_run <app ID>`
+Result of `nixpkgs-review pr 342475` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- python311Packages.cohere
+- python311Packages.cohere.dist
+- python311Packages.llmx
+- python311Packages.llmx.dist
+- python312Packages.cohere
+- python312Packages.cohere.dist
+- python312Packages.llmx
+- python312Packages.llmx.dist

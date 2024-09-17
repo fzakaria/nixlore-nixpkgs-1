@@ -1,27 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nix-update: refactor
-Date: Tue, 17 Sep 2024 19:31:17 +0000
-Message-ID: <342397.rc1763793863@nixpkgs.nixlore.dev>
-In-Reply-To: <342397.rc1763776319@nixpkgs.nixlore.dev>
-References: <342397@nixpkgs.nixlore.dev> <342397.rc1763776319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lammps and python312Packages.lammps related fixes
+Date: Tue, 17 Sep 2024 19:32:48 +0000
+Message-ID: <342532.rc1763795469@nixpkgs.nixlore.dev>
+In-Reply-To: <342532.rc1763541975@nixpkgs.nixlore.dev>
+References: <342532@nixpkgs.nixlore.dev> <342532.rc1763541975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342397#discussion_r1763793863
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342532#discussion_r1763795469
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nix-update/package.nix b/pkgs/by-name/ni/nix-update/package.nix
-> @@ -1,42 +1,62 @@
-> [...]
-> +      (lib.makeBinPath [
-> +        nix
-> +        nix-prefetch-git
-> +        nixpkgs-review
-> +      ])
-> +    ];
-> +
-> +    installCheckPhase = ''
+> diff --git a/pkgs/by-name/la/lammps-mpi/package.nix b/pkgs/by-name/la/lammps-mpi/package.nix
+> @@ -0,0 +1,13 @@
+> +{
 
-It is a bit strange since it calls installed programs. But OK then.
+https://github.com/NixOS/nixpkgs/pull/342621

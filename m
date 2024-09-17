@@ -1,79 +1,44 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] asciinema_3: init at 3.0.0-rc.3
-Date: Tue, 17 Sep 2024 00:47:33 +0000
-Message-ID: <342425.patch.35f80162a536@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] asciinema_3: add version test
+Date: Tue, 17 Sep 2024 00:47:34 +0000
+Message-ID: <342425.patch.5423565de854@nixpkgs.nixlore.dev>
 In-Reply-To: <342425@nixpkgs.nixlore.dev>
 References: <342425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342425/commits/35f80162a53662ce613ed5db2019d839acd003bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342425/commits/5423565de854b5379500f64e5ed63ca9cfa1d9f2
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/as/asciinema_3/package.nix | 54 +++++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
- create mode 100644 pkgs/by-name/as/asciinema_3/package.nix
+ pkgs/by-name/as/asciinema_3/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/by-name/as/asciinema_3/package.nix b/pkgs/by-name/as/asciinema_3/package.nix
-new file mode 100644
-index 000000000000..e0cbddb0fea7
---- /dev/null
+index e0cbddb0fea7..a7112ffa37df 100644
+--- a/pkgs/by-name/as/asciinema_3/package.nix
 +++ b/pkgs/by-name/as/asciinema_3/package.nix
-@@ -0,0 +1,54 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  python3Packages,
-+  rustPlatform,
-+}:
-+
-+let
-+  self = rustPlatform.buildRustPackage {
-+    pname = "asciinema";
-+    version = "3.0.0-rc.3";
-+
-+    src = fetchFromGitHub {
-+      name = "asciinema-source-${self.version}";
-+      owner = "asciinema";
-+      repo = "asciinema";
-+      rev = "v${self.version}";
-+      hash = "sha256-TYJ17uVj8v1u630MTb033h0X3aYRXY9d89GjAxG8muk=";
+@@ -3,6 +3,7 @@
+   fetchFromGitHub,
+   python3Packages,
+   rustPlatform,
++  testers,
+ }:
+ 
+ let
+@@ -31,6 +32,13 @@ let
+ 
+     strictDeps = true;
+ 
++    passthru = {
++      tests.version = testers.testVersion {
++        package = self;
++        command = "asciinema --version";
++      };
 +    };
 +
-+    cargoHash = "sha256-CYDy0CedwG/ThTV+XOfOg8ncxF3tdTEGakmu4MXfiE4=";
-+
-+    nativeCheckInputs = [ python3Packages.python ];
-+
-+    checkFlags = [
-+      # ---- pty::tests::exec_quick stdout ----
-+      # thread 'pty::tests::exec_quick' panicked at src/pty.rs:494:10:
-+      # called `Result::unwrap()` on an `Err` value: EBADF: Bad file number
-+      "--skip=pty::tests::exec_quick"
-+    ];
-+
-+    strictDeps = true;
-+
-+    meta = {
-+      homepage = "https://asciinema.org/";
-+      description = "Terminal session recorder and the best companion of asciinema.org";
-+      longDescription = ''
-+        asciinema is a suite of tools for recording, replaying, and sharing
-+        terminal sessions. It is free and open-source software (FOSS), created
-+        by Marcin Kulik.
-+
-+        Its typical use cases include creating tutorials, demonstrating
-+        command-line tools, and sharing reproducible bug reports. It focuses on
-+        simplicity and interoperability, which makes it a popular choice among
-+        computer users working with the command-line, such as developers or
-+        system administrators.
-+      '';
-+      license = with lib.licenses; [ gpl3Plus ];
-+      mainProgram = "asciinema";
-+      maintainers = with lib.maintainers; [ AndersonTorres ];
-+    };
-+  };
-+in
-+self
+     meta = {
+       homepage = "https://asciinema.org/";
+       description = "Terminal session recorder and the best companion of asciinema.org";

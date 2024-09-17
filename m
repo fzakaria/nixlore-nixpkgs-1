@@ -1,35 +1,31 @@
 From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] davinci-resolve: Copy desktop item to FHS env
-Date: Tue, 17 Sep 2024 19:29:59 +0000
-Message-ID: <342620.patch.2138eef822d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] davinci-resolve: Fix incorrect mainProgram for studio
+Date: Tue, 17 Sep 2024 19:30:00 +0000
+Message-ID: <342620.patch.e3fa4880bbab@nixpkgs.nixlore.dev>
 In-Reply-To: <342620@nixpkgs.nixlore.dev>
 References: <342620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342620/commits/2138eef822d3a7aff96367b61a2b09d1652d0ba7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342620/commits/e3fa4880bbab0e0538b7501c8e833ffe05daae35
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d19f0f5b15f663df3dcb3ff93b46ef028b87a8af)
+(cherry picked from commit 51e585c4763a378e14f1bccc0743c6bc2b3af47c)
 ---
- pkgs/applications/video/davinci-resolve/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/applications/video/davinci-resolve/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/video/davinci-resolve/default.nix b/pkgs/applications/video/davinci-resolve/default.nix
-index 86ff8786e566..c65e5a652841 100644
+index c65e5a652841..381fa3e04c8c 100644
 --- a/pkgs/applications/video/davinci-resolve/default.nix
 +++ b/pkgs/applications/video/davinci-resolve/default.nix
-@@ -254,6 +254,11 @@ buildFHSEnv {
-     ''
-   }";
- 
-+  extraInstallCommands = ''
-+    mkdir -p $out/share/applications
-+    ln -s ${davinci}/share/applications/*.desktop $out/share/applications/
-+  '';
-+
-   passthru = {
-     inherit davinci;
-     updateScript = lib.getExe (writeShellApplication {
+@@ -289,6 +289,6 @@ buildFHSEnv {
+     maintainers = with maintainers; [ amarshall jshcmpbll orivej ];
+     platforms = [ "x86_64-linux" ];
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    mainProgram = "davinci-resolve";
++    mainProgram = "davinci-resolve${lib.optionalString studioVariant "-studio"}";
+   };
+ }

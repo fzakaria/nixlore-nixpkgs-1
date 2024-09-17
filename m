@@ -1,39 +1,48 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/22] violet: use finalAttrs.finalPackage
-Date: Tue, 17 Sep 2024 01:35:32 +0000
-Message-ID: <342431.patch.77922ccc8098@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/22] undetected-chromedriver: use finalAttrs.finalPackage
+Date: Tue, 17 Sep 2024 01:35:33 +0000
+Message-ID: <342431.patch.f793451a34ab@nixpkgs.nixlore.dev>
 In-Reply-To: <342431@nixpkgs.nixlore.dev>
 References: <342431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342431/commits/77922ccc8098821d0904f2451a23d7bffcef2d6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342431/commits/f793451a34abd1849b060c803eb2be05a00e478b
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vi/violet/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/by-name/un/undetected-chromedriver/package.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/vi/violet/package.nix b/pkgs/by-name/vi/violet/package.nix
-index 35e13eea544f..e1fada3863af 100644
---- a/pkgs/by-name/vi/violet/package.nix
-+++ b/pkgs/by-name/vi/violet/package.nix
-@@ -4,7 +4,6 @@
-   fetchFromGitHub,
-   nix-update-script,
-   stdenv,
--  violet,
+diff --git a/pkgs/by-name/un/undetected-chromedriver/package.nix b/pkgs/by-name/un/undetected-chromedriver/package.nix
+index 3976f3cc685b..844bbe3b069c 100644
+--- a/pkgs/by-name/un/undetected-chromedriver/package.nix
++++ b/pkgs/by-name/un/undetected-chromedriver/package.nix
+@@ -6,10 +6,9 @@
+   python3,
+ 
    testers,
+-  undetected-chromedriver,
  }:
  
-@@ -24,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "undetected-chromedriver";
+   inherit (chromedriver) version;
  
-   passthru = {
-     updateScript = nix-update-script { };
--    tests = testers.testVersion { package = violet; };
-+    tests = testers.testVersion { package = finalAttrs.finalPackage; };
+@@ -34,11 +33,11 @@ stdenv.mkDerivation {
+     install -D -m 0555 chromedriver $out/bin/undetected-chromedriver
+   '';
+ 
+-  passthru.tests.version = testers.testVersion { package = undetected-chromedriver; };
++  passthru.tests.version = testers.testVersion { package = finalAttrs.finalPackage; };
+ 
+   meta = chromedriver.meta // {
+     description = "Custom Selenium ChromeDriver that passes all bot mitigation systems";
+     mainProgram = "undetected-chromedriver";
+     maintainers = with lib.maintainers; [ paveloom ];
    };
- 
-   meta = {
+-}
++})

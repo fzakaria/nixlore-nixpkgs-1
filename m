@@ -1,77 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pysqlrecon: 0.2.0 -> 0.3.0
-Date: Tue, 17 Sep 2024 12:45:12 +0000
-Message-ID: <342531.patch.3022d8e8fc3e@nixpkgs.nixlore.dev>
-In-Reply-To: <342531@nixpkgs.nixlore.dev>
-References: <342531@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] lammps and python312Packages.lammps related fixes
+Date: Tue, 17 Sep 2024 12:47:58 +0000
+Message-ID: <342532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342531/commits/3022d8e8fc3e424bfa9c48c31a0968901fb4ae6e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342532
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Tw1sm/PySQLRecon/compare/refs/tags/v0.2.0...v0.3.0
+Found out this was needed when trying to override the python package to use a LAMMPS compiled with GPU support.
 
-Changelog: https://github.com/Tw1sm/PySQLRecon/blob/0.3.0/CHANGELOG.md
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/py/pysqlrecon/package.nix | 21 ++++++++++-----------
- 1 file changed, 10 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/py/pysqlrecon/package.nix b/pkgs/by-name/py/pysqlrecon/package.nix
-index 32c98e42fdd6..664c6b7c88e8 100644
---- a/pkgs/by-name/py/pysqlrecon/package.nix
-+++ b/pkgs/by-name/py/pysqlrecon/package.nix
-@@ -1,31 +1,32 @@
--{ lib
--, fetchFromGitHub
--, python3
-+{
-+  lib,
-+  fetchFromGitHub,
-+  python3,
- }:
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "pysqlrecon";
--  version = "0.2.0";
-+  version = "0.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Tw1sm";
-     repo = "PySQLRecon";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-AJCvGpOjnh5ih5HrrpI+x0zyB7P6rMGL70707UunhEM=";
-+    hash = "sha256-+pme4uOgsh6iZEL73PaR1Y55r+Z/SPEVD2QWBsnMsNs=";
-   };
- 
-   pythonRelaxDeps = [
-+    "impacket"
-     "rich"
-     "typer"
-   ];
- 
--  nativeBuildInputs = with python3.pkgs; [
--    poetry-core
--  ];
-+  nativeBuildInputs = with python3.pkgs; [ poetry-core ];
- 
-   propagatedBuildInputs = with python3.pkgs; [
-     impacket
-+    pycryptodome
-     rich
-     typer
-   ];
-@@ -33,9 +34,7 @@ python3.pkgs.buildPythonApplication rec {
-   # Project has no tests
-   doCheck = false;
- 
--  pythonImportsCheck = [
--    "pysqlrecon"
--  ];
-+  pythonImportsCheck = [ "pysqlrecon" ];
- 
-   meta = with lib; {
-     description = "Offensive MSSQL toolkit";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/342532
+base-commit: 5140208775ce2d8375e5f6a2c2e44d48a1d11ce3

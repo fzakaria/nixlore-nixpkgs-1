@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] composefs: 1.0.5 -> 1.0.6
-Date: Tue, 17 Sep 2024 09:27:02 +0000
-Message-ID: <342351.merged.1726565222@nixpkgs.nixlore.dev>
-In-Reply-To: <342351@nixpkgs.nixlore.dev>
-References: <342351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] luaPackages/vimPlugins: update on 2024-09-16
+Date: Tue, 17 Sep 2024 09:27:23 +0000
+Message-ID: <342196.c2355021632@nixpkgs.nixlore.dev>
+In-Reply-To: <342196@nixpkgs.nixlore.dev>
+References: <342196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342351
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342196#issuecomment-2355021632
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81d3d5710ec616751c884aa85f37d78d21229e55.
+> @PerchunPak what was the plenary regression you tested before?
+
+Tests were failing on plenary, if they run simultaneously. I added `sequential = true` flag for debugging and it started to work correctly

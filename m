@@ -1,39 +1,34 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] postgresql: run full test-suite during checkPhase
-Date: Tue, 17 Sep 2024 21:39:34 +0000
-Message-ID: <342653.patch.149aa98ce439@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] temurin-{,jre-}bin: temurin-{,jre-}bin-22 -> temurin{,jre-}bin-21
+Date: Tue, 17 Sep 2024 21:39:35 +0000
+Message-ID: <342653.patch.ff4d69becb91@nixpkgs.nixlore.dev>
 In-Reply-To: <342653@nixpkgs.nixlore.dev>
 References: <342653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342653/commits/149aa98ce4396b972e85bb6953c8c7ccc959c6cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342653/commits/ff4d69becb912b5a1fed401fbc92698b36b9af27
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-doCheck was enabled in #61395 which does not mention an explicit decision
-for "check" instead of "check-world". The latter runs more tests, for example
-for contrib modules etc. - but results in higher build times..
-
-Running "nix-build -A postgresql":
-- with doCheck = false: 46s
-- with checkTarget = "check": 60s
-- with checkTarget = "check-world": 75s
+Pin the latest LTS version for consistency with OpenJDK.
 ---
- pkgs/servers/sql/postgresql/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-index baf0d1e28030..9a52c556afcb 100644
---- a/pkgs/servers/sql/postgresql/generic.nix
-+++ b/pkgs/servers/sql/postgresql/generic.nix
-@@ -250,7 +250,7 @@ let
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1b04b63efbf1..c27b0e2ed6a6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14402,8 +14402,8 @@ with pkgs;
+   temurin-bin-8 = javaPackages.compiler.temurin-bin.jdk-8;
+   temurin-jre-bin-8 = javaPackages.compiler.temurin-bin.jre-8;
  
-     doCheck = !stdenv'.hostPlatform.isDarwin;
-     # autodetection doesn't seem to able to find this, but it's there.
--    checkTarget = "check";
-+    checkTarget = "check-world";
+-  temurin-bin = temurin-bin-22;
+-  temurin-jre-bin = temurin-jre-bin-22;
++  temurin-bin = temurin-bin-21;
++  temurin-jre-bin = temurin-jre-bin-21;
  
-     passthru = let
-       this = self.callPackage generic args;
+   semeru-bin-21 = javaPackages.compiler.semeru-bin.jdk-21;
+   semeru-jre-bin-21 = javaPackages.compiler.semeru-bin.jre-21;

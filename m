@@ -1,53 +1,151 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgs-lib.formats.xml: init
-Date: Tue, 17 Sep 2024 20:45:40 +0000
-Message-ID: <342633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgs-lib.formats.xml: init
+Date: Tue, 17 Sep 2024 20:45:41 +0000
+Message-ID: <342633.patch.a468405d67ff@nixpkgs.nixlore.dev>
+In-Reply-To: <342633@nixpkgs.nixlore.dev>
+References: <342633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342633/commits/a468405d67ff1e5598947f52ea9b6820ec32f464
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-add XML export format. beneficial for https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md
-
-tested via: `nix-build . -A tests.pkgs-lib.formats`
-
-`sonarr` can be improved to have settings e.g.: https://github.com/NixOS/nixpkgs/compare/master...Stunkymonkey:nixpkgs:exportarr-sonarr-test. which can be tested via `nix-build . -A nixosTests.prometheus-exporters.exportarr-sonarr`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/settings-options.section.md   | 15 +++++
+ pkgs/pkgs-lib/formats.nix                     | 60 +++++++++++++++++++
+ pkgs/pkgs-lib/tests/formats.nix               | 27 +++++++++
+ 3 files changed, 102 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342633
-base-commit: b2ddf2d7d6bf66d07b305246d9d4f750d8bd3282
+diff --git a/nixos/doc/manual/development/settings-options.section.md b/nixos/doc/manual/development/settings-options.section.md
+index aa136ba8e9cb..bae2fb72fdf3 100644
+--- a/nixos/doc/manual/development/settings-options.section.md
++++ b/nixos/doc/manual/development/settings-options.section.md
+@@ -343,6 +343,21 @@ have a predefined type and string generator already declared under
+     and returning a set with TOML-specific attributes `type` and
+     `generate` as specified [below](#pkgs-formats-result).
+ 
++`pkgs.formats.xml` { format ? "badgerfish", withHeader ? true}
++
++:   A function taking an attribute set with values
++    and returning a set with XML-specific attributes `type` and
++    `generate` as specified [below](#pkgs-formats-result).
++
++    `format`
++
++    :   Input format. Because XML can not be translated one-to-one, we have to use intermediate formats. Possible values:
++      - `"badgerfish"`: Uses [badgerfish](http://www.sklar.com/badgerfish/) conversion.
++
++    `withHeader`
++
++    :   Outputs the xml with header.
++
+ `pkgs.formats.cdn` { }
+ 
+ :   A function taking an empty attribute set (for future extensibility)
+diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
+index e02a5803ae0e..f01ea4fe44fa 100644
+--- a/pkgs/pkgs-lib/formats.nix
++++ b/pkgs/pkgs-lib/formats.nix
+@@ -577,4 +577,64 @@ rec {
+     '') {};
+   };
+ 
++  xml =
++    {
++      format ? "badgerfish",
++      withHeader ? true,
++    }:
++    if format == "badgerfish" then
++      {
++        type = let
++          valueType = nullOr (oneOf [
++            bool
++            int
++            float
++            str
++            path
++            (attrsOf valueType)
++            (listOf valueType)
++          ]) // {
++            description = "XML value";
++          };
++        in valueType;
++
++        generate =
++          name: value:
++          pkgs.callPackage (
++            {
++              runCommand,
++              python3,
++              libxml2Python,
++            }:
++            runCommand name
++              {
++                nativeBuildInputs = [
++                  python3
++                  python3.pkgs.xmltodict
++                  libxml2Python
++                ];
++                value = builtins.toJSON value;
++                pythonGen = ''
++                  import json
++                  import os
++                  import xmltodict
++
++                  with open(os.environ["valuePath"], "r") as f:
++                      print(xmltodict.unparse(json.load(f), full_document=${toString withHeader}, pretty=True, indent=" " * 2))
++                '';
++                passAsFile = [
++                  "value"
++                  "pythonGen"
++                ];
++                preferLocalBuild = true;
++              }
++              ''
++                python3 "$pythonGenPath" > $out
++                xmllint $out > /dev/null
++              ''
++          ) { };
++      }
++    else
++      throw "pkgs.formats.xml: Unknown format: ${format}";
++
+ }
+diff --git a/pkgs/pkgs-lib/tests/formats.nix b/pkgs/pkgs-lib/tests/formats.nix
+index 2576c11b6687..523e19b2d01b 100644
+--- a/pkgs/pkgs-lib/tests/formats.nix
++++ b/pkgs/pkgs-lib/tests/formats.nix
+@@ -644,4 +644,31 @@ in runBuildTests {
+     '';
+   };
+ 
++  badgerfishToXmlGenerate = shouldPass {
++    format = formats.xml { };
++    input = {
++      root = {
++        "@id" = "123";
++        "@class" = "example";
++        child1 = {
++          "@name" = "child1Name";
++          "#text" = "text node";
++        };
++        child2 = {
++          grandchild = "This is a grandchild text node.";
++        };
++        nulltest = null;
++      };
++    };
++    expected = ''
++      <?xml version="1.0" encoding="utf-8"?>
++      <root class="example" id="123">
++        <child1 name="child1Name">text node</child1>
++        <child2>
++          <grandchild>This is a grandchild text node.</grandchild>
++        </child2>
++        <nulltest></nulltest>
++      </root>
++    '';
++  };
+ }

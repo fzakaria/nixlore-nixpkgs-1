@@ -1,58 +1,79 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "Eric Bailey" <eric@ericb.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kops: add 1.30, update 1.28, drop 1.26
-Date: Tue, 17 Sep 2024 23:15:41 +0000
-Message-ID: <342675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kops: add 1.30, update 1.28, drop 1.26
+Date: Tue, 17 Sep 2024 23:15:42 +0000
+Message-ID: <342675.patch.d71203e97c43@nixpkgs.nixlore.dev>
+In-Reply-To: <342675@nixpkgs.nixlore.dev>
+References: <342675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342675/commits/d71203e97c437ac7df3440e1c853d1888956cd7e
 X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Description of changes
 
 - drop kops_1_26
 - keep kops_1_27 for now
 - kops_1_28: 1.28.5 -> 1.28.7
 - keep kops_1_29 as default while 1.30 is in beta
 - init kops_1_30 at 1.30.1
-
-See changelogs:
-
-- https://github.com/kubernetes/kops/blob/master/docs/releases/1.28-NOTES.md
-- https://github.com/kubernetes/kops/blob/master/docs/releases/1.30-NOTES.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/cluster/kops/default.nix          | 16 ++++++++--------
+ pkgs/top-level/all-packages.nix                  |  2 +-
+ 2 files changed, 9 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342675
-base-commit: cdad0df047cc4fda777c155116216acd4d17b77f
+diff --git a/pkgs/applications/networking/cluster/kops/default.nix b/pkgs/applications/networking/cluster/kops/default.nix
+index 79dcfd2a9fc1..fd19982b9502 100644
+--- a/pkgs/applications/networking/cluster/kops/default.nix
++++ b/pkgs/applications/networking/cluster/kops/default.nix
+@@ -49,12 +49,6 @@ in
+ rec {
+   mkKops = generic;
+ 
+-  kops_1_26 = mkKops rec {
+-    version = "1.26.6";
+-    sha256 = "sha256-qaehvPgB3phZl/K577hig4G4RxAUi6Im94vXP5ctnWM=";
+-    rev = "v${version}";
+-  };
+-
+   kops_1_27 = mkKops rec {
+     version = "1.27.1";
+     sha256 = "sha256-WV+0380yj8GHckY4PDM3WspbZ/YuYZOAQEMd2ygEOjo=";
+@@ -62,8 +56,8 @@ rec {
+   };
+ 
+   kops_1_28 = mkKops rec {
+-    version = "1.28.5";
+-    sha256 = "sha256-spw3lTrp6RlxkTNoZ/3Yz/U2tdvBnwiYORS2QtOSX9k=";
++    version = "1.28.7";
++    sha256 = "sha256-rTf7+w/o8MGSBKV9wCzZOEI0v31exZhOJpRABeF/KyI=";
+     rev = "v${version}";
+   };
+ 
+@@ -72,4 +66,10 @@ rec {
+     sha256 = "sha256-SRj0x9N+yfTG/UL/hu1ds46Zt6d5SUYU0PA9lPHO6jQ=";
+     rev = "v${version}";
+   };
++
++  kops_1_30 = mkKops rec {
++    version = "1.30.1";
++    sha256 = "sha256-aj2OnjkXlBEH830RoJiAlhiFfS1zjVoX38PrsgAaB7A=";
++    rev = "v${version}";
++  };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 97bf23bde3e6..673701c5089d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -37779,10 +37779,10 @@ with pkgs;
+   # Exceptions are versions that we need to keep to allow upgrades from older NixOS releases
+   inherit (callPackage ../applications/networking/cluster/kops {})
+     mkKops
+-    kops_1_26
+     kops_1_27
+     kops_1_28
+     kops_1_29
++    kops_1_30
+     ;
+   kops = kops_1_29;
+ 

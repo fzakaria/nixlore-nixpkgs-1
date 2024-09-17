@@ -1,37 +1,52 @@
-From: "jopejoe1" <johannes@joens.email>
+From: "Ludovico Piero" <lewdovico@gnuweeb.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] firefox-beta-unwrapped: 130.0b2 -> 131.0b2
-Date: Tue, 17 Sep 2024 11:25:53 +0000
-Message-ID: <342513.patch.eb092c95ca89@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] gallery-dl: 1.26.9 -> 1.27.0
+Date: Tue, 17 Sep 2024 11:25:54 +0000
+Message-ID: <342513.patch.348dd2b57053@nixpkgs.nixlore.dev>
 In-Reply-To: <342513@nixpkgs.nixlore.dev>
 References: <342513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342513/commits/eb092c95ca89f25d3f202ed93c1e974653fd90ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342513/commits/348dd2b57053adf6b1eec9f196ec62b2e8327df8
 X-GitHub-Login: zilti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1bf787aca98c183d60c7d0d323c399796ebe6c8d)
+Signed-off-by: Ludovico Piero <lewdovico@gnuweeb.org>
+(cherry picked from commit 04ce310ddc698dd4747a335edba17a71148c4d1f)
 ---
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/gallery-dl/default.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index d8bd799d226d..90269a9b6d08 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -33,11 +33,11 @@
+diff --git a/pkgs/applications/misc/gallery-dl/default.nix b/pkgs/applications/misc/gallery-dl/default.nix
+index f89fdbe71a04..4a0837bdbdd8 100644
+--- a/pkgs/applications/misc/gallery-dl/default.nix
++++ b/pkgs/applications/misc/gallery-dl/default.nix
+@@ -1,24 +1,16 @@
+-{ lib, buildPythonApplication, fetchPypi, fetchpatch, requests, yt-dlp, pytestCheckHook }:
++{ lib, buildPythonApplication, fetchPypi, requests, yt-dlp, pytestCheckHook }:
  
-   firefox-beta = buildMozillaMach rec {
-     pname = "firefox-beta";
--    version = "130.0b2";
-+    version = "131.0b2";
-     applicationName = "Mozilla Firefox Beta";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "bfba17643923ec10686df7d0047e0fcba7716f96a645722869cc472f68bb42415e63ce37905a7d41f1bb3aa139ee7d336ac838bbbff105b3785eb522ebcb7eb0";
-+      sha512 = "1716b4189600d5eea9957c1ad2325a635f1f1178fb6e836bc9fe07d3ee2a71d5186af9511ad3e494403023834b58f7acb0b2716ee2acd5300797e2e8680b7cb8";
-     };
+ buildPythonApplication rec {
+   pname = "gallery-dl";
+-  version = "1.26.9";
++  version = "1.27.0";
+   format = "setuptools";
  
-     meta = {
+   src = fetchPypi {
+     inherit version;
+     pname = "gallery_dl";
+-    sha256 = "sha256-PgbfppyJCpgFupBQng8MUPihbDmit4C+xWnSzCJyu5k=";
++    hash = "sha256-zMimHjaXgwOSt8HbSec4o0y3e9Xf6tFFiI4KzsrP850=";
+   };
+ 
+-  patches = [
+-    # catch general Exceptions. Remove with the next release.
+-    (fetchpatch {
+-      url = "https://github.com/mikf/gallery-dl/commit/5227bb6b1d62ecef5b281592b0d001e7f9c101e3.patch";
+-      hash = "sha256-rVsd764siP/07XBPVDnpxMm/4kLiH3fp9+NtpHHH23U=";
+-    })
+-  ];
+-
+   propagatedBuildInputs = [
+     requests
+     yt-dlp

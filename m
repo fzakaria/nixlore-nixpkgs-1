@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] fastly: 10.14.0 -> 10.14.1
-Date: Tue, 17 Sep 2024 06:19:30 +0000
-Message-ID: <342467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fastly: 10.14.0 -> 10.14.1
+Date: Tue, 17 Sep 2024 06:19:31 +0000
+Message-ID: <342467.patch.c72443544014@nixpkgs.nixlore.dev>
+In-Reply-To: <342467@nixpkgs.nixlore.dev>
+References: <342467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342467/commits/c724435440145459d6cb72adf88444d6041b77a2
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #342325.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 9288b05f5db7bca67dd65153cb3968b78c5a39e3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/342467
-base-commit: 48cf717aff30b6d47b1a0b13b7f3c45077509bee
+ pkgs/misc/fastly/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/fastly/default.nix b/pkgs/misc/fastly/default.nix
+index e656d68d6356..abeda56f5165 100644
+--- a/pkgs/misc/fastly/default.nix
++++ b/pkgs/misc/fastly/default.nix
+@@ -10,13 +10,13 @@
+ 
+ buildGoModule rec {
+   pname = "fastly";
+-  version = "10.14.0";
++  version = "10.14.1";
+ 
+   src = fetchFromGitHub {
+     owner = "fastly";
+     repo = "cli";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-bYxA/+bzbam7fT9kAPZ7W5gLDu8l5vowL26OrD+qlCA=";
++    hash = "sha256-7awNvXlumeY6GXB91rUs8/rWIon0ig3C6S11fBdRj6Y=";
+     # The git commit is part of the `fastly version` original output;
+     # leave that output the same in nixpkgs. Use the `.git` directory
+     # to retrieve the commit SHA, and remove the directory afterwards,

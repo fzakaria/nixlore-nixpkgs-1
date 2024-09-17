@@ -1,23 +1,27 @@
-From: "Patricol" <Patricol@users.noreply.github.com>
+From: "TLATER" <TLATER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wpa_supplicant secretsFile changes wrt special characters
-Date: Tue, 17 Sep 2024 21:47:19 +0000
-Message-ID: <342140.c2356993445@nixpkgs.nixlore.dev>
-In-Reply-To: <342140@nixpkgs.nixlore.dev>
-References: <342140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edopro: init
+Date: Tue, 17 Sep 2024 21:51:35 +0000
+Message-ID: <342365.rc1764061021@nixpkgs.nixlore.dev>
+In-Reply-To: <342365.rc1763513478@nixpkgs.nixlore.dev>
+References: <342365@nixpkgs.nixlore.dev> <342365.rc1763513478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342140#issuecomment-2356993445
-X-GitHub-Login: Patricol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342365#discussion_r1764061021
+X-GitHub-Login: TLATER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-double quote meaning `"` on each side, right? Not `''` or `""` on each side? If the former; then it won't work for me, because enclosing in `""` brings the length to 65; which breaks things with a length error.
+> diff --git a/pkgs/by-name/ed/edopro/package.nix b/pkgs/by-name/ed/edopro/package.nix
+> @@ -0,0 +1,264 @@
+> [...]
+> +    in
+> +    writeShellScriptBin "EDOPro" ''
+> +      set -eu
+> +      EDOPRO_DIR="$HOME/.local/share/edopro"
+> +
+> +      if [ ! -d $EDOPRO_DIR ]; then
+> +          mkdir -p $EDOPRO_DIR
+> +          cp -r ${assets.src}/{${assetsToCopy}} $EDOPRO_DIR
 
-It would be amusing if that actually works for others with shorter passwords; so there's even more processing that happens after that processing; and between them the psk can be rejected based on length even though the length can be changed by later processing.
-
-
-
-Edit: Suspicion confirmed:
-`psk_ssid=""1234567890123456789012345678901234567890123456789012345678901234567890#blah""` gives `Unexpected PSK length 72`.
-`psk_ssid=''1234567890123456789012345678901234567890123456789012345678901234567890#blah''` gives `Unexpected PSK length 72`.
+Yeah, which is why I point it out as a remaining problem ;p

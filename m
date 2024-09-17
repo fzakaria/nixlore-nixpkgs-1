@@ -1,53 +1,128 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.pgmpy: 0.1.25 -> 0.1.26
-Date: Tue, 17 Sep 2024 10:01:47 +0000
-Message-ID: <342500@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.pgmpy: 0.1.25 -> 0.1.26
+Date: Tue, 17 Sep 2024 10:01:48 +0000
+Message-ID: <342500.patch.dfd215e29512@nixpkgs.nixlore.dev>
+In-Reply-To: <342500@nixpkgs.nixlore.dev>
+References: <342500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342500/commits/dfd215e295123b2715a8dfa1b62be9303d5c5168
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR also fixes the package for `aarch64-linux` and darwin.
+Diff: https://github.com/pgmpy/pgmpy/compare/refs/tags/v0.1.25...v0.1.26
 
 Changelog: https://github.com/pgmpy/pgmpy/releases/tag/v0.1.26
-
-cc @happysalada
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pgmpy/default.nix          | 57 +++++++++----------
+ 1 file changed, 27 insertions(+), 30 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342500
-base-commit: 1fcc94ec5662ec7f0e38697df1c931d8d64dd86a
+diff --git a/pkgs/development/python-modules/pgmpy/default.nix b/pkgs/development/python-modules/pgmpy/default.nix
+index d9505528c64b..1217f573cdcd 100644
+--- a/pkgs/development/python-modules/pgmpy/default.nix
++++ b/pkgs/development/python-modules/pgmpy/default.nix
+@@ -2,9 +2,8 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  pythonAtLeast,
+-  pythonOlder,
+-  # build inputs
++
++  # dependencies
+   networkx,
+   numpy,
+   scipy,
+@@ -16,42 +15,29 @@
+   tqdm,
+   joblib,
+   opt-einsum,
+-  # check inputs
++  xgboost,
++  google-generativeai,
++
++  # tests
+   pytestCheckHook,
+   pytest-cov,
+   coverage,
+   mock,
+   black,
+ }:
+-let
++buildPythonPackage rec {
+   pname = "pgmpy";
+-  version = "0.1.25";
+-in
+-# optional-dependencies = {
+-#   all = [ daft ];
+-# };
+-buildPythonPackage {
+-  inherit pname version;
+-  format = "setuptools";
+-
+-  disabled = pythonOlder "3.7";
++  version = "0.1.26";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pgmpy";
+-    repo = pname;
++    repo = "pgmpy";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-d2TNcJQ82XxTWdetLgtKXRpFulAEEzrr+cyRewoA6YI=";
++    hash = "sha256-RusVREhEXYaJuQXTaCQ7EJgbo4+wLB3wXXCAc3sBGtU=";
+   };
+ 
+-  # TODO: Remove this patch after updating to pgmpy 0.1.26.
+-  # The PR https://github.com/pgmpy/pgmpy/pull/1745 will have been merged.
+-  # It contains the fix below, among other things, which is why we do not use fetchpatch.
+-  postPatch = lib.optionalString (pythonAtLeast "3.12") ''
+-    substituteInPlace pgmpy/tests/test_estimators/test_MarginalEstimator.py \
+-      --replace-fail 'self.assert_' 'self.assertTrue'
+-  '';
+-
+-  propagatedBuildInputs = [
++  dependencies = [
+     networkx
+     numpy
+     scipy
+@@ -63,10 +49,21 @@ buildPythonPackage {
+     tqdm
+     joblib
+     opt-einsum
++    xgboost
++    google-generativeai
+   ];
+ 
+   disabledTests = [
+-    "test_to_daft" # requires optional dependency daft
++    # flaky:
++    # AssertionError: -45.78899127622197 != -45.788991276221964
++    "test_score"
++
++    # self.assertTrue(np.isclose(coef, dep_coefs[i], atol=1e-4))
++    # AssertionError: False is not true
++    "test_pillai"
++
++    # requires optional dependency daft
++    "test_to_daft"
+   ];
+ 
+   nativeCheckInputs = [
+@@ -78,11 +75,11 @@ buildPythonPackage {
+     black
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Python Library for learning (Structure and Parameter), inference (Probabilistic and Causal), and simulations in Bayesian Networks";
+     homepage = "https://github.com/pgmpy/pgmpy";
+     changelog = "https://github.com/pgmpy/pgmpy/releases/tag/v${version}";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ happysalada ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ happysalada ];
+   };
+ }

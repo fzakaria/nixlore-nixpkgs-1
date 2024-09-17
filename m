@@ -1,15 +1,17 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefly-iii-data-importer: 1.5.5 -> 1.5.6
-Date: Tue, 17 Sep 2024 15:15:46 +0000
-Message-ID: <341746.c2356201132@nixpkgs.nixlore.dev>
-In-Reply-To: <341746@nixpkgs.nixlore.dev>
-References: <341746@nixpkgs.nixlore.dev>
+Subject: Re: Potentially deprecate or change source for Duckstation due to License Change
+Date: Tue, 17 Sep 2024 15:56:16 +0000
+Message-ID: <341915.c2356329073@nixpkgs.nixlore.dev>
+In-Reply-To: <341915@nixpkgs.nixlore.dev>
+References: <341915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341746#issuecomment-2356201132
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341915#issuecomment-2356329073
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Way ahead of you :) https://github.com/NixOS/nixpkgs/pull/342556
+> Would it make sense to create a separate issue regarding handling packaging license files? 
+
+https://github.com/NixOS/nixpkgs/issues/342570

@@ -1,43 +1,50 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python312Packages.aiohttp: 3.10.5 -> 3.10.7
-Date: Tue, 17 Sep 2024 21:40:19 +0000
-Message-ID: <342653.patch.78e1585d7717@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] python312Packages.aiohappyeyeballs: 2.3.6 -> 2.4.2
+Date: Tue, 17 Sep 2024 21:40:20 +0000
+Message-ID: <342653.patch.bb52842d6297@nixpkgs.nixlore.dev>
 In-Reply-To: <342653@nixpkgs.nixlore.dev>
 References: <342653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342653/commits/78e1585d771727881df3f4453d9c07c8585f11c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342653/commits/bb52842d62976b9cb402a0d7e5a9188d82ae056c
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/aio-libs/aiohttp/compare/refs/tags/v3.10.5...v3.10.7
-
-Changelog: https://github.com/aio-libs/aiohttp/blob/v3.10.7/CHANGES.rst
+https://github.com/bdraco/aiohappyeyeballs/blob/v2.4.2/CHANGELOG.md
 ---
- pkgs/development/python-modules/aiohttp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/aiohappyeyeballs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
-index 75db6b645291..84516aac4fb4 100644
---- a/pkgs/development/python-modules/aiohttp/default.nix
-+++ b/pkgs/development/python-modules/aiohttp/default.nix
-@@ -39,7 +39,7 @@
+diff --git a/pkgs/development/python-modules/aiohappyeyeballs/default.nix b/pkgs/development/python-modules/aiohappyeyeballs/default.nix
+index 9ff8b61feed8..51b923c86df6 100644
+--- a/pkgs/development/python-modules/aiohappyeyeballs/default.nix
++++ b/pkgs/development/python-modules/aiohappyeyeballs/default.nix
+@@ -21,7 +21,7 @@
  
  buildPythonPackage rec {
-   pname = "aiohttp";
--  version = "3.10.5";
-+  version = "3.10.7";
+   pname = "aiohappyeyeballs";
+-  version = "2.3.6";
++  version = "2.4.2";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -48,7 +48,7 @@ buildPythonPackage rec {
-     owner = "aio-libs";
-     repo = "aiohttp";
+   disabled = pythonOlder "3.10";
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
+     owner = "bdraco";
+     repo = "aiohappyeyeballs";
      rev = "refs/tags/v${version}";
--    hash = "sha256-HN2TJ8hVbClakV3ldTOn3wbrhCuf2Qn9EjWCSlSyJpw=";
-+    hash = "sha256-UOsWC5P/KT5YMzkAM6WuoOum30b8s4sgSUgR6EskHy0=";
+-    hash = "sha256-3cin755WD3e75l+mm//KG+g2UEkHvdYYEFvkJ9j9D6s=";
++    hash = "sha256-ZHxAup3Qf+ejW5Lz9ucuiWAQAwSG0Rf5giPSwk9A0ww=";
    };
  
-   patches = [
+   outputs = [
+@@ -38,7 +38,7 @@ buildPythonPackage rec {
+     "doc"
+   ];
+ 
+-  nativeBuildInputs = [ poetry-core ] ++ optional-dependencies.docs;
++  build-system = [ poetry-core ] ++ optional-dependencies.docs;
+ 
+   optional-dependencies = {
+     docs = [

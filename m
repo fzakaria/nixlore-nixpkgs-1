@@ -1,17 +1,17 @@
-From: "anpin" <anpin@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Elasticsearch 8.14.1 (including ELK stack.)
-Date: Tue, 17 Sep 2024 17:53:39 +0000
-Message-ID: <324787.c2356560344@nixpkgs.nixlore.dev>
-In-Reply-To: <324787@nixpkgs.nixlore.dev>
-References: <324787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/xen: refactor dom0 configuration
+Date: Tue, 17 Sep 2024 18:55:25 +0000
+Message-ID: <324911.c2356667386@nixpkgs.nixlore.dev>
+In-Reply-To: <324911@nixpkgs.nixlore.dev>
+References: <324911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324787#issuecomment-2356560344
-X-GitHub-Login: anpin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324911#issuecomment-2356667386
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-great job @messemar! Since kibana now is under APGL 3.0  https://github.com/elastic/kibana/pull/192025 perhaps you can bring it back as a part of this PR. It has been removed in https://github.com/NixOS/nixpkgs/pull/264358
+@emilazy I'm sorry to report that it has indeed been `~a week` and only Lach has reviewed!
 
-EDIT: fixed link to PR where kibana was dropped
+might I place this burden unto you?

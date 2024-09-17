@@ -1,109 +1,41 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] mir: 2.17.2 -> 2.18.0
-Date: Tue, 17 Sep 2024 20:01:59 +0000
-Message-ID: <342624.patch.c1295e616427@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] mir: Add miriway & miracle-wm as tests
+Date: Tue, 17 Sep 2024 20:02:00 +0000
+Message-ID: <342624.patch.ea12c5d0aec9@nixpkgs.nixlore.dev>
 In-Reply-To: <342624@nixpkgs.nixlore.dev>
 References: <342624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342624/commits/c1295e616427efbf1b7e85ad129a47693e3eaf1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342624/commits/ea12c5d0aec9451310fb860c74e154b4af5f09e2
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/mir/common.nix  | 50 +++++++++++++++++++-----------------
- pkgs/servers/mir/default.nix |  4 +--
- 2 files changed, 29 insertions(+), 25 deletions(-)
+ pkgs/servers/mir/common.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/mir/common.nix b/pkgs/servers/mir/common.nix
-index 87dd45711047..845080eca85e 100644
+index 845080eca85e..4041ae7cf087 100644
 --- a/pkgs/servers/mir/common.nix
 +++ b/pkgs/servers/mir/common.nix
-@@ -12,6 +12,7 @@
-   glib,
-   glm,
-   glog,
-+  libapparmor,
-   libdrm,
-   libepoxy,
-   libevdev,
-@@ -58,28 +59,31 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -2,6 +2,7 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
++  nixosTests,
+   testers,
+   cmake,
+   pkg-config,
+@@ -185,7 +186,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
  
-   inherit patches;
- 
--  postPatch = ''
--    # Fix scripts that get run in tests
--    patchShebangs tools/detect_fd_leaks.bash tests/acceptance-tests/wayland-generator/test_wayland_generator.sh.in
--
--    # Fix LD_PRELOADing in tests
--    substituteInPlace \
--      cmake/MirCommon.cmake \
--      tests/umock-acceptance-tests/CMakeLists.txt \
--      tests/unit-tests/platforms/gbm-kms/kms/CMakeLists.txt \
--      tests/unit-tests/CMakeLists.txt \
--      --replace-warn 'LD_PRELOAD=liblttng-ust-fork.so' 'LD_PRELOAD=${lib.getLib lttng-ust}/lib/liblttng-ust-fork.so' \
--      --replace-warn 'LD_PRELOAD=libumockdev-preload.so.0' 'LD_PRELOAD=${lib.getLib umockdev}/lib/libumockdev-preload.so.0'
--
--    # Fix Xwayland default
--    substituteInPlace src/miral/x11_support.cpp \
--      --replace-fail '/usr/bin/Xwayland' '${lib.getExe xwayland}'
--
--    # Fix paths for generating drm-formats
--    substituteInPlace src/platform/graphics/CMakeLists.txt \
--      --replace-fail "/usr/include/drm/drm_fourcc.h" "${lib.getDev libdrm}/include/libdrm/drm_fourcc.h" \
--      --replace-fail "/usr/include/libdrm/drm_fourcc.h" "${lib.getDev libdrm}/include/libdrm/drm_fourcc.h"
--  '';
-+  postPatch =
-+    ''
-+      # Fix scripts that get run in tests
-+      patchShebangs tools/detect_fd_leaks.bash tests/acceptance-tests/wayland-generator/test_wayland_generator.sh.in
-+
-+      # Fix LD_PRELOADing in tests
-+      substituteInPlace \
-+        cmake/MirCommon.cmake \
-+        tests/umock-acceptance-tests/CMakeLists.txt \
-+        tests/unit-tests/platforms/gbm-kms/kms/CMakeLists.txt \
-+        tests/unit-tests/CMakeLists.txt \
-+        --replace-warn 'LD_PRELOAD=liblttng-ust-fork.so' 'LD_PRELOAD=${lib.getLib lttng-ust}/lib/liblttng-ust-fork.so' \
-+        --replace-warn 'LD_PRELOAD=libumockdev-preload.so.0' 'LD_PRELOAD=${lib.getLib umockdev}/lib/libumockdev-preload.so.0'
-+
-+      # Fix Xwayland default
-+      substituteInPlace src/miral/x11_support.cpp \
-+        --replace-fail '/usr/bin/Xwayland' '${lib.getExe xwayland}'
-+    ''
-+    + lib.optionalString (lib.strings.versionOlder version "2.18.0") ''
-+
-+      # Fix paths for generating drm-formats
-+      substituteInPlace src/platform/graphics/CMakeLists.txt \
-+        --replace-fail "/usr/include/drm/drm_fourcc.h" "${lib.getDev libdrm}/include/libdrm/drm_fourcc.h" \
-+        --replace-fail "/usr/include/libdrm/drm_fourcc.h" "${lib.getDev libdrm}/include/libdrm/drm_fourcc.h"
-+    '';
- 
-   strictDeps = true;
- 
-@@ -127,7 +131,7 @@ stdenv.mkDerivation (finalAttrs: {
-     xorg.libXcursor
-     xorg.xorgproto
-     xwayland
--  ];
-+  ] ++ lib.optionals (lib.strings.versionAtLeast version "2.18.0") [ libapparmor ];
- 
-   nativeCheckInputs = [
-     dbus
-diff --git a/pkgs/servers/mir/default.nix b/pkgs/servers/mir/default.nix
-index eee124bde90f..f899185da2bf 100644
---- a/pkgs/servers/mir/default.nix
-+++ b/pkgs/servers/mir/default.nix
-@@ -5,8 +5,8 @@ let
- in
- {
-   mir = common {
--    version = "2.17.2";
--    hash = "sha256-OwOGt3X7+UchksyPf/sodit2PHpSlpP2S3gkCPcdzfE=";
-+    version = "2.18.0";
-+    hash = "sha256-Sy7sDlOP34M9zyNorX0loP21B/dd/7Zew8wcuEcjjUY=";
-   };
- 
-   mir_2_15 = common {
+   passthru = {
+-    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++    tests = {
++      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++    } // lib.optionalAttrs (!pinned) { inherit (nixosTests) miriway miracle-wm; };
+     providedSessions = lib.optionals (lib.strings.versionOlder version "2.16.0") [
+       # More of an example than a fully functioning shell, some notes for the adventurous:
+       # - ~/.config/miral-shell.config is one possible user config location,

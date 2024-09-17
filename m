@@ -1,59 +1,40 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] python311Packages.notebook: 7.2.0 -> 7.2.1
-Date: Tue, 17 Sep 2024 11:26:55 +0000
-Message-ID: <342513.patch.b92c4489c3f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] python312Packages.notebook: 7.2.1 -> 7.2.2
+Date: Tue, 17 Sep 2024 11:26:56 +0000
+Message-ID: <342513.patch.299c2dda2e25@nixpkgs.nixlore.dev>
 In-Reply-To: <342513@nixpkgs.nixlore.dev>
 References: <342513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342513/commits/b92c4489c3f50831e759c850c693090fa2e37a78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342513/commits/299c2dda2e254b1299b44030e00fa3d77a412d66
 X-GitHub-Login: zilti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jupyter/notebook/blob/v7.2.1/CHANGELOG.md
-(cherry picked from commit 701429c7e9445d2ee7c635de4fafbcbdf4b1d8a8)
+(cherry picked from commit a9f3349fe63c276d2870684068d74c1f59d57f11)
 ---
- pkgs/development/python-modules/notebook/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/notebook/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/notebook/default.nix b/pkgs/development/python-modules/notebook/default.nix
-index 6b18e5133301..8d9095bc3c11 100644
+index 8d9095bc3c11..4a6155cf9019 100644
 --- a/pkgs/development/python-modules/notebook/default.nix
 +++ b/pkgs/development/python-modules/notebook/default.nix
 @@ -17,14 +17,14 @@
  
  buildPythonPackage rec {
    pname = "notebook";
--  version = "7.2.0";
--  disabled = pythonOlder "3.8";
-+  version = "7.2.1";
-+  pyproject = true;
+-  version = "7.2.1";
++  version = "7.2.2";
+   pyproject = true;
  
--  format = "pyproject";
-+  disabled = pythonOlder "3.8";
+   disabled = pythonOlder "3.8";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-NKK6SwitXRnskw23SE+3l0aheEvp4aX4IY+a+GVqFB8=";
-+    hash = "sha256-Qoe22ll0CzIXPQHWQfdj0pL0nDDnpRuJxGuoRzEmNB4=";
+-    hash = "sha256-Qoe22ll0CzIXPQHWQfdj0pL0nDDnpRuJxGuoRzEmNB4=";
++    hash = "sha256-LvB9QiBCFiOtP+iBGNaHvARQBVVwzdFggUpZzzocUW4=";
    };
  
    postPatch = ''
-@@ -32,13 +32,13 @@ buildPythonPackage rec {
-       --replace "timeout = 300" ""
-   '';
- 
--  nativeBuildInputs = [
-+  build-system = [
-     hatch-jupyter-builder
-     hatchling
-     jupyterlab
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     jupyter-server
-     jupyterlab
-     jupyterlab-server

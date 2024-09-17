@@ -1,19 +1,50 @@
-From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `steam-run` fails to start Team Fortress 2 dedicated server (regression)
-Date: Tue, 17 Sep 2024 12:42:57 +0000
-Message-ID: <342481.c2355647347@nixpkgs.nixlore.dev>
-In-Reply-To: <342481@nixpkgs.nixlore.dev>
-References: <342481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.awkward: 2.6.7 -> 2.6.8
+Date: Tue, 17 Sep 2024 12:43:36 +0000
+Message-ID: <342525.c2355648829@nixpkgs.nixlore.dev>
+In-Reply-To: <342525@nixpkgs.nixlore.dev>
+References: <342525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342481#issuecomment-2355647347
-X-GitHub-Login: jackwilsdon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342525#issuecomment-2355648829
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can get a bit further than "Missing configuration" by logging in with `+login anonymous`, but then you get "Invalid application configuration" when trying to run the server.
+Result of `nixpkgs-review pr 342525` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It seems like this is because the dedicated server doesn't have any launch options in its configuration and I'm not sure if there's anything that can be done to set them via `steamcmd` (there's `app_set_config` but I can't seem to get that to set the launch executable).
+  32 packages built:
 
-Compare: https://steamdb.info/app/440/config/ with https://steamdb.info/app/232250/config/ (you can also see these using `app_info_print <appid>`).
+- python311Packages.awkward
+- python311Packages.awkward-cpp
+- python311Packages.awkward-cpp.dist
+- python311Packages.awkward.dist
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python311Packages.correctionlib
+- python311Packages.correctionlib.dist
+- python311Packages.dask-awkward
+- python311Packages.dask-awkward.dist
+- python311Packages.mplhep
+- python311Packages.mplhep.dist
+- python311Packages.uproot
+- python311Packages.uproot.dist
+- python311Packages.vector
+- python311Packages.vector.dist
+- python312Packages.awkward
+- python312Packages.awkward-cpp
+- python312Packages.awkward-cpp.dist
+- python312Packages.awkward.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.correctionlib
+- python312Packages.correctionlib.dist
+- python312Packages.dask-awkward
+- python312Packages.dask-awkward.dist
+- python312Packages.mplhep
+- python312Packages.mplhep.dist
+- python312Packages.uproot
+- python312Packages.uproot.dist
+- python312Packages.vector
+- python312Packages.vector.dist

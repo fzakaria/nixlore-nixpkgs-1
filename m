@@ -1,49 +1,81 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.snowflake-connector-python: update dependencies
-Date: Tue, 17 Sep 2024 18:06:24 +0000
-Message-ID: <342599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.snowflake-connector-python: update dependencies
+Date: Tue, 17 Sep 2024 18:06:25 +0000
+Message-ID: <342599.patch.192f7b218a10@nixpkgs.nixlore.dev>
+In-Reply-To: <342599@nixpkgs.nixlore.dev>
+References: <342599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342599/commits/192f7b218a10f4a86d9e1d4b1fe942f289817dcb
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-fixes https://github.com/NixOS/nixpkgs/issues/342538
-cc @padhia
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../snowflake-connector-python/default.nix            | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342599
-base-commit: a54d06dd4f3f9ecba54c2d0d4651d685c71ca0db
+diff --git a/pkgs/development/python-modules/snowflake-connector-python/default.nix b/pkgs/development/python-modules/snowflake-connector-python/default.nix
+index cdf0c3d9a2a4..9cfd5a04e218 100644
+--- a/pkgs/development/python-modules/snowflake-connector-python/default.nix
++++ b/pkgs/development/python-modules/snowflake-connector-python/default.nix
+@@ -5,17 +5,16 @@
+   certifi,
+   cffi,
+   charset-normalizer,
++  cryptography,
+   cython,
+   fetchPypi,
+   filelock,
+   idna,
+   keyring,
+-  oscrypto,
+   packaging,
+   pandas,
+   platformdirs,
+   pyarrow,
+-  pycryptodomex,
+   pyjwt,
+   pyopenssl,
+   pythonOlder,
+@@ -25,7 +24,6 @@
+   sortedcontainers,
+   tomlkit,
+   typing-extensions,
+-  wheel,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -44,21 +42,18 @@ buildPythonPackage rec {
+   build-system = [
+     cython
+     setuptools
+-    wheel
+   ];
+ 
+-
+   dependencies = [
+     asn1crypto
+     certifi
+     cffi
+     charset-normalizer
++    cryptography
+     filelock
+     idna
+-    oscrypto
+     packaging
+     platformdirs
+-    pycryptodomex
+     pyjwt
+     pyopenssl
+     pytz
+@@ -68,7 +63,7 @@ buildPythonPackage rec {
+     typing-extensions
+   ];
+ 
+-  passthru.optional-dependencies = {
++  optional-dependencies = {
+     pandas = [
+       pandas
+       pyarrow

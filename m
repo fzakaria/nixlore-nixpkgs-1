@@ -1,20 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.05] workout-tracker: add assets
-Date: Tue, 17 Sep 2024 10:52:34 +0000
-Message-ID: <342510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] lib.fetchers: add hash-normalization helpers
+Date: Tue, 17 Sep 2024 10:52:35 +0000
+Message-ID: <342072.c2355314841@nixpkgs.nixlore.dev>
+In-Reply-To: <342072@nixpkgs.nixlore.dev>
+References: <342072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342510
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342072#issuecomment-2355314841
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #342355.
+[Formated] `lib/tests/fetchers.nix` (again) and squashed the fixup commits away
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342510
-base-commit: 48cf717aff30b6d47b1a0b13b7f3c45077509bee
+[Formated]: https://github.com/NixOS/nixpkgs/compare/bf2c563d7217cfdb99306b2d92f0977662cdc02b..0aa52428290ee1c8fa4b366373edfb604925abc4

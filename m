@@ -1,167 +1,200 @@
 From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] thanos: migrate to pkgs/by-name, format with nixfmt-rfc-style
-Date: Tue, 17 Sep 2024 20:07:18 +0000
-Message-ID: <342625.patch.2b2c6eb3fca1@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] win-pvdrivers: migrate to pkgs/by-name, format with nixfmt-rfc-style
+Date: Tue, 17 Sep 2024 20:07:19 +0000
+Message-ID: <342625.patch.b85b6425ffac@nixpkgs.nixlore.dev>
 In-Reply-To: <342625@nixpkgs.nixlore.dev>
 References: <342625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342625/commits/2b2c6eb3fca157cea423b1f2cefa622c56906d62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342625/commits/b85b6425ffac38485707b92dff56b09c2300eebd
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/th/thanos/package.nix         | 64 ++++++++++++++++++++++
- pkgs/servers/monitoring/thanos/default.nix | 56 -------------------
- pkgs/top-level/all-packages.nix            |  2 -
- 3 files changed, 64 insertions(+), 58 deletions(-)
- create mode 100644 pkgs/by-name/th/thanos/package.nix
- delete mode 100644 pkgs/servers/monitoring/thanos/default.nix
+ .../driver/win-pvdrivers/default.nix          | 74 -----------------
+ pkgs/by-name/wi/win-pvdrivers/package.nix     | 80 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 -
+ 3 files changed, 80 insertions(+), 75 deletions(-)
+ delete mode 100644 pkgs/applications/virtualization/driver/win-pvdrivers/default.nix
+ create mode 100644 pkgs/by-name/wi/win-pvdrivers/package.nix
 
-diff --git a/pkgs/by-name/th/thanos/package.nix b/pkgs/by-name/th/thanos/package.nix
-new file mode 100644
-index 000000000000..4842cb0a7d42
---- /dev/null
-+++ b/pkgs/by-name/th/thanos/package.nix
-@@ -0,0 +1,64 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  go,
-+  nix-update-script,
-+  nixosTests,
-+  testers,
-+  thanos,
-+}:
-+
-+buildGoModule rec {
-+  pname = "thanos";
-+  version = "0.36.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "thanos-io";
-+    repo = "thanos";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-Zcc860kQkVP1DPyadBoalhcvwh5HF9CgQyjzWRdeXt0=";
-+  };
-+
-+  vendorHash = "sha256-d+jHGmCfx9Ffm5pajm1RvKnMea99JswL0I8nmILXN50=";
-+
-+  subPackages = "cmd/thanos";
-+
-+  ldflags =
-+    let
-+      t = "github.com/prometheus/common/version";
-+    in
-+    [
-+      "-X ${t}.Version=${version}"
-+      "-X ${t}.Revision=unknown"
-+      "-X ${t}.Branch=unknown"
-+      "-X ${t}.BuildUser=nix@nixpkgs"
-+      "-X ${t}.BuildDate=unknown"
-+      "-X ${t}.GoVersion=${lib.getVersion go}"
-+    ];
-+
-+  doCheck = true;
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    tests = {
-+      inherit (nixosTests) thanos;
-+      version = testers.testVersion {
-+        command = "thanos --version";
-+        package = thanos;
-+      };
-+    };
-+  };
-+
-+  meta = with lib; {
-+    description = "Highly available Prometheus setup with long term storage capabilities";
-+    homepage = "https://github.com/thanos-io/thanos";
-+    changelog = "https://github.com/thanos-io/thanos/releases/tag/v${version}";
-+    license = licenses.asl20;
-+    mainProgram = "thanos";
-+    maintainers = with maintainers; [
-+      basvandijk
-+      anthonyroussel
-+    ];
-+  };
-+}
-diff --git a/pkgs/servers/monitoring/thanos/default.nix b/pkgs/servers/monitoring/thanos/default.nix
+diff --git a/pkgs/applications/virtualization/driver/win-pvdrivers/default.nix b/pkgs/applications/virtualization/driver/win-pvdrivers/default.nix
 deleted file mode 100644
-index b0f1ca4f6a3d..000000000000
---- a/pkgs/servers/monitoring/thanos/default.nix
+index c44f101ba946..000000000000
+--- a/pkgs/applications/virtualization/driver/win-pvdrivers/default.nix
 +++ /dev/null
-@@ -1,56 +0,0 @@
--{ lib
--, buildGoModule
--, fetchFromGitHub
--, go
--, nix-update-script
--, nixosTests
--, testers
--, thanos
--}:
+@@ -1,74 +0,0 @@
+-{ lib, stdenvNoCC, fetchurl }:
 -
--buildGoModule rec {
--  pname = "thanos";
--  version = "0.36.1";
--
--  src = fetchFromGitHub {
--    owner = "thanos-io";
--    repo = "thanos";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-Zcc860kQkVP1DPyadBoalhcvwh5HF9CgQyjzWRdeXt0=";
--  };
--
--  vendorHash = "sha256-d+jHGmCfx9Ffm5pajm1RvKnMea99JswL0I8nmILXN50=";
--
--  doCheck = true;
--
--  subPackages = "cmd/thanos";
--
--  ldflags = let t = "github.com/prometheus/common/version"; in [
--    "-X ${t}.Version=${version}"
--    "-X ${t}.Revision=unknown"
--    "-X ${t}.Branch=unknown"
--    "-X ${t}.BuildUser=nix@nixpkgs"
--    "-X ${t}.BuildDate=unknown"
--    "-X ${t}.GoVersion=${lib.getVersion go}"
+-let
+-  # Upstream versioned download links are broken
+-  # NOTE: the archive.org timestamp must be updated if the version changes.
+-  # See https://xenproject.org/downloads/
+-  files = [
+-    {
+-      url = "https://web.archive.org/web/20230817070451if_/https://xenbits.xenproject.org/pvdrivers/win/xenbus.tar";
+-      hash = "sha256-sInkbVL/xkoUeZxgknLM3e2AXBVSqItF2Vpkon53Xec=";
+-    }
+-    {
+-      url = "https://web.archive.org/web/20230817070811if_/https://xenbits.xenproject.org/pvdrivers/win/xencons.tar";
+-      hash = "sha256-r8bxH5B4y0V9qgALi42KtpZW05UOevv29AqqXaIXMBo=";
+-    }
+-    {
+-      url = "https://web.archive.org/web/20230817070811if_/https://xenbits.xenproject.org/pvdrivers/win/xenhid.tar";
+-      hash = "sha256-e7ztzaXi/6irMus9IH0cfbW5HiKSaybXV1C/rd5mEfA=";
+-    }
+-    {
+-      url = "https://web.archive.org/web/20230817071133if_/https://xenbits.xenproject.org/pvdrivers/win/xeniface.tar";
+-      hash = "sha256-qPM0TjcGR2luPtOSAfXJ22k6yhwJOmOP3ot6kopEFsI=";
+-    }
+-    {
+-      url = "https://web.archive.org/web/20230817071134if_/https://xenbits.xenproject.org/pvdrivers/win/xennet.tar";
+-      hash = "sha256-Vg1wSfXjIVRd2iXCa19W4Jdaf2LTVin0yac/D70UjPM=";
+-    }
+-    {
+-      url = "https://web.archive.org/web/20230817070811if_/https://xenbits.xenproject.org/pvdrivers/win/xenvbd.tar";
+-      hash = "sha256-nLNM0TWqsEWiQBCYxARMldvRecRUcY5DBF5DNAG4490=";
+-    }
+-    {
+-      url = "https://web.archive.org/web/20230817071225if_/https://xenbits.xenproject.org/pvdrivers/win/xenvif.tar";
+-      hash = "sha256-R8G5vG6Q4g0/UkA2oxcc9/jaHZQYb+u64NShCNt7s7U=";
+-    }
+-    {
+-      url = "https://web.archive.org/web/20230817071153if_/https://xenbits.xenproject.org/pvdrivers/win/xenvkbd.tar";
+-      hash = "sha256-CaSxCKnT/KaZw8Ma60g2z+4lOOWIRisGRtzMveQqQmM=";
+-    }
 -  ];
 -
--  passthru = {
--    updateScript = nix-update-script { };
--    tests = {
--      inherit (nixosTests) thanos;
--      version = testers.testVersion {
--        command = "thanos --version";
--        package = thanos;
--      };
--    };
--  };
+-in
+-stdenvNoCC.mkDerivation {
+-  pname = "win-pvdrivers";
+-  version = "unstable-2023-08-17";
+-
+-  srcs = map ({hash, url}: fetchurl {
+-    inherit hash url;
+-    # Wait & retry up to 3 times as archive.org can closes connection
+-    # when an HTTP client makes too many requests
+-    curlOpts = "--retry 3 --retry-delay 5";
+-  }) files;
+-
+-
+-  unpackPhase = ''
+-    runHook preUnpack
+-
+-    for _src in $srcs; do
+-      mkdir -p $out
+-      tar xfv $_src -C $out
+-    done
+-
+-    runHook postUnpack
+-  '';
 -
 -  meta = with lib; {
--    description = "Highly available Prometheus setup with long term storage capabilities";
--    homepage = "https://github.com/thanos-io/thanos";
--    changelog = "https://github.com/thanos-io/thanos/releases/tag/v${version}";
--    license = licenses.asl20;
--    mainProgram = "thanos";
--    maintainers = with maintainers; [ basvandijk anthonyroussel ];
+-    description = "Xen Subproject: Windows PV Drivers";
+-    homepage = "https://xenproject.org/developers/teams/windows-pv-drivers/";
+-    license = licenses.bsd2;
+-    maintainers = with maintainers; [ anthonyroussel ];
+-    platforms = platforms.linux;
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
 -  };
 -}
+diff --git a/pkgs/by-name/wi/win-pvdrivers/package.nix b/pkgs/by-name/wi/win-pvdrivers/package.nix
+new file mode 100644
+index 000000000000..275dd5e21205
+--- /dev/null
++++ b/pkgs/by-name/wi/win-pvdrivers/package.nix
+@@ -0,0 +1,80 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++}:
++
++let
++  # Upstream versioned download links are broken
++  # NOTE: the archive.org timestamp must be updated if the version changes.
++  # See https://xenproject.org/downloads/
++  files = [
++    {
++      url = "https://web.archive.org/web/20230817070451if_/https://xenbits.xenproject.org/pvdrivers/win/xenbus.tar";
++      hash = "sha256-sInkbVL/xkoUeZxgknLM3e2AXBVSqItF2Vpkon53Xec=";
++    }
++    {
++      url = "https://web.archive.org/web/20230817070811if_/https://xenbits.xenproject.org/pvdrivers/win/xencons.tar";
++      hash = "sha256-r8bxH5B4y0V9qgALi42KtpZW05UOevv29AqqXaIXMBo=";
++    }
++    {
++      url = "https://web.archive.org/web/20230817070811if_/https://xenbits.xenproject.org/pvdrivers/win/xenhid.tar";
++      hash = "sha256-e7ztzaXi/6irMus9IH0cfbW5HiKSaybXV1C/rd5mEfA=";
++    }
++    {
++      url = "https://web.archive.org/web/20230817071133if_/https://xenbits.xenproject.org/pvdrivers/win/xeniface.tar";
++      hash = "sha256-qPM0TjcGR2luPtOSAfXJ22k6yhwJOmOP3ot6kopEFsI=";
++    }
++    {
++      url = "https://web.archive.org/web/20230817071134if_/https://xenbits.xenproject.org/pvdrivers/win/xennet.tar";
++      hash = "sha256-Vg1wSfXjIVRd2iXCa19W4Jdaf2LTVin0yac/D70UjPM=";
++    }
++    {
++      url = "https://web.archive.org/web/20230817070811if_/https://xenbits.xenproject.org/pvdrivers/win/xenvbd.tar";
++      hash = "sha256-nLNM0TWqsEWiQBCYxARMldvRecRUcY5DBF5DNAG4490=";
++    }
++    {
++      url = "https://web.archive.org/web/20230817071225if_/https://xenbits.xenproject.org/pvdrivers/win/xenvif.tar";
++      hash = "sha256-R8G5vG6Q4g0/UkA2oxcc9/jaHZQYb+u64NShCNt7s7U=";
++    }
++    {
++      url = "https://web.archive.org/web/20230817071153if_/https://xenbits.xenproject.org/pvdrivers/win/xenvkbd.tar";
++      hash = "sha256-CaSxCKnT/KaZw8Ma60g2z+4lOOWIRisGRtzMveQqQmM=";
++    }
++  ];
++
++in
++stdenvNoCC.mkDerivation {
++  pname = "win-pvdrivers";
++  version = "unstable-2023-08-17";
++
++  srcs = map (
++    { hash, url }:
++    fetchurl {
++      inherit hash url;
++      # Wait & retry up to 3 times as archive.org can closes connection
++      # when an HTTP client makes too many requests
++      curlOpts = "--retry 3 --retry-delay 5";
++    }
++  ) files;
++
++  unpackPhase = ''
++    runHook preUnpack
++
++    for _src in $srcs; do
++      mkdir -p $out
++      tar xfv $_src -C $out
++    done
++
++    runHook postUnpack
++  '';
++
++  meta = with lib; {
++    description = "Xen Subproject: Windows PV Drivers";
++    homepage = "https://xenproject.org/developers/teams/windows-pv-drivers/";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ anthonyroussel ];
++    platforms = platforms.linux;
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++  };
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 96f0ba831f9a..be0b06563647 100644
+index be0b06563647..c4ac4922f45e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -25525,8 +25525,6 @@ with pkgs;
+@@ -34135,7 +34135,6 @@ with pkgs;
+   xkbmon = callPackage ../applications/misc/xkbmon { };
  
-   tailspin = callPackage ../tools/misc/tailspin { };
+   win-spice = callPackage ../applications/virtualization/driver/win-spice { };
+-  win-pvdrivers = callPackage ../applications/virtualization/driver/win-pvdrivers { };
  
--  thanos = callPackage ../servers/monitoring/thanos { };
--
-   trafficserver = callPackage ../servers/http/trafficserver { };
+   xfig = callPackage ../applications/graphics/xfig { };
  
-   inherit (callPackages ../servers/http/tomcat { })

@@ -1,15 +1,17 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "therishidesai" <therishidesai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manifold: 2.5.1-unstable-2024-09-06 -> 2.5.1-unstable-2024-09-15
-Date: Tue, 17 Sep 2024 17:37:20 +0000
-Message-ID: <342211.c2356532514@nixpkgs.nixlore.dev>
-In-Reply-To: <342211@nixpkgs.nixlore.dev>
-References: <342211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] moq-relay: init at v0.6.2
+Date: Tue, 17 Sep 2024 17:41:20 +0000
+Message-ID: <342442.c2356539201@nixpkgs.nixlore.dev>
+In-Reply-To: <342442@nixpkgs.nixlore.dev>
+References: <342442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342211#issuecomment-2356532514
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342442#issuecomment-2356539201
+X-GitHub-Login: therishidesai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Restricting platforms to Linux for now.
+> pls, try to not ping 3500+ ppls this time. 💀
+
+Sorry about that

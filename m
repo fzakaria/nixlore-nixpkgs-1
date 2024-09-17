@@ -1,66 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "agilesteel" <agilesteel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.types-pytz: 2024.1.0.20240417 -> 2024.2.0.20240913
-Date: Tue, 17 Sep 2024 21:49:13 +0000
-Message-ID: <342654.c2356995854@nixpkgs.nixlore.dev>
-In-Reply-To: <342654@nixpkgs.nixlore.dev>
-References: <342654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bloop: 2.0.0 -> 2.0.2 and aarch64-apple-darwin support
+Date: Tue, 17 Sep 2024 21:50:20 +0000
+Message-ID: <342644.c2356997180@nixpkgs.nixlore.dev>
+In-Reply-To: <342644@nixpkgs.nixlore.dev>
+References: <342644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342654#issuecomment-2356995854
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342644#issuecomment-2356997180
+X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 342654` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 342644` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  48 packages built:
+  1 package built:
 
-- home-assistant-component-tests.ridwell
-- home-assistant-component-tests.simplisafe
-- python311Packages.aioridwell
-- python311Packages.aioridwell.dist
-- python311Packages.django-modeltranslation
-- python311Packages.django-modeltranslation.dist
-- python311Packages.django-stubs
-- python311Packages.django-stubs.dist
-- python311Packages.djangorestframework-stubs
-- python311Packages.djangorestframework-stubs.dist
-- python311Packages.layoutparser
-- python311Packages.layoutparser.dist
-- python311Packages.pandantic
-- python311Packages.pandantic.dist
-- python311Packages.pandas-stubs
-- python311Packages.pandas-stubs.dist
-- python311Packages.pdfplumber
-- python311Packages.pdfplumber.dist
-- python311Packages.pyngo
-- python311Packages.pyngo.dist
-- python311Packages.simplisafe-python
-- python311Packages.simplisafe-python.dist
-- python311Packages.types-pytz
-- python311Packages.types-pytz.dist
-- python312Packages.aioridwell
-- python312Packages.aioridwell.dist
-- python312Packages.django-modeltranslation
-- python312Packages.django-modeltranslation.dist
-- python312Packages.django-stubs
-- python312Packages.django-stubs.dist
-- python312Packages.djangorestframework-stubs
-- python312Packages.djangorestframework-stubs.dist
-- python312Packages.layoutparser
-- python312Packages.layoutparser.dist
-- python312Packages.pandantic
-- python312Packages.pandantic.dist
-- python312Packages.pandas-stubs
-- python312Packages.pandas-stubs.dist
-- python312Packages.pdfplumber
-- python312Packages.pdfplumber.dist
-- python312Packages.pyngo
-- python312Packages.pyngo.dist
-- python312Packages.simplisafe-python
-- python312Packages.simplisafe-python.dist
-- python312Packages.types-pytz
-- python312Packages.types-pytz.dist
-- tocpdf
-- tocpdf.dist
+- bloop

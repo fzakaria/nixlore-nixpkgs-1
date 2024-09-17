@@ -1,13 +1,13 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/xen: refactor dom0 configuration
-Date: Tue, 17 Sep 2024 21:05:08 +0000
-Message-ID: <324911.rc1764015813@nixpkgs.nixlore.dev>
+Date: Tue, 17 Sep 2024 21:06:23 +0000
+Message-ID: <324911.rc1764016975@nixpkgs.nixlore.dev>
 In-Reply-To: <324911.rc1764005577@nixpkgs.nixlore.dev>
 References: <324911@nixpkgs.nixlore.dev> <324911.rc1764005577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324911#discussion_r1764015813
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324911#discussion_r1764016975
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        "xen"
 > +        "storePath"
 
-Actually I have no idea where `storePath` came from. It was probably an early name I gave to `store.path` that was since removed. I've deleted that rename.
-
-And yes, `stored` has been renamed to `store.path` to accommodate the other store-related options.
+Maybe it will be better named store.package?

@@ -1,25 +1,22 @@
-From: "TLATER" <TLATER@users.noreply.github.com>
+From: "Patricol" <Patricol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edopro: init
-Date: Tue, 17 Sep 2024 22:25:16 +0000
-Message-ID: <342365.r2311151059@nixpkgs.nixlore.dev>
-In-Reply-To: <342365@nixpkgs.nixlore.dev>
-References: <342365@nixpkgs.nixlore.dev>
+Subject: Re: wpa_supplicant secretsFile changes wrt special characters
+Date: Tue, 17 Sep 2024 22:28:57 +0000
+Message-ID: <342140.c2357043209@nixpkgs.nixlore.dev>
+In-Reply-To: <342140@nixpkgs.nixlore.dev>
+References: <342140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342365#pullrequestreview-2311151059
-X-GitHub-Login: TLATER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342140#issuecomment-2357043209
+X-GitHub-Login: Patricol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At a computer now; I point out a couple more polish things.
+> If the value after the `=` is double quoted it's an passphrase (between 8 and 64 ASCII characters), if not it's a raw PSK (64 hex digits).
 
-Final discussion point:
+Is that consistent with `psk_ssid="1234567890123456789012345678901234567890123456789012345678901234"` erroring with `Unexpected PSK length 66`? If the quotes just cause the value to be interpreted as a passphrase; they shouldn't be counted against the maximum length.
 
->  optional: windbot support
+Also:
+> If the value after the = is [not] double quoted it's [...] a raw PSK (64 hex digits).
 
-Would be nice indeed, but probably a nightmare to build as well: https://github.com/IceYGO/windbot
-
-We *could* bundle what comes with the edopro asset release, but that one has actual dependencies, unlike `libocgcore`, so you'd need an fhs env/nix-ld at that point.
-
-Probably something to mark down as future work.
+isn't consistent with other non-#-containing passwords succeeding with the `psk_ssid=PASSWORD` format.

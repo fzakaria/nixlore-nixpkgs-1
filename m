@@ -1,972 +1,274 @@
 From: "Cody McGinnis" <cody@mcginnis.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] add packages.lock.json support
-Date: Tue, 17 Sep 2024 22:36:59 +0000
-Message-ID: <342670.patch.575b86f744d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] apply nixfmt on changed files
+Date: Tue, 17 Sep 2024 22:37:00 +0000
+Message-ID: <342670.patch.12aa00e31bae@nixpkgs.nixlore.dev>
 In-Reply-To: <342670@nixpkgs.nixlore.dev>
 References: <342670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342670/commits/575b86f744d844a1ffb87f3de6107bd13f274fb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342670/commits/12aa00e31baeb17900dce9b14dc0743529f78594
 X-GitHub-Login: BrainWart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../dotnet/add-packagelock-deps/default.nix   |  59 +++
- .../dependencyTool/.gitignore                 | 484 ++++++++++++++++++
- .../dependencyTool/Program.cs                 |  64 +++
- .../dependencyTool/dependencyTool.csproj      |  19 +
- .../dependencyTool/dependencyTool.sln         |  22 +
- .../dependencyTool/nuget.config               |   7 +
- .../dependencyTool/packages.lock.json         |  78 +++
- .../dotnet/add-packagelock-deps/tool.nix      |  30 ++
- .../dotnet/build-dotnet-module/default.nix    |  14 +-
- .../dotnet/fetch-nupkg/default.nix            |  19 +-
- pkgs/by-name/bi/bicep/package.nix             |   2 +-
- pkgs/development/compilers/dotnet/default.nix |   1 +
- 12 files changed, 794 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/build-support/dotnet/add-packagelock-deps/default.nix
- create mode 100644 pkgs/build-support/dotnet/add-packagelock-deps/dependencyTool/.gitignore
- create mode 100644 pkgs/build-support/dotnet/add-packagelock-deps/dependencyTool/Program.cs
- create mode 100644 pkgs/build-support/dotnet/add-packagelock-deps/dependencyTool/dependencyTool.csproj
- create mode 100644 pkgs/build-support/dotnet/add-packagelock-deps/dependencyTool/dependencyTool.sln
- create mode 100644 pkgs/build-support/dotnet/add-packagelock-deps/dependencyTool/nuget.config
- create mode 100644 pkgs/build-support/dotnet/add-packagelock-deps/dependencyTool/packages.lock.json
- create mode 100644 pkgs/build-support/dotnet/add-packagelock-deps/tool.nix
+ .../dotnet/add-packagelock-deps/default.nix   | 61 +++++++++++--------
+ .../dotnet/build-dotnet-module/default.nix    |  7 ++-
+ .../dotnet/fetch-nupkg/default.nix            | 45 ++++++++------
+ pkgs/development/compilers/dotnet/default.nix | 48 +++++++++------
+ 4 files changed, 96 insertions(+), 65 deletions(-)
 
 diff --git a/pkgs/build-support/dotnet/add-packagelock-deps/default.nix b/pkgs/build-support/dotnet/add-packagelock-deps/default.nix
-new file mode 100644
-index 000000000000..926606eab680
---- /dev/null
+index 926606eab680..9c62621cb701 100644
+--- a/pkgs/build-support/dotnet/add-packagelock-deps/default.nix
 +++ b/pkgs/build-support/dotnet/add-packagelock-deps/default.nix
-@@ -0,0 +1,59 @@
-+{
-+  lib,
-+  fetchNupkg,
-+  runCommand,
-+  callPackage,
-+}:
-+
-+{
-+  nugetLockFile,
-+  overrideFetchAttrs ? x: { },
-+}:
-+fnOrAttrs: finalAttrs:
-+let
-+  attrs = if builtins.isFunction fnOrAttrs then fnOrAttrs finalAttrs else fnOrAttrs;
-+  dependencyTool = callPackage ./tool.nix {};
-+
-+  deps =
-+    with builtins; let
-+      projectFiles = attrs.dotnetProjectFiles ++ attrs.dotnetTestProjectFiles;
-+      dynamicLockFiles = fromJSON (readFile (runCommand "lockfile-discovery" {
-+        inherit projectFiles;
-+        sourceDir = "${attrs.src}";
-+        buildInputs = [ attrs.dotnet-sdk dependencyTool ];
-+      } ''
-+        cd "$sourceDir"
-+        dependencyTool $projectFiles >$out
-+      ''));
-+      getDeps = lockFile: let
-+        nugetPackageLock = fromJSON (readFile "${attrs.src}/${lockFile}");
-+        allDeps' = foldl' (a: b: a // b) { } (attrValues nugetPackageLock.dependencies);
-+        allDeps = map (name: { inherit name; } // (getAttr name allDeps')) (attrNames allDeps');
-+        filteredDeps = filter (dep: (hasAttr "contentHash" dep) && (hasAttr "resolved" dep)) allDeps;
-+      in
-+       map (p: {
-+          pname = p.name;
-+          version = p.resolved;
-+          hash = "sha512-${p.contentHash}";
-+          removeSignature = true;
-+        }) filteredDeps;
-+    in if lib.isList nugetLockFile then
-+      lib.unique (map fetchNupkg (foldl' (a: b: a ++ b) [] (map getDeps nugetLockFile)))
-+    else if lib.isString nugetLockFile then
-+      map fetchNupkg (getDeps nugetLockFile)
-+    else if (lib.isBool nugetLockFile) && nugetLockFile then
-+      lib.unique (map fetchNupkg (foldl' (a: b: a ++ b) [] (map getDeps dynamicLockFiles)))
-+    else
-+      throw "unhandled nugetLockFile state!";
-+
-+in
-+attrs
-+// {
-+  buildInputs = attrs.buildInputs or [ ] ++ deps;
-+
-+  passthru =
-+    attrs.passthru or { }
-+    // {
-+      nugetDeps = deps;
-+    };
-+}
-diff --git a/pkgs/build-support/dotnet/add-packagelock-deps/dependencyTool/.gitignore b/pkgs/build-support/dotnet/add-packagelock-deps/dependencyTool/.gitignore
-new file mode 100644
-index 000000000000..5e57f18055d7
---- /dev/null
-+++ b/pkgs/build-support/dotnet/add-packagelock-deps/dependencyTool/.gitignore
-@@ -0,0 +1,484 @@
-+## Ignore Visual Studio temporary files, build results, and
-+## files generated by popular Visual Studio add-ons.
-+##
-+## Get latest from `dotnet new gitignore`
-+
-+# dotenv files
-+.env
-+
-+# User-specific files
-+*.rsuser
-+*.suo
-+*.user
-+*.userosscache
-+*.sln.docstates
-+
-+# User-specific files (MonoDevelop/Xamarin Studio)
-+*.userprefs
-+
-+# Mono auto generated files
-+mono_crash.*
-+
-+# Build results
-+[Dd]ebug/
-+[Dd]ebugPublic/
-+[Rr]elease/
-+[Rr]eleases/
-+x64/
-+x86/
-+[Ww][Ii][Nn]32/
-+[Aa][Rr][Mm]/
-+[Aa][Rr][Mm]64/
-+bld/
-+[Bb]in/
-+[Oo]bj/
-+[Ll]og/
-+[Ll]ogs/
-+
-+# Visual Studio 2015/2017 cache/options directory
-+.vs/
-+# Uncomment if you have tasks that create the project's static files in wwwroot
-+#wwwroot/
-+
-+# Visual Studio 2017 auto generated files
-+Generated\ Files/
-+
-+# MSTest test Results
-+[Tt]est[Rr]esult*/
-+[Bb]uild[Ll]og.*
-+
-+# NUnit
-+*.VisualState.xml
-+TestResult.xml
-+nunit-*.xml
-+
-+# Build Results of an ATL Project
-+[Dd]ebugPS/
-+[Rr]eleasePS/
-+dlldata.c
-+
-+# Benchmark Results
-+BenchmarkDotNet.Artifacts/
-+
-+# .NET
-+project.lock.json
-+project.fragment.lock.json
-+artifacts/
-+
-+# Tye
-+.tye/
-+
-+# ASP.NET Scaffolding
-+ScaffoldingReadMe.txt
-+
-+# StyleCop
-+StyleCopReport.xml
-+
-+# Files built by Visual Studio
-+*_i.c
-+*_p.c
-+*_h.h
-+*.ilk
-+*.meta
-+*.obj
-+*.iobj
-+*.pch
-+*.pdb
-+*.ipdb
-+*.pgc
-+*.pgd
-+*.rsp
-+*.sbr
-+*.tlb
-+*.tli
-+*.tlh
-+*.tmp
-+*.tmp_proj
-+*_wpftmp.csproj
-+*.log
-+*.tlog
-+*.vspscc
-+*.vssscc
-+.builds
-+*.pidb
-+*.svclog
-+*.scc
-+
-+# Chutzpah Test files
-+_Chutzpah*
-+
-+# Visual C++ cache files
-+ipch/
-+*.aps
-+*.ncb
-+*.opendb
-+*.opensdf
-+*.sdf
-+*.cachefile
-+*.VC.db
-+*.VC.VC.opendb
-+
-+# Visual Studio profiler
-+*.psess
-+*.vsp
-+*.vspx
-+*.sap
-+
-+# Visual Studio Trace Files
-+*.e2e
-+
-+# TFS 2012 Local Workspace
-+$tf/
-+
-+# Guidance Automation Toolkit
-+*.gpState
-+
-+# ReSharper is a .NET coding add-in
-+_ReSharper*/
-+*.[Rr]e[Ss]harper
-+*.DotSettings.user
-+
-+# TeamCity is a build add-in
-+_TeamCity*
-+
-+# DotCover is a Code Coverage Tool
-+*.dotCover
-+
-+# AxoCover is a Code Coverage Tool
-+.axoCover/*
-+!.axoCover/settings.json
-+
-+# Coverlet is a free, cross platform Code Coverage Tool
-+coverage*.json
-+coverage*.xml
-+coverage*.info
-+
-+# Visual Studio code coverage results
-+*.coverage
-+*.coveragexml
-+
-+# NCrunch
-+_NCrunch_*
-+.*crunch*.local.xml
-+nCrunchTemp_*
-+
-+# MightyMoose
-+*.mm.*
-+AutoTest.Net/
-+
-+# Web workbench (sass)
-+.sass-cache/
-+
-+# Installshield output folder
-+[Ee]xpress/
-+
-+# DocProject is a documentation generator add-in
-+DocProject/buildhelp/
-+DocProject/Help/*.HxT
-+DocProject/Help/*.HxC
-+DocProject/Help/*.hhc
-+DocProject/Help/*.hhk
-+DocProject/Help/*.hhp
-+DocProject/Help/Html2
-+DocProject/Help/html
-+
-+# Click-Once directory
-+publish/
-+
-+# Publish Web Output
-+*.[Pp]ublish.xml
-+*.azurePubxml
-+# Note: Comment the next line if you want to checkin your web deploy settings,
-+# but database connection strings (with potential passwords) will be unencrypted
-+*.pubxml
-+*.publishproj
-+
-+# Microsoft Azure Web App publish settings. Comment the next line if you want to
-+# checkin your Azure Web App publish settings, but sensitive information contained
-+# in these scripts will be unencrypted
-+PublishScripts/
-+
-+# NuGet Packages
-+*.nupkg
-+# NuGet Symbol Packages
-+*.snupkg
-+# The packages folder can be ignored because of Package Restore
-+**/[Pp]ackages/*
-+# except build/, which is used as an MSBuild target.
-+!**/[Pp]ackages/build/
-+# Uncomment if necessary however generally it will be regenerated when needed
-+#!**/[Pp]ackages/repositories.config
-+# NuGet v3's project.json files produces more ignorable files
-+*.nuget.props
-+*.nuget.targets
-+
-+# Microsoft Azure Build Output
-+csx/
-+*.build.csdef
-+
-+# Microsoft Azure Emulator
-+ecf/
-+rcf/
-+
-+# Windows Store app package directories and files
-+AppPackages/
-+BundleArtifacts/
-+Package.StoreAssociation.xml
-+_pkginfo.txt
-+*.appx
-+*.appxbundle
-+*.appxupload
-+
-+# Visual Studio cache files
-+# files ending in .cache can be ignored
-+*.[Cc]ache
-+# but keep track of directories ending in .cache
-+!?*.[Cc]ache/
-+
-+# Others
-+ClientBin/
-+~$*
-+*~
-+*.dbmdl
-+*.dbproj.schemaview
-+*.jfm
-+*.pfx
-+*.publishsettings
-+orleans.codegen.cs
-+
-+# Including strong name files can present a security risk
-+# (https://github.com/github/gitignore/pull/2483#issue-259490424)
-+#*.snk
-+
-+# Since there are multiple workflows, uncomment next line to ignore bower_components
-+# (https://github.com/github/gitignore/pull/1529#issuecomment-104372622)
-+#bower_components/
-+
-+# RIA/Silverlight projects
-+Generated_Code/
-+
-+# Backup & report files from converting an old project file
-+# to a newer Visual Studio version. Backup files are not needed,
-+# because we have git ;-)
-+_UpgradeReport_Files/
-+Backup*/
-+UpgradeLog*.XML
-+UpgradeLog*.htm
-+ServiceFabricBackup/
-+*.rptproj.bak
-+
-+# SQL Server files
-+*.mdf
-+*.ldf
-+*.ndf
-+
-+# Business Intelligence projects
-+*.rdl.data
-+*.bim.layout
-+*.bim_*.settings
-+*.rptproj.rsuser
-+*- [Bb]ackup.rdl
-+*- [Bb]ackup ([0-9]).rdl
-+*- [Bb]ackup ([0-9][0-9]).rdl
-+
-+# Microsoft Fakes
-+FakesAssemblies/
-+
-+# GhostDoc plugin setting file
-+*.GhostDoc.xml
-+
-+# Node.js Tools for Visual Studio
-+.ntvs_analysis.dat
-+node_modules/
-+
-+# Visual Studio 6 build log
-+*.plg
-+
-+# Visual Studio 6 workspace options file
-+*.opt
-+
-+# Visual Studio 6 auto-generated workspace file (contains which files were open etc.)
-+*.vbw
-+
-+# Visual Studio 6 auto-generated project file (contains which files were open etc.)
-+*.vbp
-+
-+# Visual Studio 6 workspace and project file (working project files containing files to include in project)
-+*.dsw
-+*.dsp
-+
-+# Visual Studio 6 technical files
-+*.ncb
-+*.aps
-+
-+# Visual Studio LightSwitch build output
-+**/*.HTMLClient/GeneratedArtifacts
-+**/*.DesktopClient/GeneratedArtifacts
-+**/*.DesktopClient/ModelManifest.xml
-+**/*.Server/GeneratedArtifacts
-+**/*.Server/ModelManifest.xml
-+_Pvt_Extensions
-+
-+# Paket dependency manager
-+.paket/paket.exe
-+paket-files/
-+
-+# FAKE - F# Make
-+.fake/
-+
-+# CodeRush personal settings
-+.cr/personal
-+
-+# Python Tools for Visual Studio (PTVS)
-+__pycache__/
-+*.pyc
-+
-+# Cake - Uncomment if you are using it
-+# tools/**
-+# !tools/packages.config
-+
-+# Tabs Studio
-+*.tss
-+
-+# Telerik's JustMock configuration file
-+*.jmconfig
-+
-+# BizTalk build output
-+*.btp.cs
-+*.btm.cs
-+*.odx.cs
-+*.xsd.cs
-+
-+# OpenCover UI analysis results
-+OpenCover/
-+
-+# Azure Stream Analytics local run output
-+ASALocalRun/
-+
-+# MSBuild Binary and Structured Log
-+*.binlog
-+
-+# NVidia Nsight GPU debugger configuration file
-+*.nvuser
-+
-+# MFractors (Xamarin productivity tool) working folder
-+.mfractor/
-+
-+# Local History for Visual Studio
-+.localhistory/
-+
-+# Visual Studio History (VSHistory) files
-+.vshistory/
-+
-+# BeatPulse healthcheck temp database
-+healthchecksdb
-+
-+# Backup folder for Package Reference Convert tool in Visual Studio 2017
-+MigrationBackup/
-+
-+# Ionide (cross platform F# VS Code tools) working folder
-+.ionide/
-+
-+# Fody - auto-generated XML schema
-+FodyWeavers.xsd
-+
-+# VS Code files for those working on multiple tools
-+.vscode/*
-+!.vscode/settings.json
-+!.vscode/tasks.json
-+!.vscode/launch.json
-+!.vscode/extensions.json
-+*.code-workspace
-+
-+# Local History for Visual Studio Code
-+.history/
-+
-+# Windows Installer files from build outputs
-+*.cab
-+*.msi
-+*.msix
-+*.msm
-+*.msp
-+
-+# JetBrains Rider
-+*.sln.iml
-+.idea
-+
-+##
-+## Visual studio for Mac
-+##
-+
-+
-+# globs
-+Makefile.in
-+*.userprefs
-+*.usertasks
-+config.make
-+config.status
-+aclocal.m4
-+install-sh
-+autom4te.cache/
-+*.tar.gz
-+tarballs/
-+test-results/
-+
-+# Mac bundle stuff
-+*.dmg
-+*.app
-+
-+# content below from: https://github.com/github/gitignore/blob/master/Global/macOS.gitignore
-+# General
-+.DS_Store
-+.AppleDouble
-+.LSOverride
-+
-+# Icon must end with two \r
-+Icon
-+
-+
-+# Thumbnails
-+._*
-+
-+# Files that might appear in the root of a volume
-+.DocumentRevisions-V100
-+.fseventsd
-+.Spotlight-V100
-+.TemporaryItems
-+.Trashes
-+.VolumeIcon.icns
-+.com.apple.timemachine.donotpresent
-+
-+# Directories potentially created on remote AFP share
-+.AppleDB
-+.AppleDesktop
-+Network Trash Folder
-+Temporary Items
-+.apdisk
-+
-+# content below from: https://github.com/github/gitignore/blob/master/Global/Windows.gitignore
-+# Windows thumbnail cache files
-+Thumbs.db
-+ehthumbs.db
-+ehthumbs_vista.db
-+
-+# Dump file
-+*.stackdump
-+
-+# Folder config file
-+[Dd]esktop.ini
-+
-+# Recycle Bin used on file shares
-+$RECYCLE.BIN/
-+
-+# Windows Installer files
-+*.cab
-+*.msi
-+*.msix
-+*.msm
-+*.msp
-+
-+# Windows shortcuts
-+*.lnk
-+
-+# Vim temporary swap files
-+*.swp
-diff --git a/pkgs/build-support/dotnet/add-packagelock-deps/dependencyTool/Program.cs b/pkgs/build-support/dotnet/add-packagelock-deps/dependencyTool/Program.cs
-new file mode 100644
-index 000000000000..9aa02787adce
---- /dev/null
-+++ b/pkgs/build-support/dotnet/add-packagelock-deps/dependencyTool/Program.cs
-@@ -0,0 +1,64 @@
-+﻿using Microsoft.Build.Evaluation;
-+using Microsoft.Build.Locator;
-+using System.Collections;
-+
-+var globalProperties = new Dictionary<string,string>();
-+foreach (DictionaryEntry pair in Environment.GetEnvironmentVariables()) {
-+	globalProperties.Add($"{pair.Key}", $"{pair.Value}");
-+}
-+
-+MSBuildLocator.RegisterDefaults();
-+
-+var projectPaths = args
-+	.Select(Path.GetFullPath);
-+
-+var refs = projectPaths
-+	.SelectMany(GetProjectReferences)
-+	.Concat(projectPaths)
-+	.Select(p => GetPackageLock(p))
-+	.Select(p => Path.GetRelativePath(".", p));
-+
-+Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(refs));
-+
-+//====================//
-+
-+IEnumerable<string> GetProjectReferences(string projectPath)
-+{
-+	var rootPath = Path.GetDirectoryName(projectPath) ?? throw new InvalidOperationException();
-+
-+	using var pc = new ProjectCollection(globalProperties);
-+	var proj = pc.LoadProject(projectPath);
-+
-+	foreach (ProjectItem pi in proj.Items)
-+	{
-+		if (pi.ItemType == "ProjectReference")
-+		{
-+			var include = pi.EvaluatedInclude;
-+			var refPath = Path.Combine(rootPath, include);
-+
-+			yield return Path.GetFullPath(refPath);
-+
-+			foreach (var r in GetProjectReferences(refPath))
-+			{
-+				yield return r;
-+			}
-+		}
-+	}
-+}
-+
-+string GetPackageLock(string projectPath)
-+{
-+	var rootPath = Path.GetDirectoryName(projectPath) ?? throw new InvalidOperationException();
-+
-+	using var pc = new ProjectCollection(globalProperties);
-+	var proj = pc.LoadProject(projectPath);
-+
-+	var relPath = proj.GetPropertyValue("NuGetLockFilePath");
-+	if (string.IsNullOrWhiteSpace(relPath))
-+	{
-+		relPath = "packages.lock.json";
-+	}
-+
-+	return Path.Combine(rootPath, relPath);
-+}
-+
-diff --git a/pkgs/build-support/dotnet/add-packagelock-deps/dependencyTool/dependencyTool.csproj b/pkgs/build-support/dotnet/add-packagelock-deps/dependencyTool/dependencyTool.csproj
-new file mode 100644
-index 000000000000..1e9600b95627
---- /dev/null
-+++ b/pkgs/build-support/dotnet/add-packagelock-deps/dependencyTool/dependencyTool.csproj
-@@ -0,0 +1,19 @@
-+﻿<Project Sdk="Microsoft.NET.Sdk">
-+
-+  <PropertyGroup>
-+    <OutputType>Exe</OutputType>
-+    <TargetFramework>net8.0</TargetFramework>
-+    <ImplicitUsings>enable</ImplicitUsings>
-+    <Nullable>enable</Nullable>
-+    <AnalysisMode>All</AnalysisMode>
-+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
-+  </PropertyGroup>
-+
-+  <ItemGroup>
-+    <PackageReference Include="Microsoft.Build" Version="17.11.4">
-+      <ExcludeAssets>runtime</ExcludeAssets>
-+    </PackageReference>
-+    <PackageReference Include="Microsoft.Build.Locator" Version="1.7.8" />
-+  </ItemGroup>
-+
-+</Project>
-diff --git a/pkgs/build-support/dotnet/add-packagelock-deps/dependencyTool/dependencyTool.sln b/pkgs/build-support/dotnet/add-packagelock-deps/dependencyTool/dependencyTool.sln
-new file mode 100644
-index 000000000000..1c9bff4d7b76
---- /dev/null
-+++ b/pkgs/build-support/dotnet/add-packagelock-deps/dependencyTool/dependencyTool.sln
-@@ -0,0 +1,22 @@
-+﻿
-+Microsoft Visual Studio Solution File, Format Version 12.00
-+# Visual Studio Version 17
-+VisualStudioVersion = 17.0.31903.59
-+MinimumVisualStudioVersion = 10.0.40219.1
-+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "dependencyTool", "dependencyTool.csproj", "{DBF5EE6B-DBFE-414C-A357-7E1E672EBDC9}"
-+EndProject
-+Global
-+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
-+		Debug|Any CPU = Debug|Any CPU
-+		Release|Any CPU = Release|Any CPU
-+	EndGlobalSection
-+	GlobalSection(SolutionProperties) = preSolution
-+		HideSolutionNode = FALSE
-+	EndGlobalSection
-+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-+		{DBF5EE6B-DBFE-414C-A357-7E1E672EBDC9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-+		{DBF5EE6B-DBFE-414C-A357-7E1E672EBDC9}.Debug|Any CPU.Build.0 = Debug|Any CPU
-+		{DBF5EE6B-DBFE-414C-A357-7E1E672EBDC9}.Release|Any CPU.ActiveCfg = Release|Any CPU
-+		{DBF5EE6B-DBFE-414C-A357-7E1E672EBDC9}.Release|Any CPU.Build.0 = Release|Any CPU
-+	EndGlobalSection
-+EndGlobal
-diff --git a/pkgs/build-support/dotnet/add-packagelock-deps/dependencyTool/nuget.config b/pkgs/build-support/dotnet/add-packagelock-deps/dependencyTool/nuget.config
-new file mode 100644
-index 000000000000..f4f123e0a4bb
---- /dev/null
-+++ b/pkgs/build-support/dotnet/add-packagelock-deps/dependencyTool/nuget.config
-@@ -0,0 +1,7 @@
-+<?xml version="1.0" encoding="utf-8"?>
-+<configuration>
-+  <packageSources>
-+    <clear />
-+    <add key="nuget" value="https://api.nuget.org/v3/index.json" />
-+  </packageSources>
-+</configuration>
-diff --git a/pkgs/build-support/dotnet/add-packagelock-deps/dependencyTool/packages.lock.json b/pkgs/build-support/dotnet/add-packagelock-deps/dependencyTool/packages.lock.json
-new file mode 100644
-index 000000000000..19c8a5619301
---- /dev/null
-+++ b/pkgs/build-support/dotnet/add-packagelock-deps/dependencyTool/packages.lock.json
-@@ -0,0 +1,78 @@
-+{
-+  "version": 1,
-+  "dependencies": {
-+    "net8.0": {
-+      "Microsoft.Build": {
-+        "type": "Direct",
-+        "requested": "[17.11.4, )",
-+        "resolved": "17.11.4",
-+        "contentHash": "UMC7DfeFEHY2GGHHaghybUuUlLaByFHEFudR2PehMgDBuRuLAUePp1iaa4eFtVzepRzMtIbeSCVJCzzX3NV2Gg==",
-+        "dependencies": {
-+          "Microsoft.Build.Framework": "17.11.4",
-+          "Microsoft.NET.StringTools": "17.11.4",
-+          "System.Collections.Immutable": "8.0.0",
-+          "System.Configuration.ConfigurationManager": "8.0.0",
-+          "System.Reflection.Metadata": "8.0.0",
-+          "System.Reflection.MetadataLoadContext": "8.0.0"
-+        }
-+      },
-+      "Microsoft.Build.Locator": {
-+        "type": "Direct",
-+        "requested": "[1.7.8, )",
-+        "resolved": "1.7.8",
-+        "contentHash": "sPy10x527Ph16S2u0yGME4S6ohBKJ69WfjeGG/bvELYeZVmJdKjxgnlL8cJJJLGV/cZIRqSfB12UDB8ICakOog=="
-+      },
-+      "Microsoft.Build.Framework": {
-+        "type": "Transitive",
-+        "resolved": "17.11.4",
-+        "contentHash": "u28uDihlqxtt8h2dL1ZJOZ7TRkxBK+HGr+3FgQpILVo7Q7gErkw8mYW9R+RM5PtxvZTdYb/4MWDL66vdIsANBQ=="
-+      },
-+      "Microsoft.NET.StringTools": {
-+        "type": "Transitive",
-+        "resolved": "17.11.4",
-+        "contentHash": "mudqUHhNpeqIdJoUx2YDWZO/I9uEDYVowan89R6wsomfnUJQk6HteoQTlNjZDixhT2B4IXMkMtgZtoceIjLRmA=="
-+      },
-+      "System.Collections.Immutable": {
-+        "type": "Transitive",
-+        "resolved": "8.0.0",
-+        "contentHash": "AurL6Y5BA1WotzlEvVaIDpqzpIPvYnnldxru8oXJU2yFxFUy3+pNXjXd1ymO+RA0rq0+590Q8gaz2l3Sr7fmqg=="
-+      },
-+      "System.Configuration.ConfigurationManager": {
-+        "type": "Transitive",
-+        "resolved": "8.0.0",
-+        "contentHash": "JlYi9XVvIREURRUlGMr1F6vOFLk7YSY4p1vHo4kX3tQ0AGrjqlRWHDi66ImHhy6qwXBG3BJ6Y1QlYQ+Qz6Xgww==",
-+        "dependencies": {
-+          "System.Diagnostics.EventLog": "8.0.0",
-+          "System.Security.Cryptography.ProtectedData": "8.0.0"
-+        }
-+      },
-+      "System.Diagnostics.EventLog": {
-+        "type": "Transitive",
-+        "resolved": "8.0.0",
-+        "contentHash": "fdYxcRjQqTTacKId/2IECojlDSFvp7LP5N78+0z/xH7v/Tuw5ZAxu23Y6PTCRinqyu2ePx+Gn1098NC6jM6d+A=="
-+      },
-+      "System.Reflection.Metadata": {
-+        "type": "Transitive",
-+        "resolved": "8.0.0",
-+        "contentHash": "ptvgrFh7PvWI8bcVqG5rsA/weWM09EnthFHR5SCnS6IN+P4mj6rE1lBDC4U8HL9/57htKAqy4KQ3bBj84cfYyQ==",
-+        "dependencies": {
-+          "System.Collections.Immutable": "8.0.0"
-+        }
-+      },
-+      "System.Reflection.MetadataLoadContext": {
-+        "type": "Transitive",
-+        "resolved": "8.0.0",
-+        "contentHash": "SZxrQ4sQYnIcdwiO3G/lHZopbPYQ2lW0ioT4JezgccWUrKaKbHLJbAGZaDfkYjWcta1pWssAo3MOXLsR0ie4tQ==",
-+        "dependencies": {
-+          "System.Collections.Immutable": "8.0.0",
-+          "System.Reflection.Metadata": "8.0.0"
-+        }
-+      },
-+      "System.Security.Cryptography.ProtectedData": {
-+        "type": "Transitive",
-+        "resolved": "8.0.0",
-+        "contentHash": "+TUFINV2q2ifyXauQXRwy4CiBhqvDEDZeVJU7qfxya4aRYOKzVBpN+4acx25VcPB9ywUN6C0n8drWl110PhZEg=="
-+      }
-+    }
-+  }
-+}
-\ No newline at end of file
-diff --git a/pkgs/build-support/dotnet/add-packagelock-deps/tool.nix b/pkgs/build-support/dotnet/add-packagelock-deps/tool.nix
-new file mode 100644
-index 000000000000..8d7d5a530713
---- /dev/null
-+++ b/pkgs/build-support/dotnet/add-packagelock-deps/tool.nix
-@@ -0,0 +1,30 @@
-+{
-+  buildDotnetModule,
-+  dotnetCorePackages,
-+  lib,
-+}:
-+
-+buildDotnetModule {
-+  pname = "dependencyTool";
-+  version = "1.0.0";
-+
-+  src = ./dependencyTool;
-+
-+  projectFile = "dependencyTool.csproj";
-+
-+  nugetLockFile = "packages.lock.json";
-+
-+  dotnet-sdk = dotnetCorePackages.sdk_8_0;
-+  dotnet-runtime = dotnetCorePackages.runtime_8_0;
-+
-+  useDotnetFromEnv = true;
-+
-+  meta = {
-+    description = "Tool for helping pull .NET package lock dependencies";
-+    homepage = "https://github.com/nixos/nixpkgs/";
-+    changelog = "https://github.com/nixos/nixpkgs/releases";
-+    license = lib.licenses.mit;
-+    maintainers = [ ];
-+    mainProgram = "dependencyTool";
+@@ -12,37 +12,50 @@
+ fnOrAttrs: finalAttrs:
+ let
+   attrs = if builtins.isFunction fnOrAttrs then fnOrAttrs finalAttrs else fnOrAttrs;
+-  dependencyTool = callPackage ./tool.nix {};
++  dependencyTool = callPackage ./tool.nix { };
+ 
+   deps =
+-    with builtins; let
++    with builtins;
++    let
+       projectFiles = attrs.dotnetProjectFiles ++ attrs.dotnetTestProjectFiles;
+-      dynamicLockFiles = fromJSON (readFile (runCommand "lockfile-discovery" {
+-        inherit projectFiles;
+-        sourceDir = "${attrs.src}";
+-        buildInputs = [ attrs.dotnet-sdk dependencyTool ];
+-      } ''
+-        cd "$sourceDir"
+-        dependencyTool $projectFiles >$out
+-      ''));
+-      getDeps = lockFile: let
+-        nugetPackageLock = fromJSON (readFile "${attrs.src}/${lockFile}");
+-        allDeps' = foldl' (a: b: a // b) { } (attrValues nugetPackageLock.dependencies);
+-        allDeps = map (name: { inherit name; } // (getAttr name allDeps')) (attrNames allDeps');
+-        filteredDeps = filter (dep: (hasAttr "contentHash" dep) && (hasAttr "resolved" dep)) allDeps;
+-      in
+-       map (p: {
++      dynamicLockFiles = fromJSON (
++        readFile (
++          runCommand "lockfile-discovery"
++            {
++              inherit projectFiles;
++              sourceDir = "${attrs.src}";
++              buildInputs = [
++                attrs.dotnet-sdk
++                dependencyTool
++              ];
++            }
++            ''
++              cd "$sourceDir"
++              dependencyTool $projectFiles >$out
++            ''
++        )
++      );
++      getDeps =
++        lockFile:
++        let
++          nugetPackageLock = fromJSON (readFile "${attrs.src}/${lockFile}");
++          allDeps' = foldl' (a: b: a // b) { } (attrValues nugetPackageLock.dependencies);
++          allDeps = map (name: { inherit name; } // (getAttr name allDeps')) (attrNames allDeps');
++          filteredDeps = filter (dep: (hasAttr "contentHash" dep) && (hasAttr "resolved" dep)) allDeps;
++        in
++        map (p: {
+           pname = p.name;
+           version = p.resolved;
+           hash = "sha512-${p.contentHash}";
+           removeSignature = true;
+         }) filteredDeps;
+-    in if lib.isList nugetLockFile then
+-      lib.unique (map fetchNupkg (foldl' (a: b: a ++ b) [] (map getDeps nugetLockFile)))
++    in
++    if lib.isList nugetLockFile then
++      lib.unique (map fetchNupkg (foldl' (a: b: a ++ b) [ ] (map getDeps nugetLockFile)))
+     else if lib.isString nugetLockFile then
+       map fetchNupkg (getDeps nugetLockFile)
+     else if (lib.isBool nugetLockFile) && nugetLockFile then
+-      lib.unique (map fetchNupkg (foldl' (a: b: a ++ b) [] (map getDeps dynamicLockFiles)))
++      lib.unique (map fetchNupkg (foldl' (a: b: a ++ b) [ ] (map getDeps dynamicLockFiles)))
+     else
+       throw "unhandled nugetLockFile state!";
+ 
+@@ -51,9 +64,7 @@ attrs
+ // {
+   buildInputs = attrs.buildInputs or [ ] ++ deps;
+ 
+-  passthru =
+-    attrs.passthru or { }
+-    // {
+-      nugetDeps = deps;
+-    };
++  passthru = attrs.passthru or { } // {
++    nugetDeps = deps;
 +  };
-+}
+ }
 diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
-index b9f7a2ff724b..1d7919a73c68 100644
+index 1d7919a73c68..ed36c8c60c42 100644
 --- a/pkgs/build-support/dotnet/build-dotnet-module/default.nix
 +++ b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
-@@ -9,6 +9,7 @@
-   dotnetCorePackages,
-   cacert,
-   addNuGetDeps,
-+  addPackageLockDeps,
- }:
- let
-   transformArgs =
-@@ -44,6 +45,13 @@ let
-       # The NuGet dependency file. This locks all NuGet dependency versions, as otherwise they cannot be deterministically fetched.
-       # This can be generated by running the `passthru.fetch-deps` script.
-       nugetDeps ? null,
-+
-+      # The path to packages.lock.json for projects using RestorePackagesWithLockFile or
-+      # true to enable automatic finding of the packages.lock.json files
-+      nugetLockFile ? null,
-+      # NuGet configuration used for managing NuGet sources
-+      nugetConfig ? null,
-+
-       # A list of derivations containing nupkg packages for local project references.
-       # Referenced derivations can be built with `buildDotnetModule` with `packNupkg=true` flag.
-       # Since we are sharing them as nugets they must be added to csproj/fsproj files as `PackageReference` as well.
-@@ -206,7 +214,7 @@ stdenvNoCC.mkDerivation (
+@@ -214,7 +214,12 @@ stdenvNoCC.mkDerivation (
    let
      args = if lib.isFunction fnOrAttrs then fnOrAttrs (args' // finalAttrs) else fnOrAttrs;
      args' = transformArgs finalAttrs args;
--    inherit (args') nugetDeps runtimeId meta;
-+    inherit (args') nugetDeps nugetLockFile runtimeId meta;
+-    inherit (args') nugetDeps nugetLockFile runtimeId meta;
++    inherit (args')
++      nugetDeps
++      nugetLockFile
++      runtimeId
++      meta
++      ;
      args'' = removeAttrs args' [
        "nugetDeps"
        "runtimeId"
-@@ -233,6 +241,10 @@ stdenvNoCC.mkDerivation (
-           dotnetRuntimeIds = map (system: dotnetCorePackages.systemToDotnetRid system) meta.platforms;
-         };
-     } args'' finalAttrs
-+  else if nugetLockFile != null then
-+    addPackageLockDeps {
-+      inherit nugetLockFile;
-+    } args'' finalAttrs
-   else
-     args''
- )
 diff --git a/pkgs/build-support/dotnet/fetch-nupkg/default.nix b/pkgs/build-support/dotnet/fetch-nupkg/default.nix
-index 517afde5c828..60555ce554e7 100644
+index 60555ce554e7..8afbb64b9ebe 100644
 --- a/pkgs/build-support/dotnet/fetch-nupkg/default.nix
 +++ b/pkgs/build-support/dotnet/fetch-nupkg/default.nix
-@@ -3,6 +3,7 @@
-   fetchurl,
-   stdenvNoCC,
-   lib,
-+  zip,
-   unzip,
-   patchNupkgs,
-   nugetPackageHook,
-@@ -15,24 +16,36 @@
-   sha256 ? "",
-   hash ? "",
-   url ? "https://www.nuget.org/api/v2/package/${pname}/${version}",
-+  urls ? null,
-   installable ? false,
-+  removeSignature ? false,
- }:
- let
+@@ -24,28 +24,33 @@ let
    package = stdenvNoCC.mkDerivation rec {
      inherit pname version;
  
--    src = fetchurl {
-+    src = let
-+        urls' = if urls != null then urls else [ url ];
-+      in fetchurl ({
-       name = "${pname}.${version}.nupkg";
-       # There is no need to verify whether both sha256 and hash are
-       # valid here, because nuget-to-nix does not generate a deps.nix
-       # containing both.
-       inherit
--        url
-         sha256
-         hash
-         version
-         ;
--    };
-+      urls = urls';
-+
-+    } // (lib.optionalAttrs removeSignature {
-+      downloadToTemp = true;
-+      postFetch = ''
-+        mv $downloadedFile file.zip
-+        ${zip}/bin/zip -d file.zip ".signature.p7s"
-+        mv file.zip $out
-+      '';
-+    }));
+-    src = let
++    src =
++      let
+         urls' = if urls != null then urls else [ url ];
+-      in fetchurl ({
+-      name = "${pname}.${version}.nupkg";
+-      # There is no need to verify whether both sha256 and hash are
+-      # valid here, because nuget-to-nix does not generate a deps.nix
+-      # containing both.
+-      inherit
+-        sha256
+-        hash
+-        version
+-        ;
+-      urls = urls';
++      in
++      fetchurl (
++        {
++          name = "${pname}.${version}.nupkg";
++          # There is no need to verify whether both sha256 and hash are
++          # valid here, because nuget-to-nix does not generate a deps.nix
++          # containing both.
++          inherit
++            sha256
++            hash
++            version
++            ;
++          urls = urls';
+ 
+-    } // (lib.optionalAttrs removeSignature {
+-      downloadToTemp = true;
+-      postFetch = ''
+-        mv $downloadedFile file.zip
+-        ${zip}/bin/zip -d file.zip ".signature.p7s"
+-        mv file.zip $out
+-      '';
+-    }));
++        }
++        // (lib.optionalAttrs removeSignature {
++          downloadToTemp = true;
++          postFetch = ''
++            mv $downloadedFile file.zip
++            ${zip}/bin/zip -d file.zip ".signature.p7s"
++            mv file.zip $out
++          '';
++        })
++      );
  
      nativeBuildInputs = [
        unzip
-diff --git a/pkgs/by-name/bi/bicep/package.nix b/pkgs/by-name/bi/bicep/package.nix
-index d8246c545890..7e4eeeb4ca36 100644
---- a/pkgs/by-name/bi/bicep/package.nix
-+++ b/pkgs/by-name/bi/bicep/package.nix
-@@ -24,7 +24,7 @@ buildDotnetModule rec {
- 
-   projectFile = "src/Bicep.Cli/Bicep.Cli.csproj";
- 
--  nugetDeps = ./deps.nix;
-+  nugetLockFile = true;
- 
-   dotnet-sdk = dotnetCorePackages.sdk_8_0;
- 
 diff --git a/pkgs/development/compilers/dotnet/default.nix b/pkgs/development/compilers/dotnet/default.nix
-index 0c6999471c48..c9cceb9a4f9b 100644
+index c9cceb9a4f9b..502097713015 100644
 --- a/pkgs/development/compilers/dotnet/default.nix
 +++ b/pkgs/development/compilers/dotnet/default.nix
-@@ -56,6 +56,7 @@ makeScopeWithSplicing' {
+@@ -1,24 +1,26 @@
+ /*
+-How to combine packages for use in development:
+-dotnetCombined = with dotnetCorePackages; combinePackages [ sdk_6_0 aspnetcore_7_0 ];
++  How to combine packages for use in development:
++  dotnetCombined = with dotnetCorePackages; combinePackages [ sdk_6_0 aspnetcore_7_0 ];
  
-       mkNugetSource = callPackage ../../../build-support/dotnet/make-nuget-source { };
-       mkNugetDeps = callPackage ../../../build-support/dotnet/make-nuget-deps { };
-+      addPackageLockDeps = callPackage ../../../build-support/dotnet/add-packagelock-deps { };
-       addNuGetDeps = callPackage ../../../build-support/dotnet/add-nuget-deps { };
+-Hashes and urls are retrieved from:
+-https://dotnet.microsoft.com/download/dotnet
++  Hashes and urls are retrieved from:
++  https://dotnet.microsoft.com/download/dotnet
+ */
+-{ lib
+-, config
+-, recurseIntoAttrs
+-, generateSplicesForMkScope
+-, makeScopeWithSplicing'
++{
++  lib,
++  config,
++  recurseIntoAttrs,
++  generateSplicesForMkScope,
++  makeScopeWithSplicing',
+ }:
+ 
+ makeScopeWithSplicing' {
+   otherSplices = generateSplicesForMkScope "dotnetCorePackages";
+-  f = (self:
++  f = (
++    self:
+     let
+       callPackage = self.callPackage;
+ 
+-      buildDotnet = attrs: callPackage (import ./build-dotnet.nix attrs) {};
++      buildDotnet = attrs: callPackage (import ./build-dotnet.nix attrs) { };
+       buildAttrs = {
+         buildAspNetCore = attrs: buildDotnet (attrs // { type = "aspnetcore"; });
+         buildNetRuntime = attrs: buildDotnet (attrs // { type = "runtime"; });
+@@ -40,16 +42,18 @@ makeScopeWithSplicing' {
+         "i686-windows" = "win-x86";
+       };
+ 
+-    in {
++    in
++    {
+       inherit callPackage;
+ 
+       # Convert a "stdenv.hostPlatform.system" to a dotnet RID
+-      systemToDotnetRid = system: runtimeIdentifierMap.${system} or (throw "unsupported platform ${system}");
++      systemToDotnetRid =
++        system: runtimeIdentifierMap.${system} or (throw "unsupported platform ${system}");
+ 
+-      combinePackages = attrs: callPackage (import ./combine-packages.nix attrs) {};
++      combinePackages = attrs: callPackage (import ./combine-packages.nix attrs) { };
+ 
+-      patchNupkgs = callPackage ./patch-nupkgs.nix {};
+-      nugetPackageHook = callPackage ./nuget-package-hook.nix {};
++      patchNupkgs = callPackage ./patch-nupkgs.nix { };
++      nugetPackageHook = callPackage ./nuget-package-hook.nix { };
+ 
+       buildDotnetModule = callPackage ../../../build-support/dotnet/build-dotnet-module { };
+       buildDotnetGlobalTool = callPackage ../../../build-support/dotnet/build-dotnet-global-tool { };
+@@ -61,13 +65,19 @@ makeScopeWithSplicing' {
        fetchNupkg = callPackage ../../../build-support/dotnet/fetch-nupkg { };
  
+       dotnet_8 = recurseIntoAttrs (callPackage ./8 { bootstrapSdk = dotnet_8_0.sdk_8_0_1xx; });
+-      dotnet_9 = recurseIntoAttrs (callPackage ./9 {});
+-    } // lib.optionalAttrs config.allowAliases {
++      dotnet_9 = recurseIntoAttrs (callPackage ./9 { });
++    }
++    // lib.optionalAttrs config.allowAliases {
+       # EOL
+       sdk_2_1 = throw "Dotnet SDK 2.1 is EOL, please use 6.0 (LTS) or 7.0 (Current)";
+       sdk_2_2 = throw "Dotnet SDK 2.2 is EOL, please use 6.0 (LTS) or 7.0 (Current)";
+       sdk_3_0 = throw "Dotnet SDK 3.0 is EOL, please use 6.0 (LTS) or 7.0 (Current)";
+       sdk_3_1 = throw "Dotnet SDK 3.1 is EOL, please use 6.0 (LTS) or 7.0 (Current)";
+       sdk_5_0 = throw "Dotnet SDK 5.0 is EOL, please use 6.0 (LTS) or 7.0 (Current)";
+-    } // dotnet_6_0 // dotnet_7_0 // dotnet_8_0 // dotnet_9_0);
++    }
++    // dotnet_6_0
++    // dotnet_7_0
++    // dotnet_8_0
++    // dotnet_9_0
++  );
+ }

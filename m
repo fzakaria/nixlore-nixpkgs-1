@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.deepl: 1.18.0 -> 1.19.1
-Date: Tue, 17 Sep 2024 19:37:05 +0000
-Message-ID: <342560.merged.1726601825@nixpkgs.nixlore.dev>
-In-Reply-To: <342560@nixpkgs.nixlore.dev>
-References: <342560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] wavebox: 10.128.5-2 -> 10.128.7-2
+Date: Tue, 17 Sep 2024 19:57:06 +0000
+Message-ID: <342622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342560
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342622
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eef19c6da268471d5005bef2f87b7d2741ce32c4.
+Bot-based backport to `release-24.05`, triggered by a label in #341987.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/342622
+base-commit: 9fd525fa188ac32d4f634eed877b1e39c2b78ad4

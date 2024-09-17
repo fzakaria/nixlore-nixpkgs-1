@@ -1,15 +1,18 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tart: 2.18.0 -> 2.18.2
-Date: Tue, 17 Sep 2024 19:32:40 +0000
-Message-ID: <342581.r2310673171@nixpkgs.nixlore.dev>
-In-Reply-To: <342581@nixpkgs.nixlore.dev>
-References: <342581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scaleway-cli: 2.33.0 -> 2.34.0
+Date: Tue, 17 Sep 2024 19:33:27 +0000
+Message-ID: <342579.c2356737172@nixpkgs.nixlore.dev>
+In-Reply-To: <342579@nixpkgs.nixlore.dev>
+References: <342579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342581#pullrequestreview-2310673171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342579#issuecomment-2356737172
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff link is broken.
+```
+       > Running phase: checkPhase
+       > substitute(): ERROR: file 'internal/core/bootstrap_test.go' does not exist
+```

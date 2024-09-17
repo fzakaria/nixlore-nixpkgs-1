@@ -1,27 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] instant-scala: init at 0.1.0
-Date: Tue, 17 Sep 2024 07:19:13 +0000
-Message-ID: <337451.rc1762526387@nixpkgs.nixlore.dev>
-In-Reply-To: <337451.rc1762080318@nixpkgs.nixlore.dev>
-References: <337451@nixpkgs.nixlore.dev> <337451.rc1762080318@nixpkgs.nixlore.dev>
+Subject: Re: Mpv failed to start
+Date: Tue, 17 Sep 2024 08:50:51 +0000
+Message-ID: <337428.c2354925523@nixpkgs.nixlore.dev>
+In-Reply-To: <337428@nixpkgs.nixlore.dev>
+References: <337428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337451#discussion_r1762526387
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337428#issuecomment-2354925523
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/instant-scala/package.nix b/pkgs/by-name/in/instant-scala/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  buildInputs = [
-> +    scala-cli
-> +  ];
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp instant-scala $out/bin/instant-scala
-> +    chmod +x $out/bin/instant-scala
+Yeah I'm sorry but opengl on non-NixOS Linux is simply not supported in Nixpkgs at this time.
 
-Bot-wxt1221 is right, use `install -Dm755 instant-scala -t $out/bin` instead.
+If you have a problem purely with pipewire on non-NixOS Linux we could perhaps look into that because that should work but OpenGL will not work until at least https://github.com/NixOS/nixpkgs/issues/31189 is solved and it's a hard problem.

@@ -1,50 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] microsoft-edge: 128.0.2739.42 -> 128.0.2739.54
-Date: Tue, 17 Sep 2024 11:26:51 +0000
-Message-ID: <342513.patch.a7fc926a8444@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] woodpecker-server: 2.7.0 -> 2.7.1
+Date: Tue, 17 Sep 2024 11:26:52 +0000
+Message-ID: <342513.patch.447ed3b8ee17@nixpkgs.nixlore.dev>
 In-Reply-To: <342513@nixpkgs.nixlore.dev>
 References: <342513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342513/commits/a7fc926a84443316b669fee6ea784ed82479a2ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342513/commits/447ed3b8ee175a6d75ae2b22cb9ffc9b48cea2f6
 X-GitHub-Login: zilti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e6e452ff00e9d6219cdcc9c8aa7abac6882ff315)
+(cherry picked from commit ebde8bf633869d56b18d83828e0a0d0ddd53f865)
 ---
- .../networking/browsers/microsoft-edge/default.nix   | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../tools/continuous-integration/woodpecker/common.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/microsoft-edge/default.nix b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
-index 6f899c924ff2..2dee22ef74fe 100644
---- a/pkgs/applications/networking/browsers/microsoft-edge/default.nix
-+++ b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
-@@ -1,20 +1,20 @@
- {
-   beta = import ./browser.nix {
-     channel = "beta";
--    version = "128.0.2739.42";
-+    version = "129.0.2792.12";
-     revision = "1";
--    hash = "sha256-VcBn2WL4rdAeEa62XT/dhC2OFLsV0Q/Sp6hqgmc/e0Y=";
-+    hash = "sha256-LWu5DKCoGSFqUZqgvKx3aoZRzAf6FR3hJnk/agAV9sI=";
-   };
-   dev = import ./browser.nix {
-     channel = "dev";
--    version = "129.0.2779.0";
-+    version = "129.0.2792.10";
-     revision = "1";
--    hash = "sha256-hlamsHTpBMGwOICga0k874q8+xuaZFMofFLG/EvB0NU=";
-+    hash = "sha256-jw/muaunLlrtZADrD7asVH+o/u3cp3NyvjRXqPWyHJI=";
-   };
-   stable = import ./browser.nix {
-     channel = "stable";
--    version = "128.0.2739.42";
-+    version = "128.0.2739.54";
-     revision = "1";
--    hash = "sha256-AwdZX2Ens2+rhHLYV0efYsXYBTs2a57HyGz2k+IDMeQ=";
-+    hash = "sha256-qiLZExLU3f6l+qPEGiqOuDgjqOtSyhPwSt7kQfBBSyg=";
-   };
- }
+diff --git a/pkgs/development/tools/continuous-integration/woodpecker/common.nix b/pkgs/development/tools/continuous-integration/woodpecker/common.nix
+index b273b913b255..9a27f7050ac8 100644
+--- a/pkgs/development/tools/continuous-integration/woodpecker/common.nix
++++ b/pkgs/development/tools/continuous-integration/woodpecker/common.nix
+@@ -1,7 +1,7 @@
+ { lib, fetchzip }:
+ let
+-  version = "2.7.0";
+-  srcHash = "sha256-A9F+kKR4oM4IEA5qLqMaQiW9KAjuQgyvv3peXos3gX8=";
++  version = "2.7.1";
++  srcHash = "sha256-x9eCBxrujIJ0kwN5jyn7FKu7uyN+pIBCVDLckhiUzmM=";
+   # The tarball contains vendored dependencies
+   vendorHash = null;
+ in

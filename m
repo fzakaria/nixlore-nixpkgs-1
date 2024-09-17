@@ -1,49 +1,185 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] Migrate packages to pkgs/by-name, format with nixfmt-rfc-style
-Date: Tue, 17 Sep 2024 20:07:14 +0000
-Message-ID: <342625@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] sonic-server: migrate to pkgs/by-name, format with nixfmt-rfc-style
+Date: Tue, 17 Sep 2024 20:07:15 +0000
+Message-ID: <342625.patch.076aa0be1bfa@nixpkgs.nixlore.dev>
+In-Reply-To: <342625@nixpkgs.nixlore.dev>
+References: <342625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342625/commits/076aa0be1bfa696063a76be4dd67d0c74c120777
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Migrate some packages I maintain to pkgs/by-name and format with nixfmt-rfc-style
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/so/sonic-server/package.nix     | 71 ++++++++++++++++++++
+ pkgs/servers/search/sonic-server/default.nix | 67 ------------------
+ pkgs/top-level/all-packages.nix              |  2 -
+ 3 files changed, 71 insertions(+), 69 deletions(-)
+ create mode 100644 pkgs/by-name/so/sonic-server/package.nix
+ delete mode 100644 pkgs/servers/search/sonic-server/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342625
-base-commit: f6166b50dcdf2bdf313ec1d93d01af28da88d196
+diff --git a/pkgs/by-name/so/sonic-server/package.nix b/pkgs/by-name/so/sonic-server/package.nix
+new file mode 100644
+index 000000000000..62857f464dfc
+--- /dev/null
++++ b/pkgs/by-name/so/sonic-server/package.nix
+@@ -0,0 +1,71 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  nix-update-script,
++  nixosTests,
++  rustPlatform,
++  sonic-server,
++  testers,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "sonic-server";
++  version = "1.4.9";
++
++  src = fetchFromGitHub {
++    owner = "valeriansaliou";
++    repo = "sonic";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-PTujR3ciLRvbpiqStNMx3W5fkUdW2dsGmCj/iFRTKJM=";
++  };
++
++  cargoHash = "sha256-bH9u38gvH6QEySQ3XFXEHBiSqKKtB+kjcZRLjx4Z6XM=";
++
++  nativeBuildInputs = [
++    rustPlatform.bindgenHook
++  ];
++
++  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin "-faligned-allocation";
++
++  postPatch = ''
++    substituteInPlace src/main.rs \
++      --replace-fail "./config.cfg" "$out/etc/sonic/config.cfg"
++  '';
++
++  postInstall = ''
++    install -Dm444 -t $out/etc/sonic config.cfg
++    install -Dm444 -t $out/lib/systemd/system debian/sonic.service
++
++    substituteInPlace $out/lib/systemd/system/sonic.service \
++      --replace-fail /usr/bin/sonic $out/bin/sonic \
++      --replace-fail /etc/sonic.cfg $out/etc/sonic/config.cfg
++  '';
++
++  # Found argument '--test-threads' which wasn't expected, or isn't valid in this context
++  doCheck = false;
++
++  passthru = {
++    tests = {
++      inherit (nixosTests) sonic-server;
++      version = testers.testVersion {
++        command = "sonic --version";
++        package = sonic-server;
++      };
++    };
++    updateScript = nix-update-script { };
++  };
++
++  meta = with lib; {
++    description = "Fast, lightweight and schema-less search backend";
++    homepage = "https://github.com/valeriansaliou/sonic";
++    changelog = "https://github.com/valeriansaliou/sonic/releases/tag/v${version}";
++    license = licenses.mpl20;
++    platforms = platforms.unix;
++    mainProgram = "sonic";
++    maintainers = with maintainers; [
++      pleshevskiy
++      anthonyroussel
++    ];
++  };
++}
+diff --git a/pkgs/servers/search/sonic-server/default.nix b/pkgs/servers/search/sonic-server/default.nix
+deleted file mode 100644
+index cb5521e9dfe8..000000000000
+--- a/pkgs/servers/search/sonic-server/default.nix
++++ /dev/null
+@@ -1,67 +0,0 @@
+-{ lib
+-, stdenv
+-, rustPlatform
+-, fetchFromGitHub
+-, nix-update-script
+-, nixosTests
+-, testers
+-, sonic-server
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "sonic-server";
+-  version = "1.4.9";
+-
+-  src = fetchFromGitHub {
+-    owner = "valeriansaliou";
+-    repo = "sonic";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-PTujR3ciLRvbpiqStNMx3W5fkUdW2dsGmCj/iFRTKJM=";
+-  };
+-
+-  cargoHash = "sha256-bH9u38gvH6QEySQ3XFXEHBiSqKKtB+kjcZRLjx4Z6XM=";
+-
+-  # Found argument '--test-threads' which wasn't expected, or isn't valid in this context
+-  doCheck = false;
+-
+-  nativeBuildInputs = [
+-    rustPlatform.bindgenHook
+-  ];
+-
+-  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin "-faligned-allocation";
+-
+-  postPatch = ''
+-    substituteInPlace src/main.rs --replace "./config.cfg" "$out/etc/sonic/config.cfg"
+-  '';
+-
+-  postInstall = ''
+-    install -Dm444 -t $out/etc/sonic config.cfg
+-    install -Dm444 -t $out/lib/systemd/system debian/sonic.service
+-
+-    substituteInPlace \
+-      $out/lib/systemd/system/sonic.service \
+-      --replace /usr/bin/sonic $out/bin/sonic \
+-      --replace /etc/sonic.cfg $out/etc/sonic/config.cfg
+-  '';
+-
+-  passthru = {
+-    tests = {
+-      inherit (nixosTests) sonic-server;
+-      version = testers.testVersion {
+-        command = "sonic --version";
+-        package = sonic-server;
+-      };
+-    };
+-    updateScript = nix-update-script { };
+-  };
+-
+-  meta = with lib; {
+-    description = "Fast, lightweight and schema-less search backend";
+-    homepage = "https://github.com/valeriansaliou/sonic";
+-    changelog = "https://github.com/valeriansaliou/sonic/releases/tag/v${version}";
+-    license = licenses.mpl20;
+-    platforms = platforms.unix;
+-    mainProgram = "sonic";
+-    maintainers = with maintainers; [ pleshevskiy anthonyroussel ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9f5a5ece5be8..9b57916434ed 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8315,8 +8315,6 @@ with pkgs;
+ 
+   sbsigntool = callPackage ../tools/security/sbsigntool { };
+ 
+-  sonic-server = callPackage ../servers/search/sonic-server { };
+-
+   gsmartcontrol = callPackage ../tools/misc/gsmartcontrol { };
+ 
+   gsmlib = callPackage ../development/libraries/gsmlib

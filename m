@@ -1,40 +1,39 @@
-From: "Ludovico Piero" <lewdovico@gnuweeb.org>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] gallery-dl: remove `meta = with lib;`
-Date: Tue, 17 Sep 2024 11:25:56 +0000
-Message-ID: <342513.patch.1a8c17782fd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] gallery-dl: 1.27.0 -> 1.27.1
+Date: Tue, 17 Sep 2024 11:25:57 +0000
+Message-ID: <342513.patch.64d2e0b53580@nixpkgs.nixlore.dev>
 In-Reply-To: <342513@nixpkgs.nixlore.dev>
 References: <342513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342513/commits/1a8c17782fd67dad8db7c05aaad3b1a9c6420f88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342513/commits/64d2e0b5358018d2ee17c07484bbde0cbfcac89f
 X-GitHub-Login: zilti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ludovico Piero <lewdovico@gnuweeb.org>
-(cherry picked from commit 01d19622b0a96c74fd4f9dd9cae743d2987151db)
+(cherry picked from commit 3ad432b2fb8c0d8344ca2f5fae261109f8883bb5)
 ---
- pkgs/applications/misc/gallery-dl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/gallery-dl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/misc/gallery-dl/default.nix b/pkgs/applications/misc/gallery-dl/default.nix
-index 43e16c241374..117257148883 100644
+index 117257148883..022416c37611 100644
 --- a/pkgs/applications/misc/gallery-dl/default.nix
 +++ b/pkgs/applications/misc/gallery-dl/default.nix
-@@ -36,12 +36,12 @@ buildPythonApplication rec {
+@@ -9,13 +9,13 @@
  
-   pythonImportsCheck = [ "gallery_dl" ];
+ buildPythonApplication rec {
+   pname = "gallery-dl";
+-  version = "1.27.0";
++  version = "1.27.1";
+   format = "setuptools";
  
--  meta = with lib; {
-+  meta = {
-     description = "Command-line program to download image-galleries and -collections from several image hosting sites";
-     homepage = "https://github.com/mikf/gallery-dl";
-     changelog = "https://github.com/mikf/gallery-dl/blob/v${version}/CHANGELOG.md";
--    license = licenses.gpl2Only;
-+    license = lib.licenses.gpl2Only;
-     mainProgram = "gallery-dl";
--    maintainers = with maintainers; [ dawidsowa ];
-+    maintainers = with lib.maintainers; [ dawidsowa ];
+   src = fetchPypi {
+     inherit version;
+     pname = "gallery_dl";
+-    hash = "sha256-zMimHjaXgwOSt8HbSec4o0y3e9Xf6tFFiI4KzsrP850=";
++    hash = "sha256-S1RF0FNJ/oKTwq9SXXIOnqBIViGIYBVuxPjV/6fbeV8=";
    };
- }
+ 
+   propagatedBuildInputs = [

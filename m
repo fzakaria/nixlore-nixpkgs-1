@@ -1,80 +1,107 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] zulu23: init at 23.0.0
-Date: Tue, 17 Sep 2024 21:39:42 +0000
-Message-ID: <342653.patch.309cfa50b6b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] openjdk: remove unused bootstrap files
+Date: Tue, 17 Sep 2024 21:39:43 +0000
+Message-ID: <342653.patch.adf045901d34@nixpkgs.nixlore.dev>
 In-Reply-To: <342653@nixpkgs.nixlore.dev>
 References: <342653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342653/commits/309cfa50b6b7ce1bae1105326c7f02c362a48965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342653/commits/adf045901d3448b3d36503628d5ae8c933cef836
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+These will still be available in the Git history if anyone wants to
+try resurrecting a source‐based OpenJDK bootstrap in the future. In
+the meantime they’re just confusing to have around unreferenced.
 ---
- pkgs/development/compilers/zulu/23.nix | 42 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  1 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/compilers/zulu/23.nix
+ .../compilers/openjdk/bootstrap.nix           | 40 -------------------
+ .../compilers/openjdk/make-bootstrap.nix      | 31 --------------
+ 2 files changed, 71 deletions(-)
+ delete mode 100644 pkgs/development/compilers/openjdk/bootstrap.nix
+ delete mode 100644 pkgs/development/compilers/openjdk/make-bootstrap.nix
 
-diff --git a/pkgs/development/compilers/zulu/23.nix b/pkgs/development/compilers/zulu/23.nix
-new file mode 100644
-index 000000000000..3208944f981f
---- /dev/null
-+++ b/pkgs/development/compilers/zulu/23.nix
-@@ -0,0 +1,42 @@
-+{ callPackage
-+, enableJavaFX ? false
-+, ...
-+}@args:
-+
-+callPackage ./common.nix ({
-+  # Details from https://www.azul.com/downloads/?version=java-23-lts&package=jdk
-+  # Note that the latest build may differ by platform
-+  dists = {
-+    x86_64-linux = {
-+      zuluVersion = "23.28.85";
-+      jdkVersion = "23.0.0";
-+      hash =
-+        if enableJavaFX then "sha256-HEQ0lxHsoyHG+ZWIlWsbkqMf/rauARafzWoiElRwekA="
-+        else "sha256-a1YPqBMaWkoruNFoSckLyx00LCOZNsowlSn2L3XCDJA=";
-+    };
-+
-+    aarch64-linux = {
-+      zuluVersion = "23.28.85";
-+      jdkVersion = "23.0.0";
-+      hash =
-+        if enableJavaFX then throw "JavaFX is not available for aarch64-linux"
-+        else "sha256-/i+ch7BMAwMQ1C4e3shp9BHuQ67vVXfmIK1YKs7L24M=";
-+    };
-+
-+    x86_64-darwin = {
-+      zuluVersion = "23.28.85";
-+      jdkVersion = "23.0.0";
-+      hash =
-+        if enableJavaFX then "sha256-1/YmLWA/men8jMjnhkZVMf2irf6Tc/5x7UECxqKJcL4="
-+        else "sha256-rEr8M3KF9Z95gV8sHqi5lQD2RJjtssZx8Q8goy6danw=";
-+    };
-+
-+    aarch64-darwin = {
-+      zuluVersion = "23.28.85";
-+      jdkVersion = "23.0.0";
-+      hash =
-+        if enableJavaFX then "sha256-TumPJoHmvklMlcpF4PFY/Arcdc5fkX5z0xeIuNFxluQ="
-+        else "sha256-gFvfJL0RQgIOATLTMdfa+fStUCrdHYC3rxy0j5eNVDc=";
-+    };
-+  };
-+} // builtins.removeAttrs args [ "callPackage" ])
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ba97b6314ffb..32d4792fb528 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16137,6 +16137,7 @@ with pkgs;
-   zulu11 = callPackage ../development/compilers/zulu/11.nix { };
-   zulu17 = callPackage ../development/compilers/zulu/17.nix { };
-   zulu21 = callPackage ../development/compilers/zulu/21.nix { };
-+  zulu23 = callPackage ../development/compilers/zulu/23.nix { };
-   zulu = zulu21;
- 
-   ### DEVELOPMENT / INTERPRETERS
+diff --git a/pkgs/development/compilers/openjdk/bootstrap.nix b/pkgs/development/compilers/openjdk/bootstrap.nix
+deleted file mode 100644
+index e58888cc9ed8..000000000000
+--- a/pkgs/development/compilers/openjdk/bootstrap.nix
++++ /dev/null
+@@ -1,40 +0,0 @@
+-{ stdenv
+-, runCommand, fetchurl, zlib
+-
+-, version
+-}:
+-
+-assert stdenv.hostPlatform.libc == "glibc";
+-
+-let
+-  fetchboot = version: arch: sha256: fetchurl {
+-    name = "openjdk${version}-bootstrap-${arch}-linux.tar.xz";
+-    url  = "http://tarballs.nixos.org/openjdk/2018-03-31/${version}/${arch}-linux.tar.xz";
+-    inherit sha256;
+-  };
+-
+-  src = if stdenv.hostPlatform.system == "x86_64-linux" then
+-    (if version == "10"    then fetchboot "10" "x86_64" "08085fsxc1qhqiv3yi38w8lrg3vm7s0m2yvnwr1c92v019806yq2"
+-    else if version == "8" then fetchboot "8"  "x86_64" "18zqx6jhm3lizn9hh6ryyqc9dz3i96pwaz8f6nxfllk70qi5gvks"
+-    else throw "No bootstrap jdk for version ${version}")
+-  else if stdenv.hostPlatform.system == "i686-linux" then
+-    (if version == "10"    then fetchboot "10" "i686" "1blb9gyzp8gfyggxvggqgpcgfcyi00ndnnskipwgdm031qva94p7"
+-    else if version == "8" then fetchboot "8"  "i686" "1yx04xh8bqz7amg12d13rw5vwa008rav59mxjw1b9s6ynkvfgqq9"
+-    else throw "No bootstrap for version")
+-  else throw "No bootstrap jdk for system ${stdenv.hostPlatform.system}";
+-
+-  bootstrap = runCommand "openjdk-bootstrap" {
+-    passthru.home = "${bootstrap}/lib/openjdk";
+-  } ''
+-    tar xvf ${src}
+-    mv openjdk-bootstrap $out
+-
+-    LIBDIRS="$(find $out -name \*.so\* -exec dirname {} \; | sort | uniq | tr '\n' ':')"
+-
+-    find "$out" -type f -print0 | while IFS= read -r -d "" elf; do
+-      isELF "$elf" || continue
+-      patchelf --set-interpreter $(cat "${stdenv.cc}/nix-support/dynamic-linker") "$elf" || true
+-      patchelf --set-rpath "${stdenv.cc.libc}/lib:${stdenv.cc.cc.lib}/lib:${zlib}/lib:$LIBDIRS" "$elf" || true
+-    done
+-  '';
+-in bootstrap
+diff --git a/pkgs/development/compilers/openjdk/make-bootstrap.nix b/pkgs/development/compilers/openjdk/make-bootstrap.nix
+deleted file mode 100644
+index aac54417e2a8..000000000000
+--- a/pkgs/development/compilers/openjdk/make-bootstrap.nix
++++ /dev/null
+@@ -1,31 +0,0 @@
+-{ runCommand, openjdk, nukeReferences }:
+-
+-runCommand "${openjdk.name}-bootstrap.tar.xz" {} ''
+-  mkdir -pv openjdk-bootstrap/lib
+-
+-  # Do a deep copy of the openjdk
+-  cp -vrL ${openjdk.home} openjdk-bootstrap/lib
+-
+-  # Includes are needed for building the native jvm
+-  cp -vrL ${openjdk}/include openjdk-bootstrap
+-
+-  # The binaries are actually stored in the openjdk lib
+-  ln -sv lib/openjdk/bin openjdk-bootstrap/bin
+-  find . -name libjli.so
+-  (cd openjdk-bootstrap/lib; find . -name libjli.so -exec ln -sfv {} libjli.so \;)
+-
+-  chmod -R +w openjdk-bootstrap
+-
+-  # Remove components we don't need
+-  find openjdk-bootstrap -name \*.diz -exec rm {} \;
+-  find openjdk-bootstrap -name \*.ttf -exec rm {} \;
+-  find openjdk-bootstrap -name \*.gif -exec rm {} \;
+-  find openjdk-bootstrap -name src.zip -exec rm {} \;
+-  rm -rf openjdk-bootstrap/lib/openjdk/jre/bin
+-
+-  # Remove all of the references to the native nix store
+-  find openjdk-bootstrap -print0 | xargs -0 ${nukeReferences}/bin/nuke-refs
+-
+-  # Create the output tarball
+-  tar cv openjdk-bootstrap | xz > $out
+-''

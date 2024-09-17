@@ -1,181 +1,193 @@
 From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] powertop: migrate to pkgs/by-name, format with nixfmt-rfc-style
-Date: Tue, 17 Sep 2024 20:07:23 +0000
-Message-ID: <342625.patch.1246e83b488e@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] adcli: migrate to pkgs/by-name, format with nixfmt-rfc-style
+Date: Tue, 17 Sep 2024 20:07:24 +0000
+Message-ID: <342625.patch.417bc18feb28@nixpkgs.nixlore.dev>
 In-Reply-To: <342625@nixpkgs.nixlore.dev>
 References: <342625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342625/commits/1246e83b488ed5728cbe94a0226beba6603d302c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342625/commits/417bc18feb28c65e28b8ed91cab06a9f4754f779
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/powertop/package.nix        | 76 +++++++++++++++++++++
- pkgs/os-specific/linux/powertop/default.nix | 58 ----------------
- pkgs/top-level/all-packages.nix             |  2 -
- 3 files changed, 76 insertions(+), 60 deletions(-)
- create mode 100644 pkgs/by-name/po/powertop/package.nix
- delete mode 100644 pkgs/os-specific/linux/powertop/default.nix
+ pkgs/by-name/ad/adcli/package.nix        | 75 ++++++++++++++++++++++++
+ pkgs/os-specific/linux/adcli/default.nix | 71 ----------------------
+ pkgs/top-level/all-packages.nix          |  2 -
+ 3 files changed, 75 insertions(+), 73 deletions(-)
+ create mode 100644 pkgs/by-name/ad/adcli/package.nix
+ delete mode 100644 pkgs/os-specific/linux/adcli/default.nix
 
-diff --git a/pkgs/by-name/po/powertop/package.nix b/pkgs/by-name/po/powertop/package.nix
+diff --git a/pkgs/by-name/ad/adcli/package.nix b/pkgs/by-name/ad/adcli/package.nix
 new file mode 100644
-index 000000000000..e5bca7571a20
+index 000000000000..6ca3445c88a4
 --- /dev/null
-+++ b/pkgs/by-name/po/powertop/package.nix
-@@ -0,0 +1,76 @@
++++ b/pkgs/by-name/ad/adcli/package.nix
+@@ -0,0 +1,75 @@
 +{
 +  lib,
 +  stdenv,
-+  autoconf-archive,
 +  autoreconfHook,
-+  fetchFromGitHub,
-+  gettext,
-+  libnl,
-+  ncurses,
-+  nix-update-script,
-+  pciutils,
++  cyrus_sasl,
++  docbook_xml_dtd_43,
++  docbook_xsl,
++  fetchFromGitLab,
++  libkrb5,
++  libxslt,
++  openldap,
 +  pkg-config,
-+  powertop,
-+  testers,
-+  xorg,
-+  zlib,
++  util-linux,
++  xmlto,
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "powertop";
-+  version = "2.15";
++  pname = "adcli";
++  version = "0.9.2";
 +
-+  src = fetchFromGitHub {
-+    owner = "fenrus75";
-+    repo = "powertop";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-53jfqt0dtMqMj3W3m6ravUTzApLQcljDHfdXejeZa4M=";
++  src = fetchFromGitLab {
++    domain = "gitlab.freedesktop.org";
++    owner = "realmd";
++    repo = "adcli";
++    rev = version;
++    hash = "sha256-dipNKlIdc1DpXLg/YJjUxZlNoMFy+rt8Y/+AfWFA4dE=";
 +  };
 +
-+  outputs = [
-+    "out"
-+    "man"
-+  ];
-+
 +  nativeBuildInputs = [
-+    autoconf-archive
 +    autoreconfHook
++    docbook_xsl
 +    pkg-config
++    util-linux
++    xmlto
 +  ];
 +
 +  buildInputs = [
-+    gettext
-+    libnl
-+    ncurses
-+    pciutils
-+    zlib
++    cyrus_sasl
++    libkrb5
++    libxslt
++    openldap
 +  ];
 +
++  configureFlags = [ "--disable-debug" ];
++
 +  postPatch = ''
-+    substituteInPlace src/main.cpp --replace-fail "/sbin/modprobe" "modprobe"
-+    substituteInPlace src/calibrate/calibrate.cpp --replace-fail "/usr/bin/xset" "${lib.getExe xorg.xset}"
-+    substituteInPlace src/tuning/bluetooth.cpp --replace-fail "/usr/bin/hcitool" "hcitool"
++    substituteInPlace tools/Makefile.am \
++      --replace-fail 'sbin_PROGRAMS' 'bin_PROGRAMS'
++
++    substituteInPlace doc/Makefile.am \
++      --replace-fail 'http://docbook.sourceforge.net/release/xsl/current/manpages/docbook.xsl' \
++                     '${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl'
++
++    function patch_docbook() {
++      substituteInPlace $1 \
++        --replace-fail "http://www.oasis-open.org/docbook/xml/4.3/docbookx.dtd" \
++                       "${docbook_xml_dtd_43}/xml/dtd/docbook/docbookx.dtd"
++    }
++    patch_docbook doc/adcli.xml
++    patch_docbook doc/adcli-devel.xml
++    patch_docbook doc/adcli-docs.xml
 +  '';
 +
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    tests.version = testers.testVersion {
-+      package = powertop;
-+      command = "powertop --version";
-+      inherit version;
-+    };
-+  };
-+
 +  meta = with lib; {
-+    inherit (src.meta) homepage;
-+    changelog = "https://github.com/fenrus75/powertop/releases/tag/v${version}";
-+    description = "Analyze power consumption on Intel-based laptops";
-+    mainProgram = "powertop";
-+    license = licenses.gpl2Only;
++    homepage = "https://www.freedesktop.org/software/realmd/adcli/adcli.html";
++    description = "Helper library and tools for Active Directory client operations";
++    mainProgram = "adcli";
++    license = licenses.lgpl21Only;
 +    maintainers = with maintainers; [
-+      fpletz
++      SohamG
 +      anthonyroussel
 +    ];
 +    platforms = platforms.linux;
 +  };
 +}
-diff --git a/pkgs/os-specific/linux/powertop/default.nix b/pkgs/os-specific/linux/powertop/default.nix
+diff --git a/pkgs/os-specific/linux/adcli/default.nix b/pkgs/os-specific/linux/adcli/default.nix
 deleted file mode 100644
-index 756bd99816fb..000000000000
---- a/pkgs/os-specific/linux/powertop/default.nix
+index 2f81c12977dc..000000000000
+--- a/pkgs/os-specific/linux/adcli/default.nix
 +++ /dev/null
-@@ -1,58 +0,0 @@
+@@ -1,71 +0,0 @@
 -{ lib
 -, stdenv
--, fetchFromGitHub
--, gettext
--, libnl
--, ncurses
--, pciutils
--, pkg-config
--, zlib
+-, fetchFromGitLab
+-, openldap
+-, libkrb5
+-, libxslt
 -, autoreconfHook
--, autoconf-archive
--, nix-update-script
--, testers
--, powertop
--, xorg
+-, pkg-config
+-, cyrus_sasl
+-, util-linux
+-, xmlto
+-, docbook_xsl
+-, docbook_xml_dtd_43
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "powertop";
--  version = "2.15";
+-  pname = "adcli";
+-  version = "0.9.2";
 -
--  src = fetchFromGitHub {
--    owner = "fenrus75";
+-  src = fetchFromGitLab {
+-    domain = "gitlab.freedesktop.org";
+-    owner = "realmd";
 -    repo = pname;
--    rev = "v${version}";
--    hash = "sha256-53jfqt0dtMqMj3W3m6ravUTzApLQcljDHfdXejeZa4M=";
+-    rev = version;
+-    sha256 = "sha256-dipNKlIdc1DpXLg/YJjUxZlNoMFy+rt8Y/+AfWFA4dE=";
 -  };
 -
--  outputs = [ "out" "man" ];
+-  nativeBuildInputs = [
+-    autoreconfHook
+-    pkg-config
+-    docbook_xsl
+-    util-linux
+-    xmlto
+-  ];
 -
--  nativeBuildInputs = [ pkg-config autoreconfHook autoconf-archive ];
--  buildInputs = [ gettext libnl ncurses pciutils zlib ];
+-  buildInputs = [
+-    openldap
+-    libkrb5
+-    libxslt
+-    cyrus_sasl
+-  ];
+-
+-  configureFlags = [ "--disable-debug" ];
 -
 -  postPatch = ''
--    substituteInPlace src/main.cpp --replace "/sbin/modprobe" "modprobe"
--    substituteInPlace src/calibrate/calibrate.cpp --replace "/usr/bin/xset" "${lib.getExe xorg.xset}"
--    substituteInPlace src/tuning/bluetooth.cpp --replace "/usr/bin/hcitool" "hcitool"
+-    substituteInPlace tools/Makefile.am \
+-      --replace 'sbin_PROGRAMS' 'bin_PROGRAMS'
+-
+-    substituteInPlace doc/Makefile.am \
+-        --replace 'http://docbook.sourceforge.net/release/xsl/current/manpages/docbook.xsl' \
+-                  '${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl'
+-
+-    function patch_docbook() {
+-      substituteInPlace $1 \
+-        --replace "http://www.oasis-open.org/docbook/xml/4.3/docbookx.dtd" \
+-                  "${docbook_xml_dtd_43}/xml/dtd/docbook/docbookx.dtd"
+-    }
+-    patch_docbook doc/adcli.xml
+-    patch_docbook doc/adcli-devel.xml
+-    patch_docbook doc/adcli-docs.xml
 -  '';
 -
--  passthru = {
--    updateScript = nix-update-script { };
--    tests.version = testers.testVersion {
--      package = powertop;
--      command = "powertop --version";
--      inherit version;
--    };
--  };
--
 -  meta = with lib; {
--    inherit (src.meta) homepage;
--    changelog = "https://github.com/fenrus75/powertop/releases/tag/v${version}";
--    description = "Analyze power consumption on Intel-based laptops";
--    mainProgram = "powertop";
--    license = licenses.gpl2Only;
--    maintainers = with maintainers; [ fpletz anthonyroussel ];
+-    homepage = "https://www.freedesktop.org/software/realmd/adcli/adcli.html";
+-    description = "Helper library and tools for Active Directory client operations";
+-    mainProgram = "adcli";
+-    license = licenses.lgpl21Only;
+-    maintainers = with maintainers; [ SohamG anthonyroussel ];
 -    platforms = platforms.linux;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 88a7fd563b1e..bf9a34b10c0c 100644
+index bf9a34b10c0c..b743ce995bf7 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -26619,8 +26619,6 @@ with pkgs;
+@@ -227,8 +227,6 @@ with pkgs;
  
-   dnsdist = callPackage ../servers/dns/dnsdist { };
+   quickgui = callPackage ../applications/virtualization/quickgui { };
  
--  powertop = callPackage ../os-specific/linux/powertop { };
+-  adcli = callPackage ../os-specific/linux/adcli { };
 -
-   pps-tools = callPackage ../os-specific/linux/pps-tools { };
+   alda = callPackage ../development/interpreters/alda { };
  
-   procps = if stdenv.isLinux
+   align = callPackage ../tools/text/align { };

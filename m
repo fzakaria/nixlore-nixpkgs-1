@@ -1,17 +1,21 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: QGis fails to start with an exception
-Date: Tue, 17 Sep 2024 08:33:47 +0000
-Message-ID: <341351.c2354887263@nixpkgs.nixlore.dev>
-In-Reply-To: <341351@nixpkgs.nixlore.dev>
-References: <341351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresql: improve fake pg_config in default output
+Date: Tue, 17 Sep 2024 09:45:13 +0000
+Message-ID: <341421.rc1762886794@nixpkgs.nixlore.dev>
+In-Reply-To: <341421.patch.0c4776764125@nixpkgs.nixlore.dev>
+References: <341421@nixpkgs.nixlore.dev> <341421.patch.0c4776764125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341351#issuecomment-2354887263
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341421#discussion_r1762886794
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> When I start the shell some kind of massive compilation starts, it goes on for several hours until it exhausts RAM and crashes. I have 16 GB on chip plus 8 GB in swap.
+> diff --git a/pkgs/servers/sql/postgresql/pg_config.sh b/pkgs/servers/sql/postgresql/pg_config.sh
+> @@ -0,0 +1,34 @@
+> +#!/bin/bash
 
-There should be no compilation. Everything should be downloaded from geospatial-nix binary cache. Did you accept it during the first start of geospatial-nix environment (Nix is asking few Yes/No questions) ?
+This can go I'd say.
+
+`writeShellApplication` already adds a shebang on its own and this one doesn't exist on NixOS, so there's no point in keeping it, even for testing purposes.

@@ -1,53 +1,31 @@
-From: "bobby3605" <bobby3605@users.noreply.github.com>
+From: "bobby3605" <sonic921150@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glslang: build shared libraries
-Date: Tue, 17 Sep 2024 05:47:50 +0000
-Message-ID: <342459@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glslang: build shared libraries shared libraries are required for some of the c++ api classes such as TShader
+Date: Tue, 17 Sep 2024 05:47:51 +0000
+Message-ID: <342459.patch.c3948c21ef00@nixpkgs.nixlore.dev>
+In-Reply-To: <342459@nixpkgs.nixlore.dev>
+References: <342459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342459/commits/c3948c21ef00fbf8ef02f3c2922e84ba72e8a62b
 X-GitHub-Login: bobby3605
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Build shared glslang libraries.
-For reference, view the [arch pkgbuild](https://gitlab.archlinux.org/archlinux/packaging/packages/glslang/-/blob/main/PKGBUILD?ref_type=heads), which correctly builds the shared libraries.
-I ran into linker errors with my application, which depends on glslang, and the lack of shared libraries was the culprit.
-
-## Things done
-
-Added -DBUILD_SHARED_LIBS=ON to cmakeFlags.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/glslang/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342459
-base-commit: f006df27c230a3a8d5ce799adfbb02d25302f1f1
+diff --git a/pkgs/development/compilers/glslang/default.nix b/pkgs/development/compilers/glslang/default.nix
+index 9d67dde87c2d..5c39c5d5c1f0 100644
+--- a/pkgs/development/compilers/glslang/default.nix
++++ b/pkgs/development/compilers/glslang/default.nix
+@@ -28,6 +28,8 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ cmake python3 bison jq ];
+ 
++  cmakeFlags = [ "-DBUILD_SHARED_LIBS=ON" ];
++
+   postPatch = ''
+     cp --no-preserve=mode -r "${spirv-tools.src}" External/spirv-tools
+     ln -s "${spirv-headers.src}" External/spirv-tools/external/spirv-headers

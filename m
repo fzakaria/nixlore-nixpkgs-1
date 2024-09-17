@@ -1,71 +1,115 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.flask-allowed-hosts: init at 1.1.2
-Date: Tue, 17 Sep 2024 11:55:27 +0000
-Message-ID: <342518.patch.27615bd44e7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] open-web-calendar: init at 1.41
+Date: Tue, 17 Sep 2024 11:55:28 +0000
+Message-ID: <342518.patch.2580e272123e@nixpkgs.nixlore.dev>
 In-Reply-To: <342518@nixpkgs.nixlore.dev>
 References: <342518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342518/commits/27615bd44e7aa2e34b235ba37119b5c731cd8578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342518/commits/2580e272123edc52b5ffa3cd4a7e653ed3316ac0
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../flask-allowed-hosts/default.nix           | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/flask-allowed-hosts/default.nix
+ pkgs/by-name/op/open-web-calendar/package.nix | 90 +++++++++++++++++++
+ 1 file changed, 90 insertions(+)
+ create mode 100644 pkgs/by-name/op/open-web-calendar/package.nix
 
-diff --git a/pkgs/development/python-modules/flask-allowed-hosts/default.nix b/pkgs/development/python-modules/flask-allowed-hosts/default.nix
+diff --git a/pkgs/by-name/op/open-web-calendar/package.nix b/pkgs/by-name/op/open-web-calendar/package.nix
 new file mode 100644
-index 000000000000..0d50d9fda344
+index 000000000000..1d1f0ace7145
 --- /dev/null
-+++ b/pkgs/development/python-modules/flask-allowed-hosts/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/by-name/op/open-web-calendar/package.nix
+@@ -0,0 +1,90 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  python3,
 +  fetchPypi,
-+  setuptools,
-+  flask,
++  nixosTests,
++
++  defaultSpecificationFile ? null,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "flask-allowed-hosts";
-+  version = "1.1.2";
++let
++  python = python3;
++in
++python.pkgs.buildPythonApplication rec {
++  pname = "open-web-calendar";
++  version = "1.41";
 +  pyproject = true;
++
++  disabled = python.pythonOlder "3.9";
 +
 +  src = fetchPypi {
 +    inherit version;
-+    pname = "flask_allowed_hosts";
-+    hash = "sha256-l25bZlJkOVI+S+HtAK22ZGULP95evx2NASA9ViIax7Q=";
++    pname = "open_web_calendar";
++    hash = "sha256-3D1bGAioKCD1XZQVwtMVXi67VzzdJQnRLS6RF+dJNL4=";
 +  };
 +
-+  build-system = [ setuptools ];
++  # The Pypi tarball doesn't contain open_web_calendars/features
++  postPatch = ''
++    ln -s $PWD/features open_web_calendar/features
++  '';
 +
-+  dependencies = [ flask ];
++  postInstall = lib.optionalString (defaultSpecificationFile != null) ''
++    install -D ${defaultSpecificationFile} $out/$defaultSpecificationPath
++  '';
 +
-+  pythonImportsCheck = [ "flask_allowed_hosts" ];
++  build-system = with python.pkgs; [
++    hatchling
++    hatch-vcs
++  ];
++
++  dependencies =
++    with python.pkgs;
++    [
++      flask-caching
++      flask-allowed-hosts
++      flask
++      icalendar
++      requests
++      pyyaml
++      recurring-ical-events
++      gunicorn
++      lxml
++      beautifulsoup4
++      lxml-html-clean
++      pytz
++    ]
++    ++ requests.optional-dependencies.socks;
++
++  nativeCheckInputs = with python.pkgs; [ pytestCheckHook ];
++
++  pytestFlagsArray = [ "open_web_calendar/test" ];
++
++  pythonImportsCheck = [ "open_web_calendar.app" ];
++
++  defaultSpecificationPath = "${python.sitePackages}/open_web_calendar/default_specification.yml";
++
++  passthru = {
++    inherit python;
++    tests = {
++      inherit (nixosTests) open-web-calendar;
++    };
++  };
 +
 +  meta = with lib; {
-+    description = "Flask extension that helps you limit access to your API endpoints";
-+    homepage = "https://github.com/riad-azz/flask-allowedhosts";
-+    license = licenses.mit;
++    description = "Highly customizable web calendar that can be embedded into websites using ICal source links";
++    homepage = "https://open-web-calendar.quelltext.eu";
++    changelog =
++      let
++        v = builtins.replaceStrings [ "." ] [ "" ] version;
++      in
++      "https://open-web-calendar.quelltext.eu/changelog/#v${v}";
++    license = with licenses; [
++      gpl2Only
++      cc-by-sa-40
++      cc0
++    ];
++    platforms = platforms.linux;
 +    maintainers = with maintainers; [ erictapen ];
++    mainProgram = "open-web-calendar";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9e898838e9c6..7cbaa4b090f1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4600,6 +4600,8 @@ self: super: with self; {
- 
-   flask-admin = callPackage ../development/python-modules/flask-admin { };
- 
-+  flask-allowed-hosts = callPackage ../development/python-modules/flask-allowed-hosts { };
-+
-   flask-api = callPackage ../development/python-modules/flask-api { };
- 
-   flask-appbuilder = callPackage ../development/python-modules/flask-appbuilder { };

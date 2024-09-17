@@ -1,53 +1,40 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] treewide: drop useless pytest-runner
-Date: Mon, 16 Sep 2024 20:16:27 +0000
-Message-ID: <328922.c2353868095@nixpkgs.nixlore.dev>
-In-Reply-To: <328922@nixpkgs.nixlore.dev>
-References: <328922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.{pyqt3d, pychart}: 5.15.6 -> 5.15.7, python3Packages.pyqtdatavisualization: 5.15.5 -> 5.15.6
+Date: Tue, 17 Sep 2024 00:51:15 +0000
+Message-ID: <328623.c2354280654@nixpkgs.nixlore.dev>
+In-Reply-To: <328623@nixpkgs.nixlore.dev>
+References: <328623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328922#issuecomment-2353868095
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328623#issuecomment-2354280654
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 328922` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 328623` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages marked as broken and skipped:
+  22 packages built:
 
-- python311Packages.tf2onnx
-- python311Packages.tf2onnx.dist
-
-  30 packages built:
-
-- cpplint
-- cpplint.dist
-- deja-dup
-- duplicity
-- duplicity.dist
-- duply
-- python311Packages.hikari
-- python311Packages.hikari-crescent
-- python311Packages.hikari-crescent.dist
-- python311Packages.hikari-lightbulb
-- python311Packages.hikari-lightbulb.dist
-- python311Packages.hikari.dist
-- python311Packages.pytest-harvest
-- python311Packages.pytest-harvest.dist
-- python311Packages.vyper
-- python311Packages.vyper.dist
-- python312Packages.hikari
-- python312Packages.hikari-crescent
-- python312Packages.hikari-crescent.dist
-- python312Packages.hikari-lightbulb
-- python312Packages.hikari-lightbulb.dist
-- python312Packages.hikari.dist
-- python312Packages.pytest-harvest
-- python312Packages.pytest-harvest.dist
-- vyper (python312Packages.vyper)
-- vyper.dist (python312Packages.vyper.dist)
-- terminator
-- terminator.dist
-- udocker
-- udocker.dist
+- python311Packages.pyqt3d
+- python311Packages.pyqt3d.dev
+- python311Packages.pyqt3d.dist
+- python311Packages.pyqt5-stubs
+- python311Packages.pyqt5-stubs.dist
+- python311Packages.pyqtchart
+- python311Packages.pyqtchart.dev
+- python311Packages.pyqtchart.dist
+- python311Packages.pyqtdatavisualization
+- python311Packages.pyqtdatavisualization.dev
+- python311Packages.pyqtdatavisualization.dist
+- python312Packages.pyqt3d
+- python312Packages.pyqt3d.dev
+- python312Packages.pyqt3d.dist
+- python312Packages.pyqt5-stubs
+- python312Packages.pyqt5-stubs.dist
+- python312Packages.pyqtchart
+- python312Packages.pyqtchart.dev
+- python312Packages.pyqtchart.dist
+- python312Packages.pyqtdatavisualization
+- python312Packages.pyqtdatavisualization.dev
+- python312Packages.pyqtdatavisualization.dist

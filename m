@@ -1,54 +1,45 @@
 From: "Rodney Lorrimar" <dev@rodney.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] haskellPackages.gi-gtk-declarative: Fix build
-Date: Wed, 18 Sep 2024 08:24:46 +0000
-Message-ID: <342755.patch.40f1e8f5e78e@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] haskellPackages.reflex-gloss: jailbreak to fix the build
+Date: Wed, 18 Sep 2024 08:24:47 +0000
+Message-ID: <342755.patch.4b4284053e6d@nixpkgs.nixlore.dev>
 In-Reply-To: <342755@nixpkgs.nixlore.dev>
 References: <342755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342755/commits/40f1e8f5e78e9b31bf45dc8755f1ed1fedceb13c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342755/commits/4b4284053e6ddc46c4e928e2772391f3dde28050
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-common.nix         | 12 +++++++++---
- .../configuration-hackage2nix/broken.yaml            |  1 -
- 2 files changed, 9 insertions(+), 4 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix      | 3 +++
+ .../haskell-modules/configuration-hackage2nix/broken.yaml      | 1 -
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 07c645b25efd..d5cbfa83e065 100644
+index d5cbfa83e065..08d0a3e14d16 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2225,9 +2225,15 @@ self: super: {
-   # https://github.com/merijn/paramtree/issues/4
-   paramtree = dontCheck super.paramtree;
+@@ -1860,6 +1860,9 @@ self: super: {
+   # 2024-03-02: vty <5.39 - https://github.com/reflex-frp/reflex-ghci/pull/33
+   reflex-ghci = assert super.reflex-ghci.version == "0.2.0.1"; doJailbreak super.reflex-ghci;
  
--  # Too strict version bounds on haskell-gi
--  # https://github.com/owickstrom/gi-gtk-declarative/issues/100
--  gi-gtk-declarative = doJailbreak super.gi-gtk-declarative;
-+  # 2024-09-18: Make compatible with haskell-gi 0.26.10
-+  # https://github.com/owickstrom/gi-gtk-declarative/pull/118
-+  gi-gtk-declarative = overrideCabal (drv: assert drv.version == "0.7.1"; {
-+    jailbreak = true;
-+    postPatch = ''
-+      sed -i '1 i {-# LANGUAGE FlexibleContexts #-}' \
-+        src/GI/Gtk/Declarative/Widget/Conversions.hs
-+    '';
-+  }) super.gi-gtk-declarative;
-   gi-gtk-declarative-app-simple = doJailbreak super.gi-gtk-declarative-app-simple;
++  # 2024-09-18: transformers <0.5  https://github.com/reflex-frp/reflex-gloss/issues/6
++  reflex-gloss = assert super.reflex-gloss.version == "0.2"; doJailbreak super.reflex-gloss;
++
+   # Due to tests restricting base in 0.8.0.0 release
+   http-media = doJailbreak super.http-media;
  
-   gi-gtk_4 = self.gi-gtk_4_0_9;
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 80d4d50909d2..04abec6bafa9 100644
+index 04abec6bafa9..74322fedc227 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -2051,7 +2051,6 @@ broken-packages:
-   - gi-gio-hs-list-model # failure in job https://hydra.nixos.org/build/233241640 at 2023-09-02
-   - gi-gstapp # failure in job https://hydra.nixos.org/build/253686159 at 2024-03-31
-   - gi-gsttag # failure in job https://hydra.nixos.org/build/233197576 at 2023-09-02
--  - gi-gtk-declarative # failure in job https://hydra.nixos.org/build/233217494 at 2023-09-02
-   - gi-gtksheet # failure in job https://hydra.nixos.org/build/233211386 at 2023-09-02
-   - gi-gtksource # failure in job https://hydra.nixos.org/build/233215342 at 2023-09-02
-   - gi-ibus # failure in job https://hydra.nixos.org/build/233220272 at 2023-09-02
+@@ -5025,7 +5025,6 @@ broken-packages:
+   - reflex-external-ref # failure in job https://hydra.nixos.org/build/233215834 at 2023-09-02
+   - reflex-gadt-api # failure in job https://hydra.nixos.org/build/260124380 at 2024-05-19
+   - reflex-gi-gtk # failure in job https://hydra.nixos.org/build/253683412 at 2024-03-31
+-  - reflex-gloss # failure in job https://hydra.nixos.org/build/234457448 at 2023-09-13
+   - reflex-jsx # failure in job https://hydra.nixos.org/build/233207137 at 2023-09-02
+   - reflex-orphans # failure in job https://hydra.nixos.org/build/233249128 at 2023-09-02
+   - reflex-test-host # failure in job https://hydra.nixos.org/build/233220665 at 2023-09-02

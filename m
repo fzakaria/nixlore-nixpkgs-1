@@ -1,40 +1,69 @@
 From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages.pymupdf: 1.24.8 -> 1.24.10
-Date: Wed, 18 Sep 2024 22:31:51 +0000
-Message-ID: <342894.patch.9c4bcdc56c13@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] pymupdf-fonts: init at 1.0.5
+Date: Wed, 18 Sep 2024 22:31:52 +0000
+Message-ID: <342894.patch.3d0c8d963a22@nixpkgs.nixlore.dev>
 In-Reply-To: <342894@nixpkgs.nixlore.dev>
 References: <342894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342894/commits/9c4bcdc56c13051de642165e2cf6f470d7d03e12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342894/commits/3d0c8d963a228c03ef6d0e621013ed1c69fc6aa3
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pymupdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pymupdf-fonts/default.nix  | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  1 +
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pymupdf-fonts/default.nix
 
-diff --git a/pkgs/development/python-modules/pymupdf/default.nix b/pkgs/development/python-modules/pymupdf/default.nix
-index f54a8b7a8462..87178c461693 100644
---- a/pkgs/development/python-modules/pymupdf/default.nix
-+++ b/pkgs/development/python-modules/pymupdf/default.nix
-@@ -40,7 +40,7 @@ let
- in
- buildPythonPackage rec {
-   pname = "pymupdf";
--  version = "1.24.8";
-+  version = "1.24.10";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -49,7 +49,7 @@ buildPythonPackage rec {
-     owner = "pymupdf";
-     repo = "PyMuPDF";
-     rev = "refs/tags/${version}";
--    hash = "sha256-NG4ZJYMYTQHiqpnaOz7hxf5UW417UKawe5EqXaBnKJ8=";
-+    hash = "sha256-QAcQPWzPTnTg3l5lGJ8me4FUbK7xgXgyYHep+rF3wf4=";
+diff --git a/pkgs/development/python-modules/pymupdf-fonts/default.nix b/pkgs/development/python-modules/pymupdf-fonts/default.nix
+new file mode 100644
+index 000000000000..b50e49e703de
+--- /dev/null
++++ b/pkgs/development/python-modules/pymupdf-fonts/default.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "pymupdf-fonts";
++  version = "1.0.5";
++  pyproject = true;
++
++  src = fetchPypi {
++    pname = "pymupdf_fonts";
++    inherit version;
++    hash = "sha256-rBLj7Er/o16aCsopE170HCO9vldYwzVdrCNphjCea8Y=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  pythonImportsCheck = [ "pymupdf_fonts" ];
++
++  meta = {
++    description = "Collection of optional fonts for PyMuPDF";
++    homepage = "https://github.com/pymupdf/pymupdf-fonts";
++    license = lib.licenses.ofl;
++    maintainers = [ ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2c4b0027a301..48cd1fc57947 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11655,6 +11655,7 @@ self: super: with self; {
    };
  
-   # swig is not wrapped as Python package
+   pymupdf = callPackage ../development/python-modules/pymupdf { };
++  pymupdf-fonts = callPackage ../development/python-modules/pymupdf-fonts { };
+ 
+   pymvglive = callPackage ../development/python-modules/pymvglive { };
+ 

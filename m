@@ -1,17 +1,24 @@
-From: "nbdd0121" <nbdd0121@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Investigate packaging Rust crates separately
-Date: Wed, 18 Sep 2024 10:10:24 +0000
-Message-ID: <333702.c2358056977@nixpkgs.nixlore.dev>
+Date: Wed, 18 Sep 2024 10:11:07 +0000
+Message-ID: <333702.c2358059541@nixpkgs.nixlore.dev>
 In-Reply-To: <333702@nixpkgs.nixlore.dev>
 References: <333702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333702#issuecomment-2358056977
-X-GitHub-Login: nbdd0121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333702#issuecomment-2358059541
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You can’t dynamically link crates that are not prepared for this since generics don’t work through shared objects. Even caching crates for static linking is hard due to the way Cargo’s feature unification works: every combination of flags in crate or any of its dependencies results in a completely separate crate and flags are unified globally, so many builds will have a lot of totally unique crates.
+> we have to do the narrowing at Nix evaluation time without access to the `src`.
 
-For some crates we should be able to enable superset of features. This doesn't work for crates that have mutual exclusive features though.
+Isn't that something [dynamic derivations] are meant to address?  As far as I understand, that would let us process `src` *as a build step* to emit the actual derivation building the package.
+
+I'm not very in-tune with nix-interpreter development, but checking [the relevant issues] it seems to be actively happening: the last necessary change is written but blocked on the resolution of another bug which it exposed.
+
+[dynamic derivations]: https://github.com/NixOS/rfcs/blob/master/rfcs/0092-plan-dynamism.md
+[the relevant issues]: https://github.com/NixOS/nix/issues/6316
+
+(sorry for the repost, split it from the threat I tagged as off-topic)

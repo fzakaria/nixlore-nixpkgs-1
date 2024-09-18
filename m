@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] fedifetcher: 7.0.4 -> 7.0.5
-Date: Wed, 18 Sep 2024 12:27:51 +0000
-Message-ID: <342787.patch.9abb177dc841@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] fedifetcher: adopt into c3d2 team
+Date: Wed, 18 Sep 2024 12:27:52 +0000
+Message-ID: <342787.patch.f5e607c0b45d@nixpkgs.nixlore.dev>
 In-Reply-To: <342787@nixpkgs.nixlore.dev>
 References: <342787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342787/commits/9abb177dc8414fe2d950d5d5659ae0d08a055e89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342787/commits/f5e607c0b45df2d5c67c8bebd94b76dda09dd4bf
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/fedifetcher/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/fedifetcher/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/misc/fedifetcher/default.nix b/pkgs/tools/misc/fedifetcher/default.nix
-index ac34847ab234..70500d6dfc2e 100644
+index 70500d6dfc2e..c7730492e932 100644
 --- a/pkgs/tools/misc/fedifetcher/default.nix
 +++ b/pkgs/tools/misc/fedifetcher/default.nix
-@@ -2,14 +2,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "fedifetcher";
--  version = "7.0.4";
-+  version = "7.0.5";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "nanos";
-     repo = "FediFetcher";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-19ZpOpvDj2/qMufH2qPPAj8hRPlViSuC64WqJp6+xSk=";
-+    hash = "sha256-60TYgvAvdNI9vVK9gy4n2aYukWCp3UP+8FTywKb07bI=";
+@@ -35,7 +35,7 @@ python3.pkgs.buildPythonApplication rec {
+     '';
+     homepage = "https://blog.thms.uk/fedifetcher";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ ];
++    maintainers = teams.c3d2.members;
+     mainProgram = "fedifetcher";
    };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+ }

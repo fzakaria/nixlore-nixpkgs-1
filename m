@@ -1,15 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.python-calamine: Fix Darwin build
-Date: Wed, 18 Sep 2024 17:23:20 +0000
-Message-ID: <342382.closed.1726680200@nixpkgs.nixlore.dev>
-In-Reply-To: <342382@nixpkgs.nixlore.dev>
-References: <342382@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cdemu
+Date: Wed, 18 Sep 2024 17:23:29 +0000
+Message-ID: <342530.c2359027309@nixpkgs.nixlore.dev>
+In-Reply-To: <342530@nixpkgs.nixlore.dev>
+References: <342530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342382
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342530#issuecomment-2359027309
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+broken by https://github.com/NixOS/nixpkgs/pull/342703

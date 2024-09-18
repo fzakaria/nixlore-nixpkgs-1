@@ -1,21 +1,17 @@
-From: "bvngee" <bvngee@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-desktop: fix system authentication
-Date: Wed, 18 Sep 2024 21:07:53 +0000
-Message-ID: <339384.c2359407082@nixpkgs.nixlore.dev>
-In-Reply-To: <339384@nixpkgs.nixlore.dev>
-References: <339384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "e2fsprogs: build fuse2fs on darwin"
+Date: Wed, 18 Sep 2024 22:58:34 +0000
+Message-ID: <339412.c2359594494@nixpkgs.nixlore.dev>
+In-Reply-To: <339412@nixpkgs.nixlore.dev>
+References: <339412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339384#issuecomment-2359407082
-X-GitHub-Login: bvngee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339412#issuecomment-2359594494
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi I'm sorry I can't give much time to review this at the moment. 
+Yes, it should be fine to revert the revert after the `xarMinimal` stuff goes in. `macfuse-stubs` should be able to use `xarMinimal`, since it’s just unpacking a `.xar` archive; that can go in the revert‐revert PR. A from‐source build would be ideal, of course, but shouldn’t be required.
 
-No worries at all!
-
-> Have you verified the new command you use to extract `com.bitwarden.Bitwarden.policy` results in the same file as before?
-
-haha I have now! It missed the first line before, now its identical. Thanks for making me double check. Should be ready to merge anytime
+I think that we don’t want `macfuse-stubs` to be part of the bootstrap, so hopefully it won’t cause mass rebuilds after the SDK rework.

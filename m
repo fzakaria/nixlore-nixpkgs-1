@@ -1,42 +1,51 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "Florian Franzen" <Florian.Franzen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.leveldb: disable past 3.12
-Date: Wed, 18 Sep 2024 08:35:09 +0000
-Message-ID: <342756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.leveldb: disable past 3.12
+Date: Wed, 18 Sep 2024 08:35:10 +0000
+Message-ID: <342756.patch.0e4b6c1c7fae@nixpkgs.nixlore.dev>
+In-Reply-To: <342756@nixpkgs.nixlore.dev>
+References: <342756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342756/commits/0e4b6c1c7faec2a6bfdc4f85a4c11cfa992e525c
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The python bindings for leveldb have not been updated in a while and cease to compile against python version 3.12 and beyond. This PR updates this inside the package accordingly.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/342756
-base-commit: 3745f505bd20f65c2d71c345c919ef0fb83e1201
+ pkgs/development/python-modules/leveldb/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/leveldb/default.nix b/pkgs/development/python-modules/leveldb/default.nix
+index 7212c2c4e02b..a13f11c74206 100644
+--- a/pkgs/development/python-modules/leveldb/default.nix
++++ b/pkgs/development/python-modules/leveldb/default.nix
+@@ -1,19 +1,26 @@
+ {
+   lib,
+-  fetchPypi,
+   buildPythonPackage,
++  fetchPypi,
++  pythonAtLeast,
++  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "leveldb";
+   version = "0.201";
+-  format = "setuptools";
++
++  pyproject = true;
++
++  disabled = pythonAtLeast "3.12";
+ 
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "1cffe776842917e09f073bd6ea5856c64136aebddbe51bd17ea29913472fecbf";
+   };
+ 
++  nativeBuildInputs = [ setuptools ];
++
+   meta = with lib; {
+     homepage = "https://code.google.com/archive/p/py-leveldb/";
+     description = "Thread-safe Python bindings for LevelDB";

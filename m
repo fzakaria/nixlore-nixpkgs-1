@@ -1,39 +1,286 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kaldi: 0-unstable-2024-07-25 -> 0-unstable-2024-09-16
-Date: Wed, 18 Sep 2024 07:57:31 +0000
-Message-ID: <342747.patch.dda4598ca1fc@nixpkgs.nixlore.dev>
-In-Reply-To: <342747@nixpkgs.nixlore.dev>
-References: <342747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btrfs-progs: 6.10.1 -> 6.11
+Date: Wed, 18 Sep 2024 07:57:39 +0000
+Message-ID: <342723.c2357765866@nixpkgs.nixlore.dev>
+In-Reply-To: <342723@nixpkgs.nixlore.dev>
+References: <342723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342747/commits/dda4598ca1fc39081e9331ef76ae3dd7a4a3320f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342723#issuecomment-2357765866
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/kaldi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 342723` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/audio/kaldi/default.nix b/pkgs/tools/audio/kaldi/default.nix
-index 4b969c11ba78..5b7242364834 100644
---- a/pkgs/tools/audio/kaldi/default.nix
-+++ b/pkgs/tools/audio/kaldi/default.nix
-@@ -19,13 +19,13 @@
- assert blas.implementation == "openblas" && lapack.implementation == "openblas";
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kaldi";
--  version = "0-unstable-2024-07-25";
-+  version = "0-unstable-2024-09-16";
- 
-   src = fetchFromGitHub {
-     owner = "kaldi-asr";
-     repo = "kaldi";
--    rev = "122a3f239ed2f24271eb61b9aa3060fa06b820ac";
--    sha256 = "sha256-tUb4YeYXFWpxV4GONoxo2QwRqbBemqm2sFP6jkoiBWA=";
-+    rev = "d9ab0465aa2849ff645c027110c48899d5ec6ca8";
-+    sha256 = "sha256-usrHtVGkp++mU9rWI3u3vXJ8aAycujw9+5VQd0X0idY=";
-   };
- 
-   cmakeFlags = [
+  6 packages marked as broken and skipped:
+
+- mailnagWithPlugins
+- mailnagWithPlugins.dist
+- mkosi-full
+- mkosi-full.dist
+- mkosi-full.man
+- xmonad_log_applet
+
+  1 package blacklisted:
+
+- nixos-install-tools
+
+  4 packages failed to build:
+
+- dduper
+- quickgui
+- quickgui.debug
+- quickgui.pubcache
+
+  248 packages built:
+
+- CuboCore.coreaction
+- CuboCore.corearchiver
+- CuboCore.corefm
+- CuboCore.coregarage
+- CuboCore.corehunt
+- CuboCore.coreimage
+- CuboCore.coreinfo
+- CuboCore.corekeyboard
+- CuboCore.corepad
+- CuboCore.corepaint
+- CuboCore.corepdf
+- CuboCore.corepins
+- CuboCore.corerenamer
+- CuboCore.coreshot
+- CuboCore.corestats
+- CuboCore.corestuff
+- CuboCore.coreterminal
+- CuboCore.coretime
+- CuboCore.coretoppings
+- CuboCore.coreuniverse
+- CuboCore.libcsys
+- adapta-gtk-theme
+- airlift
+- airlift.dist
+- almanah
+- ansible-navigator
+- ansible-navigator.dist
+- apx
+- apx-gui
+- ayatana-indicator-datetime
+- bees
+- btrbk
+- btrfs-assistant
+- btrfs-auto-snapshot
+- btrfs-progs
+- btrfs-snap
+- bubblemail
+- bubblemail.dist
+- budgie-control-center
+- budgie-control-center.debug
+- buildah
+- buildah-unwrapped
+- buildah-unwrapped.man
+- buildah.man
+- calls
+- calls.devdoc
+- cantata
+- charliecloud
+- cheese
+- cheese.devdoc
+- cheese.man
+- cinnamon-common
+- cinnamon-gsettings-overrides
+- cinnamon-screensaver
+- clementine
+- containerd
+- cri-o
+- cri-o-unwrapped
+- cri-o-unwrapped.man
+- cri-o.man
+- deepin.dde-device-formatter
+- deepin.dde-file-manager
+- deepin.dde-gsettings-schemas
+- deepin.deepin-anything
+- deepin.deepin-compressor
+- deepin.deepin-music
+- deepin.udisks2-qt5
+- deepin.util-dfm
+- devcontainer
+- disko
+- dive
+- docker
+- docker-gc
+- docker-sbom
+- docker_25
+- docker_26
+- dockle
+- endeavour
+- enlightenment.enlightenment
+- eos-installer
+- evolution
+- evolution-data-server
+- evolution-data-server-gtk4
+- evolution-data-server-gtk4.dev
+- evolution-data-server.dev
+- evolution-ews
+- evolutionWithPlugins
+- exaile
+- flintlock
+- fn-cli
+- folks
+- folks.dev
+- folks.devdoc
+- geary
+- gfbgraph
+- gfbgraph.dev
+- gfbgraph.devdoc
+- gitg
+- glusterfs
+- gnome-applets
+- gnome-browser-connector
+- gnome-calendar
+- gnome-contacts
+- gnome-control-center
+- gnome-control-center.debug
+- gnome-disk-utility
+- gnome-flashback
+- gnome-multi-writer
+- gnome-music
+- gnome-notes
+- gnome-online-accounts
+- gnome-online-accounts-gtk
+- gnome-online-accounts.debug
+- gnome-online-accounts.dev
+- gnome-online-accounts.devdoc
+- gnome-online-accounts.man
+- gnome-panel
+- gnome-panel-with-modules
+- gnome-panel.dev
+- gnome-panel.man
+- gnome-photos
+- gnome-photos.installedTests
+- gnome-recipes
+- gnome-session
+- gnome-session.debug
+- gnome-session.sessions
+- gnome-shell
+- gnome-shell.debug
+- gnome-shell.devdoc
+- gnome-tweaks
+- gnome.gvfs
+- gnome.gvfs.debug
+- gnome.nixos-gsettings-overrides
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.gsconnect.installedTests
+- grilo-plugins
+- gvfs
+- gvfs.debug
+- k3s
+- k3s_1_28
+- k3s_1_29
+- k3s_1_30
+- kdePackages.kpmcore
+- kdePackages.kpmcore.debug
+- kdePackages.kpmcore.dev
+- kdePackages.kpmcore.devtools
+- kdePackages.partitionmanager
+- kdePackages.partitionmanager.debug
+- kdePackages.partitionmanager.dev
+- kdePackages.partitionmanager.devtools
+- krunvm
+- kubeclarity
+- libgdata
+- libgdata.dev
+- libgdata.installedTests
+- libmsgraph
+- libmsgraph.dev
+- libmsgraph.devdoc
+- libsForQt5.partitionmanager
+- libzapojit
+- libzapojit.dev
+- lomiri.lomiri
+- lomiri.lomiri-session
+- lomiri.lomiri-system-settings
+- lomiri.lomiri-system-settings-unwrapped
+- lomiri.lomiri-system-settings-unwrapped.dev
+- lomiri.mediascanner2
+- lomiri.mediascanner2.dev
+- lxd-lts
+- mate.mate-control-center
+- mate.mate-panel-with-applets
+- mate.mate-settings-daemon-wrapped
+- mate.mate-utils
+- matrix-gtk-theme
+- mediawriter
+- mkosi
+- mkosi.dist
+- mkosi.man
+- mojave-gtk-theme
+- monitor
+- nemo
+- nemo-fileroller
+- nemo-python
+- nemo-with-extensions
+- nemo.dev
+- nix-prefetch-docker
+- nomad-driver-containerd
+- ns-usbloader
+- nvfetcher
+- ostree-rs-ext
+- out-of-tree
+- pantheon.elementary-calendar
+- pantheon.elementary-greeter
+- pantheon.elementary-mail
+- pantheon.elementary-session-settings
+- pantheon.elementary-tasks
+- pantheon.switchboard-plug-about
+- pantheon.switchboard-plug-onlineaccounts
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-with-indicators
+- phosh
+- phosh-mobile-settings
+- pipework
+- planify
+- plasticity
+- podman
+- podman.man
+- python311Packages.btrfsutil
+- python311Packages.btrfsutil.dist
+- python311Packages.jupyter-repo2docker
+- python311Packages.jupyter-repo2docker.dist
+- python312Packages.btrfsutil
+- python312Packages.btrfsutil.dist
+- python312Packages.jupyter-repo2docker
+- python312Packages.jupyter-repo2docker.dist
+- qemu_full
+- qemu_full.debug
+- qemu_full.ga
+- quickemu
+- rapid-photo-downloader
+- rapid-photo-downloader.dist
+- skopeo
+- skopeo.man
+- snapper
+- snapper-gui
+- snapper-gui.dist
+- spaceFM
+- swaynotificationcenter
+- timeshift
+- tokyonight-gtk-theme
+- totem
+- udiskie
+- udiskie.dist
+- udisks
+- udisks.dev
+- udisks.devdoc
+- udisks.man
+- usbimager
+- usermount
+- valent
+- veracrypt
+- vifm-full
+- vimix-gtk-themes
+- werf
+- whitesur-gtk-theme

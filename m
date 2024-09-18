@@ -1,79 +1,42 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] aligator: init at 0.8.0
-Date: Wed, 18 Sep 2024 08:31:50 +0000
-Message-ID: <342751.c2357837381@nixpkgs.nixlore.dev>
-In-Reply-To: <342751@nixpkgs.nixlore.dev>
-References: <342751@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.leveldb: disable past 3.12
+Date: Wed, 18 Sep 2024 08:35:09 +0000
+Message-ID: <342756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342751#issuecomment-2357837381
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342756
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 342751` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  61 packages built:
+The python bindings for leveldb have not been updated in a while and cease to compile against python version 3.12 and beyond. This PR updates this inside the package accordingly.
 
-- aligator
-- aligator.doc
-- casadi
-- crocoddyl
-- eiquadprog
-- example-robot-data
-- hpp-fcl
-- hpp-fcl.dev
-- hpp-fcl.doc
-- jrl-cmakemodules
-- pinocchio
-- proxsuite
-- proxsuite-nlp
-- proxsuite-nlp.doc
-- proxsuite.doc
-- python311Packages.aerosandbox
-- python311Packages.aerosandbox.dist
-- python311Packages.aligator
-- python311Packages.aligator.doc
-- python311Packages.casadi
-- python311Packages.crocoddyl
-- python311Packages.eigenpy
-- python311Packages.eigenpy.dev
-- python311Packages.eigenpy.doc
-- python311Packages.example-robot-data
-- python311Packages.hpp-fcl
-- python311Packages.hpp-fcl.dev
-- python311Packages.hpp-fcl.doc
-- python311Packages.neuralfoil
-- python311Packages.neuralfoil.dist
-- python311Packages.pinocchio
-- python311Packages.proxsuite
-- python311Packages.proxsuite-nlp
-- python311Packages.proxsuite-nlp.doc
-- python311Packages.proxsuite.doc
-- python311Packages.tsid
-- python311Packages.tsid.doc
-- python312Packages.aerosandbox
-- python312Packages.aerosandbox.dist
-- python312Packages.aligator
-- python312Packages.aligator.doc
-- python312Packages.casadi
-- python312Packages.crocoddyl
-- python312Packages.eigenpy
-- python312Packages.eigenpy.dev
-- python312Packages.eigenpy.doc
-- python312Packages.example-robot-data
-- python312Packages.hpp-fcl
-- python312Packages.hpp-fcl.dev
-- python312Packages.hpp-fcl.doc
-- python312Packages.neuralfoil
-- python312Packages.neuralfoil.dist
-- python312Packages.pinocchio
-- python312Packages.proxsuite
-- python312Packages.proxsuite-nlp
-- python312Packages.proxsuite-nlp.doc
-- python312Packages.proxsuite.doc
-- python312Packages.tsid
-- python312Packages.tsid.doc
-- tsid
-- tsid.doc
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/342756
+base-commit: 3745f505bd20f65c2d71c345c919ef0fb83e1201

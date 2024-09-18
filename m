@@ -1,40 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pokon548" <pokon548@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oxker: 0.7.0 -> 0.7.2
-Date: Wed, 18 Sep 2024 11:29:20 +0000
-Message-ID: <342777.patch.21b84d454923@nixpkgs.nixlore.dev>
-In-Reply-To: <342777@nixpkgs.nixlore.dev>
-References: <342777@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_wpsoffice-cn_11.1.0.11723_=E2=86=92_12.1.0.?= =?utf-8?q?17885?=
+Date: Wed, 18 Sep 2024 11:37:25 +0000
+Message-ID: <342772.c2358233400@nixpkgs.nixlore.dev>
+In-Reply-To: <342772@nixpkgs.nixlore.dev>
+References: <342772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342777/commits/21b84d4549235f8e265c65a22294c6a49048f7ed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342772#issuecomment-2358233400
+X-GitHub-Login: pokon548
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/oxker/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/misc/oxker/default.nix b/pkgs/applications/misc/oxker/default.nix
-index 43bf5af6267c..ca2b0c033ee9 100644
---- a/pkgs/applications/misc/oxker/default.nix
-+++ b/pkgs/applications/misc/oxker/default.nix
-@@ -2,14 +2,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "oxker";
--  version = "0.7.0";
-+  version = "0.7.2";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-bn+5LBqZNwrhVX0KfXNBS00rE+BybN/NJmL4lu/oua0=";
-+    hash = "sha256-Qh/mUEfCvrOrUHJ1kEWb3BLBmMyP/MzUyfFoB+eYj9w=";
-   };
- 
--  cargoHash = "sha256-ssjLfNPP8g+2IOv0AQb+Soe/0e1H2LoqFSpmljj/z3o=";
-+  cargoHash = "sha256-VYA5Y6CjhKx3MgQ0pyOO7vw44cKykRjlgUZopgR9pYo=";
- 
-   meta = with lib; {
-     description = "Simple tui to view & control docker containers";
+Looks like `wpsoffice` (global variant) has not yet updated to 12. See [here](https://www.wps.com/office/linux/).
+As 12 has major changes of dependencies and `wpsoffice-cn` shares the same nix file with `wpsoffice`, I would prefer to stay at 11 for a while until `wpsoffice` is bumped to 12.

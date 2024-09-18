@@ -1,65 +1,49 @@
-From: "Florian Franzen" <Florian.Franzen@gmail.com>
+From: "Ramblurr" <Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] python312Packages.eth-keyfile: 0.8.0 -> 0.8.1
-Date: Wed, 18 Sep 2024 08:02:13 +0000
-Message-ID: <342749.patch.6b302e733b18@nixpkgs.nixlore.dev>
-In-Reply-To: <342749@nixpkgs.nixlore.dev>
-References: <342749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] roon-server: 2.0-1455
+Date: Wed, 18 Sep 2024 08:06:46 +0000
+Message-ID: <342750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342749/commits/6b302e733b18c685fbeb20577aef608139a9c708
-X-GitHub-Login: FlorianFranzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342750
+X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/eth-keyfile/default.nix      | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+release notes: https://community.roonlabs.com/t/roon-2-0-40-and-arc-1-0-56-are-live/280191
 
-diff --git a/pkgs/development/python-modules/eth-keyfile/default.nix b/pkgs/development/python-modules/eth-keyfile/default.nix
-index 8175b2cfe761..75376cd24484 100644
---- a/pkgs/development/python-modules/eth-keyfile/default.nix
-+++ b/pkgs/development/python-modules/eth-keyfile/default.nix
-@@ -12,21 +12,23 @@
- 
- buildPythonPackage rec {
-   pname = "eth-keyfile";
--  version = "0.8.0";
-+  version = "0.8.1";
-+
-   pyproject = true;
-+
-   disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "ethereum";
-     repo = "eth-keyfile";
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-797yhHuU9/lm96YKxl3SZ5IQAwDxDSYkLkiBdAHh0Uk=";
-+    hash = "sha256-HufsN3aXdQErcQmnG2PZnEm5joqpy4f8IWNm3VrzJSY=";
-   };
- 
-   build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     eth-keys
-     eth-utils
-     pycryptodome
-@@ -36,10 +38,11 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "eth_keyfile" ];
- 
--  meta = with lib; {
-+  meta = {
-+    changelog = "https://github.com/ethereum/eth-keyfile/blob/v${version}/CHANGELOG.rst";
-     description = "Tools for handling the encrypted keyfile format used to store private keys";
-     homepage = "https://github.com/ethereum/eth-keyfile";
--    license = licenses.mit;
--    maintainers = [ ];
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.FlorianFranzen ];
-   };
- }
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/342750
+base-commit: 9d5e85f56f47deb0842eb3af297ef13418571004

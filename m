@@ -1,25 +1,30 @@
-From: "nodeluna" <nodeluna@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_libssh_0.10.6_=E2=86=92_0.11.1?=
-Date: Wed, 18 Sep 2024 06:29:03 +0000
-Message-ID: <342730@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_usbmuxd_1.1.1+date=3D2023-05-05_=E2=86=92_1.1.1?= =?utf-8?q?-unstable-2024-09-15?=
+Date: Wed, 18 Sep 2024 06:34:32 +0000
+Message-ID: <342731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342730
-X-GitHub-Login: nodeluna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342731
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: libssh
-- Latest released version: 0.11.1
+- Package name: usbmuxd
+- Latest released version:
+https://github.com/libimobiledevice/usbmuxd/releases
+https://github.com/libimobiledevice/usbmuxd/commits/master/
 
-- Current version on the unstable channel: 0.10.6
-- Current version on the stable/release channel: 0.10.6
+- Current version on the unstable channel: 1.1.1+date=2023-05-05
+- Current version on the stable/release channel: [1.1.1+date=2023-05-05](https://search.nixos.org/packages?channel=24.05&show=usbmuxd&type=packages&query=usbmuxd)
 
-- [ yep] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
 **Notify maintainers**
-@svanderburg
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
 
 ---
 
@@ -29,4 +34,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/342730
+GitHub: https://github.com/NixOS/nixpkgs/issues/342731

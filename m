@@ -1,15 +1,29 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 7.22.0 -> 7.22.2, -aarch64: 7.19.0 -> 7.20.0
-Date: Wed, 18 Sep 2024 01:21:50 +0000
-Message-ID: <338944.closed.1726622510@nixpkgs.nixlore.dev>
-In-Reply-To: <338944@nixpkgs.nixlore.dev>
-References: <338944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitify: init at 5.16.1
+Date: Wed, 18 Sep 2024 10:56:42 +0000
+Message-ID: <338744.rc1764845946@nixpkgs.nixlore.dev>
+In-Reply-To: <338744.patch.1e44a426213f@nixpkgs.nixlore.dev>
+References: <338744@nixpkgs.nixlore.dev> <338744.patch.1e44a426213f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338944
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338744#discussion_r1764845946
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/gi/gitify/package.nix b/pkgs/by-name/gi/gitify/package.nix
+> @@ -0,0 +1,109 @@
+> [...]
+> +  makeDesktopItem,
+> +  copyDesktopItems,
+> +  imagemagick,
+> +  makeWrapper,
+> +  nix-update-script,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```

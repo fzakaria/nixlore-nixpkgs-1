@@ -1,16 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "kradalby" <kradalby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_coin3d_4.0.2_=E2=86=92_4.0.3?=
-Date: Wed, 18 Sep 2024 02:08:46 +0000
-Message-ID: <339784.c2357347039@nixpkgs.nixlore.dev>
-In-Reply-To: <339784@nixpkgs.nixlore.dev>
-References: <339784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] headscale (module and package): 0.22.3 -> 0.23.0
+Date: Wed, 18 Sep 2024 09:09:18 +0000
+Message-ID: <340054.c2357917009@nixpkgs.nixlore.dev>
+In-Reply-To: <340054@nixpkgs.nixlore.dev>
+References: <340054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339784#issuecomment-2357347039
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340054#issuecomment-2357917009
+X-GitHub-Login: kradalby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Feel free to submit your PR.
-I suspect the upstream force-pushed the tag.
+v0.23.0 has been released upstream, I have updated the package accordingly, please help me test and review :)

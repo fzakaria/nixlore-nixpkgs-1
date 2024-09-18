@@ -1,47 +1,109 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromium,chromedriver: 128.0.6613.137 -> 129.0.6668.58
-Date: Wed, 18 Sep 2024 05:43:47 +0000
-Message-ID: <342721@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium,chromedriver: 128.0.6613.137 -> 129.0.6668.58
+Date: Wed, 18 Sep 2024 05:43:48 +0000
+Message-ID: <342721.patch.3277484ee6ba@nixpkgs.nixlore.dev>
+In-Reply-To: <342721@nixpkgs.nixlore.dev>
+References: <342721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342721/commits/3277484ee6ba8c678c46abdff60ba3ef0a8ede9c
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Description of changes
 
 https://chromereleases.googleblog.com/2024/09/stable-channel-update-for-desktop_17.html
 
 This update includes 9 security fixes.
 
 CVEs:
-CVE-2024-8904 CVE-2024-8905 CVE-2024-8906 CVE-2024-8907 CVE-2024-8908 CVE-2024-8909
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+CVE-2024-8904 CVE-2024-8905 CVE-2024-8906 CVE-2024-8907 CVE-2024-8908
+CVE-2024-8909
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/342721
-base-commit: e5074dffb4fe66f9cc033da0864bd3c82523af43
+ .../networking/browsers/chromium/common.nix   |  5 ++++-
+ .../chromium/patches/chromium-129-rust.patch  | 21 +++++++++++++++++++
+ .../browsers/chromium/upstream-info.nix       | 18 ++++++++--------
+ 3 files changed, 34 insertions(+), 10 deletions(-)
+ create mode 100644 pkgs/applications/networking/browsers/chromium/patches/chromium-129-rust.patch
+
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 1826cf61d147..b0b5fbbe441a 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -312,9 +312,12 @@ let
+       # Partial revert of https://github.com/chromium/chromium/commit/3687976b0c6d36cf4157419a24a39f6770098d61
+       # allowing us to use our rustc and our clang.
+       ./patches/chromium-121-rust.patch
+-    ] ++ lib.optionals (chromiumVersionAtLeast "126") [
++    ] ++ lib.optionals (versionRange "126" "129") [
+       # Rebased variant of patch right above to build M126+ with our rust and our clang.
+       ./patches/chromium-126-rust.patch
++    ] ++ lib.optionals (chromiumVersionAtLeast "129") [
++      # Rebased variant of patch right above to build M129+ with our rust and our clang.
++      ./patches/chromium-129-rust.patch
+     ];
+ 
+     postPatch = ''
+diff --git a/pkgs/applications/networking/browsers/chromium/patches/chromium-129-rust.patch b/pkgs/applications/networking/browsers/chromium/patches/chromium-129-rust.patch
+new file mode 100644
+index 000000000000..1fe0c7f87324
+--- /dev/null
++++ b/pkgs/applications/networking/browsers/chromium/patches/chromium-129-rust.patch
+@@ -0,0 +1,21 @@
++diff --git a/build/config/compiler/BUILD.gn b/build/config/compiler/BUILD.gn
++index 45086d6838cac..81132ad8ecb31 100644
++--- a/build/config/compiler/BUILD.gn
+++++ b/build/config/compiler/BUILD.gn
++@@ -1727,16 +1727,6 @@ config("runtime_library") {
++     configs += [ "//build/config/c++:runtime_library" ]
++   }
++ 
++-  # Rust and C++ both provide intrinsics for LLVM to call for math operations. We
++-  # want to use the C++ intrinsics, not the ones in the Rust compiler_builtins
++-  # library. The Rust symbols are marked as weak, so that they can be replaced by
++-  # the C++ symbols. This config ensures the C++ symbols exist and are strong in
++-  # order to cause that replacement to occur by explicitly linking in clang's
++-  # compiler-rt library.
++-  if (is_clang && !is_nacl && !is_cronet_build) {
++-    configs += [ "//build/config/clang:compiler_builtins" ]
++-  }
++-
++   # TODO(crbug.com/40570904): Come up with a better name for is POSIX + Fuchsia
++   # configuration.
++   if (is_posix || is_fuchsia) {
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+index 1aee35f96b89..c44c7fc0f70d 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+@@ -1,22 +1,22 @@
+ {
+   stable = {
+     chromedriver = {
+-      hash_darwin = "sha256-UtBJZG+pRdqwxWsvuxYrRJsmFdMEa5h6lWXt39cPxF0=";
++      hash_darwin = "sha256-303weqU04cCCwlLlSVnEyvKvHu09RjGFLmg5cf/exss=";
+       hash_darwin_aarch64 =
+-        "sha256-2HFrIwc8Jzlg6/eKkJqfd8kwS8c6powU2RnpBGMSBak=";
+-      hash_linux = "sha256-8EEJL0A/t0VabaKHEHC2WHwygUo+PCsKeU09SqRzkVE=";
+-      version = "128.0.6613.137";
++        "sha256-TybJYKeMzm9FQp0Jqx82VF1OOiVSpS/QgNUEDlWG7Uc=";
++      hash_linux = "sha256-D8aKGKnbFT6YUhyhZUuz/XhCrUVS+Y7I7GaI6Qfv2bE=";
++      version = "129.0.6668.58";
+     };
+     deps = {
+       gn = {
+-        hash = "sha256-BiMGbML5aNUt4JzzVqSszBj+8BMlEc92csNugo5qjUk=";
+-        rev = "b2afae122eeb6ce09c52d63f67dc53fc517dbdc8";
++        hash = "sha256-8o3rDdojqVHMQCxI2T3MdJOXKlW3XX7lqpy3zWhJiaA=";
++        rev = "d010e218ca7077928ad7c9e9cc02fe43b5a8a0ad";
+         url = "https://gn.googlesource.com/gn";
+-        version = "2024-06-11";
++        version = "2024-08-19";
+       };
+     };
+-    hash = "sha256-/q+Z1a1EFZRQvC3pmuDbzJWzSSYkI7bfgUAaJRBaj00=";
+-    version = "128.0.6613.137";
++    hash = "sha256-8dKWu2/ZKw5ZthH1s5wR+h9b0aIqlDhNsPUrlE9DMQg=";
++    version = "129.0.6668.58";
+   };
+   ungoogled-chromium = {
+     deps = {

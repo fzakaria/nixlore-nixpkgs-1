@@ -1,13 +1,13 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_dorion:_5.0.1_=E2=86=92_6.7.1;_dorion:_build_fr?= =?utf-8?q?om_source?=
-Date: Tue, 17 Sep 2024 19:31:06 +0000
-Message-ID: <265771.rc1763793622@nixpkgs.nixlore.dev>
+Date: Wed, 18 Sep 2024 15:22:37 +0000
+Message-ID: <265771.rc1765271584@nixpkgs.nixlore.dev>
 In-Reply-To: <265771.rc1763775859@nixpkgs.nixlore.dev>
 References: <265771@nixpkgs.nixlore.dev> <265771.rc1763775859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265771#discussion_r1763793622
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265771#discussion_r1765271584
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # disable pre-build script, change distribution dir from an URL to src, and disable auto-updater
 > +    rm ../.cargo/config.toml #remove this next update
 
-This fixes the issue.
-
-```suggestion
-    # disable pre-build script, change distribution dir from an URL to src, and disable auto-updater
-    chmod -R u+w -- "../" # stdenv only `chmod`'s `sourceRoot`
-    rm ../.cargo/config.toml #remove this next update
-```
+DId it :3, thx btw :3

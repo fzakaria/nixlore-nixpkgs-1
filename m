@@ -1,26 +1,29 @@
 From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] fetchers: uniformly support the `hash` attribute
-Date: Wed, 18 Sep 2024 07:40:27 +0000
-Message-ID: <342173.c2357732212@nixpkgs.nixlore.dev>
-In-Reply-To: <342173@nixpkgs.nixlore.dev>
-References: <342173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dockerTools.pullImage: accept `hash` parameter
+Date: Wed, 18 Sep 2024 07:42:13 +0000
+Message-ID: <342400.c2357735690@nixpkgs.nixlore.dev>
+In-Reply-To: <342400@nixpkgs.nixlore.dev>
+References: <342400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342173#issuecomment-2357732212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342400#issuecomment-2357735690
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 342173` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 342400` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  8 packages built:
+  2 packages blacklisted:
 
-- cabal2nix
-- haskellPackages.cabal2nix-unstable
-- luarocks-packages-updater
-- nix-prefetch-bzr
-- nix-prefetch-cvs
-- nix-prefetch-scripts
-- nix-update-source
-- nix-update-source.dist
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  6 packages built:
+
+- disko
+- haskellPackages.nvfetcher
+- haskellPackages.nvfetcher.doc
+- nix-prefetch-docker
+- nixpkgs-manual
+- nvfetcher

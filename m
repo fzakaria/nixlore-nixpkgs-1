@@ -1,22 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.portion: 2.4.2 -> 2.5.0
-Date: Wed, 18 Sep 2024 07:38:05 +0000
-Message-ID: <342739.c2357727443@nixpkgs.nixlore.dev>
-In-Reply-To: <342739@nixpkgs.nixlore.dev>
-References: <342739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensearch: 2.16.0 -> 2.17.0
+Date: Wed, 18 Sep 2024 07:39:42 +0000
+Message-ID: <342700.r2311881263@nixpkgs.nixlore.dev>
+In-Reply-To: <342700@nixpkgs.nixlore.dev>
+References: <342700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342739#issuecomment-2357727443
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342700#pullrequestreview-2311881263
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 342739` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
-
-- python311Packages.portion
-- python311Packages.portion.dist
-- python312Packages.portion
-- python312Packages.portion.dist
+Reviewed-by: shyim <shyim@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Kernel updates for 2024-09-18
-Date: Wed, 18 Sep 2024 18:39:11 +0000
-Message-ID: <342859.c2359162827@nixpkgs.nixlore.dev>
-In-Reply-To: <342859@nixpkgs.nixlore.dev>
-References: <342859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ray: 2.35.0 -> 2.36.0
+Date: Wed, 18 Sep 2024 18:41:35 +0000
+Message-ID: <342664.c2359166806@nixpkgs.nixlore.dev>
+In-Reply-To: <342664@nixpkgs.nixlore.dev>
+References: <342664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342859#issuecomment-2359162827
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342664#issuecomment-2359166806
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test simple
+vllm broken on hydra https://hydra.nixos.org/build/272717261

@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsForQt5.mlt: 7.26.0 -> 7.28.0
+Subject: [PATCH 1/1] mlt: 7.26.0 -> 7.28.0
 Date: Wed, 18 Sep 2024 22:02:36 +0000
-Message-ID: <342887.patch.c017a22aadad@nixpkgs.nixlore.dev>
-In-Reply-To: <342887@nixpkgs.nixlore.dev>
-References: <342887@nixpkgs.nixlore.dev>
+Message-ID: <342888.patch.d5ce34c02a5d@nixpkgs.nixlore.dev>
+In-Reply-To: <342888@nixpkgs.nixlore.dev>
+References: <342888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342887/commits/c017a22aadaddc4df5e034567dad70fa5440b73a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342888/commits/d5ce34c02a5d417a0eda7bd7df88025129fca46d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

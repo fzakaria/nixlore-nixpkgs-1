@@ -1,19 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubecolor: add shell completion support
-Date: Wed, 18 Sep 2024 18:43:37 +0000
-Message-ID: <342805.c2359170357@nixpkgs.nixlore.dev>
-In-Reply-To: <342805@nixpkgs.nixlore.dev>
-References: <342805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.huggingface-hub: 0.24.7 -> 0.25.0
+Date: Wed, 18 Sep 2024 18:47:04 +0000
+Message-ID: <342641.c2359176484@nixpkgs.nixlore.dev>
+In-Reply-To: <342641@nixpkgs.nixlore.dev>
+References: <342641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342805#issuecomment-2359170357
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342641#issuecomment-2359176484
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at https://kubecolor.github.io/setup/shells/bash/, I don't think `kubecolor` provides its own completions, it re-uses the completions for kubectl.
-
-I don't know if it makes sense to explicitly generate them here from the `kubectl` package.
-
-Please also read https://nixos.org/manual/nixpkgs/unstable/#installshellfiles-installshellcompletion-exampleusage-guarded to guard the program executions for cross-compilation.
+all failures are present on hydra

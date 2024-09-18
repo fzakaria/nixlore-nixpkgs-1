@@ -1,26 +1,23 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/authelia: complete level enum
-Date: Wed, 18 Sep 2024 21:35:15 +0000
-Message-ID: <342619.rc1765751900@nixpkgs.nixlore.dev>
-In-Reply-To: <342619.rc1765464126@nixpkgs.nixlore.dev>
-References: <342619@nixpkgs.nixlore.dev> <342619.rc1765464126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pysmlight: 0.0.16 -> 0.1.0
+Date: Wed, 18 Sep 2024 21:52:58 +0000
+Message-ID: <342582.c2359469166@nixpkgs.nixlore.dev>
+In-Reply-To: <342582@nixpkgs.nixlore.dev>
+References: <342582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342619#discussion_r1765751900
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342582#issuecomment-2359469166
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/authelia.nix b/nixos/modules/services/security/authelia.nix
-> @@ -165,7 +165,7 @@ let
->  
->              log = {
->                level = mkOption {
-> -                type = types.enum [ "info" "debug" "trace" ];
-> +                type = types.enum [ "trace" "debug" "info" "warn" "error" ];
->                  default = "debug";
->                  example = "info";
->                  description = "Level of verbosity for logs: info, debug, trace.";
+Result of `nixpkgs-review pr 342582` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Yes I think this is the best option, I pushed it
+  5 packages built:
+
+- home-assistant-component-tests.smlight
+- python311Packages.pysmlight
+- python311Packages.pysmlight.dist
+- python312Packages.pysmlight
+- python312Packages.pysmlight.dist

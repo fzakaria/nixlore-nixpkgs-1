@@ -1,15 +1,32 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bfs: 3.1.3 -> 4.0.2
-Date: Wed, 18 Sep 2024 04:51:42 +0000
-Message-ID: <342712.merged.1726635102@nixpkgs.nixlore.dev>
-In-Reply-To: <342712@nixpkgs.nixlore.dev>
-References: <342712@nixpkgs.nixlore.dev>
+Subject: Package request: cppinsights
+Date: Wed, 18 Sep 2024 04:52:00 +0000
+Message-ID: <342718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342712
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342718
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5074dffb4fe66f9cc033da0864bd3c82523af43.
+**Project description**
+
+C++ Insights - See your source code with the eyes of a compiler
+
+**Metadata**
+
+* homepage URL: https://github.com/andreasfertig/cppinsights
+* source URL: https://github.com/andreasfertig/cppinsights
+* license: mit
+* platforms: unix, linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/342718

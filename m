@@ -1,15 +1,15 @@
-From: "wozeparrot" <wozeparrot@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tinygrad: 0.9.0 -> 0.9.2
-Date: Wed, 18 Sep 2024 04:05:44 +0000
-Message-ID: <342231.c2357450735@nixpkgs.nixlore.dev>
-In-Reply-To: <342231@nixpkgs.nixlore.dev>
-References: <342231@nixpkgs.nixlore.dev>
+Subject: Re: yarnInstallHook tmp directory polluting result
+Date: Wed, 18 Sep 2024 06:00:03 +0000
+Message-ID: <342151.closed.1726639203@nixpkgs.nixlore.dev>
+In-Reply-To: <342151@nixpkgs.nixlore.dev>
+References: <342151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342231#issuecomment-2357450735
-X-GitHub-Login: wozeparrot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342151
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `nvrtc` patch should still be required? `tinygrad/runtime/autogen/cuda.py` was just split into `tinygrad/runtime/autogen/cuda.py` and `tinygrad/runtime/autogen/nvrtc.py`: https://github.com/tinygrad/tinygrad/blob/v0.9.2/tinygrad/runtime/autogen/nvrtc.py
+Closed.

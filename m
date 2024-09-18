@@ -1,19 +1,20 @@
-From: "myclevorname" <myclevorname@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zx: 8.1.6 -> 8.1.7
-Date: Tue, 17 Sep 2024 23:39:00 +0000
-Message-ID: <342616.r2311353488@nixpkgs.nixlore.dev>
-In-Reply-To: <342616@nixpkgs.nixlore.dev>
-References: <342616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taler-depolymerization: init at 0-unstable-2024-06-17
+Date: Wed, 18 Sep 2024 00:51:03 +0000
+Message-ID: <342595.c2357271291@nixpkgs.nixlore.dev>
+In-Reply-To: <342595@nixpkgs.nixlore.dev>
+References: <342595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342616#pullrequestreview-2311353488
-X-GitHub-Login: myclevorname
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342595#issuecomment-2357271291
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 342595` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  2 packages built:
 
-Reviewed-by: myclevorname <myclevorname@users.noreply.github.com>
+- taler-depolymerization
+- taler-depolymerization.doc

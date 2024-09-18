@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] shaka-packager: 2.6.1 -> 3.2.0
-Date: Sun, 08 Sep 2024 09:13:00 +0000
-Message-ID: <301846.c2336610317@nixpkgs.nixlore.dev>
-In-Reply-To: <301846@nixpkgs.nixlore.dev>
-References: <301846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesen: init at 2.0.0-unstable-2024-12-25
+Date: Wed, 18 Sep 2024 16:29:12 +0000
+Message-ID: <301666.c2358920468@nixpkgs.nixlore.dev>
+In-Reply-To: <301666@nixpkgs.nixlore.dev>
+References: <301666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301846#issuecomment-2336610317
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301666#issuecomment-2358920468
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4538
+Now that https://github.com/NixOS/nixpkgs/pull/340493 is fixed I could update to a later commit more easily.

@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Migrate packages to pkgs/by-name, format with nixfmt-rfc-style
-Date: Wed, 18 Sep 2024 04:32:29 +0000
-Message-ID: <342625.merged.1726633949@nixpkgs.nixlore.dev>
-In-Reply-To: <342625@nixpkgs.nixlore.dev>
-References: <342625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlib-ng: 2.2.1 -> 2.2.2
+Date: Wed, 18 Sep 2024 04:36:44 +0000
+Message-ID: <342656.r2311589965@nixpkgs.nixlore.dev>
+In-Reply-To: <342656@nixpkgs.nixlore.dev>
+References: <342656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342625
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342656#pullrequestreview-2311589965
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 421ef9a2892d303932d73aed1da2c9a69e866422.
+Approved.
+
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>

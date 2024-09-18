@@ -1,66 +1,48 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python312Packages.napari-npe2: 0.7.2-unstable-2023-10-20 -> 0.7.7
-Date: Wed, 18 Sep 2024 03:16:59 +0000
-Message-ID: <342707.patch.bd7f178cad99@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python312Packages.napari: 0.4.19.post1 -> 0.5.4
+Date: Wed, 18 Sep 2024 03:17:00 +0000
+Message-ID: <342707.patch.fb0586c6136a@nixpkgs.nixlore.dev>
 In-Reply-To: <342707@nixpkgs.nixlore.dev>
 References: <342707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342707/commits/bd7f178cad994799380845542fd5e0abe0824881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342707/commits/fb0586c6136a504a929a3862a2b0bd3ff34e7c86
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/napari-npe2/default.nix        | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+Diff: https://github.com/napari/napari/compare/refs/tags/v0.5.4...v0.5.4
 
-diff --git a/pkgs/development/python-modules/napari-npe2/default.nix b/pkgs/development/python-modules/napari-npe2/default.nix
-index 1affda693c99..e4f97dcd58dd 100644
---- a/pkgs/development/python-modules/napari-npe2/default.nix
-+++ b/pkgs/development/python-modules/napari-npe2/default.nix
-@@ -19,7 +19,7 @@
+Changelog: https://github.com/napari/napari/releases/tag/v0.5.4
+---
+ pkgs/development/python-modules/napari/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/napari/default.nix b/pkgs/development/python-modules/napari/default.nix
+index 93252b0e9109..8d3a0bf5b824 100644
+--- a/pkgs/development/python-modules/napari/default.nix
++++ b/pkgs/development/python-modules/napari/default.nix
+@@ -40,7 +40,7 @@
  
- buildPythonPackage rec {
-   pname = "napari-npe2";
--  version = "0.7.2-unstable-2023-10-20";
-+  version = "0.7.7";
+ mkDerivationWith buildPythonPackage rec {
+   pname = "napari";
+-  version = "0.4.19.post1";
++  version = "0.5.4";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -27,19 +27,16 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
+   disabled = pythonOlder "3.9";
+@@ -49,11 +49,11 @@ mkDerivationWith buildPythonPackage rec {
      owner = "napari";
-     repo = "npe2";
--    rev = "9d29e4d6dbbec75c2d36273647efd9ddfb59ded0";
--    hash = "sha256-JLu/5pXijPdpKY2z2rREtSKPiP33Yy4viegbxUiQg7Y=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-HjMf5J1n5NKqtunRQ7cqZiTZMTNmcq5j++O03Sxwvqw=";
+     repo = "napari";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-qw5WdFPySNkmm+dNu+hqsmr+csBpHnSl9bMpb4nKEqI=";
++    hash = "sha256-wJifLRrHlDzPgBU7OOPqjdzYpr9M+Klc+yAc/IpyZN8=";
    };
  
--  # fix this in the next release
--  env.SETUPTOOLS_SCM_PRETEND_VERSION = "0.7.2";
--
--  nativeBuildInputs = [
-+  build-system = [
-     hatchling
-     hatch-vcs
-   ];
+   postPatch = ''
+-    substituteInPlace setup.cfg \
++    substituteInPlace pyproject.toml \
+       --replace-fail "scikit-image[data]>=0.19.1" "scikit-image"
+   '';
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     appdirs
-     build
-     magicgui
-@@ -59,9 +56,9 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Plugin system for napari (the image visualizer)";
--    mainProgram = "npe2";
-     homepage = "https://github.com/napari/npe2";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ SomeoneSerge ];
-+    mainProgram = "npe2";
-   };
- }

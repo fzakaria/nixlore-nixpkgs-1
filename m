@@ -1,42 +1,94 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_webkitgtk:_2.44.3_=E2=86=92_2.46.0?=
-Date: Wed, 18 Sep 2024 14:14:34 +0000
-Message-ID: <342812@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_webkitgtk:_2.44.3_=E2=86=92_2.46.0?=
+Date: Wed, 18 Sep 2024 14:14:35 +0000
+Message-ID: <342812.patch.f968afe9f453@nixpkgs.nixlore.dev>
+In-Reply-To: <342812@nixpkgs.nixlore.dev>
+References: <342812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342812/commits/f968afe9f453f712d1833c10045de3622fab42b0
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
 https://github.com/WebKit/WebKit/blob/webkitgtk-2.46.0/Source/WebKit/gtk/NEWS
 https://github.com/WebKit/WebKit/commits/webkitgtk-2.46.0/Source/cmake
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Explicitly add cairo, fontconfig and freetype.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/342812
-base-commit: bac421e8dc36eefa94db8c7a513e3f81060de03a
+ pkgs/development/libraries/webkitgtk/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
+index 5ad079e133ca..710509e436ed 100644
+--- a/pkgs/development/libraries/webkitgtk/default.nix
++++ b/pkgs/development/libraries/webkitgtk/default.nix
+@@ -29,11 +29,13 @@
+ , libepoxy
+ , libjxl
+ , at-spi2-core
++, cairo
+ , libxml2
+ , libsoup
+ , libsecret
+ , libxslt
+ , harfbuzz
++, libsysprof-capture
+ , libpthreadstubs
+ , nettle
+ , libtasn1
+@@ -50,6 +52,8 @@
+ , libmanette
+ , geoclue2
+ , flite
++, fontconfig
++, freetype
+ , openssl
+ , sqlite
+ , gst-plugins-base
+@@ -73,7 +77,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "webkitgtk";
+-  version = "2.44.3";
++  version = "2.46.0";
+   name = "${finalAttrs.pname}-${finalAttrs.version}+abi=${if lib.versionAtLeast gtk3.version "4.0" then "6.0" else "4.${if lib.versions.major libsoup.version == "2" then "0" else "1"}"}";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
+@@ -84,7 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://webkitgtk.org/releases/webkitgtk-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-3ILQQuysqYGkhSNXwG5SNXQzGc8QqUzTatQbl4g6C1Q=";
++    hash = "sha256-1NQzBA8ZAVFWDFC96ECFAIn4e61P76nr20quhWo99Do=";
+   };
+ 
+   patches = lib.optionals stdenv.hostPlatform.isLinux [
+@@ -124,6 +128,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     at-spi2-core
++    cairo # required even when using skia
+     enchant2
+     libavif
+     libepoxy
+@@ -141,6 +146,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libintl
+     lcms2
+     libpthreadstubs
++    libsysprof-capture
+     libtasn1
+     libwebp
+     libxkbcommon
+@@ -151,6 +157,10 @@ stdenv.mkDerivation (finalAttrs: {
+     p11-kit
+     sqlite
+     woff2
++  ] ++ lib.optionals stdenv.hostPlatform.isBigEndian [
++    # https://bugs.webkit.org/show_bug.cgi?id=274032
++    fontconfig
++    freetype
+   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     libedit
+     readline

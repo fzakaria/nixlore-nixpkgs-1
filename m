@@ -1,152 +1,77 @@
 From: "Rodney Lorrimar" <dev@rodney.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pkgs.haskell.lib: Add disableParallelBuilding function
-Date: Wed, 18 Sep 2024 05:01:48 +0000
-Message-ID: <342719.patch.1e663d24f826@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] haskellPackages.gi-gtk: Re-enable parallel building
+Date: Wed, 18 Sep 2024 05:01:49 +0000
+Message-ID: <342719.patch.f1b36efefd50@nixpkgs.nixlore.dev>
 In-Reply-To: <342719@nixpkgs.nixlore.dev>
 References: <342719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342719/commits/1e663d24f82601978ccb783468dc30c04d6a4c03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342719/commits/f1b36efefd5070c16fdc4619b188334cb305c465
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/languages-frameworks/haskell.section.md                | 3 +++
- pkgs/development/haskell-modules/configuration-common.nix  | 4 +---
- .../haskell-modules/configuration-ghc-9.10.x.nix           | 1 -
- .../haskell-modules/configuration-ghc-9.12.x.nix           | 1 -
- .../haskell-modules/configuration-ghc-9.6.x.nix            | 2 --
- .../haskell-modules/configuration-ghc-9.8.x.nix            | 1 -
- .../haskell-modules/configuration-ghcjs-9.x.nix            | 6 ------
- pkgs/development/haskell-modules/lib/compose.nix           | 7 +++++++
- pkgs/development/haskell-modules/lib/default.nix           | 2 ++
- 9 files changed, 13 insertions(+), 14 deletions(-)
+The GHC bug isn't fixed, but there has been a workaround added to
+haskell-gi 0.26.10 to avoid triggering the problem.
 
-diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
-index e8970b2d0335..247daf8d1dbe 100644
---- a/doc/languages-frameworks/haskell.section.md
-+++ b/doc/languages-frameworks/haskell.section.md
-@@ -1076,6 +1076,9 @@ benchmark component.
- `disableLibraryProfiling drv`
- : Sets the `enableLibraryProfiling` argument to `false` for `drv`.
- 
-+`disableParallelBuilding drv`
-+: Sets the `enableParallelBuilding` argument to `false` for `drv`.
-+
- #### Library functions in the Haskell package sets {#haskell-package-set-lib-functions}
- 
- Some library functions depend on packages from the Haskell package sets. Thus they are
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 6e6792c1a7fc..2c8fd05b86ba 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2458,9 +2458,7 @@ self: super: {
-   # See: https://gitlab.haskell.org/ghc/ghc/-/issues/17188
-   #
-   # Overwrite the build cores
--  raaz = overrideCabal (drv: {
--    enableParallelBuilding = false;
--  }) super.raaz;
-+  raaz = disableParallelBuilding super.raaz;
- 
-   # https://github.com/andreymulik/sdp/issues/3
-   sdp = disableLibraryProfiling super.sdp;
+1. https://gitlab.haskell.org/ghc/ghc/-/issues/23392
+2. https://hackage.haskell.org/package/haskell-gi-0.26.10/changelog
+---
+ pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix | 3 ---
+ pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix | 2 --
+ pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix  | 3 ---
+ pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix  | 3 ---
+ 4 files changed, 11 deletions(-)
+
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
-index 665cfecb26aa..e0ca8e9e442d 100644
+index e0ca8e9e442d..972cbc4c7e03 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
-@@ -5,7 +5,6 @@ with haskellLib;
- let
-   inherit (pkgs) lib;
+@@ -54,9 +54,6 @@ self: super: {
+   unix = null;
+   xhtml = null;
  
--  disableParallelBuilding = haskellLib.overrideCabal (drv: { enableParallelBuilding = false; });
- in
- 
- self: super: {
+-  # https://gitlab.haskell.org/ghc/ghc/-/issues/23392
+-  gi-gtk = disableParallelBuilding super.gi-gtk;
+-
+   #
+   # Version upgrades
+   #
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
-index 98a8cb4d49b8..068e18c880ce 100644
+index 068e18c880ce..adc189630620 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
-@@ -3,7 +3,6 @@
- let
-   inherit (pkgs) lib;
+@@ -52,6 +52,4 @@ self: super: {
+   unix = null;
+   xhtml = null;
  
--  disableParallelBuilding = haskellLib.overrideCabal (drv: { enableParallelBuilding = false; });
- in
- 
- self: super: {
+-  # https://gitlab.haskell.org/ghc/ghc/-/issues/23392
+-  gi-gtk = disableParallelBuilding super.gi-gtk;
+ }
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-index 90d8bc7ff034..f893846cab2d 100644
+index f893846cab2d..b6485a111b20 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-@@ -15,8 +15,6 @@ let
-       builtins.throw "Check if '${msg}' was resolved in ${pkg.pname} ${pkg.version} and update or remove this";
-   jailbreakForCurrentVersion = p: v: checkAgainAfter p v "bad bounds" (doJailbreak p);
+@@ -107,9 +107,6 @@ self: super: {
+     package-version             # doctest <0.21, tasty-hedgehog <1.4
+   ;
  
--  # Workaround for a ghc-9.6 issue: https://gitlab.haskell.org/ghc/ghc/-/issues/23392
--  disableParallelBuilding = overrideCabal (drv: { enableParallelBuilding = false; });
- in
+-  # Avoid triggering an issue in ghc-9.6.2
+-  gi-gtk = disableParallelBuilding super.gi-gtk;
+-
+   # Pending text-2.0 support https://github.com/gtk2hs/gtk2hs/issues/327
+   gtk = doJailbreak super.gtk;
  
- self: super: {
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-index 9094f1f8e9ea..712ea1bbf578 100644
+index 712ea1bbf578..7e89ea668e02 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-@@ -5,7 +5,6 @@ with haskellLib;
- let
-   inherit (pkgs.stdenv.hostPlatform) isDarwin;
+@@ -145,7 +145,4 @@ self: super: {
+     sha256 = "sha256-umjwgdSKebJdRrXjwHhsi8HBqotx1vFibY9ttLkyT/0=";
+   }) super.reflex;
  
--  disableParallelBuilding = haskellLib.overrideCabal (drv: { enableParallelBuilding = false; });
- in
- 
- self: super: {
-diff --git a/pkgs/development/haskell-modules/configuration-ghcjs-9.x.nix b/pkgs/development/haskell-modules/configuration-ghcjs-9.x.nix
-index 044a3a8f69d8..448f04228bec 100644
---- a/pkgs/development/haskell-modules/configuration-ghcjs-9.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghcjs-9.x.nix
-@@ -2,12 +2,6 @@
- 
- with haskellLib;
- 
--let
--  disableParallelBuilding = overrideCabal (drv: {
--    enableParallelBuilding = false;
--  });
--in
+-  # https://gitlab.haskell.org/ghc/ghc/-/issues/23392
+-  gi-gtk = disableParallelBuilding super.gi-gtk;
 -
- # cabal2nix doesn't properly add dependencies conditional on arch(javascript)
- 
- (self: super: {
-diff --git a/pkgs/development/haskell-modules/lib/compose.nix b/pkgs/development/haskell-modules/lib/compose.nix
-index 09de1d228d94..3661c74d499a 100644
---- a/pkgs/development/haskell-modules/lib/compose.nix
-+++ b/pkgs/development/haskell-modules/lib/compose.nix
-@@ -184,6 +184,13 @@ rec {
-   markBrokenVersion = version: drv: assert drv.version == version; markBroken drv;
-   markUnbroken = overrideCabal (drv: { broken = false; });
- 
-+  /* disableParallelBuilding drops the -j<n> option from the GHC
-+     command line for the given package. This can be useful in rare
-+     situations where parallel building of a package causes GHC to
-+     fail for some reason.
-+   */
-+  disableParallelBuilding = overrideCabal (drv: { enableParallelBuilding = false; });
-+
-   enableLibraryProfiling = overrideCabal (drv: { enableLibraryProfiling = true; });
-   disableLibraryProfiling = overrideCabal (drv: { enableLibraryProfiling = false; });
- 
-diff --git a/pkgs/development/haskell-modules/lib/default.nix b/pkgs/development/haskell-modules/lib/default.nix
-index 2bcd8f25d114..976e62afc630 100644
---- a/pkgs/development/haskell-modules/lib/default.nix
-+++ b/pkgs/development/haskell-modules/lib/default.nix
-@@ -176,6 +176,8 @@ rec {
-   markBrokenVersion = compose.markBrokenVersion;
-   markUnbroken = compose.markUnbroken;
- 
-+  disableParallelBuilding = compose.disableParallelBuilding;
-+
-   enableLibraryProfiling = compose.enableLibraryProfiling;
-   disableLibraryProfiling = compose.disableLibraryProfiling;
- 
+ }

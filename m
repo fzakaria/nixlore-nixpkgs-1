@@ -1,139 +1,58 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/36] aligator: init at v0.7.0
-Date: Wed, 18 Sep 2024 08:12:23 +0000
-Message-ID: <342751.patch.22e19d0b933f@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/36] proxsuite-nlp: 0.7.1 -> 0.8.0
+Date: Wed, 18 Sep 2024 08:12:24 +0000
+Message-ID: <342751.patch.d69eafbf4856@nixpkgs.nixlore.dev>
 In-Reply-To: <342751@nixpkgs.nixlore.dev>
 References: <342751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342751/commits/22e19d0b933f6ca61b9f2221e96d7a5a66f17090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342751/commits/d69eafbf4856045ba6fea3bf6c1989aa06813fea
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/aligator/package.nix | 97 ++++++++++++++++++++++++++++
- pkgs/top-level/python-packages.nix   |  5 ++
- 2 files changed, 102 insertions(+)
- create mode 100644 pkgs/by-name/al/aligator/package.nix
+Diff: https://github.com/Simple-Robotics/proxsuite-nlp/compare/v0.7.1...v0.8.0
 
-diff --git a/pkgs/by-name/al/aligator/package.nix b/pkgs/by-name/al/aligator/package.nix
-new file mode 100644
-index 000000000000..8b0eb712ce2e
---- /dev/null
-+++ b/pkgs/by-name/al/aligator/package.nix
-@@ -0,0 +1,97 @@
-+{
-+  cmake,
-+  crocoddyl,
-+  doxygen,
-+  fetchFromGitHub,
-+  fmt,
-+  fontconfig,
-+  gbenchmark,
-+  graphviz,
-+  lib,
-+  llvmPackages, # llvm/Support/Host.h required by casadi 3.6.5 and not available in llvm 18
-+  pinocchio,
-+  pkg-config,
-+  proxsuite-nlp,
-+  python3Packages,
-+  pythonSupport ? false,
-+  stdenv,
-+  suitesparse,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "aligator";
-+  version = "0.7.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Simple-Robotics";
-+    repo = "aligator";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-397WWL3hb5Q/mic54s5LUuz54bh7vwG53WIq5ljDe7g=";
-+  };
-+
-+  outputs = [
-+    "doc"
-+    "out"
-+  ];
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    doxygen
-+    cmake
-+    graphviz
-+    pkg-config
-+  ] ++ lib.optional pythonSupport python3Packages.pythonImportsCheckHook;
-+  buildInputs = [ fmt ] ++ lib.optional stdenv.isDarwin llvmPackages.openmp;
-+  propagatedBuildInputs =
-+    [ suitesparse ]
-+    ++ lib.optionals pythonSupport [
-+      python3Packages.crocoddyl
-+      python3Packages.matplotlib
-+      python3Packages.pinocchio
-+      python3Packages.proxsuite-nlp
-+    ]
-+    ++ lib.optionals (!pythonSupport) [
-+      crocoddyl
-+      pinocchio
-+      proxsuite-nlp
-+    ];
-+  checkInputs =
-+    [ gbenchmark ]
-+    ++ lib.optionals pythonSupport [
-+      python3Packages.matplotlib
-+      python3Packages.pytest
-+    ];
-+
-+  cmakeFlags =
-+    [
-+      (lib.cmakeBool "BUILD_PYTHON_INTERFACE" pythonSupport)
-+      (lib.cmakeBool "BUILD_WITH_PINOCCHIO_SUPPORT" true)
-+      (lib.cmakeBool "BUILD_CROCODDYL_COMPAT" true)
-+      (lib.cmakeBool "BUILD_WITH_OPENMP_SUPPORT" true)
-+      (lib.cmakeBool "BUILD_WITH_CHOLMOD_SUPPORT" true)
-+      (lib.cmakeBool "GENERATE_PYTHON_STUBS" false) # this need git at configure time
-+    ]
-+    ++ lib.optionals (stdenv.hostPlatform.isDarwin && pythonSupport) [
-+      # ignore one failing test for now
-+      (lib.cmakeFeature "CMAKE_CTEST_ARGUMENTS" "--exclude-regex;aligator-test-py-integrators")
-+    ];
-+
-+  # Fontconfig error: Cannot load default config file: No such file: (null)
-+  env.FONTCONFIG_FILE = "${fontconfig.out}/etc/fonts/fonts.conf";
-+
-+  # Fontconfig error: No writable cache directories
-+  preBuild = "export XDG_CACHE_HOME=$(mktemp -d)";
-+
-+  doCheck = true;
-+  pythonImportsCheck = [ "aligator" ];
-+
-+  meta = {
-+    description = "Versatile and efficient framework for constrained trajectory optimization";
-+    homepage = "https://github.com/Simple-Robotics/aligator";
-+    changelog = "https://github.com/Simple-Robotics/aligator/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.bsd2;
-+    maintainers = with lib.maintainers; [ nim65s ];
-+    platforms = lib.platforms.unix;
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6e673f7f6a83..e4468a54ad4f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -521,6 +521,11 @@ self: super: with self; {
+Changelog: https://github.com/Simple-Robotics/proxsuite-nlp/blob/v0.8.0/CHANGELOG.md
+---
+ pkgs/by-name/pr/proxsuite-nlp/package.nix | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/pr/proxsuite-nlp/package.nix b/pkgs/by-name/pr/proxsuite-nlp/package.nix
+index 234cc93febc7..211d9a634063 100644
+--- a/pkgs/by-name/pr/proxsuite-nlp/package.nix
++++ b/pkgs/by-name/pr/proxsuite-nlp/package.nix
+@@ -19,13 +19,13 @@
  
-   algebraic-data-types = callPackage ../development/python-modules/algebraic-data-types { };
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "proxsuite-nlp";
+-  version = "0.7.1";
++  version = "0.8.0";
  
-+  aligator = toPythonModule (pkgs.aligator.override {
-+    python3Packages = self;
-+    pythonSupport = true;
-+  });
-+
-   alive-progress = callPackage ../development/python-modules/alive-progress { };
+   src = fetchFromGitHub {
+     owner = "Simple-Robotics";
+     repo = "proxsuite-nlp";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-aMTEjAu1ltjorx5vhz7klB0cGgdm+7STAPhi+NA6mnI=";
++    hash = "sha256-Dy8+pPTv/B6vVdpGndVOV16WSLiENJfaIrn1+FYwcI0=";
+   };
  
-   aliyun-python-sdk-cdn = callPackage ../development/python-modules/aliyun-python-sdk-cdn { };
+   outputs = [
+@@ -37,14 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
+     # Fix use of system jrl-cmakemodules
+     # This patch was merged upstream and can be removed on next release
+     (fetchpatch {
+-      url = "https://github.com/Simple-Robotics/proxsuite-nlp/pull/106/commits/c653ab67860fdf7b53b1a919f0b8a7746eba016b.patch";
+-      hash = "sha256-Kw2obJGOWms/Lr4cVkLFpaLTickCq5WQyDVbwi8Bd58=";
+-    })
+-    # Fix use of system EigenRand
+-    # This patch was merged upstream and can be removed on next release
+-    (fetchpatch {
+-      url = "https://github.com/Simple-Robotics/proxsuite-nlp/pull/106/commits/25370417755f003708b5b2b81e253797e8d96928.patch";
+-      hash = "sha256-PKijVmttt5JakF3X/GiVWptncxHJUbs/aikgwgB5NME=";
++      url = "https://github.com/Simple-Robotics/proxsuite-nlp/pull/109/commits/9bf741ce6010052a773071472891f42adc6cbbea.patch";
++      hash = "sha256-sluMVrTw7EXLFa0dqkoZTkpGjKe7zODqIqbJxCdfSwY=";
+     })
+   ];
+ 

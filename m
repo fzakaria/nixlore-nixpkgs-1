@@ -1,40 +1,68 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] libgedit-amtk, libgedit-gfls, libgedit-gtksourceview, libgedit-tepl, gedit, enter-tex: Update
-Date: Wed, 18 Sep 2024 16:01:46 +0000
-Message-ID: <342828@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/6]_libgedit-amtk:_5.8.0_=E2=86=92_5.9.0?=
+Date: Wed, 18 Sep 2024 16:01:47 +0000
+Message-ID: <342828.patch.bbf75a3c3e4f@nixpkgs.nixlore.dev>
+In-Reply-To: <342828@nixpkgs.nixlore.dev>
+References: <342828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342828/commits/bbf75a3c3e4fd7453ab14166eb631f9fbb345866
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Check the API breaks at https://gitlab.gnome.org/World/gedit/libgedit-tepl/-/blob/6.11.0/docs/reference/api-breaks.xml#L313
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://gitlab.gnome.org/World/gedit/libgedit-amtk/-/compare/5.8.0...5.9.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/342828
-base-commit: e33debd24980fb317642cbf26fa492cebeb7789a
+ pkgs/by-name/li/libgedit-amtk/package.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/li/libgedit-amtk/package.nix b/pkgs/by-name/li/libgedit-amtk/package.nix
+index 4de7207660c9..76b5bfd5fcae 100644
+--- a/pkgs/by-name/li/libgedit-amtk/package.nix
++++ b/pkgs/by-name/li/libgedit-amtk/package.nix
+@@ -1,6 +1,6 @@
+ { stdenv
+ , lib
+-, fetchFromGitHub
++, fetchFromGitLab
+ , glib
+ , gtk3
+ , meson
+@@ -17,15 +17,17 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libgedit-amtk";
+-  version = "5.8.0";
++  version = "5.9.0";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
+ 
+-  src = fetchFromGitHub {
+-    owner = "gedit-technology";
++  src = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    group = "World";
++    owner = "gedit";
+     repo = "libgedit-amtk";
+     rev = version;
+-    hash = "sha256-U77/KMZw9k9ukebCXVXAsCa4uJaTgw9irfZ/l0303kk=";
++    hash = "sha256-D6jZmadUHDtxedw/tCsKHzcWXobs6Vb7dyhbVKqu2Zc=";
+   };
+ 
+   strictDeps = true;
+@@ -62,12 +64,10 @@ stdenv.mkDerivation rec {
+     runHook postCheck
+   '';
+ 
+-  passthru.updateScript = gitUpdater {
+-    odd-unstable = true;
+-  };
++  passthru.updateScript = gitUpdater { };
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/gedit-technology/libgedit-amtk";
++    homepage = "https://gitlab.gnome.org/World/gedit/libgedit-amtk";
+     description = "Actions, Menus and Toolbars Kit for GTK applications";
+     maintainers = with maintainers; [ manveru bobby285271 ];
+     license = licenses.lgpl21Plus;

@@ -1,86 +1,102 @@
 From: "Florian Franzen" <Florian.Franzen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] python312Packages.ckzg: init at 2.0.1
-Date: Wed, 18 Sep 2024 08:02:00 +0000
-Message-ID: <342749.patch.ce8c7f66e9e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] python312Packages.eth-abi: 4.1.0 -> 5.1.0
+Date: Wed, 18 Sep 2024 08:02:01 +0000
+Message-ID: <342749.patch.9732cd60162a@nixpkgs.nixlore.dev>
 In-Reply-To: <342749@nixpkgs.nixlore.dev>
 References: <342749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342749/commits/ce8c7f66e9e216c9d83889f11ef1429730dfecfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342749/commits/9732cd60162ac266282ca2b14b7bd55422d40845
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ckzg/default.nix           | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/ckzg/default.nix
+ .../python-modules/eth-abi/default.nix        | 38 +++++++++----------
+ 1 file changed, 17 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ckzg/default.nix b/pkgs/development/python-modules/ckzg/default.nix
-new file mode 100644
-index 000000000000..18959f5b719a
---- /dev/null
-+++ b/pkgs/development/python-modules/ckzg/default.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  clang,
-+  buildPythonPackage,
-+  python,
+diff --git a/pkgs/development/python-modules/eth-abi/default.nix b/pkgs/development/python-modules/eth-abi/default.nix
+index 2b5d28056208..b5156b5e535a 100644
+--- a/pkgs/development/python-modules/eth-abi/default.nix
++++ b/pkgs/development/python-modules/eth-abi/default.nix
+@@ -2,62 +2,58 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
 +  pythonOlder,
-+  pyyaml,
+   eth-hash,
+   eth-typing,
+   eth-utils,
+   hypothesis,
+   parsimonious,
+   pytestCheckHook,
+-  pythonOlder,
++  pytest-xdist,
 +  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "ckzg";
-+  version = "2.0.1";
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "eth-abi";
+-  version = "4.1.0";
+-  format = "setuptools";
+-  disabled = pythonOlder "3.7";
++  version = "5.1.0";
 +
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "ethereum";
-+    repo = "c-kzg-4844";
+ 
+   src = fetchFromGitHub {
+     owner = "ethereum";
+     repo = "eth-abi";
+-    rev = "v${version}";
+-    hash = "sha256-CGAfu3Ovz2WPJOD+4W2+cOAz+wYvuIyFL333Jw66ozA=";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-mpDVuAghIPplopr/mij9LSEjbVEwmZw3Agyp2DNBbNI=";
-+    fetchSubmodules = true;
-+  };
-+
++    hash = "sha256-D3aGMx2oZFttwQ90ouwQbbRelCb2bvyQgvamKweX9Nw=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "parsimonious>=0.9.0,<0.10.0" "parsimonious"
+-  '';
 +  build-system = [ setuptools ];
-+  nativeBuildInputs = [ clang ];
-+
-+  nativeCheckInputs = [ pyyaml ];
-+  checkPhase = ''
-+    runHook preCheck
-+    cd bindings/python
-+    ${python.interpreter} tests.py
-+  '';
-+
-+  pythonImportsCheck = [ "ckzg" ];
-+
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     eth-typing
+     eth-utils
+     parsimonious
+   ];
+ 
+-  # lots of: TypeError: isinstance() arg 2 must be a type or tuple of types
+-  doCheck = false;
+-
+   nativeCheckInputs = [
+     hypothesis
+     pytestCheckHook
++    pytest-xdist
+   ] ++ eth-hash.optional-dependencies.pycryptodome;
+ 
+   disabledTests = [
+     # boolean list representation changed
+     "test_get_abi_strategy_returns_certain_strategies_for_known_type_strings"
+-    # hypothesis.errors.Flaky
+-    "test_base_equals_has_expected_behavior_for_parsable_types"
+-    "test_has_arrlist_has_expected_behavior_for_parsable_types"
+-    "test_is_base_tuple_has_expected_behavior_for_parsable_types"
+   ];
+ 
+   pythonImportsCheck = [ "eth_abi" ];
+ 
+-  meta = with lib; {
 +  meta = {
-+    changelog = "https://github.com/ethereum/c-kzg-4844/releases/tag/v${version}";
-+    description = "Minimal implementation of the Polynomial Commitments API for EIP-4844 and EIP-7594";
-+    homepage = "https://github.com/ethereum/c-kzg-4844";
-+    license = lib.licenses.asl20;
++    changelog = "https://github.com/ethereum/eth-abi/blob/v${version}/docs/release_notes.rst";
+     description = "Ethereum ABI utilities";
+     homepage = "https://github.com/ethereum/eth-abi";
+-    license = licenses.mit;
+-    maintainers = [ ];
++    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.FlorianFranzen ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4eef3a4846c0..771aef8ac86f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2266,6 +2266,8 @@ self: super: with self; {
- 
-   ckcc-protocol = callPackage ../development/python-modules/ckcc-protocol { };
- 
-+  ckzg = callPackage ../development/python-modules/ckzg { };
-+
-   clarabel = callPackage ../development/python-modules/clarabel { };
- 
-   clarifai = callPackage ../development/python-modules/clarifai { };
+   };
+ }

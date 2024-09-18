@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctlptl: 0.8.33 -> 0.8.34
-Date: Wed, 18 Sep 2024 12:33:25 +0000
-Message-ID: <342691.merged.1726662805@nixpkgs.nixlore.dev>
-In-Reply-To: <342691@nixpkgs.nixlore.dev>
-References: <342691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mumble: fix building with GCC 14
+Date: Wed, 18 Sep 2024 12:34:43 +0000
+Message-ID: <342743.r2312553569@nixpkgs.nixlore.dev>
+In-Reply-To: <342743@nixpkgs.nixlore.dev>
+References: <342743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342691
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342743#pullrequestreview-2312553569
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0229351e43ef1ce438652b3b27d88c422da0e79.
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

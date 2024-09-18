@@ -1,27 +1,17 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nrfutil: reinit at 7.11.1
-Date: Tue, 17 Sep 2024 23:31:22 +0000
-Message-ID: <327945.rc1764210799@nixpkgs.nixlore.dev>
-In-Reply-To: <327945.rc1764107073@nixpkgs.nixlore.dev>
-References: <327945@nixpkgs.nixlore.dev> <327945.rc1764107073@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: swift
+Date: Wed, 18 Sep 2024 20:09:23 +0000
+Message-ID: <327836.c2359316199@nixpkgs.nixlore.dev>
+In-Reply-To: <327836@nixpkgs.nixlore.dev>
+References: <327836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327945#discussion_r1764210799
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327836#issuecomment-2359316199
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nr/nrfutil/package.nix b/pkgs/by-name/nr/nrfutil/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out
-> +    mv data/* $out/
-> +
-> +    wrapProgram $out/bin/nrfutil \
+> The PR has now been merged and I successfully built Swift on `aarch64-linux` and `x86_64-darwin`. Would be good to hear more build reports to see if the problem here is fixed. We still don’t know what’s up with the builds on Hydra, though.
 
-Ok, no big deal. Generally I consider `LD_LIBRARY_PATH` a code smell, but this makes sense. Thanks!
+Thanks Emily, i hadn't been using swift stuff for a bit and can confirm it fixed the issues I was having on my builds.

@@ -1,31 +1,31 @@
 From: "Florian Franzen" <Florian.Franzen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/14] python312Packages.eth-keys: 0.5.0 -> 0.5.1
-Date: Wed, 18 Sep 2024 08:02:12 +0000
-Message-ID: <342749.patch.ae5710ae8403@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/14] python312Packages.eth-keyfile: 0.8.0 -> 0.8.1
+Date: Wed, 18 Sep 2024 08:02:13 +0000
+Message-ID: <342749.patch.6b302e733b18@nixpkgs.nixlore.dev>
 In-Reply-To: <342749@nixpkgs.nixlore.dev>
 References: <342749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342749/commits/ae5710ae8403e1aa122408a93a4ac6660a1e4af1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342749/commits/6b302e733b18c685fbeb20577aef608139a9c708
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/eth-keys/default.nix       | 30 +++++++------------
- 1 file changed, 10 insertions(+), 20 deletions(-)
+ .../python-modules/eth-keyfile/default.nix      | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/eth-keys/default.nix b/pkgs/development/python-modules/eth-keys/default.nix
-index 964f4f08326d..566160e80fcb 100644
---- a/pkgs/development/python-modules/eth-keys/default.nix
-+++ b/pkgs/development/python-modules/eth-keys/default.nix
-@@ -18,20 +18,22 @@
+diff --git a/pkgs/development/python-modules/eth-keyfile/default.nix b/pkgs/development/python-modules/eth-keyfile/default.nix
+index 8175b2cfe761..75376cd24484 100644
+--- a/pkgs/development/python-modules/eth-keyfile/default.nix
++++ b/pkgs/development/python-modules/eth-keyfile/default.nix
+@@ -12,21 +12,23 @@
  
  buildPythonPackage rec {
-   pname = "eth-keys";
--  version = "0.5.0";
-+  version = "0.5.1";
+   pname = "eth-keyfile";
+-  version = "0.8.0";
++  version = "0.8.1";
 +
    pyproject = true;
 +
@@ -33,48 +33,30 @@ index 964f4f08326d..566160e80fcb 100644
  
    src = fetchFromGitHub {
      owner = "ethereum";
-     repo = "eth-keys";
+     repo = "eth-keyfile";
 -    rev = "v${version}";
--    hash = "sha256-vyyaLCG2uIHXX0t93DmFq8/u0rZL+nsBsH2gfgjziyo=";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-KRIN3Yxu0N+XL7zpkNJHaIoSB6YODus7LIQEgX9U0bI=";
+     fetchSubmodules = true;
+-    hash = "sha256-797yhHuU9/lm96YKxl3SZ5IQAwDxDSYkLkiBdAHh0Uk=";
++    hash = "sha256-HufsN3aXdQErcQmnG2PZnEm5joqpy4f8IWNm3VrzJSY=";
    };
  
    build-system = [ setuptools ];
  
 -  propagatedBuildInputs = [
 +  dependencies = [
-     eth-typing
+     eth-keys
      eth-utils
-   ];
-@@ -48,29 +50,17 @@ buildPythonPackage rec {
-     ++ lib.optional (!isPyPy) eth-hash.optional-dependencies.pysha3
-     ++ lib.optional isPyPy eth-hash.optional-dependencies.pycryptodome;
+     pycryptodome
+@@ -36,10 +38,11 @@ buildPythonPackage rec {
  
--  disabledTests = [
--    # tests are broken
--    "test_compress_decompress_inversion"
--    "test_public_key_generation_is_equal"
--    "test_signing_is_equal"
--    "test_native_to_coincurve_recover"
--    "test_public_key_compression_is_equal"
--    "test_public_key_decompression_is_equal"
--    "test_signatures_with_high_s"
--    # timing sensitive
--    "test_encode_decode_pairings"
--  ];
--
-   pythonImportsCheck = [ "eth_keys" ];
- 
-   passthru.optional-dependencies = {
-     coincurve = [ coincurve ];
-   };
+   pythonImportsCheck = [ "eth_keyfile" ];
  
 -  meta = with lib; {
 +  meta = {
-+    changelog = "https://github.com/ethereum/eth-keys/blob/v${version}/CHANGELOG.rst";
-     description = "Common API for Ethereum key operations";
-     homepage = "https://github.com/ethereum/eth-keys";
++    changelog = "https://github.com/ethereum/eth-keyfile/blob/v${version}/CHANGELOG.rst";
+     description = "Tools for handling the encrypted keyfile format used to store private keys";
+     homepage = "https://github.com/ethereum/eth-keyfile";
 -    license = licenses.mit;
 -    maintainers = [ ];
 +    license = lib.licenses.mit;

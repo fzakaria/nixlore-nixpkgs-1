@@ -1,34 +1,32 @@
-From: "kiike" <kiike@users.noreply.github.com>
+From: "leonvonrabenmond" <leonvonrabenmond@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basedpyright: 1.17.4 -> 1.17.5
-Date: Wed, 18 Sep 2024 13:48:37 +0000
-Message-ID: <342806.c2358525918@nixpkgs.nixlore.dev>
-In-Reply-To: <342806@nixpkgs.nixlore.dev>
-References: <342806@nixpkgs.nixlore.dev>
+Subject: Package request: SAOImageDS9
+Date: Wed, 18 Sep 2024 13:50:37 +0000
+Message-ID: <342808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342806#issuecomment-2358525918
-X-GitHub-Login: kiike
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342808
+X-GitHub-Login: leonvonrabenmond
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test on x86_64-linux:
-```
-cat << EOF > test.py; ./result/bin/basedpyright --version; ./result/bin/basedpyright test.py
-import sys
+**Project description**
 
-if sys.platform == "win32":
-    a = "a" + 1
+SAOImageDS9 is an astronomical imaging and data visualization application. DS9 supports FITS images and binary tables, multiple frame buffers, region manipulation, and many scale algorithms and colormaps. It provides for easy communication with external analysis tasks and is highly configurable and extensible via XPA and SAMP.
 
-print(3)
-noprint(3)
+**Metadata**
 
-EOF
-basedpyright 1.17.5
-based on pyright 1.1.381
-/home/kiike/projects/nixpkgs/test.py
-  /home/kiike/projects/nixpkgs/test.py:4:5 - error: Type of "a" is unknown (reportUnknownVariableType)
-  /home/kiike/projects/nixpkgs/test.py:4:9 - error: Operator "+" not supported for types "Literal['a']" and "Literal[1]" (reportOperatorIssue)
-  /home/kiike/projects/nixpkgs/test.py:7:1 - error: "noprint" is not defined (reportUndefinedVariable)
-3 errors, 0 warnings, 0 notes
-```
+* homepage URL: https://sites.google.com/cfa.harvard.edu/saoimageds9
+* source URL: https://github.com/SAOImageDS9/SAOImageDS9
+* license: gpl3
+* platforms: unix, linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/342808

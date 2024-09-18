@@ -1,38 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] trivy: 0.55.1 -> 0.55.2
-Date: Wed, 18 Sep 2024 00:18:34 +0000
-Message-ID: <342682.patch.9728fcc9cb97@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] trivy: adjust ldflags
+Date: Wed, 18 Sep 2024 00:18:35 +0000
+Message-ID: <342682.patch.0ad3670d38d6@nixpkgs.nixlore.dev>
 In-Reply-To: <342682@nixpkgs.nixlore.dev>
 References: <342682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342682/commits/9728fcc9cb97f13219668d0423e0d1e5ccc2e4f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342682/commits/0ad3670d38d65f5286948627a548c03146cd44c0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/trivy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/admin/trivy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/tools/admin/trivy/default.nix b/pkgs/tools/admin/trivy/default.nix
-index b6f4faad4d81..dff046bd240c 100644
+index dff046bd240c..125c2a6c4d38 100644
 --- a/pkgs/tools/admin/trivy/default.nix
 +++ b/pkgs/tools/admin/trivy/default.nix
-@@ -11,13 +11,13 @@
+@@ -30,7 +30,7 @@ buildGoModule rec {
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X=github.com/aquasecurity/trivy/pkg/version.ver=v${version}"
++    "-X=github.com/aquasecurity/trivy/pkg/version/app.ver=${version}"
+   ];
  
- buildGoModule rec {
-   pname = "trivy";
--  version = "0.55.1";
-+  version = "0.55.2";
- 
-   src = fetchFromGitHub {
-     owner = "aquasecurity";
-     repo = "trivy";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-NStDXhJ2nOaPxirD6qbLyqIZZFLp5vm5/u5tego7MyI=";
-+    hash = "sha256-DwIklbBd2g/zVPwRqcl+GFfTUm3LHs/x37X5T+tX4aI=";
+   nativeBuildInputs = [ installShellFiles ];
+@@ -58,13 +58,13 @@ buildGoModule rec {
+   passthru.tests.version = testers.testVersion {
+     package = trivy;
+     command = "trivy --version";
+-    version = "Version: v${version}";
++    version = "Version: ${version}";
    };
  
-   # Hash mismatch on across Linux and Darwin
+   meta = with lib; {
++    description = "Simple and comprehensive vulnerability scanner for containers, suitable for CI";
+     homepage = "https://github.com/aquasecurity/trivy";
+     changelog = "https://github.com/aquasecurity/trivy/releases/tag/v${version}";
+-    description = "Simple and comprehensive vulnerability scanner for containers, suitable for CI";
+     longDescription = ''
+       Trivy is a simple and comprehensive vulnerability scanner for containers
+       and other artifacts. A software vulnerability is a glitch, flaw, or

@@ -1,19 +1,33 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-binstall: 1.10.4 -> 1.10.5
-Date: Wed, 18 Sep 2024 12:22:45 +0000
-Message-ID: <342737.c2358325015@nixpkgs.nixlore.dev>
-In-Reply-To: <342737@nixpkgs.nixlore.dev>
-References: <342737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.uv: 0.4.10 -> 0.4.11
+Date: Wed, 18 Sep 2024 12:23:33 +0000
+Message-ID: <342769.c2358326812@nixpkgs.nixlore.dev>
+In-Reply-To: <342769@nixpkgs.nixlore.dev>
+References: <342769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342737#issuecomment-2358325015
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342769#issuecomment-2358326812
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 342737` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 342769` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  6 packages marked as broken and skipped:
 
-- cargo-binstall
+- openllm
+- openllm.dist
+- python311Packages.bentoml
+- python311Packages.bentoml.dist
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+
+  6 packages built:
+
+- hatch
+- hatch.dist
+- python311Packages.uv
+- python311Packages.uv.dist
+- uv (python312Packages.uv)
+- uv.dist (python312Packages.uv.dist)

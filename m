@@ -1,39 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sabsare" <sabsare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nc4nix: 0-unstable-2024-09-07 -> 0-unstable-2024-09-18
-Date: Wed, 18 Sep 2024 09:20:10 +0000
-Message-ID: <342760.patch.7baed2d5110a@nixpkgs.nixlore.dev>
-In-Reply-To: <342760@nixpkgs.nixlore.dev>
-References: <342760@nixpkgs.nixlore.dev>
+Subject: Build failure: Garage garage.settings.data_dir not accepting attribute set
+Date: Wed, 18 Sep 2024 09:22:29 +0000
+Message-ID: <342761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342760/commits/7baed2d5110aa4092286daffa39ea1a0057e0898
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342761
+X-GitHub-Login: sabsare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nc/nc4nix/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/by-name/nc/nc4nix/package.nix b/pkgs/by-name/nc/nc4nix/package.nix
-index 95c31ecc14c0..1abfe72236e3 100644
---- a/pkgs/by-name/nc/nc4nix/package.nix
-+++ b/pkgs/by-name/nc/nc4nix/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule {
-   pname = "nc4nix";
--  version = "0-unstable-2024-09-07";
-+  version = "0-unstable-2024-09-18";
- 
-   src = fetchFromGitHub {
-     owner = "helsinki-systems";
-     repo = "nc4nix";
--    rev = "6be14e56aabc0c0a686037a7d1fa6fff8ea97045";
--    hash = "sha256-RVimsyyErf9eaHLIRp5U8zHJSNC2vBlk/ga4VRitJM8=";
-+    rev = "3474a6a0c686f3deb2ba6022cfd1164632d8af5c";
-+    hash = "sha256-txpWJ/RHyfxJOhUCeb4Z3mzjdMxPDM1/nLEFO/8/9VQ=";
-   };
- 
-   vendorHash = "sha256-qntRsv3KvAbV3lENjAHKkQOqh3uTo3gacfwase489tQ=";
+Steps to reproduce the behavior:
+1. nixos-rebuild test on  
+```
+package = pkgs.garage_1_0_0;
+settings.data_dir = [
+                        { capacity = "128Gb"; path = "/mnt/garage0"; }
+                #       { capacity = 32Gb; path = "/mnt/s30" }
+];
+```
+` settings.data_dir = "/mnt/garage0"; 
+`
+resolves fine
+### Build log
+https://gist.github.com/sabsare/f8b3d05dccb7af6d2658eeaf3c9550c7
+### Additional context
+
+Tested on nixos_24.05 but code of the module is unchanged in nixos_unstable. I'm using flakes as well
+### Notify maintainers
+
+@srhb @mjm 
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```
+[root@juice1:/etc/nixos]# nix-shell -p nix-info --run "nix-info -m"
+this path will be fetched (0.01 MiB download, 0.05 MiB unpacked):
+  /nix/store/bc0as359y5y067dfp7afrq1f011m9ny3-stdenv-linux
+copying path '/nix/store/bc0as359y5y067dfp7afrq1f011m9ny3-stdenv-linux' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.51, NixOS, 24.05 (Uakari), 24.05.20240914.8f7492c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(root): `"nixos-24.05"`
+ - nixpkgs: `/nix/store/s8pb2vy9zdjxlc5gr2iwkkm9y5gqr4ph-source`
+```
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/342761

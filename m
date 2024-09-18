@@ -1,34 +1,30 @@
 From: "ahydronous" <57762816+ahydronous@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] maintainer-list.nix: add ahydronous to maintainer list
-Date: Wed, 18 Sep 2024 13:29:18 +0000
-Message-ID: <342800.patch.eb0cee5b3d89@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] brlaser: "ahydronous" replaces "stijnDW" as maintainer
+Date: Wed, 18 Sep 2024 13:29:19 +0000
+Message-ID: <342800.patch.e4b52e42c6f6@nixpkgs.nixlore.dev>
 In-Reply-To: <342800@nixpkgs.nixlore.dev>
 References: <342800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342800/commits/eb0cee5b3d89e273616f01009977e380bceb2171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342800/commits/e4b52e42c6f6ededdf64a412393fc3d6bd681555
 X-GitHub-Login: ahydronous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/misc/cups/drivers/brlaser/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index eabddaab16c0..ccb569556575 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -692,6 +692,11 @@
-     githubId = 209175;
-     name = "Alesya Huzik";
+diff --git a/pkgs/misc/cups/drivers/brlaser/default.nix b/pkgs/misc/cups/drivers/brlaser/default.nix
+index 63435434bf8c..0033656a280e 100644
+--- a/pkgs/misc/cups/drivers/brlaser/default.nix
++++ b/pkgs/misc/cups/drivers/brlaser/default.nix
+@@ -29,6 +29,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/Owl-Maintain/brlaser";
+     license = licenses.gpl2Plus;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ StijnDW ];
++    maintainers = with maintainers; [ ahydronous ];
    };
-+  ahydronous = {
-+    github = "ahydronous";
-+    githubId = 57762816;
-+    name = "Ahydronous";
-+  };
-   aidalgol = {
-     email = "aidalgol+nixpkgs@fastmail.net";
-     github = "aidalgol";
+ }

@@ -1,19 +1,17 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nbdd0121" <nbdd0121@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Investigate packaging Rust crates separately
-Date: Wed, 18 Sep 2024 09:57:30 +0000
-Message-ID: <333702.c2358025252@nixpkgs.nixlore.dev>
+Date: Wed, 18 Sep 2024 10:10:24 +0000
+Message-ID: <333702.c2358056977@nixpkgs.nixlore.dev>
 In-Reply-To: <333702@nixpkgs.nixlore.dev>
 References: <333702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333702#issuecomment-2358025252
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333702#issuecomment-2358056977
+X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don’t recall any ways to do it. This would require LLVM at runtime, so even if there was a way, it would affect installation size massively. (It would also suffer from the same unification issue)
+> You can’t dynamically link crates that are not prepared for this since generics don’t work through shared objects. Even caching crates for static linking is hard due to the way Cargo’s feature unification works: every combination of flags in crate or any of its dependencies results in a completely separate crate and flags are unified globally, so many builds will have a lot of totally unique crates.
 
-Not at runtime, no: the monomorphisation would happen when building the caller.  Anyhow, it's not terribly relevant to this issue, sorry for starting that thread of conversation.
-
-PS: Marking that tangent as off-topic, for everyone else.
+For some crates we should be able to enable superset of features. This doesn't work for crates that have mutual exclusive features though.

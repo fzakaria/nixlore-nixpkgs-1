@@ -1,12 +1,12 @@
 From: "Rodney Lorrimar" <dev@rodney.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] haskellPackages.dear-imgui: Fix build
-Date: Wed, 18 Sep 2024 08:24:43 +0000
-Message-ID: <342755.patch.ea350e4ef8b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] haskellPackages.reflex-sdl2: not broken
+Date: Wed, 18 Sep 2024 08:24:44 +0000
+Message-ID: <342755.patch.58f617819c3d@nixpkgs.nixlore.dev>
 In-Reply-To: <342755@nixpkgs.nixlore.dev>
 References: <342755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342755/commits/ea350e4ef8b73acfcac95a8625963d33280897fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342755/commits/58f617819c3dffe515b8b290d1303e22f8aee5fd
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,30 +14,17 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../haskell-modules/configuration-hackage2nix/broken.yaml        | 1 -
- pkgs/development/haskell-modules/configuration-nix.nix           | 1 +
- 2 files changed, 1 insertion(+), 1 deletion(-)
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 890e7f8a2502..87a3413d8b72 100644
+index 87a3413d8b72..df749279e85b 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -1224,7 +1224,6 @@ broken-packages:
-   - dead-code-detection # failure in job https://hydra.nixos.org/build/233205957 at 2023-09-02
-   - Deadpan-DDP # failure in job https://hydra.nixos.org/build/233221990 at 2023-09-02
-   - dead-simple-json # failure in job https://hydra.nixos.org/build/233204301 at 2023-09-02
--  - dear-imgui # failure in job https://hydra.nixos.org/build/233238246 at 2023-09-02
-   - debugger-hs # failure in job https://hydra.nixos.org/build/233206302 at 2023-09-02
-   - debug-me # failure in job https://hydra.nixos.org/build/233213991 at 2023-09-02
-   - debug-trace-file # failure in job https://hydra.nixos.org/build/233231840 at 2023-09-02
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index c9ac05baa9ef..a2cdeac037ad 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -1389,6 +1389,7 @@ self: super: builtins.intersectAttrs super {
-       gi-adwaita
-       sdl2-ttf
-       sdl2
-+      dear-imgui
-       ;
- 
-     webkit2gtk3-javascriptcore = lib.pipe super.webkit2gtk3-javascriptcore [
+@@ -5029,7 +5029,6 @@ broken-packages:
+   - reflex-gloss # failure in job https://hydra.nixos.org/build/234457448 at 2023-09-13
+   - reflex-jsx # failure in job https://hydra.nixos.org/build/233207137 at 2023-09-02
+   - reflex-orphans # failure in job https://hydra.nixos.org/build/233249128 at 2023-09-02
+-  - reflex-sdl2 # failure in job https://hydra.nixos.org/build/233233947 at 2023-09-02
+   - reflex-test-host # failure in job https://hydra.nixos.org/build/233220665 at 2023-09-02
+   - reflex-transformers # failure in job https://hydra.nixos.org/build/233243647 at 2023-09-02
+   - ref-mtl # failure in job https://hydra.nixos.org/build/233260152 at 2023-09-02

@@ -1,19 +1,15 @@
-From: "psiri" <psiri@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] globalprotect-openconnect: add core logic and packages for 2.x releases
-Date: Tue, 10 Sep 2024 02:54:42 +0000
-Message-ID: <316526.c2339507996@nixpkgs.nixlore.dev>
-In-Reply-To: <316526@nixpkgs.nixlore.dev>
-References: <316526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] otree: init at 0.2.0
+Date: Wed, 18 Sep 2024 08:35:37 +0000
+Message-ID: <316252.c2357845203@nixpkgs.nixlore.dev>
+In-Reply-To: <316252@nixpkgs.nixlore.dev>
+References: <316252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316526#issuecomment-2339507996
-X-GitHub-Login: psiri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316252#issuecomment-2357845203
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have tested this locally (installed to system packages using a similar `callPackage` method mentioned above) with the latest version as of this moment (2.3.7) and it's working great.  
-
-I've tested against a dozen or so portals supporting various combinations of auth (everything from local to SAML to CIE / Cloud Auth) and had success.
-
-While I switched almost everything over to Nix last year, lack of GP support for newer Palo Alto auth methods had forced me to use a VM up until now.  Awesome work @Binary-Eater , much appreciated!
+I can reproduce the build failure (path `/nix/store/...-source.drv` is not valid) even after merging with the current state of `master`.

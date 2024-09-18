@@ -1,63 +1,39 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/39] ada: init at 2.9.0
-Date: Wed, 18 Sep 2024 12:11:17 +0000
-Message-ID: <342783.patch.ff5bec1c6307@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/39] ada: 2.9.0 -> 2.9.1
+Date: Wed, 18 Sep 2024 12:11:18 +0000
+Message-ID: <342783.patch.62e9ad916fb9@nixpkgs.nixlore.dev>
 In-Reply-To: <342783@nixpkgs.nixlore.dev>
 References: <342783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342783/commits/ff5bec1c6307bfa75a7cedb24bfa10979a550a36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342783/commits/62e9ad916fb98e49074fc534d29811c1a13f7991
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e6aaa4a4b8cf00c63d358c90193c1bae247d6056)
+(cherry picked from commit d2e91aa8841906d675e0b96a0fc0599ba9ab753b)
 ---
- pkgs/by-name/ad/ada/package.nix | 37 +++++++++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/ad/ada/package.nix
+ pkgs/by-name/ad/ada/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ad/ada/package.nix b/pkgs/by-name/ad/ada/package.nix
-new file mode 100644
-index 000000000000..dfa948903bc0
---- /dev/null
+index dfa948903bc0..aaf2d31986ff 100644
+--- a/pkgs/by-name/ad/ada/package.nix
 +++ b/pkgs/by-name/ad/ada/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "ada";
-+  version = "2.9.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "ada-url";
-+    repo = "ada";
-+    rev = "v${version}";
-+    hash = "sha256-1p9qe7n9dAzJ2opxfBsGXv9IeRdXraHVm7MBXr+QVbQ=";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  cmakeFlags = [
-+    # uses CPM that requires network access
-+    (lib.cmakeBool "ADA_TOOLS" false)
-+    (lib.cmakeBool "ADA_TESTING" false)
-+  ];
-+
-+  meta = {
-+    description = "WHATWG-compliant and fast URL parser written in modern C";
-+    homepage = "https://github.com/ada-url/ada";
-+    license = with lib.licenses; [
-+      asl20
-+      mit
-+    ];
-+    maintainers = with lib.maintainers; [ nickcao ];
-+    platforms = lib.platforms.all;
-+  };
-+}
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ada";
+-  version = "2.9.0";
++  version = "2.9.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ada-url";
+     repo = "ada";
+     rev = "v${version}";
+-    hash = "sha256-1p9qe7n9dAzJ2opxfBsGXv9IeRdXraHVm7MBXr+QVbQ=";
++    hash = "sha256-bDkhSAd+MlOm8pd5MPvzVHkWMY9aNcvNfLuH7qoyUuk=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];

@@ -1,40 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openfga-cli: 0.6.0 -> 0.6.1
-Date: Wed, 18 Sep 2024 06:24:11 +0000
-Message-ID: <342727.patch.5d547dbac492@nixpkgs.nixlore.dev>
-In-Reply-To: <342727@nixpkgs.nixlore.dev>
-References: <342727@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_idevicerestore_1.0.0+date=3D2023-05-23_?= =?utf-8?q?=E2=86=92_1.0.0-unstable-2024-07-09?=
+Date: Wed, 18 Sep 2024 06:24:19 +0000
+Message-ID: <342728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342727/commits/5d547dbac492e0105b94bab91701befde29f4d3a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342728
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openfga-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Package name: idevicerestore
+- Latest released version:
+https://github.com/libimobiledevice/idevicerestore/releases
+https://github.com/libimobiledevice/idevicerestore/commits/master/
 
-diff --git a/pkgs/by-name/op/openfga-cli/package.nix b/pkgs/by-name/op/openfga-cli/package.nix
-index e5ebf9a2711c..cbab08367bf3 100644
---- a/pkgs/by-name/op/openfga-cli/package.nix
-+++ b/pkgs/by-name/op/openfga-cli/package.nix
-@@ -7,7 +7,7 @@
- 
- let
-   pname = "openfga-cli";
--  version = "0.6.0";
-+  version = "0.6.1";
- in
- 
- buildGoModule {
-@@ -17,7 +17,7 @@ buildGoModule {
-     owner = "openfga";
-     repo = "cli";
-     rev = "v${version}";
--    hash = "sha256-6bzVT+SnYAFDYdy5nyXPpmUuLsmjvUuaIlPkICjw30U=";
-+    hash = "sha256-cAfBEhgHnzmSD8/pVi8VVjnC3O+WgokzdPSzvE5hDec=";
-   };
- 
-   vendorHash = "sha256-jIcuyt4tzfz+WkyQnMZs6viLnmwtGbVawgnz9M/xAS8=";
+- Current version on the unstable channel: 1.0.0+date=2023-05-23
+- Current version on the stable/release channel: [1.0.0+date=2023-05-23](https://search.nixos.org/packages?channel=24.05&type=packages&query=idevicerestore)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@nh2
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/342728

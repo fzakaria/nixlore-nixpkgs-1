@@ -1,42 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-binstall: 1.10.4 -> 1.10.5
-Date: Wed, 18 Sep 2024 07:05:17 +0000
-Message-ID: <342737.patch.da0bdd3ea2a6@nixpkgs.nixlore.dev>
-In-Reply-To: <342737@nixpkgs.nixlore.dev>
-References: <342737@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_ifuse_1.1.4+date=3D2022-04-04_=E2=86=92_1.1.4-u?= =?utf-8?q?nstable-2023-01-06?=
+Date: Wed, 18 Sep 2024 07:15:03 +0000
+Message-ID: <342738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342737/commits/da0bdd3ea2a6604c9111262f0b877e569902ebb2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342738
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-binstall/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- Package name: ifuse
+- Latest released version:
+https://github.com/libimobiledevice/ifuse/releases
+https://github.com/libimobiledevice/ifuse/commits/master/
 
-diff --git a/pkgs/development/tools/rust/cargo-binstall/default.nix b/pkgs/development/tools/rust/cargo-binstall/default.nix
-index 9db54c7ed676..205484f5fa70 100644
---- a/pkgs/development/tools/rust/cargo-binstall/default.nix
-+++ b/pkgs/development/tools/rust/cargo-binstall/default.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-binstall";
--  version = "1.10.4";
-+  version = "1.10.5";
- 
-   src = fetchFromGitHub {
-     owner = "cargo-bins";
-     repo = "cargo-binstall";
-     rev = "v${version}";
--    hash = "sha256-I6MyeKKqAxDb2BT6Uvmudw953kof1DIrZf1zmidwURo=";
-+    hash = "sha256-VhmyfGVO1rDcorOznovkUu0GHgUSwKHhk/3jqg1pDZk=";
-   };
- 
--  cargoHash = "sha256-tNYqUODqZSUb+p6JxZXWma5OE2v657yosObJ49Ei4+k=";
-+  cargoHash = "sha256-rgr++LD6YsTlrxKmNRtn2gdT5a1ul6A5UrXgKmpWC7w=";
- 
-   nativeBuildInputs = [
-     pkg-config
+- Current version on the unstable channel: 1.1.4+date=2022-04-04
+- Current version on the stable/release channel: [1.1.4+date=2022-04-04](https://search.nixos.org/packages?channel=24.05&type=packages&query=ifuse)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+This request is more about the rename of the package conforming to https://github.com/NixOS/nixpkgs/pull/234201 than anything else, since the latest commit isn't any meaningful upgrade.
+
+**Notify maintainers**
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/342738

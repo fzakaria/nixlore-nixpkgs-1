@@ -1,19 +1,15 @@
-From: "forgetful-functor" <forgetful-functor@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bloop: 2.0.0 -> 2.0.2 and aarch64-apple-darwin support
-Date: Wed, 18 Sep 2024 08:48:51 +0000
-Message-ID: <342644.c2357872166@nixpkgs.nixlore.dev>
-In-Reply-To: <342644@nixpkgs.nixlore.dev>
-References: <342644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python312Packages.web3: 6.5.0 -> 7.2.0
+Date: Wed, 18 Sep 2024 09:01:26 +0000
+Message-ID: <342749.c2357899394@nixpkgs.nixlore.dev>
+In-Reply-To: <342749@nixpkgs.nixlore.dev>
+References: <342749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342644#issuecomment-2357872166
-X-GitHub-Login: forgetful-functor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342749#issuecomment-2357899394
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 342644` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- bloop
+Upstreamed all patches, clean up and updated to new RFC conformant formatting.

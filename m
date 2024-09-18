@@ -1,49 +1,61 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.05] #342778
-Date: Wed, 18 Sep 2024 14:48:50 +0000
-Message-ID: <342817@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixosTests.nix-serve: Use new entrypoint
+Date: Wed, 18 Sep 2024 14:48:51 +0000
+Message-ID: <342817.patch.291c95120d7b@nixpkgs.nixlore.dev>
+In-Reply-To: <342817@nixpkgs.nixlore.dev>
+References: <342817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342817/commits/291c95120d7bd3885624198c5f51e9f4a2740a17
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+This reuses the `pkgs`, so that `pkgs.nixosTests.nix-serve` will
+run with the overlays of `pkgs` applied.
 
-- Backport of #342778
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 30620e773694286ce59910474a76356bd83dc79f)
 ---
+ nixos/tests/all-tests.nix | 2 +-
+ nixos/tests/nix-serve.nix | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342817
-base-commit: 4e39c8bc018b4c3637515be6e3e22f14531c9f8c
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 5b965bc5d25d..769ca87c1765 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -643,7 +643,7 @@ in {
+   nitter = handleTest ./nitter.nix {};
+   nix-config = handleTest ./nix-config.nix {};
+   nix-ld = handleTest ./nix-ld.nix {};
+-  nix-serve = handleTest ./nix-serve.nix {};
++  nix-serve = runTest ./nix-serve.nix;
+   nix-serve-ssh = handleTest ./nix-serve-ssh.nix {};
+   nixops = handleTest ./nixops/default.nix {};
+   nixos-generate-config = handleTest ./nixos-generate-config.nix {};
+diff --git a/nixos/tests/nix-serve.nix b/nixos/tests/nix-serve.nix
+index 3aa913f81107..c41bc505e963 100644
+--- a/nixos/tests/nix-serve.nix
++++ b/nixos/tests/nix-serve.nix
+@@ -1,4 +1,4 @@
+-import ./make-test-python.nix ({ pkgs, ... }:
++{ config, ... }:
+ {
+   name = "nix-serve";
+   nodes.machine = { pkgs, ... }: {
+@@ -9,7 +9,7 @@ import ./make-test-python.nix ({ pkgs, ... }:
+   };
+   testScript = let
+     pkgHash = builtins.head (
+-      builtins.match "${builtins.storeDir}/([^-]+).+" (toString pkgs.hello)
++      builtins.match "${builtins.storeDir}/([^-]+).+" (toString config.node.pkgs.hello)
+     );
+   in ''
+     start_all()
+@@ -19,4 +19,4 @@ import ./make-test-python.nix ({ pkgs, ... }:
+         "curl --fail -g http://0.0.0.0:5000/nar/${pkgHash}.nar -o /tmp/hello.nar"
+     )
+   '';
+-})
++}

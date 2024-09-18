@@ -1,51 +1,53 @@
-From: "Florian Franzen" <Florian.Franzen@gmail.com>
+From: "mogeko" <mogeko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.leveldb: disable past 3.12
-Date: Wed, 18 Sep 2024 08:35:10 +0000
-Message-ID: <342756.patch.0e4b6c1c7fae@nixpkgs.nixlore.dev>
-In-Reply-To: <342756@nixpkgs.nixlore.dev>
-References: <342756@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rek2: fix bugs caused by upstream changes
+Date: Wed, 18 Sep 2024 08:47:01 +0000
+Message-ID: <342757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342756/commits/0e4b6c1c7faec2a6bfdc4f85a4c11cfa992e525c
-X-GitHub-Login: FlorianFranzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342757
+X-GitHub-Login: mogeko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/leveldb/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/leveldb/default.nix b/pkgs/development/python-modules/leveldb/default.nix
-index 7212c2c4e02b..a13f11c74206 100644
---- a/pkgs/development/python-modules/leveldb/default.nix
-+++ b/pkgs/development/python-modules/leveldb/default.nix
-@@ -1,19 +1,26 @@
- {
-   lib,
--  fetchPypi,
-   buildPythonPackage,
-+  fetchPypi,
-+  pythonAtLeast,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "leveldb";
-   version = "0.201";
--  format = "setuptools";
-+
-+  pyproject = true;
-+
-+  disabled = pythonAtLeast "3.12";
- 
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "1cffe776842917e09f073bd6ea5856c64136aebddbe51bd17ea29913472fecbf";
-   };
- 
-+  nativeBuildInputs = [ setuptools ];
-+
-   meta = with lib; {
-     homepage = "https://code.google.com/archive/p/py-leveldb/";
-     description = "Thread-safe Python bindings for LevelDB";
+Fix a bug caused by [the change of upstream `scripts/version.sh`](https://github.com/rancher/rke2/pull/6062/files#diff-d9002f82f23cc9b3c1545ec7d5ddfc3911aec8ba24d4e3d21c73f40355da2a16) (#342593).
+
+In the current version, we use `LATEST_TAG_NAME` to calculate `dockerizedVersion` directly, instead of relying on the upstream `scripts/version.sh`.
+
+Since other fields are [hard-coded in the upstream `scripts/version.sh`](https://github.com/rancher/rke2/blob/b8dfafaa9650050f85d1f44b7f3956b62120d40e/scripts/version.sh#L34-L39), there is no similar risk.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/342757
+base-commit: 3745f505bd20f65c2d71c345c919ef0fb83e1201

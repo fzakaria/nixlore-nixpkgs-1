@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.pyunifiprotect: remove
-Date: Tue, 17 Sep 2024 07:07:18 +0000
-Message-ID: <304195.c2354716843@nixpkgs.nixlore.dev>
-In-Reply-To: <304195@nixpkgs.nixlore.dev>
-References: <304195@nixpkgs.nixlore.dev>
+Subject: Re: `fetchCargoTarball` fails with MITM proxy
+Date: Wed, 18 Sep 2024 17:06:17 +0000
+Message-ID: <304483.c2358996323@nixpkgs.nixlore.dev>
+In-Reply-To: <304483@nixpkgs.nixlore.dev>
+References: <304483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304195#issuecomment-2354716843
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304483#issuecomment-2358996323
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 304195` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  2 packages built:
-
-- unifi-protect-backup
-- unifi-protect-backup.dist
+https://discourse.nixos.org/t/issues-when-suggesting-nixos-within-corporate-environments/28629/53

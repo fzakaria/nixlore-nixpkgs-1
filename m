@@ -1,23 +1,17 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.codecompanion.nvim: init at 2024-10-09
-Date: Wed, 18 Sep 2024 08:18:08 +0000
-Message-ID: <334011.rc1764608211@nixpkgs.nixlore.dev>
-In-Reply-To: <334011.rc1762791533@nixpkgs.nixlore.dev>
-References: <334011@nixpkgs.nixlore.dev> <334011.rc1762791533@nixpkgs.nixlore.dev>
+Subject: Re: Investigate packaging Rust crates separately
+Date: Wed, 18 Sep 2024 09:28:28 +0000
+Message-ID: <333702.c2357959044@nixpkgs.nixlore.dev>
+In-Reply-To: <333702@nixpkgs.nixlore.dev>
+References: <333702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334011#discussion_r1764608211
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333702#issuecomment-2357959044
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -341,6 +341,10 @@
->      src = "${nodePackages."@yaegassy/coc-nginx"}/lib/node_modules/@yaegassy/coc-nginx";
->    };
->  
-> +  codecompanion-nvim = super.codecompanion-nvim.overrideAttrs {
-> +    dependencies = with self; [ curl plenary-nvim nvim-treesitter ];
+> I also forgot to mention that we could maybe share more actual crate builds between packages if we did this
 
-@teto maybe we should replace all those patches with just adding the program to dependencies? Seems much better than patching (== providing debug hell for upstream devs) and much better UX than `passthru.initLua` (initLua is hard to find)
+Not just builds, this could enable us to experiment with dynamically-linking crates, which would allow sharing shared objects [sic] between packages, potentially saving disk space, better utilizing the FS cache, etc.

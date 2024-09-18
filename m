@@ -1,43 +1,39 @@
-From: "techknowlogick" <techknowlogick@gitea.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildkite-agent: 3.77.0 -> 3.82.1
-Date: Wed, 18 Sep 2024 17:21:19 +0000
-Message-ID: <342847.patch.16e322866c44@nixpkgs.nixlore.dev>
-In-Reply-To: <342847@nixpkgs.nixlore.dev>
-References: <342847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.chromadb @ 0.5.5: Cherry-pick patches for compatibility past pydantic 1.9
+Date: Wed, 18 Sep 2024 17:23:04 +0000
+Message-ID: <342846.c2359026596@nixpkgs.nixlore.dev>
+In-Reply-To: <342846@nixpkgs.nixlore.dev>
+References: <342846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342847/commits/16e322866c442a889e611fb15f0d3cb0becce739
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342846#issuecomment-2359026596
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/buildkite/agent/compare/v3.77.0...v3.82.1
----
- pkgs/by-name/bu/buildkite-agent/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 342846` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/bu/buildkite-agent/package.nix b/pkgs/by-name/bu/buildkite-agent/package.nix
-index dbb1158b8473..ccbfc90a3a20 100644
---- a/pkgs/by-name/bu/buildkite-agent/package.nix
-+++ b/pkgs/by-name/bu/buildkite-agent/package.nix
-@@ -13,16 +13,16 @@
- }:
- buildGoModule rec {
-   pname = "buildkite-agent";
--  version = "3.77.0";
-+  version = "3.82.1";
- 
-   src = fetchFromGitHub {
-     owner = "buildkite";
-     repo = "agent";
-     rev = "v${version}";
--    hash = "sha256-QsSCIAy0ekkZiqO/cFcPNNkXa3FLL3Z1LJoKsjzB6jw=";
-+    hash = "sha256-xTF8zmpwEFHkLwDYBICXJZ4gjJYpcH5i76kPQM6qt5o=";
-   };
- 
--  vendorHash = "sha256-xp836ZT2x20ZbkTEubhiZlLmK9n2F8mCSWZTHmAuu6A=";
-+  vendorHash = "sha256-xKAQ2yvFYl9ld3H6IGafYgCdA8jn9xig/AAej56ACns=";
- 
-   postPatch = ''
-     substituteInPlace clicommand/agent_start.go --replace /bin/bash ${bash}/bin/bash
+  8 packages marked as broken and skipped:
+
+- python311Packages.llama-index
+- python311Packages.llama-index-cli
+- python311Packages.llama-index-cli.dist
+- python311Packages.llama-index-vector-stores-chroma
+- python311Packages.llama-index-vector-stores-chroma.dist
+- python311Packages.llama-index.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+
+  10 packages built:
+
+- open-webui
+- open-webui.dist
+- python311Packages.chromadb
+- python311Packages.chromadb.dist
+- python311Packages.langchain-chroma
+- python311Packages.langchain-chroma.dist
+- python312Packages.chromadb
+- python312Packages.chromadb.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist

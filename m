@@ -1,36 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.dosbox-pure: unstable-2024-08-25 -> unstable-2024-09-16
-Date: Wed, 18 Sep 2024 07:01:28 +0000
-Message-ID: <342735.patch.7828fece7502@nixpkgs.nixlore.dev>
-In-Reply-To: <342735@nixpkgs.nixlore.dev>
-References: <342735@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_ideviceinstaller_1.1.1+date=3D2023-04-30_?= =?utf-8?q?=E2=86=92_1.1.1-unstable-2024-05-18?=
+Date: Wed, 18 Sep 2024 07:01:41 +0000
+Message-ID: <342736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342735/commits/7828fece7502f55562be7bcfa0b285575fc52323
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342736
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/hashes.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- Package name: ideviceinstaller
+- Latest released version:
+https://github.com/libimobiledevice/ideviceinstaller/releases
+https://github.com/libimobiledevice/ideviceinstaller/commits/master/
 
-diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index d8a17157d4d0..87b65dc7fcee 100644
---- a/pkgs/applications/emulators/retroarch/hashes.json
-+++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -246,10 +246,10 @@
-         "src": {
-             "owner": "schellingb",
-             "repo": "dosbox-pure",
--            "rev": "dd8d2989a652d56a7a1588b65a42cc58477638c2",
--            "hash": "sha256-XA6hBJa/GFUaRG/+PSUBXaFJedjsRVLfR7Z5pmEwY0k="
-+            "rev": "ea7b947a8ed156a1ce2ce49329a5686c69f80075",
-+            "hash": "sha256-aqNyYG7H+YBLhQlnkfBfmX3PkBF8GeYXc+KHkvkxlRo="
-         },
--        "version": "unstable-2024-08-25"
-+        "version": "unstable-2024-09-16"
-     },
-     "easyrpg": {
-         "fetcher": "fetchFromGitHub",
+- Current version on the unstable channel: 1.1.1+date=2023-04-30
+- Current version on the stable/release channel: [1.1.1+date=2023-04-30](https://search.nixos.org/packages?channel=24.05&type=packages&query=+ideviceinstaller)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@aristid
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/342736

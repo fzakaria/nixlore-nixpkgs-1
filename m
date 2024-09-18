@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.tinygrad: 0.9.0 -> 0.9.2
-Date: Wed, 18 Sep 2024 18:12:52 +0000
-Message-ID: <342231.rc1765501307@nixpkgs.nixlore.dev>
-In-Reply-To: <342231.patch.764302271504@nixpkgs.nixlore.dev>
-References: <342231@nixpkgs.nixlore.dev> <342231.patch.764302271504@nixpkgs.nixlore.dev>
+Date: Wed, 18 Sep 2024 18:13:47 +0000
+Message-ID: <342231.rc1765502438@nixpkgs.nixlore.dev>
+In-Reply-To: <342231.rc1765501307@nixpkgs.nixlore.dev>
+References: <342231@nixpkgs.nixlore.dev> <342231.rc1765501307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342231#discussion_r1765501307
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342231#discussion_r1765502438
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -+_libraries['libnvrtc.so'] = _try_dlopen('libnvrtc.so')
 > ++libcuda = None
 
-This just unfolds the `_try_dlopen` helper?
+Yes, I removed the function because there are no more 2 libs now.

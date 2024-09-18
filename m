@@ -1,19 +1,32 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "koalalorenzo" <koalalorenzo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildDunePackage: allow overriding `stdenv`
-Date: Wed, 18 Sep 2024 12:19:43 +0000
-Message-ID: <342785.r2312518198@nixpkgs.nixlore.dev>
-In-Reply-To: <342785@nixpkgs.nixlore.dev>
-References: <342785@nixpkgs.nixlore.dev>
+Subject: Package request: kubetui
+Date: Wed, 18 Sep 2024 12:19:58 +0000
+Message-ID: <342786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342785#pullrequestreview-2312518198
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342786
+X-GitHub-Login: koalalorenzo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Looks like a unobtrusive fix
+Kubetui is a terminal user interface (TUI) tool designed for monitoring Kubernetes resources.
+It provides an easy-to-use interface for developers and operators to access important information about their applications and infrastructure.
+**Metadata**
 
-Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
+* homepage URL: https://github.com/sarub0b0/kubetui
+* source URL: https://github.com/sarub0b0/kubetui
+* license: mit
+* platforms: unix, linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/342786

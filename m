@@ -1,69 +1,152 @@
 From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] pymupdf-fonts: init at 1.0.5
-Date: Wed, 18 Sep 2024 22:31:52 +0000
-Message-ID: <342894.patch.3d0c8d963a22@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python3Packages.pymupdf: clean up checks and testing exceptions
+Date: Wed, 18 Sep 2024 22:31:53 +0000
+Message-ID: <342894.patch.65564f03966f@nixpkgs.nixlore.dev>
 In-Reply-To: <342894@nixpkgs.nixlore.dev>
 References: <342894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342894/commits/3d0c8d963a228c03ef6d0e621013ed1c69fc6aa3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342894/commits/65564f03966f09c0f05d47d586474a83b1082916
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pymupdf-fonts/default.nix  | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  1 +
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/pymupdf-fonts/default.nix
+ .../python-modules/pymupdf/default.nix        | 109 ++++--------------
+ 1 file changed, 24 insertions(+), 85 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pymupdf-fonts/default.nix b/pkgs/development/python-modules/pymupdf-fonts/default.nix
-new file mode 100644
-index 000000000000..b50e49e703de
---- /dev/null
-+++ b/pkgs/development/python-modules/pymupdf-fonts/default.nix
-@@ -0,0 +1,31 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pymupdf-fonts";
-+  version = "1.0.5";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    pname = "pymupdf_fonts";
-+    inherit version;
-+    hash = "sha256-rBLj7Er/o16aCsopE170HCO9vldYwzVdrCNphjCea8Y=";
-+  };
-+
-+  build-system = [
-+    setuptools
+diff --git a/pkgs/development/python-modules/pymupdf/default.nix b/pkgs/development/python-modules/pymupdf/default.nix
+index 87178c461693..21b4a6f2b869 100644
+--- a/pkgs/development/python-modules/pymupdf/default.nix
++++ b/pkgs/development/python-modules/pymupdf/default.nix
+@@ -25,8 +25,10 @@
+   mupdf,
+ 
+   # tests
+-  fonttools,
+   pytestCheckHook,
++  fonttools,
++  pillow,
++  pymupdf-fonts,
+ }:
+ 
+ let
+@@ -96,96 +98,33 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
 +  ];
 +
-+  pythonImportsCheck = [ "pymupdf_fonts" ];
-+
-+  meta = {
-+    description = "Collection of optional fonts for PyMuPDF";
-+    homepage = "https://github.com/pymupdf/pymupdf-fonts";
-+    license = lib.licenses.ofl;
-+    maintainers = [ ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2c4b0027a301..48cd1fc57947 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11655,6 +11655,7 @@ self: super: with self; {
-   };
++  checkInputs = [
+     fonttools
++    pillow
++    pymupdf-fonts
+   ];
  
-   pymupdf = callPackage ../development/python-modules/pymupdf { };
-+  pymupdf-fonts = callPackage ../development/python-modules/pymupdf-fonts { };
+-  preCheck = ''
+-    export PATH="$PATH:$out/bin";
+-  '';
++  disabledTests = [
++    # Do not lint code
++    "test_codespell"
++    "test_pylint"
++    "test_flake8"
++    # Upstream recommends disabling these when not using bundled MuPDF build
++    "test_color_count"
++    "test_3050"
++    "test_textbox3"
++  ];
  
-   pymvglive = callPackage ../development/python-modules/pymvglive { };
+-  disabledTests =
+-    [
+-      # Fails in release tarballs without .git
+-      "test_codespell"
+-      "test_pylint"
+-      # fails for indeterminate reasons
+-      "test_2548"
+-      "test_2753"
+-      "test_3020"
+-      "test_3050"
+-      "test_3058"
+-      "test_3177"
+-      "test_3186"
+-      "test_color_count"
+-      "test_pilsave"
+-      "test_fz_write_pixmap_as_jpeg"
+-      # NotImplementedError
+-      "test_1824"
+-      "test_2093"
+-      "test_2093"
+-      "test_2108"
+-      "test_2182"
+-      "test_2182"
+-      "test_2246"
+-      "test_2270"
+-      "test_2270"
+-      "test_2391"
+-      "test_2788"
+-      "test_2861"
+-      "test_2871"
+-      "test_2886"
+-      "test_2904"
+-      "test_2922"
+-      "test_2934"
+-      "test_2957"
+-      "test_2969"
+-      "test_3070"
+-      "test_3131"
+-      "test_3140"
+-      "test_3209"
+-      "test_3209"
+-      "test_3301"
+-      "test_3347"
+-      "test_caret"
+-      "test_deletion"
+-      "test_file_info"
+-      "test_line"
+-      "test_page_links_generator"
+-      "test_polyline"
+-      "test_redact"
+-      "test_techwriter_append"
+-      "test_text2"
+-      # Issue with FzArchive
+-      "test_htmlbox"
+-      "test_2246"
+-      "test_3140"
+-      "test_3400"
+-      "test_707560"
+-      "test_open"
+-      "test_objectstream1"
+-      "test_objectstream2"
+-      "test_objectstream3"
+-      "test_fit_springer"
+-      "test_write_stabilized_with_links"
+-      "test_textbox"
+-      "test_delete_image"
+-      # Fonts not available
+-      "test_fontarchive"
+-      "test_subset_fonts"
+-      # Exclude lint tests
+-      "test_flake8"
+-    ]
+-    ++ lib.optionals stdenv.isDarwin [
+-      # darwin does not support OCR right now
+-      "test_tesseract"
+-    ];
+-
+-  disabledTestPaths = [
+-    # Issue with FzArchive
+-    "tests/test_docs_samples.py"
++  pythonImportsCheck = [
++    "pymupdf"
++    "fitz"
+   ];
  
+-  pythonImportsCheck = [ "fitz" ];
++  preCheck = ''
++    export PATH="$out/bin:$PATH";
++  '';
+ 
+   meta = {
+     description = "Python bindings for MuPDF's rendering library";

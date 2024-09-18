@@ -1,17 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] eduke32: migrate to pkgs/by-name, format with nixfmt-rfc-style, 0-unstable-2024-02-17 -> 0-unstable-2024-07-26, add ion fury and fix wrappers
-Date: Thu, 12 Sep 2024 13:11:11 +0000
-Message-ID: <311494.r2300265310@nixpkgs.nixlore.dev>
-In-Reply-To: <311494@nixpkgs.nixlore.dev>
-References: <311494@nixpkgs.nixlore.dev>
+Subject: Re: python_module/fastapi does not expose the CLI program
+Date: Wed, 18 Sep 2024 19:13:56 +0000
+Message-ID: <311161.c2359222813@nixpkgs.nixlore.dev>
+In-Reply-To: <311161@nixpkgs.nixlore.dev>
+References: <311161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311494#pullrequestreview-2300265310
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311161#issuecomment-2359222813
+X-GitHub-Login: alexvorobiev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+Yes, fastapi can't be installed. I tried to remove `fastai-cli` from the dependencies (`.override { fastapi-cli = null; }`) and that seems to have eliminated the collision.

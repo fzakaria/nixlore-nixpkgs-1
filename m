@@ -1,37 +1,37 @@
-From: "x-di" <x-di@users.noreply.github.com>
+From: "zi3m5f" <zi3m5f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_crow-translate_2.11.1_=E2=86=92_3.0.0?=
-Date: Wed, 18 Sep 2024 22:06:00 +0000
-Message-ID: <342889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunatask: add update script
+Date: Wed, 18 Sep 2024 22:11:42 +0000
+Message-ID: <342842.c2359493679@nixpkgs.nixlore.dev>
+In-Reply-To: <342842@nixpkgs.nixlore.dev>
+References: <342842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342889
-X-GitHub-Login: x-di
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342842#issuecomment-2359493679
+X-GitHub-Login: zi3m5f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name:crow-translate
-- Latest released version:3.0.0
+> Using a python script just to parse a xml feed seems a bit overkill to me but if it works well
 
-- Current version on the unstable channel:2.11.1
-- Current version on the stable/release channel:2.11.1
+I found out why my first try with xmllint didn't work:
+The feed xml uses namespaces, seemingly a known problem with xmllint: https://stackoverflow.com/a/75540336.
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+Got it working but maybe the python version is easier to maintain?
 
-**Notify maintainers**
+```shell
+#!/usr/bin/env nix-shell
+#!nix-shell -i bash --packages common-updater-scripts curl libxml2
 
-@sikmir
+set -euo pipefail
 
------
+URL="https://lunatask.app/releases/atom.xml"
 
-Note for maintainers: Please tag this issue in your PR.
+FIRST_TITLE="$(curl -s "$URL" | xmllint --nonet --nocdata --xpath '//*[local-name() = "entry"][1]/*[local-name() = "title"]/text()' -)"
 
----
+VERSION="${FIRST_TITLE/Lunatask v/}"
 
-Add a :+1: [reaction] to [issues you find important].
+exec update-source-version lunatask "$VERSION"
+``` 
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/342889
+Let me know if I should push the bash version :)

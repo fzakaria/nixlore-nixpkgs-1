@@ -1,40 +1,40 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/6]_libgedit-gtksourceview:_299.2.1_=E2=86=92_299.3.0?=
-Date: Wed, 18 Sep 2024 16:01:49 +0000
-Message-ID: <342828.patch.e35907492cfa@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_4/6]_libgedit-tepl:_6.10.0_=E2=86=92_6.11.0?=
+Date: Wed, 18 Sep 2024 16:01:50 +0000
+Message-ID: <342828.patch.f85803fd8896@nixpkgs.nixlore.dev>
 In-Reply-To: <342828@nixpkgs.nixlore.dev>
 References: <342828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342828/commits/e35907492cfa4f2630fb42c49fa28a566ee853fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342828/commits/f85803fd889665d3120c0950067a545c6a1c8fa6
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/World/gedit/libgedit-gtksourceview/-/compare/299.2.1...299.3.0
+https://gitlab.gnome.org/World/gedit/libgedit-tepl/-/compare/6.10.0...6.11.0
 ---
- .../li/libgedit-gtksourceview/package.nix      | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ pkgs/by-name/li/libgedit-tepl/package.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/li/libgedit-gtksourceview/package.nix b/pkgs/by-name/li/libgedit-gtksourceview/package.nix
-index 70b3fb276e95..3e6a7fc5891e 100644
---- a/pkgs/by-name/li/libgedit-gtksourceview/package.nix
-+++ b/pkgs/by-name/li/libgedit-gtksourceview/package.nix
+diff --git a/pkgs/by-name/li/libgedit-tepl/package.nix b/pkgs/by-name/li/libgedit-tepl/package.nix
+index 5c2c84ac9a40..c3cebb631f17 100644
+--- a/pkgs/by-name/li/libgedit-tepl/package.nix
++++ b/pkgs/by-name/li/libgedit-tepl/package.nix
 @@ -1,6 +1,6 @@
  { stdenv
  , lib
 -, fetchFromGitHub
 +, fetchFromGitLab
- , docbook-xsl-nons
- , gobject-introspection
- , gtk-doc
-@@ -16,15 +16,17 @@
+ , meson
+ , mesonEmulatorHook
+ , ninja
+@@ -18,15 +18,17 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libgedit-gtksourceview";
--  version = "299.2.1";
-+  version = "299.3.0";
+ stdenv.mkDerivation rec {
+   pname = "libgedit-tepl";
+-  version = "6.10.0";
++  version = "6.11.0";
  
    outputs = [ "out" "dev" "devdoc" ];
  
@@ -44,26 +44,19 @@ index 70b3fb276e95..3e6a7fc5891e 100644
 +    domain = "gitlab.gnome.org";
 +    group = "World";
 +    owner = "gedit";
-     repo = "libgedit-gtksourceview";
-     rev = finalAttrs.version;
--    hash = "sha256-fmYIZvsB3opstpPEd9vahcD9yUZKPBpSIrlNDs+eCdw=";
-+    hash = "sha256-C2Bq01PlALJMr7kHsSr9VaSNcktc250yGevRYQ7Ipck=";
+     repo = "libgedit-tepl";
+     rev = version;
+-    hash = "sha256-lGmOaDNu+iqwpeaP0AL28exoTqx1j03Z8gdhTBgk1i8=";
++    hash = "sha256-8y3EQZKYRcx2ocG7aR7tGBCE/68yPdrBcPNm6O2lM4c=";
    };
  
-   patches = [
-@@ -55,13 +57,11 @@ stdenv.mkDerivation (finalAttrs: {
-     shared-mime-info
+   strictDeps = true;
+@@ -54,7 +56,7 @@ stdenv.mkDerivation rec {
    ];
  
--  passthru.updateScript = gitUpdater {
--    odd-unstable = true;
--  };
-+  passthru.updateScript = gitUpdater { };
- 
    meta = with lib; {
-     description = "Source code editing widget for GTK";
--    homepage = "https://github.com/gedit-technology/libgedit-gtksourceview";
-+    homepage = "https://gitlab.gnome.org/World/gedit/libgedit-gtksourceview";
-     license = licenses.lgpl21Plus;
-     maintainers = with maintainers; [ bobby285271 ];
-     platforms = platforms.linux;
+-    homepage = "https://github.com/gedit-technology/libgedit-tepl";
++    homepage = "https://gitlab.gnome.org/World/gedit/libgedit-tepl";
+     description = "Text editor product line";
+     maintainers = with maintainers; [ manveru bobby285271 ];
+     license = licenses.lgpl3Plus;

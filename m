@@ -1,31 +1,27 @@
-From: "Honnip" <me@honnip.page>
+From: "Iorvethe" <Iorvethe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dissent: fix `/usr/bin` path
-Date: Wed, 18 Sep 2024 07:40:45 +0000
-Message-ID: <342742.patch.43b276a43b6b@nixpkgs.nixlore.dev>
-In-Reply-To: <342742@nixpkgs.nixlore.dev>
-References: <342742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klevernotes: init at 1.0.0
+Date: Wed, 18 Sep 2024 07:41:05 +0000
+Message-ID: <342645.rc1764556870@nixpkgs.nixlore.dev>
+In-Reply-To: <342645.rc1764368067@nixpkgs.nixlore.dev>
+References: <342645@nixpkgs.nixlore.dev> <342645.rc1764368067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342742/commits/43b276a43b6bda39b47a06990649801ff6a7eb82
-X-GitHub-Login: honnip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342645#discussion_r1764556870
+X-GitHub-Login: Iorvethe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/dissent/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/kde/misc/klevernotes/default.nix b/pkgs/kde/misc/klevernotes/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +
+> +  extraBuildInputs = [
+> +    kio
+> +    qtsvg
+> +    qtwebengine
+> +  ];
+> +
+> +  meta.license = [ lib.licenses.gpl3Plus ];
 
-diff --git a/pkgs/by-name/di/dissent/package.nix b/pkgs/by-name/di/dissent/package.nix
-index 1014b1f1fc33..36708fb39215 100644
---- a/pkgs/by-name/di/dissent/package.nix
-+++ b/pkgs/by-name/di/dissent/package.nix
-@@ -44,6 +44,8 @@ buildGoModule rec {
-   ];
- 
-   postInstall = ''
-+    substituteInPlace nix/so.libdb.dissent.service \
-+      --replace-warn "/usr/bin/dissent" "$out/bin/dissent"
-     install -D -m 444 -t $out/share/applications nix/so.libdb.dissent.desktop
-     install -D -m 444 -t $out/share/icons/hicolor/scalable/apps internal/icons/hicolor/scalable/apps/so.libdb.dissent.svg
-     install -D -m 444 -t $out/share/icons/hicolor/symbolic/apps internal/icons/symbolic/apps/so.libdb.dissent-symbolic.svg
+My bad, I didn’t see this part of the repo and took the license from the product homepage only. I added most of them, except the FSFAP which it seems isn’t in `lib.licenses`. Should I create another MR which adds it there and then here, or simply define it locally?

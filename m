@@ -1,123 +1,49 @@
-From: "Erlend Hamberg" <erlend@hamberg.no>
+From: "nwjsmith" <nwjsmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] erlang-ls: 0.52.0 -> 0.53.0
-Date: Wed, 18 Sep 2024 16:53:35 +0000
-Message-ID: <342843.patch.19998d5b8b5f@nixpkgs.nixlore.dev>
-In-Reply-To: <342843@nixpkgs.nixlore.dev>
-References: <342843@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tigerbeetle: 0.15.5 -> 0.16.2
+Date: Wed, 18 Sep 2024 16:57:18 +0000
+Message-ID: <342844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342843/commits/19998d5b8b5f030b723e904aea6d689f65d126fc
-X-GitHub-Login: ehamberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342844
+X-GitHub-Login: nwjsmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../beam-modules/erlang-ls/default.nix        |  4 +--
- .../beam-modules/erlang-ls/rebar-deps.nix     | 34 +++++++++----------
- 2 files changed, 19 insertions(+), 19 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/beam-modules/erlang-ls/default.nix b/pkgs/development/beam-modules/erlang-ls/default.nix
-index a2ea7c8bd449..09a50b4e95c7 100644
---- a/pkgs/development/beam-modules/erlang-ls/default.nix
-+++ b/pkgs/development/beam-modules/erlang-ls/default.nix
-@@ -1,7 +1,7 @@
- { fetchFromGitHub, fetchgit, fetchHex, rebar3Relx, buildRebar3, rebar3-proper
- , stdenv, writeScript, lib }:
- let
--  version = "0.52.0";
-+  version = "0.53.0";
-   owner = "erlang-ls";
-   repo = "erlang_ls";
-   deps = import ./rebar-deps.nix {
-@@ -24,7 +24,7 @@ rebar3Relx {
-   inherit version;
-   src = fetchFromGitHub {
-     inherit owner repo;
--    hash = "sha256-tV7M8y0R+BN5ATxM03K0/gtHgITI9KxtvA7o0ft8RuE=";
-+    hash = "sha256-BJd2Ej3Wb6KuYO5x5YcKL6qjGt/zyHl7QqP0mgKf9Fk=";
-     rev = version;
-   };
-   releaseType = "escript";
-diff --git a/pkgs/development/beam-modules/erlang-ls/rebar-deps.nix b/pkgs/development/beam-modules/erlang-ls/rebar-deps.nix
-index 6a6ef5b3747c..3a2c7dda9110 100644
---- a/pkgs/development/beam-modules/erlang-ls/rebar-deps.nix
-+++ b/pkgs/development/beam-modules/erlang-ls/rebar-deps.nix
-@@ -26,11 +26,11 @@ let
-     };
-     quickrand = builder {
-       name = "quickrand";
--      version = "2.0.1";
-+      version = "2.0.7";
-       src = fetchHex {
-         pkg = "quickrand";
--        version = "2.0.1";
--        sha256 = "sha256-FNtn1K72uIFYEOyfPM714yS3O1bK42h/mddSuFvdTJY=";
-+        version = "2.0.7";
-+        sha256 = "sha256-uKy/iaIkvCF8MHDKi+vG6yNtvn+XZ5k7J0CE6gRNNfA=";
-       };
-       beamDeps = [ ];
-     };
-@@ -46,11 +46,11 @@ let
-     };
-     katana_code = builder {
-       name = "katana_code";
--      version = "0.2.1";
-+      version = "2.1.1";
-       src = fetchHex {
-         pkg = "katana_code";
--        version = "0.2.1";
--        sha256 = "sha256-hEitP1bZgU+YoovmUPcZG91QZXXjRcwW1YZmCxD26ZI=";
-+        version = "2.1.1";
-+        sha256 = "sha256-BoDzNSW5qILm9NMCJRixXEb2SL17Db6GkAmA/hwpFAQ=";
-       };
-       beamDeps = [ ];
-     };
-@@ -116,12 +116,12 @@ let
-       beamDeps = [ katana_code ];
-     };
-     jsx = builder {
--      name = "jsx";
--      version = "3.0.0";
-+      name = "json_polyfill";
-+      version = "0.1.4";
-       src = fetchHex {
--        pkg = "jsx";
--        version = "3.0.0";
--        sha256 = "sha256-N77KBDX1yoovRfdqRiEedkGPvvgMNvA2HCSfx1BZ3G0=";
-+        pkg = "json_polyfill";
-+        version = "0.1.4";
-+        sha256 = "sha256-SMOX7iVH+kWe3gGjDsDoVxer7TAQhnpj7qrF8gMnQwM=";
-       };
-       beamDeps = [ ];
-     };
-@@ -138,11 +138,11 @@ let
-     };
-     erlfmt = builder {
-       name = "erlfmt";
--      version = "1.3.0";
-+      version = "1.5.0";
-       src = fetchHex {
-         pkg = "erlfmt";
--        version = "1.3.0";
--        sha256 = "sha256-KoSqHrovT8190x1cV+neK8JwXdoY2kVT8n33EUz6oFI=";
-+        version = "1.5.0";
-+        sha256 = "sha256-OTOkDPvnkK2U5bZQs2iB3nBFYxkmPBR5tVbpr9vYDHU=";
-       };
-       beamDeps = [ ];
-     };
-@@ -158,11 +158,11 @@ let
-     };
-     elvis_core = builder {
-       name = "elvis_core";
--      version = "1.3.1";
-+      version = "3.2.5";
-       src = fetchHex {
-         pkg = "elvis_core";
--        version = "1.3.1";
--        sha256 = "sha256-eoiQv4GFoyUs1OvYJv5fita5MCTt+IV26yeunl3BnWk=";
-+        version = "3.2.5";
-+        sha256 = "sha256-NNkhjwuAclEZA79sy/WesXZd7Pxz/MaDO6XIlZ2384M=";
-       };
-       beamDeps = [ katana_code zipper ];
-     };
+Update TigerBeetle and as myself as a mainter as per [@DanielSidhion's comment on the previous update PR](https://github.com/NixOS/nixpkgs/pull/332867#issuecomment-2358658747).
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/342844
+base-commit: eb18392075c5075981a60414ec3a07235f9480d1

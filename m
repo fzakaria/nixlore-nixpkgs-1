@@ -1,49 +1,54 @@
-From: "jecaro" <jecaro@users.noreply.github.com>
+From: "jecaro" <jeancharles.quillet@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.vim-jjdescription: init at 2024-05-28
-Date: Wed, 18 Sep 2024 10:57:04 +0000
-Message-ID: <342768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.vim-jjdescription: init at 2024-05-28
+Date: Wed, 18 Sep 2024 10:57:05 +0000
+Message-ID: <342768.patch.2d1827753178@nixpkgs.nixlore.dev>
+In-Reply-To: <342768@nixpkgs.nixlore.dev>
+References: <342768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342768/commits/2d182775317802a15d62d33c2bd948df0b02e351
 X-GitHub-Login: jecaro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This adds the plugin `vim-jjdescription`. That plugin adds syntax highlighting for the commit messages when using the [jujutsu](https://github.com/martinvonz/jj) version control software.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342768
-base-commit: 154f1f5b32d1cc114b9c74c2aa8f0dfa2ef43c56
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 55db14c1d0e3..831ad9ec0dcc 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -14334,6 +14334,18 @@ final: prev:
+     meta.homepage = "https://github.com/seirl/vim-jinja-languages/";
+   };
+ 
++  vim-jjdescription = buildVimPlugin {
++    pname = "vim-jjdescription";
++    version = "2024-05-28";
++    src = fetchFromGitHub {
++      owner = "avm99963";
++      repo = "vim-jjdescription";
++      rev = "ca14325202f3cd894d01ba833451017624249222";
++      sha256 = "1y83fdih991ivlvgcwp0sx97icmf9k6px7mr26vb77izjlf011w2";
++    };
++    meta.homepage = "https://github.com/avm99963/vim-jjdescription/";
++  };
++
+   vim-jsbeautify = buildVimPlugin {
+     pname = "vim-jsbeautify";
+     version = "2020-12-11";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 59fa8a6ece60..5a9216f863f4 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -1207,6 +1207,7 @@ https://github.com/pangloss/vim-javascript/,,
+ https://github.com/jelera/vim-javascript-syntax/,,
+ https://github.com/lepture/vim-jinja/,,
+ https://github.com/seirl/vim-jinja-languages/,HEAD,
++https://github.com/avm99963/vim-jjdescription/,HEAD,
+ https://github.com/maksimr/vim-jsbeautify/,,
+ https://github.com/heavenshell/vim-jsdoc/,,
+ https://github.com/elzr/vim-json/,,

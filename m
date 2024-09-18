@@ -1,32 +1,27 @@
-From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: cppinsights
-Date: Wed, 18 Sep 2024 04:52:00 +0000
-Message-ID: <342718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskellPackages.gi-gtk: Re-enable parallel building
+Date: Wed, 18 Sep 2024 05:01:47 +0000
+Message-ID: <342719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342718
-X-GitHub-Login: Freed-Wu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342719
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+This is for merging into the `haskell-updates` branch (PR #339272).
 
-C++ Insights - See your source code with the eyes of a compiler
+1. Moves `disableParallelBuilding` function into `pkgs.haskell.lib`.
+2. Removes application of `disableParallelBuilding` to `gi-gtk`. Not because the [GHC bug](https://gitlab.haskell.org/ghc/ghc/-/issues/23392) is fixed, but because a [workaround](https://github.com/haskell-gi/haskell-gi/commit/5d36c122e0b261bc3362e084cd857328b255a675) was added to [haskell-gi 0.26.10](https://hackage.haskell.org/package/haskell-gi-0.26.10/changelog) so that it won't generate code which triggers the failure.
 
-**Metadata**
-
-* homepage URL: https://github.com/andreasfertig/cppinsights
-* source URL: https://github.com/andreasfertig/cppinsights
-* license: mit
-* platforms: unix, linux, darwin, ...
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+Tested building (`x86_64-linux`) of:
+ - [x] `haskellPackages.gi-gtk` (still takes about 15 minutes to build though)
+ - [x] `haskellPackages.raaz` (derivation unchanged)
+ - [x] `haskell.packages.ghc98.gi-gtk`
+ - [x] `haskell.packages.ghc910.gi-gtk`
+ - [ ] `pkgsCross.ghcjs.haskellPackages.reflex-dom`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/342718
+GitHub: https://github.com/NixOS/nixpkgs/pull/342719
+base-commit: e0580b2ad455af0c0c0310ae1e264fb5a5b1c11a

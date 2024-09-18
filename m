@@ -1,15 +1,27 @@
-From: "supermarin" <supermarin@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.sg-nvim: mark as broken
-Date: Tue, 17 Sep 2024 21:09:06 +0000
-Message-ID: <337257.c2356940332@nixpkgs.nixlore.dev>
-In-Reply-To: <337257@nixpkgs.nixlore.dev>
-References: <337257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] instant-scala: init at 0.1.0
+Date: Wed, 18 Sep 2024 00:05:20 +0000
+Message-ID: <337451.rc1764229091@nixpkgs.nixlore.dev>
+In-Reply-To: <337451.rc1762080318@nixpkgs.nixlore.dev>
+References: <337451@nixpkgs.nixlore.dev> <337451.rc1762080318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337257#issuecomment-2356940332
-X-GitHub-Login: supermarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337451#discussion_r1764229091
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh awesome, missed that one! Thanks!
+> diff --git a/pkgs/by-name/in/instant-scala/package.nix b/pkgs/by-name/in/instant-scala/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  buildInputs = [
+> +    scala-cli
+> +  ];
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp instant-scala $out/bin/instant-scala
+> +    chmod +x $out/bin/instant-scala
+
+@Bot-wxt1221 my apologies. TIL.

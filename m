@@ -1,13 +1,13 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/xen: refactor dom0 configuration
-Date: Wed, 18 Sep 2024 20:08:09 +0000
-Message-ID: <324911.rc1765656110@nixpkgs.nixlore.dev>
+Date: Wed, 18 Sep 2024 20:11:09 +0000
+Message-ID: <324911.rc1765660980@nixpkgs.nixlore.dev>
 In-Reply-To: <324911.rc1765627392@nixpkgs.nixlore.dev>
 References: <324911@nixpkgs.nixlore.dev> <324911.rc1765627392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324911#discussion_r1765656110
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324911#discussion_r1765660980
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    system = {
 > +      # Mount the /proc/xen pseudo-filesystem if we're not using the systemd stage 1 initrd.
 
-Oh, should we add an assertion to prevent users using the legacy script-based stage 1 from enabling Xen?
+Yeah.

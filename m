@@ -1,15 +1,15 @@
-From: "nydragon" <nydragon@users.noreply.github.com>
+From: "KristianAN" <KristianAN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sigrok-cli: x2lafw: Failed to open potential device LIBUSB_ERROR_ACCESS
-Date: Wed, 18 Sep 2024 20:26:15 +0000
-Message-ID: <342825.c2359342588@nixpkgs.nixlore.dev>
-In-Reply-To: <342825@nixpkgs.nixlore.dev>
-References: <342825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bleep: 0.0.7 -> 0.0.8
+Date: Wed, 18 Sep 2024 20:27:41 +0000
+Message-ID: <342879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342825#issuecomment-2359342588
-X-GitHub-Login: nydragon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342879
+X-GitHub-Login: KristianAN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out that udev rules from libsigrok were not installed but required. #342878 aims to address this
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/342879
+base-commit: a6f26992066b2f30094a7fe46e1999ebc318ab3d

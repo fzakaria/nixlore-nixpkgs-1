@@ -1,101 +1,80 @@
 From: "Florian Franzen" <Florian.Franzen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] python312Packages.eth-hash: 5.2.0 -> 7.0.0
-Date: Wed, 18 Sep 2024 08:02:11 +0000
-Message-ID: <342749.patch.47928916be70@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] python312Packages.eth-keys: 0.5.0 -> 0.5.1
+Date: Wed, 18 Sep 2024 08:02:12 +0000
+Message-ID: <342749.patch.ae5710ae8403@nixpkgs.nixlore.dev>
 In-Reply-To: <342749@nixpkgs.nixlore.dev>
 References: <342749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342749/commits/47928916be705f2161028af1652cd6a97cdc4d5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342749/commits/ae5710ae8403e1aa122408a93a4ac6660a1e4af1
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/eth-hash/default.nix       | 47 ++++++++++++-------
- 1 file changed, 29 insertions(+), 18 deletions(-)
+ .../python-modules/eth-keys/default.nix       | 30 +++++++------------
+ 1 file changed, 10 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/development/python-modules/eth-hash/default.nix b/pkgs/development/python-modules/eth-hash/default.nix
-index c53e052b76fc..6bb8bac6032a 100644
---- a/pkgs/development/python-modules/eth-hash/default.nix
-+++ b/pkgs/development/python-modules/eth-hash/default.nix
-@@ -1,41 +1,51 @@
- {
-   lib,
--  fetchFromGitHub,
-   buildPythonPackage,
-+  fetchFromGitHub,
-+  isPyPy,
-   pythonAtLeast,
-   pythonOlder,
-+  pycryptodome,
-   pytest,
-+  pytest-xdist,
-   safe-pysha3,
--  pycryptodome,
-+  setuptools,
- }:
+diff --git a/pkgs/development/python-modules/eth-keys/default.nix b/pkgs/development/python-modules/eth-keys/default.nix
+index 964f4f08326d..566160e80fcb 100644
+--- a/pkgs/development/python-modules/eth-keys/default.nix
++++ b/pkgs/development/python-modules/eth-keys/default.nix
+@@ -18,20 +18,22 @@
  
  buildPythonPackage rec {
-   pname = "eth-hash";
--  version = "0.5.2";
--  format = "setuptools";
--  disabled = pythonOlder "3.5";
-+  version = "0.7.0";
+   pname = "eth-keys";
+-  version = "0.5.0";
++  version = "0.5.1";
 +
-+  pyproject = true;
+   pyproject = true;
 +
-+  disabled = pythonOlder "3.8";
+   disabled = pythonOlder "3.8";
  
    src = fetchFromGitHub {
      owner = "ethereum";
-     repo = "eth-hash";
+     repo = "eth-keys";
 -    rev = "v${version}";
--    hash = "sha256-6UN+kvLjjAtkmLgUaovjZC/6n3FZtXCwyXZH7ijQObU=";
+-    hash = "sha256-vyyaLCG2uIHXX0t93DmFq8/u0rZL+nsBsH2gfgjziyo=";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-tFKq+WN8Z1BIAOIfaRtVt4+pnZ99FwHO8/pycmQx5Gg=";
++    hash = "sha256-KRIN3Yxu0N+XL7zpkNJHaIoSB6YODus7LIQEgX9U0bI=";
    };
  
-+  build-system = [ setuptools ];
-+
-   nativeCheckInputs =
--    [ pytest ]
-+    [
-+      pytest
-+      pytest-xdist
-+    ]
-     ++ passthru.optional-dependencies.pycryptodome
--    # eth-hash can use either safe-pysha3 or pycryptodome;
--    # safe-pysha3 requires Python 3.9+ while pycryptodome does not.
--    # https://github.com/ethereum/eth-hash/issues/46#issuecomment-1314029211
--    ++ lib.optional (pythonAtLeast "3.9") passthru.optional-dependencies.pysha3;
-+    # safe-pysha3 is not available on pypy
-+    ++ lib.optional (!isPyPy) passthru.optional-dependencies.pysha3;
+   build-system = [ setuptools ];
  
-+  # Backends need to be tested separatly and can not use hook
-   checkPhase =
-     ''
--      pytest tests/backends/pycryptodome/
-+      runHook preCheck
-+      pytest tests/core tests/backends/pycryptodome
-     ''
--    + lib.optionalString (pythonAtLeast "3.9") ''
--      pytest tests/backends/pysha3/
-+    + lib.optionalString (!isPyPy) ''
-+      pytest tests/backends/pysha3
-     '';
+-  propagatedBuildInputs = [
++  dependencies = [
+     eth-typing
+     eth-utils
+   ];
+@@ -48,29 +50,17 @@ buildPythonPackage rec {
+     ++ lib.optional (!isPyPy) eth-hash.optional-dependencies.pysha3
+     ++ lib.optional isPyPy eth-hash.optional-dependencies.pycryptodome;
+ 
+-  disabledTests = [
+-    # tests are broken
+-    "test_compress_decompress_inversion"
+-    "test_public_key_generation_is_equal"
+-    "test_signing_is_equal"
+-    "test_native_to_coincurve_recover"
+-    "test_public_key_compression_is_equal"
+-    "test_public_key_decompression_is_equal"
+-    "test_signatures_with_high_s"
+-    # timing sensitive
+-    "test_encode_decode_pairings"
+-  ];
+-
+   pythonImportsCheck = [ "eth_keys" ];
  
    passthru.optional-dependencies = {
-@@ -43,10 +53,11 @@ buildPythonPackage rec {
-     pysha3 = [ safe-pysha3 ];
+     coincurve = [ coincurve ];
    };
  
 -  meta = with lib; {
 +  meta = {
-+    changelog = "https://github.com/ethereum/eth-hash/blob/v${version}/docs/release_notes.rst";
-     description = "Ethereum hashing function keccak256";
-     homepage = "https://github.com/ethereum/eth-hash";
++    changelog = "https://github.com/ethereum/eth-keys/blob/v${version}/CHANGELOG.rst";
+     description = "Common API for Ethereum key operations";
+     homepage = "https://github.com/ethereum/eth-keys";
 -    license = licenses.mit;
 -    maintainers = [ ];
 +    license = lib.licenses.mit;

@@ -1,64 +1,60 @@
 From: "Philipp Woelfel" <philipp.woelfel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] ltex-ls-plus: init at 17.0.1
-Date: Wed, 18 Sep 2024 06:23:42 +0000
-Message-ID: <342724.patch.69a3acc8ac69@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] vscode-extensions.ltex-plus.vscode-ltex-plus: init at 14.0.2
+Date: Wed, 18 Sep 2024 06:23:43 +0000
+Message-ID: <342724.patch.cce2523d6ea8@nixpkgs.nixlore.dev>
 In-Reply-To: <342724@nixpkgs.nixlore.dev>
 References: <342724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342724/commits/69a3acc8ac69b10861e7c277bae038b110738adb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342724/commits/cce2523d6ea85eed1f960c23aedc7a1c32345aa5
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lt/ltex-ls-plus/package.nix | 39 ++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/lt/ltex-ls-plus/package.nix
+ .../editors/vscode/extensions/default.nix     | 31 +++++++++++++++++++
+ 1 file changed, 31 insertions(+)
 
-diff --git a/pkgs/by-name/lt/ltex-ls-plus/package.nix b/pkgs/by-name/lt/ltex-ls-plus/package.nix
-new file mode 100644
-index 000000000000..33228df469a1
---- /dev/null
-+++ b/pkgs/by-name/lt/ltex-ls-plus/package.nix
-@@ -0,0 +1,39 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  makeBinaryWrapper,
-+  jre_headless,
-+}:
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 3d58a59a61c4..39d92a78883f 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -2921,6 +2921,37 @@ let
+         };
+       };
+ 
++      ltex-plus.vscode-ltex-plus = buildVscodeMarketplaceExtension rec {
++        mktplcRef = {
++          name = "vscode-ltex-plus";
++          publisher = "ltex-plus";
++          version = "14.0.2";
++        };
 +
-+stdenvNoCC.mkDerivation rec {
-+  pname = "ltex-ls-plus";
-+  version = "17.0.1";
++        vsix = fetchurl {
++          name = "${mktplcRef.publisher}-${mktplcRef.name}.zip";
++          url = "https://github.com/ltex-plus/vscode-ltex-plus/releases/download/${mktplcRef.version}/vscode-ltex-plus-${mktplcRef.version}-offline-linux-x64.vsix";
++          sha256 = "sha256-M5/ka65LTYRVSrq9EDbsjHdvK61GLiZd0anCDoSyo8c=";
++        };
 +
-+  src = fetchurl {
-+    url = "https://github.com/ltex-plus/${pname}/releases/download/${version}/${pname}-${version}.tar.gz";
-+    sha256 = "sha256-S4d9yL4hgpdhqp6Vx87FUFqdUyj3k97QsJsGFyrDVDg=";
-+  };
++        nativeBuildInputs = [
++          jq
++          moreutils
++        ];
 +
-+  nativeBuildInputs = [ makeBinaryWrapper ];
++        buildInputs = [ jdk ];
 +
-+  installPhase = ''
-+    runHook preInstall
++        postInstall = ''
++          cd "$out/$installPrefix"
++          jq '.contributes.configuration.properties."ltex.java.path".default = "${jdk}"' package.json | sponge package.json
++        '';
 +
-+    mkdir -p $out
-+    cp -rfv bin/ lib/ $out
-+    rm -fv $out/bin/.lsp-cli.json $out/bin/*.bat
-+    wrapProgram $out/bin/ltex-ls-plus --set JAVA_HOME "${jre_headless}"
-+    wrapProgram $out/bin/ltex-cli-plus --set JAVA_HOME "${jre_headless}"
++        meta = {
++          license = lib.licenses.mpl20;
++          maintainers = [ lib.maintainers.pwoelfel ];
++        };
++      };
 +
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://ltex-plus.github.io/ltex-plus/";
-+    description = "Grammar/Spell Checker Using LanguageTool with Support for LaTeX, Markdown, and Others";
-+    license = licenses.mpl20;
-+    maintainers = with maintainers; [ pwoelfel ];
-+    platforms = jre_headless.meta.platforms;
-+  };
-+}
+       lucperkins.vrl-vscode = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           publisher = "lucperkins";

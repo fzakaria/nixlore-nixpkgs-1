@@ -1,26 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Kamillaova" <Kamillaova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tinygrad: 0.9.0 -> 0.9.2
-Date: Wed, 18 Sep 2024 18:14:34 +0000
-Message-ID: <342231.rc1765503285@nixpkgs.nixlore.dev>
-In-Reply-To: <342231.patch.764302271504@nixpkgs.nixlore.dev>
-References: <342231@nixpkgs.nixlore.dev> <342231.patch.764302271504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] release-unfree: init
+Date: Wed, 18 Sep 2024 18:16:41 +0000
+Message-ID: <342529.c2359123446@nixpkgs.nixlore.dev>
+In-Reply-To: <342529@nixpkgs.nixlore.dev>
+References: <342529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342231#discussion_r1765503285
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342529#issuecomment-2359123446
+X-GitHub-Login: Kamillaova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tinygrad/default.nix b/pkgs/development/python-modules/tinygrad/default.nix
-> @@ -62,29 +67,20 @@ buildPythonPackage rec {
->        substituteInPlace tinygrad/runtime/autogen/opencl.py \
->          --replace-fail "ctypes.util.find_library('OpenCL')" "'${ocl-icd}/lib/libOpenCL.so'"
->      ''
-> -    # hipGetDevicePropertiesR0600 is a symbol from rocm-6. We are currently at rocm-5.
-> -    # We are not sure that this works. Remove when rocm gets updated to version 6.
->      + lib.optionalString rocmSupport ''
-> -      substituteInPlace extra/hip_gpu_driver/hip_ioctl.py \
-> -        --replace-fail "processor = platform.processor()" "processor = ${stdenv.hostPlatform.linuxArch}"
+I also can do `nix-store -r /nix/store/r40gsqikj02jycsg9c19lx0pkrclyapf-aseprite-1.3.7`, in which case I don't need to accept anything.
 
-Was this also related to rocm6 or why are we removing this?
+Or I can just download NAR via curl or smth like that

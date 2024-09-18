@@ -1,64 +1,30 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/36] example-robot-data: build documentation
-Date: Wed, 18 Sep 2024 08:12:11 +0000
-Message-ID: <342751.patch.e84ff8070a8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/36] crocoddyl: use pythonImportsCheckHook
+Date: Wed, 18 Sep 2024 08:12:12 +0000
+Message-ID: <342751.patch.5c9dd453f88a@nixpkgs.nixlore.dev>
 In-Reply-To: <342751@nixpkgs.nixlore.dev>
 References: <342751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342751/commits/e84ff8070a8e9860c7d2d1ac4a6679d6cba975fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342751/commits/5c9dd453f88acc4b731ac653d67873a83cd28f32
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/ex/example-robot-data/package.nix | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/crocoddyl/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/ex/example-robot-data/package.nix b/pkgs/by-name/ex/example-robot-data/package.nix
-index a63fafed7fd4..63331bbf5a84 100644
---- a/pkgs/by-name/ex/example-robot-data/package.nix
-+++ b/pkgs/by-name/ex/example-robot-data/package.nix
-@@ -1,11 +1,13 @@
- {
--  lib,
--  stdenv,
-+  cmake,
-+  doxygen,
-   fetchFromGitHub,
-   fetchpatch,
--  cmake,
-+  lib,
-+  pkg-config,
-   pythonSupport ? false,
-   python3Packages,
-+  stdenv,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -20,6 +22,11 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-Heq+c8SSYNO8ksTv5FphRBRStlTakm9T66jlPXon5tI=";
-   };
- 
-+  outputs = [
-+    "out"
-+    "doc"
-+  ];
-+
-   strictDeps = true;
- 
-   patches = [
-@@ -33,7 +40,11 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/libraries/crocoddyl/default.nix b/pkgs/development/libraries/crocoddyl/default.nix
+index 046a6a014d1a..ac6efdc90c89 100644
+--- a/pkgs/development/libraries/crocoddyl/default.nix
++++ b/pkgs/development/libraries/crocoddyl/default.nix
+@@ -25,6 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
+     cmake
+   ] ++ lib.optionals pythonSupport [
+     python3Packages.python
++    python3Packages.pythonImportsCheckHook
    ];
  
-   nativeBuildInputs =
--    [ cmake ]
-+    [
-+      cmake
-+      doxygen
-+      pkg-config
-+    ]
-     ++ lib.optionals pythonSupport [
-       python3Packages.python
-       python3Packages.pythonImportsCheckHook
+   propagatedBuildInputs = lib.optionals (!pythonSupport) [

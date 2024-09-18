@@ -1,40 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pydaikin: 2.13.6 -> 2.13.7
-Date: Wed, 18 Sep 2024 16:22:56 +0000
-Message-ID: <342835.patch.5e286fcd2424@nixpkgs.nixlore.dev>
-In-Reply-To: <342835@nixpkgs.nixlore.dev>
-References: <342835@nixpkgs.nixlore.dev>
+Subject: python3Packages.chromadb @ 0.5.5 breaks under pydantic >= 1.9 w/ `InvalidSchema` error
+Date: Wed, 18 Sep 2024 16:23:11 +0000
+Message-ID: <342836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342835/commits/5e286fcd2424e72dc9762f5c2e9323fe9842cee4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342836
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pydaikin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+From https://github.com/NixOS/nixpkgs/pull/341921#issuecomment-2352983680 when running `open-webui`:
+```sh
+open-webui[2240831]: SchemaError: Invalid Schema:
+open-webui[2240831]: model.config.extra_fields_behavior
+open-webui[2240831]:   Input should be 'allow', 'forbid' or 'ignore' [type=literal_error,
+open-webui[2240831]: input_value=<Extra.forbid: 'forbid'>, input_type=Extra]
+open-webui[2240831]:     For further information visit
+open-webui[2240831]: https://errors.pydantic.dev/2.8/v/literal_error
+```
+### Additional context
 
-diff --git a/pkgs/development/python-modules/pydaikin/default.nix b/pkgs/development/python-modules/pydaikin/default.nix
-index a11d99332351..140a13f6678d 100644
---- a/pkgs/development/python-modules/pydaikin/default.nix
-+++ b/pkgs/development/python-modules/pydaikin/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "pydaikin";
--  version = "2.13.6";
-+  version = "2.13.7";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "fredrike";
-     repo = "pydaikin";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-b1dvPrtvYJuTZNUase4GgXFGq69QKJZoxUr2iuYShxk=";
-+    hash = "sha256-pLr878LbflRlHzDjarwDLQFHbRZjRvlAZEqP1tfVBNA=";
-   };
- 
-   build-system = [ setuptools ];
+@bachp traced this to an interaction between `chromadb` and `langchain-chroma` and pointed to https://github.com/chroma-core/chroma/issues/2687
+
+There are patches to fix this specific issue in chroma and they haven't cut a new release yet.
+
+Patches:
+- https://github.com/chroma-core/chroma/pull/2229
+- https://github.com/chroma-core/chroma/pull/2577
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/342836

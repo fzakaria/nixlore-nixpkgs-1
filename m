@@ -1,62 +1,65 @@
 From: "ahydronous" <57762816+ahydronous@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] brlaser: switch to same more-maintained upstream as Fedora
-Date: Wed, 18 Sep 2024 13:29:16 +0000
-Message-ID: <342800.patch.688fdd87ed81@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] brlaser: refer to supported printer list in more concise way due to huge list.
+Date: Wed, 18 Sep 2024 13:29:17 +0000
+Message-ID: <342800.patch.0513a950575a@nixpkgs.nixlore.dev>
 In-Reply-To: <342800@nixpkgs.nixlore.dev>
 References: <342800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342800/commits/688fdd87ed81b670fc8b9eca61976766c451757e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342800/commits/0513a950575aba431f7c74cd7e0cbaeb95076a8f
 X-GitHub-Login: ahydronous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-brlaser: Fedora switched to a more-maintained upstream fork because it supports more printers.
-
-See: https://packages.fedoraproject.org/pkgs/printer-driver-brlaser/printer-driver-brlaser/index.html
-and
-https://github.com/pdewacht/brlaser/pull/92
-
-brlaser: switch to same more-maintained upstream as Fedora
-
-Fedora switched to a more-maintained upstream fork because it supports more printers.
-
-See: https://packages.fedoraproject.org/pkgs/printer-driver-brlaser/printer-driver-brlaser/index.html
-and
-https://github.com/pdewacht/brlaser/pull/92
+brlaser: newer `brlaser` upstream supports a big chunk of extra printers, making the list too large to fit onto the package info page.
+Refering to the supported printers in this way also means that no edits are necessary when new printer support is added.
 ---
- pkgs/misc/cups/drivers/brlaser/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/misc/cups/drivers/brlaser/default.nix | 33 ++--------------------
+ 1 file changed, 2 insertions(+), 31 deletions(-)
 
 diff --git a/pkgs/misc/cups/drivers/brlaser/default.nix b/pkgs/misc/cups/drivers/brlaser/default.nix
-index c0f4e1854379..55b3c0eef9bc 100644
+index 55b3c0eef9bc..63435434bf8c 100644
 --- a/pkgs/misc/cups/drivers/brlaser/default.nix
 +++ b/pkgs/misc/cups/drivers/brlaser/default.nix
-@@ -2,13 +2,13 @@
+@@ -22,38 +22,9 @@ stdenv.mkDerivation rec {
+       ''
+        Although most Brother printers support a standard printer language such as PCL or PostScript, not all do. If you have a monochrome Brother laser printer (or multi-function device) and the other open source drivers don't work, this one might help.
  
- stdenv.mkDerivation rec {
-   pname = "brlaser";
--  version = "6-unstable-2023-02-30";
-+  version = "6.2.6";
+-       This driver is known to work with these printers:
++       This driver is known to work with many printers in the DCP, HL and MFC series, along with a few others.
++       See the homepage for a full list.
  
-   src = fetchFromGitHub {
--    owner = "pdewacht";
-+    owner = "Owl-Maintain";
-     repo = "brlaser";
--    rev = "2a49e3287c70c254e7e3ac9dabe9d6a07218c3fa";
--    sha256 = "sha256-1fvO9F7ifbYQHAy54mOx052XutfKXSK6iT/zj4Mhbww=";
-+    rev = "0ee2128e220ab111c74205081e51020ad3d895e6";
-+    sha256 = "sha256-+W84s3Nulj0kz2h1WE7/QGysVylKkN/xNqcNvrQz6D8=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
-@@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
-            Brother MFC-L2710DW
-            Lenovo M7605D
+-           Brother DCP-1510
+-           Brother DCP-1602
+-           Brother DCP-7030
+-           Brother DCP-7040
+-           Brother DCP-7055
+-           Brother DCP-7055W
+-           Brother DCP-7060D
+-           Brother DCP-7065DN
+-           Brother DCP-7080
+-           Brother DCP-L2500D
+-           Brother DCP-L2520D
+-           Brother DCP-L2540DW
+-           Brother HL-1110
+-           Brother HL-1200
+-           Brother HL-2030
+-           Brother HL-2140
+-           Brother HL-2220
+-           Brother HL-2270DW
+-           Brother HL-5030
+-           Brother HL-L2300D
+-           Brother HL-L2320D
+-           Brother HL-L2340D
+-           Brother HL-L2360D
+-           Brother MFC-1910W
+-           Brother MFC-7240
+-           Brother MFC-7360N
+-           Brother MFC-7365DN
+-           Brother MFC-7840W
+-           Brother MFC-L2710DW
+-           Lenovo M7605D
        '';
--    homepage = "https://github.com/pdewacht/brlaser";
-+    homepage = "https://github.com/Owl-Maintain/brlaser";
+     homepage = "https://github.com/Owl-Maintain/brlaser";
      license = licenses.gpl2Plus;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ StijnDW ];

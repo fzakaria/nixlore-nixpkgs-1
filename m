@@ -1,36 +1,55 @@
-From: "Herwig Hochleitner" <herwig@bendlas.net>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] linuxPackages.vhba: 20240202 -> 20240917
-Date: Wed, 18 Sep 2024 21:21:53 +0000
-Message-ID: <342883.patch.ed138e20f126@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] cdemu-daemon: add meta.mainProgram
+Date: Wed, 18 Sep 2024 21:21:54 +0000
+Message-ID: <342883.patch.b798dd7d7208@nixpkgs.nixlore.dev>
 In-Reply-To: <342883@nixpkgs.nixlore.dev>
 References: <342883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342883/commits/ed138e20f12652dc724d7328f456987bdebeed1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342883/commits/b798dd7d720870ae3e8ac2b5ea4eedec1800e3d1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/emulators/cdemu/vhba.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/emulators/cdemu/daemon.nix | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/emulators/cdemu/vhba.nix b/pkgs/applications/emulators/cdemu/vhba.nix
-index 15b69500f3d2..e1d251a76392 100644
---- a/pkgs/applications/emulators/cdemu/vhba.nix
-+++ b/pkgs/applications/emulators/cdemu/vhba.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/applications/emulators/cdemu/daemon.nix b/pkgs/applications/emulators/cdemu/daemon.nix
+index 9b43c2084ba6..0100ea5321d6 100644
+--- a/pkgs/applications/emulators/cdemu/daemon.nix
++++ b/pkgs/applications/emulators/cdemu/daemon.nix
+@@ -1,11 +1,14 @@
+ { stdenv, callPackage, cmake, pkg-config, glib, libao, intltool, libmirage, coreutils }:
+-stdenv.mkDerivation {
  
- stdenv.mkDerivation rec {
-   pname = "vhba";
--  version = "20240202";
-+  version = "20240917";
++let
+   inherit (callPackage ./common-drv-attrs.nix {
+     version = "3.2.7";
+     pname = "cdemu-daemon";
+     hash = "sha256-EKh2G6RA9Yq46BpTAqN2s6TpLJb8gwDuEpGiwdGcelc=";
+   }) pname version src meta;
++in
++stdenv.mkDerivation {
++  inherit pname version src;
  
-   src  = fetchurl {
-     url = "mirror://sourceforge/cdemu/vhba-module-${version}.tar.xz";
--    hash = "sha256-v1hQ1Lj1AiHKh9c0OpKe2oexkfb1roxhQXRUO1ut3oM=";
-+    hash = "sha256-zjTLriw2zvjX0Jxfa9QtaHG5tTC7cLTKEA+WSCP+Dpg=";
-   };
- 
-   makeFlags = kernel.makeFlags ++ [ "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build" "INSTALL_MOD_PATH=$(out)" ];
+   nativeBuildInputs = [ cmake pkg-config intltool ];
+   buildInputs = [ glib libao libmirage ];
+@@ -17,4 +20,16 @@ stdenv.mkDerivation {
+       $out/share/dbus-1/services/net.sf.cdemu.CDEmuDaemon.service \
+       --replace /bin/true ${coreutils}/bin/true
+   '';
++
++  meta = {
++    inherit (meta)
++      description
++      license
++      longDescription
++      maintainers
++      platforms
++      ;
++    homepage = "https://cdemu.sourceforge.io/about/daemon/";
++    mainProgram = "cdemu-daemon";
++  };
+ }

@@ -1,29 +1,40 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] draupnir: init at 2.0.0-beta.6
+Subject: =?utf-8?q?[PATCH_1/1]_libxml2:_2.13.3_=E2=86=92_2.13.4?=
 Date: Wed, 18 Sep 2024 22:35:10 +0000
-Message-ID: <342893.rc1765829600@nixpkgs.nixlore.dev>
-In-Reply-To: <342893.patch.c9192412525c@nixpkgs.nixlore.dev>
-References: <342893@nixpkgs.nixlore.dev> <342893.patch.c9192412525c@nixpkgs.nixlore.dev>
+Message-ID: <342895.patch.17730866059c@nixpkgs.nixlore.dev>
+In-Reply-To: <342895@nixpkgs.nixlore.dev>
+References: <342895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342893#discussion_r1765829600
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342895/commits/17730866059c01b03b49839dd666b1ba44cfd6f3
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dr/draupnir/package.nix b/pkgs/by-name/dr/draupnir/package.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +  npmRebuildFlags = [ "--build-from-source" ];
-> +
-> +  nativeBuildInputs = [ pkg-config ];
-> +  buildInputs = [ sqlite ];
-> +
-> +  # TODO: move to preNpmRebuild
-> +  preBuild = ''
-> +    rm -r node_modules/better-sqlite3/{build,deps/common.gypi,deps/sqlite3.gyp,deps/sqlite3}
+---
+ pkgs/development/libraries/libxml2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-```nix
-# Remove things we know we don't need that just increase closure size.
-```
+diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
+index 82176e4fab89..c1f0314fc3eb 100644
+--- a/pkgs/development/libraries/libxml2/default.nix
++++ b/pkgs/development/libraries/libxml2/default.nix
+@@ -24,7 +24,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libxml2";
+-  version = "2.13.3";
++  version = "2.13.4";
+ 
+   outputs = [ "bin" "dev" "out" "devdoc" ]
+     ++ lib.optional pythonSupport "py"
+@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/libxml2/${lib.versions.majorMinor finalAttrs.version}/libxml2-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-CAXXwYDPCcqtcWZsekWKdPBBVhpTKQJFTaUEfYOUgTg=";
++    hash = "sha256-ZdBC4cgBAkPmF++wKv2iC4XCFgrNv7y1smuAzsZRVlA=";
+   };
+ 
+   strictDeps = true;

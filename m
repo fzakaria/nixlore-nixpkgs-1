@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "cimm" <cimm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trivy: 0.55.1 -> 0.55.2
-Date: Wed, 18 Sep 2024 12:41:02 +0000
-Message-ID: <342682.c2358364168@nixpkgs.nixlore.dev>
-In-Reply-To: <342682@nixpkgs.nixlore.dev>
-References: <342682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalingo: 1.33.0 -> 1.34.0
+Date: Wed, 18 Sep 2024 12:42:34 +0000
+Message-ID: <342674.c2358367429@nixpkgs.nixlore.dev>
+In-Reply-To: <342674@nixpkgs.nixlore.dev>
+References: <342674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342682#issuecomment-2358364168
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342674#issuecomment-2358367429
+X-GitHub-Login: cimm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version test is failing.
+@NixOS/nixpkgs-merge-bot merge
+
+@NickCao Let's see if this works. Thanks for your feedback!

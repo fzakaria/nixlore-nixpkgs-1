@@ -1,17 +1,25 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] signal-desktop: 7.22.0 -> 7.24.1, signal-desktop-beta: 7.23.0-beta.1 -> 7.25.0-beta.2, signal-desktop(aarch64): 7.19.0 -> 7.23.0
+Subject: Re: [PATCH 0/3] emacs30: init
 Date: Wed, 18 Sep 2024 01:21:41 +0000
-Message-ID: <342308.r2311423657@nixpkgs.nixlore.dev>
-In-Reply-To: <342308@nixpkgs.nixlore.dev>
-References: <342308@nixpkgs.nixlore.dev>
+Message-ID: <342408.r2311423663@nixpkgs.nixlore.dev>
+In-Reply-To: <342408@nixpkgs.nixlore.dev>
+References: <342408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342308#pullrequestreview-2311423657
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342408#pullrequestreview-2311423663
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: emilazy <emilazy@users.noreply.github.com>
+LGTM, thanks!
+
+The ["Can't read whole string"] issue can be investigated later.
+
+Let's merge it!
+
+["Can't read whole string"]: https://github.com/NixOS/nixpkgs/pull/341656#discussion_r1759641873
+
+Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>

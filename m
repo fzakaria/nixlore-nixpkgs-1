@@ -1,19 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tlclient: init at 4.17.0
-Date: Wed, 18 Sep 2024 12:56:14 +0000
-Message-ID: <342516.r2312606040@nixpkgs.nixlore.dev>
-In-Reply-To: <342516@nixpkgs.nixlore.dev>
-References: <342516@nixpkgs.nixlore.dev>
+Subject: Re: wpa_supplicant secretsFile changes wrt special characters
+Date: Wed, 18 Sep 2024 12:56:15 +0000
+Message-ID: <342140.c2358397521@nixpkgs.nixlore.dev>
+In-Reply-To: <342140@nixpkgs.nixlore.dev>
+References: <342140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342516#pullrequestreview-2312606040
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342140#issuecomment-2358397521
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I can confirm the behaviour is indeed inconsistent. The problem appears to be due to the reuse of the code that parses wpa_supplicant.conf for loading the passwords. I guess they just did not think it through, also the format of this file is also not documented anywhere.
 
-Diff looks good
-
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+I have a fix in https://github.com/NixOS/nixpkgs/pull/342792 if you want to test. I tried the most insane passphrase and it works fine.

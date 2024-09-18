@@ -1,41 +1,49 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python312Packages.claripy: 9.2.117 -> 9.2.118
-Date: Wed, 18 Sep 2024 08:24:00 +0000
-Message-ID: <342753.patch.67d0fa1a2ff6@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python312Packages.cle: 9.2.117 -> 9.2.118
+Date: Wed, 18 Sep 2024 08:24:01 +0000
+Message-ID: <342753.patch.9602fe9111e2@nixpkgs.nixlore.dev>
 In-Reply-To: <342753@nixpkgs.nixlore.dev>
 References: <342753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342753/commits/67d0fa1a2ff693d744f082f341fb9c35f920a8d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342753/commits/9602fe9111e2fd059a550172d87be962a95c36c2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/angr/claripy/compare/refs/tags/v9.2.117...v9.2.118
+Diff: https://github.com/angr/cle/compare/refs/tags/v9.2.117...v9.2.118
 ---
- pkgs/development/python-modules/claripy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/cle/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/claripy/default.nix b/pkgs/development/python-modules/claripy/default.nix
-index 18eebebd220a..618624295907 100644
---- a/pkgs/development/python-modules/claripy/default.nix
-+++ b/pkgs/development/python-modules/claripy/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/cle/default.nix b/pkgs/development/python-modules/cle/default.nix
+index 35be77a8a496..6f7614aa917d 100644
+--- a/pkgs/development/python-modules/cle/default.nix
++++ b/pkgs/development/python-modules/cle/default.nix
+@@ -18,14 +18,14 @@
  
- buildPythonPackage rec {
-   pname = "claripy";
+ let
+   # The binaries are following the argr projects release cycle
 -  version = "9.2.117";
 +  version = "9.2.118";
-   pyproject = true;
  
-   disabled = pythonOlder "3.11";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
+   # Binary files from https://github.com/angr/binaries (only used for testing and only here)
+   binaries = fetchFromGitHub {
      owner = "angr";
-     repo = "claripy";
+     repo = "binaries";
      rev = "refs/tags/v${version}";
--    hash = "sha256-f9rb5UvkEB3SkxqFQI82m4RrY6jWnD7YTjIGLVSx4gk=";
-+    hash = "sha256-1VIWdKQD6wtYd6LHQ7vW1Ol3W+ZGB+xHhSMZ9EiNev8=";
+-    hash = "sha256-yTCE0QjUoHIGW0xJvCsC01w75SxzTW2zQ/UUhSqY1mQ=";
++    hash = "sha256-3XucYC7FKJ0WQI6fsKxMTCIdROjZcnTKpTi3ZRfiQkU=";
+   };
+ in
+ buildPythonPackage rec {
+@@ -39,7 +39,7 @@ buildPythonPackage rec {
+     owner = "angr";
+     repo = "cle";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-WpMfHd5mHZp9hp8twYjiIbDCk61LWBF4lJpHZnnIfjk=";
++    hash = "sha256-izDaikc4WR/6fdgrc3TJze+DLe7NOtSNWue9HrTz18Q=";
    };
  
-   # z3 does not provide a dist-info, so python-runtime-deps-check will fail
+   build-system = [ setuptools ];

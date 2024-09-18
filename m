@@ -1,13 +1,13 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING.md: document review request channels
-Date: Wed, 18 Sep 2024 00:31:58 +0000
-Message-ID: <342287.rc1764241717@nixpkgs.nixlore.dev>
-In-Reply-To: <342287.patch.da59c3163aef@nixpkgs.nixlore.dev>
-References: <342287@nixpkgs.nixlore.dev> <342287.patch.da59c3163aef@nixpkgs.nixlore.dev>
+Date: Wed, 18 Sep 2024 00:38:56 +0000
+Message-ID: <342287.rc1764244776@nixpkgs.nixlore.dev>
+In-Reply-To: <342287.rc1764241717@nixpkgs.nixlore.dev>
+References: <342287@nixpkgs.nixlore.dev> <342287.rc1764241717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342287#discussion_r1764241717
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342287#discussion_r1764244776
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +- [Matrix Room: Nixpkgs Review Requests](https://matrix.to/#/#review-requests:nixos.org) for pull requests that have been waiting for more than a week in the above situations.
 
-Additional suggestion: Forbid Cc teams for requesting reviews as found in https://github.com/NixOS/nixpkgs/pull/342437
-
-This creates unnecessary overloads on most participants and GitHub servers.
+I believe requesting reviews from GitHub teams are occasionally useful, like when the systemd or security teams get requested for their collective acknowledgement.

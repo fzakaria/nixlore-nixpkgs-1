@@ -1,52 +1,69 @@
-From: "zi3m5f" <zi3m5f@users.noreply.github.com>
+From: "zi3m5f" <113244000+zi3m5f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lunatask: add update script
-Date: Wed, 18 Sep 2024 16:51:42 +0000
-Message-ID: <342842@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lunatask: add update script
+Date: Wed, 18 Sep 2024 16:51:43 +0000
+Message-ID: <342842.patch.0b8f6029b66b@nixpkgs.nixlore.dev>
+In-Reply-To: <342842@nixpkgs.nixlore.dev>
+References: <342842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342842/commits/0b8f6029b66b54ff558eafbe94ecf6c0d8f5e750
 X-GitHub-Login: zi3m5f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add a update script which parses latest version from atom feed and calls `update-source-version`.
-Additionally set `meta.changelog` url.
+Add python update script which parses latest version from atom feed and calls `update-source-version`.
+Additionally set meta.changelog url.
 
 Tested with `nix-shell maintainers/scripts/update.nix --argstr package lunatask`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/lunatask/default.nix |  3 +++
+ pkgs/applications/misc/lunatask/update.py   | 18 ++++++++++++++++++
+ 2 files changed, 21 insertions(+)
+ create mode 100755 pkgs/applications/misc/lunatask/update.py
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342842
-base-commit: cea145942d86da8a4747f1a9fb53ad2e58b2ed70
+diff --git a/pkgs/applications/misc/lunatask/default.nix b/pkgs/applications/misc/lunatask/default.nix
+index dda7343d25e1..8850ec597fee 100644
+--- a/pkgs/applications/misc/lunatask/default.nix
++++ b/pkgs/applications/misc/lunatask/default.nix
+@@ -24,6 +24,8 @@ appimageTools.wrapType2 rec {
+       --replace 'Exec=AppRun' 'Exec=${pname}'
+   '';
+ 
++  passthru.updateScript = ./update.py;
++
+   meta = with lib; {
+     description = "All-in-one encrypted todo list, notebook, habit and mood tracker, pomodoro timer, and journaling app";
+     longDescription = ''
+@@ -31,6 +33,7 @@ appimageTools.wrapType2 rec {
+     '';
+     homepage = "https://lunatask.app";
+     downloadPage = "https://lunatask.app/download";
++    changelog = "https://lunatask.app/releases/${version}";
+     license = licenses.unfree;
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     maintainers = with maintainers; [ henkery ];
+diff --git a/pkgs/applications/misc/lunatask/update.py b/pkgs/applications/misc/lunatask/update.py
+new file mode 100755
+index 000000000000..128b7e78fbaf
+--- /dev/null
++++ b/pkgs/applications/misc/lunatask/update.py
+@@ -0,0 +1,18 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i python --packages python3 python3Packages.feedparser common-updater-scripts
++"""
++Parses the latest version from atom feed and runs update-source-version
++"""
++
++import subprocess
++import feedparser
++
++URL = "https://lunatask.app/releases/atom.xml"
++
++feed = feedparser.parse(URL)
++
++latest_entry = feed.entries[0]
++
++latest_version = latest_entry.title.split()[-1].lstrip("v")
++
++subprocess.run(["update-source-version", "lunatask", latest_version], check=True)

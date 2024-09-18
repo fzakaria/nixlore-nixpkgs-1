@@ -1,15 +1,15 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taler-wallet-core: 0.13.1 -> 0.13.3
-Date: Wed, 18 Sep 2024 15:14:35 +0000
-Message-ID: <342600.merged.1726672475@nixpkgs.nixlore.dev>
-In-Reply-To: <342600@nixpkgs.nixlore.dev>
-References: <342600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scaleway-cli: 2.33.0 -> 2.34.0
+Date: Wed, 18 Sep 2024 15:28:53 +0000
+Message-ID: <342579.c2358789121@nixpkgs.nixlore.dev>
+In-Reply-To: <342579@nixpkgs.nixlore.dev>
+References: <342579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342600
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342579#issuecomment-2358789121
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82be47a513a3f4cf5f99edde105b443ec3aec8de.
+thanks again @NickCao, I've resolved those issues.

@@ -1,41 +1,50 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs-lib.formats.xml: init
+Subject: [PATCH 1/4] python312Packages.quil: 0.11.4 -> 0.12.1
 Date: Wed, 18 Sep 2024 20:00:32 +0000
-Message-ID: <342633.rc1765647426@nixpkgs.nixlore.dev>
-In-Reply-To: <342633.rc1765563140@nixpkgs.nixlore.dev>
-References: <342633@nixpkgs.nixlore.dev> <342633.rc1765563140@nixpkgs.nixlore.dev>
+Message-ID: <342869.patch.73bfed1b482c@nixpkgs.nixlore.dev>
+In-Reply-To: <342869@nixpkgs.nixlore.dev>
+References: <342869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342633#discussion_r1765647426
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342869/commits/73bfed1b482cf39d053108f69e476dd39554abd3
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/tests/formats.nix b/pkgs/pkgs-lib/tests/formats.nix
-> @@ -469,4 +469,29 @@ in runBuildTests {
-> [...]
-> +      <root class="example" id="123">
-> +        <child1 name="child1Name">text node</child1>
-> +        <child2>
-> +          <grandchild>This is a grandchild text node.</grandchild>
-> +        </child2>
-> +      </root>
-> +    '';
-> +  };
+Diff: https://github.com/rigetti/quil-rs/compare/quil-py/v0.11.4...quil-py/v0.12.1
 
-namespaces are "mainly problematic" for parsing the other way around. it can be achieved via:
-```
-{
-  "RSS": {
-    "@xmlns:jwplayer": "http://support.jwplayer.com/customer/portal/articles/1403635-media-format-reference#feeds";
-    "@version": "2.0";
-    "Channel": {
-...
-```
-to create:
-```
-<?xml version="1.0" encoding="utf-16"?>
-<RSS xmlns:jwplayer="http://support.jwplayer.com/customer/portal/articles/1403635-media-format-reference#feeds" version="2.0">
-  <Channel>
-```
+Changelog: https://github.com/rigetti/quil-rs/blob/quil-py/v0.12.1/quil-py/CHANGELOG.md
+---
+ pkgs/development/python-modules/quil/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/quil/default.nix b/pkgs/development/python-modules/quil/default.nix
+index c1cd530a2168..79f6a4c6ed06 100644
+--- a/pkgs/development/python-modules/quil/default.nix
++++ b/pkgs/development/python-modules/quil/default.nix
+@@ -13,7 +13,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "quil";
+-  version = "0.11.4";
++  version = "0.12.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -22,13 +22,13 @@ buildPythonPackage rec {
+     owner = "rigetti";
+     repo = "quil-rs";
+     rev = "quil-py/v${version}";
+-    hash = "sha256-I8LV7lqJP2xc8eVxMbixeHMRYiTpmpSahfA3WWRjoHA=";
++    hash = "sha256-OCQp8WKOxyZNMu2waeasSZ4E8VhFqDZcgGbDoMpKeHg=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     name = "${pname}-${version}";
+     inherit src;
+-    hash = "sha256-U9AVJ4i9E0TeG5cPxdx9hJcMKkZvUXcRfZF7VkM7ddI=";
++    hash = "sha256-EmSDjheLEyFr0w6XOvJYdRmGGlv2L/wh3qAN8Nn5lyg=";
+   };
+ 
+   buildAndTestSubdir = "quil-py";

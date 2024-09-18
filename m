@@ -1,141 +1,26 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/36] pinocchio: move to pkgs/by-name
-Date: Wed, 18 Sep 2024 08:12:03 +0000
-Message-ID: <342751.patch.49518d287b1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/36] pinocchio: format
+Date: Wed, 18 Sep 2024 08:12:04 +0000
+Message-ID: <342751.patch.f048cdeba0b5@nixpkgs.nixlore.dev>
 In-Reply-To: <342751@nixpkgs.nixlore.dev>
 References: <342751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342751/commits/49518d287b1f3221e6481e88192258f0a93cb690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342751/commits/f048cdeba0b5112a95656e87979b168a8384d5c6
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pi/pinocchio/package.nix         | 104 ++++++++++++++++++
- .../libraries/pinocchio/default.nix           | 104 ------------------
- pkgs/top-level/all-packages.nix               |   2 -
- 3 files changed, 104 insertions(+), 106 deletions(-)
- create mode 100644 pkgs/by-name/pi/pinocchio/package.nix
- delete mode 100644 pkgs/development/libraries/pinocchio/default.nix
+ pkgs/by-name/pi/pinocchio/package.nix | 87 ++++++++++++++-------------
+ 1 file changed, 45 insertions(+), 42 deletions(-)
 
 diff --git a/pkgs/by-name/pi/pinocchio/package.nix b/pkgs/by-name/pi/pinocchio/package.nix
-new file mode 100644
-index 000000000000..238ae8d46337
---- /dev/null
+index 238ae8d46337..ff1b5cf9572f 100644
+--- a/pkgs/by-name/pi/pinocchio/package.nix
 +++ b/pkgs/by-name/pi/pinocchio/package.nix
-@@ -0,0 +1,104 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, casadi
-+, cmake
-+, boost
-+, eigen
-+, example-robot-data
-+, casadiSupport ? true
-+, collisionSupport ? true
-+, console-bridge
-+, jrl-cmakemodules
-+, hpp-fcl
-+, urdfdom
-+, pythonSupport ? false
-+, python3Packages
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "pinocchio";
-+  version = "3.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "stack-of-tasks";
-+    repo = "pinocchio";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-8V+n1TwFojXKOVkGG8k9aXVadt2NBFlZKba93L+NRNU=";
-+  };
-+
-+  # test failure, ref https://github.com/stack-of-tasks/pinocchio/issues/2277
-+  prePatch = lib.optionalString (stdenv.isLinux && stdenv.isAarch64) ''
-+    substituteInPlace unittest/algorithm/utils/CMakeLists.txt \
-+      --replace-fail "add_pinocchio_unit_test(force)" ""
-+  '';
-+
-+  postPatch = ''
-+    # example-robot-data models are used in checks.
-+    # Upstream provide them as git submodule, but we can use our own version instead.
-+    test -d models/example-robot-data && rmdir models/example-robot-data
-+    ln -s ${example-robot-data.src} models/example-robot-data
-+
-+    # allow package:// uri use in examples
-+    export ROS_PACKAGE_PATH=${example-robot-data}/share
-+
-+    # silence matplotlib warning
-+    export MPLCONFIGDIR=$(mktemp -d)
-+  '';
-+
-+  # CMAKE_BUILD_TYPE defaults to Release in this package,
-+  # which enable -O3, which break some tests
-+  # ref. https://github.com/stack-of-tasks/pinocchio/issues/2304#issuecomment-2231018300
-+  postConfigure = ''
-+    substituteInPlace CMakeCache.txt --replace-fail '-O3' '-O2'
-+  '';
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    cmake
-+  ] ++ lib.optionals pythonSupport [
-+    python3Packages.python
-+    python3Packages.pythonImportsCheckHook
-+  ];
-+
-+  propagatedBuildInputs = [
-+    console-bridge
-+    jrl-cmakemodules
-+    urdfdom
-+  ] ++ lib.optionals (!pythonSupport) [
-+    boost
-+    eigen
-+  ] ++ lib.optionals (!pythonSupport && collisionSupport) [
-+    hpp-fcl
-+  ] ++ lib.optionals pythonSupport [
-+    python3Packages.boost
-+    python3Packages.eigenpy
-+  ] ++ lib.optionals (pythonSupport && collisionSupport) [
-+    python3Packages.hpp-fcl
-+  ] ++ lib.optionals (!pythonSupport && casadiSupport) [
-+    casadi
-+  ] ++ lib.optionals (pythonSupport && casadiSupport) [
-+    python3Packages.casadi
-+  ];
-+
-+  checkInputs = lib.optionals (pythonSupport && casadiSupport) [ python3Packages.matplotlib ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "BUILD_PYTHON_INTERFACE" pythonSupport)
-+    (lib.cmakeBool "BUILD_WITH_LIBPYTHON" pythonSupport)
-+    (lib.cmakeBool "BUILD_WITH_CASADI_SUPPORT" casadiSupport)
-+    (lib.cmakeBool "BUILD_WITH_COLLISION_SUPPORT" collisionSupport)
-+  ];
-+
-+  doCheck = true;
-+  pythonImportsCheck = [ "pinocchio" ];
-+
-+  meta = {
-+    description = "Fast and flexible implementation of Rigid Body Dynamics algorithms and their analytical derivatives";
-+    homepage = "https://github.com/stack-of-tasks/pinocchio";
-+    license = lib.licenses.bsd2;
-+    maintainers = with lib.maintainers; [ nim65s wegank ];
-+    platforms = lib.platforms.unix;
-+  };
-+})
-diff --git a/pkgs/development/libraries/pinocchio/default.nix b/pkgs/development/libraries/pinocchio/default.nix
-deleted file mode 100644
-index 238ae8d46337..000000000000
---- a/pkgs/development/libraries/pinocchio/default.nix
-+++ /dev/null
-@@ -1,104 +0,0 @@
+@@ -1,19 +1,20 @@
 -{ lib
 -, stdenv
 -, fetchFromGitHub
@@ -152,54 +37,43 @@ index 238ae8d46337..000000000000
 -, urdfdom
 -, pythonSupport ? false
 -, python3Packages
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "pinocchio";
--  version = "3.2.0";
--
--  src = fetchFromGitHub {
--    owner = "stack-of-tasks";
--    repo = "pinocchio";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-8V+n1TwFojXKOVkGG8k9aXVadt2NBFlZKba93L+NRNU=";
--  };
--
--  # test failure, ref https://github.com/stack-of-tasks/pinocchio/issues/2277
--  prePatch = lib.optionalString (stdenv.isLinux && stdenv.isAarch64) ''
--    substituteInPlace unittest/algorithm/utils/CMakeLists.txt \
--      --replace-fail "add_pinocchio_unit_test(force)" ""
--  '';
--
--  postPatch = ''
--    # example-robot-data models are used in checks.
--    # Upstream provide them as git submodule, but we can use our own version instead.
--    test -d models/example-robot-data && rmdir models/example-robot-data
--    ln -s ${example-robot-data.src} models/example-robot-data
--
--    # allow package:// uri use in examples
--    export ROS_PACKAGE_PATH=${example-robot-data}/share
--
--    # silence matplotlib warning
--    export MPLCONFIGDIR=$(mktemp -d)
--  '';
--
--  # CMAKE_BUILD_TYPE defaults to Release in this package,
--  # which enable -O3, which break some tests
--  # ref. https://github.com/stack-of-tasks/pinocchio/issues/2304#issuecomment-2231018300
--  postConfigure = ''
--    substituteInPlace CMakeCache.txt --replace-fail '-O3' '-O2'
--  '';
--
--  strictDeps = true;
--
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  casadi,
++  cmake,
++  boost,
++  eigen,
++  example-robot-data,
++  casadiSupport ? true,
++  collisionSupport ? true,
++  console-bridge,
++  jrl-cmakemodules,
++  hpp-fcl,
++  urdfdom,
++  pythonSupport ? false,
++  python3Packages,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -55,32 +56,31 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   strictDeps = true;
+ 
 -  nativeBuildInputs = [
 -    cmake
 -  ] ++ lib.optionals pythonSupport [
 -    python3Packages.python
 -    python3Packages.pythonImportsCheckHook
 -  ];
--
++  nativeBuildInputs =
++    [ cmake ]
++    ++ lib.optionals pythonSupport [
++      python3Packages.python
++      python3Packages.pythonImportsCheckHook
++    ];
+ 
 -  propagatedBuildInputs = [
 -    console-bridge
 -    jrl-cmakemodules
@@ -219,37 +93,36 @@ index 238ae8d46337..000000000000
 -  ] ++ lib.optionals (pythonSupport && casadiSupport) [
 -    python3Packages.casadi
 -  ];
--
--  checkInputs = lib.optionals (pythonSupport && casadiSupport) [ python3Packages.matplotlib ];
--
--  cmakeFlags = [
--    (lib.cmakeBool "BUILD_PYTHON_INTERFACE" pythonSupport)
--    (lib.cmakeBool "BUILD_WITH_LIBPYTHON" pythonSupport)
--    (lib.cmakeBool "BUILD_WITH_CASADI_SUPPORT" casadiSupport)
--    (lib.cmakeBool "BUILD_WITH_COLLISION_SUPPORT" collisionSupport)
--  ];
--
--  doCheck = true;
--  pythonImportsCheck = [ "pinocchio" ];
--
--  meta = {
--    description = "Fast and flexible implementation of Rigid Body Dynamics algorithms and their analytical derivatives";
--    homepage = "https://github.com/stack-of-tasks/pinocchio";
--    license = lib.licenses.bsd2;
++  propagatedBuildInputs =
++    [
++      console-bridge
++      jrl-cmakemodules
++      urdfdom
++    ]
++    ++ lib.optionals (!pythonSupport) [
++      boost
++      eigen
++    ]
++    ++ lib.optionals (!pythonSupport && collisionSupport) [ hpp-fcl ]
++    ++ lib.optionals pythonSupport [
++      python3Packages.boost
++      python3Packages.eigenpy
++    ]
++    ++ lib.optionals (pythonSupport && collisionSupport) [ python3Packages.hpp-fcl ]
++    ++ lib.optionals (!pythonSupport && casadiSupport) [ casadi ]
++    ++ lib.optionals (pythonSupport && casadiSupport) [ python3Packages.casadi ];
+ 
+   checkInputs = lib.optionals (pythonSupport && casadiSupport) [ python3Packages.matplotlib ];
+ 
+@@ -98,7 +98,10 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Fast and flexible implementation of Rigid Body Dynamics algorithms and their analytical derivatives";
+     homepage = "https://github.com/stack-of-tasks/pinocchio";
+     license = lib.licenses.bsd2;
 -    maintainers = with lib.maintainers; [ nim65s wegank ];
--    platforms = lib.platforms.unix;
--  };
--})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 03e316163bcd..02e5add33ed2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22977,8 +22977,6 @@ with pkgs;
- 
-   pingvin-share =  callPackage ../servers/pingvin-share { };
- 
--  pinocchio = callPackage ../development/libraries/pinocchio { };
--
-   pipelight = callPackage ../tools/misc/pipelight {
-     stdenv = stdenv_32bit;
-     wine-staging = pkgsi686Linux.wine-staging;
++    maintainers = with lib.maintainers; [
++      nim65s
++      wegank
++    ];
+     platforms = lib.platforms.unix;
+   };
+ })

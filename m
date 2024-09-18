@@ -1,15 +1,17 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "spk" <spk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taler-depolymerization: init at 0-unstable-2024-06-17
-Date: Wed, 18 Sep 2024 14:47:28 +0000
-Message-ID: <342595.merged.1726670848@nixpkgs.nixlore.dev>
-In-Reply-To: <342595@nixpkgs.nixlore.dev>
-References: <342595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] platformsh: 5.0.19 -> 5.0.20
+Date: Wed, 18 Sep 2024 15:01:54 +0000
+Message-ID: <342592.r2312988758@nixpkgs.nixlore.dev>
+In-Reply-To: <342592@nixpkgs.nixlore.dev>
+References: <342592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342595
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342592#pullrequestreview-2312988758
+X-GitHub-Login: spk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as affd262cce82e314a09e3486e9b1bf8c8c4fda46.
+Approved.
+
+Reviewed-by: spk <spk@users.noreply.github.com>

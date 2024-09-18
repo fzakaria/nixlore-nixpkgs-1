@@ -1,53 +1,249 @@
-From: "abysssol" <abysssol@users.noreply.github.com>
+From: "abysssol" <abysssol@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ollama: add libs to wrapper's LD_LIBRARY_PATH to fix `ollama-cuda`
-Date: Wed, 18 Sep 2024 00:29:01 +0000
-Message-ID: <342685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ollama: move `goBuild` environment variables to `env`
+Date: Wed, 18 Sep 2024 00:29:02 +0000
+Message-ID: <342685.patch.b3a96e6a9fa0@nixpkgs.nixlore.dev>
+In-Reply-To: <342685@nixpkgs.nixlore.dev>
+References: <342685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342685/commits/b3a96e6a9fa0c8af951dc172bc1f816ade6b6452
 X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add `libcublas` (fixes #342385) and `cuda_cudart` (see #342127) to `LD_LIBRARY_PATH`.
-
-@magneticflux- Please test whether this solves your issue.
-
-@adamcstephens Please test that this doesn't actually break `ollama-cuda` again for you.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ol/ollama/package.nix | 217 +++++++++++++++--------------
+ 1 file changed, 109 insertions(+), 108 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342685
-base-commit: 5a7a587ad72efc17a321dbfeb20d07837961f012
+diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+index c1451d42faae..694202d7f78e 100644
+--- a/pkgs/by-name/ol/ollama/package.nix
++++ b/pkgs/by-name/ol/ollama/package.nix
+@@ -114,117 +114,118 @@ let
+     if enableCuda then buildGoModule.override { stdenv = overrideCC stdenv gcc12; } else buildGoModule;
+   inherit (lib) licenses platforms maintainers;
+ in
+-goBuild (
+-  (lib.optionalAttrs enableRocm {
+-    ROCM_PATH = rocmPath;
+-    CLBlast_DIR = "${clblast}/lib/cmake/CLBlast";
+-  })
+-  // (lib.optionalAttrs enableCuda { CUDA_LIB_DIR = "${cudaToolkit}/lib"; })
+-  // {
+-    inherit
+-      pname
+-      version
+-      src
+-      vendorHash
+-      ;
+-
+-    nativeBuildInputs =
+-      [ cmake ]
+-      ++ lib.optionals enableRocm [ rocmPackages.llvm.bintools ]
+-      ++ lib.optionals enableCuda [ cudaPackages.cuda_nvcc ]
+-      ++ lib.optionals (enableRocm || enableCuda) [
+-        makeWrapper
+-        autoAddDriverRunpath
+-      ]
+-      ++ lib.optionals stdenv.isDarwin metalFrameworks;
+-
+-    buildInputs =
+-      lib.optionals enableRocm (rocmLibs ++ [ libdrm ])
+-      ++ lib.optionals enableCuda [
+-        cudaToolkit
+-        cudaPackages.cuda_cudart
+-        cudaPackages.cuda_cccl
+-        cudaPackages.libcublas
+-      ]
+-      ++ lib.optionals stdenv.isDarwin metalFrameworks;
+-
+-    patches = [
+-      # disable uses of `git` in the `go generate` script
+-      # ollama's build script assumes the source is a git repo, but nix removes the git directory
+-      # this also disables necessary patches contained in `ollama/llm/patches/`
+-      # those patches are applied in `postPatch`
+-      ./disable-git.patch
+-    ];
+-
+-    postPatch = ''
+-      # replace inaccurate version number with actual release version
+-      substituteInPlace version/version.go --replace-fail 0.0.0 '${version}'
++goBuild {
++  inherit
++    pname
++    version
++    src
++    vendorHash
++    ;
++
++  env =
++    lib.optionalAttrs enableRocm {
++      ROCM_PATH = rocmPath;
++      CLBlast_DIR = "${clblast}/lib/cmake/CLBlast";
++    }
++    // lib.optionalAttrs enableCuda { CUDA_LIB_DIR = "${cudaToolkit}/lib"; };
++
++  nativeBuildInputs =
++    [ cmake ]
++    ++ lib.optionals enableRocm [ rocmPackages.llvm.bintools ]
++    ++ lib.optionals enableCuda [ cudaPackages.cuda_nvcc ]
++    ++ lib.optionals (enableRocm || enableCuda) [
++      makeWrapper
++      autoAddDriverRunpath
++    ]
++    ++ lib.optionals stdenv.isDarwin metalFrameworks;
++
++  buildInputs =
++    lib.optionals enableRocm (rocmLibs ++ [ libdrm ])
++    ++ lib.optionals enableCuda [
++      cudaToolkit
++      cudaPackages.cuda_cudart
++      cudaPackages.cuda_cccl
++      cudaPackages.libcublas
++    ]
++    ++ lib.optionals stdenv.isDarwin metalFrameworks;
++
++  patches = [
++    # disable uses of `git` in the `go generate` script
++    # ollama's build script assumes the source is a git repo, but nix removes the git directory
++    # this also disables necessary patches contained in `ollama/llm/patches/`
++    # those patches are applied in `postPatch`
++    ./disable-git.patch
++  ];
+ 
+-      # apply llama.cpp patches
+-      for cur in llm/patches/*; do patch -p1 -d llm/llama.cpp < $cur; done
++  postPatch = ''
++    # replace inaccurate version number with actual release version
++    substituteInPlace version/version.go --replace-fail 0.0.0 '${version}'
++
++    # apply llama.cpp patches
++    for cur in llm/patches/*; do patch -p1 -d llm/llama.cpp < $cur; done
++  '';
++
++  overrideModAttrs = (
++    finalAttrs: prevAttrs: {
++      # don't run llama.cpp build in the module fetch phase
++      preBuild = "";
++    }
++  );
++
++  preBuild = ''
++    # disable uses of `git`, since nix removes the git directory
++    export OLLAMA_SKIP_PATCHING=true
++    # build llama.cpp libraries for ollama
++    go generate ./...
++  '';
++
++  postFixup =
++    ''
++      # the app doesn't appear functional at the moment, so hide it
++      mv "$out/bin/app" "$out/bin/.ollama-app"
++    ''
++    + lib.optionalString (enableRocm || enableCuda) ''
++      # expose runtime libraries necessary to use the gpu
++      wrapProgram "$out/bin/ollama" ${wrapperArgs}
+     '';
+ 
+-    overrideModAttrs = (
+-      finalAttrs: prevAttrs: {
+-        # don't run llama.cpp build in the module fetch phase
+-        preBuild = "";
+-      }
+-    );
+-
+-    preBuild = ''
+-      # disable uses of `git`, since nix removes the git directory
+-      export OLLAMA_SKIP_PATCHING=true
+-      # build llama.cpp libraries for ollama
+-      go generate ./...
+-    '';
+-    postFixup =
+-      ''
+-        # the app doesn't appear functional at the moment, so hide it
+-        mv "$out/bin/app" "$out/bin/.ollama-app"
+-      ''
+-      + lib.optionalString (enableRocm || enableCuda) ''
+-        # expose runtime libraries necessary to use the gpu
+-        wrapProgram "$out/bin/ollama" ${wrapperArgs}
+-      '';
+-
+-    ldflags = [
+-      "-s"
+-      "-w"
+-      "-X=github.com/ollama/ollama/version.Version=${version}"
+-      "-X=github.com/ollama/ollama/server.mode=release"
+-    ];
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=github.com/ollama/ollama/version.Version=${version}"
++    "-X=github.com/ollama/ollama/server.mode=release"
++  ];
+ 
+-    passthru.tests =
+-      {
+-        inherit ollama;
+-        version = testers.testVersion {
+-          inherit version;
+-          package = ollama;
+-        };
+-      }
+-      // lib.optionalAttrs stdenv.isLinux {
+-        inherit ollama-rocm ollama-cuda;
+-        service = nixosTests.ollama;
+-        service-cuda = nixosTests.ollama-cuda;
+-        service-rocm = nixosTests.ollama-rocm;
++  passthru.tests =
++    {
++      inherit ollama;
++      version = testers.testVersion {
++        inherit version;
++        package = ollama;
+       };
+-
+-    meta = {
+-      description =
+-        "Get up and running with large language models locally"
+-        + lib.optionalString rocmRequested ", using ROCm for AMD GPU acceleration"
+-        + lib.optionalString cudaRequested ", using CUDA for NVIDIA GPU acceleration";
+-      homepage = "https://github.com/ollama/ollama";
+-      changelog = "https://github.com/ollama/ollama/releases/tag/v${version}";
+-      license = licenses.mit;
+-      platforms = if (rocmRequested || cudaRequested) then platforms.linux else platforms.unix;
+-      mainProgram = "ollama";
+-      maintainers = with maintainers; [
+-        abysssol
+-        dit7ya
+-        elohmeier
+-        roydubnium
+-      ];
++    }
++    // lib.optionalAttrs stdenv.isLinux {
++      inherit ollama-rocm ollama-cuda;
++      service = nixosTests.ollama;
++      service-cuda = nixosTests.ollama-cuda;
++      service-rocm = nixosTests.ollama-rocm;
+     };
+-  }
+-)
++
++  meta = {
++    description =
++      "Get up and running with large language models locally"
++      + lib.optionalString rocmRequested ", using ROCm for AMD GPU acceleration"
++      + lib.optionalString cudaRequested ", using CUDA for NVIDIA GPU acceleration";
++    homepage = "https://github.com/ollama/ollama";
++    changelog = "https://github.com/ollama/ollama/releases/tag/v${version}";
++    license = licenses.mit;
++    platforms = if (rocmRequested || cudaRequested) then platforms.linux else platforms.unix;
++    mainProgram = "ollama";
++    maintainers = with maintainers; [
++      abysssol
++      dit7ya
++      elohmeier
++      roydubnium
++    ];
++  };
++}

@@ -1,51 +1,89 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bundler: 2.5.16 -> 2.5.21, ruby.rubygems: 3.5.16 -> 3.5.21
-Date: Wed, 18 Sep 2024 19:07:18 +0000
-Message-ID: <342863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ruby.rubygems: 3.5.16 -> 3.5.21
+Date: Wed, 18 Sep 2024 19:07:19 +0000
+Message-ID: <342863.patch.c9aedc90732a@nixpkgs.nixlore.dev>
+In-Reply-To: <342863@nixpkgs.nixlore.dev>
+References: <342863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342863/commits/c9aedc90732abf9d548a04b59fed5ff14f1299c3
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-* Rubygems 3.5.21 : https://github.com/rubygems/rubygems/compare/v3.5.16...v3.5.21
-* Rubygems : removed 0004-delete-binstub-lock-file.patch with [upstream fix](https://github.com/rubygems/rubygems/pull/8022/files)
-* Bundler : 2.5.21 https://github.com/rubygems/rubygems/compare/bundler-v2.5.16...bundler-v2.5.21
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/rubygems/rubygems/releases/tag/v3.5.21
+https://github.com/rubygems/rubygems/compare/v3.5.16...v3.5.21
 ---
+ .../0004-delete-binstub-lock-file.patch       | 36 -------------------
+ .../interpreters/ruby/rubygems/default.nix    |  5 ++-
+ 2 files changed, 2 insertions(+), 39 deletions(-)
+ delete mode 100644 pkgs/development/interpreters/ruby/rubygems/0004-delete-binstub-lock-file.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342863
-base-commit: f197602956be5643f5041abd0b7fb38fd7aed22a
+diff --git a/pkgs/development/interpreters/ruby/rubygems/0004-delete-binstub-lock-file.patch b/pkgs/development/interpreters/ruby/rubygems/0004-delete-binstub-lock-file.patch
+deleted file mode 100644
+index 91f221e19680..000000000000
+--- a/pkgs/development/interpreters/ruby/rubygems/0004-delete-binstub-lock-file.patch
++++ /dev/null
+@@ -1,36 +0,0 @@
+-A change introduced in PR https://github.com/rubygems/rubygems/pull/7797
+-does not delete the binstub lock files after the binstub file is created.
+-
+-This change was introduced in rubygems 3.5.15,
+-and this version causes Hydra builds to fail, in particular mastodon.
+-
+-A resolution is delete these binstub lock files after the binstub file is created
+-to prevent lock files from ending up in the bin folders of the various derivations
+-which will cause the build to fail.
+-
+----
+-diff --git a/bundler/lib/bundler/rubygems_ext.rb b/bundler/lib/bundler/rubygems_ext.rb
+-index 503959bba7..603b30e277 100644
+---- a/bundler/lib/bundler/rubygems_ext.rb
+-+++ b/bundler/lib/bundler/rubygems_ext.rb
+-@@ -47,6 +47,8 @@ def self.open_file_with_flock(path, &block)
+-         else
+-           File.open(path, flags, &block)
+-         end
+-+      ensure
+-+        FileUtils.rm_f(path) if File.exist?(path)
+-       end
+-     end
+-   end
+-diff --git a/lib/rubygems.rb b/lib/rubygems.rb
+-index 569041f3d7..bcc95ae85c 100644
+---- a/lib/rubygems.rb
+-+++ b/lib/rubygems.rb
+-@@ -796,6 +796,8 @@ def self.open_file_with_flock(path, &block)
+-       else
+-         open_file(path, flags, &block)
+-       end
+-+    ensure
+-+      FileUtils.rm_f(path) if File.exist?(path)
+-     end
+-   end
+diff --git a/pkgs/development/interpreters/ruby/rubygems/default.nix b/pkgs/development/interpreters/ruby/rubygems/default.nix
+index 9fbfdb59fb07..68e404be0ea8 100644
+--- a/pkgs/development/interpreters/ruby/rubygems/default.nix
++++ b/pkgs/development/interpreters/ruby/rubygems/default.nix
+@@ -7,18 +7,17 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "rubygems";
+-  version = "3.5.16";
++  version = "3.5.21";
+ 
+   src = fetchurl {
+     url = "https://rubygems.org/rubygems/rubygems-${version}.tgz";
+-    hash = "sha256-f9EN6eXpMzIbYrjxGUJWrmRwO6JUHKuR7DEkSgGNkBI=";
++    hash = "sha256-lZs+SIaYaXXYXQsCEXeQiD5TuNBRUp326s/mR0XvMWA=";
+   };
+ 
+   patches = [
+     ./0001-add-post-extract-hook.patch
+     ./0002-binaries-with-env-shebang.patch
+     ./0003-gem-install-default-to-user.patch
+-    ./0004-delete-binstub-lock-file.patch
+   ];
+ 
+   installPhase = ''

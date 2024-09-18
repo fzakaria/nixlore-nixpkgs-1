@@ -1,20 +1,23 @@
-From: "bonds" <bonds@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: vudials
-Date: Mon, 16 Sep 2024 20:03:45 +0000
-Message-ID: <330540.c2353808696@nixpkgs.nixlore.dev>
-In-Reply-To: <330540@nixpkgs.nixlore.dev>
-References: <330540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchgit: add git signature verification
+Date: Wed, 18 Sep 2024 08:57:50 +0000
+Message-ID: <330457.rc1764667250@nixpkgs.nixlore.dev>
+In-Reply-To: <330457.patch.075850d3be5d@nixpkgs.nixlore.dev>
+References: <330457@nixpkgs.nixlore.dev> <330457.patch.075850d3be5d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330540#issuecomment-2353808696
-X-GitHub-Login: bonds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330457#discussion_r1764667250
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've got vudials working as [a nix package](https://github.com/bonds/dotfiles/blob/main/.config/nix/pkgs/vuserver/default.nix) now. And then that's wrapped in a [nixos service](https://github.com/bonds/dotfiles/blob/main/.config/nix/nixos/vuserver.nix) to make it easy to get running. Then there are [a few lines](https://github.com/bonds/dotfiles/blob/main/.config/nix/nixos/vuserver.nix) in my configuration.nix to install the stuff and enable the service.
+> diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
+> @@ -94,6 +99,9 @@ stdenvNoCC.mkDerivation {
+>      export HOME=$PWD
+>    '';
+>  
+> +  # if verifyTag enabled assume rev to be a tag and include it in the .git directory
+> +  NIX_PREFETCH_GIT_CHECKOUT_HOOK = if verifyTag then ''clean_git -C "$dir" fetch origin "refs/tags/$rev:refs/tags/$rev"'' else null;
 
-Next I need to:
-
-* move my api key to a secrets manager and rotate it since its public now ;)
-* refactor the monitoring script so it can be configured without coding
+FWIW, it's not uncommon for `rev` to already include the `refs/tags/` prefix.

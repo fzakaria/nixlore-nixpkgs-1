@@ -1,77 +1,49 @@
-From: "Rodney Lorrimar" <dev@rodney.id.au>
+From: "hellodword" <hellodword@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] haskellPackages.gi-gtk: Re-enable parallel building
-Date: Wed, 18 Sep 2024 05:01:49 +0000
-Message-ID: <342719.patch.f1b36efefd50@nixpkgs.nixlore.dev>
-In-Reply-To: <342719@nixpkgs.nixlore.dev>
-References: <342719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sing-box: 1.9.4 -> 1.9.5
+Date: Wed, 18 Sep 2024 05:10:09 +0000
+Message-ID: <342720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342719/commits/f1b36efefd5070c16fdc4619b188334cb305c465
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342720
+X-GitHub-Login: hellodword
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The GHC bug isn't fixed, but there has been a workaround added to
-haskell-gi 0.26.10 to avoid triggering the problem.
+## Description of changes
 
-1. https://gitlab.haskell.org/ghc/ghc/-/issues/23392
-2. https://hackage.haskell.org/package/haskell-gi-0.26.10/changelog
+https://github.com/SagerNet/sing-box/compare/v1.9.4...v1.9.5
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix | 3 ---
- pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix | 2 --
- pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix  | 3 ---
- pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix  | 3 ---
- 4 files changed, 11 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
-index e0ca8e9e442d..972cbc4c7e03 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
-@@ -54,9 +54,6 @@ self: super: {
-   unix = null;
-   xhtml = null;
- 
--  # https://gitlab.haskell.org/ghc/ghc/-/issues/23392
--  gi-gtk = disableParallelBuilding super.gi-gtk;
--
-   #
-   # Version upgrades
-   #
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
-index 068e18c880ce..adc189630620 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
-@@ -52,6 +52,4 @@ self: super: {
-   unix = null;
-   xhtml = null;
- 
--  # https://gitlab.haskell.org/ghc/ghc/-/issues/23392
--  gi-gtk = disableParallelBuilding super.gi-gtk;
- }
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-index f893846cab2d..b6485a111b20 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-@@ -107,9 +107,6 @@ self: super: {
-     package-version             # doctest <0.21, tasty-hedgehog <1.4
-   ;
- 
--  # Avoid triggering an issue in ghc-9.6.2
--  gi-gtk = disableParallelBuilding super.gi-gtk;
--
-   # Pending text-2.0 support https://github.com/gtk2hs/gtk2hs/issues/327
-   gtk = doJailbreak super.gtk;
- 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-index 712ea1bbf578..7e89ea668e02 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-@@ -145,7 +145,4 @@ self: super: {
-     sha256 = "sha256-umjwgdSKebJdRrXjwHhsi8HBqotx1vFibY9ttLkyT/0=";
-   }) super.reflex;
- 
--  # https://gitlab.haskell.org/ghc/ghc/-/issues/23392
--  gi-gtk = disableParallelBuilding super.gi-gtk;
--
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/342720
+base-commit: e5074dffb4fe66f9cc033da0864bd3c82523af43

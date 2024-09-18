@@ -1,20 +1,17 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vim-jjdescription: init at 2024-05-28
-Date: Wed, 18 Sep 2024 13:00:36 +0000
-Message-ID: <342768.c2358407873@nixpkgs.nixlore.dev>
-In-Reply-To: <342768@nixpkgs.nixlore.dev>
-References: <342768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/39] [Backport release-24.05] telegram-desktop: 5.1.7 -> 5.6.3, _64gram: 1.1.22 -> 1.1.43
+Date: Wed, 18 Sep 2024 13:02:33 +0000
+Message-ID: <342783.c2358412359@nixpkgs.nixlore.dev>
+In-Reply-To: <342783@nixpkgs.nixlore.dev>
+References: <342783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342768#issuecomment-2358407873
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342783#issuecomment-2358412359
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 342768` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Tested on x86_64-linux with wayland and it segfaults with
 
-  2 packages built:
-
-- vimPlugins.vim-jjdescription
-- vimPluginsUpdater
+Is this on a 24.05 or unstable machine?

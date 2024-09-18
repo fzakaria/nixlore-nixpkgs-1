@@ -1,56 +1,51 @@
 From: "Florian Franzen" <Florian.Franzen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] python312Packages.py-evm: init at 0.10.1-beta.2
-Date: Wed, 18 Sep 2024 08:02:07 +0000
-Message-ID: <342749.patch.852771e1d7f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] python312Packages.eth-tester: init at 0.12.0-beta.1
+Date: Wed, 18 Sep 2024 08:02:08 +0000
+Message-ID: <342749.patch.9c7260a90d0e@nixpkgs.nixlore.dev>
 In-Reply-To: <342749@nixpkgs.nixlore.dev>
 References: <342749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342749/commits/852771e1d7f7fff58b726827d60b2100f82a2c14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342749/commits/9c7260a90d0e33bf2ce7628d1e0ed6cae08c3c6b
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/py-evm/default.nix         | 76 +++++++++++++++++++
+ .../python-modules/eth-tester/default.nix     | 71 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 78 insertions(+)
- create mode 100644 pkgs/development/python-modules/py-evm/default.nix
+ 2 files changed, 73 insertions(+)
+ create mode 100644 pkgs/development/python-modules/eth-tester/default.nix
 
-diff --git a/pkgs/development/python-modules/py-evm/default.nix b/pkgs/development/python-modules/py-evm/default.nix
+diff --git a/pkgs/development/python-modules/eth-tester/default.nix b/pkgs/development/python-modules/eth-tester/default.nix
 new file mode 100644
-index 000000000000..36c088f9ba82
+index 000000000000..a2c51218b9a4
 --- /dev/null
-+++ b/pkgs/development/python-modules/py-evm/default.nix
-@@ -0,0 +1,76 @@
++++ b/pkgs/development/python-modules/eth-tester/default.nix
+@@ -0,0 +1,71 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++  fetchpatch2,
 +  pythonOlder,
-+  cached-property,
-+  ckzg,
-+  eth-bloom,
-+  eth-hash,
++  eth-abi,
++  eth-account,
 +  eth-keys,
-+  eth-typing,
 +  eth-utils,
-+  factory-boy,
-+  hypothesis,
-+  lru-dict,
 +  pydantic,
 +  pytestCheckHook,
 +  pytest-xdist,
-+  py-ecc,
++  py-evm,
 +  rlp,
-+  trie,
++  semantic-version,
 +  setuptools,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "py-evm";
-+  version = "0.10.1-beta.2";
++  pname = "eth-tester";
++  version = "0.12.0-beta.1";
 +
 +  pyproject = true;
 +
@@ -58,58 +53,58 @@ index 000000000000..36c088f9ba82
 +
 +  src = fetchFromGitHub {
 +    owner = "ethereum";
-+    repo = "py-evm";
++    repo = "eth-tester";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-2BWMen/6ZcL1/SgGP0XcrTC63+LEjZO7Ogb3anhavsE=";
++    hash = "sha256-+ioPVADdslAUgmsaiA8hXYWxl0oAcpOPzl/fnwq1f8M=";
 +  };
++
++  patches = [
++    (fetchpatch2 {
++      # Under review: https://github.com/ethereum/eth-tester/pull/298
++      name = "fix-estimate_gas.patch";
++      url = "https://github.com/ethereum/eth-tester/commit/c05cd11d33206ba752d4a44fae57311a6933c27f.patch";
++      hash = "sha256-GbZurgrlKV8fvHKqwL6zjfYyTZ2OWMu6YXMMMboIdN0=";
++    })
++  ];
 +
 +  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    cached-property
-+    ckzg
-+    eth-bloom
++    eth-abi
++    eth-account
 +    eth-keys
-+    eth-typing
 +    eth-utils
-+    lru-dict
-+    py-ecc
++    pydantic
 +    rlp
-+    trie
++    semantic-version
 +  ];
 +
 +  nativeCheckInputs = [
-+    factory-boy
-+    hypothesis
 +    pytestCheckHook
 +    pytest-xdist
-+  ] ++ eth-hash.optional-dependencies.pycryptodome;
++    py-evm
++  ];
 +
-+  # side-effect: runs pip online check and is blocked by sandbox
-+  disabledTests = [ "test_install_local_wheel" ];
-+
-+  # json-fixtures require fixture submodule and execution spec
-+  disabledTestPaths = [ "tests/json-fixtures" ];
-+
-+  pythonImportsCheck = [ "eth" ];
++  pythonImportsCheck = [ "eth_tester" ];
 +
 +  meta = {
-+    description = "A Python implementation of the Ethereum Virtual Machine.";
-+    homepage = "https://github.com/ethereum/py-evm";
++    changelog = "https://github.com/ethereum/eth-tester/blob/v${version}/CHANGELOG.rst";
++    description = "Tool suite for testing ethereum applications";
++    homepage = "https://github.com/ethereum/eth-tester";
 +    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.FlorianFranzen ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 99078101174c..bfbc970f0ae4 100644
+index bfbc970f0ae4..9e2c0f6ef420 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9115,6 +9115,8 @@ self: super: with self; {
+@@ -4105,6 +4105,8 @@ self: super: with self; {
  
-   py-eth-sig-utils = callPackage ../development/python-modules/py-eth-sig-utils { };
+   eth-rlp = callPackage ../development/python-modules/eth-rlp { };
  
-+  py-evm = callPackage ../development/python-modules/py-evm { };
++  eth-tester = callPackage ../development/python-modules/eth-tester { };
 +
-   py-expression-eval = callPackage ../development/python-modules/py-expression-eval { };
+   eth-typing = callPackage ../development/python-modules/eth-typing { };
  
-   py-machineid = callPackage ../development/python-modules/py-machineid { };
+   eth-utils = callPackage ../development/python-modules/eth-utils { };

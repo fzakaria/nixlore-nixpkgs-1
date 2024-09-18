@@ -1,15 +1,20 @@
-From: "pksunkara" <pksunkara@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pgx_ulid: init at 0.1.5
-Date: Wed, 18 Sep 2024 08:33:35 +0000
-Message-ID: <312398.c2357840858@nixpkgs.nixlore.dev>
-In-Reply-To: <312398@nixpkgs.nixlore.dev>
-References: <312398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ifcopenshell: 240611 -> 0.7.10, fix build and activate most tests
+Date: Wed, 18 Sep 2024 12:36:56 +0000
+Message-ID: <312381.c2358355677@nixpkgs.nixlore.dev>
+In-Reply-To: <312381@nixpkgs.nixlore.dev>
+References: <312381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312398#issuecomment-2357840858
-X-GitHub-Login: pksunkara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312381#issuecomment-2358355677
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's blocking this from being merged? Who needs to approve?
+Result of `nixpkgs-review pr 312381` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python311Packages.ifcopenshell
+- python312Packages.ifcopenshell

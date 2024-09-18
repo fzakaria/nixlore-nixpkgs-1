@@ -1,50 +1,157 @@
-From: "nydragon" <nydragon@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/pulseview: init module
-Date: Wed, 18 Sep 2024 20:23:58 +0000
-Message-ID: <342878@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] limo: init at 1.0.8.2
+Date: Wed, 18 Sep 2024 20:23:59 +0000
+Message-ID: <342877.patch.b5711fd002a7@nixpkgs.nixlore.dev>
+In-Reply-To: <342877@nixpkgs.nixlore.dev>
+References: <342877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342878
-X-GitHub-Login: nydragon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342877/commits/b5711fd002a7dcb5b0c452602e4692d9028d9982
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-Pulseview needs the libsigrok udev rules to be installed, this module removes the need for the end-user to think about this dependency.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/limo/package.nix        | 82 +++++++++++++++++++++++++
+ pkgs/by-name/li/limo/remove-unrar.patch | 42 +++++++++++++
+ 2 files changed, 124 insertions(+)
+ create mode 100644 pkgs/by-name/li/limo/package.nix
+ create mode 100644 pkgs/by-name/li/limo/remove-unrar.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342878
-base-commit: c5f8679c508c1ea2adb10ce325bdce46e48a82a2
+diff --git a/pkgs/by-name/li/limo/package.nix b/pkgs/by-name/li/limo/package.nix
+new file mode 100644
+index 000000000000..81fbb5743cba
+--- /dev/null
++++ b/pkgs/by-name/li/limo/package.nix
+@@ -0,0 +1,82 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++
++  cmake,
++  pkg-config,
++
++  jsoncpp,
++  libarchive,
++  libcpr,
++  libloot,
++  pugixml,
++
++  libsForQt5,
++
++  withUnrar ? true,
++  unrar, # has an unfree license
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "limo";
++  version = "1.0.8.2";
++
++  src = fetchFromGitHub {
++    owner = "limo-app";
++    repo = "limo";
++    rev = "refs/tags/v${finalAttrs.version}";
++    hash = "sha256-6rv1IjWb/nrymd57CtrlAjX2KfMYlYNnfiodiRAJ1Ok=";
++  };
++
++  patches = lib.optionals (!withUnrar) [
++    # remove `unrar` as fallback when libarchive fails
++    ./remove-unrar.patch
++  ];
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    libsForQt5.wrapQtAppsHook
++  ];
++
++  buildInputs =
++    [
++      jsoncpp
++      libarchive
++      libcpr
++      libloot
++      pugixml
++
++      libsForQt5.qtbase
++      libsForQt5.qtsvg
++      libsForQt5.qtwayland
++    ]
++    ++ lib.optionals withUnrar [
++      unrar
++    ];
++
++  cmakeFlags =
++    [
++      (lib.cmakeFeature "LIMO_INSTALL_PREFIX" (placeholder "out"))
++      (lib.cmakeBool "USE_SYSTEM_LIBUNRAR" true)
++    ]
++    ++ lib.optionals (!withUnrar) [
++      (lib.cmakeFeature "LIBUNRAR_PATH" "")
++      (lib.cmakeFeature "LIBUNRAR_INCLUDE_DIR" "")
++    ];
++
++  meta = {
++    description = "General purpose mod manager with support for the NexusMods API and LOOT";
++    homepage = "https://github.com/limo-app/limo";
++    license = lib.licenses.gpl3Plus;
++    mainProgram = "Limo";
++    maintainers = with lib.maintainers; [
++      tomasajt
++      MattSturgeon
++    ];
++    platforms = lib.platforms.linux;
++  };
++})
+diff --git a/pkgs/by-name/li/limo/remove-unrar.patch b/pkgs/by-name/li/limo/remove-unrar.patch
+new file mode 100644
+index 000000000000..7e6373eecf28
+--- /dev/null
++++ b/pkgs/by-name/li/limo/remove-unrar.patch
+@@ -0,0 +1,42 @@
++diff --git a/src/core/installer.cpp b/src/core/installer.cpp
++index ea384a8..aab8be0 100644
++--- a/src/core/installer.cpp
+++++ b/src/core/installer.cpp
++@@ -7,7 +7,6 @@
++ #include <ranges>
++ #include <regex>
++ #define _UNIX
++-#include <dll.hpp>
++ 
++ namespace sfs = std::filesystem;
++ namespace pu = path_utils;
++@@ -35,6 +34,8 @@ void Installer::extract(const sfs::path& source_path,
++   }
++   catch(CompressionError& error)
++   {
+++    throw error;
+++    /*
++     std::string extension = source_path.extension().string();
++     std::transform(extension.begin(),
++                    extension.end(),
++@@ -48,6 +49,7 @@ void Installer::extract(const sfs::path& source_path,
++     }
++     else
++       throw error;
+++    */
++   }
++   for(const auto& dir_entry : sfs::recursive_directory_iterator(dest_path))
++   {
++@@ -428,6 +430,7 @@ void Installer::extractWithProgress(const sfs::path& source_path,
++   sfs::current_path(working_dir);
++ }
++ 
+++/*
++ void Installer::extractRarArchive(const sfs::path& source_path, const sfs::path& dest_path)
++ {
++   log(Log::LOG_DEBUG, "Using fallback rar extraction");
++@@ -459,3 +462,4 @@ void Installer::extractRarArchive(const sfs::path& source_path, const sfs::path&
++     throw CompressionError("Failed to extract RAR archive.");
++   RARCloseArchive(hArcData);
++ }
+++*/

@@ -1,31 +1,19 @@
-From: "myclevorname" <myclevorname@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grim: adopt and refactor
-Date: Wed, 18 Sep 2024 22:39:13 +0000
-Message-ID: <342840.c2359571718@nixpkgs.nixlore.dev>
-In-Reply-To: <342840@nixpkgs.nixlore.dev>
-References: <342840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cyclonedx-python-lib: 7.6.0 -> 7.6.1
+Date: Wed, 18 Sep 2024 22:39:32 +0000
+Message-ID: <342823.r2313968203@nixpkgs.nixlore.dev>
+In-Reply-To: <342823@nixpkgs.nixlore.dev>
+References: <342823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342840#issuecomment-2359571718
-X-GitHub-Login: myclevorname
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342823#pullrequestreview-2313968203
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 342840` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  13 packages built:
+Change looks good to me.
 
-- CuboCore.coretoppings
-- farge
-- grim
-- grimblast
-- gscreenshot
-- gscreenshot.dist
-- hyprshot
-- sway-contrib.grimshot
-- sway-contrib.grimshot.man
-- swaylock-fancy
-- watershot
-- wl-color-picker
-- xdg-desktop-portal-wlr
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

@@ -1,67 +1,22 @@
-From: "abysssol" <abysssol@pm.me>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ollama: add cuda libs to wrapper's `LD_LIBRARY_PATH`
-Date: Wed, 18 Sep 2024 00:29:04 +0000
-Message-ID: <342685.patch.d6f49d606822@nixpkgs.nixlore.dev>
-In-Reply-To: <342685@nixpkgs.nixlore.dev>
-References: <342685@nixpkgs.nixlore.dev>
+Subject: Re: Package: go-neb: it's been discontinued
+Date: Wed, 18 Sep 2024 00:41:56 +0000
+Message-ID: <342663.c2357263510@nixpkgs.nixlore.dev>
+In-Reply-To: <342663@nixpkgs.nixlore.dev>
+References: <342663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342685/commits/d6f49d6068228a353f2a846c7fdd0dc249891c20
-X-GitHub-Login: abysssol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342663#issuecomment-2357263510
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ol/ollama/package.nix | 21 +++++++++++----------
- 1 file changed, 11 insertions(+), 10 deletions(-)
+Yes, im also still looking into alternatives exactly for those notifcations and will have to migrate one deployment. :sweat_smile:
 
-diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-index 0bd1defc3b72..d11e06833efc 100644
---- a/pkgs/by-name/ol/ollama/package.nix
-+++ b/pkgs/by-name/ol/ollama/package.nix
-@@ -79,13 +79,16 @@ let
-     paths = rocmLibs ++ [ rocmClang ];
-   };
- 
-+  cudaLibs = [
-+    cudaPackages.cuda_cudart
-+    cudaPackages.libcublas
-+    cudaPackages.cuda_cccl
-+  ];
-   cudaToolkit = buildEnv {
-     name = "cuda-merged";
--    paths = [
--      (lib.getBin (cudaPackages.cuda_nvcc.__spliced.buildHost or cudaPackages.cuda_nvcc))
--      (lib.getLib cudaPackages.cuda_cudart)
-+    paths = map lib.getLib cudaLibs ++ [
-       (lib.getOutput "static" cudaPackages.cuda_cudart)
--      (lib.getLib cudaPackages.libcublas)
-+      (lib.getBin (cudaPackages.cuda_nvcc.__spliced.buildHost or cudaPackages.cuda_nvcc))
-     ];
-   };
- 
-@@ -107,6 +110,9 @@ let
-     ++ lib.optionals enableRocm [
-       "--suffix LD_LIBRARY_PATH : '${rocmPath}/lib'"
-       "--set-default HIP_PATH '${rocmPath}'"
-+    ]
-+    ++ lib.optionals enableCuda [
-+      "--suffix LD_LIBRARY_PATH : '${lib.makeLibraryPath (map lib.getLib cudaLibs)}'"
-     ];
-   wrapperArgs = builtins.concatStringsSep " " wrapperOptions;
- 
-@@ -141,12 +147,7 @@ goBuild {
- 
-   buildInputs =
-     lib.optionals enableRocm (rocmLibs ++ [ libdrm ])
--    ++ lib.optionals enableCuda [
--      cudaToolkit
--      cudaPackages.cuda_cudart
--      cudaPackages.cuda_cccl
--      cudaPackages.libcublas
--    ]
-+    ++ lib.optionals enableCuda cudaLibs
-     ++ lib.optionals stdenv.isDarwin metalFrameworks;
- 
-   patches = [
+There is [matrix-hook](https://github.com/pinpox/matrix-hook) ([nixpkgs](https://github.com/NixOS/nixpkgs/blob/95865f4ea75d70bdcb2a3733c58b7fc564cb87be/pkgs/by-name/ma/matrix-hook/package.nix)) as seen in [nix-community/infra](https://github.com/nix-community/infra/blob/1bbe18abd8e04053bf14ddfacd78653c14227f10/modules/nixos/monitoring/matrix-hook.nix#L14-L36). It has fewer dependencies but it also doen't look too actively developed (the dependencies are around a year old (the last go-neb bump was ~two years ago so it's at least a bit newer)).
+
+
+Then there is the in the discontinuation announcement mentioned [matrix-hookshot](https://github.com/matrix-org/matrix-hookshot) ([nixpkgs](https://github.com/NixOS/nixpkgs/blob/1b8c065923d84726d8c9bbbdf7842fad9e05aab1/pkgs/servers/matrix-synapse/matrix-hookshot/default.nix)). It covers more of what go-neb does/did and apparently also has [some support for alertmanager](https://github.com/matrix-org/matrix-hookshot/blob/2763801d1b677a5a66ee5f1a3b822772c50fce11/contrib/jsTransformationFunctions/alertmanager.js). Edit: Looking at it closer i'm not really a fan of the hardcoded format of the message.
+
+Don't know if there are other alternatives.

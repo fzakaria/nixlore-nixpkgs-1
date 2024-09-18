@@ -1,16 +1,17 @@
-From: "sabsare" <sabsare@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Garage garage.settings.data_dir not accepting attribute set
-Date: Wed, 18 Sep 2024 09:34:48 +0000
-Message-ID: <342761.c2357972428@nixpkgs.nixlore.dev>
-In-Reply-To: <342761@nixpkgs.nixlore.dev>
-References: <342761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.dosbox-pure: unstable-2024-08-25 -> unstable-2024-09-16
+Date: Wed, 18 Sep 2024 09:43:39 +0000
+Message-ID: <342735.r2312182959@nixpkgs.nixlore.dev>
+In-Reply-To: <342735@nixpkgs.nixlore.dev>
+References: <342735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342761#issuecomment-2357972428
-X-GitHub-Login: sabsare
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342735#pullrequestreview-2312182959
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#https://github.com/NixOS/nixpkgs/pull/312771
-Looks like doesn't apply, maybe should tinker a bit on my own
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

@@ -1,54 +1,54 @@
 From: "Rodney Lorrimar" <dev@rodney.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] haskellPackages.vivid: Fix build with a small patch
-Date: Wed, 18 Sep 2024 08:24:45 +0000
-Message-ID: <342755.patch.9bdc0e46de58@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] haskellPackages.gi-gtk-declarative: Fix build
+Date: Wed, 18 Sep 2024 08:24:46 +0000
+Message-ID: <342755.patch.40f1e8f5e78e@nixpkgs.nixlore.dev>
 In-Reply-To: <342755@nixpkgs.nixlore.dev>
 References: <342755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342755/commits/9bdc0e46de58e171d7fe6fa436a3e522bea3171f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342755/commits/40f1e8f5e78e9b31bf45dc8755f1ed1fedceb13c
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some library dependency must have stopped re-exporting 'void', so now
-it needs an extra import line.
-
-This package doesn't have any VCS repo.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 8 ++++++++
- .../haskell-modules/configuration-hackage2nix/broken.yaml | 1 -
- 2 files changed, 8 insertions(+), 1 deletion(-)
+ .../haskell-modules/configuration-common.nix         | 12 +++++++++---
+ .../configuration-hackage2nix/broken.yaml            |  1 -
+ 2 files changed, 9 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index e15e23d1f6c7..07c645b25efd 100644
+index 07c645b25efd..d5cbfa83e065 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1997,6 +1997,14 @@ self: super: {
-   # Test suite fails, upstream not reachable for simple fix (not responsive on github)
-   vivid-osc = dontCheck super.vivid-osc;
-   vivid-supercollider = dontCheck super.vivid-supercollider;
-+  vivid = overrideCabal (drv: assert drv.version == "0.5.2.0"; {
-+    # 2024-10-18: Some library dependency must have stopped
-+    # re-exporting 'void', so now it needs an extra import line.
-+    # Fixed in 0.5.2.1.
-+    postPatch = ''
-+      sed -i '/) where/a import Control.Monad (void)' Vivid/GlobalState.hs
-+    '';
-+  }) super.vivid;
+@@ -2225,9 +2225,15 @@ self: super: {
+   # https://github.com/merijn/paramtree/issues/4
+   paramtree = dontCheck super.paramtree;
  
-   # Test suite does not compile.
-   feed = dontCheck super.feed;
+-  # Too strict version bounds on haskell-gi
+-  # https://github.com/owickstrom/gi-gtk-declarative/issues/100
+-  gi-gtk-declarative = doJailbreak super.gi-gtk-declarative;
++  # 2024-09-18: Make compatible with haskell-gi 0.26.10
++  # https://github.com/owickstrom/gi-gtk-declarative/pull/118
++  gi-gtk-declarative = overrideCabal (drv: assert drv.version == "0.7.1"; {
++    jailbreak = true;
++    postPatch = ''
++      sed -i '1 i {-# LANGUAGE FlexibleContexts #-}' \
++        src/GI/Gtk/Declarative/Widget/Conversions.hs
++    '';
++  }) super.gi-gtk-declarative;
+   gi-gtk-declarative-app-simple = doJailbreak super.gi-gtk-declarative-app-simple;
+ 
+   gi-gtk_4 = self.gi-gtk_4_0_9;
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index df749279e85b..80d4d50909d2 100644
+index 80d4d50909d2..04abec6bafa9 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -6496,7 +6496,6 @@ broken-packages:
-   - visibility # failure in job https://hydra.nixos.org/build/233206672 at 2023-09-02
-   - visual-prof # failure in job https://hydra.nixos.org/build/233250080 at 2023-09-02
-   - vitrea # failure in job https://hydra.nixos.org/build/233252038 at 2023-09-02
--  - vivid # failure in job https://hydra.nixos.org/build/252716916 at 2024-03-16
-   - vk-aws-route53 # failure in job https://hydra.nixos.org/build/233250126 at 2023-09-02
-   - VKHS # failure in job https://hydra.nixos.org/build/233246557 at 2023-09-02
-   - vowpal-utils # failure in job https://hydra.nixos.org/build/233251505 at 2023-09-02
+@@ -2051,7 +2051,6 @@ broken-packages:
+   - gi-gio-hs-list-model # failure in job https://hydra.nixos.org/build/233241640 at 2023-09-02
+   - gi-gstapp # failure in job https://hydra.nixos.org/build/253686159 at 2024-03-31
+   - gi-gsttag # failure in job https://hydra.nixos.org/build/233197576 at 2023-09-02
+-  - gi-gtk-declarative # failure in job https://hydra.nixos.org/build/233217494 at 2023-09-02
+   - gi-gtksheet # failure in job https://hydra.nixos.org/build/233211386 at 2023-09-02
+   - gi-gtksource # failure in job https://hydra.nixos.org/build/233215342 at 2023-09-02
+   - gi-ibus # failure in job https://hydra.nixos.org/build/233220272 at 2023-09-02

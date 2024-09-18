@@ -1,93 +1,66 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python312Packages.magicgui: 0.5.1 -> 0.9.1
-Date: Wed, 18 Sep 2024 03:16:58 +0000
-Message-ID: <342707.patch.80176cfbe29d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python312Packages.napari-npe2: 0.7.2-unstable-2023-10-20 -> 0.7.7
+Date: Wed, 18 Sep 2024 03:16:59 +0000
+Message-ID: <342707.patch.bd7f178cad99@nixpkgs.nixlore.dev>
 In-Reply-To: <342707@nixpkgs.nixlore.dev>
 References: <342707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342707/commits/80176cfbe29d6bec1285ff8b93aa63cffe09b2e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342707/commits/bd7f178cad994799380845542fd5e0abe0824881
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pyapp-kit/magicgui/compare/refs/tags/v0.5.1...v0.9.1
-
-Changelog: https://github.com/pyapp-kit/magicgui/blob/v0.9.1/CHANGELOG.md
 ---
- .../python-modules/magicgui/default.nix       | 36 ++++++++++++-------
- 1 file changed, 23 insertions(+), 13 deletions(-)
+ .../python-modules/napari-npe2/default.nix        | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/magicgui/default.nix b/pkgs/development/python-modules/magicgui/default.nix
-index 06476b9d9243..a996573f3078 100644
---- a/pkgs/development/python-modules/magicgui/default.nix
-+++ b/pkgs/development/python-modules/magicgui/default.nix
-@@ -1,37 +1,46 @@
- {
-   lib,
-   buildPythonPackage,
-+  docstring-parser,
-   fetchFromGitHub,
--  setuptools-scm,
-+  hatch-vcs,
-+  hatchling,
-+  napari, # a reverse-dependency, for tests
-+  psygnal,
-+  pyside2,
-   pytestCheckHook,
-+  pythonOlder,
-+  superqt,
-   typing-extensions,
--  qtpy,
--  pyside2,
--  psygnal,
--  docstring-parser,
--  napari, # a reverse-dependency, for tests
- }:
-+
+diff --git a/pkgs/development/python-modules/napari-npe2/default.nix b/pkgs/development/python-modules/napari-npe2/default.nix
+index 1affda693c99..e4f97dcd58dd 100644
+--- a/pkgs/development/python-modules/napari-npe2/default.nix
++++ b/pkgs/development/python-modules/napari-npe2/default.nix
+@@ -19,7 +19,7 @@
+ 
  buildPythonPackage rec {
-   pname = "magicgui";
--  version = "0.5.1";
-+  version = "0.9.1";
-+  pyproject = true;
+   pname = "napari-npe2";
+-  version = "0.7.2-unstable-2023-10-20";
++  version = "0.7.7";
+   pyproject = true;
  
--  format = "pyproject";
-+  disabled = pythonOlder "3.8";
- 
+   disabled = pythonOlder "3.8";
+@@ -27,19 +27,16 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
--    owner = "napari";
-+    owner = "pyapp-kit";
-     repo = "magicgui";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-fVfBQaaT8/lUGqZRXjOPgvkC01Izb8Sxqn7RCqnW9bo=";
-+    hash = "sha256-6ye29HtGQ8iwYE2kQ1wWIBC+bzFsMZmJR4eTXWwu7+U=";
+     owner = "napari";
+     repo = "npe2";
+-    rev = "9d29e4d6dbbec75c2d36273647efd9ddfb59ded0";
+-    hash = "sha256-JLu/5pXijPdpKY2z2rREtSKPiP33Yy4viegbxUiQg7Y=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-HjMf5J1n5NKqtunRQ7cqZiTZMTNmcq5j++O03Sxwvqw=";
    };
  
--  nativeBuildInputs = [ setuptools-scm ];
--  propagatedBuildInputs = [
+-  # fix this in the next release
+-  env.SETUPTOOLS_SCM_PRETEND_VERSION = "0.7.2";
+-
+-  nativeBuildInputs = [
 +  build-system = [
-+    hatch-vcs
-+    hatchling
-+  ];
-+
-+  dependencies = [
-     typing-extensions
--    qtpy
-+    superqt
-     pyside2
-     psygnal
-     docstring-parser
+     hatchling
+     hatch-vcs
    ];
-+
-   nativeCheckInputs = [ pytestCheckHook ];
  
-   doCheck = false; # Reports "Fatal Python error"
-@@ -43,6 +52,7 @@ buildPythonPackage rec {
+-  propagatedBuildInputs = [
++  dependencies = [
+     appdirs
+     build
+     magicgui
+@@ -59,9 +56,9 @@ buildPythonPackage rec {
+ 
    meta = with lib; {
-     description = "Build GUIs from python functions, using magic.  (napari/magicgui)";
-     homepage = "https://github.com/napari/magicgui";
-+    changelog = "https://github.com/pyapp-kit/magicgui/blob/v${version}/CHANGELOG.md";
-     license = licenses.mit;
+     description = "Plugin system for napari (the image visualizer)";
+-    mainProgram = "npe2";
+     homepage = "https://github.com/napari/npe2";
+     license = licenses.bsd3;
      maintainers = with maintainers; [ SomeoneSerge ];
++    mainProgram = "npe2";
    };
+ }

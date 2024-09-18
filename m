@@ -1,49 +1,64 @@
-From: "PhilippWoelfel" <PhilippWoelfel@users.noreply.github.com>
+From: "Philipp Woelfel" <philipp.woelfel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] lltex-ls-plus: init at 17.0.1; vscode-extensions.ltex-plus.vscode-ltex-plus: init at 14.0.2
-Date: Wed, 18 Sep 2024 06:23:41 +0000
-Message-ID: <342724@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ltex-ls-plus: init at 17.0.1
+Date: Wed, 18 Sep 2024 06:23:42 +0000
+Message-ID: <342724.patch.69a3acc8ac69@nixpkgs.nixlore.dev>
+In-Reply-To: <342724@nixpkgs.nixlore.dev>
+References: <342724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342724/commits/69a3acc8ac69b10861e7c277bae038b110738adb
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-This adds `ltex-ls-plus` and `vscode-extensions.ltex-plus.vscode-ltex-plus`, see https://ltex-plus.github.io/ltex-plus/ and https://github.com/ltex-plus/vscode-ltex-plus
-It is a fork of `ltex-ls` (see https://github.com/valentjn/vscode-ltex) which seems to be unmaintained.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lt/ltex-ls-plus/package.nix | 39 ++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/lt/ltex-ls-plus/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342724
-base-commit: 36b422e53d2e6556ae17455489e0c6e36669f7fa
+diff --git a/pkgs/by-name/lt/ltex-ls-plus/package.nix b/pkgs/by-name/lt/ltex-ls-plus/package.nix
+new file mode 100644
+index 000000000000..33228df469a1
+--- /dev/null
++++ b/pkgs/by-name/lt/ltex-ls-plus/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++  makeBinaryWrapper,
++  jre_headless,
++}:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "ltex-ls-plus";
++  version = "17.0.1";
++
++  src = fetchurl {
++    url = "https://github.com/ltex-plus/${pname}/releases/download/${version}/${pname}-${version}.tar.gz";
++    sha256 = "sha256-S4d9yL4hgpdhqp6Vx87FUFqdUyj3k97QsJsGFyrDVDg=";
++  };
++
++  nativeBuildInputs = [ makeBinaryWrapper ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out
++    cp -rfv bin/ lib/ $out
++    rm -fv $out/bin/.lsp-cli.json $out/bin/*.bat
++    wrapProgram $out/bin/ltex-ls-plus --set JAVA_HOME "${jre_headless}"
++    wrapProgram $out/bin/ltex-cli-plus --set JAVA_HOME "${jre_headless}"
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    homepage = "https://ltex-plus.github.io/ltex-plus/";
++    description = "Grammar/Spell Checker Using LanguageTool with Support for LaTeX, Markdown, and Others";
++    license = licenses.mpl20;
++    maintainers = with maintainers; [ pwoelfel ];
++    platforms = jre_headless.meta.platforms;
++  };
++}

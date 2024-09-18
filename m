@@ -1,49 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pyturbojpeg: 1.7.6 -> 1.7.7
-Date: Wed, 18 Sep 2024 00:00:46 +0000
-Message-ID: <342680.patch.4d97a244ce50@nixpkgs.nixlore.dev>
-In-Reply-To: <342680@nixpkgs.nixlore.dev>
-References: <342680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnet: add packages.lock.json support
+Date: Wed, 18 Sep 2024 00:01:40 +0000
+Message-ID: <342670.c2357225456@nixpkgs.nixlore.dev>
+In-Reply-To: <342670@nixpkgs.nixlore.dev>
+References: <342670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342680/commits/4d97a244ce507e65f45c00dca7e83350b0ba373c
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342670#issuecomment-2357225456
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lilohuang/PyTurboJPEG/compare/refs/tags/v1.7.6...v1.7.7
+One thing I don't like about nuget lockfiles is how they don't work if you have per-rid dependencies. I don't know if this got fixed, but last time I used lockfiles, `dotnet restore` generated one lockfile on windows and a significantly different one on Linux, and if you tried to use windows' on Linux (or vice versa) it'd error out (don't have a Mac so didn't test on it but I'm pretty sure the same issue would arise).
 
-Changelog: https://github.com/lilohuang/PyTurboJPEG/releases/tag/v1.7.7
----
- pkgs/development/python-modules/pyturbojpeg/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyturbojpeg/default.nix b/pkgs/development/python-modules/pyturbojpeg/default.nix
-index fbf8c658ca41..eb08b2e9873e 100644
---- a/pkgs/development/python-modules/pyturbojpeg/default.nix
-+++ b/pkgs/development/python-modules/pyturbojpeg/default.nix
-@@ -12,20 +12,20 @@
- 
- buildPythonPackage rec {
-   pname = "pyturbojpeg";
--  version = "1.7.6";
-+  version = "1.7.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "lilohuang";
-     repo = "PyTurboJPEG";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-dRogPQcDKRgHDiP7fA8uRCV65cUheuF4ZQfKSd+TKd4=";
-+    hash = "sha256-JPjGZGVMZH6sDNRdV6kWsCpEjLT2aMrTy+bI4mRbdpw=";
-   };
- 
-   patches = [
-     (substituteAll {
-       src = ./lib-path.patch;
--      libturbojpeg = "${libjpeg_turbo.out}/lib/libturbojpeg${stdenv.hostPlatform.extensions.sharedLibrary}";
-+      libturbojpeg = "${lib.getLib libjpeg_turbo}/lib/libturbojpeg${stdenv.hostPlatform.extensions.sharedLibrary}";
-     })
-   ];
- 
+I don't know the utility of something like this given the really small usage of lockfiles in .NET.

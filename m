@@ -1,42 +1,86 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "Florian Franzen" <Florian.Franzen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] python312Packages.web3: 6.5.0 -> 7.2.0
-Date: Wed, 18 Sep 2024 08:01:59 +0000
-Message-ID: <342749@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] python312Packages.ckzg: init at 2.0.1
+Date: Wed, 18 Sep 2024 08:02:00 +0000
+Message-ID: <342749.patch.ce8c7f66e9e2@nixpkgs.nixlore.dev>
+In-Reply-To: <342749@nixpkgs.nixlore.dev>
+References: <342749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342749/commits/ce8c7f66e9e216c9d83889f11ef1429730dfecfc
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-This update various python libraries incl. `web3.py` and most of it underlying libraries. As this update was triggered by the current version in nixpkgs not actually being functional, thiss also enables a lot more in-depth testing as before to avoid shipping broken libs in the future.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/342749
-base-commit: 290459a475a81576a8b63bc97be7cb531bd5cca2
+ .../python-modules/ckzg/default.nix           | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ckzg/default.nix
+
+diff --git a/pkgs/development/python-modules/ckzg/default.nix b/pkgs/development/python-modules/ckzg/default.nix
+new file mode 100644
+index 000000000000..18959f5b719a
+--- /dev/null
++++ b/pkgs/development/python-modules/ckzg/default.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  fetchFromGitHub,
++  clang,
++  buildPythonPackage,
++  python,
++  pythonOlder,
++  pyyaml,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "ckzg";
++  version = "2.0.1";
++
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "ethereum";
++    repo = "c-kzg-4844";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-mpDVuAghIPplopr/mij9LSEjbVEwmZw3Agyp2DNBbNI=";
++    fetchSubmodules = true;
++  };
++
++  build-system = [ setuptools ];
++  nativeBuildInputs = [ clang ];
++
++  nativeCheckInputs = [ pyyaml ];
++  checkPhase = ''
++    runHook preCheck
++    cd bindings/python
++    ${python.interpreter} tests.py
++  '';
++
++  pythonImportsCheck = [ "ckzg" ];
++
++  meta = {
++    changelog = "https://github.com/ethereum/c-kzg-4844/releases/tag/v${version}";
++    description = "Minimal implementation of the Polynomial Commitments API for EIP-4844 and EIP-7594";
++    homepage = "https://github.com/ethereum/c-kzg-4844";
++    license = lib.licenses.asl20;
++    maintainers = [ lib.maintainers.FlorianFranzen ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4eef3a4846c0..771aef8ac86f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2266,6 +2266,8 @@ self: super: with self; {
+ 
+   ckcc-protocol = callPackage ../development/python-modules/ckcc-protocol { };
+ 
++  ckzg = callPackage ../development/python-modules/ckzg { };
++
+   clarabel = callPackage ../development/python-modules/clarabel { };
+ 
+   clarifai = callPackage ../development/python-modules/clarifai { };

@@ -1,13 +1,13 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/20] Allow redeploying to interactive tests
-Date: Wed, 18 Sep 2024 13:56:30 +0000
-Message-ID: <281331.rc1765111524@nixpkgs.nixlore.dev>
+Date: Wed, 18 Sep 2024 18:47:52 +0000
+Message-ID: <281331.rc1765545894@nixpkgs.nixlore.dev>
 In-Reply-To: <281331.rc1763329095@nixpkgs.nixlore.dev>
 References: <281331@nixpkgs.nixlore.dev> <281331.rc1763329095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281331#discussion_r1765111524
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281331#discussion_r1765545894
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,8 +20,6 @@ Content-Transfer-Encoding: 8bit
 > +    # print the info needed to update another Driver
 > +    # TODO: properly escape these arguments
 
-The only cases I can think of where this would cause a problem are
-1. if someone had a truly psychotic CWD with a newline in it.
-2. if they're doing something very weird with the test driver by passing arguments in manually **and** they're using paths with spaces (or newlines) in them.
+I guess it works then, yeah.
 
-Technically not impossible, but I would be surprised if it came up in practice. And escaping stuff means decoding it on the other end. It just adds a bunch of complexity so I didn't bother.
+If you could send a JSON instead of a custom stream, that could also simplify the reading code, and make those parts of the program easier to correlate (i.e. when browsing with `grep` or similar)

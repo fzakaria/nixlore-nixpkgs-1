@@ -1,52 +1,27 @@
-From: "Gavin John" <gavinnjohn@gmail.com>
+From: "apt-install-coffee" <apt-install-coffee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] .github: Add a "Module requests" issue template
-Date: Wed, 18 Sep 2024 03:39:44 +0000
-Message-ID: <342713.patch.b156e982136d@nixpkgs.nixlore.dev>
-In-Reply-To: <342713@nixpkgs.nixlore.dev>
-References: <342713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nfs-utils: add musl compatibility patches
+Date: Wed, 18 Sep 2024 03:40:24 +0000
+Message-ID: <342711.rc1764348535@nixpkgs.nixlore.dev>
+In-Reply-To: <342711@nixpkgs.nixlore.dev>
+References: <342711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342713/commits/b156e982136dcf12ab981015ea8734b63aa74437
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342711#discussion_r1764348535
+X-GitHub-Login: apt-install-coffee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/ISSUE_TEMPLATE/module_request.md | 27 ++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
- create mode 100644 .github/ISSUE_TEMPLATE/module_request.md
+> diff --git a/pkgs/os-specific/linux/nfs-utils/default.nix b/pkgs/os-specific/linux/nfs-utils/default.nix
+> @@ -56,6 +56,18 @@ stdenv.mkDerivation rec {
+> [...]
+> +      hash = "sha256-wsyioRjzs1PObMHwYgf5h/Ngv+s5MPsroAuUNGs9lR0=";
+> +    })
+> +    (fetchpatch {
+> +      url = "https://raw.githubusercontent.com/void-linux/void-packages/bb636cdb1b274f44d92b1cb2fdf0dff6079f97aa/srcpkgs/nfs-utils/patches/musl-svcgssd-sysconf.patch";
+> +      hash = "sha256-3TXgqswxlhFqXRPcjwo4MdqlTYl+dWVaa0E5r9Mnw18=";
+> +    })
+> +    (fetchpatch {
+> +      url = "https://raw.githubusercontent.com/void-linux/void-packages/bb636cdb1b274f44d92b1cb2fdf0dff6079f97aa/srcpkgs/nfs-utils/patches/musl-fix_long_unsigned_int.patch";
 
-diff --git a/.github/ISSUE_TEMPLATE/module_request.md b/.github/ISSUE_TEMPLATE/module_request.md
-new file mode 100644
-index 000000000000..db0b68cfe453
---- /dev/null
-+++ b/.github/ISSUE_TEMPLATE/module_request.md
-@@ -0,0 +1,27 @@
-+---
-+name: Module requests
-+about: For NixOS modules that you would like to see
-+title: 'Module request: MODULENAME'
-+labels: '9.needs: module (new)'
-+assignees: ''
-+
-+---
-+
-+### Description
-+
-+<!-- Describe what the module should accomplish: -->
-+
-+### Notify maintainers
-+
-+<!-- If applicable, tag the maintainers of the package that corresponds to the module. If the search.nixos.org result shows no maintainers, tag the person that last updated the package. -->
-+
-+-----
-+
-+Note for maintainers: Please tag this issue in your PR.
-+
-+---
-+
-+Add a :+1: [reaction] to [issues you find important].
-+
-+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+For some pkgs we have patches adding  _GNU_SOURCE like this, but for others we add it via env.NIX_CFLAGS_COMPILE. I am happy to change the approach to the latter, but I couldn't see if there is a canonical way we want to make this kind of change in nixpkgs.

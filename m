@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "MinerSebas" <MinerSebas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iroh: 0.24.0 -> 0.25.0
-Date: Wed, 18 Sep 2024 12:32:33 +0000
-Message-ID: <342580.merged.1726662753@nixpkgs.nixlore.dev>
-In-Reply-To: <342580@nixpkgs.nixlore.dev>
-References: <342580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefly-iii: fixes creation of vendor directory
+Date: Wed, 18 Sep 2024 13:23:38 +0000
+Message-ID: <342556.r2312682470@nixpkgs.nixlore.dev>
+In-Reply-To: <342556@nixpkgs.nixlore.dev>
+References: <342556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342580
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342556#pullrequestreview-2312682470
+X-GitHub-Login: MinerSebas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad9bf0171adbf8baa9850b5a249342fff18bcca5.
+Approved.
+
+Reviewed-by: MinerSebas <MinerSebas@users.noreply.github.com>

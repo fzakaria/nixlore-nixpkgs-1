@@ -1,55 +1,51 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "sarahec" <sarahec@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.chromadb @ 0.5.5: Cherry-pick patches for compatibility past pydantic 1.9
-Date: Wed, 18 Sep 2024 17:08:50 +0000
-Message-ID: <342846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.chromadb @ 0.5.5: Cherry-pick patches for ongoing pydantic compatibility
+Date: Wed, 18 Sep 2024 17:08:51 +0000
+Message-ID: <342846.patch.5b27fe69e23d@nixpkgs.nixlore.dev>
+In-Reply-To: <342846@nixpkgs.nixlore.dev>
+References: <342846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342846/commits/5b27fe69e23d735337186dc975c2d03b37956988
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Cherry-picks two patches within chromadb to fix pydantic errors when using newer, stricter pydantic >= 1.9.  This fixes breakages with langchain, open-webui, et. al.
-
-These patches are backwards-compatible and will be in the next chromadb release.
-
-Fixes #342836
-
-Thanks to @bachp for isolating the issue
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/chromadb/default.nix           | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342846
-base-commit: cea145942d86da8a4747f1a9fb53ad2e58b2ed70
+diff --git a/pkgs/development/python-modules/chromadb/default.nix b/pkgs/development/python-modules/chromadb/default.nix
+index 368bf0fc0721..7416e254769f 100644
+--- a/pkgs/development/python-modules/chromadb/default.nix
++++ b/pkgs/development/python-modules/chromadb/default.nix
+@@ -9,6 +9,7 @@
+   darwin,
+   fastapi,
+   fetchFromGitHub,
++  fetchpatch,
+   grpcio,
+   httpx,
+   hypothesis,
+@@ -69,6 +70,20 @@ buildPythonPackage rec {
+     hash = "sha256-3FmnQEpknYNzI3WlQ3kc8qa4LFcn1zpxKDbkATU7/48=";
+   };
+ 
++  patches = [
++    # Remove these on the next release
++    (fetchpatch {
++      name = "pydantic19-fastapi1.patch";
++      url = "https://github.com/chroma-core/chroma/commit/d62c13da29b7bff77bd7dee887123e3c57e2c19e.patch";
++      hash = "sha256-E3xmh9vQZH3NCfG6phvzM65NGwlcHmPgfU6FERKAJ60=";
++    })
++    (fetchpatch {
++      name = "no-union-types-pydantic1.patch";
++      url = "https://github.com/chroma-core/chroma/commit/2fd5b27903dffcf8bdfbb781a25bcecc17b27672.patch";
++      hash = "sha256-nmiA/lKZVrHKXumc+J4uVRiMwrnFrz2tgMpfcay5hhw=";
++    })
++  ];
++
+   pythonRelaxDeps = [
+     "chroma-hnswlib"
+     "orjson"

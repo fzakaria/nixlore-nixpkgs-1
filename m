@@ -1,51 +1,17 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] webkitgtk: Enable hyphen again
-Date: Wed, 18 Sep 2024 14:14:36 +0000
-Message-ID: <342812.patch.093f67c9a916@nixpkgs.nixlore.dev>
-In-Reply-To: <342812@nixpkgs.nixlore.dev>
-References: <342812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.05] signal-desktop: 7.22.0 -> 7.24.1, signal-desktop-beta: 7.23.0-beta.1 -> 7.25.0-beta.2, signal-desktop(aarch64): 7.19.0 -> 7.23.0
+Date: Wed, 18 Sep 2024 14:16:33 +0000
+Message-ID: <342687.c2358603174@nixpkgs.nixlore.dev>
+In-Reply-To: <342687@nixpkgs.nixlore.dev>
+References: <342687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342812/commits/093f67c9a9162304f4363b99a2ce0438203f514c
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342687#issuecomment-2358603174
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is enabled in mostly all distros and from what I saw when this
-option is disabled hyphen is not packaged yet.
+> @teutat3s Test failure just looks flaky to me, but pinging for a second opinion.
 
-ref: b82874e6dc78cfc3efe7a8a8f0453de152d05ff0
-ref: 86a760948b9066535265cfb1724fcbb87534259f
----
- pkgs/development/libraries/webkitgtk/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index 710509e436ed..ee4af8214a37 100644
---- a/pkgs/development/libraries/webkitgtk/default.nix
-+++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -35,6 +35,7 @@
- , libsecret
- , libxslt
- , harfbuzz
-+, hyphen
- , libsysprof-capture
- , libpthreadstubs
- , nettle
-@@ -137,6 +138,7 @@ stdenv.mkDerivation (finalAttrs: {
-     gst-plugins-bad
-     gst-plugins-base
-     harfbuzz
-+    hyphen
-     libGL
-     libGLU
-     mesa # for libEGL headers
-@@ -206,7 +208,6 @@ stdenv.mkDerivation (finalAttrs: {
-     [
-       "-DENABLE_INTROSPECTION=ON"
-       "-DPORT=GTK"
--      "-DUSE_LIBHYPHEN=OFF"
-       "-DUSE_SOUP2=${cmakeBool (lib.versions.major libsoup.version == "2")}"
-       "-DUSE_LIBSECRET=${cmakeBool withLibsecret}"
-       "-DENABLE_EXPERIMENTAL_FEATURES=${cmakeBool enableExperimental}"
+Yeah, that test has been flaky since 23.11, somehow only for backports. It passes locally.

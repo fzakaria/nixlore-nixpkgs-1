@@ -1,20 +1,34 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-24.05] signal-desktop: 7.22.0 -> 7.24.1, signal-desktop-beta: 7.23.0-beta.1 -> 7.25.0-beta.2, signal-desktop(aarch64): 7.19.0 -> 7.23.0
-Date: Wed, 18 Sep 2024 01:22:28 +0000
-Message-ID: <342687@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] signal-desktop: 7.22.0 -> 7.24.1
+Date: Wed, 18 Sep 2024 01:22:29 +0000
+Message-ID: <342687.patch.9673d175ceb8@nixpkgs.nixlore.dev>
+In-Reply-To: <342687@nixpkgs.nixlore.dev>
+References: <342687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342687/commits/9673d175ceb840e92df434035bfdc43b3eab4a74
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #342308.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+https://github.com/signalapp/Signal-Desktop/compare/v7.22.0...v7.24.1
+(cherry picked from commit a413abb622c27219fe7aa94d663c440a20f82829)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/342687
-base-commit: 303cde20ae88be82d3c176d4783ab37bd45f22b7
+ .../instant-messengers/signal-desktop/signal-desktop.nix      | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
+index 74c5d82b052b..1277c5752787 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
+@@ -2,7 +2,7 @@
+ callPackage ./generic.nix { } rec {
+   pname = "signal-desktop";
+   dir = "Signal";
+-  version = "7.22.0";
++  version = "7.24.1";
+   url = "https://updates.signal.org/desktop/apt/pool/s/signal-desktop/signal-desktop_${version}_amd64.deb";
+-  hash = "sha256-om3hhGYgrBrcNt3tV9QHZOKuhN/ljaR6SG/6S51xqOo=";
++  hash = "sha256-wT8pbUcdDYVEVAOroHeORl4+rwzfWJvZNxC1pnNsnjQ=";
+ }

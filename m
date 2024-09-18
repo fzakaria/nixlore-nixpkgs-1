@@ -1,51 +1,144 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.sentence-transformers: 2.7.0 -> 3.1.0
-Date: Wed, 18 Sep 2024 08:17:09 +0000
-Message-ID: <342752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.sentence-transformers: 2.7.0 -> 3.1.0
+Date: Wed, 18 Sep 2024 08:17:10 +0000
+Message-ID: <342752.patch.b826af20c0cf@nixpkgs.nixlore.dev>
+In-Reply-To: <342752@nixpkgs.nixlore.dev>
+References: <342752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342752/commits/b826af20c0cff8377fb7d91c3bcc76ad135a02a6
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff:
+https://github.com/UKPLab/sentence-transformers/compare/v3.0.1...v3.1.0
 
-As #341872 was stalling, I am putting up a new PR to address the update.
-
-cc @happysalada
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog:
+https://github.com/UKPLab/sentence-transformers/releases/tag/v3.1.0
 ---
+ .../sentence-transformers/default.nix         | 59 +++++++++++++------
+ 1 file changed, 41 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342752
-base-commit: 9d5e85f56f47deb0842eb3af297ef13418571004
+diff --git a/pkgs/development/python-modules/sentence-transformers/default.nix b/pkgs/development/python-modules/sentence-transformers/default.nix
+index 7b870da88879..2b0177ffc3c4 100644
+--- a/pkgs/development/python-modules/sentence-transformers/default.nix
++++ b/pkgs/development/python-modules/sentence-transformers/default.nix
+@@ -1,35 +1,41 @@
+ {
+   lib,
++  stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
++
++  # build-system
++  setuptools,
++
++  # dependencies
+   huggingface-hub,
+   nltk,
+   numpy,
+-  pytestCheckHook,
+-  pythonOlder,
+   scikit-learn,
+   scipy,
+   sentencepiece,
+-  setuptools,
+   tokenizers,
+   torch,
+-  torchvision,
+   tqdm,
+   transformers,
++
++  # tests
++  accelerate,
++  datasets,
++  pytestCheckHook,
++  pytest-cov,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "sentence-transformers";
+-  version = "2.7.0";
++  version = "3.1.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.8";
+-
+   src = fetchFromGitHub {
+     owner = "UKPLab";
+     repo = "sentence-transformers";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-xER+WHprW83KWJ0bom+lTn0HNU7PgGROnp/QLG1uUcw=";
++    hash = "sha256-Kp0B3+1zK45KypCaxH02U/JdzTBGwFAoxtmzek94QNI=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -43,39 +49,56 @@ buildPythonPackage rec {
+     sentencepiece
+     tokenizers
+     torch
+-    torchvision
+     tqdm
+     transformers
+   ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    accelerate
++    datasets
++    pytestCheckHook
++    pytest-cov
++  ];
+ 
+   pythonImportsCheck = [ "sentence_transformers" ];
+ 
+   disabledTests = [
+     # Tests require network access
+-    "test_simple_encode"
+-    "test_paraphrase_mining"
+     "test_cmnrl_same_grad"
+     "test_LabelAccuracyEvaluator"
++    "test_model_card_reuse"
++    "test_paraphrase_mining"
+     "test_ParaphraseMiningEvaluator"
++    "test_simple_encode"
++    "test_trainer"
++    "test_trainer_invalid_column_names"
++    "test_trainer_multi_dataset_errors"
+   ];
+ 
+   disabledTestPaths = [
+     # Tests require network access
+-    "tests/test_pretrained_stsb.py"
+-    "tests/test_sentence_transformer.py"
++    "tests/evaluation/test_information_retrieval_evaluator.py"
+     "tests/test_compute_embeddings.py"
+-    "tests/test_multi_process.py"
+     "tests/test_cross_encoder.py"
++    "tests/test_model_card_data.py"
++    "tests/test_multi_process.py"
++    "tests/test_pretrained_stsb.py"
++    "tests/test_sentence_transformer.py"
+     "tests/test_train_stsb.py"
+   ];
+ 
+-  meta = with lib; {
++  # Sentence-transformer needs a writable hf_home cache
++  postInstall = ''
++    export HF_HOME=$(mktemp -d)
++  '';
++
++  meta = {
+     description = "Multilingual Sentence & Image Embeddings with BERT";
+     homepage = "https://github.com/UKPLab/sentence-transformers";
+     changelog = "https://github.com/UKPLab/sentence-transformers/releases/tag/${version}";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ dit7ya ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ dit7ya ];
++    # Segmentation fault at import
++    broken = stdenv.hostPlatform.system == "x86_64-darwin";
+   };
+ }

@@ -1,49 +1,45 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_coqPackages.QuickChick:_2.0.2_=E2=86=92_2.0.4?=
-Date: Wed, 18 Sep 2024 19:28:40 +0000
-Message-ID: <342866@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_coqPackages.simple-io:_1.8.0_=E2=86=92_1.10.0?=
+Date: Wed, 18 Sep 2024 19:28:41 +0000
+Message-ID: <342866.patch.8cdce74e63b2@nixpkgs.nixlore.dev>
+In-Reply-To: <342866@nixpkgs.nixlore.dev>
+References: <342866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342866/commits/8cdce74e63b2cfae3f73eaeff1bf4423ce0de04d
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Tested: https://github.com/coq-community/coq-nix-toolbox/pull/263
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/coq-modules/simple-io/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342866
-base-commit: 0556c426ff33a3c26bafcf68291a1a9f09e4090b
+diff --git a/pkgs/development/coq-modules/simple-io/default.nix b/pkgs/development/coq-modules/simple-io/default.nix
+index a5418ce08dc3..e3fa7036a866 100644
+--- a/pkgs/development/coq-modules/simple-io/default.nix
++++ b/pkgs/development/coq-modules/simple-io/default.nix
+@@ -6,9 +6,11 @@
+   repo = "coq-simple-io";
+   inherit version;
+   defaultVersion = with lib.versions; lib.switch coq.coq-version [
++    { case = range "8.17" "8.20"; out = "1.10.0"; }
+     { case = range "8.11" "8.19"; out = "1.8.0"; }
+     { case = range "8.7"  "8.13"; out = "1.3.0"; }
+   ] null;
++  release."1.10.0".sha256 = "sha256-67cBhLvRMWLWBL7NXK1zZTQC4PtSKu9qtesU4SqKkOw=";
+   release."1.8.0".sha256 = "sha256-3ADNeXrBIpYRlfUW+LkLHUWV1w1HFrVc/TZISMuwvRY=";
+   release."1.7.0".sha256 = "sha256:1a1q9x2abx71hqvjdai3n12jxzd49mhf3nqqh3ya2ssl2lj609ci";
+   release."1.3.0".sha256 = "1yp7ca36jyl9kz35ghxig45x6cd0bny2bpmy058359p94wc617ax";
+@@ -20,9 +22,7 @@
+   doCheck = true;
+   checkTarget = "test";
+ 
+-  useDuneifVersion = v:
+-    (lib.versionAtLeast v "1.8.0" || v == "dev")
+-    && (lib.versionAtLeast coq.version "8.20" || coq.version == "dev");
++  useDuneifVersion = v: (lib.versionAtLeast v "1.10.0" || v == "dev");
+ 
+   passthru.tests.HelloWorld = callPackage ./test.nix {};
+ 

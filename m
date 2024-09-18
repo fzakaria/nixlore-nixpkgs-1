@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tart: 2.18.0 -> 2.18.2
-Date: Wed, 18 Sep 2024 11:58:46 +0000
-Message-ID: <342581.r2312471348@nixpkgs.nixlore.dev>
+Date: Wed, 18 Sep 2024 11:58:57 +0000
+Message-ID: <342581.merged.1726660737@nixpkgs.nixlore.dev>
 In-Reply-To: <342581@nixpkgs.nixlore.dev>
 References: <342581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342581#pullrequestreview-2312471348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342581
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as ea0c4b80f4dc9ca9a6b0109dee0bc2abc73a3f74.

@@ -1,15 +1,15 @@
-From: "dezren39" <dezren39@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: waybar
-Date: Wed, 18 Sep 2024 04:49:18 +0000
-Message-ID: <342717.closed.1726634958@nixpkgs.nixlore.dev>
-In-Reply-To: <342717@nixpkgs.nixlore.dev>
-References: <342717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bfs: 3.1.3 -> 4.0.2
+Date: Wed, 18 Sep 2024 04:51:42 +0000
+Message-ID: <342712.merged.1726635102@nixpkgs.nixlore.dev>
+In-Reply-To: <342712@nixpkgs.nixlore.dev>
+References: <342712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342717
-X-GitHub-Login: dezren39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342712
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as e5074dffb4fe66f9cc033da0864bd3c82523af43.

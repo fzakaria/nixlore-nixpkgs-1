@@ -1,25 +1,26 @@
-From: "FilipeS0usa" <FilipeS0usa@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Zen Browser
-Date: Wed, 18 Sep 2024 23:12:47 +0000
-Message-ID: <327982.c2359607803@nixpkgs.nixlore.dev>
-In-Reply-To: <327982@nixpkgs.nixlore.dev>
-References: <327982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update pyside2/shiboken2 and sip4 to Python 3.12
+Date: Thu, 19 Sep 2024 03:35:02 +0000
+Message-ID: <327976.rc1766102047@nixpkgs.nixlore.dev>
+In-Reply-To: <327976.patch.b65dfc316107@nixpkgs.nixlore.dev>
+References: <327976@nixpkgs.nixlore.dev> <327976.patch.b65dfc316107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327982#issuecomment-2359607803
-X-GitHub-Login: FilipeS0usa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327976#discussion_r1766102047
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If someone wants to use zen-browser while the nix package is not developed and deployed, you can use flatpak. I put it running in no time. Just install flatpak on your nixos ([documentation](https://nixos.wiki/wiki/Flatpak)). 
+> diff --git a/pkgs/development/python-modules/sip/4.x.nix b/pkgs/development/python-modules/sip/4.x.nix
+> @@ -30,6 +31,12 @@ buildPythonPackage rec {
+>      })
+>    ];
+>  
+> +  postPatch = lib.optionalString (pythonAtLeast "3.12") ''
+> +    substituteInPlace configure.py --replace-fail "from distutils" "from setuptools._distutils"
+> +  '';
+> +
+> +  propagatedBuildInputs = lib.optional (pythonAtLeast "3.12") setuptools;
 
-Here is an [example](https://github.com/FilipeS0usa/MyNixOS/blob/main/modules/nixos/services/flatpak.nix) on how to implement flatpak in nixos.
-
-Then do the following command:
-```bash
-flatpak install flathub io.github.zen_browser.zen
-```
-After installing you can logout and log back in. And you should have ZenBrowser on your system.
-
-PS: Reminder that this is just a workaround while the package is not done.
+Is this because it uses distutils at runtime?

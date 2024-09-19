@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aider dependency issue causes crash
-Date: Thu, 19 Sep 2024 03:17:21 +0000
-Message-ID: <342572.c2359893898@nixpkgs.nixlore.dev>
-In-Reply-To: <342572@nixpkgs.nixlore.dev>
-References: <342572@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.hpack:_0.11.0_=E2=86=92_0.13.0?=
+Date: Thu, 19 Sep 2024 05:31:57 +0000
+Message-ID: <342565.r2314439737@nixpkgs.nixlore.dev>
+In-Reply-To: <342565@nixpkgs.nixlore.dev>
+References: <342565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342572#issuecomment-2359893898
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342565#pullrequestreview-2314439737
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> we have to wait for the dependencies to be updated upstream unfortunately
+Approved.
 
-Why don't you use `packageOverrides`?
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>

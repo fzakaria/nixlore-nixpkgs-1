@@ -1,17 +1,17 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glslang: build shared libraries
-Date: Thu, 19 Sep 2024 18:22:18 +0000
-Message-ID: <342459.r2316407105@nixpkgs.nixlore.dev>
-In-Reply-To: <342459@nixpkgs.nixlore.dev>
-References: <342459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] moq-relay: init at v0.6.2
+Date: Thu, 19 Sep 2024 18:23:54 +0000
+Message-ID: <342442.c2361882551@nixpkgs.nixlore.dev>
+In-Reply-To: <342442@nixpkgs.nixlore.dev>
+References: <342442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342459#pullrequestreview-2316407105
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342442#issuecomment-2361882551
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Are there any services I should look at for hardening examples?
 
-Reviewed-by: Ralith <Ralith@users.noreply.github.com>
+Just grep for "hardening" in `nixos/`. Also see https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html.

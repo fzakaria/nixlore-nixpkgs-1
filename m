@@ -1,37 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] julia-mono: 0.056 -> 0.057
-Date: Thu, 19 Sep 2024 02:07:40 +0000
-Message-ID: <342927.patch.f9af46ae15ca@nixpkgs.nixlore.dev>
-In-Reply-To: <342927@nixpkgs.nixlore.dev>
-References: <342927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash: reinit at 1.18.0
+Date: Thu, 19 Sep 2024 02:09:32 +0000
+Message-ID: <342715.r2314243442@nixpkgs.nixlore.dev>
+In-Reply-To: <342715@nixpkgs.nixlore.dev>
+References: <342715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342927/commits/f9af46ae15cab78723a0da8df63c0310c43c64bd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342715#pullrequestreview-2314243442
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/julia-mono/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+While we can grab it from software heritage, or another fork, I don't think it will be in a good maintenance status (or even receive any maintenance). Upstream has made it clear that it will no longer continue to develop this software about 9 months ago. If any collaborators would continue to develop, a maintained fork should appear quite soon after that. Nixpkgs is not a graveyard for outdated projects, and we are working hard to phase out those parts.
 
-diff --git a/pkgs/data/fonts/julia-mono/default.nix b/pkgs/data/fonts/julia-mono/default.nix
-index a608a53e4213..1a447908192c 100644
---- a/pkgs/data/fonts/julia-mono/default.nix
-+++ b/pkgs/data/fonts/julia-mono/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "JuliaMono-ttf";
--  version = "0.056";
-+  version = "0.057";
- 
-   src = fetchzip {
-     url = "https://github.com/cormullion/juliamono/releases/download/v${version}/${pname}.tar.gz";
-     stripRoot = false;
--    hash = "sha256-RaohSyTWHbhJXW6pRaLX20UAMA0uIJ4LWtq2MSQmnGU=";
-+    hash = "sha256-SSTv/cyZ+7nK0VvQPqQ+T5JXDXOZgLmv++cjHLlObb8=";
-   };
- 
-   installPhase = ''
+Of course, if your fork reflects good maintenance and receives a certain amount of attention (Note that there is no standard as of now, but at least they shouldn't be completely absent), we can also consider adding it back. Until then, you can use methods like flakes and NUR to make your package available to people.
+
+On the other hand, other graphical clash clients are using clash-meta as the backend in Nixpkgs. Is there any functional shortcoming between clash-meta and the original clash?

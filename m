@@ -1,45 +1,15 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: 1.69.168 -> 1.70.117
-Date: Thu, 19 Sep 2024 23:24:54 +0000
-Message-ID: <343144.patch.c85d4998d19a@nixpkgs.nixlore.dev>
-In-Reply-To: <343144@nixpkgs.nixlore.dev>
-References: <343144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: rename nyanbinary to nyabinary
+Date: Thu, 19 Sep 2024 23:26:07 +0000
+Message-ID: <343091.merged.1726788367@nixpkgs.nixlore.dev>
+In-Reply-To: <343091@nixpkgs.nixlore.dev>
+References: <343091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343144/commits/c85d4998d19a1e4bfbe55330b1b2166c2f90475f
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343091
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://community.brave.com/t/release-channel-1-70-117/569641
----
- pkgs/applications/networking/browsers/brave/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index a78454196e39..1dddb46519fc 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -6,17 +6,17 @@ callPackage ./make-brave.nix (removeAttrs args [ "callPackage" ])
-     if stdenv.isAarch64 then
-       rec {
-         pname = "brave";
--        version = "1.69.168";
-+        version = "1.70.117";
-         url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_arm64.deb";
--        hash = "sha256-ZSFhbj/Tw+jOaFP2HHnn74DO2w4l37upS+rxLcF5P9I=";
-+        hash = "sha256-FUomXWnIbuW8H0/r+fKEmMG8qO0vBAKUS9kijCbH5Mc=";
-         platform = "aarch64-linux";
-       }
-     else if stdenv.isx86_64 then
-       rec {
-         pname = "brave";
--        version = "1.69.168";
-+        version = "1.70.117";
-         url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--        hash = "sha256-smLyA4eZAw62BfbPPFKjKaZd8FJ1FMSV1SUWXCFCzD4=";
-+        hash = "sha256-54puHFpg3zqgORoqale9ZNgokn7q8fbI+240azFqrlQ=";
-         platform = "x86_64-linux";
-       }
-     else
+Merged into master as 992ad2f656f9a38ead43a0f03a6075f122f95da6.

@@ -1,15 +1,15 @@
-From: "sjmonson" <sjmonson@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] system76-power & system76-scheduler: pkgs.linuxPackages -> pkgs
-Date: Thu, 19 Sep 2024 16:12:31 +0000
-Message-ID: <342921.c2361444520@nixpkgs.nixlore.dev>
-In-Reply-To: <342921@nixpkgs.nixlore.dev>
-References: <342921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixos/wireless: link config to /etc by default"
+Date: Thu, 19 Sep 2024 16:13:04 +0000
+Message-ID: <343039.c2361445605@nixpkgs.nixlore.dev>
+In-Reply-To: <343039@nixpkgs.nixlore.dev>
+References: <343039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342921#issuecomment-2361444520
-X-GitHub-Login: sjmonson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343039#issuecomment-2361445605
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe it is the latter. When you put a package in ‘linuxPackages’ you get a version for every kernel. That makes sense if the package builds a dkms module or depends on specific kernels. Neither of these packages have that problem.
+@grahamcOfBorg test wpa_supplicant

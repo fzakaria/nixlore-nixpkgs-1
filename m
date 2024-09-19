@@ -1,39 +1,20 @@
-From: "Hernan Cosi" <kodek@eat1337.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] add perl as build input
-Date: Thu, 19 Sep 2024 07:21:36 +0000
-Message-ID: <342973.patch.a6bb0855a430@nixpkgs.nixlore.dev>
-In-Reply-To: <342973@nixpkgs.nixlore.dev>
-References: <342973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] novelwriter: 2.5.1 -> 2.5.2
+Date: Thu, 19 Sep 2024 07:21:37 +0000
+Message-ID: <342855.c2360187951@nixpkgs.nixlore.dev>
+In-Reply-To: <342855@nixpkgs.nixlore.dev>
+References: <342855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342973/commits/a6bb0855a430cfbd5b8b39becb801a1333d6785d
-X-GitHub-Login: kodek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342855#issuecomment-2360187951
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/code2prompt/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 342855` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/co/code2prompt/package.nix b/pkgs/by-name/co/code2prompt/package.nix
-index 461ae04eb00c..2dd2ba911410 100644
---- a/pkgs/by-name/co/code2prompt/package.nix
-+++ b/pkgs/by-name/co/code2prompt/package.nix
-@@ -4,6 +4,7 @@
-   rustPlatform,
-   pkg-config,
-   openssl,
-+  perl,
-   stdenv,
-   darwin,
- }:
-@@ -28,7 +29,7 @@ rustPlatform.buildRustPackage rec {
-     ln -s ${./Cargo.lock} Cargo.lock
-   '';
- 
--  nativeBuildInputs = [ pkg-config ];
-+  nativeBuildInputs = [ pkg-config perl ];
- 
-   buildInputs =
-     [ openssl ]
+  2 packages built:
+
+- novelwriter
+- novelwriter.dist

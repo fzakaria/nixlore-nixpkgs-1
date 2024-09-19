@@ -1,19 +1,15 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_crow-translate:_2.11.1_=E2=86=92_3.0.0?=
-Date: Thu, 19 Sep 2024 08:33:30 +0000
-Message-ID: <342901.r2314820184@nixpkgs.nixlore.dev>
-In-Reply-To: <342901@nixpkgs.nixlore.dev>
-References: <342901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-ssm-agent: add the system's software to the path
+Date: Thu, 19 Sep 2024 08:37:59 +0000
+Message-ID: <342947.merged.1726735079@nixpkgs.nixlore.dev>
+In-Reply-To: <342947@nixpkgs.nixlore.dev>
+References: <342947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342901#pullrequestreview-2314820184
-X-GitHub-Login: Steinhagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342947
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Everything looks and works as expected.
-
-Reviewed-by: Steinhagen <Steinhagen@users.noreply.github.com>
+Merged into master as 5a7ae8f7de0309e67273f8477484eeece85248da.

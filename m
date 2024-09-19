@@ -1,57 +1,37 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] incus-lts: 6.0.1 -> 6.0.2
-Date: Thu, 19 Sep 2024 16:06:35 +0000
-Message-ID: <343058.patch.ee30c817cbc7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lxc/incus LTS upgrades: 6.0.1 -> 6.0.2
+Date: Thu, 19 Sep 2024 16:06:57 +0000
+Message-ID: <343058.c2361432873@nixpkgs.nixlore.dev>
 In-Reply-To: <343058@nixpkgs.nixlore.dev>
 References: <343058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343058/commits/ee30c817cbc73eb81fbbcb2fd263597d396e4736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343058#issuecomment-2361432873
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://discuss.linuxcontainers.org/t/incus-6-0-2-lts-has-been-released/21633
----
- nixos/modules/virtualisation/incus.nix | 3 +--
- pkgs/by-name/in/incus/lts.nix          | 7 +++----
- 2 files changed, 4 insertions(+), 6 deletions(-)
+x86
+```
+❯ nix-build -A incus-lts.passthru.tests -A incus.passthru.tests
+/nix/store/3dj5y3a97lzkk1kmzqi9v7q8kvhylbya-vm-test-run-container-legacy-init
+/nix/store/z0nrcclszqk9cpjb7aad1bclwh6gpcj2-vm-test-run-container-systemd-init
+/nix/store/ww5112ymsy20ajrfyj3c0cy1szfdam5z-vm-test-run-incusd-options
+/nix/store/gb45mnansd07vjg20519c8lfj7pr158x-vm-test-run-lxd-to-incus
+/nix/store/7xklfvr7p9hrxm630wdj9563bfvhrjwb-vm-test-run-incus-openvswitch
+/nix/store/19pi9ycca416dznphghh6b9azzsp8a1z-vm-test-run-incus-socket-activated
+/nix/store/www20axn0kjs319psqw9gf8vaadalddv-vm-test-run-incus-storage
+/nix/store/vmf7m47fr0m9xyqskpmnsqj5ddwwcykm-vm-test-run-incus-ui
+/nix/store/98afg29c3683rf33hg0qs5nhrcvh3gnb-vm-test-run-incus-virtual-machine
+/nix/store/by8iamdlqs9kzjj06yri9ka57gbiv33x-vm-test-run-container-legacy-init
+/nix/store/sdjk8zhihxm52hqnfmwxj83zdxknf7i0-vm-test-run-container-systemd-init
+/nix/store/bygnh3573kqa8aiiw0mdmpjgvy38rya2-vm-test-run-incusd-options
+/nix/store/fkih1bbmnqvza1mz3d02d92y0bb86rrn-vm-test-run-lxd-to-incus
+/nix/store/8wy7b7ndc97fxpqhvjvm35yh4ijkk7fh-vm-test-run-incus-openvswitch
+/nix/store/iha5ihpwhx4z3wpjgz5arf6zyxidfl5p-vm-test-run-incus-socket-activated
+/nix/store/rvqfwi3sn50wvqx9n1qbwl1gyrazzjbf-vm-test-run-incus-storage
+/nix/store/3nxf0s19aqvagrdhb8yhp18dvp4gx5v4-vm-test-run-incus-ui
+/nix/store/7qx224310gybjhdk8xayp5m4zlp4fj00-vm-test-run-incus-virtual-machine
 
-diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
-index f4c904ff670c..777e3b28f200 100644
---- a/nixos/modules/virtualisation/incus.nix
-+++ b/nixos/modules/virtualisation/incus.nix
-@@ -112,12 +112,11 @@ let
- 
-   environment = lib.mkMerge [
-     {
-+      INCUS_EDK2_PATH = ovmf;
-       INCUS_LXC_TEMPLATE_CONFIG = "${pkgs.lxcfs}/share/lxc/config";
-       INCUS_USBIDS_PATH = "${pkgs.hwdata}/share/hwdata/usb.ids";
-       PATH = lib.mkForce serverBinPath;
-     }
--    (lib.mkIf (lib.versionOlder cfg.package.version "6.3.0") { INCUS_OVMF_PATH = ovmf; })
--    (lib.mkIf (lib.versionAtLeast cfg.package.version "6.3.0") { INCUS_EDK2_PATH = ovmf; })
-     (lib.mkIf (cfg.ui.enable) { "INCUS_UI" = cfg.ui.package; })
-   ];
- 
-diff --git a/pkgs/by-name/in/incus/lts.nix b/pkgs/by-name/in/incus/lts.nix
-index 49dcf6860af1..98fe4f2e7c5d 100644
---- a/pkgs/by-name/in/incus/lts.nix
-+++ b/pkgs/by-name/in/incus/lts.nix
-@@ -1,11 +1,10 @@
- import ./generic.nix {
--  hash = "sha256-8GgzMiXn/78HkMuJ49cQA9BEQVAzPbG7jOxTScByR6Q=";
--  version = "6.0.1";
--  vendorHash = "sha256-dFg3LSG/ao73ODWcPDq5s9xUjuHabCMOB2AtngNCrlA=";
-+  hash = "sha256-roPBHqy5toYF0X9mATl6QYb5GGlgPoGZYOC9vKpca88=";
-+  version = "6.0.2";
-+  vendorHash = "sha256-TP1NaUpsHF54mWQDcHS4uabfRJWu3k51ANNPdA4k1Go=";
-   patches = [
-     # qemu 9.1 compat, remove when added to LTS
-     ./572afb06f66f83ca95efa1b9386fceeaa1c9e11b.patch
--    ./58eeb4eeee8a9e7f9fa9c62443d00f0ec6797078.patch
-     ./0c37b7e3ec65b4d0e166e2127d9f1835320165b8.patch
-   ];
-   lts = true;
+```

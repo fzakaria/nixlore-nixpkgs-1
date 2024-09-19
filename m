@@ -1,21 +1,23 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: Correct `enable-profiler` `linux` check
-Date: Thu, 19 Sep 2024 20:44:03 +0000
-Message-ID: <343059.r2316702192@nixpkgs.nixlore.dev>
-In-Reply-To: <343059@nixpkgs.nixlore.dev>
-References: <343059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ring-doorbell: 0.9.3 -> 0.9.5
+Date: Thu, 19 Sep 2024 20:44:52 +0000
+Message-ID: <343118.c2362140519@nixpkgs.nixlore.dev>
+In-Reply-To: <343118@nixpkgs.nixlore.dev>
+References: <343118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343059#pullrequestreview-2316702192
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343118#issuecomment-2362140519
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 343118` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> Will cause cross rebuilds so targetting staging
+  5 packages built:
 
-No rebuilds on non-cross, so I do prefer that it targets master.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+- home-assistant-component-tests.ring
+- python311Packages.ring-doorbell
+- python311Packages.ring-doorbell.dist
+- python312Packages.ring-doorbell
+- python312Packages.ring-doorbell.dist

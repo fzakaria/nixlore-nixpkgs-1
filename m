@@ -1,57 +1,84 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] siyuan: 3.1.0 -> 3.1.6
-Date: Thu, 19 Sep 2024 21:14:10 +0000
-Message-ID: <343124@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] siyuan: 3.1.0 -> 3.1.6
+Date: Thu, 19 Sep 2024 21:14:11 +0000
+Message-ID: <343124.patch.b4ea557ecce1@nixpkgs.nixlore.dev>
+In-Reply-To: <343124@nixpkgs.nixlore.dev>
+References: <343124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343124/commits/b4ea557ecce19d2144a36b3f1b01cdbd7562ca4f
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://github.com/siyuan-note/siyuan/releases/tag/v3.1.1
-https://github.com/siyuan-note/siyuan/releases/tag/v3.1.2
-https://github.com/siyuan-note/siyuan/releases/tag/v3.1.3
-https://github.com/siyuan-note/siyuan/releases/tag/v3.1.4
-https://github.com/siyuan-note/siyuan/releases/tag/v3.1.5
-https://github.com/siyuan-note/siyuan/releases/tag/v3.1.6
-
-- bump version
-- use go_1_23
-- add explicit updateScript with + QOL trick
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/si/siyuan/package.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343124
-base-commit: 3ab6abfec1fb67723c594f28306e91f72cd1be58
+diff --git a/pkgs/by-name/si/siyuan/package.nix b/pkgs/by-name/si/siyuan/package.nix
+index 549d20e288c5..5ad2a85fc372 100644
+--- a/pkgs/by-name/si/siyuan/package.nix
++++ b/pkgs/by-name/si/siyuan/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   buildGoModule,
++  go_1_23,
+   substituteAll,
+   pandoc,
+   nodejs,
+@@ -11,6 +12,7 @@
+   makeWrapper,
+   makeDesktopItem,
+   copyDesktopItems,
++  nix-update-script,
+ }:
+ 
+ let
+@@ -34,20 +36,20 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "siyuan";
+-  version = "3.1.0";
++  version = "3.1.6";
+ 
+   src = fetchFromGitHub {
+     owner = "siyuan-note";
+     repo = "siyuan";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-UIPASTSW7YGpxJJHfCq28M/U6CzyqaJiISZGtE0aDPw=";
++    hash = "sha256-xGxZ6xu8R/JoW4X+drEv943y1jah4ZijHB+RNN6hxig=";
+   };
+ 
+-  kernel = buildGoModule {
++  kernel = buildGoModule.override { go = go_1_23; } {
+     name = "${finalAttrs.pname}-${finalAttrs.version}-kernel";
+     inherit (finalAttrs) src;
+     sourceRoot = "${finalAttrs.src.name}/kernel";
+-    vendorHash = "sha256-s4dW43Qy3Lrc5WPpugQpN6BDEFVxqnorXpp40SGFk7I=";
++    vendorHash = "sha256-I57T4/J0pL8/GISi22H1lpE1gkduNXdINvuo+F3YnAs=";
+ 
+     patches = [
+       (substituteAll {
+@@ -89,7 +91,7 @@ stdenv.mkDerivation (finalAttrs: {
+       src
+       sourceRoot
+       ;
+-    hash = "sha256-QSaBNs0m13Pfrvl8uUVqRpP3m8PoOBIY5VU5Cg/G2jY=";
++    hash = "sha256-3PdmCbaZZjnTCSpBcvG7nP+zTGamoY/ZXjay7c8Zx5w=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/app";
+@@ -139,6 +141,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   desktopItems = [ desktopEntry ];
+ 
++  passthru = {
++    inherit (finalAttrs.kernel) goModules; # this tricks nix-update into also updating the kernel goModules FOD
++    updateScript = nix-update-script { };
++  };
++
+   meta = {
+     description = "Privacy-first personal knowledge management system that supports complete offline usage, as well as end-to-end encrypted data sync";
+     homepage = "https://b3log.org/siyuan/";

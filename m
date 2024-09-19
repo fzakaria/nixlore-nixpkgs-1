@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "carlthome" <carlthome@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msecli: init at 10.01.012024.00
-Date: Tue, 17 Sep 2024 23:18:47 +0000
-Message-ID: <328352.merged.1726615127@nixpkgs.nixlore.dev>
-In-Reply-To: <328352@nixpkgs.nixlore.dev>
-References: <328352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tracy: 0.10 -> 0.11.1 + other changes
+Date: Thu, 19 Sep 2024 14:33:47 +0000
+Message-ID: <328253.c2361174598@nixpkgs.nixlore.dev>
+In-Reply-To: <328253@nixpkgs.nixlore.dev>
+References: <328253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328352
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328253#issuecomment-2361174598
+X-GitHub-Login: carlthome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e22fb20b158ae714d78484104c1424561965846d.
+There's some conflicts blocking a merge, I assume. Would be nice to have this in!

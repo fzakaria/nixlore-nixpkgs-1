@@ -1,25 +1,27 @@
-From: "kodek" <kodek@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] code2prompt v2.0.0
-Date: Thu, 19 Sep 2024 16:21:09 +0000
-Message-ID: <342973.c2361464177@nixpkgs.nixlore.dev>
-In-Reply-To: <342973@nixpkgs.nixlore.dev>
-References: <342973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Docs: highlight structure vision
+Date: Thu, 19 Sep 2024 16:33:27 +0000
+Message-ID: <342978.rc1767151555@nixpkgs.nixlore.dev>
+In-Reply-To: <342978.rc1766537404@nixpkgs.nixlore.dev>
+References: <342978@nixpkgs.nixlore.dev> <342978.rc1766537404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342973#issuecomment-2361464177
-X-GitHub-Login: kodek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342978#discussion_r1767151555
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hello @kodek, welcome to nixpkgs!
-> 
-> Two things - could you write a bit about the addition of the `perl` dependency? I've looked through [mufeedvh/code2prompt@v1.1.0...v2.0.0](https://github.com/mufeedvh/code2prompt/compare/v1.1.0...v2.0.0), but I can't find anything about it.
-> 
-> ...
->
-> [...] You can mark the PR as draft if you're unsure, it will mitigate the pings despite pushing an erroneous squash/rebase.
+> diff --git a/doc/README.md b/doc/README.md
+> @@ -2,10 +2,18 @@
+> [...]
+> +>
+> +> Going forward, this folder should only contain **[reference](https://nix.dev/contributing/documentation/diataxis#reference) documentation**.
+> +> For tutorials, guides and explanations, contribute to <https://nix.dev/> instead.
+> +>
+> +> We are actively working to generate **all** reference documentation from the [doc-comments](https://github.com/NixOS/rfcs/blob/master/rfcs/0145-doc-strings.md) present in code.
+> +> This also provides the benefit of using `:doc` in the `nix repl` to view reference documentation locally on the fly.
+> +
+> +For reference documentation prefer Markdown files and code comments in the source code if supported yet.
 
-Thanks for the notes! I've marked the PR as draft so I can experiment freely.
-
-Regarding the `perl` dependency: Thanks for keeping me honest 😄. It was trial and error at 1 AM, trying to fix a build error; I think I saw the dependency in someone's personal overlay. I'll do my due diligence and get back to you!
+Okay seems fine

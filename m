@@ -1,43 +1,20 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amazon-ssm-agent: add the system's software to the path
-Date: Thu, 19 Sep 2024 19:57:54 +0000
-Message-ID: <343104.patch.e6fb8a4224ec@nixpkgs.nixlore.dev>
-In-Reply-To: <343104@nixpkgs.nixlore.dev>
-References: <343104@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] amazon-init: include the general system's software and wrappers in PATH
+Date: Thu, 19 Sep 2024 19:58:31 +0000
+Message-ID: <343105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343104/commits/e6fb8a4224ecf6e44c96bc8e6a3b010cb7de2536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343105
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow up to #342584.
+Bot-based backport to `release-24.05`, triggered by a label in #342584.
 
-Similarly to that PR, it is surprising that software which was installed by the user isn't available to a script run over ssm by default.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-When executing commands with ssm, users will now have more predictable access to baked-in software instead of an extremely bare-minimum set currently there.
-
-(cherry picked from commit 7547a1f5f862cc013fca1712dfbf300ed86c8161)
 ---
- nixos/modules/services/misc/amazon-ssm-agent.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/misc/amazon-ssm-agent.nix b/nixos/modules/services/misc/amazon-ssm-agent.nix
-index 9ab4a7f96d08..2d22df8e9328 100644
---- a/nixos/modules/services/misc/amazon-ssm-agent.nix
-+++ b/nixos/modules/services/misc/amazon-ssm-agent.nix
-@@ -45,7 +45,12 @@ in {
-       after    = [ "network-online.target" ];
-       wantedBy = [ "multi-user.target" ];
- 
--      path = [ fake-lsb-release pkgs.coreutils ];
-+      path = [
-+        fake-lsb-release
-+        pkgs.coreutils
-+        "/run/wrappers"
-+        "/run/current-system/sw"
-+      ];
- 
-       serviceConfig = {
-         ExecStart = "${cfg.package}/bin/amazon-ssm-agent";
+GitHub: https://github.com/NixOS/nixpkgs/pull/343105
+base-commit: 01c9cdda2c7289e39a281a2b013b41e037c2173a

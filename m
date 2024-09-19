@@ -1,17 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-valgrind: 2.1.1 -> 2.1.0
-Date: Thu, 19 Sep 2024 10:47:24 +0000
-Message-ID: <342998.r2315165473@nixpkgs.nixlore.dev>
-In-Reply-To: <342998@nixpkgs.nixlore.dev>
-References: <342998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazygit: 0.44.0 -> 0.44.1
+Date: Thu, 19 Sep 2024 10:47:59 +0000
+Message-ID: <342795.r2315166643@nixpkgs.nixlore.dev>
+In-Reply-To: <342795@nixpkgs.nixlore.dev>
+References: <342795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342998#pullrequestreview-2315165473
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342795#pullrequestreview-2315166643
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-This is a downgrade.
+Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>

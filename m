@@ -1,31 +1,19 @@
-From: "Rafael Kraut" <14234815+RafaelKr@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unit: fix php82 module argument
-Date: Thu, 19 Sep 2024 13:19:27 +0000
-Message-ID: <343025.patch.f24fd1b48e6e@nixpkgs.nixlore.dev>
-In-Reply-To: <343025@nixpkgs.nixlore.dev>
-References: <343025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moshi: init at 0.2.3
+Date: Thu, 19 Sep 2024 13:20:56 +0000
+Message-ID: <343021.c2360971219@nixpkgs.nixlore.dev>
+In-Reply-To: <343021@nixpkgs.nixlore.dev>
+References: <343021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343025/commits/f24fd1b48e6eb74d02282a94470517160ae4d9d5
-X-GitHub-Login: RafaelKr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343021#issuecomment-2360971219
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/unit/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 343021` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/http/unit/default.nix b/pkgs/servers/http/unit/default.nix
-index e5a40d2aaea3..b292780505c5 100644
---- a/pkgs/servers/http/unit/default.nix
-+++ b/pkgs/servers/http/unit/default.nix
-@@ -64,7 +64,7 @@ in stdenv.mkDerivation rec {
-   postConfigure = ''
-     ${optionalString withPython3    "./configure python --module=python3  --config=python3-config  --lib-path=${python3}/lib"}
-     ${optionalString withPHP81      "./configure php    --module=php81    --config=${php81-unit.unwrapped.dev}/bin/php-config --lib-path=${php81-unit}/lib"}
--    ${optionalString withPHP82      "./configure php    --module=php81    --config=${php82-unit.unwrapped.dev}/bin/php-config --lib-path=${php82-unit}/lib"}
-+    ${optionalString withPHP82      "./configure php    --module=php82    --config=${php82-unit.unwrapped.dev}/bin/php-config --lib-path=${php82-unit}/lib"}
-     ${optionalString withPerl536    "./configure perl   --module=perl536  --perl=${perl536}/bin/perl"}
-     ${optionalString withPerl538    "./configure perl   --module=perl538  --perl=${perl538}/bin/perl"}
-     ${optionalString withRuby_3_1   "./configure ruby   --module=ruby31   --ruby=${ruby_3_1}/bin/ruby"}
+  1 package built:
+
+- moshi

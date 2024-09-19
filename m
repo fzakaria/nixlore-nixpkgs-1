@@ -1,27 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mamba-ssm: init at 2.2.2
-Date: Thu, 19 Sep 2024 19:21:45 +0000
-Message-ID: <341195.rc1767487849@nixpkgs.nixlore.dev>
-In-Reply-To: <341195.rc1759624818@nixpkgs.nixlore.dev>
-References: <341195@nixpkgs.nixlore.dev> <341195.rc1759624818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] steam: decimate
+Date: Thu, 19 Sep 2024 19:39:15 +0000
+Message-ID: <341219.c2362035970@nixpkgs.nixlore.dev>
+In-Reply-To: <341219@nixpkgs.nixlore.dev>
+References: <341219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341195#discussion_r1767487849
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341219#issuecomment-2362035970
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/causal-conv1d/default.nix b/pkgs/development/python-modules/causal-conv1d/default.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +    owner = "Dao-AILab";
-> +    repo = "causal-conv1d";
-> +    rev = "refs/tags/v${version}";
-> +    hash = "sha256-p5x5u3zEmEMN3mWd88o3jmcpKUnovTvn7I9jIOj/ie0=";
-> +  };
-> +
-> +  build-system = [
-> +    ninja
+> It's still weird that it's causing Lix & Nix to crash though 😕 - especially since it wasn't crashing before this PR.
 
-EDIT: As a matter of fact, semantically, `torch` from `nativeBuildInputs` would be correct if we actually made it work like a compiler. Obviously, though, it does not implement the promise
+It looks like `pkgs.writeClosure` puts paths into `exportReferencesGraph.graph` without filtering out `null` values, so when it tries to use structured attrs, Lix/Nix fails to serialize them. Any `null` values should maybe be filtered out here <https://github.com/NixOS/nixpkgs/pull/341219/files#diff-29fdd23ac6e31e9ab0c7c40726bd3269b2653b71d528d69997d7b0e58e6ef0c9R70>

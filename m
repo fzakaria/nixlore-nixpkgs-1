@@ -1,26 +1,26 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] python3Packages.tensorflow-bin: Use CUDA 12, add Jetson support
-Date: Wed, 18 Sep 2024 21:17:54 +0000
-Message-ID: <334996.rc1765735319@nixpkgs.nixlore.dev>
-In-Reply-To: <334996.patch.f2a4ee0a3e43@nixpkgs.nixlore.dev>
-References: <334996@nixpkgs.nixlore.dev> <334996.patch.f2a4ee0a3e43@nixpkgs.nixlore.dev>
+Date: Thu, 19 Sep 2024 00:13:45 +0000
+Message-ID: <334996.rc1765902008@nixpkgs.nixlore.dev>
+In-Reply-To: <334996.rc1765735270@nixpkgs.nixlore.dev>
+References: <334996@nixpkgs.nixlore.dev> <334996.rc1765735270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334996#discussion_r1765735319
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334996#discussion_r1765902008
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/tensorflow/bin.nix b/pkgs/development/python-modules/tensorflow/bin.nix
-> @@ -38,30 +39,34 @@
->    typing-extensions,
->  }:
->  
-> -# We keep this binary build for two reasons:
-> +# We keep this binary build for three reasons:
->  # - the source build doesn't work on Darwin.
->  # - the source build is currently brittle and not easy to maintain
-> +# - the source build doesn't work on NVIDIA Jetson platforms
+> @@ -103,6 +111,11 @@ buildPythonPackage {
+> 
+>      pushd dist
+> 
+> +    for f in tensorflow-*+nv*.whl; do
+> +      # e.g. *nv24.07* -> *nv24.7*
+> +      mv "$f" "$(sed -E 's/(nv[0-9]+)\.0*([0-9]+)/\1.\2/' <<< "$f")"
+> +    done
+> +
 
-issue link?
+The file name from NVIDIA does not exactly match the name in the wheel metadata. `wheel unpack` does not like this inconsistency, and refuses to run.

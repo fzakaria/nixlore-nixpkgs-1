@@ -1,27 +1,20 @@
-From: "matt1432" <matt1432@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/spotifyd: add package and credentialsFile options to module
-Date: Thu, 19 Sep 2024 01:21:45 +0000
-Message-ID: <342913.rc1765978541@nixpkgs.nixlore.dev>
-In-Reply-To: <342913.rc1765953633@nixpkgs.nixlore.dev>
-References: <342913@nixpkgs.nixlore.dev> <342913.rc1765953633@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] lowdown: patch to fix macOS and UTF-8 bugs
+Date: Thu, 19 Sep 2024 01:25:15 +0000
+Message-ID: <342917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342913#discussion_r1765978541
-X-GitHub-Login: matt1432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342917
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/spotifyd.nix b/nixos/modules/services/audio/spotifyd.nix
-> @@ -43,24 +69,31 @@ in
-> [...]
->      assertions = [
->        {
-> -        assertion = cfg.config == "" || cfg.settings == {};
-> +        assertion = cfg.config == "" || cfg.settings == { };
->          message = "At most one of the .config attribute and the .settings attribute may be set";
->        }
-> +      {
-> +        assertion = hasAttr "spotifyd" spotifydConf || hasAttr "global" spotifydConf;
+Bot-based backport to `release-24.05`, triggered by a label in #342169.
 
-Did you see my changes to spotifydConf?
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/342917
+base-commit: 377b500ba38f71d3dfa7fda0b3cdfe173b08fb24

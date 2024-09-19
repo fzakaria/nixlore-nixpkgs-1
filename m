@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zef: 0.22.1 -> 0.22.2
-Date: Thu, 19 Sep 2024 16:52:44 +0000
-Message-ID: <342945.merged.1726764764@nixpkgs.nixlore.dev>
-In-Reply-To: <342945@nixpkgs.nixlore.dev>
-References: <342945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timescaledb-tune: 0.16.0 -> 0.17.0
+Date: Thu, 19 Sep 2024 16:53:09 +0000
+Message-ID: <342943.r2316167154@nixpkgs.nixlore.dev>
+In-Reply-To: <342943@nixpkgs.nixlore.dev>
+References: <342943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342943#pullrequestreview-2316167154
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f907fe2c16528903744355a9719104daa882377a.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

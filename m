@@ -1,45 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coreth: 0.13.7 -> 0.13.8
-Date: Thu, 19 Sep 2024 02:18:02 +0000
-Message-ID: <342928.patch.85af423058de@nixpkgs.nixlore.dev>
-In-Reply-To: <342928@nixpkgs.nixlore.dev>
-References: <342928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] mupdf: 1.24.8 -> 1.24.9, fixes
+Date: Thu, 19 Sep 2024 02:18:20 +0000
+Message-ID: <342894.c2359844814@nixpkgs.nixlore.dev>
+In-Reply-To: <342894@nixpkgs.nixlore.dev>
+References: <342894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342928/commits/85af423058de1f2e847ca57c78956ffcb91d6807
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342894#issuecomment-2359844814
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/coreth/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> > What seems to be happening is that `mupdf` builds just fine standalone, but build `python311Packages.pymupdf` and it builds a fresh copy of `mupdf` and signals that missing package error.
+> 
+> Can you share how you are testing and details on your host system? (e.g. what exact command you are running to checkout the commit from this PR, what command to build, what macOS version, is sandbox enabled, etc)
 
-diff --git a/pkgs/applications/networking/coreth/default.nix b/pkgs/applications/networking/coreth/default.nix
-index b98e308f6b72..242c6da0424c 100644
---- a/pkgs/applications/networking/coreth/default.nix
-+++ b/pkgs/applications/networking/coreth/default.nix
-@@ -5,19 +5,19 @@
- 
- buildGoModule rec {
-   pname = "coreth";
--  version = "0.13.7";
-+  version = "0.13.8";
- 
-   src = fetchFromGitHub {
-     owner = "ava-labs";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-ZWM45RoGfGd9mRQkQ/Hz7MGlYq4X26J/QV7FWDjMVrk=";
-+    hash = "sha256-TR4c+7VUHoxZfLCOip7WqjOQFFxGyg+36FUaNw0Sc9k=";
-   };
- 
-   # go mod vendor has a bug, see: golang/go#57529
-   proxyVendor = true;
- 
--  vendorHash = "sha256-KSBoqp56n/b9zk5elEWsv7EAv3oyVhmc7hjyudicTWs=";
-+  vendorHash = "sha256-41r6tsrHw533ygvS3G2OQA9wsVXVxJi96DVu6stBq3c=";
- 
-   ldflags = [
-     "-s"
+1. Checked out `pr/emilazy/342894:push-truntykvnrrx` from within vscode and use `git pull` before each round of testing to get the latest updates
+2. `nix-build -A python311Packages.pymudf` is what I'm running.
+3. System info:
+```sh
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.6.0, macOS 14.6.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+4. I get identical results with sandboxing on and off (`nix-build -A python311Packages.pymupdf --option sandbox false` vs. with the option set to `true`).

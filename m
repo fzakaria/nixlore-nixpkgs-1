@@ -1,19 +1,32 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.152.4 -> 0.153.6
-Date: Thu, 19 Sep 2024 20:16:09 +0000
-Message-ID: <343071.c2362096609@nixpkgs.nixlore.dev>
-In-Reply-To: <343071@nixpkgs.nixlore.dev>
-References: <343071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.earcut: init at 1.1.5
+Date: Thu, 19 Sep 2024 20:18:23 +0000
+Message-ID: <343101.rc1767543332@nixpkgs.nixlore.dev>
+In-Reply-To: <343101.patch.4096bedc1098@nixpkgs.nixlore.dev>
+References: <343101@nixpkgs.nixlore.dev> <343101.patch.4096bedc1098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343071#issuecomment-2362096609
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343101#discussion_r1767543332
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 343071` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/earcut/default.nix b/pkgs/development/python-modules/earcut/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "A pure Python port of the earcut JS triangulation library";
+> +    homepage = "https://pypi.org/project/earcut/";
+> +    license = licenses.isc;
+> +    maintainers = with maintainers; [
+> +      teams.geospatial.members
+> +      mapperfr
+> +    ];
 
-  1 package built:
+Use 
 
-- zed-editor
+```nix
+maintainers = with maintainers; teams.geospatial.members ++ [ mapperfr ];
+```
+Also, you should add yourself in `maintainers/maintainer-list.nix`.

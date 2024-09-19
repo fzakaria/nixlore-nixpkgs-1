@@ -1,59 +1,72 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "Ali Rizvi" <perm-iterate-0b@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] libimobiledevice-drvs: update all with major rebuilds
-Date: Thu, 19 Sep 2024 05:10:36 +0000
-Message-ID: <342961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] libtatsu: init at 1.0.3-unstable-2024-09-25
+Date: Thu, 19 Sep 2024 05:10:37 +0000
+Message-ID: <342961.patch.26219f2b7f35@nixpkgs.nixlore.dev>
+In-Reply-To: <342961@nixpkgs.nixlore.dev>
+References: <342961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342961/commits/26219f2b7f356f885b14b732c1b94fe0c710830e
 X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Blocked by #349567, as a derivation here relies on said PR to be merged.
-
-Updates derivations from https://github.com/libimobiledevice that cause mass rebuilds. These were accompanied by cleanup that is shared between both PRs.
-
-Cleanup includes:
-- ~~Adding `unstableGitUpdater` to all derivations (see explanation by @restoration578 [here](https://github.com/NixOS/nixpkgs/pull/342961#discussion_r1768682450))~~ (considering removal, see my [latest comment](https://github.com/NixOS/nixpkgs/pull/342961#issuecomment-2422814927))
-- Marking `meta.license` more consistently to upstream
-- Using the GitHub repo as `meta.homepage`
-- Using `platforms.unix` for all derivations in `meta.platforms`
-- Moving all packages to `pkgs/by-name`
-- ~~Adding myself as maintainer~~ (considering removal, see my [latest comment](https://github.com/NixOS/nixpkgs/pull/342961#issuecomment-2422814927))
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/libtatsu/package.nix | 47 ++++++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/li/libtatsu/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342961
-base-commit: b0393dfe1a9211e03f95bed2e2b486bd673349cc
+diff --git a/pkgs/by-name/li/libtatsu/package.nix b/pkgs/by-name/li/libtatsu/package.nix
+new file mode 100644
+index 000000000000..d31b5ffb829c
+--- /dev/null
++++ b/pkgs/by-name/li/libtatsu/package.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  unstableGitUpdater,
++
++  autoreconfHook,
++  pkg-config,
++
++  curl,
++  libplist,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "libtatsu";
++  version = "1.0.3-unstable-2024-09-25";
++
++  src = fetchFromGitHub {
++    owner = "libimobiledevice";
++    repo = "libtatsu";
++    rev = "263f3b315d17cdd500b46bb122163df162f769e0";
++    hash = "sha256-LnjHAgzL+EsxLyRRkVP40Iuhsi/YO8HDwVd98eV7UEI=";
++  };
++
++  passthru.updateScript = unstableGitUpdater { };
++
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++  ];
++
++  buildInputs = [
++    curl
++    libplist
++  ];
++
++  preAutoreconf = ''
++    export RELEASE_VERSION=${finalAttrs.version}
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/libimobiledevice/libtatsu";
++    description = "Library handling the communication with Apple's Tatsu Signing Server (TSS).";
++    license = licenses.lgpl21Only;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ frontear ];
++  };
++})

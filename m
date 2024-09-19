@@ -1,27 +1,19 @@
-From: "casaca24" <casaca24@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] klong: init at 20221212
-Date: Thu, 19 Sep 2024 20:32:36 +0000
-Message-ID: <341279.rc1767557191@nixpkgs.nixlore.dev>
-In-Reply-To: <341279.rc1766468436@nixpkgs.nixlore.dev>
-References: <341279@nixpkgs.nixlore.dev> <341279.rc1766468436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nosql-workbench: 3.11.0 -> 3.13.0
+Date: Thu, 19 Sep 2024 20:59:33 +0000
+Message-ID: <341548.c2362179836@nixpkgs.nixlore.dev>
+In-Reply-To: <341548@nixpkgs.nixlore.dev>
+References: <341548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341279#discussion_r1767557191
-X-GitHub-Login: casaca24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341548#issuecomment-2362179836
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kl/klong/package.nix b/pkgs/by-name/kl/klong/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +    url = "https://t3x.org/klong/klong${version}.tgz";
-> +    hash = "sha256-XhpIdyKKPGQ6mdv9LXPmC8P6hW4mFawv54yANw5/lrQ=";
-> +  };
-> +
-> +  docs = fetchFromSourcehut {
-> +    owner = "~nut";
-> +    repo = "klong-docs";
-> +    hash = "sha256-ASrkk7bcrXB3WT4rkSKOl4nop2UtQXekJ0pCgIpQEjU=";
+Result of `nixpkgs-review pr 341548` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-thanks! ill fix it
+  1 package built:
+
+- nosql-workbench

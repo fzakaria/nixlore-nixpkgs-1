@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] htgettoken: init at 2.0
-Date: Thu, 19 Sep 2024 02:32:01 +0000
-Message-ID: <342364.merged.1726713121@nixpkgs.nixlore.dev>
-In-Reply-To: <342364@nixpkgs.nixlore.dev>
-References: <342364@nixpkgs.nixlore.dev>
+Subject: Re: nixos: some systemd options are too strict
+Date: Thu, 19 Sep 2024 03:01:42 +0000
+Message-ID: <342337.c2359880426@nixpkgs.nixlore.dev>
+In-Reply-To: <342337@nixpkgs.nixlore.dev>
+References: <342337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342364
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342337#issuecomment-2359880426
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1be8e6c8ae2835320c9ccff74e6f404a710dc382.
+> For example, systemd.services.NAME.serviceConfig.ReadWritePaths doesn't support "-" or "+" qualifiers, unlike upstream systemd (see man systemd.exec).
+
+Why do you say this? I'm able to build a system with that just fine, on both 24.05 and unstable.

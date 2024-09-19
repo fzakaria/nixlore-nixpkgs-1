@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Kernel updates for 2024-09-18
-Date: Thu, 19 Sep 2024 15:26:23 +0000
-Message-ID: <342859.c2361338978@nixpkgs.nixlore.dev>
-In-Reply-To: <342859@nixpkgs.nixlore.dev>
-References: <342859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] nixos/prometheus-smartctl-exporter: fix NVMe scanning
+Date: Thu, 19 Sep 2024 15:30:30 +0000
+Message-ID: <343049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342859#issuecomment-2361338978
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343049
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Bot-based backport to `release-24.05`, triggered by a label in #333961.
 
-https://discourse.nixos.org/t/no-more-sound-on-laptop-after-upgrade-tuxedo-infinitybook-pro-16-gen7/52296/12
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/343049
+base-commit: 01c9cdda2c7289e39a281a2b013b41e037c2173a

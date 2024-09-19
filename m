@@ -1,12 +1,12 @@
 From: "matt1432" <matt1432@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/spotifyd: add package and credentialsFile options to module
-Date: Thu, 19 Sep 2024 01:18:28 +0000
-Message-ID: <342913.rc1765976407@nixpkgs.nixlore.dev>
+Date: Thu, 19 Sep 2024 01:21:45 +0000
+Message-ID: <342913.rc1765978541@nixpkgs.nixlore.dev>
 In-Reply-To: <342913.rc1765953633@nixpkgs.nixlore.dev>
 References: <342913@nixpkgs.nixlore.dev> <342913.rc1765953633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342913#discussion_r1765976407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342913#discussion_r1765978541
 X-GitHub-Login: matt1432
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,17 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      {
 > +        assertion = hasAttr "spotifyd" spotifydConf || hasAttr "global" spotifydConf;
 
-It works for me with this:
-```nix
-{
-  services.spotifyd = {
-    enable = true;
-
-    config = ''
-      [global]
-      # Your Spotify account name.
-      username = "username"
-    '';
-  };
-}
-```
+Did you see my changes to spotifydConf?

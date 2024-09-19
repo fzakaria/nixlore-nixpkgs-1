@@ -1,42 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-valgrind: 2.1.1 -> 2.1.0
-Date: Thu, 19 Sep 2024 10:13:33 +0000
-Message-ID: <342998.patch.6846eef950b3@nixpkgs.nixlore.dev>
-In-Reply-To: <342998@nixpkgs.nixlore.dev>
-References: <342998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/github-runners: Make 'enable' functional
+Date: Thu, 19 Sep 2024 10:14:59 +0000
+Message-ID: <342996.c2360582729@nixpkgs.nixlore.dev>
+In-Reply-To: <342996@nixpkgs.nixlore.dev>
+References: <342996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342998/commits/6846eef950b318dae760888009cad5588a42bb3d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342996#issuecomment-2360582729
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-valgrind/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/rust/cargo-valgrind/default.nix b/pkgs/development/tools/rust/cargo-valgrind/default.nix
-index 1020caad551b..4a3349f9bbba 100644
---- a/pkgs/development/tools/rust/cargo-valgrind/default.nix
-+++ b/pkgs/development/tools/rust/cargo-valgrind/default.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-valgrind";
--  version = "2.1.1";
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "jfrimmel";
-     repo = "cargo-valgrind";
-     rev = "v${version}";
--    sha256 = "sha256-l/1paghG/ARD0JfzNh0xj2UD5kW6FddM8Xrd/FCygYc=";
-+    sha256 = "sha256-FCz15kMSKckifYWSTMGqJbRpZ8X/AM5dSw46dg8ERcY=";
-   };
- 
--  cargoHash = "sha256-9/kIIZDIsOhUvRT3TyXN5PGFUB+a8m2yXmzBbsPUK28=";
-+  cargoHash = "sha256-csSUe2qUIN2xKOMHWyM56FZyCwKPdfAI0NrFiDOtRiE=";
- 
-   passthru = {
-     updateScript = nix-update-script { };
+:rofl: I think I have never seen this mistake before. You, sir, are living too much in the Haskell world. :laughing: 
+Please cherry-pick your change onto master (instead of basing it on haskell-updates like you did) and push the result onto this branch. Then this PR should be fine again. Since your mistake only subscribed sterni and me I guess it’s fine to continue with this PR.

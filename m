@@ -1,76 +1,126 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "NotAShelf" <raf@notashelf.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] way-shell: init package and module
-Date: Thu, 19 Sep 2024 15:39:41 +0000
-Message-ID: <343051@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] way-shell: init at 0.0.10
+Date: Thu, 19 Sep 2024 15:39:42 +0000
+Message-ID: <343051.patch.0959e3a970ea@nixpkgs.nixlore.dev>
+In-Reply-To: <343051@nixpkgs.nixlore.dev>
+References: <343051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343051/commits/0959e3a970eaf252460197e99624be5fa88a36e9
 X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the package and module for way-shell, a GNOME-like shell for Wayland compositors.
-
-- **way-shell: init at 0.0.10**
-- **nixos/way-shell: init**
-
-Continuation of #329677 under the express permission of `@eclairevoyant`. I have
-chosen to adapt this PR (and I will a few others) in correlation to my own
-workflows. I will also be taking over the mantle of maintainer for PRs that init
-new packages.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See
-  [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests)
-    (look inside
-    [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or
-    [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in
-    [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or
-    [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are
-    [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package)
-    to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using
-      `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all
-      changes have to be committed, also see
-      [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in
-      `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md)
-  (or backporting
-  [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md)
-  and
-  [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md)
-  Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or
-        breaking
-  - [ ] (Module updates) Added a release notes entry if the change is
-        significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS
-        module
-- [x] Fits
-      [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-Authored-By: eclairevoyant <contactmeongithubinstead@proton.me>
 ---
+ .../wa/way-shell/link-against-pw.patch        | 12 +++
+ pkgs/by-name/wa/way-shell/package.nix         | 80 +++++++++++++++++++
+ 2 files changed, 92 insertions(+)
+ create mode 100644 pkgs/by-name/wa/way-shell/link-against-pw.patch
+ create mode 100644 pkgs/by-name/wa/way-shell/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343051
-base-commit: 2f3b77196a9351844a46679939075f3d7a7c0124
+diff --git a/pkgs/by-name/wa/way-shell/link-against-pw.patch b/pkgs/by-name/wa/way-shell/link-against-pw.patch
+new file mode 100644
+index 000000000000..18153a89e31d
+--- /dev/null
++++ b/pkgs/by-name/wa/way-shell/link-against-pw.patch
+@@ -0,0 +1,12 @@
++diff --git a/Makefile b/Makefile
++index ace1b6a..f6f2ecf 100644
++--- a/Makefile
+++++ b/Makefile
++@@ -12,6 +12,7 @@ DEPS := libadwaita-1 \
++ 		wireplumber-0.5 \
++ 		json-glib-1.0 \
++ 		libnm \
+++		libpipewire-0.3 \
++ 		libpulse \
++ 		libpulse-simple \
++ 		libpulse-mainloop-glib \
+diff --git a/pkgs/by-name/wa/way-shell/package.nix b/pkgs/by-name/wa/way-shell/package.nix
+new file mode 100644
+index 000000000000..29c73420daf2
+--- /dev/null
++++ b/pkgs/by-name/wa/way-shell/package.nix
+@@ -0,0 +1,80 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  pkg-config,
++  wrapGAppsHook4,
++  glib,
++  gtk4,
++  gtk4-layer-shell,
++  json-glib,
++  libadwaita,
++  libpulseaudio,
++  pipewire,
++  networkmanager,
++  upower,
++  wayland-protocols,
++  wayland-scanner,
++  wireplumber,
++  nix-update-script,
++}:
++let
++  pname = "way-shell";
++  version = "0.0.10";
++in
++stdenv.mkDerivation {
++  inherit pname version;
++
++  src = fetchFromGitHub {
++    owner = "ldelossa";
++    repo = "way-shell";
++    tag = "v${version}";
++    hash = "sha256-x+PrgAEfG84sbvsWE2366UePKQV1YZbLojo7QrW2H2s=";
++  };
++
++  patches = [
++    # fatal error: pipewire/keys.h: No such file or directory
++    ./link-against-pw.patch
++  ];
++
++  strictDeps = true;
++  enableParallelBuilding = true;
++
++  nativeBuildInputs = [
++    glib
++    pkg-config
++    wrapGAppsHook4
++    wayland-scanner
++  ];
++
++  buildInputs = [
++    glib
++    gtk4
++    gtk4-layer-shell
++    json-glib
++    libadwaita
++    libpulseaudio
++    networkmanager
++    pipewire
++    upower
++    wayland-protocols
++    wireplumber
++  ];
++
++  installFlags = [ "PREFIX=$(out)" ];
++
++  postInstall = ''
++    make $installFlags install-gschema
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    changelog = "https://github.com/ldelossa/way-shell/releases/tag/v${version}";
++    description = "GNOME-like shell for wayland compositors";
++    homepage = "https://github.com/ldelossa/way-shell/";
++    license = lib.licenses.gpl2Only;
++    maintainers = [ lib.maintainers.NotAShelf ];
++    platforms = lib.platforms.linux;
++  };
++}

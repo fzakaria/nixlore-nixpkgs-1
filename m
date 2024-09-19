@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-zigbuild: 0.19.1 -> 0.19.2
-Date: Thu, 19 Sep 2024 01:32:43 +0000
-Message-ID: <342920.patch.5cbb166ecff4@nixpkgs.nixlore.dev>
-In-Reply-To: <342920@nixpkgs.nixlore.dev>
-References: <342920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/spotifyd: add package and credentialsFile options to module
+Date: Thu, 19 Sep 2024 01:33:14 +0000
+Message-ID: <342913.rc1765985014@nixpkgs.nixlore.dev>
+In-Reply-To: <342913.rc1765953633@nixpkgs.nixlore.dev>
+References: <342913@nixpkgs.nixlore.dev> <342913.rc1765953633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342920/commits/5cbb166ecff4532ce85d820e86d3f3e9cc53c41b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342913#discussion_r1765985014
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-zigbuild/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/audio/spotifyd.nix b/nixos/modules/services/audio/spotifyd.nix
+> @@ -43,24 +69,31 @@ in
+> [...]
+>      assertions = [
+>        {
+> -        assertion = cfg.config == "" || cfg.settings == {};
+> +        assertion = cfg.config == "" || cfg.settings == { };
+>          message = "At most one of the .config attribute and the .settings attribute may be set";
+>        }
+> +      {
+> +        assertion = hasAttr "spotifyd" spotifydConf || hasAttr "global" spotifydConf;
 
-diff --git a/pkgs/development/tools/rust/cargo-zigbuild/default.nix b/pkgs/development/tools/rust/cargo-zigbuild/default.nix
-index f15e5bf6ff2a..3a6a509bda09 100644
---- a/pkgs/development/tools/rust/cargo-zigbuild/default.nix
-+++ b/pkgs/development/tools/rust/cargo-zigbuild/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-zigbuild";
--  version = "0.19.1";
-+  version = "0.19.2";
- 
-   src = fetchFromGitHub {
-     owner = "messense";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-AY5oq8fSF1IEvmbB5hRjo+Esz7EE9ZI4EKwtZIjbasA=";
-+    hash = "sha256-O3Sg7wVNqTH8uhBSlVpmPNmFv+JC9/tw3G0LcOYUzKc=";
-   };
- 
--  cargoHash = "sha256-StYEw5DvgxEojRcF0g88CTa58qUDjgNJiw6BCYKNzBY=";
-+  cargoHash = "sha256-C0TpZZ/CJgNx0sB920/0yJW3iY4tPF6M70bveS1Ux24=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+I didn't.

@@ -1,27 +1,30 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Doc: init stdenv.mkDerivation doc-comment
-Date: Thu, 19 Sep 2024 21:02:54 +0000
-Message-ID: <343031.rc1767593790@nixpkgs.nixlore.dev>
-In-Reply-To: <343031.rc1766987971@nixpkgs.nixlore.dev>
-References: <343031@nixpkgs.nixlore.dev> <343031.rc1766987971@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: bluej
+Date: Thu, 19 Sep 2024 21:08:50 +0000
+Message-ID: <342999.c2362201776@nixpkgs.nixlore.dev>
+In-Reply-To: <342999@nixpkgs.nixlore.dev>
+References: <342999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343031#discussion_r1767593790
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342999#issuecomment-2362201776
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -42,6 +42,17 @@ let
-> [...]
-> +    This function returns a derivation.
-> +
-> +    Full reference see: https://nixos.org/manual/nixpkgs/stable/#sec-using-stdenv
-> +
-> +    :::{.note}
-> +    This is used as the fundamental building block of most other derivation creating functions in Nixpkgs.
-> +
-> +    Arguments are transparently forwarded to [`builtins.derivation`](https://nixos.org/manual/nix/stable/expressions/derivations.html#derivations)
+The relevant error is:
+```
+/build/source/modules/javafx.web/src/main/native/Source/JavaScriptCore/offlineasm/parser.rb:877:in `block in parseIncludes': undefined method `exists?' for class File (NoMethodError)
 
-Also not always verbatim or "transparent" fwiw
+                if not File.exists?(fileName)
+                           ^^^^^^^^
+Did you mean?  exist?
+	from <internal:kernel>:187:in `loop'
+	from /build/source/modules/javafx.web/src/main/native/Source/JavaScriptCore/offlineasm/parser.rb:858:in `parseIncludes'
+	from /build/source/modules/javafx.web/src/main/native/Source/JavaScriptCore/offlineasm/parser.rb:914:in `parseHash'
+	from /build/source/modules/javafx.web/src/main/native/Source/JavaScriptCore/offlineasm/generate_settings_extractor.rb:54:in `<main>'
+make[2]: *** [Source/JavaScriptCore/CMakeFiles/LLIntSettingsExtractor.dir/build.make:104: JavaScriptCore/DerivedSources/LLIntDesiredSettings.h] Error 1
+make[1]: *** [CMakeFiles/Makefile2:597: Source/JavaScriptCore/CMakeFiles/LLIntSettingsExtractor.dir/all] Error 2
+make[1]: *** Waiting for unfinished jobs....
+```
+Which is due to the upgrade to Ruby 3 (#224018), it removed this deprecated method. The fix is simple, I will open a PR shortly.

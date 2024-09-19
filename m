@@ -1,50 +1,65 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.jaraco-test: 5.4.0 -> 5.5.1
-Date: Thu, 19 Sep 2024 00:30:47 +0000
-Message-ID: <342916@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.jaraco-test: 5.4.0 -> 5.5.1
+Date: Thu, 19 Sep 2024 00:30:48 +0000
+Message-ID: <342916.patch.3339af8a4844@nixpkgs.nixlore.dev>
+In-Reply-To: <342916@nixpkgs.nixlore.dev>
+References: <342916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342916/commits/3339af8a4844f9ad48d42a609330caa2a0020fd1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Diff: https://github.com/jaraco/jaraco.test/compare/refs/tags/v5.4.0...v5.5.1
 
 Changelog: https://github.com/jaraco/jaraco.test/blob/v5.5.1/NEWS.rst
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/jaraco-test/default.nix        | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342916
-base-commit: db8da26fb9e7a031f2882c14d86e705b853e6104
+diff --git a/pkgs/development/python-modules/jaraco-test/default.nix b/pkgs/development/python-modules/jaraco-test/default.nix
+index ae018f6f8305..47510c9c4a6e 100644
+--- a/pkgs/development/python-modules/jaraco-test/default.nix
++++ b/pkgs/development/python-modules/jaraco-test/default.nix
+@@ -2,7 +2,7 @@
+   lib,
+   buildPythonPackage,
+   pythonOlder,
+-  fetchPypi,
++  fetchFromGitHub,
+   setuptools-scm,
+   toml,
+   jaraco-functools,
+@@ -14,15 +14,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "jaraco-test";
+-  version = "5.4.0";
++  version = "5.5.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+-  src = fetchPypi {
+-    pname = "jaraco.test";
+-    inherit version;
+-    hash = "sha256-29NDh4dYrcVER9YRXEYXia2zH8QHOyEpUCQwk7oxfsI=";
++  src = fetchFromGitHub {
++    owner = "jaraco";
++    repo = "jaraco.test";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-jbnU6PFVUd/eD9CWHyJvaTFkcZaIIwztkN9UbQZH1RU=";
+   };
+ 
+   build-system = [ setuptools-scm ];
+@@ -47,7 +48,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Testing support by jaraco";
+     homepage = "https://github.com/jaraco/jaraco.test";
+-    changelog = "https://github.com/jaraco/jaraco.test/blob/v${version}/CHANGES.rst";
++    changelog = "https://github.com/jaraco/jaraco.test/blob/${src.rev}/NEWS.rst";
+     license = licenses.mit;
+     maintainers = with maintainers; [ dotlambda ];
+   };

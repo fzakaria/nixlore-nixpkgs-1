@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: turn-rs
-Date: Thu, 19 Sep 2024 20:53:29 +0000
-Message-ID: <338638.closed.1726779209@nixpkgs.nixlore.dev>
-In-Reply-To: <338638@nixpkgs.nixlore.dev>
-References: <338638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pbr: 6.0.0 -> 6.1.0
+Date: Thu, 19 Sep 2024 21:35:53 +0000
+Message-ID: <338653.merged.1726781753@nixpkgs.nixlore.dev>
+In-Reply-To: <338653@nixpkgs.nixlore.dev>
+References: <338653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338653
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into staging as 3e895f524013ffc90cc1f3e27225c7b5bb1c331c.

@@ -1,15 +1,15 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nix: 2.18 -> 2.24
-Date: Thu, 19 Sep 2024 07:27:12 +0000
-Message-ID: <335342.c2360199178@nixpkgs.nixlore.dev>
-In-Reply-To: <335342@nixpkgs.nixlore.dev>
-References: <335342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freebsd: Fix obscure c++98 interaction used by gbenchmark
+Date: Thu, 19 Sep 2024 12:00:59 +0000
+Message-ID: <335454.merged.1726747259@nixpkgs.nixlore.dev>
+In-Reply-To: <335454@nixpkgs.nixlore.dev>
+References: <335454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335342#issuecomment-2360199178
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335454
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dawn has a full core dump of the bug run in the matrix, if that's helpful to anyone figuring it out.
+Merged into master as 4f91815a07a9ea2088fa081277da9c39155f108c.

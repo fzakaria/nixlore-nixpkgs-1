@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] moq-relay: init at v0.6.2
-Date: Thu, 19 Sep 2024 18:23:54 +0000
-Message-ID: <342442.c2361882551@nixpkgs.nixlore.dev>
-In-Reply-To: <342442@nixpkgs.nixlore.dev>
-References: <342442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] smartmontools: build with systemdLibs on linux
+Date: Thu, 19 Sep 2024 18:44:37 +0000
+Message-ID: <342407.r2316448503@nixpkgs.nixlore.dev>
+In-Reply-To: <342407@nixpkgs.nixlore.dev>
+References: <342407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342442#issuecomment-2361882551
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342407#pullrequestreview-2316448503
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are there any services I should look at for hardening examples?
+Approved.
 
-Just grep for "hardening" in `nixos/`. Also see https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html.
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>

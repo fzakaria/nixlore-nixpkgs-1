@@ -1,27 +1,22 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Docs: highlight structure vision
-Date: Thu, 19 Sep 2024 16:33:27 +0000
-Message-ID: <342978.rc1767151555@nixpkgs.nixlore.dev>
-In-Reply-To: <342978.rc1766537404@nixpkgs.nixlore.dev>
-References: <342978@nixpkgs.nixlore.dev> <342978.rc1766537404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.robotframework-seleniumlibrary: 6.5.0 -> 6.6.1
+Date: Thu, 19 Sep 2024 16:33:43 +0000
+Message-ID: <342910.c2361512845@nixpkgs.nixlore.dev>
+In-Reply-To: <342910@nixpkgs.nixlore.dev>
+References: <342910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342978#discussion_r1767151555
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342910#issuecomment-2361512845
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/README.md b/doc/README.md
-> @@ -2,10 +2,18 @@
-> [...]
-> +>
-> +> Going forward, this folder should only contain **[reference](https://nix.dev/contributing/documentation/diataxis#reference) documentation**.
-> +> For tutorials, guides and explanations, contribute to <https://nix.dev/> instead.
-> +>
-> +> We are actively working to generate **all** reference documentation from the [doc-comments](https://github.com/NixOS/rfcs/blob/master/rfcs/0145-doc-strings.md) present in code.
-> +> This also provides the benefit of using `:doc` in the `nix repl` to view reference documentation locally on the fly.
-> +
-> +For reference documentation prefer Markdown files and code comments in the source code if supported yet.
+Result of `nixpkgs-review pr 342910` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Okay seems fine
+  4 packages built:
+
+- python311Packages.robotframework-selenium2library
+- python311Packages.robotframework-selenium2library.dist
+- python311Packages.robotframework-seleniumlibrary
+- python311Packages.robotframework-seleniumlibrary.dist

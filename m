@@ -1,27 +1,371 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minivmac: init at 2024.06.08
-Date: Thu, 19 Sep 2024 18:59:28 +0000
-Message-ID: <343034.rc1767457080@nixpkgs.nixlore.dev>
-In-Reply-To: <343034.patch.d88ea29d11fb@nixpkgs.nixlore.dev>
-References: <343034@nixpkgs.nixlore.dev> <343034.patch.d88ea29d11fb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.jaraco-test: 5.4.0 -> 5.5.1
+Date: Thu, 19 Sep 2024 19:00:24 +0000
+Message-ID: <342916.c2361949851@nixpkgs.nixlore.dev>
+In-Reply-To: <342916@nixpkgs.nixlore.dev>
+References: <342916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343034#discussion_r1767457080
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342916#issuecomment-2361949851
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/minivmac/package.nix b/pkgs/by-name/mi/minivmac/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +  makeFlags = [ "PREFIX=${placeholder "out"}" ];
-> +
-> +  configurePhase = ''
-> +    ${buildPackages.stdenv.cc}/bin/cc setup/tool.c -o setup_t
-> +    ./setup_t -t lx64 > setup.sh
-> +
-> +    # Patch hardcoded references in setup.sh to cross-aware counterparts
-> +    sed -i -e "s|gcc |${stdenv.cc.targetPrefix}cc |" setup.sh
+Result of `nixpkgs-review pr 342916` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-nits: if you're not relying on regexps you might as well use substituteInPlace instead
+  26 packages marked as broken and skipped:
+
+- apache-airflow
+- apache-airflow.dist
+- baserow
+- baserow.dist
+- python311Packages.distrax
+- python311Packages.distrax.dist
+- python311Packages.dm-sonnet
+- python311Packages.dm-sonnet.dist
+- python311Packages.elegy
+- python311Packages.elegy.dist
+- python311Packages.flask-appbuilder
+- python311Packages.flask-appbuilder.dist
+- python311Packages.llama-index
+- python311Packages.llama-index.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+- python311Packages.rlax
+- python311Packages.rlax.dist
+- python311Packages.tensorflow-datasets
+- python311Packages.tensorflow-datasets.dist
+- python311Packages.treex
+- python311Packages.treex.dist
+- python312Packages.flask-appbuilder
+- python312Packages.flask-appbuilder.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+
+  8 packages failed to build:
+
+- azure-cli-extensions.rdbms-connect
+- azure-cli-extensions.rdbms-connect.dist
+- pgadmin4
+- pgadmin4-desktopmode
+- pgadmin4-desktopmode.dist
+- pgadmin4.dist
+- python311Packages.torchrl
+- python311Packages.torchrl.dist
+
+  313 packages built:
+
+- aider-chat
+- aider-chat.dist
+- autotools-language-server
+- autotools-language-server.dist
+- bitbake-language-server
+- bitbake-language-server.dist
+- buildbot (buildbotPackages.buildbot)
+- buildbot-full (buildbotPackages.buildbot-full)
+- buildbot-ui (buildbotPackages.buildbot-ui)
+- buildbot.dist (buildbotPackages.buildbot.dist)
+- calibre-web
+- calibre-web.dist
+- cantor (libsForQt5.cantor ,plasma5Packages.cantor)
+- cmake-language-server
+- cmake-language-server.dist
+- fittrackee
+- fittrackee.dist
+- flexget
+- flexget.dist
+- fontbakery (python312Packages.fontbakery)
+- fontbakery.dist (python312Packages.fontbakery.dist)
+- frigate
+- gnomecast
+- gnomecast.dist
+- home-assistant-component-tests.abode
+- irrd
+- irrd.dist
+- labplot
+- lacus
+- lacus.dist
+- libretranslate (python312Packages.libretranslate)
+- libretranslate.dist (python312Packages.libretranslate.dist)
+- mycli
+- mycli.dist
+- nginx-language-server
+- nginx-language-server.dist
+- nitrokey-app2
+- nitrokey-app2.dist
+- nitrokey-fido2-firmware
+- octoprint
+- octoprint.dist
+- open-webui
+- open-webui.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- pynitrokey (python312Packages.pynitrokey)
+- pynitrokey.dist (python312Packages.pynitrokey.dist)
+- pyocd (python312Packages.pyocd)
+- pyocd.dist (python312Packages.pyocd.dist)
+- pyrosimple
+- pyrosimple.dist
+- python311Packages.aiogithubapi
+- python311Packages.aiogithubapi.dist
+- python311Packages.ale-py
+- python311Packages.ale-py.dist
+- python311Packages.apptools
+- python311Packages.apptools.dist
+- python311Packages.array-record
+- python311Packages.array-record.dist
+- python311Packages.chromadb
+- python311Packages.chromadb.dist
+- python311Packages.cssutils
+- python311Packages.cssutils.dist
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.dm-control
+- python311Packages.dm-control.dist
+- python311Packages.dm-haiku
+- python311Packages.dm-haiku.dist
+- python311Packages.envisage
+- python311Packages.envisage.dist
+- python311Packages.evosax
+- python311Packages.evosax.dist
+- python311Packages.flask-limiter
+- python311Packages.flask-limiter.dist
+- python311Packages.flask-restx
+- python311Packages.flask-restx.dist
+- python311Packages.flask-security
+- python311Packages.flask-security.dist
+- python311Packages.flax
+- python311Packages.flax.dist
+- python311Packages.flowmc
+- python311Packages.flowmc.dist
+- python311Packages.fontbakery
+- python311Packages.fontbakery.dist
+- python311Packages.gfsubsets
+- python311Packages.gfsubsets.dist
+- python311Packages.gidgethub
+- python311Packages.gidgethub.dist
+- python311Packages.gradio
+- python311Packages.gradio-client
+- python311Packages.gradio-client.dist
+- python311Packages.gradio-pdf
+- python311Packages.gradio-pdf.dist
+- python311Packages.gradio.dist
+- python311Packages.great-tables
+- python311Packages.great-tables.dist
+- python311Packages.heatmiserv3
+- python311Packages.heatmiserv3.dist
+- python311Packages.importlib-resources
+- python311Packages.importlib-resources.dist
+- python311Packages.inlinestyler
+- python311Packages.inlinestyler.dist
+- python311Packages.jaraco-abode
+- python311Packages.jaraco-abode.dist
+- python311Packages.jaraco-test
+- python311Packages.jaraco-test.dist
+- python311Packages.jedi-language-server
+- python311Packages.jedi-language-server.dist
+- python311Packages.langchain-chroma
+- python311Packages.langchain-chroma.dist
+- python311Packages.libpcap
+- python311Packages.libpcap.dist
+- python311Packages.libretranslate
+- python311Packages.libretranslate.dist
+- python311Packages.limits
+- python311Packages.limits.dist
+- python311Packages.llama-index-cli
+- python311Packages.llama-index-cli.dist
+- python311Packages.llama-index-vector-stores-chroma
+- python311Packages.llama-index-vector-stores-chroma.dist
+- python311Packages.lsp-tree-sitter
+- python311Packages.lsp-tree-sitter.dist
+- python311Packages.lsprotocol
+- python311Packages.lsprotocol.dist
+- python311Packages.mayavi
+- python311Packages.mayavi.dist
+- python311Packages.mike
+- python311Packages.mike.dist
+- python311Packages.niworkflows
+- python311Packages.niworkflows.dist
+- python311Packages.nunavut
+- python311Packages.nunavut.dist
+- python311Packages.orbax-checkpoint
+- python311Packages.orbax-checkpoint.dist
+- python311Packages.pins
+- python311Packages.pins.dist
+- python311Packages.pkg-about
+- python311Packages.pkg-about.dist
+- python311Packages.premailer
+- python311Packages.premailer.dist
+- python311Packages.prophet
+- python311Packages.prophet.dist
+- python311Packages.pycaption
+- python311Packages.pycaption.dist
+- python311Packages.pycyphal
+- python311Packages.pycyphal.dist
+- python311Packages.pyface
+- python311Packages.pyface.dist
+- python311Packages.pygls
+- python311Packages.pygls.dist
+- python311Packages.pynitrokey
+- python311Packages.pynitrokey.dist
+- python311Packages.pyocd
+- python311Packages.pyocd-pemicro
+- python311Packages.pyocd-pemicro.dist
+- python311Packages.pyocd.dist
+- python311Packages.python-escpos
+- python311Packages.python-escpos.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.rnginline
+- python311Packages.rnginline.dist
+- python311Packages.schwifty
+- python311Packages.schwifty.dist
+- python311Packages.shimmy
+- python311Packages.shimmy.dist
+- python311Packages.sigstore
+- python311Packages.sigstore.dist
+- python311Packages.skytemple-ssb-debugger
+- python311Packages.skytemple-ssb-debugger.dist
+- python311Packages.skytemple-ssb-emulator
+- python311Packages.skytemple-ssb-emulator.dist
+- python311Packages.slowapi
+- python311Packages.slowapi.dist
+- python311Packages.spsdk
+- python311Packages.spsdk.dist
+- python311Packages.symspellpy
+- python311Packages.symspellpy.dist
+- python311Packages.tinycss
+- python311Packages.tinycss.dist
+- python311Packages.traitsui
+- python311Packages.traitsui.dist
+- python311Packages.typeshed-client
+- python311Packages.typeshed-client.dist
+- python311Packages.ufmt
+- python311Packages.ufmt.dist
+- python311Packages.vqgan-jax
+- python311Packages.vqgan-jax.dist
+- python312Packages.aiogithubapi
+- python312Packages.aiogithubapi.dist
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.apptools
+- python312Packages.apptools.dist
+- python312Packages.chromadb
+- python312Packages.chromadb.dist
+- python312Packages.cssutils
+- python312Packages.cssutils.dist
+- python312Packages.dm-control
+- python312Packages.dm-control.dist
+- python312Packages.envisage
+- python312Packages.envisage.dist
+- python312Packages.flask-limiter
+- python312Packages.flask-limiter.dist
+- python312Packages.flask-restx
+- python312Packages.flask-restx.dist
+- python312Packages.flask-security
+- python312Packages.flask-security.dist
+- python312Packages.gfsubsets
+- python312Packages.gfsubsets.dist
+- python312Packages.gidgethub
+- python312Packages.gidgethub.dist
+- python312Packages.gradio
+- python312Packages.gradio-client
+- python312Packages.gradio-client.dist
+- python312Packages.gradio-pdf
+- python312Packages.gradio-pdf.dist
+- python312Packages.gradio.dist
+- python312Packages.great-tables
+- python312Packages.great-tables.dist
+- python312Packages.heatmiserv3
+- python312Packages.heatmiserv3.dist
+- python312Packages.importlib-resources
+- python312Packages.importlib-resources.dist
+- python312Packages.inlinestyler
+- python312Packages.inlinestyler.dist
+- python312Packages.jaraco-abode
+- python312Packages.jaraco-abode.dist
+- python312Packages.jaraco-test
+- python312Packages.jaraco-test.dist
+- python312Packages.jedi-language-server
+- python312Packages.jedi-language-server.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.libpcap
+- python312Packages.libpcap.dist
+- python312Packages.limits
+- python312Packages.limits.dist
+- python312Packages.lsp-tree-sitter
+- python312Packages.lsp-tree-sitter.dist
+- python312Packages.lsprotocol
+- python312Packages.lsprotocol.dist
+- python312Packages.mayavi
+- python312Packages.mayavi.dist
+- python312Packages.mike
+- python312Packages.mike.dist
+- python312Packages.niworkflows
+- python312Packages.niworkflows.dist
+- python312Packages.nunavut
+- python312Packages.nunavut.dist
+- python312Packages.orbax-checkpoint
+- python312Packages.orbax-checkpoint.dist
+- python312Packages.pins
+- python312Packages.pins.dist
+- python312Packages.pkg-about
+- python312Packages.pkg-about.dist
+- python312Packages.premailer
+- python312Packages.premailer.dist
+- python312Packages.prophet
+- python312Packages.prophet.dist
+- python312Packages.pycaption
+- python312Packages.pycaption.dist
+- python312Packages.pycyphal
+- python312Packages.pycyphal.dist
+- python312Packages.pyface
+- python312Packages.pyface.dist
+- python312Packages.pygls
+- python312Packages.pygls.dist
+- python312Packages.pyocd-pemicro
+- python312Packages.pyocd-pemicro.dist
+- python312Packages.python-escpos
+- python312Packages.python-escpos.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- rnginline (python312Packages.rnginline)
+- rnginline.dist (python312Packages.rnginline.dist)
+- python312Packages.sigstore
+- python312Packages.sigstore.dist
+- python312Packages.skytemple-ssb-debugger
+- python312Packages.skytemple-ssb-debugger.dist
+- python312Packages.skytemple-ssb-emulator
+- python312Packages.skytemple-ssb-emulator.dist
+- python312Packages.slowapi
+- python312Packages.slowapi.dist
+- python312Packages.spsdk
+- python312Packages.spsdk.dist
+- python312Packages.symspellpy
+- python312Packages.symspellpy.dist
+- python312Packages.tinycss
+- python312Packages.tinycss.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python312Packages.traitsui
+- python312Packages.traitsui.dist
+- python312Packages.typeshed-client
+- python312Packages.typeshed-client.dist
+- ufmt (python312Packages.ufmt)
+- ufmt.dist (python312Packages.ufmt.dist)
+- ruff-lsp
+- ruff-lsp.dist
+- sage
+- sageWithDoc
+- skytemple
+- skytemple.dist
+- theharvester
+- theharvester.dist
+- vimPlugins.YouCompleteMe
+- vscode-extensions.ms-python.python
+- yakut
+- yakut.dist
+- ycmd

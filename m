@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freetype: 2.13.2 -> 2.13.3
-Date: Mon, 16 Sep 2024 21:22:44 +0000
-Message-ID: <336402.c2354055861@nixpkgs.nixlore.dev>
-In-Reply-To: <336402@nixpkgs.nixlore.dev>
-References: <336402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] modrinth-app: 0.7.1 -> 0.8.2
+Date: Thu, 19 Sep 2024 20:10:09 +0000
+Message-ID: <336494.c2362086619@nixpkgs.nixlore.dev>
+In-Reply-To: <336494@nixpkgs.nixlore.dev>
+References: <336494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336402#issuecomment-2354055861
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336494#issuecomment-2362086619
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4584
+Bumping this, would love to see it merged. There are new versions since this (we're up to 0.8.7 now), but let's start with this.

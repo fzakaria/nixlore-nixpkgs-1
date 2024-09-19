@@ -1,15 +1,153 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fheroes2: 1.1.1 -> 1.1.2
-Date: Thu, 19 Sep 2024 20:27:49 +0000
-Message-ID: <342457.merged.1726777669@nixpkgs.nixlore.dev>
-In-Reply-To: <342457@nixpkgs.nixlore.dev>
-References: <342457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcdio-paranoia: 10.2+2.0.1 -> 10.2+2.0.2
+Date: Thu, 19 Sep 2024 20:33:33 +0000
+Message-ID: <342295.c2362123402@nixpkgs.nixlore.dev>
+In-Reply-To: <342295@nixpkgs.nixlore.dev>
+References: <342295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342457
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342295#issuecomment-2362123402
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e65d2211b991b52c304fcccbe710b4399b7ac3b8.
+Result of `nixpkgs-review pr 342295` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages marked as broken and skipped:
+
+- chatty
+- mailnagWithPlugins
+- mailnagWithPlugins.dist
+- xmonad_log_applet
+
+  128 packages built:
+
+- abcde
+- adapta-gtk-theme
+- almanah
+- audacious
+- audacious-plugins
+- ayatana-indicator-datetime
+- boca
+- bubblemail
+- bubblemail.dist
+- budgie-control-center
+- budgie-control-center.debug
+- calls
+- calls.devdoc
+- cheese
+- cheese.devdoc
+- cheese.man
+- cinnamon-common
+- cinnamon-gsettings-overrides
+- cinnamon-screensaver
+- clementine
+- cmus
+- cyanrip
+- endeavour
+- evolution
+- evolution-data-server
+- evolution-data-server-gtk4
+- evolution-data-server-gtk4.dev
+- evolution-data-server.dev
+- evolution-ews
+- evolutionWithPlugins
+- folks
+- folks.dev
+- folks.devdoc
+- freac
+- geary
+- gfbgraph
+- gfbgraph.dev
+- gfbgraph.devdoc
+- gitg
+- gjay
+- gnome-applets
+- gnome-browser-connector
+- gnome-calendar
+- gnome-contacts
+- gnome-control-center
+- gnome-control-center.debug
+- gnome-flashback
+- gnome-music
+- gnome-notes
+- gnome-online-accounts
+- gnome-online-accounts-gtk
+- gnome-online-accounts.debug
+- gnome-online-accounts.dev
+- gnome-online-accounts.devdoc
+- gnome-online-accounts.man
+- gnome-panel
+- gnome-panel-with-modules
+- gnome-panel.dev
+- gnome-panel.man
+- gnome-photos
+- gnome-photos.installedTests
+- gnome-recipes
+- gnome-session
+- gnome-session.debug
+- gnome-session.sessions
+- gnome-shell
+- gnome-shell.debug
+- gnome-shell.devdoc
+- gnome-tweaks
+- gnome.gvfs
+- gnome.gvfs.debug
+- gnome.nixos-gsettings-overrides
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.gsconnect.installedTests
+- grilo-plugins
+- gvfs
+- gvfs.debug
+- kdePackages.audex
+- kdePackages.audex.debug
+- kdePackages.audex.dev
+- kdePackages.audex.devtools
+- libcdio-paranoia
+- libgdata
+- libgdata.dev
+- libgdata.installedTests
+- libmsgraph
+- libmsgraph.dev
+- libmsgraph.devdoc
+- libzapojit
+- libzapojit.dev
+- lomiri.lomiri
+- lomiri.lomiri-session
+- lomiri.lomiri-system-settings
+- lomiri.lomiri-system-settings-unwrapped
+- lomiri.lomiri-system-settings-unwrapped.dev
+- matrix-gtk-theme
+- mojave-gtk-theme
+- nemo
+- nemo-fileroller
+- nemo-python
+- nemo-with-extensions
+- nemo.dev
+- ns-usbloader
+- pantheon.elementary-calendar
+- pantheon.elementary-greeter
+- pantheon.elementary-mail
+- pantheon.elementary-session-settings
+- pantheon.elementary-tasks
+- pantheon.switchboard-plug-onlineaccounts
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-with-indicators
+- phosh
+- phosh-mobile-settings
+- planify
+- plasticity
+- pragha
+- swaynotificationcenter
+- tokyonight-gtk-theme
+- totem
+- valent
+- vimix-gtk-themes
+- whipper
+- whipper.dist
+- whipper.man
+- whitesur-gtk-theme

@@ -1,38 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zspher" <zspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] your-editor: 1600 -> 1601
-Date: Thu, 19 Sep 2024 16:18:16 +0000
-Message-ID: <343062.patch.ec7601fa1a78@nixpkgs.nixlore.dev>
-In-Reply-To: <343062@nixpkgs.nixlore.dev>
-References: <343062@nixpkgs.nixlore.dev>
+Subject: broken icons on `kdePackages.dolphin`
+Date: Thu, 19 Sep 2024 16:19:59 +0000
+Message-ID: <343063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343062/commits/ec7601fa1a78e4c9068c063c27d38adaa0975b74
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343063
+X-GitHub-Login: zspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/your-editor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/applications/editors/your-editor/default.nix b/pkgs/applications/editors/your-editor/default.nix
-index 80f8374c378f..7ca6cd4b4fc5 100644
---- a/pkgs/applications/editors/your-editor/default.nix
-+++ b/pkgs/applications/editors/your-editor/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "your-editor";
--  version = "1600";
-+  version = "1601";
- 
-   src = fetchFromGitHub {
-     owner = "your-editor";
-     repo = "yed";
-     rev = version;
--    sha256 = "sha256-bSW0ZAPIBDh3+VhAJlp16W1z4fEIPUkI73grJE/KUx4=";
-+    sha256 = "sha256-pa9ibXyuWq7jRYsn3bGdqvLWbwQO2VYsP6Bk+BayQ8o=";
-   };
- 
-   installPhase = ''
+Icon custom themes aren't applied in qt6 dolphin. I have tested with `dracula-icon-theme`, `papirus-icon-theme` & `colloid-icon-theme`
+
+When switching back to the qt5 version of dolphin, the custom icon theme is applied.
+
+### Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. apply the ff. config in homemanager
+```
+gtk.iconTheme.package = pkgs.colloid-icon-theme;
+gtk.iconTheme.name = "Colloid-Dark";
+platformTheme.name = "qtct";
+```
+2. choose colloid dark in `qt6ct`
+3. open dolphin
+
+### Expected behavior
+
+dolphin uses the custom icon theme
+
+### Screenshots
+
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@K900
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.51, NixOS, 24.11 (Vicuna), 24.11.20240913.345c263`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - nixpkgs: `/nix/store/l3amk5lsakpc93him5kry24kax23sn4h-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/343063

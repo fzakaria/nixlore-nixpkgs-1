@@ -1,146 +1,91 @@
-From: "Manuel Mendez" <github@i.m.mmlb.dev>
+From: "Jack Wilsdon" <jack@wilsdon.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] rust: Write to .cargo/config.toml instead of .cargo/config
-Date: Thu, 19 Sep 2024 03:43:08 +0000
-Message-ID: <342949.patch.17b3df2861d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] lz4: 1.9.4 -> 1.10.0
+Date: Thu, 19 Sep 2024 03:43:09 +0000
+Message-ID: <342949.patch.adde4b71d336@nixpkgs.nixlore.dev>
 In-Reply-To: <342949@nixpkgs.nixlore.dev>
 References: <342949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342949/commits/17b3df2861d0ced01ddefa58b6d6fc2571b1c415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342949/commits/adde4b71d336d7e3eb7ae64c29030ff27cb3c832
 X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seeing the following new warnings pop up on stderr when cargo was bumped
-to 1.78:
-
-```
-warning: `/build/.cargo/config` is deprecated in favor of `config.toml`
-note: if you need to support cargo 1.38 or earlier, you can symlink `config` to `config.toml`
-```
-
-which happens to break commitmsgfmt builds in nix (#320294).
-
-closes #320294
 ---
- pkgs/build-support/rust/fetch-cargo-tarball/default.nix | 2 +-
- pkgs/build-support/rust/hooks/cargo-setup-hook.sh       | 6 +++---
- pkgs/build-support/rust/import-cargo-lock.nix           | 6 +++---
- pkgs/development/compilers/rust/rustc.nix               | 2 +-
- pkgs/development/ruby-modules/gem-config/default.nix    | 2 +-
- pkgs/servers/clickhouse/default.nix                     | 6 +++---
- 6 files changed, 12 insertions(+), 12 deletions(-)
+ .../0001-Create-a-unified-lz4-target.patch    | 34 -------------------
+ pkgs/tools/compression/lz4/default.nix        |  8 ++---
+ 2 files changed, 2 insertions(+), 40 deletions(-)
+ delete mode 100644 pkgs/tools/compression/lz4/0001-Create-a-unified-lz4-target.patch
 
-diff --git a/pkgs/build-support/rust/fetch-cargo-tarball/default.nix b/pkgs/build-support/rust/fetch-cargo-tarball/default.nix
-index c16f3540e6ae..96db232ce2f5 100644
---- a/pkgs/build-support/rust/fetch-cargo-tarball/default.nix
-+++ b/pkgs/build-support/rust/fetch-cargo-tarball/default.nix
-@@ -136,7 +136,7 @@ stdenv.mkDerivation (
+diff --git a/pkgs/tools/compression/lz4/0001-Create-a-unified-lz4-target.patch b/pkgs/tools/compression/lz4/0001-Create-a-unified-lz4-target.patch
+deleted file mode 100644
+index 4092d232a0a3..000000000000
+--- a/pkgs/tools/compression/lz4/0001-Create-a-unified-lz4-target.patch
++++ /dev/null
+@@ -1,34 +0,0 @@
+-From 14fca2e93bd783c0ad2362af6d69801c2073765d Mon Sep 17 00:00:00 2001
+-From: Tobias Mayer <tobim@fastmail.fm>
+-Date: Sun, 23 Jun 2024 20:16:00 +0200
+-Subject: [PATCH] Create a unified lz4 target
+-
+-Includes changes from
+-* https://github.com/lz4/lz4/pull/1372
+-* https://github.com/lz4/lz4/pull/1413
+----
+- build/cmake/CMakeLists.txt | 8 ++++++++
+- 1 file changed, 8 insertions(+)
+-
+-diff --git a/build/cmake/CMakeLists.txt b/build/cmake/CMakeLists.txt
+-index eb7007b..07ddd2b 100644
+---- a/build/cmake/CMakeLists.txt
+-+++ b/build/cmake/CMakeLists.txt
+-@@ -130,6 +130,14 @@ if(BUILD_STATIC_LIBS)
+-     POSITION_INDEPENDENT_CODE ${LZ4_POSITION_INDEPENDENT_LIB})
+-   list(APPEND LZ4_LIBRARIES_BUILT lz4_static)
+- endif()
+-+# Add unified target.
+-+add_library(lz4 INTERFACE)
+-+list(APPEND LZ4_LIBRARIES_BUILT lz4)
+-+if(BUILD_SHARED_LIBS)
+-+  target_link_libraries(lz4 INTERFACE lz4_shared)
+-+else()
+-+  target_link_libraries(lz4 INTERFACE lz4_static)
+-+endif()
+- 
+- if(BUILD_STATIC_LIBS)
+-   set(LZ4_LINK_LIBRARY lz4_static)
+--- 
+-2.45.1
+-
+diff --git a/pkgs/tools/compression/lz4/default.nix b/pkgs/tools/compression/lz4/default.nix
+index 6b2c1a43b2fe..f729e9160427 100644
+--- a/pkgs/tools/compression/lz4/default.nix
++++ b/pkgs/tools/compression/lz4/default.nix
+@@ -4,13 +4,13 @@
  
-       # Packages with git dependencies generate non-default cargo configs, so
-       # always install it rather than trying to write a standard default template.
--      install -D $CARGO_CONFIG $name/.cargo/config;
-+      install -D $CARGO_CONFIG $name/.cargo/config
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lz4";
+-  version = "1.9.4";
++  version = "1.10.0";
  
-       runHook postBuild
-     '';
-diff --git a/pkgs/build-support/rust/hooks/cargo-setup-hook.sh b/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
-index 693c0b08759e..1c779a6541d8 100644
---- a/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
-+++ b/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
-@@ -22,7 +22,7 @@ cargoSetupPostUnpackHook() {
-         mkdir .cargo
-     fi
+   src = fetchFromGitHub {
+     repo = "lz4";
+     owner = "lz4";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-YiMCD3vvrG+oxBUghSrCmP2LAfAGZrEaKz0YoaQJhpI=";
++    hash = "sha256-/dG1n59SKBaEBg72pAWltAtVmJ2cXxlFFhP+klrkTos=";
+   };
  
--    config="$cargoDepsCopy/.cargo/config";
-+    config="$cargoDepsCopy/.cargo/config.toml"
-     if [[ ! -e $config ]]; then
-       config=@defaultConfig@
-     fi;
-@@ -30,9 +30,9 @@ cargoSetupPostUnpackHook() {
-     tmp_config=$(mktemp)
-     substitute $config $tmp_config \
-       --subst-var-by vendor "$cargoDepsCopy"
--    cat ${tmp_config} >> .cargo/config
-+    cat ${tmp_config} >> .cargo/config.toml
+   nativeBuildInputs = [
+@@ -23,10 +23,6 @@ stdenv.mkDerivation (finalAttrs: {
  
--    cat >> .cargo/config <<'EOF'
-+    cat >> .cargo/config.toml <<'EOF'
-     @cargoConfig@
- EOF
+   outputs = [ "dev" "lib" "man" "out" ];
  
-diff --git a/pkgs/build-support/rust/import-cargo-lock.nix b/pkgs/build-support/rust/import-cargo-lock.nix
-index 3db3f0e5e1f0..e88931d0f383 100644
---- a/pkgs/build-support/rust/import-cargo-lock.nix
-+++ b/pkgs/build-support/rust/import-cargo-lock.nix
-@@ -229,7 +229,7 @@ let
-       else "cp $lockFileContentsPath $out/Cargo.lock"
-     }
+-  patches = [
+-    ./0001-Create-a-unified-lz4-target.patch
+-  ];
+-
+   cmakeDir = "../build/cmake";
+   cmakeBuildDir = "build-dist";
  
--    cat > $out/.cargo/config <<EOF
-+    cat > $out/.cargo/config.toml <<EOF
- [source.crates-io]
- replace-with = "vendored-sources"
- 
-@@ -240,7 +240,7 @@ EOF
-     declare -A keysSeen
- 
-     for registry in ${toString (builtins.attrNames extraRegistries)}; do
--      cat >> $out/.cargo/config <<EOF
-+      cat >> $out/.cargo/config.toml <<EOF
- 
- [source."$registry"]
- registry = "$registry"
-@@ -256,7 +256,7 @@ EOF
-         key=$(sed 's/\[source\."\(.*\)"\]/\1/; t; d' < "$crate/.cargo-config")
-         if [[ -z ''${keysSeen[$key]} ]]; then
-           keysSeen[$key]=1
--          cat "$crate/.cargo-config" >> $out/.cargo/config
-+          cat "$crate/.cargo-config" >> $out/.cargo/config.toml
-         fi
-       fi
-     done
-diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-index d09e2e803068..ebd4fc86644e 100644
---- a/pkgs/development/compilers/rust/rustc.nix
-+++ b/pkgs/development/compilers/rust/rustc.nix
-@@ -233,7 +233,7 @@ in stdenv.mkDerivation (finalAttrs: {
-     export JEMALLOC_SYS_WITH_LG_VADDR=48
-   '' + lib.optionalString (!(finalAttrs.src.passthru.isReleaseTarball or false)) ''
-     mkdir .cargo
--    cat > .cargo/config <<\EOF
-+    cat > .cargo/config.toml <<\EOF
-     [source.crates-io]
-     replace-with = "vendored-sources"
-     [source.vendored-sources]
-diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-index eb55255191cf..80a21d426d3f 100644
---- a/pkgs/development/ruby-modules/gem-config/default.nix
-+++ b/pkgs/development/ruby-modules/gem-config/default.nix
-@@ -335,7 +335,7 @@ in
-       rustc.unwrapped
-     ];
-     preBuild = ''
--      cat ../.cargo/config > ext/fast_mmaped_file_rs/.cargo/config.toml
-+      cat ../.cargo/config.toml > ext/fast_mmaped_file_rs/.cargo/config.toml
-       sed -i "s|cargo-vendor-dir|$PWD/../cargo-vendor-dir|" ext/fast_mmaped_file_rs/.cargo/config.toml
-     '';
-     postInstall = ''
-diff --git a/pkgs/servers/clickhouse/default.nix b/pkgs/servers/clickhouse/default.nix
-index 4b5071be7bd2..d65d82abb76e 100644
---- a/pkgs/servers/clickhouse/default.nix
-+++ b/pkgs/servers/clickhouse/default.nix
-@@ -133,9 +133,9 @@ in mkDerivation rec {
-     pushd rust
-     cargoDeps="$rustDeps" cargoSetupPostUnpackHook
-     rustDepsCopy="$cargoDepsCopy"
--    cat .cargo/config >> .cargo/config.toml.in
--    cat .cargo/config >> skim/.cargo/config.toml.in
--    rm .cargo/config
-+    cat .cargo/config.toml >> .cargo/config.toml.in
-+    cat .cargo/config.toml >> skim/.cargo/config.toml.in
-+    rm .cargo/config.toml
-     popd
- 
-     popd

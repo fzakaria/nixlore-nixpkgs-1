@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: renderdoc
-Date: Thu, 19 Sep 2024 03:39:26 +0000
-Message-ID: <342402.closed.1726717166@nixpkgs.nixlore.dev>
-In-Reply-To: <342402@nixpkgs.nixlore.dev>
-References: <342402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go, buildGoModule, buildGoPackage: default to 1.23
+Date: Thu, 19 Sep 2024 05:29:57 +0000
+Message-ID: <342429.merged.1726723797@nixpkgs.nixlore.dev>
+In-Reply-To: <342429@nixpkgs.nixlore.dev>
+References: <342429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342402
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342429
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into staging as 350a819a36b585257d7ed19f07ab6169e4a0cd35.

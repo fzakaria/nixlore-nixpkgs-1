@@ -1,43 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] go-ethereum: 1.14.8 -> 1.14.9
-Date: Thu, 19 Sep 2024 02:47:50 +0000
-Message-ID: <342934.patch.3af33764b497@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/geth: add holesky testnet
+Date: Thu, 19 Sep 2024 02:47:51 +0000
+Message-ID: <342934.patch.63ab04891689@nixpkgs.nixlore.dev>
 In-Reply-To: <342934@nixpkgs.nixlore.dev>
 References: <342934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342934/commits/3af33764b49787762ce01e7f21474c5146853318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342934/commits/63ab04891689aa9f63dce37fb06c873c511e245c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/go/go-ethereum/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/blockchain/ethereum/geth.nix | 2 +-
+ nixos/tests/geth.nix                                | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/go/go-ethereum/package.nix b/pkgs/by-name/go/go-ethereum/package.nix
-index 05e8768bded8..ef8fbcb190d2 100644
---- a/pkgs/by-name/go/go-ethereum/package.nix
-+++ b/pkgs/by-name/go/go-ethereum/package.nix
-@@ -9,17 +9,17 @@ let
+diff --git a/nixos/modules/services/blockchain/ethereum/geth.nix b/nixos/modules/services/blockchain/ethereum/geth.nix
+index adf9fc1db32a..52040f2b9ec5 100644
+--- a/nixos/modules/services/blockchain/ethereum/geth.nix
++++ b/nixos/modules/services/blockchain/ethereum/geth.nix
+@@ -103,7 +103,7 @@ let
+       };
  
- in buildGoModule rec {
-   pname = "go-ethereum";
--  version = "1.14.8";
-+  version = "1.14.9";
- 
-   src = fetchFromGitHub {
-     owner = "ethereum";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-y831v6ar1RdDvGQMZf2lZKgq2IQzAAQrNwDCL0xbj24=";
-+    hash = "sha256-W0wHQMvbQJC3PdCZLVpE3cTasii/CkF+gdVOV2MX2Mo=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-CLGf64Fftu4u8Vaj66Q4xuRKBEMNZmpltUyaUMVyVJk=";
-+  vendorHash = "sha256-Fxl8fisdCH0nlUFOS5NLMnvfpqIhlTd6/BbR+qIzlKQ=";
- 
-   doCheck = false;
- 
+       network = lib.mkOption {
+-        type = lib.types.nullOr (lib.types.enum [ "goerli" "rinkeby" "yolov2" "ropsten" ]);
++        type = lib.types.nullOr (lib.types.enum [ "goerli" "holesky" "rinkeby" "yolov2" "ropsten" ]);
+         default = null;
+         description = "The network to connect to. Mainnet (null) is the default ethereum network.";
+       };
+diff --git a/nixos/tests/geth.nix b/nixos/tests/geth.nix
+index dc6490db57c9..7f7315271088 100644
+--- a/nixos/tests/geth.nix
++++ b/nixos/tests/geth.nix
+@@ -14,7 +14,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+     services.geth."testnet" = {
+       enable = true;
+       port = 30304;
+-      network = "goerli";
++      network = "holesky";
+       http = {
+         enable = true;
+         port = 18545;

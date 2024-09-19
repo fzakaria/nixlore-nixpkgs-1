@@ -1,51 +1,45 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Docs: highlight structure vision
-Date: Thu, 19 Sep 2024 07:53:06 +0000
-Message-ID: <342978@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Docs: highlight structure vision
+Date: Thu, 19 Sep 2024 07:53:07 +0000
+Message-ID: <342978.patch.50ae421edda2@nixpkgs.nixlore.dev>
+In-Reply-To: <342978@nixpkgs.nixlore.dev>
+References: <342978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342978/commits/50ae421edda20e17692c6f512e9b0d18e7641651
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Better highlight the vision to improve guidance on possible contributors.
-- Use more active wording to highlight the ongoing work.
-- Encourage to write `doc-comments` since they can be retrieved with `:doc` or `nixdoc` which means we can generate them from source.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ doc/README.md | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342978
-base-commit: dce9e115d69705f94d24d4b912594200abe78a21
+diff --git a/doc/README.md b/doc/README.md
+index 211f986b851d..f2b8ffe4a0e9 100644
+--- a/doc/README.md
++++ b/doc/README.md
+@@ -2,10 +2,18 @@
+ 
+ This directory houses the sources files for the Nixpkgs reference manual.
+ 
+-Going forward, it should only contain [reference](https://nix.dev/contributing/documentation/diataxis#reference) documentation.
+-For tutorials, guides and explanations, contribute to <https://nix.dev/> instead.
+-
+-For documentation only relevant for contributors, use Markdown files and code comments in the source code.
++> [!IMPORTANT]
++> We are actively restructuring our documentation to follow the [Diátaxis framework](https://diataxis.fr/)
++>
++> Going forward, this folder should only contain **[reference](https://nix.dev/contributing/documentation/diataxis#reference) documentation**.
++> For tutorials, guides and explanations, contribute to <https://nix.dev/> instead.
++>
++> We are actively working to generate **all** reference documentation from the [doc-comments](https://github.com/NixOS/rfcs/blob/master/rfcs/0145-doc-strings.md) present in code.
++> This also provides the benefit of using `:doc` in the `nix repl` to view reference documentation locally on the fly.
++
++For reference documentation prefer Markdown files and code comments in the source code if supported yet.
++
++> We'are actively soliciting feedback for missing support. If your case is not supported open an issue starting with `Doc:`
+ 
+ Rendered documentation:
+ - [Unstable (from master)](https://nixos.org/manual/nixpkgs/unstable/)

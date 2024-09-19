@@ -1,47 +1,32 @@
-From: "Niko Cantero" <97130632+nyabinary@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goofcord: 1.6.0 -> 1.7.0
-Date: Thu, 19 Sep 2024 15:42:04 +0000
-Message-ID: <343053.patch.489ff23b80cc@nixpkgs.nixlore.dev>
-In-Reply-To: <343053@nixpkgs.nixlore.dev>
-References: <343053@nixpkgs.nixlore.dev>
+Subject: Package request: webrcade
+Date: Thu, 19 Sep 2024 15:45:18 +0000
+Message-ID: <343054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343053/commits/489ff23b80cc562d60e5d17c88dbd961f99fa64d
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343054
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/goofcord/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**webrcade**
 
-diff --git a/pkgs/by-name/go/goofcord/package.nix b/pkgs/by-name/go/goofcord/package.nix
-index 0d9027fbd07b..d3830c39b360 100644
---- a/pkgs/by-name/go/goofcord/package.nix
-+++ b/pkgs/by-name/go/goofcord/package.nix
-@@ -18,13 +18,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "goofcord";
--  version = "1.6.0";
-+  version = "1.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "Milkshiift";
-     repo = "GoofCord";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-hG8nHAuEHw/tjFnGKhSXwO+2l91OOnQUIAK05SvEquU=";
-+    hash = "sha256-ly0HkDFofdOgXOmlUW1za4u2INopiPs6B2kTC217/T0=";
-   };
- 
-   nativeBuildInputs = [
-@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   pnpmDeps = pnpm'.fetchDeps {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-wF7G8rs1Fg7whEftQ554s4C2CixP5/1oFudR5yY07Rk=";
-+    hash = "sha256-455MGicIaC9WSUiwsbhdXxc8Cs3oqaneyOrMDPWsABw=";
-   };
- 
-   env = {
+Responsive browser-based gaming powered by feeds. Games natively execute within the browser across a wide variety of platforms as directed by cloud-based gaming feeds.
+
+**Metadata**
+
+* homepage URL: https://www.webrcade.com/
+* source URL: https://github.com/webrcade/webrcade
+* license: apache-2.0
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/343054

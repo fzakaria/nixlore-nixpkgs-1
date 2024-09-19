@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.jaraco-test: 5.4.0 -> 5.5.1
-Date: Thu, 19 Sep 2024 19:00:41 +0000
-Message-ID: <342916.merged.1726772441@nixpkgs.nixlore.dev>
-In-Reply-To: <342916@nixpkgs.nixlore.dev>
-References: <342916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minivmac: init at 2024.06.08
+Date: Thu, 19 Sep 2024 19:02:14 +0000
+Message-ID: <343034.rc1767461353@nixpkgs.nixlore.dev>
+In-Reply-To: <343034.patch.d88ea29d11fb@nixpkgs.nixlore.dev>
+References: <343034@nixpkgs.nixlore.dev> <343034.patch.d88ea29d11fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342916
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343034#discussion_r1767461353
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2cfbcf00f8c56be6b73dfcb7a6d4b75fe604ecf8.
+> diff --git a/pkgs/by-name/mi/minivmac/package.nix b/pkgs/by-name/mi/minivmac/package.nix
+
+More nits per usual: explicit `getExe'`, `getLib`, etc are in my opinion preferable.

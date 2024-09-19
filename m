@@ -1,15 +1,27 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] werf: 2.10.5 -> 2.10.6
-Date: Thu, 19 Sep 2024 07:45:29 +0000
-Message-ID: <342677.merged.1726731929@nixpkgs.nixlore.dev>
-In-Reply-To: <342677@nixpkgs.nixlore.dev>
-References: <342677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubetui: init at 1.5.3
+Date: Thu, 19 Sep 2024 07:46:13 +0000
+Message-ID: <342818.rc1766334217@nixpkgs.nixlore.dev>
+In-Reply-To: <342818.rc1766309979@nixpkgs.nixlore.dev>
+References: <342818@nixpkgs.nixlore.dev> <342818.rc1766309979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342677
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342818#discussion_r1766334217
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dce9e115d69705f94d24d4b912594200abe78a21.
+> diff --git a/pkgs/by-name/ku/kubetui/package.nix b/pkgs/by-name/ku/kubetui/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    repo = "kubetui";
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-0K0h/MaQClJDqgF0qQO2INb+hpzxfSikAti+751MX/8=";
+> +  };
+> +
+> +  cargoHash = "sha256-kfAErXqjdLn2jaCtr+eI0+0v4TcE8Hpx0DDECnuYp5w=";
+> +
+> +  doCheck = false;
+
+Done.

@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] protobuf_27: 27.4 -> 27.5
-Date: Thu, 19 Sep 2024 06:08:52 +0000
-Message-ID: <342967.c2360058411@nixpkgs.nixlore.dev>
+Date: Thu, 19 Sep 2024 06:10:21 +0000
+Message-ID: <342967.c2360063617@nixpkgs.nixlore.dev>
 In-Reply-To: <342967@nixpkgs.nixlore.dev>
 References: <342967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342967#issuecomment-2360058411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342967#issuecomment-2360063617
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 342967` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 342967` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 

@@ -1,50 +1,55 @@
-From: "andrevmatos" <andrevmatos@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Vitor_de_Lima_Matos?= <andre.vmatos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pritunl-client: 1.3.3785.81 -> 1.3.4026.10
-Date: Thu, 19 Sep 2024 12:17:14 +0000
-Message-ID: <343015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pritunl-client: 1.3.3785.81 -> 1.3.4026.10
+Date: Thu, 19 Sep 2024 12:17:15 +0000
+Message-ID: <343015.patch.fb99290f193d@nixpkgs.nixlore.dev>
+In-Reply-To: <343015@nixpkgs.nixlore.dev>
+References: <343015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343015/commits/fb99290f193db7cd34542fc517c834eae0fa383a
 X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-~https://github.com/pritunl/pritunl-client-electron/releases/tag/1.3.4024.40~
-https://github.com/pritunl/pritunl-client-electron/releases/tag/1.3.4026.10
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/pritunl-client/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343015
-base-commit: 9799f75f7ece5d51ee7a173456a1b162202d3e05
+diff --git a/pkgs/tools/networking/pritunl-client/default.nix b/pkgs/tools/networking/pritunl-client/default.nix
+index 3b8b80ffe3cc..697cc08ec4f6 100644
+--- a/pkgs/tools/networking/pritunl-client/default.nix
++++ b/pkgs/tools/networking/pritunl-client/default.nix
+@@ -16,12 +16,12 @@
+ , openvpn
+ , electron
+ }: let
+-  version = "1.3.3785.81";
++  version = "1.3.4026.10";
+   src = fetchFromGitHub {
+     owner = "pritunl";
+     repo = "pritunl-client-electron";
+     rev = version;
+-    sha256 = "sha256-0tlWX9vHiFHewiisI8lwsQdHyEhntu+x415hfbymhIo=";
++    sha256 = "sha256-3P2MEQy9RE2dY7aRCGQl+kmVIaRZp6VvrcHQUzhiAEY=";
+   };
+ 
+   cli = buildGoModule {
+@@ -29,7 +29,7 @@
+     inherit version src;
+ 
+     modRoot = "cli";
+-    vendorHash = "sha256-1sAJbEZHagG6hnZBkb6EbQpSdNmTyTWfKpbektXSWYU=";
++    vendorHash = "sha256-wwPgyIo14zpA+oCJH0CQ4+7zyP+Itxbd6S0P7t01wBw=";
+ 
+     postInstall = ''
+       mv $out/bin/cli $out/bin/pritunl-client
+@@ -41,7 +41,7 @@
+     inherit version src;
+ 
+     modRoot = "service";
+-    vendorHash = "sha256-QvuEQX1+sJOGB1AJNhnM3pVPxGmizDu8EN1yRspXjhU=";
++    vendorHash = "sha256-uy8+R4l3e4YAWMxWWbVHhkwxvbOsY5PF7fs1dVyMIAg=";
+ 
+     nativeBuildInputs = [ makeWrapper ];
+ 

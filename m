@@ -1,15 +1,22 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.msgraph-sdk: 1.7.0 -> 1.8.0
-Date: Thu, 19 Sep 2024 16:50:05 +0000
-Message-ID: <342957.merged.1726764605@nixpkgs.nixlore.dev>
-In-Reply-To: <342957@nixpkgs.nixlore.dev>
-References: <342957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1233 -> 3.0.1234
+Date: Thu, 19 Sep 2024 16:50:20 +0000
+Message-ID: <342898.c2361602150@nixpkgs.nixlore.dev>
+In-Reply-To: <342898@nixpkgs.nixlore.dev>
+References: <342898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342898#issuecomment-2361602150
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a70e76bc7914258a95d6fa8f9382d73f387adc74.
+Result of `nixpkgs-review pr 342898` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.tencentcloud-sdk-python
+- python311Packages.tencentcloud-sdk-python.dist
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist

@@ -1,19 +1,25 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gmt: 6.4.0 -> 6.5.0
-Date: Thu, 19 Sep 2024 18:50:20 +0000
-Message-ID: <340707.c2361929486@nixpkgs.nixlore.dev>
-In-Reply-To: <340707@nixpkgs.nixlore.dev>
-References: <340707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-autopair: 1.0 -> 1.0-unstable-2024-07-14
+Date: Thu, 19 Sep 2024 20:35:38 +0000
+Message-ID: <340743.rc1767560007@nixpkgs.nixlore.dev>
+In-Reply-To: <340743.patch.626f609212e2@nixpkgs.nixlore.dev>
+References: <340743@nixpkgs.nixlore.dev> <340743.patch.626f609212e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340707#issuecomment-2361929486
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340743#discussion_r1767560007
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you sure that propagating a normal `libxml2` is the only thing that can cause this failure? Because `netcdf` uses the normal `libxml2` but it doesn't propagate it. I tried to override that too but it didn't help:
+> diff --git a/pkgs/shells/zsh/zsh-autopair/default.nix b/pkgs/shells/zsh/zsh-autopair/default.nix
+> @@ -2,17 +2,15 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "zsh-autopair";
+> -  version = "1.0";
+> +  version = "2024-07-14";
 
-```nix
-(netcdf.override { libxml2 = libxml2.override { enableHttp = true; }; })
+```suggestion
+  version = "1.0-unstable-2024-07-14";
 ```

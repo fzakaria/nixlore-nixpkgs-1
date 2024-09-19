@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bartender: 5.1.2 -> 5.1.5
-Date: Thu, 19 Sep 2024 14:13:47 +0000
-Message-ID: <342965.c2361107640@nixpkgs.nixlore.dev>
-In-Reply-To: <342965@nixpkgs.nixlore.dev>
-References: <342965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nix: revert default to 2.18 for now
+Date: Thu, 19 Sep 2024 14:16:50 +0000
+Message-ID: <343032.c2361118557@nixpkgs.nixlore.dev>
+In-Reply-To: <343032@nixpkgs.nixlore.dev>
+References: <343032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342965#issuecomment-2361107640
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343032#issuecomment-2361118557
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1963
+Filed a proper bug to contain discussion: https://github.com/NixOS/nix/issues/11547

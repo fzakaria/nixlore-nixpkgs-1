@@ -1,12 +1,12 @@
 From: "m1dugh" <m1dugh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] msi-ec-kmods: init at 0-unstable-2024-09-19
-Date: Thu, 19 Sep 2024 17:23:37 +0000
-Message-ID: <343038.rc1767319205@nixpkgs.nixlore.dev>
+Date: Thu, 19 Sep 2024 17:24:28 +0000
+Message-ID: <343038.rc1767320216@nixpkgs.nixlore.dev>
 In-Reply-To: <343038.rc1767311608@nixpkgs.nixlore.dev>
 References: <343038@nixpkgs.nixlore.dev> <343038.rc1767311608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343038#discussion_r1767319205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343038#discussion_r1767320216
 X-GitHub-Login: m1dugh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    hash = "sha256-qgM4KeGoLvbVsii5YR3GTGi2MVlU+JeArzEoA+6A3a0=";
 > +  };
 
-There is still a PR running on the original repo, I intend to change it as soon as the PR is approved
+My fork adds support for my personal laptop

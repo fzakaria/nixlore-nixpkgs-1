@@ -1,31 +1,86 @@
 From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] nixos/plasma6: install kaccounts-{integration,providers} by default
-Date: Thu, 19 Sep 2024 13:10:20 +0000
-Message-ID: <343023.patch.68f9acc69f93@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] kdePackages.signon-ui: init at 0.17-unstable-2024-10-16
+Date: Thu, 19 Sep 2024 13:10:21 +0000
+Message-ID: <343023.patch.d376711109de@nixpkgs.nixlore.dev>
 In-Reply-To: <343023@nixpkgs.nixlore.dev>
 References: <343023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343023/commits/68f9acc69f93d470da6883ed3925046bff02db24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343023/commits/d376711109deb5a2ea959555b5667f8a3788ed2f
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/desktop-managers/plasma6.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/kde/default.nix                       |  1 +
+ pkgs/kde/third-party/signon-ui/default.nix | 48 ++++++++++++++++++++++
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/kde/third-party/signon-ui/default.nix
 
-diff --git a/nixos/modules/services/desktop-managers/plasma6.nix b/nixos/modules/services/desktop-managers/plasma6.nix
-index 892779d4f79d..ea2c3d15d06d 100644
---- a/nixos/modules/services/desktop-managers/plasma6.nix
-+++ b/nixos/modules/services/desktop-managers/plasma6.nix
-@@ -147,6 +147,8 @@ in {
-         spectacle
-         ffmpegthumbs
-         krdp
-+        kaccounts-integration
-+        kaccounts-providers
-       ] ++ lib.optionals config.services.flatpak.enable [
-         # Since PackageKit Nix support is not there yet,
-         # only install discover if flatpak is enabled.
+diff --git a/pkgs/kde/default.nix b/pkgs/kde/default.nix
+index 71850941d981..16538ffd0aad 100644
+--- a/pkgs/kde/default.nix
++++ b/pkgs/kde/default.nix
+@@ -80,6 +80,7 @@
+       krohnkite = self.callPackage ./third-party/krohnkite {};
+       kzones = self.callPackage ./third-party/kzones {};
+       signon-plugin-oauth2 = self.callPackage ./third-party/signon-plugin-oauth2 {};
++      signon-ui = self.callPackage ./third-party/signon-ui {};
+     }
+   );
+ in
+diff --git a/pkgs/kde/third-party/signon-ui/default.nix b/pkgs/kde/third-party/signon-ui/default.nix
+new file mode 100644
+index 000000000000..2d0f2de24523
+--- /dev/null
++++ b/pkgs/kde/third-party/signon-ui/default.nix
+@@ -0,0 +1,48 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitLab,
++  qmake,
++  qtbase,
++  qtdeclarative,
++  qtwebengine,
++  wrapQtAppsHook,
++  signond,
++  pkg-config,
++  libnotify,
++  accounts-qt,
++}:
++
++stdenv.mkDerivation {
++  pname = "signon-ui";
++  version = "0.17-unstable-2024-10-16";
++
++  src = fetchFromGitLab {
++    owner = "accounts-sso";
++    repo = "signon-ui";
++    rev = "eef943f0edf3beee8ecb85d4a9dae3656002fc24";
++    hash = "sha256-L37nypdrfg3ZGZE4uGtFoJlzNbFgTVgA36zCgzvzk6E=";
++  };
++
++  nativeBuildInputs = [
++    qmake
++    wrapQtAppsHook
++    pkg-config
++  ];
++
++  buildInputs = [
++    qtbase
++    qtdeclarative
++    qtwebengine
++    signond
++    libnotify
++    accounts-qt
++  ];
++
++  meta = {
++    homepage = "https://gitlab.com/accounts-sso/signon-ui";
++    description = "UI component responsible for handling the user interactions which can happen during the login process of an online account";
++    maintainers = with lib.maintainers; [ marie ];
++    platforms = lib.platforms.linux;
++  };
++}

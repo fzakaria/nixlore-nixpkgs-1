@@ -1,19 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sqruff: init at 0.17.0
-Date: Thu, 19 Sep 2024 14:50:57 +0000
-Message-ID: <342435.r2315796011@nixpkgs.nixlore.dev>
-In-Reply-To: <342435@nixpkgs.nixlore.dev>
-References: <342435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlpkg-cli: fix badPlatforms platform typo
+Date: Thu, 19 Sep 2024 15:27:59 +0000
+Message-ID: <342430.merged.1726759679@nixpkgs.nixlore.dev>
+In-Reply-To: <342430@nixpkgs.nixlore.dev>
+References: <342430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342435#pullrequestreview-2315796011
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342430
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>
+Merged into master as 33b19e7dbb45ca7778ae30b8219c95ce82fd3558.

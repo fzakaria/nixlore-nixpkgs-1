@@ -1,27 +1,19 @@
-From: "wozeparrot" <wozeparrot@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tinygrad: 0.9.0 -> 0.9.2
-Date: Wed, 18 Sep 2024 23:20:11 +0000
-Message-ID: <342231.rc1765869298@nixpkgs.nixlore.dev>
-In-Reply-To: <342231.rc1765501307@nixpkgs.nixlore.dev>
-References: <342231@nixpkgs.nixlore.dev> <342231.rc1765501307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] release-unfree: init
+Date: Thu, 19 Sep 2024 00:25:18 +0000
+Message-ID: <342529.c2359669227@nixpkgs.nixlore.dev>
+In-Reply-To: <342529@nixpkgs.nixlore.dev>
+References: <342529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342231#discussion_r1765869298
-X-GitHub-Login: wozeparrot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342529#issuecomment-2359669227
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tinygrad/fix-dlopen-cuda.patch b/pkgs/development/python-modules/tinygrad/fix-dlopen-cuda.patch
-> @@ -1,32 +1,49 @@
-> [...]
-> -+    raise RuntimeError(f"{name} not found")
-> - 
->   _libraries = {}
->  -_libraries['libcuda.so'] = ctypes.CDLL(ctypes.util.find_library('cuda'))
-> --_libraries['libnvrtc.so'] = ctypes.CDLL(ctypes.util.find_library('nvrtc'))
-> -+_libraries['libcuda.so'] = _try_dlopen('libcuda.so')
-> -+_libraries['libnvrtc.so'] = _try_dlopen('libnvrtc.so')
-> ++libcuda = None
+For fuck's sake. I get that you care about Aseprite; it's a neat project.
 
-Yea, should be fine to pr, would need to change in the `autogen_stubs.sh` file. We have a `try_dlopen` thing in autogen but its only used for amd_comgr right now: https://github.com/tinygrad/tinygrad/blob/5a7cb8d5a55bb4f5dc2dcf6dd56cd6bfd3b8f76c/autogen_stubs.sh#L25
+![image](https://github.com/user-attachments/assets/a90e9a49-3ed9-4ba0-a622-5b04afe7a229)
+
+Are ten licenses enough to have an honest conversation, or will we keep talking past each other?

@@ -1,18 +1,41 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "MrSom3body" <MrSom3body@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [DRAFT] libcosmicAppHook: init
-Date: Thu, 19 Sep 2024 07:05:24 +0000
-Message-ID: <339287.c2360158672@nixpkgs.nixlore.dev>
-In-Reply-To: <339287@nixpkgs.nixlore.dev>
-References: <339287@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vmware-modules
+Date: Thu, 19 Sep 2024 10:22:31 +0000
+Message-ID: <339507.c2360598441@nixpkgs.nixlore.dev>
+In-Reply-To: <339507@nixpkgs.nixlore.dev>
+References: <339507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339287#issuecomment-2360158672
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339507#issuecomment-2360598441
+X-GitHub-Login: MrSom3body
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Those are reasonable concerns.
+You'll need to extend the `linuxPackages` attribute set by using `extend()`. So it should look like this:
+```nix
+nixpkgs.overlays = [
+  (
+    final: prev: {
+      linuxPackages = prev.linuxPackages.extend (
+        _lpfinal: _lpprev: {
+          vmware = prev.linuxPackages.vmware.overrideAttrs (_oldAttrs: {
+            version = "workstation-17.5.2-k6.9+-unstable-2024-08-22";
+            src = final.fetchFromGitHub {
+              owner = "nan0desu";
+              repo = "vmware-host-modules";
+              rev = "b489870663afa6bb60277a42a6390c032c63d0fa";
+              hash = "sha256-9t4a4rnaPA4p/SccmOwsL0GsH2gTWlvFkvkRoZX4DJE=";
+            };
+          });
+        }
+      );
+    }
+  )
+];
+```
 
-1. I'll most likely be maintaining the hook and other COSMIC related tools with them (will probably have a separate PR to init a COSMIC team, like gnome and kde).
-2. The next step is to update all of the existing packages in nixpkgs to use this hook, which is why the PR is still marked as a draft. Both of us are pre-occupied ATM and will get to this as soon as we can.
+Also, if you have set your kernel like in the following code block anywhere, use whatever you used (in the code block below `linuxPackages_latest`) instead of `linuxPackages`.
+```nix
+kernelPackages = pkgs.linuxPackages_latest;
+```

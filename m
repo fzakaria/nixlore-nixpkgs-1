@@ -1,49 +1,63 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libsrm: init at 0-unstable-2020-11-05
-Date: Thu, 19 Sep 2024 18:20:36 +0000
-Message-ID: <343085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsrm: init at 0-unstable-2020-11-05
+Date: Thu, 19 Sep 2024 18:20:37 +0000
+Message-ID: <343085.patch.67f4b8f4ac9b@nixpkgs.nixlore.dev>
+In-Reply-To: <343085@nixpkgs.nixlore.dev>
+References: <343085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343085/commits/67f4b8f4ac9b23f54885164f8187d6d80f2cf6ef
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes https://github.com/NixOS/nixpkgs/issues/297259
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/libsrm/package.nix | 38 ++++++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/li/libsrm/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343085
-base-commit: 930dee9882d3a3e89b9cdc76cb9c2ab3fb4b52fa
+diff --git a/pkgs/by-name/li/libsrm/package.nix b/pkgs/by-name/li/libsrm/package.nix
+new file mode 100644
+index 000000000000..57debd9d4f4d
+--- /dev/null
++++ b/pkgs/by-name/li/libsrm/package.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  unstableGitUpdater,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  name = "libsrm";
++  version = "0-unstable-2020-11-05";
++
++  src = fetchFromGitHub {
++    owner = "ka-petrov";
++    repo = "LibSRM";
++    rev = "7db2df68147ea07c93be0973fb04da7e4bbdaa11";
++    hash = "sha256-FYKlu9MqXjVr6eiHYOPsypypXmQtC8mlfCf0G9Lbt94=";
++  };
++
++  sourceRoot = "${finalAttrs.src.name}/libsrm";
++
++  postPatch = ''
++    echo "install(TARGETS srm DESTINATION lib)" >> CMakeLists.txt
++    echo "install(TARGETS srm_test DESTINATION bin)" >> CMakeLists.txt
++  '';
++
++  nativeBuildInputs = [ cmake ];
++
++  passthru.updateScript = unstableGitUpdater { };
++
++  meta = {
++    description = "C++ implementation of the statistical region merging algorithm";
++    homepage = "https://github.com/ka-petrov/LibSRM";
++    license = lib.licenses.bsd2;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ pandapip1 ];
++  };
++})

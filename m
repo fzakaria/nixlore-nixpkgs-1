@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] steam-run: make free and create version without steam
-Date: Thu, 19 Sep 2024 13:09:28 +0000
-Message-ID: <334773.merged.1726751368@nixpkgs.nixlore.dev>
-In-Reply-To: <334773@nixpkgs.nixlore.dev>
-References: <334773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-productivity: 11.1.2 -> 11.1.3, build from source
+Date: Thu, 19 Sep 2024 14:50:27 +0000
+Message-ID: <334933.c2361229162@nixpkgs.nixlore.dev>
+In-Reply-To: <334933@nixpkgs.nixlore.dev>
+References: <334933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334773
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334933#issuecomment-2361229162
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa09c7cca3aa8685ca69198b4510d54ef1fa7f73.
+Updated to 10.0.9

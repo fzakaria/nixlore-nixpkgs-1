@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl: set meta.mainProgram
-Date: Thu, 19 Sep 2024 12:39:02 +0000
-Message-ID: <342886.merged.1726749542@nixpkgs.nixlore.dev>
-In-Reply-To: <342886@nixpkgs.nixlore.dev>
-References: <342886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecapture: init at 0.8.6
+Date: Thu, 19 Sep 2024 12:41:12 +0000
+Message-ID: <343001.c2360881345@nixpkgs.nixlore.dev>
+In-Reply-To: <343001@nixpkgs.nixlore.dev>
+References: <343001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342886
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343001#issuecomment-2360881345
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36b6768bc67554416fa3d97f99cec258543b54c3.
+It is stupid to disscuss about arm64 if I don't have device to test. Hope it will work.

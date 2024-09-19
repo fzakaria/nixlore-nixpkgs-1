@@ -1,15 +1,31 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir: 1.17.2 -> 1.17.3
-Date: Thu, 19 Sep 2024 09:51:16 +0000
-Message-ID: <342955.merged.1726739476@nixpkgs.nixlore.dev>
-In-Reply-To: <342955@nixpkgs.nixlore.dev>
-References: <342955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Docs: highlight structure vision
+Date: Thu, 19 Sep 2024 09:55:14 +0000
+Message-ID: <342978.rc1766537404@nixpkgs.nixlore.dev>
+In-Reply-To: <342978.patch.5271060e28d2@nixpkgs.nixlore.dev>
+References: <342978@nixpkgs.nixlore.dev> <342978.patch.5271060e28d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342955
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342978#discussion_r1766537404
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 633f993d9c5fdcb7dcb68b664587ea46a1213854.
+> diff --git a/doc/README.md b/doc/README.md
+> @@ -2,10 +2,18 @@
+> [...]
+> +>
+> +> Going forward, this folder should only contain **[reference](https://nix.dev/contributing/documentation/diataxis#reference) documentation**.
+> +> For tutorials, guides and explanations, contribute to <https://nix.dev/> instead.
+> +>
+> +> We are actively working to generate **all** reference documentation from the [doc-comments](https://github.com/NixOS/rfcs/blob/master/rfcs/0145-doc-strings.md) present in code.
+> +> This also provides the benefit of using `:doc` in the `nix repl` to view reference documentation locally on the fly.
+> +
+> +For reference documentation prefer Markdown files and code comments in the source code if supported yet.
+
+This has changed meaning, but I don't understand why.
+
+```suggestion
+For documentation only relevant for contributors, use Markdown files next to the source and regular code comments.
+```

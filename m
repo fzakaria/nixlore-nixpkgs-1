@@ -1,17 +1,19 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "tecoad" <tecoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/taler: init module
-Date: Wed, 18 Sep 2024 18:18:50 +0000
-Message-ID: <332699.c2359127400@nixpkgs.nixlore.dev>
-In-Reply-To: <332699@nixpkgs.nixlore.dev>
-References: <332699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.1.20 -> 1.1.27
+Date: Thu, 19 Sep 2024 04:41:01 +0000
+Message-ID: <332639.c2359963630@nixpkgs.nixlore.dev>
+In-Reply-To: <332639@nixpkgs.nixlore.dev>
+References: <332639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332699#issuecomment-2359127400
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332639#issuecomment-2359963630
+X-GitHub-Login: tecoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll keep the changes as separate commits and then merge them together when the commit history gets too long. Hopefully this makes reviewing easier.
+@r-ryantm @wegank @NickCao 
+Sorry if this is not the appropriate channel, but bun 1.1.28 has been released, and some important fixes were delivered which i very much am expecting.
+What is the process for it to get pushed to Nixpkgs?
 
-One notable change here is the introduction of `mkTalerModule` to set up some common things between modules, which should reduce some redundancy and make the code easier to read.
+Is there a way to use it myself or does it have to be merged to nixpkgs?

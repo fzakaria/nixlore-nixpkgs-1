@@ -1,76 +1,52 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python311Packages.openapi3: fix nativeCheckInputs typo, fix checkPhase
-Date: Thu, 19 Sep 2024 03:43:36 +0000
-Message-ID: <342949.patch.0dee053eb228@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] python311Packages.pycodestyle: fix nativeCheckInputs typo, fetch from github
+Date: Thu, 19 Sep 2024 03:43:37 +0000
+Message-ID: <342949.patch.2d244d98c519@nixpkgs.nixlore.dev>
 In-Reply-To: <342949@nixpkgs.nixlore.dev>
 References: <342949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342949/commits/0dee053eb228a901be9bdc55237246cf90478a86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342949/commits/2d244d98c51981cb13e6a8707e076ee7ed8ea948
 X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/openapi3/default.nix       | 29 +++++++++++++++----
- 1 file changed, 24 insertions(+), 5 deletions(-)
+ .../python-modules/pycodestyle/default.nix           | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/openapi3/default.nix b/pkgs/development/python-modules/openapi3/default.nix
-index ed2b1d5904aa..1ddd3a9bbfb6 100644
---- a/pkgs/development/python-modules/openapi3/default.nix
-+++ b/pkgs/development/python-modules/openapi3/default.nix
-@@ -2,11 +2,16 @@
-   lib,
+diff --git a/pkgs/development/python-modules/pycodestyle/default.nix b/pkgs/development/python-modules/pycodestyle/default.nix
+index 9c6133207a3c..8f987478655d 100644
+--- a/pkgs/development/python-modules/pycodestyle/default.nix
++++ b/pkgs/development/python-modules/pycodestyle/default.nix
+@@ -1,7 +1,7 @@
+ {
    buildPythonPackage,
    pythonOlder,
 -  fetchPypi,
 +  fetchFromGitHub,
-   requests,
-   pyyaml,
-   setuptools,
+   lib,
+   python,
    pytestCheckHook,
-+  pytest-asyncio,
-+  uvloop,
-+  hypercorn,
-+  starlette,
-+  pydantic_1,
- }:
+@@ -15,14 +15,16 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-@@ -15,9 +20,11 @@ buildPythonPackage rec {
-   pyproject = true;
+   format = "setuptools";
  
-   disabled = pythonOlder "3.8";
 -  src = fetchPypi {
 -    inherit pname version;
--    hash = "sha256-ohpJBXPYnKaa2ny+WFrbL8pJZCV/bzod9THxKBVFXSw=";
+-    hash = "sha256-RC+VAUG09D33Ut0wNRH/3tOgTCtvt/ZZgFdPDDHm55w=";
 +  src = fetchFromGitHub {
-+    owner = "Dorthu";
-+    repo = "openapi3";
++    owner = "PyCQA";
++    repo = "pycodestyle";
 +    rev = version;
-+    hash = "sha256-Crn+nRbptRycnWJzH8Tm/BBLcBSRCcNtLX8NoKnSDdA=";
++    hash = "sha256-YN1KOJ8f+VY9vJTWm3aTOOai66dveKOKOpeBkZKkC2A=";
    };
  
-   nativeBuildInputs = [ setuptools ];
-@@ -27,7 +34,19 @@ buildPythonPackage rec {
-     pyyaml
-   ];
+   pythonImportsCheck = [ "pycodestyle" ];
  
--  nativeCheckinputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-asyncio
-+    pydantic_1
-+    uvloop
-+    hypercorn
-+    starlette
-+  ];
-+
-+  disabledTestPaths = [
-+    # tests old fastapi behaviour
-+    "tests/fastapi_test.py"
-+  ];
+-  nativCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [ pytestCheckHook ];
  
-   pythonImportsCheck = [ "openapi3" ];
- 
+   # https://github.com/PyCQA/pycodestyle/blob/2.11.0/tox.ini#L16
+   postCheck = ''

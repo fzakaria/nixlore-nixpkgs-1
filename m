@@ -1,15 +1,27 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marwaita-orange: 20.3.1 -> 21
-Date: Thu, 19 Sep 2024 23:32:40 +0000
-Message-ID: <342974.merged.1726788760@nixpkgs.nixlore.dev>
-In-Reply-To: <342974@nixpkgs.nixlore.dev>
-References: <342974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.flax: 0.8.5 -> 0.9.0
+Date: Thu, 19 Sep 2024 23:44:10 +0000
+Message-ID: <342970.rc1767709088@nixpkgs.nixlore.dev>
+In-Reply-To: <342970.patch.3fc5f627496b@nixpkgs.nixlore.dev>
+References: <342970@nixpkgs.nixlore.dev> <342970.patch.3fc5f627496b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342974
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342970#discussion_r1767709088
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c009af0b854fe4e8faa7b05abec97ed271b5163.
+> diff --git a/pkgs/development/python-modules/treescope/default.nix b/pkgs/development/python-modules/treescope/default.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +
+> +  nativeCheckInputs = [
+> +    absl-py
+> +    jax
+> +    jaxlib
+> +    pytestCheckHook
+> +    torch
+> +  ] ++ optional-dependencies.test;
+
+eval failure is now due to this attr missing

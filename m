@@ -1,20 +1,43 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] amazon-init: include the general system's software and wrappers in PATH
-Date: Thu, 19 Sep 2024 19:58:31 +0000
-Message-ID: <343105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] amazon-init: include the general system's software and wrappers in PATH
+Date: Thu, 19 Sep 2024 19:58:32 +0000
+Message-ID: <343105.patch.b1d27e132294@nixpkgs.nixlore.dev>
+In-Reply-To: <343105@nixpkgs.nixlore.dev>
+References: <343105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343105/commits/b1d27e13229408717e5c1d1511a7f0194d923bdf
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #342584.
+It is surprising that software which was installed by the user at AMI
+generation time isn't available to a script run over user data by
+default.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+When authoring user data to execute at startup, users will now have
+more predictable access to baked-in software instead of an extremely
+bare-minimum set currently there.
 
+(cherry picked from commit 76b614be3994c6c1fa054d1b4cc8b3ad72d79c3e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/343105
-base-commit: 01c9cdda2c7289e39a281a2b013b41e037c2173a
+ nixos/modules/virtualisation/amazon-init.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/nixos/modules/virtualisation/amazon-init.nix b/nixos/modules/virtualisation/amazon-init.nix
+index 612f6c5bc765..1a65686af37c 100644
+--- a/nixos/modules/virtualisation/amazon-init.nix
++++ b/nixos/modules/virtualisation/amazon-init.nix
+@@ -75,6 +75,11 @@ in {
+       after = [ "multi-user.target" ];
+       requires = [ "network-online.target" ];
+ 
++      path = [
++        "/run/wrappers"
++        "/run/current-system/sw"
++      ];
++
+       restartIfChanged = false;
+       unitConfig.X-StopOnRemoval = false;
+ 

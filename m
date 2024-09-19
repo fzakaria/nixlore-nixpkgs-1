@@ -1,55 +1,57 @@
-From: "MinerSebas" <MinerSebas@users.noreply.github.com>
+From: "MinerSebas" <scherthan_sebastian@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] networking/wireless: Restart service on wpa_supplicant.conf changes
-Date: Thu, 19 Sep 2024 12:52:11 +0000
-Message-ID: <343019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] networking/wireless: Restart service on wpa_supplicant.conf changes
+Date: Thu, 19 Sep 2024 12:52:12 +0000
+Message-ID: <343019.patch.564b1c39eafa@nixpkgs.nixlore.dev>
+In-Reply-To: <343019@nixpkgs.nixlore.dev>
+References: <343019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343019/commits/564b1c39eafa2329336849ee3233bd90fa309033
 X-GitHub-Login: MinerSebas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-#180872 accidently made the `wpa_supplicant.service` no longer restart when changes to the generated `wpa_supplicant.conf` are made.
-
-Previously the script referenced the config directly, but #180872 made the connection indirect through `/etc/wpa_supplicant.conf`.
-
-This PR adds the generated config to `restartTriggers`, to restore this functionality.
-
-Using `reloadTriggers` was attemtped, but failed with: `Failed to reload wpa_supplicant.service: Job type reload is not applicable for unit wpa_supplicant.service.`
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/wpa_supplicant.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343019
-base-commit: 36b6768bc67554416fa3d97f99cec258543b54c3
+diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
+index e13d574c0d73..3aff2d294021 100644
+--- a/nixos/modules/services/networking/wpa_supplicant.nix
++++ b/nixos/modules/services/networking/wpa_supplicant.nix
+@@ -50,6 +50,8 @@ let
+     ++ optional cfg.scanOnLowSignal ''bgscan="simple:30:-70:3600"''
+     ++ optional (cfg.extraConfig != "") cfg.extraConfig);
+ 
++  configFile = pkgs.writeText "wpa_supplicant.conf" generatedConfig;
++
+   # Creates a network block for wpa_supplicant.conf
+   mkNetwork = opts:
+   let
+@@ -81,7 +83,7 @@ let
+     let
+       deviceUnit = optional (iface != null) "sys-subsystem-net-devices-${utils.escapeSystemdPath iface}.device";
+       configStr = if cfg.allowAuxiliaryImperativeNetworks
+-        then "-c /etc/wpa_supplicant.conf -I ${pkgs.writeText "wpa_supplicant.conf" generatedConfig}"
++        then "-c /etc/wpa_supplicant.conf -I ${configFile}"
+         else "-c /etc/wpa_supplicant.conf";
+     in {
+       description = "WPA Supplicant instance" + optionalString (iface != null) " for interface ${iface}";
+@@ -92,6 +94,7 @@ let
+       requires = deviceUnit;
+       wantedBy = [ "multi-user.target" ];
+       stopIfChanged = false;
++      restartTriggers = [ configFile ];
+ 
+       path = [ pkgs.wpa_supplicant ];
+       # if `userControl.enable`, the supplicant automatically changes the permissions
+@@ -517,7 +520,7 @@ in {
+     hardware.wirelessRegulatoryDatabase = true;
+ 
+     environment.etc."wpa_supplicant.conf" =
+-      lib.mkIf (!cfg.allowAuxiliaryImperativeNetworks) { text = generatedConfig; };
++      lib.mkIf (!cfg.allowAuxiliaryImperativeNetworks) { source = configFile; };
+ 
+     environment.systemPackages = [ pkgs.wpa_supplicant ];
+     services.dbus.packages = optional cfg.dbusControlled pkgs.wpa_supplicant;

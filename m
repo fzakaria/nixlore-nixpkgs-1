@@ -1,39 +1,39 @@
 From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/9]_gedit:_47.0_=E2=86=92_48.0?=
-Date: Thu, 19 Sep 2024 21:27:39 +0000
-Message-ID: <343127.patch.07c884f7d0a7@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/9]_gjs:_1.81.2_=E2=86=92_1.82.0?=
+Date: Thu, 19 Sep 2024 21:27:40 +0000
+Message-ID: <343127.patch.900be5aa908b@nixpkgs.nixlore.dev>
 In-Reply-To: <343127@nixpkgs.nixlore.dev>
 References: <343127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343127/commits/07c884f7d0a7021d96661afd0cd4807f5124c361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343127/commits/900be5aa908b4fe216712b910e13a8eeabb98372
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gedit/-/compare/47.0...48.0
+https://gitlab.gnome.org/GNOME/gjs/-/compare/1.81.2...1.82.0
 ---
- pkgs/applications/editors/gedit/default.nix | 4 ++--
+ pkgs/development/libraries/gjs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/gedit/default.nix b/pkgs/applications/editors/gedit/default.nix
-index c3fc6fae2dcf..d5b4c853f7fe 100644
---- a/pkgs/applications/editors/gedit/default.nix
-+++ b/pkgs/applications/editors/gedit/default.nix
-@@ -30,13 +30,13 @@
+diff --git a/pkgs/development/libraries/gjs/default.nix b/pkgs/development/libraries/gjs/default.nix
+index 9a4bbdf59d13..0faf57e091dc 100644
+--- a/pkgs/development/libraries/gjs/default.nix
++++ b/pkgs/development/libraries/gjs/default.nix
+@@ -32,13 +32,13 @@ let
+   ];
+ in stdenv.mkDerivation (finalAttrs: {
+   pname = "gjs";
+-  version = "1.81.2";
++  version = "1.82.0";
  
- stdenv.mkDerivation rec {
-   pname = "gedit";
--  version = "47.0";
-+  version = "48.0";
- 
-   outputs = [ "out" "devdoc" ];
+   outputs = [ "out" "dev" "installedTests" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gedit/${lib.versions.major version}/gedit-${version}.tar.xz";
--    sha256 = "+kpZfjTHbUrJFDG1rm4ZHJbGsK8XAuCJmrNRme36G/o=";
-+    sha256 = "/g/vm3sHmRINuGrok6BgA2oTRFNS3tkWm6so04rPDoA=";
+     url = "mirror://gnome/sources/gjs/${lib.versions.majorMinor finalAttrs.version}/gjs-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-LwkwI5LXCI0B25YltzcfFypgE2Z7SuTPqNWgvRBUKdM=";
++    hash = "sha256-FEkCNoaNC/gi96p884/NMz52IHYP3PUOkyQjYR9iZiM=";
    };
  
    patches = [

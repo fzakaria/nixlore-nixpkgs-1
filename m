@@ -1,22 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reptor: 0.22 -> 0.23
-Date: Thu, 19 Sep 2024 20:26:30 +0000
-Message-ID: <343099.c2362112839@nixpkgs.nixlore.dev>
-In-Reply-To: <343099@nixpkgs.nixlore.dev>
-References: <343099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.152.4 -> 0.153.6
+Date: Thu, 19 Sep 2024 20:35:04 +0000
+Message-ID: <343071.c2362125656@nixpkgs.nixlore.dev>
+In-Reply-To: <343071@nixpkgs.nixlore.dev>
+References: <343071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343099#issuecomment-2362112839
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343071#issuecomment-2362125656
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 343099` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 343071` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages built:
+  1 package built:
 
-- python311Packages.reptor
-- python311Packages.reptor.dist
-- reptor (python312Packages.reptor)
-- reptor.dist (python312Packages.reptor.dist)
+- zed-editor

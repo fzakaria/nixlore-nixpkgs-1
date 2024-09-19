@@ -1,20 +1,27 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "xeals" <xeals@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.gx-nvim: init at 2024-08-06
-Date: Thu, 19 Sep 2024 08:20:05 +0000
-Message-ID: <341240.r2314767512@nixpkgs.nixlore.dev>
-In-Reply-To: <341240@nixpkgs.nixlore.dev>
-References: <341240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numbat: 1.12.0 -> 1.13.0
+Date: Thu, 19 Sep 2024 08:21:26 +0000
+Message-ID: <341128.rc1766384313@nixpkgs.nixlore.dev>
+In-Reply-To: <341128.rc1761773035@nixpkgs.nixlore.dev>
+References: <341128@nixpkgs.nixlore.dev> <341128.rc1761773035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341240#pullrequestreview-2314767512
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341128#discussion_r1766384313
+X-GitHub-Login: xeals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/nu/numbat/package.nix b/pkgs/by-name/nu/numbat/package.nix
+> @@ -5,20 +5,28 @@
+> [...]
+> -  cargoHash = "sha256-t6vxJ0UIQJILCGv4PO5V4/QF5de/wtMQDkb8gPtE70E=";
+> +  cargoHash = "sha256-rK9RPd/hww2F87l/dd14pB4izE58NuqaewYaqMimV1M=";
+> +
+> +  patches = [
+> +    # Evaluating the currencies module (caused by referencing any non-euro Money
+> +    # unit) requires network access. See sharkdp/numbat#560.
+> +    # Remove this when updating to 1.14.0.
+> +    ./test_xkcd_2812.patch
 
-This plugin depends on `xdg-utils`, it is probably a good idea to patch it like here:
-https://github.com/NixOS/nixpkgs/blob/3745f505bd20f65c2d71c345c919ef0fb83e1201/pkgs/applications/editors/vim/plugins/overrides.nix#L1489-L1495
-
-Also, please squash all commits into one
+I did request the change but didn't think about using it ahead of time. I'll fix that up.

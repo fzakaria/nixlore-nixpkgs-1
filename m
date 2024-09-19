@@ -1,109 +1,47 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python3Packages.cython: rework checkPhase
-Date: Thu, 19 Sep 2024 03:43:00 +0000
-Message-ID: <342949.patch.54a55ac5294f@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python3Packages.cython: use fetchFromGitHub instead of fetchPypi
+Date: Thu, 19 Sep 2024 03:43:01 +0000
+Message-ID: <342949.patch.eddadbf80f94@nixpkgs.nixlore.dev>
 In-Reply-To: <342949@nixpkgs.nixlore.dev>
 References: <342949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342949/commits/54a55ac5294fd55991a0c28d1056efd544b26f05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342949/commits/eddadbf80f9464fc317030006452c11d3df96208
 X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cython/default.nix         | 66 ++++++++++---------
- 1 file changed, 36 insertions(+), 30 deletions(-)
+ pkgs/development/python-modules/cython/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/cython/default.nix b/pkgs/development/python-modules/cython/default.nix
-index 1e26e490766e..bd32e5b250f9 100644
+index bd32e5b250f9..b2ec85b7e02a 100644
 --- a/pkgs/development/python-modules/cython/default.nix
 +++ b/pkgs/development/python-modules/cython/default.nix
-@@ -12,24 +12,6 @@
-   stdenv,
- }:
- 
--let
--  excludedTests =
--    [ "reimport_from_subinterpreter" ]
--    # cython's testsuite is not working very well with libc++
--    # We are however optimistic about things outside of testsuite still working
--    ++ lib.optionals (stdenv.cc.isClang or false) [
--      "cpdef_extern_func"
--      "libcpp_algo"
--    ]
--    # Some tests in the test suite isn't working on aarch64. Disable them for
--    # now until upstream finds a workaround.
--    # Upstream issue here: https://github.com/cython/cython/issues/2308
--    ++ lib.optionals stdenv.isAarch64 [ "numpy_memoryview" ]
--    ++ lib.optionals stdenv.isi686 [
--      "future_division"
--      "overflow_check_longlong"
--    ];
--in
- buildPythonPackage rec {
-   pname = "cython";
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   gdb,
+   ncurses,
+   numpy,
+@@ -17,10 +17,11 @@ buildPythonPackage rec {
    version = "3.0.11";
-@@ -54,21 +36,44 @@ buildPythonPackage rec {
+   pyproject = true;
  
-   env.LC_ALL = "en_US.UTF-8";
- 
--  checkPhase = ''
--    export HOME="$NIX_BUILD_TOP"
--    ${python.interpreter} runtests.py -j$NIX_BUILD_CORES \
--      --no-code-style \
--      ${
--        lib.optionalString (
--          builtins.length excludedTests != 0
--        ) ''--exclude="(${builtins.concatStringsSep "|" excludedTests})"''
--      }
--  '';
--
-   # https://github.com/cython/cython/issues/2785
-   # Temporary solution
-   doCheck = false;
--  # doCheck = !stdenv.isDarwin;
-+
-+  checkPhase =
-+    let
-+      excludedTests =
-+        [ "reimport_from_subinterpreter" ]
-+        # cython's testsuite is not working very well with libc++
-+        # We are however optimistic about things outside of testsuite still working
-+        ++ lib.optionals (stdenv.cc.isClang or false) [
-+          "cpdef_extern_func"
-+          "libcpp_algo"
-+        ]
-+        # Some tests in the test suite aren't working on aarch64.
-+        # Disable them for now until upstream finds a workaround.
-+        # Upstream issue: https://github.com/cython/cython/issues/2308
-+        ++ lib.optionals stdenv.isAarch64 [ "numpy_memoryview" ]
-+        ++ lib.optionals stdenv.isi686 [
-+          "future_division"
-+          "overflow_check_longlong"
-+        ];
-+      commandline = builtins.concatStringsSep " " (
-+        [
-+          "-j$NIX_BUILD_CORES"
-+          "--no-code-style"
-+        ]
-+        ++ lib.optionals (builtins.length excludedTests != 0) [
-+          ''--exclude="(${builtins.concatStringsSep "|" excludedTests})"''
-+        ]
-+      );
-+    in
-+    ''
-+      runHook preCheck
-+      export HOME="$NIX_BUILD_TOP"
-+      ${python.interpreter} runtests.py ${commandline}
-+      runHook postCheck
-+    '';
- 
-   passthru.tests = {
-     inherit sage;
-@@ -85,3 +90,4 @@ buildPythonPackage rec {
-     license = lib.licenses.asl20;
+-  src = fetchPypi {
+-    pname = "cython";
+-    inherit version;
+-    hash = "sha256-cUbdKvhoK0ymEzGFHmrrzp/lFY51MAND+AwHyoCx+v8=";
++  src = fetchFromGitHub {
++    owner = "cython";
++    repo = "cython";
++    rev = version;
++    hash = "sha256-ZyDNv95eS9YrVHIh5C/Xq8OvfX1cnI3f9GjA+OfaONA=";
    };
- }
-+# TODO: investigate recursive loop when doCheck is true
+ 
+   build-system = [

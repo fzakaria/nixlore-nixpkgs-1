@@ -1,19 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nosql-workbench: 3.11.0 -> 3.13.0
-Date: Thu, 19 Sep 2024 20:59:33 +0000
-Message-ID: <341548.c2362179836@nixpkgs.nixlore.dev>
+Date: Thu, 19 Sep 2024 20:59:51 +0000
+Message-ID: <341548.merged.1726779591@nixpkgs.nixlore.dev>
 In-Reply-To: <341548@nixpkgs.nixlore.dev>
 References: <341548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341548#issuecomment-2362179836
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341548
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341548` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- nosql-workbench
+Merged into master as af482923e9dd36c17d0db1d1ba379ffded316bc9.

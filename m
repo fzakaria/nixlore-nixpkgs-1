@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.extlib-1-7-7: 1.7.7 -> 1.8.0
-Date: Wed, 18 Sep 2024 21:10:41 +0000
-Message-ID: <294917.c2359411450@nixpkgs.nixlore.dev>
-In-Reply-To: <294917@nixpkgs.nixlore.dev>
-References: <294917@nixpkgs.nixlore.dev>
+Subject: Re: Package request: imsprog
+Date: Thu, 19 Sep 2024 18:22:50 +0000
+Message-ID: <295050.c2361880722@nixpkgs.nixlore.dev>
+In-Reply-To: <295050@nixpkgs.nixlore.dev>
+References: <295050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294917#issuecomment-2359411450
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295050#issuecomment-2361880722
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This versioned attribute should not be updated.
+Closed by https://github.com/NixOS/nixpkgs/pull/312900

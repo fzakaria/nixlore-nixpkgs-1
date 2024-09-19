@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotenberg: add meta.mainProgram
-Date: Thu, 19 Sep 2024 15:18:19 +0000
-Message-ID: <342834.merged.1726759099@nixpkgs.nixlore.dev>
-In-Reply-To: <342834@nixpkgs.nixlore.dev>
-References: <342834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 11.2.0 -> 11.1.5
+Date: Thu, 19 Sep 2024 15:20:10 +0000
+Message-ID: <343046.c2361324761@nixpkgs.nixlore.dev>
+In-Reply-To: <343046@nixpkgs.nixlore.dev>
+References: <343046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342834
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343046#issuecomment-2361324761
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2dc4f0332076303ce80e6104fbb7fb41b9bd6824.
+Why is this getting downgraded?

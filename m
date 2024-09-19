@@ -1,20 +1,51 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] tor-browser: 13.5.3 -> 13.5.4
-Date: Thu, 19 Sep 2024 20:53:04 +0000
-Message-ID: <343119@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tor-browser: 13.5.3 -> 13.5.4
+Date: Thu, 19 Sep 2024 20:53:05 +0000
+Message-ID: <343119.patch.3093d8ec1a34@nixpkgs.nixlore.dev>
+In-Reply-To: <343119@nixpkgs.nixlore.dev>
+References: <343119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343119/commits/3093d8ec1a34381af75d7510a30f56de07a96282
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #342827.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+https://blog.torproject.org/new-release-tor-browser-1354/
+(cherry picked from commit 9366f2b44a173b726534f9491862a8af11f71f94)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/343119
-base-commit: 01c9cdda2c7289e39a281a2b013b41e037c2173a
+ pkgs/by-name/to/tor-browser/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/to/tor-browser/package.nix b/pkgs/by-name/to/tor-browser/package.nix
+index 5283e04db85f..154f70c83e00 100644
+--- a/pkgs/by-name/to/tor-browser/package.nix
++++ b/pkgs/by-name/to/tor-browser/package.nix
+@@ -101,7 +101,7 @@ lib.warnIf (useHardenedMalloc != null)
+       ++ lib.optionals mediaSupport [ ffmpeg ]
+   );
+ 
+-  version = "13.5.3";
++  version = "13.5.4";
+ 
+   sources = {
+     x86_64-linux = fetchurl {
+@@ -111,7 +111,7 @@ lib.warnIf (useHardenedMalloc != null)
+         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
+         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
+       ];
+-      hash = "sha256-g4wSjFS3VFZcflN2lexAoSledOBCK9taixGEUbM3X1E=";
++      hash = "sha256-2gu/JzkLYvYveOM1XvDpyV3dLoixqKvfmyHGIAz8nis=";
+     };
+ 
+     i686-linux = fetchurl {
+@@ -121,7 +121,7 @@ lib.warnIf (useHardenedMalloc != null)
+         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
+         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
+       ];
+-      hash = "sha256-sw8PFbCTUvmD1+fE3VXX/3A07CnzXjBydQ+b4rshpak=";
++      hash = "sha256-BnJuKKwB6VqsHlRCU1cAuuaNdNu56oSE4z4wYXnyy/Q=";
+     };
+   };
+ 

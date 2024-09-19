@@ -1,20 +1,43 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] dendrite: 0.13.7 -> 0.13.8
-Date: Thu, 19 Sep 2024 17:07:05 +0000
-Message-ID: <343072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dendrite: 0.13.7 -> 0.13.8
+Date: Thu, 19 Sep 2024 17:07:06 +0000
+Message-ID: <343072.patch.3fbb64e5b624@nixpkgs.nixlore.dev>
+In-Reply-To: <343072@nixpkgs.nixlore.dev>
+References: <343072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343072/commits/3fbb64e5b6242f5048919cedee0dbc71a455896e
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #341922.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 1389dc968b663a1c10550e5f9955f8deb1d3cf3b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/343072
-base-commit: 01c9cdda2c7289e39a281a2b013b41e037c2173a
+ pkgs/servers/dendrite/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/dendrite/default.nix b/pkgs/servers/dendrite/default.nix
+index 1e40ab671511..dd3704ef2a9e 100644
+--- a/pkgs/servers/dendrite/default.nix
++++ b/pkgs/servers/dendrite/default.nix
+@@ -10,16 +10,16 @@
+ 
+ buildGoModule rec {
+   pname = "matrix-dendrite";
+-  version = "0.13.7";
++  version = "0.13.8";
+ 
+   src = fetchFromGitHub {
+     owner = "matrix-org";
+     repo = "dendrite";
+     rev = "v${version}";
+-    hash = "sha256-A6rQ8zqpV6SBpiALIPMF1nZtGvUtzoiTE2Rioh3T1WA=";
++    hash = "sha256-zUpZdG2cdZ95L70qLG2HaUlD+G66XTi4f1V4+ZZAh30=";
+   };
+ 
+-  vendorHash = "sha256-ByRCI4MuU8/ilbeNNOXSsTlBVHL5MkxLHItEGeGC9MQ=";
++  vendorHash = "sha256-rGOB1ikY3BgChvD1YZUF66g8P6gE29b/k9kxvHR0+WQ=";
+ 
+   subPackages = [
+     # The server

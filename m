@@ -1,27 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] previewqt: adopt and modernize
-Date: Thu, 19 Sep 2024 19:36:54 +0000
-Message-ID: <342586.rc1767502212@nixpkgs.nixlore.dev>
-In-Reply-To: <342586.rc1763711962@nixpkgs.nixlore.dev>
-References: <342586@nixpkgs.nixlore.dev> <342586.rc1763711962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-init: include the general system's software and wrappers in PATH
+Date: Thu, 19 Sep 2024 19:58:32 +0000
+Message-ID: <342584.c2362066927@nixpkgs.nixlore.dev>
+In-Reply-To: <342584@nixpkgs.nixlore.dev>
+References: <342584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342586#discussion_r1767502212
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342584#issuecomment-2362066927
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/previewqt/package.nix b/pkgs/by-name/pr/previewqt/package.nix
-> @@ -1,64 +1,98 @@
-> [...]
-> +      libarchive
-> +      libdevil
-> +      libraw
-> +      mpv
-> +      resvg
-> +      vips
-> +    ]
-> +    ++ [
-
-Then why add it?
+Successfully created backport PR for `release-24.05`:
+- #343105

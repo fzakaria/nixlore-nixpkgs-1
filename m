@@ -1,17 +1,25 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dyalog: 19.0.49960 -> 19.0.50027
-Date: Thu, 19 Sep 2024 17:44:54 +0000
-Message-ID: <341056.c2361817013@nixpkgs.nixlore.dev>
-In-Reply-To: <341056@nixpkgs.nixlore.dev>
-References: <341056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] steam: decimate
+Date: Thu, 19 Sep 2024 18:00:14 +0000
+Message-ID: <341219.c2361842746@nixpkgs.nixlore.dev>
+In-Reply-To: <341219@nixpkgs.nixlore.dev>
+References: <341219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341056#issuecomment-2361817013
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341219#issuecomment-2361842746
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbsds could we merge this for now?
-I'll report back on this PR once I get a response, but I don't want other users of this package to wait for that.
-(It might take a bit longer since coincidentally I contacted them right in the middle of a multi-day annual user meeting, so they are a bit more busy)
+The main thing I was worried about with protontricks for this change was the non bwrapped environment, but it looks like it's still working!
+
+```
+prontontricks --no-bwrap --gui
+```
+
+I specifically had to use protontricks with `steam-run` though, it looks like Lix 2.91 is crashing on `steam-run-free` right now (and I'm not 100% sure why yet):
+```
+$ nix build .#steam-run-free -L
+error: [json.exception.type_error.302] type must be string, but is null
+```

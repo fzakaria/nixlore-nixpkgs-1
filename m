@@ -1,17 +1,16 @@
-From: "iosmanthus" <iosmanthus@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] follow: init at 0.0.1-alpha.17
-Date: Thu, 19 Sep 2024 07:24:50 +0000
-Message-ID: <341356.c2360194380@nixpkgs.nixlore.dev>
-In-Reply-To: <341356@nixpkgs.nixlore.dev>
-References: <341356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tzdata: disable network access
+Date: Thu, 19 Sep 2024 07:40:51 +0000
+Message-ID: <341307.c2360224860@nixpkgs.nixlore.dev>
+In-Reply-To: <341307@nixpkgs.nixlore.dev>
+References: <341307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341356#issuecomment-2360194380
-X-GitHub-Login: iosmanthus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341307#issuecomment-2360224860
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it possible to build from source?
-
-Done
+Successfully created backport PR for `staging-24.05`:
+- #342975

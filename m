@@ -1,37 +1,51 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lxc/incus LTS upgrades: 6.0.1 -> 6.0.2
-Date: Thu, 19 Sep 2024 16:06:57 +0000
-Message-ID: <343058.c2361432873@nixpkgs.nixlore.dev>
-In-Reply-To: <343058@nixpkgs.nixlore.dev>
-References: <343058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustc: Correct `enable-profiler` `linux` check
+Date: Thu, 19 Sep 2024 16:16:51 +0000
+Message-ID: <343059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343058#issuecomment-2361432873
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343059
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-x86
-```
-❯ nix-build -A incus-lts.passthru.tests -A incus.passthru.tests
-/nix/store/3dj5y3a97lzkk1kmzqi9v7q8kvhylbya-vm-test-run-container-legacy-init
-/nix/store/z0nrcclszqk9cpjb7aad1bclwh6gpcj2-vm-test-run-container-systemd-init
-/nix/store/ww5112ymsy20ajrfyj3c0cy1szfdam5z-vm-test-run-incusd-options
-/nix/store/gb45mnansd07vjg20519c8lfj7pr158x-vm-test-run-lxd-to-incus
-/nix/store/7xklfvr7p9hrxm630wdj9563bfvhrjwb-vm-test-run-incus-openvswitch
-/nix/store/19pi9ycca416dznphghh6b9azzsp8a1z-vm-test-run-incus-socket-activated
-/nix/store/www20axn0kjs319psqw9gf8vaadalddv-vm-test-run-incus-storage
-/nix/store/vmf7m47fr0m9xyqskpmnsqj5ddwwcykm-vm-test-run-incus-ui
-/nix/store/98afg29c3683rf33hg0qs5nhrcvh3gnb-vm-test-run-incus-virtual-machine
-/nix/store/by8iamdlqs9kzjj06yri9ka57gbiv33x-vm-test-run-container-legacy-init
-/nix/store/sdjk8zhihxm52hqnfmwxj83zdxknf7i0-vm-test-run-container-systemd-init
-/nix/store/bygnh3573kqa8aiiw0mdmpjgvy38rya2-vm-test-run-incusd-options
-/nix/store/fkih1bbmnqvza1mz3d02d92y0bb86rrn-vm-test-run-lxd-to-incus
-/nix/store/8wy7b7ndc97fxpqhvjvm35yh4ijkk7fh-vm-test-run-incus-openvswitch
-/nix/store/iha5ihpwhx4z3wpjgz5arf6zyxidfl5p-vm-test-run-incus-socket-activated
-/nix/store/rvqfwi3sn50wvqx9n1qbwl1gyrazzjbf-vm-test-run-incus-storage
-/nix/store/3nxf0s19aqvagrdhb8yhp18dvp4gx5v4-vm-test-run-incus-ui
-/nix/store/7qx224310gybjhdk8xayp5m4zlp4fj00-vm-test-run-incus-virtual-machine
+remove the `isRedox` condition which was added because `stdenv.isLinux` uses `hostPlatform`, after specifying `targetPlatform` it's no longer necessary.
 
-```
+Split from https://github.com/NixOS/nixpkgs/pull/314832
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/343059
+base-commit: 1a3ed96b2632f9c51deb181aa4c5258cee1e8258

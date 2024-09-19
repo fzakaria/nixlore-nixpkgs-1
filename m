@@ -1,13 +1,13 @@
-From: "xeals" <xeals@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] numbat: 1.12.0 -> 1.13.0
-Date: Thu, 19 Sep 2024 08:21:26 +0000
-Message-ID: <341128.rc1766384313@nixpkgs.nixlore.dev>
+Date: Thu, 19 Sep 2024 08:25:13 +0000
+Message-ID: <341128.rc1766399006@nixpkgs.nixlore.dev>
 In-Reply-To: <341128.rc1761773035@nixpkgs.nixlore.dev>
 References: <341128@nixpkgs.nixlore.dev> <341128.rc1761773035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341128#discussion_r1766384313
-X-GitHub-Login: xeals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341128#discussion_r1766399006
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    # Remove this when updating to 1.14.0.
 > +    ./test_xkcd_2812.patch
 
-I did request the change but didn't think about using it ahead of time. I'll fix that up.
+https://github.com/sharkdp/numbat/commit/4756a1989ecdab35fd05ca18c721ed15d8cde2b1
+
+Sorry pasted the wrong commit, this one is the one that got merged upstream

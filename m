@@ -1,16 +1,15 @@
-From: "Monolitho" <Monolitho@users.noreply.github.com>
+From: "srd424" <srd424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wpsoffice: bold text rendering issue due to incompatiblility with newer freetype
-Date: Tue, 17 Sep 2024 00:43:47 +0000
-Message-ID: <279314.c2354275080@nixpkgs.nixlore.dev>
-In-Reply-To: <279314@nixpkgs.nixlore.dev>
-References: <279314@nixpkgs.nixlore.dev>
+Subject: Re: libvirtd: easier use of virtiofs
+Date: Thu, 19 Sep 2024 17:25:06 +0000
+Message-ID: <279179.c2361783390@nixpkgs.nixlore.dev>
+In-Reply-To: <279179@nixpkgs.nixlore.dev>
+References: <279179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279314#issuecomment-2354275080
-X-GitHub-Login: Monolitho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279179#issuecomment-2361783390
+X-GitHub-Login: srd424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My best guess is that in Bold cases the fallback font function will not work properly.
-In regular fonts, if the system do not have a font, the system will try to display the fallback font. In bold cases however, the fallback option is absurdly bold. That makes the problem.
+@alois31 created #277845 which allows specifying vhost-user packages, and adds the json files into `/var/lib/qemu/vhost-user` - perhaps something similar could be done to put links for the binaries somewhere? The libvirt module (or package, not sure which) adds links to the qemu binaries into `/run/libvirt/nix-emulators/`, so maybe `/run/libvirt/nix-vhostuser` or similar?

@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "casaca24" <casaca24@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.sfrbox-api: 0.0.10 -> 0.0.11
-Date: Thu, 19 Sep 2024 20:23:24 +0000
-Message-ID: <341313.closed.1726777404@nixpkgs.nixlore.dev>
-In-Reply-To: <341313@nixpkgs.nixlore.dev>
-References: <341313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] klong: init at 20221212
+Date: Thu, 19 Sep 2024 20:32:36 +0000
+Message-ID: <341279.rc1767557191@nixpkgs.nixlore.dev>
+In-Reply-To: <341279.rc1766468436@nixpkgs.nixlore.dev>
+References: <341279@nixpkgs.nixlore.dev> <341279.rc1766468436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341313
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341279#discussion_r1767557191
+X-GitHub-Login: casaca24
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/kl/klong/package.nix b/pkgs/by-name/kl/klong/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    url = "https://t3x.org/klong/klong${version}.tgz";
+> +    hash = "sha256-XhpIdyKKPGQ6mdv9LXPmC8P6hW4mFawv54yANw5/lrQ=";
+> +  };
+> +
+> +  docs = fetchFromSourcehut {
+> +    owner = "~nut";
+> +    repo = "klong-docs";
+> +    hash = "sha256-ASrkk7bcrXB3WT4rkSKOl4nop2UtQXekJ0pCgIpQEjU=";
+
+thanks! ill fix it

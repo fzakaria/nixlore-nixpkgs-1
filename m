@@ -1,17 +1,26 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.msgraph-sdk: 1.7.0 -> 1.8.0
-Date: Thu, 19 Sep 2024 04:09:45 +0000
-Message-ID: <342957.r2314345082@nixpkgs.nixlore.dev>
-In-Reply-To: <342957@nixpkgs.nixlore.dev>
-References: <342957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pysolr: 3.9.0 -> 3.10.0
+Date: Thu, 19 Sep 2024 04:11:07 +0000
+Message-ID: <342937.rc1766120448@nixpkgs.nixlore.dev>
+In-Reply-To: <342937.patch.ef80f2e82123@nixpkgs.nixlore.dev>
+References: <342937@nixpkgs.nixlore.dev> <342937.patch.ef80f2e82123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342957#pullrequestreview-2314345082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342937#discussion_r1766120448
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/pysolr/default.nix b/pkgs/development/python-modules/pysolr/default.nix
+> @@ -9,12 +9,12 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "pysolr";
+> -  version = "3.9.0";
+> +  version = "3.10.0";
+>    format = "setuptools";
 
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+```suggestion
+  pyproject = true;
+```

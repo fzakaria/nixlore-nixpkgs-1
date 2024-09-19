@@ -1,17 +1,15 @@
-From: "casaca24" <casaca24@users.noreply.github.com>
+From: "Mayeu" <Mayeu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] klong: init at 20221212
-Date: Thu, 19 Sep 2024 06:05:07 +0000
-Message-ID: <341279.c2360051017@nixpkgs.nixlore.dev>
-In-Reply-To: <341279@nixpkgs.nixlore.dev>
-References: <341279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubo: 0.29.0 -> 0.31.0
+Date: Thu, 19 Sep 2024 06:55:52 +0000
+Message-ID: <341513.c2360142305@nixpkgs.nixlore.dev>
+In-Reply-To: <341513@nixpkgs.nixlore.dev>
+References: <341513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341279#issuecomment-2360051017
-X-GitHub-Login: casaca24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341513#issuecomment-2360142305
+X-GitHub-Login: Mayeu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry for the noise, i think my force foce pushes and rebasing changes are conflicting with parts of the nixpkgs build. should i close this PR and open another? 
-
-no hurry :)
+@Luflosi happy to help if needed, I'm not sure what should be done, but if you have an example of a commit adding such a migration I can start from there 🙂

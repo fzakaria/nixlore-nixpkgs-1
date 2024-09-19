@@ -1,33 +1,25 @@
-From: "LuoChen" <luochen1990@gmail.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] rime-ice: add xddxdd into maintainers
-Date: Thu, 19 Sep 2024 02:46:44 +0000
-Message-ID: <342933.patch.92caa3d1a806@nixpkgs.nixlore.dev>
-In-Reply-To: <342933@nixpkgs.nixlore.dev>
-References: <342933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] haskellPackages: Assorted build fixes
+Date: Thu, 19 Sep 2024 02:47:00 +0000
+Message-ID: <342755.rc1766072098@nixpkgs.nixlore.dev>
+In-Reply-To: <342755.rc1765746866@nixpkgs.nixlore.dev>
+References: <342755@nixpkgs.nixlore.dev> <342755.rc1765746866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342933/commits/92caa3d1a80687310c07e3db289aa9de12dff913
-X-GitHub-Login: luochen1990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342755#discussion_r1766072098
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ri/rime-ice/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1912,6 +1918,9 @@ self: super: {
+>    # https://github.com/Gabriella439/Haskell-Pipes-HTTP-Library/pull/17
+>    pipes-http = doJailbreak super.pipes-http;
+> 
+> +  # 2024-09-18: transformers <0.6
+> +  pipes-extras = doJailbreak super.pipes-extras;
 
-diff --git a/pkgs/by-name/ri/rime-ice/package.nix b/pkgs/by-name/ri/rime-ice/package.nix
-index e9917cea8e9c..9d310bcab26e 100644
---- a/pkgs/by-name/ri/rime-ice/package.nix
-+++ b/pkgs/by-name/ri/rime-ice/package.nix
-@@ -34,6 +34,9 @@ stdenvNoCC.mkDerivation {
-     homepage = "https://github.com/iDvel/rime-ice";
-     license = lib.licenses.gpl3Only;
-     platforms = lib.platforms.all;
--    maintainers = with lib.maintainers; [ luochen1990 ];
-+    maintainers = with lib.maintainers; [
-+      xddxdd
-+      luochen1990
-+    ];
-   };
- }
+Aha. The test-suite component still has `transformers <0.6`.
+
+https://hackage.haskell.org/package/pipes-extras-1.0.15/revision/8.cabal

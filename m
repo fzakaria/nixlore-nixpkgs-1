@@ -1,56 +1,43 @@
-From: "Rutherther" <rutherther@protonmail.com>
+From: "anotherhadi" <anotherhadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mautrix-meta: 0.3.2 -> 0.4.0
-Date: Thu, 19 Sep 2024 08:43:31 +0000
-Message-ID: <342988.patch.9ef2c90877cc@nixpkgs.nixlore.dev>
-In-Reply-To: <342988@nixpkgs.nixlore.dev>
-References: <342988@nixpkgs.nixlore.dev>
+Subject: services.power-profiles-daemon.enable install the daemon but does not start on pc startup
+Date: Thu, 19 Sep 2024 08:50:50 +0000
+Message-ID: <342989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342988/commits/9ef2c90877ccf83181d0c7ab3fb19ef9f00144d1
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342989
+X-GitHub-Login: anotherhadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This update cannot be done by the nixpkgs bot, as
-the structure of the project has been changed, so why wait.
+### Describe the bug
+The option services.power-profiles-daemon.enable install the daemon but does not start on pc startup
 
-The mautrix-meta project has been moved under "cmd/mautrix-meta"
-There is also "cmd/lscli", but since this package is mainly
-about mautrix-meta, I think we can stay with this specific cmd.
-If we wanted, we could switch to both of them by removing this
-`subPackages` attribute.
+### Steps To Reproduce
+1. set services.power-profiles-daemon.enable=true;
+
+### Expected behavior
+The daemon shpuld be "enabled"
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.11.0, NixOS, 24.11 (Vicuna), 24.11.20240916.99dc878`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(root): `"nixos-24.05"`
+ - nixpkgs: `/nix/store/cjz8w4dgc3rd2n3dqv5c208vygndjyba-source`
+```
+
 ---
- pkgs/by-name/ma/mautrix-meta/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ma/mautrix-meta/package.nix b/pkgs/by-name/ma/mautrix-meta/package.nix
-index c86c815e5d8c..bf9ed2523006 100644
---- a/pkgs/by-name/ma/mautrix-meta/package.nix
-+++ b/pkgs/by-name/ma/mautrix-meta/package.nix
-@@ -14,21 +14,21 @@
- 
- buildGoModule rec {
-   pname = "mautrix-meta";
--  version = "0.3.2";
-+  version = "0.4.0";
- 
--  subPackages = [ "." ];
-+  subPackages = [ "cmd/mautrix-meta" ];
- 
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "meta";
-     rev = "v${version}";
--    hash = "sha256-whBqhdB2FSFfrbtGtq8v3pjXW7QMt+I0baHTXVGPWVg=";
-+    hash = "sha256-KJuLBJy/g4ShcylkqIG4OuUalwboUSErSif3p7x4Zo4=";
-   };
- 
-   buildInputs = lib.optional (!withGoolm) olm;
-   tags = lib.optional withGoolm "goolm";
- 
--  vendorHash = "sha256-rP9wvF6yYW0TdQ+vQV6ZcVMxnCtqz8xRcd9v+4pYYio=";
-+  vendorHash = "sha256-ErY40xIDhhOHQI/jYa8DcnfjOI998neIMgb/IQNP/JQ=";
- 
-   passthru = {
-     tests = {
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/342989

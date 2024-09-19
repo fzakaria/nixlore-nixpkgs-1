@@ -1,15 +1,16 @@
-From: "Schweber" <Schweber@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pcmanfm-qt: no window class name provided to `hyprland` window manager
-Date: Sun, 15 Sep 2024 18:00:57 +0000
-Message-ID: <306366.c2351703941@nixpkgs.nixlore.dev>
-In-Reply-To: <306366@nixpkgs.nixlore.dev>
-References: <306366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-fluent: init at 0.4.0-unstable-2024-03-30
+Date: Thu, 19 Sep 2024 02:53:40 +0000
+Message-ID: <306534.c2359873872@nixpkgs.nixlore.dev>
+In-Reply-To: <306534@nixpkgs.nixlore.dev>
+References: <306534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306366#issuecomment-2351703941
-X-GitHub-Login: Schweber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306534#issuecomment-2359873872
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/qt-kde
+Successfully created backport PR for `release-24.05`:
+- #342938

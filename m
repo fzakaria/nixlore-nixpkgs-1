@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson/setup-hook.sh: make build directory configurable
-Date: Thu, 19 Sep 2024 07:39:45 +0000
-Message-ID: <342868.c2360222811@nixpkgs.nixlore.dev>
-In-Reply-To: <342868@nixpkgs.nixlore.dev>
-References: <342868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-24.05] tzdata: disable network access
+Date: Thu, 19 Sep 2024 07:40:50 +0000
+Message-ID: <342975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342868#issuecomment-2360222811
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342975
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Bot-based backport to `staging-24.05`, triggered by a label in #341307.
 
-https://discourse.nixos.org/t/2024-09-18-nix-team-meeting-minutes-179/52361/1
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/342975
+base-commit: e66a920f68a017f46a6cdc672bd333e5fbbeb295

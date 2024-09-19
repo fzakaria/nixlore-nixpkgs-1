@@ -1,42 +1,32 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Dmitry Marakasov" <amdmi3@amdmi3.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [24.05] gnome.sushi: use actual upstream url as homepage
-Date: Thu, 19 Sep 2024 13:38:16 +0000
-Message-ID: <343030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome.sushi: use actual upstream url as homepage
+Date: Thu, 19 Sep 2024 13:38:17 +0000
+Message-ID: <343030.patch.b768cf74944b@nixpkgs.nixlore.dev>
+In-Reply-To: <343030@nixpkgs.nixlore.dev>
+References: <343030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343030/commits/b768cf74944b22ae798c0c2552f2eee6c431a417
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit 9f3c106bf1beeed3b5cffd8530a35e3fb8d63019)
-
-#343026
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/343030
-base-commit: 2198681f51b371d01cc3c1e154da7f029f040709
+ pkgs/desktops/gnome/core/sushi/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/desktops/gnome/core/sushi/default.nix b/pkgs/desktops/gnome/core/sushi/default.nix
+index c6165869a34e..d0007a8492ed 100644
+--- a/pkgs/desktops/gnome/core/sushi/default.nix
++++ b/pkgs/desktops/gnome/core/sushi/default.nix
+@@ -76,7 +76,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   meta = with lib; {
+-    homepage = "https://en.wikipedia.org/wiki/Sushi_(software)";
++    homepage = "https://gitlab.gnome.org/GNOME/sushi";
+     description = "A quick previewer for Nautilus";
+     mainProgram = "sushi";
+     maintainers = teams.gnome.members;

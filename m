@@ -1,27 +1,31 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.earcut: init at 1.1.5
-Date: Thu, 19 Sep 2024 20:22:13 +0000
-Message-ID: <343101.rc1767547122@nixpkgs.nixlore.dev>
-In-Reply-To: <343101.patch.4096bedc1098@nixpkgs.nixlore.dev>
-References: <343101@nixpkgs.nixlore.dev> <343101.patch.4096bedc1098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xen: remove `stubdomains` #TODO note
+Date: Thu, 19 Sep 2024 20:23:17 +0000
+Message-ID: <343111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343101#discussion_r1767547122
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343111
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/earcut/default.nix b/pkgs/development/python-modules/earcut/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    hash = "sha256-IcVbAy/guQZY5/MF4e5AjLT3Z4LFBm2GJzrftLbMI+A=";
-> +  };
-> +
-> +  build-system = [
-> +    setuptools
-> +  ];
-> +
-> +  dependencies = [
+## Description of changes
 
-TIL `dependencies`! I've always used `propagatedBuildInputs` but according to the doc, this is even better.
+MiniOS stubdomains are legacy and on their way to being replaced by unikraft. There's no need to work towards them.
+
+## Things done
+
+- [x] No Rebuilds
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/343111
+base-commit: aff10708443429f0ee08aa2c4fe0e312d5d415c1

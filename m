@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefoxpwa: 2.12.3 -> 2.12.4
-Date: Thu, 19 Sep 2024 11:39:47 +0000
-Message-ID: <342962.merged.1726745987@nixpkgs.nixlore.dev>
-In-Reply-To: <342962@nixpkgs.nixlore.dev>
-References: <342962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-ssm-agent: add the system's software to the path
+Date: Thu, 19 Sep 2024 11:41:47 +0000
+Message-ID: <342947.c2360756267@nixpkgs.nixlore.dev>
+In-Reply-To: <342947@nixpkgs.nixlore.dev>
+References: <342947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342962
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342947#issuecomment-2360756267
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 268bb5090a3c6ac5e1615b38542a868b52ef8088.
+That makes sense... pretty annoying. Thank you, @arianvp!

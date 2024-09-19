@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-zigbuild: 0.19.1 -> 0.19.2
-Date: Thu, 19 Sep 2024 16:44:37 +0000
-Message-ID: <342920.merged.1726764277@nixpkgs.nixlore.dev>
-In-Reply-To: <342920@nixpkgs.nixlore.dev>
-References: <342920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bloop: 2.0.0 -> 2.0.2 and aarch64-apple-darwin support
+Date: Thu, 19 Sep 2024 16:45:20 +0000
+Message-ID: <342644.r2316131321@nixpkgs.nixlore.dev>
+In-Reply-To: <342644@nixpkgs.nixlore.dev>
+References: <342644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342920
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342644#pullrequestreview-2316131321
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f80598f6fdafe3ba1d3f4f0b8a15a670abbfbdf5.
+Approved.
+
+Reviewed-by: kubukoz <kubukoz@users.noreply.github.com>

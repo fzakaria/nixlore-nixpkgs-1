@@ -1,12 +1,12 @@
 From: "NotAShelf" <raf@notashelf.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] way-shell: init at 0.0.10
-Date: Thu, 19 Sep 2024 15:39:42 +0000
-Message-ID: <343051.patch.0959e3a970ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/way-shell: init
+Date: Thu, 19 Sep 2024 15:39:43 +0000
+Message-ID: <343051.patch.ecef73cbbb6b@nixpkgs.nixlore.dev>
 In-Reply-To: <343051@nixpkgs.nixlore.dev>
 References: <343051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343051/commits/0959e3a970eaf252460197e99624be5fa88a36e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343051/commits/ecef73cbbb6bbbad29cd46df83a6c2180965e06c
 X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,113 +14,71 @@ Content-Transfer-Encoding: 8bit
 
 Co-Authored-By: eclairevoyant <contactmeongithubinstead@proton.me>
 ---
- .../wa/way-shell/link-against-pw.patch        | 12 +++
- pkgs/by-name/wa/way-shell/package.nix         | 80 +++++++++++++++++++
- 2 files changed, 92 insertions(+)
- create mode 100644 pkgs/by-name/wa/way-shell/link-against-pw.patch
- create mode 100644 pkgs/by-name/wa/way-shell/package.nix
+ .../manual/release-notes/rl-2511.section.md   |  2 ++
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/programs/way-shell.nix          | 31 +++++++++++++++++++
+ 3 files changed, 34 insertions(+)
+ create mode 100644 nixos/modules/programs/way-shell.nix
 
-diff --git a/pkgs/by-name/wa/way-shell/link-against-pw.patch b/pkgs/by-name/wa/way-shell/link-against-pw.patch
+diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+index 8b2cfb815780..7a9c893b5491 100644
+--- a/nixos/doc/manual/release-notes/rl-2511.section.md
++++ b/nixos/doc/manual/release-notes/rl-2511.section.md
+@@ -21,6 +21,8 @@
+ 
+ - Options under [networking.getaddrinfo](#opt-networking.getaddrinfo.enable) are now allowed to declaratively configure address selection and sorting behavior of `getaddrinfo` in dual-stack networks.
+ 
++- [way-shell](https://github.com/ldelossa/way-shell/), a GNOME-like shell for Wayland compositors. Available as [programs.way-shell](#opt-programs.way-shell.enable).
++
+ - [LACT](https://github.com/ilya-zlobintsev/LACT), a GPU monitoring and configuration tool, can now be enabled through [services.lact.enable](#opt-services.lact.enable).
+   Note that for LACT to work properly on AMD GPU systems, you need to enable [hardware.amdgpu.overdrive.enable](#opt-hardware.amdgpu.overdrive.enable).
+ 
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 77055c886318..90000a5d02d8 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -332,6 +332,7 @@
+   ./programs/virt-manager.nix
+   ./programs/vivid.nix
+   ./programs/wavemon.nix
++  ./programs/way-shell.nix
+   ./programs/wayland/cardboard.nix
+   ./programs/wayland/dwl.nix
+   ./programs/wayland/gtklock.nix
+diff --git a/nixos/modules/programs/way-shell.nix b/nixos/modules/programs/way-shell.nix
 new file mode 100644
-index 000000000000..18153a89e31d
+index 000000000000..380b894697fb
 --- /dev/null
-+++ b/pkgs/by-name/wa/way-shell/link-against-pw.patch
-@@ -0,0 +1,12 @@
-+diff --git a/Makefile b/Makefile
-+index ace1b6a..f6f2ecf 100644
-+--- a/Makefile
-++++ b/Makefile
-+@@ -12,6 +12,7 @@ DEPS := libadwaita-1 \
-+ 		wireplumber-0.5 \
-+ 		json-glib-1.0 \
-+ 		libnm \
-++		libpipewire-0.3 \
-+ 		libpulse \
-+ 		libpulse-simple \
-+ 		libpulse-mainloop-glib \
-diff --git a/pkgs/by-name/wa/way-shell/package.nix b/pkgs/by-name/wa/way-shell/package.nix
-new file mode 100644
-index 000000000000..29c73420daf2
---- /dev/null
-+++ b/pkgs/by-name/wa/way-shell/package.nix
-@@ -0,0 +1,80 @@
++++ b/nixos/modules/programs/way-shell.nix
+@@ -0,0 +1,31 @@
 +{
++  config,
++  pkgs,
 +  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  pkg-config,
-+  wrapGAppsHook4,
-+  glib,
-+  gtk4,
-+  gtk4-layer-shell,
-+  json-glib,
-+  libadwaita,
-+  libpulseaudio,
-+  pipewire,
-+  networkmanager,
-+  upower,
-+  wayland-protocols,
-+  wayland-scanner,
-+  wireplumber,
-+  nix-update-script,
++  ...
 +}:
 +let
-+  pname = "way-shell";
-+  version = "0.0.10";
++  cfg = config.programs.way-shell;
 +in
-+stdenv.mkDerivation {
-+  inherit pname version;
-+
-+  src = fetchFromGitHub {
-+    owner = "ldelossa";
-+    repo = "way-shell";
-+    tag = "v${version}";
-+    hash = "sha256-x+PrgAEfG84sbvsWE2366UePKQV1YZbLojo7QrW2H2s=";
++{
++  options.programs.way-shell = {
++    enable = lib.mkEnableOption "way-shell, a GNOME-like shell for Wayland compositors";
++    package = lib.mkPackageOption pkgs "way-shell" { };
 +  };
 +
-+  patches = [
-+    # fatal error: pipewire/keys.h: No such file or directory
-+    ./link-against-pw.patch
-+  ];
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
 +
-+  strictDeps = true;
-+  enableParallelBuilding = true;
-+
-+  nativeBuildInputs = [
-+    glib
-+    pkg-config
-+    wrapGAppsHook4
-+    wayland-scanner
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    gtk4
-+    gtk4-layer-shell
-+    json-glib
-+    libadwaita
-+    libpulseaudio
-+    networkmanager
-+    pipewire
-+    upower
-+    wayland-protocols
-+    wireplumber
-+  ];
-+
-+  installFlags = [ "PREFIX=$(out)" ];
-+
-+  postInstall = ''
-+    make $installFlags install-gschema
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    changelog = "https://github.com/ldelossa/way-shell/releases/tag/v${version}";
-+    description = "GNOME-like shell for wayland compositors";
-+    homepage = "https://github.com/ldelossa/way-shell/";
-+    license = lib.licenses.gpl2Only;
-+    maintainers = [ lib.maintainers.NotAShelf ];
-+    platforms = lib.platforms.linux;
++    # Service dependencies expected by way-shell. It is not enough to simply add packages
++    # to systemPackages, because way-shell expects daemons or IPC services to be available
++    # for basic functionality.
++    networking.networkmanager.enable = true;
++    services = {
++      upower.enable = true;
++      pipewire = {
++        enable = true;
++        wireplumber.enable = true;
++      };
++    };
 +  };
 +}

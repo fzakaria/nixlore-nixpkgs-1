@@ -1,53 +1,47 @@
-From: =?utf-8?q?Fausto_N=C3=BA=C3=B1ez_Alberro?= <fausto.nunez@mailbox.org>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmuxPlugins.extrakto:unstable-2021-04-04->unstable-2024-08-25
-Date: Thu, 19 Sep 2024 18:25:25 +0000
-Message-ID: <343088.patch.2e00cb097700@nixpkgs.nixlore.dev>
-In-Reply-To: <343088@nixpkgs.nixlore.dev>
-References: <343088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] envision-unwrapped: 0-unstable-2024-09-09 -> 0-unstable-2024-09-19
+Date: Thu, 19 Sep 2024 18:28:36 +0000
+Message-ID: <343089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343088/commits/2e00cb0977003e5b25a612a5777faf9e39cc5488
-X-GitHub-Login: fnune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343089
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tmux plugin [extrakto](https://github.com/laktak/extrakto) added
-support for Wayland via `wl-copy`. This commit updates its version in
-nixpkgs to make use of that.
+## Description of changes
 
-See PR where Wayland support was added:
-https://github.com/laktak/extrakto/pull/87
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/misc/tmux-plugins/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-index 7af81347e8e2..7b5a196dffe5 100644
---- a/pkgs/misc/tmux-plugins/default.nix
-+++ b/pkgs/misc/tmux-plugins/default.nix
-@@ -216,19 +216,19 @@ in rec {
- 
-   extrakto = mkTmuxPlugin {
-     pluginName = "extrakto";
--    version = "unstable-2021-04-04";
-+    version = "unstable-2024-08-25";
-     src = fetchFromGitHub {
-       owner = "laktak";
-       repo = "extrakto";
--      rev = "de8ac3e8a9fa887382649784ed8cae81f5757f77";
--      sha256 = "0mkp9r6mipdm7408w7ls1vfn6i3hj19nmir2bvfcp12b69zlzc47";
-+      rev = "bf9e666f2a6a8172ebe99fff61b574ba740cffc2";
-+      sha256 = "sha256-kIhJKgo1BDTeFyAPa//f/TrhPfV9Rfk9y4qMhIpCydk=";
-     };
-     nativeBuildInputs = [ pkgs.makeWrapper ];
-     postInstall = ''
--    for f in extrakto.sh open.sh tmux-extrakto.sh; do
-+    for f in extrakto.sh open.sh; do
-       wrapProgram $target/scripts/$f \
-         --prefix PATH : ${with pkgs; lib.makeBinPath (
--        [ pkgs.fzf pkgs.python3 pkgs.xclip ]
-+        [ fzf python3 xclip wl-clipboard ]
-         )}
-     done
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/343089
+base-commit: 88e4aa71a7370a0daf107ea3e34c73551dbc4d09

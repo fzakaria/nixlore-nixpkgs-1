@@ -1,27 +1,17 @@
-From: "interdependence" <interdependence@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] backrest: init at 1.5.0
-Date: Thu, 19 Sep 2024 18:15:17 +0000
-Message-ID: <342141.rc1767379136@nixpkgs.nixlore.dev>
-In-Reply-To: <342141.rc1766698103@nixpkgs.nixlore.dev>
-References: <342141@nixpkgs.nixlore.dev> <342141.rc1766698103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glslang: build shared libraries
+Date: Thu, 19 Sep 2024 18:22:18 +0000
+Message-ID: <342459.r2316407105@nixpkgs.nixlore.dev>
+In-Reply-To: <342459@nixpkgs.nixlore.dev>
+References: <342459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342141#discussion_r1767379136
-X-GitHub-Login: interdependence
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342459#pullrequestreview-2316407105
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/backrest/package.nix b/pkgs/by-name/ba/backrest/package.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +    license = lib.licenses.gpl3Only;
-> +    maintainers = with lib.maintainers; [ interdependence ];
-> +    mainProgram = "backrest";
-> +    platforms = [
-> +      "x86_64-linux"
-> +      "aarch64-linux"
-> +      "x86_64-darwin"
-> +      "aarch64-darwin"
+Approved.
 
-Fixed
+Reviewed-by: Ralith <Ralith@users.noreply.github.com>

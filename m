@@ -1,38 +1,35 @@
-From: "m1dugh" <m1dugh@users.noreply.github.com>
+From: "m1dugh" <romain.le-miere@epita.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] msi-ec-kmods: init at 0-unstable-2024-09-19
-Date: Thu, 19 Sep 2024 14:38:25 +0000
-Message-ID: <343038@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: Adds m1dugh
+Date: Thu, 19 Sep 2024 14:38:26 +0000
+Message-ID: <343038.patch.245a23bd4ca7@nixpkgs.nixlore.dev>
+In-Reply-To: <343038@nixpkgs.nixlore.dev>
+References: <343038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343038/commits/245a23bd4ca7e9fed29153fdab22bd88f57f7f64
 X-GitHub-Login: m1dugh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Adds driver `msi-ec-kmods`
-
-Adds the driver for [msi embedded controller](https://github.com/BeardOverflow/msi-ec).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of driver
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343038
-base-commit: dc94d939505604fc7018abff9f5135a072ecb278
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5db8d13fd656..640df9c6bb02 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12683,6 +12683,12 @@
+     githubId = 3044438;
+     name = "Lucas Savva";
+   };
++  m1dugh = {
++    email = "romain103paris@gmail.com";
++    name = "Romain LE MIERE";
++    github = "m1dugh";
++    githubId = 42266017;
++  };
+   ma27 = {
+     email = "maximilian@mbosch.me";
+     matrix = "@ma27:nicht-so.sexy";

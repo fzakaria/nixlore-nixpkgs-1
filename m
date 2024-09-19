@@ -1,19 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] headscale (module and package): 0.22.3 -> 0.23.0
-Date: Wed, 18 Sep 2024 19:41:12 +0000
-Message-ID: <340054.c2359267387@nixpkgs.nixlore.dev>
-In-Reply-To: <340054@nixpkgs.nixlore.dev>
-References: <340054@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_coin3d_4.0.2_=E2=86=92_4.0.3?=
+Date: Thu, 19 Sep 2024 00:12:54 +0000
+Message-ID: <339784.c2359658152@nixpkgs.nixlore.dev>
+In-Reply-To: <339784@nixpkgs.nixlore.dev>
+References: <339784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340054#issuecomment-2359267387
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339784#issuecomment-2359658152
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 340054` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  1 package built:
-
-- headscale
+https://discourse.nixos.org/t/error-hash-mismatch-in-fixed-output-derivation/52353/2

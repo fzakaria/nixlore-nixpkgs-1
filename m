@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jue89" <jue89@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: commit header convention for documentation changes
-Date: Wed, 18 Sep 2024 20:54:02 +0000
-Message-ID: <263059.c2359386247@nixpkgs.nixlore.dev>
-In-Reply-To: <263059@nixpkgs.nixlore.dev>
-References: <263059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] fetchFromGitHub add LFS support & Spacenav updates
+Date: Thu, 19 Sep 2024 09:25:22 +0000
+Message-ID: <263120.c2360477917@nixpkgs.nixlore.dev>
+In-Reply-To: <263120@nixpkgs.nixlore.dev>
+References: <263120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263059#issuecomment-2359386247
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263120#issuecomment-2360477917
+X-GitHub-Login: jue89
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but also for intentionally re-breaking them
+> I'd like to merge this. @Sohalt, would you like me to make the adjustment that I requested? I'd be happy to do so.
 
-Nobody defended my revert.
+@philiptaron FYI - @Sohalt gave you a thumbs-up on that comment ;o)

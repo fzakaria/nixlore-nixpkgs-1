@@ -1,93 +1,57 @@
 From: =?utf-8?q?J=C3=A9r=C3=A9my_Garniaux?= <jeremy.garniaux@oslandia.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.earcut: init at 1.1.5
-Date: Thu, 19 Sep 2024 19:50:28 +0000
-Message-ID: <343101.patch.1131c5b12f92@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] maintainers: add mapperfr
+Date: Thu, 19 Sep 2024 19:50:29 +0000
+Message-ID: <343101.patch.4096bedc1098@nixpkgs.nixlore.dev>
 In-Reply-To: <343101@nixpkgs.nixlore.dev>
 References: <343101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343101/commits/1131c5b12f9247a67953967c13afb7251e00a310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343101/commits/4096bedc1098ce4abe9a3f1db765612f7689e77f
 X-GitHub-Login: mapperfr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix               |  7 ++++
- .../python-modules/earcut/default.nix         | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 3 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/earcut/default.nix
+ pkgs/development/python-modules/earcut/default.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index da10f1a3139b..abd1d68b4274 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -12779,6 +12779,13 @@
-     githubId = 50797868;
-     name = "Shaolong Chen";
-   };
-+  mapperfr = {
-+    email = "jeremy@mapper.fr";
-+    github = "mapperfr";
-+    githubId = 3398608;
-+    name = "Jérémy Garniaux";
-+  };
-+
-   maralorn = {
-     email = "mail@maralorn.de";
-     matrix = "@maralorn:maralorn.de";
 diff --git a/pkgs/development/python-modules/earcut/default.nix b/pkgs/development/python-modules/earcut/default.nix
-new file mode 100644
-index 000000000000..4c37303a63ca
---- /dev/null
+index 4c37303a63ca..ee9bf98e2b9b 100644
+--- a/pkgs/development/python-modules/earcut/default.nix
 +++ b/pkgs/development/python-modules/earcut/default.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  numpy,
-+  fetchPypi,
-+  setuptools,
-+  buildPythonPackage,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "earcut";
-+  version = "1.1.5";
-+  pyproject = true;
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-IcVbAy/guQZY5/MF4e5AjLT3Z4LFBm2GJzrftLbMI+A=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-+    numpy
-+  ];
-+
-+  pythonImportsCheck = [ "earcut" ];
-+
-+  meta = with lib; {
-+    description = "A pure Python port of the earcut JS triangulation library";
-+    homepage = "https://pypi.org/project/earcut/";
-+    license = licenses.isc;
-+    maintainers = with maintainers; teams.geospatial.members ++ [ mapperfr ];
-+    mainProgram = "earcut";
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e7816cfd6d7b..a4db5469f11c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3832,6 +3832,8 @@ self: super: with self; {
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   numpy,
+-  fetchPypi,
++  fetchFromGitHub,
+   setuptools,
+   buildPythonPackage,
+ }:
+@@ -10,9 +10,11 @@ buildPythonPackage rec {
+   pname = "earcut";
+   version = "1.1.5";
+   pyproject = true;
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-IcVbAy/guQZY5/MF4e5AjLT3Z4LFBm2GJzrftLbMI+A=";
++  src = fetchFromGitHub {
++    owner = "vojtatom";
++    repo = "earcut.py";
++    rev = "d8405873117a79b4c01128fed5cb7af3f3faa0a0";
++    hash = "sha256-aRNY8I7hh7MMrGTQ7uIkeN2WNqezY2sSryZnATai7Vg=";
+   };
  
-   eagle100 = callPackage ../development/python-modules/eagle100 { };
+   build-system = [
+@@ -25,8 +27,8 @@ buildPythonPackage rec {
  
-+  earcut = callPackage ../development/python-modules/earcut { };
-+
-   easydict = callPackage ../development/python-modules/easydict { };
+   pythonImportsCheck = [ "earcut" ];
  
-   easyenergy = callPackage ../development/python-modules/easyenergy { };
+-  meta = with lib; {
+-    description = "A pure Python port of the earcut JS triangulation library";
++  meta = {
++    description = "Pure Python port of the earcut JS triangulation library";
+     homepage = "https://pypi.org/project/earcut/";
+     license = licenses.isc;
+     maintainers = with maintainers; teams.geospatial.members ++ [ mapperfr ];

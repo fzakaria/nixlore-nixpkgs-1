@@ -1,27 +1,15 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] saucectl: init at 0.183.0
-Date: Wed, 18 Sep 2024 18:14:10 +0000
-Message-ID: <336737.rc1765502834@nixpkgs.nixlore.dev>
-In-Reply-To: <336737.rc1765460035@nixpkgs.nixlore.dev>
-References: <336737@nixpkgs.nixlore.dev> <336737.rc1765460035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scopehal-apps: init at 0-unstable-2024-08-22
+Date: Thu, 19 Sep 2024 03:41:16 +0000
+Message-ID: <336646.c2359913014@nixpkgs.nixlore.dev>
+In-Reply-To: <336646@nixpkgs.nixlore.dev>
+References: <336646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336737#discussion_r1765502834
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336646#issuecomment-2359913014
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sa/saucectl/package.nix b/pkgs/by-name/sa/saucectl/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  ];
-> +
-> +  vendorHash = "sha256-SQveLJzicQSCBwfV3eZyXkArO1wLly1cCvol9PbeEV0=";
-> +
-> +  checkFlags = [ "-skip=^TestNewRequestWithContext$" ];
-> +
-> +  meta = {
-> +    description = "Command line interface for the Sauce Labs platform";
-
-@brianmcgee  If I recall correctly there was a new standard that drops the dot at the end of the sentence
+I believe this is ready to be merged.

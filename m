@@ -1,104 +1,61 @@
 From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] xen: move from xen.org to xenproject.org
-Date: Thu, 19 Sep 2024 00:24:15 +0000
-Message-ID: <342915.patch.29c672a6838e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] xen: remove XSA_458 patch
+Date: Thu, 19 Sep 2024 00:24:16 +0000
+Message-ID: <342915.patch.caf94139059c@nixpkgs.nixlore.dev>
 In-Reply-To: <342915@nixpkgs.nixlore.dev>
 References: <342915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342915/commits/29c672a6838e7f154636483ca8947676e31bfa53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342915/commits/caf94139059c92f6433f740b62b50a243369d78e
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-xenproject.org is the Xen Project's official domain. xen.org is
-deprecated and we should avoid referring to Xen as just "xen" whenever
-possible, due to a messy legal history with Citrix.
+None of our Xen branches need it anymore.
 
 Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
- .../virtualization/xen/generic/default.nix             |  8 ++++----
- pkgs/applications/virtualization/xen/update.sh         | 10 +++++-----
- 2 files changed, 9 insertions(+), 9 deletions(-)
+ .../virtualization/xen/generic/patches.nix        | 15 ---------------
+ pkgs/applications/virtualization/xen/update.sh    |  2 +-
+ 2 files changed, 1 insertion(+), 16 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/xen/generic/default.nix b/pkgs/applications/virtualization/xen/generic/default.nix
-index e726e7034d0f..c81a13daa99a 100644
---- a/pkgs/applications/virtualization/xen/generic/default.nix
-+++ b/pkgs/applications/virtualization/xen/generic/default.nix
-@@ -120,7 +120,7 @@ let
-     lib.attrsets.optionalAttrs withInternalQEMU {
-       qemu = {
-         src = fetchgit {
--          url = "https://xenbits.xen.org/git-http/qemu-xen.git";
-+          url = "https://xenbits.xenproject.org/git-http/qemu-xen.git";
-           fetchSubmodules = true;
-           inherit (pkg.qemu) rev hash;
-         };
-@@ -131,7 +131,7 @@ let
-     // lib.attrsets.optionalAttrs withInternalSeaBIOS {
-       seaBIOS = {
-         src = fetchgit {
--          url = "https://xenbits.xen.org/git-http/seabios.git";
-+          url = "https://xenbits.xenproject.org/git-http/seabios.git";
-           inherit (pkg.seaBIOS) rev hash;
-         };
-         patches = lib.lists.optionals (lib.attrsets.hasAttrByPath [
-@@ -143,7 +143,7 @@ let
-     // lib.attrsets.optionalAttrs withInternalOVMF {
-       ovmf = {
-         src = fetchgit {
--          url = "https://xenbits.xen.org/git-http/ovmf.git";
-+          url = "https://xenbits.xenproject.org/git-http/ovmf.git";
-           fetchSubmodules = true;
-           inherit (pkg.ovmf) rev hash;
-         };
-@@ -327,7 +327,7 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/applications/virtualization/xen/generic/patches.nix b/pkgs/applications/virtualization/xen/generic/patches.nix
+index 33b4cdf8035e..35abfdd86a91 100644
+--- a/pkgs/applications/virtualization/xen/generic/patches.nix
++++ b/pkgs/applications/virtualization/xen/generic/patches.nix
+@@ -99,21 +99,6 @@ in
+     })
+   ];
  
-   # Main Xen source.
-   src = fetchgit {
--    url = "https://xenbits.xen.org/git-http/xen.git";
-+    url = "https://xenbits.xenproject.org/git-http/xen.git";
-     inherit (pkg.xen) rev hash;
-   };
- 
+-  # Xen Security Advisory #458: (4.16.6 - 4.19-rc3)
+-  "XSA_458" = xsaPatch {
+-    id = "458";
+-    title = "Double unlock in x86 guest IRQ handling";
+-    description = ''
+-      An optional feature of PCI MSI called "Multiple Message" allows a device
+-      to use multiple consecutive interrupt vectors.  Unlike for MSI-X, the
+-      setting up of these consecutive vectors needs to happen all in one go.
+-      In this handling an error path could be taken in different situations,
+-      with or without a particular lock held. This error path wrongly releases
+-      the lock even when it is not currently held.
+-    '';
+-    cve = [ "CVE-2024-31143" ];
+-    hash = "sha256-yHI9Sp/7Ed40iIYQ/HOOIULlfzAzL0c0MGqdF+GR+AQ=";
+-  };
+   # Xen Security Advisory #460: (4.16.6 - 4.19.0)
+   "XSA_460" = xsaPatch {
+     id = "460";
 diff --git a/pkgs/applications/virtualization/xen/update.sh b/pkgs/applications/virtualization/xen/update.sh
-index 6ac8ba5a825c..a7318aef0324 100755
+index a7318aef0324..185fee74774c 100755
 --- a/pkgs/applications/virtualization/xen/update.sh
 +++ b/pkgs/applications/virtualization/xen/update.sh
-@@ -22,7 +22,7 @@ userInputFingerprint=${userInputFingerprint:-"23E3222C145F4475FA8060A783FE14C957
+@@ -120,7 +120,7 @@ for version in "${supportedVersions[@]}"; do
+     echo -e "Found the following patches:\n  \e[1;32mXen\e[0m:     \e[1;33m$discoveredXenPatchesEcho\e[0m\n  \e[1;36mQEMU\e[0m:    \e[1;33m$discoveredQEMUPatchesEcho\e[0m\n  \e[1;36mSeaBIOS\e[0m: \e[1;33m$discoveredSeaBIOSPatchesEcho\e[0m\n  \e[1;36mOVMF\e[0m:    \e[1;33m$discoveredOVMFPatchesEcho\e[0m\n  \e[1;36miPXE\e[0m:    \e[1;33m$discoveredIPXEPatchesEcho\e[0m"
  
- # Clone xen.git.
- echo -e "Cloning \e[1;34mxen.git\e[0m..."
--git clone --quiet https://xenbits.xen.org/git-http/xen.git /tmp/xenUpdateScript/xen
-+git clone --quiet https://xenbits.xenproject.org/git-http/xen.git /tmp/xenUpdateScript/xen
- cd /tmp/xenUpdateScript/xen
- 
- # Get list of versions and branches.
-@@ -68,22 +68,22 @@ for version in "${supportedVersions[@]}"; do
-     # Use `nix-prefetch-git` to fetch `rev`s and `hash`es.
-     echo "Pre-fetching sources and determining hashes..."
-     echo -e -n "  \e[1;32mXen\e[0m..."
--    fetchXen=$(nix-prefetch-git --url https://xenbits.xen.org/git-http/xen.git --rev RELEASE-"$version" --quiet)
-+    fetchXen=$(nix-prefetch-git --url https://xenbits.xenproject.org/git-http/xen.git --rev RELEASE-"$version" --quiet)
-     finalVersion="$(echo "$fetchXen" | tr ', ' '\n ' | grep -ie rev | sed s/'  "rev": "'//g | sed s/'"'//g)"
-     hash="$(echo "$fetchXen" | tr ', ' '\n ' | grep -ie hash | sed s/'  "hash": "'//g | sed s/'"'//g)"
-     echo "done!"
-     echo -e -n "  \e[1;36mQEMU\e[0m..."
--    fetchQEMU=$(nix-prefetch-git --url https://xenbits.xen.org/git-http/qemu-xen.git --rev "$qemuVersion" --quiet --fetch-submodules)
-+    fetchQEMU=$(nix-prefetch-git --url https://xenbits.xenproject.org/git-http/qemu-xen.git --rev "$qemuVersion" --quiet --fetch-submodules)
-     finalQEMUVersion="$(echo "$fetchQEMU" | tr ', ' '\n ' | grep -ie rev | sed s/'  "rev": "'//g | sed s/'"'//g)"
-     qemuHash="$(echo "$fetchQEMU" | tr ', ' '\n ' | grep -ie hash | sed s/'  "hash": "'//g | sed s/'"'//g)"
-     echo "done!"
-     echo -e -n "  \e[1;36mSeaBIOS\e[0m..."
--    fetchSeaBIOS=$(nix-prefetch-git --url https://xenbits.xen.org/git-http/seabios.git --rev "$seaBIOSVersion" --quiet)
-+    fetchSeaBIOS=$(nix-prefetch-git --url https://xenbits.xenproject.org/git-http/seabios.git --rev "$seaBIOSVersion" --quiet)
-     finalSeaBIOSVersion="$(echo "$fetchSeaBIOS" | tr ', ' '\n ' | grep -ie rev | sed s/'  "rev": "'//g | sed s/'"'//g)"
-     seaBIOSHash="$(echo "$fetchSeaBIOS" | tr ', ' '\n ' | grep -ie hash | sed s/'  "hash": "'//g | sed s/'"'//g)"
-     echo "done!"
-     echo -e -n "  \e[1;36mOVMF\e[0m..."
--    ovmfHash="$(nix-prefetch-git --url https://xenbits.xen.org/git-http/ovmf.git --rev "$ovmfVersion" --quiet --fetch-submodules | grep -ie hash | sed s/'  "hash": "'//g | sed s/'",'//g)"
-+    ovmfHash="$(nix-prefetch-git --url https://xenbits.xenproject.org/git-http/ovmf.git --rev "$ovmfVersion" --quiet --fetch-submodules | grep -ie hash | sed s/'  "hash": "'//g | sed s/'",'//g)"
-     echo "done!"
-     echo -e -n "  \e[1;36miPXE\e[0m..."
-     ipxeHash="$(nix-prefetch-git --url https://github.com/ipxe/ipxe.git --rev "$ipxeVersion" --quiet | grep -ie hash | sed s/'  "hash": "'//g | sed s/'",'//g)"
+     # Prepare patches that are called in ./patches.nix.
+-    defaultPatchListInit=("QUBES_REPRODUCIBLE_BUILDS" "XSA_458" "XSA_460" "XSA_461" )
++    defaultPatchListInit=("QUBES_REPRODUCIBLE_BUILDS" "XSA_460" "XSA_461" )
+     read -r -a defaultPatchList -p $'\nWould you like to override the \e[1;34mupstreamPatches\e[0m list for \e[1;32mXen '"$version"$'\e[0m? If no, press \e[1;34menter\e[0m to use the default patch list: [ \e[1;34m'"${defaultPatchListInit[*]}"$' \e[0m]: '
+     defaultPatchList=(${defaultPatchList[@]:-${defaultPatchListInit[@]}})
+     upstreamPatches=${defaultPatchList[*]}

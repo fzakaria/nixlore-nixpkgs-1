@@ -1,49 +1,90 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/tools: start cleanup
-Date: Thu, 19 Sep 2024 17:18:16 +0000
-Message-ID: <343075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos-rebuild: inline get-version-suffix script
+Date: Thu, 19 Sep 2024 17:18:17 +0000
+Message-ID: <343075.patch.1bf0ffb22ea3@nixpkgs.nixlore.dev>
+In-Reply-To: <343075@nixpkgs.nixlore.dev>
+References: <343075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343075/commits/1bf0ffb22ea32cc83001483e16215bf1f9461f2f
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This is kind of a spiritual successor to #238557, achieved by just moving more things out of the NixOS module system and into normal packages. This iteration starts with `nixos-build-vms`, `nixos-enter` and `nixos-install`, all three of which don't depend on any config state except Nix itself. `nixos-generate-config` can probably also move out, but will require some refactoring to do so, and I'm not sure about `nixos-version`, but this is a start.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It has no other consumers anyway. Also saves some work.
 ---
+ .../installer/tools/get-version-suffix        | 23 -------------------
+ .../linux/nixos-rebuild/nixos-rebuild.sh      | 22 +++++++++++++++++-
+ 2 files changed, 21 insertions(+), 24 deletions(-)
+ delete mode 100644 nixos/modules/installer/tools/get-version-suffix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343075
-base-commit: 79454ee9aacc9714653a4e7eb2a52b717728caff
+diff --git a/nixos/modules/installer/tools/get-version-suffix b/nixos/modules/installer/tools/get-version-suffix
+deleted file mode 100644
+index 8d72905cdcb4..000000000000
+--- a/nixos/modules/installer/tools/get-version-suffix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-getVersion() {
+-    local dir="$1"
+-    rev=
+-    gitDir="$dir/.git"
+-    if [ -e "$gitDir" ]; then
+-        if [ -z "$(type -P git)" ]; then
+-            echo "warning: Git not found; cannot figure out revision of $dir" >&2
+-            return
+-        fi
+-        cd "$dir"
+-        rev=$(git --git-dir="$gitDir" rev-parse --short HEAD)
+-        if git --git-dir="$gitDir" describe --always --dirty | grep -q dirty; then
+-            rev+=M
+-        fi
+-    fi
+-}
+-
+-if nixpkgs=$(nix-instantiate --find-file nixpkgs "$@"); then
+-    getVersion $nixpkgs
+-    if [ -n "$rev" ]; then
+-        echo ".git.$rev"
+-    fi
+-fi
+diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+index 957f03c5fc8e..023bdde5b90d 100755
+--- a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
++++ b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+@@ -548,6 +548,26 @@ getNixDrv() {
+     fi
+ }
+ 
++getVersion() {
++    local dir="$1"
++    local rev=
++    local gitDir="$dir/.git"
++    if [ -e "$gitDir" ]; then
++        if [ -z "$(type -P git)" ]; then
++            echo "warning: Git not found; cannot figure out revision of $dir" >&2
++            return
++        fi
++        cd "$dir"
++        rev=$(git --git-dir="$gitDir" rev-parse --short HEAD)
++        if git --git-dir="$gitDir" describe --always --dirty | grep -q dirty; then
++            rev+=M
++        fi
++    fi
++
++    echo ".git.$rev"
++}
++
++
+ if [[ -n $buildNix && -z $flake ]]; then
+     log "building Nix..."
+     getNixDrv
+@@ -569,7 +589,7 @@ fi
+ # nixos-version shows something useful).
+ if [[ -n $canRun && -z $flake ]]; then
+     if nixpkgs=$(runCmd nix-instantiate --find-file nixpkgs "${extraBuildFlags[@]}"); then
+-        suffix=$(runCmd $SHELL "$nixpkgs/nixos/modules/installer/tools/get-version-suffix" "${extraBuildFlags[@]}" || true)
++        suffix=$(getVersion "$nixpkgs" || true)
+         if [ -n "$suffix" ]; then
+             echo -n "$suffix" > "$nixpkgs/.version-suffix" || true
+         fi

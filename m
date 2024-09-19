@@ -1,32 +1,53 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mupdf: 1.24.8 -> 1.24.9, fixes
-Date: Thu, 19 Sep 2024 04:39:10 +0000
-Message-ID: <342894.c2359962036@nixpkgs.nixlore.dev>
-In-Reply-To: <342894@nixpkgs.nixlore.dev>
-References: <342894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] picotool: 1.1.2 -> 2.0.0
+Date: Thu, 19 Sep 2024 04:39:19 +0000
+Message-ID: <342959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342894#issuecomment-2359962036
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342959
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sarahec Well I couldn't sleep. So I remember this issue now. Darwin will always fail for any Python package that uses an alternate version of the `python3Packages` set when it also utilizes the `desktopToDarwinBundle` setup hook (like `mupdf.override { python3 = python311 }`), because that hook erroneously propagates default `python3` via `python3Packages.icnsutil` and pollutes the `python311` build with `python312` references (and therefore fails to find the `python311Packages.libclang` since `python3` command is erroneously `${lib.getBin python312}/bin/python3` in the build)
+## Description of changes
 
-Until we have a more proper fix for Python environment management when needing just bins from a python package, the easiest general fix for every package in this situation would be to do this diff (which has been in my nixpkgs `git stash` for a long time now... also see <https://github.com/NixOS/nixpkgs/pull/266544#pullrequestreview-1733320816>):
-```diff
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1254d45dda59..ca71039f4293 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1341,7 +1341,7 @@ with pkgs;
- 
-   desktopToDarwinBundle = makeSetupHook {
-     name = "desktop-to-darwin-bundle-hook";
--    propagatedBuildInputs = [ writeDarwinBundle librsvg imagemagick python3Packages.icnsutil ];
-+    propagatedBuildInputs = [ writeDarwinBundle librsvg imagemagick (onlyBin python3Packages.icnsutil) ];
-   } ../build-support/setup-hooks/desktop-to-darwin-bundle.sh;
- 
-   keepBuildTree = makeSetupHook {
-```
+Version 2.0.0 ([changelog](https://github.com/raspberrypi/picotool/releases/tag/2.0.0)) upgrade for new RP2350 support and compatibility with 2.0.0 SDK in nixpkgs.
+
+Tested using with pico-sdk for building, and basic communication with an RP2040. Added the mbedtls library for signing/hashing support and verified it is being detected/compiled, but I don't have the ability to fully test it.
+
+Closes #340366 (request by @holly-hacker)
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [X] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/342959
+base-commit: 6e39a7fbc02309a6945d87482f8f53816bfb4754

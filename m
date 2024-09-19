@@ -1,129 +1,15 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] inochi-session: 0.8.4 -> 0.8.7
-Date: Thu, 19 Sep 2024 13:29:27 +0000
-Message-ID: <343027.patch.d5f6fb4ee79a@nixpkgs.nixlore.dev>
-In-Reply-To: <343027@nixpkgs.nixlore.dev>
-References: <343027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networking/wireless: Restart service on wpa_supplicant.conf changes
+Date: Thu, 19 Sep 2024 13:30:52 +0000
+Message-ID: <343019.c2360996809@nixpkgs.nixlore.dev>
+In-Reply-To: <343019@nixpkgs.nixlore.dev>
+References: <343019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343027/commits/d5f6fb4ee79af07383c81f1b92abb6fb7bcc56d6
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343019#issuecomment-2360996809
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/inochi2d/default.nix   |  4 +-
- .../misc/inochi2d/session-dub-lock.json       | 40 +++++++++----------
- 2 files changed, 20 insertions(+), 24 deletions(-)
-
-diff --git a/pkgs/applications/misc/inochi2d/default.nix b/pkgs/applications/misc/inochi2d/default.nix
-index 7106fce659b1..de7ecaf642ca 100644
---- a/pkgs/applications/misc/inochi2d/default.nix
-+++ b/pkgs/applications/misc/inochi2d/default.nix
-@@ -54,13 +54,13 @@ in
-   inochi-session = mkGeneric rec {
-     pname = "inochi-session";
-     appname = "Inochi Session";
--    version = "0.8.4";
-+    version = "0.8.7";
- 
-     src = fetchFromGitHub {
-       owner = "Inochi2D";
-       repo = "inochi-session";
-       rev = "v${version}";
--      hash = "sha256-BRA5qODHhyHBeZYT5MQwcFmr/zVokfO5SrbcbQa6w7w=";
-+      hash = "sha256-FcgzTCpD+L50MsPP90kfL6h6DEUtiYkUV1xKww1pQfg=";
-     };
- 
-     dubLock = ./session-dub-lock.json;
-diff --git a/pkgs/applications/misc/inochi2d/session-dub-lock.json b/pkgs/applications/misc/inochi2d/session-dub-lock.json
-index e66d7cebe7e9..debedb426637 100644
---- a/pkgs/applications/misc/inochi2d/session-dub-lock.json
-+++ b/pkgs/applications/misc/inochi2d/session-dub-lock.json
-@@ -21,8 +21,8 @@
-       "sha256": "01dgvlvwbhwz7822gp6z5xn6w3k51q09i6qzns2i4ixmjh45wscs"
-     },
-     "diet-ng": {
--      "version": "1.8.1",
--      "sha256": "0kh8haw712xkd3f07s5x5g12nmmkv0y1lk2cqh66298fc5mgj4sv"
-+      "version": "1.8.2",
-+      "sha256": "0hwm8dsyw7xb9d540ks314vzxibn4ri7b4m2gagqbpmzspvd2slv"
-     },
-     "dportals": {
-       "version": "0.1.0",
-@@ -33,12 +33,12 @@
-       "sha256": "0p9g4h5qanbg6281x1068mdl5p7zvqig4zmmi72a2cay6dxnbvxb"
-     },
-     "eventcore": {
--      "version": "0.9.30",
--      "sha256": "1n8wdcjhas0y99pf9fvwwsydkmy9g7gvfjhlwpjh158c7pfjwlaq"
-+      "version": "0.9.34",
-+      "sha256": "0znrcmxdr65gk8bwrknhm530kicznia4xb09h5jv42sxnv3cjkjw"
-     },
-     "facetrack-d": {
--      "version": "0.7.8",
--      "sha256": "1414wvh0kn1rps5r16ir92sqfj8a7na1gd71ds81jkq8arkm17j0"
-+      "version": "0.8.0",
-+      "sha256": "0p04yd50sgjb9n9gdp2yjgvlm8kkld2gl5ivz36npjnchj8k5a8i"
-     },
-     "fghj": {
-       "version": "1.0.2",
-@@ -61,29 +61,21 @@
-       "sha256": "0dl7n4myxp1s3b32v2s975k76gs90wr2nw6ac5jq9hsgzhp1ix0h"
-     },
-     "inmath": {
--      "version": "1.0.6",
--      "sha256": "0kzk55ilbnl6qypjk60zwd5ibys5n47128hbbr0mbc7bpj9ppfg4"
-+      "version": "1.3.0",
-+      "sha256": "1bmfsnlpm3lb085cs29h63l4fmfr0xr9iyfd0wrg5i87difshpw6"
-     },
-     "inochi2d": {
--      "version": "0.8.4",
--      "sha256": "1bj0c6i9kcw1vfm6lf8lyxpf1lhhslg3f182jycdmzms15i3jb3y"
-+      "version": "0.8.6",
-+      "sha256": "0xhidp1y91cidh3g1cc5v7psb5kfy17ars7k7cplnywhjlcqqk70"
-     },
-     "inui": {
--      "version": "1.2.1",
--      "sha256": "0pygf8jxnbvib5f23qxf6k24wz8mh6fc0zhrkp83gq33k02ab5cx"
--    },
--    "libasync": {
--      "version": "0.8.6",
--      "sha256": "0hhk5asfdccby8ky77a25qn7dfmfdmwyzkrg3zk064bicmgdwlnj"
-+      "version": "1.2.2",
-+      "sha256": "1gh7ngva2ijz5gx9hrqn9rzzx5vvpf6l12r98wklzxwb9v5hmj69"
-     },
-     "lumars": {
-       "version": "1.6.1",
-       "sha256": "1vzdghqwv2gb41rp75456g43yfsndbl0dy6bnn4x6azwwny22br9"
-     },
--    "memutils": {
--      "version": "1.0.10",
--      "sha256": "0hm31birbw59sw1bi9syjhbcdgwwwyyx6r9jg7ar9i6a74cjr52c"
--    },
-     "mir-algorithm": {
-       "version": "3.22.1",
-       "sha256": "1bvvf3dm26x1h10pg1s4kyhxiyrmd96kk2lmchyady39crpjj5cf"
-@@ -96,6 +88,10 @@
-       "version": "1.0.1",
-       "sha256": "0adyjpcgd65z44iydnrrrpjwbvmrm08a3pkcriqi7npqylfysqn6"
-     },
-+    "numem": {
-+      "version": "0.11.3",
-+      "sha256": "00rm3cg5i714ncww8yxsbzf1y1bf6r8d0yx6i38ac2x7090arvjm"
-+    },
-     "openssl": {
-       "version": "3.3.3",
-       "sha256": "1fwhd5fkvgbqf3y8gwmrnd42kzi4k3mibpxijw5j82jxgfp1rzsf"
-@@ -125,8 +121,8 @@
-       "sha256": "12mfm49bjnh2pvm51dzna625kzgwznm9kcv6qhazc4il9j0224wd"
-     },
-     "vibe-core": {
--      "version": "2.8.4",
--      "sha256": "1pik6vympgwxpyxb75g1f8409cd6hw952gbflqvwaj18shz6dwjm"
-+      "version": "2.9.3",
-+      "sha256": "032q1gkm7l6blj5y3yiwk205m12svp4bv8k743crkd8d1xhlrrvi"
-     },
-     "vibe-d": {
-       "version": "0.9.8",
+As per my [comment](https://github.com/NixOS/nixpkgs/pull/180872#issuecomment-2359581334), this change was a mistake (I didn't really think it through), so it would be better to just revert 89eb93dc3ffda68535d6ee51a7825f1de31ae658 for the time being.

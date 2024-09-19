@@ -1,49 +1,36 @@
-From: "jthulhu" <jthulhu@users.noreply.github.com>
+From: "jthulhu" <adrien.lc.mathieu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Updating the Coq module autosubst
-Date: Thu, 19 Sep 2024 08:57:37 +0000
-Message-ID: <342990@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] coq.autosubst: refactor
+Date: Thu, 19 Sep 2024 08:57:38 +0000
+Message-ID: <342990.patch.ab58a43064bd@nixpkgs.nixlore.dev>
+In-Reply-To: <342990@nixpkgs.nixlore.dev>
+References: <342990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342990/commits/ab58a43064bd4fe3d8647499c4073248e3d493ad
 X-GitHub-Login: jthulhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Latest version of the Coq module autosubst (1.9) has been added, which makes it available in the coq package attribute set for the latest version of Coq available on Nix.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Rather than explicitely naming each revision, since they all use the same naming scheme, we
+encode that scheme directly using `releaseRev`.
 ---
+ pkgs/development/coq-modules/autosubst/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342990
-base-commit: 5a7ae8f7de0309e67273f8477484eeece85248da
+diff --git a/pkgs/development/coq-modules/autosubst/default.nix b/pkgs/development/coq-modules/autosubst/default.nix
+index 6f1f89ee6243..de4aec6c13ba 100644
+--- a/pkgs/development/coq-modules/autosubst/default.nix
++++ b/pkgs/development/coq-modules/autosubst/default.nix
+@@ -3,9 +3,9 @@
+ mkCoqDerivation {
+   pname = "autosubst";
+ 
+-  release."1.7".rev    = "v1.7";
++  releaseRev = v: "v${v}";
++
+   release."1.7".sha256 = "sha256-qoyteQ5W2Noxf12uACOVeHhPLvgmTzrvEo6Ts+FKTGI=";
+-  release."1.8".rev    = "v1.8";
+   release."1.8".sha256 = "sha256-n0lD8D+tjqkDDjFiE4CggxczOPS5TkEnxpB3zEwWZ2I=";
+ 
+   inherit version;

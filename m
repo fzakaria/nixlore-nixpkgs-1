@@ -1,52 +1,30 @@
-From: "marleypowell" <marleypowell@users.noreply.github.com>
+From: "Marley" <marleypowell9@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] microsoft-edge: Add alsa-plugins path to ALSA_PLUGIN_DIR
-Date: Thu, 19 Sep 2024 08:28:30 +0000
-Message-ID: <342987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] microsoft-edge: Add alsa-plugins path to ALSA_PLUGIN_DIR
+Date: Thu, 19 Sep 2024 08:28:31 +0000
+Message-ID: <342987.patch.5410f08a32df@nixpkgs.nixlore.dev>
+In-Reply-To: <342987@nixpkgs.nixlore.dev>
+References: <342987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342987/commits/5410f08a32dfbc86d4671be7ba5e5302de942f13
 X-GitHub-Login: marleypowell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fixes #319098
-Related to #187308
-Similar fix #222807
-
-Sets `ALSA_PLUGIN_DIR` to `alsa-plugins` for `microsoft-edge` for non-NixOS systems.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/browsers/microsoft-edge/browser.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342987
-base-commit: dce9e115d69705f94d24d4b912594200abe78a21
+diff --git a/pkgs/applications/networking/browsers/microsoft-edge/browser.nix b/pkgs/applications/networking/browsers/microsoft-edge/browser.nix
+index 71791ac71180..2da6c1865220 100644
+--- a/pkgs/applications/networking/browsers/microsoft-edge/browser.nix
++++ b/pkgs/applications/networking/browsers/microsoft-edge/browser.nix
+@@ -178,6 +178,7 @@ stdenv.mkDerivation rec {
+   postFixup = ''
+     wrapProgram "$out/bin/${longName}" \
+       --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.pname}-${gtk3.version}" \
++      --set ALSA_PLUGIN_DIR ${prev.alsa-plugins}/lib/alsa-lib/ \
+       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
+       --add-flags ${lib.escapeShellArg commandLineArgs}
+   '';

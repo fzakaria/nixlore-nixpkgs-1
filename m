@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python312Packages.earcut: init at 1.1.5
-Date: Thu, 19 Sep 2024 21:15:46 +0000
-Message-ID: <343101.rc1767605068@nixpkgs.nixlore.dev>
+Date: Thu, 19 Sep 2024 21:16:02 +0000
+Message-ID: <343101.rc1767605298@nixpkgs.nixlore.dev>
 In-Reply-To: <343101.patch.4096bedc1098@nixpkgs.nixlore.dev>
 References: <343101@nixpkgs.nixlore.dev> <343101.patch.4096bedc1098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343101#discussion_r1767605068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343101#discussion_r1767605298
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,10 +16,6 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,40 @@
 > +{
 > +  yq-go,
-> +  lib,
-> +  numpy,
-> +  fetchPypi,
-> +  runCommand,
 
 ```suggestion
 ```

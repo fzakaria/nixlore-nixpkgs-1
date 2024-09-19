@@ -1,15 +1,27 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] maintainers/scripts/activity: review management tool
-Date: Wed, 18 Sep 2024 22:15:11 +0000
-Message-ID: <340663.closed.1726697711@nixpkgs.nixlore.dev>
-In-Reply-To: <340663@nixpkgs.nixlore.dev>
-References: <340663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/overlayfs: add a switch to disable prefixing with `/sysroot` for initrd mounts
+Date: Thu, 19 Sep 2024 03:08:30 +0000
+Message-ID: <340763.rc1766084616@nixpkgs.nixlore.dev>
+In-Reply-To: <340763.patch.cba277a1dcd8@nixpkgs.nixlore.dev>
+References: <340763@nixpkgs.nixlore.dev> <340763.patch.cba277a1dcd8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340663
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340763#discussion_r1766084616
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/tasks/filesystems/overlayfs.nix b/nixos/modules/tasks/filesystems/overlayfs.nix
+> @@ -73,10 +76,22 @@ let
+> [...]
+>          '';
+>        };
+>  
+> +      prefixWithSysroot = lib.mkOption {
+> +        type = lib.types.bool;
+> +        default = true;
+> +        description = ''
+> +          If enabled, `upperdir` and `workdir` will be prefixed with `/sysroot`.
+
+Applies to lowerdir too though, right? Sorry, should have caught that the first time around.

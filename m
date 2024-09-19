@@ -1,16 +1,18 @@
-From: "solitudealma" <solitudealma@users.noreply.github.com>
+From: "dr460nf1r3" <dr460nf1r3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] godot4-mono: init at 4.2.1
-Date: Thu, 19 Sep 2024 14:01:00 +0000
-Message-ID: <285941.c2361073384@nixpkgs.nixlore.dev>
+Date: Thu, 19 Sep 2024 15:59:10 +0000
+Message-ID: <285941.c2361414873@nixpkgs.nixlore.dev>
 In-Reply-To: <285941@nixpkgs.nixlore.dev>
 References: <285941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285941#issuecomment-2361073384
-X-GitHub-Login: solitudealma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285941#issuecomment-2361414873
+X-GitHub-Login: dr460nf1r3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, thank you for your enthusiasm for godot. The software I built using the code of this pr prompts that the runtime dependency of dotnet6 is missing. I don't know if it will affect the use. I think if you want to package it, you can start preparing it directly. Although the initiator has not given up, he doesn't have much time, and he doesn't seem to use this software mainly.
-![image](https://github.com/user-attachments/assets/7ed0f7c1-2983-457f-8b73-aad2fe0183df)
+You are likely missing DOTNET_ROOT env var.
+I sadly didn't get to make the PR yet, real life happens. I already started though, using the existing godot_4 as base / overrides.
+
+If you want a working app right now, either use the Nyx overlay linked above or copy it's code to build your own version. It has all the necessary stuff like env vars and paths set (try with `nix run github:chaotic-cx/nyx/nyxpkgs-unstable#godot_4-mono`)

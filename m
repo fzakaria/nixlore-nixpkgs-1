@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/soju: add option to overwrite generated configFile
-Date: Thu, 19 Sep 2024 21:56:13 +0000
-Message-ID: <340583.c2362271481@nixpkgs.nixlore.dev>
-In-Reply-To: <340583@nixpkgs.nixlore.dev>
-References: <340583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] burpsuite: 2024.6.6 -> 2024.7.6, add missing dependency for built-in browser
+Date: Thu, 19 Sep 2024 22:36:23 +0000
+Message-ID: <340953.r2316859064@nixpkgs.nixlore.dev>
+In-Reply-To: <340953@nixpkgs.nixlore.dev>
+References: <340953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340583#issuecomment-2362271481
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340953#pullrequestreview-2316859064
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4590
+This works for me
+
+Reviewed-by: surfaceflinger <surfaceflinger@users.noreply.github.com>

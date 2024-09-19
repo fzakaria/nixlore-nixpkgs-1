@@ -1,15 +1,19 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llm: Remove withPlugins
-Date: Wed, 18 Sep 2024 23:59:16 +0000
-Message-ID: <340510.c2359645551@nixpkgs.nixlore.dev>
-In-Reply-To: <340510@nixpkgs.nixlore.dev>
-References: <340510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.leetcode-nvim: init at 2024-06-27
+Date: Thu, 19 Sep 2024 06:20:06 +0000
+Message-ID: <340378.r2314500232@nixpkgs.nixlore.dev>
+In-Reply-To: <340378@nixpkgs.nixlore.dev>
+References: <340378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340510#issuecomment-2359645551
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340378#pullrequestreview-2314500232
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might be a good idea to reintroduce some `withPlugins` thing on the top-level package only (implemented using `withPackages`). It's just problematic to have such constructs inside `pythonPackages`.
+Approved.
+
+I have made minor cosmetic changes.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

@@ -1,27 +1,46 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] inochi-creator: 0.8.5 -> 0.8.6
-Date: Thu, 19 Sep 2024 13:29:26 +0000
-Message-ID: <343027.patch.2eec18732272@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] inochi-session: 0.8.4 -> 0.8.7
+Date: Thu, 19 Sep 2024 13:29:27 +0000
+Message-ID: <343027.patch.d5f6fb4ee79a@nixpkgs.nixlore.dev>
 In-Reply-To: <343027@nixpkgs.nixlore.dev>
 References: <343027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343027/commits/2eec18732272508900e7be9acf1356f27e5f118c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343027/commits/d5f6fb4ee79af07383c81f1b92abb6fb7bcc56d6
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/inochi2d/creator-dub-lock.json       | 40 +++++++++----------
  pkgs/applications/misc/inochi2d/default.nix   |  4 +-
- pkgs/applications/misc/inochi2d/generic.nix   |  2 +-
- 3 files changed, 21 insertions(+), 25 deletions(-)
+ .../misc/inochi2d/session-dub-lock.json       | 40 +++++++++----------
+ 2 files changed, 20 insertions(+), 24 deletions(-)
 
-diff --git a/pkgs/applications/misc/inochi2d/creator-dub-lock.json b/pkgs/applications/misc/inochi2d/creator-dub-lock.json
-index e0d3b23ad0c2..448d77eec51d 100644
---- a/pkgs/applications/misc/inochi2d/creator-dub-lock.json
-+++ b/pkgs/applications/misc/inochi2d/creator-dub-lock.json
+diff --git a/pkgs/applications/misc/inochi2d/default.nix b/pkgs/applications/misc/inochi2d/default.nix
+index 7106fce659b1..de7ecaf642ca 100644
+--- a/pkgs/applications/misc/inochi2d/default.nix
++++ b/pkgs/applications/misc/inochi2d/default.nix
+@@ -54,13 +54,13 @@ in
+   inochi-session = mkGeneric rec {
+     pname = "inochi-session";
+     appname = "Inochi Session";
+-    version = "0.8.4";
++    version = "0.8.7";
+ 
+     src = fetchFromGitHub {
+       owner = "Inochi2D";
+       repo = "inochi-session";
+       rev = "v${version}";
+-      hash = "sha256-BRA5qODHhyHBeZYT5MQwcFmr/zVokfO5SrbcbQa6w7w=";
++      hash = "sha256-FcgzTCpD+L50MsPP90kfL6h6DEUtiYkUV1xKww1pQfg=";
+     };
+ 
+     dubLock = ./session-dub-lock.json;
+diff --git a/pkgs/applications/misc/inochi2d/session-dub-lock.json b/pkgs/applications/misc/inochi2d/session-dub-lock.json
+index e66d7cebe7e9..debedb426637 100644
+--- a/pkgs/applications/misc/inochi2d/session-dub-lock.json
++++ b/pkgs/applications/misc/inochi2d/session-dub-lock.json
 @@ -21,8 +21,8 @@
        "sha256": "01dgvlvwbhwz7822gp6z5xn6w3k51q09i6qzns2i4ixmjh45wscs"
      },
@@ -33,8 +52,8 @@ index e0d3b23ad0c2..448d77eec51d 100644
      },
      "dportals": {
        "version": "0.1.0",
-@@ -37,12 +37,12 @@
-       "sha256": "0p5vmkw29ksh5wdxz1ijms1wblq288pv15vnbl93z7q2vgnq995w"
+@@ -33,12 +33,12 @@
+       "sha256": "0p9g4h5qanbg6281x1068mdl5p7zvqig4zmmi72a2cay6dxnbvxb"
      },
      "eventcore": {
 -      "version": "0.9.30",
@@ -50,7 +69,7 @@ index e0d3b23ad0c2..448d77eec51d 100644
      },
      "fghj": {
        "version": "1.0.2",
-@@ -65,24 +65,16 @@
+@@ -61,29 +61,21 @@
        "sha256": "0dl7n4myxp1s3b32v2s975k76gs90wr2nw6ac5jq9hsgzhp1ix0h"
      },
      "inmath": {
@@ -62,28 +81,33 @@ index e0d3b23ad0c2..448d77eec51d 100644
      "inochi2d": {
 -      "version": "0.8.4",
 -      "sha256": "1bj0c6i9kcw1vfm6lf8lyxpf1lhhslg3f182jycdmzms15i3jb3y"
--    },
--    "kra-d": {
--      "version": "0.5.5",
--      "sha256": "0dffmf084ykz19y084v936r3f74613d0jifj0wb3xibfcq9mwxqz"
++      "version": "0.8.6",
++      "sha256": "0xhidp1y91cidh3g1cc5v7psb5kfy17ars7k7cplnywhjlcqqk70"
+     },
+     "inui": {
+-      "version": "1.2.1",
+-      "sha256": "0pygf8jxnbvib5f23qxf6k24wz8mh6fc0zhrkp83gq33k02ab5cx"
 -    },
 -    "libasync": {
-       "version": "0.8.6",
+-      "version": "0.8.6",
 -      "sha256": "0hhk5asfdccby8ky77a25qn7dfmfdmwyzkrg3zk064bicmgdwlnj"
-+      "sha256": "0xhidp1y91cidh3g1cc5v7psb5kfy17ars7k7cplnywhjlcqqk70"
++      "version": "1.2.2",
++      "sha256": "1gh7ngva2ijz5gx9hrqn9rzzx5vvpf6l12r98wklzxwb9v5hmj69"
+     },
+     "lumars": {
+       "version": "1.6.1",
+       "sha256": "1vzdghqwv2gb41rp75456g43yfsndbl0dy6bnn4x6azwwny22br9"
      },
 -    "memutils": {
 -      "version": "1.0.10",
 -      "sha256": "0hm31birbw59sw1bi9syjhbcdgwwwyyx6r9jg7ar9i6a74cjr52c"
-+    "kra-d": {
-+      "version": "0.5.6",
-+      "sha256": "1lp3mf39qfxn6cayznc4nkk24smnd2m5sg8skl9pnd4x85is6zdr"
-     },
+-    },
      "mir-algorithm": {
        "version": "3.22.1",
-@@ -100,6 +92,10 @@
-       "version": "2.2.19",
-       "sha256": "0ad9ahvyrv5h38aqwn3zvlrva3ikfq28dfhpg2lwwgm31ymzvqpb"
+       "sha256": "1bvvf3dm26x1h10pg1s4kyhxiyrmd96kk2lmchyady39crpjj5cf"
+@@ -96,6 +88,10 @@
+       "version": "1.0.1",
+       "sha256": "0adyjpcgd65z44iydnrrrpjwbvmrm08a3pkcriqi7npqylfysqn6"
      },
 +    "numem": {
 +      "version": "0.11.3",
@@ -92,7 +116,7 @@ index e0d3b23ad0c2..448d77eec51d 100644
      "openssl": {
        "version": "3.3.3",
        "sha256": "1fwhd5fkvgbqf3y8gwmrnd42kzi4k3mibpxijw5j82jxgfp1rzsf"
-@@ -133,8 +129,8 @@
+@@ -125,8 +121,8 @@
        "sha256": "12mfm49bjnh2pvm51dzna625kzgwznm9kcv6qhazc4il9j0224wd"
      },
      "vibe-core": {
@@ -103,36 +127,3 @@ index e0d3b23ad0c2..448d77eec51d 100644
      },
      "vibe-d": {
        "version": "0.9.8",
-diff --git a/pkgs/applications/misc/inochi2d/default.nix b/pkgs/applications/misc/inochi2d/default.nix
-index 44a98ee40339..7106fce659b1 100644
---- a/pkgs/applications/misc/inochi2d/default.nix
-+++ b/pkgs/applications/misc/inochi2d/default.nix
-@@ -22,13 +22,13 @@ in
-   inochi-creator = mkGeneric rec {
-     pname = "inochi-creator";
-     appname = "Inochi Creator";
--    version = "0.8.5";
-+    version = "0.8.6";
- 
-     src = fetchFromGitHub {
-       owner = "Inochi2D";
-       repo = "inochi-creator";
-       rev = "v${version}";
--      hash = "sha256-qrSHyvFE55xRbcA79lngOHJOdv54rNlUTHlxT9jjPEY=";
-+      hash = "sha256-9d3j5ZL6rGOjN1GUpCIfbjby0mNMvOK7BJbHYgwLY2k=";
-     };
- 
-     dubLock = ./creator-dub-lock.json;
-diff --git a/pkgs/applications/misc/inochi2d/generic.nix b/pkgs/applications/misc/inochi2d/generic.nix
-index 769b44204420..ebec29fe5abf 100644
---- a/pkgs/applications/misc/inochi2d/generic.nix
-+++ b/pkgs/applications/misc/inochi2d/generic.nix
-@@ -98,7 +98,7 @@ buildDubPackage (
-       . gentl.sh
- 
-       # Use the fake git to generate version info
--      dub build --skip-registry=all --compiler=ldc2 --build=release --config=meta
-+      dub build --skip-registry=all --compiler=ldc2 --build=release --config=update-version
-     '';
- 
-     # Use the "barebones" configuration so that we don't include the mascot and icon files in out build

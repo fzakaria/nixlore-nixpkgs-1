@@ -1,61 +1,89 @@
 From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] xen: remove XSA_458 patch
-Date: Thu, 19 Sep 2024 00:24:16 +0000
-Message-ID: <342915.patch.caf94139059c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] xen: minor updates to the update script
+Date: Thu, 19 Sep 2024 00:24:17 +0000
+Message-ID: <342915.patch.97e4f5304493@nixpkgs.nixlore.dev>
 In-Reply-To: <342915@nixpkgs.nixlore.dev>
 References: <342915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342915/commits/caf94139059c92f6433f740b62b50a243369d78e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342915/commits/97e4f5304493b18545e9306114fbc53db4860fdb
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-None of our Xen branches need it anymore.
+- Drop `-ie` flags for grep;
+- Add more `doing things...done` echo stanzas so it's clearer when a
+part of the script has concluded;
+- Add a note explaining why QEMU and OVMF take so long to fetch;
+- Add a TODO for future work at the top of the file.
 
 Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
- .../virtualization/xen/generic/patches.nix        | 15 ---------------
- pkgs/applications/virtualization/xen/update.sh    |  2 +-
- 2 files changed, 1 insertion(+), 16 deletions(-)
+ .../applications/virtualization/xen/update.sh | 23 +++++++++++++------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/xen/generic/patches.nix b/pkgs/applications/virtualization/xen/generic/patches.nix
-index 33b4cdf8035e..35abfdd86a91 100644
---- a/pkgs/applications/virtualization/xen/generic/patches.nix
-+++ b/pkgs/applications/virtualization/xen/generic/patches.nix
-@@ -99,21 +99,6 @@ in
-     })
-   ];
- 
--  # Xen Security Advisory #458: (4.16.6 - 4.19-rc3)
--  "XSA_458" = xsaPatch {
--    id = "458";
--    title = "Double unlock in x86 guest IRQ handling";
--    description = ''
--      An optional feature of PCI MSI called "Multiple Message" allows a device
--      to use multiple consecutive interrupt vectors.  Unlike for MSI-X, the
--      setting up of these consecutive vectors needs to happen all in one go.
--      In this handling an error path could be taken in different situations,
--      with or without a particular lock held. This error path wrongly releases
--      the lock even when it is not currently held.
--    '';
--    cve = [ "CVE-2024-31143" ];
--    hash = "sha256-yHI9Sp/7Ed40iIYQ/HOOIULlfzAzL0c0MGqdF+GR+AQ=";
--  };
-   # Xen Security Advisory #460: (4.16.6 - 4.19.0)
-   "XSA_460" = xsaPatch {
-     id = "460";
 diff --git a/pkgs/applications/virtualization/xen/update.sh b/pkgs/applications/virtualization/xen/update.sh
-index a7318aef0324..185fee74774c 100755
+index 185fee74774c..e5012768b4e8 100755
 --- a/pkgs/applications/virtualization/xen/update.sh
 +++ b/pkgs/applications/virtualization/xen/update.sh
-@@ -120,7 +120,7 @@ for version in "${supportedVersions[@]}"; do
-     echo -e "Found the following patches:\n  \e[1;32mXen\e[0m:     \e[1;33m$discoveredXenPatchesEcho\e[0m\n  \e[1;36mQEMU\e[0m:    \e[1;33m$discoveredQEMUPatchesEcho\e[0m\n  \e[1;36mSeaBIOS\e[0m: \e[1;33m$discoveredSeaBIOSPatchesEcho\e[0m\n  \e[1;36mOVMF\e[0m:    \e[1;33m$discoveredOVMFPatchesEcho\e[0m\n  \e[1;36miPXE\e[0m:    \e[1;33m$discoveredIPXEPatchesEcho\e[0m"
+@@ -5,6 +5,9 @@ set -o errexit
+ set -o pipefail
+ set -o nounset
  
-     # Prepare patches that are called in ./patches.nix.
--    defaultPatchListInit=("QUBES_REPRODUCIBLE_BUILDS" "XSA_458" "XSA_460" "XSA_461" )
-+    defaultPatchListInit=("QUBES_REPRODUCIBLE_BUILDS" "XSA_460" "XSA_461" )
-     read -r -a defaultPatchList -p $'\nWould you like to override the \e[1;34mupstreamPatches\e[0m list for \e[1;32mXen '"$version"$'\e[0m? If no, press \e[1;34menter\e[0m to use the default patch list: [ \e[1;34m'"${defaultPatchListInit[*]}"$' \e[0m]: '
-     defaultPatchList=(${defaultPatchList[@]:-${defaultPatchListInit[@]}})
++#TODO: Use `jq` instead of `sed`.
++#TODO: Accept the small security drawback and make this script runnable by r-ryantm.
++
+ # This script expects to be called in an interactive terminal somewhere inside Nixpkgs.
+ echo "Preparing..."
+ nixpkgs=$(git rev-parse --show-toplevel)
+@@ -35,6 +38,8 @@ minSupportedBranch="$(grep "  minSupportedVersion = " "$xenPath"/generic/default
+ supportedBranches=($(for version in "${branchList[@]}"; do if [ "$(printf '%s\n' "$minSupportedBranch" "$version" | sort -V | head -n1)" = "$minSupportedBranch" ]; then echo "$version"; fi; done))
+ supportedVersions=($(for version in "${supportedBranches[@]}"; do echo "$versionList" | tr ' ' '\n' | grep "$version" | tail --lines=1; done))
+ 
++echo -e "\e[1mNOTE\e[0m: As we're also pre-fetching the submodules, QEMU and OVMF may take a very long time to fetch."
++
+ # Main loop that installs every supportedVersion.
+ for version in "${supportedVersions[@]}"; do
+     echo -e "\n------------------------------------------------"
+@@ -59,11 +64,13 @@ for version in "${supportedVersions[@]}"; do
+     git switch --quiet --detach RELEASE-"$version"
+ 
+     # Originally we told people to go check the Makefile themselves.
+-    echo -e "\nDetermining source versions from Xen Makefiles..."
+-    qemuVersion="$(grep -ie "QEMU_UPSTREAM_REVISION ?=" /tmp/xenUpdateScript/xen/Config.mk | sed s/"QEMU_UPSTREAM_REVISION ?= "//g)"
+-    seaBIOSVersion="$(grep -ie "SEABIOS_UPSTREAM_REVISION ?= rel-" /tmp/xenUpdateScript/xen/Config.mk | sed s/"SEABIOS_UPSTREAM_REVISION ?= "//g)"
+-    ovmfVersion="$(grep -ie "OVMF_UPSTREAM_REVISION ?=" /tmp/xenUpdateScript/xen/Config.mk | sed s/"OVMF_UPSTREAM_REVISION ?= "//g)"
+-    ipxeVersion="$(grep -ie "IPXE_GIT_TAG :=" /tmp/xenUpdateScript/xen/tools/firmware/etherboot/Makefile | sed s/"IPXE_GIT_TAG := "//g)"
++    echo -e -n "\nDetermining source versions from Xen Makefiles..."
++    qemuVersion="$(grep "QEMU_UPSTREAM_REVISION ?=" /tmp/xenUpdateScript/xen/Config.mk | sed s/"QEMU_UPSTREAM_REVISION ?= "//g)"
++    seaBIOSVersion="$(grep "SEABIOS_UPSTREAM_REVISION ?= rel-" /tmp/xenUpdateScript/xen/Config.mk | sed s/"SEABIOS_UPSTREAM_REVISION ?= "//g)"
++    ovmfVersion="$(grep "OVMF_UPSTREAM_REVISION ?=" /tmp/xenUpdateScript/xen/Config.mk | sed s/"OVMF_UPSTREAM_REVISION ?= "//g)"
++    miniOSVersion="$(grep "MINIOS_UPSTREAM_REVISION ?=" /tmp/xenUpdateScript/xen/Config.mk | sed s/"MINIOS_UPSTREAM_REVISION ?= "//g)"
++    ipxeVersion="$(grep "IPXE_GIT_TAG :=" /tmp/xenUpdateScript/xen/tools/firmware/etherboot/Makefile | sed s/"IPXE_GIT_TAG := "//g)"
++    echo "done!"
+ 
+     # Use `nix-prefetch-git` to fetch `rev`s and `hash`es.
+     echo "Pre-fetching sources and determining hashes..."
+@@ -126,7 +133,7 @@ for version in "${supportedVersions[@]}"; do
      upstreamPatches=${defaultPatchList[*]}
+ 
+     # Write and format default.nix file.
+-    echo -e "\nWriting updated \e[1;34mversionDefinition\e[0m..."
++    echo -e -n "\nWriting updated \e[1;34mversionDefinition\e[0m..."
+     cat >"$branch"/default.nix <<EOF
+ {
+   lib,
+@@ -181,9 +188,11 @@ callPackage (import ../generic/default.nix {
+   };
+ }) ({ ocamlPackages = ocaml-ng.ocamlPackages_$ocamlVersion; } // genericDefinition)
+ EOF
++echo done!
+ 
+-    echo "Formatting..."
++    echo -n "Formatting..."
+     nixfmt "$branch"/default.nix
++    echo done!
+ 
+     echo -e "\n\e[1;32mSuccessfully produced $branch/default.nix.\e[0m"
+ done

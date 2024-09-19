@@ -1,17 +1,24 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonar-scanner-cli: 4.7.0.2747 -> 6.2.1.4610
-Date: Wed, 18 Sep 2024 21:53:45 +0000
-Message-ID: <329764.c2359469995@nixpkgs.nixlore.dev>
-In-Reply-To: <329764@nixpkgs.nixlore.dev>
-References: <329764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxml2: 2.13.2 -> 2.13.3
+Date: Thu, 19 Sep 2024 03:57:19 +0000
+Message-ID: <329736.c2359924865@nixpkgs.nixlore.dev>
+In-Reply-To: <329736@nixpkgs.nixlore.dev>
+References: <329736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329764#issuecomment-2359469995
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329736#issuecomment-2359924865
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-6.2.0.4578 release was retracted in favor of 6.2.0.4584 (why the AArch64 Darwin OfBorg check complained about a 404 when downloading the release's source code tarball).
+Backport failed for `staging-24.05`, because it was unable to cherry-pick the commit(s).
 
-Bumped to 6.2.0.4584 (hashes are the same so just a tag rename).
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin staging-24.05
+git worktree add -d .worktree/backport-329736-to-staging-24.05 origin/staging-24.05
+cd .worktree/backport-329736-to-staging-24.05
+git switch --create backport-329736-to-staging-24.05
+git cherry-pick -x 8e14f63b37be18a0e7b7a533235de31b933bc0c8
+```

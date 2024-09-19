@@ -1,13 +1,13 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] rime-ice: init at 2024.05.21
-Date: Thu, 19 Sep 2024 11:58:36 +0000
-Message-ID: <342933.rc1766702412@nixpkgs.nixlore.dev>
+Date: Thu, 19 Sep 2024 12:01:08 +0000
+Message-ID: <342933.rc1766706124@nixpkgs.nixlore.dev>
 In-Reply-To: <342933.rc1766632706@nixpkgs.nixlore.dev>
 References: <342933@nixpkgs.nixlore.dev> <342933.rc1766632706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342933#discussion_r1766702412
-X-GitHub-Login: luochen1990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342933#discussion_r1766706124
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "rime-ice";
 > +  version = "2024.05.21";
 
-What does “ together with an update script” mean？  Is there some mechanism to automatic update packages？
+I mean adding an update script using passthru.updateScript.

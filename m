@@ -1,47 +1,31 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] python3Packages.cython: use fetchFromGitHub instead of fetchPypi
-Date: Thu, 19 Sep 2024 03:43:01 +0000
-Message-ID: <342949.patch.eddadbf80f94@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] python3Packages.cython: set strictDeps to true
+Date: Thu, 19 Sep 2024 03:43:02 +0000
+Message-ID: <342949.patch.769509f2e3f0@nixpkgs.nixlore.dev>
 In-Reply-To: <342949@nixpkgs.nixlore.dev>
 References: <342949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342949/commits/eddadbf80f9464fc317030006452c11d3df96208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342949/commits/769509f2e3f065e390c17dadc42fe83d59c944a0
 X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cython/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/cython/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/python-modules/cython/default.nix b/pkgs/development/python-modules/cython/default.nix
-index bd32e5b250f9..b2ec85b7e02a 100644
+index b2ec85b7e02a..e65c163b4265 100644
 --- a/pkgs/development/python-modules/cython/default.nix
 +++ b/pkgs/development/python-modules/cython/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-   gdb,
-   ncurses,
-   numpy,
-@@ -17,10 +17,11 @@ buildPythonPackage rec {
-   version = "3.0.11";
-   pyproject = true;
+@@ -41,6 +41,8 @@ buildPythonPackage rec {
+   # Temporary solution
+   doCheck = false;
  
--  src = fetchPypi {
--    pname = "cython";
--    inherit version;
--    hash = "sha256-cUbdKvhoK0ymEzGFHmrrzp/lFY51MAND+AwHyoCx+v8=";
-+  src = fetchFromGitHub {
-+    owner = "cython";
-+    repo = "cython";
-+    rev = version;
-+    hash = "sha256-ZyDNv95eS9YrVHIh5C/Xq8OvfX1cnI3f9GjA+OfaONA=";
-   };
- 
-   build-system = [
++  strictDeps = true;
++
+   checkPhase =
+     let
+       excludedTests =

@@ -1,12 +1,12 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zsh-autopair: 1.0 -> 1.0-unstable-2024-07-14
-Date: Thu, 19 Sep 2024 23:47:06 +0000
-Message-ID: <340743.rc1767710599@nixpkgs.nixlore.dev>
+Date: Thu, 19 Sep 2024 23:48:20 +0000
+Message-ID: <340743.rc1767711239@nixpkgs.nixlore.dev>
 In-Reply-To: <340743.rc1767560007@nixpkgs.nixlore.dev>
 References: <340743@nixpkgs.nixlore.dev> <340743.rc1767560007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340743#discussion_r1767710599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340743#discussion_r1767711239
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  version = "1.0";
 > +  version = "2024-07-14";
 
-you can see on [repology](https://repology.org/project/zsh-autopair/versions) that aur for example suffixes the current git revision
+you could consider communicating with upstream about cutting a new release, if you do not like the `unstable` connotation

@@ -1,20 +1,34 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-24.05] Kernel updates for 2024-09-18
-Date: Thu, 19 Sep 2024 02:55:16 +0000
-Message-ID: <342940@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] linux_6_10: 6.10.10 -> 6.10.11
+Date: Thu, 19 Sep 2024 02:55:17 +0000
+Message-ID: <342940.patch.6d9130241b8d@nixpkgs.nixlore.dev>
+In-Reply-To: <342940@nixpkgs.nixlore.dev>
+References: <342940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342940/commits/6d9130241b8da16ac3e50f99579cdfc365fcc417
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #342859.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit ccdb30bc27cd2dc222fa00e81af660e6b817162e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/342940
-base-commit: 377b500ba38f71d3dfa7fda0b3cdfe173b08fb24
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index ce729e618e43..0edfc58a0084 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -36,8 +36,8 @@
+         "hash": "sha256:08ngskni7d9wi93vlwcmbdg7sb2jl1drhhzn62k9nsrg1r7crrss"
+     },
+     "6.10": {
+-        "version": "6.10.10",
+-        "hash": "sha256:1kcvh1g3p1sj4q34ylcmm43824f97z4k695lcxnzp7pbnlsyg1z6"
++        "version": "6.10.11",
++        "hash": "sha256:15ihkbsj0idwzbvhynjm3kcnkk0alf3xipip8ngib1f1z13a0kgv"
+     },
+     "6.11": {
+         "version": "6.11",

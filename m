@@ -1,15 +1,19 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.eigenpy: 3.9.0 -> 3.9.1
-Date: Thu, 19 Sep 2024 20:39:38 +0000
-Message-ID: <343102.closed.1726778378@nixpkgs.nixlore.dev>
-In-Reply-To: <343102@nixpkgs.nixlore.dev>
-References: <343102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildenv: don't pass null paths to writeClosure
+Date: Thu, 19 Sep 2024 20:39:40 +0000
+Message-ID: <343109.r2316695193@nixpkgs.nixlore.dev>
+In-Reply-To: <343109@nixpkgs.nixlore.dev>
+References: <343109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343102
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343109#pullrequestreview-2316695193
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Yeah, makes sense.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

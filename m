@@ -1,43 +1,27 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] steam: decimate
-Date: Thu, 19 Sep 2024 18:55:08 +0000
-Message-ID: <341219.c2361938876@nixpkgs.nixlore.dev>
-In-Reply-To: <341219@nixpkgs.nixlore.dev>
-References: <341219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mamba-ssm: init at 2.2.2
+Date: Thu, 19 Sep 2024 19:06:58 +0000
+Message-ID: <341195.rc1767468539@nixpkgs.nixlore.dev>
+In-Reply-To: <341195.rc1759624818@nixpkgs.nixlore.dev>
+References: <341195@nixpkgs.nixlore.dev> <341195.rc1759624818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341219#issuecomment-2361938876
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341195#discussion_r1767468539
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like `steam-run-free` can be fixed by checking if `steam` is `null` before adding it to `targetPkgs`:
-```diff
-diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
-index a8fef6d11ca2..00b6d971c82e 100644
---- a/pkgs/games/steam/fhsenv.nix
-+++ b/pkgs/games/steam/fhsenv.nix
-@@ -20,8 +20,6 @@ let
- 
-     # https://gitlab.steamos.cloud/steamrt/steam-runtime-tools/-/blob/main/docs/distro-assumptions.md#command-line-tools
-     targetPkgs = pkgs: with pkgs; [
--      steam
--
-       bash
-       coreutils
-       file
-@@ -42,7 +40,9 @@ let
-         mkdir -p $out
-         ln -s ${xorg.libX11}/share $out/share
-       '')
--    ] ++ extraPkgs pkgs;
-+    ]
-+    ++ lib.optional (steam != null) pkgs.steamPackages.steam
-+    ++ extraPkgs pkgs;
- 
-     # https://gitlab.steamos.cloud/steamrt/steam-runtime-tools/-/blob/main/docs/distro-assumptions.md#shared-libraries
-     multiPkgs = pkgs: with pkgs; [
-```
+> diff --git a/pkgs/development/python-modules/causal-conv1d/default.nix b/pkgs/development/python-modules/causal-conv1d/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +    owner = "Dao-AILab";
+> +    repo = "causal-conv1d";
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-p5x5u3zEmEMN3mWd88o3jmcpKUnovTvn7I9jIOj/ie0=";
+> +  };
+> +
+> +  build-system = [
+> +    ninja
 
-It's still weird that it's causing Lix & Nix to crash though :confused: - especially since it wasn't crashing before this PR.
+I'm out of the loop, how does mamba-ssm use ~~torch at build time?~~ build platform's torch at build time?

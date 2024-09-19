@@ -1,21 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.earcut: init at 1.1.5
-Date: Thu, 19 Sep 2024 21:16:02 +0000
-Message-ID: <343101.rc1767605298@nixpkgs.nixlore.dev>
-In-Reply-To: <343101.patch.4096bedc1098@nixpkgs.nixlore.dev>
-References: <343101@nixpkgs.nixlore.dev> <343101.patch.4096bedc1098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xen: remove `stubdomains` #TODO note
+Date: Thu, 19 Sep 2024 21:16:07 +0000
+Message-ID: <343111.r2316760941@nixpkgs.nixlore.dev>
+In-Reply-To: <343111@nixpkgs.nixlore.dev>
+References: <343111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343101#discussion_r1767605298
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343111#pullrequestreview-2316760941
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/earcut/default.nix b/pkgs/development/python-modules/earcut/default.nix
-> @@ -0,0 +1,40 @@
-> +{
-> +  yq-go,
+Approved.
 
-```suggestion
-```
+Other than that - LGTM.
+Can't say anything about functionality, as I haven't used it despite implementing in my PR.
+
+Reviewed-by: CertainLach <CertainLach@users.noreply.github.com>

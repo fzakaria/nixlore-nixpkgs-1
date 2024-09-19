@@ -1,31 +1,38 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xen: remove `stubdomains` #TODO note
-Date: Thu, 19 Sep 2024 20:23:17 +0000
-Message-ID: <343111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xen: drop stubdomains TODO note
+Date: Thu, 19 Sep 2024 20:23:18 +0000
+Message-ID: <343111.patch.32b499ecab0f@nixpkgs.nixlore.dev>
+In-Reply-To: <343111@nixpkgs.nixlore.dev>
+References: <343111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343111/commits/32b499ecab0f4f5971615eb6d53cb1fa42136b05
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+It has been decided in #343111 that we should not build MiniOS
+stubdomains, and instead use Linux-based ones for now.
 
-MiniOS stubdomains are legacy and on their way to being replaced by unikraft. There's no need to work towards them.
+Once MirageOS or Unikraft is packaged, we can switch to using those
+microkernels as stubdomains.
 
-## Things done
-
-- [x] No Rebuilds
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
+ pkgs/applications/virtualization/xen/generic/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343111
-base-commit: aff10708443429f0ee08aa2c4fe0e312d5d415c1
+diff --git a/pkgs/applications/virtualization/xen/generic/default.nix b/pkgs/applications/virtualization/xen/generic/default.nix
+index f7bbde81663f..fbbefa95d61d 100644
+--- a/pkgs/applications/virtualization/xen/generic/default.nix
++++ b/pkgs/applications/virtualization/xen/generic/default.nix
+@@ -426,8 +426,6 @@ stdenv.mkDerivation (finalAttrs: {
+     "xen" # Build the Xen Hypervisor.
+     "tools" # Build the userspace tools, such as `xl`.
+     "docs" # Build the Xen Documentation
+-    # TODO: Enable the Stubdomains target. This requires another pre-fetched source: mini-os. Currently, Xen appears to build a limited version of stubdomains which does not include mini-os.
+-    # "stubdom"
+   ];
+ 
+   enableParallelBuilding = true;

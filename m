@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] follow: init at 0.0.1-alpha.17
-Date: Thu, 19 Sep 2024 20:14:00 +0000
-Message-ID: <341356.r2316650306@nixpkgs.nixlore.dev>
-In-Reply-To: <341356@nixpkgs.nixlore.dev>
-References: <341356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: replace `stdenv.is` with `stdenv.hostPlatform.is`
+Date: Thu, 19 Sep 2024 20:23:06 +0000
+Message-ID: <341407.rc1767548014@nixpkgs.nixlore.dev>
+In-Reply-To: <341407@nixpkgs.nixlore.dev>
+References: <341407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341356#pullrequestreview-2316650306
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341407#discussion_r1767548014
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Overall looks pretty good!
+> diff --git a/lib/tests/test-with-nix.nix b/lib/tests/test-with-nix.nix
+> @@ -32,7 +32,7 @@ pkgs.runCommand "nixpkgs-lib-tests-nix-${nix.version}" {
+>    nativeBuildInputs = [
+>      nix
+>      pkgs.gitMinimal
+> -  ] ++ lib.optional pkgs.stdenv.isLinux pkgs.inotify-tools;
+> +  ] ++ lib.optional pkgs.stdenv.hostPlatform.isLinux pkgs.inotify-tools;
+
+```suggestion
+  ] ++ lib.optional pkgs.stdenv.buildPlatform.isLinux pkgs.inotify-tools;
+```
+
+This probably applies to most conditionals for any `nativeBuildInputs`.

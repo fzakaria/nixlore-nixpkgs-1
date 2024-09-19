@@ -1,15 +1,16 @@
-From: "ormandj" <ormandj@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_coin3d_4.0.2_=E2=86=92_4.0.3?=
-Date: Thu, 19 Sep 2024 03:18:13 +0000
-Message-ID: <339784.c2359894541@nixpkgs.nixlore.dev>
-In-Reply-To: <339784@nixpkgs.nixlore.dev>
-References: <339784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tzdata: 2024a -> 2024b
+Date: Thu, 19 Sep 2024 07:42:27 +0000
+Message-ID: <339913.c2360227776@nixpkgs.nixlore.dev>
+In-Reply-To: <339913@nixpkgs.nixlore.dev>
+References: <339913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339784#issuecomment-2359894541
-X-GitHub-Login: ormandj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339913#issuecomment-2360227776
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/342221
+Successfully created backport PR for `staging-24.05`:
+- #342976

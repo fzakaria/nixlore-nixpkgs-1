@@ -1,49 +1,49 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] renderdoc: use lib.cmakeBool and lib.cmakeFeature
-Date: Thu, 19 Sep 2024 03:59:49 +0000
-Message-ID: <342954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] renderdoc: use lib.cmakeBool and lib.cmakeFeature
+Date: Thu, 19 Sep 2024 03:59:50 +0000
+Message-ID: <342954.patch.6246f64c4ed3@nixpkgs.nixlore.dev>
+In-Reply-To: <342954@nixpkgs.nixlore.dev>
+References: <342954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342954/commits/6246f64c4ed39c80d73ee3b416082aa20821b015
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @vssukharev
-
 ---
+ pkgs/development/tools/renderdoc/default.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/342954
-base-commit: 4087c4a5c99bf6a90612aaf447eef4e22539f86d
+diff --git a/pkgs/development/tools/renderdoc/default.nix b/pkgs/development/tools/renderdoc/default.nix
+index a70cd7805acb..beeeddeb70c5 100644
+--- a/pkgs/development/tools/renderdoc/default.nix
++++ b/pkgs/development/tools/renderdoc/default.nix
+@@ -28,7 +28,6 @@ let
+     rev = "renderdoc-modified-7";
+     sha256 = "15r2m5kcs0id64pa2fsw58qll3jyh71jzc04wy20pgsh2326zis6";
+   };
+-  cmakeBool = b: if b then "ON" else "OFF";
+ in
+ mkDerivation rec {
+   pname = "renderdoc";
+@@ -57,12 +56,12 @@ mkDerivation rec {
+   '';
+ 
+   cmakeFlags = [
+-    "-DBUILD_VERSION_HASH=${src.rev}"
+-    "-DBUILD_VERSION_DIST_NAME=NixOS"
+-    "-DBUILD_VERSION_DIST_VER=${version}"
+-    "-DBUILD_VERSION_DIST_CONTACT=https://github.com/NixOS/nixpkgs/tree/master/pkgs/applications/graphics/renderdoc"
+-    "-DBUILD_VERSION_STABLE=ON"
+-    "-DENABLE_WAYLAND=${cmakeBool waylandSupport}"
++    (lib.cmakeFeature "BUILD_VERSION_HASH" src.rev)
++    (lib.cmakeFeature "BUILD_VERSION_DIST_NAME" "NixOS")
++    (lib.cmakeFeature "BUILD_VERSION_DIST_VER" version)
++    (lib.cmakeFeature "BUILD_VERSION_DIST_CONTACT" "https://github.com/NixOS/nixpkgs/tree/master/pkgs/applications/graphics/renderdoc")
++    (lib.cmakeBool "BUILD_VERSION_STABLE" true)
++    (lib.cmakeBool "ENABLE_WAYLAND" waylandSupport)
+   ];
+ 
+   # TODO: define these in the above array via placeholders, once those are widely supported

@@ -1,19 +1,37 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mupdf: 1.24.8 -> 1.24.9, fixes
-Date: Thu, 19 Sep 2024 00:21:25 +0000
-Message-ID: <342894.c2359665592@nixpkgs.nixlore.dev>
-In-Reply-To: <342894@nixpkgs.nixlore.dev>
-References: <342894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] xen: cleanup, code quality improvements
+Date: Thu, 19 Sep 2024 00:24:12 +0000
+Message-ID: <342915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342894#issuecomment-2359665592
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342915
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The `libclang` error there looks like what I fixed in [6e0421e](https://github.com/NixOS/nixpkgs/commit/6e0421e551ac153e31014b294f6f03939071135a); odd if it’s still happening.
+## Description of changes
 
-Yes, that made its way into `default.nix` for `mupdf`. Somehow, it still seems to be happening. It's a mystery.
+Minor changes and a cherry-pick of #341429 in preparation for a larger PR that begins building the MiniOS stubdomains.
 
-Build log: https://gist.github.com/sarahec/97d280ae7a8e0cdb0f24535f1ef40726
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested, as applicable:
+  I've been dogfooding this branch for a while now.
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 342915"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+  - Not sure. Let me know if the commits should be squashed.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/342915
+base-commit: c6088c08c251a9f80396bffa383193359aecb45c

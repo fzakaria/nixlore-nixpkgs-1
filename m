@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nix: revert default to 2.18 for now
-Date: Thu, 19 Sep 2024 14:00:05 +0000
-Message-ID: <343032.c2361071112@nixpkgs.nixlore.dev>
-In-Reply-To: <343032@nixpkgs.nixlore.dev>
-References: <343032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] grass: drop clang integer patch
+Date: Thu, 19 Sep 2024 14:00:33 +0000
+Message-ID: <342796.merged.1726754433@nixpkgs.nixlore.dev>
+In-Reply-To: <342796@nixpkgs.nixlore.dev>
+References: <342796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343032#issuecomment-2361071112
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342796
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated commit messages, added nix-plugins revert.
+Merged into master as f6676eac25633db35f481df4152743968486b123.

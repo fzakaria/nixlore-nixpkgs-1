@@ -1,24 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_libxml2:_2.13.3_=E2=86=92_2.13.4?=
-Date: Thu, 19 Sep 2024 03:47:43 +0000
-Message-ID: <342895.c2359917880@nixpkgs.nixlore.dev>
-In-Reply-To: <342895@nixpkgs.nixlore.dev>
-References: <342895@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-24.05] ghostscript: 10.03.1 -> 10.04.0
+Date: Thu, 19 Sep 2024 03:47:54 +0000
+Message-ID: <342952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342895#issuecomment-2359917880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342952
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-24.05`, because it was unable to cherry-pick the commit(s).
+Bot-based backport to `staging-24.05`, triggered by a label in #342803.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-24.05
-git worktree add -d .worktree/backport-342895-to-staging-24.05 origin/staging-24.05
-cd .worktree/backport-342895-to-staging-24.05
-git switch --create backport-342895-to-staging-24.05
-git cherry-pick -x 17730866059c01b03b49839dd666b1ba44cfd6f3
-```
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/342952
+base-commit: 9bee13eeb2e2e3efc13ae0ec5b4732ac2c4bf6f0

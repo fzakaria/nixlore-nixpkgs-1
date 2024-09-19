@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] htgettoken: 2.0 -> 2.0-2
-Date: Thu, 19 Sep 2024 13:14:03 +0000
-Message-ID: <343024.patch.00be80a07ceb@nixpkgs.nixlore.dev>
-In-Reply-To: <343024@nixpkgs.nixlore.dev>
-References: <343024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Docs: highlight structure vision
+Date: Thu, 19 Sep 2024 13:14:20 +0000
+Message-ID: <342978.rc1766813411@nixpkgs.nixlore.dev>
+In-Reply-To: <342978.rc1766540273@nixpkgs.nixlore.dev>
+References: <342978@nixpkgs.nixlore.dev> <342978.rc1766540273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343024/commits/00be80a07ceb5681a165b1578382f67bfd19a1eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342978#discussion_r1766813411
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ht/htgettoken/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/README.md b/doc/README.md
+> @@ -2,10 +2,18 @@
+> [...]
+> +> For tutorials, guides and explanations, contribute to <https://nix.dev/> instead.
+> +>
+> +> We are actively working to generate **all** reference documentation from the [doc-comments](https://github.com/NixOS/rfcs/blob/master/rfcs/0145-doc-strings.md) present in code.
+> +> This also provides the benefit of using `:doc` in the `nix repl` to view reference documentation locally on the fly.
+> +
+> +For reference documentation prefer Markdown files and code comments in the source code if supported yet.
+> +
+> +> We'are actively soliciting feedback for missing support. If your case is not supported open an issue starting with `Doc:`
 
-diff --git a/pkgs/by-name/ht/htgettoken/package.nix b/pkgs/by-name/ht/htgettoken/package.nix
-index 30d34adeb231..6fa7bc4baaac 100644
---- a/pkgs/by-name/ht/htgettoken/package.nix
-+++ b/pkgs/by-name/ht/htgettoken/package.nix
-@@ -7,13 +7,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "htgettoken";
--  version = "2.0";
-+  version = "2.0-2";
- 
-   src = fetchFromGitHub {
-     owner = "fermitools";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-yHUD8UaRNclALKKToFNzC49w5jivabXBt28xi6/u0Ow=";
-+    hash = "sha256-1rF72zo/Jj4ZeEG2Nk6Wla+AfaDo5iPZhZP1j9WAK5I=";
-   };
- 
-   nativeBuildInputs = with python3.pkgs; [
+Retrieval and rendering of doc-comments as stated in the sentence before. Maybe you have a better suggestion?

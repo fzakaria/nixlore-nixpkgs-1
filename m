@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] libgedit-amtk, libgedit-gfls, libgedit-gtksourceview, libgedit-tepl, gedit, enter-tex: Update
-Date: Thu, 19 Sep 2024 14:02:52 +0000
-Message-ID: <342828.merged.1726754572@nixpkgs.nixlore.dev>
-In-Reply-To: <342828@nixpkgs.nixlore.dev>
-References: <342828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: update luc65r's mail address
+Date: Thu, 19 Sep 2024 14:02:53 +0000
+Message-ID: <343016.r2315656185@nixpkgs.nixlore.dev>
+In-Reply-To: <343016@nixpkgs.nixlore.dev>
+References: <343016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342828
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343016#pullrequestreview-2315656185
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04b776d6cd76df98dfb7ff3c3c0b8e0407eb4abf.
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

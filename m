@@ -1,43 +1,48 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.openapi-core: 0.19.3 -> 0.19.4
-Date: Thu, 19 Sep 2024 00:07:43 +0000
-Message-ID: <342907.patch.4849e629186c@nixpkgs.nixlore.dev>
-In-Reply-To: <342907@nixpkgs.nixlore.dev>
-References: <342907@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.trove-classifiers: 2024.7.2 -> 2024.9.12
+Date: Thu, 19 Sep 2024 00:12:50 +0000
+Message-ID: <342908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342907/commits/4849e629186ced43547b56819b3b1db96f624962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342908
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/p1c2u/openapi-core/compare/refs/tags/0.19.3...0.19.4
+## Description of changes
+Changelog: https://github.com/pypa/trove-classifiers/releases/tag/2024.9.12
 
-Changelog: https://github.com/python-openapi/openapi-core/releases/tag/0.19.4
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/openapi-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/openapi-core/default.nix b/pkgs/development/python-modules/openapi-core/default.nix
-index d7effd7ab68e..bb9f310497c3 100644
---- a/pkgs/development/python-modules/openapi-core/default.nix
-+++ b/pkgs/development/python-modules/openapi-core/default.nix
-@@ -31,7 +31,7 @@
- 
- buildPythonPackage rec {
-   pname = "openapi-core";
--  version = "0.19.3";
-+  version = "0.19.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -40,7 +40,7 @@ buildPythonPackage rec {
-     owner = "p1c2u";
-     repo = "openapi-core";
-     rev = "refs/tags/${version}";
--    hash = "sha256-UJkfAVorALGRqeoGr4136n98iTyPt9qzQxwnhkKgRNM=";
-+    hash = "sha256-JvWusDokov8G0UO9oOkGicAI7wYZTnNywbvKMZKQWiQ=";
-   };
- 
-   build-system = [ poetry-core ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/342908
+base-commit: 63376deea2754335354ee073211943a34d12eaf8

@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mapclassify: 2.6.1 -> 2.8.0
-Date: Fri, 20 Sep 2024 22:41:13 +0000
-Message-ID: <343339.merged.1726872073@nixpkgs.nixlore.dev>
-In-Reply-To: <343339@nixpkgs.nixlore.dev>
-References: <343339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hoppscotch: fix meta.changelog
+Date: Fri, 20 Sep 2024 22:46:57 +0000
+Message-ID: <343315.r2319483957@nixpkgs.nixlore.dev>
+In-Reply-To: <343315@nixpkgs.nixlore.dev>
+References: <343315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343339
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343315#pullrequestreview-2319483957
+X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10489d204437bb76bc599146b60735b4618fca9d.
+Approved.
+
+Reviewed-by: DataHearth <DataHearth@users.noreply.github.com>

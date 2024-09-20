@@ -1,32 +1,40 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] rcu: Convert hash to SRI format
-Date: Fri, 20 Sep 2024 12:08:42 +0000
-Message-ID: <343253.patch.57729df60789@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] rcu: 2024.001p -> 2024.001q
+Date: Fri, 20 Sep 2024 12:08:43 +0000
+Message-ID: <343253.patch.969227bbe5f6@nixpkgs.nixlore.dev>
 In-Reply-To: <343253@nixpkgs.nixlore.dev>
 References: <343253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343253/commits/57729df607895ceafbb1a4e4c2d5cc6c40d7ed70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343253/commits/969227bbe5f68b83e3aec50c8ce3b9ca4b25149d
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on 2641d97cbf96e0b4caf1733edc47cf1298de0960, to allow easier backporting.
+(cherry picked from commit 1521f967829e0ae11e63750bd8c0671f0385ee07)
 ---
- pkgs/by-name/rc/rcu/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/rc/rcu/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/rc/rcu/package.nix b/pkgs/by-name/rc/rcu/package.nix
-index 26a30f2cac53..8ddb547e9aa0 100644
+index 8ddb547e9aa0..528f17ec6b02 100644
 --- a/pkgs/by-name/rc/rcu/package.nix
 +++ b/pkgs/by-name/rc/rcu/package.nix
-@@ -22,7 +22,7 @@ python3Packages.buildPythonApplication rec {
+@@ -15,14 +15,14 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "rcu";
+-  version = "2024.001p";
++  version = "2024.001q";
+ 
+   format = "other";
+ 
    src = let
      src-tarball = requireFile {
        name = "rcu-d${version}-source.tar.gz";
--      sha256 = "15559537bjrviq5n87yz4q6n3y3l3bwip8rxg34zf0w9zmr4zmqn";
-+      hash = "sha256-FtdPcv2JA/fJeD2jG/kadPhhDSbfH2QLjjvLdUZJpZQ=";
+-      hash = "sha256-FtdPcv2JA/fJeD2jG/kadPhhDSbfH2QLjjvLdUZJpZQ=";
++      hash = "sha256-Ywk28gJBMSSQL6jEcHE8h253KOsXIGwVOag6PBWs8kg=";
        url = "http://www.davisr.me/projects/rcu/";
      };
    in runCommand "${src-tarball.name}-unpacked" {} ''

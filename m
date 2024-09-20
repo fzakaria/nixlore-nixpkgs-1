@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] add support for building fully dm-verity protected images with systemd-repart
-Date: Fri, 20 Sep 2024 15:15:07 +0000
-Message-ID: <343252.rc1768801688@nixpkgs.nixlore.dev>
+Date: Fri, 20 Sep 2024 15:15:17 +0000
+Message-ID: <343252.rc1768801912@nixpkgs.nixlore.dev>
 In-Reply-To: <343252.rc1768768657@nixpkgs.nixlore.dev>
 References: <343252@nixpkgs.nixlore.dev> <343252.rc1768768657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343252#discussion_r1768801688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343252#discussion_r1768801912
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      type = lib.types.str;
 > +      default = "/EFI/Linux/${config.system.boot.loader.ukiFile}";
 
-_Ah_ !
+OK, let me test this, sorry.

@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuba: 0.8.3 -> 0.8.4
-Date: Fri, 20 Sep 2024 07:42:16 +0000
-Message-ID: <343161.merged.1726818136@nixpkgs.nixlore.dev>
-In-Reply-To: <343161@nixpkgs.nixlore.dev>
-References: <343161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker_27: 27.2.0 -> 27.3.0
+Date: Fri, 20 Sep 2024 07:44:37 +0000
+Message-ID: <343186.r2317514770@nixpkgs.nixlore.dev>
+In-Reply-To: <343186@nixpkgs.nixlore.dev>
+References: <343186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343161
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343186#pullrequestreview-2317514770
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c1ee3318dba9bf5b0c0f42f5a7ce32efe0b4a3b.
+Approved.
+
+LGTM 🐯
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>

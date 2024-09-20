@@ -1,17 +1,15 @@
-From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] draupnir: init at 2.0.0-beta.6
-Date: Fri, 20 Sep 2024 13:19:27 +0000
-Message-ID: <342893.rc1768604149@nixpkgs.nixlore.dev>
-In-Reply-To: <342893.patch.c9192412525c@nixpkgs.nixlore.dev>
-References: <342893@nixpkgs.nixlore.dev> <342893.patch.c9192412525c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_nix-serve:_unstable-2018-03-20_=E2=86=92_unstab?= =?utf-8?q?le-2024-09-17?=
+Date: Fri, 20 Sep 2024 13:41:46 +0000
+Message-ID: <342714.c2363768480@nixpkgs.nixlore.dev>
+In-Reply-To: <342714@nixpkgs.nixlore.dev>
+References: <342714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342893#discussion_r1768604149
-X-GitHub-Login: TheArcaneBrony
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342714#issuecomment-2363768480
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dr/draupnir/package-lock.json b/pkgs/by-name/dr/draupnir/package-lock.json
-
-IIRC vendored package-lock.json was why the Draupnir package was rewritten from scratch
+This will be broken due to the nix 2.24 revert :s

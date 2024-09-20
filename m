@@ -1,39 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "luochen1990" <luochen1990@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eigenmath: 3.27-unstable-2024-08-24 -> 3.27-unstable-2024-09-15
-Date: Fri, 20 Sep 2024 10:20:17 +0000
-Message-ID: <343228.patch.5ba4c6a06110@nixpkgs.nixlore.dev>
-In-Reply-To: <343228@nixpkgs.nixlore.dev>
-References: <343228@nixpkgs.nixlore.dev>
+Subject: cursor: MODULE_NOT_FOUND error
+Date: Fri, 20 Sep 2024 10:21:35 +0000
+Message-ID: <343229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343228/commits/5ba4c6a061100ebc16f26763c6ff5598deedfad6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343229
+X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/eigenmath/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/applications/science/math/eigenmath/default.nix b/pkgs/applications/science/math/eigenmath/default.nix
-index 00b69e03f1b8..8a3ff56e1f6b 100644
---- a/pkgs/applications/science/math/eigenmath/default.nix
-+++ b/pkgs/applications/science/math/eigenmath/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "eigenmath";
--  version = "3.27-unstable-2024-08-24";
-+  version = "3.27-unstable-2024-09-15";
- 
-   src = fetchFromGitHub {
-     owner = "georgeweigt";
-     repo = pname;
--    rev = "92ae1a3f9c9f6808f3faefa10ae66c0ff480dab2";
--    hash = "sha256-AHZ9p7yyYENHywNppsSTfaM3KFqpX5ehxfjPwocHv5Q=";
-+    rev = "ba00d77289f1c9ce64108b1bbcee02c71ce48633";
-+    hash = "sha256-yFzsMNVjQK64uQSfjQKC8LbdQu7/97hDolRMBc4Womc=";
-   };
- 
-   checkPhase = let emulator = stdenv.hostPlatform.emulator buildPackages; in ''
+1. A new installation of cursor report MODULE_NOT_FOUND error
+2. Vim mode cannot be enabled, no such option (not sure if 1 is the reason)
+3. Vim plugin from vscode should be auto enabled by cursor but also not working. (not sure if 1 is the reason)
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1.  new installation of cursor
+2.  import config from vscode (which has vim plugin enabled).
+3.  use `cursor .` to open a directory in terminal
+4.  the error message printed
+
+### Expected behavior
+
+No error message, and vim mode works correctly.
+
+### Screenshots
+
+![image](https://github.com/user-attachments/assets/34545430-0bc2-45bf-9b08-6e887017d124)
+
+### Notify maintainers
+
+@sarahec
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+
+- system: `"x86_64-linux"`
+- host os: `Linux 6.10.9-zen1, NixOS, 24.11 (Vicuna), 24.11.20240914.6ca042d`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.24.6`
+- nixpkgs: `/nix/store/cjz8w4dgc3rd2n3dqv5c208vygndjyba-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/343229

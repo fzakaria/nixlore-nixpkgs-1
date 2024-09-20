@@ -1,17 +1,27 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] python312Packages.web3: 6.5.0 -> 7.2.0
-Date: Fri, 20 Sep 2024 07:03:23 +0000
-Message-ID: <342749.c2362978291@nixpkgs.nixlore.dev>
-In-Reply-To: <342749@nixpkgs.nixlore.dev>
-References: <342749@nixpkgs.nixlore.dev>
+Date: Fri, 20 Sep 2024 07:09:06 +0000
+Message-ID: <342749.rc1768099206@nixpkgs.nixlore.dev>
+In-Reply-To: <342749.patch.ce8c7f66e9e2@nixpkgs.nixlore.dev>
+References: <342749@nixpkgs.nixlore.dev> <342749.patch.ce8c7f66e9e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342749#issuecomment-2362978291
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342749#discussion_r1768099206
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-great! fwiw I was struggling to get web3 related packages merged here: https://github.com/NixOS/nixpkgs/pull/337542/files
+> diff --git a/pkgs/development/python-modules/ckzg/default.nix b/pkgs/development/python-modules/ckzg/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    rev = "v${version}";
+> +    hash = "sha256-mpDVuAghIPplopr/mij9LSEjbVEwmZw3Agyp2DNBbNI=";
+> +    fetchSubmodules = true;
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    clang
+> +    setuptools
 
-I shall follow the progress of this one, instead.
+This one should be in `build-system`.

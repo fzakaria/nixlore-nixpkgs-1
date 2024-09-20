@@ -1,17 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minivmac: init at 2024.06.08
-Date: Fri, 20 Sep 2024 01:35:13 +0000
-Message-ID: <343034.c2362535459@nixpkgs.nixlore.dev>
-In-Reply-To: <343034@nixpkgs.nixlore.dev>
-References: <343034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tigerbeetle: 0.15.5 -> 0.16.2
+Date: Fri, 20 Sep 2024 01:38:08 +0000
+Message-ID: <342844.c2362538863@nixpkgs.nixlore.dev>
+In-Reply-To: <342844@nixpkgs.nixlore.dev>
+References: <342844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343034#issuecomment-2362535459
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342844#issuecomment-2362538863
+X-GitHub-Login: DanielSidhion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a canonical upstream here? I know that the original maintainer Paul C. Pratt has been inactive of late, but it seems like the GitHub repository this one is forked from has features that this WASM‐oriented fork doesn’t, and vice versa. Is this fork widely used outside of Infinite Mac?
-
-(I think it’s totally fine to package this regardless, but I’m just wondering if we should maybe append something to the name to make it clear that the provenance might not match what your expectation for “Mini vMac” is.)
+Just FYI on the delay for the review: I'm waiting for the previous PR to be [made available](https://nixpk.gs/pr-tracker.html?pr=332867) on nixos-unstable so there's a path to fully upgrade TB to 0.16.2 for anyone who might be using this out there (I can't know if there's anyone else using it out there, which is why I'm being safe only to a point of providing an upgrade path).

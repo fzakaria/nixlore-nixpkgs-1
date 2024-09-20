@@ -1,15 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Updating the Coq module autosubst
-Date: Fri, 20 Sep 2024 07:24:29 +0000
-Message-ID: <342990.c2363011738@nixpkgs.nixlore.dev>
-In-Reply-To: <342990@nixpkgs.nixlore.dev>
-References: <342990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-meta: 0.3.2 -> 0.4.0
+Date: Fri, 20 Sep 2024 07:25:50 +0000
+Message-ID: <342988.r2317476496@nixpkgs.nixlore.dev>
+In-Reply-To: <342988@nixpkgs.nixlore.dev>
+References: <342988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342990#issuecomment-2363011738
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342988#pullrequestreview-2317476496
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests running: https://github.com/coq-community/coq-nix-toolbox/pull/265
+Approved.
+
+LGTM but ofborg hasn't built it yet
+
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>

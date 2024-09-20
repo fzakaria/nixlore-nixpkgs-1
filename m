@@ -1,40 +1,51 @@
 From: "LuoChen" <luochen1990@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gimpPlugins.farbfeld: tidy up to fix nixd warnings
-Date: Fri, 20 Sep 2024 01:16:34 +0000
-Message-ID: <343155.patch.3af601064057@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] haskell-modules: tidy up to fix nixd warnings
+Date: Fri, 20 Sep 2024 01:16:35 +0000
+Message-ID: <343155.patch.975622598444@nixpkgs.nixlore.dev>
 In-Reply-To: <343155@nixpkgs.nixlore.dev>
 References: <343155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343155/commits/3af6010640572729fd4a85f6444ce5d176b2b62a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343155/commits/9756225984443721de35d645dd4e2035c7a9cc96
 X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/gimp/plugins/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/graphics/gimp/plugins/default.nix b/pkgs/applications/graphics/gimp/plugins/default.nix
-index 667a1d505751..f5c9266b571d 100644
---- a/pkgs/applications/graphics/gimp/plugins/default.nix
-+++ b/pkgs/applications/graphics/gimp/plugins/default.nix
-@@ -155,7 +155,7 @@ in
-     };
-   };
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 23139af6fda2..3abbd578e5c4 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -12,8 +12,8 @@
+ { pkgs, haskellLib }:
  
--  farbfeld = pluginDerivation rec {
-+  farbfeld = pluginDerivation {
-     pname = "farbfeld";
-     version = "unstable-2019-08-12";
+ let
+-  inherit (pkgs) fetchpatch fetchpatch2 lib;
+-  inherit (lib) throwIfNot versionOlder versions;
++  inherit (pkgs) fetchpatch lib;
++  inherit (lib) throwIfNot versionOlder;
+ in
  
-@@ -309,7 +309,7 @@ in
-     variant = "gimp";
-   };
+ with haskellLib;
+@@ -2649,7 +2649,7 @@ self: super: {
+       purescript =
+         lib.pipe
+           (super.purescript.overrideScope purescriptOverlay)
+-          ([
++          [
+             # https://github.com/purescript/purescript/pull/4547
+             (appendPatches [
+               (pkgs.fetchpatch {
+@@ -2668,7 +2668,7 @@ self: super: {
+             doJailbreak
+             # Generate shell completions
+             (self.generateOptparseApplicativeCompletions [ "purs" ])
+-          ]);
++          ];
  
--  gimplensfun = pluginDerivation rec {
-+  gimplensfun = pluginDerivation {
-     version = "unstable-2018-10-21";
-     pname = "gimplensfun";
- 
+       purenix =
+         lib.pipe

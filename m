@@ -1,15 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] way-shell: init package and module
-Date: Fri, 20 Sep 2024 16:26:56 +0000
-Message-ID: <343051.c2364094595@nixpkgs.nixlore.dev>
-In-Reply-To: <343051@nixpkgs.nixlore.dev>
-References: <343051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libssh: 0.10.6 -> 0.11.1
+Date: Fri, 20 Sep 2024 16:38:13 +0000
+Message-ID: <342941.merged.1726850293@nixpkgs.nixlore.dev>
+In-Reply-To: <342941@nixpkgs.nixlore.dev>
+References: <342941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343051#issuecomment-2364094595
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342941
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for letting  me know, I'll bump the package version shortly.
+Merged into staging as 6d03e8ca7a2441532351151d0aa364436cbb09b3.

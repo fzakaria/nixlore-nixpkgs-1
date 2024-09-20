@@ -1,28 +1,43 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slackdump: init at 2.5.11
-Date: Fri, 20 Sep 2024 03:41:10 +0000
-Message-ID: <343156.rc1767906636@nixpkgs.nixlore.dev>
-In-Reply-To: <343156.rc1767864039@nixpkgs.nixlore.dev>
-References: <343156@nixpkgs.nixlore.dev> <343156.rc1767864039@nixpkgs.nixlore.dev>
+Subject: sunshine: Missing amd and intel gpu encoding deps
+Date: Fri, 20 Sep 2024 03:42:03 +0000
+Message-ID: <343169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343156#discussion_r1767906636
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343169
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sl/slackdump/package.nix b/pkgs/by-name/sl/slackdump/package.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  };
-> +
-> +  vendorHash = "sha256-6GVXzaJ5Lrt4fF0c9cbx6AqpgCwlYgKf6jUJkUyxc0s=";
-> +
-> +  meta = {
-> +    homepage = "https://github.com/rusq/slackdump";
-> +    changelog = "https://github.com/rusq/slackdump/releases/tag/v${version}";
-> +    description = "Save or export your private and public Slack messages, threads, files, and users locally without admin privileges.";
+### Describe the bug
+sunshine is built with an override for cuda but not for amd or intel
 
-Is one of them the main program?
-Anyway, the description needs to be changed.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Try to encode on amd, fails
+
+### Expected behavior
+For at least rocm/amd support to be added
+
+### Additional context
+[arch example of needed deps](https://github.com/LizardByte/Sunshine/blob/f68de7da934285ebaa4cde24ad1db7ad77a2c300/packaging/linux/Arch/PKGBUILD#L47)
+
+### Notify maintainers
+@devusb
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/343169

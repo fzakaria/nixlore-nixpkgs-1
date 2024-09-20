@@ -1,24 +1,27 @@
-From: "mapperfr" <mapperfr@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.earcut: init at 1.1.5
-Date: Fri, 20 Sep 2024 13:33:13 +0000
-Message-ID: <343101.rc1768627212@nixpkgs.nixlore.dev>
-In-Reply-To: <343101.rc1767605068@nixpkgs.nixlore.dev>
-References: <343101@nixpkgs.nixlore.dev> <343101.rc1767605068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xen: remove `stubdomains` #TODO note
+Date: Fri, 20 Sep 2024 13:36:22 +0000
+Message-ID: <343111.rc1768631323@nixpkgs.nixlore.dev>
+In-Reply-To: <343111.rc1768572061@nixpkgs.nixlore.dev>
+References: <343111@nixpkgs.nixlore.dev> <343111.rc1768572061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343101#discussion_r1768627212
-X-GitHub-Login: mapperfr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343111#discussion_r1768631323
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/earcut/default.nix b/pkgs/development/python-modules/earcut/default.nix
-> @@ -0,0 +1,40 @@
-> +{
-> +  yq-go,
-> +  lib,
-> +  numpy,
-> +  fetchPypi,
-> +  runCommand,
+> diff --git a/pkgs/applications/virtualization/xen/generic/default.nix b/pkgs/applications/virtualization/xen/generic/default.nix
+> @@ -220,6 +235,56 @@ let
+> [...]
+> +    {
+> +      gmp = extFile "gmp" ".tar.bz2";
+> +      lwip = extFile "lwip" ".tar.gz";
+> +      newlib = extFile "newlib" ".tar.gz";
+> +      pciutils = extFile "pciutils" ".tar.bz2";
+> +      polarssl = extFile "polarssl" "-gpl.tgz";
+> +      tpm_emulator = extFile "tpm_emulator" ".tar.gz";
+> +      zlib = extFile "zlib" ".tar.gz";
 
-done
+Thanks for the detailed explanation! Having to bundle these old library versions for their bespoke system build system sucks but it sounds like it’s unavoidable at least for now if we want to package MiniOS. However, if it’s deprecated and being replaced, then I might prefer to dodge this ugliness by skipping packaging it altogether in favour of the newer stuff, as long as nothing like Qubes actually needs it.

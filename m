@@ -1,27 +1,19 @@
-From: "mapperfr" <mapperfr@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.earcut: init at 1.1.5
-Date: Fri, 20 Sep 2024 15:14:13 +0000
-Message-ID: <343101.rc1768800660@nixpkgs.nixlore.dev>
-In-Reply-To: <343101.rc1767604017@nixpkgs.nixlore.dev>
-References: <343101@nixpkgs.nixlore.dev> <343101.rc1767604017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add support for building fully dm-verity protected images with systemd-repart
+Date: Fri, 20 Sep 2024 15:14:50 +0000
+Message-ID: <343252.r2318584696@nixpkgs.nixlore.dev>
+In-Reply-To: <343252@nixpkgs.nixlore.dev>
+References: <343252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343101#discussion_r1768800660
-X-GitHub-Login: mapperfr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343252#pullrequestreview-2318584696
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/earcut/default.nix b/pkgs/development/python-modules/earcut/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    numpy
-> +  ];
-> +
-> +  pythonImportsCheck = [ "earcut" ];
-> +
-> +  meta = with lib; {
-> +    description = "A pure Python port of the earcut JS triangulation library";
-> +    homepage = "https://pypi.org/project/earcut/";
+There's an infrec architectural loop.
 
-WIP
+If you are using image repart to create an ESP with a UKI reference, the intermediate image will reference that UKI reference which is overriden to point to the new UKI _with_ the intermediate image reference.
+
+Causing an infinite recursion. I am not sure what is the easiest here.

@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "DrakeTDL" <DrakeTDL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_betterbird_115.9_=E2=86=92_115.12?=
-Date: Thu, 19 Sep 2024 23:08:15 +0000
-Message-ID: <323169.closed.1726787295@nixpkgs.nixlore.dev>
-In-Reply-To: <323169@nixpkgs.nixlore.dev>
-References: <323169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stash: refactor; 0.25.1 -> 0.27.2; nixos/stash: init
+Date: Fri, 20 Sep 2024 20:49:04 +0000
+Message-ID: <323231.c2364596924@nixpkgs.nixlore.dev>
+In-Reply-To: <323231@nixpkgs.nixlore.dev>
+References: <323231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323169
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323231#issuecomment-2364596924
+X-GitHub-Login: DrakeTDL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> Please familiarize yourself with the contributing guide https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md especially on how to name commits. It is appreciated that you try to do tiny commits but probably some of those 24 commits could be combined to make this PR not look as daunting.
+
+@SuperSandro2000 
+Squashed those commits into the first 4.
+Should I also squash the update commit into the refactor commit or is it okay as is?

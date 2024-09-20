@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] steam: decimate
-Date: Fri, 20 Sep 2024 05:59:03 +0000
-Message-ID: <341219.c2362889319@nixpkgs.nixlore.dev>
-In-Reply-To: <341219@nixpkgs.nixlore.dev>
-References: <341219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.eth-account: 0.9.0 -> 0.13.3
+Date: Fri, 20 Sep 2024 07:01:29 +0000
+Message-ID: <341210.c2362975437@nixpkgs.nixlore.dev>
+In-Reply-To: <341210@nixpkgs.nixlore.dev>
+References: <341210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341219#issuecomment-2362889319
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341210#issuecomment-2362975437
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixfmt'ed the hacked up buildenv so CI can stop being red and scary.
+now we have also this: https://github.com/NixOS/nixpkgs/pull/342749/files

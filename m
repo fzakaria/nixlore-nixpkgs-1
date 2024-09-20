@@ -1,27 +1,26 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] python312Packages.web3: 6.5.0 -> 7.2.0
-Date: Fri, 20 Sep 2024 07:16:04 +0000
-Message-ID: <342749.rc1768107396@nixpkgs.nixlore.dev>
-In-Reply-To: <342749.patch.47928916be70@nixpkgs.nixlore.dev>
-References: <342749@nixpkgs.nixlore.dev> <342749.patch.47928916be70@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Doc: init stdenv.mkDerivation doc-comment
+Date: Fri, 20 Sep 2024 07:16:50 +0000
+Message-ID: <343031.rc1768108353@nixpkgs.nixlore.dev>
+In-Reply-To: <343031.rc1767576572@nixpkgs.nixlore.dev>
+References: <343031@nixpkgs.nixlore.dev> <343031.rc1767576572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342749#discussion_r1768107396
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343031#discussion_r1768108353
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/eth-hash/default.nix b/pkgs/development/python-modules/eth-hash/default.nix
-> @@ -1,41 +1,50 @@
-> [...]
-> -  version = "0.5.2";
-> -  format = "setuptools";
-> -  disabled = pythonOlder "3.5";
-> +  version = "0.7.0";
-> +
-> +  pyproject = true;
-> +
-> +  disabled = pythonOlder "3.8";
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -42,6 +42,17 @@ let
+>    inherit (import ../../build-support/lib/cmake.nix { inherit lib stdenv; }) makeCMakeFlags;
+>    inherit (import ../../build-support/lib/meson.nix { inherit lib stdenv; }) makeMesonFlags;
+>  
+> +  /**
+> +    This function returns a derivation.
 
-Why the unnecessary whitespace change?
+@roberth Feedback appreciated :heart: 
+The only issue here is that the term `package attribute set` is vague and not defined anywhere. (At least i couldn't find it)
+
+I now just made a first approach that we can use to iterate on and move it into the glossary once it exists.

@@ -1,31 +1,51 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "paumr" <paumr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux_4_19: drop
-Date: Fri, 20 Sep 2024 16:38:48 +0000
-Message-ID: <343283.c2364113429@nixpkgs.nixlore.dev>
-In-Reply-To: <343283@nixpkgs.nixlore.dev>
-References: <343283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] archi: bugfix - added missing glib
+Date: Fri, 20 Sep 2024 16:39:03 +0000
+Message-ID: <343300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343283#issuecomment-2364113429
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343300
+X-GitHub-Login: paumr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`linuxKernel.packages.linux_5_10.pktgen` fails due to:
-```
-pktgen> FAILED: app/pktgen.p/pktgen-arp.c.o
-pktgen> gcc -Iapp/pktgen.p -Iapp -I../app -Ilib/common -I../lib/common -Ilib/utils -I../lib/utils -Ilib/vec -I../lib/vec -Ilib/plugin -I../lib/plugin -Ilib/cli -I../lib/cli -Ilib/lua -I../lib/lua -I/nix/store/kva1f093lwlncwl2cvvj7b6cln3qv7cs-dpdk-23.11/include -I/nix/store/hy6ywqyzl6biizivil31isdpb5xrv12v-libbsd-0.12.2-dev/include -I/nix/store/k1laas1kx62kdmlnhnmqmandb8i0wiin-numactl-2.0.18-dev/include -I/nix/store/z50i62qdg6d8l234n1pfsbajq6ig3jih-libpcap-1.10.4/include -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wextra -Wpedantic -Werror -DALLOW_EXPERIMENTAL_API -D_GNU_SOURCE -Wno-pedantic -Wno-format-truncation -pthread -include rte_config.h -march=armv8-a+crc -moutline-atomics '-D__PROJECT_VERSION="23.10.0"' -MD -MQ app/pktgen.p/pktgen-arp.c.o -MF app/pktgen.p/pktgen-arp.c.o.d -o app/pktgen.p/pktgen-arp.c.o -c ../app/pktgen-arp.c
-pktgen> In file included from /nix/store/970mrbrvg7gnbhgm59smc2vmc5wv91s3-glibc-2.39-52-dev/include/string.h:548,
-pktgen>                  from ../lib/cli/cli_scrn.h:22,
-pktgen>                  from ../app/pktgen-arp.c:9:
-pktgen> In function 'memcpy',
-pktgen>     inlined from 'pktgen_process_arp' at ../app/pktgen-arp.c:146:17:
-pktgen> /nix/store/970mrbrvg7gnbhgm59smc2vmc5wv91s3-glibc-2.39-52-dev/include/bits/string_fortified.h:29:10: error: argument 1 null where non-null expected [-Werror=nonnull]
-pktgen>    29 |   return __builtin___memcpy_chk (__dest, __src, __len,
-pktgen>       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-pktgen>    30 |                                  __glibc_objsize0 (__dest));
-pktgen>       |                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~
-pktgen> /nix/store/970mrbrvg7gnbhgm59smc2vmc5wv91s3-glibc-2.39-52-dev/include/bits/string_fortified.h:29:10: note: in a call to built-in function '__builtin_memcpy'
-pktgen> cc1: all warnings being treated as errors
-```
+fixes #343272
+
+## Description of changes
+
+This fix is required for the software to start correctly - currently the package is broken!
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/343300
+base-commit: 930dee9882d3a3e89b9cdc76cb9c2ab3fb4b52fa

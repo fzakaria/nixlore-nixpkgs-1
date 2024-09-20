@@ -1,15 +1,17 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.simple-dftd3: 1.1.0 -> 1.1.1
-Date: Fri, 20 Sep 2024 00:02:45 +0000
-Message-ID: <343069.closed.1726790565@nixpkgs.nixlore.dev>
-In-Reply-To: <343069@nixpkgs.nixlore.dev>
-References: <343069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] default-gcc-version: Remove conditional for vc4 and relibc
+Date: Fri, 20 Sep 2024 00:02:52 +0000
+Message-ID: <343146.r2316927902@nixpkgs.nixlore.dev>
+In-Reply-To: <343146@nixpkgs.nixlore.dev>
+References: <343146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343069
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343146#pullrequestreview-2316927902
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

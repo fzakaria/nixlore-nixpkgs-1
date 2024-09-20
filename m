@@ -1,15 +1,27 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildDartApplication: include dart SDK builder by default
-Date: Fri, 20 Sep 2024 20:24:57 +0000
-Message-ID: <343337.c2364565787@nixpkgs.nixlore.dev>
-In-Reply-To: <343337@nixpkgs.nixlore.dev>
-References: <343337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.elpi: use release tarball
+Date: Fri, 20 Sep 2024 20:25:35 +0000
+Message-ID: <343266.rc1769216064@nixpkgs.nixlore.dev>
+In-Reply-To: <343266.rc1768603061@nixpkgs.nixlore.dev>
+References: <343266@nixpkgs.nixlore.dev> <343266.rc1768603061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343337#issuecomment-2364565787
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343266#discussion_r1769216064
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, you'd just keep Flutter's.
+> diff --git a/pkgs/development/ocaml-modules/elpi/default.nix b/pkgs/development/ocaml-modules/elpi/default.nix
+> @@ -7,41 +8,41 @@
+> [...]
+> -    else if lib.versionAtLeast ocaml.version "4.07" then "1.15.2" else "1.14.1"
+> +    else "1.15.2"
+>  }:
+>  
+>  let p5 = camlp5; in
+>  let camlp5 = p5.override { legacy = true; }; in
+>  
+> -let fetched = coqPackages.metaFetch ({
+
+Thanks. Cherry-picked to this branch.

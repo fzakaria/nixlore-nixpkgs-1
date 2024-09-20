@@ -1,18 +1,20 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] luaPackages/vimPlugins: update on 2024-09-16
-Date: Fri, 20 Sep 2024 13:11:15 +0000
-Message-ID: <342196.c2363706554@nixpkgs.nixlore.dev>
+Date: Fri, 20 Sep 2024 13:40:41 +0000
+Message-ID: <342196.c2363766199@nixpkgs.nixlore.dev>
 In-Reply-To: <342196@nixpkgs.nixlore.dev>
 References: <342196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342196#issuecomment-2363706554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342196#issuecomment-2363766199
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 342196` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Failures I saw were due to already broken dependencies on master. `deno` and `botan`
+
+Result of `nixpkgs-review pr 342196` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   21 packages marked as broken and skipped:
 
@@ -38,7 +40,19 @@ Result of `nixpkgs-review pr 342196` run on aarch64-darwin [1](https://github.co
 - luajitPackages.digestif
 - luajitPackages.neotest
 
-  374 packages built:
+  9 packages failed to build:
+
+- rehex
+- vimPlugins.ddc-filter-matcher_head
+- vimPlugins.ddc-filter-sorter_rank
+- vimPlugins.ddc-source-lsp
+- vimPlugins.ddc-ui-native
+- vimPlugins.ddc-ui-pum
+- vimPlugins.ddc-vim
+- vimPlugins.denops-vim
+- vimPlugins.vim-pluto
+
+  365 packages built:
 
 - knot-resolver
 - knot-resolver.dev
@@ -211,7 +225,6 @@ Result of `nixpkgs-review pr 342196` run on aarch64-darwin [1](https://github.co
 - mpvScripts.mpv-webm
 - nelua
 - nvimpager
-- rehex
 - vimPlugins.ChatGPT-nvim
 - vimPlugins.CopilotChat-nvim
 - vimPlugins.LeaderF
@@ -250,13 +263,6 @@ Result of `nixpkgs-review pr 342196` run on aarch64-darwin [1](https://github.co
 - vimPlugins.crates-nvim
 - vimPlugins.csharpls-extended-lsp-nvim
 - vimPlugins.cyberdream-nvim
-- vimPlugins.ddc-filter-matcher_head
-- vimPlugins.ddc-filter-sorter_rank
-- vimPlugins.ddc-source-lsp
-- vimPlugins.ddc-ui-native
-- vimPlugins.ddc-ui-pum
-- vimPlugins.ddc-vim
-- vimPlugins.denops-vim
 - vimPlugins.diagram-nvim
 - vimPlugins.diffview-nvim
 - vimPlugins.executor-nvim
@@ -401,7 +407,6 @@ Result of `nixpkgs-review pr 342196` run on aarch64-darwin [1](https://github.co
 - vimPlugins.vim-html-template-literals
 - vimPlugins.vim-matchup
 - vimPlugins.vim-pets
-- vimPlugins.vim-pluto
 - vimPlugins.vim-puppet
 - vimPlugins.vim-shellcheck
 - vimPlugins.vim-tmux-navigator

@@ -1,15 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] top-level/release-haskell.nix: add jobs for cross compiled GHCs
-Date: Fri, 20 Sep 2024 14:24:35 +0000
-Message-ID: <343012.merged.1726842275@nixpkgs.nixlore.dev>
-In-Reply-To: <343012@nixpkgs.nixlore.dev>
-References: <343012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.flax: 0.8.5 -> 0.9.0
+Date: Fri, 20 Sep 2024 14:34:34 +0000
+Message-ID: <342970.rc1768741444@nixpkgs.nixlore.dev>
+In-Reply-To: <342970.rc1767709088@nixpkgs.nixlore.dev>
+References: <342970@nixpkgs.nixlore.dev> <342970.rc1767709088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343012
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342970#discussion_r1768741444
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as f3f40a16c748534cead9acea568aac46b4005611.
+> diff --git a/pkgs/development/python-modules/treescope/default.nix b/pkgs/development/python-modules/treescope/default.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +
+> +  nativeCheckInputs = [
+> +    absl-py
+> +    jax
+> +    jaxlib
+> +    pytestCheckHook
+> +    torch
+> +  ] ++ optional-dependencies.test;
+
+Fixed.

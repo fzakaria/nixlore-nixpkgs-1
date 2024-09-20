@@ -1,38 +1,50 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chickenPackages.chickenEggs.webview: repair
-Date: Fri, 20 Sep 2024 15:25:51 +0000
-Message-ID: <343291.patch.e51ed7ef17f0@nixpkgs.nixlore.dev>
-In-Reply-To: <343291@nixpkgs.nixlore.dev>
-References: <343291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bitbucket-cli: init at 1.0.0
+Date: Fri, 20 Sep 2024 15:26:35 +0000
+Message-ID: <343292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343291/commits/e51ed7ef17f0c9b53010a9acac9711981e8f1078
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343292
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/chicken/5/overrides.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/development/compilers/chicken/5/overrides.nix b/pkgs/development/compilers/chicken/5/overrides.nix
-index b132036bbae4..60518c6ada0e 100644
---- a/pkgs/development/compilers/chicken/5/overrides.nix
-+++ b/pkgs/development/compilers/chicken/5/overrides.nix
-@@ -132,6 +132,7 @@ in
-       addToNativeBuildInputs pkgs.taglib old
-     );
-   uuid-lib = addToBuildInputs pkgs.libuuid;
-+  webview = addToBuildInputsWithPkgConfig pkgs.webkitgtk;
-   ws-client = addToBuildInputs pkgs.zlib;
-   xlib = addToPropagatedBuildInputs pkgs.xorg.libX11;
-   yaml = addToBuildInputs pkgs.libyaml;
-@@ -224,7 +225,6 @@ in
-   svn-client = broken;
-   system = broken;
-   tokyocabinet = broken;
--  webview = broken;
- 
-   # mark broken darwin
- 
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+  - I've been using this binary in a (private) flake for some time and decided to upstream it now.
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+NOTE: Upstream tests are are using internal credentials, hence disabled.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/343292
+base-commit: 3db11314908c41fcb4734a948a2a340c9c92ee68

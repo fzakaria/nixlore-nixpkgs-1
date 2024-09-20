@@ -1,13 +1,13 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ocamlPackages.elpi: use release tarball
-Date: Fri, 20 Sep 2024 14:05:35 +0000
-Message-ID: <343266.rc1768691559@nixpkgs.nixlore.dev>
+Date: Fri, 20 Sep 2024 14:06:35 +0000
+Message-ID: <343266.rc1768696534@nixpkgs.nixlore.dev>
 In-Reply-To: <343266.rc1768603061@nixpkgs.nixlore.dev>
 References: <343266@nixpkgs.nixlore.dev> <343266.rc1768603061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343266#discussion_r1768691559
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343266#discussion_r1768696534
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > -let fetched = coqPackages.metaFetch ({
 
-Still my patch worked... @vbgl what am I doing wrong?
-[redacted]
+I use `fetchurl` when you probably use `fetchzip`?

@@ -1,108 +1,74 @@
-From: "Pascal Bach" <pascal.bach@nextrem.ch>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.colbert-ai: init at 0.2.21
-Date: Fri, 20 Sep 2024 08:11:03 +0000
-Message-ID: <343205.patch.1adf6de480f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] open-webui: 0.3.21 -> 0.3.28
+Date: Fri, 20 Sep 2024 08:11:04 +0000
+Message-ID: <343205.patch.71e4edb8cba4@nixpkgs.nixlore.dev>
 In-Reply-To: <343205@nixpkgs.nixlore.dev>
 References: <343205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343205/commits/1adf6de480f4aa181b6115eadea907352cf91d9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343205/commits/71e4edb8cba49a6242b0c353774a16b051cb738c
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/colbert-ai/default.nix     | 69 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 71 insertions(+)
- create mode 100644 pkgs/development/python-modules/colbert-ai/default.nix
+Diff: https://github.com/open-webui/open-webui/compare/refs/tags/v0.3.21...0.3.28
 
-diff --git a/pkgs/development/python-modules/colbert-ai/default.nix b/pkgs/development/python-modules/colbert-ai/default.nix
-new file mode 100644
-index 000000000000..a7d707d38370
---- /dev/null
-+++ b/pkgs/development/python-modules/colbert-ai/default.nix
-@@ -0,0 +1,69 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-+  bitarray,
-+  datasets,
-+  flask,
-+  python-dotenv,
-+  ninja,
-+  scipy,
-+  tqdm,
-+  transformers,
-+  ujson,
-+  gitpython,
-+  torch,
-+  faiss,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "colbert-ai";
-+  version = "0.2.21";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit version;
-+    pname = "colbert_ai";
-+    hash = "sha256-qNb9tOInLysI7Tf45QlgchYNhBXR5AWFdRiYt35iW6s=";
-+  };
-+
-+  pythonRemoveDeps = [ "git-python" ];
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-+    bitarray
-+    datasets
-+    faiss
-+    flask
-+    gitpython
-+    python-dotenv
-+    ninja
-+    scipy
-+    torch
-+    tqdm
-+    transformers
-+    ujson
-+  ];
-+
-+  pythonImportsCheck = [ "colbert" ];
-+
-+  # There is no tests
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Fast and accurate retrieval model, enabling scalable BERT-based search over large text collections in tens of milliseconds";
-+    homepage = "https://github.com/stanford-futuredata/ColBERT";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      bachp
-+    ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 386d2d8be17f..99283daaa3b2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2436,6 +2436,8 @@ self: super: with self; {
+Changelog:
+  - https://github.com/open-webui/open-webui/blob/refs/tags/v0.3.22/CHANGELOG.md
+  - https://github.com/open-webui/open-webui/blob/refs/tags/v0.3.23/CHANGELOG.md
+  - https://github.com/open-webui/open-webui/blob/refs/tags/v0.3.24/CHANGELOG.md
+  - https://github.com/open-webui/open-webui/blob/refs/tags/v0.3.25/CHANGELOG.md
+  - https://github.com/open-webui/open-webui/blob/refs/tags/v0.3.26/CHANGELOG.md
+  - https://github.com/open-webui/open-webui/blob/refs/tags/v0.3.27/CHANGELOG.md
+  - https://github.com/open-webui/open-webui/blob/refs/tags/v0.3.28/CHANGELOG.md
+---
+ pkgs/by-name/op/open-webui/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
+index 4669146115d5..5616395cfd9d 100644
+--- a/pkgs/by-name/op/open-webui/package.nix
++++ b/pkgs/by-name/op/open-webui/package.nix
+@@ -7,19 +7,19 @@
+ }:
+ let
+   pname = "open-webui";
+-  version = "0.3.21";
++  version = "0.3.28";
  
-   colander = callPackage ../development/python-modules/colander { };
+   src = fetchFromGitHub {
+     owner = "open-webui";
+     repo = "open-webui";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-b+r+nEv+9IM56KkCi9tZqnEbyCX69mFhp0Be5/9lR9c=";
++    hash = "sha256-DjwHylu6ke74dxPuMDbLMrfWL9yvmh4W8QGyLzzUZVg=";
+   };
  
-+  colbert-ai = callPackage ../development/python-modules/colbert-ai { };
-+
-   collections-extended = callPackage ../development/python-modules/collections-extended { };
+   frontend = buildNpmPackage {
+     inherit pname version src;
  
-   collidoscope = callPackage ../development/python-modules/collidoscope { };
+-    npmDepsHash = "sha256-LH07LzYZpVzRAvkjoTgt7LJdXZZoDMt//ZAl30z7AHw=";
++    npmDepsHash = "sha256-AWKIqijjTKJJFOzFIcSas+cAq0mZSsYGsVNpk2yQ4ZE=";
+ 
+     # Disabling `pyodide:fetch` as it downloads packages during `buildPhase`
+     # Until this is solved, running python packages from the browser will not work.
+@@ -76,8 +76,10 @@ python3.pkgs.buildPythonApplication rec {
+     black
+     boto3
+     chromadb
++    colbert-ai
+     docx2txt
+     duckduckgo-search
++    einops
+     extract-msg
+     fake-useragent
+     fastapi
+@@ -103,6 +105,7 @@ python3.pkgs.buildPythonApplication rec {
+     psycopg2
+     pydub
+     pyjwt
++    pymilvus
+     pymongo
+     pymysql
+     pypandoc

@@ -1,17 +1,15 @@
-From: "Rutherther" <Rutherther@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-meta: 0.3.2 -> 0.4.0
-Date: Fri, 20 Sep 2024 09:43:33 +0000
-Message-ID: <342988.r2317781638@nixpkgs.nixlore.dev>
-In-Reply-To: <342988@nixpkgs.nixlore.dev>
-References: <342988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Updating the Coq module autosubst
+Date: Fri, 20 Sep 2024 09:49:34 +0000
+Message-ID: <342990.merged.1726825774@nixpkgs.nixlore.dev>
+In-Reply-To: <342990@nixpkgs.nixlore.dev>
+References: <342990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342988#pullrequestreview-2317781638
-X-GitHub-Login: Rutherther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342990
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Rutherther <Rutherther@users.noreply.github.com>
+Merged into master as ab606452c41865b9037836cd1d822a9270a992c8.

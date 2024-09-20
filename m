@@ -1,17 +1,26 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update request: nix 2.18.5 -> 2.24.7
-Date: Fri, 20 Sep 2024 06:04:47 +0000
-Message-ID: <343147.c2362897467@nixpkgs.nixlore.dev>
-In-Reply-To: <343147@nixpkgs.nixlore.dev>
-References: <343147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.azure-mgmt-cosmosdb: 9.5.1 -> 9.6.0
+Date: Fri, 20 Sep 2024 06:05:37 +0000
+Message-ID: <343136.c2362898511@nixpkgs.nixlore.dev>
+In-Reply-To: <343136@nixpkgs.nixlore.dev>
+References: <343136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343147#issuecomment-2362897467
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343136#issuecomment-2362898511
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @MisileLab It will be updated when the problem was solved. I don't think an issue here is helpful. Update request is for the package which is out-of-dated for so long.
+Result of `nixpkgs-review pr 343136` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-That issue is fixed, that's why I opened issue.
+  8 packages built:
+
+- azure-cli
+- azure-cli.dist
+- prowler
+- prowler.dist
+- python311Packages.azure-mgmt-cosmosdb
+- python311Packages.azure-mgmt-cosmosdb.dist
+- python312Packages.azure-mgmt-cosmosdb
+- python312Packages.azure-mgmt-cosmosdb.dist

@@ -1,41 +1,34 @@
-From: "rollf" <rollf@users.noreply.github.com>
+From: "YarekTyshchenko" <YarekTyshchenko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nextflow: 22.10.6 -> 24.08.0-edge + remove buildFHSEnv + compile from source + add tests
-Date: Fri, 20 Sep 2024 11:18:34 +0000
-Message-ID: <339197.c2363495060@nixpkgs.nixlore.dev>
-In-Reply-To: <339197@nixpkgs.nixlore.dev>
-References: <339197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cato-client: init at 5.2.1.1, nixos/cato-client: init
+Date: Fri, 20 Sep 2024 11:43:38 +0000
+Message-ID: <339533.c2363536052@nixpkgs.nixlore.dev>
+In-Reply-To: <339533@nixpkgs.nixlore.dev>
+References: <339533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339197#issuecomment-2363495060
-X-GitHub-Login: rollf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339533#issuecomment-2363536052
+X-GitHub-Login: YarekTyshchenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar I adressed your concerns. The `versionCheckHook` fails. I somehow need to provide the env var `HOME` or `NXF_HOME` (see [docs](https://www.nextflow.io/docs/latest/config.html), or [here](https://github.com/nextflow-io/nextflow/blob/33fab52d0c3080277a11090bad9d9f84932b21c6/nextflow#L20)). This is not possible IMHO with the hook. I tested setting up preVersionHook but the `env` anyway looses all environment variables. `nextflow` does not have another way other than using an env var. I don't see a mean to use the hook right now. Let me know what you think.
+> > One thing I haven't solved yet is the named pipes created in `/var/run/cato-sdp.*` are owned by root, they should probably be owned by a new `cato` group, so users don't need to run `cato-sdp` with root, or manually `chown` the pipes. Suggestions welcome, nay, pleaded for.
+>
+> For this I'd encourage writing a module that can leverage either some kind of systemd unit or systemd.tmpfiles to ensure proper permissions are set.
+>
+> EDIT: Since I see there is a systemd service, set `User=<USER>` and write a nixos module to create this user. You can find multiple examples of such behavior in many nixos modules.
 
-EDIT:
-```bash
-❯ env --chdir=/ --argv0=nextflow --ignore-environment /nix/store/2dhvjd654ymb2n7fwm4lfw5jgnianpdd-nextflow-24.08.0-edge/bin/nextflow
-mkdir: cannot create directory '/.nextflow': Permission denied
-Exception in thread "main" java.lang.ExceptionInInitializerError
-        at nextflow.cli.Launcher.init(Launcher.groovy:126)
-        at nextflow.cli.Launcher.<init>(Launcher.groovy:87)
-        at nextflow.cli.Launcher.main(Launcher.groovy:657)
-Caused by: java.lang.IllegalStateException: Cannot create path '/.nextflow' -- check file system access permission
-        at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:321)
-        at nextflow.Const.getHomeDir(Const.groovy:63)
-        at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:321)
-        at nextflow.Const.<clinit>(Const.groovy:47)
-        ... 3 more
+I have created a module. Tried to start the service with `User=cato-client`, but it needs permissions for `/var/log/cato-client.log` as well as to create the socket files in `/var/run/`. I don't have a way of overriding that, the service doesn't seem to have any options. I'd be cool if I could just run the whole think inside a fake `/`, but I'm not fussed having it running as root for now.
 
-```
-Groovy [code](https://github.com/nextflow-io/nextflow/blob/33fab52d0c3080277a11090bad9d9f84932b21c6/modules/nf-commons/src/main/nextflow/Const.groovy#L63)
-
-EDIT: for future reference:
+Are the paths correct now that it's a module? I notice that If I include it like this in my `/etc/nixos/configuration.nix` it doesn't install the other binary that I need, `cato-sdp` to enable the tunnel, and login with an account:
 ```nix
-# TODO: Set NXF_HOME=$TMPDIR or similar.
-nativeInstallCheckInputs = [ versionCheckHook ];
-doInstallCheck = true;
+{ config, lib, pkgs, ... }:
 
+{
+  imports = [ /home/yarek/Play/nixpkgs/pkgs/by-name/ca/cato-client/package.nix ];
+
+  services.cato-client.enable = true;
+  # ...
+}
 ```
+Should I have a line that installs it into systemPackages somewhere inside the `cfg.enable` bit?

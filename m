@@ -1,39 +1,31 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] protonvpn-gui: 4.4.4 -> 4.6.0
-Date: Fri, 20 Sep 2024 12:24:08 +0000
-Message-ID: <343204.c2363604446@nixpkgs.nixlore.dev>
-In-Reply-To: <343204@nixpkgs.nixlore.dev>
-References: <343204@nixpkgs.nixlore.dev>
+Subject: Re: sunshine: Missing amd and intel gpu encoding deps
+Date: Fri, 20 Sep 2024 12:24:35 +0000
+Message-ID: <343169.c2363605194@nixpkgs.nixlore.dev>
+In-Reply-To: <343169@nixpkgs.nixlore.dev>
+References: <343169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343204#issuecomment-2363604446
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343169#issuecomment-2363605194
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is some issue when running all updated packages together and only using wireguard:
-```
-2024-09-20T12:22:23.944299 | asyncio:1820 | ERROR | Exception in callback AgentListener._on_background_task_stopped(<Task finishe...net failed.')>)
-handle: <Handle AgentListener._on_background_task_stopped(<Task finishe...net failed.')>)>
-Traceback (most recent call last):
-  File "/nix/store/wlnlykpg9pwb0zxiv2m12slm65p21sra-python3.12-proton-vpn-network-manager-0.6.3/lib/python3.12/site-packages/proton/vpn/backend/linux/networkmanager/protocol/wireguard/local_agent/fallback_local_agent.py", line 129, in connect
-    return await loop.run_in_executor(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-TimeoutError: timed out
+@Redhawk18 what issues are you running into? I exclusively use Sunshine with AMD + VAAPI -- works out of the box with the [module](https://search.nixos.org/options?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=sunshine). These are the log lines I see at startup.
 
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "/nix/store/h3i0acpmr8mrjx07519xxmidv8mpax4y-python3-3.12.5/lib/python3.12/asyncio/events.py", line 88, in _run
-    self._context.run(self._callback, *self._args)
-  File "/nix/store/wlnlykpg9pwb0zxiv2m12slm65p21sra-python3.12-proton-vpn-network-manager-0.6.3/lib/python3.12/site-packages/proton/vpn/backend/linux/networkmanager/protocol/wireguard/local_agent/listener.py", line 130, in _on_background_task_stopped
-    background_task.result()
-  File "/nix/store/wlnlykpg9pwb0zxiv2m12slm65p21sra-python3.12-proton-vpn-network-manager-0.6.3/lib/python3.12/site-packages/proton/vpn/backend/linux/networkmanager/protocol/wireguard/local_agent/listener.py", line 72, in _run_in_background
-    self._connection = await self._connector.connect(domain, credentials)
-                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/wlnlykpg9pwb0zxiv2m12slm65p21sra-python3.12-proton-vpn-network-manager-0.6.3/lib/python3.12/site-packages/proton/vpn/backend/linux/networkmanager/protocol/wireguard/local_agent/fallback_local_agent.py", line 133, in connect
-    raise LocalAgentError(
-proton.vpn.backend.linux.networkmanager.protocol.wireguard.local_agent.fallback_local_agent.LocalAgentError: Local agent connection to node-de-19.protonvpn.net failed.
 ```
-A new (partial) rust-module with python-bindings got released here - so I guess we need this one for the update as well: https://github.com/ProtonVPN/python-proton-vpn-local-agent
+[2024:09:20:07:16:19]: Info: 
+[2024:09:20:07:16:19]: Info: // Ignore any errors mentioned above, they are not relevant. //
+[2024:09:20:07:16:19]: Info: 
+[2024:09:20:07:16:19]: Info: Found H.264 encoder: h264_vaapi [vaapi]
+[2024:09:20:07:16:19]: Info: Found HEVC encoder: hevc_vaapi [vaapi]
+[2024:09:20:07:16:19]: Info: Found AV1 encoder: av1_vaapi [vaapi]
+[2024:09:20:07:16:19]: Info: Configuration UI available at [https://localhost:47990]
+[2024:09:20:07:16:19]: Info: Adding avahi service Sunshine
+[2024:09:20:07:16:20]: Info: Avahi service Sunshine successfully established.
+```
+
+For what it's worth, the module should not be required -- if I remember correctly `CAP_SYS_ADMIN` may be required for Wayland, but I think it worked using VAAPI on xorg without it.
+
+Certainly possible that there could be some idiosyncrasy of my config that makes this work, but would be surprised -- running Plasma 6 on Wayland, nothing too weird.

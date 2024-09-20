@@ -1,840 +1,406 @@
-From: =?utf-8?q?Viorel-C=C4=83t=C4=83lin_R=C4=83pi=C8=9Beanu?= <rapiteanu.catalin@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] protonvpn-gui: 4.4.4 -> 4.6.0, deprecate obsolete dependencies
-Date: Fri, 20 Sep 2024 08:09:15 +0000
-Message-ID: <343204.patch.74cdad8aa811@nixpkgs.nixlore.dev>
-In-Reply-To: <343204@nixpkgs.nixlore.dev>
-References: <343204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] open-webui: 0.3.21 -> 0.3.28
+Date: Fri, 20 Sep 2024 08:11:02 +0000
+Message-ID: <343205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343204/commits/74cdad8aa811a70dc782b87991bfb874b2b50e20
-X-GitHub-Login: Steinhagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343205
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the protonvpn-gui package to the latest version.
+- Diff: https://github.com/open-webui/open-webui/compare/refs/tags/v0.3.21...v0.3.28
+- Changelogs:
+  - https://github.com/open-webui/open-webui/blob/refs/tags/v0.3.22/CHANGELOG.md
+  - https://github.com/open-webui/open-webui/blob/refs/tags/v0.3.23/CHANGELOG.md
+  - https://github.com/open-webui/open-webui/blob/refs/tags/v0.3.24/CHANGELOG.md
+  - https://github.com/open-webui/open-webui/blob/refs/tags/v0.3.25/CHANGELOG.md
+  - https://github.com/open-webui/open-webui/blob/refs/tags/v0.3.26/CHANGELOG.md
+  - https://github.com/open-webui/open-webui/blob/refs/tags/v0.3.27/CHANGELOG.md
+  - https://github.com/open-webui/open-webui/blob/refs/tags/v0.3.28/CHANGELOG.md
+```
+❯ nix build .#open-webui -L
+open-webui> Running phase: unpackPhase
+open-webui> unpacking source archive /nix/store/ks9z2r0vc8899l9xx6himxj6w114hhdz-source
+open-webui> source root is source
+open-webui> Running phase: patchPhase
+open-webui> Executing npmConfigHook
+open-webui> Configuring npm
+open-webui> Validating consistency between /build/source/package-lock.json and /nix/store/gd0gihcj9cyd4f0hz6n721sgrgb0lila-open-webui-0.3.22-npm-deps/package-lock.json
+open-webui> \Installing dependencies
+open-webui> added 796 packages, and audited 797 packages in 4s
+open-webui> 175 packages are looking for funding
+open-webui>   run `npm fund` for details
+open-webui> found 0 vulnerabilities
+open-webui> patching script interpreter paths in node_modules
+open-webui> node_modules/@sveltejs/kit/svelte-kit.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/acorn/bin/acorn: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/cypress/bin/cypress: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/quick-temp/node_modules/rimraf/bin.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/rimraf/bin.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/sander/node_modules/rimraf/bin.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/tailwindcss/node_modules/yaml/bin.mjs: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/tailwindcss/lib/cli.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/vite/node_modules/esbuild/bin/esbuild: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/vite/bin/vite.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/vitest/vitest.mjs: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/autoprefixer/bin/autoprefixer: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/browserslist/cli.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/crc-32/bin/crc32.njs: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/cssesc/bin/cssesc: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/cytoscape/.github/workflows/scripts/merge_unstable_to_master.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/izpf49b74i15pcr9708s3xdwyqs4jxwl-bash-5.2p32/bin/bash"
+open-webui> node_modules/cytoscape/.github/workflows/scripts/new-feature-version.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/izpf49b74i15pcr9708s3xdwyqs4jxwl-bash-5.2p32/bin/bash"
+open-webui> node_modules/cytoscape/.github/workflows/scripts/pre_release_test.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/izpf49b74i15pcr9708s3xdwyqs4jxwl-bash-5.2p32/bin/bash"
+open-webui> node_modules/esbuild/bin/esbuild: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/eslint/bin/eslint.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/eslint-config-prettier/bin/cli.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/i18next-parser/bin/cli.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/is-ci/bin.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/nanoid/bin/nanoid.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/prettier/bin/prettier.cjs: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/resolve/bin/resolve: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/sucrase/node_modules/glob/dist/esm/bin.mjs: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/sucrase/bin/sucrase: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/sucrase/bin/sucrase-node: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/svelte-check/bin/svelte-check: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/extract-zip/cli.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/jiti/bin/jiti.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/js-yaml/bin/js-yaml.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/marked/bin/marked.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/typescript/bin/tsc: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/typescript/bin/tsserver: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/update-browserslist-db/cli.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/uuid/dist/bin/uuid: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/uvu/bin.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/mkdirp/bin/cmd.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/rollup/dist/bin/rollup: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/vite-node/vite-node.mjs: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/rw/test/encoding-sync: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/rw/test/cat-async: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/rw/test/encode-object-async: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/rw/test/encode-object-sync: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/rw/test/encode-string-async: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/rw/test/encode-string-sync: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/rw/test/encoding-async: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/rw/test/cat-sync: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/rw/test/run-tests: interpreter directive changed from "#!/bin/bash" to "/nix/store/izpf49b74i15pcr9708s3xdwyqs4jxwl-bash-5.2p32/bin/bash"
+open-webui> node_modules/rw/test/wc-async: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/rw/test/wc-sync: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/rw/test/write-async: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/rw/test/write-sync: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/semver/bin/semver.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/which/bin/node-which: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/sorcery/bin/sorcery: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/sshpk/bin/sshpk-conv: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/sshpk/bin/sshpk-sign: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/sshpk/bin/sshpk-verify: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/why-is-node-running/cli.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/katex/src/fonts/generate_fonts.py: interpreter directive changed from "#!/usr/bin/env python3" to "/nix/store/h3i0acpmr8mrjx07519xxmidv8mpax4y-python3-3.12.5/bin/python3"
+open-webui> node_modules/katex/src/metrics/extract_tfms.py: interpreter directive changed from "#!/usr/bin/env python3" to "/nix/store/h3i0acpmr8mrjx07519xxmidv8mpax4y-python3-3.12.5/bin/python3"
+open-webui> node_modules/katex/src/metrics/extract_ttfs.py: interpreter directive changed from "#!/usr/bin/env python3" to "/nix/store/h3i0acpmr8mrjx07519xxmidv8mpax4y-python3-3.12.5/bin/python3"
+open-webui> node_modules/katex/src/metrics/format_json.py: interpreter directive changed from "#!/usr/bin/env python3" to "/nix/store/h3i0acpmr8mrjx07519xxmidv8mpax4y-python3-3.12.5/bin/python3"
+open-webui> node_modules/katex/cli.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/d3-dsv/bin/dsv2dsv.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/d3-dsv/bin/dsv2json.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/d3-dsv/bin/json2dsv.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/postcss/node_modules/nanoid/bin/nanoid.cjs: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> node_modules/@cypress/request/node_modules/uuid/dist/bin/uuid: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node"
+open-webui> rebuilt dependencies successfully
+open-webui> patching script interpreter paths in node_modules
+open-webui> Finished npmConfigHook
+open-webui> Running phase: updateAutotoolsGnuConfigScriptsPhase
+open-webui> Running phase: configurePhase
+open-webui> no configure script, doing nothing
+open-webui> Running phase: buildPhase
+open-webui> Executing npmBuildHook
+open-webui> > open-webui@0.3.22 build
+open-webui> > vite build
+open-webui> vite v5.4.6 building SSR bundle for production...
+open-webui> Browserslist: caniuse-lite is outdated. Please run:
+open-webui>   npx update-browserslist-db@latest
+open-webui>   Why you should do it regularly: https://github.com/browserslist/update-db#readme
+open-webui> 10:35:22 PM [vite-plugin-svelte] /build/source/src/lib/components/chat/Messages.svelte:23:11 Messages has unused export property 'processing'. If it is for external reference only, please consider using `export const processing`
+open-webui> 21: export let user = $_user;
+open-webui> 22: export let prompt;
+open-webui> 23: export let processing = "";
+open-webui>                ^
+open-webui> 24: export let bottomPadding = false;
+open-webui> 25: export let autoScroll;
+open-webui> 10:35:22 PM [vite-plugin-svelte] /build/source/src/lib/components/layout/Navbar.svelte:25:11 Navbar has unused export property 'title'. If it is for external reference only, please consider using `export const title`
+open-webui> 23: const i18n = getContext("i18n");
+open-webui> 24: export let initNewChat;
+open-webui> 25: export let title = $WEBUI_NAME;
+open-webui>                ^
+open-webui> 26: export let shareEnabled = false;
+open-webui> 27: export let chat;
+open-webui> 10:35:23 PM [vite-plugin-svelte] /build/source/src/lib/components/layout/Help/HelpMenu.svelte:10:11 HelpMenu has unused export property 'showDocsHandler'. If it is for external reference only, please consider using `export const showDocsHandler`
+open-webui>  8: import Keyboard from "$lib/components/icons/Keyboard.svelte";
+open-webui>  9: const i18n = getContext("i18n");
+open-webui> 10: export let showDocsHandler;
+open-webui>                ^
+open-webui> 11: export let showShortcutsHandler;
+open-webui> 12: export let onClose = () => {
+open-webui> 10:35:24 PM [vite-plugin-svelte] /build/source/src/lib/components/layout/Navbar/Menu.svelte:17:11 Menu has unused export property 'shareEnabled'. If it is for external reference only, please consider using `export const shareEnabled`
+open-webui> 15: import AdjustmentsHorizontal from "$lib/components/icons/AdjustmentsHorizontal.svelte";
+open-webui> 16: const i18n = getContext("i18n");
+open-webui> 17: export let shareEnabled = false;
+open-webui>                ^
+open-webui> 18: export let shareHandler;
+open-webui> 19: export let downloadHandler;
+open-webui> 10:35:24 PM [vite-plugin-svelte] /build/source/src/lib/components/layout/Navbar/Menu.svelte:19:11 Menu has unused export property 'downloadHandler'. If it is for external reference only, please consider using `export const downloadHandler`
+open-webui> 17: export let shareEnabled = false;
+open-webui> 18: export let shareHandler;
+open-webui> 19: export let downloadHandler;
+open-webui>                ^
+open-webui> 20: export let chat;
+open-webui> 21: export let onClose = () => {
+open-webui> 10:35:24 PM [vite-plugin-svelte] /build/source/src/lib/components/chat/Settings/Chats.svelte:17:11 Chats has unused export property 'saveSettings'. If it is for external reference only, please consider using `export const saveSettings`
+open-webui> 15: import { toast } from "svelte-sonner";
+open-webui> 16: const i18n = getContext("i18n");
+open-webui> 17: export let saveSettings;
+open-webui>                ^
+open-webui> 18: let importFiles;
+open-webui> 19: let showArchiveConfirm = false;
+open-webui> 10:35:24 PM [vite-plugin-svelte] /build/source/src/lib/components/chat/Settings/General.svelte:9:11 General has unused export property 'getModels'. If it is for external reference only, please consider using `export const getModels`
+open-webui>  7: import AdvancedParams from "./Advanced/AdvancedParams.svelte";
+open-webui>  8: export let saveSettings;
+open-webui>  9: export let getModels;
+open-webui>                ^
+open-webui> 10: let themes = ["dark", "light", "rose-pine dark", "rose-pine-dawn light", "oled-dark"];
+open-webui> 11: let selectedTheme = "system";
+open-webui> 10:35:24 PM [vite-plugin-svelte] /build/source/src/lib/components/chat/Controls/Controls.svelte:10:11 Controls has unused export property 'models'. If it is for external reference only, please consider using `export const models`
+open-webui>  8: import Collapsible from "$lib/components/common/Collapsible.svelte";
+open-webui>  9: import { user } from "$lib/stores";
+open-webui> 10: export let models = [];
+open-webui>                ^
+open-webui> 11: export let chatFiles = [];
+open-webui> 12: export let params = {};
+open-webui> 10:35:24 PM [vite-plugin-svelte] /build/source/src/lib/components/common/Drawer.svelte:6:11 Drawer has unused export property 'size'. If it is for external reference only, please consider using `export const size`
+open-webui> 4: const dispatch = createEventDispatcher();
+open-webui> 5: export let show = false;
+open-webui> 6: export let size = "md";
+open-webui>               ^
+open-webui> 7: let modalElement = null;
+open-webui> 8: let mounted = false;
+open-webui> 10:35:24 PM [vite-plugin-svelte] /build/source/src/lib/components/chat/MessageInput/CallOverlay.svelte:647:5 A11y: <video> elements must have a <track kind="captions">
+open-webui> 645:       {:else}
+open-webui> 646:         <div class="relative flex video-container w-full max-h-full pt-2 pb-4 md:py-6 px-2 h-full">
+open-webui> 647:           <video
+open-webui>                ^
+open-webui> 648:             id="camera-feed"
+open-webui> 649:             autoplay
+open-webui> "default" is imported from external module "turndown" but never used in "src/routes/(app)/workspace/models/create/+page.svelte".
+open-webui> "stringify" is imported from external module "postcss" but never used in "src/routes/(app)/workspace/models/create/+page.svelte".
+open-webui> "roundArrow" is imported from external module "tippy.js" but never used in "src/lib/components/common/Tooltip.svelte".
+open-webui> "isInputDOMNode" is imported from external module "@xyflow/system" but never used in "node_modules/@xyflow/svelte/dist/lib/utils/index.js", "node_modules/@xyflow/svelte/dist/lib/hooks/useSvelteFlow.js", "node_modules/@xyflow/svelte/dist/lib/hooks/useHandleConnections.js", "node_modules/@xyflow/svelte/dist/lib/hooks/useNodesData.js", "node_modules/@xyflow/svelte/dist/lib/components/edges/BezierEdge.svelte", "node_modules/@xyflow/svelte/dist/lib/components/edges/BezierEdgeInternal.svelte", "node_modules/@xyflow/svelte/dist/lib/components/edges/SmoothStepEdge.svelte", "node_modules/@xyflow/svelte/dist/lib/components/edges/SmoothStepEdgeInternal.svelte", "node_modules/@xyflow/svelte/dist/lib/components/edges/StraightEdge.svelte", "node_modules/@xyflow/svelte/dist/lib/components/edges/StraightEdgeInternal.svelte", "node_modules/@xyflow/svelte/dist/lib/components/edges/StepEdge.svelte", "node_modules/@xyflow/svelte/dist/lib/components/edges/StepEdgeInternal.svelte", "node_modules/@xyflow/svelte/dist/lib/components/Handle/Handle.svelte", "node_modules/@xyflow/svelte/dist/lib/plugins/NodeResizer/NodeResizer.svelte", "node_modules/@xyflow/svelte/dist/lib/plugins/NodeResizer/ResizeControl.svelte", "node_modules/@xyflow/svelte/dist/lib/store/visible-edges.js", "node_modules/@xyflow/svelte/dist/lib/store/visible-nodes.js", "node_modules/@xyflow/svelte/dist/lib/store/utils.js", "node_modules/@xyflow/svelte/dist/lib/plugins/NodeToolbar/NodeToolbar.svelte", "node_modules/@xyflow/svelte/dist/lib/hooks/useHandleEdgeSelect.js", "node_modules/@xyflow/svelte/dist/lib/plugins/Minimap/interactive.js", "node_modules/@xyflow/svelte/dist/lib/plugins/Minimap/Minimap.svelte", "node_modules/@xyflow/svelte/dist/lib/components/nodes/DefaultNode.svelte", "node_modules/@xyflow/svelte/dist/lib/components/nodes/InputNode.svelte", "node_modules/@xyflow/svelte/dist/lib/components/nodes/OutputNode.svelte", "node_modules/@xyflow/svelte/dist/lib/store/initial-store.js", "node_modules/@xyflow/svelte/dist/lib/store/index.js", "node_modules/@xyflow/svelte/dist/lib/components/ConnectionLine/ConnectionLine.svelte", "node_modules/@xyflow/svelte/dist/lib/container/Pane/Pane.svelte", "node_modules/@xyflow/svelte/dist/lib/actions/zoom/index.js", "node_modules/@xyflow/svelte/dist/lib/container/Zoom/Zoom.svelte", "node_modules/@xyflow/svelte/dist/lib/actions/drag/index.js", "node_modules/@xyflow/svelte/dist/lib/components/NodeSelection/NodeSelection.svelte", "node_modules/@xyflow/svelte/dist/lib/components/EdgeWrapper/EdgeWrapper.svelte", "node_modules/@xyflow/svelte/dist/lib/container/EdgeRenderer/MarkerDefinition/Marker.svelte", "node_modules/@xyflow/svelte/dist/lib/components/KeyHandler/KeyHandler.svelte", "node_modules/@xyflow/svelte/dist/lib/components/NodeWrapper/NodeWrapper.svelte", "node_modules/@xyflow/svelte/dist/lib/container/NodeRenderer/NodeRenderer.svelte", "node_modules/@xyflow/svelte/dist/lib/container/SvelteFlow/SvelteFlow.svelte" and "node_modules/@xyflow/svelte/dist/lib/index.js".
+open-webui> ✓ 1025 modules transformed.
+open-webui> vite v5.4.6 building for production...
+open-webui> 10:35:30 PM [vite-plugin-svelte] /build/source/src/lib/components/layout/Navbar.svelte:25:11 Navbar has unused export property 'title'. If it is for external reference only, please consider using `export const title`
+open-webui> 23: const i18n = getContext("i18n");
+open-webui> 24: export let initNewChat;
+open-webui> 25: export let title = $WEBUI_NAME;
+open-webui>                ^
+open-webui> 26: export let shareEnabled = false;
+open-webui> 27: export let chat;
+open-webui> 10:35:30 PM [vite-plugin-svelte] /build/source/src/lib/components/chat/Messages.svelte:23:11 Messages has unused export property 'processing'. If it is for external reference only, please consider using `export const processing`
+open-webui> 21: export let user = $_user;
+open-webui> 22: export let prompt;
+open-webui> 23: export let processing = "";
+open-webui>                ^
+open-webui> 24: export let bottomPadding = false;
+open-webui> 25: export let autoScroll;
+open-webui> 10:35:33 PM [vite-plugin-svelte] /build/source/src/lib/components/layout/Help/HelpMenu.svelte:10:11 HelpMenu has unused export property 'showDocsHandler'. If it is for external reference only, please consider using `export const showDocsHandler`
+open-webui>  8: import Keyboard from "$lib/components/icons/Keyboard.svelte";
+open-webui>  9: const i18n = getContext("i18n");
+open-webui> 10: export let showDocsHandler;
+open-webui>                ^
+open-webui> 11: export let showShortcutsHandler;
+open-webui> 12: export let onClose = () => {
+open-webui> 10:35:33 PM [vite-plugin-svelte] /build/source/src/lib/components/layout/Navbar/Menu.svelte:17:11 Menu has unused export property 'shareEnabled'. If it is for external reference only, please consider using `export const shareEnabled`
+open-webui> 15: import AdjustmentsHorizontal from "$lib/components/icons/AdjustmentsHorizontal.svelte";
+open-webui> 16: const i18n = getContext("i18n");
+open-webui> 17: export let shareEnabled = false;
+open-webui>                ^
+open-webui> 18: export let shareHandler;
+open-webui> 19: export let downloadHandler;
+open-webui> 10:35:33 PM [vite-plugin-svelte] /build/source/src/lib/components/layout/Navbar/Menu.svelte:19:11 Menu has unused export property 'downloadHandler'. If it is for external reference only, please consider using `export const downloadHandler`
+open-webui> 17: export let shareEnabled = false;
+open-webui> 18: export let shareHandler;
+open-webui> 19: export let downloadHandler;
+open-webui>                ^
+open-webui> 20: export let chat;
+open-webui> 21: export let onClose = () => {
+open-webui> 10:35:34 PM [vite-plugin-svelte] /build/source/src/lib/components/chat/Settings/Chats.svelte:17:11 Chats has unused export property 'saveSettings'. If it is for external reference only, please consider using `export const saveSettings`
+open-webui> 15: import { toast } from "svelte-sonner";
+open-webui> 16: const i18n = getContext("i18n");
+open-webui> 17: export let saveSettings;
+open-webui>                ^
+open-webui> 18: let importFiles;
+open-webui> 19: let showArchiveConfirm = false;
+open-webui> 10:35:34 PM [vite-plugin-svelte] /build/source/src/lib/components/chat/Settings/General.svelte:9:11 General has unused export property 'getModels'. If it is for external reference only, please consider using `export const getModels`
+open-webui>  7: import AdvancedParams from "./Advanced/AdvancedParams.svelte";
+open-webui>  8: export let saveSettings;
+open-webui>  9: export let getModels;
+open-webui>                ^
+open-webui> 10: let themes = ["dark", "light", "rose-pine dark", "rose-pine-dawn light", "oled-dark"];
+open-webui> 11: let selectedTheme = "system";
+open-webui> 10:35:35 PM [vite-plugin-svelte] /build/source/src/lib/components/chat/Controls/Controls.svelte:10:11 Controls has unused export property 'models'. If it is for external reference only, please consider using `export const models`
+open-webui>  8: import Collapsible from "$lib/components/common/Collapsible.svelte";
+open-webui>  9: import { user } from "$lib/stores";
+open-webui> 10: export let models = [];
+open-webui>                ^
+open-webui> 11: export let chatFiles = [];
+open-webui> 12: export let params = {};
+open-webui> 10:35:35 PM [vite-plugin-svelte] /build/source/src/lib/components/chat/MessageInput/CallOverlay.svelte:647:5 A11y: <video> elements must have a <track kind="captions">
+open-webui> 645:       {:else}
+open-webui> 646:         <div class="relative flex video-container w-full max-h-full pt-2 pb-4 md:py-6 px-2 h-full">
+open-webui> 647:           <video
+open-webui>                ^
+open-webui> 648:             id="camera-feed"
+open-webui> 649:             autoplay
+open-webui> 10:35:35 PM [vite-plugin-svelte] /build/source/src/lib/components/common/Drawer.svelte:6:11 Drawer has unused export property 'size'. If it is for external reference only, please consider using `export const size`
+open-webui> 4: const dispatch = createEventDispatcher();
+open-webui> 5: export let show = false;
+open-webui> 6: export let size = "md";
+open-webui>               ^
+open-webui> 7: let modalElement = null;
+open-webui> 8: let mounted = false;
+open-webui> [plugin:vite:resolve] [plugin vite:resolve] Module "node:url" has been externalized for browser compatibility, imported by "/build/source/node_modules/pyodide/pyodide.mjs". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+open-webui> [plugin:vite:resolve] [plugin vite:resolve] Module "node:fs" has been externalized for browser compatibility, imported by "/build/source/node_modules/pyodide/pyodide.mjs". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+open-webui> [plugin:vite:resolve] [plugin vite:resolve] Module "node:fs/promises" has been externalized for browser compatibility, imported by "/build/source/node_modules/pyodide/pyodide.mjs". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+open-webui> [plugin:vite:resolve] [plugin vite:resolve] Module "node:vm" has been externalized for browser compatibility, imported by "/build/source/node_modules/pyodide/pyodide.mjs". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+open-webui> [plugin:vite:resolve] [plugin vite:resolve] Module "node:path" has been externalized for browser compatibility, imported by "/build/source/node_modules/pyodide/pyodide.mjs". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+open-webui> [plugin:vite:resolve] [plugin vite:resolve] Module "node:crypto" has been externalized for browser compatibility, imported by "/build/source/node_modules/pyodide/pyodide.mjs". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+open-webui> [plugin:vite:resolve] [plugin vite:resolve] Module "node:child_process" has been externalized for browser compatibility, imported by "/build/source/node_modules/pyodide/pyodide.mjs". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+open-webui> [plugin:vite:resolve] [plugin vite:resolve] Module "node:path" has been externalized for browser compatibility, imported by "/build/source/node_modules/pyodide/pyodide.mjs". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+open-webui> [plugin:vite:resolve] [plugin vite:resolve] Module "node:url" has been externalized for browser compatibility, imported by "/build/source/node_modules/pyodide/pyodide.mjs". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+open-webui> 
+open-webui> [plugin:vite:resolve] [plugin vite:resolve] Module "node:url" has been externalized for browser compatibility, imported by "/build/source/node_modules/pyodide/pyodide.mjs". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details. (x2)
+open-webui> [plugin:vite:resolve] [plugin vite:resolve] Module "node:fs" has been externalized for browser compatibility, imported by "/build/source/node_modules/pyodide/pyodide.mjs". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+open-webui> [plugin:vite:resolve] [plugin vite:resolve] Module "node:fs/promises" has been externalized for browser compatibility, imported by "/build/source/node_modules/pyodide/pyodide.mjs". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+open-webui> [plugin:vite:resolve] [plugin vite:resolve] Module "node:vm" has been externalized for browser compatibility, imported by "/build/source/node_modules/pyodide/pyodide.mjs". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+open-webui> [plugin:vite:resolve] [plugin vite:resolve] Module "node:path" has been externalized for browser compatibility, imported by "/build/source/node_modules/pyodide/pyodide.mjs". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+open-webui> [plugin:vite:resolve] [plugin vite:resolve] Module "node:crypto" has been externalized for browser compatibility, imported by "/build/source/node_modules/pyodide/pyodide.mjs". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+open-webui> [plugin:vite:resolve] [plugin vite:resolve] Module "node:child_process" has been externalized for browser compatibility, imported by "/build/source/node_modules/pyodide/pyodide.mjs". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+open-webui> [plugin:vite:resolve] [plugin vite:resolve] Module "node:path" has been externalized for browser compatibility, imported by "/build/source/node_modules/pyodide/pyodide.mjs". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+open-webui> [plugin:vite:resolve] [plugin vite:resolve] Module "node:url" has been externalized for browser compatibility, imported by "/build/source/node_modules/pyodide/pyodide.mjs". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+open-webui> ✓ 3011 modules transformed.
+open-webui> 
+open-webui> <--- Last few GCs --->
+open-webui> [709:0x308d830]    59951 ms: Scavenge (reduce) 2031.9 (2081.9) -> 2031.7 (2082.4) MB, 4.53 / 0.00 ms  (average mu = 0.307, current mu = 0.269) allocation failure;
+open-webui> [709:0x308d830]    61077 ms: Mark-Compact (reduce) 2034.0 (2084.1) -> 2033.4 (2084.6) MB, 1123.54 / 0.00 ms  (average mu = 0.192, current mu = 0.072) allocation failure; scavenge might not succeed
+open-webui> <--- JS stacktrace --->
+open-webui> FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory
+open-webui> ----- Native stack trace -----
+open-webui>  1: 0xab10e4 node::OOMErrorHandler(char const*, v8::OOMDetails const&) [/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node]
+open-webui>  2: 0xe6dda0 v8::Utils::ReportOOMFailure(v8::internal::Isolate*, char const*, v8::OOMDetails const&) [/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node]
+open-webui>  3: 0xe6e184 v8::internal::V8::FatalProcessOutOfMemory(v8::internal::Isolate*, char const*, v8::OOMDetails const&) [/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node]
+open-webui>  4: 0x109d847  [/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node]
+open-webui>  5: 0x10b63b9 v8::internal::Heap::CollectGarbage(v8::internal::AllocationSpace, v8::internal::GarbageCollectionReason, v8::GCCallbackFlags) [/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node]
+open-webui>  6: 0x108f027 v8::internal::HeapAllocator::AllocateRawWithLightRetrySlowPath(int, v8::internal::AllocationType, v8::internal::AllocationOrigin, v8::internal::AllocationAlignment) [/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node]
+open-webui>  7: 0x108fc64 v8::internal::HeapAllocator::AllocateRawWithRetryOrFailSlowPath(int, v8::internal::AllocationType, v8::internal::AllocationOrigin, v8::internal::AllocationAlignment) [/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node]
+open-webui>  8: 0x106dfc4 v8::internal::Factory::AllocateRaw(int, v8::internal::AllocationType, v8::internal::AllocationAlignment) [/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node]
+open-webui>  9: 0x105d7d4 v8::internal::FactoryBase<v8::internal::Factory>::NewFixedArray(int, v8::internal::AllocationType) [/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node]
+open-webui> 10: 0x123cddf  [/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node]
+open-webui> 11: 0x123cfdd  [/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node]
+open-webui> 12: 0x14c6096 v8::internal::Runtime_GrowArrayElements(int, unsigned long*, v8::internal::Isolate*) [/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node]
+open-webui> 13: 0x7fffed4d9ef6
+open-webui> /nix/store/vw8fwxhf7j7b3dq28rdv4kg5p0hnnvmn-npm-build-hook/nix-support/setup-hook: line 3:   694 Aborted                 (core dumped) npm run ${npmWorkspace+--workspace=$npmWorkspace} "$npmBuildScript" $npmBuildFlags "${npmBuildFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}"
+open-webui> ERROR: `npm build` failed
+open-webui> Here are a few things you can try, depending on the error:
+open-webui> 1. Make sure your build script (build) exists
+open-webui>   If there is none, set `dontNpmBuild = true`.
+open-webui> 2. If the error being thrown is something similar to "error:0308010C:digital envelope routines::unsupported", add `NODE_OPTIONS = "--openssl-legacy-provider"` to your derivation
+open-webui>   See https://github.com/webpack/webpack/issues/14532 for more information.
+error: builder for '/nix/store/z5xs6kf2cpz4wcvins7c33h6fbaa1mgc-open-webui-0.3.22.drv' failed with exit code 1;
+       last 50 log lines:
+       > [plugin:vite:resolve] [plugin vite:resolve] Module "node:crypto" has been externalized for browser compatibility, imported by "/build/source/node_modules/pyodide/pyodide.mjs". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+       > [plugin:vite:resolve] [plugin vite:resolve] Module "node:child_process" has been externalized for browser compatibility, imported by "/build/source/node_modules/pyodide/pyodide.mjs". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+       > [plugin:vite:resolve] [plugin vite:resolve] Module "node:path" has been externalized for browser compatibility, imported by "/build/source/node_modules/pyodide/pyodide.mjs". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+       > [plugin:vite:resolve] [plugin vite:resolve] Module "node:url" has been externalized for browser compatibility, imported by "/build/source/node_modules/pyodide/pyodide.mjs". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+       > 
+       > [plugin:vite:resolve] [plugin vite:resolve] Module "node:url" has been externalized for browser compatibility, imported by "/build/source/node_modules/pyodide/pyodide.mjs". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details. (x2)
+       > [plugin:vite:resolve] [plugin vite:resolve] Module "node:fs" has been externalized for browser compatibility, imported by "/build/source/node_modules/pyodide/pyodide.mjs". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+       > [plugin:vite:resolve] [plugin vite:resolve] Module "node:fs/promises" has been externalized for browser compatibility, imported by "/build/source/node_modules/pyodide/pyodide.mjs". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+       > [plugin:vite:resolve] [plugin vite:resolve] Module "node:vm" has been externalized for browser compatibility, imported by "/build/source/node_modules/pyodide/pyodide.mjs". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+       > [plugin:vite:resolve] [plugin vite:resolve] Module "node:path" has been externalized for browser compatibility, imported by "/build/source/node_modules/pyodide/pyodide.mjs". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+       > [plugin:vite:resolve] [plugin vite:resolve] Module "node:crypto" has been externalized for browser compatibility, imported by "/build/source/node_modules/pyodide/pyodide.mjs". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+       > [plugin:vite:resolve] [plugin vite:resolve] Module "node:child_process" has been externalized for browser compatibility, imported by "/build/source/node_modules/pyodide/pyodide.mjs". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+       > [plugin:vite:resolve] [plugin vite:resolve] Module "node:path" has been externalized for browser compatibility, imported by "/build/source/node_modules/pyodide/pyodide.mjs". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+       > [plugin:vite:resolve] [plugin vite:resolve] Module "node:url" has been externalized for browser compatibility, imported by "/build/source/node_modules/pyodide/pyodide.mjs". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+       > ✓ 3011 modules transformed.
+       > 
+       > <--- Last few GCs --->
+       >
+       > [709:0x308d830]    59951 ms: Scavenge (reduce) 2031.9 (2081.9) -> 2031.7 (2082.4) MB, 4.53 / 0.00 ms  (average mu = 0.307, current mu = 0.269) allocation failure;
+       > [709:0x308d830]    61077 ms: Mark-Compact (reduce) 2034.0 (2084.1) -> 2033.4 (2084.6) MB, 1123.54 / 0.00 ms  (average mu = 0.192, current mu = 0.072) allocation failure; scavenge might not succeed
+       >
+       >
+       > <--- JS stacktrace --->
+       >
+       > FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory
+       > ----- Native stack trace -----
+       >
+       >  1: 0xab10e4 node::OOMErrorHandler(char const*, v8::OOMDetails const&) [/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node]
+       >  2: 0xe6dda0 v8::Utils::ReportOOMFailure(v8::internal::Isolate*, char const*, v8::OOMDetails const&) [/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node]
+       >  3: 0xe6e184 v8::internal::V8::FatalProcessOutOfMemory(v8::internal::Isolate*, char const*, v8::OOMDetails const&) [/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node]
+       >  4: 0x109d847  [/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node]
+       >  5: 0x10b63b9 v8::internal::Heap::CollectGarbage(v8::internal::AllocationSpace, v8::internal::GarbageCollectionReason, v8::GCCallbackFlags) [/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node]
+       >  6: 0x108f027 v8::internal::HeapAllocator::AllocateRawWithLightRetrySlowPath(int, v8::internal::AllocationType, v8::internal::AllocationOrigin, v8::internal::AllocationAlignment) [/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node]
+       >  7: 0x108fc64 v8::internal::HeapAllocator::AllocateRawWithRetryOrFailSlowPath(int, v8::internal::AllocationType, v8::internal::AllocationOrigin, v8::internal::AllocationAlignment) [/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node]
+       >  8: 0x106dfc4 v8::internal::Factory::AllocateRaw(int, v8::internal::AllocationType, v8::internal::AllocationAlignment) [/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node]
+       >  9: 0x105d7d4 v8::internal::FactoryBase<v8::internal::Factory>::NewFixedArray(int, v8::internal::AllocationType) [/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node]
+       > 10: 0x123cddf  [/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node]
+       > 11: 0x123cfdd  [/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node]
+       > 12: 0x14c6096 v8::internal::Runtime_GrowArrayElements(int, unsigned long*, v8::internal::Isolate*) [/nix/store/w78sh036dyn14f29w8za9ni9syrmwm3q-nodejs-20.17.0/bin/node]
+       > 13: 0x7fffed4d9ef6
+       > /nix/store/vw8fwxhf7j7b3dq28rdv4kg5p0hnnvmn-npm-build-hook/nix-support/setup-hook: line 3:   694 Aborted                 (core dumped) npm run ${npmWorkspace+--workspace=$npmWorkspace} "$npmBuildScript" $npmBuildFlags "${npmBuildFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}"
+       >
+       > ERROR: `npm build` failed
+       >
+       > Here are a few things you can try, depending on the error:
+       > 1. Make sure your build script (build) exists
+       >   If there is none, set `dontNpmBuild = true`.
+       > 2. If the error being thrown is something similar to "error:0308010C:digital envelope routines::unsupported", add `NODE_OPTIONS = "--openssl-legacy-provider"` to your derivation
+       >   See https://github.com/webpack/webpack/issues/14532 for more information.
+       >
+       For full logs, run 'nix log /nix/store/z5xs6kf2cpz4wcvins7c33h6fbaa1mgc-open-webui-0.3.22.drv'.
+error: 1 dependencies of derivation '/nix/store/fvm68wx6asskv3pyzqfz2pj4a447fspc-open-webui-0.3.22.drv' failed to build
+❯
+```
+## Description of changes
 
-The proton-vpn-network-manager-wireguard and proton-vpn-network-manager-openvpn
-modules are now legacy: The same functionality is now in proton-vpn-network-manager
-module, version 0.6.3 and upwards.
+## Things done
 
-proton-vpn-connection functionality was integrated in the proton-vpn-api-core module.
-proton-vpn-session functionality was integrated in the proton-vpn-api-core module.
-proton-vpn-killswitch functionality was integrated in the proton-vpn-api-core module.
-proton-keyring-linux-secretservice functionality was integrated in the proton-keyring-linux module
-proton-vpn-killswitch-network-manager-wireguard functionality was integrated in the proton-vpn-network-manager module
-proton-vpn-killswitch-network-manager functionality was integrated in the proton-vpn-network-manager module
-proton-vpn-logger functionality was integrated in the proton-vpn-api-core module
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../networking/protonvpn-gui/default.nix      | 18 ++---
- .../default.nix                               | 40 -----------
- .../proton-keyring-linux/default.nix          |  5 +-
- .../proton-vpn-api-core/default.nix           | 36 +++++++---
- .../proton-vpn-connection/default.nix         | 67 -------------------
- .../default.nix                               | 67 -------------------
- .../default.nix                               | 61 -----------------
- .../proton-vpn-killswitch/default.nix         | 40 -----------
- .../proton-vpn-logger/default.nix             | 47 -------------
- .../default.nix                               | 52 --------------
- .../default.nix                               | 57 ----------------
- .../proton-vpn-network-manager/default.nix    | 19 +++++-
- .../proton-vpn-session/default.nix            | 65 ------------------
- pkgs/top-level/python-aliases.nix             |  9 +++
- pkgs/top-level/python-packages.nix            | 18 -----
- 15 files changed, 58 insertions(+), 543 deletions(-)
- delete mode 100644 pkgs/development/python-modules/proton-keyring-linux-secretservice/default.nix
- delete mode 100644 pkgs/development/python-modules/proton-vpn-connection/default.nix
- delete mode 100644 pkgs/development/python-modules/proton-vpn-killswitch-network-manager-wireguard/default.nix
- delete mode 100644 pkgs/development/python-modules/proton-vpn-killswitch-network-manager/default.nix
- delete mode 100644 pkgs/development/python-modules/proton-vpn-killswitch/default.nix
- delete mode 100644 pkgs/development/python-modules/proton-vpn-logger/default.nix
- delete mode 100644 pkgs/development/python-modules/proton-vpn-network-manager-openvpn/default.nix
- delete mode 100644 pkgs/development/python-modules/proton-vpn-network-manager-wireguard/default.nix
- delete mode 100644 pkgs/development/python-modules/proton-vpn-session/default.nix
 
-diff --git a/pkgs/applications/networking/protonvpn-gui/default.nix b/pkgs/applications/networking/protonvpn-gui/default.nix
-index c60fe44d2457..b14b63d8f72d 100644
---- a/pkgs/applications/networking/protonvpn-gui/default.nix
-+++ b/pkgs/applications/networking/protonvpn-gui/default.nix
-@@ -9,14 +9,9 @@
-   packaging,
-   proton-core,
-   proton-keyring-linux,
--  proton-keyring-linux-secretservice,
-   proton-vpn-api-core,
--  proton-vpn-connection,
--  proton-vpn-killswitch,
--  proton-vpn-killswitch-network-manager,
--  proton-vpn-logger,
-+  proton-vpn-local-agent,
-   proton-vpn-network-manager,
--  proton-vpn-session,
-   pycairo,
-   pygobject3,
-   withIndicator ? true,
-@@ -26,14 +21,14 @@
- 
- buildPythonApplication rec {
-   pname = "protonvpn-gui";
--  version = "4.4.4";
-+  version = "4.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ProtonVPN";
-     repo = "proton-vpn-gtk-app";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-e581FgXrk1cfjsl/UaG9M+3VBYXcV0mggeLeEW9s9KM=";
-+    hash = "sha256-GCfr6x0KbIJr2r4UcFtMjuyHZVyDLKPvgtjdpTCb5Ro=";
-   };
- 
-   nativeBuildInputs = [
-@@ -58,14 +53,9 @@ buildPythonApplication rec {
-     packaging
-     proton-core
-     proton-keyring-linux
--    proton-keyring-linux-secretservice
-     proton-vpn-api-core
--    proton-vpn-connection
--    proton-vpn-killswitch
--    proton-vpn-killswitch-network-manager
--    proton-vpn-logger
-+    proton-vpn-local-agent
-     proton-vpn-network-manager
--    proton-vpn-session
-     pycairo
-     pygobject3
-   ];
-diff --git a/pkgs/development/python-modules/proton-keyring-linux-secretservice/default.nix b/pkgs/development/python-modules/proton-keyring-linux-secretservice/default.nix
-deleted file mode 100644
-index 4bb419d21b20..000000000000
---- a/pkgs/development/python-modules/proton-keyring-linux-secretservice/default.nix
-+++ /dev/null
-@@ -1,40 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchFromGitHub,
--  setuptools,
--  proton-keyring-linux,
--  pytestCheckHook,
--  pytest-cov-stub,
--}:
--
--buildPythonPackage rec {
--  pname = "proton-keyring-linux-secretservice";
--  version = "0.0.2";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "ProtonVPN";
--    repo = "python-proton-keyring-linux-secretservice";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-IZPT2bL/1YD2TH/djwIQHUE1RRbYMTkQDacjjoqDQWo=";
--  };
--
--  build-system = [ setuptools ];
--
--  dependencies = [ proton-keyring-linux ];
--
--  pythonImportsCheck = [ "proton.keyring_linux" ];
--
--  nativeCheckInputs = [
--    pytestCheckHook
--    pytest-cov-stub
--  ];
--
--  meta = {
--    description = "ProtonVPN component to access Linux's keyring secret service API";
--    homepage = "https://github.com/ProtonVPN/python-proton-keyring-linux-secretservice";
--    license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ sebtm ];
--  };
--}
-diff --git a/pkgs/development/python-modules/proton-keyring-linux/default.nix b/pkgs/development/python-modules/proton-keyring-linux/default.nix
-index ee9e11857ed9..56bd41fea4a6 100644
---- a/pkgs/development/python-modules/proton-keyring-linux/default.nix
-+++ b/pkgs/development/python-modules/proton-keyring-linux/default.nix
-@@ -28,7 +28,10 @@ buildPythonPackage rec {
-     proton-core
-   ];
- 
--  pythonImportsCheck = [ "proton.keyring_linux.core" ];
-+  pythonImportsCheck = [
-+    "proton.keyring_linux.core"
-+    "proton.keyring_linux"
-+  ];
- 
-   nativeCheckInputs = [
-     pytestCheckHook
-diff --git a/pkgs/development/python-modules/proton-vpn-api-core/default.nix b/pkgs/development/python-modules/proton-vpn-api-core/default.nix
-index e80209415c73..b98536954e8d 100644
---- a/pkgs/development/python-modules/proton-vpn-api-core/default.nix
-+++ b/pkgs/development/python-modules/proton-vpn-api-core/default.nix
-@@ -2,12 +2,15 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  cryptography,
-   setuptools,
-+  jinja2,
-   proton-core,
--  proton-vpn-connection,
--  proton-vpn-logger,
--  proton-vpn-killswitch,
--  proton-vpn-session,
-+  pynacl,
-+  aiohttp,
-+  pyopenssl,
-+  pytest-asyncio,
-+  requests,
-   sentry-sdk,
-   distro,
-   pytestCheckHook,
-@@ -26,26 +29,37 @@ buildPythonPackage rec {
-     hash = "sha256-YdBsA8qKcWpR+L/I9rEFntR448kaxEjYuGDPS1ynsMU=";
-   };
- 
--  build-system = [ setuptools ];
-+  build-system = [
-+    setuptools
-+  ];
- 
-   dependencies = [
-+    cryptography
-     distro
-+    jinja2
-+    pynacl
-     proton-core
--    proton-vpn-connection
--    proton-vpn-logger
--    proton-vpn-killswitch
--    proton-vpn-session
-     sentry-sdk
-   ];
- 
--  pythonImportsCheck = [ "proton.vpn.core" ];
-+  pythonImportsCheck = [
-+    "proton.vpn.core"
-+    "proton.vpn.connection"
-+    "proton.vpn.killswitch.interface"
-+    "proton.vpn.logging"
-+    "proton.vpn.session"
-+  ];
- 
-   nativeCheckInputs = [
-+    aiohttp
-+    pyopenssl
-+    pytest-asyncio
-+    requests
-     pytestCheckHook
-     pytest-cov-stub
-   ];
- 
--  preCheck = ''
-+  postInstall = ''
-     # Needed for Permission denied: '/homeless-shelter'
-     export HOME=$(mktemp -d)
-   '';
-diff --git a/pkgs/development/python-modules/proton-vpn-connection/default.nix b/pkgs/development/python-modules/proton-vpn-connection/default.nix
-deleted file mode 100644
-index 7da811dc3a31..000000000000
---- a/pkgs/development/python-modules/proton-vpn-connection/default.nix
-+++ /dev/null
-@@ -1,67 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchFromGitHub,
--  setuptools,
--  proton-core,
--  proton-vpn-killswitch,
--  proton-vpn-logger,
--  jinja2,
--  pytestCheckHook,
--  pytest-cov-stub,
--}:
--
--buildPythonPackage rec {
--  pname = "proton-vpn-connection";
--  version = "0.14.4";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "ProtonVPN";
--    repo = "python-proton-vpn-connection";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-Ze/te0G0tDzyZPGVVqvuJlZoHWJqJ36LnHO+Cy5nxx8=";
--  };
--
--  build-system = [ setuptools ];
--
--  dependencies = [
--    jinja2
--    proton-core
--    proton-vpn-killswitch
--    proton-vpn-logger
--  ];
--
--  pythonImportsCheck = [ "proton.vpn.connection" ];
--
--  nativeCheckInputs = [
--    pytestCheckHook
--    pytest-cov-stub
--  ];
--
--  disabledTests = [
--    # Permission denied: '/run'
--    "test_ensure_configuration_file_is_deleted"
--    "test_ensure_generate_is_returning_expected_content"
--    "test_ensure_same_configuration_file_in_case_of_duplicate"
--    "test_ensure_configuration_file_is_created"
--    "test_wireguard_config_content_generation"
--    "test_wireguard_with_malformed_credentials"
--    "test_wireguard_with_non_certificate"
--    "test_wireguard_without_settings"
--    # Neiter udp or tcp are working
--    "test_ovpnconfig_with_settings"
--    "test_ovpnconfig_with_missing_settings_applies_expected_defaults"
--    "test_ovpnconfig_with_malformed_params"
--    "test_ovpnconfig_with_certificate_and_malformed_credentials"
--    "test_ovpnconfig_with_malformed_server"
--    "test_ovpnconfig_with_malformed_server_and_credentials"
--  ];
--
--  meta = {
--    description = "Defines the interface that VPN connection backends should implement";
--    homepage = "https://github.com/ProtonVPN/python-proton-vpn-connection";
--    license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ sebtm ];
--  };
--}
-diff --git a/pkgs/development/python-modules/proton-vpn-killswitch-network-manager-wireguard/default.nix b/pkgs/development/python-modules/proton-vpn-killswitch-network-manager-wireguard/default.nix
-deleted file mode 100644
-index 8ff9321fc57c..000000000000
---- a/pkgs/development/python-modules/proton-vpn-killswitch-network-manager-wireguard/default.nix
-+++ /dev/null
-@@ -1,67 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchFromGitHub,
--  gobject-introspection,
--  setuptools,
--  networkmanager,
--  proton-vpn-api-core,
--  proton-vpn-killswitch,
--  proton-vpn-logger,
--  pycairo,
--  pygobject3,
--  pytestCheckHook,
--  iproute2,
--  pytest-cov-stub,
--}:
--
--buildPythonPackage rec {
--  pname = "proton-vpn-killswitch-network-manager-wireguard";
--  version = "0.1.4";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "ProtonVPN";
--    repo = "python-proton-vpn-killswitch-network-manager-wireguard";
--    rev = "v${version}";
--    hash = "sha256-4sYD2X1U066FMjrtbTb31wvkCDWAw+eXod+pi0gGsCQ=";
--  };
--
--  nativeBuildInputs = [
--    # Solves ImportError: cannot import name NM, introspection typelib not found
--    gobject-introspection
--  ];
--
--  build-system = [
--    setuptools
--  ];
--
--  dependencies = [
--    # Needed here for the NM namespace
--    networkmanager
--    proton-vpn-api-core
--    proton-vpn-killswitch
--    proton-vpn-logger
--    pycairo
--    pygobject3
--  ];
--
--  postPatch = ''
--    substituteInPlace proton/vpn/killswitch/backend/linux/wireguard/killswitch_connection_handler.py \
--      --replace '/usr/sbin/ip' '${iproute2}/bin/ip'
--  '';
--
--  pythonImportsCheck = [ "proton.vpn.killswitch.backend.linux.wireguard" ];
--
--  nativeCheckInputs = [
--    pytestCheckHook
--    pytest-cov-stub
--  ];
--
--  meta = {
--    description = "Implementation of the proton-vpn-killswitch interface using Network Manager with wireguard-protocol";
--    homepage = "https://github.com/ProtonVPN/proton-vpn-killswitch-network-manager-wireguard";
--    license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ sebtm ];
--  };
--}
-diff --git a/pkgs/development/python-modules/proton-vpn-killswitch-network-manager/default.nix b/pkgs/development/python-modules/proton-vpn-killswitch-network-manager/default.nix
-deleted file mode 100644
-index c8d30741930c..000000000000
---- a/pkgs/development/python-modules/proton-vpn-killswitch-network-manager/default.nix
-+++ /dev/null
-@@ -1,61 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchFromGitHub,
--  gobject-introspection,
--  setuptools,
--  networkmanager,
--  proton-vpn-api-core,
--  proton-vpn-killswitch,
--  proton-vpn-logger,
--  pycairo,
--  pygobject3,
--  pytestCheckHook,
--  pytest-cov-stub,
--}:
--
--buildPythonPackage rec {
--  pname = "proton-vpn-killswitch-network-manager";
--  version = "0.5.4";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "ProtonVPN";
--    repo = "python-proton-vpn-killswitch-network-manager";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-iUm+hpqgI4jG+1Cd9F6pBjodxHpq9/2ovXRT877biXQ=";
--  };
--
--  nativeBuildInputs = [
--    # Solves ImportError: cannot import name NM, introspection typelib not found
--    gobject-introspection
--  ];
--
--  build-system = [
--    setuptools
--  ];
--
--  dependencies = [
--    # Needed here for the NM namespace
--    networkmanager
--    proton-vpn-api-core
--    proton-vpn-killswitch
--    proton-vpn-logger
--    pycairo
--    pygobject3
--  ];
--
--  pythonImportsCheck = [ "proton.vpn.killswitch.backend.linux.networkmanager" ];
--
--  nativeCheckInputs = [
--    pytestCheckHook
--    pytest-cov-stub
--  ];
--
--  meta = {
--    description = "Implementation of the proton-vpn-killswitch interface using Network Manager";
--    homepage = "https://github.com/ProtonVPN/python-proton-vpn-killswitch-network-manager";
--    license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ sebtm ];
--  };
--}
-diff --git a/pkgs/development/python-modules/proton-vpn-killswitch/default.nix b/pkgs/development/python-modules/proton-vpn-killswitch/default.nix
-deleted file mode 100644
-index ae83dd1e5baa..000000000000
---- a/pkgs/development/python-modules/proton-vpn-killswitch/default.nix
-+++ /dev/null
-@@ -1,40 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchFromGitHub,
--  setuptools,
--  proton-core,
--  pytestCheckHook,
--  pytest-cov-stub,
--}:
--
--buildPythonPackage rec {
--  pname = "proton-vpn-killswitch";
--  version = "0.4.0";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "ProtonVPN";
--    repo = "python-proton-vpn-killswitch";
--    rev = "v${version}";
--    hash = "sha256-XZqjAhxgIiATJd3JcW2WWUMC1b6+cfZRhXlIPyMUFH8=";
--  };
--
--  build-system = [ setuptools ];
--
--  dependencies = [ proton-core ];
--
--  pythonImportsCheck = [ "proton.vpn.killswitch.interface" ];
--
--  nativeCheckInputs = [
--    pytestCheckHook
--    pytest-cov-stub
--  ];
--
--  meta = {
--    description = "Defines the ProtonVPN kill switch interface";
--    homepage = "https://github.com/ProtonVPN/python-proton-vpn-killswitch";
--    license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ sebtm ];
--  };
--}
-diff --git a/pkgs/development/python-modules/proton-vpn-logger/default.nix b/pkgs/development/python-modules/proton-vpn-logger/default.nix
-deleted file mode 100644
-index 402b6e0e4910..000000000000
---- a/pkgs/development/python-modules/proton-vpn-logger/default.nix
-+++ /dev/null
-@@ -1,47 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchFromGitHub,
--  setuptools,
--  proton-core,
--  pytestCheckHook,
--  pytest-cov-stub,
--}:
--
--buildPythonPackage rec {
--  pname = "proton-vpn-logger";
--  version = "0.2.1";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "ProtonVPN";
--    repo = "python-proton-vpn-logger";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-/LfMjyTs/EusgnKEQugsdJzqDZBvaAhbsTUVLDCRw0I=";
--  };
--
--  build-system = [
--    setuptools
--  ];
--
--  dependencies = [ proton-core ];
--
--  pythonImportsCheck = [ "proton.vpn.logging" ];
--
--  nativeCheckInputs = [
--    pytestCheckHook
--    pytest-cov-stub
--  ];
--
--  preCheck = ''
--    # Needed for Permission denied: '/homeless-shelter'
--    export HOME=$(mktemp -d)
--  '';
--
--  meta = {
--    description = "General purpose logging package for the entire ProtonVPN Linux client";
--    homepage = "https://github.com/ProtonVPN/python-proton-vpn-logger";
--    license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ sebtm ];
--  };
--}
-diff --git a/pkgs/development/python-modules/proton-vpn-network-manager-openvpn/default.nix b/pkgs/development/python-modules/proton-vpn-network-manager-openvpn/default.nix
-deleted file mode 100644
-index 25c9715e7e6b..000000000000
---- a/pkgs/development/python-modules/proton-vpn-network-manager-openvpn/default.nix
-+++ /dev/null
-@@ -1,52 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchFromGitHub,
--  gobject-introspection,
--  setuptools,
--  proton-core,
--  proton-vpn-network-manager,
--  pytestCheckHook,
--  pytest-cov-stub,
--}:
--
--buildPythonPackage rec {
--  pname = "proton-vpn-network-manager-openvpn";
--  version = "0.1.0";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "ProtonVPN";
--    repo = "python-proton-vpn-network-manager-openvpn";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-eDBcpuz37crfAFX6oysB4FCkSmVLyfLJ0R2L0cZgjRo=";
--  };
--
--  nativeBuildInputs = [
--    # Solves Namespace NM not available
--    gobject-introspection
--  ];
--
--  build-system = [
--    setuptools
--  ];
--
--  dependencies = [
--    proton-core
--    proton-vpn-network-manager
--  ];
--
--  pythonImportsCheck = [ "proton.vpn.backend.linux.networkmanager.protocol" ];
--
--  nativeCheckInputs = [
--    pytestCheckHook
--    pytest-cov-stub
--  ];
--
--  meta = {
--    description = "Adds support for the OpenVPN protocol using NetworkManager";
--    homepage = "https://github.com/ProtonVPN/python-proton-vpn-network-manager-openvpn";
--    license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ sebtm ];
--  };
--}
-diff --git a/pkgs/development/python-modules/proton-vpn-network-manager-wireguard/default.nix b/pkgs/development/python-modules/proton-vpn-network-manager-wireguard/default.nix
-deleted file mode 100644
-index e32a4b5a1b88..000000000000
---- a/pkgs/development/python-modules/proton-vpn-network-manager-wireguard/default.nix
-+++ /dev/null
-@@ -1,57 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchFromGitHub,
--  gobject-introspection,
--  setuptools,
--  proton-core,
--  proton-vpn-killswitch-network-manager-wireguard,
--  proton-vpn-network-manager,
--  pytestCheckHook,
--  pytest-cov-stub,
--}:
--
--buildPythonPackage rec {
--  pname = "proton-vpn-network-manager-wireguard";
--  version = "0.4.1";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "ProtonVPN";
--    repo = "python-proton-vpn-network-manager-wireguard";
--    rev = "v${version}";
--    hash = "sha256-DZXixcm2VwXhbN4buABlkybDgXIg/mbeUVHOpdoj0Kw=";
--  };
--
--  nativeBuildInputs = [
--    # Solves Namespace NM not available
--    gobject-introspection
--  ];
--
--  build-system = [
--    setuptools
--  ];
--
--  dependencies = [
--    proton-core
--    proton-vpn-killswitch-network-manager-wireguard
--    proton-vpn-network-manager
--  ];
--
--  preCheck = ''
--    # Needed for Permission denied: '/homeless-shelter'
--    export HOME=$(mktemp -d)
--  '';
--
--  nativeCheckInputs = [
--    pytestCheckHook
--    pytest-cov-stub
--  ];
--
--  meta = {
--    description = "Adds support for the Wireguard protocol using NetworkManager";
--    homepage = "https://github.com/ProtonVPN/python-proton-vpn-network-manager-wireguard";
--    license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ sebtm ];
--  };
--}
-diff --git a/pkgs/development/python-modules/proton-vpn-network-manager/default.nix b/pkgs/development/python-modules/proton-vpn-network-manager/default.nix
-index 3b5bce32a27a..4e32a915fad9 100644
---- a/pkgs/development/python-modules/proton-vpn-network-manager/default.nix
-+++ b/pkgs/development/python-modules/proton-vpn-network-manager/default.nix
-@@ -3,11 +3,13 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   gobject-introspection,
-+  apt,
-+  iproute2,
-   setuptools,
-   networkmanager,
-   proton-core,
-   proton-vpn-api-core,
--  proton-vpn-connection,
-+  proton-vpn-local-agent,
-   pycairo,
-   pygobject3,
-   pytest-asyncio,
-@@ -41,12 +43,23 @@ buildPythonPackage rec {
-     networkmanager
-     proton-core
-     proton-vpn-api-core
--    proton-vpn-connection
-+    proton-vpn-local-agent
-     pycairo
-     pygobject3
-   ];
- 
--  pythonImportsCheck = [ "proton.vpn.backend.linux.networkmanager" ];
-+  postPatch = ''
-+    substituteInPlace proton/vpn/backend/linux/networkmanager/killswitch/wireguard/killswitch_connection_handler.py \
-+      --replace '/usr/sbin/ip' '${iproute2}/bin/ip'
-+    substituteInPlace proton/vpn/backend/linux/networkmanager/killswitch/wireguard/wgkillswitch.py \
-+      --replace '/usr/bin/apt' '${apt}/bin/apt'
-+  '';
-+
-+  pythonImportsCheck = [
-+    "proton.vpn.backend.linux.networkmanager"
-+    "proton.vpn.backend.linux.networkmanager.killswitch.default"
-+    "proton.vpn.backend.linux.networkmanager.killswitch.wireguard"
-+  ];
- 
-   nativeCheckInputs = [
-     pytestCheckHook
-diff --git a/pkgs/development/python-modules/proton-vpn-session/default.nix b/pkgs/development/python-modules/proton-vpn-session/default.nix
-deleted file mode 100644
-index ee27bfb9b466..000000000000
---- a/pkgs/development/python-modules/proton-vpn-session/default.nix
-+++ /dev/null
-@@ -1,65 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchFromGitHub,
--  setuptools,
--  cryptography,
--  distro,
--  proton-core,
--  proton-vpn-logger,
--  pynacl,
--  aiohttp,
--  pyopenssl,
--  pytest-asyncio,
--  requests,
--  pytestCheckHook,
--  pytest-cov-stub,
--}:
--
--buildPythonPackage rec {
--  pname = "proton-vpn-session";
--  version = "0.6.7";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "ProtonVPN";
--    repo = "python-proton-vpn-session";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-/5ju/2bxhqK6JWchkxFe3amBKHtO98GCVQWIrUsn+nQ=";
--  };
--
--  build-system = [
--    setuptools
--  ];
--
--  dependencies = [
--    cryptography
--    distro
--    proton-core
--    proton-vpn-logger
--    pynacl
--  ];
--
--  pythonImportsCheck = [ "proton.vpn.session" ];
--
--  postInstall = ''
--    # Needed for Permission denied: '/homeless-shelter'
--    export HOME=$(mktemp -d)
--  '';
--
--  nativeCheckInputs = [
--    aiohttp
--    pyopenssl
--    pytest-asyncio
--    requests
--    pytestCheckHook
--    pytest-cov-stub
--  ];
--
--  meta = {
--    description = "Provides utility classes to manage VPN sessions";
--    homepage = "https://github.com/ProtonVPN/python-proton-vpn-session";
--    license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ sebtm ];
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index fe7dabf24846..59a1cca99ca5 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -415,6 +415,15 @@ mapAliases ({
-   prometheus_client = prometheus-client; # added 2021-06-10
-   prompt_toolkit = prompt-toolkit; # added 2021-07-22
-   protonup = protonup-ng; # Added 2022-11-06
-+  proton-keyring-linux-secretservice = throw "proton-keyring-linux-secretservice functionality was integrated in the proton-keyring-linux module"; # added 2024-10-16
-+  proton-vpn-connection = throw "proton-vpn-connection functionality was integrated in the proton-vpn-api-core module"; # added 2024-10-16
-+  proton-vpn-killswitch = throw "proton-vpn-killswitch functionality was integrated in the proton-vpn-api-core module"; # added 2024-10-16
-+  proton-vpn-killswitch-network-manager = throw "proton-vpn-killswitch-network-manager functionality was integrated in the proton-vpn-network-manager module"; # added 2024-10-16
-+  proton-vpn-killswitch-network-manager-wireguard = throw "proton-vpn-killswitch-network-manager-wireguard functionality was integrated in the proton-vpn-network-manager module"; # added 2024-10-16
-+  proton-vpn-logger = throw "proton-vpn-logger functionality was integrated in the proton-vpn-api-core module"; # added 2024-10-16
-+  proton-vpn-network-manager-openvpn = throw "proton-vpn-network-manager-openvpn functionality was integrated in the proton-vpn-network-manager module"; # added 2024-10-16
-+  proton-vpn-network-manager-wireguard = throw "proton-vpn-network-manager-wireguard functionality was integrated in the proton-vpn-network-manager module"; # added 2024-10-16
-+  proton-vpn-session = throw "proton-vpn-session functionality was integrated in the proton-vpn-api-core module"; # added 2024-10-16
-   proxy_tools = proxy-tools; # added 2023-11-05
-   pur = throw "pur has been renamed to pkgs.pur"; # added 2021-11-08
-   pushbullet = pushbullet-py;  # Added 2022-10-15
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f9459619033f..216b34d2c55d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10734,28 +10734,10 @@ self: super: with self; {
- 
-   proton-keyring-linux = callPackage ../development/python-modules/proton-keyring-linux { };
- 
--  proton-keyring-linux-secretservice = callPackage ../development/python-modules/proton-keyring-linux-secretservice { };
--
-   proton-vpn-api-core = callPackage ../development/python-modules/proton-vpn-api-core { };
- 
--  proton-vpn-connection = callPackage ../development/python-modules/proton-vpn-connection { };
--
--  proton-vpn-killswitch = callPackage ../development/python-modules/proton-vpn-killswitch { };
--
--  proton-vpn-killswitch-network-manager = callPackage ../development/python-modules/proton-vpn-killswitch-network-manager { };
--
--  proton-vpn-killswitch-network-manager-wireguard = callPackage ../development/python-modules/proton-vpn-killswitch-network-manager-wireguard { };
--
--  proton-vpn-logger = callPackage ../development/python-modules/proton-vpn-logger { };
--
-   proton-vpn-network-manager = callPackage ../development/python-modules/proton-vpn-network-manager { };
- 
--  proton-vpn-network-manager-openvpn = callPackage ../development/python-modules/proton-vpn-network-manager-openvpn { };
--
--  proton-vpn-network-manager-wireguard = callPackage ../development/python-modules/proton-vpn-network-manager-wireguard { };
--
--  proton-vpn-session = callPackage ../development/python-modules/proton-vpn-session { };
--
-   protonup-ng = callPackage ../development/python-modules/protonup-ng { };
- 
-   protonvpn-nm-lib = callPackage ../development/python-modules/protonvpn-nm-lib {
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/343205
+base-commit: 5d43fd617038329ef33496ba42408710b6a03748

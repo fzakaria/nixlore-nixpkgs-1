@@ -1,27 +1,23 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "BrainWart" <BrainWart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rime-ice: init at 2024.05.21
-Date: Fri, 20 Sep 2024 01:00:39 +0000
-Message-ID: <342933.rc1767787553@nixpkgs.nixlore.dev>
-In-Reply-To: <342933.rc1766621870@nixpkgs.nixlore.dev>
-References: <342933@nixpkgs.nixlore.dev> <342933.rc1766621870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnet: add packages.lock.json support
+Date: Fri, 20 Sep 2024 01:33:31 +0000
+Message-ID: <342670.c2362534097@nixpkgs.nixlore.dev>
+In-Reply-To: <342670@nixpkgs.nixlore.dev>
+References: <342670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342933#discussion_r1767787553
-X-GitHub-Login: luochen1990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342670#issuecomment-2362534097
+X-GitHub-Login: BrainWart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ri/rime-ice/package.nix b/pkgs/by-name/ri/rime-ice/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    repo = "rime-ice";
-> +    rev = "${finalAttrs.version}";
-> +    hash = "sha256-lpPwGzuAAAzJBgcVW0o5z4lzAzKUOuo7Ae6ySltzhVE=";
-> +  };
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/share/rime-data
-> +    cp -r ./* $out/share/rime-data
+Apologies for the ping, philiptaron. I wanted to include a test case for this
 
-I rm `/others` now.
+I'm still looking in to a way to automatically grab the `packages.lock.json` files. I think we could have `useNuGetLock` be a boolean, and when toggled true, scan the selected project for its dependencies, grab all of the lock files, and build up the NuGet store. The `Microsoft.Build` package appears to work and allows querying that kind of information. I'll work on a POC for that next. I could leave nugetLockFile and just have a script fill out that info.
+
+```nix
+nugetLockFile = fromJSON readFile (runCommand "lockfile-discovery" { inherit projectFile; } ``
+  ${dotnet-build-helper}/bin/dotnet-build-helper --lock-files --format=json --project-path="$projectFile" >$out
+``);
+```

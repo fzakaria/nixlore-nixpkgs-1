@@ -1,49 +1,65 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "Augustin Trancart" <augustin.trancart@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mapclassify: 2.6.1 -> 2.8.0
-Date: Fri, 20 Sep 2024 19:51:30 +0000
-Message-ID: <343339@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mapclassify: 2.6.1 -> 2.8.0
+Date: Fri, 20 Sep 2024 19:51:31 +0000
+Message-ID: <343339.patch.e235e390ce12@nixpkgs.nixlore.dev>
+In-Reply-To: <343339@nixpkgs.nixlore.dev>
+References: <343339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343339/commits/e235e390ce122fce104391f73d89876c6282cb36
 X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update python3Packages.mapclassify from 2.6.1 to 2.8.0.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/mapclassify/default.nix          | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343339
-base-commit: 3a647c4d634c9694dd435e541133f28bdd894e38
+diff --git a/pkgs/development/python-modules/mapclassify/default.nix b/pkgs/development/python-modules/mapclassify/default.nix
+index 0045daf1bd9f..67fac8b840f2 100644
+--- a/pkgs/development/python-modules/mapclassify/default.nix
++++ b/pkgs/development/python-modules/mapclassify/default.nix
+@@ -7,6 +7,7 @@
+ 
+   geopandas,
+   libpysal,
++  matplotlib,
+   networkx,
+   numpy,
+   pandas,
+@@ -17,15 +18,15 @@
+ 
+ buildPythonPackage rec {
+   pname = "mapclassify";
+-  version = "2.6.1";
++  version = "2.8.0";
+   pyproject = true;
+   disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "pysal";
+     repo = "mapclassify";
+-    rev = "v${version}";
+-    hash = "sha256-lb2Ui6zdx6MQBtBrL/Xj9k7cm6De8aLEuBLZDhPPDnE=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-JrFKWkMUu8rjJJb1KK8+R9ANkLhTPf1EmWpzhfE7MAE=";
+   };
+ 
+   build-system = [ setuptools-scm ];
+@@ -42,10 +43,14 @@ buildPythonPackage rec {
+     pytestCheckHook
+     geopandas
+     libpysal
++    matplotlib
+   ];
+ 
+   # requires network access
+-  disabledTestPaths = [ "mapclassify/tests/test_greedy.py" ];
++  disabledTestPaths = [
++    "mapclassify/tests/test_greedy.py"
++    "mapclassify/tests/test_rgba.py"
++  ];
+ 
+   pythonImportsCheck = [ "mapclassify" ];
+ 

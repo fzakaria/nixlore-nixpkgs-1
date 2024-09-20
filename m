@@ -1,19 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "kolaente" <kolaente@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncmpcpp: 0.9.2 -> 0.10
-Date: Fri, 20 Sep 2024 16:01:32 +0000
-Message-ID: <343282.r2318695481@nixpkgs.nixlore.dev>
-In-Reply-To: <343282@nixpkgs.nixlore.dev>
-References: <343282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vikunja: 0.24.1 -> 0.24.3
+Date: Fri, 20 Sep 2024 16:02:14 +0000
+Message-ID: <343280.c2364054031@nixpkgs.nixlore.dev>
+In-Reply-To: <343280@nixpkgs.nixlore.dev>
+References: <343280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343282#pullrequestreview-2318695481
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343280#issuecomment-2364054031
+X-GitHub-Login: kolaente
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds and works
-
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+While we're at it, I'd love a review on the PR to package the Vikunja desktop app: https://github.com/NixOS/nixpkgs/pull/195231

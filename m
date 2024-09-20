@@ -1,38 +1,27 @@
-From: "yunfachi" <yunfachi@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_dart-sass_1.77.6_=E2=86=92_1.79.2?=
-Date: Fri, 20 Sep 2024 15:24:02 +0000
-Message-ID: <343290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add support for building fully dm-verity protected images with systemd-repart
+Date: Fri, 20 Sep 2024 15:25:11 +0000
+Message-ID: <343252.rc1768814261@nixpkgs.nixlore.dev>
+In-Reply-To: <343252.rc1768798223@nixpkgs.nixlore.dev>
+References: <343252@nixpkgs.nixlore.dev> <343252.rc1768798223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343290
-X-GitHub-Login: yunfachi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343252#discussion_r1768814261
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, `dart-sass` is outdated, which makes it hard to work with tailwindcss cli, due to the removal of commas in colors
-- Package name: dart-sass
-- Latest released version: 1.79.2
+> diff --git a/nixos/modules/image/repart-verity-store.nix b/nixos/modules/image/repart-verity-store.nix
+> @@ -0,0 +1,209 @@
+> [...]
+> +
+> +    image.repart.partitions = {
+> +      # dm-verity hash partition
+> +      ${cfg.partitionIds.store-verity}.repartConfig = {
+> +        Type = partitionTypes.usr-verity;
+> +        Verity = "hash";
+> +        VerityMatchKey = lib.mkDefault verityMatchKey;
+> +        Label = lib.mkDefault "store-verity";
 
-- Current version on the unstable channel: 1.77.6
-- Current version on the stable/release channel: 1.77.2
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@lelgenio
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/343290
+Hmmm, that's fair.

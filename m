@@ -1,15 +1,19 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "gshpychka" <gshpychka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mypy fails to find/use types-Markdown package
-Date: Fri, 20 Sep 2024 10:05:34 +0000
-Message-ID: <341205.closed.1726826734@nixpkgs.nixlore.dev>
-In-Reply-To: <341205@nixpkgs.nixlore.dev>
-References: <341205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] klong: init at 20221212
+Date: Fri, 20 Sep 2024 11:31:41 +0000
+Message-ID: <341279.c2363516453@nixpkgs.nixlore.dev>
+In-Reply-To: <341279@nixpkgs.nixlore.dev>
+References: <341279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341205
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341279#issuecomment-2363516453
+X-GitHub-Login: gshpychka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 341279` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- klong

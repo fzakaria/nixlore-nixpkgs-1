@@ -1,38 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Morgan Helton" <mhelton@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] chiaki-ng: 1.8.1 -> 1.9.0
-Date: Fri, 20 Sep 2024 12:39:25 +0000
-Message-ID: <343258.patch.bbc869511ecb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] chiaki-ng: remove pinned libplacebo version
+Date: Fri, 20 Sep 2024 12:39:26 +0000
+Message-ID: <343258.patch.dc7d86c51c69@nixpkgs.nixlore.dev>
 In-Reply-To: <343258@nixpkgs.nixlore.dev>
 References: <343258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343258/commits/bbc869511ecb6a153cf8f7d445dacdefbd3dbcc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343258/commits/dc7d86c51c69cb29be1f187948bd8e87e688d30a
 X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/chiaki-ng/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 11 +----------
+ 1 file changed, 1 insertion(+), 10 deletions(-)
 
-diff --git a/pkgs/games/chiaki-ng/default.nix b/pkgs/games/chiaki-ng/default.nix
-index cc183cb7c1da..6ef2bb380fff 100644
---- a/pkgs/games/chiaki-ng/default.nix
-+++ b/pkgs/games/chiaki-ng/default.nix
-@@ -35,13 +35,13 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0f04b72cc7cc..a1f547a41900 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34934,16 +34934,7 @@ with pkgs;
  
- stdenv.mkDerivation rec {
-   pname = "chiaki-ng";
--  version = "1.8.1";
-+  version = "1.9.0";
+   chiaki = libsForQt5.callPackage ../games/chiaki { };
  
-   src = fetchFromGitHub {
-     owner = "streetpea";
-     repo = "chiaki-ng";
-     rev = "v${version}";
--    hash = "sha256-wYshjduufxTxLzU2462ZRCj9WP/PZoJUOC/kGzus8ew=";
-+    hash = "sha256-7+AixZu74y1V+rUauVswPzuWX2x6n3MJoM2A2w4zyuI=";
-     fetchSubmodules = true;
-   };
+-  chiaki-ng = kdePackages.callPackage ../games/chiaki-ng {
+-    libplacebo = libplacebo.overrideAttrs (old: {
+-      version = "6.338.2-unstable-2024-01-29";
+-      src = old.src.override {
+-        # broken with 7.349.0 -- pinning to rev used by upstream https://github.com/streetpea/chiaki-ng/blob/96d535db41bb9c3b37fbffcf2402d51e891ff960/scripts/build-libplacebo.sh#L9
+-        rev = "c320f61e601caef2be081ce61138e5d51c1be21d";
+-        hash = "sha256-ZlKYgWz/Rkp4IPt6cJ+KNnzBB2s8jGZEamSAOIGyDuE=";
+-      };
+-    });
+-  };
++  chiaki-ng = kdePackages.callPackage ../games/chiaki-ng { };
+ 
+   clonehero = callPackage ../games/clonehero { };
  

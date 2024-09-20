@@ -1,22 +1,15 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rio-tiler: 6.6.1 -> 6.7.0
-Date: Fri, 20 Sep 2024 21:13:28 +0000
-Message-ID: <343344.c2364625324@nixpkgs.nixlore.dev>
-In-Reply-To: <343344@nixpkgs.nixlore.dev>
-References: <343344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {emojione, hackneyed}: Disable on Darwin
+Date: Fri, 20 Sep 2024 21:13:39 +0000
+Message-ID: <343353.c2364625511@nixpkgs.nixlore.dev>
+In-Reply-To: <343353@nixpkgs.nixlore.dev>
+References: <343353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343344#issuecomment-2364625324
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343353#issuecomment-2364625511
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 343344` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python311Packages.rio-tiler
-- python311Packages.rio-tiler.dist
-- python312Packages.rio-tiler
-- python312Packages.rio-tiler.dist
+@emilazy This needs to land before the desktop hook. These build errors hang nixpkgs-review if unpatched.

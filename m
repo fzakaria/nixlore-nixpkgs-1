@@ -1,15 +1,20 @@
-From: "nartsisss" <nartsisss@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ktor-cli: init at 0.2.0
-Date: Fri, 20 Sep 2024 21:33:48 +0000
-Message-ID: <342601.closed.1726868028@nixpkgs.nixlore.dev>
-In-Reply-To: <342601@nixpkgs.nixlore.dev>
-References: <342601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emiluaPlugins: introduce botan and secp256k1
+Date: Fri, 20 Sep 2024 23:19:49 +0000
+Message-ID: <342594.c2364742734@nixpkgs.nixlore.dev>
+In-Reply-To: <342594@nixpkgs.nixlore.dev>
+References: <342594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342601
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342594#issuecomment-2364742734
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 342594` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- emiluaPlugins.botan
+- emiluaPlugins.secp256k1

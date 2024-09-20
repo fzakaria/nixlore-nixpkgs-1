@@ -1,27 +1,22 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "manipuladordedados" <manipuladordedados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] previewqt: adopt and modernize
-Date: Fri, 20 Sep 2024 14:17:30 +0000
-Message-ID: <342586.rc1768717930@nixpkgs.nixlore.dev>
-In-Reply-To: <342586.rc1763711962@nixpkgs.nixlore.dev>
-References: <342586@nixpkgs.nixlore.dev> <342586.rc1763711962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emiluaPlugins: introduce botan and secp256k1
+Date: Fri, 20 Sep 2024 21:15:51 +0000
+Message-ID: <342594.c2364627779@nixpkgs.nixlore.dev>
+In-Reply-To: <342594@nixpkgs.nixlore.dev>
+References: <342594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342586#discussion_r1768717930
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342594#issuecomment-2364627779
+X-GitHub-Login: manipuladordedados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/previewqt/package.nix b/pkgs/by-name/pr/previewqt/package.nix
-> @@ -1,64 +1,98 @@
-> [...]
-> +      libarchive
-> +      libdevil
-> +      libraw
-> +      mpv
-> +      resvg
-> +      vips
-> +    ]
-> +    ++ [
+> Please squash your commits accordingly to [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md). We need to have 2 commits only:
+> 
+> ```
+> emiluaPlugins.botan: init at 1.1.0
+> emiluaPlugins.secp256k1: init at 0.5.0
+> ```
 
-I see a `[ ... ] ++ [ ... ]`, there is no `with x;`
+Done! Thanks!

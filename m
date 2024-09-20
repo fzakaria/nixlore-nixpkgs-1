@@ -1,42 +1,41 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] envoy: 1.31.1 -> 1.31.2
-Date: Fri, 20 Sep 2024 12:42:34 +0000
-Message-ID: <343260.patch.0cfb8d3f7b71@nixpkgs.nixlore.dev>
-In-Reply-To: <343260@nixpkgs.nixlore.dev>
-References: <343260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sentence-transformers: 3.1.0 -> 3.1.1
+Date: Fri, 20 Sep 2024 12:43:23 +0000
+Message-ID: <343112.c2363651104@nixpkgs.nixlore.dev>
+In-Reply-To: <343112@nixpkgs.nixlore.dev>
+References: <343112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343260/commits/0cfb8d3f7b71d907a48b3fb666c3b52d7cd6eff5
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343112#issuecomment-2363651104
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/envoyproxy/envoy/releases/tag/v1.31.2
+Result of `nixpkgs-review pr 343112` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-CVE-2024-45807: oghttp2 crash on OnBeginHeadersForStream
-CVE-2024-45808: Malicious log injection via access logs
-CVE-2024-45806: Potential manipulate x-envoy headers from external sources
-CVE-2024-45809: Jwt filter crash in the clear route cache with remote JWKs
-CVE-2024-45810: Envoy crashes for LocalReply in http async client
----
- pkgs/by-name/en/envoy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+  6 packages marked as broken and skipped:
 
-diff --git a/pkgs/by-name/en/envoy/package.nix b/pkgs/by-name/en/envoy/package.nix
-index 0b57e3b37b8c..425184598af6 100644
---- a/pkgs/by-name/en/envoy/package.nix
-+++ b/pkgs/by-name/en/envoy/package.nix
-@@ -25,9 +25,9 @@ let
-     # However, the version string is more useful for end-users.
-     # These are contained in a attrset of their own to make it obvious that
-     # people should update both.
--    version = "1.31.1";
--    rev = "1f44388cee449c9dae8ae34c0b4f09036bcbf560";
--    hash = "sha256-XvlF3hMS2PH87HgFwKoFzxHDYgRjZmxn02L1aLwYOrY=";
-+    version = "1.31.2";
-+    rev = "cc4a75482810de4b84c301d13deb551bd3147339";
-+    hash = "sha256-mfQpEGLMJV3UKqcUdbhy6/pP1sWut26zjwN6vDE7LmA=";
-   };
- 
-   # these need to be updated for any changes to fetchAttrs
+- khoj
+- khoj.dist
+- python311Packages.llama-index-embeddings-huggingface
+- python311Packages.llama-index-embeddings-huggingface.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+
+  14 packages built:
+
+- open-webui
+- open-webui.dist
+- python311Packages.langchain-huggingface
+- python311Packages.langchain-huggingface.dist
+- python311Packages.manifest-ml
+- python311Packages.manifest-ml.dist
+- python311Packages.sentence-transformers
+- python311Packages.sentence-transformers.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.manifest-ml
+- python312Packages.manifest-ml.dist
+- python312Packages.sentence-transformers
+- python312Packages.sentence-transformers.dist

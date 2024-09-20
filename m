@@ -1,51 +1,116 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.mmengine: 0.10.4 -> 0.10.5
-Date: Fri, 20 Sep 2024 08:20:23 +0000
-Message-ID: <343207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.mmengine: 0.10.4 -> 0.10.5
+Date: Fri, 20 Sep 2024 08:20:24 +0000
+Message-ID: <343207.patch.8f3b6034d3b5@nixpkgs.nixlore.dev>
+In-Reply-To: <343207@nixpkgs.nixlore.dev>
+References: <343207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343207/commits/8f3b6034d3b52fc2e47c4c656acf247062e3b364
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: https://github.com/open-mmlab/mmengine/compare/refs/tags/v0.10.4...v0.10.5
 
 Changelog: https://github.com/open-mmlab/mmengine/releases/tag/v0.10.5
-
-cc @benxiao
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/mmengine/default.nix       | 43 +++++++++++--------
+ 1 file changed, 26 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343207
-base-commit: 685c9078be1407b76ec3822df966729a85e6819c
+diff --git a/pkgs/development/python-modules/mmengine/default.nix b/pkgs/development/python-modules/mmengine/default.nix
+index 7191e048a04d..f31daa71f443 100644
+--- a/pkgs/development/python-modules/mmengine/default.nix
++++ b/pkgs/development/python-modules/mmengine/default.nix
+@@ -1,24 +1,32 @@
+ {
+   lib,
+-  addict,
++  stdenv,
+   buildPythonPackage,
+-  coverage,
+   fetchFromGitHub,
+-  lmdb,
++
++  # build-system
++  setuptools,
++
++  # dependencies
++  addict,
+   matplotlib,
+-  mlflow,
+   numpy,
+   opencv4,
+-  parameterized,
+-  pytestCheckHook,
+-  pythonOlder,
+   pyyaml,
+   rich,
+-  setuptools,
+-  stdenv,
+   termcolor,
+-  torch,
+   yapf,
++
++  # checks
++  bitsandbytes,
++  coverage,
++  dvclive,
++  lion-pytorch,
++  lmdb,
++  mlflow,
++  parameterized,
++  pytestCheckHook,
++  transformers,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -26,13 +34,11 @@ buildPythonPackage rec {
+   version = "0.10.5";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
+-
+   src = fetchFromGitHub {
+     owner = "open-mmlab";
+     repo = "mmengine";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-+YDtYHp3BwKvzhmHC6hAZ3Qtc9uRZMo/TpWqdpm2hn0=";
++    hash = "sha256-bZ6O4UOYUCwq11YmgRWepOIngYxYD/fNfM/VmcyUv9k=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -49,12 +55,15 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeCheckInputs = [
++    # bitsandbytes (broken as of 2024-07-06)
+     coverage
++    dvclive
++    lion-pytorch
+     lmdb
+     mlflow
+     parameterized
+     pytestCheckHook
+-    torch
++    transformers
+   ];
+ 
+   preCheck =
+@@ -108,12 +117,12 @@ buildPythonPackage rec {
+     "test_close"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Library for training deep learning models based on PyTorch";
+     homepage = "https://github.com/open-mmlab/mmengine";
+     changelog = "https://github.com/open-mmlab/mmengine/releases/tag/v${version}";
+-    license = with licenses; [ asl20 ];
+-    maintainers = with maintainers; [ rxiao ];
++    license = with lib.licenses; [ asl20 ];
++    maintainers = with lib.maintainers; [ rxiao ];
+     broken =
+       stdenv.hostPlatform.isDarwin || (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64);
+   };

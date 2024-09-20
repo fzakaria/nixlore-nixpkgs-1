@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.executing: fix for Python 3.12
-Date: Fri, 20 Sep 2024 07:37:00 +0000
-Message-ID: <342333.merged.1726817820@nixpkgs.nixlore.dev>
-In-Reply-To: <342333@nixpkgs.nixlore.dev>
-References: <342333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] luaPackages/vimPlugins: update on 2024-09-16
+Date: Fri, 20 Sep 2024 07:47:33 +0000
+Message-ID: <342196.c2363049546@nixpkgs.nixlore.dev>
+In-Reply-To: <342196@nixpkgs.nixlore.dev>
+References: <342196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342333
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342196#issuecomment-2363049546
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 345bbd89a6d50d3188f062d8c203d808d55b5da9.
+How about we disable checks for `luaPackages.sqlite` on darwin for now and open an issue to get them fixed (either here or upstream)?

@@ -1,15 +1,15 @@
-From: "joshspicer" <joshspicer@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma 6 KDE Connect Incompatible Version
-Date: Wed, 18 Sep 2024 00:23:59 +0000
-Message-ID: <293184.c2357246995@nixpkgs.nixlore.dev>
-In-Reply-To: <293184@nixpkgs.nixlore.dev>
-References: <293184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tlclient: init at 4.16.0
+Date: Fri, 20 Sep 2024 11:38:46 +0000
+Message-ID: <293173.closed.1726832326@nixpkgs.nixlore.dev>
+In-Reply-To: <293173@nixpkgs.nixlore.dev>
+References: <293173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293184#issuecomment-2357246995
-X-GitHub-Login: joshspicer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293173
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW I had (for whatever reason, don't remember) `kdeconnect` listened under system packages [in my config](https://github.com/joshspicer/nixos-config/blob/7741523f5530345a021144565b6e589873cbc118/hosts/framework/configuration.nix#L165) that was causing this to occur.  Removing that package got rid of the error
+Closed without merging.

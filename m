@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oidc-agent: reformat code, fix wrong man page location
-Date: Fri, 20 Sep 2024 08:42:34 +0000
-Message-ID: <339707.merged.1726821754@nixpkgs.nixlore.dev>
-In-Reply-To: <339707@nixpkgs.nixlore.dev>
-References: <339707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: add support for dm-verity
+Date: Fri, 20 Sep 2024 18:29:41 +0000
+Message-ID: <339745.c2364297931@nixpkgs.nixlore.dev>
+In-Reply-To: <339745@nixpkgs.nixlore.dev>
+References: <339745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339707
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339745#issuecomment-2364297931
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 574d4f7f7616c8e25dd9fc3b405525f7f2afe115.
+Superceded by https://github.com/NixOS/nixpkgs/pull/343252

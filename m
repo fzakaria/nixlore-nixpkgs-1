@@ -1,27 +1,37 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xen: remove `stubdomains` #TODO note
+Subject: [PATCH 1/1] disko: 1.7.0 -> 1.8.0
 Date: Fri, 20 Sep 2024 13:58:10 +0000
-Message-ID: <343111.rc1768680968@nixpkgs.nixlore.dev>
-In-Reply-To: <343111.rc1768572061@nixpkgs.nixlore.dev>
-References: <343111@nixpkgs.nixlore.dev> <343111.rc1768572061@nixpkgs.nixlore.dev>
+Message-ID: <343275.patch.b6f5bf49d35e@nixpkgs.nixlore.dev>
+In-Reply-To: <343275@nixpkgs.nixlore.dev>
+References: <343275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343111#discussion_r1768680968
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343275/commits/b6f5bf49d35eeb39f90bdcc2f15c7131e9ec51bc
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/xen/generic/default.nix b/pkgs/applications/virtualization/xen/generic/default.nix
-> @@ -220,6 +235,56 @@ let
-> [...]
-> +    {
-> +      gmp = extFile "gmp" ".tar.bz2";
-> +      lwip = extFile "lwip" ".tar.gz";
-> +      newlib = extFile "newlib" ".tar.gz";
-> +      pciutils = extFile "pciutils" ".tar.bz2";
-> +      polarssl = extFile "polarssl" "-gpl.tgz";
-> +      tpm_emulator = extFile "tpm_emulator" ".tar.gz";
-> +      zlib = extFile "zlib" ".tar.gz";
+---
+ pkgs/by-name/di/disko/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Still, I believe NixOS Xen needs to be secure OOTB, and stubdom isolation is a good thing, if MiniOS-based stubdoms are only official way to do that - I think it would be better to have it?
+diff --git a/pkgs/by-name/di/disko/package.nix b/pkgs/by-name/di/disko/package.nix
+index 1436404bd9a1..b23a0a6314aa 100644
+--- a/pkgs/by-name/di/disko/package.nix
++++ b/pkgs/by-name/di/disko/package.nix
+@@ -10,12 +10,12 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "disko";
+-  version = "1.7.0";
++  version = "1.8.0";
+   src = fetchFromGitHub {
+     owner = "nix-community";
+     repo = "disko";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-tqoAO8oT6zEUDXte98cvA1saU9+1dLJQe3pMKLXv8ps=";
++    hash = "sha256-5zShvCy9S4tuISFjNSjb+TWpPtORqPbRZ0XwbLbPLho=";
+   };
+   nativeBuildInputs = [ makeWrapper ];
+   buildInputs = [ bash ];

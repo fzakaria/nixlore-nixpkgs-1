@@ -1,47 +1,116 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "Moritz Sanft" <58110325+msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] add support for building fully dm-verity protected images with systemd-repart
-Date: Fri, 20 Sep 2024 11:50:36 +0000
-Message-ID: <343252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos: add support for dm-verity
+Date: Fri, 20 Sep 2024 11:50:37 +0000
+Message-ID: <343252.patch.5ee6467bd32a@nixpkgs.nixlore.dev>
+In-Reply-To: <343252@nixpkgs.nixlore.dev>
+References: <343252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343252/commits/5ee6467bd32a15bf76c56e1ebd823c64c6999f49
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-- adds support for dm-verity, slightly altering the work in #339745 based on the module from [nix-store-veritysetup-generator](https://github.com/nikstur/nix-store-veritysetup-generator/blob/main/nix/modules/verity.nix)
-- introduces a module that realizes an opinionated approach for building dm-verity protected NixOS images with systemd-repart
-- introduces a VM test that serves as a usage example
-
-Please see the commit messages for more details.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: nikstur <nikstur@outlook.com>
+Co-authored-by: WilliButz <willibutz@posteo.de>
 ---
+ .../manual/release-notes/rl-2411.section.md   |  3 +
+ nixos/modules/module-list.nix                 |  1 +
+ .../modules/system/boot/systemd/dm-verity.nix | 61 +++++++++++++++++++
+ 3 files changed, 65 insertions(+)
+ create mode 100644 nixos/modules/system/boot/systemd/dm-verity.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343252
-base-commit: de184ab28284c6ac08902c250bfd86f4070125a6
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 6659fddf4cee..805418f971a8 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -46,6 +46,9 @@
+   If you experience any issues, please report them.
+   The original Perl script can still be used for now by setting `system.switch.enableNg` to `false`.
+ 
++- Support for mounting filesystems from block devices protected with [dm-verity](https://docs.kernel.org/admin-guide/device-mapper/verity.html)
++  was added through the `boot.initrd.systemd.dmVerity` option.
++
+ - The [Xen Hypervisor](https://xenproject.org) is once again available as a virtualisation option under [`virtualisation.xen`](#opt-virtualisation.xen.enable).
+   - This release includes Xen [4.17.5](https://wiki.xenproject.org/wiki/Xen_Project_4.17_Release_Notes), [4.18.3](https://wiki.xenproject.org/wiki/Xen_Project_4.18_Release_Notes) and [4.19.0](https://wiki.xenproject.org/wiki/Xen_Project_4.19_Release_Notes), as well as support for booting the hypervisor on EFI systems.
+   ::: {.warning}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 9de27a31067b..97ea85cfb89a 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1625,6 +1625,7 @@
+   ./system/boot/stage-2.nix
+   ./system/boot/systemd.nix
+   ./system/boot/systemd/coredump.nix
++  ./system/boot/systemd/dm-verity.nix
+   ./system/boot/systemd/initrd-secrets.nix
+   ./system/boot/systemd/initrd.nix
+   ./system/boot/systemd/journald.nix
+diff --git a/nixos/modules/system/boot/systemd/dm-verity.nix b/nixos/modules/system/boot/systemd/dm-verity.nix
+new file mode 100644
+index 000000000000..d80077755801
+--- /dev/null
++++ b/nixos/modules/system/boot/systemd/dm-verity.nix
+@@ -0,0 +1,61 @@
++{ config, lib, ... }:
++
++let
++  cfg = config.boot.initrd.systemd.dmVerity;
++in
++{
++  options = {
++    boot.initrd.systemd.dmVerity = {
++      enable = lib.mkEnableOption "dm-verity" // {
++        description = ''
++          Mount verity-protected block devices in the initrd.
++
++          Enabling this option allows to use `systemd-veritysetup` and
++          `systemd-veritysetup-generator` in the initrd.
++        '';
++      };
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    assertions = [
++      {
++        assertion = config.boot.initrd.systemd.enable;
++        message = ''
++          'boot.initrd.systemd.dmVerity.enable' requires 'boot.initrd.systemd.enable' to be enabled.
++        '';
++      }
++    ];
++
++    boot.initrd = {
++      availableKernelModules = [
++        "dm_mod"
++        "dm_verity"
++      ];
++
++      # dm-verity needs additional udev rules from LVM to work.
++      services.lvm.enable = true;
++
++      # The additional targets and store paths allow users to integrate verity-protected devices
++      # through the systemd tooling.
++      systemd = {
++        additionalUpstreamUnits = [
++          "veritysetup-pre.target"
++          "veritysetup.target"
++          "remote-veritysetup.target"
++        ];
++
++        storePaths = [
++          "${config.boot.initrd.systemd.package}/lib/systemd/systemd-veritysetup"
++          "${config.boot.initrd.systemd.package}/lib/systemd/system-generators/systemd-veritysetup-generator"
++        ];
++      };
++    };
++  };
++
++  meta.maintainers = with lib.maintainers; [
++    msanft
++    nikstur
++    willibutz
++  ];
++}

@@ -1,22 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] berkeleydb: skip tests on macOS to fix build
-Date: Fri, 20 Sep 2024 10:41:59 +0000
-Message-ID: <343230.rc1768388373@nixpkgs.nixlore.dev>
-In-Reply-To: <343230.patch.52fd714a8470@nixpkgs.nixlore.dev>
-References: <343230@nixpkgs.nixlore.dev> <343230.patch.52fd714a8470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: 1.28.0 -> 1.29.1
+Date: Fri, 20 Sep 2024 10:45:34 +0000
+Message-ID: <343203.r2317910183@nixpkgs.nixlore.dev>
+In-Reply-To: <343203@nixpkgs.nixlore.dev>
+References: <343203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343230#discussion_r1768388373
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343203#pullrequestreview-2317910183
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/berkeleydb/default.nix b/pkgs/development/python-modules/berkeleydb/default.nix
-> @@ -19,6 +20,8 @@ buildPythonPackage rec {
->  
->    build-system = [ setuptools ];
->  
-> +  doCheck = !stdenv.isDarwin;
+Approved.
 
-Please note what has failed on darwin (and possible reason, if you have)
+Tested on x86_64-linux, LGTM
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

@@ -1,24 +1,15 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.pyosmium: 3.7.0 -> 4.0.0
-Date: Fri, 20 Sep 2024 22:07:37 +0000
-Message-ID: <343332.c2364682770@nixpkgs.nixlore.dev>
+Date: Fri, 20 Sep 2024 22:08:11 +0000
+Message-ID: <343332.merged.1726870091@nixpkgs.nixlore.dev>
 In-Reply-To: <343332@nixpkgs.nixlore.dev>
 References: <343332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343332#issuecomment-2364682770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343332
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 343332` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- nominatim
-- osm2pgsql
-- python311Packages.pyosmium
-- python311Packages.pyosmium.dist
-- python312Packages.pyosmium
-- python312Packages.pyosmium.dist
+Merged into master as ed984a3baff14df948306b6f4f807e40ddbfb8fb.

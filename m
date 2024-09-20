@@ -1,46 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "rennsax" <rennsax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pyside2: use python.pkgs.distutils
-Date: Fri, 20 Sep 2024 04:48:38 +0000
-Message-ID: <342948.c2362813886@nixpkgs.nixlore.dev>
-In-Reply-To: <342948@nixpkgs.nixlore.dev>
-References: <342948@nixpkgs.nixlore.dev>
+Subject: Re: Xmake is broken
+Date: Fri, 20 Sep 2024 05:07:02 +0000
+Message-ID: <342966.c2362833769@nixpkgs.nixlore.dev>
+In-Reply-To: <342966@nixpkgs.nixlore.dev>
+References: <342966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342948#issuecomment-2362813886
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342966#issuecomment-2362833769
+X-GitHub-Login: rennsax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 342948` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> This is false. Try and rebuild today and you will see that it's the same date. This is due to the usage of `SOURCE_DATE_EPOCH` which is set to the youngest mtime of a file in the tarball which corresponds with the release date in most cases.
 
-  2 packages failed to build:
+So it's not necessary to build all binary with `SOURCE_DATE_EPOCH=315532800` like `setup.sh` does [here](https://github.com/NixOS/nixpkgs/blob/b7a0ca2c5b62ccab2b20b4ac148b4275d32b9647/pkgs/stdenv/generic/setup.sh#L534-L540)? Just need to ensure `SOURCE_DATE_EPOCH` is the same when realizing the derivation?
 
-- natron
-- python312Packages.pyside2-tools
+> That smells like a packaging bug.
 
-  23 packages built:
+> You are always free to create draft PRs.
 
-- freecad
-- freecad-wayland
-- napari (python312Packages.napari)
-- napari.dist (python312Packages.napari.dist)
-- patray
-- patray.dist
-- python311Packages.magicgui
-- python311Packages.magicgui.dist
-- python311Packages.napari
-- python311Packages.napari-npe2
-- python311Packages.napari-npe2.dist
-- python311Packages.napari.dist
-- python311Packages.pyside2
-- python311Packages.pyside2-tools
-- python312Packages.magicgui
-- python312Packages.magicgui.dist
-- python312Packages.napari-npe2
-- python312Packages.napari-npe2.dist
-- python312Packages.pyside2
-- python312Packages.shiboken2
-- renderdoc
-- sl1-to-photon
-- sl1-to-photon.dist
+Thanks, let's discuss in the new PR.

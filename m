@@ -1,15 +1,30 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geekbench-ai: init at 1.1.0
-Date: Fri, 20 Sep 2024 01:29:50 +0000
-Message-ID: <343152.c2362530869@nixpkgs.nixlore.dev>
-In-Reply-To: <343152@nixpkgs.nixlore.dev>
-References: <343152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xcur2png: fix cross-build
+Date: Fri, 20 Sep 2024 01:30:04 +0000
+Message-ID: <343074.rc1767801254@nixpkgs.nixlore.dev>
+In-Reply-To: <343074.patch.25988a2f3562@nixpkgs.nixlore.dev>
+References: <343074@nixpkgs.nixlore.dev> <343074.patch.25988a2f3562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343152#issuecomment-2362530869
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343074#discussion_r1767801254
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-...and I forgot a semicolon. I'm truly on fire today.
+> diff --git a/pkgs/tools/graphics/xcur2png/default.nix b/pkgs/tools/graphics/xcur2png/default.nix
+> @@ -11,6 +19,18 @@ stdenv.mkDerivation rec {
+>      sha256 = "0858wn2p14bxpv9lvaz2bz1rk6zk0g8zgxf8iy595m8fqv4q2fya";
+>    };
+>  
+> +  patches = [
+> +    # implement malloc workaround to allow xcur2png to be cross-compiled
+> +    # https://www.linuxquestions.org/questions/linux-software-2/undefined-reference-to-%60rpl_malloc%27-587256/
+> +    ./malloc.diff
+
+```suggestion
+    # https://github.com/eworm-de/xcur2png/pull/3
+    ./malloc.diff
+```
+
+Perhaps also submit the other patch? :) No idea why the arch maintainer didn't do that.

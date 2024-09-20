@@ -1,20 +1,38 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] arc-browser: 1.55.0-52417 -> 1.58.1-53264
-Date: Fri, 20 Sep 2024 16:47:02 +0000
-Message-ID: <343301@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arc-browser: 1.55.0-52417 -> 1.58.1-53264
+Date: Fri, 20 Sep 2024 16:47:03 +0000
+Message-ID: <343301.patch.79d9106ed6cd@nixpkgs.nixlore.dev>
+In-Reply-To: <343301@nixpkgs.nixlore.dev>
+References: <343301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343301/commits/79d9106ed6cd613c99d32e24e96b5e56b7edc573
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #338634.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Changelog: https://arc.net/e/123493AC-A3B7-470F-BC09-DC700B348B59
+(cherry picked from commit 7a16ca4e1d5da4547f28863ddbd7443af6e6a2ef)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/343301
-base-commit: 944b2aea7f0a2d7c79f72468106bc5510cbf5101
+ pkgs/by-name/ar/arc-browser/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ar/arc-browser/package.nix b/pkgs/by-name/ar/arc-browser/package.nix
+index b177837cb83f..017cac0157b6 100644
+--- a/pkgs/by-name/ar/arc-browser/package.nix
++++ b/pkgs/by-name/ar/arc-browser/package.nix
+@@ -9,11 +9,11 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "arc-browser";
+-  version = "1.55.0-52417";
++  version = "1.58.1-53264";
+ 
+   src = fetchurl {
+     url = "https://releases.arc.net/release/Arc-${finalAttrs.version}.dmg";
+-    hash = "sha256-8r5SAnk1iPqqad1RKVDXkqd6tHUQCRRYnkWrQdyub+o=";
++    hash = "sha256-xX2Wn0bhPeTn/flz5GiDJ8pnQj3HREc8wqJDlsjI+hs=";
+   };
+ 
+   nativeBuildInputs = [ undmg ];

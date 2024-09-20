@@ -1,15 +1,16 @@
-From: "Smaug123" <Smaug123@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dotnet: fetch-deps permission denied when moving into Nix store
-Date: Fri, 20 Sep 2024 18:36:30 +0000
-Message-ID: <342007.closed.1726857390@nixpkgs.nixlore.dev>
-In-Reply-To: <342007@nixpkgs.nixlore.dev>
-References: <342007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: remove environment.noXlibs
+Date: Fri, 20 Sep 2024 22:17:03 +0000
+Message-ID: <341717.c2364691450@nixpkgs.nixlore.dev>
+In-Reply-To: <341717@nixpkgs.nixlore.dev>
+References: <341717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342007
-X-GitHub-Login: Smaug123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341717#issuecomment-2364691450
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I actively use this parameter in mine. Should I keep it or rename it?
+Also this option in some cases allows me to avoid unnecessary rebuilding of xlibs.

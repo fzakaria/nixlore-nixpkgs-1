@@ -1,31 +1,28 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-meta: 0.3.2 -> 0.4.0
-Date: Fri, 20 Sep 2024 10:40:56 +0000
-Message-ID: <342988.c2363417714@nixpkgs.nixlore.dev>
-In-Reply-To: <342988@nixpkgs.nixlore.dev>
-References: <342988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] way-shell: init package and module
+Date: Fri, 20 Sep 2024 10:47:55 +0000
+Message-ID: <343051.rc1768394980@nixpkgs.nixlore.dev>
+In-Reply-To: <343051.patch.0959e3a970ea@nixpkgs.nixlore.dev>
+References: <343051@nixpkgs.nixlore.dev> <343051.patch.0959e3a970ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342988#issuecomment-2363417714
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343051#discussion_r1768394980
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM but ofborg hasn't built it yet
+> diff --git a/pkgs/by-name/wa/way-shell/package.nix b/pkgs/by-name/wa/way-shell/package.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +  wayland-protocols,
+> +  wireplumber,
+> +  nix-update-script,
+> +}:
+> +let
+> +  pname = "way-shell";
+> +  version = "0.0.7";
+> +
 
-It's not going to build them because of olm being marked as insecure, I think.
-
+```suggestion
 ```
-       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-          ‘olm-3.2.16’ to `permittedInsecurePackages` in
-          ~/.config/nixpkgs/config.nix, like so:
-
-            {
-              permittedInsecurePackages = [
-                "olm-3.2.16"
-              ];
-            }
-```
-
-EDIT: I.e. see the other runs https://github.com/NixOS/nixpkgs/pull/342988/checks?check_run_id=30375767936 :)

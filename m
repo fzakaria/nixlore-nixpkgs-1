@@ -1,16 +1,15 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nodriver 0.36 -> 0.37
-Date: Fri, 20 Sep 2024 11:12:43 +0000
-Message-ID: <341967.c2363471098@nixpkgs.nixlore.dev>
-In-Reply-To: <341967@nixpkgs.nixlore.dev>
-References: <341967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.terminal-emulators: Fix lomiri-terminal-app test after mesa change
+Date: Fri, 20 Sep 2024 11:42:57 +0000
+Message-ID: <341573.merged.1726832577@nixpkgs.nixlore.dev>
+In-Reply-To: <341573@nixpkgs.nixlore.dev>
+References: <341573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341967#issuecomment-2363471098
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341573
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think there are any collaborators on nodriver. It's just the owner, so it's essentially the same as them disabling Issues, unless they make their own issues.
-@liam-murphy14
+Merged into master as eee25622ffa0d13f8f9b4c9bcfe5f9ac76181e6e.

@@ -1,50 +1,36 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: =?utf-8?q?Attila_Ol=C3=A1h?= <attila.olah@netstal.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bitbucket-cli: init at 1.0.0
-Date: Fri, 20 Sep 2024 15:26:35 +0000
-Message-ID: <343292@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add attila
+Date: Fri, 20 Sep 2024 15:26:36 +0000
+Message-ID: <343292.patch.2e229394f61b@nixpkgs.nixlore.dev>
+In-Reply-To: <343292@nixpkgs.nixlore.dev>
+References: <343292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343292/commits/2e229394f61b1da67522cc56692cb4ef78775b5a
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-  - I've been using this binary in a (private) flake for some time and decided to upstream it now.
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-NOTE: Upstream tests are are using internal credentials, hence disabled.
-
 ---
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343292
-base-commit: 3db11314908c41fcb4734a948a2a340c9c92ee68
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 67481034a7ee..41dfcb18fc7e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2028,6 +2028,13 @@
+     github = "Atry";
+     githubId = 601530;
+   };
++  attila = {
++    name = "Attila Oláh";
++    email = "attila@dorn.haus";
++    github = "attilaolah";
++    githubId = 196617;
++    keys = [ { fingerprint = "BF2E 4759 74D3 88E0 E30C  9604 07E6 C064 3FD1 42C3"; } ];
++  };
+   auchter = {
+     name = "Michael Auchter";
+     email = "a@phire.org";

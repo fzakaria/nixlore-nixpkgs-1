@@ -1,51 +1,42 @@
-From: "davidsierradz" <davidsierradz@users.noreply.github.com>
+From: "davidsierradz" <davidsierradz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sway-audio-idle-inhibit: unstable-2023-08-09 -> v0.1.2
-Date: Fri, 20 Sep 2024 22:10:08 +0000
-Message-ID: <343372@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sway-audio-idle-inhibit: unstable-2023-08-09 -> v0.1.2
+Date: Fri, 20 Sep 2024 22:10:09 +0000
+Message-ID: <343372.patch.70e5676704f9@nixpkgs.nixlore.dev>
+In-Reply-To: <343372@nixpkgs.nixlore.dev>
+References: <343372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343372/commits/70e5676704f99eebd75704d6dd257180c16e5808
 X-GitHub-Login: davidsierradz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[Release v0.1.2 · ErikReider/SwayAudioIdleInhibit](https://github.com/ErikReider/SwayAudioIdleInhibit/releases/tag/v0.1.2)
-
-Friendly Ping: @rafaelrc7
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sw/sway-audio-idle-inhibit/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343372
-base-commit: 619e9e200c01c582d4319c5ae4e5bf403f830a1b
+diff --git a/pkgs/by-name/sw/sway-audio-idle-inhibit/package.nix b/pkgs/by-name/sw/sway-audio-idle-inhibit/package.nix
+index 423c932f97d0..f33f75a99492 100644
+--- a/pkgs/by-name/sw/sway-audio-idle-inhibit/package.nix
++++ b/pkgs/by-name/sw/sway-audio-idle-inhibit/package.nix
+@@ -9,15 +9,15 @@
+ , wayland-protocols
+ , wayland-scanner
+ }:
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "sway-audio-idle-inhibit";
+-  version = "unstable-2023-08-09";
++  version = "v0.1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "ErikReider";
+     repo = "SwayAudioIdleInhibit";
+-    rev = "c850bc4812216d03e05083c69aa05326a7fab9c7";
+-    hash = "sha256-MKzyF5xY0uJ/UWewr8VFrK0y7ekvcWpMv/u9CHG14gs=";
++    rev = version;
++    hash = "sha256-6bdIkNosp/mzH5SiyK6Mox/z8kuFk5RLMmcFZ2VIi0g=";
+   };
+ 
+   nativeBuildInputs = [

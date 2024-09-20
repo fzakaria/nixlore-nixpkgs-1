@@ -1,19 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] disko: depend on nixos-install directly
-Date: Fri, 20 Sep 2024 17:07:28 +0000
-Message-ID: <342320.r2318811553@nixpkgs.nixlore.dev>
-In-Reply-To: <342320@nixpkgs.nixlore.dev>
-References: <342320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql_jit.pkgs.postgis: fix build on darwin
+Date: Fri, 20 Sep 2024 17:32:26 +0000
+Message-ID: <342369.c2364195387@nixpkgs.nixlore.dev>
+In-Reply-To: <342369@nixpkgs.nixlore.dev>
+References: <342369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342320#pullrequestreview-2318811553
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342369#issuecomment-2364195387
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> But let me rebuild on the community builder.
 
-LGTM
-
-Reviewed-by: K900 <K900@users.noreply.github.com>
+Were you able to build this time or are you still getting that error?

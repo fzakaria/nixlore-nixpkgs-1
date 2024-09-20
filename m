@@ -1,46 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.psysh: fox hashes
-Date: Fri, 20 Sep 2024 21:49:53 +0000
-Message-ID: <343363.patch.3d580f5fdd2b@nixpkgs.nixlore.dev>
-In-Reply-To: <343363@nixpkgs.nixlore.dev>
-References: <343363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: 0.2024.09.10.08.02.stable_01 -> 0.2024.09.17.08.02.stable_01
+Date: Fri, 20 Sep 2024 21:50:16 +0000
+Message-ID: <343244.merged.1726869016@nixpkgs.nixlore.dev>
+In-Reply-To: <343244@nixpkgs.nixlore.dev>
+References: <343244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343363/commits/3d580f5fdd2b1928d22f6861c6a9d54d53d2ef3b
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343244
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the build fails as:
-
-    $ nix build --no-link -f. phpPackages.psysh
-    error: hash mismatch in fixed-output derivation '/nix/store/g2f9yhfpzi92ng1axv21rwfk75vyldk9-composer.lock.drv':
-         specified: sha256-ur6mzla3uXeFL6aEHAPdpxGdvcgzOgTLW/CKPbNqeCg=
-            got:    sha256-PQDWShzvTY8yF+OUPVJAV0HMx0/KnA03TDhZUM7ppXw=
----
- pkgs/development/php-packages/psysh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/php-packages/psysh/default.nix b/pkgs/development/php-packages/psysh/default.nix
-index e30fc51cfd8b..797a2e8a3312 100644
---- a/pkgs/development/php-packages/psysh/default.nix
-+++ b/pkgs/development/php-packages/psysh/default.nix
-@@ -19,7 +19,7 @@ let
-   composerLock = fetchurl {
-     name = "composer.lock";
-     url = "https://github.com/bobthecow/psysh/releases/download/v${version}/composer-v${version}.lock";
--    hash = "sha256-ur6mzla3uXeFL6aEHAPdpxGdvcgzOgTLW/CKPbNqeCg=";
-+    hash = "sha256-PQDWShzvTY8yF+OUPVJAV0HMx0/KnA03TDhZUM7ppXw=";
-   };
- in
- php.buildComposerProject2 (finalAttrs: {
-@@ -45,7 +45,7 @@ php.buildComposerProject2 (finalAttrs: {
-       composer update --lock --no-install
-     '';
- 
--    vendorHash = "sha256-mW276lzOTCY68EnvSVR+tD+gh3Y61GrWchVJHDZ4dpg=";
-+    vendorHash = "sha256-L1XUxjLQirgcJXe0zOzXWyJO7kzLoVijzt4f658vW7I=";
-   };
- 
-   meta = {
+Merged into master as ae9ac7d110c02099091b29b63de54d82f1982008.

@@ -1,23 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "xinyangli" <xinyangli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-autopair: 1.0 -> 1.0-unstable-2024-07-14
-Date: Thu, 19 Sep 2024 23:48:20 +0000
-Message-ID: <340743.rc1767711239@nixpkgs.nixlore.dev>
-In-Reply-To: <340743.rc1767560007@nixpkgs.nixlore.dev>
-References: <340743@nixpkgs.nixlore.dev> <340743.rc1767560007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocis: init at 5.0.9
+Date: Fri, 20 Sep 2024 02:37:17 +0000
+Message-ID: <340706.c2362592002@nixpkgs.nixlore.dev>
+In-Reply-To: <340706@nixpkgs.nixlore.dev>
+References: <340706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340743#discussion_r1767711239
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340706#issuecomment-2362592002
+X-GitHub-Login: xinyangli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/zsh/zsh-autopair/default.nix b/pkgs/shells/zsh/zsh-autopair/default.nix
-> @@ -2,17 +2,15 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "zsh-autopair";
-> -  version = "1.0";
-> +  version = "2024-07-14";
+@poperigby That's super weird. It's hard to diagnose if it's not reproducible.
 
-you could consider communicating with upstream about cutting a new release, if you do not like the `unstable` connotation
+I did a quick dive into pnpm.fetchDeps, though. It turns out that it uses [proxy environment variables](https://github.com/NixOS/nixpkgs/blob/e88358265511d3a73b30dc6e4c15579844b35280/pkgs/development/tools/pnpm/fetch-deps/default.nix#L49C9-L49C16) and [several native dependencies](https://github.com/NixOS/nixpkgs/blob/e88358265511d3a73b30dc6e4c15579844b35280/pkgs/development/tools/pnpm/fetch-deps/default.nix#L41-L47) when calculating the hash. Are you using proxies or have an overlay on these packages? That's my best guess.

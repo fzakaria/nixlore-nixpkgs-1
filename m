@@ -1,15 +1,68 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] steam: decimate
-Date: Fri, 20 Sep 2024 04:58:54 +0000
-Message-ID: <341219.c2362825389@nixpkgs.nixlore.dev>
+Date: Fri, 20 Sep 2024 05:00:57 +0000
+Message-ID: <341219.c2362827529@nixpkgs.nixlore.dev>
 In-Reply-To: <341219@nixpkgs.nixlore.dev>
 References: <341219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341219#issuecomment-2362825389
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341219#issuecomment-2362827529
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is still very strange. Can you try `nix-shell -p pkgsi686Linux.mesa-demos --command steam-run glxinfo`?
+```
+nix shell .#pkgsi686Linux.mesa-demos
+steam-run glxinfo | head -n 50
+name of display: :0
+display: :0  screen: 0
+direct rendering: Yes
+server glx vendor string: SGI
+server glx version string: 1.4
+server glx extensions:
+    GLX_ARB_context_flush_control, GLX_ARB_create_context,
+    GLX_ARB_create_context_no_error, GLX_ARB_create_context_profile,
+    GLX_ARB_create_context_robustness, GLX_ARB_fbconfig_float,
+    GLX_ARB_framebuffer_sRGB, GLX_ARB_multisample,
+    GLX_EXT_create_context_es2_profile, GLX_EXT_create_context_es_profile,
+    GLX_EXT_fbconfig_packed_float, GLX_EXT_framebuffer_sRGB,
+    GLX_EXT_get_drawable_type, GLX_EXT_libglvnd, GLX_EXT_no_config_context,
+    GLX_EXT_texture_from_pixmap, GLX_EXT_visual_info, GLX_EXT_visual_rating,
+    GLX_MESA_copy_sub_buffer, GLX_OML_swap_method, GLX_SGIS_multisample,
+    GLX_SGIX_fbconfig, GLX_SGIX_pbuffer, GLX_SGIX_visual_select_group,
+    GLX_SGI_make_current_read
+client glx vendor string: Mesa Project and SGI
+client glx version string: 1.4
+client glx extensions:
+    GLX_ARB_context_flush_control, GLX_ARB_create_context,
+    GLX_ARB_create_context_no_error, GLX_ARB_create_context_profile,
+    GLX_ARB_create_context_robustness, GLX_ARB_fbconfig_float,
+    GLX_ARB_framebuffer_sRGB, GLX_ARB_get_proc_address, GLX_ARB_multisample,
+    GLX_ATI_pixel_format_float, GLX_EXT_buffer_age,
+    GLX_EXT_create_context_es2_profile, GLX_EXT_create_context_es_profile,
+    GLX_EXT_fbconfig_packed_float, GLX_EXT_framebuffer_sRGB,
+    GLX_EXT_import_context, GLX_EXT_no_config_context, GLX_EXT_swap_control,
+    GLX_EXT_swap_control_tear, GLX_EXT_texture_from_pixmap,
+    GLX_EXT_visual_info, GLX_EXT_visual_rating, GLX_INTEL_swap_event,
+    GLX_MESA_copy_sub_buffer, GLX_MESA_gl_interop, GLX_MESA_query_renderer,
+    GLX_MESA_swap_control, GLX_NV_float_buffer, GLX_OML_sync_control,
+    GLX_SGIS_multisample, GLX_SGIX_fbconfig, GLX_SGIX_pbuffer,
+    GLX_SGIX_visual_select_group, GLX_SGI_make_current_read,
+    GLX_SGI_swap_control, GLX_SGI_video_sync
+GLX version: 1.4
+GLX extensions:
+    GLX_ARB_context_flush_control, GLX_ARB_create_context,
+    GLX_ARB_create_context_no_error, GLX_ARB_create_context_profile,
+    GLX_ARB_create_context_robustness, GLX_ARB_fbconfig_float,
+    GLX_ARB_framebuffer_sRGB, GLX_ARB_get_proc_address, GLX_ARB_multisample,
+    GLX_EXT_buffer_age, GLX_EXT_create_context_es2_profile,
+    GLX_EXT_create_context_es_profile, GLX_EXT_fbconfig_packed_float,
+    GLX_EXT_framebuffer_sRGB, GLX_EXT_no_config_context, GLX_EXT_swap_control,
+    GLX_EXT_swap_control_tear, GLX_EXT_texture_from_pixmap,
+    GLX_EXT_visual_info, GLX_EXT_visual_rating, GLX_MESA_copy_sub_buffer,
+    GLX_MESA_gl_interop, GLX_MESA_query_renderer, GLX_MESA_swap_control,
+    GLX_OML_sync_control, GLX_SGIS_multisample, GLX_SGIX_fbconfig,
+    GLX_SGIX_pbuffer, GLX_SGIX_visual_select_group, GLX_SGI_make_current_read,
+    GLX_SGI_video_sync
+```

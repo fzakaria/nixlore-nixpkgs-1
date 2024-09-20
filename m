@@ -1,15 +1,17 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kops: 1.28.5, add kops_1_29
-Date: Tue, 17 Sep 2024 22:47:32 +0000
-Message-ID: <320978.c2357062091@nixpkgs.nixlore.dev>
-In-Reply-To: <320978@nixpkgs.nixlore.dev>
-References: <320978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graalvm-oracle: init at 22
+Date: Fri, 20 Sep 2024 13:23:52 +0000
+Message-ID: <321026.r2318272765@nixpkgs.nixlore.dev>
+In-Reply-To: <321026@nixpkgs.nixlore.dev>
+References: <321026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320978#issuecomment-2357062091
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321026#pullrequestreview-2318272765
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems the update script is still broken ref: #336900. Also, we should have dropped `kops_1_26` in this PR. I'll shore things up for 1.30.
+Changes requested.
+
+Please squash your commits accordingly to [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) guidelines.

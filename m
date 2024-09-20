@@ -1,72 +1,26 @@
-From: "nialov" <nikolasovaskainen@gmail.com>
+From: "yl3dy" <yl3dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.geopandas: add optional dependencies
-Date: Fri, 20 Sep 2024 13:11:13 +0000
-Message-ID: <343267.patch.0294b22f2eee@nixpkgs.nixlore.dev>
-In-Reply-To: <343267@nixpkgs.nixlore.dev>
-References: <343267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.skyfield: 1.45 -> 1.49, fixed tests
+Date: Fri, 20 Sep 2024 13:11:16 +0000
+Message-ID: <343265.c2363706569@nixpkgs.nixlore.dev>
+In-Reply-To: <343265@nixpkgs.nixlore.dev>
+References: <343265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343267/commits/0294b22f2eee24016049c76432763e805fd7a887
-X-GitHub-Login: nialov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343265#issuecomment-2363706569
+X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/geopandas/default.nix      | 33 ++++++++++++++++++-
- 1 file changed, 32 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 343265` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/geopandas/default.nix b/pkgs/development/python-modules/geopandas/default.nix
-index e8e78f80acc6..661d764f6b49 100644
---- a/pkgs/development/python-modules/geopandas/default.nix
-+++ b/pkgs/development/python-modules/geopandas/default.nix
-@@ -13,6 +13,17 @@
-   pyproj,
-   rtree,
-   shapely,
-+
-+  # optional-dependencies
-+  folium,
-+  geoalchemy2,
-+  geopy,
-+  mapclassify,
-+  matplotlib,
-+  psycopg,
-+  pyarrow,
-+  sqlalchemy,
-+  xyzservices,
- }:
- 
- buildPythonPackage rec {
-@@ -39,10 +50,30 @@ buildPythonPackage rec {
-     shapely
-   ];
- 
-+  optional-dependencies = {
-+    all = [
-+      # prevent infinite recursion
-+      (folium.overridePythonAttrs (prevAttrs: {
-+        doCheck = false;
-+      }))
-+      geoalchemy2
-+      geopy
-+      # prevent infinite recursion
-+      (mapclassify.overridePythonAttrs (prevAttrs: {
-+        doCheck = false;
-+      }))
-+      matplotlib
-+      psycopg
-+      pyarrow
-+      sqlalchemy
-+      xyzservices
-+    ];
-+  };
-+
-   nativeCheckInputs = [
-     pytestCheckHook
-     rtree
--  ];
-+  ] ++ optional-dependencies.all;
- 
-   doCheck = !stdenv.isDarwin;
- 
+  8 packages built:
+
+- python311Packages.assay
+- python311Packages.assay.dist
+- python311Packages.skyfield
+- python311Packages.skyfield.dist
+- python312Packages.assay
+- python312Packages.assay.dist
+- python312Packages.skyfield
+- python312Packages.skyfield.dist

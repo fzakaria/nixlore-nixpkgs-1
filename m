@@ -1,15 +1,20 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Doc: clarify mkDerivation argument handling
-Date: Fri, 20 Sep 2024 11:35:45 +0000
-Message-ID: <343247.c2363523305@nixpkgs.nixlore.dev>
-In-Reply-To: <343247@nixpkgs.nixlore.dev>
-References: <343247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff-lsp: 0.0.56 -> 0.0.57
+Date: Fri, 20 Sep 2024 11:39:31 +0000
+Message-ID: <343248.c2363529381@nixpkgs.nixlore.dev>
+In-Reply-To: <343248@nixpkgs.nixlore.dev>
+References: <343248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343247#issuecomment-2363523305
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343248#issuecomment-2363529381
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fricklerhandwerk Is that what you meant was missing?
+Result of `nixpkgs-review pr 343248` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- ruff-lsp
+- ruff-lsp.dist

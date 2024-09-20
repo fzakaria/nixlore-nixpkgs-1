@@ -1,24 +1,21 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "eboskma" <eboskma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.todoist-api-python: 2.1.3 -> 2.1.4
-Date: Fri, 13 Sep 2024 04:43:23 +0000
-Message-ID: <310358.c2348021064@nixpkgs.nixlore.dev>
-In-Reply-To: <310358@nixpkgs.nixlore.dev>
-References: <310358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coredns: run go mod tidy in modBuildPhase
+Date: Fri, 20 Sep 2024 12:48:35 +0000
+Message-ID: <310159.c2363661219@nixpkgs.nixlore.dev>
+In-Reply-To: <310159@nixpkgs.nixlore.dev>
+References: <310159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310358#issuecomment-2348021064
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310159#issuecomment-2363661219
+X-GitHub-Login: eboskma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310358` at 228dc465 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+According to the Go documentation:
 
-  1 package failed to build:
 
-- home-assistant-component-tests.todoist <https://gist.github.com/natsukium/2938762c73aeaf2ea4a89b10ae081028>
+> go mod tidy ensures that the go.mod file matches the source code in the module. It adds any missing module requirements necessary to build the current module’s packages and dependencies, and it removes requirements on modules that don’t provide any relevant packages. It also adds any missing entries to go.sum and removes unnecessary entries.
 
-  2 packages built successfully:
 
-- python311Packages.todoist-api-python
-- python312Packages.todoist-api-python
+This makes sure go.mod contains all necessary dependencies so everything is pulled in for the modules derivation at eval time, when nix still has network access.

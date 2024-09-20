@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] opencv: misc cleanups; fix CUDA build
-Date: Fri, 20 Sep 2024 02:03:10 +0000
-Message-ID: <339619.rc1767821237@nixpkgs.nixlore.dev>
+Date: Fri, 20 Sep 2024 02:04:06 +0000
+Message-ID: <339619.rc1767821701@nixpkgs.nixlore.dev>
 In-Reply-To: <339619.rc1767820732@nixpkgs.nixlore.dev>
 References: <339619@nixpkgs.nixlore.dev> <339619.rc1767820732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339619#discussion_r1767821237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339619#discussion_r1767821701
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      effectiveOpenCV = pythonPackages.opencv4.override (prevAttrs: {
 > +        cudaPackages = if useOpenCVDefaultCuda then prevAttrs.cudaPackages else cudaPackages;
 
-I suspect we actually want `s/prevAttrs.cudaPackages/finalAttrs/` here?
+Also why do we need this branch, we `cudaPackages` passed from the caller aren't enough? What exactly are we testing here

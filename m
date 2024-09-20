@@ -1,27 +1,25 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages: Reinstate overriding across whole package set
-Date: Fri, 20 Sep 2024 08:18:57 +0000
-Message-ID: <341855.rc1768194962@nixpkgs.nixlore.dev>
-In-Reply-To: <341855.rc1768190019@nixpkgs.nixlore.dev>
-References: <341855@nixpkgs.nixlore.dev> <341855.rc1768190019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird: 0.29.0 -> 0.29.2
+Date: Fri, 20 Sep 2024 08:55:48 +0000
+Message-ID: <341978.rc1768243732@nixpkgs.nixlore.dev>
+In-Reply-To: <341978.patch.35e48f01ead0@nixpkgs.nixlore.dev>
+References: <341978@nixpkgs.nixlore.dev> <341978.patch.35e48f01ead0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341855#discussion_r1768194962
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341978#discussion_r1768243732
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
-> @@ -14,7 +14,12 @@
-> [...]
->    llvmVersions ? { },
-> -}:
-> +  # Allows passthrough to packages via newScope in ./common/default.nix.
-> +  # This makes it possible to do
-> +  # `(llvmPackages.override { <someLlvmDependency> = bar; }).clang` and get
-> +  # an llvmPackages whose packages are overridden in an internally consistent way.
-> +  ...
-> +}@packageSetArgs:
+> diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
+> @@ -2,7 +2,7 @@
+>  , lib
+>  , nixosTests
+>  , nix-update-script
+> -, buildGoModule
+> +, buildGo123Module
 
-Scratch that; I was confused and thought I was looking at LLVM itself.
+such overrides are preferred via all-packages.nix
+
+https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name#changing-implicit-attribute-defaults

@@ -1,30 +1,27 @@
-From: "gares" <gares@users.noreply.github.com>
+From: "ProjectInitiative" <ProjectInitiative@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.elpi: use release tarball
-Date: Fri, 20 Sep 2024 13:23:12 +0000
-Message-ID: <343266.rc1768609463@nixpkgs.nixlore.dev>
-In-Reply-To: <343266.rc1768603061@nixpkgs.nixlore.dev>
-References: <343266@nixpkgs.nixlore.dev> <343266.rc1768603061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsp-ai: init at 0.7.1
+Date: Fri, 20 Sep 2024 13:25:30 +0000
+Message-ID: <343184.rc1768614262@nixpkgs.nixlore.dev>
+In-Reply-To: <343184.rc1768130980@nixpkgs.nixlore.dev>
+References: <343184@nixpkgs.nixlore.dev> <343184.rc1768130980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343266#discussion_r1768609463
-X-GitHub-Login: gares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343184#discussion_r1768614262
+X-GitHub-Login: ProjectInitiative
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/elpi/default.nix b/pkgs/development/ocaml-modules/elpi/default.nix
-> @@ -7,41 +8,41 @@
+> diff --git a/pkgs/by-name/ls/lsp-ai/package.nix b/pkgs/by-name/ls/lsp-ai/package.nix
+> @@ -0,0 +1,58 @@
 > [...]
-> -    else if lib.versionAtLeast ocaml.version "4.07" then "1.15.2" else "1.14.1"
-> +    else "1.15.2"
->  }:
->  
->  let p5 = camlp5; in
->  let camlp5 = p5.override { legacy = true; }; in
->  
-> -let fetched = coqPackages.metaFetch ({
+> +    repo = pname;
+> +    rev = "66655f6285fe8aad8f2d72646e9ed47c06245525";
+> +    hash = "sha256-DwqqZBzLevuRCW6QzGyWdE+JtpW6b3EMDuiWtajv/U4=";
+> +  };
+> +
+> +in
+> +rustPlatform.buildRustPackage {
+> +  inherit pname version src;
 
-I use that feature via the coq nix toolbox.
-But I also need elpi to have a version number (for conditional compilation).
-
-I hope both requirements are not in conflict.
+Is this because we don't want too much stuff to be pre-processed before starting a build?

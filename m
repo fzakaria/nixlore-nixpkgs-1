@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astro-language-server: 2.10.0 -> 2.14.2
+Subject: Re: [PATCH 0/1] rio: 0.1.13 -> 0.1.15
 Date: Fri, 20 Sep 2024 10:48:29 +0000
-Message-ID: <343225.c2363431685@nixpkgs.nixlore.dev>
-In-Reply-To: <343225@nixpkgs.nixlore.dev>
-References: <343225@nixpkgs.nixlore.dev>
+Message-ID: <343234.c2363431667@nixpkgs.nixlore.dev>
+In-Reply-To: <343234@nixpkgs.nixlore.dev>
+References: <343234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343225#issuecomment-2363431685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343234#issuecomment-2363431667
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,15 +1,17 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "luc65r" <luc65r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_corretto{11,17,21}:_{11.0.23.9.1,17.0.11.9.1,21?= =?utf-8?q?.0.3.9.1}_->_{11.0.24.=E2=80=A6?=
-Date: Fri, 20 Sep 2024 06:46:52 +0000
-Message-ID: <342262.c2362953290@nixpkgs.nixlore.dev>
-In-Reply-To: <342262@nixpkgs.nixlore.dev>
-References: <342262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cemu-ti: unstable-2022-06-29 -> 2.0
+Date: Fri, 20 Sep 2024 07:03:03 +0000
+Message-ID: <342156.r2317435907@nixpkgs.nixlore.dev>
+In-Reply-To: <342156@nixpkgs.nixlore.dev>
+References: <342156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342262#issuecomment-2362953290
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342156#pullrequestreview-2317435907
+X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can you split nixfmt changes into a separate commit to make it easier to review?
+Approved.
+
+Reviewed-by: luc65r <luc65r@users.noreply.github.com>

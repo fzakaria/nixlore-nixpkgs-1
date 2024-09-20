@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-meta: 0.3.2 -> 0.4.0
-Date: Fri, 20 Sep 2024 11:46:43 +0000
-Message-ID: <342988.c2363541239@nixpkgs.nixlore.dev>
-In-Reply-To: <342988@nixpkgs.nixlore.dev>
-References: <342988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] draupnir: init at 2.0.0-beta.6
+Date: Fri, 20 Sep 2024 12:35:32 +0000
+Message-ID: <342893.rc1768547943@nixpkgs.nixlore.dev>
+In-Reply-To: <342893.rc1765832422@nixpkgs.nixlore.dev>
+References: <342893@nixpkgs.nixlore.dev> <342893.rc1765832422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342988#issuecomment-2363541239
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342893#discussion_r1768547943
+X-GitHub-Login: TheArcaneBrony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #343251
+> diff --git a/pkgs/by-name/dr/draupnir/package.nix b/pkgs/by-name/dr/draupnir/package.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +      server ACLs, room directory changes, room alias transfers, account
+> +      deactivation, room shutdown, and more.
+> +
+> +      A Synapse module is also available to apply the same rulesets the bot
+> +      uses across an entire homeserver.
+> +    '';
+> +    license = licenses.afl3;
+> +    maintainers = with maintainers; [ winter ];
+
+Sure, sounds good

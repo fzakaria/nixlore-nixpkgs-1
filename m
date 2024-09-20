@@ -1,27 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add support for building fully dm-verity protected images with systemd-repart
-Date: Fri, 20 Sep 2024 15:40:35 +0000
-Message-ID: <343252.rc1768833028@nixpkgs.nixlore.dev>
-In-Reply-To: <343252.rc1768798223@nixpkgs.nixlore.dev>
-References: <343252@nixpkgs.nixlore.dev> <343252.rc1768798223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdcat: 2.3.1 -> 2.4.0
+Date: Fri, 20 Sep 2024 15:40:50 +0000
+Message-ID: <343294.r2318638683@nixpkgs.nixlore.dev>
+In-Reply-To: <343294@nixpkgs.nixlore.dev>
+References: <343294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343252#discussion_r1768833028
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343294#pullrequestreview-2318638683
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/image/repart-verity-store.nix b/nixos/modules/image/repart-verity-store.nix
-> @@ -0,0 +1,209 @@
-> [...]
-> +
-> +    image.repart.partitions = {
-> +      # dm-verity hash partition
-> +      ${cfg.partitionIds.store-verity}.repartConfig = {
-> +        Type = partitionTypes.usr-verity;
-> +        Verity = "hash";
-> +        VerityMatchKey = lib.mkDefault verityMatchKey;
-> +        Label = lib.mkDefault "store-verity";
+Approved.
 
-Maybe we could assert for it?
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

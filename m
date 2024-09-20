@@ -1,69 +1,37 @@
-From: "Martin Joerg" <martin.joerg@gmail.com>
+From: "223740" <223740@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] inxi: 3.3.35-1 -> 3.3.36-1
-Date: Fri, 20 Sep 2024 08:32:32 +0000
-Message-ID: <343209.patch.d3067155fc51@nixpkgs.nixlore.dev>
-In-Reply-To: <343209@nixpkgs.nixlore.dev>
-References: <343209@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_swift_5.8_=E2=86=92_6?=
+Date: Fri, 20 Sep 2024 08:36:10 +0000
+Message-ID: <343210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343209/commits/d3067155fc514a8b19fe7021d3e354564ec32247
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343210
+X-GitHub-Login: 223740
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://codeberg.org/smxi/inxi/src/tag/3.3.36-1/inxi.changelog
-https://codeberg.org/smxi/inxi/compare/3.3.35-1...3.3.36-1
----
- pkgs/by-name/in/inxi/package.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+- Package name: swift
+- Latest released version: 6
+- [x ] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-diff --git a/pkgs/by-name/in/inxi/package.nix b/pkgs/by-name/in/inxi/package.nix
-index 178914964528..c64082920976 100644
---- a/pkgs/by-name/in/inxi/package.nix
-+++ b/pkgs/by-name/in/inxi/package.nix
-@@ -61,16 +61,16 @@ let
-       dnsutils
-     ] ++ recommendedSystemPrograms ++ recommendedDisplayInformationPrograms;
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "inxi";
--  version = "3.3.35-1";
-+  version = "3.3.36-1";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "smxi";
-     repo = "inxi";
--    rev = version;
--    hash = "sha256-wWG/fs+tZIiFI+dcqfwXeh9RxT2zJDiAZoizhAAu60Q=";
-+    rev = "refs/tags/${finalAttrs.version}";
-+    hash = "sha256-qUaBobpktoZZQZuGQWYvahtGJ6xOkKt/l9zfG4UVHIY=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
-@@ -86,7 +86,7 @@ stdenv.mkDerivation rec {
-     cp inxi.1 $out/share/man/man1/
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Full featured CLI system information tool";
-     longDescription = ''
-       inxi is a command line system information script built for console and
-@@ -96,10 +96,10 @@ stdenv.mkDerivation rec {
-       Processes, RAM usage, and a wide variety of other useful information.
-     '';
-     homepage = "https://smxi.org/docs/inxi.htm";
--    changelog = "https://github.com/smxi/inxi/blob/${version}/inxi.changelog";
--    license = licenses.gpl3Plus;
--    platforms = platforms.unix;
-+    changelog = "https://codeberg.org/smxi/inxi/src/tag/${finalAttrs.version}/inxi.changelog";
-+    license = lib.licenses.gpl3Plus;
-+    platforms = lib.platforms.unix;
-     maintainers = [ ];
-     mainProgram = "inxi";
-   };
--}
-+})
+**Notify maintainers**
+
+@dtzWill @trepetti @dduan @Trundle @stephank 
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+https://www.swift.org/install/linux/debian/12/#versions
+Swift also supports a static SDK now, it would be truly great to also have support for that.
+After trying to update the package myself, I wonder if package updates were not simpler if we would just use the official swift build process instead of hacking together our own. The current version is hopelessly behind the official, with the release of cross-compiling targets such as the static SDK and WASM, which are both highly relevant, it would seem prudent to re-evaluate if `utils/update-checkout` and `utils/build-script` would not simplfy the process to a great extent.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/343210

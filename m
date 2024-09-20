@@ -1,27 +1,22 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] postgresqlPackages: some cleanup
-Date: Fri, 20 Sep 2024 20:20:23 +0000
-Message-ID: <343309.rc1769209737@nixpkgs.nixlore.dev>
-In-Reply-To: <343309@nixpkgs.nixlore.dev>
-References: <343309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rio-tiler: 6.6.1 -> 6.7.0
+Date: Fri, 20 Sep 2024 20:22:36 +0000
+Message-ID: <343344.c2364562745@nixpkgs.nixlore.dev>
+In-Reply-To: <343344@nixpkgs.nixlore.dev>
+References: <343344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343309#discussion_r1769209737
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343344#issuecomment-2364562745
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/plv8/default.nix b/pkgs/servers/sql/postgresql/ext/plv8/default.nix
-> @@ -48,26 +49,13 @@ in stdenv.mkDerivation (finalAttrs: {
-> [...]
->  
-> -  postInstall = ''
-> -    # Move the redirected to proper directory.
-> -    # There appear to be no references to the install directories
-> -    # so changing them does not cause issues.
-> -    mv "$out/nix/store"/*/* "$out"
-> -    rmdir "$out/nix/store"/* "$out/nix/store" "$out/nix"
-> -  '';
+Result of `nixpkgs-review pr 343344` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Generalizing this approach in a setup-hook could also be an alternative option.
+  4 packages failed to build:
+
+- python311Packages.rio-tiler
+- python311Packages.rio-tiler.dist
+- python312Packages.rio-tiler
+- python312Packages.rio-tiler.dist

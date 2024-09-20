@@ -1,31 +1,23 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_mathematica_14.0.0_=E2=86=92_14.1.0?=
-Date: Fri, 20 Sep 2024 17:53:06 +0000
-Message-ID: <343316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.ocamllabs.ocaml-platform: 1.12.2 -> 1.20.0
+Date: Fri, 20 Sep 2024 17:56:58 +0000
+Message-ID: <343317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343316
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343317
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Note: this may be a somewhat more complex upgrade, as Wolfram has moved to using the Wolfram Installer for everything. Not sure if that'll affect the actual package, though.)
+vscode-extensions.ocamllabs.ocaml-platform: 1.12.2 -> 1.20.0
 
-- Package name: mathematica
-- Latest released version: 14.1.0
+https://github.com/ocamllabs/vscode-ocaml-platform/releases/tag/1.20.1
 
-- Current version on the unstable channel: 14.0.0
-- Current version on the stable/release channel: 14.1.0
+Note: I'm aware version 1.20.1 is out. But it hasn't been published to the marketplace.
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@herberteuler  @rafaelrc7
------
-
-Note for maintainers: Please tag this issue in your PR.
+CC @ratsclub @ulrikstrid
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/343316
+GitHub: https://github.com/NixOS/nixpkgs/pull/343317
+base-commit: 0187f020035c8ec8d97571b6a9c3ae9f31a79e40

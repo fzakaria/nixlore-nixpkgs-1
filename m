@@ -1,15 +1,17 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rush-parallel: init at 0.5.6
-Date: Fri, 20 Sep 2024 10:53:52 +0000
-Message-ID: <342875.merged.1726829632@nixpkgs.nixlore.dev>
-In-Reply-To: <342875@nixpkgs.nixlore.dev>
-References: <342875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Doc: init stdenv.mkDerivation doc-comment
+Date: Fri, 20 Sep 2024 11:15:31 +0000
+Message-ID: <343031.r2317971853@nixpkgs.nixlore.dev>
+In-Reply-To: <343031@nixpkgs.nixlore.dev>
+References: <343031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342875
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343031#pullrequestreview-2317971853
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7723b796230829f26fc7360dacfe5d8e5ada19e2.
+Approved.
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>

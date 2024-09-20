@@ -1,27 +1,15 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.earcut: init at 1.1.5
-Date: Fri, 20 Sep 2024 14:15:12 +0000
-Message-ID: <343101.rc1768714638@nixpkgs.nixlore.dev>
-In-Reply-To: <343101.rc1767603843@nixpkgs.nixlore.dev>
-References: <343101@nixpkgs.nixlore.dev> <343101.rc1767603843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.braceexpand: modernize, adopt
+Date: Fri, 20 Sep 2024 14:18:33 +0000
+Message-ID: <343142.merged.1726841913@nixpkgs.nixlore.dev>
+In-Reply-To: <343142@nixpkgs.nixlore.dev>
+References: <343142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343101#discussion_r1768714638
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343142
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/earcut/default.nix b/pkgs/development/python-modules/earcut/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  pythonImportsCheck = [ "earcut" ];
-> +
-> +  meta = with lib; {
-> +    description = "A pure Python port of the earcut JS triangulation library";
-> +    homepage = "https://pypi.org/project/earcut/";
-> +    license = licenses.isc;
-> +    maintainers = with maintainers; [
-> +      teams.geospatial.members
-
-Yes, we did :-)
+Merged into master as fd32be7f3b343f8e1e9ba12e48385d6cbd1d1f31.

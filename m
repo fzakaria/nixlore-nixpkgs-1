@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "RoyDubnium" <RoyDubnium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goofcord: 1.6.0 -> 1.7.0
-Date: Fri, 20 Sep 2024 22:13:57 +0000
-Message-ID: <343053.merged.1726870437@nixpkgs.nixlore.dev>
-In-Reply-To: <343053@nixpkgs.nixlore.dev>
-References: <343053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ollama: 0.3.10 -> 0.3.11
+Date: Fri, 20 Sep 2024 22:32:22 +0000
+Message-ID: <343033.r2319475739@nixpkgs.nixlore.dev>
+In-Reply-To: <343033@nixpkgs.nixlore.dev>
+References: <343033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343053
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343033#pullrequestreview-2319475739
+X-GitHub-Login: RoyDubnium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33c30f421a4f549b83603845740287189222c7f1.
+Approved.
+
+Reviewed-by: RoyDubnium <RoyDubnium@users.noreply.github.com>

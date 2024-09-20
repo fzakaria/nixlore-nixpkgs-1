@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eigenmath: 3.27-unstable-2024-08-24 -> 3.27-unstable-2024-09-15
-Date: Fri, 20 Sep 2024 12:47:12 +0000
-Message-ID: <343228.merged.1726836432@nixpkgs.nixlore.dev>
-In-Reply-To: <343228@nixpkgs.nixlore.dev>
-References: <343228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: 0.2024.09.10.08.02.stable_01 -> 0.2024.09.17.08.02.stable_01
+Date: Fri, 20 Sep 2024 12:47:25 +0000
+Message-ID: <343244.c2363659063@nixpkgs.nixlore.dev>
+In-Reply-To: <343244@nixpkgs.nixlore.dev>
+References: <343244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343228
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343244#issuecomment-2363659063
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3e9ef326d3d60dd97c262c6d16cc255175d4902.
+Result of `nixpkgs-review pr 343244` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- warp-terminal

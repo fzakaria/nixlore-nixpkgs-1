@@ -1,13 +1,13 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/2]_switch-to-configuration-ng:_update_rust-ini_to_?= =?utf-8?q?support_multi-line_INI=E2=80=A6?=
-Date: Fri, 20 Sep 2024 01:20:17 +0000
-Message-ID: <343145.rc1767796725@nixpkgs.nixlore.dev>
+Date: Fri, 20 Sep 2024 01:25:50 +0000
+Message-ID: <343145.rc1767799258@nixpkgs.nixlore.dev>
 In-Reply-To: <343145.rc1767795113@nixpkgs.nixlore.dev>
 References: <343145@nixpkgs.nixlore.dev> <343145.rc1767795113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343145#discussion_r1767796725
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343145#discussion_r1767799258
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +  "inline-comment",
 > +] }
 
-That's the goal. I plan on PR'ing it soon. The "inline-comment" feature is actually a feature unrelated to my work, but we need it anyways.
+Sounds good. Note that due to how Cargo unifies features across the dependency tree it’s somewhat dangerous to use them to change behaviour like this, but I guess that’s a problem with the flags this crate has already.

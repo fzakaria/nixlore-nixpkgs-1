@@ -1,24 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cursor: MODULE_NOT_FOUND error
-Date: Fri, 20 Sep 2024 15:50:00 +0000
-Message-ID: <343229.c2364032253@nixpkgs.nixlore.dev>
-In-Reply-To: <343229@nixpkgs.nixlore.dev>
-References: <343229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add support for building fully dm-verity protected images with systemd-repart
+Date: Fri, 20 Sep 2024 15:50:12 +0000
+Message-ID: <343252.rc1768851908@nixpkgs.nixlore.dev>
+In-Reply-To: <343252.rc1768798223@nixpkgs.nixlore.dev>
+References: <343252@nixpkgs.nixlore.dev> <343252.rc1768798223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343229#issuecomment-2364032253
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343252#discussion_r1768851908
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A few more questions:
-1. Which Vim plugin are you using? (The most downloaded one Vim 1.28.1 has the identifier `vscodevim.vim`.
-2. What feature isn't working in Vim? 
-3. When you click on the gear icon next to the extension's name, is there any error message there?
+> diff --git a/nixos/modules/image/repart-verity-store.nix b/nixos/modules/image/repart-verity-store.nix
+> @@ -0,0 +1,209 @@
+> [...]
+> +
+> +    image.repart.partitions = {
+> +      # dm-verity hash partition
+> +      ${cfg.partitionIds.store-verity}.repartConfig = {
+> +        Type = partitionTypes.usr-verity;
+> +        Verity = "hash";
+> +        VerityMatchKey = lib.mkDefault verityMatchKey;
+> +        Label = lib.mkDefault "store-verity";
 
-When I try it, I see a slightly different set of error messages but the editor still works. I suspect, as you do, that something about the vim extension is triggering the issue. 
-
-P.S. Do either of these look like your bug?
-1.https://forum.cursor.com/t/cmd-k-is-unusable-when-undoing-using-vim/13253
-2. https://forum.cursor.com/t/vim-mode-holding-a-key-to-repeat-increases-lag-the-longer-cursor-is-open/7038
+Sounds good to me.

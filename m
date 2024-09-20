@@ -1,17 +1,22 @@
-From: "hoh" <hoh@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.eth-account: 0.9.0 -> 0.13.3
-Date: Fri, 20 Sep 2024 20:16:28 +0000
-Message-ID: <341210.c2364554964@nixpkgs.nixlore.dev>
-In-Reply-To: <341210@nixpkgs.nixlore.dev>
-References: <341210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] follow: init at 0.0.1-alpha.17
+Date: Fri, 20 Sep 2024 22:37:50 +0000
+Message-ID: <341356.r2319478870@nixpkgs.nixlore.dev>
+In-Reply-To: <341356@nixpkgs.nixlore.dev>
+References: <341356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341210#issuecomment-2364554964
-X-GitHub-Login: hoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341356#pullrequestreview-2319478870
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> now we have also this: https://github.com/NixOS/nixpkgs/pull/342749/files
+Approved.
 
-Looks like they are packaging `ckzg` as well, looking forward to have it merged !
+Please squash everything into two commits, and we are good to go!
+
+1. maintainers: add iosmanthus
+2. follow: init at 0.0.1-alpha.13
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

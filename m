@@ -1,49 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.art: 6.2 -> 6.3
-Date: Fri, 20 Sep 2024 03:42:36 +0000
-Message-ID: <343170.patch.58f8d27e0af7@nixpkgs.nixlore.dev>
-In-Reply-To: <343170@nixpkgs.nixlore.dev>
-References: <343170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slackdump: init at 2.5.11
+Date: Fri, 20 Sep 2024 03:43:14 +0000
+Message-ID: <343156.rc1767907543@nixpkgs.nixlore.dev>
+In-Reply-To: <343156.rc1767864039@nixpkgs.nixlore.dev>
+References: <343156@nixpkgs.nixlore.dev> <343156.rc1767864039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343170/commits/58f8d27e0af7ab886a333bd194fc1a383c7fe21a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343156#discussion_r1767907543
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/art/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/sl/slackdump/package.nix b/pkgs/by-name/sl/slackdump/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  };
+> +
+> +  vendorHash = "sha256-6GVXzaJ5Lrt4fF0c9cbx6AqpgCwlYgKf6jUJkUyxc0s=";
+> +
+> +  meta = {
+> +    homepage = "https://github.com/rusq/slackdump";
+> +    changelog = "https://github.com/rusq/slackdump/releases/tag/v${version}";
+> +    description = "Save or export your private and public Slack messages, threads, files, and users locally without admin privileges.";
 
-diff --git a/pkgs/development/python-modules/art/default.nix b/pkgs/development/python-modules/art/default.nix
-index 0f43d311f88c..b0d50295a8aa 100644
---- a/pkgs/development/python-modules/art/default.nix
-+++ b/pkgs/development/python-modules/art/default.nix
-@@ -2,20 +2,23 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "art";
--  version = "6.2";
--  format = "setuptools";
-+  version = "6.3";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "sepandhaghighi";
-     repo = "art";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-lFe6J3R+A1WE+LGywupjOGwhOcrUH5JE26Cit0DaT/4=";
-+    hash = "sha256-9kz6uyLdcrQqgWzT9g2qI9a+IituY/OFmbot+HlQsCE=";
-   };
- 
-+  build-system = [ setuptools ];
-+
-   pythonImportsCheck = [ "art" ];
- 
-   # TypeError: art() missing 1 required positional argument: 'artname'
+I don't think so. They provide diffrent functions.
+
+Upd: A shorter description is now here.

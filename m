@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "clebs" <clebs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_nix-serve:_unstable-2018-03-20_=E2=86=92_unstab?= =?utf-8?q?le-2024-09-17?=
-Date: Fri, 20 Sep 2024 13:54:53 +0000
-Message-ID: <342714.c2363800274@nixpkgs.nixlore.dev>
-In-Reply-To: <342714@nixpkgs.nixlore.dev>
-References: <342714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] libimobiledevice-drvs: update all with major rebuilds
+Date: Fri, 20 Sep 2024 13:58:34 +0000
+Message-ID: <342961.rc1768681553@nixpkgs.nixlore.dev>
+In-Reply-To: <342961.r2318381956@nixpkgs.nixlore.dev>
+References: <342961@nixpkgs.nixlore.dev> <342961.r2318381956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342714#issuecomment-2363800274
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342961#discussion_r1768681553
+X-GitHub-Login: clebs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow up: https://github.com/NixOS/nixpkgs/pull/343274
+> diff --git a/pkgs/by-name/li/libideviceactivation/package.nix b/pkgs/by-name/li/libideviceactivation/package.nix
+> @@ -1,55 +1,57 @@
+> [...]
+> +  libtool,
+>    libxml2,
+> -  curl,
+>    usbmuxd,
+>  }:
+> -
+> -stdenv.mkDerivation (finalAttrs: {
+> +stdenv.mkDerivation {
+
+Please follow the `finalAttrs` pattern

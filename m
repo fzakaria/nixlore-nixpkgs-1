@@ -1,49 +1,47 @@
-From: "secobarbital" <secobarbital@users.noreply.github.com>
+From: "Seggy Umboh" <seg@seg.gy>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] elasticsearchPlugins.analysis-smartcn: init at 7.17.16
-Date: Fri, 20 Sep 2024 18:10:11 +0000
-Message-ID: <343320@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] elasticsearchPlugins.analysis-smartcn: init at 7.17.16
+Date: Fri, 20 Sep 2024 18:10:12 +0000
+Message-ID: <343320.patch.a840e0fe64a0@nixpkgs.nixlore.dev>
+In-Reply-To: <343320@nixpkgs.nixlore.dev>
+References: <343320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343320/commits/a840e0fe64a05812f1d69f7ba38743b815cb2de6
 X-GitHub-Login: secobarbital
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added the [analysis-smartcn](https://www.elastic.co/guide/en/elasticsearch/plugins/current/analysis-smartcn.html) elasticsearch plugin.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/search/elasticsearch/plugins.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343320
-base-commit: a112c12b61f8f8a9b7951f8f3485fd618f11edde
+diff --git a/pkgs/servers/search/elasticsearch/plugins.nix b/pkgs/servers/search/elasticsearch/plugins.nix
+index 5355f7818524..1623bc647f55 100644
+--- a/pkgs/servers/search/elasticsearch/plugins.nix
++++ b/pkgs/servers/search/elasticsearch/plugins.nix
+@@ -97,6 +97,24 @@ in
+     };
+   };
+ 
++  analysis-smartcn = esPlugin rec {
++    pluginName = "analysis-smartcn";
++    version = esVersion;
++    src = fetchurl {
++      url = "https://artifacts.elastic.co/downloads/elasticsearch-plugins/${pluginName}/${pluginName}-${version}.zip";
++      hash =
++        if version == "7.17.16" then
++          "sha256-Ym2h7Qe+L4PFhcFjsSBSfXbYoG3PgfaVKXfkaPwvuFM="
++        else
++          throw "unsupported version ${version} for plugin ${pluginName}";
++    };
++    meta = with lib; {
++      homepage = "https://github.com/elastic/elasticsearch/tree/master/plugins/analysis-smartcn";
++      description = "Smart Chinese Analysis plugin integrates Lucene Smart Chinese analysis module into Elasticsearch";
++      license = licenses.asl20;
++    };
++  };
++
+   discovery-ec2 = esPlugin rec {
+     pluginName = "discovery-ec2";
+     version = esVersion;

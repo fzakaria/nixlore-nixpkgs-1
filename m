@@ -1,17 +1,27 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.proton-vpn-network-manager: 0.5.2 -> 0.6.3
-Date: Fri, 20 Sep 2024 12:08:59 +0000
-Message-ID: <343208.c2363577978@nixpkgs.nixlore.dev>
-In-Reply-To: <343208@nixpkgs.nixlore.dev>
-References: <343208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add support for building fully dm-verity protected images with systemd-repart
+Date: Fri, 20 Sep 2024 12:10:23 +0000
+Message-ID: <343252.rc1768483168@nixpkgs.nixlore.dev>
+In-Reply-To: <343252.rc1768471571@nixpkgs.nixlore.dev>
+References: <343252@nixpkgs.nixlore.dev> <343252.rc1768471571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343208#issuecomment-2363577978
-X-GitHub-Login: Steinhagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343252#discussion_r1768483168
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also I don't think these modules are used anywhere else in nixpkgs, so we might should drop them in another commit/pr, WDYT?
+> diff --git a/nixos/modules/image/repart-verity-store.nix b/nixos/modules/image/repart-verity-store.nix
+> @@ -0,0 +1,198 @@
+> [...]
+> +          VerityMatchKey = lib.mkDefault verityMatchKey;
+> +          Label = lib.mkDefault "store";
+> +        };
+> +      };
+> +
+> +    };
+> +
+> +    system.build = {
 
-Technically I'm for it. The only issue is if someone was using those 2 packages, we will break their setup during the update with no warning.
+This approach uses more storage by building the image twice, (once without ESP) but this way we get a separate UKI output with the correct final hash, that can be signed and then re-injected to be used for the final image. I'm not sure how to do this in another way yet. But I'd also be happy to improve this in the future :+1:

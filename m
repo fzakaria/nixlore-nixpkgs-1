@@ -1,15 +1,17 @@
-From: "paumr" <paumr@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] archi: bugfix - added missing glib
-Date: Fri, 20 Sep 2024 17:02:37 +0000
-Message-ID: <343300.c2364150006@nixpkgs.nixlore.dev>
-In-Reply-To: <343300@nixpkgs.nixlore.dev>
-References: <343300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add support for building fully dm-verity protected images with systemd-repart
+Date: Fri, 20 Sep 2024 17:02:57 +0000
+Message-ID: <343252.r2318803228@nixpkgs.nixlore.dev>
+In-Reply-To: <343252@nixpkgs.nixlore.dev>
+References: <343252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343300#issuecomment-2364150006
-X-GitHub-Login: paumr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343252#pullrequestreview-2318803228
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais doh, thanks for the catch! Fixed.
+Approved.
+
+Reviewed-by: arianvp <arianvp@users.noreply.github.com>

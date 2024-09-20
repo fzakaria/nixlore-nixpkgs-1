@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bibtex-tidy: 1.13.0 -> 1.14.0
-Date: Fri, 20 Sep 2024 17:30:10 +0000
-Message-ID: <343268.merged.1726853410@nixpkgs.nixlore.dev>
-In-Reply-To: <343268@nixpkgs.nixlore.dev>
-References: <343268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: make trivialBuild know its elisp dependencies in another way
+Date: Fri, 20 Sep 2024 17:32:21 +0000
+Message-ID: <343201.merged.1726853541@nixpkgs.nixlore.dev>
+In-Reply-To: <343201@nixpkgs.nixlore.dev>
+References: <343201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343268
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343201
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0187f020035c8ec8d97571b6a9c3ae9f31a79e40.
+Merged into staging as dd5b181c9cb84fdc361c5c01247efaa812bd6bd3.

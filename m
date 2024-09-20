@@ -1,17 +1,29 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] python312Packages.web3: 6.5.0 -> 7.2.0
-Date: Fri, 20 Sep 2024 07:11:32 +0000
-Message-ID: <342749.rc1768101983@nixpkgs.nixlore.dev>
-In-Reply-To: <342749.patch.ce8c7f66e9e2@nixpkgs.nixlore.dev>
-References: <342749@nixpkgs.nixlore.dev> <342749.patch.ce8c7f66e9e2@nixpkgs.nixlore.dev>
+Date: Fri, 20 Sep 2024 07:12:09 +0000
+Message-ID: <342749.rc1768102738@nixpkgs.nixlore.dev>
+In-Reply-To: <342749.patch.1eda237741f3@nixpkgs.nixlore.dev>
+References: <342749@nixpkgs.nixlore.dev> <342749.patch.1eda237741f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342749#discussion_r1768101983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342749#discussion_r1768102738
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ckzg/default.nix b/pkgs/development/python-modules/ckzg/default.nix
+> diff --git a/pkgs/development/python-modules/eth-bloom/default.nix b/pkgs/development/python-modules/eth-bloom/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  pyproject = true;
+> +
+> +  disabled = pythonOlder "3.8";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ethereum";
+> +    repo = "eth-bloom";
+> +    rev = "v${version}";
 
-`meta.changelog` missing
+```suggestion
+    rev = "refs/tags/v${version}";
+```

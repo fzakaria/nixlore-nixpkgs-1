@@ -1,59 +1,51 @@
 From: "humemm" <75555696+humemm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] only bump patch versions
-Date: Fri, 20 Sep 2024 23:29:44 +0000
-Message-ID: <343383.patch.f9b7bd7b26a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] fallback to driver version in setup.py
+Date: Fri, 20 Sep 2024 23:29:45 +0000
+Message-ID: <343383.patch.4ea2fb959731@nixpkgs.nixlore.dev>
 In-Reply-To: <343383@nixpkgs.nixlore.dev>
 References: <343383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343383/commits/f9b7bd7b26a6aeaf9fd5086ebebb573aac0d7b31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343383/commits/4ea2fb959731dde839000576491a88c0456bd512
 X-GitHub-Login: humemm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/playwright/update.sh       | 27 ++++++++++++++-----
- 1 file changed, 20 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/playwright/update.sh | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/playwright/update.sh b/pkgs/development/python-modules/playwright/update.sh
-index 9a66a2ef60cc..243d9e8f6fdc 100755
+index 243d9e8f6fdc..dd95233a253e 100755
 --- a/pkgs/development/python-modules/playwright/update.sh
 +++ b/pkgs/development/python-modules/playwright/update.sh
-@@ -4,16 +4,29 @@ set -euo pipefail
+@@ -16,14 +16,14 @@ all_driver_versions=$(curl ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} -s https://
+ # Find the latest driver version that matches the major.minor of playwright-python
+ driver_version=$(echo "$all_driver_versions" | grep "^${python_major_minor}" | sort -V | tail -n 1)
  
- root="$(dirname "$(readlink -f "$0")")"
+-# Fallback to the latest version if no match is found (optional)
+-if [[ -z "$driver_version" ]]; then
+-  driver_version=$(curl ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} -s https://api.github.com/repos/microsoft/playwright/releases/latest | jq -r '.tag_name | sub("^v"; "")')
+-fi
+-
+ # URL for the setup.py of the python version
+ setup_py_url="https://github.com/microsoft/playwright-python/raw/v${python_version}/setup.py"
  
--version=$(curl ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} -s https://api.github.com/repos/microsoft/playwright-python/releases/latest | jq -r '.tag_name | sub("^v"; "")')
--# Most of the time, this should be the latest stable release of the Node-based
--# Playwright version, but that isn't a guarantee, so this needs to be specified
--# as well:
--setup_py_url="https://github.com/microsoft/playwright-python/raw/v${version}/setup.py"
--driver_version=$(curl ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} -s https://api.github.com/repos/microsoft/playwright/releases/latest | jq -r '.tag_name | sub("^v"; "")')
-+# Get the latest version of playwright-python
-+python_version=$(curl ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} -s https://api.github.com/repos/microsoft/playwright-python/releases/latest | jq -r '.tag_name | sub("^v"; "")')
-+
-+# Extract major and minor version from playwright-python
-+python_major_minor=$(echo "$python_version" | cut -d. -f1,2)
-+
-+# Get all versions of Node-based Playwright
-+all_driver_versions=$(curl ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} -s https://api.github.com/repos/microsoft/playwright/releases | jq -r '.[].tag_name | sub("^v"; "")')
-+
-+# Find the latest driver version that matches the major.minor of playwright-python
-+driver_version=$(echo "$all_driver_versions" | grep "^${python_major_minor}" | sort -V | tail -n 1)
-+
-+# Fallback to the latest version if no match is found (optional)
++# Fallback to setup_py driver version
 +if [[ -z "$driver_version" ]]; then
-+  driver_version=$(curl ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} -s https://api.github.com/repos/microsoft/playwright/releases/latest | jq -r '.tag_name | sub("^v"; "")')
++  driver_version=$(curl -Ls "$setup_py_url" | grep '^driver_version =' | grep -Eo '[0-9]+\.[0-9]+\.[0-9]+')
 +fi
 +
-+# URL for the setup.py of the python version
-+setup_py_url="https://github.com/microsoft/playwright-python/raw/v${python_version}/setup.py"
- 
  # TODO: skip if update-source-version reported the same version
  update-source-version playwright-driver "$driver_version"
--update-source-version python3Packages.playwright "$version"
-+update-source-version python3Packages.playwright "$python_version"
+ update-source-version python3Packages.playwright "$python_version"
+@@ -35,8 +35,6 @@ repo_url_prefix="https://github.com/microsoft/playwright/raw"
+ temp_dir=$(mktemp -d)
+ trap 'rm -rf "$temp_dir"' EXIT
  
- playwright_dir="$root/../../web/playwright"
- driver_file="$playwright_dir/driver.nix"
+-
+-
+ # update binaries of browsers, used by playwright.
+ replace_sha() {
+   sed -i "s|$2 = \".\{44,52\}\"|$2 = \"$3\"|" "$1"

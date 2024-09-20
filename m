@@ -1,48 +1,64 @@
-From: "Saturn745" <Saturn745@users.noreply.github.com>
+From: "Saturn745" <gitcommits.8lvon@passinbox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netbird: 0.29.3 -> 0.29.4
-Date: Fri, 20 Sep 2024 13:43:42 +0000
-Message-ID: <343270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netbird: 0.29.3 -> 0.29.4
+Date: Fri, 20 Sep 2024 13:43:43 +0000
+Message-ID: <343270.patch.9098c0ad9fc4@nixpkgs.nixlore.dev>
+In-Reply-To: <343270@nixpkgs.nixlore.dev>
+References: <343270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343270/commits/9098c0ad9fc427be0ffc6787628c1c0941c17c40
 X-GitHub-Login: Saturn745
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://github.com/netbirdio/netbird/compare/v0.29.3...v0.29.4
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Change back to buildGoModule and override it
 ---
+ pkgs/tools/networking/netbird/default.nix | 8 ++++----
+ pkgs/top-level/all-packages.nix           | 1 +
+ 2 files changed, 5 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343270
-base-commit: ffba6051f4e8bb59d22dad3beea3b89133b2e4c1
+diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
+index ea111db6d89e..18e16956724d 100644
+--- a/pkgs/tools/networking/netbird/default.nix
++++ b/pkgs/tools/networking/netbird/default.nix
+@@ -2,7 +2,7 @@
+ , lib
+ , nixosTests
+ , nix-update-script
+-, buildGo123Module
++, buildGoModule
+ , fetchFromGitHub
+ , installShellFiles
+ , pkg-config
+@@ -29,15 +29,15 @@ let
+       signal = "netbird-signal";
+     };
+ in
+-buildGo123Module rec {
++buildGoModule rec {
+   pname = "netbird";
+-  version = "0.29.3";
++  version = "0.29.4";
+ 
+   src = fetchFromGitHub {
+     owner = "netbirdio";
+     repo = "netbird";
+     rev = "v${version}";
+-    hash = "sha256-0KLx3kxXGriKZqyvcLRoz8y4y729ZQVuOKDkm8p2te4=";
++    hash = "sha256-W71CE83r/RcPdBjzfT+FSh72UcKcTmIuagkrC1eaeNk=";
+   };
+ 
+   vendorHash = "sha256-CD34U+Z8bUKN0Z4nxIVC+mYDp71Q8q1bmUypRDGgb3U=";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c874ee7429e3..8f71d2b0f120 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6516,6 +6516,7 @@ with pkgs;
+ 
+   netbird = callPackage ../tools/networking/netbird {
+     inherit (darwin.apple_sdk_11_0.frameworks) Cocoa IOKit Kernel UserNotifications WebKit;
++    buildGoModule = buildGo123Module;
+   };
+ 
+   netbird-ui = netbird.override {

@@ -1,22 +1,19 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rio-tiler: 6.6.1 -> 6.7.0
-Date: Fri, 20 Sep 2024 20:22:36 +0000
-Message-ID: <343344.c2364562745@nixpkgs.nixlore.dev>
-In-Reply-To: <343344@nixpkgs.nixlore.dev>
-References: <343344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildDartApplication: include dart SDK builder by default
+Date: Fri, 20 Sep 2024 20:23:24 +0000
+Message-ID: <343337.c2364563840@nixpkgs.nixlore.dev>
+In-Reply-To: <343337@nixpkgs.nixlore.dev>
+References: <343337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343344#issuecomment-2364562745
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343337#issuecomment-2364563840
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 343344` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> No, [this is where the SDK is actually handled](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/flutter/build-support/build-flutter-application.nix#L83-L96)
 
-  4 packages failed to build:
+I get it, what I don't get is how my [original attempt](https://github.com/NixOS/nixpkgs/commit/15106e366b73b2d3a46b6d3af1c494b306b139d1) at this resulted in a build failure for `musicpod`, which was also the only package that was modified according to `nixpkgs-review`.
 
-- python311Packages.rio-tiler
-- python311Packages.rio-tiler.dist
-- python312Packages.rio-tiler
-- python312Packages.rio-tiler.dist
+I assume we would prefer not to have duplicates of the dart sdkSourceBuilder.

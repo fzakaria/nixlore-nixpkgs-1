@@ -1,17 +1,17 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manifold: 2.5.1-unstable-2024-09-06 -> 2.5.1-unstable-2024-09-15
-Date: Fri, 20 Sep 2024 16:30:36 +0000
-Message-ID: <342211.c2364100174@nixpkgs.nixlore.dev>
-In-Reply-To: <342211@nixpkgs.nixlore.dev>
-References: <342211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages_{10*,11*}: warn about upcoming removal
+Date: Fri, 20 Sep 2024 16:31:19 +0000
+Message-ID: <342112.c2364101278@nixpkgs.nixlore.dev>
+In-Reply-To: <342112@nixpkgs.nixlore.dev>
+References: <342112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342211#issuecomment-2364100174
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342112#issuecomment-2364101278
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These long queue times on the CI for darwin even if darwin is disabled in the first place is pretty annoying. It adds a couple of days of queuing time just to discover that it can be skipped, all the while the CI looks like 'still running'.
+> Basically it’s a gross hack to deliver a warning to the majority of end users without breaking CI. The correct solution would be the [problems infrastructure](https://github.com/NixOS/rfcs/blob/62d1245ec1eae275edb996229585637035c02538/rfcs/0127-issues-warnings.md) (see also https://github.com/NixOS/nixpkgs/pull/338267), but it doesn’t exist yet.
 
- I am now almost tempted to update to head again, but I guess that will delay things even more as submitters probably only look at PRs once the checkmark is there ...
+`yes-chad.jpg`

@@ -1,38 +1,43 @@
-From: "Ashish SHUKLA" <ashish.is@lostca.se>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openssh_hpn: 9.8p1 -> 9.9p1
-Date: Fri, 20 Sep 2024 11:14:23 +0000
-Message-ID: <343240.patch.5aaaf2031ca8@nixpkgs.nixlore.dev>
-In-Reply-To: <343240@nixpkgs.nixlore.dev>
-References: <343240@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_ncmpcpp_0.9.2_=E2=86=92_0.10?=
+Date: Fri, 20 Sep 2024 11:16:23 +0000
+Message-ID: <343241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343240/commits/5aaaf2031ca827618de00ffe76fe41768fda0a93
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343241
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://www.openssh.com/releasenotes.html#9.9p1
----
- pkgs/tools/networking/openssh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Package name: ncmpcpp
+- Latest released version: 0.10
 
-diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
-index 5c5477e8609b..ab18355c7709 100644
---- a/pkgs/tools/networking/openssh/default.nix
-+++ b/pkgs/tools/networking/openssh/default.nix
-@@ -18,12 +18,12 @@ in
- 
-   openssh_hpn = common rec {
-     pname = "openssh-with-hpn";
--    version = "9.8p1";
-+    version = "9.9p1";
-     extraDesc = " with high performance networking patches";
- 
-     src = fetchurl {
-       url = "mirror://openbsd/OpenSSH/portable/openssh-${version}.tar.gz";
--      hash = "sha256-3YvQAqN5tdSZ37BQ3R+pr4Ap6ARh9LtsUjxJlz9aOfM=";
-+      hash = "sha256-s0P7zb/4fxWxmG5uFdbU/Jp9NgZr5rf7UHCHuo+WbAI=";
-     };
- 
-     extraPatches = let url = "https://raw.githubusercontent.com/freebsd/freebsd-ports/7ba88c964b6e5724eec462021d984da3989e6a08/security/openssh-portable/files/extra-patch-hpn"; in
+- Current version on the unstable channel: 0.9.2
+- Current version on the stable/release channel: 0.9.2
+
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+* Tag: https://github.com/ncmpcpp/ncmpcpp/releases/tag/0.10
+* Changelog: https://github.com/ncmpcpp/ncmpcpp/blob/master/CHANGELOG.md#ncmpcpp-010-2024-09-03
+
+I tried pointing the source at the github tag, but the build fails with *"failed to produce output path for output 'out'"*, so the package might need some modifications
+
+**Notify maintainers**
+
+- @k0ral
+- @lovek323
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/343241

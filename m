@@ -1,52 +1,79 @@
-From: "DataHearth" <DataHearth@users.noreply.github.com>
+From: "DataHearth" <dev@antoine-langlois.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] astro-language-server: 2.10.0 -> 2.14.2
-Date: Fri, 20 Sep 2024 10:00:44 +0000
-Message-ID: <343225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] astro-language-server: 2.10.0 -> 2.14.2
+Date: Fri, 20 Sep 2024 10:00:45 +0000
+Message-ID: <343225.patch.bf310f7fcb6b@nixpkgs.nixlore.dev>
+In-Reply-To: <343225@nixpkgs.nixlore.dev>
+References: <343225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343225/commits/bf310f7fcb6b8ff8153e3493e169be3784b1427a
 X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Updated to latest version
-- Added a pnpm build dependency due to `@astrojs/yaml2ts` behind linked with the pnpm workspace in lockfile
-
-Closes #343202
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../as/astro-language-server/package.nix        | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343225
-base-commit: 9c15bbb3a057676e220bd9e96aca7f35282916a2
+diff --git a/pkgs/by-name/as/astro-language-server/package.nix b/pkgs/by-name/as/astro-language-server/package.nix
+index 9859765bf897..e2bdedc60f0d 100644
+--- a/pkgs/by-name/as/astro-language-server/package.nix
++++ b/pkgs/by-name/as/astro-language-server/package.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "astro-language-server";
+-  version = "2.10.0";
++  version = "2.14.2";
+ 
+   src = fetchFromGitHub {
+     owner = "withastro";
+     repo = "language-tools";
+     rev = "@astrojs/language-server@${finalAttrs.version}";
+-    hash = "sha256-WdeQQaC9AVHT+/pXLzaC6MZ6ddHsFSpxoDPHqWvqmiQ=";
++    hash = "sha256-4GaLyaRUN9qS2U7eSzASB6fSQY2+fWtgfb54uuHjuh4=";
+   };
+ 
+   pnpmDeps = pnpm_8.fetchDeps {
+@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
+       pnpmWorkspace
+       prePnpmInstall
+       ;
+-    hash = "sha256-n7HTd/rKxJdQKnty5TeOcyvBU9j/EClQ9IHqbBaEwQE=";
++    hash = "sha256-q9a4nFPRhR6W/PT1l/Q1799iDmI+WTsudUP8rb8e97g=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -35,15 +35,21 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [ nodejs_22 ];
+ 
+-  pnpmWorkspace = "@astrojs/language-server";
++  # Must specify to download "@astrojs/yaml2ts" depencendies
++  # https://pnpm.io/filtering#--filter-package_name-1
++  pnpmWorkspace = "@astrojs/language-server...";
+   prePnpmInstall = ''
++    # Warning section for "pnpm@v8"
++    # https://pnpm.io/cli/install#--filter-package_selector
+     pnpm config set dedupe-peer-dependents false
+   '';
+ 
+   buildPhase = ''
+     runHook preBuild
+ 
+-    pnpm --filter=@astrojs/language-server build
++    # Must build the "@astrojs/yaml2ts" package. Dependency is linked via workspace by "pnpm"
++    # (https://github.com/withastro/language-tools/blob/%40astrojs/language-server%402.14.2/pnpm-lock.yaml#L78-L80)
++    pnpm --filter "@astrojs/language-server..." build
+ 
+     runHook postBuild
+   '';
+@@ -61,6 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "The Astro language server";
+     homepage = "https://github.com/withastro/language-tools";
++    changelog = "https://github.com/withastro/language-tools/blob/@astrojs/language-server@${finalAttrs.version}/packages/language-server/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ pyrox0 ];
+     mainProgram = "astro-ls";

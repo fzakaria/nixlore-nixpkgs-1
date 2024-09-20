@@ -1,35 +1,87 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] maintainers: add tmayoff
-Date: Fri, 20 Sep 2024 14:49:52 +0000
-Message-ID: <343281.patch.130e4a9eb14a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] libnop: init at 0-unstable-2021-11-02
+Date: Fri, 20 Sep 2024 14:49:53 +0000
+Message-ID: <343281.patch.433d1579fc69@nixpkgs.nixlore.dev>
 In-Reply-To: <343281@nixpkgs.nixlore.dev>
 References: <343281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343281/commits/130e4a9eb14aaa599d68655955e679441c72cfac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343281/commits/433d1579fc696def2edb6b89a467b9dfffd06816
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/li/libnop/package.nix | 62 ++++++++++++++++++++++++++++++
+ 1 file changed, 62 insertions(+)
+ create mode 100644 pkgs/by-name/li/libnop/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 32517fb31054..4cdb48a096aa 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -21271,6 +21271,12 @@
-     githubId = 3159881;
-     name = "Tobias Markus";
-   };
-+  tmayoff = {
-+    email = "tyler@tylermayoff.com";
-+    github = "tmayoff";
-+    githubId = 10094264;
-+    name = "Tyler Mayoff";
+diff --git a/pkgs/by-name/li/libnop/package.nix b/pkgs/by-name/li/libnop/package.nix
+new file mode 100644
+index 000000000000..e5eab6e53578
+--- /dev/null
++++ b/pkgs/by-name/li/libnop/package.nix
+@@ -0,0 +1,62 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchpatch,
++  cmake,
++  pkg-config,
++  gtest,
++  unstableGitUpdater,
++}:
++
++stdenv.mkDerivation {
++  pname = "libnop";
++  version = "0-unstable-2021-11-02";
++
++  src = fetchFromGitHub {
++    owner = "google";
++    repo = "libnop";
++    rev = "35e800d81f28c632956c5a592e3cbe8085ecd430";
++    hash = "sha256-wt88E3XLKQVUetKI4nMxQDP34iHSJj8bwBGTgiVVC2M=";
 +  };
-   tm-drtina = {
-     email = "tm.drtina@gmail.com";
-     github = "tm-drtina";
++
++  patches = [
++    # Adds cmake support
++    (fetchpatch {
++      url = "https://github.com/google/libnop/commit/5a66ba96d0b3d93afc4164a8a9c71949f4cee64f.patch";
++      hash = "sha256-6RZ7j+dLy9o/6YuLkQFKBHspFGTP5KkxaLRHlap5dN0=";
++    })
++    (fetchpatch {
++      url = "https://github.com/google/libnop/commit/83967ad391a30d8f871d57777a91ebd7f9370ad4.patch";
++      hash = "sha256-rRwTZSaz2hHyAjaisQ7ljg1LE6T+4yC9zpo9krAAWz4=";
++    })
++    (fetchpatch {
++      url = "https://github.com/google/libnop/commit/149883367057c02b07abc76608f483adb2147403.patch";
++      hash = "sha256-/QGYVpJ89dztJLWrgK0wcLZwPtRfMGNe2d8uE9cAZ/4=";
++    })
++    (fetchpatch {
++      url = "https://github.com/google/libnop/commit/2f19ad3ff3b40a323fa6777cb0b7594202769a72.patch";
++      hash = "sha256-4GyRdvJbMOz8/OoGR8AS9UblK1Z4EUS9dWZT2UGiRWc=";
++    })
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++  buildInputs = [ gtest ];
++
++  cmakeFlags = [
++    (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
++  ];
++
++  passthru.updateScript = unstableGitUpdater { };
++
++  meta = {
++    description = "A header-only library for serializing and deserializing C++ data types";
++    homepage = "https://github.com/google/libnop";
++    license = lib.licenses.asl20;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ pandapip1 tmayoff ];
++  };
++}

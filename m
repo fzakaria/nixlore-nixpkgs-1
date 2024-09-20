@@ -1,23 +1,15 @@
 From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildDartApplication: include dart SDK builder by default
-Date: Fri, 20 Sep 2024 19:52:49 +0000
-Message-ID: <343337.rc1769184142@nixpkgs.nixlore.dev>
-In-Reply-To: <343337.patch.77292c4f5b0b@nixpkgs.nixlore.dev>
-References: <343337@nixpkgs.nixlore.dev> <343337.patch.77292c4f5b0b@nixpkgs.nixlore.dev>
+Date: Fri, 20 Sep 2024 19:53:23 +0000
+Message-ID: <343337.r2319223468@nixpkgs.nixlore.dev>
+In-Reply-To: <343337@nixpkgs.nixlore.dev>
+References: <343337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343337#discussion_r1769184142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343337#pullrequestreview-2319223468
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dart/build-dart-application/default.nix b/pkgs/build-support/dart/build-dart-application/default.nix
-> @@ -17,7 +17,22 @@
->  , sourceRoot ? "source"
->  , packageRoot ? (lib.removePrefix "/" (lib.removePrefix "source" sourceRoot))
->  , gitHashes ? { }
-> -, sdkSourceBuilders ? { }
-> +, sdkSourceBuilders ? {
-
-Wouldn't it be better to change the line where `sdkSourceBuilders` is inherited and do `{ "dart" = ... } // sdkSourceBuilders` instead?
+This is awesome, been meaning to do this change for a long time but just haven't gotten around to doing it.

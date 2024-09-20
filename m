@@ -1,23 +1,16 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird: 0.29.0 -> 0.29.2
-Date: Fri, 20 Sep 2024 09:23:35 +0000
-Message-ID: <341978.rc1768280029@nixpkgs.nixlore.dev>
-In-Reply-To: <341978.rc1768243732@nixpkgs.nixlore.dev>
-References: <341978@nixpkgs.nixlore.dev> <341978.rc1768243732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nodriver 0.36 -> 0.37
+Date: Fri, 20 Sep 2024 11:12:43 +0000
+Message-ID: <341967.c2363471098@nixpkgs.nixlore.dev>
+In-Reply-To: <341967@nixpkgs.nixlore.dev>
+References: <341967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341978#discussion_r1768280029
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341967#issuecomment-2363471098
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-> @@ -2,7 +2,7 @@
->  , lib
->  , nixosTests
->  , nix-update-script
-> -, buildGoModule
-> +, buildGo123Module
-
-Good to know, thank you! :)
+I don't think there are any collaborators on nodriver. It's just the owner, so it's essentially the same as them disabling Issues, unless they make their own issues.
+@liam-murphy14

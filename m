@@ -1,38 +1,316 @@
 From: "Aidan Gauland" <aidalgol@fastmail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] heroic: 2.15.1 -> 2.15.2
-Date: Fri, 20 Sep 2024 21:51:23 +0000
-Message-ID: <343364.patch.0ffc21b1004d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] heroic: reformat to follow RFC style
+Date: Fri, 20 Sep 2024 21:51:24 +0000
+Message-ID: <343364.patch.7747aa9b1739@nixpkgs.nixlore.dev>
 In-Reply-To: <343364@nixpkgs.nixlore.dev>
 References: <343364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343364/commits/0ffc21b1004d06179b9f190b44b5fc8d7fdd9c8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343364/commits/7747aa9b1739d57b9c15b1d9f4231ba72d124537
 X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/heroic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/games/heroic/default.nix |  27 ++--
+ pkgs/games/heroic/fhsenv.nix  | 246 ++++++++++++++++++----------------
+ 2 files changed, 143 insertions(+), 130 deletions(-)
 
 diff --git a/pkgs/games/heroic/default.nix b/pkgs/games/heroic/default.nix
-index c31759574fb8..2e7b5ddf239d 100644
+index 2e7b5ddf239d..a9c85e26b513 100644
 --- a/pkgs/games/heroic/default.nix
 +++ b/pkgs/games/heroic/default.nix
-@@ -15,13 +15,13 @@
+@@ -1,16 +1,17 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, nix-update-script
+-, pnpm
+-, nodejs
+-, makeWrapper
+-, electron
+-, vulkan-helper
+-, gogdl
+-, legendary-gl
+-, nile
+-, comet-gog
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  nix-update-script,
++  pnpm,
++  nodejs,
++  makeWrapper,
++  electron,
++  vulkan-helper,
++  gogdl,
++  legendary-gl,
++  nile,
++  comet-gog,
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "heroic-unwrapped";
--  version = "2.15.1";
-+  version = "2.15.2";
+diff --git a/pkgs/games/heroic/fhsenv.nix b/pkgs/games/heroic/fhsenv.nix
+index 54732d0e87d5..4fe942919319 100644
+--- a/pkgs/games/heroic/fhsenv.nix
++++ b/pkgs/games/heroic/fhsenv.nix
+@@ -1,7 +1,8 @@
+-{ buildFHSEnv
+-, heroic-unwrapped
+-, extraPkgs ? pkgs: [ ]
+-, extraLibraries ? pkgs: [ ]
++{
++  buildFHSEnv,
++  heroic-unwrapped,
++  extraPkgs ? pkgs: [ ],
++  extraLibraries ? pkgs: [ ],
+ }:
  
-   src = fetchFromGitHub {
-     owner = "Heroic-Games-Launcher";
-     repo = "HeroicGamesLauncher";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-+OQRcBOf9Y34DD7FOp/3SO05mREG6or/HPiOkasHWPM=";
-+    hash = "sha256-AndJqk1VAUdC4pOTRzyfhdxmzJMskGF6pUiqPs3fIy4=";
-   };
+ buildFHSEnv {
+@@ -15,120 +16,131 @@ buildFHSEnv {
+   # required by Electron
+   unshareIpc = false;
  
-   pnpmDeps = pnpm.fetchDeps {
+-  targetPkgs = pkgs: with pkgs; [
+-    heroic-unwrapped
+-    gamemode
+-    curl
+-    gawk
+-    zenity
+-    plasma5Packages.kdialog
+-    mangohud
+-    nettools
+-    opencl-headers
+-    p7zip
+-    perl
+-    psmisc
+-    python3
+-    unzip
+-    which
+-    xorg.xrandr
+-    zstd
+-  ] ++ extraPkgs pkgs;
++  targetPkgs =
++    pkgs:
++    with pkgs;
++    [
++      heroic-unwrapped
++      gamemode
++      curl
++      gawk
++      zenity
++      plasma5Packages.kdialog
++      mangohud
++      nettools
++      opencl-headers
++      p7zip
++      perl
++      psmisc
++      python3
++      unzip
++      which
++      xorg.xrandr
++      zstd
++    ]
++    ++ extraPkgs pkgs;
+ 
+-  multiPkgs = let
+-    xorgDeps = pkgs: with pkgs.xorg; [
+-      libpthreadstubs
+-      libSM
+-      libX11
+-      libXaw
+-      libxcb
+-      libXcomposite
+-      libXcursor
+-      libXdmcp
+-      libXext
+-      libXi
+-      libXinerama
+-      libXmu
+-      libXrandr
+-      libXrender
+-      libXv
+-      libXxf86vm
+-    ];
+-    gstreamerDeps = pkgs: with pkgs.gst_all_1; [
+-      gstreamer
+-      gst-plugins-base
+-      gst-plugins-good
+-      gst-plugins-ugly
+-      gst-plugins-bad
+-      gst-libav
+-    ];
+-  in pkgs: with pkgs; [
+-    alsa-lib
+-    alsa-plugins
+-    bash
+-    cabextract
+-    cairo
+-    coreutils
+-    cups
+-    dbus
+-    freealut
+-    freetype
+-    fribidi
+-    giflib
+-    glib
+-    gnutls
+-    gtk3
+-    icu
+-    lcms2
+-    libevdev
+-    libgcrypt
+-    libGLU
+-    libglvnd
+-    libgpg-error
+-    libgudev
+-    libjpeg
+-    libkrb5
+-    libmpeg2
+-    libogg
+-    libopus
+-    libpng
+-    libpulseaudio
+-    libselinux
+-    libsndfile
+-    libsoup
+-    libtheora
+-    libtiff
+-    libunwind
+-    libusb1
+-    libv4l
+-    libva
+-    libvdpau
+-    libvorbis
+-    libvpx
+-    libwebp
+-    libxkbcommon
+-    libxml2
+-    mpg123
+-    ncurses
+-    ocl-icd
+-    openal
+-    openldap
+-    openssl
+-    pango
+-    pipewire
+-    samba4
+-    sane-backends
+-    SDL2
+-    speex
+-    sqlite
+-    udev
+-    unixODBC
+-    util-linux
+-    v4l-utils
+-    vulkan-loader
+-    wayland
+-    zlib
+-  ] ++ xorgDeps pkgs
++  multiPkgs =
++    let
++      xorgDeps =
++        pkgs: with pkgs.xorg; [
++          libpthreadstubs
++          libSM
++          libX11
++          libXaw
++          libxcb
++          libXcomposite
++          libXcursor
++          libXdmcp
++          libXext
++          libXi
++          libXinerama
++          libXmu
++          libXrandr
++          libXrender
++          libXv
++          libXxf86vm
++        ];
++      gstreamerDeps =
++        pkgs: with pkgs.gst_all_1; [
++          gstreamer
++          gst-plugins-base
++          gst-plugins-good
++          gst-plugins-ugly
++          gst-plugins-bad
++          gst-libav
++        ];
++    in
++    pkgs:
++    with pkgs;
++    [
++      alsa-lib
++      alsa-plugins
++      bash
++      cabextract
++      cairo
++      coreutils
++      cups
++      dbus
++      freealut
++      freetype
++      fribidi
++      giflib
++      glib
++      gnutls
++      gtk3
++      icu
++      lcms2
++      libevdev
++      libgcrypt
++      libGLU
++      libglvnd
++      libgpg-error
++      libgudev
++      libjpeg
++      libkrb5
++      libmpeg2
++      libogg
++      libopus
++      libpng
++      libpulseaudio
++      libselinux
++      libsndfile
++      libsoup
++      libtheora
++      libtiff
++      libunwind
++      libusb1
++      libv4l
++      libva
++      libvdpau
++      libvorbis
++      libvpx
++      libwebp
++      libxkbcommon
++      libxml2
++      mpg123
++      ncurses
++      ocl-icd
++      openal
++      openldap
++      openssl
++      pango
++      pipewire
++      samba4
++      sane-backends
++      SDL2
++      speex
++      sqlite
++      udev
++      unixODBC
++      util-linux
++      v4l-utils
++      vulkan-loader
++      wayland
++      zlib
++    ]
++    ++ xorgDeps pkgs
+     ++ gstreamerDeps pkgs
+     ++ extraLibraries pkgs;
+ 

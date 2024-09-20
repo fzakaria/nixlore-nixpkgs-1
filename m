@@ -1,51 +1,61 @@
-From: "Lagoja" <Lagoja@users.noreply.github.com>
+From: "John Lago" <750845+Lagoja@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] devbox: 0.12.0 -> 0.13.0
-Date: Fri, 20 Sep 2024 22:35:58 +0000
-Message-ID: <343377@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] devbox: 0.12.0 -> 0.13.0
+Date: Fri, 20 Sep 2024 22:35:59 +0000
+Message-ID: <343377.patch.e7e8be8c740f@nixpkgs.nixlore.dev>
+In-Reply-To: <343377@nixpkgs.nixlore.dev>
+References: <343377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343377/commits/e7e8be8c740f48ee13dc8a91169e7b529b07b68f
 X-GitHub-Login: Lagoja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-See https://github.com/jetify-com/devbox/releases/tag/0.13.0 for release notes
-
-In addition to the usual version bump + hash change, the new version uses `buildGo123Module`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [X] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/devbox/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix           | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343377
-base-commit: 01ce84709d19c1dc33794f682f5a54af1d7228f9
+diff --git a/pkgs/development/tools/devbox/default.nix b/pkgs/development/tools/devbox/default.nix
+index 59200d18b259..de3625a17b15 100644
+--- a/pkgs/development/tools/devbox/default.nix
++++ b/pkgs/development/tools/devbox/default.nix
+@@ -5,13 +5,13 @@
+ }:
+ buildGoModule rec {
+   pname = "devbox";
+-  version = "0.12.0";
++  version = "0.13.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jetpack-io";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-+bnFaopmK8Yz2XSkN3wPiipoO5TsRD0IuAKUlx1KvKM=";
++    hash = "sha256-gTJotzg7ot9C7NVDiauVJHpkSXBwaK7arjtnwUGFqgE=";
+   };
+ 
+   ldflags = [
+@@ -23,7 +23,7 @@ buildGoModule rec {
+   # integration tests want file system access
+   doCheck = false;
+ 
+-  vendorHash = "sha256-fuLKo6m/n06W4jyCc4Ki0GLlSIYZNdGFOhpasTd95x0=";
++  vendorHash = "sha256-rwmNzYzmZqNcNVV4GgqCVLT6ofIkblVCMJHLGwlhcGw=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c874ee7429e3..66f5d2325879 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17599,7 +17599,7 @@ with pkgs;
+     inherit (darwin.apple_sdk_11_0.frameworks) CoreFoundation Security;
+   };
+ 
+-  devbox = callPackage ../development/tools/devbox { };
++  devbox = callPackage ../development/tools/devbox { buildGoModule = buildGo123Module; };
+ 
+   libcxx = llvmPackages.libcxx;
+ 

@@ -1,27 +1,29 @@
-From: "ProjectInitiative" <ProjectInitiative@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lsp-ai: init at 0.7.1
-Date: Fri, 20 Sep 2024 13:25:30 +0000
-Message-ID: <343184.rc1768614262@nixpkgs.nixlore.dev>
-In-Reply-To: <343184.rc1768130980@nixpkgs.nixlore.dev>
-References: <343184@nixpkgs.nixlore.dev> <343184.rc1768130980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xen: remove `stubdomains` #TODO note
+Date: Fri, 20 Sep 2024 13:27:11 +0000
+Message-ID: <343111.rc1768618731@nixpkgs.nixlore.dev>
+In-Reply-To: <343111.rc1768572061@nixpkgs.nixlore.dev>
+References: <343111@nixpkgs.nixlore.dev> <343111.rc1768572061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343184#discussion_r1768614262
-X-GitHub-Login: ProjectInitiative
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343111#discussion_r1768618731
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ls/lsp-ai/package.nix b/pkgs/by-name/ls/lsp-ai/package.nix
-> @@ -0,0 +1,58 @@
+> diff --git a/pkgs/applications/virtualization/xen/generic/default.nix b/pkgs/applications/virtualization/xen/generic/default.nix
+> @@ -220,6 +235,56 @@ let
 > [...]
-> +    repo = pname;
-> +    rev = "66655f6285fe8aad8f2d72646e9ed47c06245525";
-> +    hash = "sha256-DwqqZBzLevuRCW6QzGyWdE+JtpW6b3EMDuiWtajv/U4=";
-> +  };
-> +
-> +in
-> +rustPlatform.buildRustPackage {
-> +  inherit pname version src;
+> +    {
+> +      gmp = extFile "gmp" ".tar.bz2";
+> +      lwip = extFile "lwip" ".tar.gz";
+> +      newlib = extFile "newlib" ".tar.gz";
+> +      pciutils = extFile "pciutils" ".tar.bz2";
+> +      polarssl = extFile "polarssl" "-gpl.tgz";
+> +      tpm_emulator = extFile "tpm_emulator" ".tar.gz";
+> +      zlib = extFile "zlib" ".tar.gz";
 
-Is this because we don't want too much stuff to be pre-processed before starting a build?
+So, looks like MiniOS is considered legacy, and is being replaced by `unikraft`. We can still build it, but it should at the very least be a disabled-by-default component.
+
+@CertainLach are you sure this is necessary for Qubes, considering ITL uses Linux-based stubdomains?

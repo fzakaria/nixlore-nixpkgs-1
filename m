@@ -1,87 +1,97 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] libnop: init at 0-unstable-2021-11-02
-Date: Fri, 20 Sep 2024 14:49:53 +0000
-Message-ID: <343281.patch.433d1579fc69@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] xlink-luxonis: init at 2020.2
+Date: Fri, 20 Sep 2024 14:49:54 +0000
+Message-ID: <343281.patch.13a77408509e@nixpkgs.nixlore.dev>
 In-Reply-To: <343281@nixpkgs.nixlore.dev>
 References: <343281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343281/commits/433d1579fc696def2edb6b89a467b9dfffd06816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343281/commits/13a77408509e0aec6165c9cb217a2f38240dfebf
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libnop/package.nix | 62 ++++++++++++++++++++++++++++++
- 1 file changed, 62 insertions(+)
- create mode 100644 pkgs/by-name/li/libnop/package.nix
+ .../0001-allow-setting-libusb-paths.patch     | 15 ++++++
+ pkgs/by-name/xl/xlink-luxonis/package.nix     | 49 +++++++++++++++++++
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/by-name/xl/xlink-luxonis/0001-allow-setting-libusb-paths.patch
+ create mode 100644 pkgs/by-name/xl/xlink-luxonis/package.nix
 
-diff --git a/pkgs/by-name/li/libnop/package.nix b/pkgs/by-name/li/libnop/package.nix
+diff --git a/pkgs/by-name/xl/xlink-luxonis/0001-allow-setting-libusb-paths.patch b/pkgs/by-name/xl/xlink-luxonis/0001-allow-setting-libusb-paths.patch
 new file mode 100644
-index 000000000000..e5eab6e53578
+index 000000000000..3c1c7d7499fe
 --- /dev/null
-+++ b/pkgs/by-name/li/libnop/package.nix
-@@ -0,0 +1,62 @@
++++ b/pkgs/by-name/xl/xlink-luxonis/0001-allow-setting-libusb-paths.patch
+@@ -0,0 +1,15 @@
++diff --git a/XLink.cmake b/XLink.cmake
++index 8d55186..3a65233 100644
++--- a/XLink.cmake
+++++ b/XLink.cmake
++@@ -19,8 +19,8 @@ if(WIN32)
++ else()
++     find_package(Threads REQUIRED)
++ 
++-    find_path(LIBUSB_INCLUDE_DIR NAMES libusb.h PATH_SUFFIXES "include" "libusb" "libusb-1.0")
++-    find_library(LIBUSB_LIBRARY NAMES usb-1.0 PATH_SUFFIXES "lib")
+++    set(LIBUSB_INCLUDE_DIR "@LIBUSB_INCLUDE_DIR@")
+++    set(LIBUSB_LIBRARY "@LIBUSB_LIBRARY@")
++ 
++     if(NOT LIBUSB_INCLUDE_DIR OR NOT LIBUSB_LIBRARY)
++         message(FATAL_ERROR "libusb is required")
+diff --git a/pkgs/by-name/xl/xlink-luxonis/package.nix b/pkgs/by-name/xl/xlink-luxonis/package.nix
+new file mode 100644
+index 000000000000..12ba76d75bd3
+--- /dev/null
++++ b/pkgs/by-name/xl/xlink-luxonis/package.nix
+@@ -0,0 +1,49 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
-+  fetchpatch,
 +  cmake,
 +  pkg-config,
-+  gtest,
-+  unstableGitUpdater,
++  libusb1,
 +}:
 +
-+stdenv.mkDerivation {
-+  pname = "libnop";
-+  version = "0-unstable-2021-11-02";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "xlink-luxonis";
++  version = "2020.2";
 +
 +  src = fetchFromGitHub {
-+    owner = "google";
-+    repo = "libnop";
-+    rev = "35e800d81f28c632956c5a592e3cbe8085ecd430";
-+    hash = "sha256-wt88E3XLKQVUetKI4nMxQDP34iHSJj8bwBGTgiVVC2M=";
++    owner = "luxonis";
++    repo = "xlink";
++    rev = "refs/tags/luxonis-${finalAttrs.version}";
++    hash = "sha256-3jP0Z23M78xyY3CVMYtg5D96klZp0stae850SPqqmdE=";
 +  };
 +
-+  patches = [
-+    # Adds cmake support
-+    (fetchpatch {
-+      url = "https://github.com/google/libnop/commit/5a66ba96d0b3d93afc4164a8a9c71949f4cee64f.patch";
-+      hash = "sha256-6RZ7j+dLy9o/6YuLkQFKBHspFGTP5KkxaLRHlap5dN0=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/google/libnop/commit/83967ad391a30d8f871d57777a91ebd7f9370ad4.patch";
-+      hash = "sha256-rRwTZSaz2hHyAjaisQ7ljg1LE6T+4yC9zpo9krAAWz4=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/google/libnop/commit/149883367057c02b07abc76608f483adb2147403.patch";
-+      hash = "sha256-/QGYVpJ89dztJLWrgK0wcLZwPtRfMGNe2d8uE9cAZ/4=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/google/libnop/commit/2f19ad3ff3b40a323fa6777cb0b7594202769a72.patch";
-+      hash = "sha256-4GyRdvJbMOz8/OoGR8AS9UblK1Z4EUS9dWZT2UGiRWc=";
-+    })
-+  ];
++  # Patches adapted from https://github.com/luxonis/depthai-core/issues/447#issuecomment-1164015416
++  patches = [ ./0001-allow-setting-libusb-paths.patch ];
++
++  postPatch = ''
++    sed -i "s|@LIBUSB_INCLUDE_DIR@|${libusb1.dev}/include/libusb-1.0|" XLink.cmake
++    sed -i "s|@LIBUSB_LIBRARY@|${libusb1}/lib/libusb-1.0.so|" XLink.cmake
++  '';
 +
 +  nativeBuildInputs = [
 +    cmake
 +    pkg-config
 +  ];
-+  buildInputs = [ gtest ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
++  buildInputs = [
++    libusb1
 +  ];
 +
-+  passthru.updateScript = unstableGitUpdater { };
++  cmakeFlags = [
++    (lib.cmakeBool "HUNTER_ENABLED" false)
++    (lib.cmakeBool "XLINK_LIBUSB_SYSTEM" true)
++  ];
 +
 +  meta = {
-+    description = "A header-only library for serializing and deserializing C++ data types";
-+    homepage = "https://github.com/google/libnop";
++    description = "A cross-platform library for communicating with devices over various physical links [Luxonis fork]";
++    homepage = "https://github.com/luxonis/XLink";
 +    license = lib.licenses.asl20;
 +    platforms = lib.platforms.all;
 +    maintainers = with lib.maintainers; [ pandapip1 tmayoff ];
 +  };
-+}
++})

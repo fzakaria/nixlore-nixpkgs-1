@@ -1,31 +1,47 @@
 From: "emmett" <emmett@potensify.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] removes playwright version pin to playwright-python
-Date: Fri, 20 Sep 2024 23:29:40 +0000
-Message-ID: <343383.patch.90ab56345444@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] updates playwright 1.47.0 -> 1.47.2
+Date: Fri, 20 Sep 2024 23:29:41 +0000
+Message-ID: <343383.patch.a73656583153@nixpkgs.nixlore.dev>
 In-Reply-To: <343383@nixpkgs.nixlore.dev>
 References: <343383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343383/commits/90ab56345444f2be760c0e47bc03626f35ef546f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343383/commits/a736565831534041745252a362590a62be22c78f
 X-GitHub-Login: humemm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/playwright/update.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/web/playwright/driver.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/playwright/update.sh b/pkgs/development/python-modules/playwright/update.sh
-index 2b283d3b607a..9a66a2ef60cc 100755
---- a/pkgs/development/python-modules/playwright/update.sh
-+++ b/pkgs/development/python-modules/playwright/update.sh
-@@ -9,7 +9,7 @@ version=$(curl ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} -s https://api.github.c
- # Playwright version, but that isn't a guarantee, so this needs to be specified
- # as well:
- setup_py_url="https://github.com/microsoft/playwright-python/raw/v${version}/setup.py"
--driver_version=$(curl -Ls "$setup_py_url" | grep '^driver_version =' | grep -Eo '[0-9]+\.[0-9]+\.[0-9]+')
-+driver_version=$(curl ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} -s https://api.github.com/repos/microsoft/playwright/releases/latest | jq -r '.tag_name | sub("^v"; "")')
+diff --git a/pkgs/development/web/playwright/driver.nix b/pkgs/development/web/playwright/driver.nix
+index f05d5fd6c081..58d737a3275b 100644
+--- a/pkgs/development/web/playwright/driver.nix
++++ b/pkgs/development/web/playwright/driver.nix
+@@ -27,13 +27,13 @@ let
+     }
+     .${system} or throwSystem;
  
- # TODO: skip if update-source-version reported the same version
- update-source-version playwright-driver "$driver_version"
+-  version = "1.47.0";
++  version = "1.47.2";
+ 
+   src = fetchFromGitHub {
+     owner = "Microsoft";
+     repo = "playwright";
+     rev = "v${version}";
+-    hash = "sha256-cKjVDy1wFo8NlF8v+8YBuQUF2OUYjCmv27uhEoVUrno=";
++    hash = "sha256-aP8ErrZrk4Dq3SrerhXc5U4AIrInA5eFwwFENqVr87U=";
+   };
+ 
+   babel-bundle = buildNpmPackage {
+@@ -92,7 +92,7 @@ let
+     inherit version src;
+ 
+     sourceRoot = "${src.name}"; # update.sh depends on sourceRoot presence
+-    npmDepsHash = "sha256-FaDTJmIiaaOCvq6tARfiWX5IBTTNOJ/iVkRsO4D8aqc=";
++    npmDepsHash = "sha256-04Jyzxm7DGOstTyt7gf37EPDDqn/8GwzyhdYeisyiuY=";
+ 
+     nativeBuildInputs = [ cacert ];
+ 

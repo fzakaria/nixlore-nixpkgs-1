@@ -1,17 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: iproute2mac
-Date: Fri, 20 Sep 2024 11:45:38 +0000
-Message-ID: <343050.c2363539263@nixpkgs.nixlore.dev>
-In-Reply-To: <343050@nixpkgs.nixlore.dev>
-References: <343050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-meta: 0.3.2 -> 0.4.0
+Date: Fri, 20 Sep 2024 11:45:58 +0000
+Message-ID: <342988.merged.1726832758@nixpkgs.nixlore.dev>
+In-Reply-To: <342988@nixpkgs.nixlore.dev>
+References: <342988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343050#issuecomment-2363539263
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342988
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's already packaged at https://github.com/NixOS/nixpkgs/blob/039db25806f936e6a4ad3ab3efd0689a8cc7c23e/pkgs/os-specific/darwin/iproute2mac/default.nix#L5
-
-You need to reference it as `darwin.iproute2mac` though.
+Merged into master as 02971f96c179095acbaa523a7d1ab08a3b200ee1.

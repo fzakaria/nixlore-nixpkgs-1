@@ -1,31 +1,27 @@
-From: "Gavin John" <gavinnjohn@gmail.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] monado: Add pandapip1 to maintainers
-Date: Fri, 20 Sep 2024 14:49:59 +0000
-Message-ID: <343281.patch.19e39ac80772@nixpkgs.nixlore.dev>
-In-Reply-To: <343281@nixpkgs.nixlore.dev>
-References: <343281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add support for building fully dm-verity protected images with systemd-repart
+Date: Fri, 20 Sep 2024 14:54:22 +0000
+Message-ID: <343252.rc1768768657@nixpkgs.nixlore.dev>
+In-Reply-To: <343252.patch.942588c6866d@nixpkgs.nixlore.dev>
+References: <343252@nixpkgs.nixlore.dev> <343252.patch.942588c6866d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343281/commits/19e39ac80772b67fccba7b43399e9dd98ca84d37
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343252#discussion_r1768768657
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/monado/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/image/repart-verity-store.nix b/nixos/modules/image/repart-verity-store.nix
+> @@ -0,0 +1,209 @@
+> [...]
+> +in
+> +{
+> +  options.image.repart.verityStore = {
+> +    enable = lib.mkEnableOption "enable building images with a dm-verity protected store";
+> +
+> +    ukiPath = lib.mkOption {
+> +      type = lib.types.str;
+> +      default = "/EFI/Linux/${config.system.boot.loader.ukiFile}";
 
-diff --git a/pkgs/by-name/mo/monado/package.nix b/pkgs/by-name/mo/monado/package.nix
-index 039ab8ca5493..dad3e7f7cb23 100644
---- a/pkgs/by-name/mo/monado/package.nix
-+++ b/pkgs/by-name/mo/monado/package.nix
-@@ -152,7 +152,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Open source XR runtime";
-     homepage = "https://monado.freedesktop.org/";
-     license = licenses.boost;
--    maintainers = with maintainers; [ Scrumplex expipiplus1 prusnak ];
-+    maintainers = with maintainers; [ Scrumplex expipiplus1 prusnak pandapip1 ];
-     platforms = platforms.linux;
-     mainProgram = "monado-cli";
-   };
+This may result in an infinite recursion loop because of the two staged builds now (?).

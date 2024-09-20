@@ -1,40 +1,15 @@
-From: "paumr" <paum@bdisk.eu>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] archi: bugfix - added missing glib
-Date: Fri, 20 Sep 2024 16:39:04 +0000
-Message-ID: <343300.patch.98297f0bf45c@nixpkgs.nixlore.dev>
-In-Reply-To: <343300@nixpkgs.nixlore.dev>
-References: <343300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lxc/incus LTS upgrades: 6.0.1 -> 6.0.2
+Date: Fri, 20 Sep 2024 16:42:44 +0000
+Message-ID: <343058.merged.1726850564@nixpkgs.nixlore.dev>
+In-Reply-To: <343058@nixpkgs.nixlore.dev>
+References: <343058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343300/commits/98297f0bf45c6cbbe622bca819d3639935d76dba
-X-GitHub-Login: paumr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343058
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #343272
----
- pkgs/tools/misc/archi/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/misc/archi/default.nix b/pkgs/tools/misc/archi/default.nix
-index 9f3edad29a3b..b5328e7fab28 100644
---- a/pkgs/tools/misc/archi/default.nix
-+++ b/pkgs/tools/misc/archi/default.nix
-@@ -4,6 +4,7 @@
- , makeWrapper
- , jdk
- , libsecret
-+, glib
- , webkitgtk_4_0
- , wrapGAppsHook3
- , _7zz
-@@ -54,7 +55,7 @@ stdenv.mkDerivation rec {
- 
-         install -D -m755 Archi $out/libexec/Archi
-         makeWrapper $out/libexec/Archi $out/bin/Archi \
--          --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath ([ webkitgtk_4_0 ])} \
-+          --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath ([ glib webkitgtk_4_0 ])} \
-           --set WEBKIT_DISABLE_DMABUF_RENDERER 1 \
-           --prefix PATH : ${jdk}/bin
-       ''
+Merged into master as d6ef7833cc421fa4c506c097cd2765b9e4506207.

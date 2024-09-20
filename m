@@ -1,27 +1,29 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add support for building fully dm-verity protected images with systemd-repart
-Date: Fri, 20 Sep 2024 12:29:16 +0000
-Message-ID: <343252.rc1768528234@nixpkgs.nixlore.dev>
-In-Reply-To: <343252.rc1768487259@nixpkgs.nixlore.dev>
-References: <343252@nixpkgs.nixlore.dev> <343252.rc1768487259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghidra: add findcrypt extension
+Date: Fri, 20 Sep 2024 12:31:30 +0000
+Message-ID: <343256.rc1768540015@nixpkgs.nixlore.dev>
+In-Reply-To: <343256.patch.a8fe9a45aebc@nixpkgs.nixlore.dev>
+References: <343256@nixpkgs.nixlore.dev> <343256.patch.a8fe9a45aebc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343252#discussion_r1768528234
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343256#discussion_r1768540015
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/image/repart-verity-store.nix b/nixos/modules/image/repart-verity-store.nix
-> @@ -0,0 +1,198 @@
+> diff --git a/pkgs/tools/security/ghidra/extensions/findcrypt/default.nix b/pkgs/tools/security/ghidra/extensions/findcrypt/default.nix
+> @@ -0,0 +1,26 @@
 > [...]
-> +    pkgs.buildPackages.writers.writePython3Bin "assert_uki_repart_match.py"
-> +      {
-> +        flakeIgnore = [ "E501" ]; # ignores PEP8's line length limit of 79 (black defaults to 88 characters)
-> +      }
-> +      (
-> +        builtins.replaceStrings [ "@NIX_STORE_VERITY@" ] [
-> +          partitionTypes.usr-verity
-> +        ] (builtins.readFile ./assert_uki_repart_match.py)
+> +    rev = "v${version}";
+> +    hash = "sha256-FSRuZtVEErEo4z134XRSsYcIccs/F41R2ydnBy+992o=";
+> +  };
+> +
+> +  meta = {
+> +    description = "Ghidra analysis plugin to locate cryptographic constants";
+> +    homepage = "https://github.com/antoniovazquezblanco/GhidraFindcrypt";
+> +    downloadPage = "https://github.com/antoniovazquezblanco/GhidraFindcrypt/releases/tag/v3.0.1";
 
-Personally, I'd prefer to keep the approach using builtins, given that this replacement is simple enough and the source file is in-tree
+```suggestion
+    downloadPage = "https://github.com/antoniovazquezblanco/GhidraFindcrypt/releases/tag/v${version}";
+```

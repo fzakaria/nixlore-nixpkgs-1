@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terragrunt: 0.67.3 -> 0.67.9
-Date: Fri, 20 Sep 2024 05:47:09 +0000
-Message-ID: <343188.patch.b675b26ead5f@nixpkgs.nixlore.dev>
-In-Reply-To: <343188@nixpkgs.nixlore.dev>
-References: <343188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xmake: 2.9.4 -> 2.9.5
+Date: Fri, 20 Sep 2024 05:48:19 +0000
+Message-ID: <343185.rc1768015854@nixpkgs.nixlore.dev>
+In-Reply-To: <343185.patch.05866ec145bd@nixpkgs.nixlore.dev>
+References: <343185@nixpkgs.nixlore.dev> <343185.patch.05866ec145bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343188/commits/b675b26ead5f2cc8e0617b069e9e4e2f46af1bfd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343185#discussion_r1768015854
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/terragrunt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/build-managers/xmake/default.nix b/pkgs/development/tools/build-managers/xmake/default.nix
+> @@ -1,48 +1,30 @@
+> [...]
+>    };
+>  
+> -  nativeBuildInputs = [
+> -    pkg-config
+> -  ];
+> -
+> -  buildInputs = [
+> -    lua
 
-diff --git a/pkgs/by-name/te/terragrunt/package.nix b/pkgs/by-name/te/terragrunt/package.nix
-index 551477dc3940..43edfeb3999c 100644
---- a/pkgs/by-name/te/terragrunt/package.nix
-+++ b/pkgs/by-name/te/terragrunt/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "terragrunt";
--  version = "0.67.3";
-+  version = "0.67.9";
- 
-   src = fetchFromGitHub {
-     owner = "gruntwork-io";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-OYtPpy3ig5NMw1Usmi7VnZyqr0hzG71/5R4qOEczZ4Y=";
-+    hash = "sha256-TDYYPR+Sak2Kv89Fp+sCi2XC8eYrwVS5RIgzUTXaCRc=";
-   };
- 
-   nativeBuildInputs = [ go-mockery ];
+Whenever possible, we should use build dependencies provided by nixpkgs instead of project‘s submodules.

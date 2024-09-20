@@ -1,20 +1,25 @@
-From: "Saturn745" <Saturn745@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird: 0.29.3 -> 0.29.4
-Date: Fri, 20 Sep 2024 15:41:35 +0000
-Message-ID: <343270.rc1768834289@nixpkgs.nixlore.dev>
-In-Reply-To: <343270.rc1768808744@nixpkgs.nixlore.dev>
-References: <343270@nixpkgs.nixlore.dev> <343270.rc1768808744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.earcut: init at 1.1.5
+Date: Fri, 20 Sep 2024 15:41:54 +0000
+Message-ID: <343101.rc1768834664@nixpkgs.nixlore.dev>
+In-Reply-To: <343101.rc1767545759@nixpkgs.nixlore.dev>
+References: <343101@nixpkgs.nixlore.dev> <343101.rc1767545759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343270#discussion_r1768834289
-X-GitHub-Login: Saturn745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343101#discussion_r1768834664
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-> @@ -31,13 +31,13 @@ let
->  in
->  buildGo123Module rec {
+> diff --git a/pkgs/development/python-modules/earcut/default.nix b/pkgs/development/python-modules/earcut/default.nix
+> @@ -0,0 +1,40 @@
+> +{
+> +  yq-go,
+> +  lib,
+> +  numpy,
+> +  fetchPypi,
 
-Yeah can do when I get home later tonight.
+No, the pypi earcut package is https://pypi.org/project/earcut/, which points to https://github.com/vojtatom/earcut.py
+
+We could also package mapbox-earcut, but it's not useful for py3dtiles.

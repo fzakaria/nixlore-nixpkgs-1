@@ -1,17 +1,20 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "mapperfr" <mapperfr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.1.27 -> 1.1.29
-Date: Fri, 20 Sep 2024 13:32:08 +0000
-Message-ID: <343120.r2318299988@nixpkgs.nixlore.dev>
-In-Reply-To: <343120@nixpkgs.nixlore.dev>
-References: <343120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.earcut: init at 1.1.5
+Date: Fri, 20 Sep 2024 13:33:06 +0000
+Message-ID: <343101.rc1768627084@nixpkgs.nixlore.dev>
+In-Reply-To: <343101.rc1767605298@nixpkgs.nixlore.dev>
+References: <343101@nixpkgs.nixlore.dev> <343101.rc1767605298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343120#pullrequestreview-2318299988
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343101#discussion_r1768627084
+X-GitHub-Login: mapperfr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/earcut/default.nix b/pkgs/development/python-modules/earcut/default.nix
+> @@ -0,0 +1,40 @@
+> +{
+> +  yq-go,
 
-Reviewed-by: uncenter <uncenter@users.noreply.github.com>
+done

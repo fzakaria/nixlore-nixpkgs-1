@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "honnip" <honnip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moosefs: 3.0.118 -> 4.56.6
-Date: Fri, 20 Sep 2024 04:29:59 +0000
-Message-ID: <343178.patch.c7620c55a7a0@nixpkgs.nixlore.dev>
-In-Reply-To: <343178@nixpkgs.nixlore.dev>
-References: <343178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [gnome] updates and fixes for gnome 47 and gcc 14
+Date: Fri, 20 Sep 2024 04:33:42 +0000
+Message-ID: <343127.c2362796380@nixpkgs.nixlore.dev>
+In-Reply-To: <343127@nixpkgs.nixlore.dev>
+References: <343127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343178/commits/c7620c55a7a028df265cbe841d5a12cf3717ee79
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343127#issuecomment-2362796380
+X-GitHub-Login: honnip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/moosefs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Can you revert https://github.com/NixOS/nixpkgs/pull/343127/commits/f97b3fe420708c621059ee61b21b1faa06944499? Then please add extensions for gnome47 to `gnomeExtensions` set:
 
-diff --git a/pkgs/tools/filesystems/moosefs/default.nix b/pkgs/tools/filesystems/moosefs/default.nix
-index 51066544749b..92a55f510f2d 100644
---- a/pkgs/tools/filesystems/moosefs/default.nix
-+++ b/pkgs/tools/filesystems/moosefs/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "moosefs";
--  version = "3.0.118";
-+  version = "4.56.6";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Sm32VwKlE0V5HZj+VXr66gYKS+fcU1+UVQELiZ64DpU=";
-+    sha256 = "sha256-/ZvOwPE8SIwAbGITggzYwGuU1nAFIv0zF1IYu6FHGN8=";
-   };
- 
-   nativeBuildInputs = [
+https://github.com/NixOS/nixpkgs/blob/b7a0ca2c5b62ccab2b20b4ac148b4275d32b9647/pkgs/desktops/gnome/extensions/default.nix#L69
+
+~~I will update and fetch gnome47 extensions on #335820~~ I will create a seperate pr targeting gnome branch

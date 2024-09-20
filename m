@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rennsax" <rennsax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.1.27 -> 1.1.29
-Date: Fri, 20 Sep 2024 05:32:45 +0000
-Message-ID: <343120.c2362859580@nixpkgs.nixlore.dev>
-In-Reply-To: <343120@nixpkgs.nixlore.dev>
-References: <343120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xmake: 2.9.4 -> 2.9.5
+Date: Fri, 20 Sep 2024 05:33:25 +0000
+Message-ID: <343185.c2362860183@nixpkgs.nixlore.dev>
+In-Reply-To: <343185@nixpkgs.nixlore.dev>
+References: <343185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343120#issuecomment-2362859580
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343185#issuecomment-2362860183
+X-GitHub-Login: rennsax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1966
+ping @wineee

@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] your-editor: 1600 -> 1601
-Date: Fri, 20 Sep 2024 22:15:27 +0000
-Message-ID: <343062.r2319462480@nixpkgs.nixlore.dev>
+Date: Fri, 20 Sep 2024 22:15:31 +0000
+Message-ID: <343062.merged.1726870531@nixpkgs.nixlore.dev>
 In-Reply-To: <343062@nixpkgs.nixlore.dev>
 References: <343062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343062#pullrequestreview-2319462480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343062
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 84a68bc0e7127cf623531661247ac2e92dbd7e23.

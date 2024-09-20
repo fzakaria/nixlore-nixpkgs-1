@@ -1,51 +1,101 @@
-From: "alexshpilkin" <alexshpilkin@users.noreply.github.com>
+From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] der-ascii: 0.3.0 -> 0.4.0
-Date: Fri, 20 Sep 2024 17:47:55 +0000
-Message-ID: <343312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] der-ascii: 0.3.0 -> 0.4.0
+Date: Fri, 20 Sep 2024 17:47:56 +0000
+Message-ID: <343312.patch.9bb0a0625e44@nixpkgs.nixlore.dev>
+In-Reply-To: <343312@nixpkgs.nixlore.dev>
+References: <343312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343312/commits/9bb0a0625e4414b9be01af0dd190da293a9af66a
 X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add a few well-known OID values. Move packaging code to `pkgs/by-name`.
-
-https://github.com/google/der-ascii/compare/v0.3.0...v0.4.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/de/der-ascii/package.nix     | 27 +++++++++++++++++++++++
+ pkgs/tools/security/der-ascii/default.nix | 27 -----------------------
+ pkgs/top-level/all-packages.nix           |  2 --
+ 3 files changed, 27 insertions(+), 29 deletions(-)
+ create mode 100644 pkgs/by-name/de/der-ascii/package.nix
+ delete mode 100644 pkgs/tools/security/der-ascii/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343312
-base-commit: 0187f020035c8ec8d97571b6a9c3ae9f31a79e40
+diff --git a/pkgs/by-name/de/der-ascii/package.nix b/pkgs/by-name/de/der-ascii/package.nix
+new file mode 100644
+index 000000000000..bb6b743af5bd
+--- /dev/null
++++ b/pkgs/by-name/de/der-ascii/package.nix
+@@ -0,0 +1,27 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "der-ascii";
++  version = "0.4.0";
++
++  src = fetchFromGitHub {
++    owner = "google";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-lCA2p9O4ijpDPJZhiGIYhfM3JeU9zgiosNFpHfa2MoY=";
++  };
++  vendorHash = null;
++
++  ldflags = [ "-s" "-w" ];
++
++  meta = with lib; {
++    description = ''
++      A small human-editable language to emit DER or BER encodings of ASN.1
++      structures and malformed variants of them
++    '';
++    homepage = "https://github.com/google/der-ascii";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ alexshpilkin cpu hawkw ];
++    mainProgram = "ascii2der"; # has stable output, unlike its inverse
++  };
++}
+diff --git a/pkgs/tools/security/der-ascii/default.nix b/pkgs/tools/security/der-ascii/default.nix
+deleted file mode 100644
+index 28cab27731b1..000000000000
+--- a/pkgs/tools/security/der-ascii/default.nix
++++ /dev/null
+@@ -1,27 +0,0 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
+-
+-buildGoModule rec {
+-  pname = "der-ascii";
+-  version = "0.3.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "google";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-LgxGSZQNxwx08mK9G8mSuBFTOd3pC1mvz3Wz7Y+6XR4=";
+-  };
+-  vendorHash = null;
+-
+-  ldflags = [ "-s" "-w" ];
+-
+-  meta = with lib; {
+-    description = ''
+-      A small human-editable language to emit DER or BER encodings of ASN.1
+-      structures and malformed variants of them
+-    '';
+-    homepage = "https://github.com/google/der-ascii";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ alexshpilkin cpu hawkw ];
+-    mainProgram = "ascii2der"; # has stable output, unlike its inverse
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ed2192dd8e0f..db042879d20a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7133,8 +7133,6 @@ with pkgs;
+ 
+   deluge-2_x = deluge;
+ 
+-  der-ascii = callPackage ../tools/security/der-ascii { };
+-
+   desktop-file-utils = callPackage ../tools/misc/desktop-file-utils { };
+ 
+   dfc  = callPackage ../tools/system/dfc { };

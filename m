@@ -1,72 +1,51 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "sgrb" <sgrb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.proton-core: 0.2.0 -> 0.3.3
-Date: Fri, 20 Sep 2024 11:41:44 +0000
-Message-ID: <343131.c2363532959@nixpkgs.nixlore.dev>
-In-Reply-To: <343131@nixpkgs.nixlore.dev>
-References: <343131@nixpkgs.nixlore.dev>
+Subject: Build failure: freecad-0.21.2
+Date: Fri, 20 Sep 2024 11:41:54 +0000
+Message-ID: <343250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343131#issuecomment-2363532959
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343250
+X-GitHub-Login: sgrb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 343131` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Steps To Reproduce
 
-  54 packages built:
+Steps to reproduce the behavior:
+```nix shell github:nixos/nixpkgs/99dc8785f6a0adac95f5e2ab05cc2e1bf666d172#legacyPackages.x86_64-linux.freecad```
+### Build log
+```
+error: hash mismatch in fixed-output derivation '/nix/store/cryjqhbbc9kp0l9bil1pbxm7knc244vl-source.drv':
+         specified: sha256-EeLfIu+InGy56zqjhbNle4hPjQmzwqzHA4ODBMjb9kg=
+            got:    sha256-dUFmcUOdNc3ZFtr+Hnh3Q3OY/JA/WxmiRJiU2RFSSus=
+error: 1 dependencies of derivation '/nix/store/m80qyciqxqy64g4vv2nb7ms9frvw5ggr-coin-4.0.3.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/wfma13lqsf97jllarksks70vn9gwkz2b-freecad-0.21.2.drv' failed to build
 
-- protonvpn-gui
-- protonvpn-gui.dist
-- python311Packages.proton-core
-- python311Packages.proton-core.dist
-- python311Packages.proton-keyring-linux
-- python311Packages.proton-keyring-linux-secretservice
-- python311Packages.proton-keyring-linux-secretservice.dist
-- python311Packages.proton-keyring-linux.dist
-- python311Packages.proton-vpn-api-core
-- python311Packages.proton-vpn-api-core.dist
-- python311Packages.proton-vpn-connection
-- python311Packages.proton-vpn-connection.dist
-- python311Packages.proton-vpn-killswitch
-- python311Packages.proton-vpn-killswitch-network-manager
-- python311Packages.proton-vpn-killswitch-network-manager-wireguard
-- python311Packages.proton-vpn-killswitch-network-manager-wireguard.dist
-- python311Packages.proton-vpn-killswitch-network-manager.dist
-- python311Packages.proton-vpn-killswitch.dist
-- python311Packages.proton-vpn-logger
-- python311Packages.proton-vpn-logger.dist
-- python311Packages.proton-vpn-network-manager
-- python311Packages.proton-vpn-network-manager-openvpn
-- python311Packages.proton-vpn-network-manager-openvpn.dist
-- python311Packages.proton-vpn-network-manager-wireguard
-- python311Packages.proton-vpn-network-manager-wireguard.dist
-- python311Packages.proton-vpn-network-manager.dist
-- python311Packages.proton-vpn-session
-- python311Packages.proton-vpn-session.dist
-- python312Packages.proton-core
-- python312Packages.proton-core.dist
-- python312Packages.proton-keyring-linux
-- python312Packages.proton-keyring-linux-secretservice
-- python312Packages.proton-keyring-linux-secretservice.dist
-- python312Packages.proton-keyring-linux.dist
-- python312Packages.proton-vpn-api-core
-- python312Packages.proton-vpn-api-core.dist
-- python312Packages.proton-vpn-connection
-- python312Packages.proton-vpn-connection.dist
-- python312Packages.proton-vpn-killswitch
-- python312Packages.proton-vpn-killswitch-network-manager
-- python312Packages.proton-vpn-killswitch-network-manager-wireguard
-- python312Packages.proton-vpn-killswitch-network-manager-wireguard.dist
-- python312Packages.proton-vpn-killswitch-network-manager.dist
-- python312Packages.proton-vpn-killswitch.dist
-- python312Packages.proton-vpn-logger
-- python312Packages.proton-vpn-logger.dist
-- python312Packages.proton-vpn-network-manager
-- python312Packages.proton-vpn-network-manager-openvpn
-- python312Packages.proton-vpn-network-manager-openvpn.dist
-- python312Packages.proton-vpn-network-manager-wireguard
-- python312Packages.proton-vpn-network-manager-wireguard.dist
-- python312Packages.proton-vpn-network-manager.dist
-- python312Packages.proton-vpn-session
-- python312Packages.proton-vpn-session.dist
+```
+### Notify maintainers
+@gebner @AndersonTorres
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.51, NixOS, 24.11 (Vicuna), 24.11.20240916.99dc878`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(root): `""`
+ - channels(slava): `""`
+ - nixpkgs: `/etc/nix/nixpkgs`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/343250

@@ -1,44 +1,51 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/modules/nixpkgs: Add roberth to meta.maintainers
-Date: Fri, 20 Sep 2024 11:20:26 +0000
-Message-ID: <343243.patch.cd559d2b4cae@nixpkgs.nixlore.dev>
-In-Reply-To: <343243@nixpkgs.nixlore.dev>
-References: <343243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] warp-terminal: 0.2024.09.10.08.02.stable_01 -> 0.2024.09.17.08.02.stable_01
+Date: Fri, 20 Sep 2024 11:23:25 +0000
+Message-ID: <343244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343243/commits/cd559d2b4cae8337c44e0a3f6852eb4667008745
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343244
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-... and CODEOWNERS
----
- .github/CODEOWNERS             | 1 +
- nixos/modules/misc/nixpkgs.nix | 3 +++
- 2 files changed, 4 insertions(+)
+## Description of changes
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index ee0d0a464181..043b99a0dc87 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -100,6 +100,7 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @NixOS/nix-team @raitobeza
- /nixos/lib/eval-config.nix                            @infinisil
- /nixos/modules/system/activation/bootspec.nix         @grahamc @cole-h @raitobezarius
- /nixos/modules/system/activation/bootspec.cue         @grahamc @cole-h @raitobezarius
-+/nixos/modules/misc/nixpkgs.nix                       @roberth
- /nixos/modules/misc/nixpkgs/read-only.nix             @roberth
- 
- # NixOS integration test driver
-diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
-index 4048fd685737..92ff00654d69 100644
---- a/nixos/modules/misc/nixpkgs.nix
-+++ b/nixos/modules/misc/nixpkgs.nix
-@@ -397,4 +397,7 @@ in
- 
-   # needs a full nixpkgs path to import nixpkgs
-   meta.buildDocsInSandbox = false;
-+  meta.maintainers = [
-+    lib.maintainers.roberth
-+  ];
- }
+### [Linux] Warp now supports Wayland. You can configure the window system in Settings > Features > System
+
+Changelog: https://docs.warp.dev/getting-started/changelog#id-2024.09.19-v0.2024.09.17.08.02
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/343244
+base-commit: 039db25806f936e6a4ad3ab3efd0689a8cc7c23e

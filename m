@@ -1,34 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.dissect-cobaltstrike: marks as broken with dissect-cstruct 4
-Date: Fri, 20 Sep 2024 06:57:59 +0000
-Message-ID: <343198.patch.5e2e7fb59261@nixpkgs.nixlore.dev>
-In-Reply-To: <343198@nixpkgs.nixlore.dev>
-References: <343198@nixpkgs.nixlore.dev>
+Subject: Re: sunshine: Missing amd and intel gpu encoding deps
+Date: Fri, 20 Sep 2024 07:00:19 +0000
+Message-ID: <343169.c2362973582@nixpkgs.nixlore.dev>
+In-Reply-To: <343169@nixpkgs.nixlore.dev>
+References: <343169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343198/commits/5e2e7fb592614bba232bea4a62c69f03abf80cec
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343169#issuecomment-2362973582
+X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compatibility with dissect.struct 4.x
+The AMD VAAPI driver is just part of Mesa so should be present if you have working graphics already.
 
-https://github.com/fox-it/dissect.cobaltstrike/issues/53
----
- .../python-modules/dissect-cobaltstrike/default.nix            | 3 +++
- 1 file changed, 3 insertions(+)
+I think we just need to always enable the `autoAddDriverRunpath` hook since we need to use the system OpenGL drivers regardless if we are using CUDA or not.
 
-diff --git a/pkgs/development/python-modules/dissect-cobaltstrike/default.nix b/pkgs/development/python-modules/dissect-cobaltstrike/default.nix
-index 3924f0c5164b..973cd01a7aa4 100644
---- a/pkgs/development/python-modules/dissect-cobaltstrike/default.nix
-+++ b/pkgs/development/python-modules/dissect-cobaltstrike/default.nix
-@@ -78,5 +78,8 @@ buildPythonPackage rec {
-     changelog = "https://github.com/fox-it/dissect.cobaltstrike/releases/tag/${version}";
-     license = licenses.agpl3Only;
-     maintainers = with maintainers; [ fab ];
-+    # Compatibility with dissect.struct 4.x
-+    # https://github.com/fox-it/dissect.cobaltstrike/issues/53
-+    broken = versionAtLeast dissect-cstruct.version "4";
-   };
- }
+If you use the CUDA version of the package, then does the video encoding (using AMD) work? Set:
+
+
+```nix
+services.sunshine.package = pkgs.sunshine.overrideAttrs(p: { 
+    nativeBuildInputs = p.nativeBuildInputs ++ [ pkgs.autoAddDriverRunpath ];
+  }
+);
+```

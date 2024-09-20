@@ -1,17 +1,19 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rio: 0.1.13 -> 0.1.15
-Date: Fri, 20 Sep 2024 12:50:41 +0000
-Message-ID: <343234.r2318192902@nixpkgs.nixlore.dev>
-In-Reply-To: <343234@nixpkgs.nixlore.dev>
-References: <343234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add support for building fully dm-verity protected images with systemd-repart
+Date: Fri, 20 Sep 2024 12:51:43 +0000
+Message-ID: <343252.r2318194981@nixpkgs.nixlore.dev>
+In-Reply-To: <343252@nixpkgs.nixlore.dev>
+References: <343252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343234#pullrequestreview-2318192902
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343252#pullrequestreview-2318194981
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+✅ NixOS test works
+✅ My own read-only-root use-case works
+✅ Personal non-NixOS-test usage test of the usr-scaffolded integrity-protected Nix store works
 
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+Great PR! Thank you so much for picking this up. Will approve once the remaining nits of mine are addressed.

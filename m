@@ -1,23 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: replace `stdenv.is` with `stdenv.hostPlatform.is`
-Date: Fri, 20 Sep 2024 11:32:33 +0000
-Message-ID: <341407.rc1768443908@nixpkgs.nixlore.dev>
-In-Reply-To: <341407.rc1767548014@nixpkgs.nixlore.dev>
-References: <341407@nixpkgs.nixlore.dev> <341407.rc1767548014@nixpkgs.nixlore.dev>
+Subject: Re: UKI direct boot
+Date: Fri, 20 Sep 2024 11:35:46 +0000
+Message-ID: <341357.c2363523329@nixpkgs.nixlore.dev>
+In-Reply-To: <341357@nixpkgs.nixlore.dev>
+References: <341357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341407#discussion_r1768443908
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341357#issuecomment-2363523329
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/tests/test-with-nix.nix b/lib/tests/test-with-nix.nix
-> @@ -32,7 +32,7 @@ pkgs.runCommand "nixpkgs-lib-tests-nix-${nix.version}" {
->    nativeBuildInputs = [
->      nix
->      pkgs.gitMinimal
-> -  ] ++ lib.optional pkgs.stdenv.isLinux pkgs.inotify-tools;
-> +  ] ++ lib.optional pkgs.stdenv.hostPlatform.isLinux pkgs.inotify-tools;
-
-Let’s maybe fix these patterns in another PR, as it doesn’t match the current behaviour and would disrupt the primary metric (almost no rebuilds) we can judge this PR’s safety by? At least now it will be obviously wrong.
+I think we could add something that simply does a `bootctl set-default` on each activation, which would probably handle deltas in EFI variable naming between different implementations, if any.

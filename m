@@ -1,25 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "grgi" <grgi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hoppscotch: 24.3.3-1 -> 24.8.1-0
-Date: Fri, 20 Sep 2024 17:53:10 +0000
-Message-ID: <340777.rc1768986514@nixpkgs.nixlore.dev>
-In-Reply-To: <340777.rc1768808706@nixpkgs.nixlore.dev>
-References: <340777@nixpkgs.nixlore.dev> <340777.rc1768808706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pg-semver: init at 0.40.0
+Date: Fri, 20 Sep 2024 18:08:52 +0000
+Message-ID: <341014.rc1769008325@nixpkgs.nixlore.dev>
+In-Reply-To: <341014.rc1768953169@nixpkgs.nixlore.dev>
+References: <341014@nixpkgs.nixlore.dev> <341014.rc1768953169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340777#discussion_r1768986514
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341014#discussion_r1769008325
+X-GitHub-Login: grgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ho/hoppscotch/package.nix b/pkgs/by-name/ho/hoppscotch/package.nix
-> @@ -34,41 +39,56 @@ let
->      '';
->      homepage = "https://hoppscotch.com";
->      downloadPage = "https://hoppscotch.com/downloads";
-> -    changelog = "https://hoppscotch.com/changelog";
-> -    license = licenses.mit;
-> -    maintainers = with maintainers; [ DataHearth ];
-> +    changelog = "https://github.com/hoppscotch/hoppscotch/releases/tag/2024.8.1";
+> diff --git a/pkgs/servers/sql/postgresql/ext/pg-semver.nix b/pkgs/servers/sql/postgresql/ext/pg-semver.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "A semantic version data type for PostgreSQL";
+> +    homepage = "https://github.com/theory/pg-semver";
+> +    changelog = "https://github.com/theory/pg-semver/blob/main/Changes";
+> +    maintainers = with maintainers; [ grgi ];
+> +    platforms = postgresql.meta.platforms;
+> +    license = licenses.postgresql;
+> +    broken = versionOlder postgresql.version "9";
 
-https://github.com/NixOS/nixpkgs/pull/343315
+Thanks, I've changed it.

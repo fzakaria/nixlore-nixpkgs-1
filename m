@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "saffrey" <saffrey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tuba: 0.8.3 -> 0.8.4
-Date: Fri, 20 Sep 2024 01:59:45 +0000
-Message-ID: <343161.patch.6704c2576ef6@nixpkgs.nixlore.dev>
-In-Reply-To: <343161@nixpkgs.nixlore.dev>
-References: <343161@nixpkgs.nixlore.dev>
+Subject: Package request: APRSC
+Date: Fri, 20 Sep 2024 02:03:13 +0000
+Message-ID: <343162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343161/commits/6704c2576ef62335c8afc2a07685662d05b9bbd5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343162
+X-GitHub-Login: saffrey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/tuba/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/applications/misc/tuba/default.nix b/pkgs/applications/misc/tuba/default.nix
-index 1d2c6681c1b9..9eeac726a83f 100644
---- a/pkgs/applications/misc/tuba/default.nix
-+++ b/pkgs/applications/misc/tuba/default.nix
-@@ -35,13 +35,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tuba";
--  version = "0.8.3";
-+  version = "0.8.4";
- 
-   src = fetchFromGitHub {
-     owner = "GeopJr";
-     repo = "Tuba";
-     rev = "v${version}";
--    hash = "sha256-K0TXWFCSVjwogSXiTRX2eE92w5OzOGVeU4hFkDTJl+M=";
-+    hash = "sha256-PRzLTlq8XfI5dYZhJ8YBtYi4H3883S2olp9jrn1Q5CQ=";
-   };
- 
-   nativeBuildInputs = [
+aprsc (pronounced a-purrs-c) is a plain APRS-IS server intended to be used on the core and Tier2 APRS-IS servers. It is written in the C language, and it runs on Linux and Unix servers.
+
+If you need igate or other radio-interfacing features, aprsc is not for you.
+
+**Metadata**
+
+* homepage URL: http://he.fi/aprsc/
+* source URL: https://github.com/hessu/aprsc
+* license: BSD
+* platforms: unix, linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/343162

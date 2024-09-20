@@ -1,51 +1,55 @@
-From: "humemm" <75555696+humemm@users.noreply.github.com>
+From: "stephenstubbs" <stephenstubbs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] fallback to driver version in setup.py
-Date: Fri, 20 Sep 2024 23:29:45 +0000
-Message-ID: <343383.patch.4ea2fb959731@nixpkgs.nixlore.dev>
-In-Reply-To: <343383@nixpkgs.nixlore.dev>
-References: <343383@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zotero: 7.0.3 -> 7.0.5 and add darwin
+Date: Fri, 20 Sep 2024 23:33:02 +0000
+Message-ID: <343384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343383/commits/4ea2fb959731dde839000576491a88c0456bd512
-X-GitHub-Login: humemm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343384
+X-GitHub-Login: stephenstubbs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/playwright/update.sh | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/playwright/update.sh b/pkgs/development/python-modules/playwright/update.sh
-index 243d9e8f6fdc..dd95233a253e 100755
---- a/pkgs/development/python-modules/playwright/update.sh
-+++ b/pkgs/development/python-modules/playwright/update.sh
-@@ -16,14 +16,14 @@ all_driver_versions=$(curl ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} -s https://
- # Find the latest driver version that matches the major.minor of playwright-python
- driver_version=$(echo "$all_driver_versions" | grep "^${python_major_minor}" | sort -V | tail -n 1)
- 
--# Fallback to the latest version if no match is found (optional)
--if [[ -z "$driver_version" ]]; then
--  driver_version=$(curl ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} -s https://api.github.com/repos/microsoft/playwright/releases/latest | jq -r '.tag_name | sub("^v"; "")')
--fi
--
- # URL for the setup.py of the python version
- setup_py_url="https://github.com/microsoft/playwright-python/raw/v${python_version}/setup.py"
- 
-+# Fallback to setup_py driver version
-+if [[ -z "$driver_version" ]]; then
-+  driver_version=$(curl -Ls "$setup_py_url" | grep '^driver_version =' | grep -Eo '[0-9]+\.[0-9]+\.[0-9]+')
-+fi
-+
- # TODO: skip if update-source-version reported the same version
- update-source-version playwright-driver "$driver_version"
- update-source-version python3Packages.playwright "$python_version"
-@@ -35,8 +35,6 @@ repo_url_prefix="https://github.com/microsoft/playwright/raw"
- temp_dir=$(mktemp -d)
- trap 'rm -rf "$temp_dir"' EXIT
- 
--
--
- # update binaries of browsers, used by playwright.
- replace_sha() {
-   sed -i "s|$2 = \".\{44,52\}\"|$2 = \"$3\"|" "$1"
+- Added Darwin support
+- Bug fixes and new features fixes see version 7.0.5 https://www.zotero.org/support/changelog#changes_in_705_september_11_2024
+
+cc: @justanotherariel @AtilaSaraiva
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+There are currently these two PRs. I have merged them both and tested it on macos and linux and it is working.
+- https://github.com/NixOS/nixpkgs/pull/343045
+- https://github.com/NixOS/nixpkgs/pull/248092
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/343384
+base-commit: aff10708443429f0ee08aa2c4fe0e312d5d415c1

@@ -1,27 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencv: misc cleanups; fix CUDA build
-Date: Fri, 20 Sep 2024 02:04:06 +0000
-Message-ID: <339619.rc1767821701@nixpkgs.nixlore.dev>
-In-Reply-To: <339619.rc1767820732@nixpkgs.nixlore.dev>
-References: <339619@nixpkgs.nixlore.dev> <339619.rc1767820732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtest: 1.14.0 -> 1.15.2
+Date: Fri, 20 Sep 2024 07:49:40 +0000
+Message-ID: <339754.merged.1726818580@nixpkgs.nixlore.dev>
+In-Reply-To: <339754@nixpkgs.nixlore.dev>
+References: <339754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339619#discussion_r1767821701
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339754
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/tests/opencv-and-torch/default.nix b/pkgs/development/cuda-modules/tests/opencv-and-torch/default.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +writeGpuTestPython {
-> +  name = if openCVFirst then "${openCVName}-then-${torchName}" else "${torchName}-then-${openCVName}";
-> +  libraries =
-> +    # NOTE: These are purposefully in this order.
-> +    pythonPackages:
-> +    let
-> +      effectiveOpenCV = pythonPackages.opencv4.override (prevAttrs: {
-> +        cudaPackages = if useOpenCVDefaultCuda then prevAttrs.cudaPackages else cudaPackages;
-
-Also why do we need this branch, we `cudaPackages` passed from the caller aren't enough? What exactly are we testing here
+Merged into staging as c52c06de3ba853458f844523c75fabedf8ee80ad.

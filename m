@@ -1,34 +1,19 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: colbert-ai
-Date: Fri, 20 Sep 2024 09:47:34 +0000
-Message-ID: <343223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] angie: 1.6.2 -> 1.7.0
+Date: Fri, 20 Sep 2024 09:49:01 +0000
+Message-ID: <343222.r2317792676@nixpkgs.nixlore.dev>
+In-Reply-To: <343222@nixpkgs.nixlore.dev>
+References: <343222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343222#pullrequestreview-2317792676
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-ColBERT: state-of-the-art neural search (SIGIR'20, TACL'21, NeurIPS'21, NAACL'22, CIKM'22, ACL'23, EMNLP'23) 
+Diff LGTM
 
-Python project using Conda package manager.
-
-**Metadata**
-
-* homepage URL: https://pypi.org/project/colbert-ai/
-* source URL: https://github.com/stanford-futuredata/ColBERT
-* license: mit
-* platforms: linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/343223
+Reviewed-by: drupol <drupol@users.noreply.github.com>

@@ -1,20 +1,40 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Raroh73" <96078496+Raroh73@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] xone: fix kernel 6.11 compatibility
-Date: Fri, 20 Sep 2024 01:54:21 +0000
-Message-ID: <343160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xone: fix kernel 6.11 compatibility
+Date: Fri, 20 Sep 2024 01:54:22 +0000
+Message-ID: <343160.patch.c34f195b67b3@nixpkgs.nixlore.dev>
+In-Reply-To: <343160@nixpkgs.nixlore.dev>
+References: <343160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343160/commits/c34f195b67b3601c465d46b8ef5185adcec0b62d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #342528.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit ff4117b690cc2e8ad6cc2a1f0b82b302db9c0d50)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/343160
-base-commit: 7c1857ab19e0434e55608ff25b7183ba881622ce
+ pkgs/os-specific/linux/xone/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/xone/default.nix b/pkgs/os-specific/linux/xone/default.nix
+index 92a10878a36a..7508a35a8ff7 100644
+--- a/pkgs/os-specific/linux/xone/default.nix
++++ b/pkgs/os-specific/linux/xone/default.nix
+@@ -11,6 +11,16 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-srAEw1ai5KT0rmVUL3Dut9R2mNb00AAZVCcINikh2sM=";
+   };
+ 
++  patches = [
++    # Fix build on kernel 6.11
++    # https://github.com/medusalix/xone/pull/48
++    (fetchpatch {
++      name = "kernel-6.11.patch";
++      url = "https://github.com/medusalix/xone/commit/28df566c38e0ee500fd5f74643fc35f21a4ff696.patch";
++      hash = "sha256-X14oZmxqqZJoBZxPXGZ9R8BAugx/hkSOgXlGwR5QCm8=";
++    })
++  ];
++
+   setSourceRoot = ''
+     export sourceRoot=$(pwd)/${finalAttrs.src.name}
+   '';

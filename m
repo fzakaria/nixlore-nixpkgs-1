@@ -1,12 +1,12 @@
 From: "Ashish SHUKLA" <ashish.is@lostca.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openssh: 9.8p1 -> 9.9p1
-Date: Fri, 20 Sep 2024 11:14:22 +0000
-Message-ID: <343240.patch.31430326b3b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openssh_hpn: 9.8p1 -> 9.9p1
+Date: Fri, 20 Sep 2024 11:14:23 +0000
+Message-ID: <343240.patch.5aaaf2031ca8@nixpkgs.nixlore.dev>
 In-Reply-To: <343240@nixpkgs.nixlore.dev>
 References: <343240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343240/commits/31430326b3b003c59381f1cf3113d38e01cf16cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343240/commits/5aaaf2031ca827618de00ffe76fe41768fda0a93
 X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,15 +18,16 @@ Changes: https://www.openssh.com/releasenotes.html#9.9p1
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
-index 96505155fb34..5c5477e8609b 100644
+index 5c5477e8609b..ab18355c7709 100644
 --- a/pkgs/tools/networking/openssh/default.nix
 +++ b/pkgs/tools/networking/openssh/default.nix
-@@ -5,11 +5,11 @@ in
- {
-   openssh = common rec {
-     pname = "openssh";
+@@ -18,12 +18,12 @@ in
+ 
+   openssh_hpn = common rec {
+     pname = "openssh-with-hpn";
 -    version = "9.8p1";
 +    version = "9.9p1";
+     extraDesc = " with high performance networking patches";
  
      src = fetchurl {
        url = "mirror://openbsd/OpenSSH/portable/openssh-${version}.tar.gz";
@@ -34,4 +35,4 @@ index 96505155fb34..5c5477e8609b 100644
 +      hash = "sha256-s0P7zb/4fxWxmG5uFdbU/Jp9NgZr5rf7UHCHuo+WbAI=";
      };
  
-     extraPatches = [ ./ssh-keysign-8.5.patch ];
+     extraPatches = let url = "https://raw.githubusercontent.com/freebsd/freebsd-ports/7ba88c964b6e5724eec462021d984da3989e6a08/security/openssh-portable/files/extra-patch-hpn"; in

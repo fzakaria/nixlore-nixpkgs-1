@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lxc/incus LTS upgrades: 6.0.1 -> 6.0.2
-Date: Fri, 20 Sep 2024 16:42:44 +0000
-Message-ID: <343058.merged.1726850564@nixpkgs.nixlore.dev>
-In-Reply-To: <343058@nixpkgs.nixlore.dev>
-References: <343058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux_4_19: drop
+Date: Fri, 20 Sep 2024 16:45:04 +0000
+Message-ID: <343283.c2364122787@nixpkgs.nixlore.dev>
+In-Reply-To: <343283@nixpkgs.nixlore.dev>
+References: <343283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343058
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343283#issuecomment-2364122787
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6ef7833cc421fa4c506c097cd2765b9e4506207.
+Will investigatte, thought this would be 0 rebuilds :eyes:

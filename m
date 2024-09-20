@@ -1,17 +1,19 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.fill-labs.dependi: 0.7.9 -> 0.7.10
-Date: Fri, 20 Sep 2024 18:15:09 +0000
-Message-ID: <343153.r2318972725@nixpkgs.nixlore.dev>
-In-Reply-To: <343153@nixpkgs.nixlore.dev>
-References: <343153@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_mathematica_14.0.0_=E2=86=92_14.1.0?=
+Date: Fri, 20 Sep 2024 18:20:39 +0000
+Message-ID: <343316.c2364284472@nixpkgs.nixlore.dev>
+In-Reply-To: <343316@nixpkgs.nixlore.dev>
+References: <343316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343153#pullrequestreview-2318972725
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343316#issuecomment-2364284472
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Found a direct link: 
 
-The ofborg evaluation is failing.
+https://account.wolfram.com/dl/Mathematica?version=14.0&platform=Linux&downloadManager=false
+
+If you're signed into your wolfram account, this will work. This works for using mathematica until the package update.

@@ -1,27 +1,27 @@
-From: "BonusPlay" <BonusPlay@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghidra: add findcrypt extension
-Date: Fri, 20 Sep 2024 12:36:57 +0000
-Message-ID: <343256.rc1768549549@nixpkgs.nixlore.dev>
-In-Reply-To: <343256.rc1768540015@nixpkgs.nixlore.dev>
-References: <343256@nixpkgs.nixlore.dev> <343256.rc1768540015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add support for building fully dm-verity protected images with systemd-repart
+Date: Fri, 20 Sep 2024 12:37:34 +0000
+Message-ID: <343252.rc1768550236@nixpkgs.nixlore.dev>
+In-Reply-To: <343252.patch.942588c6866d@nixpkgs.nixlore.dev>
+References: <343252@nixpkgs.nixlore.dev> <343252.patch.942588c6866d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343256#discussion_r1768549549
-X-GitHub-Login: BonusPlay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343252#discussion_r1768550236
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/ghidra/extensions/findcrypt/default.nix b/pkgs/tools/security/ghidra/extensions/findcrypt/default.nix
-> @@ -0,0 +1,26 @@
+> diff --git a/nixos/modules/image/repart-verity-store.nix b/nixos/modules/image/repart-verity-store.nix
+> @@ -0,0 +1,198 @@
 > [...]
-> +    rev = "v${version}";
-> +    hash = "sha256-FSRuZtVEErEo4z134XRSsYcIccs/F41R2ydnBy+992o=";
-> +  };
+> +                # check that we build the final image with the same intermediate image for
+> +                # which the injected UKI was built by comparing the UKI cmdline with the repart output
+> +                # of the intermediate image
+> +                ukify --json=short inspect ${config.system.build.uki}/${config.system.boot.loader.ukiFile} \
+> +                  | assert_uki_repart_match.py "${config.system.build.intermediateImage}/repart-output.json"
 > +
-> +  meta = {
-> +    description = "Ghidra analysis plugin to locate cryptographic constants";
-> +    homepage = "https://github.com/antoniovazquezblanco/GhidraFindcrypt";
-> +    downloadPage = "https://github.com/antoniovazquezblanco/GhidraFindcrypt/releases/tag/v3.0.1";
+> +                # copy the uncompressed intermediate image, so that systemd-repart picks it up
+> +                cp -v ${config.system.build.intermediateImage}/${config.image.repart.imageFileBasename}.raw .
 
-Added :+1:
+Is this due to timestamps? We might just want to `touch` it, otherwise this might be slow on non-cow filesystems.

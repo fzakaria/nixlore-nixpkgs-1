@@ -1,35 +1,29 @@
-From: "Kyle Petryszak" <6314611+ProjectInitiative@users.noreply.github.com>
+From: "rennsax" <rennsax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add ProjectInitiative
-Date: Fri, 20 Sep 2024 06:15:08 +0000
-Message-ID: <343193.patch.27c91c01fbe0@nixpkgs.nixlore.dev>
-In-Reply-To: <343193@nixpkgs.nixlore.dev>
-References: <343193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xmake: 2.9.4 -> 2.9.5
+Date: Fri, 20 Sep 2024 06:20:54 +0000
+Message-ID: <343185.rc1768047867@nixpkgs.nixlore.dev>
+In-Reply-To: <343185.rc1768015854@nixpkgs.nixlore.dev>
+References: <343185@nixpkgs.nixlore.dev> <343185.rc1768015854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343193/commits/27c91c01fbe04d824d71e5d90b4237d9766cc778
-X-GitHub-Login: ProjectInitiative
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343185#discussion_r1768047867
+X-GitHub-Login: rennsax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/development/tools/build-managers/xmake/default.nix b/pkgs/development/tools/build-managers/xmake/default.nix
+> @@ -1,48 +1,30 @@
+> [...]
+>    };
+>  
+> -  nativeBuildInputs = [
+> -    pkg-config
+> -  ];
+> -
+> -  buildInputs = [
+> -    lua
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 76b71695f139..14655adacdfb 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -16908,6 +16908,12 @@
-     githubId = 406946;
-     name = "Valentin Lorentz";
-   };
-+  projectinitiative = {
-+    name = "ProjectInitiative";
-+    github = "ProjectInitiative";
-+    githubId = 6314611;
-+    keys = [ { fingerprint = "EEC7 53FC EAAA FD9E 4DC0  9BB5 CAEB 4185 C226 D76B"; } ];
-+  };
-   prominentretail = {
-     email = "me@jakepark.me";
-     github = "ProminentRetail";
+> Whenever possible, we should use build dependencies provided by nixpkgs instead of project‘s submodules.
+
+Then at least we need to build 7 extra packages for (and, only for) xmake, according to its [.gitsubmodule](https://github.com/xmake-io/xmake/blob/dev/.gitmodules)? Many dependencies of xmake are just forks of upstream projects with some specialized patches.

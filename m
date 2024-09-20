@@ -1,15 +1,18 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "gwg313" <gwg313@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mupdf: 1.24.8 -> 1.24.9, fixes
-Date: Fri, 20 Sep 2024 15:27:00 +0000
-Message-ID: <342894.merged.1726846020@nixpkgs.nixlore.dev>
-In-Reply-To: <342894@nixpkgs.nixlore.dev>
-References: <342894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sesh: update version to make `sesh --version` print out correct info
+Date: Fri, 20 Sep 2024 15:45:58 +0000
+Message-ID: <343041.c2364025423@nixpkgs.nixlore.dev>
+In-Reply-To: <343041@nixpkgs.nixlore.dev>
+References: <343041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342894
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343041#issuecomment-2364025423
+X-GitHub-Login: gwg313
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as acb9363e5aff21ceab69df36884a1e61a8288694.
+Result of nixpkgs-review pr 343041 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+1 package built:
+
+-     sesh

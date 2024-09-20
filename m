@@ -1,19 +1,21 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildDartApplication: include dart SDK builder by default
-Date: Fri, 20 Sep 2024 20:23:24 +0000
-Message-ID: <343337.c2364563840@nixpkgs.nixlore.dev>
-In-Reply-To: <343337@nixpkgs.nixlore.dev>
-References: <343337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] postgresqlPackages: some cleanup
+Date: Fri, 20 Sep 2024 20:23:50 +0000
+Message-ID: <343309.c2364564370@nixpkgs.nixlore.dev>
+In-Reply-To: <343309@nixpkgs.nixlore.dev>
+References: <343309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343337#issuecomment-2364563840
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343309#issuecomment-2364564370
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No, [this is where the SDK is actually handled](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/flutter/build-support/build-flutter-application.nix#L83-L96)
+Will need to point this at staging due to the number of rebuilds. Marked as draft for now.
 
-I get it, what I don't get is how my [original attempt](https://github.com/NixOS/nixpkgs/commit/15106e366b73b2d3a46b6d3af1c494b306b139d1) at this resulted in a build failure for `musicpod`, which was also the only package that was modified according to `nixpkgs-review`.
+There are two alternative options to the one I already implemented, I am still considering:
+- The hack used by `plv8` (see other comment)
+- Provide another variant of pg_config, probably as shell script, which always returns paths to the current derivation. Then use this only for the installPhase via `PG_CONFIG=...`.
 
-I assume we would prefer not to have duplicates of the dart sdkSourceBuilder.
+The last approach could potentially also work for packages built with `cmake` instead of PGXS.

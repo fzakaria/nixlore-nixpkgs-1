@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] treewide: replace `stdenv.is` with `stdenv.hostPlatform.is`
-Date: Fri, 20 Sep 2024 11:48:52 +0000
-Message-ID: <341407.rc1768460680@nixpkgs.nixlore.dev>
+Date: Fri, 20 Sep 2024 11:51:41 +0000
+Message-ID: <341407.rc1768463574@nixpkgs.nixlore.dev>
 In-Reply-To: <341407.rc1767548014@nixpkgs.nixlore.dev>
 References: <341407@nixpkgs.nixlore.dev> <341407.rc1767548014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341407#discussion_r1768460680
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341407#discussion_r1768463574
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  ] ++ lib.optional pkgs.stdenv.isLinux pkgs.inotify-tools;
 > +  ] ++ lib.optional pkgs.stdenv.hostPlatform.isLinux pkgs.inotify-tools;
 
-Good point, but maybe leave the bad ones as is, so they're easy to update in the follow-up PR? Or I guess this PR's diff could be used for that purpose. It's a bit more hidden, but about as good.
-
-SGTM
+I think it would require a smarter script than a simple text substitution to diagnose and avoid these cases, so I’d personally prefer to avoid holding this up over that.

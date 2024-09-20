@@ -1,13 +1,13 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "BonusPlay" <BonusPlay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ghidra: add findcrypt extension
-Date: Fri, 20 Sep 2024 12:33:46 +0000
-Message-ID: <343256.rc1768545811@nixpkgs.nixlore.dev>
-In-Reply-To: <343256.patch.91e208ae0236@nixpkgs.nixlore.dev>
-References: <343256@nixpkgs.nixlore.dev> <343256.patch.91e208ae0236@nixpkgs.nixlore.dev>
+Date: Fri, 20 Sep 2024 12:35:18 +0000
+Message-ID: <343256.rc1768547687@nixpkgs.nixlore.dev>
+In-Reply-To: <343256.rc1768545811@nixpkgs.nixlore.dev>
+References: <343256@nixpkgs.nixlore.dev> <343256.rc1768545811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343256#discussion_r1768545811
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343256#discussion_r1768547687
+X-GitHub-Login: BonusPlay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  }
 >  # Keep the list alphabetically sorted.
 
-^ you should probably move this a bit further up
+yep, working on it :+1:

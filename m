@@ -1,28 +1,15 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.elpi: use release tarball
-Date: Fri, 20 Sep 2024 13:18:37 +0000
-Message-ID: <343266.rc1768603061@nixpkgs.nixlore.dev>
-In-Reply-To: <343266.patch.ade0a3395523@nixpkgs.nixlore.dev>
-References: <343266@nixpkgs.nixlore.dev> <343266.patch.ade0a3395523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-24.05] envoy: 1.30.5 -> 1.30.6
+Date: Fri, 20 Sep 2024 13:19:50 +0000
+Message-ID: <343121.merged.1726838390@nixpkgs.nixlore.dev>
+In-Reply-To: <343121@nixpkgs.nixlore.dev>
+References: <343121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343266#discussion_r1768603061
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343121
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/elpi/default.nix b/pkgs/development/ocaml-modules/elpi/default.nix
-> @@ -7,41 +8,41 @@
-> [...]
-> -    else if lib.versionAtLeast ocaml.version "4.07" then "1.15.2" else "1.14.1"
-> +    else "1.15.2"
->  }:
->  
->  let p5 = camlp5; in
->  let camlp5 = p5.override { legacy = true; }; in
->  
-> -let fetched = coqPackages.metaFetch ({
-
-@vbgl removing this will break the ability to conveniently overlay ocamlPackages.elpi in various CIs to anything else than released versions, which might be pretty unconvenient. Although I'm not sure how often we use that feature.
-Cc @CohenCyril @gares ?
+Merged into release-24.05 as 944b2aea7f0a2d7c79f72468106bc5510cbf5101.

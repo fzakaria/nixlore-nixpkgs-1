@@ -1,17 +1,17 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "reversebeginner" <reversebeginner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.gi-gtk: Re-enable parallel building
-Date: Fri, 20 Sep 2024 02:32:18 +0000
-Message-ID: <342719.c2362587630@nixpkgs.nixlore.dev>
-In-Reply-To: <342719@nixpkgs.nixlore.dev>
-References: <342719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pritunl-client: 1.3.3785.81 -> 1.3.4026.10
+Date: Fri, 20 Sep 2024 02:56:17 +0000
+Message-ID: <343015.r2317128300@nixpkgs.nixlore.dev>
+In-Reply-To: <343015@nixpkgs.nixlore.dev>
+References: <343015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342719#issuecomment-2362587630
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343015#pullrequestreview-2317128300
+X-GitHub-Login: reversebeginner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you add the new function to the nixpkgs manual as well?
+Approved.
 
-Yes. I have amended the commit and rebased.
+Reviewed-by: reversebeginner <reversebeginner@users.noreply.github.com>

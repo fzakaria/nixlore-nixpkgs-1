@@ -1,15 +1,15 @@
-From: "BrainWart" <BrainWart@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnet: add packages.lock.json support
-Date: Fri, 20 Sep 2024 00:32:19 +0000
-Message-ID: <342670.c2362481211@nixpkgs.nixlore.dev>
-In-Reply-To: <342670@nixpkgs.nixlore.dev>
-References: <342670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comma: 1.8.0 -> 1.9.0
+Date: Fri, 20 Sep 2024 00:53:53 +0000
+Message-ID: <342924.merged.1726793633@nixpkgs.nixlore.dev>
+In-Reply-To: <342924@nixpkgs.nixlore.dev>
+References: <342924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342670#issuecomment-2362481211
-X-GitHub-Login: BrainWart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342924
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It isn't working with `bicep` yet. Looks like transitive dependencies of project references are not included in the `packages.lock.json`.
+Merged into master as 0d225baf85691bc591a6cfbe823ec35ec806cb4c.

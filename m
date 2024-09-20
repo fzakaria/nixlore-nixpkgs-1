@@ -1,39 +1,31 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hoppscotch: fix meta.changelog
-Date: Fri, 20 Sep 2024 17:52:22 +0000
-Message-ID: <343315.patch.00cc352311ac@nixpkgs.nixlore.dev>
-In-Reply-To: <343315@nixpkgs.nixlore.dev>
-References: <343315@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_mathematica_14.0.0_=E2=86=92_14.1.0?=
+Date: Fri, 20 Sep 2024 17:53:06 +0000
+Message-ID: <343316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343315/commits/00cc352311acebecf0cbb487edc3e27388853281
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343316
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ho/hoppscotch/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+(Note: this may be a somewhat more complex upgrade, as Wolfram has moved to using the Wolfram Installer for everything. Not sure if that'll affect the actual package, though.)
 
-diff --git a/pkgs/by-name/ho/hoppscotch/package.nix b/pkgs/by-name/ho/hoppscotch/package.nix
-index c37211ee91a0..5fd0dfe9e150 100644
---- a/pkgs/by-name/ho/hoppscotch/package.nix
-+++ b/pkgs/by-name/ho/hoppscotch/package.nix
-@@ -4,7 +4,6 @@
-   fetchurl,
-   appimageTools,
-   undmg,
--  copyDesktopItems,
- }:
- 
- let
-@@ -39,7 +38,7 @@ let
-     '';
-     homepage = "https://hoppscotch.com";
-     downloadPage = "https://hoppscotch.com/downloads";
--    changelog = "https://github.com/hoppscotch/hoppscotch/releases/tag/2024.8.1";
-+    changelog = "https://github.com/hoppscotch/hoppscotch/releases/tag/20${lib.head (lib.splitString "-" version)}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ DataHearth ];
-     mainProgram = "hoppscotch";
+- Package name: mathematica
+- Latest released version: 14.1.0
+
+- Current version on the unstable channel: 14.0.0
+- Current version on the stable/release channel: 14.1.0
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@herberteuler  @rafaelrc7
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/343316

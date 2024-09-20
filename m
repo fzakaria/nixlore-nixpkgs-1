@@ -1,18 +1,18 @@
 From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] fatrop: 0.0.1 -> 0.0.4, casadi: 3.6.6 -> 3.6.7
-Date: Fri, 20 Sep 2024 14:13:52 +0000
-Message-ID: <339110.c2363840757@nixpkgs.nixlore.dev>
+Date: Fri, 20 Sep 2024 16:25:52 +0000
+Message-ID: <339110.c2364092984@nixpkgs.nixlore.dev>
 In-Reply-To: <339110@nixpkgs.nixlore.dev>
 References: <339110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339110#issuecomment-2363840757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339110#issuecomment-2364092984
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 339110` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 339110` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   48 packages built:
 

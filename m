@@ -1,27 +1,15 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add support for building fully dm-verity protected images with systemd-repart
-Date: Fri, 20 Sep 2024 12:19:27 +0000
-Message-ID: <343252.rc1768493045@nixpkgs.nixlore.dev>
-In-Reply-To: <343252.rc1768487259@nixpkgs.nixlore.dev>
-References: <343252@nixpkgs.nixlore.dev> <343252.rc1768487259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rio: 0.1.13 -> 0.1.15
+Date: Fri, 20 Sep 2024 12:19:29 +0000
+Message-ID: <343234.c2363596109@nixpkgs.nixlore.dev>
+In-Reply-To: <343234@nixpkgs.nixlore.dev>
+References: <343234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343252#discussion_r1768493045
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343234#issuecomment-2363596109
+X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/image/repart-verity-store.nix b/nixos/modules/image/repart-verity-store.nix
-> @@ -0,0 +1,198 @@
-> [...]
-> +    pkgs.buildPackages.writers.writePython3Bin "assert_uki_repart_match.py"
-> +      {
-> +        flakeIgnore = [ "E501" ]; # ignores PEP8's line length limit of 79 (black defaults to 88 characters)
-> +      }
-> +      (
-> +        builtins.replaceStrings [ "@NIX_STORE_VERITY@" ] [
-> +          partitionTypes.usr-verity
-> +        ] (builtins.readFile ./assert_uki_repart_match.py)
-
-Right. I made this suggestion from the GH editor. This is [`pkgs.replaceVars`](https://noogle.dev/f/pkgs/replaceVars), actually
+@TornaxO7 Do you want me to drop all lint changes? I've fixed the spelling mistake though ^^.

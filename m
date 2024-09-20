@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rio: 0.1.13 -> 0.1.15
-Date: Fri, 20 Sep 2024 10:48:29 +0000
-Message-ID: <343234.c2363431667@nixpkgs.nixlore.dev>
-In-Reply-To: <343234@nixpkgs.nixlore.dev>
-References: <343234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fend: 1.5.1 -> 1.5.2
+Date: Fri, 20 Sep 2024 10:49:06 +0000
+Message-ID: <343199.r2317916760@nixpkgs.nixlore.dev>
+In-Reply-To: <343199@nixpkgs.nixlore.dev>
+References: <343199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343234#issuecomment-2363431667
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343199#pullrequestreview-2317916760
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4591
+Reviewed-by: liff <liff@users.noreply.github.com>

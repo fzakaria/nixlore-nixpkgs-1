@@ -1,15 +1,16 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: 0.40.0 -> 0.41.1
-Date: Sat, 21 Sep 2024 01:59:57 +0000
-Message-ID: <343360.c2364923269@nixpkgs.nixlore.dev>
-In-Reply-To: <343360@nixpkgs.nixlore.dev>
-References: <343360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nbqa: move to python3Packages.nbqa
+Date: Sat, 21 Sep 2024 02:08:10 +0000
+Message-ID: <343376.c2364930119@nixpkgs.nixlore.dev>
+In-Reply-To: <343376@nixpkgs.nixlore.dev>
+References: <343376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343360#issuecomment-2364923269
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343376#issuecomment-2364930119
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I (and I guess most committers) am not willing to test closed source software on my own devices. Later you can find more users to add to the maintainers so that you can cross-test to ensure that all functionalities work.
+I don't see the need to make it python-modules.
+Is there a problem with the top-level nbqa, @RuRo ?

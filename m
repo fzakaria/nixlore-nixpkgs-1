@@ -1,60 +1,71 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python312Packages.websocket-client: add optional-dependencies
-Date: Sat, 21 Sep 2024 20:41:56 +0000
-Message-ID: <343573.patch.97455dc785ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python312Packages.ripe-atlas-cousteau: refactor
+Date: Sat, 21 Sep 2024 20:41:57 +0000
+Message-ID: <343573.patch.add545528a50@nixpkgs.nixlore.dev>
 In-Reply-To: <343573@nixpkgs.nixlore.dev>
 References: <343573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343573/commits/97455dc785ea17f974d2e5fe580af55ec0dfd2e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343573/commits/add545528a50e5d8b146af3e0691b4e0c75ed0d5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- adjust inputs
 ---
- .../python-modules/websocket-client/default.nix     | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ .../ripe-atlas-cousteau/default.nix           | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/websocket-client/default.nix b/pkgs/development/python-modules/websocket-client/default.nix
-index b69dfcb58509..dbaae49890b5 100644
---- a/pkgs/development/python-modules/websocket-client/default.nix
-+++ b/pkgs/development/python-modules/websocket-client/default.nix
-@@ -13,7 +13,7 @@ buildPythonPackage rec {
-   version = "1.8.0";
-   pyproject = true;
+diff --git a/pkgs/development/python-modules/ripe-atlas-cousteau/default.nix b/pkgs/development/python-modules/ripe-atlas-cousteau/default.nix
+index 93a6308099c8..8507883ff81e 100644
+--- a/pkgs/development/python-modules/ripe-atlas-cousteau/default.nix
++++ b/pkgs/development/python-modules/ripe-atlas-cousteau/default.nix
+@@ -5,37 +5,37 @@
+   jsonschema,
+   pytestCheckHook,
+   python-dateutil,
+-  python-socketio,
+   pythonOlder,
+   requests,
++  setuptools,
++  typing-extensions,
+   websocket-client,
+ }:
  
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
+ buildPythonPackage rec {
+   pname = "ripe-atlas-cousteau";
+   version = "2.0.0";
+-  format = "setuptools";
++  pyproject = true;
  
-   src = fetchPypi {
-     pname = "websocket_client";
-@@ -21,9 +21,14 @@ buildPythonPackage rec {
-     hash = "sha256-Mjnfn0TaYy+WASRygF1AojKBqZECfOEdL0Wm8krEw9o=";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "RIPE-NCC";
+-    repo = pname;
++    repo = "ripe-atlas-cousteau";
+     rev = "refs/tags/v${version}";
+     hash = "sha256-z8ZXOiCVYughrbmXfnwtks7NPmYpII2BA0+8mr1cdSQ=";
    };
  
--  nativeBuildInputs = [ setuptools ];
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "websocket-client~=1.3.1" "websocket-client"
+-  '';
++  pythonRelaxDeps = [ "websocket-client" ];
+ 
+-  propagatedBuildInputs = [
 +  build-system = [ setuptools ];
++
++  dependencies = [
+     python-dateutil
+     requests
+-    python-socketio
++    typing-extensions
+     websocket-client
+-  ] ++ python-socketio.optional-dependencies.client;
++  ];
  
--  propagatedBuildInputs = [ python-socks ];
-+  optional-dependencies = {
-+    optional = [
-+      python-socks
-+      # wsaccel is not available at the moment
-+    ];
-+  };
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-@@ -31,10 +36,10 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Websocket client for Python";
--    mainProgram = "wsdump";
-     homepage = "https://github.com/websocket-client/websocket-client";
-     changelog = "https://github.com/websocket-client/websocket-client/blob/v${version}/ChangeLog";
-     license = licenses.lgpl21Plus;
-     maintainers = with maintainers; [ fab ];
-+    mainProgram = "wsdump";
-   };
- }
+   nativeCheckInputs = [
+     pytestCheckHook

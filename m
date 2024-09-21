@@ -1,24 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keycloak: 25.0.5 -> 25.0.6
-Date: Sat, 21 Sep 2024 06:02:40 +0000
-Message-ID: <343113.c2365018052@nixpkgs.nixlore.dev>
-In-Reply-To: <343113@nixpkgs.nixlore.dev>
-References: <343113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] opera: 111.0.5168.61 -> 113.0.5230.47
+Date: Sat, 21 Sep 2024 06:17:58 +0000
+Message-ID: <343433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343113#issuecomment-2365018052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343433
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+Bot-based backport to `release-24.05`, triggered by a label in #336163.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-343113-to-release-24.05 origin/release-24.05
-cd .worktree/backport-343113-to-release-24.05
-git switch --create backport-343113-to-release-24.05
-git cherry-pick -x fcb30ff38b578ab4b19271de14f6acb5c63d5bb4
-```
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/343433
+base-commit: f038cd2fed91dfef60c20fea26e14cbaea3ac842

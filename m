@@ -1,27 +1,28 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "linuxissuper" <linuxissuper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tsukimi: init at 0.12.2
-Date: Sat, 21 Sep 2024 15:51:13 +0000
-Message-ID: <343517.rc1769603624@nixpkgs.nixlore.dev>
-In-Reply-To: <343517.rc1769597385@nixpkgs.nixlore.dev>
-References: <343517@nixpkgs.nixlore.dev> <343517.rc1769597385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meteo-qt: init at 3.4
+Date: Sat, 21 Sep 2024 15:51:38 +0000
+Message-ID: <343502.rc1769603662@nixpkgs.nixlore.dev>
+In-Reply-To: <343502.rc1769563587@nixpkgs.nixlore.dev>
+References: <343502@nixpkgs.nixlore.dev> <343502.rc1769563587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343517#discussion_r1769603624
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343502#discussion_r1769603662
+X-GitHub-Login: linuxissuper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ts/tsukimi/package.nix b/pkgs/by-name/ts/tsukimi/package.nix
-> @@ -0,0 +1,113 @@
+> diff --git a/pkgs/by-name/me/meteo-qt/package.nix b/pkgs/by-name/me/meteo-qt/package.nix
+> @@ -0,0 +1,46 @@
 > [...]
-> +    ln -s ${desktopItem}/share/applications/* $out/share/applications
-> +  '';
+> +  propagatedBuildInputs = with python3Packages; [
+> +    lxml
+> +    pyqt5
+> +  ];
 > +
-> +  meta = with pkgs.lib; {
-> +    description = "A simple third-party Emby client";
-> +    homepage = "https://github.com/tsukinaha/tsukimi";
-> +    license = licenses.gpl3Plus;
-> +    platforms = platforms.linux;
+> +  pythonImportsCheck = [ "meteo_qt" ];
+> +
+> +  makeWrapperArgs = [ "\${qtWrapperArgs[@]}" ];
 
-That's too long for `description`
+only `.meteo-qt-wrapped` is there
+regardless of `dontWrapQtApps = true;`

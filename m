@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] steam: decimate
-Date: Sat, 21 Sep 2024 17:04:32 +0000
-Message-ID: <341219.c2365254612@nixpkgs.nixlore.dev>
-In-Reply-To: <341219@nixpkgs.nixlore.dev>
-References: <341219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] en-croissant: init at 0.11.4
+Date: Sat, 21 Sep 2024 21:31:10 +0000
+Message-ID: <341439.c2365327433@nixpkgs.nixlore.dev>
+In-Reply-To: <341439@nixpkgs.nixlore.dev>
+References: <341439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341219#issuecomment-2365254612
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341439#issuecomment-2365327433
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, someone with actual Nvidia hardware needs to figure this out then, because I can't just keep stabbing in the dark.
+https://github.com/NixOS/nixpkgs/pull/341451 was merged, closing.

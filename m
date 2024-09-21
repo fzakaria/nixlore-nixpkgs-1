@@ -1,19 +1,17 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "bcyran" <bcyran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] git-chain: init at 0-unstable-2024-08-09
-Date: Sat, 21 Sep 2024 09:26:37 +0000
-Message-ID: <342850.r2319699001@nixpkgs.nixlore.dev>
+Date: Sat, 21 Sep 2024 10:03:27 +0000
+Message-ID: <342850.c2365129824@nixpkgs.nixlore.dev>
 In-Reply-To: <342850@nixpkgs.nixlore.dev>
 References: <342850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342850#pullrequestreview-2319699001
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342850#issuecomment-2365129824
+X-GitHub-Login: bcyran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@Bot-wxt1221 Thanks for help and the review!
 
-Consider add update script. But not neccessary.
-
-Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>
+Added an update script. Testing it actually revealed that I initially made a mistake in the version so it was a good call. Would appreciate you taking a final look.

@@ -1,49 +1,49 @@
-From: "hehongbo" <hehongbo@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Systemd-based stage-1 initrd can't mount the root partition if it's inside LVM
-Date: Sat, 21 Sep 2024 20:26:40 +0000
-Message-ID: <343566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vlc: pin FFmpeg 6 for now
+Date: Sat, 21 Sep 2024 20:30:52 +0000
+Message-ID: <343567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343566
-X-GitHub-Login: hehongbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343567
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Systemd-based stage-1 initrd can't mount the root partition if it's inside LVM, it just hang 1m30s on "A start job is running for" and then fails.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. In LiveCD, create the FAT32 ESP, and partition for PV, then create PV, VG and root LV. Both ext4 and xfs can reproduce this.
-2. Install NixOS with everything `nixos-generate-config` would give on a UEFI machine, plus `boot.initrd.systemd.enable = true;`
-3. reboot, and the system will halt at stage-1.
-4. Reboot into the LiveCD, remount everything, append a `boot.initrd.services.lvm.enable = true;`, do another `nixos-install` and reboot to see things get fixed.
+There are upstream patches to support FFmpeg 7, but it’s quite a few patches and the current release seems to have branched off over a year ago, so let’s just wait for the next upstream release to bump this.
 
-### Expected behavior
-Either:
-- Boot without problem even if LVM is used
-- Generate `boot.initrd.services.lvm.enable` for the user when execute `nixos-generate-config`, if LVM is detected.
-- (Or at least) document this at some option, possibly at `boot.initrd.systemd.enable`.
+## Things done
 
-### Screenshots
-![snapshot-2](https://github.com/user-attachments/assets/82ef10f6-d3c0-4963-8b4b-a7c72e8dc703)
-
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.52, NixOS, 24.11 (Vicuna), 24.11pre683289.c04d5652cfa9`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/343566
+GitHub: https://github.com/NixOS/nixpkgs/pull/343567
+base-commit: 64efdfcc3789abebeadc8f0827efd232f8ea78d8

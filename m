@@ -1,21 +1,26 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse-unwrapped: 1.114.0 -> 1.115.0
-Date: Sat, 21 Sep 2024 10:38:49 +0000
-Message-ID: <343385.r2319709358@nixpkgs.nixlore.dev>
-In-Reply-To: <343385@nixpkgs.nixlore.dev>
-References: <343385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.morecantile: 5.3.0 -> 5.4.2
+Date: Sat, 21 Sep 2024 10:39:56 +0000
+Message-ID: <343354.c2365139205@nixpkgs.nixlore.dev>
+In-Reply-To: <343354@nixpkgs.nixlore.dev>
+References: <343354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343385#pullrequestreview-2319709358
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343354#issuecomment-2365139205
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 343354` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM, thanks.
+  8 packages built:
 
-Will let this run for a few hours on my instance before merging.
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+- python311Packages.morecantile
+- python311Packages.morecantile.dist
+- python311Packages.rio-tiler
+- python311Packages.rio-tiler.dist
+- python312Packages.morecantile
+- python312Packages.morecantile.dist
+- python312Packages.rio-tiler
+- python312Packages.rio-tiler.dist

@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grim: adopt and refactor
+Subject: Re: [PATCH 0/2] sov: adopt and nixfmt-rfc-style
 Date: Sat, 21 Sep 2024 16:29:38 +0000
-Message-ID: <342840.c2365244982@nixpkgs.nixlore.dev>
-In-Reply-To: <342840@nixpkgs.nixlore.dev>
-References: <342840@nixpkgs.nixlore.dev>
+Message-ID: <342841.c2365244979@nixpkgs.nixlore.dev>
+In-Reply-To: <342841@nixpkgs.nixlore.dev>
+References: <342841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342840#issuecomment-2365244982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342841#issuecomment-2365244979
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

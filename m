@@ -1,40 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.litellm: 1.44.22 -> 1.47.0
-Date: Sat, 21 Sep 2024 21:06:50 +0000
-Message-ID: <343583.patch.d2f6e1c86e19@nixpkgs.nixlore.dev>
-In-Reply-To: <343583@nixpkgs.nixlore.dev>
-References: <343583@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_lagrange:_1.17.6_=E2=86=92_1.18.1,_the-foundati?= =?utf-8?q?on:_1.8.1_=E2=86=92_1.9.0?=
+Date: Sat, 21 Sep 2024 21:19:21 +0000
+Message-ID: <343568.c2365324269@nixpkgs.nixlore.dev>
+In-Reply-To: <343568@nixpkgs.nixlore.dev>
+References: <343568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343583/commits/d2f6e1c86e19e3e949dfd62c32851031b9c717c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343568#issuecomment-2365324269
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/litellm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 343568` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/litellm/default.nix b/pkgs/development/python-modules/litellm/default.nix
-index dcce596ff377..decda0e7425b 100644
---- a/pkgs/development/python-modules/litellm/default.nix
-+++ b/pkgs/development/python-modules/litellm/default.nix
-@@ -37,7 +37,7 @@
- 
- buildPythonPackage rec {
-   pname = "litellm";
--  version = "1.44.22";
-+  version = "1.47.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -46,7 +46,7 @@ buildPythonPackage rec {
-     owner = "BerriAI";
-     repo = "litellm";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-0F972vEW6ebbbaJ6c0db3cDtFJIRUN81Gp0OMo0fgqY=";
-+    hash = "sha256-onFBSClB+FDbpc7VYkm2jks8G6L/LGsZq9tyFW+uHZc=";
-   };
- 
-   build-system = [ poetry-core ];
+  4 packages built:
+
+- lagrange
+- lagrange-tui
+- sealcurses
+- the-foundation

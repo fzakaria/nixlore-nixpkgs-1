@@ -1,51 +1,20 @@
-From: "DUOLabs333" <DUOLabs333@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Clang 18 does not have flag `-fno-objc-msgsend-selector-stubs`
-Date: Sat, 21 Sep 2024 03:58:14 +0000
-Message-ID: <343418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nbqa: move to python3Packages.nbqa
+Date: Sat, 21 Sep 2024 03:59:41 +0000
+Message-ID: <343376.c2364985234@nixpkgs.nixlore.dev>
+In-Reply-To: <343376@nixpkgs.nixlore.dev>
+References: <343376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343418
-X-GitHub-Login: DUOLabs333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343376#issuecomment-2364985234
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-See title --- trying to built with that flag fails
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Run `clang++ -fno-objc-msgsend-selector-stubs`
-
-### Expected behavior
-Clang gained support for this flag with LLVM 16, so I expected the flag to exist by 18.
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-I can't find the list for clang-18 in particular
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-darwin"`
- - host os: `Darwin 20.4.0, macOS 11.3.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/Users/system/.nix-defexpr/channels/nixpkgs`
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/343418
+This is because this software is not a library. 
+The other tools either have downstream packages that use them as libraries, or unfortunately have historically existed in python-modules.
+In general, python modules require more maintenance effort than applications.
+They need to support multiple python versions, and they often break when packages are updated or block the update itself because it is not possible to override dependent packages.
+Applications, on the other hand, are free. Overriding dependencies is easy.
+If you need easy access to `optional-dependencies`, just add something like `withXXX` as an argument like others.

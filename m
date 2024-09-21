@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nodriver: refactor to use fetchPypi
-Date: Sat, 21 Sep 2024 13:46:41 +0000
-Message-ID: <343425.c2365193361@nixpkgs.nixlore.dev>
-In-Reply-To: <343425@nixpkgs.nixlore.dev>
-References: <343425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meteo-qt: init at 3.4
+Date: Sat, 21 Sep 2024 13:46:49 +0000
+Message-ID: <343502.rc1769563587@nixpkgs.nixlore.dev>
+In-Reply-To: <343502.patch.377462189133@nixpkgs.nixlore.dev>
+References: <343502@nixpkgs.nixlore.dev> <343502.patch.377462189133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343425#issuecomment-2365193361
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343502#discussion_r1769563587
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Downside is it would be harder to review upstream changes since pypi won't render the diff. But anyway.
+> diff --git a/pkgs/by-name/me/meteo-qt/package.nix b/pkgs/by-name/me/meteo-qt/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  propagatedBuildInputs = with python3Packages; [
+> +    lxml
+> +    pyqt5
+> +  ];
+> +
+> +  pythonImportsCheck = [ "meteo_qt" ];
+> +
+> +  makeWrapperArgs = [ "\${qtWrapperArgs[@]}" ];
+
+Also needs `dontWrapQtApps = true`?

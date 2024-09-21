@@ -1,17 +1,37 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sov: adopt and nixfmt-rfc-style
-Date: Sat, 21 Sep 2024 16:29:38 +0000
-Message-ID: <342841.c2365244979@nixpkgs.nixlore.dev>
-In-Reply-To: <342841@nixpkgs.nixlore.dev>
-References: <342841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.numpyro: 0.15.2 -> 0.15.3
+Date: Sat, 21 Sep 2024 16:40:25 +0000
+Message-ID: <342734.c2365248039@nixpkgs.nixlore.dev>
+In-Reply-To: <342734@nixpkgs.nixlore.dev>
+References: <342734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342841#issuecomment-2365244979
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342734#issuecomment-2365248039
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 342734` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4598
+  2 packages marked as broken and skipped:
+
+- python311Packages.bambi
+- python311Packages.bambi.dist
+
+  14 packages built:
+
+- python311Packages.arviz
+- python311Packages.arviz.dist
+- python311Packages.corner
+- python311Packages.corner.dist
+- python311Packages.numpyro
+- python311Packages.numpyro.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.corner
+- python312Packages.corner.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist

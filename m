@@ -1,15 +1,17 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xen: remove `stubdomains` #TODO note
-Date: Sat, 21 Sep 2024 23:54:50 +0000
-Message-ID: <343111.merged.1726962890@nixpkgs.nixlore.dev>
-In-Reply-To: <343111@nixpkgs.nixlore.dev>
-References: <343111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xen: fix spurious ShellCheck warning
+Date: Sat, 21 Sep 2024 23:55:11 +0000
+Message-ID: <343528.r2319929197@nixpkgs.nixlore.dev>
+In-Reply-To: <343528@nixpkgs.nixlore.dev>
+References: <343528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343528#pullrequestreview-2319929197
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a1ffeefc673e11d274c8f19aaba9a26028badb6.
+Approved.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

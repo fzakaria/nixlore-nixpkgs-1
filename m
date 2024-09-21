@@ -1,49 +1,52 @@
-From: =?utf-8?q?Fausto_N=C3=BA=C3=B1ez_Alberro?= <fausto.nunez@mailbox.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add fnune
-Date: Sat, 21 Sep 2024 09:02:53 +0000
-Message-ID: <343462.patch.a4a742b6b6b6@nixpkgs.nixlore.dev>
-In-Reply-To: <343462@nixpkgs.nixlore.dev>
-References: <343462@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitleaks: 8.19.0 -> 8.19.2
+Date: Sat, 21 Sep 2024 09:02:56 +0000
+Message-ID: <343463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343462/commits/a4a742b6b6b65c570be2f723cbad0d467f5acc69
-X-GitHub-Login: fnune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343463
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix      | 7 +++++++
- pkgs/kde/third-party/koi/default.nix | 2 +-
- 2 files changed, 8 insertions(+), 1 deletion(-)
+Diff: https://github.com/zricethezav/gitleaks/compare/refs/tags/v8.19.0...v8.19.2
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 6e02c9c8cec3..4ed9383d5e04 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7053,6 +7053,13 @@
-     githubId = 5918766;
-     name = "Franz Thoma";
-   };
-+  fnune = {
-+    email = "fausto.nunez@mailbox.org";
-+    github = "fnune";
-+    githubId = 16181067;
-+    name = "Fausto Núñez Alberro";
-+    keys = [ { fingerprint = "668E 01D1 B129 3F42 0A0F  933A C880 6451 94A2 D562"; } ];
-+  };
-   foo-dogsquared = {
-     email = "foodogsquared@foodogsquared.one";
-     github = "foo-dogsquared";
-diff --git a/pkgs/kde/third-party/koi/default.nix b/pkgs/kde/third-party/koi/default.nix
-index dab4e10564d4..1c1d3c92172b 100644
---- a/pkgs/kde/third-party/koi/default.nix
-+++ b/pkgs/kde/third-party/koi/default.nix
-@@ -50,6 +50,6 @@ stdenv.mkDerivation rec {
-     license = licenses.lgpl3;
-     platforms = platforms.linux;
-     homepage = "https://github.com/baduhai/Koi";
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ fnune ];
-   };
- }
+Changelog: https://github.com/zricethezav/gitleaks/releases/tag/v8.19.2
+
+## Description of changes
+Closes #343331
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/343463
+base-commit: f4f8df6646eb6a07f2886795155f263caf3a5391

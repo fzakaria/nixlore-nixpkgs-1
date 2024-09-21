@@ -1,13 +1,13 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nextcloud30: init at 30.0.0; nextcloud30Packages: init
-Date: Sat, 21 Sep 2024 13:50:53 +0000
-Message-ID: <342521.rc1769565247@nixpkgs.nixlore.dev>
+Date: Sat, 21 Sep 2024 14:11:37 +0000
+Message-ID: <342521.rc1769577647@nixpkgs.nixlore.dev>
 In-Reply-To: <342521.rc1769542487@nixpkgs.nixlore.dev>
 References: <342521@nixpkgs.nixlore.dev> <342521.rc1769542487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342521#discussion_r1769565247
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342521#discussion_r1769577647
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +          else if versionOlder stateVersion "24.11" then nextcloud28
 > +          else nextcloud30
 
-I think anyway the `netcloud28` would be wrong as  it would mean a downgrade for current 24.11 users.
-
-But I agree with @Ma27 that we should just go to `nextcloud30` and no if needed
+Maybe we can make things simpler going forward if we don't specify a default package at all.

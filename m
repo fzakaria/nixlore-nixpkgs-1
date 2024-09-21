@@ -1,23 +1,24 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sourceHighlight: fix tests with llvm
-Date: Sat, 21 Sep 2024 01:24:59 +0000
-Message-ID: <329993.rc1769381470@nixpkgs.nixlore.dev>
-In-Reply-To: <329993.rc1769380383@nixpkgs.nixlore.dev>
-References: <329993@nixpkgs.nixlore.dev> <329993.rc1769380383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] seclists: add archiveExtract option
+Date: Sat, 21 Sep 2024 13:56:25 +0000
+Message-ID: <329917.c2365196406@nixpkgs.nixlore.dev>
+In-Reply-To: <329917@nixpkgs.nixlore.dev>
+References: <329917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329993#discussion_r1769381470
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329917#issuecomment-2365196406
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/source-highlight/default.nix b/pkgs/tools/text/source-highlight/default.nix
-> @@ -1,6 +1,6 @@
-> -{ lib, stdenv, fetchpatch, fetchurl, boost, updateAutotoolsGnuConfigScriptsHook }:
-> +{ lib, stdenv, fetchpatch, fetchurl, boost, updateAutotoolsGnuConfigScriptsHook, llvmPackages }:
->  
-> -stdenv.mkDerivation rec {
-> +stdenv.mkDerivation (rec {
+Hey @D3vil0p3r, sorry for keeping you waiting.
+Here is what I was thinking about: https://github.com/D3vil0p3r/nixpkgs/pull/1 .
 
-Seems like it, I removed the extra parentheses.
+Then, one could use it as:
+```bash
+nix-shell -p 'seclists.override { archivesToExtract = [ "Passwords/Leaked-Databases/rockyou.txt.tar.gz" "Passwords/Leaked-Databases/rockyou-withcount.txt.tar.gz" ]; }'
+```
+for example. Or within a `.nix` expression.
+
+Pro is that you can pick precisely what you want to extract or not (minimal package size in store). Con is that we don't have type validation.

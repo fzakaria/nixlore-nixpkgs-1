@@ -1,47 +1,68 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ladybird: 0-unstable-2024-09-08 -> 0-unstable-2024-09-21 (and skia)
-Date: Sat, 21 Sep 2024 16:10:57 +0000
-Message-ID: <343535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] skia: 124-unstable-2024-05-22 -> 129-unstable-2024-09-18
+Date: Sat, 21 Sep 2024 16:10:58 +0000
+Message-ID: <343535.patch.af46c5cc90be@nixpkgs.nixlore.dev>
+In-Reply-To: <343535@nixpkgs.nixlore.dev>
+References: <343535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343535/commits/af46c5cc90be31e0d672c0c7bedfc79814258e70
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../sk/skia/export-SkFontMgr_New_FontConfig.patch   | 12 ------------
+ pkgs/by-name/sk/skia/package.nix                    | 13 +++----------
+ 2 files changed, 3 insertions(+), 22 deletions(-)
+ delete mode 100644 pkgs/by-name/sk/skia/export-SkFontMgr_New_FontConfig.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343535
-base-commit: 54f5fb9fa2570bcddc9324db8b8736a02fe7cb65
+diff --git a/pkgs/by-name/sk/skia/export-SkFontMgr_New_FontConfig.patch b/pkgs/by-name/sk/skia/export-SkFontMgr_New_FontConfig.patch
+deleted file mode 100644
+index 1609e7347fde..000000000000
+--- a/pkgs/by-name/sk/skia/export-SkFontMgr_New_FontConfig.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/src/ports/SkFontMgr_fontconfig.cpp b/src/ports/SkFontMgr_fontconfig.cpp
+-index 7d6fd62..2cca01d 100644
+---- a/src/ports/SkFontMgr_fontconfig.cpp
+-+++ b/src/ports/SkFontMgr_fontconfig.cpp
+-@@ -16,6 +16,7 @@
+- #include "include/core/SkString.h"
+- #include "include/core/SkTypeface.h"
+- #include "include/core/SkTypes.h"
+-+#include "include/ports/SkFontMgr_fontconfig.h"
+- #include "include/private/base/SkDebug.h"
+- #include "include/private/base/SkMutex.h"
+- #include "include/private/base/SkTArray.h"
+diff --git a/pkgs/by-name/sk/skia/package.nix b/pkgs/by-name/sk/skia/package.nix
+index 6c70e99bb2fb..a6972b628bd8 100644
+--- a/pkgs/by-name/sk/skia/package.nix
++++ b/pkgs/by-name/sk/skia/package.nix
+@@ -26,22 +26,15 @@ stdenv.mkDerivation (finalAttrs: {
+   # Version from https://skia.googlesource.com/skia/+/refs/heads/main/RELEASE_NOTES.md
+   # or https://chromiumdash.appspot.com/releases
+   # plus date of the tip of the corresponding chrome/m$version branch
+-  version = "124-unstable-2024-05-22";
++  version = "129-unstable-2024-09-18";
+ 
+   src = fetchgit {
+     url = "https://skia.googlesource.com/skia.git";
+     # Tip of the chrome/m$version branch
+-    rev = "a747f7ea37db6ea3871816dbaf2eb41b5776c826";
+-    hash = "sha256-zHfv4OZK/nVJc2rl+dBSCc4f6qndpAKcFZtThw06+LY=";
++    rev = "dda581d538cb6532cda841444e7b4ceacde01ec9";
++    hash = "sha256-NZiZFsABebugszpYsBusVlTYnYda+xDIpT05cZ8Jals=";
+   };
+ 
+-  patches = [
+-    # Package ladybird uses SkFontMgr_New_FontConfig, but this version of skia
+-    # does not export it.
+-    # https://skia.googlesource.com/skia/+/4bf56844d4a661d7317882cc545ecd978715a11e%5E!/?
+-    ./export-SkFontMgr_New_FontConfig.patch
+-  ];
+-
+   postPatch = ''
+     # System zlib detection bug workaround
+     substituteInPlace BUILD.gn \

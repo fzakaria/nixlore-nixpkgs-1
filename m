@@ -1,51 +1,35 @@
-From: "merrkry" <merrkry@users.noreply.github.com>
+From: "merrkry" <merrkry@tsubasa.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tsukimi: init at 0.12.2
-Date: Sat, 21 Sep 2024 15:08:49 +0000
-Message-ID: <343517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add merrkry
+Date: Sat, 21 Sep 2024 15:08:50 +0000
+Message-ID: <343517.patch.63c9b3b168b6@nixpkgs.nixlore.dev>
+In-Reply-To: <343517@nixpkgs.nixlore.dev>
+References: <343517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343517/commits/63c9b3b168b67238a34f33e46fedc63fab09e36c
 X-GitHub-Login: merrkry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Tsukimi is a simple third-party Emby client written in GTK4-RS, uses MPV as the video player, and GStreamer as the music player.
-
-[Homepage](https://github.com/tsukinaha/tsukimi)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343517
-base-commit: 6177650dda667eda72a4379f8d853f2eeb1a64cc
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index caf93f53b7e8..9697582d8d19 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13185,6 +13185,12 @@
+     github = "Mephistophiles";
+     githubId = 4850908;
+   };
++  merrkry = {
++    email = "merrkry@tsubasa.moe";
++    name = "merrkry";
++    github = "merrkry";
++    githubId = 124278440;
++  };
+   mevatron = {
+     email = "mevatron@gmail.com";
+     name = "mevatron";

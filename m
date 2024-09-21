@@ -1,27 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] autologin: init at 1.0.0
-Date: Sat, 21 Sep 2024 01:33:55 +0000
-Message-ID: <340557.rc1769395673@nixpkgs.nixlore.dev>
-In-Reply-To: <340557.rc1769387417@nixpkgs.nixlore.dev>
-References: <340557@nixpkgs.nixlore.dev> <340557.rc1769387417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/reposilite: init module
+Date: Sat, 21 Sep 2024 07:53:16 +0000
+Message-ID: <340558.c2365049636@nixpkgs.nixlore.dev>
+In-Reply-To: <340558@nixpkgs.nixlore.dev>
+References: <340558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340557#discussion_r1769395673
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340558#issuecomment-2365049636
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/autologin/package.nix b/pkgs/by-name/au/autologin/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  meta = with lib; {
-> +    description = "Run a command inside of a new PAM user session";
-> +    homepage = "https://sr.ht/~kennylevinsen/autologin";
-> +    changelog = "https://git.sr.ht/~kennylevinsen/autologin/refs/${version}";
-> +    license = licenses.gpl3Plus;
-> +    platforms = platforms.linux;
-> +    maintainers = with maintainers; [ beviu ];
-> +    mainProgram = "autologin";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-(Especially because you wrote `changelog = "... ${version}"`) and someone may accidentally turn this into `lib.version` when migrating to `finalAttrs` pattern (not sure if that will happen though)
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4596

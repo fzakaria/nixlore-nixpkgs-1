@@ -1,49 +1,185 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] writers: add babashka
-Date: Sat, 21 Sep 2024 14:34:42 +0000
-Message-ID: <343510@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] writers: add babashka
+Date: Sat, 21 Sep 2024 14:34:43 +0000
+Message-ID: <343510.patch.55903a2f8ed8@nixpkgs.nixlore.dev>
+In-Reply-To: <343510@nixpkgs.nixlore.dev>
+References: <343510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343510/commits/55903a2f8ed80146547744aeb72130466c89d975
 X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add [babashka](https://babashka.org/) support to `pkgs.writers`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/writers/scripts.nix | 83 ++++++++++++++++++++++++++
+ pkgs/build-support/writers/test.nix    | 40 +++++++++++++
+ 2 files changed, 123 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343510
-base-commit: eca2693230fe59318102f3726d2da305312c04a4
+diff --git a/pkgs/build-support/writers/scripts.nix b/pkgs/build-support/writers/scripts.nix
+index 81a88391f324..297996ca899c 100644
+--- a/pkgs/build-support/writers/scripts.nix
++++ b/pkgs/build-support/writers/scripts.nix
+@@ -522,6 +522,89 @@ rec {
+   */
+   writeFishBin = name: writeFish "/bin/${name}";
+ 
++  /**
++    Like writeScript but the first line is a shebang to babashka
++
++    Can be called with or without extra arguments.
++
++    :::{.example}
++    ## `pkgs.writers.writeBabashka` without arguments
++
++    ```nix
++    writeBabashka "example" ''
++      (println "hello world")
++    ''
++    ```
++    :::
++
++    :::{.example}
++    ## `pkgs.writers.writeBabashka` with arguments
++
++    ```nix
++    writeBabashka "example"
++    {
++      makeWrapperArgs = [
++        "--prefix" "PATH" ":" "${lib.makeBinPath [ pkgs.hello ]}"
++      ];
++    }
++    ''
++      (require '[babashka.tasks :as tasks])
++      (tasks/shell "hello" "-g" "Hello babashka!")
++    ''
++    ```
++    :::
++  */
++  writeBabashka =
++    name: argsOrScript:
++    if lib.isAttrs argsOrScript && !lib.isDerivation argsOrScript then
++      makeScriptWriter (
++        argsOrScript
++        // {
++          interpreter = "${lib.getExe pkgs.babashka}";
++          check = "${lib.getExe pkgs.clj-kondo} --lint";
++        }
++      ) name
++    else
++      makeScriptWriter {
++        interpreter = "${lib.getExe pkgs.babashka}";
++        check = "${lib.getExe pkgs.clj-kondo} --lint";
++      } name argsOrScript;
++
++  /**
++    Like writeScriptBin but the first line is a shebang to babashka
++
++    Can be called with or without extra arguments.
++
++    # Examples
++    :::{.example}
++    ## `pkgs.writers.writeBabashkaBin` without arguments
++
++    ```nix
++    writeBabashkaBin "example" ''
++      (println "hello world")
++    ''
++    ```
++    :::
++
++    :::{.example}
++    ## `pkgs.writers.writeBabashkaBin` with arguments
++
++    ```nix
++    writeBabashkaBin "example"
++    {
++      makeWrapperArgs = [
++        "--prefix" "PATH" ":" "${lib.makeBinPath [ pkgs.hello ]}"
++      ];
++    }
++    ''
++      (require '[babashka.tasks :as tasks])
++      (tasks/shell "hello" "-g" "Hello babashka!")
++    ''
++    ```
++    :::
++  */
++  writeBabashkaBin = name: writeBabashka "/bin/${name}";
++
+   /**
+     writeHaskell takes a name, an attrset with libraries and haskell version (both optional)
+     and some haskell source code and returns an executable.
+diff --git a/pkgs/build-support/writers/test.nix b/pkgs/build-support/writers/test.nix
+index 656d127930fa..632815837c2d 100644
+--- a/pkgs/build-support/writers/test.nix
++++ b/pkgs/build-support/writers/test.nix
+@@ -18,6 +18,8 @@ let
+     makeFSharpWriter
+     writeBash
+     writeBashBin
++    writeBabashka
++    writeBabashkaBin
+     writeDash
+     writeDashBin
+     writeFish
+@@ -85,6 +87,10 @@ recurseIntoAttrs {
+       end
+     '');
+ 
++    babashka = expectSuccessBin (writeBabashkaBin "test-writers-babashka-bin" ''
++      (println "success")
++    '');
++
+     rust = expectSuccessBin (writeRustBin "test-writers-rust-bin" {} ''
+       fn main(){
+         println!("success")
+@@ -189,6 +195,10 @@ recurseIntoAttrs {
+       echo "success"
+     '');
+ 
++    babashka = expectSuccess (writeBabashka "test-writers-babashka" ''
++      (println "success")
++    '');
++
+     haskell = expectSuccess (writeHaskell "test-writers-haskell" { libraries = [ haskellPackages.acme-default ]; } ''
+       import Data.Default
+ 
+@@ -369,6 +379,36 @@ recurseIntoAttrs {
+         ''
+     );
+ 
++    babashka-bin = expectSuccessBin (
++      writeBabashkaBin "test-writers-wrapping-babashka-bin"
++        {
++          makeWrapperArgs = [
++            "--set"
++            "ThaigerSprint"
++            "Thailand"
++          ];
++        }
++        ''
++          (when (= (System/getenv "ThaigerSprint") "Thailand")
++            (println "success"))
++        ''
++    );
++
++    babashka = expectSuccess (
++      writeBabashka "test-writers-wrapping-babashka"
++        {
++          makeWrapperArgs = [
++            "--set"
++            "ThaigerSprint"
++            "Thailand"
++          ];
++        }
++        ''
++          (when (= (System/getenv "ThaigerSprint") "Thailand")
++            (println "success"))
++        ''
++    );
++
+     python = expectSuccess (
+       writePython3 "test-writers-wrapping-python"
+         {

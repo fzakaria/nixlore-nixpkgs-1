@@ -1,42 +1,34 @@
-From: "Andrea Coradi" <andreacoradi@protonmail.com>
+From: "JustAnotherCodemonkey" <JustAnotherCodemonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plex-desktop: 1.96.0 -> 1.101.0
-Date: Sat, 21 Sep 2024 22:07:21 +0000
-Message-ID: <343596.patch.13d19ef4d5e5@nixpkgs.nixlore.dev>
-In-Reply-To: <343596@nixpkgs.nixlore.dev>
-References: <343596@nixpkgs.nixlore.dev>
+Subject: Package request: Beyond All Reason
+Date: Sat, 21 Sep 2024 22:09:22 +0000
+Message-ID: <343597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343596/commits/13d19ef4d5e5a5d7bf239a75fdf023fd11906c7d
-X-GitHub-Login: andreacoradi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343597
+X-GitHub-Login: JustAnotherCodemonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plex-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Preferably the launcher for the Beyond All Reason game to keep it updated to the correct version to play multiplayer (the main point of the game and updates are frequent).**
 
-diff --git a/pkgs/by-name/pl/plex-desktop/package.nix b/pkgs/by-name/pl/plex-desktop/package.nix
-index 50080c0153c9..a52794e81eea 100644
---- a/pkgs/by-name/pl/plex-desktop/package.nix
-+++ b/pkgs/by-name/pl/plex-desktop/package.nix
-@@ -32,8 +32,8 @@
- }:
- let
-   pname = "plex-desktop";
--  version = "1.96.0";
--  rev = "69";
-+  version = "1.101.0";
-+  rev = "75";
-   meta = {
-     homepage = "https://plex.tv/";
-     description = "Streaming media player for Plex";
-@@ -64,7 +64,7 @@ let
- 
-     src = fetchurl {
-       url = "https://api.snapcraft.io/api/v1/snaps/download/qc6MFRM433ZhI1XjVzErdHivhSOhlpf0_${rev}.snap";
--      hash = "sha512-rECc8rK1ENAL5mXdabO8ynudCaSzz0yygOyg4gMbCtddgqwSOanP24/oguzPLr3zdRMC3VSf9B3hr2BGQ54tzg==";
-+      hash = "sha512-3ofO4a8HDWeUfjsv+4A5bC0jlQwxIew1CnL39Oa0bjnqShwRQjMW1vSHOjsJ1AHMkbp3h5W/2tFRxPL2C/Heqg==";
-     };
- 
-     nativeBuildInputs = [ squashfsTools ];
+Beyond All Reason is a multiplayer RTS based on Total Annihilation and using the Spring engine. I've played it on Windows and significantly enjoy it and would now like to be able to play it on NixOS.
+
+I have had _some_ success with using the launcher appimage from the website in a nix-shell that includes the needed deps, and then manually using steam-run on the installed executable. There is an issue where the game seems to be outdated (?) as the lobby looks significantly older, provides different features for play with the main mode being "Test BAR" and multiplayer only possible through direct connect. This may be a bug in the launcher though and I will likely bring this up at least in the Discord.
+
+**Metadata**
+
+* homepage URL: https://www.beyondallreason.info/
+* source URL: https://github.com/beyond-all-reason/Beyond-All-Reason (this is the game itself but it also has a lobby ("Choppy") and an Electron launcher to launch and update the game.
+* license: gpl2 "though individual files can have their own license (specified in wupget:GetInfo)"
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/343597

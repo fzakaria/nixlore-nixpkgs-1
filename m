@@ -1,28 +1,32 @@
-From: "linuxissuper" <linuxissuper@users.noreply.github.com>
+From: "merrkry" <merrkry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meteo-qt: init at 3.4
-Date: Sat, 21 Sep 2024 15:51:38 +0000
-Message-ID: <343502.rc1769603662@nixpkgs.nixlore.dev>
-In-Reply-To: <343502.rc1769563587@nixpkgs.nixlore.dev>
-References: <343502@nixpkgs.nixlore.dev> <343502.rc1769563587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tsukimi: init at 0.12.2
+Date: Sat, 21 Sep 2024 15:51:42 +0000
+Message-ID: <343517.rc1769603675@nixpkgs.nixlore.dev>
+In-Reply-To: <343517.rc1769596464@nixpkgs.nixlore.dev>
+References: <343517@nixpkgs.nixlore.dev> <343517.rc1769596464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343502#discussion_r1769603662
-X-GitHub-Login: linuxissuper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343517#discussion_r1769603675
+X-GitHub-Login: merrkry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/meteo-qt/package.nix b/pkgs/by-name/me/meteo-qt/package.nix
-> @@ -0,0 +1,46 @@
+> diff --git a/pkgs/by-name/ts/tsukimi/package.nix b/pkgs/by-name/ts/tsukimi/package.nix
+> @@ -0,0 +1,113 @@
 > [...]
-> +  propagatedBuildInputs = with python3Packages; [
-> +    lxml
-> +    pyqt5
-> +  ];
+> +      --replace-fail 'i18n/locale' "$out/share/locale"
 > +
-> +  pythonImportsCheck = [ "meteo_qt" ];
+> +    substituteInPlace src/main.rs \
+> +      --replace-fail '/usr/share/locale' "$out/share/locale"
+> +  '';
 > +
-> +  makeWrapperArgs = [ "\${qtWrapperArgs[@]}" ];
+> +  postInstall = ''
+> +    mkdir -p $out/share/glib-2.0/schemas
 
-only `.meteo-qt-wrapped` is there
-regardless of `dontWrapQtApps = true;`
+```
+       > Executing cargoInstallHook
+       > install: cannot create regular file '/nix/store/b0a5a3lr34wafj95s92v7g92gmcj5ilq-tsukimi-0.12.2/share/glib-2.0/schemas/': Not a directory
+```
+
+I suppose we should keep it.

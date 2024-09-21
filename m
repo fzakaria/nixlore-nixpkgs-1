@@ -1,12 +1,12 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tsukimi: init at 0.12.2
-Date: Sat, 21 Sep 2024 15:15:19 +0000
-Message-ID: <343517.rc1769596548@nixpkgs.nixlore.dev>
+Date: Sat, 21 Sep 2024 15:16:31 +0000
+Message-ID: <343517.rc1769596742@nixpkgs.nixlore.dev>
 In-Reply-To: <343517.patch.e0b9f52b9441@nixpkgs.nixlore.dev>
 References: <343517@nixpkgs.nixlore.dev> <343517.patch.e0b9f52b9441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343517#discussion_r1769596548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343517#discussion_r1769596742
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,17 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,113 @@
 > [...]
 > +
-> +    wrapGAppsHook4
-> +    gtk4
-> +  ];
+> +      openssl
+> +      libepoxy
+> +      glib
 > +
-> +  buildInputs =
-> +    [
-> +      mpv
+> +      gsettings-desktop-schemas
+> +      gettext
+> +      gtk4
 
 ```suggestion
-      mpv-unwrapped
+      libadwaita
+      openssl
 ```
 
-I suppose?
+Try (not sure about libepoxy)

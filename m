@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] n98-magerun: 2.3.0 -> 1.97.14
-Date: Sat, 21 Sep 2024 16:55:58 +0000
-Message-ID: <343539.patch.4c5c06ae61ed@nixpkgs.nixlore.dev>
-In-Reply-To: <343539@nixpkgs.nixlore.dev>
-References: <343539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xen: fix spurious ShellCheck warning
+Date: Sat, 21 Sep 2024 16:59:07 +0000
+Message-ID: <343528.c2365253082@nixpkgs.nixlore.dev>
+In-Reply-To: <343528@nixpkgs.nixlore.dev>
+References: <343528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343539/commits/4c5c06ae61edb1c6cb28ef1db95e9221ccc02567
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343528#issuecomment-2365253082
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/n98-magerun/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/misc/n98-magerun/default.nix b/pkgs/development/tools/misc/n98-magerun/default.nix
-index c52fd68473b1..6aa101f9f83e 100644
---- a/pkgs/development/tools/misc/n98-magerun/default.nix
-+++ b/pkgs/development/tools/misc/n98-magerun/default.nix
-@@ -5,16 +5,16 @@
- 
- php81.buildComposerProject (finalAttrs: {
-   pname = "n98-magerun";
--  version = "2.3.0";
-+  version = "1.97.14";
- 
-   src = fetchFromGitHub {
-     owner = "netz98";
-     repo = "n98-magerun";
-     rev = finalAttrs.version;
--    hash = "sha256-/RffdYgl2cs8mlq4vHtzUZ6j0viV8Ot/cB/cB1dstFM=";
-+    hash = "sha256-Rs+TPHGaD8QAES1vOsQNlvflT8ng5lagQ+KmubtOgvA=";
-   };
- 
--  vendorHash = "sha256-n608AY6AQdVuN3hfVQk02vJQ6hl/0+4LVBOsBL5o3+8=";
-+  vendorHash = "sha256-lTpHWaox/5XIeWkNrYwG+V+KRPeEkQVbl+TLoi2ECNI=";
- 
-   meta = {
-     changelog = "https://magerun.net/category/magerun/";
+`writeShellApplication` has a `excludeShellChecks` attribute. Using it does make the script pass the checks on my machines.

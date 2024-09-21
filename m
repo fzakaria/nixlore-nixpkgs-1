@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ollama: 0.3.10 -> 0.3.11
-Date: Fri, 20 Sep 2024 23:20:26 +0000
-Message-ID: <343033.merged.1726874426@nixpkgs.nixlore.dev>
-In-Reply-To: <343033@nixpkgs.nixlore.dev>
-References: <343033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-chain: init at 0-unstable-2024-08-09
+Date: Sat, 21 Sep 2024 00:52:54 +0000
+Message-ID: <342850.c2364790370@nixpkgs.nixlore.dev>
+In-Reply-To: <342850@nixpkgs.nixlore.dev>
+References: <342850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343033
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342850#issuecomment-2364790370
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72a8438dc53cd2efd9a8aa71455e52cbf3769c48.
+@bcyran You can pin someone who have already reviewed this PR to review again. Try to rebase the commit to the newest and push again to check if ofborg will work. If not, pin the maintainers of ofborg.

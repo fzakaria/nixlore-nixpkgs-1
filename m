@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vencord: 1.10.1 -> 1.10.2
-Date: Sat, 21 Sep 2024 04:27:54 +0000
-Message-ID: <343422.patch.7be9dd136637@nixpkgs.nixlore.dev>
-In-Reply-To: <343422@nixpkgs.nixlore.dev>
-References: <343422@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] Revert "libaom,libvmaf: pin to GCC 13 on aarch64"
+Date: Sat, 21 Sep 2024 04:27:55 +0000
+Message-ID: <343421.patch.e480154f61b1@nixpkgs.nixlore.dev>
+In-Reply-To: <343421@nixpkgs.nixlore.dev>
+References: <343421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343422/commits/7be9dd1366370a0939aad6bb3a7d882ddad86a0f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343421/commits/e480154f61b12abb27f057b21db9f87becbf6e61
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/vencord/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This reverts commit adb8dffe97f307fba886b8ec35d09b2e438b09c7.
 
-diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
-index 902d067f5ac5..1f5d35a365d9 100644
---- a/pkgs/by-name/ve/vencord/package.nix
-+++ b/pkgs/by-name/ve/vencord/package.nix
-@@ -14,13 +14,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vencord";
--  version = "1.10.1";
-+  version = "1.10.2";
+The default GCC has been reverted to 13.  We won't be upgrading to 14
+until after the next minor release comes out, which will include the
+fix for the issue being worked around here.
+---
+ pkgs/top-level/all-packages.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 26b089ea720d..443379cf3594 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20752,10 +20752,7 @@ with pkgs;
  
-   src = fetchFromGitHub {
-     owner = "Vendicated";
-     repo = "Vencord";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-fYLTaxNeixaHP19dS+BPVJwv/xXEV5hmmE2ob7jzS/A=";
-+    hash = "sha256-rLdUEdAvYy8SDgKWUanZgmMnJ6Dg2dO5tTpGTwlQCrU=";
-   };
+   libantlr3c = callPackage ../development/libraries/libantlr3c { };
  
-   pnpmDeps = pnpm.fetchDeps {
+-  libaom = callPackage ../development/libraries/libaom {
+-    # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=116737
+-    stdenv = if stdenv.hostPlatform.isAarch64 && stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.version "14" then gcc13Stdenv else stdenv;
+-  };
++  libaom = callPackage ../development/libraries/libaom { };
+ 
+   libappindicator-gtk2 = libappindicator.override { gtkVersion = "2"; };
+   libappindicator-gtk3 = libappindicator.override { gtkVersion = "3"; };
+@@ -21948,10 +21945,7 @@ with pkgs;
+ 
+   libvisual = callPackage ../development/libraries/libvisual { };
+ 
+-  libvmaf = callPackage ../development/libraries/libvmaf {
+-    # See libaom
+-    stdenv = if stdenv.hostPlatform.isAarch64 && stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.version "14" then gcc13Stdenv else stdenv;
+-  };
++  libvmaf = callPackage ../development/libraries/libvmaf { };
+ 
+   libvncserver = callPackage ../development/libraries/libvncserver {
+     inherit (darwin.apple_sdk.frameworks) Carbon;

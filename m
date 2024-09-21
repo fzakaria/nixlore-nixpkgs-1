@@ -1,87 +1,65 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] gromit-mpx: format
-Date: Sat, 21 Sep 2024 16:49:06 +0000
-Message-ID: <343538.patch.f1ea39156891@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] gromit-mpx: use specific dependencies directly in package definition
+Date: Sat, 21 Sep 2024 16:49:07 +0000
+Message-ID: <343538.patch.72856321d7b1@nixpkgs.nixlore.dev>
 In-Reply-To: <343538@nixpkgs.nixlore.dev>
 References: <343538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343538/commits/f1ea391568911c59f9e52e9b3cd77f3860e6bd96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343538/commits/72856321d7b1e810d679067cf5ce1c39e200eb4b
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/gromit-mpx/default.nix | 45 +++++++++++++++++-----
- 1 file changed, 35 insertions(+), 10 deletions(-)
+ pkgs/tools/graphics/gromit-mpx/default.nix | 8 ++++----
+ pkgs/top-level/all-packages.nix            | 5 +----
+ 2 files changed, 5 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/tools/graphics/gromit-mpx/default.nix b/pkgs/tools/graphics/gromit-mpx/default.nix
-index 433c11d95628..d5f7bb3ab7c3 100644
+index d5f7bb3ab7c3..9512275d6a7e 100644
 --- a/pkgs/tools/graphics/gromit-mpx/default.nix
 +++ b/pkgs/tools/graphics/gromit-mpx/default.nix
-@@ -1,7 +1,21 @@
--{ lib, stdenv, fetchFromGitHub, cmake, pkg-config
--, gtk, glib, pcre, libappindicator, libpthreadstubs, xorg
--, libxkbcommon, libepoxy, at-spi2-core, dbus, libdbusmenu
--, wrapGAppsHook3
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  pkg-config,
-+  gtk,
-+  glib,
-+  pcre,
-+  libappindicator,
-+  libpthreadstubs,
-+  xorg,
-+  libxkbcommon,
-+  libepoxy,
-+  at-spi2-core,
-+  dbus,
-+  libdbusmenu,
-+  wrapGAppsHook3,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -15,21 +29,32 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-olDQGw0qDWwXpqRopVoEPDXLRpFiiBo+/jiVeL7R6QA=";
-   };
- 
--  nativeBuildInputs = [ cmake pkg-config wrapGAppsHook3 ];
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    wrapGAppsHook3
-+  ];
-+
-   buildInputs = [
--    gtk glib pcre libappindicator libpthreadstubs
--    xorg.libXdmcp libxkbcommon libepoxy at-spi2-core
--    dbus libdbusmenu
-+    gtk
-+    glib
-+    pcre
-+    libappindicator
-+    libpthreadstubs
-+    xorg.libXdmcp
-+    libxkbcommon
-+    libepoxy
-+    at-spi2-core
-+    dbus
-+    libdbusmenu
+@@ -4,10 +4,10 @@
+   fetchFromGitHub,
+   cmake,
+   pkg-config,
+-  gtk,
++  gtk3,
+   glib,
+   pcre,
+-  libappindicator,
++  libappindicator-gtk3,
+   libpthreadstubs,
+   xorg,
+   libxkbcommon,
+@@ -36,10 +36,10 @@ stdenv.mkDerivation rec {
    ];
  
-   meta = with lib; {
-     description = "Desktop annotation tool";
--
-     longDescription = ''
-       Gromit-MPX (GRaphics Over MIscellaneous Things) is a small tool
-       to make annotations on the screen.
-     '';
--
-     homepage = "https://github.com/bk138/gromit-mpx";
-     maintainers = with maintainers; [ pjones ];
-     platforms = platforms.linux;
+   buildInputs = [
+-    gtk
++    gtk3
+     glib
+     pcre
+-    libappindicator
++    libappindicator-gtk3
+     libpthreadstubs
+     xorg.libXdmcp
+     libxkbcommon
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 72a2be0f2dff..77fe94b6cce0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8253,10 +8253,7 @@ with pkgs;
+ 
+   groff = callPackage ../tools/text/groff { };
+ 
+-  gromit-mpx = callPackage ../tools/graphics/gromit-mpx {
+-    gtk = gtk3;
+-    libappindicator = libappindicator-gtk3;
+-  };
++  gromit-mpx = callPackage ../tools/graphics/gromit-mpx { };
+ 
+   gron = callPackage ../development/tools/gron { };
+ 

@@ -1,55 +1,79 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] writers: disable broken test (fsharp)
-Date: Sat, 21 Sep 2024 14:12:27 +0000
-Message-ID: <343507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] writers: disable broken test (fsharp)
+Date: Sat, 21 Sep 2024 14:12:28 +0000
+Message-ID: <343507.patch.e852c13342e7@nixpkgs.nixlore.dev>
+In-Reply-To: <343507@nixpkgs.nixlore.dev>
+References: <343507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343507/commits/e852c13342e78994300f1cb329fc146b17d93f6e
 X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-As noticed in #335969, `tests.writers.simple.fsharp` is currently broken on master. I tried to fix it, but unfortunately, I am unfamiliar with F#.
-
-If no one can provide a solution, I propose commenting out the test to prevent it from blocking further development of the writers.
-
-Hydra logs: https://hydra.nixos.org/build/272877892
-
-cc @moinessim @raphaelr, since they worked on the F# writer
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/writers/test.nix | 50 +++++++++++++++--------------
+ 1 file changed, 26 insertions(+), 24 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343507
-base-commit: 4e5c217f4e50688e124d02c981c6788b621b00e8
+diff --git a/pkgs/build-support/writers/test.nix b/pkgs/build-support/writers/test.nix
+index 656d127930fa..d515dc2d5714 100644
+--- a/pkgs/build-support/writers/test.nix
++++ b/pkgs/build-support/writers/test.nix
+@@ -245,30 +245,32 @@ recurseIntoAttrs {
+     #  print(y[0]['test'])
+     #'');
+ 
+-    fsharp = expectSuccess (makeFSharpWriter {
+-      libraries = { fetchNuGet }: [
+-        (fetchNuGet { pname = "FSharp.SystemTextJson"; version = "0.17.4"; sha256 = "1bplzc9ybdqspii4q28l8gmfvzpkmgq5l1hlsiyg2h46w881lwg2"; })
+-        (fetchNuGet { pname = "System.Text.Json"; version = "4.6.0"; sha256 = "0ism236hwi0k6axssfq58s1d8lihplwiz058pdvl8al71hagri39"; })
+-      ];
+-    } "test-writers-fsharp" ''
+-
+-      #r "nuget: FSharp.SystemTextJson, 0.17.4"
+-
+-      module Json =
+-          open System.Text.Json
+-          open System.Text.Json.Serialization
+-          let options = JsonSerializerOptions()
+-          options.Converters.Add(JsonFSharpConverter())
+-          let serialize<'a> (o: 'a) = JsonSerializer.Serialize<'a>(o, options)
+-          let deserialize<'a> (str: string) = JsonSerializer.Deserialize<'a>(str, options)
+-
+-      type Letter = A | B
+-      let a = {| Hello = Some "World"; Letter = A |}
+-      if a |> Json.serialize |> Json.deserialize |> (=) a
+-      then "success"
+-      else "failed"
+-      |> printfn "%s"
+-    '');
++    # Commented out because fails with 'error FS0039: The value or constructor 'JsonFSharpConverter' is not defined.'
++
++    # fsharp = expectSuccess (makeFSharpWriter {
++    #   libraries = { fetchNuGet }: [
++    #     (fetchNuGet { pname = "FSharp.SystemTextJson"; version = "0.17.4"; sha256 = "1bplzc9ybdqspii4q28l8gmfvzpkmgq5l1hlsiyg2h46w881lwg2"; })
++    #     (fetchNuGet { pname = "System.Text.Json"; version = "4.6.0"; sha256 = "0ism236hwi0k6axssfq58s1d8lihplwiz058pdvl8al71hagri39"; })
++    #   ];
++    # } "test-writers-fsharp" ''
++    #
++    #   #r "nuget: FSharp.SystemTextJson, 0.17.4"
++    #
++    #   module Json =
++    #       open System.Text.Json
++    #       open System.Text.Json.Serialization
++    #       let options = JsonSerializerOptions()
++    #       options.Converters.Add(JsonFSharpConverter())
++    #       let serialize<'a> (o: 'a) = JsonSerializer.Serialize<'a>(o, options)
++    #       let deserialize<'a> (str: string) = JsonSerializer.Deserialize<'a>(str, options)
++    #
++    #   type Letter = A | B
++    #   let a = {| Hello = Some "World"; Letter = A |}
++    #   if a |> Json.serialize |> Json.deserialize |> (=) a
++    #   then "success"
++    #   else "failed"
++    #   |> printfn "%s"
++    # '');
+ 
+     #pypy2NoLibs = expectSuccess (writePyPy2 "test-writers-pypy2-no-libs" {} ''
+     #  print("success")

@@ -1,22 +1,45 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_lagrange:_1.17.6_=E2=86=92_1.18.1,_the-foundati?= =?utf-8?q?on:_1.8.1_=E2=86=92_1.9.0?=
-Date: Sat, 21 Sep 2024 21:05:10 +0000
-Message-ID: <343568.c2365320099@nixpkgs.nixlore.dev>
-In-Reply-To: <343568@nixpkgs.nixlore.dev>
-References: <343568@nixpkgs.nixlore.dev>
+Subject: httpie-desktop: no desktop file is installed
+Date: Sat, 21 Sep 2024 21:05:38 +0000
+Message-ID: <343582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343568#issuecomment-2365320099
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343582
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 343568` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
+No desktop file is installed when installing httpie-desktop.
 
-  4 packages built:
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install httpie-desktop.
+2. Cannot find it in the application list of GNOME.
 
-- lagrange
-- lagrange-tui
-- sealcurses
-- the-foundation
+### Expected behavior
+Find it in the application list of GNOME.
+
+### Notify maintainers
+
+@luftmensch-luftmensch
+
+### Metadata
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.111, NixOS, 24.05 (Uakari), 24.05.5197.944b2aea7f0a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(root): `"nixos-24.05, nixos-hardware, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/343582

@@ -1,59 +1,27 @@
-From: "volfyd" <volfyd@users.noreply.github.com>
+From: "CaptainJawZ" <CaptainJawZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.chromadb
-Date: Sat, 21 Sep 2024 16:04:00 +0000
-Message-ID: <312068.c2365236799@nixpkgs.nixlore.dev>
-In-Reply-To: <312068@nixpkgs.nixlore.dev>
-References: <312068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] modules/obs-studio: optionally enable v4l2loopback
+Date: Sat, 21 Sep 2024 19:46:06 +0000
+Message-ID: <312112.rc1769644738@nixpkgs.nixlore.dev>
+In-Reply-To: <312112.rc1677176726@nixpkgs.nixlore.dev>
+References: <312112@nixpkgs.nixlore.dev> <312112.rc1677176726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312068#issuecomment-2365236799
-X-GitHub-Login: volfyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312112#discussion_r1769644738
+X-GitHub-Login: CaptainJawZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also https://github.com/NixOS/nixpkgs/pull/319053 . There is a discussion
+> diff --git a/nixos/modules/programs/obs-studio.nix b/nixos/modules/programs/obs-studio.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +      '';
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    environment.systemPackages = [ cfg.package ];
+> +
+> +    boot = mkIf cfg.enableVirtualCamera {
 
-> IMHO, we should disable [onnxruntime_ENABLE_CPUINFO](https://github.com/microsoft/onnxruntime/blob/983fd8393aa30b0c788275ea6e513a614274e1ba/cmake/CMakeLists.txt#L229) on aarch64. Anyone has another opinion?
-
-but I don't think that was actually done.
-
-For the time being, this overlay works on nixpkgs-unstable to get open-webui working. The cpuinfo code doesn't work in the build environment, but it does work outside the build environment (I think) and so this overlay will let you skip the checks.
-```
-_: prev: {
-  pythonPackagesExtensions =
-    prev.pythonPackagesExtensions
-    ++ [
-      (
-        _: python-prev: {
-          rapidocr-onnxruntime = python-prev.rapidocr-onnxruntime.overridePythonAttrs (self: {
-            pythonImportsCheck =
-              if python-prev.stdenv.isLinux && python-prev.stdenv.isAarch64
-              then []
-              else ["rapidocr_onnxruntime"];
-            doCheck = !(python-prev.stdenv.isLinux && python-prev.stdenv.isAarch64);
-            meta = self.meta // {broken = false;};
-          });
-
-          chromadb = python-prev.chromadb.overridePythonAttrs (self: {
-            pythonImportsCheck =
-              if python-prev.stdenv.isLinux && python-prev.stdenv.isAarch64
-              then []
-              else ["chromadb"];
-            doCheck = !(python-prev.stdenv.isLinux && python-prev.stdenv.isAarch64);
-            meta = self.meta // {broken = false;};
-          });
-
-          langchain-chroma = python-prev.langchain-chroma.overridePythonAttrs (_: {
-            pythonImportsCheck =
-              if python-prev.stdenv.isLinux && python-prev.stdenv.isAarch64
-              then []
-              else ["langchain_chroma"];
-            doCheck = !(python-prev.stdenv.isLinux && python-prev.stdenv.isAarch64);
-          });
-        }
-      )
-    ];
-};
-```
-(edited to make the overlay not do anything unless linux/aarch64)
+you're right! gonna add it

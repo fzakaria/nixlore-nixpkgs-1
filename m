@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] klong: init at 20221212
-Date: Sat, 21 Sep 2024 00:43:07 +0000
-Message-ID: <341279.merged.1726879387@nixpkgs.nixlore.dev>
-In-Reply-To: <341279@nixpkgs.nixlore.dev>
-References: <341279@nixpkgs.nixlore.dev>
+Subject: Re: UKI direct boot
+Date: Sat, 21 Sep 2024 01:54:27 +0000
+Message-ID: <341357.c2364908765@nixpkgs.nixlore.dev>
+In-Reply-To: <341357@nixpkgs.nixlore.dev>
+References: <341357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341279
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341357#issuecomment-2364908765
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c927767a21729ad21b36ff75e36b5e54aff27232.
+> I think we could add something that simply does a `bootctl set-default` on each activation
+
+Not sure how that would fulfill the request given that it is about bypassing systemd-boot or any other boot loader

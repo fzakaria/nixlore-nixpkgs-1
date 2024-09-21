@@ -1,17 +1,15 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nodriver: refactor to use fetchPypi
-Date: Sat, 21 Sep 2024 15:39:34 +0000
-Message-ID: <343425.r2319843119@nixpkgs.nixlore.dev>
-In-Reply-To: <343425@nixpkgs.nixlore.dev>
-References: <343425@nixpkgs.nixlore.dev>
+Subject: Re: Cannot build and deploy the new Xen Dom0 module
+Date: Sat, 21 Sep 2024 15:40:02 +0000
+Message-ID: <343522.c2365230669@nixpkgs.nixlore.dev>
+In-Reply-To: <343522@nixpkgs.nixlore.dev>
+References: <343522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343425#pullrequestreview-2319843119
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343522#issuecomment-2365230669
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ToasterUwU <ToasterUwU@users.noreply.github.com>
+Whoops. That's my bad. Will make a PR in a few.

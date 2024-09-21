@@ -1,19 +1,22 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zulip-emoji-mapping: remove python3Packages usage
-Date: Sat, 21 Sep 2024 03:23:59 +0000
-Message-ID: <343407.c2364977011@nixpkgs.nixlore.dev>
-In-Reply-To: <343407@nixpkgs.nixlore.dev>
-References: <343407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nbqa: move to python3Packages.nbqa
+Date: Sat, 21 Sep 2024 03:26:53 +0000
+Message-ID: <343376.rc1769462561@nixpkgs.nixlore.dev>
+In-Reply-To: <343376.rc1769461953@nixpkgs.nixlore.dev>
+References: <343376@nixpkgs.nixlore.dev> <343376.rc1769461953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343407#issuecomment-2364977011
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343376#discussion_r1769462561
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 343407` at 6b4efdfe run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1054,6 +1054,7 @@ mapAliases ({
+>  
+>    ### N ###
+>  
+> +  nbqa = lib.warn "nbqa has been moved to python3Packages.nbqa" python3Packages.nbqa; # Added 2024-09-20
 
-  1 package built successfully:
-
-- python311Packages.zulip-emoji-mapping
+I'll still keep the `lib.warn`, but I'll consider adding `toPythonApplication`.

@@ -1,49 +1,87 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] gromit-mpx: 1.6.0 -> 1.7.0, refactor
-Date: Sat, 21 Sep 2024 16:49:05 +0000
-Message-ID: <343538@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] gromit-mpx: format
+Date: Sat, 21 Sep 2024 16:49:06 +0000
+Message-ID: <343538.patch.f1ea39156891@nixpkgs.nixlore.dev>
+In-Reply-To: <343538@nixpkgs.nixlore.dev>
+References: <343538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343538/commits/f1ea391568911c59f9e52e9b3cd77f3860e6bd96
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Release: https://github.com/bk138/gromit-mpx/releases/tag/1.7.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/graphics/gromit-mpx/default.nix | 45 +++++++++++++++++-----
+ 1 file changed, 35 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343538
-base-commit: 927b67cdc004be8e72e02bf43ff206279b517c63
+diff --git a/pkgs/tools/graphics/gromit-mpx/default.nix b/pkgs/tools/graphics/gromit-mpx/default.nix
+index 433c11d95628..d5f7bb3ab7c3 100644
+--- a/pkgs/tools/graphics/gromit-mpx/default.nix
++++ b/pkgs/tools/graphics/gromit-mpx/default.nix
+@@ -1,7 +1,21 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, pkg-config
+-, gtk, glib, pcre, libappindicator, libpthreadstubs, xorg
+-, libxkbcommon, libepoxy, at-spi2-core, dbus, libdbusmenu
+-, wrapGAppsHook3
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  gtk,
++  glib,
++  pcre,
++  libappindicator,
++  libpthreadstubs,
++  xorg,
++  libxkbcommon,
++  libepoxy,
++  at-spi2-core,
++  dbus,
++  libdbusmenu,
++  wrapGAppsHook3,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -15,21 +29,32 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-olDQGw0qDWwXpqRopVoEPDXLRpFiiBo+/jiVeL7R6QA=";
+   };
+ 
+-  nativeBuildInputs = [ cmake pkg-config wrapGAppsHook3 ];
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    wrapGAppsHook3
++  ];
++
+   buildInputs = [
+-    gtk glib pcre libappindicator libpthreadstubs
+-    xorg.libXdmcp libxkbcommon libepoxy at-spi2-core
+-    dbus libdbusmenu
++    gtk
++    glib
++    pcre
++    libappindicator
++    libpthreadstubs
++    xorg.libXdmcp
++    libxkbcommon
++    libepoxy
++    at-spi2-core
++    dbus
++    libdbusmenu
+   ];
+ 
+   meta = with lib; {
+     description = "Desktop annotation tool";
+-
+     longDescription = ''
+       Gromit-MPX (GRaphics Over MIscellaneous Things) is a small tool
+       to make annotations on the screen.
+     '';
+-
+     homepage = "https://github.com/bk138/gromit-mpx";
+     maintainers = with maintainers; [ pjones ];
+     platforms = platforms.linux;

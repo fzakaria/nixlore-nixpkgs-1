@@ -1,17 +1,27 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "digitalrane" <digitalrane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.zstd: init at 0-unstable-2020-06-03
-Date: Sat, 21 Sep 2024 23:40:35 +0000
-Message-ID: <343489.rc1769673311@nixpkgs.nixlore.dev>
-In-Reply-To: <343489@nixpkgs.nixlore.dev>
-References: <343489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xen: remove `stubdomains` #TODO note
+Date: Sat, 21 Sep 2024 23:45:49 +0000
+Message-ID: <343111.rc1769673814@nixpkgs.nixlore.dev>
+In-Reply-To: <343111.rc1768572061@nixpkgs.nixlore.dev>
+References: <343111@nixpkgs.nixlore.dev> <343111.rc1768572061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343489#discussion_r1769673311
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343111#discussion_r1769673814
+X-GitHub-Login: digitalrane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/zstd/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/zstd/package.nix
+> diff --git a/pkgs/applications/virtualization/xen/generic/default.nix b/pkgs/applications/virtualization/xen/generic/default.nix
+> @@ -220,6 +235,56 @@ let
+> [...]
+> +    {
+> +      gmp = extFile "gmp" ".tar.bz2";
+> +      lwip = extFile "lwip" ".tar.gz";
+> +      newlib = extFile "newlib" ".tar.gz";
+> +      pciutils = extFile "pciutils" ".tar.bz2";
+> +      polarssl = extFile "polarssl" "-gpl.tgz";
+> +      tpm_emulator = extFile "tpm_emulator" ".tar.gz";
+> +      zlib = extFile "zlib" ".tar.gz";
 
-It would be good if you could first ask upstream if they want to add this package to MELPA.  If so, then we only need to maintain an override compiling .so in Nixpkgs.
+@SigmaSquadron - I agree that it makes sense to remove support for MiniOS stubdomains. I think it is added maintenance burden for a fairly niche use case, I'm not aware of these being used by any default functionality, especially in the "NixOS as Dom0" use case. I also think that @emilazy makes an excellent point around the additional security overhead of carrying this and making it available. If it were ever re-added I absolutely agree it should be marked  with `knownVulnerabilities`.

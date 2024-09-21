@@ -1,30 +1,21 @@
-From: "pritamguhalinux" <pritamguhalinux@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: cameractrls
-Date: Sat, 21 Sep 2024 09:59:23 +0000
-Message-ID: <343471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.zig-mode: replace program
+Date: Sat, 21 Sep 2024 10:00:42 +0000
+Message-ID: <343470.r2319705069@nixpkgs.nixlore.dev>
+In-Reply-To: <343470@nixpkgs.nixlore.dev>
+References: <343470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343471
-X-GitHub-Login: pritamguhalinux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343470#pullrequestreview-2319705069
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-**Metadata**
+LGTM, thanks!
 
-* homepage URL:
-* source URL:
-* license: mit, bsd, gpl2+ , ...
-* platforms: unix, linux, darwin, ...
+It builds successfully on my machine.  FYI, if the commit message starts with `emacsPackages.zig-mode:` our CI will build this package.
 
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/343471
+Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>

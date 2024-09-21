@@ -1,15 +1,20 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.69.168 -> 1.70.117
-Date: Sat, 21 Sep 2024 06:32:32 +0000
-Message-ID: <343144.merged.1726900352@nixpkgs.nixlore.dev>
-In-Reply-To: <343144@nixpkgs.nixlore.dev>
-References: <343144@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] brave: 1.69.168 -> 1.70.117
+Date: Sat, 21 Sep 2024 06:33:01 +0000
+Message-ID: <343436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343144
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343436
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 356c0c6647bce8711cf60a75082048c6f3f87f87.
+Bot-based backport to `release-24.05`, triggered by a label in #343144.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/343436
+base-commit: f038cd2fed91dfef60c20fea26e14cbaea3ac842

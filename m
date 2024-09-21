@@ -1,19 +1,35 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cvise: explicitly point to `clang-format`
-Date: Sat, 21 Sep 2024 20:32:54 +0000
-Message-ID: <343565.c2365312075@nixpkgs.nixlore.dev>
-In-Reply-To: <343565@nixpkgs.nixlore.dev>
-References: <343565@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_renpy:_8.2.1_=E2=86=92_8.3.2?=
+Date: Sat, 21 Sep 2024 20:35:10 +0000
+Message-ID: <343570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343565#issuecomment-2365312075
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343570
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 343565` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- Package name: renpy
+- Latest released version: 8.3.2
 
-  1 package built:
+- Current version on the unstable channel: 8.2.1.24030407
+- Current version on the stable/release channel: 8.2.1.24030407
 
-- cvise
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/343570

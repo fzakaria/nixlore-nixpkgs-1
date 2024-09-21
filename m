@@ -1,53 +1,40 @@
-From: "tr3foil" <tr3foil@users.noreply.github.com>
+From: "Carter Ison" <carter@isons.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemd: Fix path used by run0
-Date: Sat, 21 Sep 2024 19:40:39 +0000
-Message-ID: <343556@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd: Fix path used by run0
+Date: Sat, 21 Sep 2024 19:40:40 +0000
+Message-ID: <343556.patch.455563469a46@nixpkgs.nixlore.dev>
+In-Reply-To: <343556@nixpkgs.nixlore.dev>
+References: <343556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343556/commits/455563469a46d995ea2ad4a08dbd4b4a544781c5
 X-GitHub-Login: tr3foil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+This patch originally replaced the common '/usr/local/bin' and /usr/bin'
+paths with a nix store path containing just coreutils and systemd
+binaries. This change appends the nixos-specific
+'/run/current-system/sw/bin' paths to the nix store path.
 
-Systemd's run0 uses this path when executing. Often it works fine, but in some cases causes issues. A notable example is `run0 nixos-rebuild --switch --flake ./flake`, which will fail due to being unable to find `git`.
-
-Here I edited an existing patch. I really don't know what the standard way of going about that is, hence this being a draft.
-
-I also am by no means an expert. Since run0 is intended to be secure, I'd like a second opinion as well.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The paths are creating using the appropriate functions to include sbin
+only where appropriate.
 ---
+ ...-path-util.h-add-placeholder-for-DEFAULT_PATH_NORMAL.patch | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343556
-base-commit: e677e7056c2405f6c85cfc8f7a625e221b07fb02
+diff --git a/pkgs/os-specific/linux/systemd/0012-path-util.h-add-placeholder-for-DEFAULT_PATH_NORMAL.patch b/pkgs/os-specific/linux/systemd/0012-path-util.h-add-placeholder-for-DEFAULT_PATH_NORMAL.patch
+index b546c7eeb62e..4a34c341fc2b 100644
+--- a/pkgs/os-specific/linux/systemd/0012-path-util.h-add-placeholder-for-DEFAULT_PATH_NORMAL.patch
++++ b/pkgs/os-specific/linux/systemd/0012-path-util.h-add-placeholder-for-DEFAULT_PATH_NORMAL.patch
+@@ -19,8 +19,8 @@ index fcb3aa9399..b9e69cbf91 100644
+  
+ -#define DEFAULT_PATH_WITH_SBIN PATH_SPLIT_BIN("/usr/local/") ":" PATH_SPLIT_BIN("/usr/")
+ -#define DEFAULT_PATH_WITHOUT_SBIN PATH_MERGED_BIN("/usr/local/") ":" PATH_MERGED_BIN("/usr/")
+-+#define DEFAULT_PATH_WITH_SBIN "@defaultPathNormal@"
+-+#define DEFAULT_PATH_WITHOUT_SBIN DEFAULT_PATH_WITH_SBIN
+++#define DEFAULT_PATH_WITH_SBIN "@defaultPathNormal@:" PATH_SPLIT_BIN("/run/current-system/sw/")
+++#define DEFAULT_PATH_WITHOUT_SBIN "@defaultPathNormal@:" PATH_MERGED_BIN("/run/current-system/sw/")
+  
+ -#define DEFAULT_PATH_COMPAT PATH_SPLIT_BIN("/usr/local/") ":" PATH_SPLIT_BIN("/usr/") ":" PATH_SPLIT_BIN("/")
+ +#define DEFAULT_PATH_COMPAT DEFAULT_PATH_WITH_SBIN

@@ -1,17 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_46_=E2=86=92_47?=
-Date: Fri, 20 Sep 2024 14:24:28 +0000
-Message-ID: <333911.c2363861674@nixpkgs.nixlore.dev>
-In-Reply-To: <333911@nixpkgs.nixlore.dev>
-References: <333911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.notobuilder: init at 0-unstable-2024-08-03
+Date: Sat, 21 Sep 2024 14:32:54 +0000
+Message-ID: <333709.merged.1726929174@nixpkgs.nixlore.dev>
+In-Reply-To: <333709@nixpkgs.nixlore.dev>
+References: <333709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333911#issuecomment-2363861674
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333709
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/333911/commits/b214aa32b157a1e0b405289b134da7b9af4a0bd7
-
-Fixed the issues I was experiencing with kgx, thanks <3
+Merged into master as eca2693230fe59318102f3726d2da305312c04a4.

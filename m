@@ -1,38 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] texstudio: 4.8.2 -> 4.8.3
-Date: Sat, 21 Sep 2024 00:39:13 +0000
-Message-ID: <343390.patch.fa9140e51116@nixpkgs.nixlore.dev>
-In-Reply-To: <343390@nixpkgs.nixlore.dev>
-References: <343390@nixpkgs.nixlore.dev>
+Subject: Documentation: missing Xen Hypervisor chapter
+Date: Sat, 21 Sep 2024 00:39:43 +0000
+Message-ID: <343391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343390/commits/fa9140e51116668941846052b77dbd82ec1fed2a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343391
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/texstudio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Problem
 
-diff --git a/pkgs/applications/editors/texstudio/default.nix b/pkgs/applications/editors/texstudio/default.nix
-index f0bed0eb3863..ab91b668555d 100644
---- a/pkgs/applications/editors/texstudio/default.nix
-+++ b/pkgs/applications/editors/texstudio/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "texstudio";
--  version = "4.8.2";
-+  version = "4.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "texstudio-org";
-     repo = "texstudio";
-     rev = finalAttrs.version;
--    hash = "sha256-q6dy9CS8zxMlLC4M76t4RjYlMJyUG55Cb0KREyDfM78=";
-+    hash = "sha256-/8Y8hz/rqKc5yZ/pdfy6gikufoSx0au3niv2r7o5cRc=";
-   };
- 
-   nativeBuildInputs = [
+There is zero user-facing documentation for the Xen hypervisor on Nixpkgs. Of particular importance is documentation on how to set up networking interfaces, as the relevant options were removed in 24.11.
+
+## Proposal
+
+Three things:
+- [ ] Write a NixOS documentation chapter that defines how to enable the module and set up networking. In the future, this documentation chapter can be expanded to explain how to configure more advanced features of Xen, such as a nix-based declarative configuration syntax for `xl`. (Needs #363388)
+- [x] Write a Wiki page with step-by-step instructions that teaches the user how to get from a normal installation to a full NixOS dom0...
+    - [ ]  ...with accompanying NixOS domUs.
+
+## Checklist
+
+- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [x] checked [open documentation issues] for possible duplicates
+- [x] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/343391

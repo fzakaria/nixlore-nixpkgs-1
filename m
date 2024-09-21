@@ -1,27 +1,55 @@
-From: "vringar" <vringar@users.noreply.github.com>
+From: "fnune" <fnune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghidra: add findcrypt extension
-Date: Sat, 21 Sep 2024 09:02:34 +0000
-Message-ID: <343256.rc1769514440@nixpkgs.nixlore.dev>
-In-Reply-To: <343256.patch.a8fe9a45aebc@nixpkgs.nixlore.dev>
-References: <343256@nixpkgs.nixlore.dev> <343256.patch.a8fe9a45aebc@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kdeApplications.koi: init at 0.3.1
+Date: Sat, 21 Sep 2024 09:02:51 +0000
+Message-ID: <343462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343256#discussion_r1769514440
-X-GitHub-Login: vringar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343462
+X-GitHub-Login: fnune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/ghidra/extensions/findcrypt/default.nix b/pkgs/tools/security/ghidra/extensions/findcrypt/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +buildGhidraExtension {
-> +  pname = "findcrypt";
-> +  inherit version;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "antoniovazquezblanco";
-> +    repo = "GhidraFindcrypt";
-> +    rev = "v${version}";
+## Description of changes
 
-Iirc I was told that the Rev should be a string literal. I think this is related to the auto update bot that generates PRs when a new version gets released.
+![image](https://github.com/user-attachments/assets/9544e338-455b-4c10-9cfa-c6d59a72ec0d)
+
+[Koi](https://github.com/baduhai/Koi) is a scheduling theme switcher for KDE that I have been using on Plasma 6 for the last few days. It has been working great for me, and I was originally looking for it within `nixpkgs`, but couldn't find it, so here it is.
+
+This is the derivation I have been testing it with: https://github.com/fnune/home.nix/commit/7edb3f60a8ee767268ac2a9915f8720d745802f0
+
+I have also been running it from my own development fork of `nixpkgs` using the same code I'm submitting here.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/343462
+base-commit: a2fe2c872a0e44dee977163ec05f3c1d2aa0fd39

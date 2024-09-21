@@ -1,27 +1,19 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_gle:_3.1.0_=E2=86=92_3.1.2?=
-Date: Sat, 21 Sep 2024 08:22:19 +0000
-Message-ID: <343448.rc1769508816@nixpkgs.nixlore.dev>
-In-Reply-To: <343448.rc1769508721@nixpkgs.nixlore.dev>
-References: <343448@nixpkgs.nixlore.dev> <343448.rc1769508721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm_9: 9.10.0 -> 9.12.0
+Date: Sat, 21 Sep 2024 08:24:49 +0000
+Message-ID: <343323.r2319687750@nixpkgs.nixlore.dev>
+In-Reply-To: <343323@nixpkgs.nixlore.dev>
+References: <343323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343448#discussion_r1769508816
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343323#pullrequestreview-2319687750
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gle/default.nix b/pkgs/development/libraries/gle/default.nix
-> @@ -27,12 +28,15 @@ stdenv.mkDerivation rec {
-> [...]
-> +  ];
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "linas";
-> +    repo = "glextrusion";
-> +    rev = "refs/tags/${pname}-${version}";
-> +    sha256 = "sha256-yvCu0EOwxOMN6upeHX+C2sIz1YVjjB/320g+Mf24S6g=";
->    };
+Approved.
 
-Remained in place relative to inputs, wasn't moved
+I have rebuilt `vencord.pnpmDeps` and `vesktop.pnpmDeps` with this PR. Both still produce the same hashes
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

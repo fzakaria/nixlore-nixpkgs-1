@@ -1,20 +1,32 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "bobby3605" <sonic921150@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-24.05] glslang: build shared libraries
-Date: Sat, 21 Sep 2024 07:16:51 +0000
-Message-ID: <343442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glslang: build shared libraries shared libraries are required for some of the c++ api classes such as TShader
+Date: Sat, 21 Sep 2024 07:16:52 +0000
+Message-ID: <343442.patch.7e3418fdbdc7@nixpkgs.nixlore.dev>
+In-Reply-To: <343442@nixpkgs.nixlore.dev>
+References: <343442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343442/commits/7e3418fdbdc707591541b87934eb5bababcffd0d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-24.05`, triggered by a label in #342459.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit c3948c21ef00fbf8ef02f3c2922e84ba72e8a62b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/343442
-base-commit: 8f85488188571295f0bd1bdf931ea268b63a3981
+ pkgs/development/compilers/glslang/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/compilers/glslang/default.nix b/pkgs/development/compilers/glslang/default.nix
+index 91dfb296318c..e61c4f604644 100644
+--- a/pkgs/development/compilers/glslang/default.nix
++++ b/pkgs/development/compilers/glslang/default.nix
+@@ -26,6 +26,8 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ cmake python3 bison jq ];
+ 
++  cmakeFlags = [ "-DBUILD_SHARED_LIBS=ON" ];
++
+   postPatch = ''
+     cp --no-preserve=mode -r "${spirv-tools.src}" External/spirv-tools
+     ln -s "${spirv-headers.src}" External/spirv-tools/external/spirv-headers

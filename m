@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "aos" <aos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] asciinema: adopt and "update"
-Date: Sat, 21 Sep 2024 16:29:36 +0000
-Message-ID: <342425.c2365244973@nixpkgs.nixlore.dev>
-In-Reply-To: <342425@nixpkgs.nixlore.dev>
-References: <342425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raffi: 0.4.0 -> 0.5.1
+Date: Sat, 21 Sep 2024 17:17:56 +0000
+Message-ID: <342392.rc1769618486@nixpkgs.nixlore.dev>
+In-Reply-To: <342392.rc1763321712@nixpkgs.nixlore.dev>
+References: <342392@nixpkgs.nixlore.dev> <342392.rc1763321712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342425#issuecomment-2365244973
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342392#discussion_r1769618486
+X-GitHub-Login: aos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ra/raffi/package.nix b/pkgs/by-name/ra/raffi/package.nix
+> @@ -8,16 +8,16 @@
+>  
+>  rustPlatform.buildRustPackage rec {
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4598
+I created a separate PR using `meta.broken`: https://github.com/NixOS/nixpkgs/pull/342604 Feel free to choose either this one or that one.

@@ -1,51 +1,53 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/darkhttpd: remove `with lib;`
-Date: Sat, 21 Sep 2024 07:16:31 +0000
-Message-ID: <343441@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/darkhttpd: remove `with lib;`
+Date: Sat, 21 Sep 2024 07:16:32 +0000
+Message-ID: <343441.patch.84b8922e8232@nixpkgs.nixlore.dev>
+In-Reply-To: <343441@nixpkgs.nixlore.dev>
+References: <343441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343441/commits/84b8922e82327a638a828fb585e27206c2539edc
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Tracking issue:
-
-* #208242
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/web-servers/darkhttpd.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343441
-base-commit: 8343d846ef68d464977b8c7a9bd31aecf9e76329
+diff --git a/nixos/modules/services/web-servers/darkhttpd.nix b/nixos/modules/services/web-servers/darkhttpd.nix
+index f6b693139a1e..ab647b11de5d 100644
+--- a/nixos/modules/services/web-servers/darkhttpd.nix
++++ b/nixos/modules/services/web-servers/darkhttpd.nix
+@@ -1,11 +1,11 @@
+ { config, lib, pkgs, ... }:
+ 
+-with lib;
+-
+ let
++  inherit (lib) mkIf mkOption optional;
++  inherit (lib.types) path bool listOf str port;
+   cfg = config.services.darkhttpd;
+ 
+-  args = concatStringsSep " " ([
++  args = lib.concatStringsSep " " ([
+     cfg.rootDir
+     "--port ${toString cfg.port}"
+     "--addr ${cfg.address}"
+@@ -14,12 +14,12 @@ let
+     ++ optional config.networking.enableIPv6 "--ipv6");
+ 
+ in {
+-  options.services.darkhttpd = with types; {
+-    enable = mkEnableOption "DarkHTTPd web server";
++  options.services.darkhttpd = {
++    enable = lib.mkEnableOption "DarkHTTPd web server";
+ 
+     port = mkOption {
+       default = 80;
+-      type = types.port;
++      type = port;
+       description = ''
+         Port to listen on.
+         Pass 0 to let the system choose any free port for you.

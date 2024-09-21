@@ -1,17 +1,30 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "pritamguhalinux" <pritamguhalinux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blackfire: 2.28.11 -> 2.28.12
-Date: Sat, 21 Sep 2024 09:59:11 +0000
-Message-ID: <343449.r2319704916@nixpkgs.nixlore.dev>
-In-Reply-To: <343449@nixpkgs.nixlore.dev>
-References: <343449@nixpkgs.nixlore.dev>
+Subject: Package request: cameractrls
+Date: Sat, 21 Sep 2024 09:59:23 +0000
+Message-ID: <343471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343449#pullrequestreview-2319704916
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343471
+X-GitHub-Login: pritamguhalinux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Reviewed-by: shyim <shyim@users.noreply.github.com>
+**Metadata**
+
+* homepage URL:
+* source URL:
+* license: mit, bsd, gpl2+ , ...
+* platforms: unix, linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/343471

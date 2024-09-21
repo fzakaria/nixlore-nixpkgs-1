@@ -1,57 +1,103 @@
-From: "kwaa" <kwaa@users.noreply.github.com>
+From: =?utf-8?q?=E8=97=8D+85CD?= <50108258+kwaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cloud-utils: 0.32 -> 0.33
-Date: Sat, 21 Sep 2024 05:07:44 +0000
-Message-ID: <343424@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cloud-utils: 0.32 -> 0.33
+Date: Sat, 21 Sep 2024 05:07:45 +0000
+Message-ID: <343424.patch.6b72d38b8a37@nixpkgs.nixlore.dev>
+In-Reply-To: <343424@nixpkgs.nixlore.dev>
+References: <343424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343424/commits/6b72d38b8a3733d52d1e0d90cb2e771128809b6f
 X-GitHub-Login: kwaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Bump to `0.33`
-
-get the source code from GitHub instead of launchpad and set the `updateScript`, `description` and `homepage`.
-
-Tested:
-
-- [x] `nix build .#cloud-utils`
-- [x] `nixpkgs-review pr 343424`
-- [ ] ~~`nix-build nixos/release-combined.nix -A nixos.tests.ec2-nixops`~~ (too large)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/cloud-utils/default.nix | 52 ++++++++++++++++++-------
+ 1 file changed, 38 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343424
-base-commit: 58cc2f3abf8d7cd0735a0d093b9c15a41bcf4363
+diff --git a/pkgs/tools/misc/cloud-utils/default.nix b/pkgs/tools/misc/cloud-utils/default.nix
+index 32ef248ca854..294746ae9a36 100644
+--- a/pkgs/tools/misc/cloud-utils/default.nix
++++ b/pkgs/tools/misc/cloud-utils/default.nix
+@@ -1,26 +1,46 @@
+-{ lib, stdenv, fetchurl, makeWrapper
+-, gawk, gnused, util-linux, file
+-, wget, python3, qemu-utils
+-, e2fsprogs, cdrkit
+-, gptfdisk }:
+-
++{ lib
++, stdenv
++, fetchFromGitHub
++, gitUpdater
++, makeWrapper
++, gawk
++, gnused
++, util-linux
++, file
++, wget
++, python3
++, qemu-utils
++, e2fsprogs
++, cdrkit
++, gptfdisk
++}:
+ let
+   # according to https://packages.debian.org/sid/cloud-image-utils + https://packages.debian.org/sid/admin/cloud-guest-utils
+   guestDeps = [
+-    e2fsprogs gptfdisk gawk gnused util-linux
++    e2fsprogs
++    gptfdisk
++    gawk
++    gnused
++    util-linux
+   ];
+   binDeps = guestDeps ++ [
+-    wget file qemu-utils cdrkit
++    wget
++    file
++    qemu-utils
++    cdrkit
+   ];
+-in stdenv.mkDerivation rec {
++in
++stdenv.mkDerivation rec {
+   # NOTICE: if you bump this, make sure to run
+   # $ nix-build nixos/release-combined.nix -A nixos.tests.ec2-nixops
+   # growpart is needed in initrd in nixos/system/boot/grow-partition.nix
+   pname = "cloud-utils";
+-  version = "0.32";
+-  src = fetchurl {
+-    url = "https://launchpad.net/cloud-utils/trunk/${version}/+download/cloud-utils-${version}.tar.gz";
+-    sha256 = "0xxdi55lzw7j91zfajw7jhd2ilsqj2dy04i9brlk8j3pvb5ma8hk";
++  version = "0.33";
++  src = fetchFromGitHub {
++    owner = "canonical";
++    repo = "cloud-utils";
++    rev = "refs/tags/${version}";
++    hash = "sha256-YqfkmYclPZu6Mc2bFYxtiuH7uvfa3V4YlD0aHuKn1hw=";
+   };
+   nativeBuildInputs = [ makeWrapper ];
+   buildInputs = [ python3 ];
+@@ -29,7 +49,7 @@ in stdenv.mkDerivation rec {
+   # $guest output contains all executables needed for cloud-init and $out the rest + $guest
+   # This is similar to debian's package split into cloud-image-utils and cloud-guest-utils
+   # The reason is to reduce the closure size
+-  outputs = [ "out" "guest"];
++  outputs = [ "out" "guest" ];
+ 
+   postFixup = ''
+     moveToOutput bin/ec2metadata $guest
+@@ -48,7 +68,11 @@ in stdenv.mkDerivation rec {
+ 
+   dontBuild = true;
+ 
++  passthru.updateScript = gitUpdater { };
++
+   meta = with lib; {
++    description = "Useful set of utilities for interacting with a cloud";
++    homepage = "https://github.com/canonical/cloud-utils";
+     platforms = platforms.unix;
+     license = licenses.gpl3;
+   };

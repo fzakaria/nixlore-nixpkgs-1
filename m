@@ -1,27 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/tools: continue cleanup
-Date: Sat, 21 Sep 2024 16:31:58 +0000
-Message-ID: <343466.rc1769611992@nixpkgs.nixlore.dev>
-In-Reply-To: <343466.rc1769601503@nixpkgs.nixlore.dev>
-References: <343466@nixpkgs.nixlore.dev> <343466.rc1769601503@nixpkgs.nixlore.dev>
+Date: Sat, 21 Sep 2024 16:32:06 +0000
+Message-ID: <343466.merged.1726936326@nixpkgs.nixlore.dev>
+In-Reply-To: <343466@nixpkgs.nixlore.dev>
+References: <343466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343466#discussion_r1769611992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343466
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
-> @@ -44,23 +35,141 @@ let
-> [...]
-> +
-> +    {
-> +      imports =
-> +        [ # Include the results of the hardware scan.
-> +          ./hardware-configuration.nix
-> +        ];
-> +
-> +    $bootLoaderConfig
-
-What do you want to rewrite this to? We are also working on a replacement as well.
+Merged into master as 927b67cdc004be8e72e02bf43ff206279b517c63.

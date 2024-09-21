@@ -1,27 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libspng: fix cross compile
-Date: Sat, 21 Sep 2024 13:58:59 +0000
-Message-ID: <343426.rc1769567902@nixpkgs.nixlore.dev>
-In-Reply-To: <343426.rc1769524363@nixpkgs.nixlore.dev>
-References: <343426@nixpkgs.nixlore.dev> <343426.rc1769524363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aldente: 1.28.2 -> 1.28.4
+Date: Sat, 21 Sep 2024 14:00:56 +0000
+Message-ID: <343497.r2319761032@nixpkgs.nixlore.dev>
+In-Reply-To: <343497@nixpkgs.nixlore.dev>
+References: <343497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343426#discussion_r1769567902
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343497#pullrequestreview-2319761032
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libspng/default.nix b/pkgs/development/libraries/libspng/default.nix
-> @@ -32,13 +32,15 @@ stdenv.mkDerivation rec {
-> [...]
->    nativeCheckInputs = [
->      cmake
-> -    libpng
->    ];
->  
->    buildInputs = [
->      zlib
-> +    libpng
+Approved.
 
-And you need to add the error message to the  commit message
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

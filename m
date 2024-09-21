@@ -1,27 +1,15 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libspng: fix cross compile
-Date: Sat, 21 Sep 2024 19:57:04 +0000
-Message-ID: <343426.rc1769646187@nixpkgs.nixlore.dev>
-In-Reply-To: <343426.rc1769524363@nixpkgs.nixlore.dev>
-References: <343426@nixpkgs.nixlore.dev> <343426.rc1769524363@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: kabeljau (on Darwin)
+Date: Sat, 21 Sep 2024 20:00:42 +0000
+Message-ID: <343346.c2365304045@nixpkgs.nixlore.dev>
+In-Reply-To: <343346@nixpkgs.nixlore.dev>
+References: <343346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343426#discussion_r1769646187
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343346#issuecomment-2365304045
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libspng/default.nix b/pkgs/development/libraries/libspng/default.nix
-> @@ -32,13 +32,15 @@ stdenv.mkDerivation rec {
-> [...]
->    nativeCheckInputs = [
->      cmake
-> -    libpng
->    ];
->  
->    buildInputs = [
->      zlib
-> +    libpng
-
-Moving `libpng` to `checkInputs` results in the same error
+Is this really an Inkscape problem and not a this directory can't be created on darwin problem?

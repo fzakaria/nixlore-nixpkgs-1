@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] melonDS: 0.9.5-unstable-2024-09-06 -> 0.9.5-unstable-2024-09-18
-Date: Sat, 21 Sep 2024 23:32:46 +0000
-Message-ID: <343554.c2365360310@nixpkgs.nixlore.dev>
-In-Reply-To: <343554@nixpkgs.nixlore.dev>
-References: <343554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghorg: 1.9.13 -> 1.10.0
+Date: Sat, 21 Sep 2024 23:35:13 +0000
+Message-ID: <343493.merged.1726961713@nixpkgs.nixlore.dev>
+In-Reply-To: <343493@nixpkgs.nixlore.dev>
+References: <343493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343554#issuecomment-2365360310
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343493
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as 03c27dcc056348c41bfe755abfbe9737b86f6c96.

@@ -1,30 +1,85 @@
-From: "MatrixManAtYrService" <MatrixManAtYrService@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pre-commit: fix import bug for built-in hooks
-Date: Sat, 21 Sep 2024 22:15:06 +0000
-Message-ID: <342436.c2365338292@nixpkgs.nixlore.dev>
-In-Reply-To: <342436@nixpkgs.nixlore.dev>
-References: <342436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/{assertions,warnings}: implement as tree-like attrs
+Date: Sat, 21 Sep 2024 23:10:23 +0000
+Message-ID: <342372.c2365351805@nixpkgs.nixlore.dev>
+In-Reply-To: <342372@nixpkgs.nixlore.dev>
+References: <342372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342436#issuecomment-2365338292
-X-GitHub-Login: MatrixManAtYrService
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342372#issuecomment-2365351805
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that at a casual glance, most would classify pre-commit as an application and not a library.  I did, which is why in https://github.com/NixOS/nixpkgs/pull/235123 I prevented it from propagating its build inputs since I had no reason to import them and they were interfering with other python libraries in the same environment.
+ofborg seems to fail due to an assertion message that is now being evaluated eagerly. It is building `nixos-vm`, which causes the failure.
 
-@phaer I believe the PRs you linked are trying to do for python applications *in general* what that PR does specifically for pre-commit.
+```
+$ nix-instantiate --arg nixpkgs ./. ./pkgs/top-level/release.nix -A unstable
 
-But pre-commit is a bit strange because there are a few cases where it tries to import parts of itself in a subprocess.  These cases are listed as [meta hooks](https://github.com/pre-commit/pre-commit/tree/main/pre_commit/meta_hooks), but they're configured to run via the `system` language.   https://github.com/NixOS/nixpkgs/pull/235123 cleaned up the environment known to `system` such that pre-commit could not find itself, which broke the meta hooks (shame on me for not noticing, I wasn't using them).
+...
 
-Here I am indeed
-> patching an extra feature in upstream software to work around long-standing quirks of nixpkgs python handling
+… while evaluating definitions from `/home/h7x4/nixpkgs/nixos/modules/misc/nixpkgs.nix':
 
-and I agree that it's regrettable that it has to exist at all.  But I think the change that it makes is sensible.  It adds a `meta` language which corresponds with the meta hooks so that they can be run with a non-cleaned-up PYTHONPATH. Meanwhile, the system hooks continue to be run in an environment without pre-commit's build dependencies.
+… while evaluating the option `nixpkgs.localSystem':
 
-I think it's fairly robust because any new meta hooks that are later added to pre-commit are likely show up [here](https://github.com/pre-commit/pre-commit/blob/de8590064e181c0ad45d318a0c80db605bf62a60/pre_commit/clientlib.py#L239) which means that they'll get the patched language type automatically.
+… while evaluating the option `nixpkgs.system':
+```
 
-As for system hooks... they end up with `PATH` and `PYTHONPATH` as they're collected via the `pre-commit` wrapper script.  I think that's pretty authentic to the meaning of `system`.  It's everything that was lying around when the command was invoked. I don't think this is likely to break them.  It would've broken them if they were relying on pre-commit's python dependencies, but https://github.com/NixOS/nixpkgs/pull/235123 already removed those (oops).
+`nixosExpectedSystem` (due to `config.nixpkgs.localSystem.config`) here causes the failure.
 
-I'm happy to add a document or a warning somewhere if we think it's warranted, but I would need a bit of guidance about where to put it.
+```nix
+# nixos/modules/misc/nixpkgs.nix:354
+let
+  nixosExpectedSystem =
+    if config.nixpkgs.crossSystem != null
+    then config.nixpkgs.crossSystem.system or (lib.systems.parse.doubleFromSystem (lib.systems.parse.mkSystemFromString config.nixpkgs.crossSystem.config))
+    else config.nixpkgs.localSystem.system or (lib.systems.parse.doubleFromSystem (lib.systems.parse.mkSystemFromString config.nixpkgs.localSystem.config));
+  nixosOption =
+    if config.nixpkgs.crossSystem != null
+    then "nixpkgs.crossSystem"
+    else "nixpkgs.localSystem";
+  pkgsSystem = finalPkgs.stdenv.targetPlatform.system;
+in {
+  assertion = constructedByMe -> !hasPlatform -> nixosExpectedSystem == pkgsSystem;
+  message = "The NixOS nixpkgs.pkgs option was set to a Nixpkgs invocation that compiles to target system ${pkgsSystem} but NixOS was configured for system ${nixosExpectedSystem} via NixOS option ${nixosOption}. The NixOS system settings must match the Nixpkgs target system.";
+}
+```
+
+Eventually leading to triggering the `throw` in `nixpkgs.system`
+
+```nix
+# nixos/modules/misc/nixpkgs.nix:283
+system = lib.mkOption {
+  type = lib.types.str;
+  example = "i686-linux";
+  default =
+    if opt.hostPlatform.isDefined
+    then
+      throw ''
+        Neither ${opt.system} nor any other option in nixpkgs.* is meant
+        to be read by modules and configurations.
+        Use pkgs.stdenv.hostPlatform instead.
+      ''
+    else
+      throw ''
+        Neither ${opt.hostPlatform} nor the legacy option ${opt.system} has been set.
+        You can set ${opt.hostPlatform} in hardware-configuration.nix by re-running
+        a recent version of nixos-generate-config.
+        The option ${opt.system} is still fully supported for NixOS 22.05 interoperability,
+        but will be deprecated in the future, so we recommend to set ${opt.hostPlatform}.
+      '';
+  defaultText = lib.literalMD ''
+    Traditionally `builtins.currentSystem`, but unset when invoking NixOS through `lib.nixosSystem`.
+  '';
+  ...
+};
+```
+
+Sorry to ping you about this @roberth, but I could really use some help to decide how to go about this. I currently see 3 possible solutions:
+
+- Rewrite the assertion message or somehow should rewrite `nixosExpectedSystem` to not refer to `nixpkgs.system` (not sure where to start, or whether this even inherently makes sense)
+- Add a `lazy` bool option to `assertion`/`warning` to allow for disabling type checking/eval of `message`
+- Disable this part of the eval test or somehow modify it to set `nixpkgs.system` so it doesn't throw (however, I'm not sure what implications this has, but it doesn't seem very desirable).
+
+I've verified that the command (and then probably also ofborg) evaluates completely if I remove `${nixosExpectedSystem}` from the message.

@@ -1,31 +1,48 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] python312Packages.ncclient: fix missing dependency after paramiko changes
-Date: Sat, 21 Sep 2024 04:29:01 +0000
-Message-ID: <343421.patch.beff13896ba9@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python312Packages.sshtunnel: fix missing dependency after paramiko changes, set pyproject = true
+Date: Sat, 21 Sep 2024 04:29:02 +0000
+Message-ID: <343421.patch.90909568076a@nixpkgs.nixlore.dev>
 In-Reply-To: <343421@nixpkgs.nixlore.dev>
 References: <343421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343421/commits/beff13896ba9ed0d89cc67376ce625e4edc5f22b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343421/commits/90909568076a20e062c91fe60b5c6be50e10a625
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ncclient/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/sshtunnel/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ncclient/default.nix b/pkgs/development/python-modules/ncclient/default.nix
-index 11f3424083cb..8be90d3d9838 100644
---- a/pkgs/development/python-modules/ncclient/default.nix
-+++ b/pkgs/development/python-modules/ncclient/default.nix
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     paramiko
-     lxml
-     six
--  ];
-+  ] ++ paramiko.optional-dependencies.ed25519;
+diff --git a/pkgs/development/python-modules/sshtunnel/default.nix b/pkgs/development/python-modules/sshtunnel/default.nix
+index 1422b50c320d..ecb8e24d01a4 100644
+--- a/pkgs/development/python-modules/sshtunnel/default.nix
++++ b/pkgs/development/python-modules/sshtunnel/default.nix
+@@ -5,19 +5,22 @@
+   paramiko,
+   pytestCheckHook,
+   mock,
++  setuptools,
+ }:
  
-   nativeCheckInputs = [ pytestCheckHook ];
+ buildPythonPackage rec {
+-  version = "0.4.0";
+-  format = "setuptools";
+   pname = "sshtunnel";
++  version = "0.4.0";
++  pyproject = true;
  
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-58sOp3Tbgb+RhE2yLecqQKro97D5u5ug9mbUdO9r+fw=";
+   };
+ 
+-  propagatedBuildInputs = [ paramiko ];
++  build-system = [ setuptools ];
++
++  dependencies = [ paramiko ] ++ paramiko.optional-dependencies.ed25519;
+ 
+   nativeCheckInputs = [
+     pytestCheckHook

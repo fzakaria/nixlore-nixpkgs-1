@@ -1,37 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-local: 0.19.0 -> 0.20.0
-Date: Sat, 21 Sep 2024 20:05:35 +0000
-Message-ID: <343560.patch.1011fb027003@nixpkgs.nixlore.dev>
-In-Reply-To: <343560@nixpkgs.nixlore.dev>
-References: <343560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.weatherflow4py: 1.0.6 -> 1.2.0
+Date: Sat, 21 Sep 2024 20:05:54 +0000
+Message-ID: <343559.c2365305434@nixpkgs.nixlore.dev>
+In-Reply-To: <343559@nixpkgs.nixlore.dev>
+References: <343559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343560/commits/1011fb027003ea62bb6ef73a5853680450c4b317
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343559#issuecomment-2365305434
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/terraform-local/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 343559` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/te/terraform-local/package.nix b/pkgs/by-name/te/terraform-local/package.nix
-index 62470b74704d..34f636cb9e55 100644
---- a/pkgs/by-name/te/terraform-local/package.nix
-+++ b/pkgs/by-name/te/terraform-local/package.nix
-@@ -5,12 +5,12 @@
- }:
- python3Packages.buildPythonApplication rec {
-   pname = "terraform_local";
--  version = "0.19.0";
-+  version = "0.20.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-0E11eaEhz1pwP9MBVilqioj92fZP7wjLJcR4no79n9s=";
-+    hash = "sha256-Lxx/gtjLufFZWzcvOiiSUUptM7JtFnigBN7DG+lhQxg=";
-   };
- 
-   build-system = with python3Packages; [ setuptools ];
+  5 packages built:
+
+- home-assistant-component-tests.weatherflow_cloud
+- python311Packages.weatherflow4py
+- python311Packages.weatherflow4py.dist
+- python312Packages.weatherflow4py
+- python312Packages.weatherflow4py.dist

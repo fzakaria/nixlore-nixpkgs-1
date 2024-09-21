@@ -1,17 +1,27 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xen: remove `stubdomains` #TODO note
-Date: Sat, 21 Sep 2024 14:42:37 +0000
-Message-ID: <343111.c2365212258@nixpkgs.nixlore.dev>
-In-Reply-To: <343111@nixpkgs.nixlore.dev>
-References: <343111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libspng: fix cross compile
+Date: Sat, 21 Sep 2024 14:43:11 +0000
+Message-ID: <343426.rc1769585227@nixpkgs.nixlore.dev>
+In-Reply-To: <343426.rc1769524363@nixpkgs.nixlore.dev>
+References: <343426@nixpkgs.nixlore.dev> <343426.rc1769524363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343111#issuecomment-2365212258
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343426#discussion_r1769585227
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyone interested in MiniOS may find this branch useful: https://github.com/SigmaSquadron/nixpkgs/tree/xen-stubdomains-legacy
+> diff --git a/pkgs/development/libraries/libspng/default.nix b/pkgs/development/libraries/libspng/default.nix
+> @@ -32,13 +32,15 @@ stdenv.mkDerivation rec {
+> [...]
+>    nativeCheckInputs = [
+>      cmake
+> -    libpng
+>    ];
+>  
+>    buildInputs = [
+>      zlib
+> +    libpng
 
-EDIT: This branch has since been removed, as Xen 4.2x has an improved stubdomain system.
+Updated to be more descriptive

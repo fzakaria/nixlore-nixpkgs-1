@@ -1,13 +1,13 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/siyuan: init module
-Date: Sat, 21 Sep 2024 12:29:44 +0000
-Message-ID: <323617.rc1769548813@nixpkgs.nixlore.dev>
-In-Reply-To: <323617.patch.069f13578d83@nixpkgs.nixlore.dev>
-References: <323617@nixpkgs.nixlore.dev> <323617.patch.069f13578d83@nixpkgs.nixlore.dev>
+Date: Sat, 21 Sep 2024 14:08:40 +0000
+Message-ID: <323617.rc1769574489@nixpkgs.nixlore.dev>
+In-Reply-To: <323617.rc1769548813@nixpkgs.nixlore.dev>
+References: <323617@nixpkgs.nixlore.dev> <323617.rc1769548813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323617#discussion_r1769548813
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323617#discussion_r1769574489
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    listenHost = mkOption {
 
-Is this used anywhere?
+Ah, no, indeed. I expected this to be parameterizable when calling `SiYuan-Kernel`, but I don't see anything...
+Am I missing anything, or can it only run on `localhost` (the default)?

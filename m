@@ -1,43 +1,52 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.lxmf: 0.5.2 -> 0.5.3
-Date: Sat, 21 Sep 2024 20:49:01 +0000
-Message-ID: <343577.patch.f4eea40635ec@nixpkgs.nixlore.dev>
-In-Reply-To: <343577@nixpkgs.nixlore.dev>
-References: <343577@nixpkgs.nixlore.dev>
+Subject: httpie-desktop: cannot log in github account (cannot handle pie:// url)
+Date: Sat, 21 Sep 2024 20:49:41 +0000
+Message-ID: <343578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343577/commits/f4eea40635ec109f7490b26d2c40a69d6a92d6ad
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343578
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/markqvist/lxmf/compare/refs/tags/0.5.2...0.5.3
+### Describe the bug
 
-Changelog: https://github.com/markqvist/LXMF/releases/tag/0.5.3
+HTTPie desktop cannot log in GitHub account because it does not handle pie:// url. Running `xdg-open pie://test` gets
+```console
+gio: pie://test: The specified location is not supported
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install and launch httpie-desktop
+2. Log in GitHub account. A webpage will be open.
+3. After authorizing, the browser sends a request to pie://auth. Nothing happens then after selecting using xdg-open to open it.
+
+### Expected behavior
+Logs in GitHub account.
+
+### Additional context
+Browser is Brave.
+
+### Notify maintainers
+
+@luftmensch-luftmensch
+
+### Metadata
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.111, NixOS, 24.05 (Uakari), 24.05.5197.944b2aea7f0a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(root): `"nixos-24.05, nixos-hardware, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
 ---
- pkgs/development/python-modules/lxmf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/lxmf/default.nix b/pkgs/development/python-modules/lxmf/default.nix
-index 0ed85923b693..cabfcea92cc3 100644
---- a/pkgs/development/python-modules/lxmf/default.nix
-+++ b/pkgs/development/python-modules/lxmf/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "lxmf";
--  version = "0.5.2";
-+  version = "0.5.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "markqvist";
-     repo = "lxmf";
-     rev = "refs/tags/${version}";
--    hash = "sha256-VUXKgAzz6kdCcMJHDIMx4sIj6dLqz+GHas2z6RFRSdA=";
-+    hash = "sha256-ccLWHjgxG/si08ie1F409FUmefuzVjNwcTt9Og4TU68=";
-   };
- 
-   build-system = [ setuptools ];
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/343578

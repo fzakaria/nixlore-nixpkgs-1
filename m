@@ -1,15 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Hentioe" <Hentioe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests: add postgresql wal2json test
-Date: Sat, 21 Sep 2024 11:27:22 +0000
-Message-ID: <315095.merged.1726918042@nixpkgs.nixlore.dev>
-In-Reply-To: <315095@nixpkgs.nixlore.dev>
-References: <315095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegram-desktop: add missing glib-networking dependency
+Date: Sat, 21 Sep 2024 17:07:23 +0000
+Message-ID: <315104.c2365255410@nixpkgs.nixlore.dev>
+In-Reply-To: <315104@nixpkgs.nixlore.dev>
+References: <315104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315095
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315104#issuecomment-2365255410
+X-GitHub-Login: Hentioe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 789562caae80c324cdd5377cfd2e612a446c66d4.
+I still had the "TLS support is not available" issue, which seemed to be due to the missing `GIO_MODULE_DIR` environment variable.
+
+When I started from the terminal and set this environment variable manually, the problem was solved. For example:
+
+```bash
+GIO_MODULE_DIR=/nix/store/38linv3kvivyvv4qg58ydv3nhjj1z628-glib-networking-2.80.0/lib/gio/modules telegram-desktop
+```
+
+Same as here: https://github.com/NixOS/nixpkgs/issues/72579#issuecomment-549046678

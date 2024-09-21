@@ -1,49 +1,126 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] envision-unwrapped: 0-unstable-2024-09-09 -> 0-unstable-2024-09-21
-Date: Sat, 21 Sep 2024 21:50:20 +0000
-Message-ID: <343591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] envision-unwrapped: 0-unstable-2024-09-09 -> 0-unstable-2024-09-21
+Date: Sat, 21 Sep 2024 21:50:21 +0000
+Message-ID: <343591.patch.908d864fe056@nixpkgs.nixlore.dev>
+In-Reply-To: <343591@nixpkgs.nixlore.dev>
+References: <343591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343591/commits/908d864fe0563d55897f7c5de591b6da69259769
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit 6c666cd5de2456fd63bea088b50ebd73fccba71e)
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../by-name/en/envision-unwrapped/package.nix | 100 ++++++++++++++++++
+ 1 file changed, 100 insertions(+)
+ create mode 100644 pkgs/by-name/en/envision-unwrapped/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343591
-base-commit: 10182eec1f68d1b1f9cd1efc10b0fa92bbdec988
+diff --git a/pkgs/by-name/en/envision-unwrapped/package.nix b/pkgs/by-name/en/envision-unwrapped/package.nix
+new file mode 100644
+index 000000000000..0f65731f8051
+--- /dev/null
++++ b/pkgs/by-name/en/envision-unwrapped/package.nix
+@@ -0,0 +1,100 @@
++{
++  appstream-glib,
++  cairo,
++  cargo,
++  desktop-file-utils,
++  fetchFromGitLab,
++  gdb,
++  gdk-pixbuf,
++  git,
++  glib,
++  gtk4,
++  gtksourceview5,
++  lib,
++  libadwaita,
++  libgit2,
++  libusb1,
++  meson,
++  ninja,
++  nix-update-script,
++  openssl,
++  openxr-loader,
++  pango,
++  pkg-config,
++  rustPlatform,
++  rustc,
++  stdenv,
++  vte-gtk4,
++  wrapGAppsHook4,
++  zlib,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "envision-unwrapped";
++  version = "0-unstable-2024-09-21";
++
++  src = fetchFromGitLab {
++    owner = "gabmus";
++    repo = "envision";
++    rev = "41e9af1676d3cfd458939a34b5c8b06d84c3f764";
++    hash = "sha256-qk9xlHWbkCRpve3SZMtq5ojfS2tRwyXsckqu7fs/Lm0=";
++  };
++
++  strictDeps = true;
++
++  cargoDeps = rustPlatform.importCargoLock {
++    lockFile = ./Cargo.lock;
++    outputHashes = {
++      "libmonado-rs-0.1.0" = "sha256-xztevBUaYBm5G3A0ZTb+3GV3g1IAU3SzfSS5BBqfp1Y=";
++      "openxr-0.18.0" = "sha256-ktkbhmExstkNJDYM/HYOwAwv3acex7P9SP0KMAOKhQk=";
++    };
++  };
++
++  nativeBuildInputs = [
++    appstream-glib
++    desktop-file-utils
++    cargo
++    git
++    meson
++    ninja
++    pkg-config
++    rustPlatform.cargoSetupHook
++    rustc
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    cairo
++    gdk-pixbuf
++    glib
++    gtk4
++    gtksourceview5
++    libadwaita
++    libgit2
++    libusb1
++    openssl
++    openxr-loader
++    pango
++    vte-gtk4
++    zlib
++  ];
++
++  postInstall = ''
++    wrapProgram $out/bin/envision \
++      --prefix PATH : "${lib.makeBinPath [ gdb ]}"
++  '';
++
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch=main" ]; };
++
++  meta = {
++    description = "UI for building, configuring and running Monado, the open source OpenXR runtime";
++    homepage = "https://gitlab.com/gabmus/envision";
++    license = lib.licenses.agpl3Only;
++    mainProgram = "envision";
++    maintainers = with lib.maintainers; [
++      pandapip1
++      Scrumplex
++    ];
++    platforms = lib.platforms.linux;
++  };
++})

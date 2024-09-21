@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python311Packages.triton` build failure on x86_64-linux as of `a4e8dd38`
-Date: Thu, 19 Sep 2024 05:03:51 +0000
-Message-ID: <280621.closed.1726722231@nixpkgs.nixlore.dev>
-In-Reply-To: <280621@nixpkgs.nixlore.dev>
-References: <280621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librdf_raptor2: unstable-2022-06-06 -> 2.0.16
+Date: Sat, 21 Sep 2024 07:33:19 +0000
+Message-ID: <280822.merged.1726903999@nixpkgs.nixlore.dev>
+In-Reply-To: <280822@nixpkgs.nixlore.dev>
+References: <280822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280621
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280822
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into staging as e29d735e792d8893eae0a85cad09b4a439183583.

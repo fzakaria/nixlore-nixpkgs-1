@@ -1,33 +1,30 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] python311Packages.furl: disable test for all python versions
-Date: Sat, 21 Sep 2024 04:28:22 +0000
-Message-ID: <343421.patch.222d7063940d@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] python3Packages.furl: add link to upstream issue
+Date: Sat, 21 Sep 2024 04:28:23 +0000
+Message-ID: <343421.patch.8f280f4cb8ed@nixpkgs.nixlore.dev>
 In-Reply-To: <343421@nixpkgs.nixlore.dev>
 References: <343421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343421/commits/222d7063940ddf7d60b86ad81d54663b4357254a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343421/commits/8f280f4cb8edc5f41305ca9221a8320eafff7f33
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/320020#discussion_r1772033439
-https://hydra.nixos.org/build/273770076/nixlog/2/tail
 ---
- pkgs/development/python-modules/furl/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/furl/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/furl/default.nix b/pkgs/development/python-modules/furl/default.nix
-index 4b4f81d1a2aa..4431e2c86867 100644
+index 4431e2c86867..8fcaeb27d04a 100644
 --- a/pkgs/development/python-modules/furl/default.nix
 +++ b/pkgs/development/python-modules/furl/default.nix
-@@ -36,7 +36,7 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
+@@ -38,6 +38,7 @@ buildPythonPackage rec {
  
--  disabledTests = lib.optionals (pythonAtLeast "3.12") [
-+  disabledTests = [
+   disabledTests = [
      # AssertionError: assert '//////path' == '////path'
++    # https://github.com/gruns/furl/issues/176
      "test_odd_urls"
    ];
+ 

@@ -1,19 +1,27 @@
-From: "mirkolenz" <mirkolenz@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Imhex darwin
-Date: Sat, 21 Sep 2024 04:49:00 +0000
-Message-ID: <330303.c2364999401@nixpkgs.nixlore.dev>
-In-Reply-To: <330303@nixpkgs.nixlore.dev>
-References: <330303@nixpkgs.nixlore.dev>
+Date: Sat, 21 Sep 2024 06:26:13 +0000
+Message-ID: <330303.rc1769487029@nixpkgs.nixlore.dev>
+In-Reply-To: <330303.patch.19c568f3871f@nixpkgs.nixlore.dev>
+References: <330303@nixpkgs.nixlore.dev> <330303.patch.19c568f3871f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330303#issuecomment-2364999401
-X-GitHub-Login: mirkolenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330303#discussion_r1769487029
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330303` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/im/imhex/package.nix b/pkgs/by-name/im/imhex/package.nix
+> @@ -46,20 +59,34 @@ stdenv.mkDerivation rec {
+> [...]
+> -    cmake
+> -    llvm
+> -    python3
+> -    perl
+> -    pkg-config
+> -    rsync
+> +  patches = [
+> +    (fetchpatch {
 
-  1 package built:
-
-- imhex
+A commit why this patch is necessary and whether it can be removed with the next or future update would be helpful.

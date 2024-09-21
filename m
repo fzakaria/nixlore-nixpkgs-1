@@ -1,71 +1,84 @@
 From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3.pkgs.textual-slider: init at 0.1.2
-Date: Sat, 21 Sep 2024 21:39:21 +0000
-Message-ID: <343585.patch.c645046b6a48@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3.pkgs.pyytlounge: init at 2.1.1
+Date: Sat, 21 Sep 2024 21:39:22 +0000
+Message-ID: <343585.patch.16f1a1b12c58@nixpkgs.nixlore.dev>
 In-Reply-To: <343585@nixpkgs.nixlore.dev>
 References: <343585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343585/commits/c645046b6a480aedade8f066ffd9bb93c087f233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343585/commits/16f1a1b12c5873498de11b5677ae3a3b61195bec
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/textual-slider/default.nix | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/textual-slider/default.nix
+ .../python-modules/pyytlounge/default.nix     | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyytlounge/default.nix
 
-diff --git a/pkgs/development/python-modules/textual-slider/default.nix b/pkgs/development/python-modules/textual-slider/default.nix
+diff --git a/pkgs/development/python-modules/pyytlounge/default.nix b/pkgs/development/python-modules/pyytlounge/default.nix
 new file mode 100644
-index 000000000000..1a6734a31462
+index 000000000000..2ec7c3255562
 --- /dev/null
-+++ b/pkgs/development/python-modules/textual-slider/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/pyytlounge/default.nix
+@@ -0,0 +1,45 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  setuptools,
-+  textual,
++  hatchling,
++  aiohttp,
++  pytest,
++  pytestCheckHook,
++  pytest-mock,
++  pytest-asyncio,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "textual-slider";
-+  version = "0.1.2";
++  pname = "pyytlounge";
++  version = "2.1.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "TomJGooding";
-+    repo = "textual-slider";
-+    rev = "91e64bafe3aa72f8d875e76b437d6af9320e039e";
-+    hash = "sha256-lwN7igiEB8uC9e7qBSVLuKCpF41+Ni7ZJ3cVK19cEY8=";
++    owner = "FabioGNR";
++    repo = "pyytlounge";
++    rev = "v${version}";
++    hash = "sha256-0QPa3EzOBv5fuw3FGgmoN4KiC4KHo1Z+Svjcneoe0pc=";
 +  };
 +
 +  pyproject = true;
 +
-+  build-system = [ setuptools ];
++  doCheck = true;
 +
-+  dependencies = [ textual ];
++  build-system = [ hatchling ];
++
++  dependencies = [ aiohttp ];
++
++  nativeCheckInputs = [
++    pytest
++    pytestCheckHook
++    pytest-mock
++    pytest-asyncio
++  ];
 +
 +  meta = with lib; {
-+    description = "Textual widget for a simple slider";
-+    homepage = "https://github.com/TomJGooding/textual-slider";
++    description = "Python YouTube Lounge API";
++    homepage = "https://github.com/FabioGNR/pyytlounge";
 +    license = licenses.gpl3Only;
 +    maintainers = [ maintainers.lukegb ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a9231aecd6e8..dc4a98c30ab6 100644
+index dc4a98c30ab6..a963b83d6dae 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15411,6 +15411,8 @@ self: super: with self; {
+@@ -13123,6 +13123,8 @@ self: super: with self; {
  
-   textual-dev = callPackage ../development/python-modules/textual-dev { };
+   pyyardian = callPackage ../development/python-modules/pyyardian { };
  
-+  textual-slider = callPackage ../development/python-modules/textual-slider { };
++  pyytlounge = callPackage ../development/python-modules/pyytlounge { };
 +
-   textual-universal-directorytree = callPackage ../development/python-modules/textual-universal-directorytree { };
+   pyzabbix = callPackage ../development/python-modules/pyzabbix { };
  
-   testbook = callPackage ../development/python-modules/testbook { };
+   pyzerproc = callPackage ../development/python-modules/pyzerproc { };

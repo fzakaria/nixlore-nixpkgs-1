@@ -1,31 +1,27 @@
-From: "BonusPlay" <BonusPlay@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghidra: add findcrypt extension
-Date: Sat, 21 Sep 2024 15:32:44 +0000
-Message-ID: <343256.rc1769601020@nixpkgs.nixlore.dev>
-In-Reply-To: <343256.rc1769514440@nixpkgs.nixlore.dev>
-References: <343256@nixpkgs.nixlore.dev> <343256.rc1769514440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tsukimi: init at 0.12.2
+Date: Sat, 21 Sep 2024 15:32:47 +0000
+Message-ID: <343517.rc1769601042@nixpkgs.nixlore.dev>
+In-Reply-To: <343517.rc1769600279@nixpkgs.nixlore.dev>
+References: <343517@nixpkgs.nixlore.dev> <343517.rc1769600279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343256#discussion_r1769601020
-X-GitHub-Login: BonusPlay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343517#discussion_r1769601042
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/ghidra/extensions/findcrypt/default.nix b/pkgs/tools/security/ghidra/extensions/findcrypt/default.nix
-> @@ -0,0 +1,28 @@
+> diff --git a/pkgs/by-name/ts/tsukimi/package.nix b/pkgs/by-name/ts/tsukimi/package.nix
+> @@ -0,0 +1,113 @@
 > [...]
-> +buildGhidraExtension {
-> +  pname = "findcrypt";
-> +  inherit version;
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "antoniovazquezblanco";
-> +    repo = "GhidraFindcrypt";
-> +    rev = "v${version}";
+> +  meta = with pkgs.lib; {
+> +    description = "A simple third-party Emby client";
+> +    homepage = "https://github.com/tsukinaha/tsukimi";
+> +    license = licenses.gpl3Plus;
+> +    platforms = platforms.linux;
+> +    maintainers = with lib.maintainers; [ merrkry ];
+> +  };
 
-```
-$ grep -Rni rev | grep -Rni '${version}' | wc -l
-25517
-```
-I'm pretty sure this pattern is pretty common...
+I forgot to check if others had reviewed it before submitting, sorry, Aleksanaa-san's review has similar request changes, so please use that.

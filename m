@@ -1,43 +1,15 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] Revert "python312Packages.docker: fix tests"
-Date: Sat, 21 Sep 2024 04:29:04 +0000
-Message-ID: <343421.patch.7ab47b15138c@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] Merge master into staging-next
+Date: Sat, 21 Sep 2024 04:29:05 +0000
+Message-ID: <343421.patch.d7d44ff4988e@nixpkgs.nixlore.dev>
 In-Reply-To: <343421@nixpkgs.nixlore.dev>
 References: <343421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343421/commits/7ab47b15138cdb0e486813e6266404fb7ebc2625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343421/commits/d7d44ff4988e2cc605fee61dbc23ff7edf219a27
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 3bd454d384bc98193567d000666314875528c061.
----
- pkgs/development/python-modules/docker/default.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
-
-diff --git a/pkgs/development/python-modules/docker/default.nix b/pkgs/development/python-modules/docker/default.nix
-index 69bba263a3d9..bcc56c0259f4 100644
---- a/pkgs/development/python-modules/docker/default.nix
-+++ b/pkgs/development/python-modules/docker/default.nix
-@@ -16,7 +16,6 @@
- 
-   # optional-dependencies
-   paramiko,
--  pynacl,  # optional in paramiko, required here
-   websocket-client,
- 
-   # tests
-@@ -58,10 +57,7 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     pytestCheckHook
--    paramiko
--    pynacl
--    websocket-client
--  ];
-+  ] ++ lib.flatten (lib.attrValues optional-dependencies);
- 
-   pytestFlagsArray = [ "tests/unit" ];
- 
+[nixlore: commit d7d44ff4988e2cc605fee61dbc23ff7edf219a27 is a merge and has no patch of its own.]

@@ -1,20 +1,56 @@
-From: "BonusPlay" <BonusPlay@users.noreply.github.com>
+From: "Duckle29" <Duckle29@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghidra: add findcrypt extension
-Date: Sat, 21 Sep 2024 18:58:42 +0000
-Message-ID: <343256.c2365288483@nixpkgs.nixlore.dev>
-In-Reply-To: <343256@nixpkgs.nixlore.dev>
-References: <343256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] thelounge: 4.4.1 -> 4.4.3
+Date: Sat, 21 Sep 2024 19:02:08 +0000
+Message-ID: <343550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343256#issuecomment-2365288483
-X-GitHub-Login: BonusPlay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343550
+X-GitHub-Login: Duckle29
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, apparently something got lost somewhere in translation, the `sha256-FSRuZtVEErEo4z134XRSsYcIccs/F41R2ydnBy+992o=` hash is for the latest commit `4699bce02b1aafa85ee4a7ab96d5dcbf0d7cc7eb` from `main` branch. Honestly, I have no idea how this could have happened, as the derivation built correctly before:
-```
-$ nix-build -E "with import <nixpkgs> {}; callPackage ./ghidra-findcrypt.nix {}"
-/nix/store/x57w4yvacdqwzmw7hji3jr29fprmjwy0-findcrypt-11.0.3
-```
-I've updated this PR with correct hash for the `v3.0.1` release.
+## Description of changes
+Increased version to 4.4.3 which adds auto log culling.
+
+Had to pin python to 3.11, as distutil is removed in 3.12, and setuptools to nativebuildtools didn't seem to help.
+
+Changelog: https://github.com/thelounge/thelounge/releases/tag/v4.4.3
+
+## Things done
+
+It was tested via overrides.
+This is currently building and running
+https://github.com/Duckle29/NixOS-homeserver/blob/main/modules/thelounge.nix (this is pinning to 3.10, but recently also just tested with 3.11 and it works too)
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/343550
+base-commit: 07111496e5bd5bc31fb729183ef1520b6c6a5885

@@ -1,17 +1,27 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.xcode: add 15.0.1 and 16
-Date: Sat, 21 Sep 2024 13:58:45 +0000
-Message-ID: <343216.r2319759750@nixpkgs.nixlore.dev>
-In-Reply-To: <343216@nixpkgs.nixlore.dev>
-References: <343216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libspng: fix cross compile
+Date: Sat, 21 Sep 2024 13:58:59 +0000
+Message-ID: <343426.rc1769567902@nixpkgs.nixlore.dev>
+In-Reply-To: <343426.rc1769524363@nixpkgs.nixlore.dev>
+References: <343426@nixpkgs.nixlore.dev> <343426.rc1769524363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343216#pullrequestreview-2319759750
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343426#discussion_r1769567902
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/libspng/default.nix b/pkgs/development/libraries/libspng/default.nix
+> @@ -32,13 +32,15 @@ stdenv.mkDerivation rec {
+> [...]
+>    nativeCheckInputs = [
+>      cmake
+> -    libpng
+>    ];
+>  
+>    buildInputs = [
+>      zlib
+> +    libpng
 
-Reviewed-by: DimitarNestorov <DimitarNestorov@users.noreply.github.com>
+And you need to add the error message to the  commit message

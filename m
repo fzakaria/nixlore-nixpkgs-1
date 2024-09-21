@@ -1,15 +1,15 @@
-From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway-audio-idle-inhibit: unstable-2023-08-09 -> 0.1.2
-Date: Sat, 21 Sep 2024 17:16:03 +0000
-Message-ID: <343530.c2365258013@nixpkgs.nixlore.dev>
-In-Reply-To: <343530@nixpkgs.nixlore.dev>
-References: <343530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ladybird: 0-unstable-2024-09-08 -> 0-unstable-2024-09-21 (and skia)
+Date: Sat, 21 Sep 2024 17:17:15 +0000
+Message-ID: <343535.c2365258401@nixpkgs.nixlore.dev>
+In-Reply-To: <343535@nixpkgs.nixlore.dev>
+References: <343535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343530#issuecomment-2365258013
-X-GitHub-Login: rafaelrc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343535#issuecomment-2365258401
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Looks more usable than the first time, I checked.

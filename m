@@ -2,14 +2,14 @@ From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kabeljau: Disable on Darwin
 Date: Sat, 21 Sep 2024 22:29:57 +0000
-Message-ID: <343347.c2365341755@nixpkgs.nixlore.dev>
+Message-ID: <343347.closed.1726957797@nixpkgs.nixlore.dev>
 In-Reply-To: <343347@nixpkgs.nixlore.dev>
 References: <343347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343347#issuecomment-2365341755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343347
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing per @viraptor
+Closed without merging.

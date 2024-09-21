@@ -1,47 +1,88 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python312Packages.python-socks: 2.4.4 -> 2.5.1, python312Packages.asyncwhois: 1.1.4 -> 1.1.5
-Date: Sat, 21 Sep 2024 20:41:51 +0000
-Message-ID: <343573@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python312Packages.python-socks: 2.4.4 -> 2.5.1
+Date: Sat, 21 Sep 2024 20:41:52 +0000
+Message-ID: <343573.patch.90adfb5a903d@nixpkgs.nixlore.dev>
+In-Reply-To: <343573@nixpkgs.nixlore.dev>
+References: <343573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343573/commits/90adfb5a903d93c7aa5b41064c5be40a59052ab6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: https://github.com/romis2012/python-socks/compare/refs/tags/v2.4.4...v2.5.1
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/romis2012/python-socks/releases/tag/v2.5.1
 ---
+ .../python-modules/python-socks/default.nix   | 26 +++++++++++--------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343573
-base-commit: 757af60317783eb99089921e3f3855d3337b4138
+diff --git a/pkgs/development/python-modules/python-socks/default.nix b/pkgs/development/python-modules/python-socks/default.nix
+index 0796ea2b3c96..1fcb24b43074 100644
+--- a/pkgs/development/python-modules/python-socks/default.nix
++++ b/pkgs/development/python-modules/python-socks/default.nix
+@@ -10,6 +10,7 @@
+   pytest-trio,
+   pythonOlder,
+   pytestCheckHook,
++  setuptools,
+   trio,
+   trustme,
+   yarl,
+@@ -17,10 +18,10 @@
+ 
+ buildPythonPackage rec {
+   pname = "python-socks";
+-  version = "2.4.4";
+-  format = "setuptools";
++  version = "2.5.1";
++  pyproject = true;
+ 
+-  disabled = pythonOlder "3.6.2";
++  disabled = pythonOlder "3.7";
+ 
+   __darwinAllowLocalNetworking = true;
+ 
+@@ -28,16 +29,17 @@ buildPythonPackage rec {
+     owner = "romis2012";
+     repo = "python-socks";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-c1fjSHi7LvaOeZwTOTSY/ZVr27/j03CdAra1PSa9Jt0=";
++    hash = "sha256-QPA7Ge1eJa5YxpD8OLAYkV7fvwgPxA5Z+OlyKr3F5Vg=";
+   };
+ 
+-  propagatedBuildInputs = [
+-    trio
+-    curio
+-    async-timeout
+-  ];
++  build-system = [ setuptools ];
+ 
+-  doCheck = false; # requires tiny_proxy module
++  optional-dependencies = {
++    anyio = [ anyio ];
++    asyncio = [ async-timeout ];
++    curio = [ curio ];
++    trio = [ trio ];
++  };
+ 
+   nativeCheckInputs = [
+     anyio
+@@ -49,12 +51,14 @@ buildPythonPackage rec {
+     yarl
+   ];
+ 
++  doCheck = false; # requires tiny_proxy module
++
+   pythonImportsCheck = [ "python_socks" ];
+ 
+   meta = with lib; {
+-    changelog = "https://github.com/romis2012/python-socks/releases/tag/v${version}";
+     description = "Core proxy client (SOCKS4, SOCKS5, HTTP) functionality for Python";
+     homepage = "https://github.com/romis2012/python-socks";
++    changelog = "https://github.com/romis2012/python-socks/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = [ ];
+   };

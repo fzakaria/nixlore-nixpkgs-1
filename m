@@ -1,88 +1,55 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nbd: remove `with lib;`
-Date: Sat, 21 Sep 2024 14:09:43 +0000
-Message-ID: <343506.patch.06791fce8f9e@nixpkgs.nixlore.dev>
-In-Reply-To: <343506@nixpkgs.nixlore.dev>
-References: <343506@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] writers: disable broken test (fsharp)
+Date: Sat, 21 Sep 2024 14:12:27 +0000
+Message-ID: <343507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343506/commits/06791fce8f9e5a461f1d3f67a6f7b3ac8303e090
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343507
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/nbd.nix | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+## Description of changes
 
-diff --git a/nixos/modules/services/networking/nbd.nix b/nixos/modules/services/networking/nbd.nix
-index e4a7bb1604f9..c2cf1612296a 100644
---- a/nixos/modules/services/networking/nbd.nix
-+++ b/nixos/modules/services/networking/nbd.nix
-@@ -1,8 +1,8 @@
- { config, lib, pkgs, ... }:
- 
--with lib;
--
- let
-+  inherit (lib) mkIf mkOption types optionalAttrs;
-+  inherit (lib.types) nullOr listOf str attrsOf submodule;
-   cfg = config.services.nbd;
-   iniFields = with types; attrsOf (oneOf [ bool int float str ]);
-   # The `[generic]` section must come before all the others in the
-@@ -19,12 +19,12 @@ let
-     }));
-   };
-   exportSections =
--    mapAttrs
-+    lib.mapAttrs
-       (_: { path, allowAddresses, extraOptions }:
-         extraOptions // {
-           exportname = path;
-         } // (optionalAttrs (allowAddresses != null) {
--          authfile = pkgs.writeText "authfile" (concatStringsSep "\n" allowAddresses);
-+          authfile = pkgs.writeText "authfile" (lib.concatStringsSep "\n" allowAddresses);
-         }))
-       cfg.server.exports;
-   serverConfig =
-@@ -33,9 +33,9 @@ let
-       ${lib.generators.toINI {} exportSections}
-     '';
-   splitLists =
--    partition
--      (path: hasPrefix "/dev/" path)
--      (mapAttrsToList (_: { path, ... }: path) cfg.server.exports);
-+    lib.partition
-+      (path: lib.hasPrefix "/dev/" path)
-+      (lib.mapAttrsToList (_: { path, ... }: path) cfg.server.exports);
-   allowedDevices = splitLists.right;
-   boundPaths = splitLists.wrong;
- in
-@@ -43,7 +43,7 @@ in
-   options = {
-     services.nbd = {
-       server = {
--        enable = mkEnableOption "the Network Block Device (nbd) server";
-+        enable = lib.mkEnableOption "the Network Block Device (nbd) server";
- 
-         listenPort = mkOption {
-           type = types.port;
-@@ -65,7 +65,7 @@ in
-         exports = mkOption {
-           description = "Files or block devices to make available over the network.";
-           default = { };
--          type = with types; attrsOf
-+          type = attrsOf
-             (submodule {
-               options = {
-                 path = mkOption {
-@@ -97,7 +97,7 @@ in
-         };
- 
-         listenAddress = mkOption {
--          type = with types; nullOr str;
-+          type = nullOr str;
-           description = "Address to listen on. If not specified, the server will listen on all interfaces.";
-           default = null;
-           example = "10.10.0.1";
+As noticed in #335969, `tests.writers.simple.fsharp` is currently broken on master. I tried to fix it, but unfortunately, I am unfamiliar with F#.
+
+If no one can provide a solution, I propose commenting out the test to prevent it from blocking further development of the writers.
+
+Hydra logs: https://hydra.nixos.org/build/272877892
+
+cc @moinessim @raphaelr, since they worked on the F# writer
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/343507
+base-commit: 4e5c217f4e50688e124d02c981c6788b621b00e8

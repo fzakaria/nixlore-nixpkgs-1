@@ -1,12 +1,12 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nbqa: move to python3Packages.nbqa
-Date: Sat, 21 Sep 2024 12:34:47 +0000
-Message-ID: <343376.rc1769549445@nixpkgs.nixlore.dev>
+Date: Sat, 21 Sep 2024 12:34:57 +0000
+Message-ID: <343376.rc1769549468@nixpkgs.nixlore.dev>
 In-Reply-To: <343376.rc1769461953@nixpkgs.nixlore.dev>
 References: <343376@nixpkgs.nixlore.dev> <343376.rc1769461953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343376#discussion_r1769549445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343376#discussion_r1769549468
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,41 +1,71 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.pysqueezebox: 0.8.1 -> 0.9.2
-Date: Sat, 21 Sep 2024 09:10:47 +0000
-Message-ID: <343464.patch.67830228e3ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.pysqueezebox: refactor
+Date: Sat, 21 Sep 2024 09:10:48 +0000
+Message-ID: <343464.patch.e5d8c15cbfce@nixpkgs.nixlore.dev>
 In-Reply-To: <343464@nixpkgs.nixlore.dev>
 References: <343464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343464/commits/67830228e3edad48eeb43174dd913908a5d03e15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343464/commits/e5d8c15cbfce36194e8516b633556cfe60e1d0b2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rajlaud/pysqueezebox/compare/refs/tags/v0.8.1...v0.9.2
 ---
- pkgs/development/python-modules/pysqueezebox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pysqueezebox/default.nix      | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pysqueezebox/default.nix b/pkgs/development/python-modules/pysqueezebox/default.nix
-index 9c485b2c0de5..7e518109291d 100644
+index 7e518109291d..06b755717601 100644
 --- a/pkgs/development/python-modules/pysqueezebox/default.nix
 +++ b/pkgs/development/python-modules/pysqueezebox/default.nix
-@@ -11,7 +11,7 @@
+@@ -1,29 +1,36 @@
+ {
+   lib,
+   aiohttp,
++  async-timeout,
+   buildPythonPackage,
+   fetchFromGitHub,
+   pytest-asyncio,
+   pytestCheckHook,
+   pythonAtLeast,
+   pythonOlder,
++  setuptools,
+ }:
  
  buildPythonPackage rec {
    pname = "pysqueezebox";
--  version = "0.8.1";
-+  version = "0.9.2";
-   format = "setuptools";
+   version = "0.9.2";
+-  format = "setuptools";
++  pyproject = true;
  
-   disabled = pythonOlder "3.6";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.10";
+ 
+   src = fetchFromGitHub {
      owner = "rajlaud";
-     repo = pname;
+-    repo = pname;
++    repo = "pysqueezebox";
      rev = "refs/tags/v${version}";
--    hash = "sha256-d+8/YyA6tTBxZpiR9pu/5K1v0FOiSrR7RZ7MMBwOzdA=";
-+    hash = "sha256-gHv1dSWU0erzesneodMhCR1LQYutpDVithZ5M1lgk3I=";
+     hash = "sha256-gHv1dSWU0erzesneodMhCR1LQYutpDVithZ5M1lgk3I=";
    };
  
-   propagatedBuildInputs = [ aiohttp ];
+-  propagatedBuildInputs = [ aiohttp ];
++  build-system = [ setuptools ];
++
++  dependencies = [
++    async-timeout
++    aiohttp
++  ];
+ 
+   nativeCheckInputs = [
+     pytest-asyncio
+@@ -45,6 +52,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Asynchronous library to control Logitech Media Server";
+     homepage = "https://github.com/rajlaud/pysqueezebox";
++    changelog = "https://github.com/rajlaud/pysqueezebox/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ nyanloutre ];
+   };

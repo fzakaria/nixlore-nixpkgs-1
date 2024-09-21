@@ -1,16 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: remove environment.noXlibs
-Date: Sat, 21 Sep 2024 06:59:10 +0000
-Message-ID: <341717.c2365034403@nixpkgs.nixlore.dev>
-In-Reply-To: <341717@nixpkgs.nixlore.dev>
-References: <341717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: deprecate latestCompatibleLinuxPackages
+Date: Sat, 21 Sep 2024 07:06:02 +0000
+Message-ID: <341596.c2365036479@nixpkgs.nixlore.dev>
+In-Reply-To: <341596@nixpkgs.nixlore.dev>
+References: <341596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341717#issuecomment-2365034403
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341596#issuecomment-2365036479
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On my system, the system is often rebuilding and doesn't always use the cache, so this setting doesn't affect that much.
-Besides, this parameter is convenient to use for creating a netboot image of system, where a minimum size is required, beyond which the system may stop booting.
+> Can I convince you to name the attribute `zfsLatestCompatibleKernelRollercoaster` instead, basically the trainings-wheel free version? I use it to build installer images and I want the latest kernel if possible to have better hardware support. Also newer kernel generally have less known security vulnerabilities because not everything gets backported.
+
+I actually, unironically, would love to have this available.

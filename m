@@ -1,32 +1,26 @@
-From: "james007tia" <james007tia@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: steam: DOTAUNDERLORS
-Date: Sat, 21 Sep 2024 21:55:09 +0000
-Message-ID: <343594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyopenweathermap: 0.1.1 -> 0.2.0
+Date: Sat, 21 Sep 2024 21:55:49 +0000
+Message-ID: <343589.c2365333325@nixpkgs.nixlore.dev>
+In-Reply-To: <343589@nixpkgs.nixlore.dev>
+References: <343589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343594
-X-GitHub-Login: james007tia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343589#issuecomment-2365333325
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 343589` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Dota underslords dont run in nixos  fix please 
+  1 package failed to build:
 
-**Metadata**
+- home-assistant-component-tests.openweathermap
 
-* homepage URL:
-* source URL:
-* license: mit, bsd, gpl2+ , ...
-* platforms: unix, linux, darwin, ...
+  4 packages built:
 
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/343594
+- python311Packages.pyopenweathermap
+- python311Packages.pyopenweathermap.dist
+- python312Packages.pyopenweathermap
+- python312Packages.pyopenweathermap.dist

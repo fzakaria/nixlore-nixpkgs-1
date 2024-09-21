@@ -1,40 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.uproot: 5.3.12 -> 5.4.0
-Date: Sat, 21 Sep 2024 03:12:40 +0000
-Message-ID: <343415.patch.a07e8dc6638a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.uproot: xxhash is now a build/runtime dependency
+Date: Sat, 21 Sep 2024 03:12:41 +0000
+Message-ID: <343415.patch.997db8527e4d@nixpkgs.nixlore.dev>
 In-Reply-To: <343415@nixpkgs.nixlore.dev>
 References: <343415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343415/commits/a07e8dc6638ae5f81680c21909ab9bf81226660d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343415/commits/997db8527e4d3fc0f3b52772825a207582ce4a29
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/uproot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/uproot/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/uproot/default.nix b/pkgs/development/python-modules/uproot/default.nix
-index 7806daf5ff7d..9d5bfca91134 100644
+index 9d5bfca91134..e0e666d7ffa7 100644
 --- a/pkgs/development/python-modules/uproot/default.nix
 +++ b/pkgs/development/python-modules/uproot/default.nix
-@@ -26,7 +26,7 @@
+@@ -49,6 +49,7 @@ buildPythonPackage rec {
+     numpy
+     fsspec
+     packaging
++    xxhash
+   ];
  
- buildPythonPackage rec {
-   pname = "uproot";
--  version = "5.3.12";
-+  version = "5.4.0";
-   pyproject = true;
+   nativeCheckInputs = [
+@@ -57,7 +58,6 @@ buildPythonPackage rec {
+     pytest-timeout
+     rangehttpserver
+     scikit-hep-testdata
+-    xxhash
+   ];
  
-   disabled = pythonOlder "3.8";
-@@ -35,7 +35,7 @@ buildPythonPackage rec {
-     owner = "scikit-hep";
-     repo = "uproot5";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ozrC/I6CNHE/7S0ioL+ED9Vk6q0v3i4lNxv7ipvProk=";
-+    hash = "sha256-iCyGG4y7cnJqHEaqpzFc/LjWiLZw3HArU5hDtEyLgFo=";
-   };
- 
-   build-system = [
+   preCheck = ''

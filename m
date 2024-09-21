@@ -1,36 +1,33 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] perlPackages.GetoptLong: 2.54 -> 2.58
-Date: Sat, 21 Sep 2024 08:52:39 +0000
-Message-ID: <343459.patch.dd115b346000@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] perlPackages.GetoptLongDescriptive: fix deps
+Date: Sat, 21 Sep 2024 08:52:40 +0000
+Message-ID: <343459.patch.bc4e63e71af6@nixpkgs.nixlore.dev>
 In-Reply-To: <343459@nixpkgs.nixlore.dev>
 References: <343459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343459/commits/dd115b346000967a5602fefa7b1bea6c5f310664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343459/commits/bc4e63e71af6115f25def6bc69935cdd0292183a
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Add perlPackages.GetoptLong as a direct dependency, as newer version than
+the one provided by perl538 core modules is needed.
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index b212c64afdfd..65947ea6ce0b 100644
+index 65947ea6ce0b..44bab16b9d66 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -10770,10 +10770,10 @@ with self; {
- 
-   GetoptLong = buildPerlPackage {
-     pname = "Getopt-Long";
--    version = "2.54";
-+    version = "2.58";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/J/JV/JV/Getopt-Long-2.54.tar.gz";
--      hash = "sha256-WEujyZuy1rNBN1IS+bh0YT9wbPsBzuIbiiZ2qYq5hf4=";
-+      url = "mirror://cpan/authors/id/J/JV/JV/Getopt-Long-2.58.tar.gz";
-+      hash = "sha256-EwXtRuoh95QwTpeqPc06OFGQWXhenbdBXa8sIYUGxWk=";
+@@ -10789,7 +10789,7 @@ with self; {
+       hash = "sha256-QQ6EIRSpy/0/06X9JIqWcDwHxdh5sqpfnbAzPyMnYBY=";
      };
+     buildInputs = [ CPANMetaCheck TestFatal TestWarnings ];
+-    propagatedBuildInputs = [ ParamsValidate SubExporter ];
++    propagatedBuildInputs = [ ParamsValidate SubExporter GetoptLong ];
      meta = {
-       description = "Extended processing of command line options";
+       description = "Getopt::Long, but simpler and more powerful";
+       homepage = "https://github.com/rjbs/Getopt-Long-Descriptive";

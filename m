@@ -1,53 +1,75 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "aprilthepink" <aprl@acab.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] tuxedo drivers module
-Date: Sat, 21 Sep 2024 11:51:06 +0000
-Message-ID: <343483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] tuxedo-drivers: init at 4.3.0
+Date: Sat, 21 Sep 2024 11:51:07 +0000
+Message-ID: <343483.patch.df385b2a1e5b@nixpkgs.nixlore.dev>
+In-Reply-To: <343483@nixpkgs.nixlore.dev>
+References: <343483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343483/commits/df385b2a1e5b9b88ea1450f90ebcbe5ef2a2c608
 X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-picking up where https://github.com/NixOS/nixpkgs/pull/293017 left off
-
-## Things done
-
-built on kernels: 6.10, 6.11
-
-running this on my own system with `tuxedo-rs`
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../linux/tuxedo-drivers/default.nix          | 36 +++++++++++++++++++
+ pkgs/top-level/linux-kernels.nix              |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/tuxedo-drivers/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343483
-base-commit: e4c25fa27451e8b7d29be0b7754a534b62f59055
+diff --git a/pkgs/os-specific/linux/tuxedo-drivers/default.nix b/pkgs/os-specific/linux/tuxedo-drivers/default.nix
+new file mode 100644
+index 000000000000..b1e549e1b207
+--- /dev/null
++++ b/pkgs/os-specific/linux/tuxedo-drivers/default.nix
+@@ -0,0 +1,36 @@
++{ lib, stdenv, fetchFromGitLab, kernel, kmod, pahole }:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "tuxedo-drivers-${kernel.version}";
++  version = "4.3.0";
++
++  src = fetchFromGitLab {
++    owner = "tuxedocomputers/development/packages";
++    repo = "tuxedo-drivers";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-IZ1K7n4OrhI52u7EH0ljVkKwc/uf53sMd9qpTLjvzls=";
++  };
++
++  buildInputs = [ pahole ];
++  nativeBuildInputs = [ kmod ] ++ kernel.moduleBuildDependencies;
++
++  makeFlags = kernel.makeFlags ++ [
++    "KERNELRELEASE=${kernel.modDirVersion}"
++    "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
++    "INSTALL_MOD_PATH=$(out)"
++  ];
++
++  meta = {
++    broken = stdenv.isAarch64 || (lib.versionOlder kernel.version "5.5");
++    description = "Drivers for several platform devices for TUXEDO notebooks";
++    homepage = "https://gitlab.com/tuxedocomputers/development/packages/tuxedo-drivers";
++    license = lib.licenses.gpl3Plus;
++    longDescription = ''
++      This driver provides support for Fn keys, brightness/color/mode for most TUXEDO
++      keyboards (except white backlight-only models) and a hardware I/O driver for
++      the TUXEDO Control center.
++    '';
++    maintainers = [ lib.maintainers.aprl ];
++    platforms = lib.platforms.linux;
++  };
++})
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index cbcee495efd8..f0669d0db59b 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -494,6 +494,8 @@ in {
+ 
+     rust-out-of-tree-module = if lib.versionAtLeast kernel.version "6.7" then callPackage ../os-specific/linux/rust-out-of-tree-module { } else null;
+ 
++    tuxedo-drivers = if lib.versionAtLeast kernel.version "4.14" then callPackage ../os-specific/linux/tuxedo-drivers { } else null;
++
+     tuxedo-keyboard = if lib.versionAtLeast kernel.version "4.14" then callPackage ../os-specific/linux/tuxedo-keyboard { } else null;
+ 
+     jool = callPackage ../os-specific/linux/jool { };

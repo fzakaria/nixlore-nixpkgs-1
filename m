@@ -1,97 +1,58 @@
 From: "marius david" <marius@mariusdavid.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python3Packages.explorerscript: 0.1.3 -> 0.2.1.post2, do not rebuild antlr files
-Date: Sat, 21 Sep 2024 09:35:22 +0000
-Message-ID: <343467.patch.4dc8796c66de@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python3Packages.skytemple-rust: 1.6.5 -> 1.8.2, fetch from GitHub
+Date: Sat, 21 Sep 2024 09:35:23 +0000
+Message-ID: <343467.patch.8ecacff99aa7@nixpkgs.nixlore.dev>
 In-Reply-To: <343467@nixpkgs.nixlore.dev>
 References: <343467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343467/commits/4dc8796c66dee10dee5ba0e11e3b4d32982e8d3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343467/commits/8ecacff99aa7d94caf58ab143bcbb7df56f94385
 X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/SkyTemple/explorerscript/compare/0.1.5...0.2.1.post2
+https://github.com/SkyTemple/skytemple-rust/compare/1.6.5...1.8.2
 ---
- .../python-modules/explorerscript/default.nix | 41 +++++++++++--------
- 1 file changed, 24 insertions(+), 17 deletions(-)
+ .../python-modules/skytemple-rust/default.nix      | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/explorerscript/default.nix b/pkgs/development/python-modules/explorerscript/default.nix
-index 0d4a31376f32..6f1b346274a2 100644
---- a/pkgs/development/python-modules/explorerscript/default.nix
-+++ b/pkgs/development/python-modules/explorerscript/default.nix
-@@ -2,49 +2,56 @@
-   lib,
+diff --git a/pkgs/development/python-modules/skytemple-rust/default.nix b/pkgs/development/python-modules/skytemple-rust/default.nix
+index 83873d2e0aa3..8b29df693088 100644
+--- a/pkgs/development/python-modules/skytemple-rust/default.nix
++++ b/pkgs/development/python-modules/skytemple-rust/default.nix
+@@ -3,7 +3,7 @@
+   stdenv,
    buildPythonPackage,
-   fetchFromGitHub,
--  antlr4,
--  antlr4-python3-runtime,
-   igraph,
-   pygments,
-+  scikit-build-core,
-+  pybind11,
-+  ninja,
-+  ruff,
-+  cmake,
-   pytestCheckHook,
-   setuptools,
- }:
+   cargo,
+-  fetchPypi,
++  fetchFromGitHub,
+   libiconv,
+   Foundation,
+   rustPlatform,
+@@ -14,18 +14,20 @@
  
  buildPythonPackage rec {
-   pname = "explorerscript";
--  version = "0.1.5";
-+  version = "0.2.1.post2";
+   pname = "skytemple-rust";
+-  version = "1.6.5";
++  version = "1.8.2";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "SkyTemple";
-     repo = pname;
-     rev = version;
--    hash = "sha256-dGbzZYEFEWE5bUz+647pPzP4Z/XmrJU82jNT4ZBRNHk=";
-+    hash = "sha256-cKEceWr7XmZbuomPOmjQ32ptAjz3LZDQBWAgZEFadDY=";
-+    # Include a pinned antlr4 fork used as a C++ library
-+    fetchSubmodules = true;
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-bf+umrb5EIoCD2kheVpf9IwsW4Sf2hR7XOEzscYtLA8=";
++  src = fetchFromGitHub {
++    owner = "SkyTemple";
++    repo = "skytemple-rust";
++    rev = version;
++    hash = "sha256-0hIwFJn/cwtKHKoD+upeorC52YnDlej3TrWf3PmAQAQ=";
    };
  
-   nativeBuildInputs = [
--    antlr4
-     setuptools
-+    scikit-build-core
-+    ninja
-+    cmake
-+    ruff
-   ];
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-0a57RmZPztcIeRs7GNYe18JO+LlWoeNWG3nD9cG0XIU=";
++    hash = "sha256-Gdypi9DJAXQgNaRCLEt4LTqUhBJC8plH0YhgNOIOGvA=";
+   };
  
--  pythonRelaxDeps = [
--    # antlr output is rebuilt in postPatch step.
--    "antlr4-python3-runtime"
--    # igraph > 0.10.4 was marked as incompatible by upstream
--    # due to a breaking change introduced in 0.10.5. Later versions reverted
--    # this change, and introduced a deprecation warning instead.
--    #
--    # https://github.com/igraph/python-igraph/issues/693
--    "igraph"
--  ];
-+  # The source include some auto-generated ANTLR code that could be recompiled, but trying that resulted in a crash while decompiling unionall.ssb.
-+  # We thus do not rebuild them.
- 
-   postPatch = ''
--    antlr -Dlanguage=Python3 -visitor explorerscript/antlr/{ExplorerScript,SsbScript}.g4
-+    substituteInPlace Makefile \
-+      --replace-fail ./generate_parser_bindings.py "python3 ./generate_parser_bindings.py"
-+
-+    # Doesn’t detect that package for some reason
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "\"scikit-build-core<=0.9.8\"," ""
-   '';
- 
-+  dontUseCmakeConfigure = true;
-+
-   propagatedBuildInputs = [
--    antlr4-python3-runtime
-     igraph
-+    pybind11
-   ];
- 
-   optional-dependencies.pygments = [ pygments ];
+   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [

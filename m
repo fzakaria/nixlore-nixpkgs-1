@@ -1,15 +1,15 @@
-From: "mjm" <mjm@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: remove environment.noXlibs
-Date: Fri, 20 Sep 2024 23:06:58 +0000
-Message-ID: <341717.c2364735035@nixpkgs.nixlore.dev>
-In-Reply-To: <341717@nixpkgs.nixlore.dev>
-References: <341717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmanette: 0.2.7 -> 0.2.9
+Date: Sat, 21 Sep 2024 02:23:10 +0000
+Message-ID: <341774.merged.1726885390@nixpkgs.nixlore.dev>
+In-Reply-To: <341774@nixpkgs.nixlore.dev>
+References: <341774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341717#issuecomment-2364735035
-X-GitHub-Login: mjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341774
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Once this is merged, you can copy the overlays that this option used to apply into your own config. Though I would expect this option to cause you more rebuilds than it would save, since each override is forcing a cache miss.
+Merged into master as f7bfe794a79c69c01f2dce20fb7b287ae98a96eb.

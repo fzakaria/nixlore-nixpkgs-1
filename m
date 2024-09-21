@@ -1,20 +1,15 @@
-From: "aos" <aos@users.noreply.github.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raffi: 0.4.0 -> 0.5.1
-Date: Sat, 21 Sep 2024 17:17:56 +0000
-Message-ID: <342392.rc1769618486@nixpkgs.nixlore.dev>
-In-Reply-To: <342392.rc1763321712@nixpkgs.nixlore.dev>
-References: <342392@nixpkgs.nixlore.dev> <342392.rc1763321712@nixpkgs.nixlore.dev>
+Subject: Re: messages about fd8 and fd9 leaking during stage 1
+Date: Sat, 21 Sep 2024 17:19:15 +0000
+Message-ID: <342082.c2365258964@nixpkgs.nixlore.dev>
+In-Reply-To: <342082@nixpkgs.nixlore.dev>
+References: <342082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342392#discussion_r1769618486
-X-GitHub-Login: aos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342082#issuecomment-2365258964
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/raffi/package.nix b/pkgs/by-name/ra/raffi/package.nix
-> @@ -8,16 +8,16 @@
->  
->  rustPlatform.buildRustPackage rec {
-
-I created a separate PR using `meta.broken`: https://github.com/NixOS/nixpkgs/pull/342604 Feel free to choose either this one or that one.
+It doesn't prevent from booting but in my case it delays boot process for about 1 minute: I'm getting these two messages in an long loop before the boot continues...

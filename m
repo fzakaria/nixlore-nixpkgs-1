@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] python3Packages.notobuilder: init at 0-unstable-2024-08-03
-Date: Sat, 21 Sep 2024 14:32:54 +0000
-Message-ID: <333709.merged.1726929174@nixpkgs.nixlore.dev>
-In-Reply-To: <333709@nixpkgs.nixlore.dev>
-References: <333709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qemu: fix static build
+Date: Sat, 21 Sep 2024 19:36:18 +0000
+Message-ID: <333923.c2365298562@nixpkgs.nixlore.dev>
+In-Reply-To: <333923@nixpkgs.nixlore.dev>
+References: <333923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333709
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333923#issuecomment-2365298562
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eca2693230fe59318102f3726d2da305312c04a4.
+I rebased on a more recent commit as you suggested. A number of dependencies of qemu that were building on this branch no longer build. As I have no idea how to fix that, I give up.

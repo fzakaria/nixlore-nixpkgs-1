@@ -1,23 +1,15 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] steam: decimate
-Date: Sat, 21 Sep 2024 09:58:39 +0000
-Message-ID: <341219.c2365128239@nixpkgs.nixlore.dev>
+Date: Sat, 21 Sep 2024 10:02:21 +0000
+Message-ID: <341219.c2365129532@nixpkgs.nixlore.dev>
 In-Reply-To: <341219@nixpkgs.nixlore.dev>
 References: <341219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341219#issuecomment-2365128239
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341219#issuecomment-2365129532
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Of the files it's complaining about, I have in `/run/opengl-driver/lib/`
-- `libnvidia-nvvm.so`
-- `libnvidia-nvvm.so.1`
-- `libnvidia-nvvm.so.560.35.03`
-- `libGLESv2_nvidia.so`
-- `libGLESv2_nvidia.so.1`
-- `libGLESv2_nvidia.so.560.35.03`
-
-They're all symlinks to files in `/nix/store/fpjnlk1rsnz1avmq15ibf7njwmvpfagx-nvidia-x11-560.35.03-6.6.50/`
+Wait, what. You have `libnvidia-nvvm.so.1`, and it's complaining about `libnvidia-nvvm.so.4`, which is a different soversion. Arch has [the right one too](https://archlinux.org/packages/extra/x86_64/nvidia-utils/). Is our Nvidia packaging just busted?

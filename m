@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] microsoft-edge: 128.0.2739.67 -> 129.0.2792.52
-Date: Sat, 21 Sep 2024 06:30:07 +0000
-Message-ID: <343435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 128.0.2739.67 -> 129.0.2792.52
+Date: Sat, 21 Sep 2024 06:30:08 +0000
+Message-ID: <343306.c2365026116@nixpkgs.nixlore.dev>
+In-Reply-To: <343306@nixpkgs.nixlore.dev>
+References: <343306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343306#issuecomment-2365026116
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #343306.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343435
-base-commit: f038cd2fed91dfef60c20fea26e14cbaea3ac842
+Successfully created backport PR for `release-24.05`:
+- #343435

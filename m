@@ -1,17 +1,15 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iosevka: 31.6.0 -> 31.6.1
-Date: Sat, 21 Sep 2024 11:02:50 +0000
-Message-ID: <343440.r2319712302@nixpkgs.nixlore.dev>
-In-Reply-To: <343440@nixpkgs.nixlore.dev>
-References: <343440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redpanda-client: 24.2.4 -> 24.2.5
+Date: Sat, 21 Sep 2024 11:12:36 +0000
+Message-ID: <343412.merged.1726917156@nixpkgs.nixlore.dev>
+In-Reply-To: <343412@nixpkgs.nixlore.dev>
+References: <343412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343440#pullrequestreview-2319712302
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343412
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: lunik1 <lunik1@users.noreply.github.com>
+Merged into master as 7b7edf67ed6107cc50291248de06ac92ffce382c.

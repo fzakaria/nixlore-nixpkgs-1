@@ -1,88 +1,81 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python312Packages.python-socks: 2.4.4 -> 2.5.1
-Date: Sat, 21 Sep 2024 20:41:52 +0000
-Message-ID: <343573.patch.90adfb5a903d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python312Packages.asyncwhois: 1.1.4 -> 1.1.5
+Date: Sat, 21 Sep 2024 20:41:53 +0000
+Message-ID: <343573.patch.4b0cba6c4334@nixpkgs.nixlore.dev>
 In-Reply-To: <343573@nixpkgs.nixlore.dev>
 References: <343573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343573/commits/90adfb5a903d93c7aa5b41064c5be40a59052ab6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343573/commits/4b0cba6c4334c24b97d21adc59b165e386bff35c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/romis2012/python-socks/compare/refs/tags/v2.4.4...v2.5.1
+Diff: https://github.com/pogzyb/asyncwhois/compare/refs/tags/v1.1.5...v1.1.5
 
-Changelog: https://github.com/romis2012/python-socks/releases/tag/v2.5.1
+Changelog: https://github.com/pogzyb/asyncwhois/releases/tag/v1.1.5
 ---
- .../python-modules/python-socks/default.nix   | 26 +++++++++++--------
- 1 file changed, 15 insertions(+), 11 deletions(-)
+ .../python-modules/asyncwhois/default.nix       | 17 ++++++-----------
+ 1 file changed, 6 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-socks/default.nix b/pkgs/development/python-modules/python-socks/default.nix
-index 0796ea2b3c96..1fcb24b43074 100644
---- a/pkgs/development/python-modules/python-socks/default.nix
-+++ b/pkgs/development/python-modules/python-socks/default.nix
-@@ -10,6 +10,7 @@
-   pytest-trio,
-   pythonOlder,
+diff --git a/pkgs/development/python-modules/asyncwhois/default.nix b/pkgs/development/python-modules/asyncwhois/default.nix
+index f2c341a3b593..460ab2684ec9 100644
+--- a/pkgs/development/python-modules/asyncwhois/default.nix
++++ b/pkgs/development/python-modules/asyncwhois/default.nix
+@@ -2,19 +2,19 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  hatchling,
+   pytest-asyncio,
+   pytest-mock,
    pytestCheckHook,
-+  setuptools,
-   trio,
-   trustme,
-   yarl,
-@@ -17,10 +18,10 @@
+   python-socks,
+   pythonOlder,
+-  setuptools,
+   tldextract,
+   whodap,
+ }:
  
  buildPythonPackage rec {
-   pname = "python-socks";
--  version = "2.4.4";
--  format = "setuptools";
-+  version = "2.5.1";
-+  pyproject = true;
+   pname = "asyncwhois";
+-  version = "1.1.4";
++  version = "1.1.5";
+   pyproject = true;
  
--  disabled = pythonOlder "3.6.2";
-+  disabled = pythonOlder "3.7";
- 
-   __darwinAllowLocalNetworking = true;
- 
-@@ -28,16 +29,17 @@ buildPythonPackage rec {
-     owner = "romis2012";
-     repo = "python-socks";
+   disabled = pythonOlder "3.9";
+@@ -23,21 +23,16 @@ buildPythonPackage rec {
+     owner = "pogzyb";
+     repo = "asyncwhois";
      rev = "refs/tags/v${version}";
--    hash = "sha256-c1fjSHi7LvaOeZwTOTSY/ZVr27/j03CdAra1PSa9Jt0=";
-+    hash = "sha256-QPA7Ge1eJa5YxpD8OLAYkV7fvwgPxA5Z+OlyKr3F5Vg=";
+-    hash = "sha256-BjHGp94vad5qTvffiU8ZEOxYeXNzQHlNq1SaxviYfps=";
++    hash = "sha256-y5JmAbrk9qJeNYejNcz5nI5bghaetUw1xkD8qgwOkao=";
    };
  
--  propagatedBuildInputs = [
--    trio
--    curio
--    async-timeout
--  ];
-+  build-system = [ setuptools ];
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace-fail "python-socks[asyncio]" "python-socks"
+-  '';
+-
+-  build-system = [ setuptools ];
++  build-system = [ hatchling ];
  
--  doCheck = false; # requires tiny_proxy module
-+  optional-dependencies = {
-+    anyio = [ anyio ];
-+    asyncio = [ async-timeout ];
-+    curio = [ curio ];
-+    trio = [ trio ];
-+  };
+   dependencies = [
+     python-socks
+     tldextract
+     whodap
+-  ];
++  ] ++ python-socks.optional-dependencies.asyncio;
  
    nativeCheckInputs = [
-     anyio
-@@ -49,12 +51,14 @@ buildPythonPackage rec {
-     yarl
-   ];
- 
-+  doCheck = false; # requires tiny_proxy module
-+
-   pythonImportsCheck = [ "python_socks" ];
- 
-   meta = with lib; {
--    changelog = "https://github.com/romis2012/python-socks/releases/tag/v${version}";
-     description = "Core proxy client (SOCKS4, SOCKS5, HTTP) functionality for Python";
-     homepage = "https://github.com/romis2012/python-socks";
-+    changelog = "https://github.com/romis2012/python-socks/releases/tag/v${version}";
-     license = licenses.asl20;
-     maintainers = [ ];
+     pytest-asyncio
+@@ -68,7 +63,7 @@ buildPythonPackage rec {
+     description = "Python module for retrieving WHOIS information";
+     homepage = "https://github.com/pogzyb/asyncwhois";
+     changelog = "https://github.com/pogzyb/asyncwhois/releases/tag/v${version}";
+-    license = with licenses; [ asl20 ];
++    license = licenses.asl20;
+     maintainers = with maintainers; [ fab ];
    };
+ }

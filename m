@@ -1,15 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envision-unwrapped: 0-unstable-2024-09-09 -> 0-unstable-2024-09-19
-Date: Sat, 21 Sep 2024 20:15:53 +0000
-Message-ID: <343089.closed.1726949753@nixpkgs.nixlore.dev>
-In-Reply-To: <343089@nixpkgs.nixlore.dev>
-References: <343089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird: 0.29.3 -> 0.29.4
+Date: Sat, 21 Sep 2024 20:22:33 +0000
+Message-ID: <343270.r2319899549@nixpkgs.nixlore.dev>
+In-Reply-To: <343270@nixpkgs.nixlore.dev>
+References: <343270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343089
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343270#pullrequestreview-2319899549
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

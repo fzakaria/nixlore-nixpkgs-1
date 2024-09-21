@@ -1,69 +1,47 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "fin444" <fin444@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: firewall.service failure on upgrade
-Date: Sat, 21 Sep 2024 16:03:32 +0000
-Message-ID: <343533@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] logisim-evolution: 3.8.0 -> 3.9.0
+Date: Sat, 21 Sep 2024 16:03:57 +0000
+Message-ID: <343534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343533
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343534
+X-GitHub-Login: fin444
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When running `nixos-rebuild switch` on 24.05 I got the following error:
-```
-Job for firewall.service failed.                                                                                                                         
-See "systemctl status firewall.service" and "journalctl -xeu firewall.service" for details.
-```
-I don't get an error if I run it again.
-```
-$ systemctl status firewall.service
-...
-Sep 21 15:41:12 djmuk2 systemd[1]: Reloading Firewall...
-Sep 21 15:41:12 djmuk2 firewall-reload[218635]: Warning: Extension policy revision 0 not supported, missing kernel module?
-Sep 21 15:41:12 djmuk2 firewall-reload[218635]: iptables v1.8.10 (nf_tables):  RULE_APPEND failed (No such file or directory): rule in chain nixos-fw-rpfilter
-Sep 21 15:41:12 djmuk2 firewall-reload[218565]: Failed to reload firewall... Stopping
-Sep 21 15:41:12 djmuk2 systemd[1]: firewall.service: Control process exited, code=exited, status=1/FAILURE
-Sep 21 15:41:12 djmuk2 systemd[1]: Reload failed for Firewall.
-```
-journalctl doesn't appear to show any extra information.
+## Description of changes
+https://github.com/logisim-evolution/logisim-evolution/releases/tag/v3.9.0
 
-I have the following in my config:
-```
-  networking.firewall = {
-    enable = true;
-    allowedTCPPorts = [
-      113
-      2222
-    ];
-  };
-```
-I also have `services.sshguard.enable = true;`
+## Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Notify maintainers
-
-I'm not sure who to tag here. @izorkin is listed as maintainer for nftables, and @fpletz for iptables. Sorry if you aren't the right people to tag.
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.77, NixOS, 24.05 (Uakari), 24.05.5197.944b2aea7f0a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - channels(djm): `"home-manager-23.05.tar.gz, unstable"`
- - channels(root): `"nixos-24.05, sops-nix"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/343533
+GitHub: https://github.com/NixOS/nixpkgs/pull/343534
+base-commit: 28c0f4eccc126f09cc3a4a90b0dd15287d4ae9b0

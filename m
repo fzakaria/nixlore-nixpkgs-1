@@ -1,15 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] woodpecker-plugin-git: 2.5.2 -> 2.6.0
-Date: Sat, 21 Sep 2024 09:23:55 +0000
-Message-ID: <343358.merged.1726910635@nixpkgs.nixlore.dev>
-In-Reply-To: <343358@nixpkgs.nixlore.dev>
-References: <343358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kdeApplications.koi: init at 0.3.1
+Date: Sat, 21 Sep 2024 09:27:53 +0000
+Message-ID: <343462.c2365100901@nixpkgs.nixlore.dev>
+In-Reply-To: <343462@nixpkgs.nixlore.dev>
+References: <343462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343358
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343462#issuecomment-2365100901
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0d21a0369c92e7ef20f1f1071a9a2a706e7b206.
+Different commit in the same PR is fine.

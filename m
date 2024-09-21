@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graphw00f: 1.1.17 -> 1.1.18
-Date: Sat, 21 Sep 2024 13:43:18 +0000
-Message-ID: <343431.merged.1726926198@nixpkgs.nixlore.dev>
-In-Reply-To: <343431@nixpkgs.nixlore.dev>
-References: <343431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nbqa: move to python3Packages.nbqa
+Date: Sat, 21 Sep 2024 13:43:42 +0000
+Message-ID: <343376.rc1769563033@nixpkgs.nixlore.dev>
+In-Reply-To: <343376.rc1769461953@nixpkgs.nixlore.dev>
+References: <343376@nixpkgs.nixlore.dev> <343376.rc1769461953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343431
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343376#discussion_r1769563033
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ba4f174df9fc6fae3bf4e66faf97984ea4ccd55.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1054,6 +1054,7 @@ mapAliases ({
+>  
+>    ### N ###
+>  
+> +  nbqa = lib.warn "nbqa has been moved to python3Packages.nbqa" python3Packages.nbqa; # Added 2024-09-20
+
+> others actually want to interact with it via Python.
+
+Can you show me proof that nbqa has a public Python API?

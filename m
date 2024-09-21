@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.aiovlc: 0.4.4 -> 0.5.0
-Date: Sat, 21 Sep 2024 02:13:21 +0000
-Message-ID: <343402.patch.0eb435386c47@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.aiovlc: update disabled
+Date: Sat, 21 Sep 2024 02:13:22 +0000
+Message-ID: <343402.patch.14b02d33a5cd@nixpkgs.nixlore.dev>
 In-Reply-To: <343402@nixpkgs.nixlore.dev>
 References: <343402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343402/commits/0eb435386c4799e356c6037206c9acea6ad94d18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343402/commits/14b02d33a5cd82166d2f9c71194759fc54ab4ad2
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiovlc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aiovlc/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/aiovlc/default.nix b/pkgs/development/python-modules/aiovlc/default.nix
-index 8d65e9d29932..c5c49a41f305 100644
+index c5c49a41f305..329cfee05257 100644
 --- a/pkgs/development/python-modules/aiovlc/default.nix
 +++ b/pkgs/development/python-modules/aiovlc/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiovlc";
--  version = "0.4.4";
-+  version = "0.5.0";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+   version = "0.5.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "MartinHjelmare";
-     repo = "aiovlc";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-lIcArNodNeC6Wtmsir6f0SwgHlafC3lh72mLU4UGBtg=";
-+    hash = "sha256-F66HGfbsve/jYyUEapUTVtLxaEIW63r3eNNk7mXOx5Y=";
-   };
+-  disabled = pythonOlder "3.9";
++  disabled = pythonOlder "3.11";
  
-   build-system = [ poetry-core ];
+   src = fetchFromGitHub {
+     owner = "MartinHjelmare";

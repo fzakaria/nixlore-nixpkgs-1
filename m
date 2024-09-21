@@ -1,48 +1,61 @@
-From: "mogery" <mogery@users.noreply.github.com>
+From: =?utf-8?q?Gerg=C5=91_M=C3=B3ricz?= <mo.geryy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] httpie-desktop: add aarch64-linux support
-Date: Sat, 21 Sep 2024 15:58:22 +0000
-Message-ID: <343532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] httpie-desktop: add aarch64-linux support
+Date: Sat, 21 Sep 2024 15:58:23 +0000
+Message-ID: <343532.patch.5bf02d69a3bb@nixpkgs.nixlore.dev>
+In-Reply-To: <343532@nixpkgs.nixlore.dev>
+References: <343532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343532/commits/5bf02d69a3bb124c27f5f49d1d6b0c7dc6fb35f6
 X-GitHub-Login: mogery
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Added support for the `aarch64-linux` platform by fetching in the arm64 AppImage.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ht/httpie-desktop/package.nix | 21 ++++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343532
-base-commit: e44529f70c6b36e18232909f4f15ee7aae50c109
+diff --git a/pkgs/by-name/ht/httpie-desktop/package.nix b/pkgs/by-name/ht/httpie-desktop/package.nix
+index bc318c071135..77bbe53817fd 100644
+--- a/pkgs/by-name/ht/httpie-desktop/package.nix
++++ b/pkgs/by-name/ht/httpie-desktop/package.nix
+@@ -2,15 +2,23 @@
+   appimageTools,
+   lib,
+   fetchurl,
++  stdenv,
+ }:
+ appimageTools.wrapType2 rec {
+   pname = "httpie-desktop";
+   version = "2024.1.2";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/httpie/desktop/releases/download/v${version}/HTTPie-${version}.AppImage";
+-    hash = "sha256-OOP1l7J2BgO3nOPSipxfwfN/lOUsl80UzYMBosyBHrM=";
+-  };
++  src =
++    if stdenv.hostPlatform.system == "aarch64-linux" then
++      fetchurl {
++        url = "https://github.com/httpie/desktop/releases/download/v${version}/HTTPie-${version}-arm64.AppImage";
++        hash = "sha256-RhIyLakCkMUcXvu0sgl5MtV4YXXkqqH1UUS7bptUzww=";
++      }
++    else
++      fetchurl {
++        url = "https://github.com/httpie/desktop/releases/download/v${version}/HTTPie-${version}.AppImage";
++        hash = "sha256-OOP1l7J2BgO3nOPSipxfwfN/lOUsl80UzYMBosyBHrM=";
++      };
+ 
+   meta = with lib; {
+     description = "Cross-platform API testing client for humans. Painlessly test REST, GraphQL, and HTTP APIs";
+@@ -18,6 +26,9 @@ appimageTools.wrapType2 rec {
+     license = licenses.unfree;
+     maintainers = with maintainers; [ luftmensch-luftmensch ];
+     mainProgram = "httpie-desktop";
+-    platforms = [ "x86_64-linux" ];
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++    ];
+   };
+ }

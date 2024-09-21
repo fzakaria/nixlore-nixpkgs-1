@@ -1,24 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nbqa: move to python3Packages.nbqa
-Date: Sat, 21 Sep 2024 13:43:42 +0000
-Message-ID: <343376.rc1769563033@nixpkgs.nixlore.dev>
-In-Reply-To: <343376.rc1769461953@nixpkgs.nixlore.dev>
-References: <343376@nixpkgs.nixlore.dev> <343376.rc1769461953@nixpkgs.nixlore.dev>
+Date: Sat, 21 Sep 2024 13:44:57 +0000
+Message-ID: <343376.closed.1726926297@nixpkgs.nixlore.dev>
+In-Reply-To: <343376@nixpkgs.nixlore.dev>
+References: <343376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343376#discussion_r1769563033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343376
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1054,6 +1054,7 @@ mapAliases ({
->  
->    ### N ###
->  
-> +  nbqa = lib.warn "nbqa has been moved to python3Packages.nbqa" python3Packages.nbqa; # Added 2024-09-20
-
-> others actually want to interact with it via Python.
-
-Can you show me proof that nbqa has a public Python API?
+Closed without merging.

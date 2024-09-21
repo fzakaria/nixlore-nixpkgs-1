@@ -1,27 +1,26 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.langchain-ollama: init at 0.2.0
-Date: Sat, 21 Sep 2024 02:38:25 +0000
-Message-ID: <343125.rc1769456481@nixpkgs.nixlore.dev>
-In-Reply-To: <343125.rc1769454177@nixpkgs.nixlore.dev>
-References: <343125@nixpkgs.nixlore.dev> <343125.rc1769454177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nbqa: move to python3Packages.nbqa
+Date: Sat, 21 Sep 2024 02:40:48 +0000
+Message-ID: <343376.rc1769456919@nixpkgs.nixlore.dev>
+In-Reply-To: <343376.patch.608acb2cdb0f@nixpkgs.nixlore.dev>
+References: <343376@nixpkgs.nixlore.dev> <343376.patch.608acb2cdb0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343125#discussion_r1769456481
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343376#discussion_r1769456919
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/langchain-ollama/default.nix b/pkgs/development/python-modules/langchain-ollama/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +
-> +  dependencies = [
-> +    langchain-core
-> +    ollama
-> +  ];
-> +
-> +  pythonImportsCheck = [ "langchain_ollama" ];
-> +
+> diff --git a/pkgs/development/python-modules/nbqa/default.nix b/pkgs/development/python-modules/nbqa/default.nix
+> @@ -1,18 +1,33 @@
+>  {
+>    lib,
+> -  python3,
+> +  buildPythonPackage,
 
-How about this https://github.com/langchain-ai/langchain/tree/master/libs/partners/ollama/tests ?
+Could you split this into three commits?
+
+1. `nixfmt`
+2. Manual refactoring
+3. Moving the package

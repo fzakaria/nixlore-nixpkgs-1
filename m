@@ -1,32 +1,32 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "james007tia" <james007tia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.pyfronius: mark as broken
-Date: Sat, 21 Sep 2024 21:53:51 +0000
-Message-ID: <343593.patch.4b8d36625e73@nixpkgs.nixlore.dev>
-In-Reply-To: <343593@nixpkgs.nixlore.dev>
-References: <343593@nixpkgs.nixlore.dev>
+Subject: steam: DOTAUNDERLORS
+Date: Sat, 21 Sep 2024 21:55:09 +0000
+Message-ID: <343594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343593/commits/4b8d36625e73fa250e9122f69af3c72ceb501530
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343594
+X-GitHub-Login: james007tia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests are failing with aiohttp 3.10.x
-https://github.com/nielstron/pyfronius/issues/18
----
- pkgs/development/python-modules/pyfronius/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+**Project description**
 
-diff --git a/pkgs/development/python-modules/pyfronius/default.nix b/pkgs/development/python-modules/pyfronius/default.nix
-index 98081c9ca872..c5cf2f3512b1 100644
---- a/pkgs/development/python-modules/pyfronius/default.nix
-+++ b/pkgs/development/python-modules/pyfronius/default.nix
-@@ -36,5 +36,7 @@ buildPythonPackage rec {
-     changelog = "https://github.com/nielstron/pyfronius/releases/tag/release-${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-+    # https://github.com/nielstron/pyfronius/issues/18
-+    broken = versionAtLeast aiohttp.version "3.10.1";
-   };
- }
+Dota underslords dont run in nixos  fix please 
+
+**Metadata**
+
+* homepage URL:
+* source URL:
+* license: mit, bsd, gpl2+ , ...
+* platforms: unix, linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/343594

@@ -1,27 +1,17 @@
-From: "liam-murphy14" <liam-murphy14@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nodriver 0.36 -> 0.37
-Date: Sat, 21 Sep 2024 05:18:25 +0000
-Message-ID: <341967.rc1769478399@nixpkgs.nixlore.dev>
-In-Reply-To: <341967.rc1759962660@nixpkgs.nixlore.dev>
-References: <341967@nixpkgs.nixlore.dev> <341967.rc1759962660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.django-model-utils: 4.5.1 -> 5.0.0
+Date: Sat, 21 Sep 2024 05:52:02 +0000
+Message-ID: <341942.r2319660582@nixpkgs.nixlore.dev>
+In-Reply-To: <341942@nixpkgs.nixlore.dev>
+References: <341942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341967#discussion_r1769478399
-X-GitHub-Login: liam-murphy14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341942#pullrequestreview-2319660582
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nodriver/default.nix b/pkgs/development/python-modules/nodriver/default.nix
-> @@ -11,14 +11,14 @@
-> [...]
->    pyproject = true;
->  
->    src = fetchFromGitHub {
->      owner = "ultrafunkamsterdam";
->      repo = "nodriver";
-> -    rev = "e630abfc5dce2023966a61cec739348b18bd465d";
-> -    hash = "sha256-pUWvHcsEPbRob5DDXBFOzqonSWigNPnPUHIu9omzYII=";
-> +    rev = "1bb6003c7f0db4d3ec05fdf3fc8c8e0804260103";
+Approved.
 
-done: https://github.com/NixOS/nixpkgs/pull/343425
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

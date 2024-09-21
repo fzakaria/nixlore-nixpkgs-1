@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: granian
-Date: Sat, 21 Sep 2024 00:44:07 +0000
-Message-ID: <337480.closed.1726879447@nixpkgs.nixlore.dev>
-In-Reply-To: <337480@nixpkgs.nixlore.dev>
-References: <337480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixi: 0.27.1 -> 0.31.0
+Date: Sat, 21 Sep 2024 01:46:13 +0000
+Message-ID: <337150.c2364873613@nixpkgs.nixlore.dev>
+In-Reply-To: <337150@nixpkgs.nixlore.dev>
+References: <337150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337480
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337150#issuecomment-2364873613
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4594

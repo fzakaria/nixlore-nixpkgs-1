@@ -1,24 +1,26 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ksonj" <ksonj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nextcloud30: init at 30.0.0; nextcloud30Packages: init
-Date: Sat, 21 Sep 2024 14:11:37 +0000
-Message-ID: <342521.rc1769577647@nixpkgs.nixlore.dev>
-In-Reply-To: <342521.rc1769542487@nixpkgs.nixlore.dev>
-References: <342521@nixpkgs.nixlore.dev> <342521.rc1769542487@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_freecad:_0.21.2_=E2=86=92_1.0?=
+Date: Sat, 21 Sep 2024 14:42:13 +0000
+Message-ID: <342286.c2365212166@nixpkgs.nixlore.dev>
+In-Reply-To: <342286@nixpkgs.nixlore.dev>
+References: <342286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342521#discussion_r1769577647
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342286#issuecomment-2365212166
+X-GitHub-Login: ksonj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -862,7 +862,8 @@ in {
->                `pkgs.nextcloud`.
->              ''
->            else if versionOlder stateVersion "24.05" then nextcloud27
-> -          else nextcloud29
-> +          else if versionOlder stateVersion "24.11" then nextcloud28
-> +          else nextcloud30
+I'm getting one step further with adding `-DINSTALL_TO_SITEPACKAGES=OFF` to `cmakeFlags`. However the build still fails with
 
-Maybe we can make things simpler going forward if we don't specify a default package at all.
+```
+Broken paths found in a .pc file! /nix/store/agc18s7zjsy4has50h79k18n16lskdnk-freecad-1.0rc1/share/pkgconfig/OndselSolver.pc
+The following lines have issues (specifically '//' in paths).
+3:libdir=${exec_prefix}//nix/store/agc18s7zjsy4has50h79k18n16lskdnk-freecad-1.0rc1/lib
+4:includedir=${prefix}//nix/store/agc18s7zjsy4has50h79k18n16lskdnk-freecad-1.0rc1/include
+It is very likely that paths are being joined improperly.
+ex: "${prefix}/@CMAKE_INSTALL_LIBDIR@" should be "@CMAKE_INSTALL_FULL_LIBDIR@"
+```
+
+The message then points to https://github.com/NixOS/nixpkgs/issues/144170 for further information

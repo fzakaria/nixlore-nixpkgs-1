@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jx: 3.10.154 -> 3.10.155
-Date: Sat, 21 Sep 2024 08:37:14 +0000
-Message-ID: <343458.patch.7273a5d35af7@nixpkgs.nixlore.dev>
-In-Reply-To: <343458@nixpkgs.nixlore.dev>
-References: <343458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astro-language-server: 2.10.0 -> 2.14.2
+Date: Sat, 21 Sep 2024 08:38:00 +0000
+Message-ID: <343225.rc1769511105@nixpkgs.nixlore.dev>
+In-Reply-To: <343225.patch.bf310f7fcb6b@nixpkgs.nixlore.dev>
+References: <343225@nixpkgs.nixlore.dev> <343225.patch.bf310f7fcb6b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343458/commits/7273a5d35af744cf7b19dc0daa6daa8eb33544e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343225#discussion_r1769511105
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/jx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/as/astro-language-server/package.nix b/pkgs/by-name/as/astro-language-server/package.nix
+> @@ -61,6 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    meta = {
+>      description = "The Astro language server";
+>      homepage = "https://github.com/withastro/language-tools";
+> +    changelog = "https://github.com/withastro/language-tools/blob/main/packages/language-server/CHANGELOG.md";
 
-diff --git a/pkgs/applications/networking/cluster/jx/default.nix b/pkgs/applications/networking/cluster/jx/default.nix
-index 9d71c2070708..8d8ad429cb2a 100644
---- a/pkgs/applications/networking/cluster/jx/default.nix
-+++ b/pkgs/applications/networking/cluster/jx/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "jx";
--  version = "3.10.154";
-+  version = "3.10.155";
- 
-   src = fetchFromGitHub {
-     owner = "jenkins-x";
-     repo = "jx";
-     rev = "v${version}";
--    sha256 = "sha256-BrCErGsHJq9h2AijwhG8MwCxXGJ9sCDpCOqazsmi8hs=";
-+    sha256 = "sha256-9dRYPeVWwJCbxkjPVI0B4FLaFNHRyGIdKd/ubJbP9tI=";
-   };
- 
-   vendorHash = "sha256-AIaZVkWdNj1Vsrv2k4B5lLE0lOFuiTD7lwS/DikmC14=";
+```suggestion
+    changelog = "https://github.com/withastro/language-tools/blob/@astrojs/language-server@${finalAttrs.version}/packages/language-server/CHANGELOG.md";
+```

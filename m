@@ -1,30 +1,32 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python312Packages.numpyro: 0.15.2 -> 0.15.3
-Date: Sat, 21 Sep 2024 16:40:25 +0000
-Message-ID: <342734.c2365248039@nixpkgs.nixlore.dev>
+Date: Sat, 21 Sep 2024 16:42:40 +0000
+Message-ID: <342734.c2365248580@nixpkgs.nixlore.dev>
 In-Reply-To: <342734@nixpkgs.nixlore.dev>
 References: <342734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342734#issuecomment-2365248039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342734#issuecomment-2365248580
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 342734` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 342734` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   2 packages marked as broken and skipped:
 
 - python311Packages.bambi
 - python311Packages.bambi.dist
 
-  14 packages built:
+  16 packages built:
 
 - python311Packages.arviz
 - python311Packages.arviz.dist
 - python311Packages.corner
 - python311Packages.corner.dist
+- python311Packages.flowmc
+- python311Packages.flowmc.dist
 - python311Packages.numpyro
 - python311Packages.numpyro.dist
 - python311Packages.pymc

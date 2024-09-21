@@ -1,24 +1,41 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envision-unwrapped: 0-unstable-2024-09-09 -> 0-unstable-2024-09-21
+Subject: [PATCH 1/1] discord-canary: 0.0.483 -> 0.0.492
 Date: Sat, 21 Sep 2024 21:01:35 +0000
-Message-ID: <343561.c2365318908@nixpkgs.nixlore.dev>
-In-Reply-To: <343561@nixpkgs.nixlore.dev>
-References: <343561@nixpkgs.nixlore.dev>
+Message-ID: <343581.patch.3dec208437c4@nixpkgs.nixlore.dev>
+In-Reply-To: <343581@nixpkgs.nixlore.dev>
+References: <343581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343561#issuecomment-2365318908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343581/commits/3dec208437c4d3072420a0c0ffd8f74d28a9ceb3
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+(cherry picked from commit 67b5852ad0478ab3ce7506aa7ea2512ed23a9aa8)
+---
+ .../networking/instant-messengers/discord/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-343561-to-release-24.05 origin/release-24.05
-cd .worktree/backport-343561-to-release-24.05
-git switch --create backport-343561-to-release-24.05
-git cherry-pick -x 6c666cd5de2456fd63bea088b50ebd73fccba71e
-```
+diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+index b62be88b132c..d095b53185f9 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
+@@ -4,7 +4,7 @@ let
+     if stdenv.isLinux then {
+       stable = "0.0.67";
+       ptb = "0.0.105";
+-      canary = "0.0.483";
++      canary = "0.0.492";
+       development = "0.0.28";
+     } else {
+       stable = "0.0.318";
+@@ -25,7 +25,7 @@ let
+       };
+       canary = fetchurl {
+         url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
+-        hash = "sha256-AWYRQxD0FPqRo1TXUR9wWhZTUr34MRFaBTXzhNcwGKI=";
++        hash = "sha256-NjcNgKYm1Twm8nN3sFlZCG/3x5fcSmX7X2On7CeZm0M=";
+       };
+       development = fetchurl {
+         url = "https://dl-development.discordapp.net/apps/linux/${version}/discord-development-${version}.tar.gz";

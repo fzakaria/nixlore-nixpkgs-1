@@ -1,68 +1,54 @@
-From: "linsui" <36977733+linsui@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nautilus-open-any-terminal: only set NAUTILUS_4_EXTENSION_DIR in non GNOME environment
-Date: Sat, 21 Sep 2024 07:45:33 +0000
-Message-ID: <343447.patch.c9f8285f0566@nixpkgs.nixlore.dev>
-In-Reply-To: <343447@nixpkgs.nixlore.dev>
-References: <343447@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_gle:_3.1.0_=E2=86=92_3.1.2?=
+Date: Sat, 21 Sep 2024 07:45:53 +0000
+Message-ID: <343448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343447/commits/c9f8285f0566553fe9f4e6b829afd77d26ee7cb9
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343448
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../programs/nautilus-open-any-terminal.nix   | 27 ++++++++++++++-----
- 1 file changed, 20 insertions(+), 7 deletions(-)
+Unbreaks build after gcc 14 update
 
-diff --git a/nixos/modules/programs/nautilus-open-any-terminal.nix b/nixos/modules/programs/nautilus-open-any-terminal.nix
-index f878a9f26139..41f26e03d312 100644
---- a/nixos/modules/programs/nautilus-open-any-terminal.nix
-+++ b/nixos/modules/programs/nautilus-open-any-terminal.nix
-@@ -1,4 +1,9 @@
--{ config, lib, pkgs, ... }:
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
- 
- let
-   cfg = config.programs.nautilus-open-any-terminal;
-@@ -23,20 +28,28 @@ in
-       nautilus-open-any-terminal
-     ];
- 
--    environment.sessionVariables.NAUTILUS_4_EXTENSION_DIR = "${pkgs.nautilus-python}/lib/nautilus/extensions-4";
-+    environment.sessionVariables = lib.mkIf (!config.services.xserver.desktopManager.gnome.enable) {
-+      NAUTILUS_4_EXTENSION_DIR = "${pkgs.nautilus-python}/lib/nautilus/extensions-4";
-+    };
-+
-     environment.pathsToLink = [
-       "/share/nautilus-python/extensions"
-     ];
- 
-     programs.dconf = lib.optionalAttrs (cfg.terminal != null) {
-       enable = true;
--      profiles.user.databases = [{
--        settings."com/github/stunkymonkey/nautilus-open-any-terminal".terminal = cfg.terminal;
--        lockAll = true;
--      }];
-+      profiles.user.databases = [
-+        {
-+          settings."com/github/stunkymonkey/nautilus-open-any-terminal".terminal = cfg.terminal;
-+          lockAll = true;
-+        }
-+      ];
-     };
-   };
-   meta = {
--    maintainers = with lib.maintainers; [ stunkymonkey linsui ];
-+    maintainers = with lib.maintainers; [
-+      stunkymonkey
-+      linsui
-+    ];
-   };
- }
+https://hydra.nixos.org/build/273283939 (x86_64-linux)
+https://hydra.nixos.org/build/273359054 (aarch64-linux)
+
+Targetting https://github.com/NixOS/nixpkgs/pull/343421
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/343448
+base-commit: 217131bae84509189ef5cc5fa8bfc552c0fab384

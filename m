@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/kafka: Added cluster/MirrorMaker testcase
-Date: Fri, 13 Sep 2024 00:55:41 +0000
-Message-ID: <317496.c2347745132@nixpkgs.nixlore.dev>
-In-Reply-To: <317496@nixpkgs.nixlore.dev>
-References: <317496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add linux_{default,latest} to linuxKernel.kernels
+Date: Sat, 21 Sep 2024 20:56:53 +0000
+Message-ID: <317498.c2365317439@nixpkgs.nixlore.dev>
+In-Reply-To: <317498@nixpkgs.nixlore.dev>
+References: <317498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317496#issuecomment-2347745132
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317498#issuecomment-2365317439
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ofborg seems to have issues https://logs.ofborg.org/?key=nixos/nixpkgs.317496&attempt_id=e86dfa03-1904-464b-818c-7a0c71f98f2b
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4599

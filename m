@@ -1,17 +1,25 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yabai: 7.1.2 -> 7.1.3
-Date: Sat, 21 Sep 2024 23:03:37 +0000
-Message-ID: <343420.r2319923310@nixpkgs.nixlore.dev>
-In-Reply-To: <343420@nixpkgs.nixlore.dev>
-References: <343420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kabeljau: Disable on Darwin
+Date: Sat, 21 Sep 2024 23:06:51 +0000
+Message-ID: <343347.c2365350619@nixpkgs.nixlore.dev>
+In-Reply-To: <343347@nixpkgs.nixlore.dev>
+References: <343347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343420#pullrequestreview-2319923310
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343347#issuecomment-2365350619
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I get the same error you would see on Hydra:
 
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+```sh
++ inkscape -o ./build/usr/share/icons/hicolor/32x32/apps/kabeljau.png -C -w 32 -h 32 --export-png-color-mode=RGBA_8 icons/hicolor/32x32/kabeljau.svg
+
+*** Terminating app due to uncaught exception 'NSInternalInconsistencyException',
+reason: 'Critical error: required built-in appearance SystemAppearance not found'
+*** First throw call stack:
+```
+
+I'm curious what setting you have that allows the builder access to the UI.

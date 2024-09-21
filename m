@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cni-plugin-flannel: 1.2.0 -> 1.5.1-flannel3
-Date: Mon, 02 Sep 2024 03:37:24 +0000
-Message-ID: <283074.c2323749847@nixpkgs.nixlore.dev>
+Date: Sat, 21 Sep 2024 13:45:16 +0000
+Message-ID: <283074.c2365192991@nixpkgs.nixlore.dev>
 In-Reply-To: <283074@nixpkgs.nixlore.dev>
 References: <283074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283074#issuecomment-2323749847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283074#issuecomment-2365192991
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +23,9 @@ meta.homepage for cni-plugin-flannel is: https://github.com/flannel-io/cni-plugi
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/flannel-io/cni-plugin/releases/tag/v1.5.1-flannel2)
+- [Release on GitHub](https://github.com/flannel-io/cni-plugin/releases/tag/v1.5.1-flannel3)
 
-- [Compare changes on GitHub](https://github.com/flannel-io/cni-plugin/compare/v1.2.0...v1.5.1-flannel2)
+- [Compare changes on GitHub](https://github.com/flannel-io/cni-plugin/compare/v1.2.0...v1.5.1-flannel3)
 
 ###### Impact
 
@@ -35,8 +35,8 @@ meta.homepage for cni-plugin-flannel is: https://github.com/flannel-io/cni-plugi
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 1.5.1-flannel2 with grep in /nix/store/60pmcv16jj141qz7iswbwmzqbhprfg2y-cni-plugin-flannel-1.5.1-flannel2
-- found 1.5.1-flannel2 in filename of file in /nix/store/60pmcv16jj141qz7iswbwmzqbhprfg2y-cni-plugin-flannel-1.5.1-flannel2
+- found 1.5.1-flannel3 with grep in /nix/store/r7rnzkr6nal166q4r0cfn3s33z1n8kxq-cni-plugin-flannel-1.5.1-flannel3
+- found 1.5.1-flannel3 in filename of file in /nix/store/r7rnzkr6nal166q4r0cfn3s33z1n8kxq-cni-plugin-flannel-1.5.1-flannel3
 
 ---
 
@@ -55,7 +55,7 @@ cni-plugin-flannel
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/60pmcv16jj141qz7iswbwmzqbhprfg2y-cni-plugin-flannel-1.5.1-flannel2 \
+nix-store -r /nix/store/r7rnzkr6nal166q4r0cfn3s33z1n8kxq-cni-plugin-flannel-1.5.1-flannel3 \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -67,16 +67,16 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A cni-plugin-flannel https://github.com/r-ryantm/nixpkgs/archive/6f8e455c4a667105cd2e8d7b78bb742af02cc66f.tar.gz
+nix-build -A cni-plugin-flannel https://github.com/r-ryantm/nixpkgs/archive/e447004694c6f3397e1e04411fc8bcb42f74d385.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/6f8e455c4a667105cd2e8d7b78bb742af02cc66f#cni-plugin-flannel
+nix build github:r-ryantm/nixpkgs/e447004694c6f3397e1e04411fc8bcb42f74d385#cni-plugin-flannel
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/60pmcv16jj141qz7iswbwmzqbhprfg2y-cni-plugin-flannel-1.5.1-flannel2
-ls -la /nix/store/60pmcv16jj141qz7iswbwmzqbhprfg2y-cni-plugin-flannel-1.5.1-flannel2/bin
+ls -la /nix/store/r7rnzkr6nal166q4r0cfn3s33z1n8kxq-cni-plugin-flannel-1.5.1-flannel3
+ls -la /nix/store/r7rnzkr6nal166q4r0cfn3s33z1n8kxq-cni-plugin-flannel-1.5.1-flannel3/bin
 ```
 ---
 

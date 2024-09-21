@@ -1,15 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envision-unwrapped: 0-unstable-2024-09-09 -> 0-unstable-2024-09-21
+Subject: Re: [PATCH 0/1] vlc: pin FFmpeg 6 for now
 Date: Sat, 21 Sep 2024 20:46:50 +0000
-Message-ID: <343561.c2365315138@nixpkgs.nixlore.dev>
-In-Reply-To: <343561@nixpkgs.nixlore.dev>
-References: <343561@nixpkgs.nixlore.dev>
+Message-ID: <343567.merged.1726951610@nixpkgs.nixlore.dev>
+In-Reply-To: <343567@nixpkgs.nixlore.dev>
+References: <343567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343561#issuecomment-2365315138
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343567
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into staging-next as 803eeb7b9123602534b5b131565c5b3657c9344e.

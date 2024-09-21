@@ -1,37 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] steam: decimate
-Date: Sat, 21 Sep 2024 12:01:01 +0000
-Message-ID: <341219.c2365161062@nixpkgs.nixlore.dev>
-In-Reply-To: <341219@nixpkgs.nixlore.dev>
-References: <341219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresql: improve fake pg_config in default output
+Date: Sat, 21 Sep 2024 12:04:12 +0000
+Message-ID: <341421.r2319725908@nixpkgs.nixlore.dev>
+In-Reply-To: <341421@nixpkgs.nixlore.dev>
+References: <341421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341219#issuecomment-2365161062
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341421#pullrequestreview-2319725908
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can @aidalgol or someone else with Nvidia try this:
+Approved.
 
-```patch
---- a/pkgs/os-specific/linux/nvidia-x11/builder.sh
-+++ b/pkgs/os-specific/linux/nvidia-x11/builder.sh
-@@ -191,14 +191,10 @@ installPhase() {
-         ln -srnf "$libname" "$libname_short"
-       fi
- 
--      if [[ $libname_short =~ libEGL.so || $libname_short =~ libEGL_nvidia.so || $libname_short =~ libGLX.so || $libname_short =~ libGLX_nvidia.so ]]; then
--          major=0
--      else
--          major=1
--      fi
-+      soname=$(patchelf --print-soname "$libname")
- 
--      if [[ "$libname" != "$libname_short.$major" ]]; then
--        ln -srnf "$libname" "$libname_short.$major"
-+      if [[ "$libname" != "$soname" ]]; then
-+        ln -srnf "$libname" "$soname"
-       fi
-     done
-```
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

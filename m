@@ -1,27 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tools: continue cleanup
-Date: Sat, 21 Sep 2024 12:46:35 +0000
-Message-ID: <343466.rc1769550861@nixpkgs.nixlore.dev>
-In-Reply-To: <343466.patch.5dcbab6b7417@nixpkgs.nixlore.dev>
-References: <343466@nixpkgs.nixlore.dev> <343466.patch.5dcbab6b7417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.zstd: init at 0-unstable-2020-06-03
+Date: Sat, 21 Sep 2024 12:47:31 +0000
+Message-ID: <343489.rc1769550983@nixpkgs.nixlore.dev>
+In-Reply-To: <343489@nixpkgs.nixlore.dev>
+References: <343489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343466#discussion_r1769550861
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343489#discussion_r1769550983
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
-> @@ -104,145 +213,48 @@ in
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/zstd/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/zstd/package.nix
+> @@ -0,0 +1,41 @@
 > [...]
-> -        nixos-generate-config
-> -        nixos-option
-> -        nixos-version
-> -        nixos-enter
-> -      ];
-> +  imports = let
-> +    mkToolModule = { name, package ? pkgs.${name} }: { config, ... }: {
-> +      options.system.tools.${name}.enable = lib.mkEnableOption "${name} script" // {
+> +  preInstall = ''
+> +    outd=$out/share/emacs/site-lisp/elpa/zstd-20200603.0
+> +    install -Dm755 -t $outd zstd-core${libExt}
+> +  '';
+> +
+> +  meta = {
+> +    homepage = "https://github.com/syohex/emacs-zstd";
+> +    description = "libzstd binding of Emacs Lisp";
 
-Do you have a specific use-case for making all these tools toggle-able?
+```suggestion
+    description = "Zstd bindings for Emacs Lisp";
+```

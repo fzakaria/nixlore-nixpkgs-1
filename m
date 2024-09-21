@@ -1,49 +1,125 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gitlab: add systemd slice
-Date: Sat, 21 Sep 2024 15:26:19 +0000
-Message-ID: <343523@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gitlab: add services to systemd slice
+Date: Sat, 21 Sep 2024 15:26:20 +0000
+Message-ID: <343523.patch.dd7a192b4f20@nixpkgs.nixlore.dev>
+In-Reply-To: <343523@nixpkgs.nixlore.dev>
+References: <343523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343523/commits/dd7a192b4f20ddb3fea60891e50208648d83a09a
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added a common systemd slice for all service units. See #279915
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Bjørn Forsman <bjorn.forsman@gmail.com>
 ---
+ nixos/modules/services/misc/gitlab.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343523
-base-commit: 240ba84aa576c9b8c892051d5a7b1d0c898f5032
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index 9fd6014f2c71..ecbc087f739f 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -1127,6 +1127,11 @@ in {
+ 
+     environment.systemPackages = [ gitlab-rake gitlab-rails cfg.packages.gitlab-shell ];
+ 
++    systemd.slices.system-gitlab = {
++      description = "GitLab DevOps Platform Slice";
++      documentation = [ "https://docs.gitlab.com/" ];
++    };
++
+     systemd.targets.gitlab = {
+       description = "Common target for all GitLab services.";
+       wantedBy = [ "multi-user.target" ];
+@@ -1197,6 +1202,7 @@ in {
+       '';
+ 
+       serviceConfig = {
++        Slice = "system-gitlab.slice";
+         User = pgsql.superUser;
+         Type = "oneshot";
+         RemainAfterExit = true;
+@@ -1220,6 +1226,9 @@ in {
+       unitConfig = {
+         ConditionPathExists = "!${cfg.registry.certFile}";
+       };
++      serviceConfig = {
++        Slice = "system-gitlab.slice";
++      };
+     };
+ 
+     # Ensure Docker Registry launches after the certificate generation job
+@@ -1308,6 +1317,7 @@ in {
+         TimeoutSec = "infinity";
+         Restart = "on-failure";
+         WorkingDirectory = "${cfg.packages.gitlab}/share/gitlab";
++        Slice = "system-gitlab.slice";
+         RemainAfterExit = true;
+ 
+         ExecStartPre = let
+@@ -1424,6 +1434,7 @@ in {
+         TimeoutSec = "infinity";
+         Restart = "on-failure";
+         WorkingDirectory = "${cfg.packages.gitlab}/share/gitlab";
++        Slice = "system-gitlab.slice";
+         RemainAfterExit = true;
+ 
+         ExecStart = pkgs.writeShellScript "gitlab-db-config" ''
+@@ -1480,6 +1491,7 @@ in {
+         TimeoutSec = "infinity";
+         Restart = "always";
+         WorkingDirectory = "${cfg.packages.gitlab}/share/gitlab";
++        Slice = "system-gitlab.slice";
+         ExecStart = utils.escapeSystemdExecArgs (
+           [
+             "${cfg.packages.gitlab}/share/gitlab/bin/sidekiq-cluster"
+@@ -1512,6 +1524,7 @@ in {
+         Restart = "on-failure";
+         WorkingDirectory = gitlabEnv.HOME;
+         RuntimeDirectory = "gitaly";
++        Slice = "system-gitlab.slice";
+         ExecStart = "${cfg.packages.gitaly}/bin/gitaly ${gitalyToml}";
+       };
+     };
+@@ -1573,6 +1586,7 @@ in {
+             WorkingDirectory = gitlabEnv.HOME;
+             RuntimeDirectory = "gitlab-pages";
+             RuntimeDirectoryMode = "0700";
++            Slice = "system-gitlab.slice";
+           };
+         };
+ 
+@@ -1596,6 +1610,7 @@ in {
+         TimeoutSec = "infinity";
+         Restart = "on-failure";
+         WorkingDirectory = gitlabEnv.HOME;
++        Slice = "system-gitlab.slice";
+         ExecStartPre = pkgs.writeShellScript "gitlab-workhorse-pre-start" ''
+           set -o errexit -o pipefail -o nounset
+           shopt -s dotglob nullglob inherit_errexit
+@@ -1637,6 +1652,7 @@ in {
+         Group = cfg.group;
+         ExecStart = "${cfg.packages.gitlab.rubyEnv}/bin/bundle exec mail_room -c ${cfg.statePath}/config/mail_room.yml";
+         WorkingDirectory = gitlabEnv.HOME;
++        Slice = "system-gitlab.slice";
+       };
+     };
+ 
+@@ -1671,6 +1687,7 @@ in {
+         TimeoutSec = "infinity";
+         Restart = "on-failure";
+         WorkingDirectory = "${cfg.packages.gitlab}/share/gitlab";
++        Slice = "system-gitlab.slice";
+         ExecStart = concatStringsSep " " [
+           "${cfg.packages.gitlab.rubyEnv}/bin/bundle" "exec" "puma"
+           "-e production"
+@@ -1695,6 +1712,7 @@ in {
+       serviceConfig = {
+         User = cfg.user;
+         Group = cfg.group;
++        Slice = "system-gitlab.slice";
+         ExecStart = "${gitlab-rake}/bin/gitlab-rake gitlab:backup:create";
+       };
+     };

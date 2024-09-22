@@ -1,29 +1,20 @@
-From: "Anthony ROUSSEL" <anthony@roussel.dev>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jetty_12: 12.0.12 -> 12.0.14
-Date: Sun, 22 Sep 2024 14:58:28 +0000
-Message-ID: <343739.patch.34e9136f0356@nixpkgs.nixlore.dev>
-In-Reply-To: <343739@nixpkgs.nixlore.dev>
-References: <343739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] matrix-synapse-unwrapped: 1.114.0 -> 1.115.0
+Date: Sun, 22 Sep 2024 15:03:15 +0000
+Message-ID: <343740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343739/commits/34e9136f035696aefad93efcfcefac3b1819e28c
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343740
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/jetty/12.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #343385.
 
-diff --git a/pkgs/servers/http/jetty/12.x.nix b/pkgs/servers/http/jetty/12.x.nix
-index a7039fa48932..6deb6b024555 100644
---- a/pkgs/servers/http/jetty/12.x.nix
-+++ b/pkgs/servers/http/jetty/12.x.nix
-@@ -1,4 +1,4 @@
- import ./common.nix {
--  version = "12.0.12";
--  hash = "sha256-CFdVT+AYK2KvXRzqMtTLz89BsXSuPolv+2u8EbTsil4=";
-+  version = "12.0.14";
-+  hash = "sha256-Ps8pVq377QLFyQZg6AoyEr1G9PonFaVxOCD69/VTGEY=";
- }
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/343740
+base-commit: b52cf9e6af71ecb6b176383f13b42dec3a383883

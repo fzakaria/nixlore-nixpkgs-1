@@ -1,63 +1,17 @@
-From: "h7x4" <h7x4@nani.wtf>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iwqr: init at 0.1.1
-Date: Sun, 22 Sep 2024 21:54:22 +0000
-Message-ID: <343813.patch.3872fa981452@nixpkgs.nixlore.dev>
-In-Reply-To: <343813@nixpkgs.nixlore.dev>
-References: <343813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livebook: 0.14.0 -> 0.14.2
+Date: Sun, 22 Sep 2024 21:58:47 +0000
+Message-ID: <343766.c2366983011@nixpkgs.nixlore.dev>
+In-Reply-To: <343766@nixpkgs.nixlore.dev>
+References: <343766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343813/commits/3872fa981452040e37564a056deb311641998a55
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343766#issuecomment-2366983011
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/iw/iwqr/package.nix | 38 ++++++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/iw/iwqr/package.nix
+Oh, interesting.  You must be right because there's no mention of `ruff` in the Livebook repo and the Python looks like it's just a codemirror JavaScript thing.
 
-diff --git a/pkgs/by-name/iw/iwqr/package.nix b/pkgs/by-name/iw/iwqr/package.nix
-new file mode 100644
-index 000000000000..5609c70d4c3b
---- /dev/null
-+++ b/pkgs/by-name/iw/iwqr/package.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitea,
-+  nix-update-script,
-+  testers,
-+  iwqr,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "iwqr";
-+  version = "0.1.1";
-+
-+  src = fetchFromGitea {
-+    domain = "git.kroner.dev";
-+    owner = "kreny";
-+    repo = "iwqr";
-+    rev = "v${version}";
-+    hash = "sha256-z9CjCJvi6MlZGghZKx13gGSKwUnECAf0cr9P2ABskh0=";
-+  };
-+
-+  cargoHash = "sha256-EFen2x/+a5xLsDmodNCkuGBR7+Oy2fdXcxzANLcWWZs=";
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    tests.version = testers.testVersion {
-+      package = iwqr;
-+    };
-+  };
-+
-+  meta = with lib; {
-+    description = "Tool for generating qr codes for iwd networks";
-+    homepage = "https://git.kroner.dev/kreny/iwqr";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ h7x4 ];
-+    mainProgram = "iwqr";
-+  };
-+}
+I guess I'm surprised because I've never seen `ruff` compiled like this when running tests in the past.  I suppose the real reason is that the version was bumped [recently](https://github.com/NixOS/nixpkgs/commit/5b6c4e972b531ea1f9a4f1c45ff3bed2ee323ffd) and Hydra hasn't built it yet.

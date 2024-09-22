@@ -1,42 +1,49 @@
-From: "claes" <claes@users.noreply.github.com>
+From: "srounce" <srounce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatpak: Don't propagate $TZDIR into sandbox
-Date: Sun, 22 Sep 2024 14:56:13 +0000
-Message-ID: <343704.rc1770572863@nixpkgs.nixlore.dev>
-In-Reply-To: <343704.rc1770557366@nixpkgs.nixlore.dev>
-References: <343704@nixpkgs.nixlore.dev> <343704.rc1770557366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/dex: Restart on referenced file changes
+Date: Sun, 22 Sep 2024 14:57:53 +0000
+Message-ID: <343738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343704#discussion_r1770572863
-X-GitHub-Login: claes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343738
+X-GitHub-Login: srounce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flatpak/package.nix b/pkgs/by-name/fl/flatpak/package.nix
-> @@ -122,21 +121,6 @@ stdenv.mkDerivation (finalAttrs: {
->      # https://github.com/NixOS/nixpkgs/issues/119433
->      ./fix-fonts-icons.patch
->  
-> -    # TODO: Remove when updating to 1.16
+Dex now restarts when EnvironmentFile or client secretFile paths change.
 
-I think I understand now what Flatpaks attempt to do. But I don't think it works.
+## Description of changes
 
-For example, when I set TZDIR to some custom directory where I add a test file, it is not present in the sandbox when running current nixpkgs 
+## Things done
 
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```
-sh-5.2$ mkdir /tmp/zoneinfo #NixOS host
-sh-5.2$ cp -ar /etc/zoneinfo/* /tmp/zoneinfo
-sh-5.2$ touch /tmp/zoneinfo/test #Create customer zoneinfo dir with test file
-sh-5.2$ ./result/bin/flatpak  --env=TZDIR=/tmp/zoneinfo run tv.kodi.Kodi & 
-[1] 63207
-sh-5.2$ libva info: VA-API version 1.19.0
-libva info: Trying to open /usr/lib/x86_64-linux-gnu/dri/iHD_drv_video.so
-libva info: Trying to open /usr/lib/x86_64-linux-gnu/dri/intel-vaapi-driver/iHD_drv_video.so
-libva info: Found init function __vaDriverInit_1_19
-libva info: va_openDriver() returns 0
-./result 
-sh-5.2$ ./result/bin/flatpak enter $(pidof /app/lib/kodi/kodi.bin) bash
-bash-5.2$ ls -l /usr/share/zoneinfo/test
-ls: cannot access '/usr/share/zoneinfo/test': No such file or directory
-```
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/343738
+base-commit: d33993d924e4087b944d2a177c64dd5816e72895

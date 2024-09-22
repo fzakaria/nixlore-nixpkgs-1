@@ -1,48 +1,60 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [24.05] garage: 1.0.0 -> 1.0.1
-Date: Sun, 22 Sep 2024 21:08:22 +0000
-Message-ID: <343804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] garage: 1.0.0 -> 1.0.1
+Date: Sun, 22 Sep 2024 21:08:23 +0000
+Message-ID: <343804.patch.b796bf9d3f93@nixpkgs.nixlore.dev>
+In-Reply-To: <343804@nixpkgs.nixlore.dev>
+References: <343804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343804/commits/b796bf9d3f936573e43c91bd4353e9440436f421
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Manual backport of #343744.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://git.deuxfleurs.fr/Deuxfleurs/garage/releases/tag/v1.0.1
+(cherry picked from commit 061d9eb2d936b76e8ff680e194445fcee9ac7778)
 ---
+ pkgs/tools/filesystems/garage/default.nix | 10 +++++-----
+ pkgs/top-level/all-packages.nix           |  2 +-
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343804
-base-commit: d986d040d3f72cdae110772cdeb24b8709ba3a13
+diff --git a/pkgs/tools/filesystems/garage/default.nix b/pkgs/tools/filesystems/garage/default.nix
+index 1072134e31a9..6db103018f23 100644
+--- a/pkgs/tools/filesystems/garage/default.nix
++++ b/pkgs/tools/filesystems/garage/default.nix
+@@ -111,16 +111,16 @@ rec {
+     broken = stdenv.isDarwin;
+   };
+ 
+-  garage_1_0_0 = generic {
+-    version = "1.0.0";
+-    sha256 = "sha256-5W5cXylFCrDup+HOOUVPWBJUSphOp8szgtpvRIv82b8=";
+-    cargoSha256 = "sha256-tXO+Vk6bYpayNWi/y4sMtkn2EQ9wiwSAfn79Zbt28q0=";
++  garage_1_0_1 = generic {
++    version = "1.0.1";
++    sha256 = "sha256-f6N2asycN04I6U5XQ5LEAqYu/v5jYZiFCxZ8YQ32XyM=";
++    cargoHash = "sha256-jpc/vaygC5WNSkVA3P01mCRk9Nx/CUumE893tHWoe34=";
+     broken = stdenv.isDarwin;
+   };
+ 
+   garage_0_9 = garage_0_9_4;
+ 
+-  garage_1_x = garage_1_0_0;
++  garage_1_x = garage_1_0_1;
+ 
+   garage = garage_1_x;
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 512c0534e0f8..68cf4f1dda6e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8195,7 +8195,7 @@ with pkgs;
+     garage
+       garage_0_8 garage_0_9
+       garage_0_8_7 garage_0_9_4
+-      garage_1_0_0 garage_1_x;
++      garage_1_0_1 garage_1_x;
+ 
+   garmintools = callPackage ../development/libraries/garmintools { };
+ 

@@ -1,81 +1,78 @@
-From: =?utf-8?q?Maximilian_G=C3=BCntner?= <code@mguentner.de>
+From: "mdietrich16" <mdietrich16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] subsurface: 5.0.10 -> 6.0.5231
-Date: Sun, 22 Sep 2024 11:10:18 +0000
-Message-ID: <343701.patch.3ddf7e677ee1@nixpkgs.nixlore.dev>
-In-Reply-To: <343701@nixpkgs.nixlore.dev>
-References: <343701@nixpkgs.nixlore.dev>
+Subject: SDDM astronaut theme does not work (not qt6 compatible?)
+Date: Sun, 22 Sep 2024 11:12:48 +0000
+Message-ID: <343702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343701/commits/3ddf7e677ee1864267d857b5682264fa34169862
-X-GitHub-Login: mguentner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343702
+X-GitHub-Login: mdietrich16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-subsurface changed from tagged releases to nightly builds
-from which a somewhat stable release is marked as a "weekly release"
-which is published on subsurface-divelog.org
-Currently there is no tag on the main repository pointing
-to the commit that was used to create the nightly build
-that was finally selected as the "weekly release".
+Using SDDM from NixOS-unstable and sddm-astronaut-theme also from NixOS-unstable do not work together. Neither setting the theme in the SDDM module configuration nor trying `sddm-greeter --test-mode --theme /run/current-system/sw/share/sddm/themes/sddm-astronaut-theme/` works, SDDM starts but shows the default theme with the following error message in red:
 
-Upstream Documentation:
-- https://github.com/subsurface/subsurface/releases/tag/v4.9.4
-- https://github.com/subsurface/nightly-builds/releases
-- https://subsurface-divelog.org/current-release/
+```
+The current theme cannot be loaded due to the errors below, please select another theme.
+file:///run/current-system/sw/share/sddm/themes/sddm-astronaut-theme/Main.qml: Library import requires a version
+```
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Update to newest nixos-unstable
+2. Set
+```nix
+    services.displayManager = {
+      defaultSession = "hyprland";
+      sddm = {
+        enable = true;
+        wayland.enable = true;
+        # theme = "sddm-astronaut-theme";
+      };
+    };
+    environment.systemPackages = with pkgs; [
+      sddm-astronaut
+      sddm-sugar-dark
+      sddm-chili-theme
+    ];
+
+``` 
+somewhere in config.
+3. Reboot (or run `sddm-greeter --test-mode --theme /run/current-system/sw/share/sddm/themes/sddm-astronaut-theme/`)
+4. ...
+5. Profit! No, actually the default theme shows up with a big red error message.
+
+### Expected behavior
+Astronaut theme should appear.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+The other themes I installed work, i.e. sddm-sugar-dark and sddm-chili-theme.
+
+### Notify maintainers
+@DaniD3v
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.52, NixOS, 24.11 (Vicuna), 24.11.20240919.c04d565`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - nixpkgs: `/nix/store/hiasfhl8f5yy88hcfbr3s8s4bm63wsjw-source`
+```
+
 ---
- pkgs/applications/misc/subsurface/default.nix | 27 ++++++++++++++++---
- 1 file changed, 23 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/misc/subsurface/default.nix b/pkgs/applications/misc/subsurface/default.nix
-index e8cc4baf2757..4308f9769266 100644
---- a/pkgs/applications/misc/subsurface/default.nix
-+++ b/pkgs/applications/misc/subsurface/default.nix
-@@ -25,16 +25,17 @@
- , qtwebengine
- , libXcomposite
- , bluez
-+, writeScript
- }:
- 
- let
--  version = "5.0.10";
-+  version = "6.0.5231";
- 
-   subsurfaceSrc = (fetchFromGitHub {
-     owner = "Subsurface";
-     repo = "subsurface";
--    rev = "v${version}";
--    hash = "sha256-KzUBhFGvocaS1VrVT2stvKrj3uVxYka+dyYZUfkIoNs=";
-+    rev = "38a0050ac33566dfd34bf94cf1d7ac66034e4118";
-+    hash = "sha256-6fNcBF/Ep2xs2z83ZQ09XNb/ZkhK1nUNLChV1x8qh0Y=";
-     fetchSubmodules = true;
-   });
- 
-@@ -136,7 +137,25 @@ stdenv.mkDerivation {
-     "-DNO_PRINTING=OFF"
-   ];
- 
--  passthru = { inherit version libdc googlemaps; };
-+  passthru = {
-+    inherit version libdc googlemaps;
-+    updateScript = writeScript "update-subsurface" ''
-+      #!/usr/bin/env nix-shell
-+      #!nix-shell -i bash -p git common-updater-scripts
-+
-+      set -eu -o pipefail
-+      tmpdir=$(mktemp -d)
-+      pushd $tmpdir
-+      git clone -b current https://github.com/subsurface/subsurface.git
-+      cd subsurface
-+      # this returns 6.0.????-local
-+      new_version=$(./scripts/get-version.sh | cut -d '-' -f 1)
-+      new_rev=$(git rev-list -1 HEAD)
-+      popd
-+      update-source-version subsurface "$new_version" --rev="$new_rev"
-+      rm -rf $tmpdir
-+    '';
-+  };
- 
-   meta = with lib; {
-     description = "Divelog program";
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/343702

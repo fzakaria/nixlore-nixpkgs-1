@@ -1,31 +1,19 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "lgbishop" <lgbishop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: add upgrade guide for bumping nix versions
-Date: Sun, 22 Sep 2024 15:54:51 +0000
-Message-ID: <343731.rc1770583707@nixpkgs.nixlore.dev>
-In-Reply-To: <343731.patch.e36ab64536f2@nixpkgs.nixlore.dev>
-References: <343731@nixpkgs.nixlore.dev> <343731.patch.e36ab64536f2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wl-gammarelay-applet: init at 0.1.4
+Date: Sun, 22 Sep 2024 15:56:53 +0000
+Message-ID: <343679.c2366848022@nixpkgs.nixlore.dev>
+In-Reply-To: <343679@nixpkgs.nixlore.dev>
+References: <343679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343731#discussion_r1770583707
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343679#issuecomment-2366848022
+X-GitHub-Login: lgbishop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/README.md b/pkgs/tools/package-management/nix/README.md
-> @@ -0,0 +1,34 @@
-> [...]
-> +```
-> +# Replace $version with the actual Nix version
-> +curl https://releases.nixos.org/nix/nix-$version/fallback-paths.nix > nixos/modules/installer/tools/nix-fallback-paths.nix
-> +```
-> +
-> +## Major Version Bumps
-> +
-> +If you're updating `nixVersions.stable`, follow all the steps mentioned above, but use the **staging-next** branch for your pull request.
+I believe I have done everything correctly:
+1. Can confirm the output from `nix-build -A wl-gammarelay-applet` runs. Including the package as a derivation in my system flake also seems to work well on my personal machine.
+2. I have squashed the commits as required.
 
-Probably best to target `staging` in general.
-
-In the case of the current 2.24 bump it was merged into the current staging-next cycle that was at the beginning/just starting.
-
-but in general someone could attempt to merge in into a staging-next cycle that is about to get merged or during no staging-next cycle.
+@Aleksanaa thank you for your time and attention!

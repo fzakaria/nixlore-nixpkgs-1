@@ -1,35 +1,43 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/64] nixos/tautulli: tmpfiles.rules -> tmpfiles.settings
-Date: Sun, 22 Sep 2024 20:19:28 +0000
-Message-ID: <343796.patch.79477d3c0dd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/64] nixos/zookeeper: tmpfiles.rules -> tmpfiles.settings
+Date: Sun, 22 Sep 2024 20:19:29 +0000
+Message-ID: <343796.patch.9e0755d928b1@nixpkgs.nixlore.dev>
 In-Reply-To: <343796@nixpkgs.nixlore.dev>
 References: <343796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343796/commits/79477d3c0dd379d156e8a56141bb771578c6b320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343796/commits/9e0755d928b110c0ddef231f065d768f2da33de6
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/tautulli.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/misc/zookeeper.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/misc/tautulli.nix b/nixos/modules/services/misc/tautulli.nix
-index 6afdbd212aa8..4e37bc149140 100644
---- a/nixos/modules/services/misc/tautulli.nix
-+++ b/nixos/modules/services/misc/tautulli.nix
-@@ -55,9 +55,9 @@ in
-   };
- 
+diff --git a/nixos/modules/services/misc/zookeeper.nix b/nixos/modules/services/misc/zookeeper.nix
+index 3861a3cd2f4d..52fab75fe439 100644
+--- a/nixos/modules/services/misc/zookeeper.nix
++++ b/nixos/modules/services/misc/zookeeper.nix
+@@ -118,10 +118,16 @@ in {
    config = mkIf cfg.enable {
+     environment.systemPackages = [cfg.package];
+ 
 -    systemd.tmpfiles.rules = [
--      "d '${cfg.dataDir}' - ${cfg.user} ${cfg.group} - -"
+-      "d '${cfg.dataDir}' 0700 zookeeper - - -"
+-      "Z '${cfg.dataDir}' 0700 zookeeper - - -"
 -    ];
-+    systemd.tmpfiles.settings."10-tautulli".${cfg.dataDir}.d = {
-+      inherit (cfg) user group;
++    systemd.tmpfiles.settings."10-zookeeper".${cfg.dataDir} = {
++      d = {
++        user = "zookeeper";
++        mode = "0700";
++      };
++      Z = {
++        user = "zookeeper";
++        mode = "0700";
++      };
 +    };
  
-     systemd.services.tautulli = {
-       description = "Tautulli Plex Monitor";
+     systemd.services.zookeeper = {
+       description = "Zookeeper Daemon";

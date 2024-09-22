@@ -1,17 +1,15 @@
-From: "hellodword" <hellodword@users.noreply.github.com>
+From: "bjesus" <bjesus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sing-box: test distribution specific features
-Date: Sun, 22 Sep 2024 14:40:04 +0000
-Message-ID: <343641.c2366819929@nixpkgs.nixlore.dev>
-In-Reply-To: <343641@nixpkgs.nixlore.dev>
-References: <343641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pipet: init at 0.2.1
+Date: Sun, 22 Sep 2024 14:40:52 +0000
+Message-ID: <343724.c2366820368@nixpkgs.nixlore.dev>
+In-Reply-To: <343724@nixpkgs.nixlore.dev>
+References: <343724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343641#issuecomment-2366819929
-X-GitHub-Login: hellodword
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343724#issuecomment-2366820368
+X-GitHub-Login: bjesus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  focus on testing distribution specific things like tun/tap support
-
-How about including the tun, dns (fakeip), wireguard system interface, and tproxy?
+@Aleksanaa thank you so much for your help. I've confirmed it still works, and arranged the commits like you specified.

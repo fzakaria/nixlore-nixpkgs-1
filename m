@@ -1,44 +1,17 @@
-From: "Filip Czaplicki" <github@starsep.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gol: 0.2.0 -> 0.2.1
-Date: Sun, 22 Sep 2024 16:21:54 +0000
-Message-ID: <343757.patch.0d2b5efccfaf@nixpkgs.nixlore.dev>
-In-Reply-To: <343757@nixpkgs.nixlore.dev>
-References: <343757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix: add upgrade guide for bumping nix versions
+Date: Sun, 22 Sep 2024 16:24:10 +0000
+Message-ID: <343731.c2366860604@nixpkgs.nixlore.dev>
+In-Reply-To: <343731@nixpkgs.nixlore.dev>
+References: <343731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343757/commits/0d2b5efccfafb140feb0f0a77c0d76e3ae28b17b
-X-GitHub-Login: starsep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343731#issuecomment-2366860604
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Pol Dellaiera <pol.dellaiera@protonmail.com>
----
- pkgs/by-name/go/gol/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+I don’t think it makes sense to do stable Nix bumps on `staging`. It’s less than 100 rebuilds and it slows down the feedback cycle on any issues dramatically. It also makes it harder to disentangle what failures are caused by the new Nix version as opposed to something else in the cycle; triaging `staging` is already painful enough. We only have a couple `staging` cycles left before the freeze and they’re going to be hectic. I think we should stick to the plan of merging the bump to `master` again on Monday so we can get quick feedback on if it fixes the Hydra issues and have more time for user testing of the new version to flag up any additional problems before the freeze.
 
-diff --git a/pkgs/by-name/go/gol/package.nix b/pkgs/by-name/go/gol/package.nix
-index f1d8eafc1deb..2ce3bfd8e370 100644
---- a/pkgs/by-name/go/gol/package.nix
-+++ b/pkgs/by-name/go/gol/package.nix
-@@ -8,16 +8,16 @@
- 
- maven.buildMavenPackage rec {
-   pname = "gol";
--  version = "0.2.0";
-+  version = "0.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "clarisma";
-     repo = "gol-tool";
--    rev = version;
--    hash = "sha256-F/tMRD+nWn/fRPX7cTan371zlOTxh7oR98wREmokULo=";
-+    tag = version;
-+    hash = "sha256-jAkBFrtdVsK67n8Oo+/MGPL/JKRsu/6tbqy711exlwo=";
-   };
- 
--  mvnHash = "sha256-6EX+y7/lGdB5LgW9MIER+KgvtPjvMCDjgq89f1g2GlY=";
-+  mvnHash = "sha256-GCyTk/Lmh41qpCeex/qrN7cgPoNCsmmOKeBYllbtTZk";
-   mvnParameters = "compile assembly:single -Dmaven.test.skip=true";
- 
-   nativeBuildInputs = [ makeWrapper ];
+cc @K900 who proposed Monday initially

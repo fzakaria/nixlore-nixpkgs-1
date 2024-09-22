@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.xiaomi_gateway3: 4.0.5 -> 4.0.6
-Date: Sat, 21 Sep 2024 12:50:19 +0000
-Message-ID: <339765.merged.1726923019@nixpkgs.nixlore.dev>
-In-Reply-To: <339765@nixpkgs.nixlore.dev>
-References: <339765@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: bitwarden-cli
+Date: Sun, 22 Sep 2024 10:13:25 +0000
+Message-ID: <339576.c2366563236@nixpkgs.nixlore.dev>
+In-Reply-To: <339576@nixpkgs.nixlore.dev>
+References: <339576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339765
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339576#issuecomment-2366563236
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5bf8dd6f23e016beb5f28a69f01441dbf336b1f7.
+While [bitwarden-cli 2024.9.0](https://github.com/bitwarden/clients/releases/tag/cli-v2024.9.0) has been released recently, updating the nixpkgs to that version unfortunately does not fix the build issue.
+
+Looking at the error message it seems that `perl` is missing form the dependencies and alas adding `perl` to the `nativeBuildInputs` fixes the build error described above.
+
+Regrettably another build issue surfaces when building on `aarch64-darwin`
+
+```
+> npm error fatal error: /nix/store/6hkvz0l4pwbmas1ccsykcyncrjk2xn2h-cctools-1010.6/bin/lipo: /private/tmp/nix-build-bitwarden-cli-2024.9.0.drv-0/validation-043e26/validation-x86_64.out and /private/tmp/nix-build-bitwarden-cli-2024.9.0.drv-0/validation-e29541/validation-arm64.out have the same architectures (arm64) and can't be in the same fat output file
+> npm error clang-16: error: lipo command failed with exit code 1 (use -v to see invocation)
+```

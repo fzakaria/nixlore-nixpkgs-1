@@ -1,45 +1,43 @@
-From: "zi3m5f" <zi3m5f@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-cli: init at 0.2.2
-Date: Sun, 22 Sep 2024 19:27:03 +0000
-Message-ID: <343618.c2366929773@nixpkgs.nixlore.dev>
-In-Reply-To: <343618@nixpkgs.nixlore.dev>
-References: <343618@nixpkgs.nixlore.dev>
+Subject: Documentation: No example is provided for using disabledModules with an attribute set
+Date: Sun, 22 Sep 2024 19:29:35 +0000
+Message-ID: <343792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343618#issuecomment-2366929773
-X-GitHub-Login: zi3m5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343792
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've never used ente but I am curious to try. Running this executable:
-> 
-> ```
-> ➜ ente-cli 
-> Start by creating a config file in your home directory:
-> 
-> Usage:
->   ente [flags]
->   ente [command]
-> ```
-> 
-> it seems that the executable is supposed to be called "ente" ?
+## Problem
+The [documentation on disabledModules](https://github.com/NixOS/nixpkgs/blob/4de4818c1ffa76d57787af936e8a23648bda6be4/nixos/doc/manual/development/replace-modules.section.md) describes three different ways to interact with disabledModules. However, no example is provided for the last method: using an attribute set.
 
-In their [Dockerfile](https://github.com/ente-io/ente/blob/4f74470abe8d36dc203fe85d399b0a63d01e85c8/cli/Dockerfile#L15):
-```shell
-go build -o ente-cli main.go
-CMD ["./ente-cli"]
-``` 
+This is specifically problematic because the documentation mentions a feature exclusive to this method ("The latter allows some modules to be disabled, despite them being distributed via attributes instead of file paths. The key should be globally unique, so it is recommended to include a file path in it, or rely on a framework to do it for you.").
 
-and [release.sh](https://github.com/ente-io/ente/blob/4f74470abe8d36dc203fe85d399b0a63d01e85c8/cli/release.sh#L35):
-```shell
-# Set the output binary name to "ente-cli" for the current OS and architecture
-BINARY_NAME="ente-$OS-$ARCH"
-```
-they don't.
-But the official github assets, the [go source](https://github.com/ente-io/ente/blob/4f74470abe8d36dc203fe85d399b0a63d01e85c8/cli/cmd/root.go#L21) and [README.md](https://github.com/ente-io/ente/blob/4f74470abe8d36dc203fe85d399b0a63d01e85c8/cli/README.md) use `ente` except for docker.
+## Proposal
 
-It's not really consistent. The official binary of their desktop app is named `ente` too.
+An example would be provided for how to use this. I would write the example myself, but I still don't understand how exactly it would look. If anyone is more knowledgeable on how using an attribute set within disabledModules works, I'd appreciate you letting me know, so I can make a PR myself.
 
-I have the desktop app installed as appimage on fedora and it would clash with it.
-So I would prefer to stick with `ente-cli`.
+## Checklist
+
+- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [x] checked [open documentation issues] for possible duplicates
+- [x] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/343792

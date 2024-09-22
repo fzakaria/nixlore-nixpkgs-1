@@ -1,17 +1,15 @@
-From: "Daru-san" <Daru-san@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtscrcpy: init at 2.2.1
-Date: Sun, 22 Sep 2024 17:49:13 +0000
-Message-ID: <340257.c2366892265@nixpkgs.nixlore.dev>
-In-Reply-To: <340257@nixpkgs.nixlore.dev>
-References: <340257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dump_syms: 2.3.3 -> 2.3.4
+Date: Sun, 22 Sep 2024 19:38:09 +0000
+Message-ID: <340110.merged.1727033889@nixpkgs.nixlore.dev>
+In-Reply-To: <340110@nixpkgs.nixlore.dev>
+References: <340110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340257#issuecomment-2366892265
-X-GitHub-Login: Daru-san
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340110
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I know this question may not be helpful, but how would you go about replacing the blob?
-
-I assume you would somehow patch the source or _maybe_ fork the repo and manually replace them.
+Merged into master as c169f3534f56eafd2b5ec84481a4ee59acdf4080.

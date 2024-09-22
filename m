@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] vencord: 1.10.1 -> 1.10.2
-Date: Sun, 22 Sep 2024 08:20:08 +0000
-Message-ID: <343667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vencord: 1.10.1 -> 1.10.2
+Date: Sun, 22 Sep 2024 08:20:09 +0000
+Message-ID: <343667.patch.1217584b501c@nixpkgs.nixlore.dev>
+In-Reply-To: <343667@nixpkgs.nixlore.dev>
+References: <343667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343667/commits/1217584b501c89c840e0d9a139b9fd25a978469c
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #343422.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 7be9dd1366370a0939aad6bb3a7d882ddad86a0f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/343667
-base-commit: 3206a4173df1855964db4ea6f3b765e68492d720
+ pkgs/by-name/ve/vencord/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
+index 902d067f5ac5..1f5d35a365d9 100644
+--- a/pkgs/by-name/ve/vencord/package.nix
++++ b/pkgs/by-name/ve/vencord/package.nix
+@@ -14,13 +14,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vencord";
+-  version = "1.10.1";
++  version = "1.10.2";
+ 
+   src = fetchFromGitHub {
+     owner = "Vendicated";
+     repo = "Vencord";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-fYLTaxNeixaHP19dS+BPVJwv/xXEV5hmmE2ob7jzS/A=";
++    hash = "sha256-rLdUEdAvYy8SDgKWUanZgmMnJ6Dg2dO5tTpGTwlQCrU=";
+   };
+ 
+   pnpmDeps = pnpm.fetchDeps {

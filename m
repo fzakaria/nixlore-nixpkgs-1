@@ -1,51 +1,132 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "Will Cohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] emscripten: 3.1.64 -> 3.1.73
-Date: Sun, 22 Sep 2024 15:10:50 +0000
-Message-ID: <343743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] binaryen: 118 -> 119
+Date: Sun, 22 Sep 2024 15:10:51 +0000
+Message-ID: <343743.patch.6a49785456ac@nixpkgs.nixlore.dev>
+In-Reply-To: <343743@nixpkgs.nixlore.dev>
+References: <343743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343743/commits/6a49785456acf067e0e00fe96b3f71cf0e30678c
 X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Supersedes #340130, embedding that commit as a pre-requisite.
-
-To avoid breakage noted there, also bumps emscripten to latest release.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../compilers/binaryen/default.nix            | 104 ++++++++++--------
+ 1 file changed, 56 insertions(+), 48 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343743
-base-commit: 77e646f1715410c0b87905fb2901dc98cf13dc23
+diff --git a/pkgs/development/compilers/binaryen/default.nix b/pkgs/development/compilers/binaryen/default.nix
+index 7d78c1d65972..c12c62ab45ca 100644
+--- a/pkgs/development/compilers/binaryen/default.nix
++++ b/pkgs/development/compilers/binaryen/default.nix
+@@ -1,53 +1,61 @@
+ { lib, stdenv, cmake, python3, fetchFromGitHub, emscripten,
+   gtest, lit, nodejs, filecheck
+ }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "binaryen";
+-  version = "118";
+-
+-  src = fetchFromGitHub {
++let
++  testsuite = fetchFromGitHub {
+     owner = "WebAssembly";
+-    repo = "binaryen";
+-    rev = "version_${version}";
+-    hash = "sha256-akMW3S2/qUyLK8F77EtnaXPDXvIMpkGfNB2jOD6hQho=";
+-  };
+-
+-  nativeBuildInputs = [ cmake python3 ];
+-
+-  preConfigure = ''
+-    if [ $doCheck -eq 1 ]; then
+-      sed -i '/googletest/d' third_party/CMakeLists.txt
+-    else
+-      cmakeFlagsArray=($cmakeFlagsArray -DBUILD_TESTS=0)
+-    fi
+-  '';
+-
+-  nativeCheckInputs = [ gtest lit nodejs filecheck ];
+-  checkPhase = ''
+-    LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$PWD/lib python3 ../check.py $tests
+-  '';
+-
+-  tests = [
+-    "version" "wasm-opt" "wasm-dis"
+-    "crash" "dylink" "ctor-eval"
+-    "wasm-metadce" "wasm-reduce" "spec"
+-    "lld" "wasm2js" "validator"
+-    "example" "unit"
+-    # "binaryenjs" "binaryenjs_wasm" # not building this
+-    "lit" "gtest"
+-  ];
+-  doCheck = stdenv.hostPlatform.isLinux;
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/WebAssembly/binaryen";
+-    description = "Compiler infrastructure and toolchain library for WebAssembly, in C++";
+-    platforms = platforms.all;
+-    maintainers = with maintainers; [ asppsa willcohen ];
+-    license = licenses.asl20;
+-  };
+-
+-  passthru.tests = {
+-    inherit emscripten;
++    repo = "testsuite";
++    rev = "e05365077e13a1d86ffe77acfb1a835b7aa78422";
++    hash = "sha256-yvZ5AZTPUA6nsD3xpFC0VLthiu2CxVto66RTXBXXeJM=";
+   };
+-}
++in
++  stdenv.mkDerivation rec {
++    pname = "binaryen";
++    version = "119";
++
++    src = fetchFromGitHub {
++      owner = "WebAssembly";
++      repo = "binaryen";
++      rev = "version_${version}";
++      hash = "sha256-JYXtN3CW4qm/nnjGRvv3GxQ0x9O9wHtNYQLqHIYTTOA=";
++    };
++
++    nativeBuildInputs = [ cmake python3 ];
++
++    preConfigure = ''
++      if [ $doCheck -eq 1 ]; then
++        sed -i '/googletest/d' third_party/CMakeLists.txt
++        rmdir test/spec/testsuite
++        ln -s ${testsuite} test/spec/testsuite
++      else
++        cmakeFlagsArray=($cmakeFlagsArray -DBUILD_TESTS=0)
++      fi
++    '';
++
++    nativeCheckInputs = [ gtest lit nodejs filecheck ];
++    checkPhase = ''
++      LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$PWD/lib python3 ../check.py $tests
++    '';
++
++    tests = [
++      "version" "wasm-opt" "wasm-dis"
++      "crash" "dylink" "ctor-eval"
++      "wasm-metadce" "wasm-reduce" "spec"
++      "lld" "wasm2js" "validator"
++      "example" "unit"
++      # "binaryenjs" "binaryenjs_wasm" # not building this
++      "lit" "gtest"
++    ];
++    doCheck = stdenv.isLinux;
++
++    meta = with lib; {
++      homepage = "https://github.com/WebAssembly/binaryen";
++      description = "Compiler infrastructure and toolchain library for WebAssembly, in C++";
++      platforms = platforms.all;
++      maintainers = with maintainers; [ asppsa willcohen ];
++      license = licenses.asl20;
++    };
++    passthru.tests = {
++      inherit emscripten;
++    };
++  }

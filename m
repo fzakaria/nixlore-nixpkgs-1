@@ -1,20 +1,17 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetty_11: 11.0.23 -> 11.0.24, jetty_12: 12.0.12 -> 12.0.14
-Date: Sun, 22 Sep 2024 17:01:15 +0000
-Message-ID: <343739.c2366874537@nixpkgs.nixlore.dev>
-In-Reply-To: <343739@nixpkgs.nixlore.dev>
-References: <343739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-support/php: `buildComposerProject2`, disable APCU flags, preventing reproducibility
+Date: Sun, 22 Sep 2024 17:01:42 +0000
+Message-ID: <343762.r2320889754@nixpkgs.nixlore.dev>
+In-Reply-To: <343762@nixpkgs.nixlore.dev>
+References: <343762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343739#issuecomment-2366874537
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343762#pullrequestreview-2320889754
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 343739` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- jetty (jetty_12)
-- jetty_11
+Reviewed-by: drupol <drupol@users.noreply.github.com>

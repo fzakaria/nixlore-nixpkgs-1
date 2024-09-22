@@ -1,51 +1,54 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jetbrains.jdk: 21.0.3b509.11 -> 21.0.4b598.4
-Date: Sun, 22 Sep 2024 18:04:57 +0000
-Message-ID: <343773@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jetbrains.jdk: 21.0.3b509.11 -> 21.0.4b598.4
+Date: Sun, 22 Sep 2024 18:04:58 +0000
+Message-ID: <343773.patch.5c771a5b71f7@nixpkgs.nixlore.dev>
+In-Reply-To: <343773@nixpkgs.nixlore.dev>
+References: <343773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343773/commits/5c771a5b71f7193484c7457735d759cd33fe41fb
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Needed due to gcc 14 breakago on https://github.com/NixOS/nixpkgs/pull/343421
-
-As tracked on https://youtrack.jetbrains.com/issue/JBR-7214/ and https://bugs.openjdk.org/browse/JDK-8332290
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/jetbrains-jdk/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343773
-base-commit: 25e07e7c533528c6033fdfb75283722527f180ad
+diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
+index 0f003a3ea4fd..59a6704e3103 100644
+--- a/pkgs/development/compilers/jetbrains-jdk/default.nix
++++ b/pkgs/development/compilers/jetbrains-jdk/default.nix
+@@ -38,26 +38,26 @@ let
+ in
+ jdk.overrideAttrs (oldAttrs: rec {
+   pname = "jetbrains-jdk" + lib.optionalString withJcef "-jcef";
+-  javaVersion = "21.0.3";
+-  build = "509.11";
++  javaVersion = "21.0.4";
++  build = "598.4";
+   # To get the new tag:
+   # git clone https://github.com/jetbrains/jetbrainsruntime
+   # cd jetbrainsruntime
+   # git checkout jbr-release-${javaVersion}b${build}
+   # git log --simplify-by-decoration --decorate=short --pretty=short | grep "jbr-" --color=never | cut -d "(" -f2 | cut -d ")" -f1 | awk '{print $2}' | sort -t "-" -k 2 -g | tail -n 1 | tr -d ","
+-  openjdkTag = "jbr-21.0.2+13";
++  openjdkTag = "jbr-21.0.4+8";
+   version = "${javaVersion}-b${build}";
+ 
+   src = fetchFromGitHub {
+     owner = "JetBrains";
+     repo = "JetBrainsRuntime";
+     rev = "jb${version}";
+-    hash = "sha256-zTstmrH4KteR40BVDRfxOrl8aUQ26acE+ywscBd8sw8=";
++    hash = "sha256-YF5Z1A4qmD9Z4TE6f2i8wv9ZD+NqHGY5Q0oIVQiC3Bg=";
+   };
+ 
+   BOOT_JDK = jdk.home;
+   # run `git log -1 --pretty=%ct` in jdk repo for new value on update
+-  SOURCE_DATE_EPOCH = 1723453663;
++  SOURCE_DATE_EPOCH = 1726275531;
+ 
+   patches = [ ];
+ 

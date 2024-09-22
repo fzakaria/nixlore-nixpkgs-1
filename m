@@ -1,47 +1,107 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ophis: 0-unstable-2019-04-13 -> 2.2-unstable-2024-07-28
-Date: Sun, 22 Sep 2024 23:33:26 +0000
-Message-ID: <343825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ophis: refactor
+Date: Sun, 22 Sep 2024 23:33:27 +0000
+Message-ID: <343825.patch.0396be8262c4@nixpkgs.nixlore.dev>
+In-Reply-To: <343825@nixpkgs.nixlore.dev>
+References: <343825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343825/commits/0396be8262c4507b83eb9dbc1b101621ca4fa7b7
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- get rid of python3Packages.callPackage
+- get rid of rec
+- fix version format
 ---
+ pkgs/development/compilers/ophis/default.nix | 62 ++++++++++++--------
+ pkgs/top-level/all-packages.nix              |  2 +-
+ 2 files changed, 38 insertions(+), 26 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343825
-base-commit: 130bb06af1b749f0b53468fc91421c467424a182
+diff --git a/pkgs/development/compilers/ophis/default.nix b/pkgs/development/compilers/ophis/default.nix
+index e1945c9b2802..43febd6002bf 100644
+--- a/pkgs/development/compilers/ophis/default.nix
++++ b/pkgs/development/compilers/ophis/default.nix
+@@ -1,30 +1,42 @@
+-{ lib, buildPythonApplication, fetchFromGitHub }:
++{
++  lib,
++  fetchFromGitHub,
++  python3Packages,
++  unstableGitUpdater,
++}:
+ 
+-buildPythonApplication rec {
+-  pname = "ophis";
+-  version = "unstable-2019-04-13";
++let
++  self = python3Packages.buildPythonApplication {
++    pname = "ophis";
++    version = "0-unstable-2019-04-13";
+ 
+-  src = fetchFromGitHub {
+-    owner = "michaelcmartin";
+-    repo = "Ophis";
+-    rev = "99f074da278d4ec80689c0e22e20c5552ea12512";
+-    sha256 = "2x8vwLTSngqQqmVrVh/mM4peATgaRqOSwrfm5XCkg/g=";
+-  };
++    src = fetchFromGitHub {
++      owner = "michaelcmartin";
++      repo = "Ophis";
++      rev = "99f074da278d4ec80689c0e22e20c5552ea12512";
++      hash = "sha256-2x8vwLTSngqQqmVrVh/mM4peATgaRqOSwrfm5XCkg/g=";
++    };
++
++    sourceRoot = "${self.src.name}/src";
+ 
+-  sourceRoot = "${src.name}/src";
++    passthru = {
++      updateScript = unstableGitUpdater { };
++    };
+ 
+-  meta = with lib; {
+-    homepage = "http://michaelcmartin.github.io/Ophis/";
+-    description = "Cross-assembler for the 6502 series of microprocessors";
+-    mainProgram = "ophis";
+-    longDescription = ''
+-      Ophis is an assembler for the 6502 microprocessor - the famous chip used
+-      in the vast majority of the classic 8-bit computers and consoles. Its
+-      primary design goals are code readability and output flexibility - Ophis
+-      has successfully been used to create programs for the Nintendo
+-      Entertainment System, the Atari 2600, and the Commodore 64.
+-    '';
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ AndersonTorres ];
++    meta = {
++      homepage = "http://michaelcmartin.github.io/Ophis/";
++      description = "Cross-assembler for the 6502 series of microprocessors";
++      longDescription = ''
++        Ophis is an assembler for the 6502 microprocessor - the famous chip used
++        in the vast majority of the classic 8-bit computers and consoles. Its
++        primary design goals are code readability and output flexibility - Ophis
++        has successfully been used to create programs for the Nintendo
++        Entertainment System, the Atari 2600, and the Commodore 64.
++      '';
++      license = lib.licenses.mit;
++      mainProgram = "ophis";
++      maintainers = with lib.maintainers; [ AndersonTorres ];
++    };
+   };
+-}
++in
++self
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7e806f98b32b..bd0998b9b288 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4647,7 +4647,7 @@ with pkgs;
+ 
+   ophcrack-cli = ophcrack.override { enableGui = false; };
+ 
+-  ophis = python3Packages.callPackage ../development/compilers/ophis { };
++  ophis = callPackage ../development/compilers/ophis { };
+ 
+   open-interpreter = with python3Packages; toPythonApplication open-interpreter;
+ 

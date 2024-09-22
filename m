@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] capslock: 0.2.4 -> 0.2.5
-Date: Sun, 22 Sep 2024 13:37:41 +0000
-Message-ID: <343607.r2320857089@nixpkgs.nixlore.dev>
+Date: Sun, 22 Sep 2024 13:37:52 +0000
+Message-ID: <343607.merged.1727012272@nixpkgs.nixlore.dev>
 In-Reply-To: <343607@nixpkgs.nixlore.dev>
 References: <343607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343607#pullrequestreview-2320857089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343607
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 65e4c13d74ca1cc8a91e41e7f43080ae0472b189.

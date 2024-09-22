@@ -1,10 +1,12 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos: add script to automatically update nix-fallback-paths
-Date: Sun, 22 Sep 2024 07:09:46 +0000
-Message-ID: <343657@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos: add script to automatically update nix-fallback-paths
+Date: Sun, 22 Sep 2024 07:09:47 +0000
+Message-ID: <343657.patch.ad94991be6a3@nixpkgs.nixlore.dev>
+In-Reply-To: <343657@nixpkgs.nixlore.dev>
+References: <343657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343657/commits/ad94991be6a335a688d24d8825ec9e817e6ed61d
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,42 +15,104 @@ Content-Transfer-Encoding: 8bit
 This replicates
 https://github.com/NixOS/nix/blob/68ba6ff4709d936c1a714de35da08f8ed354c710/maintainers/upload-release.pl#L241
 
-however it can be run by everyone and not just eelco with s3 access. We often have the issue that this file goes out-of-date, so having this script in nixpkgs, now ever nixpkgs contributor can update this file.
-
-This allows to make security releases faster without having privileged access to avoid situations as in https://discourse.nixos.org/t/nar-unpacking-vulnerability-post-mortem/52301
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+however it can be run by everyone and not just eelco with s3 access.
+We often have the issue that this file goes out-of-date, so having this
+script in nixpkgs, now ever nixpkgs contributor can update this file.
 ---
+ .../installer/tools/update-fallback-paths.py  | 71 +++++++++++++++++++
+ pkgs/tools/package-management/nix/default.nix |  3 +-
+ 2 files changed, 73 insertions(+), 1 deletion(-)
+ create mode 100755 nixos/modules/installer/tools/update-fallback-paths.py
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343657
-base-commit: fc5d737b8c1ab77a13dab61ca03921088022cc8d
+diff --git a/nixos/modules/installer/tools/update-fallback-paths.py b/nixos/modules/installer/tools/update-fallback-paths.py
+new file mode 100755
+index 000000000000..8564bb727b68
+--- /dev/null
++++ b/nixos/modules/installer/tools/update-fallback-paths.py
+@@ -0,0 +1,71 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i python3 -p python3
++
++from urllib.request import Request, urlopen  # Python 3
++import urllib.error
++import argparse
++import json
++from pathlib import Path
++
++NATIVE_BUILDS = [
++    "x86_64-linux",
++    "i686-linux",
++    "aarch64-linux",
++    "x86_64-darwin",
++    "aarch64-darwin",
++]
++CROSS_BUILDS = {"riscv64-unknown-linux-gnu": "riscv64-linux"}
++HYDRA_URL = "https://hydra.nixos.org"
++SCRIPT_DIR = Path(__file__).parent
++
++
++class Error(Exception):
++    pass
++
++
++def get_store_path(eval_id: int, job_name: str) -> str:
++    url = f"{HYDRA_URL}/eval/{eval_id}/job/{job_name}"
++    req = Request(url)
++    req.add_header("Accept", "application/json")
++    try:
++        build_info = json.load(urlopen(req))
++    except urllib.error.HTTPError as e:
++        raise Error(f"Failed to fetch {url}: {e}")
++    return build_info["buildoutputs"]["out"]["path"]
++
++
++def write_fallback_paths(eval_id: int) -> None:
++    content = (
++        f"# Generated by update-fallback-paths.py based on {HYDRA_URL}/eval/{eval_id}\n"
++    )
++    content += "{\n"
++    for name in NATIVE_BUILDS:
++        hash = get_store_path(eval_id, f"build.nix.{name}")
++        content += f'  {name} = "{hash}";\n'
++    for cross_name, native_name in CROSS_BUILDS.items():
++        hash = get_store_path(eval_id, f"buildCross.nix.{cross_name}.x86_64-linux")
++        content += f'  {native_name} = "{hash}";\n'
++    content += "}\n"
++    (SCRIPT_DIR / "nix-fallback-paths.nix").write_text(content)
++
++
++def main() -> None:
++    arg_parser = argparse.ArgumentParser(
++        description="Update the fallback paths in the Nixpkgs repository"
++    )
++
++    arg_parser.add_argument(
++        "eval_id",
++        type=int,
++        help="The evaluation ID. Got to https://hydra.nixos.org/jobset/nix and select the release jobset. i.e. https://hydra.nixos.org/jobset/nix/maintenance-2.24",
++    )
++    args = arg_parser.parse_args()
++    try:
++        write_fallback_paths(args.eval_id)
++    except Error as e:
++        print(e)
++        exit(1)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index 38cd370d064a..810c1c9d350b 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -147,8 +147,9 @@ let
+             grep -v 'nix-${pkg.version}$' <<< "$paths"
+             echo
+             echo "Fix it by running in nixpkgs:"
+-            echo
+             echo "curl https://releases.nixos.org/nix/nix-${pkg.version}/fallback-paths.nix >nixos/modules/installer/tools/nix-fallback-paths.nix"
++            echo "Or go to the current maintainance branch on https://hydra.nixos.org/project/nix to get the latest eval of nix and run:"
++            echo "nixos/modules/installer/tools/update-fallback-paths.py <hydra-eval-id>"
+             echo
+             exit 1
+           else

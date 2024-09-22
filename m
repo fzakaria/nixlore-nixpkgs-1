@@ -1,17 +1,26 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.zstd: init at 0-unstable-2020-06-03
-Date: Sun, 22 Sep 2024 16:11:21 +0000
-Message-ID: <343489.rc1770586595@nixpkgs.nixlore.dev>
-In-Reply-To: <343489.rc1770585139@nixpkgs.nixlore.dev>
-References: <343489@nixpkgs.nixlore.dev> <343489.rc1770585139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.morecantile: 5.3.0 -> 5.4.2
+Date: Sun, 22 Sep 2024 16:27:35 +0000
+Message-ID: <343354.c2366861676@nixpkgs.nixlore.dev>
+In-Reply-To: <343354@nixpkgs.nixlore.dev>
+References: <343354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343489#discussion_r1770586595
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343354#issuecomment-2366861676
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/zstd/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/zstd/package.nix
+Result of `nixpkgs-review pr 343354` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-The last update is from 4 years ago. I dont think there is going to be an update any time soon.
+  8 packages built:
+
+- python311Packages.morecantile
+- python311Packages.morecantile.dist
+- python311Packages.rio-tiler
+- python311Packages.rio-tiler.dist
+- python312Packages.morecantile
+- python312Packages.morecantile.dist
+- python312Packages.rio-tiler
+- python312Packages.rio-tiler.dist

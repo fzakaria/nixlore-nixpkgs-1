@@ -1,120 +1,38 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Nix 2.24 upgrade
+Subject: [PATCH 1/1] btop: 1.3.2 -> 1.4.0
 Date: Sun, 22 Sep 2024 12:35:01 +0000
-Message-ID: <343655.c2366767440@nixpkgs.nixlore.dev>
-In-Reply-To: <343655@nixpkgs.nixlore.dev>
-References: <343655@nixpkgs.nixlore.dev>
+Message-ID: <343713.patch.27164432bc00@nixpkgs.nixlore.dev>
+In-Reply-To: <343713@nixpkgs.nixlore.dev>
+References: <343713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343655#issuecomment-2366767440
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343713/commits/27164432bc00ae34560d1d7e5375ee7b411e87c1
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 343655` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+---
+ pkgs/tools/system/btop/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  1 package blacklisted:
-
-- nixos-install-tools
-
-  2 packages failed to build:
-
-- nix-plugin-pijul
-- nix-plugins
-
-  93 packages built:
-
-- appvm
-- attic-client
-- attic-server
-- bundix
-- cabal2nix
-- cached-nix-shell
-- common-updater-scripts
-- crate2nix
-- crystal2nix
-- disko
-- dub-to-nix
-- dydisnix
-- fusionInventory
-- libnixxml
-- lua51Packages.luarocks-nix
-- lua52Packages.luarocks-nix
-- lua53Packages.luarocks-nix
-- lua54Packages.luarocks-nix
-- luajitPackages.luarocks-nix
-- luarocks-packages-updater
-- nim_lk
-- niv (niv.bin ,niv.data)
-- nix
-- nix-binary-cache
-- nix-bundle
-- nix-direnv
-- nix-du
-- nix-index
-- nix-init
-- nix-pin
-- nix-prefetch
-- nix-prefetch-bzr
-- nix-prefetch-cvs
-- nix-prefetch-docker
-- nix-prefetch-git
-- nix-prefetch-hg
-- nix-prefetch-scripts
-- nix-prefetch-svn
-- nix-required-mounts
-- nix-required-mounts.dist
-- nix-template
-- nix-update
-- nix-update-source
-- nix-update-source.dist
-- nix-update.dist
-- nix-visualize
-- nix-visualize.dist
-- nix.debug
-- nix.dev
-- nix.doc
-- nix.man
-- nixStatic
-- nixStatic.dev
-- nixStatic.doc
-- nixStatic.man
-- nixci
-- nixos-anywhere
-- nixos-generators
-- nixos-install
-- nixos-rebuild
-- nixos-shell
-- nixpkgs-hammering
-- nixpkgs-manual
-- nixpkgs-review
-- nixpkgs-review.dist
-- nixtract
-- node2nix
-- npins
-- nuget-to-nix
-- nurl
-- nvfetcher
-- outline
-- prefetch-yarn-deps
-- python311Packages.nix-kernel
-- python311Packages.nix-kernel.dist
-- python312Packages.nix-kernel
-- python312Packages.nix-kernel.dist
-- sbomnix
-- sbomnix.dist
-- sonarr
-- swiftPackages.swiftpm2nix
-- terranix
-- typescript-language-server
-- update-nix-fetchgit
-- update-python-libraries
-- vimPluginsUpdater
-- vulnix
-- vulnix.dist
-- vulnix.doc
-- vulnix.man
-- wp4nix
-- yarn2nix
-- zon2nix
+diff --git a/pkgs/tools/system/btop/default.nix b/pkgs/tools/system/btop/default.nix
+index d38b018128fa..66745ccf86a8 100644
+--- a/pkgs/tools/system/btop/default.nix
++++ b/pkgs/tools/system/btop/default.nix
+@@ -15,13 +15,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "btop";
+-  version = "1.3.2";
++  version = "1.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "aristocratos";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-kjSyIgLTObTOKMG5dk49XmWPXZpCWbLdpkmAsJcFliA=";
++    hash = "sha256-A5hOBxj8tKlkHd8zDHfDoU6fIu8gDpt3/usbiDk0/G0=";
+   };
+ 
+   nativeBuildInputs = [

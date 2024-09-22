@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix: add upgrade guide for bumping nix versions
-Date: Sun, 22 Sep 2024 16:10:13 +0000
-Message-ID: <343731.rc1770586329@nixpkgs.nixlore.dev>
+Date: Sun, 22 Sep 2024 16:12:04 +0000
+Message-ID: <343731.rc1770586684@nixpkgs.nixlore.dev>
 In-Reply-To: <343731.rc1770584467@nixpkgs.nixlore.dev>
 References: <343731@nixpkgs.nixlore.dev> <343731.rc1770584467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343731#discussion_r1770586329
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343731#discussion_r1770586684
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +And to build all important NixOS tests, run:
 
-I would say that any important tests should be included in passthru tests instead listing more tests here. This was the problem when I took over nix maintenance and suddenly a test called `misc.nix` was crucial but not very obvious.
+Oh right it is included in the passthrough that seems better, closing this thread.

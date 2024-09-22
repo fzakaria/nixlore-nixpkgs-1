@@ -1,37 +1,42 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/64] nixos/tcsd: tmpfiles.rules -> tmpfiles.settings
-Date: Sun, 22 Sep 2024 20:19:37 +0000
-Message-ID: <343796.patch.801cf9d711fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/64] nixos/vdr: tmpfiles.rules -> tmpfiles.settings
+Date: Sun, 22 Sep 2024 20:19:38 +0000
+Message-ID: <343796.patch.619801518033@nixpkgs.nixlore.dev>
 In-Reply-To: <343796@nixpkgs.nixlore.dev>
 References: <343796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343796/commits/801cf9d711fac4a11cbf6b1da574937d8fc80dee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343796/commits/619801518033e94b6de8697556e81a821e561a38
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/hardware/tcsd.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ nixos/modules/services/hardware/vdr.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/hardware/tcsd.nix b/nixos/modules/services/hardware/tcsd.nix
-index 24bb20b0146d..be2218db92bf 100644
---- a/nixos/modules/services/hardware/tcsd.nix
-+++ b/nixos/modules/services/hardware/tcsd.nix
-@@ -127,10 +127,10 @@ in
-       ACTION=="add", KERNEL=="tpm[0-9]*", TAG+="systemd"
-     '';
+diff --git a/nixos/modules/services/hardware/vdr.nix b/nixos/modules/services/hardware/vdr.nix
+index 6adab680257f..ff10e7225236 100644
+--- a/nixos/modules/services/hardware/vdr.nix
++++ b/nixos/modules/services/hardware/vdr.nix
+@@ -50,10 +50,15 @@ in
+ 
+   config = mkIf cfg.enable {
  
 -    systemd.tmpfiles.rules = [
--      # Initialise the state directory
--      "d ${cfg.stateDir} 0770 ${cfg.user} ${cfg.group} - -"
+-      "d ${cfg.videoDir} 0755 ${cfg.user} ${cfg.group} -"
+-      "Z ${cfg.videoDir} - ${cfg.user} ${cfg.group} -"
 -    ];
-+    systemd.tmpfiles.settings."10-tcsd".${cfg.stateDir}.d = {
-+      inherit (cfg) user group;
-+      mode = "0770";
++    systemd.tmpfiles.settings."10-vdr".${cfg.videoDir} = {
++      d = {
++        inherit (cfg) user group;
++        mode = "0755";
++      };
++      Z = {
++        inherit (cfg) user group;
++      };
 +    };
  
-     systemd.services.tcsd = {
-       description = "Manager for Trusted Computing resources";
+     systemd.services.vdr = {
+       description = "VDR";

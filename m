@@ -1,26 +1,47 @@
-From: "claes" <claes@users.noreply.github.com>
+From: "RAVENz46" <RAVENz46@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatpak: Don't propagate $TZDIR into sandbox
-Date: Sun, 22 Sep 2024 17:06:04 +0000
-Message-ID: <343704.rc1770595678@nixpkgs.nixlore.dev>
-In-Reply-To: <343704.rc1770557366@nixpkgs.nixlore.dev>
-References: <343704@nixpkgs.nixlore.dev> <343704.rc1770557366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] browsers: 0.5.8 -> 0.6.0
+Date: Sun, 22 Sep 2024 17:06:53 +0000
+Message-ID: <343763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343704#discussion_r1770595678
-X-GitHub-Login: claes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343763
+X-GitHub-Login: RAVENz46
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flatpak/package.nix b/pkgs/by-name/fl/flatpak/package.nix
-> @@ -122,21 +121,6 @@ stdenv.mkDerivation (finalAttrs: {
->      # https://github.com/NixOS/nixpkgs/issues/119433
->      ./fix-fonts-icons.patch
->  
-> -    # TODO: Remove when updating to 1.16
+## Description of changes
 
-I have used getchoo's branch so it has been the right branch. But you were right when I set TZDIR like
+## Things done
 
-`TZDIR=/tmp/zoneinfo  ./result/bin/flatpak   run tv.kodi.Kodi &` 
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I can see my own contents under /usr/share/zoneinfo. So the Flatpak fix has an effect. I will put it back in
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/343763
+base-commit: 06d251bedc53d1591f0ce796cc86c56a5e48323a

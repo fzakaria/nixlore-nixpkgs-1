@@ -1,28 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] libimobiledevice-drvs: update all with major rebuilds
-Date: Sun, 22 Sep 2024 08:36:30 +0000
-Message-ID: <342961.rc1770206446@nixpkgs.nixlore.dev>
-In-Reply-To: <342961.patch.de34497562b2@nixpkgs.nixlore.dev>
-References: <342961@nixpkgs.nixlore.dev> <342961.patch.de34497562b2@nixpkgs.nixlore.dev>
+Subject: Re: Xorg session fails to launch, probably due to mesa 24.2.1 -> 24.2.2 update
+Date: Sun, 22 Sep 2024 08:57:21 +0000
+Message-ID: <342763.c2366180375@nixpkgs.nixlore.dev>
+In-Reply-To: <342763@nixpkgs.nixlore.dev>
+References: <342763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342961#discussion_r1770206446
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342763#issuecomment-2366180375
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libimobiledevice-glue/default.nix b/pkgs/development/libraries/libimobiledevice-glue/default.nix
-> @@ -1,26 +1,30 @@
-> [...]
-> +  fetchFromGitHub,
-> +
-> +  autoreconfHook,
-> +  pkg-config,
->  
-> -stdenv.mkDerivation rec {
-> +  libplist,
-> +  nix-update-script,
+In that case do as @vcunat suggested and revert the mesa update. This will cause quite a lot of rebuilds, so I'd recommend you keep your closure as minimal as possible in this and e.g. remove all of your systemPackages, disable any optional desktop component that is not strictly necessary; basically strip your config down to the minimal config where you can still reproduce the bug and then rebuild your system with the mesa update reverted.
 
-We should add [unstableGitUpdater](https://github.com/NixOS/nixpkgs/pull/105713) or nix-update-script to all the packages so they are more easily kept up to date.
-I'm not quite sure what the differences between unstableGitUpdater and nix-update-script are, couldn't find some explanation easily, maybe someone more knowledgeable could help us here, but I saw both used for other unstable packages so both should be fine, I think.
+Though tbh, this smells like an upstream Mesa bug.

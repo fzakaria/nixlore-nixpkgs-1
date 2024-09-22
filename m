@@ -1,36 +1,37 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/64] nixos/nzbhydra2: tmpfiles.rules -> tmpfiles.settings
-Date: Sun, 22 Sep 2024 20:19:35 +0000
-Message-ID: <343796.patch.3f2574e04e8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/64] nixos/sane: tmpfiles.rules -> tmpfiles.settings
+Date: Sun, 22 Sep 2024 20:19:36 +0000
+Message-ID: <343796.patch.a210eed360d0@nixpkgs.nixlore.dev>
 In-Reply-To: <343796@nixpkgs.nixlore.dev>
 References: <343796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343796/commits/3f2574e04e8e8b638fb9e4f713d0880d53033df4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343796/commits/a210eed360d0b26d61f53d09920a6214b1d4ac54
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/nzbhydra2.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ nixos/modules/services/hardware/sane.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/misc/nzbhydra2.nix b/nixos/modules/services/misc/nzbhydra2.nix
-index c71e8a92b727..afbe0e12759d 100644
---- a/nixos/modules/services/misc/nzbhydra2.nix
-+++ b/nixos/modules/services/misc/nzbhydra2.nix
-@@ -23,8 +23,11 @@ in {
-   };
+diff --git a/nixos/modules/services/hardware/sane.nix b/nixos/modules/services/hardware/sane.nix
+index 98207ada78c3..ead57514f1fd 100644
+--- a/nixos/modules/services/hardware/sane.nix
++++ b/nixos/modules/services/hardware/sane.nix
+@@ -175,9 +175,11 @@ in
+       users.groups.scanner.gid = config.ids.gids.scanner;
+       networking.firewall.allowedUDPPorts = lib.mkIf config.hardware.sane.openFirewall [ 8612 ];
  
-   config = lib.mkIf cfg.enable {
--    systemd.tmpfiles.rules =
--      [ "d '${cfg.dataDir}' 0700 nzbhydra2 nzbhydra2 - -" ];
-+    systemd.tmpfiles.settings."10-nzbhydra2".${cfg.dataDir}.d = {
-+      user = "nzbhydra2";
-+      group = "nzbhydra2";
-+      mode = "0700";
-+    };
+-      systemd.tmpfiles.rules = [
+-        "d /var/lock/sane 0770 root scanner - -"
+-      ];
++      systemd.tmpfiles.settings."10-sane"."/var/lock/sane".d = {
++        user = "root";
++        group = "scanner";
++        mode = "0770";
++      };
+     })
  
-     systemd.services.nzbhydra2 = {
-       description = "NZBHydra2";
+     (lib.mkIf config.services.saned.enable {

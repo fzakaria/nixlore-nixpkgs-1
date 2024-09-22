@@ -1,27 +1,18 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.inotify: drop nose dependency; modernize
-Date: Sun, 22 Sep 2024 21:30:30 +0000
-Message-ID: <330776.rc1770639255@nixpkgs.nixlore.dev>
-In-Reply-To: <330776.rc1727123691@nixpkgs.nixlore.dev>
-References: <330776@nixpkgs.nixlore.dev> <330776.rc1727123691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.premailer: drop nose dependency
+Date: Sun, 22 Sep 2024 21:32:40 +0000
+Message-ID: <330702.c2366972875@nixpkgs.nixlore.dev>
+In-Reply-To: <330702@nixpkgs.nixlore.dev>
+References: <330702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330776#discussion_r1770639255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330702#issuecomment-2366972875
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/inotify/default.nix b/pkgs/development/python-modules/inotify/default.nix
-> @@ -2,31 +2,41 @@
-> [...]
-> -  nativeCheckInputs = [ nose ];
-> +  postPatch = ''
-> +    # First is needed because assertEquals was removed in python 3.12
-> +    # Second and third are needed because these are the opposite pair now for some reason
-> +    substituteInPlace tests/test_inotify.py \
-> +      --replace-fail "assertEquals" "assertEqual" \
-> +      --replace-fail "['IN_ISDIR', 'IN_CREATE']" "['IN_CREATE', 'IN_ISDIR']" \
-> +      --replace-fail "['IN_ISDIR', 'IN_DELETE']" "['IN_DELETE', 'IN_ISDIR']"
-
-Can we disable these flaky tests, if that’s what’s going on?
+The tests don’t pass even on Python 3.11:
+```
+E           AssertionError: '<img src="{{ data | default: \'Test & <code>\' }}">' != '<img src="{{%20data%20|%20default:%20\'Test%20&amp;%20&lt;code&gt;\'%20}}">'
+```

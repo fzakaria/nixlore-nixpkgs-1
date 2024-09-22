@@ -1,15 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.lockfile: Remove usage of nose; modernize
-Date: Sun, 22 Sep 2024 20:25:57 +0000
-Message-ID: <343765.merged.1727036757@nixpkgs.nixlore.dev>
-In-Reply-To: <343765@nixpkgs.nixlore.dev>
-References: <343765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ubridge: 0.9.18 -> 0.9.19
+Date: Sun, 22 Sep 2024 20:27:55 +0000
+Message-ID: <343775.c2366951165@nixpkgs.nixlore.dev>
+In-Reply-To: <343775@nixpkgs.nixlore.dev>
+References: <343775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343765
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343775#issuecomment-2366951165
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5454b75eaa1b8db87b2a7c7f3044c5372aec2fe4.
+Result of `nixpkgs-review pr 343775` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ubridge

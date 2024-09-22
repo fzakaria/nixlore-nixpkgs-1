@@ -1,15 +1,15 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "Faeranne" <Faeranne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] maestro: 1.37.9 -> 1.38.1
-Date: Sun, 22 Sep 2024 03:01:29 +0000
-Message-ID: <341887.r2319959617@nixpkgs.nixlore.dev>
-In-Reply-To: <341887@nixpkgs.nixlore.dev>
-References: <341887@nixpkgs.nixlore.dev>
+Subject: Re: Potentially deprecate or change source for Duckstation due to License Change
+Date: Sun, 22 Sep 2024 03:06:13 +0000
+Message-ID: <341915.c2365435255@nixpkgs.nixlore.dev>
+In-Reply-To: <341915@nixpkgs.nixlore.dev>
+References: <341915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341887#pullrequestreview-2319959617
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341915#issuecomment-2365435255
+X-GitHub-Login: Faeranne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking pretty good to me! Can you squash some of your commits down, though? they are formatted correctly but we probably don't need to be so granular; I think at most one for refactoring, one for adding an update script, and one for the version bump.
+Oh! I did not see the update on Leah's article.  Hopefully that leads somewhere productive for Nixpkgs.  Probably should still have an idea what to do if that doesn't end well, but maybe that staves off this discussion to another package.

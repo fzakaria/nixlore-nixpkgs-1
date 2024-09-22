@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11: install libraries with correct sonames
-Date: Sun, 22 Sep 2024 16:40:14 +0000
-Message-ID: <343706.c2366865488@nixpkgs.nixlore.dev>
-In-Reply-To: <343706@nixpkgs.nixlore.dev>
-References: <343706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.codesnap-nvim: 1.6.0 -> 1.6.1
+Date: Sun, 22 Sep 2024 16:41:24 +0000
+Message-ID: <343752.merged.1727023284@nixpkgs.nixlore.dev>
+In-Reply-To: <343752@nixpkgs.nixlore.dev>
+References: <343752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343706#issuecomment-2366865488
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343752
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If this data exists somewhere in the installer, would it make sense to pull it from there? I don't actually have any Nvidia hardware to test this with, this is just something I ran into while debugging #341219.
+Merged into master as d76fe5b2cb4ae4f641232917f83f6a028c87ff56.

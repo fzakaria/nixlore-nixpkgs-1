@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] papers: Make thumbnailer file point to absolute path
-Date: Sun, 22 Sep 2024 23:22:20 +0000
-Message-ID: <342103.c2367014310@nixpkgs.nixlore.dev>
-In-Reply-To: <342103@nixpkgs.nixlore.dev>
-References: <342103@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_corretto{11,17,21}:_{11.0.23.9.1,17.0.11.9.1,21?= =?utf-8?q?.0.3.9.1}_->_{11.0.24.=E2=80=A6?=
+Date: Sun, 22 Sep 2024 23:29:56 +0000
+Message-ID: <342262.r2320944940@nixpkgs.nixlore.dev>
+In-Reply-To: <342262@nixpkgs.nixlore.dev>
+References: <342262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342103#issuecomment-2367014310
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342262#pullrequestreview-2320944940
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like a bug to me.
+Approved.
+
+Reviewed-by: chayleaf <chayleaf@users.noreply.github.com>

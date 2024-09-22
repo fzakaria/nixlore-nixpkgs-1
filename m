@@ -1,27 +1,38 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "miniBill" <miniBill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wl-gammarelay-applet: init at 0.1.4
-Date: Sun, 22 Sep 2024 09:24:32 +0000
-Message-ID: <343679.rc1770325364@nixpkgs.nixlore.dev>
-In-Reply-To: <343679.patch.54bc6d21e504@nixpkgs.nixlore.dev>
-References: <343679@nixpkgs.nixlore.dev> <343679.patch.54bc6d21e504@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Lamdera 1.3.0
+Date: Sun, 22 Sep 2024 09:25:02 +0000
+Message-ID: <343684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343679#discussion_r1770325364
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343684
+X-GitHub-Login: miniBill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wl/wl-gammarelay-applet/package.nix b/pkgs/by-name/wl/wl-gammarelay-applet/package.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +    repo = "wl-gammarelay-applet";
-> +    rev = "8a0d9e6364d7445fc69c59b2f168cfec91c2fe87";
-> +    sha256 = "sha256-t6bycmaquZ0IMs/WnAzkz5FnIWKIq0BTbeeoUFLeuYg=";
-> +  };
-> +
-> +  cargoLock = {
-> +    lockFile = ./Cargo.lock;
-> +  };
+## Description of changes
 
-Is their a particular reason to add `Cargo.lock`? Due to the current issues with repo size and eval overhead, we tend to use `cargoHash`, although this strategy may change in the future.
+https://dashboard.lamdera.app/releases/v1-3-0
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/343684
+base-commit: cc2c0e99a200aeb622a8a65fb2d0387596d6470a

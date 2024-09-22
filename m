@@ -1,27 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: add upgrade guide for bumping nix versions
-Date: Sun, 22 Sep 2024 16:12:43 +0000
-Message-ID: <343731.rc1770586767@nixpkgs.nixlore.dev>
-In-Reply-To: <343731.rc1770584467@nixpkgs.nixlore.dev>
-References: <343731@nixpkgs.nixlore.dev> <343731.rc1770584467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.codesnap-nvim: 1.6.0 -> 1.6.1
+Date: Sun, 22 Sep 2024 16:13:05 +0000
+Message-ID: <343752.c2366855920@nixpkgs.nixlore.dev>
+In-Reply-To: <343752@nixpkgs.nixlore.dev>
+References: <343752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343731#discussion_r1770586767
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343752#issuecomment-2366855920
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/README.md b/pkgs/tools/package-management/nix/README.md
-> @@ -0,0 +1,34 @@
-> [...]
-> +
-> +To build all dependent packages, use:
-> +
-> +```
-> +nix-review pr <your-pull-request>
-> +```
-> +
-> +And to build all important NixOS tests, run:
+Result of `nixpkgs-review pr 343752` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I will include an installer test into nix in a different pull request.
+  2 packages built:
+
+- vimPlugins.codesnap-nvim
+- vimPluginsUpdater

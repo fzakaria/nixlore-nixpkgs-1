@@ -1,17 +1,35 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "za3k" <za3k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evcc: 0.130.9 -> 0.130.13
-Date: Sun, 22 Sep 2024 20:55:50 +0000
-Message-ID: <343790.r2320921126@nixpkgs.nixlore.dev>
-In-Reply-To: <343790@nixpkgs.nixlore.dev>
-References: <343790@nixpkgs.nixlore.dev>
+Subject: Package request: qr-backup
+Date: Sun, 22 Sep 2024 20:59:29 +0000
+Message-ID: <343799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343790#pullrequestreview-2320921126
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343799
+X-GitHub-Login: za3k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
+Generate paper backups for Linux. Currently command-line only.
+
+qr-backup takes file(s), and outputs a "paper backup": a printable black-and-white pdf full of QR codes. To back up your file, print the PDF. The pile of paper in your hand is now a backup of the file.
+
+If your file is lost, corrupted, deleted, etc, you can restore from your paper backup. qr-backup reads the [QR barcodes](https://en.wikipedia.org/wiki/QR_code) using your computer's webcam (or scanner) to get your file back.
+
+**Metadata**
+
+* homepage URL: https://github.com/za3k/qr-backup
+* source URL: https://github.com/za3k/qr-backup
+* license: Public Domain / CC0
+* platforms: Linux, Darwin
+
+**One of my users already packaged this as a nix flake.** Maybe it could be included in the magical list of published packages somehow https://github.com/za3k/qr-backup/pull/55 ? I've never used nix.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/343799

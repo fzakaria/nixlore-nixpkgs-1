@@ -1,60 +1,20 @@
-From: "arthsmn" <arthsmn@proton.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] c3-lsp: init at 0.3.2
-Date: Sun, 22 Sep 2024 21:03:32 +0000
-Message-ID: <343801.patch.5cb00643629e@nixpkgs.nixlore.dev>
-In-Reply-To: <343801@nixpkgs.nixlore.dev>
-References: <343801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] signal-desktop: 7.24.1 -> 7.25.0
+Date: Sun, 22 Sep 2024 21:03:49 +0000
+Message-ID: <343802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343801/commits/5cb00643629e960e2a7c6c2aa96d94feff1ba666
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343802
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/c3/c3-lsp/package.nix | 35 ++++++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/c3/c3-lsp/package.nix
+Bot-based backport to `release-24.05`, triggered by a label in #343011.
 
-diff --git a/pkgs/by-name/c3/c3-lsp/package.nix b/pkgs/by-name/c3/c3-lsp/package.nix
-new file mode 100644
-index 000000000000..6f2e0b361c58
---- /dev/null
-+++ b/pkgs/by-name/c3/c3-lsp/package.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
-+
-+buildGoModule rec {
-+  pname = "c3-lsp";
-+  version = "0.3.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "pherrymason";
-+    repo = "c3-lsp";
-+    rev = "v${version}";
-+    hash = "sha256-HD3NE2L1ge0pf8vtrKkYh4GIZg6lSPTZGFQ+LPbDup4=";
-+  };
-+
-+  sourceRoot = "${src.name}/server";
-+
-+  vendorHash = "sha256-y+Qs3zuvTq/KRc1ziH0R7E10et+MaQW9xOsFmSdI7PM=";
-+
-+  postInstall = ''
-+    mv $out/bin/lsp $out/bin/c3-lsp
-+  '';
-+
-+  meta = {
-+    description = "Language Server for C3 Language";
-+    homepage = "https://github.com/pherrymason/c3-lsp";
-+    changelog = "https://github.com/pherrymason/c3-lsp/blob/${src.rev}/changelog.md";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ arthsmn ];
-+    mainProgram = "c3-lsp";
-+    platforms = lib.platforms.all;
-+  };
-+}
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/343802
+base-commit: fc8411a98ece27c0e6f2a68d757812fc8d6f892e

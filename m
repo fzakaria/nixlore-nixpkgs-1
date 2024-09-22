@@ -1,15 +1,39 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongoc: 1.27.6 -> 1.28.0
-Date: Sun, 22 Sep 2024 16:40:31 +0000
-Message-ID: <342953.merged.1727023231@nixpkgs.nixlore.dev>
-In-Reply-To: <342953@nixpkgs.nixlore.dev>
-References: <342953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.numpyro: 0.15.2 -> 0.15.3
+Date: Sun, 22 Sep 2024 17:19:29 +0000
+Message-ID: <342734.c2366880939@nixpkgs.nixlore.dev>
+In-Reply-To: <342734@nixpkgs.nixlore.dev>
+References: <342734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342953
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342734#issuecomment-2366880939
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccb826027ce75099bfbac67d1f8544a4a9ebaada.
+Result of `nixpkgs-review pr 342734` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- python311Packages.bambi
+- python311Packages.bambi.dist
+
+  16 packages built:
+
+- python311Packages.arviz
+- python311Packages.arviz.dist
+- python311Packages.corner
+- python311Packages.corner.dist
+- python311Packages.flowmc
+- python311Packages.flowmc.dist
+- python311Packages.numpyro
+- python311Packages.numpyro.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.corner
+- python312Packages.corner.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist

@@ -1,32 +1,30 @@
-From: "Rouven Seifert" <rouven@rfive.de>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/postfix: add missing mkDefault for smtpd tls config
+Subject: [Tracking] AMD GPUs and NixOS - 'Cannot find target for triple amdgcn-- Unable to find target for this triple (no targets are registered)'.
 Date: Sun, 22 Sep 2024 21:14:28 +0000
-Message-ID: <343805.patch.2a8f33535502@nixpkgs.nixlore.dev>
-In-Reply-To: <343805@nixpkgs.nixlore.dev>
-References: <343805@nixpkgs.nixlore.dev>
+Message-ID: <343806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343805/commits/2a8f33535502cf5918a6636030a8d9ea17b311cd
-X-GitHub-Login: rouven0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343806
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/mail/postfix.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## Issue description
 
-diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
-index 244ce49ee63b..f842a219910d 100644
---- a/nixos/modules/services/mail/postfix.nix
-+++ b/nixos/modules/services/mail/postfix.nix
-@@ -853,7 +853,8 @@ in
-         smtpd_tls_cert_file = cfg.sslCert;
-         smtpd_tls_key_file = cfg.sslKey;
- 
--        smtpd_tls_security_level = "may";
-+        smtpd_tls_security_level = lib.mkDefault "may";
-+
-       };
- 
-       services.postfix.masterConfig = {
+I've been experiencing a bug with my AMD iGPU (780M), but it appears this is a bug affecting more than a few NixOS users.
+
+For me, it affects 1Password, and `dwl`. I'm also having issues with Steam crashing when the web component loads. I am curious if this is related, but I am certain 1Password and `dwl` are affected by the `amdgcn` triple error.
+
+This issue, therefore, will act as a tracking issue.
+
+Below is a list of issues I've found with the characteristic signature error:
+
+#343580
+#340196
+#339520
+
+There has been talk of a possible Mesa bug causing this.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/343806

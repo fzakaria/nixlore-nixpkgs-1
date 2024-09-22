@@ -1,17 +1,19 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.lockfile: Remove usage of nose; modernize
-Date: Sun, 22 Sep 2024 17:53:11 +0000
-Message-ID: <343765.c2366894175@nixpkgs.nixlore.dev>
-In-Reply-To: <343765@nixpkgs.nixlore.dev>
-References: <343765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.render-markdown-nvim: add nvim-treesitter dependency
+Date: Sun, 22 Sep 2024 17:54:12 +0000
+Message-ID: <343557.c2366894558@nixpkgs.nixlore.dev>
+In-Reply-To: <343557@nixpkgs.nixlore.dev>
+References: <343557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343765#issuecomment-2366894175
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343557#issuecomment-2366894558
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> By the way, I’m not sure if pytest tries to run tests in parallel but if it does it should definitely be disabled for these cursed tests that mutate global state.
+it should not be too hard to test the plugin. add the dependencies into RTP (since nixpkgs infra doesn't do that yet) , open a markdown and see if if neovim errors out. like 
+`nvim -c"set rtp+=${vimPlugins.nvim-treesitter}" -c "${render-markdown-nvim}" "PreviewMarkdown" -es  +quitall! `
 
-Pytest only parallelizes with `pytest-xdist` installed, which is not the case here. Good catch though.
+Some tests are visible for reference at
+https://github.com/NixOS/nixpkgs/pull/343769

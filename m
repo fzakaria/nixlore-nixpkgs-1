@@ -1,30 +1,17 @@
-From: "Anthony ROUSSEL" <anthony@roussel.dev>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] activemq: add anthonyroussel to maintainers
-Date: Sun, 22 Sep 2024 20:11:12 +0000
-Message-ID: <343794.patch.b0a499578ca1@nixpkgs.nixlore.dev>
-In-Reply-To: <343794@nixpkgs.nixlore.dev>
-References: <343794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dynamips: migrate to pkgs/by-name, format with nixfmt-rfc-style
+Date: Sun, 22 Sep 2024 20:12:51 +0000
+Message-ID: <343777.r2320915142@nixpkgs.nixlore.dev>
+In-Reply-To: <343777@nixpkgs.nixlore.dev>
+References: <343777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343794/commits/b0a499578ca1afd075a1bf3597002b55f5416f47
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343777#pullrequestreview-2320915142
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ac/activemq/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/by-name/ac/activemq/package.nix b/pkgs/by-name/ac/activemq/package.nix
-index 3cbb03d6b25e..81a6b540f232 100644
---- a/pkgs/by-name/ac/activemq/package.nix
-+++ b/pkgs/by-name/ac/activemq/package.nix
-@@ -35,6 +35,7 @@ stdenvNoCC.mkDerivation {
-     sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-     license = lib.licenses.asl20;
-     mainProgram = "activemq";
-+    maintainers = [ lib.maintainers.anthonyroussel ];
-     platforms = lib.platforms.unix;
-   };
- }
+Reviewed-by: drupol <drupol@users.noreply.github.com>

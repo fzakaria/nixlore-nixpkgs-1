@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvc: 1.13.3 -> 1.14.0
-Date: Sun, 22 Sep 2024 19:48:55 +0000
-Message-ID: <343723.merged.1727034535@nixpkgs.nixlore.dev>
-In-Reply-To: <343723@nixpkgs.nixlore.dev>
-References: <343723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] wiki-js: 2.5.303 -> 2.5.304, fix CVE-2024-45298
+Date: Sun, 22 Sep 2024 19:50:14 +0000
+Message-ID: <343754.merged.1727034614@nixpkgs.nixlore.dev>
+In-Reply-To: <343754@nixpkgs.nixlore.dev>
+References: <343754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343723
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343754
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e09e8c6b7290190acba9b85af026b0fcf268a147.
+Merged into release-24.05 as 4de78af3ba84bdcd15e8326cfa555d483f1c1426.

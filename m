@@ -1,27 +1,24 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.lockfile: Remove usage of nose; modernize
-Date: Sun, 22 Sep 2024 17:39:43 +0000
-Message-ID: <343765.rc1770601027@nixpkgs.nixlore.dev>
-In-Reply-To: <343765.rc1770600296@nixpkgs.nixlore.dev>
-References: <343765@nixpkgs.nixlore.dev> <343765.rc1770600296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] switch-to-configuration-ng: fix with nix-upgrade
+Date: Sun, 22 Sep 2024 17:43:41 +0000
+Message-ID: <343709.rc1770601717@nixpkgs.nixlore.dev>
+In-Reply-To: <343709.rc1770563366@nixpkgs.nixlore.dev>
+References: <343709@nixpkgs.nixlore.dev> <343709.rc1770563366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343765#discussion_r1770601027
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343709#discussion_r1770601717
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/lockfile/default.nix b/pkgs/development/python-modules/lockfile/default.nix
-> @@ -14,25 +14,28 @@ buildPythonPackage rec {
-> [...]
->    };
->  
-> +  # The __init__ method doesn't do anything relevant as far as I can tell
-> +  # So we disable it, since it also makes pytest fail.
-> +  postPatch = ''
-> +    substituteInPlace test/compliancetest.py \
-> +      --replace-fail "def setup" "def setUp" \
-> +      --replace-fail "def teardown" "def tearDown" \
+> diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
+> @@ -1293,7 +1293,8 @@ won't take effect until you reboot the system.
+>                  units_to_reload.insert(unit.to_string(), ());
+>                  record_unit(RELOAD_LIST_FILE, &unit)
+>              }
+> -        } else {
+> +        // systemd creates a transient mount unit for /nix/store, that we shouldn't try to unmount
+> +        } else if !matches!(mountpoint.as_str(), "/nix/store") {
 
-Patch file would definitely be better, this is just a quick fix solution. Was planning on that anyways, thanks for the reminder to do so.
+I don't know. It wasn't needed when we introduced the test. Was the perl version taking transient mount units into account?

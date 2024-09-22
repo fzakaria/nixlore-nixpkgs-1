@@ -1,21 +1,19 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] livebook: 0.14.0 -> 0.14.2
-Date: Sun, 22 Sep 2024 20:30:35 +0000
-Message-ID: <343766.r2320917690@nixpkgs.nixlore.dev>
-In-Reply-To: <343766@nixpkgs.nixlore.dev>
-References: <343766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3{11,12}Packages.jupyter-contrib-nbextensions: drop
+Date: Sun, 22 Sep 2024 20:31:14 +0000
+Message-ID: <343797.r2320917790@nixpkgs.nixlore.dev>
+In-Reply-To: <343797@nixpkgs.nixlore.dev>
+References: <343797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343766#pullrequestreview-2320917690
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343797#pullrequestreview-2320917790
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Changes look fine.  Also ran the tests and the binary locally.
+LGTM, thanks for handling this :)
 
-The `ruff` dep (which I think is vendored) takes a weirdly long time to compile, but I guess that's the price of having Python highlighting.
-
-Reviewed-by: scvalex <scvalex@users.noreply.github.com>
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

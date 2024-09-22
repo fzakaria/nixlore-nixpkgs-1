@@ -1,55 +1,40 @@
 From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] linux/hardened: fix update script
-Date: Sun, 22 Sep 2024 15:51:11 +0000
-Message-ID: <343751.patch.60623de0b351@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] linux/hardened/patches/5.10: 5.10.218-hardened1 -> v5.10.226-hardened1
+Date: Sun, 22 Sep 2024 15:51:12 +0000
+Message-ID: <343751.patch.ad3ec7bd3d6f@nixpkgs.nixlore.dev>
 In-Reply-To: <343751@nixpkgs.nixlore.dev>
 References: <343751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343751/commits/60623de0b351f669b2486ed0c6b32c0d826a234e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343751/commits/ad3ec7bd3d6f9eb1803f5ca0f6598260abb640de
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Due to releases now including a v (and before didn't) hardened hasn't
-been updated since May 2024 (4 months ago)
 ---
- pkgs/os-specific/linux/kernel/hardened/update.py | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/update.py b/pkgs/os-specific/linux/kernel/hardened/update.py
-index 8b46137afb37..0603812124be 100755
---- a/pkgs/os-specific/linux/kernel/hardened/update.py
-+++ b/pkgs/os-specific/linux/kernel/hardened/update.py
-@@ -145,7 +145,7 @@ def fetch_patch(*, name: str, release_info: ReleaseInfo) -> Optional[Patch]:
-     if not sig_ok:
-         return None
- 
--    kernel_ver = re.sub(r"(.*)(-hardened[\d]+)$", r'\1', release_info.release.tag_name)
-+    kernel_ver = re.sub(r"v?(.*)(-hardened[\d]+)$", r'\1', release_info.release.tag_name)
-     major = kernel_ver.split('.')[0]
-     sha256_kernel, _ = nix_prefetch_url(f"mirror://kernel/linux/kernel/v{major}.x/linux-{kernel_ver}.tar.xz")
- 
-@@ -157,8 +157,11 @@ def fetch_patch(*, name: str, release_info: ReleaseInfo) -> Optional[Patch]:
- 
- 
- def parse_version(version_str: str) -> Version:
-+    # There have been two variants v6.10[..] and 6.10[..], drop the v
-+    version_str_without_v = version_str[1:] if not version_str[0].isdigit() else version_str
-     version: Version = []
--    for component in re.split(r'\.|\-', version_str):
-+
-+    for component in re.split(r'\.|\-', version_str_without_v):
-         try:
-             version.append(int(component))
-         except ValueError:
-@@ -227,7 +230,7 @@ for release in repo.get_releases():
-     # It's not reliable to exit earlier because not every kernel minor may
-     # have hardened patches, hence the naive search below.
-     i += 1
--    if i > 500:
-+    if i > 100:
-         break
- 
-     version = parse_version(release.tag_name)
+diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
+index 62f1fcdda20c..f769bd527270 100644
+--- a/pkgs/os-specific/linux/kernel/hardened/patches.json
++++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
+@@ -12,12 +12,12 @@
+     "5.10": {
+         "patch": {
+             "extra": "-hardened1",
+-            "name": "linux-hardened-5.10.218-hardened1.patch",
+-            "sha256": "1ah4pznha17ngg3w7l0j74h4910gjv8qj503adrap7plvapf82m4",
+-            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.10.218-hardened1/linux-hardened-5.10.218-hardened1.patch"
++            "name": "linux-hardened-v5.10.226-hardened1.patch",
++            "sha256": "1vxcr0f3ikkg10wcvq76djxzmhlc6h5fv34xf8vm48wfi7ryajbk",
++            "url": "https://github.com/anthraxx/linux-hardened/releases/download/v5.10.226-hardened1/linux-hardened-v5.10.226-hardened1.patch"
+         },
+-        "sha256": "1mmj5hwm5i16gc1y4nzr1cs882vi6vrihrincdcivv63x11v4dlw",
+-        "version": "5.10.218"
++        "sha256": "19hwwl5sbya65mch7fwmji2cli9b8796zjqbmkybjrarg1j9m8gn",
++        "version": "5.10.226"
+     },
+     "5.15": {
+         "patch": {

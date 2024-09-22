@@ -1,97 +1,51 @@
-From: "Sebastian Sellmeier" <mail@sebastian-sellmeier.de>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] proton-vpn-local-agent: init at unstable-20240917
-Date: Sun, 22 Sep 2024 08:58:24 +0000
-Message-ID: <343676.patch.243c05c4ea11@nixpkgs.nixlore.dev>
-In-Reply-To: <343676@nixpkgs.nixlore.dev>
-References: <343676@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stalwart-mail: 0.9.4 -> 0.10.0
+Date: Sun, 22 Sep 2024 08:59:45 +0000
+Message-ID: <343677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343676/commits/243c05c4ea11e82a79b22967c8e67c9c78cb3b1b
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343677
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/protonvpn-gui/default.nix      |  2 ++
- .../pr/proton-vpn-local-agent/package.nix     | 30 +++++++++++++++++++
- .../proton-vpn-network-manager/default.nix    |  2 ++
- 3 files changed, 34 insertions(+)
- create mode 100644 pkgs/by-name/pr/proton-vpn-local-agent/package.nix
+Diff: https://github.com/stalwartlabs/mail-server/compare/refs/tags/v0.9.4...v0.10.0
 
-diff --git a/pkgs/applications/networking/protonvpn-gui/default.nix b/pkgs/applications/networking/protonvpn-gui/default.nix
-index 3d6b96aabf89..37a5ce1710cb 100644
---- a/pkgs/applications/networking/protonvpn-gui/default.nix
-+++ b/pkgs/applications/networking/protonvpn-gui/default.nix
-@@ -14,6 +14,7 @@
-   proton-vpn-connection,
-   proton-vpn-killswitch,
-   proton-vpn-killswitch-network-manager,
-+  proton-vpn-local-agent,
-   proton-vpn-logger,
-   proton-vpn-network-manager,
-   proton-vpn-session,
-@@ -63,6 +64,7 @@ buildPythonApplication rec {
-     proton-vpn-connection
-     proton-vpn-killswitch
-     proton-vpn-killswitch-network-manager
-+    proton-vpn-local-agent
-     proton-vpn-logger
-     proton-vpn-network-manager
-     proton-vpn-session
-diff --git a/pkgs/by-name/pr/proton-vpn-local-agent/package.nix b/pkgs/by-name/pr/proton-vpn-local-agent/package.nix
-new file mode 100644
-index 000000000000..5d7a0142408a
---- /dev/null
-+++ b/pkgs/by-name/pr/proton-vpn-local-agent/package.nix
-@@ -0,0 +1,30 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform
-+}: rustPlatform.buildRustPackage rec {
-+  pname = "proton-vpn-local-agent";
-+  version = "unstable-20240917";
-+  cargoHash = "sha256-/DJGf1tD6heSzQszGwyzOmaCa2oo1x09FVRlQK8ZyHI=";
-+
-+  src = fetchFromGitHub {
-+    owner = "ProtonVPN";
-+    repo = "python-proton-vpn-local-agent";
-+    rev = "a7c706bfce46cdf7fc912faad878aba22dc6aad9";
-+    hash = "sha256-ygIAwHP5HLj3tjl8OyNRrid19SFyBmS6rsCofqsZPMk=";
-+  };
-+
-+  sourceRoot = "${src.name}/python-proton-vpn-local-agent";
-+
-+  installPhase = ''
-+    mkdir -p $out/lib
-+    mv target/x86_64-unknown-linux-gnu/release/libpython_proton_vpn_local_agent.so $out/lib/local_agent.so
-+  '';
-+
-+  meta = {
-+    description = "Proton VPN local agent written in Rust";
-+    homepage = "https://github.com/ProtonVPN/python-proton-vpn-killswitch-network-manager";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ sebtm ];
-+  };
-+}
-diff --git a/pkgs/development/python-modules/proton-vpn-network-manager/default.nix b/pkgs/development/python-modules/proton-vpn-network-manager/default.nix
-index 2103b9c14855..3f1c9e4be7d8 100644
---- a/pkgs/development/python-modules/proton-vpn-network-manager/default.nix
-+++ b/pkgs/development/python-modules/proton-vpn-network-manager/default.nix
-@@ -8,6 +8,7 @@
-   proton-core,
-   proton-vpn-api-core,
-   proton-vpn-connection,
-+  proton-vpn-local-agent,
-   pycairo,
-   pygobject3,
-   pytest-asyncio,
-@@ -42,6 +43,7 @@ buildPythonPackage rec {
-     proton-core
-     proton-vpn-api-core
-     proton-vpn-connection
-+    proton-vpn-local-agent
-     pycairo
-     pygobject3
-   ];
+Changelog: https://github.com/stalwartlabs/mail-server/blob/0.10.0/CHANGELOG
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/343677
+base-commit: 3f423168c9cf47ac94483ea0491ca6cc28f73c9a

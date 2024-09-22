@@ -1,28 +1,35 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] luaPackages.neorg: init at 8.4.0-1
-Date: Sun, 22 Sep 2024 22:38:06 +0000
-Message-ID: <302442.c2366998003@nixpkgs.nixlore.dev>
-In-Reply-To: <302442@nixpkgs.nixlore.dev>
-References: <302442@nixpkgs.nixlore.dev>
+Date: Sun, 22 Sep 2024 22:45:28 +0000
+Message-ID: <302442.rc1770650902@nixpkgs.nixlore.dev>
+In-Reply-To: <302442.patch.be29b18ed2e3@nixpkgs.nixlore.dev>
+References: <302442@nixpkgs.nixlore.dev> <302442.patch.be29b18ed2e3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302442#issuecomment-2366998003
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302442#discussion_r1770650902
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 302442` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+> @@ -7443,7 +7443,7 @@ final: prev:
+>      meta.homepage = "https://github.com/ii14/neorepl.nvim/";
+>    };
+>  
+> -  neorg = buildVimPlugin {
+> +  neorg = buildNeovimPlugin {
 
-  1 package marked as broken and skipped:
+issue: this file is generated.
 
-- lua54Packages.neorg
+We should:
 
-  6 packages built:
+- delete neorg from here
+- remove it from vim-plugin-names
+- add the following to the vim plugin overrides:
 
-- lua51Packages.neorg
-- lua52Packages.neorg
-- lua53Packages.neorg
-- luajitPackages.neorg
-- vimPlugins.neorg
-- vimPluginsUpdater
+```nix
+neorg = neovimUtils.buildNeovimPlugin { luaAttr = luaPackages.neorg };
+```
+
+(note that the `luaAttr` type has changed since #343564)

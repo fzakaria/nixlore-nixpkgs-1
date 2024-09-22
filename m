@@ -1,54 +1,76 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "Mutsuha Asada" <me@momee.mt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] snyk: move to by-name and modernize derivation
-Date: Sun, 22 Sep 2024 13:59:18 +0000
-Message-ID: <343726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] snyk: modernize derivation and formatted via nixfmt - Removed: `rec` - Removed: `with lib;`
+Date: Sun, 22 Sep 2024 13:59:19 +0000
+Message-ID: <343726.patch.567bf3920d4a@nixpkgs.nixlore.dev>
+In-Reply-To: <343726@nixpkgs.nixlore.dev>
+References: <343726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343726/commits/567bf3920d4afa45cacbd609bb9f93aec9cb98d7
 X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Removed `with lib;` (ref: https://github.com/NixOS/nixpkgs/issues/208242)
-- Formatted via nixfmt-rfc-style
-- Removed `rec` (ref: https://nix.dev/guides/best-practices#recursive-attribute-set-rec)
-- Moved `pkgs/development/tools/analysis` to `pkgs/by-name`
-
-I also add myself to the maintainer list of this package, as it was empty.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/analysis/snyk/default.nix           | 30 +++++++++++--------
+ 1 file changed, 18 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343726
-base-commit: 2aeef78d3b059d242d88a19aecadf927370cf610
+diff --git a/pkgs/development/tools/analysis/snyk/default.nix b/pkgs/development/tools/analysis/snyk/default.nix
+index 550bdb462b88..b974fd0ee5f7 100644
+--- a/pkgs/development/tools/analysis/snyk/default.nix
++++ b/pkgs/development/tools/analysis/snyk/default.nix
+@@ -1,14 +1,18 @@
+-{ lib
+-, buildNpmPackage
+-, fetchFromGitHub
+-, stdenv
+-, testers
+-, snyk
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  stdenv,
++  testers,
++  snyk,
+ }:
+ 
+-buildNpmPackage rec {
+-  pname = "snyk";
++let
+   version = "1.1293.1";
++in
++buildNpmPackage {
++  pname = "snyk";
++  inherit version;
+ 
+   src = fetchFromGitHub {
+     owner = "snyk";
+@@ -26,7 +30,9 @@ buildNpmPackage rec {
+ 
+   env.NIX_CFLAGS_COMPILE =
+     # Fix error: no member named 'aligned_alloc' in the global namespace
+-    lib.optionalString (stdenv.isDarwin && stdenv.isx86_64) "-D_LIBCPP_HAS_NO_LIBRARY_ALIGNED_ALLOCATION=1";
++    lib.optionalString (
++      stdenv.isDarwin && stdenv.isx86_64
++    ) "-D_LIBCPP_HAS_NO_LIBRARY_ALIGNED_ALLOCATION=1";
+ 
+   npmBuildScript = "build:prod";
+ 
+@@ -34,12 +40,12 @@ buildNpmPackage rec {
+     package = snyk;
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Scans and monitors projects for security vulnerabilities";
+     homepage = "https://snyk.io";
+     changelog = "https://github.com/snyk/cli/releases/tag/v${version}";
+-    license = licenses.asl20;
+-    maintainers = [ ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ momeemt ];
+     mainProgram = "snyk";
+   };
+ }

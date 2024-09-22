@@ -1,19 +1,27 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] overcommit: 0.60.0 -> 0.64.0
-Date: Sun, 22 Sep 2024 15:03:57 +0000
-Message-ID: <342605.c2366828582@nixpkgs.nixlore.dev>
-In-Reply-To: <342605@nixpkgs.nixlore.dev>
-References: <342605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] previewqt: adopt and modernize
+Date: Sun, 22 Sep 2024 15:11:11 +0000
+Message-ID: <342586.rc1770575805@nixpkgs.nixlore.dev>
+In-Reply-To: <342586.rc1763711962@nixpkgs.nixlore.dev>
+References: <342586@nixpkgs.nixlore.dev> <342586.rc1763711962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342605#issuecomment-2366828582
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342586#discussion_r1770575805
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 342605` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/pr/previewqt/package.nix b/pkgs/by-name/pr/previewqt/package.nix
+> @@ -1,64 +1,98 @@
+> [...]
+> +      libarchive
+> +      libdevil
+> +      libraw
+> +      mpv
+> +      resvg
+> +      vips
+> +    ]
+> +    ++ [
 
-  1 package built:
-
-- overcommit
+Not a serious problem. I will ignore this.

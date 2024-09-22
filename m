@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kicad-testing-small: 9.0-2025-02-21 -> 9.0-2026-01-08
-Date: Tue, 10 Sep 2024 06:57:52 +0000
-Message-ID: <280181.c2339824044@nixpkgs.nixlore.dev>
+Date: Sun, 22 Sep 2024 16:48:08 +0000
+Message-ID: <280181.c2366867974@nixpkgs.nixlore.dev>
 In-Reply-To: <280181@nixpkgs.nixlore.dev>
 References: <280181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280181#issuecomment-2339824044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280181#issuecomment-2366867974
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -50,7 +50,7 @@ kicad-testing-small
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/2iyqpqp5agiq7ac0zfbzmplwn2cgxw0j-kicad-testing-small-8.0-2024-09-08 \
+nix-store -r /nix/store/mwdi1brflfy49g96qck698w5avhhw2zr-kicad-testing-small-8.0-2024-09-21 \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -62,16 +62,16 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A kicad-testing-small https://github.com/r-ryantm/nixpkgs/archive/fcfacea65c07e9bd5c3bb6e28c9970c4e81339a1.tar.gz
+nix-build -A kicad-testing-small https://github.com/r-ryantm/nixpkgs/archive/09c056f390ba9b828297d49327e57e7cd290110a.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/fcfacea65c07e9bd5c3bb6e28c9970c4e81339a1#kicad-testing-small
+nix build github:r-ryantm/nixpkgs/09c056f390ba9b828297d49327e57e7cd290110a#kicad-testing-small
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/2iyqpqp5agiq7ac0zfbzmplwn2cgxw0j-kicad-testing-small-8.0-2024-09-08
-ls -la /nix/store/2iyqpqp5agiq7ac0zfbzmplwn2cgxw0j-kicad-testing-small-8.0-2024-09-08/bin
+ls -la /nix/store/mwdi1brflfy49g96qck698w5avhhw2zr-kicad-testing-small-8.0-2024-09-21
+ls -la /nix/store/mwdi1brflfy49g96qck698w5avhhw2zr-kicad-testing-small-8.0-2024-09-21/bin
 ```
 ---
 

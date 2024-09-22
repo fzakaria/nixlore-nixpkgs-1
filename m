@@ -1,54 +1,154 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "Mutsuha Asada" <me@momee.mt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] actionlint: moved to by-name and modernized derivation
-Date: Sun, 22 Sep 2024 09:18:52 +0000
-Message-ID: <343682@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] actionlint: moved to by-name and modernized derivation - Removed `rec` - Formatted via nixfmt-rfc-style - Removed `with lib;`
+Date: Sun, 22 Sep 2024 09:18:53 +0000
+Message-ID: <343682.patch.f38d6171c94d@nixpkgs.nixlore.dev>
+In-Reply-To: <343682@nixpkgs.nixlore.dev>
+References: <343682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343682/commits/f38d6171c94d67bc00cb9f931737e5472d9c818e
 X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Removed `with lib;` (ref: https://github.com/NixOS/nixpkgs/issues/208242)
-- Formatted via nixfmt-rfc-style
-- Removed `rec` (ref: https://nix.dev/guides/best-practices#recursive-attribute-set-rec)
-- Moved `pkgs/development/tools/analysis` to `pkgs/by-name`
-
-I also add myself to the maintainer list of this package, as it was empty.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ac/actionlint/package.nix        | 62 +++++++++++++++++++
+ .../tools/analysis/actionlint/default.nix     | 45 --------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 62 insertions(+), 47 deletions(-)
+ create mode 100644 pkgs/by-name/ac/actionlint/package.nix
+ delete mode 100644 pkgs/development/tools/analysis/actionlint/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343682
-base-commit: cc2c0e99a200aeb622a8a65fb2d0387596d6470a
+diff --git a/pkgs/by-name/ac/actionlint/package.nix b/pkgs/by-name/ac/actionlint/package.nix
+new file mode 100644
+index 000000000000..38090f7bebde
+--- /dev/null
++++ b/pkgs/by-name/ac/actionlint/package.nix
+@@ -0,0 +1,62 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  installShellFiles,
++  makeWrapper,
++  python3Packages,
++  ronn,
++  shellcheck,
++}:
++
++let
++  version = "1.7.1";
++in
++buildGoModule {
++  pname = "actionlint";
++  inherit version;
++
++  subPackages = [ "cmd/actionlint" ];
++
++  src = fetchFromGitHub {
++    owner = "rhysd";
++    repo = "actionlint";
++    rev = "v${version}";
++    hash = "sha256-nu3Bj85L68YFNE4loh548A8ik3NCj4V32FlDV8V6BEE=";
++  };
++
++  vendorHash = "sha256-ZREtrdHUD1B1Mogidp1y/kFTK+KR4qYJj1c/M+0utPM=";
++
++  nativeBuildInputs = [
++    makeWrapper
++    ronn
++    installShellFiles
++  ];
++
++  postInstall = ''
++    ronn --roff man/actionlint.1.ronn
++    installManPage man/actionlint.1
++    wrapProgram "$out/bin/actionlint" \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          python3Packages.pyflakes
++          shellcheck
++        ]
++      }
++  '';
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/rhysd/actionlint.version=${version}"
++  ];
++
++  meta = {
++    homepage = "https://rhysd.github.io/actionlint/";
++    description = "Static checker for GitHub Actions workflow files";
++    changelog = "https://github.com/rhysd/actionlint/raw/v${version}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ momeemt ];
++    mainProgram = "actionlint";
++  };
++}
+diff --git a/pkgs/development/tools/analysis/actionlint/default.nix b/pkgs/development/tools/analysis/actionlint/default.nix
+deleted file mode 100644
+index 417a28cd1599..000000000000
+--- a/pkgs/development/tools/analysis/actionlint/default.nix
++++ /dev/null
+@@ -1,45 +0,0 @@
+-{ lib
+-, buildGoModule
+-, fetchFromGitHub
+-, installShellFiles
+-, makeWrapper
+-, python3Packages
+-, ronn
+-, shellcheck
+-}:
+-
+-buildGoModule rec {
+-  pname = "actionlint";
+-  version = "1.7.1";
+-
+-  subPackages = [ "cmd/actionlint" ];
+-
+-  src = fetchFromGitHub {
+-    owner = "rhysd";
+-    repo = "actionlint";
+-    rev = "v${version}";
+-    hash = "sha256-nu3Bj85L68YFNE4loh548A8ik3NCj4V32FlDV8V6BEE=";
+-  };
+-
+-  vendorHash = "sha256-ZREtrdHUD1B1Mogidp1y/kFTK+KR4qYJj1c/M+0utPM=";
+-
+-  nativeBuildInputs = [ makeWrapper ronn installShellFiles ];
+-
+-  postInstall = ''
+-    ronn --roff man/actionlint.1.ronn
+-    installManPage man/actionlint.1
+-    wrapProgram "$out/bin/actionlint" \
+-      --prefix PATH : ${lib.makeBinPath [ python3Packages.pyflakes shellcheck ]}
+-  '';
+-
+-  ldflags = [ "-s" "-w" "-X github.com/rhysd/actionlint.version=${version}" ];
+-
+-  meta = with lib; {
+-    homepage = "https://rhysd.github.io/actionlint/";
+-    description = "Static checker for GitHub Actions workflow files";
+-    changelog = "https://github.com/rhysd/actionlint/raw/v${version}/CHANGELOG.md";
+-    license = licenses.mit;
+-    maintainers = [ ];
+-    mainProgram = "actionlint";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 587c69d8ed05..f6bcdbd181a2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16948,8 +16948,6 @@ with pkgs;
+ 
+   actiona = libsForQt5.callPackage ../applications/misc/actiona { };
+ 
+-  actionlint = callPackage ../development/tools/analysis/actionlint { };
+-
+   adreaper = callPackage ../tools/security/adreaper { };
+ 
+   aeron = callPackage ../servers/aeron { };

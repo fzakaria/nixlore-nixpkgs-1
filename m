@@ -1,27 +1,25 @@
-From: "lgbishop" <lgbishop@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wl-gammarelay-applet: init at 0.1.4
-Date: Sun, 22 Sep 2024 12:30:12 +0000
-Message-ID: <343679.rc1770543982@nixpkgs.nixlore.dev>
-In-Reply-To: <343679.rc1770315791@nixpkgs.nixlore.dev>
-References: <343679@nixpkgs.nixlore.dev> <343679.rc1770315791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] switch-to-configuration-ng: fix with nix-upgrade
+Date: Sun, 22 Sep 2024 12:30:35 +0000
+Message-ID: <343709.rc1770544051@nixpkgs.nixlore.dev>
+In-Reply-To: <343709@nixpkgs.nixlore.dev>
+References: <343709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343679#discussion_r1770543982
-X-GitHub-Login: lgbishop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343709#discussion_r1770544051
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wl/wl-gammarelay-applet/package.nix b/pkgs/by-name/wl/wl-gammarelay-applet/package.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +  stdenv,
-> +  wayland,
-> +  libxkbcommon,
-> +  fontconfig,
-> +  pkg-config,
-> +}:
-> +
-> +rustPlatform.buildRustPackage rec {
+> diff --git a/nixos/modules/installer/tools/nix-fallback-paths.nix b/nixos/modules/installer/tools/nix-fallback-paths.nix
+> @@ -1,7 +1,7 @@
+>  {
+> -  x86_64-linux = "/nix/store/f409bhlpp0xkzvdz95qr2yvfjfi8r9jc-nix-2.18.5";
+> -  i686-linux = "/nix/store/ra39jzrxq3bcpf55aahwv5037akvylf5-nix-2.18.5";
+> -  aarch64-linux = "/nix/store/xiw8a4jbnw18svgdb04hyqzg5bsjspqf-nix-2.18.5";
+> -  x86_64-darwin = "/nix/store/k2gzx7i90x3h2c8g6xdi1jkwbl6ic895-nix-2.18.5";
+> -  aarch64-darwin = "/nix/store/rqwymbndaqxma6p8s5brcl9k32n5xx54-nix-2.18.5";
+> +  x86_64-linux = "/nix/store/mczjdfprd67mdn90488854bf6b3nkp8j-nix-2.18.7";
 
-Fixed: [https://github.com/lgbishop/nixpkgs/commit/7a04a5f084bf94aaefad20daaa32020fde3b0b36](url)
+When running the nix-upgrade test, I also saw that our previous nix bump forgot to update this one as well...

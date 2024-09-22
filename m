@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 7.24.1 -> 7.25.0
-Date: Sun, 22 Sep 2024 21:03:50 +0000
-Message-ID: <343011.c2366964492@nixpkgs.nixlore.dev>
-In-Reply-To: <343011@nixpkgs.nixlore.dev>
-References: <343011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphviz: 12.1.0 -> 12.1.1
+Date: Sun, 22 Sep 2024 21:15:13 +0000
+Message-ID: <342981.merged.1727039713@nixpkgs.nixlore.dev>
+In-Reply-To: <342981@nixpkgs.nixlore.dev>
+References: <342981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343011#issuecomment-2366964492
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342981
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #343802
+Merged into staging as 2ebd9f2d92de5c066b8450b9ba8bcb8f70a0bd52.

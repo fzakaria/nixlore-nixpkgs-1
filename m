@@ -1,15 +1,28 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] luaPackages.neorg: init at 8.4.0-1
-Date: Sun, 22 Sep 2024 22:24:03 +0000
-Message-ID: <302442.c2366991341@nixpkgs.nixlore.dev>
+Date: Sun, 22 Sep 2024 22:29:23 +0000
+Message-ID: <302442.c2366994164@nixpkgs.nixlore.dev>
 In-Reply-To: <302442@nixpkgs.nixlore.dev>
 References: <302442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302442#issuecomment-2366991341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302442#issuecomment-2366994164
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works for me locally targeting this PR. Will post nixpkgs-reviews
+Result of `nixpkgs-review pr 302442` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- lua54Packages.neorg
+
+  6 packages built:
+
+- lua51Packages.neorg
+- lua52Packages.neorg
+- lua53Packages.neorg
+- luajitPackages.neorg
+- vimPlugins.neorg
+- vimPluginsUpdater

@@ -1,27 +1,27 @@
-From: "theobori" <theobori@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.phylophlan: init at 3.1.1
-Date: Sun, 22 Sep 2024 16:53:51 +0000
-Message-ID: <343699.rc1770593638@nixpkgs.nixlore.dev>
-In-Reply-To: <343699.rc1770590170@nixpkgs.nixlore.dev>
-References: <343699@nixpkgs.nixlore.dev> <343699.rc1770590170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildNeovimPlugin: pass a derivation to luaAttr
+Date: Sun, 22 Sep 2024 16:55:10 +0000
+Message-ID: <343564.rc1770593883@nixpkgs.nixlore.dev>
+In-Reply-To: <343564.rc1769829136@nixpkgs.nixlore.dev>
+References: <343564@nixpkgs.nixlore.dev> <343564.rc1769829136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343699#discussion_r1770593638
-X-GitHub-Login: theobori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343564#discussion_r1770593883
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ph/phylophlan/package.nix b/pkgs/by-name/ph/phylophlan/package.nix
-> @@ -0,0 +1,67 @@
+> diff --git a/pkgs/applications/editors/neovim/build-neovim-plugin.nix b/pkgs/applications/editors/neovim/build-neovim-plugin.nix
+> @@ -13,11 +13,12 @@ in
 > [...]
-> +      # Not revelant in this context
-> +      rm -f $out/bin/phylophlan_write_default_configs.sh
-> +    '';
-> +
-> +    meta = {
-> +      homepage = "https://github.com/biobakery/phylophlan";
-> +      description = "Precise phylogenetic analysis of microbial isolates and genomes from metagenomes";
-> +      changelog = "https://github.com/biobakery/phylophlan/releases/tag/${finalAttrs.version}";
+> -    luaAttr ? (normalizeName attrs.pname)
+> +    luaAttr ? (lua.pkgs.${normalizeName attrs.pname})
+>      , ...
+>    }@attrs:
+>      let
+> -      originalLuaDrv = lua.pkgs.${luaAttr};
+> +      # warning added Sep 2024
+> +      originalLuaDrv = lib.warnIf (lib.typeOf luaAttr == "string") "luaAttr as string is deprecated. Pass a lua derivation directly ( e.g., `buildNeovimPlugin { luaAttr = lua.pkgs.plenary-nvim; }`)" luaAttr;
 
-Yep, it is probably better to set a non-parameterized url.
+indeed. I've converted it into an if/else in a followup commit and tested with luaAttr = "haskell-tools.nvim". If that's good for you. I'll squash on merge .

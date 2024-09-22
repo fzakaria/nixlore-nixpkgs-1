@@ -1,45 +1,36 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/64] nixos/filesystems: tmpfiles.rules -> tmpfiles.settings
-Date: Sun, 22 Sep 2024 20:20:09 +0000
-Message-ID: <343796.patch.c0c290805473@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/64] nixos/postgresql-backup: tmpfiles.rules -> tmpfiles.settings
+Date: Sun, 22 Sep 2024 20:20:10 +0000
+Message-ID: <343796.patch.3a5058d2f628@nixpkgs.nixlore.dev>
 In-Reply-To: <343796@nixpkgs.nixlore.dev>
 References: <343796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343796/commits/c0c2908054733e541d926365a36daa766ab6bca4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343796/commits/3a5058d2f628dbd8801d720e8d692f995a28ca80
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/tasks/filesystems.nix | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ nixos/modules/services/backup/postgresql-backup.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
-index 5c95cd3d451e..44eb3856e5f2 100644
---- a/nixos/modules/tasks/filesystems.nix
-+++ b/nixos/modules/tasks/filesystems.nix
-@@ -436,10 +436,18 @@ in
-         };
-       };
- 
--    systemd.tmpfiles.rules = [
--      "d /run/keys 0750 root ${toString config.ids.gids.keys}"
--      "z /run/keys 0750 root ${toString config.ids.gids.keys}"
--    ];
-+    systemd.tmpfiles.settings."10-filesystems"."/run/keys" = {
-+      d = {
-+        user = "root";
-+        group = toString config.ids.gids.keys;
-+        mode = "0750";
+diff --git a/nixos/modules/services/backup/postgresql-backup.nix b/nixos/modules/services/backup/postgresql-backup.nix
+index 3302375c7889..79890e4bff3a 100644
+--- a/nixos/modules/services/backup/postgresql-backup.nix
++++ b/nixos/modules/services/backup/postgresql-backup.nix
+@@ -156,9 +156,10 @@ in {
+       ];
+     }
+     (lib.mkIf cfg.enable {
+-      systemd.tmpfiles.rules = [
+-        "d '${cfg.location}' 0700 postgres - - -"
+-      ];
++      systemd.tmpfiles.settings."10-postgresql-backup".${cfg.location}.d = {
++        user = "postgres";
++        mode = "0700";
 +      };
-+      z = {
-+        user = "root";
-+        group = toString config.ids.gids.keys;
-+        mode = "0750";
-+      };
-+    };
- 
-     # Sync mount options with systemd's src/core/mount-setup.c: mount_table.
-     boot.specialFileSystems = {
+     })
+     (lib.mkIf (cfg.enable && cfg.backupAll) {
+       systemd.services.postgresqlBackup =

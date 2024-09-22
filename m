@@ -1,20 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aider-chat: 0.56.0 -> 0.57.0
-Date: Sun, 22 Sep 2024 17:01:51 +0000
-Message-ID: <343759.c2366874874@nixpkgs.nixlore.dev>
-In-Reply-To: <343759@nixpkgs.nixlore.dev>
-References: <343759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/{bcache,lvm}: enable when using systemd in stage 1 initrd
+Date: Sun, 22 Sep 2024 17:02:23 +0000
+Message-ID: <343760.c2366875162@nixpkgs.nixlore.dev>
+In-Reply-To: <343760@nixpkgs.nixlore.dev>
+References: <343760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343759#issuecomment-2366874874
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343760#issuecomment-2366875162
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 343759` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+This is part of a slightly bigger change I wanted to make this week. LVM, bcache (not fs), and swraid are all things that work by default in scripted initrd but not systemd initrd. As much as I would prefer for these things to be detected with `nixos-generate-config`, I think we should just enable them all by default in systemd initrd. We did already do the work to have swraid detected, including `stateVersion`-based compatibility logic for existing configs, but I think it would be better to just revert that and enable it by default.
 
-  2 packages built:
-
-- aider-chat
-- aider-chat.dist
+It'd be nice to get it all done at once, if you feel comfortable adding those other two things to this PR. If not, I can do it in another PR.

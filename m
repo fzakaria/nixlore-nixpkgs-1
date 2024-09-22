@@ -1,33 +1,41 @@
 From: "LuNeder" <LuNeder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] alvr: build from source
-Date: Sun, 22 Sep 2024 18:52:42 +0000
-Message-ID: <308097.c2366915925@nixpkgs.nixlore.dev>
+Date: Sun, 22 Sep 2024 18:56:17 +0000
+Message-ID: <308097.c2366916953@nixpkgs.nixlore.dev>
 In-Reply-To: <308097@nixpkgs.nixlore.dev>
 References: <308097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308097#issuecomment-2366915925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308097#issuecomment-2366916953
 X-GitHub-Login: LuNeder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I’ll run an update to see if I get that CUDA 12.6 (and the newest kernel) and see if it continues working or if it gets the same problems as you’re having
-
-Update finished. Alvr still works flawlessly here, now on the latest commit (that reverted the broken changes).  
-(Tho I’m pretty sure cuda 12.6 doesn’t exist, I’m still on 12.4 I think lmao?)
-
-
-> > Yes, I do have cudaSupport enabled. I’m on NVidia 560.35.03, apparently on CUDA 12.4. Kernel 6.10.10.
+> Wha... so I went and ran `alvr_dashboard --debug` to see if I get anything from there and this is what the terminal's showing
 > 
-> I wonder if that's why.. I had `cudaSupport` enabled but ever since #339619 happened, enabling cuda support completely breaks my nix install altogether 😬
+> ```
+> ❯ alvr_dashboard --debug
+> find: ‘/proc/5431/fd/0’: Permission denied
+> [...]
+> find: ‘/proc/5431/fd/151’: Permission denied
+> find: ‘/proc/5431/fd/155’: Permission denied
+> steam.sh[56767]: Running Steam on nixos 24.11 64-bit
+> steam.sh[56767]: STEAM_RUNTIME is enabled automatically
+> setup.sh[56856]: Steam runtime environment up-to-date!
+> steam-runtime-identify-library-abi: Failed to execute child process ?/sbin/ldconfig? (No such file or directory)
+> run.sh[56895]: steam-runtime-identify-library-abi --ldconfig-paths failed, falling back to ldconfig
+> run.sh[56895]: Warning: An unexpected error occurred while executing "/sbin/ldconfig -XNv", the exit status was 127
+> steam.sh[56767]: Steam client's requirements are satisfied
+> Steam is already running, exiting (command line was forwarded).
+> [13:34:56.452 INFO alvr_dashboard::data_sources] Server connected
+> ```
 
-That might be the cause there then!  
-That opencv issue broke my config too, but what I did was using nix why-depends to track what was depending on opencv (namely krita, obs, handbrake and monado) and temporarily transferring those stuff too a cudaless pkgs.
-You could also try the other way around, keeping most stuff cudaless and just adding cuda to what you need (unless you have a reason for wanting cuda on everything (except on the broken stuff) like I do).
+I also see those here, but they seem to have no negative effects since alvr works
 
+You can probably ignore those.
 
+> Also what options do you currently have enabled in ALVR? Posting my ALVR session file to show what I have enabled
+> [session.json](https://github.com/user-attachments/files/17090747/session.json)
 
-> If it helps any, I'm using the xamond version of the kernel too
-
-I’m using the normal latest kernel
+Here's mine:  [session.json](https://github.com/user-attachments/files/17090876/session.json)

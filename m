@@ -1,13 +1,13 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix: add upgrade guide for bumping nix versions
-Date: Sun, 22 Sep 2024 15:59:39 +0000
-Message-ID: <343731.rc1770584594@nixpkgs.nixlore.dev>
+Date: Sun, 22 Sep 2024 16:02:37 +0000
+Message-ID: <343731.rc1770585020@nixpkgs.nixlore.dev>
 In-Reply-To: <343731.rc1770584467@nixpkgs.nixlore.dev>
 References: <343731@nixpkgs.nixlore.dev> <343731.rc1770584467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343731#discussion_r1770584594
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343731#discussion_r1770585020
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +And to build all important NixOS tests, run:
 
-Not because of another segfault but because these do run some important nix processes, namely building and booting into a configuration
+I would say nixos installer tests in general are important, not just `nixos.tests.installer.simpleUefiSystemdBoot`

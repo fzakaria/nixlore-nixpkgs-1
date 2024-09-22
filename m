@@ -1,19 +1,27 @@
-From: "tr3foil" <tr3foil@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: Fix path used by run0
-Date: Sun, 22 Sep 2024 18:05:25 +0000
-Message-ID: <343556.c2366897878@nixpkgs.nixlore.dev>
-In-Reply-To: <343556@nixpkgs.nixlore.dev>
-References: <343556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatpak: Don't propagate $TZDIR into sandbox
+Date: Sun, 22 Sep 2024 18:08:08 +0000
+Message-ID: <343704.rc1770605734@nixpkgs.nixlore.dev>
+In-Reply-To: <343704.patch.a9dcd648d59c@nixpkgs.nixlore.dev>
+References: <343704@nixpkgs.nixlore.dev> <343704.patch.a9dcd648d59c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343556#issuecomment-2366897878
-X-GitHub-Login: tr3foil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343704#discussion_r1770605734
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That makes sense. While this "works", I was also hesitant about the impurity (hence the draft PR).
+> diff --git a/pkgs/by-name/fl/flatpak/unset-env-vars.patch b/pkgs/by-name/fl/flatpak/unset-env-vars.patch
+> @@ -1,12 +1,12 @@
+> [...]
+>  +++ b/common/flatpak-run.c
+> -@@ -571,6 +571,7 @@ static const ExportData default_exports[] = {
+> +@@ -571,6 +571,8 @@ static const ExportData default_exports[] = {
+>     {"XKB_CONFIG_ROOT", NULL},
+>     {"GIO_EXTRA_MODULES", NULL},
+>     {"GDK_BACKEND", NULL},
+>  +  {"GDK_PIXBUF_MODULE_FILE", NULL},
+> ++  {"TZDIR", NULL},
 
-Are you saying that this is the correct behavior, and we shouldn't make a change? I can understand the point of view but it does bother me that I wouldn't be able to use `run0` quite as simply as on another distro (`run0 --setenv PATH` is slightly annoying to type).
-
-Is the issue with hardcoding `git` in `nixos-rebuild` the increased closure size? In that case perhaps a parameter to the derivation to enable it would work.
+We may want to pick up https://github.com/flatpak/flatpak/pull/5942 once merged.

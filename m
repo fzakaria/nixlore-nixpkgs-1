@@ -1,54 +1,225 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] omnisharp-roslyn: drop .NET 7 test, refactor
-Date: Sun, 22 Sep 2024 10:02:06 +0000
-Message-ID: <343690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] omnisharp-roslyn: format
+Date: Sun, 22 Sep 2024 10:02:07 +0000
+Message-ID: <343690.patch.9d13605f1c9e@nixpkgs.nixlore.dev>
+In-Reply-To: <343690@nixpkgs.nixlore.dev>
+References: <343690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343690/commits/9d13605f1c9e3de4864429fead360516f9bbbb56
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- omnisharp-roslyn: format
-- omnisharp-roslyn: move to pkgs/by-name
-- omnisharp-roslyn: drop test for .NET 7 - https://github.com/NixOS/nixpkgs/issues/326335
-- omnisharp-roslyn: set passthru.updateScript
-- omnisharp-roslyn: ignore beta releases for update script
-- omnisharp-roslyn: add maintainer gepbird
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/omnisharp-roslyn/default.nix        | 188 ++++++++++--------
+ 1 file changed, 109 insertions(+), 79 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343690
-base-commit: 8352b42ac15bfad3130b2cf0a767ea8539ebbf01
+diff --git a/pkgs/development/tools/omnisharp-roslyn/default.nix b/pkgs/development/tools/omnisharp-roslyn/default.nix
+index bd5102e038a2..dd88a85a8284 100644
+--- a/pkgs/development/tools/omnisharp-roslyn/default.nix
++++ b/pkgs/development/tools/omnisharp-roslyn/default.nix
+@@ -1,93 +1,123 @@
+-{ buildDotnetModule
+-, dotnetCorePackages
+-, fetchFromGitHub
+-, lib
+-, stdenv
+-, runCommand
+-, expect
++{
++  buildDotnetModule,
++  dotnetCorePackages,
++  fetchFromGitHub,
++  lib,
++  stdenv,
++  runCommand,
++  expect,
+ }:
++
+ let
+   inherit (dotnetCorePackages) sdk_8_0 runtime_6_0;
+ in
+-let finalPackage = buildDotnetModule rec {
+-  pname = "omnisharp-roslyn";
+-  version = "1.39.12";
++let
++  finalPackage = buildDotnetModule rec {
++    pname = "omnisharp-roslyn";
++    version = "1.39.12";
+ 
+-  src = fetchFromGitHub {
+-    owner = "OmniSharp";
+-    repo = "omnisharp-roslyn";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-WQIBNqUqvVA0UhSoPdf179X+GYKp4LhPvYeEAet6TnY=";
+-  };
++    src = fetchFromGitHub {
++      owner = "OmniSharp";
++      repo = "omnisharp-roslyn";
++      rev = "refs/tags/v${version}";
++      hash = "sha256-WQIBNqUqvVA0UhSoPdf179X+GYKp4LhPvYeEAet6TnY=";
++    };
+ 
+-  projectFile = "src/OmniSharp.Stdio.Driver/OmniSharp.Stdio.Driver.csproj";
+-  nugetDeps = ./deps.nix;
++    projectFile = "src/OmniSharp.Stdio.Driver/OmniSharp.Stdio.Driver.csproj";
++    nugetDeps = ./deps.nix;
+ 
+-  dotnet-sdk = with dotnetCorePackages; combinePackages [ sdk_6_0 sdk_8_0 ];
+-  dotnet-runtime = sdk_8_0;
++    dotnet-sdk =
++      with dotnetCorePackages;
++      combinePackages [
++        sdk_6_0
++        sdk_8_0
++      ];
++    dotnet-runtime = sdk_8_0;
+ 
+-  dotnetInstallFlags = [ "--framework net6.0" ];
+-  dotnetBuildFlags = [ "--framework net6.0" "--no-self-contained" ];
+-  dotnetFlags = [
+-    # These flags are set by the cake build.
+-    "-property:PackageVersion=${version}"
+-    "-property:AssemblyVersion=${version}.0"
+-    "-property:FileVersion=${version}.0"
+-    "-property:InformationalVersion=${version}"
+-    "-property:RuntimeFrameworkVersion=${runtime_6_0.version}"
+-    "-property:RollForward=LatestMajor"
+-  ];
++    dotnetInstallFlags = [ "--framework net6.0" ];
++    dotnetBuildFlags = [
++      "--framework net6.0"
++      "--no-self-contained"
++    ];
++    dotnetFlags = [
++      # These flags are set by the cake build.
++      "-property:PackageVersion=${version}"
++      "-property:AssemblyVersion=${version}.0"
++      "-property:FileVersion=${version}.0"
++      "-property:InformationalVersion=${version}"
++      "-property:RuntimeFrameworkVersion=${runtime_6_0.version}"
++      "-property:RollForward=LatestMajor"
++    ];
+ 
+-  postPatch = ''
+-    # Relax the version requirement
+-    rm global.json
++    postPatch = ''
++      # Relax the version requirement
++      rm global.json
+ 
+-    # Patch the project files so we can compile them properly
+-    for project in src/OmniSharp.Http.Driver/OmniSharp.Http.Driver.csproj src/OmniSharp.LanguageServerProtocol/OmniSharp.LanguageServerProtocol.csproj src/OmniSharp.Stdio.Driver/OmniSharp.Stdio.Driver.csproj; do
+-      substituteInPlace $project \
+-        --replace '<RuntimeIdentifiers>win7-x64;win7-x86;win10-arm64</RuntimeIdentifiers>' '<RuntimeIdentifiers>linux-x64;linux-arm64;osx-x64;osx-arm64</RuntimeIdentifiers>'
+-    done
+-  '';
++      # Patch the project files so we can compile them properly
++      for project in src/OmniSharp.Http.Driver/OmniSharp.Http.Driver.csproj src/OmniSharp.LanguageServerProtocol/OmniSharp.LanguageServerProtocol.csproj src/OmniSharp.Stdio.Driver/OmniSharp.Stdio.Driver.csproj; do
++        substituteInPlace $project \
++          --replace '<RuntimeIdentifiers>win7-x64;win7-x86;win10-arm64</RuntimeIdentifiers>' '<RuntimeIdentifiers>linux-x64;linux-arm64;osx-x64;osx-arm64</RuntimeIdentifiers>'
++      done
++    '';
+ 
+-  useDotnetFromEnv = true;
+-  executables = [ "OmniSharp" ];
++    useDotnetFromEnv = true;
++    executables = [ "OmniSharp" ];
+ 
+-  passthru.tests = let
+-    with-sdk = sdk: runCommand "with-${if sdk ? version then sdk.version else "no"}-sdk"
+-      { nativeBuildInputs = [ finalPackage sdk expect ]; meta.timeout = 60; } ''
+-      HOME=$TMPDIR
+-      expect <<"EOF"
+-        spawn OmniSharp
+-        expect_before timeout {
+-          send_error "timeout!\n"
+-          exit 1
+-        }
+-        expect ".NET Core SDK ${if sdk ? version then sdk.version else sdk_8_0.version}"
+-        expect "{\"Event\":\"started\","
+-        send \x03
+-        expect eof
+-        catch wait result
+-        exit [lindex $result 3]
+-      EOF
+-      touch $out
+-    '';
+-  in {
+-    # Make sure we can run OmniSharp with any supported SDK version, as well as without
+-    with-net6-sdk = with-sdk dotnetCorePackages.sdk_6_0;
+-    with-net7-sdk = with-sdk dotnetCorePackages.sdk_7_0;
+-    with-net8-sdk = with-sdk dotnetCorePackages.sdk_8_0;
+-    no-sdk = with-sdk null;
+-  };
++    passthru.tests =
++      let
++        with-sdk =
++          sdk:
++          runCommand "with-${if sdk ? version then sdk.version else "no"}-sdk"
++            {
++              nativeBuildInputs = [
++                finalPackage
++                sdk
++                expect
++              ];
++              meta.timeout = 60;
++            }
++            ''
++              HOME=$TMPDIR
++              expect <<"EOF"
++                spawn OmniSharp
++                expect_before timeout {
++                  send_error "timeout!\n"
++                  exit 1
++                }
++                expect ".NET Core SDK ${if sdk ? version then sdk.version else sdk_8_0.version}"
++                expect "{\"Event\":\"started\","
++                send \x03
++                expect eof
++                catch wait result
++                exit [lindex $result 3]
++              EOF
++              touch $out
++            '';
++      in
++      {
++        # Make sure we can run OmniSharp with any supported SDK version, as well as without
++        with-net6-sdk = with-sdk dotnetCorePackages.sdk_6_0;
++        with-net7-sdk = with-sdk dotnetCorePackages.sdk_7_0;
++        with-net8-sdk = with-sdk dotnetCorePackages.sdk_8_0;
++        no-sdk = with-sdk null;
++      };
+ 
+-  meta = {
+-    description = "OmniSharp based on roslyn workspaces";
+-    homepage = "https://github.com/OmniSharp/omnisharp-roslyn";
+-    sourceProvenance = with lib.sourceTypes; [
+-      fromSource
+-      binaryNativeCode # dependencies
+-    ];
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ tesq0 ericdallo corngood mdarocha ];
+-    mainProgram = "OmniSharp";
++    meta = {
++      description = "OmniSharp based on roslyn workspaces";
++      homepage = "https://github.com/OmniSharp/omnisharp-roslyn";
++      sourceProvenance = with lib.sourceTypes; [
++        fromSource
++        binaryNativeCode # dependencies
++      ];
++      license = lib.licenses.mit;
++      maintainers = with lib.maintainers; [
++        tesq0
++        ericdallo
++        corngood
++        mdarocha
++      ];
++      mainProgram = "OmniSharp";
++    };
+   };
+-}; in finalPackage
++in
++finalPackage

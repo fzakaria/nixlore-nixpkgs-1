@@ -1,51 +1,44 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "Linus Karl" <linus@lotz.li>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_linuxKernel.kernels.linux=5Fzen:_6.10.9-zen1_->_6.1?= =?utf-8?q?1-zen1;_linuxKernel.=E2=80=A6?=
-Date: Sun, 22 Sep 2024 20:36:04 +0000
-Message-ID: <343798@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxKernel.kernels.linux_zen: 6.10.9-zen1 -> 6.11-zen1; linuxKernel.kernels.linux_lqx: 6.10.9-lqx1 -> 6.10.11-lqx2
+Date: Sun, 22 Sep 2024 20:36:05 +0000
+Message-ID: <343798.patch.3f201af28288@nixpkgs.nixlore.dev>
+In-Reply-To: <343798@nixpkgs.nixlore.dev>
+References: <343798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343798/commits/3f201af28288b7a53bdaa120f66f6e3f5f6d17a2
 X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…kernels.linux_lqx: 6.10.9-lqx1 -> 6.10.11-lqx2
-
-## Description of changes
-
-Updated the zen and lxq kernels to their latest upstream version
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/kernel/zen-kernels.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343798
-base-commit: 13dd63855a36f22400bdb46f3b02a1738a5cb2ee
+diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+index 113627e0fd5d..35ffb004c56d 100644
+--- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+@@ -5,16 +5,16 @@ let
+   variants = {
+     # ./update-zen.py zen
+     zen = {
+-      version = "6.10.9"; #zen
++      version = "6.11"; #zen
+       suffix = "zen1"; #zen
+-      sha256 = "199362jd1waqri6arb8sdfqrzjkdki5vis2z03cpp2blnbqva10b"; #zen
++      sha256 = "0lvqxw1j1zw0iw8z63pyhvf2gikx02lxd8frngyqj21lii0g05zc"; #zen
+       isLqx = false;
+     };
+     # ./update-zen.py lqx
+     lqx = {
+-      version = "6.10.9"; #lqx
+-      suffix = "lqx1"; #lqx
+-      sha256 = "0y7r55iy7ylddv7yrlwkz7ps82j447a6m3khq2w4sfh8f0xy86p7"; #lqx
++      version = "6.10.11"; #lqx
++      suffix = "lqx2"; #lqx
++      sha256 = "1qrassy8js4ikhgdj7hvcsrznjsqx2yvh5xxpfw7jgkfspwg4w73"; #lqx
+       isLqx = true;
+     };
+   };

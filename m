@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: add upgrade guide for bumping nix versions
-Date: Sun, 22 Sep 2024 17:53:10 +0000
-Message-ID: <343731.c2366894170@nixpkgs.nixlore.dev>
-In-Reply-To: <343731@nixpkgs.nixlore.dev>
-References: <343731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.lockfile: Remove usage of nose; modernize
+Date: Sun, 22 Sep 2024 17:53:11 +0000
+Message-ID: <343765.c2366894175@nixpkgs.nixlore.dev>
+In-Reply-To: <343765@nixpkgs.nixlore.dev>
+References: <343765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343731#issuecomment-2366894170
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343765#issuecomment-2366894175
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, that came up on Matrix. We should definitely fix that, since it’s completely unused for the majority of them, but until then this policy makes sense. (I also learned that 2.24 is already in `staging-next`, so we should be okay on time.)
+> By the way, I’m not sure if pytest tries to run tests in parallel but if it does it should definitely be disabled for these cursed tests that mutate global state.
+
+Pytest only parallelizes with `pytest-xdist` installed, which is not the case here. Good catch though.

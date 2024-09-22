@@ -1,17 +1,15 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.proton-vpn-network-manager: 0.5.2 -> 0.6.3
-Date: Sun, 22 Sep 2024 09:23:28 +0000
-Message-ID: <343208.r2320601355@nixpkgs.nixlore.dev>
-In-Reply-To: <343208@nixpkgs.nixlore.dev>
-References: <343208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] firefox-{beta,devedition}{-bin}-unwrapped: 131.0b2 -> 131.0b9
+Date: Sun, 22 Sep 2024 09:26:51 +0000
+Message-ID: <343333.merged.1726997211@nixpkgs.nixlore.dev>
+In-Reply-To: <343333@nixpkgs.nixlore.dev>
+References: <343333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343208#pullrequestreview-2320601355
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343333
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SebTM <SebTM@users.noreply.github.com>
+Merged into master as 062beac77b4eeeddca6b51572eecb22877e9a192.

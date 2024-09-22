@@ -1,115 +1,111 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] python3{11,12}Packages.gcs-oauth2-boto-plugin: drop
-Date: Sun, 22 Sep 2024 13:59:21 +0000
-Message-ID: <343727.patch.76e8642c9483@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] python3{11,12}Packages.qds-sdk: drop
+Date: Sun, 22 Sep 2024 13:59:22 +0000
+Message-ID: <343727.patch.9437aa95241f@nixpkgs.nixlore.dev>
 In-Reply-To: <343727@nixpkgs.nixlore.dev>
 References: <343727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343727/commits/76e8642c948313de4080b27aee8c404fac2771cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343727/commits/9437aa95241fa1f97bbaddcc117e68e6c07ffaa2
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a plugin for boto, which has been deprecated for years,
-and is broken and due for removal.
+No release in four years and depends on the deprecated and broken
+boto package; to quote the README:
+
+> ## Where are the maintainers ?
+>
+> Qubole was acquired. All the maintainers of this repo have moved
+> on. Some of the employees founded ClearFeed. Others are at big data
+> teams in Microsoft, Amazon et al.
 ---
- .../gcs-oauth2-boto-plugin/default.nix        | 61 -------------------
+ .../python-modules/qds-sdk/default.nix        | 51 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 63 deletions(-)
- delete mode 100644 pkgs/development/python-modules/gcs-oauth2-boto-plugin/default.nix
+ 3 files changed, 1 insertion(+), 53 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/qds-sdk/default.nix
 
-diff --git a/pkgs/development/python-modules/gcs-oauth2-boto-plugin/default.nix b/pkgs/development/python-modules/gcs-oauth2-boto-plugin/default.nix
+diff --git a/pkgs/development/python-modules/qds-sdk/default.nix b/pkgs/development/python-modules/qds-sdk/default.nix
 deleted file mode 100644
-index 0cb900cffb8d..000000000000
---- a/pkgs/development/python-modules/gcs-oauth2-boto-plugin/default.nix
+index 34876b7aaa85..000000000000
+--- a/pkgs/development/python-modules/qds-sdk/default.nix
 +++ /dev/null
-@@ -1,61 +0,0 @@
+@@ -1,51 +0,0 @@
 -{
 -  lib,
--  boto,
 -  buildPythonPackage,
 -  fetchFromGitHub,
--  freezegun,
--  google-reauth,
--  httplib2,
--  oauth2client,
--  pyopenssl,
--  pytestCheckHook,
--  pythonOlder,
--  retry-decorator,
--  rsa,
+-  setuptools,
+-  boto,
+-  inflection,
+-  requests,
 -  six,
+-  urllib3,
+-  mock,
+-  pytestCheckHook,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "gcs-oauth2-boto-plugin";
--  version = "3.0";
--  format = "setuptools";
--
--  disabled = pythonOlder "3.7";
+-  pname = "qds-sdk";
+-  version = "1.16.1";
+-  pyproject = true;
 -
 -  src = fetchFromGitHub {
--    owner = "GoogleCloudPlatform";
--    repo = pname;
--    rev = "refs/tags/v${version}";
--    hash = "sha256-slTxh2j9VhLiSyiTmJIFFakzpzH/+mgilDRxx0VqqKQ=";
+-    owner = "qubole";
+-    repo = "qds-sdk-py";
+-    rev = "refs/tags/V${version}";
+-    hash = "sha256-8aPIE2E3Fy2EiBM2FPRyjnJolIBdOzafI3Fvlod5hxU=";
 -  };
 -
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace "rsa==4.7.2" "rsa" \
--      --replace "version='2.7'" "version='${version}'"
--  '';
+-  nativeBuildInputs = [ setuptools ];
 -
 -  propagatedBuildInputs = [
 -    boto
--    freezegun
--    google-reauth
--    httplib2
--    oauth2client
--    pyopenssl
--    retry-decorator
--    rsa
+-    inflection
+-    requests
 -    six
+-    urllib3
 -  ];
 -
--  nativeCheckInputs = [ pytestCheckHook ];
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-    mock
+-  ];
 -
--  pythonImportsCheck = [ "gcs_oauth2_boto_plugin" ];
+-  pythonImportsCheck = [ "qds_sdk" ];
 -
 -  meta = with lib; {
--    description = "Auth plugin allowing use the use of OAuth 2.0 credentials for Google Cloud Storage";
--    homepage = "https://github.com/GoogleCloudPlatform/gcs-oauth2-boto-plugin";
--    changelog = "https://github.com/GoogleCloudPlatform/gcs-oauth2-boto-plugin/releases/tag/v${version}";
--    license = with licenses; [ asl20 ];
--    maintainers = with maintainers; [ fab ];
+-    description = "Python module that provides the tools you need to authenticate with, and use the Qubole Data Service API";
+-    homepage = "https://github.com/qubole/qds-sdk-py";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ shahrukh330 ];
+-    mainProgram = "qds.py";
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 3bcb357458f8..42d79895a743 100644
+index 42d79895a743..f5bd7a1e5d3a 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -219,6 +219,7 @@ mapAliases ({
-   fritzprofiles = throw "fritzprofiles was removed from nixpkgs, because it was removed as dependency of home-assistant for which it was pacakged."; # added 2024-01-05
-   garages-amsterdam = throw "garages-amsterdam has been renamed odp-amsterdam."; # added 2023-01-04
-   garminconnect-ha = garminconnect; # added 2022-02-05
-+  gcs-oauth2-boto-plugin = throw "gcs-oauth2-boto-plugin was removed as it depends on the removed boto package"; # Added 2024-09-22
-   gdtoolkit = throw "gdtoolkit has been promoted to a top-level attribute name: `pkgs.gdtoolkit`"; # added 2023-02-15
-   GeoIP = geoip; # added 2023-02-19
-   gigalixir = throw "gigalixir has been promoted to a top-level attribute name: `pkgs.gigalixir`"; # Added 2022-10-02
+@@ -520,6 +520,7 @@ mapAliases ({
+   pyxb = throw "pyxb has been removed, its last release was in 2017 and it has finally been archived in April 2023."; # added 2024-01-05
+   pyzufall =  throw "pyzufall was removed, because it is no longer maintained"; # added 2024-05-14
+   qasm2image = throw "qasm2image is no longer maintained (since November 2018), and is not compatible with the latest pythonPackages.qiskit versions."; # added 2020-12-09
++  qds-sdk = throw "qds-sdk was removed as it is unmaintained upstream and depends on the removed boto package"; # Added 2024-09-22
+   qds_sdk = qds-sdk; # added 2023-10-21
+   Quandl = quandl; # added 2023-02-19
+   querystring_parser = querystring-parser; # added 2024-01-07
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a9231aecd6e8..98a9aaef74c9 100644
+index 98a9aaef74c9..ade493e873de 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4873,8 +4873,6 @@ self: super: with self; {
+@@ -13151,8 +13151,6 @@ self: super: with self; {
  
-   gcovr = callPackage ../development/python-modules/gcovr { };
+   qdrant-client = callPackage ../development/python-modules/qdrant-client { };
  
--  gcs-oauth2-boto-plugin = callPackage ../development/python-modules/gcs-oauth2-boto-plugin { };
+-  qds-sdk = callPackage ../development/python-modules/qds-sdk { };
 -
-   gcsa = callPackage ../development/python-modules/gcsa { };
+   qgrid = callPackage ../development/python-modules/qgrid { };
  
-   gcsfs = callPackage ../development/python-modules/gcsfs { };
+   qemu = callPackage ../development/python-modules/qemu {

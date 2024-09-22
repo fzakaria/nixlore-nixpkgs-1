@@ -1,52 +1,102 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "Zhong Jianxin" <azuwis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] moonlight-qt: 6.0.1 -> 6.1.0
-Date: Sun, 22 Sep 2024 13:05:46 +0000
-Message-ID: <343717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] moonlight-qt: 6.0.1 -> 6.1.0
+Date: Sun, 22 Sep 2024 13:05:47 +0000
+Message-ID: <343717.patch.bf82581fda88@nixpkgs.nixlore.dev>
+In-Reply-To: <343717@nixpkgs.nixlore.dev>
+References: <343717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343717/commits/bf82581fda887d54447a4456f1d6915ab7602b14
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- Bump apple sdk to 12.3 to fix build error `error: expected ';' after top level declarator`
 - Use finalAttrs pattern
 - Add meta.changelog
+- Remove `with lib` usage
 
 Changelog: https://github.com/moonlight-stream/moonlight-qt/releases/tag/v6.1.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mo/moonlight-qt/package.nix | 38 ++++++++++++++----------
+ 1 file changed, 23 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343717
-base-commit: a8f84a9dffb7805a2668004e1a3e427bdbc48413
+diff --git a/pkgs/by-name/mo/moonlight-qt/package.nix b/pkgs/by-name/mo/moonlight-qt/package.nix
+index 62a3b556a3a3..ed73a1279a46 100644
+--- a/pkgs/by-name/mo/moonlight-qt/package.nix
++++ b/pkgs/by-name/mo/moonlight-qt/package.nix
+@@ -25,33 +25,40 @@
+ }:
+ 
+ let
+-  inherit (darwin.apple_sdk_11_0.frameworks)
++  inherit (darwin.apple_sdk_12_3.frameworks)
+     AVFoundation
+     AppKit
+     AudioUnit
+     Cocoa
+     VideoToolbox
+     ;
+-  stdenv' = if stdenv.hostPlatform.isDarwin then overrideSDK stdenv "11.0" else stdenv;
++  stdenv' =
++    if stdenv.hostPlatform.isDarwin then
++      overrideSDK stdenv {
++        darwinMinVersion = "11.0";
++        darwinSdkVersion = "12.3";
++      }
++    else
++      stdenv;
+ in
+ 
+-stdenv'.mkDerivation rec {
++stdenv'.mkDerivation (finalAttrs: {
+   pname = "moonlight-qt";
+-  version = "6.0.1";
++  version = "6.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "moonlight-stream";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-zrl8WPXvQ/7FTqFnpwoXEJ85prtgJWoWNsdckw5+JHI=";
++    repo = "moonlight-qt";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-rWVNpfRDLrWsqELPFquA6rW6/AfWV+6DNLUCPqIhle0=";
+     fetchSubmodules = true;
+   };
+ 
+   patches = [
+-    # Don't precompile QML files with disable-prebuilts, fix build on darwin
++    # Fix build for Xcode < 14
+     (fetchpatch {
+-      url = "https://github.com/moonlight-stream/moonlight-qt/commit/d73df12367749425b86b72c250bb0fba13ddfd29.patch";
+-      hash = "sha256-RIrQpZWbwUHs1Iwz/pXfXgshJeHYrzGxuaR5mRG85QY=";
++      url = "https://github.com/moonlight-stream/moonlight-qt/commit/76deafbd7bf868562d69061e7d6abf2612a2c7ad.patch";
++      hash = "sha256-+rXdexZQpOP6yS+oTmvYVxasWxOX16uU1udN75zNX3w=";
+     })
+   ];
+ 
+@@ -101,16 +108,17 @@ stdenv'.mkDerivation rec {
+ 
+   passthru.updateScript = nix-update-script { };
+ 
+-  meta = with lib; {
++  meta = {
++    changelog = "https://github.com/moonlight-stream/moonlight-qt/releases/tag/v${finalAttrs.version}";
+     description = "Play your PC games on almost any device";
+     homepage = "https://moonlight-stream.org";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [
+       azuwis
+       luc65r
+       zmitchell
+     ];
+-    platforms = platforms.all;
++    platforms = lib.platforms.all;
+     mainProgram = "moonlight";
+   };
+-}
++})

@@ -1,17 +1,27 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Add veilid module
-Date: Sun, 22 Sep 2024 14:28:15 +0000
-Message-ID: <330585.r2320866215@nixpkgs.nixlore.dev>
-In-Reply-To: <330585@nixpkgs.nixlore.dev>
-References: <330585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.inotify: drop nose dependency; modernize
+Date: Sun, 22 Sep 2024 21:30:30 +0000
+Message-ID: <330776.rc1770639255@nixpkgs.nixlore.dev>
+In-Reply-To: <330776.rc1727123691@nixpkgs.nixlore.dev>
+References: <330776@nixpkgs.nixlore.dev> <330776.rc1727123691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330585#pullrequestreview-2320866215
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330776#discussion_r1770639255
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/inotify/default.nix b/pkgs/development/python-modules/inotify/default.nix
+> @@ -2,31 +2,41 @@
+> [...]
+> -  nativeCheckInputs = [ nose ];
+> +  postPatch = ''
+> +    # First is needed because assertEquals was removed in python 3.12
+> +    # Second and third are needed because these are the opposite pair now for some reason
+> +    substituteInPlace tests/test_inotify.py \
+> +      --replace-fail "assertEquals" "assertEqual" \
+> +      --replace-fail "['IN_ISDIR', 'IN_CREATE']" "['IN_CREATE', 'IN_ISDIR']" \
+> +      --replace-fail "['IN_ISDIR', 'IN_DELETE']" "['IN_DELETE', 'IN_ISDIR']"
 
-Reviewed-by: bbigras <bbigras@users.noreply.github.com>
+Can we disable these flaky tests, if that’s what’s going on?

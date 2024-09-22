@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linuxPackages.rtw88: 0-unstable-2024-07-27 -> 0-unstable-2024-08-22
-Date: Sun, 22 Sep 2024 09:50:06 +0000
-Message-ID: <342583.c2366440056@nixpkgs.nixlore.dev>
+Date: Sun, 22 Sep 2024 09:50:09 +0000
+Message-ID: <342583.c2366440586@nixpkgs.nixlore.dev>
 In-Reply-To: <342583@nixpkgs.nixlore.dev>
 References: <342583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342583#issuecomment-2366440056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342583#issuecomment-2366440586
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

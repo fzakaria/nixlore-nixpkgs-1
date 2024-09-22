@@ -1,150 +1,219 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] toil: drop
-Date: Sun, 22 Sep 2024 13:59:26 +0000
-Message-ID: <343727.patch.51088c1de489@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] python3{11,12}Packages.boto: drop
+Date: Sun, 22 Sep 2024 13:59:27 +0000
+Message-ID: <343727.patch.d1a97b0db859@nixpkgs.nixlore.dev>
 In-Reply-To: <343727@nixpkgs.nixlore.dev>
 References: <343727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343727/commits/51088c1de4899b7c0caedce8928e7ba744229c3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343727/commits/d1a97b0db859b33a50cdf4e290f2d21badc2eee2
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package has been broken since 24.05 (`pkg_resources` error when
-running `toil --help`), and hasn’t built since Python 3.12 became
-the default. There have been two major upstream releases since this
-package was last updated. I tried to package the newest version, which
-drops the boto dependency, but unfortunately it requires obsolete
-versions of other Python libraries that we no longer package. Since
-it’s been broken for this long anyway and can’t be updated,
-let’s drop it for now.
----
- .../science/misc/toil/default.nix             | 90 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 1 insertion(+), 92 deletions(-)
- delete mode 100644 pkgs/applications/science/misc/toil/default.nix
+Boto has not seen a release since 2018, and has been officially
+marked as deprecated in favour of boto3 and botocore since 2021. It
+has required downstream patching to keep it running on newer Python
+versions and is broken on the new default of Python 3.12. It also
+requires the obsolete nose test framework that we are in the process
+of removing.
 
-diff --git a/pkgs/applications/science/misc/toil/default.nix b/pkgs/applications/science/misc/toil/default.nix
+The few packages we carry that still require boto are in poor upstream
+maintenance state and some of those were already broken. The NixOps
+AWS plugin was the last holdout that justified keeping this package,
+but it is now also broken.
+---
+ .../boto/0005-Don-t-mock-list-subclass.patch  | 21 ------
+ .../boto/bug-953970_python3.8-compat.patch    | 53 ---------------
+ .../python-modules/boto/default.nix           | 66 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 5 files changed, 1 insertion(+), 142 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/boto/0005-Don-t-mock-list-subclass.patch
+ delete mode 100644 pkgs/development/python-modules/boto/bug-953970_python3.8-compat.patch
+ delete mode 100644 pkgs/development/python-modules/boto/default.nix
+
+diff --git a/pkgs/development/python-modules/boto/0005-Don-t-mock-list-subclass.patch b/pkgs/development/python-modules/boto/0005-Don-t-mock-list-subclass.patch
 deleted file mode 100644
-index 9142676fff48..000000000000
---- a/pkgs/applications/science/misc/toil/default.nix
+index 4add58640d7a..000000000000
+--- a/pkgs/development/python-modules/boto/0005-Don-t-mock-list-subclass.patch
 +++ /dev/null
-@@ -1,90 +0,0 @@
--{ lib
--, fetchFromGitHub
--, python3
--, rsync
+@@ -1,21 +0,0 @@
+-From: Jochen Sprickerhof <jspricke@debian.org>
+-Date: Thu, 15 Dec 2022 07:44:54 +0100
+-Subject: Don't mock list subclass
+-
+----
+- tests/unit/ec2/test_volume.py | 2 +-
+- 1 file changed, 1 insertion(+), 1 deletion(-)
+-
+-diff --git a/tests/unit/ec2/test_volume.py b/tests/unit/ec2/test_volume.py
+-index 81d7f55..d4d8e4f 100644
+---- a/tests/unit/ec2/test_volume.py
+-+++ b/tests/unit/ec2/test_volume.py
+-@@ -55,7 +55,7 @@ class VolumeTests(unittest.TestCase):
+-     @mock.patch("boto.resultset.ResultSet")
+-     def test_startElement_with_name_tagSet_calls_ResultSet(self, ResultSet, startElement):
+-         startElement.return_value = None
+--        result_set = mock.Mock(ResultSet([("item", Tag)]))
+-+        result_set = ResultSet([("item", Tag)])
+-         volume = Volume()
+-         volume.tags = result_set
+-         retval = volume.startElement("tagSet", None, None)
+diff --git a/pkgs/development/python-modules/boto/bug-953970_python3.8-compat.patch b/pkgs/development/python-modules/boto/bug-953970_python3.8-compat.patch
+deleted file mode 100644
+index ac5621042375..000000000000
+--- a/pkgs/development/python-modules/boto/bug-953970_python3.8-compat.patch
++++ /dev/null
+@@ -1,53 +0,0 @@
+-Index: python-boto/tests/unit/utils/test_utils.py
+-===================================================================
+---- python-boto.orig/tests/unit/utils/test_utils.py
+-+++ python-boto/tests/unit/utils/test_utils.py
+-@@ -85,7 +85,7 @@ class TestPassword(unittest.TestCase):
+-         def hmac_hashfunc(cls, msg):
+-             if not isinstance(msg, bytes):
+-                 msg = msg.encode('utf-8')
+--            return hmac.new(b'mysecretkey', msg)
+-+            return hmac.new(b'mysecretkey', msg, digestmod='sha256')
+-
+-         class HMACPassword(Password):
+-             hashfunc = hmac_hashfunc
+-@@ -95,15 +95,15 @@ class TestPassword(unittest.TestCase):
+-         password.set('foo')
+-
+-         self.assertEquals(str(password),
+--                          hmac.new(b'mysecretkey', b'foo').hexdigest())
+-+                          hmac.new(b'mysecretkey', b'foo', digestmod='sha256').hexdigest())
+-
+-     def test_constructor(self):
+--        hmac_hashfunc = lambda msg: hmac.new(b'mysecretkey', msg)
+-+        hmac_hashfunc = lambda msg: hmac.new(b'mysecretkey', msg, digestmod='sha256')
+-
+-         password = Password(hashfunc=hmac_hashfunc)
+-         password.set('foo')
+-         self.assertEquals(password.str,
+--                          hmac.new(b'mysecretkey', b'foo').hexdigest())
+-+                          hmac.new(b'mysecretkey', b'foo', digestmod='sha256').hexdigest())
+-
+-
+- class TestPythonizeName(unittest.TestCase):
+-Index: python-boto/boto/ecs/item.py
+-===================================================================
+---- python-boto.orig/boto/ecs/item.py
+-+++ python-boto/boto/ecs/item.py
+-@@ -22,6 +22,7 @@
+-
+- import xml.sax
+- import cgi
+-+from html import escape
+- from boto.compat import six, StringIO
+-
+- class ResponseGroup(xml.sax.ContentHandler):
+-@@ -67,7 +68,7 @@ class ResponseGroup(xml.sax.ContentHandl
+-         return None
+-
+-     def endElement(self, name, value, connection):
+--        self._xml.write("%s</%s>" % (cgi.escape(value).replace("&amp;amp;", "&amp;"), name))
+-+        self._xml.write("%s</%s>" % (escape(value).replace("&amp;amp;", "&amp;"), name))
+-         if len(self._nodepath) == 0:
+-             return
+-         obj = None
+diff --git a/pkgs/development/python-modules/boto/default.nix b/pkgs/development/python-modules/boto/default.nix
+deleted file mode 100644
+index 3549c6986cf1..000000000000
+--- a/pkgs/development/python-modules/boto/default.nix
++++ /dev/null
+@@ -1,66 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchPypi,
+-  python,
+-  nose,
+-  mock,
+-  requests,
+-  httpretty,
 -}:
 -
--python3.pkgs.buildPythonApplication rec {
--  pname = "toil";
--  version = "5.12.0";
+-buildPythonPackage rec {
+-  pname = "boto";
+-  version = "2.49.0";
 -  format = "setuptools";
 -
--  src = fetchFromGitHub {
--    owner = "DataBiosphere";
--    repo = pname;
--    rev = "refs/tags/releases/${version}";
--    hash = "sha256-cTpbQo9tPZifUO59vbnIa3XUinFJ2/5Slfe4yszglFM=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "ea0d3b40a2d852767be77ca343b58a9e3a4b00d9db440efb8da74b4e58025e5a";
 -  };
 -
--  propagatedBuildInputs = with python3.pkgs; [
--    addict
--    dill
--    docker
--    enlighten
--    psutil
--    py-tes
--    pypubsub
--    python-dateutil
--    pytz
--    pyyaml
--    requests
--    typing-extensions
+-  patches = [
+-    # fixes hmac tests
+-    # https://sources.debian.org/src/python-boto/2.49.0-4/debian/patches/bug-953970_python3.8-compat.patch/
+-    ./bug-953970_python3.8-compat.patch
+-    # fixes test_startElement_with_name_tagSet_calls_ResultSet
+-    # https://sources.debian.org/src/python-boto/2.49.0-4.1/debian/patches/0005-Don-t-mock-list-subclass.patch/
+-    ./0005-Don-t-mock-list-subclass.patch
 -  ];
+-
+-  # boto is deprecated by upstream as of 2021-05-27 (https://github.com/boto/boto/commit/4980ac58764c3d401cb0b9552101f9c61c18f445)
+-  # this patch is a bit simpler than https://github.com/boto/boto/pull/3898
+-  # as we don't have to take care of pythonOlder "3.3".
+-  postPatch = ''
+-    substituteInPlace boto/dynamodb/types.py --replace 'from collections import Mapping' 'from collections.abc import Mapping'
+-    substituteInPlace boto/mws/connection.py --replace 'import collections' 'import collections.abc as collections'
+-  '';
+-
+-  checkPhase = ''
+-    ${python.interpreter} tests/test.py default
+-  '';
 -
 -  nativeCheckInputs = [
--    rsync
--  ] ++ (with python3.pkgs; [
--    boto
--    botocore
--    flask
--    pytestCheckHook
--    stubserver
--  ]);
--
--  pytestFlagsArray = [
--    "src/toil/test"
+-    nose
+-    mock
 -  ];
--
--  pythonImportsCheck = [
--    "toil"
--  ];
--
--  disabledTestPaths = [
--    # Tests are reaching their timeout
--    "src/toil/test/docs/scriptsTest.py"
--    "src/toil/test/jobStores/jobStoreTest.py"
--    "src/toil/test/provisioners/aws/awsProvisionerTest.py"
--    "src/toil/test/src"
--    "src/toil/test/wdl"
--    "src/toil/test/utils/utilsTest.py"
--    "src/toil/test/cwl/cwlTest.py"
--    "src/toil/test/lib/test_ec2.py"
--    "src/toil/test/lib/aws/test_iam.py"
--    "src/toil/test/lib/aws/test_s3.py"
--  ];
--
--  disabledTests = [
--    # Tests fail starting with 5.7.1
--    "testServices"
--    "testConcurrencyWithDisk"
--    "testJobConcurrency"
--    "testNestedResourcesDoNotBlock"
--    "test_omp_threads"
--    "testFileSingle"
--    "testFileSingle10000"
--    "testFileSingleCheckpoints"
--    "testFileSingleNonCaching"
--    "testFetchJobStoreFiles"
--    "testFetchJobStoreFilesWSymlinks"
--    "testJobStoreContents"
--    "test_cwl_on_arm"
--    "test_cwl_toil_kill"
+-  propagatedBuildInputs = [
+-    requests
+-    httpretty
 -  ];
 -
 -  meta = with lib; {
--    description = "Workflow engine written in pure Python";
--    homepage = "https://toil.ucsc-cgl.org/";
--    license = with licenses; [ asl20 ];
--    maintainers = with maintainers; [ veprbl ];
+-    homepage = "https://github.com/boto/boto";
+-    license = licenses.mit;
+-    description = "Python interface to Amazon Web Services";
+-    longDescription = ''
+-      The boto module is an integrated interface to current and
+-      future infrastructural services offered by Amazon Web
+-      Services.  This includes S3, SQS, EC2, among others.
+-    '';
+-    maintainers = [ ];
+-    # Unmaintained since 2020, archived in the beginning of May 2024 and broken
+-    # https://github.com/boto/boto/issues/3951
+-    broken = true;
 -  };
 -}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 264c231fa20f..5c26945985f4 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1559,6 +1559,7 @@ mapAliases ({
-   tightvnc = throw "'tightvnc' has been removed as the version 1.3 is not maintained upstream anymore and is insecure"; # Added 2024-08-22
-   tixati = throw "'tixati' has been removed from nixpkgs as it is unfree and unmaintained"; # Added 2023-03-17
-   tkcvs = tkrev; # Added 2022-03-07
-+  toil = throw "toil was removed as it was broken and requires obsolete versions of libraries"; # Added 2024-09-22
-   tokodon = plasma5Packages.tokodon;
-   tokyo-night-gtk = tokyonight-gtk-theme; # Added 2024-01-28
-   tomcat_connectors = apacheHttpdPackages.mod_jk; # Added 2024-06-07
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f41e712c6e30..c6d64eb987e2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18809,8 +18809,6 @@ with pkgs;
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index f5bd7a1e5d3a..e78e763003d7 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -75,6 +75,7 @@ mapAliases ({
+   bitcoin-price-api = throw "bitcoin-price-api has been removed, it was using setuptools 2to3 translation feautre, which has been removed in setuptools 58"; # added 2022-02-15
+   BlinkStick = blinkstick; # added 2023-02-19
+   blockdiagcontrib-cisco = throw "blockdiagcontrib-cisco is not compatible with blockdiag 2.0.0 and has been removed."; # added 2020-11-29
++  boto = throw "boto was removed as it is deprecated upstream, had not been updated since 2018, and failed to build; please use boto3 and botocore"; # Added 2024-09-22
+   bsblan = python-bsblan; # added 2022-11-04
+   btchip = btchip-python; # added 2023-03-03
+   buildbot = throw "use pkgs.buildbot instead"; # added 2022-04-07
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ade493e873de..78429d458400 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1790,8 +1790,6 @@ self: super: with self; {
  
-   todoist-electron = callPackage ../applications/misc/todoist-electron { };
+   boto3-stubs = callPackage ../development/python-modules/boto3-stubs { };
  
--  toil = callPackage ../applications/science/misc/toil { };
+-  boto = callPackage ../development/python-modules/boto { };
 -
-   travis = callPackage ../development/tools/misc/travis { };
+   botocore = callPackage ../development/python-modules/botocore { };
  
-   tree-sitter = makeOverridable (callPackage ../development/tools/parsing/tree-sitter) {
+   botocore-stubs = callPackage ../development/python-modules/botocore-stubs { };

@@ -1,17 +1,20 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Hardened Kernel updates for 2024-09-22
-Date: Sun, 22 Sep 2024 16:16:50 +0000
-Message-ID: <343751.c2366858091@nixpkgs.nixlore.dev>
-In-Reply-To: <343751@nixpkgs.nixlore.dev>
-References: <343751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.codesnap-nvim: 1.6.0 -> 1.6.1
+Date: Sun, 22 Sep 2024 16:19:18 +0000
+Message-ID: <343752.c2366859290@nixpkgs.nixlore.dev>
+In-Reply-To: <343752@nixpkgs.nixlore.dev>
+References: <343752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343751#issuecomment-2366858091
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343752#issuecomment-2366859290
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh right, that's how it was built. Can you remove the kernels from both files then, please?
+Result of `nixpkgs-review pr 343752` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-EDIT: that said, maybe we need a checklist for removing kernels. Always grepping for references is a little annoying and - as it turns out - error-prone.
+  2 packages built:
+
+- vimPlugins.codesnap-nvim
+- vimPluginsUpdater

@@ -1,29 +1,23 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/{assertions,warnings}: implement as tree-like attrs
-Date: Sun, 22 Sep 2024 20:49:08 +0000
-Message-ID: <342372.rc1770633150@nixpkgs.nixlore.dev>
-In-Reply-To: <342372.patch.2f1bfe7b6e9e@nixpkgs.nixlore.dev>
-References: <342372@nixpkgs.nixlore.dev> <342372.patch.2f1bfe7b6e9e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shadow: add passthru.binlore for passwd
+Date: Sun, 22 Sep 2024 21:03:02 +0000
+Message-ID: <342536.c2366964226@nixpkgs.nixlore.dev>
+In-Reply-To: <342536@nixpkgs.nixlore.dev>
+References: <342536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342372#discussion_r1770633150
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342536#issuecomment-2366964226
+X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/assertions.nix b/nixos/modules/misc/assertions.nix
-> @@ -1,34 +1,155 @@
-> [...]
-> +        };
->  
-> -    assertions = mkOption {
-> -      type = types.listOf types.unspecified;
-> +        # This might be replaced when tagged submodules or similar are available,
-> +        # see https://github.com/NixOS/nixpkgs/pull/254790
-> +        checkedAssertionItemType = let
-> +          check = x: x ? assertion && x ? message;
+> We may have to iterate a bit towards standards that maximally-please everyone around these (please bring up any objections/improvements you see), but I think a good starting place (until we figure out how to ~pin/test these assertions against a command's source/docs) is leaving a comment with breadcrumbs about what we have/haven't checked and did/didn't find.
 
-Maybe removing `check` is sufficient to make it lazy again?
+That make sense. I pushed new versions of my three binlore-related PRs that add comments about how I determined that commands could not execute their arguments.
 
-The unfortunate thing about strictness is that it is not lazy, unless you're checking something that was going to be evaluated anyway, such as most check that are done in the merge function (though for lists or attrsets, `merge` can still evaluate too much if not careful).
+> For "cannot" verdicts, I think I'm _most_ interested in preserving how far down the usual chain of help/usage > man page > source we've looked. (For "can" verdicts I think it's helpful to know
+>
+> I've seen commands exec args that aren't documented in their short usage or man page. I don't want to _compel_ source spelunking until we figure out how to ~maintain the associated knowledge, but knowing when a human has/hasn't confirmed a verdict in the source should make it easier for us to do so later without duplicating time-intensive work.
+
+Wow. That sucks that there are projects with undocumented exec args.

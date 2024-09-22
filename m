@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rosa: 1.2.43 -> 1.2.45
-Date: Sun, 22 Sep 2024 11:03:42 +0000
-Message-ID: <343010.merged.1727003022@nixpkgs.nixlore.dev>
-In-Reply-To: <343010@nixpkgs.nixlore.dev>
-References: <343010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] libimobiledevice-drvs: update all with major rebuilds
+Date: Sun, 22 Sep 2024 11:08:14 +0000
+Message-ID: <342961.rc1770524261@nixpkgs.nixlore.dev>
+In-Reply-To: <342961.rc1770206446@nixpkgs.nixlore.dev>
+References: <342961@nixpkgs.nixlore.dev> <342961.rc1770206446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343010
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342961#discussion_r1770524261
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60c472481810b2d53919791f1579ddb170088b9c.
+> diff --git a/pkgs/development/libraries/libimobiledevice-glue/default.nix b/pkgs/development/libraries/libimobiledevice-glue/default.nix
+> @@ -1,26 +1,30 @@
+> [...]
+> +  fetchFromGitHub,
+> +
+> +  autoreconfHook,
+> +  pkg-config,
+>  
+> -stdenv.mkDerivation rec {
+> +  libplist,
+> +  nix-update-script,
+
+Actually a good point. I was thinking about that since some had it. Will try unstableGituUpdater first as it _sounds_ like it may be better suited to libimobiledevice's strange release choice of no tag bumps

@@ -1,23 +1,37 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Hardened Kernel updates for 2024-09-22
-Date: Sun, 22 Sep 2024 16:29:08 +0000
-Message-ID: <343751.rc1770589604@nixpkgs.nixlore.dev>
-In-Reply-To: <343751.rc1770586185@nixpkgs.nixlore.dev>
-References: <343751@nixpkgs.nixlore.dev> <343751.rc1770586185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.phylophlan: init at 3.1.1
+Date: Sun, 22 Sep 2024 16:29:38 +0000
+Message-ID: <343699.rc1770589660@nixpkgs.nixlore.dev>
+In-Reply-To: <343699.patch.76ac25aa9680@nixpkgs.nixlore.dev>
+References: <343699@nixpkgs.nixlore.dev> <343699.patch.76ac25aa9680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343751#discussion_r1770589604
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343699#discussion_r1770589660
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/hardened/update.py b/pkgs/os-specific/linux/kernel/hardened/update.py
-> @@ -145,7 +145,7 @@ def find_asset(filename: str) -> str:
->      if not sig_ok:
->          return None
->  
-> -    kernel_ver = re.sub(r"(.*)(-hardened[\d]+)$", r'\1', release_info.release.tag_name)
-> +    kernel_ver = re.sub(r"v?(.*)(-hardened[\d]+)$", r'\1', release_info.release.tag_name)
+> diff --git a/pkgs/by-name/ph/phylophlan/package.nix b/pkgs/by-name/ph/phylophlan/package.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  raxml,
+> +  mafft,
+> +  trimal,
+> +  blast,
+> +  diamond,
+> +}:
+> +let
+> +  python3Packages = python3.pkgs;
 
-It is necessary, due to the following capture group `(.*)` which then gets outputted `\1`, that is to drop any initial `v` if present
+```suggestion
+  python3,
+  python3Packages,
+  raxml,
+  mafft,
+  trimal,
+  blast,
+  diamond,
+}:
+let
+```

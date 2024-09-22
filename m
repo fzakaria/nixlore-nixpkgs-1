@@ -1,52 +1,46 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/tzupdate: make it actually work
-Date: Sun, 22 Sep 2024 15:24:48 +0000
-Message-ID: <343748@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] tzupdate: use less with lib; make src rev accurate
+Date: Sun, 22 Sep 2024 15:24:49 +0000
+Message-ID: <343748.patch.3fc34aa91152@nixpkgs.nixlore.dev>
+In-Reply-To: <343748@nixpkgs.nixlore.dev>
+References: <343748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343748/commits/3fc34aa9115281c14c80d09a77ad8985e256461a
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-- **tzupdate: use less with lib; make src rev accurate**
-- **tzupdate: add doronbehar to maintainers**
-- **nixos/tzupdate: use timedatectl to actually set the timezone**
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/tzupdate/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343748
-base-commit: 83b4bfbb0c409967e3b7d7678ed42fbdb8877759
+diff --git a/pkgs/applications/misc/tzupdate/default.nix b/pkgs/applications/misc/tzupdate/default.nix
+index c991a71e9c0a..1d29d0948103 100644
+--- a/pkgs/applications/misc/tzupdate/default.nix
++++ b/pkgs/applications/misc/tzupdate/default.nix
+@@ -11,18 +11,18 @@ rustPlatform.buildRustPackage rec {
+   src = fetchFromGitHub {
+     owner = "cdown";
+     repo = "tzupdate";
+-    rev = version;
++    rev = "refs/tags/${version}";
+     hash = "sha256-eod4yFzX7pATNQmG7jU+r9mnC9nprJ55ufMXpKjw/YI=";
+   };
+ 
+   cargoHash = "sha256-5+lp5xlwJxFDqzVxptJPX7z0iLoMkgdwHxvRVIXHF7Y=";
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Set the system timezone based on IP geolocation";
+     homepage = "https://github.com/cdown/tzupdate";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ camillemndn ];
+-    platforms = platforms.linux;
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ camillemndn ];
++    platforms = lib.platforms.linux;
+     mainProgram = "tzupdate";
+   };
+ }

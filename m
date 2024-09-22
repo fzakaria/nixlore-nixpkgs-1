@@ -1,21 +1,23 @@
-From: "eboskma" <eboskma@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coredns: run go mod tidy in modBuildPhase
-Date: Fri, 20 Sep 2024 12:48:35 +0000
-Message-ID: <310159.c2363661219@nixpkgs.nixlore.dev>
+Date: Sun, 22 Sep 2024 09:02:21 +0000
+Message-ID: <310159.r2320544050@nixpkgs.nixlore.dev>
 In-Reply-To: <310159@nixpkgs.nixlore.dev>
 References: <310159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310159#issuecomment-2363661219
-X-GitHub-Login: eboskma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310159#pullrequestreview-2320544050
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the Go documentation:
+Approved.
 
+I can't really judge the change itself but the explanation is sound.
 
-> go mod tidy ensures that the go.mod file matches the source code in the module. It adds any missing module requirements necessary to build the current module’s packages and dependencies, and it removes requirements on modules that don’t provide any relevant packages. It also adds any missing entries to go.sum and removes unnecessary entries.
+Given there has been no pushback from the maintainers and this supposedly fixes the issue at hand, I'd like to merge in a week or so. (Please ping again should I forget.)
 
+Should this be a "big no-no", we can simply revert.
 
-This makes sure go.mod contains all necessary dependencies so everything is pulled in for the modules derivation at eval time, when nix still has network access.
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

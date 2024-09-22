@@ -1,50 +1,65 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.nvidia_x11: install libraries with correct sonames
-Date: Sun, 22 Sep 2024 12:05:54 +0000
-Message-ID: <343706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.nvidia_x11: install libraries with correct sonames
+Date: Sun, 22 Sep 2024 12:05:55 +0000
+Message-ID: <343706.patch.6663591207ae@nixpkgs.nixlore.dev>
+In-Reply-To: <343706@nixpkgs.nixlore.dev>
+References: <343706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343706/commits/6663591207ae050bfa8421923b981369be4cad48
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Use the real soname from the library to determine where to link it,
 and use a symlink structure that does not make ldconfig explode.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/nvidia-x11/builder.sh | 33 ++++++++++++--------
+ 1 file changed, 20 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343706
-base-commit: 9c0af0e5448c8929845f51cfd7b049abec866523
+diff --git a/pkgs/os-specific/linux/nvidia-x11/builder.sh b/pkgs/os-specific/linux/nvidia-x11/builder.sh
+index 61ea120772b4..79dd6c1e8c55 100755
+--- a/pkgs/os-specific/linux/nvidia-x11/builder.sh
++++ b/pkgs/os-specific/linux/nvidia-x11/builder.sh
+@@ -185,20 +185,27 @@ installPhase() {
+         patchelf --set-rpath "$out/lib:$libPath" "$libname"
+       fi
+ 
+-      libname_short=`echo -n "$libname" | sed 's/so\..*/so/'`
+-
+-      if [[ "$libname" != "$libname_short" ]]; then
+-        ln -srnf "$libname" "$libname_short"
+-      fi
+-
+-      if [[ $libname_short =~ libEGL.so || $libname_short =~ libEGL_nvidia.so || $libname_short =~ libGLX.so || $libname_short =~ libGLX_nvidia.so ]]; then
+-          major=0
+-      else
+-          major=1
+-      fi
++      # Manually create the right symlinks for the libraries.
++      #
++      # We can't just use ldconfig, because it does not create libfoo.so symlinks,
++      # only libfoo.so.1.
++      # Also, the symlink chain must be libfoo.so -> libfoo.so.1 -> libfoo.so.123.45,
++      # or ldconfig will explode.
++      # See: https://github.com/bminor/glibc/blob/6f3f6c506cdaf981a4374f1f12863b98ac7fea1a/elf/ldconfig.c#L854-L877
++
++      libbase=$(basename "$libname")
++      libdir=$(dirname "$libname")
++      soname=$(patchelf --print-soname "$libname")
++      unversioned=${libbase/\.so\.[0-9\.]*/.so}
++
++      if [[ -n "$soname" ]]; then
++        if [[ "$soname" != "$libbase" ]]; then
++          ln -s "$libbase" "$libdir/$soname"
++        fi
+ 
+-      if [[ "$libname" != "$libname_short.$major" ]]; then
+-        ln -srnf "$libname" "$libname_short.$major"
++        if [[ "$soname" != "$unversioned" ]]; then
++          ln -s "$soname" "$libdir/$unversioned"
++        fi
+       fi
+     done
+ 

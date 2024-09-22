@@ -1,13 +1,13 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvmPackages: Reinstate overriding across whole package set
-Date: Sun, 22 Sep 2024 17:26:35 +0000
-Message-ID: <341855.rc1770598905@nixpkgs.nixlore.dev>
+Date: Sun, 22 Sep 2024 17:28:20 +0000
+Message-ID: <341855.rc1770599162@nixpkgs.nixlore.dev>
 In-Reply-To: <341855.rc1762269265@nixpkgs.nixlore.dev>
 References: <341855@nixpkgs.nixlore.dev> <341855.rc1762269265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341855#discussion_r1770598905
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341855#discussion_r1770599162
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          }
 > +          // packageSetArgs # Allow overrides.
 
-ok. i am just being dense. moving packageSetArgs below the conditional breaks llvm13 as clobbers stdenv . so that won't work.
-
-tho -- i am getting build failures just trying to build llvmPackages_13 from this PR with no modifications.
+Thanks for testing - can you confirm that the commit on which this is based will build llvmPackages_13? (If not just say and I'll do it when I get a chance)

@@ -1,19 +1,33 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "sburris0" <sburris0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] writeTextFile,doc/build-helpers: assert destination without a leading slash
-Date: Sun, 22 Sep 2024 00:33:52 +0000
-Message-ID: <343595.r2319931712@nixpkgs.nixlore.dev>
-In-Reply-To: <343595@nixpkgs.nixlore.dev>
-References: <343595@nixpkgs.nixlore.dev>
+Subject: Package request: PhoneInfoga
+Date: Sun, 22 Sep 2024 00:34:05 +0000
+Message-ID: <343624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343595#pullrequestreview-2319931712
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343624
+X-GitHub-Login: sburris0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We don't have a lot of tests for this (just 2) but for what it's worth `tests.trivial-builders.writeTextFile` seems to pass as is.
+**Project description**
 
-Feels like a no-brainer to me, lgtm.
+"Information gathering framework for phone numbers"
+used for OSINT
 
-Two suggestions from me, both non-blocking.
+**Metadata**
+
+* homepage URL: https://sundowndev.github.io/phoneinfoga/
+* source URL: https://github.com/sundowndev/phoneinfoga
+* license: GPLv3
+* platforms: linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/343624

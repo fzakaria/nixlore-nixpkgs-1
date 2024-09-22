@@ -1,16 +1,26 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse-unwrapped: 1.114.0 -> 1.115.0
-Date: Sun, 22 Sep 2024 15:03:16 +0000
-Message-ID: <343385.c2366828319@nixpkgs.nixlore.dev>
-In-Reply-To: <343385@nixpkgs.nixlore.dev>
-References: <343385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.morecantile: 5.3.0 -> 5.4.2
+Date: Sun, 22 Sep 2024 15:29:42 +0000
+Message-ID: <343354.c2366839790@nixpkgs.nixlore.dev>
+In-Reply-To: <343354@nixpkgs.nixlore.dev>
+References: <343354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343385#issuecomment-2366828319
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343354#issuecomment-2366839790
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #343740
+Result of `nixpkgs-review pr 343354` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- python311Packages.morecantile
+- python311Packages.morecantile.dist
+- python311Packages.rio-tiler
+- python311Packages.rio-tiler.dist
+- python312Packages.morecantile
+- python312Packages.morecantile.dist
+- python312Packages.rio-tiler
+- python312Packages.rio-tiler.dist

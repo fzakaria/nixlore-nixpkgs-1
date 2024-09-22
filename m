@@ -1,45 +1,38 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] google-chrome: fix update script
-Date: Sun, 22 Sep 2024 17:51:49 +0000
-Message-ID: <343771.patch.bc4914bcf114@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] google-chrome: 128.0.6613.138 -> 129.0.6668.59 (Darwin)
+Date: Sun, 22 Sep 2024 17:51:50 +0000
+Message-ID: <343771.patch.22d8492295fc@nixpkgs.nixlore.dev>
 In-Reply-To: <343771@nixpkgs.nixlore.dev>
 References: <343771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343771/commits/bc4914bcf114da6eb5da46f6cb1f2be3e0fb917a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343771/commits/22d8492295fc3c7f06d9d862bd0fad5e18d8122b
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Chrome uses partial rollout for Darwin and Windows
-
-This is represented by `fractionGroup` and `fraction`.
-
-0.25 means 25% of users, 0.5 means 50% of users and so on.
-
-Partial rollouts aren't done on linux, and so `fraction` and `fractionalGroup` is always 1 for it.
-
-Here we add some additional parameters to chrome version history api endpoint, to get the latest version, sort the versions in descending order.
-
-These parameters are redundant on Linux but kept anyway.
-
-See https://github.com/NixOS/nixpkgs/pull/343552#issuecomment-2366799267
-Docs: https://developer.chrome.com/docs/web-platform/versionhistory/reference#filter
+update script works now, yay!
 ---
- pkgs/by-name/go/google-chrome/update.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/go/google-chrome/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/go/google-chrome/update.sh b/pkgs/by-name/go/google-chrome/update.sh
-index 0e63c9bb6090..cf5113eac6a8 100755
---- a/pkgs/by-name/go/google-chrome/update.sh
-+++ b/pkgs/by-name/go/google-chrome/update.sh
-@@ -10,7 +10,7 @@ get_version_info() {
-     local start_pattern="$2"
-     local end_pattern="$3"
+diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
+index 272331e5ccc7..d5c54c6400b5 100644
+--- a/pkgs/by-name/go/google-chrome/package.nix
++++ b/pkgs/by-name/go/google-chrome/package.nix
+@@ -258,11 +258,11 @@ let
  
--    local url="https://versionhistory.googleapis.com/v1/chrome/platforms/${platform}/channels/stable/versions/all/releases"
-+    local url="https://versionhistory.googleapis.com/v1/chrome/platforms/${platform}/channels/stable/versions/all/releases?filter=endtime=none,fraction>=0.5&order_by=version%20desc"
-     local response
-     local version
-     local current_version
+   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
+     inherit pname meta passthru;
+-    version = "128.0.6613.138";
++    version = "129.0.6668.59";
+ 
+     src = fetchurl {
+-      url = "http://dl.google.com/release2/chrome/gtm24cqmnwgcp7dtscvlmsbrwa_128.0.6613.138/GoogleChrome-128.0.6613.138.dmg";
+-      hash = "sha256-wd6n3AeKxKdz+5X9XxTi1QHzmByzKRgIWcc3iBHhtZs=";
++      url = "http://dl.google.com/release2/chrome/acinjqjzbtmzhvrebvzymzvzfaoq_129.0.6668.59/GoogleChrome-129.0.6668.59.dmg";
++      hash = "sha256-02J3TpcAsCvsB71C8/bfgIxiqcGIxjKiTWR32On66+g=";
+     };
+ 
+     dontPatch = true;

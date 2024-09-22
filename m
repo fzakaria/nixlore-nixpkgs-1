@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forecast: init at 0-unstable-2024-09-23
-Date: Sat, 21 Sep 2024 19:34:40 +0000
-Message-ID: <340297.rc1769643456@nixpkgs.nixlore.dev>
-In-Reply-To: <340297.rc1759652797@nixpkgs.nixlore.dev>
-References: <340297@nixpkgs.nixlore.dev> <340297.rc1759652797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtscrcpy: init at 2.2.1
+Date: Sun, 22 Sep 2024 06:42:45 +0000
+Message-ID: <340257.c2365559154@nixpkgs.nixlore.dev>
+In-Reply-To: <340257@nixpkgs.nixlore.dev>
+References: <340257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340297#discussion_r1769643456
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340257#issuecomment-2365559154
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/forecast/package.nix b/pkgs/by-name/fo/forecast/package.nix
-> @@ -0,0 +1,107 @@
-> [...]
-> +    VERGEN_GIT_COMMIT_DATE = commitDate;
-> +    VERGEN_GIT_SHA = src.rev;
-> +  };
-> +
-> +  postFixup = ''
-> +    wrapProgram $out/bin/${meta.mainProgram} \
-> +      --suffix XDG_DATA_DIRS : "${cosmic-icons}/share" \
-> +      --prefix LD_LIBRARY_PATH : "${
+> I don't really get what it may be doing, I need to do more research into that
 
-@SuperSandro2000 are you fine with keeping it like this ?
+tldr. it's not only vendoring ffmpeg blobs, but also scrcpy-server and adb in git submodules. This is very suspicious, because adb is a privileged operation for android, and scrcpy-server will be installed on the android system. Some users may not notice these pre-built binaries hidden in this open source project.

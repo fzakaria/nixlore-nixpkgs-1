@@ -1,53 +1,45 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] google-chrome: 128.0.6613.138 -> 129.0.6668.59 (Darwin); fix update script
-Date: Sun, 22 Sep 2024 17:51:48 +0000
-Message-ID: <343771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] google-chrome: fix update script
+Date: Sun, 22 Sep 2024 17:51:49 +0000
+Message-ID: <343771.patch.bc4914bcf114@nixpkgs.nixlore.dev>
+In-Reply-To: <343771@nixpkgs.nixlore.dev>
+References: <343771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343771/commits/bc4914bcf114da6eb5da46f6cb1f2be3e0fb917a
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Chrome uses partial rollout for Darwin and Windows
 
-Followup of #343552.
+This is represented by `fractionGroup` and `fraction`.
 
-Fix update script as per https://github.com/NixOS/nixpkgs/pull/343552#issuecomment-2366799267
+0.25 means 25% of users, 0.5 means 50% of users and so on.
 
-Notes: https://chromereleases.googleblog.com/2024/09/stable-channel-update-for-desktop_17.html
+Partial rollouts aren't done on linux, and so `fraction` and `fractionalGroup` is always 1 for it.
 
-## Things done
+Here we add some additional parameters to chrome version history api endpoint, to get the latest version, sort the versions in descending order.
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+These parameters are redundant on Linux but kept anyway.
 
+See https://github.com/NixOS/nixpkgs/pull/343552#issuecomment-2366799267
+Docs: https://developer.chrome.com/docs/web-platform/versionhistory/reference#filter
 ---
+ pkgs/by-name/go/google-chrome/update.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343771
-base-commit: f830101e9cb7d0dfcaff16052a070344dbfe63bf
+diff --git a/pkgs/by-name/go/google-chrome/update.sh b/pkgs/by-name/go/google-chrome/update.sh
+index 0e63c9bb6090..cf5113eac6a8 100755
+--- a/pkgs/by-name/go/google-chrome/update.sh
++++ b/pkgs/by-name/go/google-chrome/update.sh
+@@ -10,7 +10,7 @@ get_version_info() {
+     local start_pattern="$2"
+     local end_pattern="$3"
+ 
+-    local url="https://versionhistory.googleapis.com/v1/chrome/platforms/${platform}/channels/stable/versions/all/releases"
++    local url="https://versionhistory.googleapis.com/v1/chrome/platforms/${platform}/channels/stable/versions/all/releases?filter=endtime=none,fraction>=0.5&order_by=version%20desc"
+     local response
+     local version
+     local current_version

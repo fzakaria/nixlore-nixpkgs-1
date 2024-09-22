@@ -1,16 +1,18 @@
-From: "okwilkins" <okwilkins@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] tmux-plugins: Add sessionx
-Date: Sun, 22 Sep 2024 15:50:50 +0000
-Message-ID: <343750@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] Hardened Kernel updates for 2024-09-22
+Date: Sun, 22 Sep 2024 15:51:10 +0000
+Message-ID: <343751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343750
-X-GitHub-Login: okwilkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343751
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Description of changes
+
+Last hardened kernel updates: https://github.com/NixOS/nixpkgs/pull/315121
 
 ## Things done
 
@@ -18,9 +20,9 @@ Content-Transfer-Encoding: 8bit
   - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = relaxed`
   - [ ] `sandbox = true`
 - [ ] Tested, as applicable:
   - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
@@ -33,7 +35,7 @@ Content-Transfer-Encoding: 8bit
   - [ ] (Package updates) Added a release notes entry if the change is major or breaking
   - [ ] (Module updates) Added a release notes entry if the change is significant
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
@@ -43,5 +45,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/343750
-base-commit: dbe1125de3f2f603d560637f97b4216bd5279751
+GitHub: https://github.com/NixOS/nixpkgs/pull/343751
+base-commit: a6b5b8d799b6cdd9cecac9ddbdab9e26397b47f5

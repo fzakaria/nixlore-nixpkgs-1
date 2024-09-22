@@ -1,15 +1,24 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] upsun: 5.0.16 -> 5.0.21; add updateScript
-Date: Sun, 22 Sep 2024 09:04:40 +0000
-Message-ID: <331473.merged.1726995880@nixpkgs.nixlore.dev>
-In-Reply-To: <331473@nixpkgs.nixlore.dev>
-References: <331473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg_4: 4.4.4 -> 4.4.5
+Date: Sun, 22 Sep 2024 17:29:55 +0000
+Message-ID: <331353.c2366883960@nixpkgs.nixlore.dev>
+In-Reply-To: <331353@nixpkgs.nixlore.dev>
+References: <331353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331473
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331353#issuecomment-2366883960
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc2c0e99a200aeb622a8a65fb2d0387596d6470a.
+Backport failed for `staging-24.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin staging-24.05
+git worktree add -d .worktree/backport-331353-to-staging-24.05 origin/staging-24.05
+cd .worktree/backport-331353-to-staging-24.05
+git switch --create backport-331353-to-staging-24.05
+git cherry-pick -x e53cf6ca74e8faaa5081137eb367cda363444c07
+```

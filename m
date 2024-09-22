@@ -1,17 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.proton-vpn-network-manager: 0.5.2 -> 0.6.3
-Date: Sun, 22 Sep 2024 13:39:18 +0000
-Message-ID: <343208.r2320857377@nixpkgs.nixlore.dev>
-In-Reply-To: <343208@nixpkgs.nixlore.dev>
-References: <343208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kty: init at 0.3.1
+Date: Sun, 22 Sep 2024 13:43:05 +0000
+Message-ID: <343264.r2320858106@nixpkgs.nixlore.dev>
+In-Reply-To: <343264@nixpkgs.nixlore.dev>
+References: <343264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343208#pullrequestreview-2320857377
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343264#pullrequestreview-2320858106
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: natsukium <natsukium@users.noreply.github.com>
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

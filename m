@@ -1,92 +1,93 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] wal_e: drop
-Date: Sun, 22 Sep 2024 13:59:24 +0000
-Message-ID: <343727.patch.df69ab8cece2@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] kargo: drop
+Date: Sun, 22 Sep 2024 13:59:25 +0000
+Message-ID: <343727.patch.8caee3d83de4@nixpkgs.nixlore.dev>
 In-Reply-To: <343727@nixpkgs.nixlore.dev>
 References: <343727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343727/commits/df69ab8cece22c13259faa3de8461aa08501610d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343727/commits/8caee3d83de47efef2d87a46cd40578ae0260eb7
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No release in almost half a decade, no maintainer in Nixpkgs, and
-the README describes it as obsolete and recommends alternatives:
-<https://github.com/wal-e/wal-e/blob/978bc1926c3d46f1cb43fe7ff002037ef48c55ff/README.rst#obsolescence-notice>.
+No release since 2017 and deprecated upstream; see
+<https://github.com/kubernetes-sigs/kubespray/commit/1869aa39859bff4d27bf1337c1352fd383e980a5#diff-a39c9f7aa728d5fa3b973bc6ba49228a>.
 ---
- pkgs/tools/backup/wal-e/default.nix | 37 -----------------------------
- pkgs/top-level/aliases.nix          |  1 +
- pkgs/top-level/all-packages.nix     |  2 --
- 3 files changed, 1 insertion(+), 39 deletions(-)
- delete mode 100644 pkgs/tools/backup/wal-e/default.nix
+ pkgs/tools/misc/kargo/default.nix | 39 -------------------------------
+ pkgs/top-level/aliases.nix        |  1 +
+ pkgs/top-level/all-packages.nix   |  2 --
+ 3 files changed, 1 insertion(+), 41 deletions(-)
+ delete mode 100644 pkgs/tools/misc/kargo/default.nix
 
-diff --git a/pkgs/tools/backup/wal-e/default.nix b/pkgs/tools/backup/wal-e/default.nix
+diff --git a/pkgs/tools/misc/kargo/default.nix b/pkgs/tools/misc/kargo/default.nix
 deleted file mode 100644
-index f1dda5da2809..000000000000
---- a/pkgs/tools/backup/wal-e/default.nix
+index 15310fb9350a..000000000000
+--- a/pkgs/tools/misc/kargo/default.nix
 +++ /dev/null
-@@ -1,37 +0,0 @@
--{ lib, fetchFromGitHub, python3Packages, lzop, postgresql, pv }:
+@@ -1,39 +0,0 @@
+-{ lib, fetchurl, python3Packages }:
 -
--python3Packages.buildPythonApplication rec {
--  pname = "wal-e";
--  version = "1.1.1";
+-with python3Packages;
 -
--  namePrefix = "";
+-buildPythonApplication rec {
+-  version = "0.4.8";
+-  pname = "kargo";
 -
--  src = fetchFromGitHub {
--    owner = "wal-e";
--    repo = "wal-e";
--    rev = "v${version}";
--    hash = "sha256-I6suHkAYzDtlNFNPH4SziY93Ryp+NTHkCBuojDvv+U4=";
+-  src = fetchurl {
+-    url = "mirror://pypi/k/kargo/${pname}-${version}.tar.gz";
+-    sha256 = "1iq3vrmglag9gpsir03yz7556m0bz99nwb2mf594378cqzbr6db3";
 -  };
 -
--  # needs tox
--  doCheck = false;
--
--  propagatedBuildInputs = (with python3Packages; [
+-  propagatedBuildInputs = [
+-    ansible-core
 -    boto
--    gevent
--    google-cloud-storage
--  ]) ++ [
--    postgresql
--    lzop
--    pv
+-    cffi
+-    cryptography
+-    libcloud
+-    markupsafe
+-    netaddr
+-    pyasn1
+-    requests
+-    setuptools
 -  ];
 -
--  meta = {
--    description = "Postgres WAL-shipping disaster recovery and replication toolkit";
--    mainProgram = "wal-e";
--    homepage = "https://github.com/wal-e/wal-e";
+-  checkPhase = ''
+-    HOME=$TMPDIR $out/bin/kargo -v
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/kubespray/kargo-cli";
+-    description = "Tool helps to deploy a kubernetes cluster with Ansible";
+-    platforms = platforms.all;
+-    license = licenses.gpl3;
 -    maintainers = [ ];
--    license = lib.licenses.bsd3;
--    platforms = lib.platforms.linux;
+-    mainProgram = "kargo";
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index b00cc4898cc3..97db40c618c4 100644
+index 97db40c618c4..264c231fa20f 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1651,6 +1651,7 @@ mapAliases ({
- 
-   ### W ###
-   wakatime = wakatime-cli; # 2024-05-30
-+  wal_e = throw "wal_e was removed as it is unmaintained upstream and depends on the removed boto package; upstream recommends using wal-g or pgbackrest"; # Added 2024-09-22
-   waybar-hyprland = throw "waybar-hyprland has been removed: hyprland support is now built into waybar by default."; # Added 2023-08-21
-   wayfireApplications-unwrapped = throw ''
-     'wayfireApplications-unwrapped.wayfire' has been renamed to/replaced by 'wayfire'
+@@ -756,6 +756,7 @@ mapAliases ({
+   kube3d = k3d; # Added 2022-0705
+   kafkacat = kcat; # Added 2021-10-07
+   kak-lsp = kakoune-lsp; # Added 2024-04-01
++  kargo = throw "kargo was removed as it is deprecated upstream and depends on the removed boto package"; # Added 2024-09-22
+   kdbplus = throw "'kdbplus' has been removed from nixpkgs"; # Added 2024-05-06
+   kdeconnect = plasma5Packages.kdeconnect-kde; # Added 2020-10-28
+   keepassx = throw "KeePassX is no longer actively developed. Please consider KeePassXC as a maintained alternative."; # Added 2023-02-17
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b3e31eab2673..e6a9415175ee 100644
+index e6a9415175ee..f41e712c6e30 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13582,8 +13582,6 @@ with pkgs;
+@@ -9038,8 +9038,6 @@ with pkgs;
  
-   wego = callPackage ../applications/misc/wego { };
+   k2pdfopt = callPackage ../applications/misc/k2pdfopt { };
  
--  wal_e = callPackage ../tools/backup/wal-e { };
+-  kargo = callPackage ../tools/misc/kargo { };
 -
-   wander = callPackage ../tools/admin/wander { };
+   kazam = callPackage ../applications/video/kazam { };
  
-   watchexec = callPackage ../tools/misc/watchexec {
+   kalibrate-rtl = callPackage ../applications/radio/kalibrate-rtl { };

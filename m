@@ -1,42 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] balena-cli: 19.0.3 -> 19.0.12
-Date: Sun, 22 Sep 2024 23:34:37 +0000
-Message-ID: <343827.patch.dfb203e2cd5c@nixpkgs.nixlore.dev>
-In-Reply-To: <343827@nixpkgs.nixlore.dev>
-References: <343827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nbqa: add passthru.withTools
+Date: Sun, 22 Sep 2024 23:40:35 +0000
+Message-ID: <343632.c2367020181@nixpkgs.nixlore.dev>
+In-Reply-To: <343632@nixpkgs.nixlore.dev>
+References: <343632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343827/commits/dfb203e2cd5c06bf50fbf310de62649c81cdc9e1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343632#issuecomment-2367020181
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/balena-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> > If you create a commit which only moves the file then that commit won't pass linting.
+> 
+> There is no such commit and there won't be. Please stop.
 
-diff --git a/pkgs/tools/admin/balena-cli/default.nix b/pkgs/tools/admin/balena-cli/default.nix
-index bb326f1f3aeb..936cfaec1e98 100644
---- a/pkgs/tools/admin/balena-cli/default.nix
-+++ b/pkgs/tools/admin/balena-cli/default.nix
-@@ -19,16 +19,16 @@ let
-   };
- in buildNpmPackage' rec {
-   pname = "balena-cli";
--  version = "19.0.3";
-+  version = "19.0.12";
- 
-   src = fetchFromGitHub {
-     owner = "balena-io";
-     repo = "balena-cli";
-     rev = "v${version}";
--    hash = "sha256-6odzj7/twhSJFxX2kbKbEOjzyZHjrg6Dd8d3LDtSzNU=";
-+    hash = "sha256-/C83s66vTq60FLfKPb27RBGfBC295qs5WWej9Yz4Cak=";
-   };
- 
--  npmDepsHash = "sha256-IWd3E6bjy5cQ4VsDV/zHyehxxINUsDEy3pKVfSWVpKU=";
-+  npmDepsHash = "sha256-CdbJqMbBYzy9TfhlXVMJgGr3pLVMX4naRs/rGz96bYo=";
- 
-   postPatch = ''
-     ln -s npm-shrinkwrap.json package-lock.json
+When you said:
+
+> > `pkgs/tools/misc/blacken-docs/default.nix` should be reformatted before moving it
+> 
+> No point because git correctly identifies the file as being moved.
+
+That's not the only thing you need to do when moving a file. You also need to change anywhere that file is referenced. That's a functional change, which means the files involved must be `nixfmt`ed. By doing that in a separate commit *before* moving the file, you could keep each commit as simple as possible.

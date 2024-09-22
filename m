@@ -1,51 +1,207 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] plantuml: 1.2024.5 -> 1.2024.7
-Date: Sun, 22 Sep 2024 14:47:00 +0000
-Message-ID: <343735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] plantuml-c4: migrate to pkgs/by-name, format with nixfmt-rfc-style
+Date: Sun, 22 Sep 2024 14:47:01 +0000
+Message-ID: <343735.patch.775c4ad4390d@nixpkgs.nixlore.dev>
+In-Reply-To: <343735@nixpkgs.nixlore.dev>
+References: <343735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343735/commits/775c4ad4390d97e201ce5784df3eb09b577e5df1
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-* Upgrade plantuml to 1.2024.7
-* Migrate plantuml, plantuml-c4, plantuml-server to pkgs/by-name
-* Format plantuml, plantuml-c4, plantuml-server with nixfmt-rfc-style
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pl/plantuml-c4/package.nix  | 86 ++++++++++++++++++++++++
+ pkgs/tools/misc/plantuml/plantuml-c4.nix | 74 --------------------
+ pkgs/top-level/all-packages.nix          |  2 -
+ 3 files changed, 86 insertions(+), 76 deletions(-)
+ create mode 100644 pkgs/by-name/pl/plantuml-c4/package.nix
+ delete mode 100644 pkgs/tools/misc/plantuml/plantuml-c4.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343735
-base-commit: 179b6bce21525a3a9e725c08e6ed58d56da74825
+diff --git a/pkgs/by-name/pl/plantuml-c4/package.nix b/pkgs/by-name/pl/plantuml-c4/package.nix
+new file mode 100644
+index 000000000000..b28d13d1a788
+--- /dev/null
++++ b/pkgs/by-name/pl/plantuml-c4/package.nix
+@@ -0,0 +1,86 @@
++{
++  lib,
++  stdenv,
++  fetchzip,
++  jre,
++  makeWrapper,
++  plantuml-c4,
++  plantuml,
++  runCommand,
++}:
++
++# The C4-PlantUML docs say that it suffices to run plantuml with the
++# -DRELATIVE_INCLUDE="..." arg to make plantuml find the C4 templates
++# when included like "!include C4_Container.puml".
++# Unfortunately, this is not sufficient in practise, when the path is not ".".
++# What helps is setting -Dplantuml.include.path="..." *before* the jar
++# parameter.
++# The -DRELATIVE_INCLUDE param then *still* needs to be set (*after* the jar
++# argument), because the C4 template vars check for existence of this variable
++# and if it is not set, reference paths in the internet.
++
++let
++  c4-lib = fetchzip {
++    url = "https://github.com/plantuml-stdlib/C4-PlantUML/archive/refs/tags/v2.8.0.zip";
++    hash = "sha256-pGtTFg7HcAFYPrjd+CAaxS4C6Cqaj94aq45v3NpiAxM=";
++  };
++
++  sprites = fetchzip {
++    url = "https://github.com/tupadr3/plantuml-icon-font-sprites/archive/fa3f885dbd45c9cd0cdf6c0e5e4fb51ec8b76582.zip";
++    hash = "sha256-lt9+NNMIaZSkKNsGyHoqXUCTlKmZFGfNYYGjer6X0Xc=";
++  };
++
++  # In order to pre-fix the plantuml.jar parameter with the argument
++  # -Dplantuml.include.path=..., we post-fix the java command using a wrapper.
++  # This way the plantuml derivation can remain unchanged.
++  plantumlWithExtraPath =
++    let
++      plantumlIncludePath = lib.concatStringsSep ":" [
++        c4-lib
++        sprites
++      ];
++      includeFlag = "-Dplantuml.include.path=${lib.escapeShellArg plantumlIncludePath}";
++      postFixedJre = runCommand "jre-postfixed" { nativeBuildInputs = [ makeWrapper ]; } ''
++        mkdir -p $out/bin
++
++        makeWrapper ${jre}/bin/java $out/bin/java \
++          --add-flags ${lib.escapeShellArg includeFlag}
++      '';
++    in
++    plantuml.override { jre = postFixedJre; };
++in
++
++stdenv.mkDerivation {
++  pname = "plantuml-c4";
++  version = "2.8.0";
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  buildCommand = ''
++    mkdir -p $out/bin
++
++    makeWrapper ${plantumlWithExtraPath}/bin/plantuml $out/bin/plantuml \
++      --add-flags "-DRELATIVE_INCLUDE=\"${c4-lib}\""
++
++    $out/bin/plantuml -help
++  '';
++
++  passthru.tests.example-c4-diagram =
++    runCommand "c4-plantuml-sample.png" { nativeBuildInputs = [ plantuml-c4 ]; }
++      ''
++        sed 's/https:.*\///' "${c4-lib}/samples/C4_Context Diagram Sample - enterprise.puml" > sample.puml
++        plantuml sample.puml -o $out
++
++        sed 's/!include ..\//!include /' ${sprites}/examples/complex-example.puml > sprites.puml
++        plantuml sprites.puml -o $out
++      '';
++
++  meta = with lib; {
++    description = "PlantUML bundled with C4-Plantuml and plantuml sprites library";
++    mainProgram = "plantuml";
++    homepage = "https://github.com/plantuml-stdlib/C4-PlantUML";
++    license = licenses.mit;
++    maintainers = with maintainers; [ tfc ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/tools/misc/plantuml/plantuml-c4.nix b/pkgs/tools/misc/plantuml/plantuml-c4.nix
+deleted file mode 100644
+index 77cfa82e894f..000000000000
+--- a/pkgs/tools/misc/plantuml/plantuml-c4.nix
++++ /dev/null
+@@ -1,74 +0,0 @@
+-{ lib, stdenv, makeWrapper, fetchzip, runCommand, plantuml, plantuml-c4, jre }:
+-
+-# The C4-PlantUML docs say that it suffices to run plantuml with the
+-# -DRELATIVE_INCLUDE="..." arg to make plantuml find the C4 templates
+-# when included like "!include C4_Container.puml".
+-# Unfortunately, this is not sufficient in practise, when the path is not ".".
+-# What helps is setting -Dplantuml.include.path="..." *before* the jar
+-# parameter.
+-# The -DRELATIVE_INCLUDE param then *still* needs to be set (*after* the jar
+-# argument), because the C4 template vars check for existence of this variable
+-# and if it is not set, reference paths in the internet.
+-
+-let
+-  c4-lib = fetchzip {
+-    url = "https://github.com/plantuml-stdlib/C4-PlantUML/archive/refs/tags/v2.8.0.zip";
+-    hash = "sha256-pGtTFg7HcAFYPrjd+CAaxS4C6Cqaj94aq45v3NpiAxM=";
+-  };
+-
+-  sprites = fetchzip {
+-    url = "https://github.com/tupadr3/plantuml-icon-font-sprites/archive/fa3f885dbd45c9cd0cdf6c0e5e4fb51ec8b76582.zip";
+-    hash = "sha256-lt9+NNMIaZSkKNsGyHoqXUCTlKmZFGfNYYGjer6X0Xc=";
+-  };
+-
+-  # In order to pre-fix the plantuml.jar parameter with the argument
+-  # -Dplantuml.include.path=..., we post-fix the java command using a wrapper.
+-  # This way the plantuml derivation can remain unchanged.
+-  plantumlWithExtraPath =
+-    let
+-      plantumlIncludePath = lib.concatStringsSep ":" [ c4-lib sprites ];
+-      includeFlag = "-Dplantuml.include.path=${lib.escapeShellArg plantumlIncludePath}";
+-      postFixedJre =
+-        runCommand "jre-postfixed" { nativeBuildInputs = [ makeWrapper ]; } ''
+-          mkdir -p $out/bin
+-
+-          makeWrapper ${jre}/bin/java $out/bin/java \
+-            --add-flags ${lib.escapeShellArg includeFlag}
+-        '';
+-    in
+-    plantuml.override { jre = postFixedJre; };
+-in
+-
+-stdenv.mkDerivation rec {
+-  pname = "plantuml-c4";
+-  version = "2.8.0";
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  buildCommand = ''
+-    mkdir -p $out/bin
+-
+-    makeWrapper ${plantumlWithExtraPath}/bin/plantuml $out/bin/plantuml \
+-      --add-flags "-DRELATIVE_INCLUDE=\"${c4-lib}\""
+-
+-    $out/bin/plantuml -help
+-  '';
+-
+-  passthru.tests.example-c4-diagram =
+-    runCommand "c4-plantuml-sample.png" { nativeBuildInputs = [ plantuml-c4 ]; } ''
+-      sed 's/https:.*\///' "${c4-lib}/samples/C4_Context Diagram Sample - enterprise.puml" > sample.puml
+-      plantuml sample.puml -o $out
+-
+-      sed 's/!include ..\//!include /' ${sprites}/examples/complex-example.puml > sprites.puml
+-      plantuml sprites.puml -o $out
+-    '';
+-
+-  meta = with lib; {
+-    description = "PlantUML bundled with C4-Plantuml and plantuml sprites library";
+-    mainProgram = "plantuml";
+-    homepage = "https://github.com/plantuml-stdlib/C4-PlantUML";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ tfc ];
+-    platforms = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b44299fa7223..316c342a9570 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11321,8 +11321,6 @@ with pkgs;
+ 
+   plantuml = callPackage ../tools/misc/plantuml { };
+ 
+-  plantuml-c4 = callPackage ../tools/misc/plantuml/plantuml-c4.nix { };
+-
+   plantuml-server = callPackage ../tools/misc/plantuml-server { };
+ 
+   plan9port = darwin.apple_sdk_11_0.callPackage ../tools/system/plan9port {

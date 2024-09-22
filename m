@@ -1,17 +1,15 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pmtiles: 1.21.0 -> 1.22.0
-Date: Sun, 22 Sep 2024 17:32:58 +0000
-Message-ID: <343665.r2320893903@nixpkgs.nixlore.dev>
+Date: Sun, 22 Sep 2024 17:33:47 +0000
+Message-ID: <343665.merged.1727026427@nixpkgs.nixlore.dev>
 In-Reply-To: <343665@nixpkgs.nixlore.dev>
 References: <343665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343665#pullrequestreview-2320893903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343665
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+Merged into master as dba001b2ed420cc95816724d48ef74575ff61484.

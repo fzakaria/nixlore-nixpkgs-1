@@ -1,16 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.6.6 -> 0.6.7
+Subject: Re: [PATCH 0/2] xdg-desktop-portal-hyprland: 1.3.3 -> 1.3.5; hyprutils: 0.2.1 -> 0.2.2
 Date: Sun, 22 Sep 2024 19:16:03 +0000
-Message-ID: <343697.c2366923804@nixpkgs.nixlore.dev>
-In-Reply-To: <343697@nixpkgs.nixlore.dev>
-References: <343697@nixpkgs.nixlore.dev>
+Message-ID: <343764.r2320907745@nixpkgs.nixlore.dev>
+In-Reply-To: <343764@nixpkgs.nixlore.dev>
+References: <343764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343697#issuecomment-2366923804
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343764#pullrequestreview-2320907745
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the report. I have only access to the nix-community darwin builder and was able to build it twice there.
-Not sure why it is failing for you...
+Approved.
+
+Reviewed-by: fufexan <fufexan@users.noreply.github.com>

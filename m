@@ -1,52 +1,43 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "Alexander V. Nikolaev" <avn@avnik.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wine64Packages.{unstable,staging}: 9.17 -> 9.18
-Date: Sun, 22 Sep 2024 21:48:40 +0000
-Message-ID: <343812@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wine64Packages.{unstable,staging}: 9.17 -> 9.18
+Date: Sun, 22 Sep 2024 21:48:41 +0000
+Message-ID: <343812.patch.370458d7f179@nixpkgs.nixlore.dev>
+In-Reply-To: <343812@nixpkgs.nixlore.dev>
+References: <343812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343812/commits/370458d7f179323121eb77a9157a0398c4104174
 X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Regular biweekly update of wineUnstable + staging
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Tested by ` nix-build . -A nixosTests.wine.wineWowPackages-staging --builders ''` so basic tests passed.
-Haven't time to check usual games this time.
-
 ---
+ pkgs/applications/emulators/wine/sources.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343812
-base-commit: 6b1eea3bf3f5d7bff64827cb2561ebef1b1dc195
+diff --git a/pkgs/applications/emulators/wine/sources.nix b/pkgs/applications/emulators/wine/sources.nix
+index e41e8a61a196..cf517bfc0f1a 100644
+--- a/pkgs/applications/emulators/wine/sources.nix
++++ b/pkgs/applications/emulators/wine/sources.nix
+@@ -69,9 +69,9 @@ in rec {
+ 
+   unstable = fetchurl rec {
+     # NOTE: Don't forget to change the hash for staging as well.
+-    version = "9.17";
++    version = "9.18";
+     url = "https://dl.winehq.org/wine/source/9.x/wine-${version}.tar.xz";
+-    hash = "sha256-Ptt+tvMbtcP3N43VYj2p2V99TW18g3iv2JyOOjCqCAw=";
++    hash = "sha256-ZSb1IRwIVFO8tkKUbrLOjR1CqKSmgWi/Kg1z8yYS3Rw=";
+     inherit (stable) patches;
+ 
+     ## see http://wiki.winehq.org/Gecko
+@@ -117,7 +117,7 @@ in rec {
+   staging = fetchFromGitLab rec {
+     # https://gitlab.winehq.org/wine/wine-staging
+     inherit (unstable) version;
+-    hash = "sha256-ez7P9R5Q7t+FpaU5bVer4n2bt+evgXLJb83gP+zxIAw=";
++    hash = "sha256-m3tuwb6OFcgZ/NATixIH1j3YgrzsREJNpnVbevN/9FY=";
+     domain = "gitlab.winehq.org";
+     owner = "wine";
+     repo = "wine-staging";

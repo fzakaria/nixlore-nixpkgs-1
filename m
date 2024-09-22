@@ -1,35 +1,43 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 61/64] nixos/teamspeak3: tmpfiles.rules -> tmpfiles.settings
-Date: Sun, 22 Sep 2024 20:20:18 +0000
-Message-ID: <343796.patch.f265171c1f8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 62/64] nixos/firebird: tmpfiles.rules -> tmpfiles.settings
+Date: Sun, 22 Sep 2024 20:20:19 +0000
+Message-ID: <343796.patch.ac5ec879c2dd@nixpkgs.nixlore.dev>
 In-Reply-To: <343796@nixpkgs.nixlore.dev>
 References: <343796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343796/commits/f265171c1f8b935af6a8cd0ef0f3db26c4480b6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343796/commits/ac5ec879c2dd4e508cfc856fe4769cf25c8ee2a9
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/teamspeak3.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/databases/firebird.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/networking/teamspeak3.nix b/nixos/modules/services/networking/teamspeak3.nix
-index 17a0021ae111..90573dd3d896 100644
---- a/nixos/modules/services/networking/teamspeak3.nix
-+++ b/nixos/modules/services/networking/teamspeak3.nix
-@@ -139,9 +139,9 @@ in
-       gid = config.ids.gids.teamspeak;
-     };
+diff --git a/nixos/modules/services/databases/firebird.nix b/nixos/modules/services/databases/firebird.nix
+index 4b2b34ae7b1d..5967f4328246 100644
+--- a/nixos/modules/services/databases/firebird.nix
++++ b/nixos/modules/services/databases/firebird.nix
+@@ -82,10 +82,16 @@ in
+ 
+     environment.systemPackages = [cfg.package];
  
 -    systemd.tmpfiles.rules = [
--      "d '${cfg.logPath}' - ${user} ${group} - -"
+-      "d '${dataDir}' 0700 ${cfg.user} - - -"
+-      "d '${systemDir}' 0700 ${cfg.user} - - -"
 -    ];
-+    systemd.tmpfiles.settings."10-teamspeak3".${cfg.logPath}.d = {
-+      inherit user group;
++    systemd.tmpfiles.settings."10-firebird" = {
++      ${dataDir}.d = {
++        inherit (cfg) user;
++        mode = "0700";
++      };
++      ${systemDir}.d = {
++        inherit (cfg) user;
++        mode = "0700";
++      };
 +    };
  
-     networking.firewall = mkIf cfg.openFirewall {
-       allowedTCPPorts = [ cfg.fileTransferPort ] ++ (map (port:
+     systemd.services.firebird =
+       { description = "Firebird Super-Server";

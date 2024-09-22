@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] writeTextFile,doc/build-helpers: assert destination without a leading slash
-Date: Sun, 22 Sep 2024 18:01:37 +0000
-Message-ID: <343595.r2320897473@nixpkgs.nixlore.dev>
-In-Reply-To: <343595@nixpkgs.nixlore.dev>
-References: <343595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildNeovimPlugin: pass a derivation to luaAttr
+Date: Sun, 22 Sep 2024 18:01:38 +0000
+Message-ID: <343564.c2366896639@nixpkgs.nixlore.dev>
+In-Reply-To: <343564@nixpkgs.nixlore.dev>
+References: <343564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343595#pullrequestreview-2320897473
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343564#issuecomment-2366896639
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+this passes nixpkgs-review here. Merging

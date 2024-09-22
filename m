@@ -1,15 +1,19 @@
-From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zutty: init at 0.16-unstable-2024-08-18
-Date: Sat, 21 Sep 2024 17:41:45 +0000
-Message-ID: <336255.c2365265276@nixpkgs.nixlore.dev>
-In-Reply-To: <336255@nixpkgs.nixlore.dev>
-References: <336255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python312Packages.blessings: drop
+Date: Sun, 22 Sep 2024 14:01:14 +0000
+Message-ID: <336152.r2320861203@nixpkgs.nixlore.dev>
+In-Reply-To: <336152@nixpkgs.nixlore.dev>
+References: <336152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336255#issuecomment-2365265276
-X-GitHub-Login: s0me1newithhand7s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336152#pullrequestreview-2320861203
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-congrats!
+Approved.
+
+Could you fix the PR title? Otherwise this seems good to merge to me.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

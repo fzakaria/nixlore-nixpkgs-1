@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/{bcache,lvm}: enable when using systemd in stage 1 initrd
-Date: Sun, 22 Sep 2024 19:29:59 +0000
-Message-ID: <343760.c2366930734@nixpkgs.nixlore.dev>
-In-Reply-To: <343760@nixpkgs.nixlore.dev>
-References: <343760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autosuspend: 7.0.0 -> 7.0.1
+Date: Sun, 22 Sep 2024 19:41:16 +0000
+Message-ID: <343789.c2366934160@nixpkgs.nixlore.dev>
+In-Reply-To: <343789@nixpkgs.nixlore.dev>
+References: <343789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343760#issuecomment-2366930734
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343789#issuecomment-2366934160
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yea, swraid is just controlled by `boot.swraid.enable`.
+https://github.com/languitar/autosuspend/compare/v7.0.0...v7.0.1

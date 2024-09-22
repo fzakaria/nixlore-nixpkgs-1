@@ -1,24 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fix neovim tests
-Date: Sun, 22 Sep 2024 23:12:41 +0000
-Message-ID: <343769.rc1770655165@nixpkgs.nixlore.dev>
-In-Reply-To: <343769.rc1770650612@nixpkgs.nixlore.dev>
-References: <343769@nixpkgs.nixlore.dev> <343769.rc1770650612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nbqa: add passthru.withTools
+Date: Sun, 22 Sep 2024 23:14:57 +0000
+Message-ID: <343632.c2367010438@nixpkgs.nixlore.dev>
+In-Reply-To: <343632@nixpkgs.nixlore.dev>
+References: <343632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343769#discussion_r1770655165
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343632#issuecomment-2367010438
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/tests/default.nix b/pkgs/applications/editors/neovim/tests/default.nix
-> @@ -1,4 +1,13 @@
-> -# run tests by building `neovim.tests`
-> +/*
-> +run tests by building `neovim.tests`
-> +
-> +some
-> +
+> > In that case, the reformatting should be done as part of the functional change commit, so that each commit passes linting.
+> 
+> That doesn't answer my question of how to do it with a minimal diff.
 
-not really :o . Fixed.
+Making each commit valid is more important than having the minimal diff.

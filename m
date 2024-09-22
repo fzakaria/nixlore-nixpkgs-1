@@ -1,32 +1,15 @@
-From: "vssukharev" <vssukharev@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: c3-lsp
-Date: Sun, 22 Sep 2024 15:21:39 +0000
-Message-ID: <343745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] smatch: move to by-name and modernize derivation
+Date: Sun, 22 Sep 2024 15:22:02 +0000
+Message-ID: <343686.merged.1727018522@nixpkgs.nixlore.dev>
+In-Reply-To: <343686@nixpkgs.nixlore.dev>
+References: <343686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343745
-X-GitHub-Login: vssukharev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343686
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-c3-lsp is language server for [c3 language](https://github.com/c3lang/c3c)
-
-**Metadata**
-
-* homepage URL: https://github.com/pherrymason/c3-lsp/tree/main
-* source URL: -
-* license: gpl3 
-* platforms: linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/343745
+Merged into master as 7054eef001b4b2692845e1eb239382b37ebc1352.

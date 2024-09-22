@@ -1,27 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xdg-desktop-portal-hyprland: 1.3.3 -> 1.3.5; hyprutils: 0.2.1 -> 0.2.2
-Date: Sun, 22 Sep 2024 18:02:14 +0000
-Message-ID: <343764.rc1770604703@nixpkgs.nixlore.dev>
-In-Reply-To: <343764.rc1770599022@nixpkgs.nixlore.dev>
-References: <343764@nixpkgs.nixlore.dev> <343764.rc1770599022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] act: 0.2.66 -> 0.2.67
+Date: Sun, 22 Sep 2024 18:03:17 +0000
+Message-ID: <343620.rc1770604899@nixpkgs.nixlore.dev>
+In-Reply-To: <343620.rc1770549703@nixpkgs.nixlore.dev>
+References: <343620@nixpkgs.nixlore.dev> <343620.rc1770549703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343764#discussion_r1770604703
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343620#discussion_r1770604899
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/default.nix b/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/default.nix
-> @@ -2,74 +2,56 @@
+> diff --git a/pkgs/by-name/ac/act/package.nix b/pkgs/by-name/ac/act/package.nix
+> @@ -1,20 +1,21 @@
 > [...]
->    libdrm,
->    mesa,
->    pipewire,
->    qtbase,
->    qttools,
->    qtwayland,
->    sdbus-cpp,
-> +  slurp,
+> -, buildGoModule
+> +{
+> +  lib,
+> +  fetchFromGitHub,
+> +  buildGoModule,
+>  }:
+>  
+>  buildGoModule rec {
 
-it was there before, but haven't tested it whether it is actually needed. It's `binPath` is added to `hyprland-share-picker` wrapper.
+Done 👍

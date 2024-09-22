@@ -1,49 +1,80 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-serve: mark as broken on darwin
-Date: Sun, 22 Sep 2024 14:08:24 +0000
-Message-ID: <343728@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-serve: mark as broken on darwin
+Date: Sun, 22 Sep 2024 14:08:25 +0000
+Message-ID: <343728.patch.f7e7cd2ff684@nixpkgs.nixlore.dev>
+In-Reply-To: <343728@nixpkgs.nixlore.dev>
+References: <343728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343728/commits/f7e7cd2ff6841eb50604a3bd7554ec18d68e8b98
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 also remove unused patch
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../package-management/nix-serve/default.nix  |  2 +
+ .../nix-serve/nix-command.patch               | 40 -------------------
+ 2 files changed, 2 insertions(+), 40 deletions(-)
+ delete mode 100644 pkgs/tools/package-management/nix-serve/nix-command.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343728
-base-commit: 1a7c8e800abd618327154ac31c893c1db8d76e6b
+diff --git a/pkgs/tools/package-management/nix-serve/default.nix b/pkgs/tools/package-management/nix-serve/default.nix
+index f8e181e9fa21..2ece72b66bf1 100644
+--- a/pkgs/tools/package-management/nix-serve/default.nix
++++ b/pkgs/tools/package-management/nix-serve/default.nix
+@@ -58,6 +58,8 @@ stdenv.mkDerivation {
+     description = "Utility for sharing a Nix store as a binary cache";
+     maintainers = [ maintainers.eelco ];
+     license = licenses.lgpl21;
++    # See https://github.com/edolstra/nix-serve/issues/57
++    broken = stdenv.isDarwin;
+     platforms = nix.meta.platforms;
+     mainProgram = "nix-serve";
+   };
+diff --git a/pkgs/tools/package-management/nix-serve/nix-command.patch b/pkgs/tools/package-management/nix-serve/nix-command.patch
+deleted file mode 100644
+index 5bf8eaac8711..000000000000
+--- a/pkgs/tools/package-management/nix-serve/nix-command.patch
++++ /dev/null
+@@ -1,40 +0,0 @@
+-From 9e434fff4486afeb3cc3f631f6dc56492b204704 Mon Sep 17 00:00:00 2001
+-From: =?UTF-8?q?J=C3=B6rg=20Thalheim?= <joerg@thalheim.io>
+-Date: Wed, 31 Jul 2024 23:53:31 +0200
+-Subject: [PATCH] add extra-experimental-features for nix-command
+-
+-fixes https://github.com/NixOS/nixpkgs/pull/331230
+----
+- nix-serve.psgi | 6 +++---
+- 1 file changed, 3 insertions(+), 3 deletions(-)
+-
+-diff --git a/nix-serve.psgi b/nix-serve.psgi
+-index 928fa3b..65a8680 100644
+---- a/nix-serve.psgi
+-+++ b/nix-serve.psgi
+-@@ -64,7 +64,7 @@ my $app = sub {
+-         return [404, ['Content-Type' => 'text/plain'], ["Incorrect NAR hash. Maybe the path has been recreated.\n"]]
+-             unless $narHash eq "sha256:$expectedNarHash";
+-         my $fh = new IO::Handle;
+--        open $fh, "-|", "nix", "dump-path", "--", $storePath;
+-+        open $fh, "-|", "nix", "--extra-experimental-features", "nix-command", "dump-path", "--", $storePath;
+-         return [200, ['Content-Type' => 'text/plain', 'Content-Length' => $narSize], $fh];
+-     }
+- 
+-@@ -75,14 +75,14 @@ my $app = sub {
+-         return [404, ['Content-Type' => 'text/plain'], ["No such path.\n"]] unless $storePath;
+-         my ($deriver, $narHash, $time, $narSize, $refs) = $store->queryPathInfo($storePath, 1) or die;
+-         my $fh = new IO::Handle;
+--        open $fh, "-|", "nix", "dump-path", "--", $storePath;
+-+        open $fh, "-|", "nix", "--extra-experimental-features", "nix-command", "dump-path", "--", $storePath;
+-         return [200, ['Content-Type' => 'text/plain', 'Content-Length' => $narSize], $fh];
+-     }
+- 
+-     elsif ($path =~ /^\/log\/([0-9a-z]+-[0-9a-zA-Z\+\-\.\_\?\=]+)/) {
+-         my $storePath = "$Nix::Config::storeDir/$1";
+-         my $fh = new IO::Handle;
+--        open $fh, "-|", "nix", "log", $storePath;
+-+        open $fh, "-|", "nix", "--extra-experimental-features", "nix-command", "log", $storePath;
+-         return [200, ['Content-Type' => 'text/plain' ], $fh];
+-     }
+- 

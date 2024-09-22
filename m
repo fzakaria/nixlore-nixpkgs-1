@@ -1,15 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "zmitchell" <zmitchell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mhcflurry: 2.1.1 -> 2.1.3
-Date: Sun, 22 Sep 2024 13:52:48 +0000
-Message-ID: <343599.merged.1727013168@nixpkgs.nixlore.dev>
-In-Reply-To: <343599@nixpkgs.nixlore.dev>
-References: <343599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonlight-qt: 6.0.1 -> 6.1.0
+Date: Sun, 22 Sep 2024 13:53:00 +0000
+Message-ID: <343717.r2320859820@nixpkgs.nixlore.dev>
+In-Reply-To: <343717@nixpkgs.nixlore.dev>
+References: <343717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343599
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343717#pullrequestreview-2320859820
+X-GitHub-Login: zmitchell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b44ee2cbdc23a09ad6d0e9cbe2feb814e9b97572.
+Approved.
+
+Reviewed-by: zmitchell <zmitchell@users.noreply.github.com>

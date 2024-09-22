@@ -1,16 +1,16 @@
-From: "mguentner" <mguentner@users.noreply.github.com>
+From: =?utf-8?q?Maximilian_G=C3=BCntner?= <code@mguentner.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] subsurface: 5.0.10 -> 6.0.5231
-Date: Sun, 22 Sep 2024 11:10:17 +0000
-Message-ID: <343701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] subsurface: 5.0.10 -> 6.0.5231
+Date: Sun, 22 Sep 2024 11:10:18 +0000
+Message-ID: <343701.patch.3ddf7e677ee1@nixpkgs.nixlore.dev>
+In-Reply-To: <343701@nixpkgs.nixlore.dev>
+References: <343701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343701/commits/3ddf7e677ee1864267d857b5682264fa34169862
 X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Description of changes
 
 subsurface changed from tagged releases to nightly builds
 from which a somewhat stable release is marked as a "weekly release"
@@ -23,37 +23,59 @@ Upstream Documentation:
 - https://github.com/subsurface/subsurface/releases/tag/v4.9.4
 - https://github.com/subsurface/nightly-builds/releases
 - https://subsurface-divelog.org/current-release/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/subsurface/default.nix | 27 ++++++++++++++++---
+ 1 file changed, 23 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343701
-base-commit: 9ee9cac8884ba11650ef6946a1bed9c7171f560a
+diff --git a/pkgs/applications/misc/subsurface/default.nix b/pkgs/applications/misc/subsurface/default.nix
+index e8cc4baf2757..4308f9769266 100644
+--- a/pkgs/applications/misc/subsurface/default.nix
++++ b/pkgs/applications/misc/subsurface/default.nix
+@@ -25,16 +25,17 @@
+ , qtwebengine
+ , libXcomposite
+ , bluez
++, writeScript
+ }:
+ 
+ let
+-  version = "5.0.10";
++  version = "6.0.5231";
+ 
+   subsurfaceSrc = (fetchFromGitHub {
+     owner = "Subsurface";
+     repo = "subsurface";
+-    rev = "v${version}";
+-    hash = "sha256-KzUBhFGvocaS1VrVT2stvKrj3uVxYka+dyYZUfkIoNs=";
++    rev = "38a0050ac33566dfd34bf94cf1d7ac66034e4118";
++    hash = "sha256-6fNcBF/Ep2xs2z83ZQ09XNb/ZkhK1nUNLChV1x8qh0Y=";
+     fetchSubmodules = true;
+   });
+ 
+@@ -136,7 +137,25 @@ stdenv.mkDerivation {
+     "-DNO_PRINTING=OFF"
+   ];
+ 
+-  passthru = { inherit version libdc googlemaps; };
++  passthru = {
++    inherit version libdc googlemaps;
++    updateScript = writeScript "update-subsurface" ''
++      #!/usr/bin/env nix-shell
++      #!nix-shell -i bash -p git common-updater-scripts
++
++      set -eu -o pipefail
++      tmpdir=$(mktemp -d)
++      pushd $tmpdir
++      git clone -b current https://github.com/subsurface/subsurface.git
++      cd subsurface
++      # this returns 6.0.????-local
++      new_version=$(./scripts/get-version.sh | cut -d '-' -f 1)
++      new_rev=$(git rev-list -1 HEAD)
++      popd
++      update-source-version subsurface "$new_version" --rev="$new_rev"
++      rm -rf $tmpdir
++    '';
++  };
+ 
+   meta = with lib; {
+     description = "Divelog program";

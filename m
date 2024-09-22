@@ -1,47 +1,73 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] onthespot: add async-timeout
-Date: Sun, 22 Sep 2024 10:56:52 +0000
-Message-ID: <343700@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] onthespot: add async-timeout
+Date: Sun, 22 Sep 2024 10:56:53 +0000
+Message-ID: <343700.patch.6c1e1d053c1b@nixpkgs.nixlore.dev>
+In-Reply-To: <343700@nixpkgs.nixlore.dev>
+References: <343700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343700/commits/6c1e1d053c1b38aa144061631d35fa5f10051f90
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/on/onthespot/package.nix | 25 +++++++++++++------------
+ 1 file changed, 13 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343700
-base-commit: 3a91b77bd1fbadcb155466143dc5ce5d2af366f7
+diff --git a/pkgs/by-name/on/onthespot/package.nix b/pkgs/by-name/on/onthespot/package.nix
+index 696a7e51f78e..f1bdd48cf3ec 100644
+--- a/pkgs/by-name/on/onthespot/package.nix
++++ b/pkgs/by-name/on/onthespot/package.nix
+@@ -10,7 +10,7 @@
+ python3.pkgs.buildPythonApplication rec {
+   pname = "onthespot";
+   version = "0.5";
+-  format = "pyproject";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "casualsnek";
+@@ -19,12 +19,23 @@ python3.pkgs.buildPythonApplication rec {
+     hash = "sha256-VaJBNsT7uNOGY43GnzhUqDQNiPoFZcc2UaIfOKgkufg=";
+   };
+ 
++  pythonRemoveDeps = [
++    "PyQt5-Qt5"
++    "PyQt5-stubs"
++    # Doesn't seem to be used in the sources and causes
++    # build issues
++    "PyOgg"
++  ];
++
++  pythonRelaxDeps = true;
++
+   nativeBuildInputs = with python3.pkgs; [
+     copyDesktopItems
+     libsForQt5.wrapQtAppsHook
+   ];
+ 
+-  propagatedBuildInputs = with python3.pkgs; [
++  dependencies = with python3.pkgs; [
++    async-timeout
+     charset-normalizer
+     defusedxml
+     ffmpeg
+@@ -43,16 +54,6 @@ python3.pkgs.buildPythonApplication rec {
+     zeroconf
+   ];
+ 
+-  pythonRemoveDeps = [
+-    "PyQt5-Qt5"
+-    "PyQt5-stubs"
+-    # Doesn't seem to be used in the sources and causes
+-    # build issues
+-    "PyOgg"
+-  ];
+-
+-  pythonRelaxDeps = true;
+-
+   postInstall = ''
+     install -Dm444 $src/src/onthespot/resources/icon.png $out/share/icons/hicolor/256x256/apps/onthespot.png
+   '';

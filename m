@@ -1,30 +1,41 @@
-From: "kalekseev" <kalekseev@users.noreply.github.com>
+From: "eihqnh" <eihqnh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] playwright-test 1.47.0 -> 1.47.2 plus update script
-Date: Sun, 22 Sep 2024 06:44:28 +0000
-Message-ID: <343383.c2365564545@nixpkgs.nixlore.dev>
-In-Reply-To: <343383@nixpkgs.nixlore.dev>
-References: <343383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncmpcpp: 0.9.2 -> 0.10
+Date: Sun, 22 Sep 2024 06:50:00 +0000
+Message-ID: <343282.c2365581990@nixpkgs.nixlore.dev>
+In-Reply-To: <343282@nixpkgs.nixlore.dev>
+References: <343282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343383#issuecomment-2365564545
-X-GitHub-Login: kalekseev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343282#issuecomment-2365581990
+X-GitHub-Login: eihqnh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@humemm 
+> This seems to break on Darwin (or rather, I believe, clang);
+>
+> ```
+>    > clang++ -DHAVE_CONFIG_H -I. -I..   -I/nix/store/2n1l91hj91dxxqp64szkaqxdrp7lmkcw-icu4c-74.2-dev/include -I/nix/store/in244r8shj8kldyx6d7jf036q9d0n5vb-libmpdclient-2.22/include -D_DARWIN_C_SOURCE -DNCURSES_WIDECHAR -I/nix/store/iy590iz2lw27b3fg4k8l9m4p0b6aj91a-ncurses-6.4.20221231-dev/include -I/nix/store/g4zbipp4xgqynsss9sb068hm2khp7jij-curl-8.9.1-dev/include -I/nix/store/nh3k3nvcf59z55ibss2yn82bys976577-taglib-1.13.1/include -I/nix/store/nh3k3nvcf59z55ibss2yn82bys976577-taglib-1.13.1/include/taglib  -g -O2 -flto -ftree-vectorize -ffast-math -std=c++20 -Wall -Wextra -Wshadow -Wimplicit-fallthrough -c -o title.o title.cpp
+>    > In file included from song_list.cpp:21:
+>    > ./helpers/song_iterator_maker.h:49:14: error: no template named 'result_of' in namespace 'std'; did you mean 'boost::result_of'?
+>    >                   typename std::result_of<Extractor(typename IteratorT::reference)>::type,
+>    >                            ^~~~~~~~~~~~~~
+>    >                            boost::result_of
+>    > include/boost/utility/result_of.hpp:72:29: note: 'boost::result_of' declared here
+>    > template<typename F> struct result_of;
+>    >                             ^
+>    > In file included from song_list.cpp:21:
+>    > ./helpers/song_iterator_maker.h:63:14: error: no template named 'result_of' in namespace 'std'; did you mean 'boost::result_of'?
+>    >                   typename std::result_of<Extractor(typename ConstIteratorT::reference)>::type,
+>    >                            ^~~~~~~~~~~~~~
+>    >                            boost::result_of
+>    > include/boost/utility/result_of.hpp:72:29: note: 'boost::result_of' declared here
+>    > template<typename F> struct result_of;
+>    >                             ^
+> ```
+>
+> Maybe we can set `-std=c++17` or something to force a version below c++20, or patch the source?
 
-> From what I can tell the package you're referring to playwright-python which in nix is called just playwright has a dependency on playwright-test which in nix it's all bundled under playwright-driver along with core and browsers.
-
-See a [discussion](https://github.com/NixOS/nixpkgs/pull/302759#discussion_r1584700163_) regarding wrong names for packages, would be great to address this before next release
-
->  the python package should not have squatted the top-level `playwright` attribute so I am onboard with the change but that needs mentioning in the release notes.
-> It's too late for breaking changes for 24.05 nixos/doc/manual/release-notes/rl-2405.section.md, and nixos/doc/manual/release-notes/rl-2411.section.md does not exist yet so looks like it will have to wait.
-> 
-
-
->  I think a proper way to do this would be to have a separate playwright-driver under the pythonPackages namespace so that you can track whatever version is appropriate for playwright-python and we can freely update this to the latest as we wish.
-
-In this case nixpkgs will have two sets of playwright and related browsers.
-Until we have real evidence that patch version disperancy breaks python playwright I'd keep a single playwright.
-Thus in this pr I'd prefer to see update to python module update.sh script that relaxes patch version constraint allowing playwright update from 1.74.0 to 1.74.2.
+@felixalbrigtsen Updated
+Sorry for my carelessness.I have no darwin device,and I made a small test.[Github Action](https://github.com/qwqawawow/nixpkgs-test/actions/runs/10978891504)
+Thank you very much.Feel free to guide me.

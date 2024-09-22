@@ -1,19 +1,22 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "networkException" <networkException@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.render-markdown-nvim: add nvim-treesitter dependency
-Date: Sun, 22 Sep 2024 17:54:12 +0000
-Message-ID: <343557.c2366894558@nixpkgs.nixlore.dev>
-In-Reply-To: <343557@nixpkgs.nixlore.dev>
-References: <343557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] writeTextFile,doc/build-helpers: assert destination without a leading slash
+Date: Sun, 22 Sep 2024 17:57:26 +0000
+Message-ID: <343595.rc1770604010@nixpkgs.nixlore.dev>
+In-Reply-To: <343595.rc1769678070@nixpkgs.nixlore.dev>
+References: <343595@nixpkgs.nixlore.dev> <343595.rc1769678070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343557#issuecomment-2366894558
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343595#discussion_r1770604010
+X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it should not be too hard to test the plugin. add the dependencies into RTP (since nixpkgs infra doesn't do that yet) , open a markdown and see if if neovim errors out. like 
-`nvim -c"set rtp+=${vimPlugins.nvim-treesitter}" -c "${render-markdown-nvim}" "PreviewMarkdown" -es  +quitall! `
+> diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
+> @@ -86,6 +86,10 @@ rec {
+>      , preferLocalBuild ? true
+>      , derivationArgs ? { }
+>      }:
+> +    assert lib.assertMsg (destination == "" || lib.hasPrefix "/" destination && destination != "/") ''
 
-Some tests are visible for reference at
-https://github.com/NixOS/nixpkgs/pull/343769
+I've kept this as one assert for now and updated the wording to make the `/` case a little more clear

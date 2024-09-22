@@ -1,29 +1,21 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Adding crab hole
-Date: Sun, 22 Sep 2024 15:01:08 +0000
-Message-ID: <341598.rc1770573862@nixpkgs.nixlore.dev>
-In-Reply-To: <341598.patch.bd4a6b9aaec4@nixpkgs.nixlore.dev>
-References: <341598@nixpkgs.nixlore.dev> <341598.patch.bd4a6b9aaec4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubico-piv-tool: 2.6.0 -> 2.6.1
+Date: Sun, 22 Sep 2024 15:02:00 +0000
+Message-ID: <341631.c2366827847@nixpkgs.nixlore.dev>
+In-Reply-To: <341631@nixpkgs.nixlore.dev>
+References: <341631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341598#discussion_r1770573862
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341631#issuecomment-2366827847
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/crab-hole.nix b/nixos/modules/services/networking/crab-hole.nix
-> @@ -0,0 +1,334 @@
-> [...]
-> +            };
-> +          };
-> +        };
-> +      };
-> +
-> +      configFile = lib.mkOption {
-> +        type = lib.types.path;
-> +        description = "The config file of crab-hole. If files are added via url, make sure the service has access to them";
+Result of `nixpkgs-review pr 341631` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-        description = "The config file of crab-hole. If files are added via url, make sure the service has access to them. Setting this option will override any configuration applied by the settings option.";
-```
+  3 packages built:
+
+- yubico-piv-tool
+- yubico-piv-tool.dev
+- yubico-piv-tool.man

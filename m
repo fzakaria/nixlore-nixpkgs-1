@@ -1,13 +1,13 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "itslychee" <itslychee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/installer: Reword comments in the generated configuration.nix and hardware-configuration.nix files
-Date: Sun, 22 Sep 2024 19:16:44 +0000
-Message-ID: <343732.rc1770617486@nixpkgs.nixlore.dev>
-In-Reply-To: <343732.patch.3463e053bacc@nixpkgs.nixlore.dev>
-References: <343732@nixpkgs.nixlore.dev> <343732.patch.3463e053bacc@nixpkgs.nixlore.dev>
+Date: Sun, 22 Sep 2024 19:18:11 +0000
+Message-ID: <343732.rc1770617725@nixpkgs.nixlore.dev>
+In-Reply-To: <343732.rc1770617486@nixpkgs.nixlore.dev>
+References: <343732@nixpkgs.nixlore.dev> <343732.rc1770617486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343732#discussion_r1770617486
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343732#discussion_r1770617725
+X-GitHub-Login: itslychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +# Automatically generated from 'nixos-generate-config', future invocations
 > +# may overwrite /etc/nixos/hardware-configuration.nix.
 
-rather than directly stating the path here, maybe replace this with "future invocations may overwrite the contents of this file"
+good idea!

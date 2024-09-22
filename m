@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geeqie: 2.4 -> 2.5
-Date: Sun, 22 Sep 2024 20:34:25 +0000
-Message-ID: <343651.merged.1727037265@nixpkgs.nixlore.dev>
-In-Reply-To: <343651@nixpkgs.nixlore.dev>
-References: <343651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evcc: 0.130.9 -> 0.130.13
+Date: Sun, 22 Sep 2024 20:35:47 +0000
+Message-ID: <343790.c2366953268@nixpkgs.nixlore.dev>
+In-Reply-To: <343790@nixpkgs.nixlore.dev>
+References: <343790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343651
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343790#issuecomment-2366953268
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13dd63855a36f22400bdb46f3b02a1738a5cb2ee.
+Can you retry? This test failure could be spurious.

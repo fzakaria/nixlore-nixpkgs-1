@@ -1,27 +1,17 @@
-From: "zi3m5f" <zi3m5f@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-cli: init at 0.2.2
-Date: Sun, 22 Sep 2024 22:01:50 +0000
-Message-ID: <343618.rc1770644399@nixpkgs.nixlore.dev>
-In-Reply-To: <343618.rc1770612380@nixpkgs.nixlore.dev>
-References: <343618@nixpkgs.nixlore.dev> <343618.rc1770612380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Hardened Kernel updates for 2024-09-22
+Date: Sun, 22 Sep 2024 22:03:05 +0000
+Message-ID: <343751.c2366984060@nixpkgs.nixlore.dev>
+In-Reply-To: <343751@nixpkgs.nixlore.dev>
+References: <343751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343618#discussion_r1770644399
-X-GitHub-Login: zi3m5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343751#issuecomment-2366984060
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/en/ente-cli/package.nix b/pkgs/by-name/en/ente-cli/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +    "-X main.AppVersion=cli-v${version}"
-> +  ];
-> +
-> +  postInstall = ''
-> +    mv $out/bin/{cli,ente-cli}
+Don't think so, the extensions of the base kernels are also exposed but their broken attribute might need to be set or a maintainer of a specific extension might fix it.
 
-I added completion but it needed the executable to be `ente` as you suggested ;)
+Though those have probably been broken for a long time and unrelated to the update

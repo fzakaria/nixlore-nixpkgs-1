@@ -1,15 +1,556 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 24.11-release-notes/nixos/xen: fix wrong indentation inside deprecation warning
-Date: Sun, 22 Sep 2024 17:48:32 +0000
-Message-ID: <343767.merged.1727027312@nixpkgs.nixlore.dev>
-In-Reply-To: <343767@nixpkgs.nixlore.dev>
-References: <343767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Hardened Kernel updates for 2024-09-22
+Date: Sun, 22 Sep 2024 17:50:46 +0000
+Message-ID: <343751.c2366893115@nixpkgs.nixlore.dev>
+In-Reply-To: <343751@nixpkgs.nixlore.dev>
+References: <343751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343751#issuecomment-2366893115
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f830101e9cb7d0dfcaff16052a070344dbfe63bf.
+Result of `nixpkgs-review pr 343751` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  75 packages marked as broken and skipped:
+
+- linuxKernel.packages.linux_5_10_hardened.framework-laptop-kmod
+- linuxKernel.packages.linux_5_10_hardened.gasket
+- linuxKernel.packages.linux_5_10_hardened.ixgbevf
+- linuxKernel.packages.linux_5_10_hardened.lenovo-legion-module
+- linuxKernel.packages.linux_5_10_hardened.lttng-modules
+- linuxKernel.packages.linux_5_10_hardened.new-lg4ff
+- linuxKernel.packages.linux_5_10_hardened.openafs
+- linuxKernel.packages.linux_5_10_hardened.r8125
+- linuxKernel.packages.linux_5_10_hardened.rtl8192eu
+- linuxKernel.packages.linux_5_10_hardened.rtl8821ce
+- linuxKernel.packages.linux_5_10_hardened.shufflecake
+- linuxKernel.packages.linux_5_10_hardened.shufflecake.bin
+- linuxKernel.packages.linux_5_10_hardened.tuxedo-keyboard
+- linuxKernel.packages.linux_5_15_hardened.framework-laptop-kmod
+- linuxKernel.packages.linux_5_15_hardened.ixgbevf
+- linuxKernel.packages.linux_5_15_hardened.mxu11x0
+- linuxKernel.packages.linux_5_15_hardened.new-lg4ff
+- linuxKernel.packages.linux_5_15_hardened.openafs
+- linuxKernel.packages.linux_5_15_hardened.r8125
+- linuxKernel.packages.linux_5_15_hardened.rtl8192eu
+- linuxKernel.packages.linux_5_15_hardened.rtl8821ce
+- linuxKernel.packages.linux_5_15_hardened.shufflecake
+- linuxKernel.packages.linux_5_15_hardened.shufflecake.bin
+- linuxKernel.packages.linux_5_15_hardened.tuxedo-keyboard
+- linuxKernel.packages.linux_5_4_hardened.exfat-nofuse
+- linuxKernel.packages.linux_5_4_hardened.framework-laptop-kmod
+- linuxKernel.packages.linux_5_4_hardened.gasket
+- linuxKernel.packages.linux_5_4_hardened.hid-ite8291r3
+- linuxKernel.packages.linux_5_4_hardened.ithc
+- linuxKernel.packages.linux_5_4_hardened.ixgbevf
+- linuxKernel.packages.linux_5_4_hardened.lenovo-legion-module
+- linuxKernel.packages.linux_5_4_hardened.lkrg
+- linuxKernel.packages.linux_5_4_hardened.lttng-modules
+- linuxKernel.packages.linux_5_4_hardened.new-lg4ff
+- linuxKernel.packages.linux_5_4_hardened.openafs
+- linuxKernel.packages.linux_5_4_hardened.rtl8188eus-aircrack
+- linuxKernel.packages.linux_5_4_hardened.rtl8192eu
+- linuxKernel.packages.linux_5_4_hardened.rtl8821ce
+- linuxKernel.packages.linux_5_4_hardened.rtw89
+- linuxKernel.packages.linux_5_4_hardened.shufflecake
+- linuxKernel.packages.linux_5_4_hardened.shufflecake.bin
+- linuxKernel.packages.linux_5_4_hardened.trelay
+- linuxKernel.packages.linux_5_4_hardened.tuxedo-keyboard
+- linuxKernel.packages.linux_6_1_hardened.can-isotp
+- linuxKernel.packages.linux_6_1_hardened.ixgbevf
+- linuxKernel.packages.linux_6_1_hardened.lkrg
+- linuxKernel.packages.linux_6_1_hardened.mxu11x0
+- linuxKernel.packages.linux_6_1_hardened.new-lg4ff
+- linuxKernel.packages.linux_6_1_hardened.openafs
+- linuxKernel.packages.linux_6_1_hardened.r8125
+- linuxKernel.packages.linux_6_1_hardened.rtl8192eu
+- linuxKernel.packages.linux_6_1_hardened.rtl8821ce
+- linuxKernel.packages.linux_6_1_hardened.tuxedo-keyboard
+- linuxKernel.packages.linux_6_6_hardened.can-isotp
+- linuxKernel.packages.linux_6_6_hardened.dddvb
+- linuxKernel.packages.linux_6_6_hardened.ixgbevf
+- linuxKernel.packages.linux_6_6_hardened.lkrg
+- linuxKernel.packages.linux_6_6_hardened.mxu11x0
+- linuxKernel.packages.linux_6_6_hardened.new-lg4ff
+- linuxKernel.packages.linux_6_6_hardened.openafs
+- linuxKernel.packages.linux_6_6_hardened.r8125
+- linuxKernel.packages.linux_6_6_hardened.rtl8192eu
+- linuxKernel.packages.linux_6_6_hardened.rtl8821ce
+- linuxKernel.packages.linux_6_6_hardened.tuxedo-keyboard
+- linuxKernel.packages.linux_hardened.can-isotp
+- linuxKernel.packages.linux_hardened.dddvb
+- linuxKernel.packages.linux_hardened.ixgbevf
+- linuxKernel.packages.linux_hardened.lkrg
+- linuxKernel.packages.linux_hardened.mxu11x0
+- linuxKernel.packages.linux_hardened.new-lg4ff
+- linuxKernel.packages.linux_hardened.openafs
+- linuxKernel.packages.linux_hardened.r8125
+- linuxKernel.packages.linux_hardened.rtl8192eu
+- linuxKernel.packages.linux_hardened.rtl8821ce
+- linuxKernel.packages.linux_hardened.tuxedo-keyboard
+
+  66 packages failed to build:
+
+- linuxKernel.packages.linux_5_10_hardened.cryptodev
+- linuxKernel.packages.linux_5_10_hardened.decklink
+- linuxKernel.packages.linux_5_10_hardened.hpuefi-mod
+- linuxKernel.packages.linux_5_10_hardened.hyperv-daemons
+- linuxKernel.packages.linux_5_10_hardened.lkrg
+- linuxKernel.packages.linux_5_10_hardened.mwprocapture
+- linuxKernel.packages.linux_5_10_hardened.perf
+- linuxKernel.packages.linux_5_10_hardened.perf.debug
+- linuxKernel.packages.linux_5_10_hardened.qc71_laptop
+- linuxKernel.packages.linux_5_10_hardened.r8168
+- linuxKernel.packages.linux_5_10_hardened.rtl8852au
+- linuxKernel.packages.linux_5_10_hardened.rtl8852bu
+- linuxKernel.packages.linux_5_10_hardened.tbs
+- linuxKernel.packages.linux_5_10_hardened.xone
+- linuxKernel.packages.linux_5_15_hardened.decklink
+- linuxKernel.packages.linux_5_15_hardened.hpuefi-mod
+- linuxKernel.packages.linux_5_15_hardened.hyperv-daemons
+- linuxKernel.packages.linux_5_15_hardened.lenovo-legion-module
+- linuxKernel.packages.linux_5_15_hardened.mwprocapture
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_legacy535
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_legacy535.bin
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_legacy535.firmware
+- linuxKernel.packages.linux_5_15_hardened.perf
+- linuxKernel.packages.linux_5_15_hardened.perf.debug
+- linuxKernel.packages.linux_5_15_hardened.qc71_laptop
+- linuxKernel.packages.linux_5_15_hardened.rtl8852au
+- linuxKernel.packages.linux_5_15_hardened.rtl8852bu
+- linuxKernel.packages.linux_5_15_hardened.tbs
+- linuxKernel.packages.linux_5_4_hardened.decklink
+- linuxKernel.packages.linux_5_4_hardened.hpuefi-mod
+- linuxKernel.packages.linux_5_4_hardened.mwprocapture
+- linuxKernel.packages.linux_5_4_hardened.perf
+- linuxKernel.packages.linux_5_4_hardened.perf.debug
+- linuxKernel.packages.linux_5_4_hardened.qc71_laptop
+- linuxKernel.packages.linux_5_4_hardened.r8168
+- linuxKernel.packages.linux_5_4_hardened.rtl8852au
+- linuxKernel.packages.linux_5_4_hardened.rtl8852bu
+- linuxKernel.packages.linux_5_4_hardened.tbs
+- linuxKernel.packages.linux_5_4_hardened.xone
+- linuxKernel.packages.linux_6_1_hardened.decklink
+- linuxKernel.packages.linux_6_1_hardened.evdi
+- linuxKernel.packages.linux_6_1_hardened.hpuefi-mod
+- linuxKernel.packages.linux_6_1_hardened.hyperv-daemons
+- linuxKernel.packages.linux_6_1_hardened.lenovo-legion-module
+- linuxKernel.packages.linux_6_1_hardened.mba6x_bl
+- linuxKernel.packages.linux_6_1_hardened.mbp2018-bridge-drv
+- linuxKernel.packages.linux_6_1_hardened.mwprocapture
+- linuxKernel.packages.linux_6_1_hardened.qc71_laptop
+- linuxKernel.packages.linux_6_1_hardened.rtl8852au
+- linuxKernel.packages.linux_6_1_hardened.rtl8852bu
+- linuxKernel.packages.linux_6_1_hardened.shufflecake
+- linuxKernel.packages.linux_6_1_hardened.shufflecake.bin
+- linuxKernel.packages.linux_6_1_hardened.tbs
+- linuxKernel.packages.linux_hardened.decklink (linuxKernel.packages.linux_6_6_hardened.decklink)
+- linuxKernel.packages.linux_hardened.hpuefi-mod (linuxKernel.packages.linux_6_6_hardened.hpuefi-mod)
+- linuxKernel.packages.linux_hardened.hyperv-daemons (linuxKernel.packages.linux_6_6_hardened.hyperv-daemons)
+- linuxKernel.packages.linux_hardened.lenovo-legion-module (linuxKernel.packages.linux_6_6_hardened.lenovo-legion-module)
+- linuxKernel.packages.linux_hardened.mba6x_bl (linuxKernel.packages.linux_6_6_hardened.mba6x_bl)
+- linuxKernel.packages.linux_hardened.mbp2018-bridge-drv (linuxKernel.packages.linux_6_6_hardened.mbp2018-bridge-drv)
+- linuxKernel.packages.linux_hardened.mwprocapture (linuxKernel.packages.linux_6_6_hardened.mwprocapture)
+- linuxKernel.packages.linux_hardened.qc71_laptop (linuxKernel.packages.linux_6_6_hardened.qc71_laptop)
+- linuxKernel.packages.linux_hardened.rtl8852au (linuxKernel.packages.linux_6_6_hardened.rtl8852au)
+- linuxKernel.packages.linux_hardened.rtl8852bu (linuxKernel.packages.linux_6_6_hardened.rtl8852bu)
+- linuxKernel.packages.linux_hardened.shufflecake (linuxKernel.packages.linux_6_6_hardened.shufflecake)
+- linuxKernel.packages.linux_hardened.shufflecake.bin (linuxKernel.packages.linux_6_6_hardened.shufflecake.bin)
+- linuxKernel.packages.linux_hardened.tbs (linuxKernel.packages.linux_6_6_hardened.tbs)
+
+  389 packages built:
+
+- linuxKernel.kernels.linux_5_10_hardened
+- linuxKernel.kernels.linux_5_10_hardened.dev
+- linuxKernel.kernels.linux_5_15_hardened
+- linuxKernel.kernels.linux_5_15_hardened.dev
+- linuxKernel.kernels.linux_5_4_hardened
+- linuxKernel.kernels.linux_5_4_hardened.dev
+- linuxKernel.kernels.linux_6_1_hardened
+- linuxKernel.kernels.linux_6_1_hardened.dev
+- linuxKernel.kernels.linux_hardened (linuxKernel.kernels.linux_6_6_hardened)
+- linuxKernel.kernels.linux_hardened.dev (linuxKernel.kernels.linux_6_6_hardened.dev)
+- linuxKernel.packages.linux_5_10_hardened.acpi_call
+- linuxKernel.packages.linux_5_10_hardened.akvcam
+- linuxKernel.packages.linux_5_10_hardened.apfs
+- linuxKernel.packages.linux_5_10_hardened.ax99100
+- linuxKernel.packages.linux_5_10_hardened.batman_adv
+- linuxKernel.packages.linux_5_10_hardened.can-isotp
+- linuxKernel.packages.linux_5_10_hardened.ch9344
+- linuxKernel.packages.linux_5_10_hardened.cpupower
+- linuxKernel.packages.linux_5_10_hardened.ddcci-driver
+- linuxKernel.packages.linux_5_10_hardened.dddvb
+- linuxKernel.packages.linux_5_10_hardened.deepin-anything-module
+- linuxKernel.packages.linux_5_10_hardened.digimend
+- linuxKernel.packages.linux_5_10_hardened.dpdk-kmods
+- linuxKernel.packages.linux_5_10_hardened.drbd
+- linuxKernel.packages.linux_5_10_hardened.ena
+- linuxKernel.packages.linux_5_10_hardened.evdi
+- linuxKernel.packages.linux_5_10_hardened.fanout
+- linuxKernel.packages.linux_5_10_hardened.fwts-efi-runtime
+- linuxKernel.packages.linux_5_10_hardened.gcadapter-oc-kmod
+- linuxKernel.packages.linux_5_10_hardened.hid-ite8291r3
+- linuxKernel.packages.linux_5_10_hardened.hid-t150
+- linuxKernel.packages.linux_5_10_hardened.hid-tmff2
+- linuxKernel.packages.linux_5_10_hardened.hyperv-daemons.bin
+- linuxKernel.packages.linux_5_10_hardened.hyperv-daemons.lib
+- linuxKernel.packages.linux_5_10_hardened.ithc
+- linuxKernel.packages.linux_5_10_hardened.jool
+- linuxKernel.packages.linux_5_10_hardened.linux-gpib
+- linuxKernel.packages.linux_5_10_hardened.mba6x_bl
+- linuxKernel.packages.linux_5_10_hardened.mbp2018-bridge-drv
+- linuxKernel.packages.linux_5_10_hardened.mstflint_access
+- linuxKernel.packages.linux_5_10_hardened.mxu11x0
+- linuxKernel.packages.linux_5_10_hardened.nct6687d
+- linuxKernel.packages.linux_5_10_hardened.netatop
+- linuxKernel.packages.linux_5_10_hardened.nullfs
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_beta_open
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_legacy535
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_legacy535.bin
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_legacy535.firmware
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_production
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_production.bin
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_production_open
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_5_10_hardened.openrazer
+- linuxKernel.packages.linux_5_10_hardened.opensnitch-ebpf
+- linuxKernel.packages.linux_5_10_hardened.ply
+- linuxKernel.packages.linux_5_10_hardened.prl-tools
+- linuxKernel.packages.linux_5_10_hardened.rtl8188eus-aircrack
+- linuxKernel.packages.linux_5_10_hardened.rtl8189es
+- linuxKernel.packages.linux_5_10_hardened.rtl8189fs
+- linuxKernel.packages.linux_5_10_hardened.rtl8723ds
+- linuxKernel.packages.linux_5_10_hardened.rtl8812au
+- linuxKernel.packages.linux_5_10_hardened.rtl8814au
+- linuxKernel.packages.linux_5_10_hardened.rtl8821au
+- linuxKernel.packages.linux_5_10_hardened.rtl8821cu
+- linuxKernel.packages.linux_5_10_hardened.rtl88x2bu
+- linuxKernel.packages.linux_5_10_hardened.rtl88xxau-aircrack
+- linuxKernel.packages.linux_5_10_hardened.rtw88
+- linuxKernel.packages.linux_5_10_hardened.rtw89
+- linuxKernel.packages.linux_5_10_hardened.systemtap
+- linuxKernel.packages.linux_5_10_hardened.tmon
+- linuxKernel.packages.linux_5_10_hardened.trelay
+- linuxKernel.packages.linux_5_10_hardened.universal-pidff
+- linuxKernel.packages.linux_5_10_hardened.usbip
+- linuxKernel.packages.linux_5_10_hardened.v4l2loopback
+- linuxKernel.packages.linux_5_10_hardened.v4l2loopback.bin
+- linuxKernel.packages.linux_5_10_hardened.veikk-linux-driver
+- linuxKernel.packages.linux_5_10_hardened.vhba
+- linuxKernel.packages.linux_5_10_hardened.virtio_vmmci
+- linuxKernel.packages.linux_5_10_hardened.xpadneo
+- linuxKernel.packages.linux_5_10_hardened.zfs (linuxKernel.packages.linux_5_10_hardened.zfs_unstable)
+- linuxKernel.packages.linux_5_10_hardened.zfs_2_1
+- linuxKernel.packages.linux_5_15_hardened.acpi_call
+- linuxKernel.packages.linux_5_15_hardened.akvcam
+- linuxKernel.packages.linux_5_15_hardened.apfs
+- linuxKernel.packages.linux_5_15_hardened.ax99100
+- linuxKernel.packages.linux_5_15_hardened.batman_adv
+- linuxKernel.packages.linux_5_15_hardened.can-isotp
+- linuxKernel.packages.linux_5_15_hardened.ch9344
+- linuxKernel.packages.linux_5_15_hardened.cpupower
+- linuxKernel.packages.linux_5_15_hardened.cryptodev
+- linuxKernel.packages.linux_5_15_hardened.ddcci-driver
+- linuxKernel.packages.linux_5_15_hardened.dddvb
+- linuxKernel.packages.linux_5_15_hardened.deepin-anything-module
+- linuxKernel.packages.linux_5_15_hardened.digimend
+- linuxKernel.packages.linux_5_15_hardened.dpdk-kmods
+- linuxKernel.packages.linux_5_15_hardened.drbd
+- linuxKernel.packages.linux_5_15_hardened.ena
+- linuxKernel.packages.linux_5_15_hardened.evdi
+- linuxKernel.packages.linux_5_15_hardened.fanout
+- linuxKernel.packages.linux_5_15_hardened.fwts-efi-runtime
+- linuxKernel.packages.linux_5_15_hardened.gasket
+- linuxKernel.packages.linux_5_15_hardened.gcadapter-oc-kmod
+- linuxKernel.packages.linux_5_15_hardened.hid-ite8291r3
+- linuxKernel.packages.linux_5_15_hardened.hid-t150
+- linuxKernel.packages.linux_5_15_hardened.hid-tmff2
+- linuxKernel.packages.linux_5_15_hardened.hyperv-daemons.bin
+- linuxKernel.packages.linux_5_15_hardened.hyperv-daemons.lib
+- linuxKernel.packages.linux_5_15_hardened.ithc
+- linuxKernel.packages.linux_5_15_hardened.jool
+- linuxKernel.packages.linux_5_15_hardened.linux-gpib
+- linuxKernel.packages.linux_5_15_hardened.lkrg
+- linuxKernel.packages.linux_5_15_hardened.lttng-modules
+- linuxKernel.packages.linux_5_15_hardened.mba6x_bl
+- linuxKernel.packages.linux_5_15_hardened.mbp2018-bridge-drv
+- linuxKernel.packages.linux_5_15_hardened.mstflint_access
+- linuxKernel.packages.linux_5_15_hardened.nct6687d
+- linuxKernel.packages.linux_5_15_hardened.netatop
+- linuxKernel.packages.linux_5_15_hardened.nullfs
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_beta_open
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_production
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_production.bin
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_production_open
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_5_15_hardened.openrazer
+- linuxKernel.packages.linux_5_15_hardened.opensnitch-ebpf
+- linuxKernel.packages.linux_5_15_hardened.ply
+- linuxKernel.packages.linux_5_15_hardened.prl-tools
+- linuxKernel.packages.linux_5_15_hardened.r8168
+- linuxKernel.packages.linux_5_15_hardened.rtl8188eus-aircrack
+- linuxKernel.packages.linux_5_15_hardened.rtl8189es
+- linuxKernel.packages.linux_5_15_hardened.rtl8189fs
+- linuxKernel.packages.linux_5_15_hardened.rtl8723ds
+- linuxKernel.packages.linux_5_15_hardened.rtl8812au
+- linuxKernel.packages.linux_5_15_hardened.rtl8814au
+- linuxKernel.packages.linux_5_15_hardened.rtl8821au
+- linuxKernel.packages.linux_5_15_hardened.rtl8821cu
+- linuxKernel.packages.linux_5_15_hardened.rtl88x2bu
+- linuxKernel.packages.linux_5_15_hardened.rtl88xxau-aircrack
+- linuxKernel.packages.linux_5_15_hardened.rtw88
+- linuxKernel.packages.linux_5_15_hardened.rtw89
+- linuxKernel.packages.linux_5_15_hardened.systemtap
+- linuxKernel.packages.linux_5_15_hardened.tmon
+- linuxKernel.packages.linux_5_15_hardened.trelay
+- linuxKernel.packages.linux_5_15_hardened.universal-pidff
+- linuxKernel.packages.linux_5_15_hardened.usbip
+- linuxKernel.packages.linux_5_15_hardened.v4l2loopback
+- linuxKernel.packages.linux_5_15_hardened.v4l2loopback.bin
+- linuxKernel.packages.linux_5_15_hardened.veikk-linux-driver
+- linuxKernel.packages.linux_5_15_hardened.vhba
+- linuxKernel.packages.linux_5_15_hardened.virtio_vmmci
+- linuxKernel.packages.linux_5_15_hardened.xone
+- linuxKernel.packages.linux_5_15_hardened.xpadneo
+- linuxKernel.packages.linux_5_15_hardened.zfs (linuxKernel.packages.linux_5_15_hardened.zfs_unstable)
+- linuxKernel.packages.linux_5_15_hardened.zfs_2_1
+- linuxKernel.packages.linux_5_4_hardened.acpi_call
+- linuxKernel.packages.linux_5_4_hardened.akvcam
+- linuxKernel.packages.linux_5_4_hardened.apfs
+- linuxKernel.packages.linux_5_4_hardened.ax99100
+- linuxKernel.packages.linux_5_4_hardened.batman_adv
+- linuxKernel.packages.linux_5_4_hardened.can-isotp
+- linuxKernel.packages.linux_5_4_hardened.ch9344
+- linuxKernel.packages.linux_5_4_hardened.cpupower
+- linuxKernel.packages.linux_5_4_hardened.cryptodev
+- linuxKernel.packages.linux_5_4_hardened.ddcci-driver
+- linuxKernel.packages.linux_5_4_hardened.dddvb
+- linuxKernel.packages.linux_5_4_hardened.deepin-anything-module
+- linuxKernel.packages.linux_5_4_hardened.digimend
+- linuxKernel.packages.linux_5_4_hardened.dpdk-kmods
+- linuxKernel.packages.linux_5_4_hardened.drbd
+- linuxKernel.packages.linux_5_4_hardened.ena
+- linuxKernel.packages.linux_5_4_hardened.evdi
+- linuxKernel.packages.linux_5_4_hardened.fanout
+- linuxKernel.packages.linux_5_4_hardened.fwts-efi-runtime
+- linuxKernel.packages.linux_5_4_hardened.gcadapter-oc-kmod
+- linuxKernel.packages.linux_5_4_hardened.hid-t150
+- linuxKernel.packages.linux_5_4_hardened.hid-tmff2
+- linuxKernel.packages.linux_5_4_hardened.hyperv-daemons
+- linuxKernel.packages.linux_5_4_hardened.hyperv-daemons.bin
+- linuxKernel.packages.linux_5_4_hardened.hyperv-daemons.lib
+- linuxKernel.packages.linux_5_4_hardened.jool
+- linuxKernel.packages.linux_5_4_hardened.linux-gpib
+- linuxKernel.packages.linux_5_4_hardened.mba6x_bl
+- linuxKernel.packages.linux_5_4_hardened.mbp2018-bridge-drv
+- linuxKernel.packages.linux_5_4_hardened.mstflint_access
+- linuxKernel.packages.linux_5_4_hardened.mxu11x0
+- linuxKernel.packages.linux_5_4_hardened.nct6687d
+- linuxKernel.packages.linux_5_4_hardened.netatop
+- linuxKernel.packages.linux_5_4_hardened.nullfs
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_beta_open
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_legacy535
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_legacy535.bin
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_legacy535.firmware
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_production
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_production.bin
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_production_open
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_5_4_hardened.openrazer
+- linuxKernel.packages.linux_5_4_hardened.ply
+- linuxKernel.packages.linux_5_4_hardened.prl-tools
+- linuxKernel.packages.linux_5_4_hardened.r8125
+- linuxKernel.packages.linux_5_4_hardened.rtl8189es
+- linuxKernel.packages.linux_5_4_hardened.rtl8189fs
+- linuxKernel.packages.linux_5_4_hardened.rtl8723ds
+- linuxKernel.packages.linux_5_4_hardened.rtl8812au
+- linuxKernel.packages.linux_5_4_hardened.rtl8814au
+- linuxKernel.packages.linux_5_4_hardened.rtl8821au
+- linuxKernel.packages.linux_5_4_hardened.rtl8821cu
+- linuxKernel.packages.linux_5_4_hardened.rtl88x2bu
+- linuxKernel.packages.linux_5_4_hardened.rtl88xxau-aircrack
+- linuxKernel.packages.linux_5_4_hardened.rtw88
+- linuxKernel.packages.linux_5_4_hardened.systemtap
+- linuxKernel.packages.linux_5_4_hardened.tmon
+- linuxKernel.packages.linux_5_4_hardened.universal-pidff
+- linuxKernel.packages.linux_5_4_hardened.usbip
+- linuxKernel.packages.linux_5_4_hardened.v4l2loopback
+- linuxKernel.packages.linux_5_4_hardened.v4l2loopback.bin
+- linuxKernel.packages.linux_5_4_hardened.veikk-linux-driver
+- linuxKernel.packages.linux_5_4_hardened.vhba
+- linuxKernel.packages.linux_5_4_hardened.virtio_vmmci
+- linuxKernel.packages.linux_5_4_hardened.wireguard
+- linuxKernel.packages.linux_5_4_hardened.xpadneo
+- linuxKernel.packages.linux_5_4_hardened.zfs (linuxKernel.packages.linux_5_4_hardened.zfs_unstable)
+- linuxKernel.packages.linux_5_4_hardened.zfs_2_1
+- linuxKernel.packages.linux_6_1_hardened.acpi_call
+- linuxKernel.packages.linux_6_1_hardened.akvcam
+- linuxKernel.packages.linux_6_1_hardened.apfs
+- linuxKernel.packages.linux_6_1_hardened.ax99100
+- linuxKernel.packages.linux_6_1_hardened.batman_adv
+- linuxKernel.packages.linux_6_1_hardened.ch9344
+- linuxKernel.packages.linux_6_1_hardened.cpupower
+- linuxKernel.packages.linux_6_1_hardened.cryptodev
+- linuxKernel.packages.linux_6_1_hardened.ddcci-driver
+- linuxKernel.packages.linux_6_1_hardened.dddvb
+- linuxKernel.packages.linux_6_1_hardened.deepin-anything-module
+- linuxKernel.packages.linux_6_1_hardened.digimend
+- linuxKernel.packages.linux_6_1_hardened.dpdk-kmods
+- linuxKernel.packages.linux_6_1_hardened.drbd
+- linuxKernel.packages.linux_6_1_hardened.ena
+- linuxKernel.packages.linux_6_1_hardened.fanout
+- linuxKernel.packages.linux_6_1_hardened.framework-laptop-kmod
+- linuxKernel.packages.linux_6_1_hardened.fwts-efi-runtime
+- linuxKernel.packages.linux_6_1_hardened.gasket
+- linuxKernel.packages.linux_6_1_hardened.gcadapter-oc-kmod
+- linuxKernel.packages.linux_6_1_hardened.hid-ite8291r3
+- linuxKernel.packages.linux_6_1_hardened.hid-t150
+- linuxKernel.packages.linux_6_1_hardened.hid-tmff2
+- linuxKernel.packages.linux_6_1_hardened.hyperv-daemons.bin
+- linuxKernel.packages.linux_6_1_hardened.hyperv-daemons.lib
+- linuxKernel.packages.linux_6_1_hardened.ithc
+- linuxKernel.packages.linux_6_1_hardened.jool
+- linuxKernel.packages.linux_6_1_hardened.linux-gpib
+- linuxKernel.packages.linux_6_1_hardened.lttng-modules
+- linuxKernel.packages.linux_6_1_hardened.mstflint_access
+- linuxKernel.packages.linux_6_1_hardened.nct6687d
+- linuxKernel.packages.linux_6_1_hardened.netatop
+- linuxKernel.packages.linux_6_1_hardened.nullfs
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_legacy535
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_legacy535.bin
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_legacy535.firmware
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_production
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_production.bin
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_production_open
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_6_1_hardened.openrazer
+- linuxKernel.packages.linux_6_1_hardened.opensnitch-ebpf
+- linuxKernel.packages.linux_6_1_hardened.perf
+- linuxKernel.packages.linux_6_1_hardened.perf.debug
+- linuxKernel.packages.linux_6_1_hardened.ply
+- linuxKernel.packages.linux_6_1_hardened.prl-tools
+- linuxKernel.packages.linux_6_1_hardened.r8168
+- linuxKernel.packages.linux_6_1_hardened.rtl8188eus-aircrack
+- linuxKernel.packages.linux_6_1_hardened.rtl8189es
+- linuxKernel.packages.linux_6_1_hardened.rtl8189fs
+- linuxKernel.packages.linux_6_1_hardened.rtl8723ds
+- linuxKernel.packages.linux_6_1_hardened.rtl8812au
+- linuxKernel.packages.linux_6_1_hardened.rtl8814au
+- linuxKernel.packages.linux_6_1_hardened.rtl8821au
+- linuxKernel.packages.linux_6_1_hardened.rtl8821cu
+- linuxKernel.packages.linux_6_1_hardened.rtl88x2bu
+- linuxKernel.packages.linux_6_1_hardened.rtl88xxau-aircrack
+- linuxKernel.packages.linux_6_1_hardened.rtw88
+- linuxKernel.packages.linux_6_1_hardened.systemtap
+- linuxKernel.packages.linux_6_1_hardened.tmon
+- linuxKernel.packages.linux_6_1_hardened.trelay
+- linuxKernel.packages.linux_6_1_hardened.universal-pidff
+- linuxKernel.packages.linux_6_1_hardened.usbip
+- linuxKernel.packages.linux_6_1_hardened.v4l2loopback
+- linuxKernel.packages.linux_6_1_hardened.v4l2loopback.bin
+- linuxKernel.packages.linux_6_1_hardened.veikk-linux-driver
+- linuxKernel.packages.linux_6_1_hardened.vhba
+- linuxKernel.packages.linux_6_1_hardened.virtio_vmmci
+- linuxKernel.packages.linux_6_1_hardened.xone
+- linuxKernel.packages.linux_6_1_hardened.xpadneo
+- linuxKernel.packages.linux_6_1_hardened.zfs (linuxKernel.packages.linux_6_1_hardened.zfs_unstable)
+- linuxKernel.packages.linux_6_1_hardened.zfs_2_1
+- linuxKernel.packages.linux_hardened.acpi_call (linuxKernel.packages.linux_6_6_hardened.acpi_call)
+- linuxKernel.packages.linux_hardened.akvcam (linuxKernel.packages.linux_6_6_hardened.akvcam)
+- linuxKernel.packages.linux_hardened.apfs (linuxKernel.packages.linux_6_6_hardened.apfs)
+- linuxKernel.packages.linux_hardened.ax99100 (linuxKernel.packages.linux_6_6_hardened.ax99100)
+- linuxKernel.packages.linux_hardened.batman_adv (linuxKernel.packages.linux_6_6_hardened.batman_adv)
+- linuxKernel.packages.linux_hardened.ch9344 (linuxKernel.packages.linux_6_6_hardened.ch9344)
+- linuxKernel.packages.linux_hardened.cpupower (linuxKernel.packages.linux_6_6_hardened.cpupower)
+- linuxKernel.packages.linux_hardened.cryptodev (linuxKernel.packages.linux_6_6_hardened.cryptodev)
+- linuxKernel.packages.linux_hardened.ddcci-driver (linuxKernel.packages.linux_6_6_hardened.ddcci-driver)
+- linuxKernel.packages.linux_hardened.deepin-anything-module (linuxKernel.packages.linux_6_6_hardened.deepin-anything-module)
+- linuxKernel.packages.linux_hardened.digimend (linuxKernel.packages.linux_6_6_hardened.digimend)
+- linuxKernel.packages.linux_hardened.dpdk-kmods (linuxKernel.packages.linux_6_6_hardened.dpdk-kmods)
+- linuxKernel.packages.linux_hardened.drbd (linuxKernel.packages.linux_6_6_hardened.drbd)
+- linuxKernel.packages.linux_hardened.ena (linuxKernel.packages.linux_6_6_hardened.ena)
+- linuxKernel.packages.linux_hardened.evdi (linuxKernel.packages.linux_6_6_hardened.evdi)
+- linuxKernel.packages.linux_hardened.fanout (linuxKernel.packages.linux_6_6_hardened.fanout)
+- linuxKernel.packages.linux_hardened.framework-laptop-kmod (linuxKernel.packages.linux_6_6_hardened.framework-laptop-kmod)
+- linuxKernel.packages.linux_hardened.fwts-efi-runtime (linuxKernel.packages.linux_6_6_hardened.fwts-efi-runtime)
+- linuxKernel.packages.linux_hardened.gasket (linuxKernel.packages.linux_6_6_hardened.gasket)
+- linuxKernel.packages.linux_hardened.gcadapter-oc-kmod (linuxKernel.packages.linux_6_6_hardened.gcadapter-oc-kmod)
+- linuxKernel.packages.linux_hardened.hid-ite8291r3 (linuxKernel.packages.linux_6_6_hardened.hid-ite8291r3)
+- linuxKernel.packages.linux_hardened.hid-t150 (linuxKernel.packages.linux_6_6_hardened.hid-t150)
+- linuxKernel.packages.linux_hardened.hid-tmff2 (linuxKernel.packages.linux_6_6_hardened.hid-tmff2)
+- linuxKernel.packages.linux_hardened.hyperv-daemons.bin (linuxKernel.packages.linux_6_6_hardened.hyperv-daemons.bin)
+- linuxKernel.packages.linux_hardened.hyperv-daemons.lib (linuxKernel.packages.linux_6_6_hardened.hyperv-daemons.lib)
+- linuxKernel.packages.linux_hardened.ithc (linuxKernel.packages.linux_6_6_hardened.ithc)
+- linuxKernel.packages.linux_hardened.jool (linuxKernel.packages.linux_6_6_hardened.jool)
+- linuxKernel.packages.linux_hardened.linux-gpib (linuxKernel.packages.linux_6_6_hardened.linux-gpib)
+- linuxKernel.packages.linux_hardened.lttng-modules (linuxKernel.packages.linux_6_6_hardened.lttng-modules)
+- linuxKernel.packages.linux_hardened.mstflint_access (linuxKernel.packages.linux_6_6_hardened.mstflint_access)
+- linuxKernel.packages.linux_hardened.nct6687d (linuxKernel.packages.linux_6_6_hardened.nct6687d)
+- linuxKernel.packages.linux_hardened.netatop (linuxKernel.packages.linux_6_6_hardened.netatop)
+- linuxKernel.packages.linux_hardened.nullfs (linuxKernel.packages.linux_6_6_hardened.nullfs)
+- linuxKernel.packages.linux_hardened.nvidia_x11 (linuxKernel.packages.linux_6_6_hardened.nvidia_x11)
+- linuxKernel.packages.linux_hardened.nvidia_x11.bin (linuxKernel.packages.linux_6_6_hardened.nvidia_x11.bin)
+- linuxKernel.packages.linux_hardened.nvidia_x11.firmware (linuxKernel.packages.linux_6_6_hardened.nvidia_x11.firmware)
+- linuxKernel.packages.linux_hardened.nvidia_x11_beta_open (linuxKernel.packages.linux_6_6_hardened.nvidia_x11_beta_open)
+- linuxKernel.packages.linux_hardened.nvidia_x11_legacy535 (linuxKernel.packages.linux_6_6_hardened.nvidia_x11_legacy535)
+- linuxKernel.packages.linux_hardened.nvidia_x11_legacy535.bin (linuxKernel.packages.linux_6_6_hardened.nvidia_x11_legacy535.bin)
+- linuxKernel.packages.linux_hardened.nvidia_x11_legacy535.firmware (linuxKernel.packages.linux_6_6_hardened.nvidia_x11_legacy535.firmware)
+- linuxKernel.packages.linux_hardened.nvidia_x11_production (linuxKernel.packages.linux_6_6_hardened.nvidia_x11_production)
+- linuxKernel.packages.linux_hardened.nvidia_x11_production.bin (linuxKernel.packages.linux_6_6_hardened.nvidia_x11_production.bin)
+- linuxKernel.packages.linux_hardened.nvidia_x11_production.firmware (linuxKernel.packages.linux_6_6_hardened.nvidia_x11_production.firmware)
+- linuxKernel.packages.linux_hardened.nvidia_x11_production_open (linuxKernel.packages.linux_6_6_hardened.nvidia_x11_production_open)
+- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_6_6_hardened.nvidia_x11_vulkan_beta_open)
+- linuxKernel.packages.linux_hardened.openrazer (linuxKernel.packages.linux_6_6_hardened.openrazer)
+- linuxKernel.packages.linux_hardened.opensnitch-ebpf (linuxKernel.packages.linux_6_6_hardened.opensnitch-ebpf)
+- linuxKernel.packages.linux_hardened.perf (linuxKernel.packages.linux_6_6_hardened.perf)
+- linuxKernel.packages.linux_hardened.perf.debug (linuxKernel.packages.linux_6_6_hardened.perf.debug)
+- linuxKernel.packages.linux_hardened.ply (linuxKernel.packages.linux_6_6_hardened.ply)
+- linuxKernel.packages.linux_hardened.prl-tools (linuxKernel.packages.linux_6_6_hardened.prl-tools)
+- linuxKernel.packages.linux_hardened.r8168 (linuxKernel.packages.linux_6_6_hardened.r8168)
+- linuxKernel.packages.linux_hardened.rtl8188eus-aircrack (linuxKernel.packages.linux_6_6_hardened.rtl8188eus-aircrack)
+- linuxKernel.packages.linux_hardened.rtl8189es (linuxKernel.packages.linux_6_6_hardened.rtl8189es)
+- linuxKernel.packages.linux_hardened.rtl8189fs (linuxKernel.packages.linux_6_6_hardened.rtl8189fs)
+- linuxKernel.packages.linux_hardened.rtl8723ds (linuxKernel.packages.linux_6_6_hardened.rtl8723ds)
+- linuxKernel.packages.linux_hardened.rtl8812au (linuxKernel.packages.linux_6_6_hardened.rtl8812au)
+- linuxKernel.packages.linux_hardened.rtl8814au (linuxKernel.packages.linux_6_6_hardened.rtl8814au)
+- linuxKernel.packages.linux_hardened.rtl8821au (linuxKernel.packages.linux_6_6_hardened.rtl8821au)
+- linuxKernel.packages.linux_hardened.rtl8821cu (linuxKernel.packages.linux_6_6_hardened.rtl8821cu)
+- linuxKernel.packages.linux_hardened.rtl88x2bu (linuxKernel.packages.linux_6_6_hardened.rtl88x2bu)
+- linuxKernel.packages.linux_hardened.rtl88xxau-aircrack (linuxKernel.packages.linux_6_6_hardened.rtl88xxau-aircrack)
+- linuxKernel.packages.linux_hardened.rtw88 (linuxKernel.packages.linux_6_6_hardened.rtw88)
+- linuxKernel.packages.linux_hardened.systemtap (linuxKernel.packages.linux_6_6_hardened.systemtap)
+- linuxKernel.packages.linux_hardened.tmon (linuxKernel.packages.linux_6_6_hardened.tmon)
+- linuxKernel.packages.linux_hardened.trelay (linuxKernel.packages.linux_6_6_hardened.trelay)
+- linuxKernel.packages.linux_hardened.universal-pidff (linuxKernel.packages.linux_6_6_hardened.universal-pidff)
+- linuxKernel.packages.linux_hardened.usbip (linuxKernel.packages.linux_6_6_hardened.usbip)
+- linuxKernel.packages.linux_hardened.v4l2loopback (linuxKernel.packages.linux_6_6_hardened.v4l2loopback)
+- linuxKernel.packages.linux_hardened.v4l2loopback.bin (linuxKernel.packages.linux_6_6_hardened.v4l2loopback.bin)
+- linuxKernel.packages.linux_hardened.veikk-linux-driver (linuxKernel.packages.linux_6_6_hardened.veikk-linux-driver)
+- linuxKernel.packages.linux_hardened.vhba (linuxKernel.packages.linux_6_6_hardened.vhba)
+- linuxKernel.packages.linux_hardened.virtio_vmmci (linuxKernel.packages.linux_6_6_hardened.virtio_vmmci)
+- linuxKernel.packages.linux_hardened.xone (linuxKernel.packages.linux_6_6_hardened.xone)
+- linuxKernel.packages.linux_hardened.xpadneo (linuxKernel.packages.linux_6_6_hardened.xpadneo)
+- linuxKernel.packages.linux_hardened.zfs (linuxKernel.packages.linux_6_6_hardened.zfs ,linuxKernel.packages.linux_hardened.zfs_unstable)
+- linuxKernel.packages.linux_hardened.zfs_2_1 (linuxKernel.packages.linux_6_6_hardened.zfs_2_1)
+
+Not sure which of these are regressions; I’ll try on `x86_64-linux`.

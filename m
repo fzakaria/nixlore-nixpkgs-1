@@ -1,27 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: add upgrade guide for bumping nix versions
-Date: Sun, 22 Sep 2024 16:09:56 +0000
-Message-ID: <343731.rc1770586271@nixpkgs.nixlore.dev>
-In-Reply-To: <343731.rc1770584467@nixpkgs.nixlore.dev>
-References: <343731@nixpkgs.nixlore.dev> <343731.rc1770584467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Hardened Kernel updates for 2024-09-22
+Date: Sun, 22 Sep 2024 16:10:02 +0000
+Message-ID: <343751.r2320882662@nixpkgs.nixlore.dev>
+In-Reply-To: <343751@nixpkgs.nixlore.dev>
+References: <343751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343731#discussion_r1770586271
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343751#pullrequestreview-2320882662
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/README.md b/pkgs/tools/package-management/nix/README.md
-> @@ -0,0 +1,34 @@
-> [...]
-> +
-> +To build all dependent packages, use:
-> +
-> +```
-> +nix-review pr <your-pull-request>
-> +```
-> +
-> +And to build all important NixOS tests, run:
+Changes requested.
 
-Yeah, installer in general
+This includes updates to hardened kernels we don't support anymore (6.8/...). These should go IMHO.

@@ -1,20 +1,19 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "Dyf-Tfh" <Dyf-Tfh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: klipper-firmware
-Date: Sun, 22 Sep 2024 18:04:26 +0000
-Message-ID: <343512.c2366897541@nixpkgs.nixlore.dev>
+Date: Sun, 22 Sep 2024 18:36:46 +0000
+Message-ID: <343512.c2366910164@nixpkgs.nixlore.dev>
 In-Reply-To: <343512@nixpkgs.nixlore.dev>
 References: <343512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343512#issuecomment-2366897541
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343512#issuecomment-2366910164
+X-GitHub-Login: Dyf-Tfh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-cp: cannot stat '/home/nicolas/printer_conf/avr.cfg': No such file or directory
-```
-Ohh... You probably use flakes and git, right?
+No i only recently started nixos and i haven’t delved into flakes yet. 
 
-Then stage the config.
+Sorry for the inconveniance but i don’t really understand what do you mean by staging the config.
+
+Is this about the firmware config file ?

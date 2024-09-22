@@ -1,52 +1,143 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nbqa: add passthru.withTools
-Date: Sun, 22 Sep 2024 01:44:00 +0000
-Message-ID: <343632@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python312Packages.blacken-docs: move from top-level
+Date: Sun, 22 Sep 2024 01:44:01 +0000
+Message-ID: <343632.patch.8a242099b860@nixpkgs.nixlore.dev>
+In-Reply-To: <343632@nixpkgs.nixlore.dev>
+References: <343632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343632/commits/8a242099b8601f5c0c11a45bcf935fac3276f685
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-You can now do fancy things like
-
-    (nbqa.override { python3 = python311; }).withTools (ps: [ ps.black ])
-
-I didn't apply nixfmt for now in order to keep the diff minimal. Any suggestion for making both happen?
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+We need it as a Python module for nbqa.
 ---
+ .../python-modules/blacken-docs/default.nix   | 42 +++++++++++++++++++
+ pkgs/tools/misc/blacken-docs/default.nix      | 39 -----------------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ pkgs/top-level/python-packages.nix            |  2 +
+ 4 files changed, 45 insertions(+), 40 deletions(-)
+ create mode 100644 pkgs/development/python-modules/blacken-docs/default.nix
+ delete mode 100644 pkgs/tools/misc/blacken-docs/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343632
-base-commit: c93724d2e691d77a97ba7cdc6ef6279f86b3921d
+diff --git a/pkgs/development/python-modules/blacken-docs/default.nix b/pkgs/development/python-modules/blacken-docs/default.nix
+new file mode 100644
+index 000000000000..7370471c2604
+--- /dev/null
++++ b/pkgs/development/python-modules/blacken-docs/default.nix
+@@ -0,0 +1,42 @@
++{
++  black,
++  buildPythonPackage,
++  fetchFromGitHub,
++  lib,
++  pytestCheckHook,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "blacken-docs";
++  version = "1.15.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "adamchainz";
++    repo = "blacken-docs";
++    rev = version;
++    hash = "sha256-3FGuFOAHCcybPwujWlh58NWtuF5CebaKTgBWgCGpSL8=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    black
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/adamchainz/blacken-docs";
++    changelog = "https://github.com/adamchainz/blacken-docs/blob/${src.rev}/CHANGELOG.rst";
++    description = "Run Black on Python code blocks in documentation files";
++    license = licenses.mit;
++    maintainers = with maintainers; [ l0b0 ];
++    mainProgram = "blacken-docs";
++  };
++}
+diff --git a/pkgs/tools/misc/blacken-docs/default.nix b/pkgs/tools/misc/blacken-docs/default.nix
+deleted file mode 100644
+index 434f684b78d2..000000000000
+--- a/pkgs/tools/misc/blacken-docs/default.nix
++++ /dev/null
+@@ -1,39 +0,0 @@
+-{ black
+-, fetchFromGitHub
+-, lib
+-, python3
+-}:
+-python3.pkgs.buildPythonApplication rec {
+-  pname = "blacken-docs";
+-  version = "1.15.0";
+-  format = "pyproject";
+-
+-  src = fetchFromGitHub {
+-    owner = "adamchainz";
+-    repo = "blacken-docs";
+-    rev = version;
+-    hash = "sha256-3FGuFOAHCcybPwujWlh58NWtuF5CebaKTgBWgCGpSL8=";
+-  };
+-
+-  nativeBuildInputs = [
+-    python3.pkgs.setuptools
+-  ];
+-
+-  propagatedBuildInputs = [
+-    black
+-  ];
+-
+-  nativeCheckInputs = [
+-    black
+-    python3.pkgs.pytestCheckHook
+-  ];
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/adamchainz/blacken-docs";
+-    changelog = "https://github.com/adamchainz/blacken-docs/blob/${src.rev}/CHANGELOG.rst";
+-    description = "Run Black on Python code blocks in documentation files";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ l0b0 ];
+-    mainProgram = "blacken-docs";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c874ee7429e3..cce8fa3b248f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6605,7 +6605,7 @@ with pkgs;
+ 
+   bbin = callPackage ../development/tools/bbin { };
+ 
+-  blacken-docs = callPackage ../tools/misc/blacken-docs { };
++  blacken-docs = with python3Packages; toPythonApplication blacken-docs;
+ 
+   bore = callPackage ../tools/networking/bore {
+     inherit (darwin) Libsystem;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 74cb990650ae..62bcc9a550c7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1667,6 +1667,8 @@ self: super: with self; {
+ 
+   black = callPackage ../development/python-modules/black { };
+ 
++  blacken-docs = callPackage ../development/python-modules/blacken-docs { };
++
+   blackjax = callPackage ../development/python-modules/blackjax { };
+ 
+   black-macchiato = callPackage ../development/python-modules/black-macchiato { };

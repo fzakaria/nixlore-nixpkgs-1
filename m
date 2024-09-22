@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "LongerHV" <LongerHV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wit-bindgen: 0.31.0 -> 0.32.0
-Date: Sun, 22 Sep 2024 11:32:03 +0000
-Message-ID: <343688.c2366738588@nixpkgs.nixlore.dev>
-In-Reply-To: <343688@nixpkgs.nixlore.dev>
-References: <343688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-polaris: 9.3.0 -> 9.4.0
+Date: Sun, 22 Sep 2024 11:35:39 +0000
+Message-ID: <343691.r2320829988@nixpkgs.nixlore.dev>
+In-Reply-To: <343691@nixpkgs.nixlore.dev>
+References: <343691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343688#issuecomment-2366738588
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343691#pullrequestreview-2320829988
+X-GitHub-Login: LongerHV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: LongerHV <LongerHV@users.noreply.github.com>

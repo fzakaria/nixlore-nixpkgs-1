@@ -1,15 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] depthai-core: init at 2.28.0
-Date: Sun, 22 Sep 2024 03:02:27 +0000
-Message-ID: <343281.c2365433619@nixpkgs.nixlore.dev>
-In-Reply-To: <343281@nixpkgs.nixlore.dev>
-References: <343281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifont: 15.1.05 -> 16.0.01
+Date: Sun, 22 Sep 2024 06:17:57 +0000
+Message-ID: <343446.merged.1726985877@nixpkgs.nixlore.dev>
+In-Reply-To: <343446@nixpkgs.nixlore.dev>
+References: <343446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343281#issuecomment-2365433619
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343446
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @tmayoff
+Merged into master as e34b70e077c86cd3deffcec80b72eca31e9ae96e.

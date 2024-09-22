@@ -1,51 +1,79 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu C." <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] fix neovim tests
-Date: Sun, 22 Sep 2024 17:44:17 +0000
-Message-ID: <343769@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] neovim.tests.nvim_with_ftplugin: fix the test
+Date: Sun, 22 Sep 2024 17:44:18 +0000
+Message-ID: <343769.patch.1136ea818720@nixpkgs.nixlore.dev>
+In-Reply-To: <343769@nixpkgs.nixlore.dev>
+References: <343769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343769/commits/1136ea818720becd1b1c6e67008d1273ba251469
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **neovim.tests.nvim_with_ftplugin: fix the test**
-- **neovim.tests.can_require_transitive_deps: fix running**
-- **neovim.tests: minor improvements**
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+my previous "fix" broke the test, this restores it.
 ---
+ .../editors/neovim/tests/default.nix          | 32 +++++++++++--------
+ 1 file changed, 18 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343769
-base-commit: ef54fc5394f96cd58690d81adf7371d20480cd73
+diff --git a/pkgs/applications/editors/neovim/tests/default.nix b/pkgs/applications/editors/neovim/tests/default.nix
+index 9152d93c1544..15a2711015d2 100644
+--- a/pkgs/applications/editors/neovim/tests/default.nix
++++ b/pkgs/applications/editors/neovim/tests/default.nix
+@@ -65,15 +65,6 @@ let
+     sha256 = "1ykcvyx82nhdq167kbnpgwkgjib8ii7c92y3427v986n2s5lsskc";
+   };
+ 
+-  # this plugin checks that it's ftplugin/vim.tex is loaded before $VIMRUNTIME/ftplugin/vim.tex
+-  # $VIMRUNTIME/ftplugin/vim.tex sources $VIMRUNTIME/ftplugin/initex.vim which sets b:did_ftplugin
+-  # we save b:did_ftplugin's value in a `plugin_was_loaded_too_late` file
+-  texFtplugin = (pkgs.runCommandLocal "tex-ftplugin" {} ''
+-    mkdir -p $out/ftplugin
+-    echo 'call system("echo ". exists("b:did_ftplugin") . " > plugin_was_loaded_too_late")' >> $out/ftplugin/tex.vim
+-    echo ':q!' >> $out/ftplugin/tex.vim
+-  '') // { pname = "test-ftplugin"; };
+-
+   # neovim-drv must be a wrapped neovim
+   runTest = neovim-drv: buildCommand:
+     runCommandLocal "test-${neovim-drv.name}" ({
+@@ -139,10 +130,21 @@ rec {
+ 
+   run_nvim_with_plug = runTest nvim_with_plug ''
+     export HOME=$TMPDIR
+-    ${nvim_with_plug}/bin/nvim -i NONE -c 'color base16-tomorrow-night'  +quit! -e
++    ${nvim_with_plug}/bin/nvim -V3log.txt -i NONE -c 'color base16-tomorrow-night'  +quit! -e
+   '';
+ 
+-  nvim_with_ftplugin = neovim.override {
++  nvim_with_ftplugin = let
++    # this plugin checks that it's ftplugin/vim.tex is loaded before $VIMRUNTIME/ftplugin/vim.tex
++    # $VIMRUNTIME/ftplugin/vim.tex sources $VIMRUNTIME/ftplugin/initex.vim which sets b:did_ftplugin
++    # we save b:did_ftplugin's value in a `plugin_was_loaded_too_late` file
++    texFtplugin = (pkgs.runCommandLocal "tex-ftplugin" {} ''
++      mkdir -p $out/ftplugin
++      echo 'call system("echo ". exists("b:did_ftplugin") . " > plugin_was_loaded_too_late")' >> $out/ftplugin/tex.vim
++      echo ':q!' >> $out/ftplugin/tex.vim
++    '') // { pname = "test-ftplugin"; };
++    in
++
++    neovim.override {
+     extraName = "-with-ftplugin";
+     configure.packages.plugins = {
+       start = [
+@@ -157,10 +159,12 @@ rec {
+     export HOME=$TMPDIR
+     echo '\documentclass{article}' > main.tex
+ 
+-    ${nvim_with_ftplugin}/bin/nvim main.tex -c "set ft?" -c quit
++    ${nvim_with_ftplugin}/bin/nvim -i NONE -V3log.txt main.tex -c "set ft?" -c quit
+     ls -l $TMPDIR
+-    # if the file exists, then our plugin has been loaded instead of neovim's
+-    [ ! -f plugin_was_loaded_too_late ]
++    # check the saved value b:did_ftplugin then our plugin has been loaded instead of neovim's
++    result="$(cat plugin_was_loaded_too_late)"
++    echo $result
++    [ "$result" = 0 ]
+   '';
+ 
+ 

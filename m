@@ -1,17 +1,36 @@
-From: "fangpenlin" <fangpenlin@users.noreply.github.com>
+From: "AchmadFathoni" <AchmadFathoni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.beanhub-import: 1.0.1 -> 1.0.3
-Date: Sun, 22 Sep 2024 02:26:12 +0000
-Message-ID: <343633.r2319957945@nixpkgs.nixlore.dev>
-In-Reply-To: <343633@nixpkgs.nixlore.dev>
-References: <343633@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_asusctl_6.0.9_=E2=86=92_6.0.12?=
+Date: Sun, 22 Sep 2024 02:27:26 +0000
+Message-ID: <343635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343633#pullrequestreview-2319957945
-X-GitHub-Login: fangpenlin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343635
+X-GitHub-Login: AchmadFathoni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+- Package name: asusctl
+- Latest released version: 6.0.12
 
-Reviewed-by: fangpenlin <fangpenlin@users.noreply.github.com>
+- Current version on the unstable channel: 6.0.9
+- Current version on the stable/release channel: 6.0.9
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@K900 @aacebedo
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/343635

@@ -1,24 +1,23 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: bitwarden-cli
-Date: Sun, 22 Sep 2024 10:13:25 +0000
-Message-ID: <339576.c2366563236@nixpkgs.nixlore.dev>
-In-Reply-To: <339576@nixpkgs.nixlore.dev>
-References: <339576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] OpenSSL maintenance 2024/09
+Date: Sun, 22 Sep 2024 19:01:48 +0000
+Message-ID: <339614.c2366918544@nixpkgs.nixlore.dev>
+In-Reply-To: <339614@nixpkgs.nixlore.dev>
+References: <339614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339576#issuecomment-2366563236
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339614#issuecomment-2366918544
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While [bitwarden-cli 2024.9.0](https://github.com/bitwarden/clients/releases/tag/cli-v2024.9.0) has been released recently, updating the nixpkgs to that version unfortunately does not fix the build issue.
-
-Looking at the error message it seems that `perl` is missing form the dependencies and alas adding `perl` to the `nativeBuildInputs` fixes the build error described above.
-
-Regrettably another build issue surfaces when building on `aarch64-darwin`
+Bisect says 7932bf565673e9192a18dcc4f23ad1c69644e437 `openssl: set default to openssl_3_3` broke `mumble` in staging as:
 
 ```
-> npm error fatal error: /nix/store/6hkvz0l4pwbmas1ccsykcyncrjk2xn2h-cctools-1010.6/bin/lipo: /private/tmp/nix-build-bitwarden-cli-2024.9.0.drv-0/validation-043e26/validation-x86_64.out and /private/tmp/nix-build-bitwarden-cli-2024.9.0.drv-0/validation-e29541/validation-arm64.out have the same architectures (arm64) and can't be in the same fat output file
-> npm error clang-16: error: lipo command failed with exit code 1 (use -v to see invocation)
+$ nix build --no-link github:NixOS/nixpkgs/staging#mumble -L
+...
+mumble> [ 97%] Built target mumble_autogen
+mumble> make[2]: *** No rule to make target '/nix/store/kdazpap3bnl355f3nv7p01dpwad8c90w-openssl-3.3.2-dev/lib/libcrypto.so', needed by 'mumble'.  Stop.
+mumble> make[2]: *** Waiting for unfinished jobs....
 ```

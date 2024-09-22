@@ -1,20 +1,24 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moonlight-qt: 6.0.1 -> 6.1.0
-Date: Sun, 22 Sep 2024 14:55:48 +0000
-Message-ID: <343717.c2366825901@nixpkgs.nixlore.dev>
-In-Reply-To: <343717@nixpkgs.nixlore.dev>
-References: <343717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wl-gammarelay-applet: init at 0.1.4
+Date: Sun, 22 Sep 2024 14:56:07 +0000
+Message-ID: <343679.r2320871172@nixpkgs.nixlore.dev>
+In-Reply-To: <343679@nixpkgs.nixlore.dev>
+References: <343679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343717#issuecomment-2366825901
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343679#pullrequestreview-2320871172
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Result of `nixpkgs-review pr 343717` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-> 1 package failed to build:
-> 
->     * moonlight-qt
+Approved.
 
-Fixed by using patch from https://github.com/moonlight-stream/moonlight-qt/pull/1413
+Great! now please:
+
+1. make sure it still works.
+2. squash your commits into two:
+  maintainers: add lgbishop
+  wl-gammarelay-applet: init at 0.1.4
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

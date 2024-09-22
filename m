@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pipet: init at 0.2.1
-Date: Sun, 22 Sep 2024 16:14:00 +0000
-Message-ID: <343724.merged.1727021640@nixpkgs.nixlore.dev>
-In-Reply-To: <343724@nixpkgs.nixlore.dev>
-References: <343724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Hardened Kernel updates for 2024-09-22
+Date: Sun, 22 Sep 2024 16:14:25 +0000
+Message-ID: <343751.c2366856670@nixpkgs.nixlore.dev>
+In-Reply-To: <343751@nixpkgs.nixlore.dev>
+References: <343751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343724
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343751#issuecomment-2366856670
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c57e54a42fb7220753d7f6978098c95f3d94a0b0.
+The unsupported kernels need removing from `kernels-org.json`; looks like that’s been forgotten a few times.

@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "rcambrj" <rcambrj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sing-box: test distribution specific features
-Date: Sun, 22 Sep 2024 14:48:26 +0000
-Message-ID: <343641.c2366823891@nixpkgs.nixlore.dev>
-In-Reply-To: <343641@nixpkgs.nixlore.dev>
-References: <343641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] also restart dex if the environment file changes
+Date: Sun, 22 Sep 2024 14:48:42 +0000
+Message-ID: <343733.closed.1727016522@nixpkgs.nixlore.dev>
+In-Reply-To: <343733@nixpkgs.nixlore.dev>
+References: <343733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343641#issuecomment-2366823891
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343733
+X-GitHub-Login: rcambrj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How about including the tun, dns (fakeip), wireguard system interface, and tproxy?
-
-That would be great, especially tproxy!
+Closed without merging.

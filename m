@@ -1,41 +1,27 @@
-From: "SohamG" <SohamG@users.noreply.github.com>
+From: "claes" <claes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: How do I add a new tree sitter grammar
-Date: Sun, 22 Sep 2024 18:39:51 +0000
-Message-ID: <343758.c2366911745@nixpkgs.nixlore.dev>
-In-Reply-To: <343758@nixpkgs.nixlore.dev>
-References: <343758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatpak: Don't propagate $TZDIR into sandbox
+Date: Sun, 22 Sep 2024 18:42:40 +0000
+Message-ID: <343704.rc1770612034@nixpkgs.nixlore.dev>
+In-Reply-To: <343704.rc1770605734@nixpkgs.nixlore.dev>
+References: <343704@nixpkgs.nixlore.dev> <343704.rc1770605734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343758#issuecomment-2366911745
-X-GitHub-Login: SohamG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343704#discussion_r1770612034
+X-GitHub-Login: claes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I skimmed the updater python script and I am relatively sure it only
-supports pulling from github based repos. My original intention before
-filing this issue was to  see if it was easy enough to add a new
-grammar, but it happens to be that the community of that language is
-github-averse (hare-lang which is mostly on sourcehut or personal
-repos).
+> diff --git a/pkgs/by-name/fl/flatpak/unset-env-vars.patch b/pkgs/by-name/fl/flatpak/unset-env-vars.patch
+> @@ -1,12 +1,12 @@
+> [...]
+>  +++ b/common/flatpak-run.c
+> -@@ -571,6 +571,7 @@ static const ExportData default_exports[] = {
+> +@@ -571,6 +571,8 @@ static const ExportData default_exports[] = {
+>     {"XKB_CONFIG_ROOT", NULL},
+>     {"GIO_EXTRA_MODULES", NULL},
+>     {"GDK_BACKEND", NULL},
+>  +  {"GDK_PIXBUF_MODULE_FILE", NULL},
+> ++  {"TZDIR", NULL},
 
-Since it doesn't fit my use case I probably won't be playing with this
-soon, and I don't want to write docs for something I haven't used.
-Perhaps the wider issue is to allow grammars to be added as full
-derivations rather than JSON inputs to a python script. Maybe a
-`stdenv.mkTreesitGrammar` needs to exist.
-
-On Sun, Sep 22, 2024 at 1:21 PM Matthieu Coudron
-***@***.***> wrote:
->
-> I think you just need to add the repo you are interested in to pkgs/development/tools/parsing/tree-sitter/update.nix. An easy way to find out is to see how previous users have done. Look into past PRs, search git log for tree sitter grammar additions and so on
->
-> —
-> Reply to this email directly, view it on GitHub, or unsubscribe.
-> You are receiving this because you authored the thread.Message ID: ***@***.***>
-
-
-
--- 
-Soham Gumaste
-***@***.***
+It is my understanding it will go into the 1.15.X releases until 1.16 is released, which is when both this and the patches can be removed. Until then I think this works fine. It fixes the problem

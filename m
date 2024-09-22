@@ -1,15 +1,17 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "Schweber" <Schweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manifold: 2.5.1-unstable-2024-09-06 -> 2.5.1-unstable-2024-09-15
-Date: Sun, 22 Sep 2024 17:27:00 +0000
-Message-ID: <342211.c2366883108@nixpkgs.nixlore.dev>
-In-Reply-To: <342211@nixpkgs.nixlore.dev>
-References: <342211@nixpkgs.nixlore.dev>
+Subject: Re: nixos/qt: `qt.platformTheme = "gtk2";` breaks qt6 programs (`pcmanfm-qt`, `telegram-desktop` and `keepassxc`) in a pure wayland environment
+Date: Sun, 22 Sep 2024 17:32:34 +0000
+Message-ID: <342115.c2366884753@nixpkgs.nixlore.dev>
+In-Reply-To: <342115@nixpkgs.nixlore.dev>
+References: <342115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342211#issuecomment-2366883108
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342115#issuecomment-2366884753
+X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs merge. @wegank you merged the last time an update to this library, so adding you.
+@misterio77 I suspect that `qt6gtk2` might play a role in that.
+
+Also pinging @thiagokokada @Scrumplex @linsui because you commited to the module recently

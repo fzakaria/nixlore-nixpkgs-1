@@ -1,34 +1,27 @@
-From: "h7x4" <h7x4@nani.wtf>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 64/64] nixos/rutorrent: tmpfiles.rules -> tmpfiles.settings
-Date: Sun, 22 Sep 2024 20:20:21 +0000
-Message-ID: <343796.patch.8d4e84a1dee0@nixpkgs.nixlore.dev>
-In-Reply-To: <343796@nixpkgs.nixlore.dev>
-References: <343796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.mkdocs-material-insiders: init at 9.5.36-insiders-4.53.13
+Date: Sun, 22 Sep 2024 20:20:38 +0000
+Message-ID: <343788.rc1770628181@nixpkgs.nixlore.dev>
+In-Reply-To: <343788.rc1770622433@nixpkgs.nixlore.dev>
+References: <343788@nixpkgs.nixlore.dev> <343788.rc1770622433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343796/commits/8d4e84a1dee0e466bd139b7ec44cb5fb42882e12
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343788#discussion_r1770628181
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/rutorrent.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/mkdocs-git-committers-plugin-2/default.nix b/pkgs/development/python-modules/mkdocs-git-committers-plugin-2/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "MkDocs plugin for displaying a list of contributors on each page";
+> +    homepage = "https://github.com/ojacques/mkdocs-git-committers-plugin-2";
+> +    changelog = "https://github.com/ojacques/mkdocs-git-committers-plugin-2/releases/tag/${version}";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ mahtaran ];
+> +  };
 
-diff --git a/nixos/modules/services/web-apps/rutorrent.nix b/nixos/modules/services/web-apps/rutorrent.nix
-index cce701fef497..b670cb836a3f 100644
---- a/nixos/modules/services/web-apps/rutorrent.nix
-+++ b/nixos/modules/services/web-apps/rutorrent.nix
-@@ -224,7 +224,10 @@ in {
-           };
-         };
- 
--        tmpfiles.rules = [ "d '${cfg.dataDir}' 0775 ${cfg.user} ${cfg.group} -" ];
-+        tmpfiles.settings."10-rutorrent".${cfg.dataDir}.d = {
-+          inherit (cfg) user group;
-+          mode = "0775";
-+        };
-       };
- 
-       users.groups."${cfg.group}" = {};
+`with lib;` is actively discouraged as far as I know.

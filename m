@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lutris fails to start Steam
-Date: Sun, 22 Sep 2024 08:23:59 +0000
-Message-ID: <342090.c2366020190@nixpkgs.nixlore.dev>
-In-Reply-To: <342090@nixpkgs.nixlore.dev>
-References: <342090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nfs-utils: fix LDAP support
+Date: Sun, 22 Sep 2024 13:30:19 +0000
+Message-ID: <342130.r2320855763@nixpkgs.nixlore.dev>
+In-Reply-To: <342130@nixpkgs.nixlore.dev>
+References: <342130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342090#issuecomment-2366020190
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342130#pullrequestreview-2320855763
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please find a revision that still works and do a `git bisect --first-parent` with it as the good commit and the current master as the bad commit.
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

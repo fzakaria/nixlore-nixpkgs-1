@@ -1,85 +1,48 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "rouven0" <rouven0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] garage: move from sha256 to hash
-Date: Sun, 22 Sep 2024 21:08:24 +0000
-Message-ID: <343804.patch.b6b948c36f09@nixpkgs.nixlore.dev>
-In-Reply-To: <343804@nixpkgs.nixlore.dev>
-References: <343804@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/postfix: add missing mkDefault for smtpd tls config
+Date: Sun, 22 Sep 2024 21:14:27 +0000
+Message-ID: <343805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343804/commits/b6b948c36f09eb46fac710895aaa35a05c3f6590
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343805
+X-GitHub-Login: rouven0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a0b89aac042c3da21b9727d662fac3556890e48f)
----
- pkgs/tools/filesystems/garage/default.nix | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+## Description of changes
+Setting a custom `smtpd_tls_security_level` without adding `mkForce` currently results in an error when using the postfix module. This PR fixes this by setting the preconfigured "may" level back to just a default.
 
-diff --git a/pkgs/tools/filesystems/garage/default.nix b/pkgs/tools/filesystems/garage/default.nix
-index 6db103018f23..8806a507db84 100644
---- a/pkgs/tools/filesystems/garage/default.nix
-+++ b/pkgs/tools/filesystems/garage/default.nix
-@@ -12,7 +12,7 @@
- , nixosTests
- }:
- let
--  generic = { version, sha256, cargoSha256, eol ? false, broken ? false }: rustPlatform.buildRustPackage {
-+  generic = { version, hash, cargoHash, eol ? false, broken ? false }: rustPlatform.buildRustPackage {
-     pname = "garage";
-     inherit version;
- 
-@@ -21,7 +21,7 @@ let
-       owner = "Deuxfleurs";
-       repo = "garage";
-       rev = "v${version}";
--      inherit sha256;
-+      inherit hash;
-     };
- 
-     postPatch = ''
-@@ -30,7 +30,7 @@ let
-       rm .cargo/config.toml || true
-     '';
- 
--    inherit cargoSha256;
-+    inherit cargoHash;
- 
-     nativeBuildInputs = [ protobuf pkg-config ];
- 
-@@ -97,27 +97,27 @@ rec {
- 
-   garage_0_8_7 = generic {
-     version = "0.8.7";
--    sha256 = "sha256-2QGbR6YvMQeMxN3n1MMJ5qfBcEJ5hjXARUOfEn+m4Jc=";
--    cargoSha256 = "sha256-Q0QyBNPEDrlhgIHD4q7Qb1Pu3xBvzlLOSW7LSWWdoIo=";
-+    hash = "sha256-2QGbR6YvMQeMxN3n1MMJ5qfBcEJ5hjXARUOfEn+m4Jc=";
-+    cargoHash = "sha256-Q0QyBNPEDrlhgIHD4q7Qb1Pu3xBvzlLOSW7LSWWdoIo=";
-     broken = stdenv.isDarwin;
-   };
- 
--  garage_0_8 = garage_0_8_7;
--
-   garage_0_9_4 = generic {
-     version = "0.9.4";
--    sha256 = "sha256-2ZaxenwaVGYYUjUJaGgnGpZNQprQV9+Jns2sXM6cowk=";
--    cargoSha256 = "sha256-Cssls9csn6qribF+pAAagBydX9e9WTq4K/ehaLCWOOA=";
-+    hash = "sha256-2ZaxenwaVGYYUjUJaGgnGpZNQprQV9+Jns2sXM6cowk=";
-+    cargoHash = "sha256-Cssls9csn6qribF+pAAagBydX9e9WTq4K/ehaLCWOOA=";
-     broken = stdenv.isDarwin;
-   };
- 
-   garage_1_0_1 = generic {
-     version = "1.0.1";
--    sha256 = "sha256-f6N2asycN04I6U5XQ5LEAqYu/v5jYZiFCxZ8YQ32XyM=";
-+    hash = "sha256-f6N2asycN04I6U5XQ5LEAqYu/v5jYZiFCxZ8YQ32XyM=";
-     cargoHash = "sha256-jpc/vaygC5WNSkVA3P01mCRk9Nx/CUumE893tHWoe34=";
-     broken = stdenv.isDarwin;
-   };
- 
-+  garage_0_8 = garage_0_8_7;
-+
-   garage_0_9 = garage_0_9_4;
- 
-   garage_1_x = garage_1_0_1;
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/343805
+base-commit: 1f1c8b3e6e228106f5f197148c1ae064c0e16f82

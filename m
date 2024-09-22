@@ -1,13 +1,13 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] packages luarocks updater as pyproject package
-Date: Sun, 22 Sep 2024 19:11:15 +0000
-Message-ID: <343584.rc1770616606@nixpkgs.nixlore.dev>
+Date: Sun, 22 Sep 2024 19:15:09 +0000
+Message-ID: <343584.rc1770617290@nixpkgs.nixlore.dev>
 In-Reply-To: <343584.rc1769663105@nixpkgs.nixlore.dev>
 References: <343584@nixpkgs.nixlore.dev> <343584.rc1769663105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343584#discussion_r1770616606
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343584#discussion_r1770617290
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    python3Packages.wrapPython
 > +    python3Packages.setuptools
 
-yes it seems to work without, the buildPythonPackage brings it automatically I think
+Ok cool !

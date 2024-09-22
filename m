@@ -1,12 +1,12 @@
 From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix: add upgrade guide for bumping nix versions
-Date: Sun, 22 Sep 2024 15:58:56 +0000
-Message-ID: <343731.rc1770584467@nixpkgs.nixlore.dev>
-In-Reply-To: <343731.patch.e36ab64536f2@nixpkgs.nixlore.dev>
-References: <343731@nixpkgs.nixlore.dev> <343731.patch.e36ab64536f2@nixpkgs.nixlore.dev>
+Date: Sun, 22 Sep 2024 15:59:39 +0000
+Message-ID: <343731.rc1770584594@nixpkgs.nixlore.dev>
+In-Reply-To: <343731.rc1770584467@nixpkgs.nixlore.dev>
+References: <343731@nixpkgs.nixlore.dev> <343731.rc1770584467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343731#discussion_r1770584467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343731#discussion_r1770584594
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +And to build all important NixOS tests, run:
 
-Could be good to include the tests that detected the segfault/issues, eg:
-
-`nixos.tests.installer`, in particular `nixos.tests.installer.simpleUefiSystemdBoot`
+Not because of another segfault but because these do run some important nix processes, namely building and booting into a configuration

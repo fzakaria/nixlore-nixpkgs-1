@@ -1,21 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beekeeper-studio: 4.6.2 -> 4.6.8
-Date: Sun, 22 Sep 2024 14:29:32 +0000
-Message-ID: <343622.rc1770567534@nixpkgs.nixlore.dev>
-In-Reply-To: <343622.patch.f9e0e4973769@nixpkgs.nixlore.dev>
-References: <343622@nixpkgs.nixlore.dev> <343622.patch.f9e0e4973769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-cliff: 2.5.0 -> 2.6.0
+Date: Sun, 22 Sep 2024 14:30:19 +0000
+Message-ID: <343719.c2366814262@nixpkgs.nixlore.dev>
+In-Reply-To: <343719@nixpkgs.nixlore.dev>
+References: <343719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343622#discussion_r1770567534
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343719#issuecomment-2366814262
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/beekeeper-studio/package.nix b/pkgs/by-name/be/beekeeper-studio/package.nix
-> @@ -16,7 +16,7 @@ let
->  
->    hash = {
->      aarch64-linux = "sha256-ZxqwxCON21S+RPG0/M2TtcI2Ave7ZT05lKQdyysQFUk=";
+Result of `nixpkgs-review pr 343719` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-aarch64-linux hash is not updated.
+  1 package built:
+
+- git-cliff

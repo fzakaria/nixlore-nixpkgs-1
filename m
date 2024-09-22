@@ -1,31 +1,15 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.phylophlan: init at 3.1.1
-Date: Sun, 22 Sep 2024 16:33:42 +0000
-Message-ID: <343699.rc1770590399@nixpkgs.nixlore.dev>
-In-Reply-To: <343699.patch.76ac25aa9680@nixpkgs.nixlore.dev>
-References: <343699@nixpkgs.nixlore.dev> <343699.patch.76ac25aa9680@nixpkgs.nixlore.dev>
+Date: Sun, 22 Sep 2024 16:33:49 +0000
+Message-ID: <343699.r2320885539@nixpkgs.nixlore.dev>
+In-Reply-To: <343699@nixpkgs.nixlore.dev>
+References: <343699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343699#discussion_r1770590399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343699#pullrequestreview-2320885539
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ph/phylophlan/package.nix b/pkgs/by-name/ph/phylophlan/package.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +
-> +    meta = {
-> +      homepage = "https://github.com/biobakery/phylophlan";
-> +      description = "Precise phylogenetic analysis of microbial isolates and genomes from metagenomes";
-> +      changelog = "https://github.com/biobakery/phylophlan/releases/tag/${finalAttrs.version}";
-> +      license = lib.licenses.mit;
-> +      maintainers = with lib.maintainers; [ theobori ];
-> +      platforms = lib.platforms.unix;
-
-Not needed; automatically added by `buildPythonAppplication`.
-
-
-```suggestion
-```
+Changes requested.

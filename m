@@ -1,32 +1,17 @@
-From: "Alex James" <git@alextjam.es>
+From: "zi3m5f" <zi3m5f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wget: fix build on sandboxed Darwin
-Date: Sun, 22 Sep 2024 22:08:45 +0000
-Message-ID: <343815.patch.57861b152879@nixpkgs.nixlore.dev>
-In-Reply-To: <343815@nixpkgs.nixlore.dev>
-References: <343815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ente-cli: init at 0.2.2
+Date: Sun, 22 Sep 2024 22:11:47 +0000
+Message-ID: <343618.c2366986755@nixpkgs.nixlore.dev>
+In-Reply-To: <343618@nixpkgs.nixlore.dev>
+References: <343618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343815/commits/57861b1528791b060812eac6dd62cd916c2bf33b
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343618#issuecomment-2366986755
+X-GitHub-Login: zi3m5f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests depend on local network access:
-https://gist.github.com/al3xtjames/3b16d74fa83094d34764ceca36f9ebec
----
- pkgs/tools/networking/wget/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+I added completion support as suggested by @teto but had to change the executable name to `ente` for it to work, likewise as suggested by him ;)
 
-diff --git a/pkgs/tools/networking/wget/default.nix b/pkgs/tools/networking/wget/default.nix
-index 0fbdd80332be..f2681f2a39fa 100644
---- a/pkgs/tools/networking/wget/default.nix
-+++ b/pkgs/tools/networking/wget/default.nix
-@@ -40,6 +40,7 @@ stdenv.mkDerivation rec {
-     "--without-included-regex"
-   ];
- 
-+  __darwinAllowLocalNetworking = true;
-   doCheck = true;
-   preCheck = ''
-     patchShebangs tests fuzz
+What do you think @dotlambda?

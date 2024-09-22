@@ -1,24 +1,32 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-cli: init at 0.2.2
-Date: Sun, 22 Sep 2024 18:47:42 +0000
-Message-ID: <343618.c2366914434@nixpkgs.nixlore.dev>
-In-Reply-To: <343618@nixpkgs.nixlore.dev>
-References: <343618@nixpkgs.nixlore.dev>
+Subject: Package request: ffq
+Date: Sun, 22 Sep 2024 18:49:10 +0000
+Message-ID: <343781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343618#issuecomment-2366914434
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343781
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've never used ente but I am curious to try. Running this executable:
-```
-➜ ente-cli 
-Start by creating a config file in your home directory:
+**Project description**
 
-Usage:
-  ente [flags]
-  ente [command]
-```
-it seems that the executable is supposed to be called "ente" ?
+Tool to find sequencing data and metadata from public databases
+
+**Metadata**
+
+* homepage URL: https://github.com/pachterlab/ffq
+* source URL: https://github.com/pachterlab/ffq
+* license: mit
+* platforms: all
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/343781

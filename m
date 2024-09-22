@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crossplane-cli: 1.16.1 -> 1.17.1
-Date: Sun, 22 Sep 2024 14:51:18 +0000
-Message-ID: <343465.merged.1727016678@nixpkgs.nixlore.dev>
-In-Reply-To: <343465@nixpkgs.nixlore.dev>
-References: <343465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cairo-lang: 2.8.0 -> 2.8.2
+Date: Sun, 22 Sep 2024 14:52:13 +0000
+Message-ID: <343455.r2320870540@nixpkgs.nixlore.dev>
+In-Reply-To: <343455@nixpkgs.nixlore.dev>
+References: <343455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343455#pullrequestreview-2320870540
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0aa05c9d05a8cb08b60e74e54403d9f82bc18779.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

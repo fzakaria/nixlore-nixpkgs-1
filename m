@@ -1,17 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "felipeqq2" <felipeqq2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustdesk-flutter: add missing libayatana-appindicator patch
-Date: Sun, 22 Sep 2024 15:42:57 +0000
-Message-ID: <343742.c2366844217@nixpkgs.nixlore.dev>
-In-Reply-To: <343742@nixpkgs.nixlore.dev>
-References: <343742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] storj-uplink: 1.111.4 -> 1.113.4
+Date: Sun, 22 Sep 2024 15:43:09 +0000
+Message-ID: <343615.r2320879023@nixpkgs.nixlore.dev>
+In-Reply-To: <343615@nixpkgs.nixlore.dev>
+References: <343615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343742#issuecomment-2366844217
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343615#pullrequestreview-2320879023
+X-GitHub-Login: felipeqq2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rustdesk-flutte -> rustdesk-flutter
+Approved.
 
-Don't do mass formatting in the same commit.
+Reviewed-by: felipeqq2 <felipeqq2@users.noreply.github.com>

@@ -1,17 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "Rutherther" <Rutherther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Nix 2.24 upgrade
-Date: Sun, 22 Sep 2024 07:53:13 +0000
-Message-ID: <343655.c2365865198@nixpkgs.nixlore.dev>
-In-Reply-To: <343655@nixpkgs.nixlore.dev>
-References: <343655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos.mautrix-meta: Update config to 0.4 format
+Date: Sun, 22 Sep 2024 07:55:31 +0000
+Message-ID: <343606.rc1770072197@nixpkgs.nixlore.dev>
+In-Reply-To: <343606.rc1769668600@nixpkgs.nixlore.dev>
+References: <343606@nixpkgs.nixlore.dev> <343606.rc1769668600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343655#issuecomment-2365865198
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343606#discussion_r1770072197
+X-GitHub-Login: Rutherther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mic92, just an idea (not a request / completely to your consideration),
+> diff --git a/nixos/modules/services/matrix/mautrix-meta.nix b/nixos/modules/services/matrix/mautrix-meta.nix
 
-Maybe target the current staging-next cycle to test before a broader rollout? (It isn't many rebuilds and could go directly to the main branch but due to the criticallity of nix for NixOS might be preferable to reduce the blast radius a bit)
+Thank you for noticing this, even though it should've been noticed by me when I submitted a pr for update of the package. I am not sure which of the options you provided is best, I will think about it and get back to you. Additionally, I think we should add this to changelog to notify about a breaking change.

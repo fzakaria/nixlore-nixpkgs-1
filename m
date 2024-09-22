@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sing-box: test distribution specific features
-Date: Sun, 22 Sep 2024 14:08:30 +0000
-Message-ID: <343641.c2366806430@nixpkgs.nixlore.dev>
-In-Reply-To: <343641@nixpkgs.nixlore.dev>
-References: <343641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] switch-to-configuration-ng: fix with nix-upgrade
+Date: Sun, 22 Sep 2024 14:09:17 +0000
+Message-ID: <343709.rc1770563366@nixpkgs.nixlore.dev>
+In-Reply-To: <343709.patch.cecf849b7b64@nixpkgs.nixlore.dev>
+References: <343709@nixpkgs.nixlore.dev> <343709.patch.cecf849b7b64@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343641#issuecomment-2366806430
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343709#discussion_r1770563366
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suppose this is a response to the recent regression in wireguard support? It's more of a problem with upstream test/release tooling than something we should solve with comprehensive downstream testing. I suggest we focus on testing distribution specific things like tun/tap support and leave the rest to the upstream,  and it would be great if this can be part of upstream CI.
+> diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
+> @@ -1293,7 +1293,8 @@ won't take effect until you reboot the system.
+>                  units_to_reload.insert(unit.to_string(), ());
+>                  record_unit(RELOAD_LIST_FILE, &unit)
+>              }
+> -        } else {
+> +        // systemd creates a transient mount unit for /nix/store, that we shouldn't try to unmount
+> +        } else if !matches!(mountpoint.as_str(), "/nix/store") {
+
+Why is this needed here and not in the perl one?

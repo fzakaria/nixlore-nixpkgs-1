@@ -1,40 +1,49 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "ryanccn" <ryanccn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tzupdate: use timedatectl to actually set the timezone
-Date: Sun, 22 Sep 2024 15:24:51 +0000
-Message-ID: <343748.patch.8efaf0d2d6ae@nixpkgs.nixlore.dev>
-In-Reply-To: <343748@nixpkgs.nixlore.dev>
-References: <343748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ratchet: 0.9.2 -> 0.10.0
+Date: Sun, 22 Sep 2024 15:30:35 +0000
+Message-ID: <343749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343748/commits/8efaf0d2d6ae01cdafe9de714ab803d9eaec2aca
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343749
+X-GitHub-Login: ryanccn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: https://github.com/cdown/tzupdate/issues/135
----
- nixos/modules/services/misc/tzupdate.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/nixos/modules/services/misc/tzupdate.nix b/nixos/modules/services/misc/tzupdate.nix
-index e9f086a2ad78..9e979bb47675 100644
---- a/nixos/modules/services/misc/tzupdate.nix
-+++ b/nixos/modules/services/misc/tzupdate.nix
-@@ -30,13 +30,12 @@ in {
-       description = "tzupdate timezone update service";
-       wants = [ "network-online.target" ];
-       after = [ "network-online.target" ];
-+      script = ''
-+        timedatectl set-timezone $(${lib.getExe pkgs.tzupdate} --print-only)
-+      '';
- 
-       serviceConfig = {
-         Type = "oneshot";
--        # We could link directly into pkgs.tzdata, but at least timedatectl seems
--        # to expect the symlink to point directly to a file in etc.
--        # Setting the "debian timezone file" to point at /dev/null stops it doing anything.
--        ExecStart = "${pkgs.tzupdate}/bin/tzupdate -z /etc/zoneinfo -d /dev/null";
-       };
-     };
-   };
+https://github.com/sethvargo/ratchet/releases/tag/v0.10.0
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/343749
+base-commit: 2e00bfd393729de8e2366bb0ed8a08de2a6742ed

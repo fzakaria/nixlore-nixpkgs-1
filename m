@@ -1,15 +1,19 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "SohamG" <SohamG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Hardened Kernel updates for 2024-09-22
-Date: Sun, 22 Sep 2024 16:24:51 +0000
-Message-ID: <343751.c2366860805@nixpkgs.nixlore.dev>
-In-Reply-To: <343751@nixpkgs.nixlore.dev>
-References: <343751@nixpkgs.nixlore.dev>
+Subject: Documentation: How do I add a new tree sitter grammar
+Date: Sun, 22 Sep 2024 16:26:27 +0000
+Message-ID: <343758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343751#issuecomment-2366860805
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343758
+X-GitHub-Login: SohamG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dropped the EOLed kernels from the original PR, then removed from `kernel-org.json` and reran the update script to commit the rest of the drops
+## Problem
+I want to add a new grammar to https://github.com/NixOS/nixpkgs/tree/nixos-24.05/pkgs/development/tools/parsing/tree-sitter but there doesn't seem to be any documentation.
+
+Do I just add a JSON file to ./grammars? How do I populate the "store path" for that JSON file? Can the python script add new grammars or just update existing ones?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/343758

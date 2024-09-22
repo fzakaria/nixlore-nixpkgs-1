@@ -1,15 +1,17 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: UKI direct boot
-Date: Sun, 22 Sep 2024 09:43:56 +0000
-Message-ID: <341357.c2366403392@nixpkgs.nixlore.dev>
-In-Reply-To: <341357@nixpkgs.nixlore.dev>
-References: <341357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] experienced-pixel-dungeon: 2.18 -> 2.18.2
+Date: Sun, 22 Sep 2024 11:06:46 +0000
+Message-ID: <341537.r2320823937@nixpkgs.nixlore.dev>
+In-Reply-To: <341537@nixpkgs.nixlore.dev>
+References: <341537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341357#issuecomment-2366403392
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341537#pullrequestreview-2320823937
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-why couldn't just the same scripts (from virt-firmware package) or efibootmgr be used?
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

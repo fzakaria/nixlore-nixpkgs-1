@@ -1,38 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RadiantZen" <RadiantZen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] carla: 2.5.8 -> 2.5.9
-Date: Sun, 22 Sep 2024 12:38:20 +0000
-Message-ID: <343714.patch.b86d5e913511@nixpkgs.nixlore.dev>
-In-Reply-To: <343714@nixpkgs.nixlore.dev>
-References: <343714@nixpkgs.nixlore.dev>
+Subject: Stirling PDF Module missing dependencies
+Date: Sun, 22 Sep 2024 12:41:04 +0000
+Message-ID: <343715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343714/commits/b86d5e91351121db6d4bc70fe62897af7a92901f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343715
+X-GitHub-Login: RadiantZen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/carla/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+The Stirling PDF module is missing the Ghostscript (gs) dependency for compression, resulting in an error when trying to compress PDF's.
 
-diff --git a/pkgs/applications/audio/carla/default.nix b/pkgs/applications/audio/carla/default.nix
-index 51f8144ae5c2..68016e4a16be 100644
---- a/pkgs/applications/audio/carla/default.nix
-+++ b/pkgs/applications/audio/carla/default.nix
-@@ -26,13 +26,13 @@ assert withQt -> wrapQtAppsHook != null;
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "carla";
--  version = "2.5.8";
-+  version = "2.5.9";
- 
-   src = fetchFromGitHub {
-     owner = "falkTX";
-     repo = "carla";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-H15T/z/IRfgWdqToTzq2eJ7q3n9Kj44IZXsd4uaipuU=";
-+    hash = "sha256-FM/6TtNhDml1V9C5VisjLcZ3CzXsuwCZrsoz4yP3kI8=";
-   };
- 
-   nativeBuildInputs = [
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Enable `services.stirling-pdf`
+2. Attempt to compress a PDF via the web client.
+3. Receive the error `Internal Server Error:java.io.IOException: Cannot run program "gs": error=2, No such file or directory`.
+4. No compression happens.
+
+### Expected behavior
+PDF file compression completes successfully. 
+
+### Screenshots
+![git](https://github.com/user-attachments/assets/5c6059ac-64db-495b-9f63-b0e3568a319b)
+
+### Notify maintainers
+@DCsunset
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.47, NixOS, 24.11 (Vicuna), 24.11.20240916.99dc878`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(root): `"nixos-22.11"`
+ - channels(ecm): `""`
+ - nixpkgs: `/nix/store/cjz8w4dgc3rd2n3dqv5c208vygndjyba-source`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/343715

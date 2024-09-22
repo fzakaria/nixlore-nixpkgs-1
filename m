@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-auth: init at 3.1.3
+Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11: install libraries with correct sonames
 Date: Sun, 22 Sep 2024 17:23:03 +0000
-Message-ID: <343645.c2366881935@nixpkgs.nixlore.dev>
-In-Reply-To: <343645@nixpkgs.nixlore.dev>
-References: <343645@nixpkgs.nixlore.dev>
+Message-ID: <343706.c2366881933@nixpkgs.nixlore.dev>
+In-Reply-To: <343706@nixpkgs.nixlore.dev>
+References: <343706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343645#issuecomment-2366881935
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343706#issuecomment-2366881933
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We already have a pending PR for this: https://github.com/NixOS/nixpkgs/pull/339059
+Ugh wait no that's still wrong because it doesn't cover libraries that have filename = soname.

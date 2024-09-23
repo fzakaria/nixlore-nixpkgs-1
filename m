@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uwsm: 0.19.0 -> 0.19.1
-Date: Mon, 23 Sep 2024 07:06:41 +0000
-Message-ID: <343897.patch.be1380833152@nixpkgs.nixlore.dev>
-In-Reply-To: <343897@nixpkgs.nixlore.dev>
-References: <343897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renpy: 8.2.1 -> 8.3.1
+Date: Mon, 23 Sep 2024 07:11:40 +0000
+Message-ID: <343874.rc1770867424@nixpkgs.nixlore.dev>
+In-Reply-To: <343874.patch.647e5c3a3a45@nixpkgs.nixlore.dev>
+References: <343874@nixpkgs.nixlore.dev> <343874.patch.647e5c3a3a45@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343897/commits/be138083315257507575b68b3941bc6b70e5a832
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343874#discussion_r1770867424
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uw/uwsm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/re/renpy/package.nix b/pkgs/by-name/re/renpy/package.nix
+> @@ -34,16 +34,16 @@ stdenv.mkDerivation {
+> [...]
+>    nativeBuildInputs = [
+>      pkg-config
+>      makeWrapper
+>      # Ren'Py currently does not compile on Cython 3.x.
+>      # See https://github.com/renpy/renpy/issues/5359
+> -    python3.pkgs.cython_0
+> -    python3.pkgs.setuptools
+> +    python311.pkgs.cython_0
 
-diff --git a/pkgs/by-name/uw/uwsm/package.nix b/pkgs/by-name/uw/uwsm/package.nix
-index 7df5b832c746..44611002f9ca 100644
---- a/pkgs/by-name/uw/uwsm/package.nix
-+++ b/pkgs/by-name/uw/uwsm/package.nix
-@@ -27,13 +27,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "uwsm";
--  version = "0.19.0";
-+  version = "0.19.1";
- 
-   src = fetchFromGitHub {
-     owner = "Vladimir-csp";
-     repo = "uwsm";
-     rev = "refs/tags/v${finalAttrs.version}";
--    hash = "sha256-gptZld9BIQaujg9fGAgKD7wXjKeL5quXnSGOKn25jn8=";
-+    hash = "sha256-neozpNSTxC4lkCuUpKPAeqGtQGgxf05WZZQOMTIkj2E=";
-   };
- 
-   nativeBuildInputs = [
+Is newer Cython still not supported?

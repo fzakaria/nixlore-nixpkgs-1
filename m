@@ -1,47 +1,100 @@
-From: "youhaveme9" <youhaveme9@users.noreply.github.com>
+From: "Roshan Kumar" <roshaen09@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: update roshaen
-Date: Mon, 23 Sep 2024 13:03:14 +0000
-Message-ID: <343954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: update roshaen
+Date: Mon, 23 Sep 2024 13:03:15 +0000
+Message-ID: <343954.patch.a25f3a16f985@nixpkgs.nixlore.dev>
+In-Reply-To: <343954@nixpkgs.nixlore.dev>
+References: <343954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343954/commits/a25f3a16f98585feb5c960eaf3dad4e3c90058b1
 X-GitHub-Login: youhaveme9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix                      | 12 ++++++------
+ pkgs/by-name/mo/mov-cli/mov-cli-test.nix             |  2 +-
+ .../python-modules/devgoldyutils/default.nix         |  2 +-
+ .../python-modules/python-ffmpeg/default.nix         |  2 +-
+ .../development/python-modules/pytubefix/default.nix |  2 +-
+ 5 files changed, 10 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343954
-base-commit: 51296fce6f2b33717f710788af4e134aa7ff0e58
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 12e407e33ff8..afb222da7afc 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18185,12 +18185,6 @@
+     github = "rosehobgoblin";
+     githubId = 84164410;
+   };
+-  roshaen = {
+-    name = "Roshan Kumar";
+-    email = "roshaen09@gmail.com";
+-    github = "roshaen";
+-    githubId = 58213083;
+-  };
+   RossComputerGuy = {
+     name = "Tristan Ross";
+     email = "tristan.ross@midstall.com";
+@@ -23269,6 +23263,12 @@
+     github = "YoshiRulz";
+     githubId = 13409956;
+   };
++  youhaveme9 = {
++    name = "Roshan Kumar";
++    email = "roshaen09@gmail.com";
++    github = "youhaveme9";
++    githubId = 58213083;
++  };
+   yrashk = {
+     email = "yrashk@gmail.com";
+     github = "yrashk";
+diff --git a/pkgs/by-name/mo/mov-cli/mov-cli-test.nix b/pkgs/by-name/mo/mov-cli/mov-cli-test.nix
+index f135d863c1d5..7c34524eabcd 100644
+--- a/pkgs/by-name/mo/mov-cli/mov-cli-test.nix
++++ b/pkgs/by-name/mo/mov-cli/mov-cli-test.nix
+@@ -34,6 +34,6 @@ buildPythonPackage rec {
+     description = "A mov-cli plugin that let's you test mov-cli's capabilities by watching free films and animations in the creative commons";
+     homepage = "https://github.com/mov-cli/mov-cli-test";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ roshaen ];
++    maintainers = with lib.maintainers; [ youhaveme9 ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/devgoldyutils/default.nix b/pkgs/development/python-modules/devgoldyutils/default.nix
+index fb70dba6d40c..db7b236e19ee 100644
+--- a/pkgs/development/python-modules/devgoldyutils/default.nix
++++ b/pkgs/development/python-modules/devgoldyutils/default.nix
+@@ -25,6 +25,6 @@ buildPythonPackage rec {
+     description = "Collection of utility functions for Python used by mov-cli";
+     homepage = "https://github.com/THEGOLDENPRO/devgoldyutils";
+     license = lib.licenses.gpl3Only;
+-    maintainers = with lib.maintainers; [ roshaen ];
++    maintainers = with lib.maintainers; [ youhaveme9 ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/python-ffmpeg/default.nix b/pkgs/development/python-modules/python-ffmpeg/default.nix
+index 3eba0ddb1d22..1991f7492667 100644
+--- a/pkgs/development/python-modules/python-ffmpeg/default.nix
++++ b/pkgs/development/python-modules/python-ffmpeg/default.nix
+@@ -25,6 +25,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/jonghwanhyeon/python-ffmpeg";
+     description = "Python binding for FFmpeg which provides sync and async APIs";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ roshaen ];
++    maintainers = with lib.maintainers; [ youhaveme9 ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/pytubefix/default.nix b/pkgs/development/python-modules/pytubefix/default.nix
+index a42273fee7cc..343bcca0a965 100644
+--- a/pkgs/development/python-modules/pytubefix/default.nix
++++ b/pkgs/development/python-modules/pytubefix/default.nix
+@@ -39,6 +39,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/JuanBindez/pytubefix";
+     description = "Pytube fork with additional features and fixes";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ roshaen ];
++    maintainers = with lib.maintainers; [ youhaveme9 ];
+   };
+ }

@@ -1,46 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "0n-s" <0n-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codeium: 1.16.11 -> 1.16.18
-Date: Mon, 23 Sep 2024 22:34:50 +0000
-Message-ID: <344081.patch.aef3e2c8cced@nixpkgs.nixlore.dev>
-In-Reply-To: <344081@nixpkgs.nixlore.dev>
-References: <344081@nixpkgs.nixlore.dev>
+Subject: Iosevka: missing all fonts besides sans-serif version
+Date: Mon, 23 Sep 2024 22:37:35 +0000
+Message-ID: <344082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344081/commits/aef3e2c8cced2f98c1210c5db18a932c96f7b01b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344082
+X-GitHub-Login: 0n-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/codeium/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+### Describe the bug
+`iosevka` (not necessarily `iosevka-bin`, did not check) does not package any of Iosevka besides the sans serif version.
 
-diff --git a/pkgs/by-name/co/codeium/package.nix b/pkgs/by-name/co/codeium/package.nix
-index 679050b5cc8a..dc5f78ac5a74 100644
---- a/pkgs/by-name/co/codeium/package.nix
-+++ b/pkgs/by-name/co/codeium/package.nix
-@@ -13,10 +13,10 @@ let
-   }.${system} or throwSystem;
- 
-   hash = {
--    x86_64-linux = "sha256-xOP9NOcuBRrX998jF4dTpUtS9jPux4jHu057sPPjGWA=";
--    aarch64-linux = "sha256-RVy/k1nUbT0MGIuSnEJZqGM+kQhBEUSD/D2uk5ZmYzs=";
--    x86_64-darwin = "sha256-MtUAO6xvSDcLokjmW1CAOC8+3pTMFy1yteKmb/WUpGs=";
--    aarch64-darwin = "sha256-OZf74uvuka4S8JKYcGM1f8T2RrdTxelLMmx74Ee83ek=";
-+    x86_64-linux = "sha256-/m+t4abPgVWeGpfDkPm5DGCIXm1LoM5znHfES9lotAo=";
-+    aarch64-linux = "sha256-0kR799yuxSFmyedJ14f5/EqOiFHs9cWjeJKvDIpIRl0=";
-+    x86_64-darwin = "sha256-7Go5qZVAe2UHn547HZG4fmh84iF2r15+0IIlJK72Fqg=";
-+    aarch64-darwin = "sha256-fe4GrgLRr66Qmme3p0X5BEwvKZhqG1aiE8xs5A1Dt6E=";
-   }.${system} or throwSystem;
- 
-   bin = "$out/bin/codeium_language_server";
-@@ -24,7 +24,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "codeium";
--  version = "1.16.11";
-+  version = "1.16.18";
-   src = fetchurl {
-     name = "${finalAttrs.pname}-${finalAttrs.version}.gz";
-     url = "https://github.com/Exafunction/codeium/releases/download/language-server-v${finalAttrs.version}/language_server_${plat}.gz";
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install `iosevka`.
+2. `fc-list|grep -E 'Iosevka Slab|Iosevka Aile|Iosevka Etoile'`
+
+### Expected behavior
+`iosevka` package should have all the fonts in the Iosevka family.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+@ttuegel
+@rileyinman
+@lunik1
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.11.0, NixOS, 24.11 (Vicuna), 24.11pre684053.9357f4f23713`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.7`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/344082

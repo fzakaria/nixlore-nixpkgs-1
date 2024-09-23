@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.fastcore: 1.7.8 -> 1.7.9
-Date: Mon, 23 Sep 2024 17:19:00 +0000
-Message-ID: <344011.patch.9f90e6b4d041@nixpkgs.nixlore.dev>
-In-Reply-To: <344011@nixpkgs.nixlore.dev>
-References: <344011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencc: use system rapidjson to fix gcc 14 error
+Date: Mon, 23 Sep 2024 17:22:57 +0000
+Message-ID: <344004.rc1771825335@nixpkgs.nixlore.dev>
+In-Reply-To: <344004.patch.42960d743a87@nixpkgs.nixlore.dev>
+References: <344004@nixpkgs.nixlore.dev> <344004.patch.42960d743a87@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344011/commits/9f90e6b4d041a01ada4751b825765852f72c5264
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344004#discussion_r1771825335
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fastcore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/text/opencc/default.nix b/pkgs/tools/text/opencc/default.nix
+> @@ -27,6 +29,19 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> +  buildInputs = [
+> +    rapidjson
+> +  ];
+> +
+> +  # TODO use more system dependencies
+> +  cmakeFlags = [
+> +    "-DUSE_SYSTEM_RAPIDJSON=ON"
 
-diff --git a/pkgs/development/python-modules/fastcore/default.nix b/pkgs/development/python-modules/fastcore/default.nix
-index b91cc2f548ab..0aacc52e3f76 100644
---- a/pkgs/development/python-modules/fastcore/default.nix
-+++ b/pkgs/development/python-modules/fastcore/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "fastcore";
--  version = "1.7.8";
-+  version = "1.7.9";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "fastai";
-     repo = "fastcore";
-     rev = "refs/tags/${version}";
--    hash = "sha256-pBmtNrXincaOBADKgTaq7OmcrFlz6q7HROsUSRN0w8k=";
-+    hash = "sha256-OGqd+pLM3THcPD3JtccjH6sgpVEhcNVnGbIbyMFfqTU=";
-   };
- 
-   build-system = [ setuptools ];
+```suggestion
+    (lib.cmakeBool "USE_SYSTEM_RAPIDJSON" true)
+```

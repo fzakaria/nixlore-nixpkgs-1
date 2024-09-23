@@ -1,15 +1,15 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openssl_3_3: hotfix for cmake builds
-Date: Mon, 23 Sep 2024 20:04:54 +0000
-Message-ID: <343991.c2369264189@nixpkgs.nixlore.dev>
-In-Reply-To: <343991@nixpkgs.nixlore.dev>
-References: <343991@nixpkgs.nixlore.dev>
+Date: Mon, 23 Sep 2024 20:05:14 +0000
+Message-ID: <344049.merged.1727121914@nixpkgs.nixlore.dev>
+In-Reply-To: <344049@nixpkgs.nixlore.dev>
+References: <344049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343991#issuecomment-2369264189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344049
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/344049
+Merged into staging-next as 6030d7893fe38c8e7655c707ee1d9748958c177b.

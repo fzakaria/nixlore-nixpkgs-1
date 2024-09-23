@@ -1,15 +1,21 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openssh{,-hpn}: 9.8p1 -> 9.9p1
-Date: Mon, 23 Sep 2024 08:03:39 +0000
-Message-ID: <343240.c2367490697@nixpkgs.nixlore.dev>
-In-Reply-To: <343240@nixpkgs.nixlore.dev>
-References: <343240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.earcut: init at 1.1.5
+Date: Mon, 23 Sep 2024 08:04:54 +0000
+Message-ID: <343101.c2367493258@nixpkgs.nixlore.dev>
+In-Reply-To: <343101@nixpkgs.nixlore.dev>
+References: <343101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343240#issuecomment-2367490697
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343101#issuecomment-2367493258
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Addendum: Given the number of package rebuilds, this pull request should probably be targeted for the staging branch instead.
+> There should be exactly two commits:
+> 
+> * maintainers: add mapperfr
+> * python312Packages.earcut: init at 1.1.5
+
+where the first one only modifies `maintainer-list.nix`.
+Also apply nixfmt-rfc-style to the new package definition.

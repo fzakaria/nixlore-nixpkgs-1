@@ -1,53 +1,117 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dosage-tracker: init at 1.6.6
-Date: Mon, 23 Sep 2024 16:02:08 +0000
-Message-ID: <343993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dosage-tracker: init at 1.6.6
+Date: Mon, 23 Sep 2024 16:02:09 +0000
+Message-ID: <343993.patch.5e31d32c1206@nixpkgs.nixlore.dev>
+In-Reply-To: <343993@nixpkgs.nixlore.dev>
+References: <343993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343993/commits/5e31d32c12061158bea2bf2a083cb920c83b84e1
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/issues/338535
-
-![image](https://github.com/user-attachments/assets/78b79bf1-93c4-4aa9-9847-c257803d9b2b)
-
-Not using 1.7.0 because it requires gnome 47.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/do/dosage-tracker/package.nix    | 54 +++++++++++++++++++
+ .../do/dosage-tracker/set_resource_path.patch | 30 +++++++++++
+ 2 files changed, 84 insertions(+)
+ create mode 100644 pkgs/by-name/do/dosage-tracker/package.nix
+ create mode 100644 pkgs/by-name/do/dosage-tracker/set_resource_path.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343993
-base-commit: 9b9ca77050e3cff7a6c6b1210d3f1a3b5488070b
+diff --git a/pkgs/by-name/do/dosage-tracker/package.nix b/pkgs/by-name/do/dosage-tracker/package.nix
+new file mode 100644
+index 000000000000..cdabecef3d9e
+--- /dev/null
++++ b/pkgs/by-name/do/dosage-tracker/package.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  meson,
++  ninja,
++  pkg-config,
++  gobject-introspection,
++  blueprint-compiler,
++  wrapGAppsHook4,
++  desktop-file-utils,
++  libadwaita,
++  gjs,
++  libportal-gtk4,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "dosage-tracker";
++  version = "1.6.6";
++
++  src = fetchFromGitHub {
++    owner = "diegopvlk";
++    repo = "Dosage";
++    rev = "refs/tags/v${finalAttrs.version}";
++    hash = "sha256-c6abXGmf3TDtqP7+SI1PHpqEqbPBkQyl/xNrMjHqUS4=";
++  };
++
++  patches = [ ./set_resource_path.patch ];
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    gobject-introspection
++    blueprint-compiler
++    wrapGAppsHook4
++    desktop-file-utils
++  ];
++
++  buildInputs = [
++    libadwaita
++    gjs
++    libportal-gtk4
++  ];
++
++  meta = {
++    description = "Keep track of your treatments";
++    homepage = "https://github.com/diegopvlk/Dosage";
++    license = lib.licenses.gpl3Only;
++    mainProgram = "io.github.diegopvlk.Dosage";
++    maintainers = with lib.maintainers; [ aleksana ];
++    platforms = lib.platforms.linux;
++  };
++})
+diff --git a/pkgs/by-name/do/dosage-tracker/set_resource_path.patch b/pkgs/by-name/do/dosage-tracker/set_resource_path.patch
+new file mode 100644
+index 000000000000..e39921d7b982
+--- /dev/null
++++ b/pkgs/by-name/do/dosage-tracker/set_resource_path.patch
+@@ -0,0 +1,30 @@
++diff --git a/src/io.github.diegopvlk.Dosage.in b/src/io.github.diegopvlk.Dosage.in
++index 5c71c3c..d1b16d9 100755
++--- a/src/io.github.diegopvlk.Dosage.in
+++++ b/src/io.github.diegopvlk.Dosage.in
++@@ -1,6 +1,7 @@
++ #!@GJS@ -m
++ 
++ import { exit, programArgs, programInvocationName } from "system";
+++import Gio from "gi://Gio";
++ 
++ imports.package.init({
++   name: "@PACKAGE_NAME@",
++@@ -10,6 +11,17 @@ imports.package.init({
++   datadir: "@datadir@",
++ });
++ 
+++const resource_src = Gio.resource_load(
+++  "@datadir@/@PACKAGE_NAME@/io.github.diegopvlk.Dosage.src.gresource",
+++);
+++
+++const resource_data = Gio.resource_load(
+++  "@datadir@/@PACKAGE_NAME@/io.github.diegopvlk.Dosage.data.gresource",
+++);
+++
+++Gio.resources_register(resource_src);
+++Gio.resources_register(resource_data);
+++
++ const { main } = await import("resource://@resource_path@/js/main.js");
++ const exit_code = await main([programInvocationName, ...programArgs]);
++ exit(exit_code);

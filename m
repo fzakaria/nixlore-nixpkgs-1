@@ -1,24 +1,18 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "DerRockWolf" <DerRockWolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flutter: fix iOS/macOS builds in nix-shell
-Date: Mon, 23 Sep 2024 12:30:05 +0000
-Message-ID: <341470.c2368074825@nixpkgs.nixlore.dev>
-In-Reply-To: <341470@nixpkgs.nixlore.dev>
-References: <341470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix expandOnBoot=false and rigid path to nix-path-registration
+Date: Mon, 23 Sep 2024 12:44:05 +0000
+Message-ID: <341071.c2368110357@nixpkgs.nixlore.dev>
+In-Reply-To: <341071@nixpkgs.nixlore.dev>
+References: <341071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341470#issuecomment-2368074825
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341071#issuecomment-2368110357
+X-GitHub-Login: DerRockWolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+> Huh? I thought we had agreed not to do it this way, and instead document it.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-341470-to-release-24.05 origin/release-24.05
-cd .worktree/backport-341470-to-release-24.05
-git switch --create backport-341470-to-release-24.05
-git cherry-pick -x 492e603ecd14f51a61b9683181418e981267e5cc 8ab57cea8a2ce8b8f0ba12932980cba8b5be21a0
-```
+From what I can tell the issue is only partially related to impermanence.
+The `/nix-path-registration` file needs to be loaded into the nix store regardless. That currently does not happen when `expandOnBoot` is false.

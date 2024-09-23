@@ -1,48 +1,60 @@
-From: "Elias-Ainsworth" <Elias-Ainsworth@users.noreply.github.com>
+From: "Elias Ainsworth" <pilum-murialis@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] mamelon: init at 3.3.5
-Date: Mon, 23 Sep 2024 16:09:33 +0000
-Message-ID: <343995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mamelon: init at 3.3.5
+Date: Mon, 23 Sep 2024 16:09:34 +0000
+Message-ID: <343995.patch.4a1bbcc25975@nixpkgs.nixlore.dev>
+In-Reply-To: <343995@nixpkgs.nixlore.dev>
+References: <343995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343995/commits/4a1bbcc25975482def2af698c271a70aba0ce2f8
 X-GitHub-Login: Elias-Ainsworth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Added font -mamelon- to nixpkgs
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/data/fonts/mamelon/default.nix | 35 +++++++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/data/fonts/mamelon/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343995
-base-commit: d81fd7bf259312c162f025a76a6f5931bab9469a
+diff --git a/pkgs/data/fonts/mamelon/default.nix b/pkgs/data/fonts/mamelon/default.nix
+new file mode 100644
+index 000000000000..e31fdcda1e07
+--- /dev/null
++++ b/pkgs/data/fonts/mamelon/default.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchzip,
++}:
++
++stdenvNoCC.mkDerivation {
++  pname = "Mamelon";
++  version = "1";
++
++  src = fetchzip {
++    url = "https://moji-waku.com/download/mamelon_hireg.zip";
++    hash = "sha256-ngnzxjWH8nagpDnSBHas0aVfGrOCjS5i6SS7loKi9E8=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/fonts/opentype
++    mv *.otf $out/share/fonts/opentype
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Mamelon Hi-Regular";
++    longDescription = ''
++      マメロン Hi Regularは、デジタル時代の日常語と俗語の文章表現の視覚化と共有を目的とした書体です。令和2年の昨今、スマホやタブレット端末、PC環境では明朝体やゴシック体を用いることがもっぱら。そこに「丸形書体」という選択肢を導入することで、これまでアナログとデジタルの間で抜け落ちてしまっていた感情表現や、漢字が多いだけで苦痛と感じる状況に何かしらの変化が生まれることを期待しています。
++    '';
++    homepage = "https://moji-waku.com";
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.all;
++    maintainers = [ ];
++  };
++}

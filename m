@@ -1,26 +1,32 @@
-From: "ReLoneR1" <ReLoneR1@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: lutris: mouse capture issue in World of Warcraft
-Date: Mon, 23 Sep 2024 15:53:12 +0000
-Message-ID: <333806.c2368707025@nixpkgs.nixlore.dev>
+Date: Mon, 23 Sep 2024 20:25:42 +0000
+Message-ID: <333806.c2369308514@nixpkgs.nixlore.dev>
 In-Reply-To: <333806@nixpkgs.nixlore.dev>
 References: <333806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333806#issuecomment-2368707025
-X-GitHub-Login: ReLoneR1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333806#issuecomment-2369308514
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Atemu 
-> Until you have found a concrete error that is likely to be caused by nixpkgs, I'm going to close this.
+> `lutris` or `lutris-unwrapped`?
 
-What is the correct way of installing lutris? 
-1) `lutris` or `lutris-unwrapped`?
-2) `with pkgs`or `programs.enable`?
+The former.
 
-Mine installation is `lutris`, `with pkgs`. Is there a possibility that it caused the issue?
+> `with pkgs`or `programs.enable`?
 
-Mine wine installation was simply `wine`. Should i have used `wineWowPackages.stable`?
+There is no `programs.enable` option for lutris in NixOS, you simply put `pkgs.lutris` into `environment.systemPackages`.
 
-If you wish to inspect, i can send my nix configuration
+(FYI: `with pkgs;` is just syntax sugar. I'd invite you to research how it works to avoid future confusion.) 
+
+> Mine wine installation was simply `wine`. Should i have used `wineWowPackages.stable`?
+
+Lutris comes with one of our WINE packages and also manages its own WINE packages.
+
+> If you wish to inspect, i can send my nix configuration
+
+That's always advisable. I doubt your issue has anything to do with NixOS though. I'd seek generic help with lutris/WINE in the appropriate forums first.  
+If you figure out that this is indeed a NixOS issue in the process, you can of course come back with more details and we can re-open this.

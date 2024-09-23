@@ -1,19 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paperless-ngx: 2.11.6 -> 2.12.1
-Date: Mon, 23 Sep 2024 14:14:13 +0000
-Message-ID: <343643.r2322394492@nixpkgs.nixlore.dev>
-In-Reply-To: <343643@nixpkgs.nixlore.dev>
-References: <343643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.meteoswiss-async: init at 0.1.1
+Date: Mon, 23 Sep 2024 14:20:16 +0000
+Message-ID: <343881.c2368426955@nixpkgs.nixlore.dev>
+In-Reply-To: <343881@nixpkgs.nixlore.dev>
+References: <343881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343643#pullrequestreview-2322394492
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343881#issuecomment-2368426955
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 343881` at f55aee66 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-deployed to my installation, works as expected
+  2 packages built successfully:
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+- python311Packages.meteoswiss-async
+- python312Packages.meteoswiss-async

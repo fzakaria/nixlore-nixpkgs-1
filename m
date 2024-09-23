@@ -1,17 +1,15 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] heroic: 2.15.1 -> 2.15.2
-Date: Mon, 23 Sep 2024 05:19:28 +0000
-Message-ID: <343364.r2321144831@nixpkgs.nixlore.dev>
-In-Reply-To: <343364@nixpkgs.nixlore.dev>
-References: <343364@nixpkgs.nixlore.dev>
+Subject: Re: sunshine: Missing amd and intel gpu encoding deps
+Date: Mon, 23 Sep 2024 05:26:24 +0000
+Message-ID: <343169.c2367263553@nixpkgs.nixlore.dev>
+In-Reply-To: <343169@nixpkgs.nixlore.dev>
+References: <343169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343364#pullrequestreview-2321144831
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343169#issuecomment-2367263553
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nadir-ishiguro <nadir-ishiguro@users.noreply.github.com>
+Then do you have any other optimization tips? I applied the basics from the sunshine docs I saw.

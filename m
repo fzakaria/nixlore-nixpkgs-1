@@ -1,15 +1,24 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snipe-it: 7.0.11 -> 7.0.12
-Date: Mon, 23 Sep 2024 12:47:25 +0000
-Message-ID: <343866.c2368119567@nixpkgs.nixlore.dev>
-In-Reply-To: <343866@nixpkgs.nixlore.dev>
-References: <343866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] switch-to-configuration-ng: fix with nix-upgrade
+Date: Mon, 23 Sep 2024 12:47:34 +0000
+Message-ID: <343709.rc1771339820@nixpkgs.nixlore.dev>
+In-Reply-To: <343709.rc1770563366@nixpkgs.nixlore.dev>
+References: <343709@nixpkgs.nixlore.dev> <343709.rc1770563366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343866#issuecomment-2368119567
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343709#discussion_r1771339820
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reviewed the changelog and see no backwards-incompatible changes, so I am going to cherry-pick the commits to stable: #343952
+> diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
+> @@ -1293,7 +1293,8 @@ won't take effect until you reboot the system.
+>                  units_to_reload.insert(unit.to_string(), ());
+>                  record_unit(RELOAD_LIST_FILE, &unit)
+>              }
+> -        } else {
+> +        // systemd creates a transient mount unit for /nix/store, that we shouldn't try to unmount
+> +        } else if !matches!(mountpoint.as_str(), "/nix/store") {
+
+Probably get_active_units should skip those units entirely?

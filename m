@@ -1,19 +1,16 @@
-From: "Lippiece" <Lippiece@users.noreply.github.com>
+From: "pcasaretto" <pcasaretto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: vivaldi-snapshots
-Date: Sun, 22 Sep 2024 10:00:20 +0000
-Message-ID: <330528.c2366491808@nixpkgs.nixlore.dev>
-In-Reply-To: <330528@nixpkgs.nixlore.dev>
-References: <330528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Imhex darwin
+Date: Mon, 23 Sep 2024 12:31:01 +0000
+Message-ID: <330303.c2368077127@nixpkgs.nixlore.dev>
+In-Reply-To: <330303@nixpkgs.nixlore.dev>
+References: <330303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330528#issuecomment-2366491808
-X-GitHub-Login: Lippiece
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330303#issuecomment-2368077127
+X-GitHub-Login: pcasaretto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you link me to that override?
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/browsers/vivaldi/default.nix#L14C3-L14C13
-
-It was [added](https://github.com/NixOS/nixpkgs/commit/e2e195f829127cbeae3138846885e737af265fb9) 5 years ago, the versioning was probably different.
+Done @afh! The comments will surely help.
+Given that we are building successfully for x86-64 ( ❤️ @mirkolenz ), I'm going to work with the maintainer to get that PR merged.

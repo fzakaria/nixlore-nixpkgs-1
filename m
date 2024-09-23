@@ -1,27 +1,25 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lsp-ai: init at 0.7.1
-Date: Mon, 23 Sep 2024 13:13:59 +0000
-Message-ID: <343184.rc1771401791@nixpkgs.nixlore.dev>
-In-Reply-To: <343184.rc1770742782@nixpkgs.nixlore.dev>
-References: <343184@nixpkgs.nixlore.dev> <343184.rc1770742782@nixpkgs.nixlore.dev>
+Subject: Re: firewall.service failure on upgrade
+Date: Mon, 23 Sep 2024 13:15:33 +0000
+Message-ID: <343533.c2368208561@nixpkgs.nixlore.dev>
+In-Reply-To: <343533@nixpkgs.nixlore.dev>
+References: <343533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343184#discussion_r1771401791
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343533#issuecomment-2368208561
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ls/lsp-ai/package.nix b/pkgs/by-name/ls/lsp-ai/package.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +    "--skip=test_fim_completion_sequence"
-> +    "--skip=test_refactor_action_sequence"
-> +  ];
-> +
-> +  cargoLock = {
-> +    lockFile = ./Cargo.lock;
-> +    outputHashes = {
-> +      "hf-hub-0.3.2" = "sha256-1AcishEVkTzO3bU0/cVBI2hiCFoQrrPduQ1diMHuEwo=sha256-1AcishEVkTzO3bU0/cVBI2hiCFoQrrPduQ1diMHuEwo=";
+I do have this in the auto-generated hardware-configuration.nix:
+```
+  boot.initrd.availableKernelModules = [
+    "ata_piix"
+    "uhci_hcd"
+    "xen_blkfront"
+  ];
+  boot.initrd.kernelModules = [ "nvme" ];
+```
 
-You paste it for two times.
+I get the error on three different VPSs, but not on my laptop. Could it be related to virtualization somehow?

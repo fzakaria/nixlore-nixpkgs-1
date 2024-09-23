@@ -1,48 +1,41 @@
-From: "Saturn745" <Saturn745@users.noreply.github.com>
+From: "Saturn745" <gitcommits.8lvon@passinbox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] klipperscreen: 0.4.3 -> 0.4.4
-Date: Mon, 23 Sep 2024 15:09:37 +0000
-Message-ID: <343983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] klipperscreen: 0.4.3 -> 0.4.4
+Date: Mon, 23 Sep 2024 15:09:38 +0000
+Message-ID: <343983.patch.86a570fd2e07@nixpkgs.nixlore.dev>
+In-Reply-To: <343983@nixpkgs.nixlore.dev>
+References: <343983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343983/commits/86a570fd2e07d3ae977f47d97a87d2dffb10e9f4
 X-GitHub-Login: Saturn745
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://github.com/KlipperScreen/KlipperScreen/compare/v0.4.3...v0.4.4
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Update repo owner field
 ---
+ pkgs/applications/misc/klipperscreen/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343983
-base-commit: 5f053ee0546e47ca2bd372070261db9eda2dfec3
+diff --git a/pkgs/applications/misc/klipperscreen/default.nix b/pkgs/applications/misc/klipperscreen/default.nix
+index fea8dbc80e23..0ef76edd4262 100644
+--- a/pkgs/applications/misc/klipperscreen/default.nix
++++ b/pkgs/applications/misc/klipperscreen/default.nix
+@@ -6,14 +6,14 @@
+ , gitUpdater
+ }: python3.pkgs.buildPythonApplication rec {
+   pname = "KlipperScreen";
+-  version = "0.4.3";
++  version = "0.4.4";
+   format = "other";
+ 
+   src = fetchFromGitHub {
+-    owner = "jordanruthe";
++    owner = "KlipperScreen";
+     repo = "KlipperScreen";
+     rev = "v${version}";
+-    hash = "sha256-6hMefH9VcNnWhKdQRs7cPVL86LEDRSLaxygmi15HdLI=";
++    hash = "sha256-MxuUmkuEnfFC0iPwNUc0Wh8bIEl1J1FMgGEYMjHePZ8=";
+   };
+ 
+   nativeBuildInputs = [

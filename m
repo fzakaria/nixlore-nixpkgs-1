@@ -1,38 +1,15 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gpxsee: remove qt5compat from buildInputs
-Date: Mon, 23 Sep 2024 07:26:47 +0000
-Message-ID: <343903.patch.f6d6fcd7dc2d@nixpkgs.nixlore.dev>
-In-Reply-To: <343903@nixpkgs.nixlore.dev>
-References: <343903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] john: rolling-2404 -> rolling-2409
+Date: Mon, 23 Sep 2024 07:27:53 +0000
+Message-ID: <343587.c2367421860@nixpkgs.nixlore.dev>
+In-Reply-To: <343587@nixpkgs.nixlore.dev>
+References: <343587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343903/commits/f6d6fcd7dc2d5991be3fe9e77a198449dcb10387
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343587#issuecomment-2367421860
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gpxsee/default.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/gpxsee/default.nix b/pkgs/applications/misc/gpxsee/default.nix
-index fb53f2417c9c..add7ea7a789c 100644
---- a/pkgs/applications/misc/gpxsee/default.nix
-+++ b/pkgs/applications/misc/gpxsee/default.nix
-@@ -9,7 +9,6 @@
- , qtpositioning ? null # qt6 only
- , qtserialport
- , qtsvg
--, qt5compat ? null # qt6 only
- , wrapQtAppsHook
- }:
- 
-@@ -33,7 +32,6 @@ stdenv.mkDerivation (finalAttrs: {
-     qtbase
-     qtpositioning
-     qtsvg
--    qt5compat
-   ] else [
-     qtlocation
-   ]);
+I think it would be better to just stick with the rolling releases tagged by the john team. I wasn't aware of those when I initially created the PR.

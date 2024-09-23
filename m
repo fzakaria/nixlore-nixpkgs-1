@@ -1,26 +1,15 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.morecantile: 5.3.0 -> 5.4.2
-Date: Mon, 23 Sep 2024 07:32:51 +0000
-Message-ID: <343354.c2367430730@nixpkgs.nixlore.dev>
-In-Reply-To: <343354@nixpkgs.nixlore.dev>
-References: <343354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.elpi: use release tarball
+Date: Mon, 23 Sep 2024 07:52:07 +0000
+Message-ID: <343266.merged.1727077927@nixpkgs.nixlore.dev>
+In-Reply-To: <343266@nixpkgs.nixlore.dev>
+References: <343266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343354#issuecomment-2367430730
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343266
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 343354` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages built:
-
-- python311Packages.morecantile
-- python311Packages.morecantile.dist
-- python311Packages.rio-tiler
-- python311Packages.rio-tiler.dist
-- python312Packages.morecantile
-- python312Packages.morecantile.dist
-- python312Packages.rio-tiler
-- python312Packages.rio-tiler.dist
+Merged into master as 94d0d228173faff39670bc1157ddba8e56012a8d.

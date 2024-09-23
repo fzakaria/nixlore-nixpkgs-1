@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jupyter: respect JUPYTER_PATH
-Date: Mon, 23 Sep 2024 18:46:26 +0000
-Message-ID: <341093.c2369092917@nixpkgs.nixlore.dev>
-In-Reply-To: <341093@nixpkgs.nixlore.dev>
-References: <341093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arpa2common: 2.2.18 -> 2.6.2
+Date: Mon, 23 Sep 2024 19:11:55 +0000
+Message-ID: <341416.r2323107143@nixpkgs.nixlore.dev>
+In-Reply-To: <341416@nixpkgs.nixlore.dev>
+References: <341416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341093#issuecomment-2369092917
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341416#pullrequestreview-2323107143
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4602
+Reviewed-by: wegank <wegank@users.noreply.github.com>

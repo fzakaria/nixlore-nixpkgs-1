@@ -1,17 +1,19 @@
-From: "LostAttractor" <LostAttractor@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kvmfr: backport security patch for potential buffer overflow & build fix for linux_6_10
-Date: Sun, 22 Sep 2024 18:14:02 +0000
-Message-ID: <331206.r2320899250@nixpkgs.nixlore.dev>
-In-Reply-To: <331206@nixpkgs.nixlore.dev>
-References: <331206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elfutils: fix header colliding with binary in llvm
+Date: Mon, 23 Sep 2024 03:12:19 +0000
+Message-ID: <331192.r2321072141@nixpkgs.nixlore.dev>
+In-Reply-To: <331192@nixpkgs.nixlore.dev>
+References: <331192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331206#pullrequestreview-2320899250
-X-GitHub-Login: LostAttractor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331192#pullrequestreview-2321072141
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: LostAttractor <LostAttractor@users.noreply.github.com>
+Allows LLVM builds to proceed past name collision with headers. no rebuilds caused. Remove patch once upstream has fix.
+
+Reviewed-by: tomberek <tomberek@users.noreply.github.com>

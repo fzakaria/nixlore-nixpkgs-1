@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python312Packages.detect-secrets: 1.4.0 -> 1.5.0
-Date: Tue, 17 Sep 2024 06:34:16 +0000
-Message-ID: <311874.closed.1726554856@nixpkgs.nixlore.dev>
-In-Reply-To: <311874@nixpkgs.nixlore.dev>
-References: <311874@nixpkgs.nixlore.dev>
+Subject: Re: Disabled `users.mutableUsers` conflicts with mutable overlay-based `/etc`
+Date: Mon, 23 Sep 2024 15:01:32 +0000
+Message-ID: <311665.closed.1727103692@nixpkgs.nixlore.dev>
+In-Reply-To: <311665@nixpkgs.nixlore.dev>
+References: <311665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311874
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311665
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

@@ -1,53 +1,51 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apostrophe: fix latex rendering by providing local mathjax
-Date: Mon, 23 Sep 2024 07:26:25 +0000
-Message-ID: <343902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apostrophe: fix latex rendering by providing local mathjax
+Date: Mon, 23 Sep 2024 07:26:26 +0000
+Message-ID: <343902.patch.7cc2a13773f3@nixpkgs.nixlore.dev>
+In-Reply-To: <343902@nixpkgs.nixlore.dev>
+References: <343902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343902/commits/7cc2a13773f31cd2b5328e76d529c8986c7dba52
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-![image](https://github.com/user-attachments/assets/3e259301-4c9e-4911-ade4-82f583df165f)
-
-Closes https://github.com/NixOS/nixpkgs/issues/338968
-
-Also the upstream is a bit messy now. The "converting latex expression to picture in preview" is actually dead code. I'll try to report to upstream, but this seems fine in all sense (also exporting isn't affected).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ap/apostrophe/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343902
-base-commit: 2380209dd8b6e3b7e73d0b8bf406d71f2239a71d
+diff --git a/pkgs/by-name/ap/apostrophe/package.nix b/pkgs/by-name/ap/apostrophe/package.nix
+index a7b9ee513331..3f39ac124453 100644
+--- a/pkgs/by-name/ap/apostrophe/package.nix
++++ b/pkgs/by-name/ap/apostrophe/package.nix
+@@ -5,6 +5,7 @@
+   libspelling,
+   fetchFromGitHub,
+   python3Packages,
++  nodePackages,
+   meson,
+   ninja,
+   pkg-config,
+@@ -50,7 +51,7 @@ let
+     hash = "sha256-a+J+GasFmRvu5cJ1GLXscoJ+owzFXsLhCbeDbYChkyQ=";
+   };
+ in
+-python3Packages.buildPythonApplication rec {
++python3Packages.buildPythonApplication {
+   inherit version src;
+   pname = "apostrophe";
+   pyproject = false;
+@@ -62,6 +63,11 @@ python3Packages.buildPythonApplication rec {
+ 
+       patchShebangs --build build-aux/meson_post_install.py
+     ''
++    # Use mathjax from nixpkgs to avoid loading from CDN
++    + ''
++      substituteInPlace apostrophe/preview_converter.py \
++        --replace-fail "--mathjax" "--mathjax=file://${nodePackages.mathjax}/lib/node_modules/mathjax/es5/tex-chtml-full.js"
++    ''
+     # Should be done in postInstall, but meson checks this eagerly before build
+     + ''
+       install -d $out/share/apostrophe/libs

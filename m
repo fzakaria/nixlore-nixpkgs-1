@@ -1,49 +1,42 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ryujinx: 1.1.1385 -> 1.1.1398, fix updater script
-Date: Mon, 23 Sep 2024 14:27:12 +0000
-Message-ID: <343969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ryujinx: fix updater script hash format + some shellcheck warnings
+Date: Mon, 23 Sep 2024 14:27:13 +0000
+Message-ID: <343969.patch.87a679db4d89@nixpkgs.nixlore.dev>
+In-Reply-To: <343969@nixpkgs.nixlore.dev>
+References: <343969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343969/commits/87a679db4d89f1f5a70d9e6067f399dc1faa1611
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes r-ryantm being unable to update it: https://r.ryantm.com/log/ryujinx/2024-09-19.log
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ry/ryujinx/updater.sh | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343969
-base-commit: fc7bc3bca1e7de31caa918d0630059dbcb8dbeaa
+diff --git a/pkgs/by-name/ry/ryujinx/updater.sh b/pkgs/by-name/ry/ryujinx/updater.sh
+index 74b291640077..bf6a41aa3e15 100755
+--- a/pkgs/by-name/ry/ryujinx/updater.sh
++++ b/pkgs/by-name/ry/ryujinx/updater.sh
+@@ -1,5 +1,6 @@
+ #! /usr/bin/env nix-shell
+ #! nix-shell -I nixpkgs=./. -i bash -p coreutils gnused curl common-updater-scripts nix-prefetch-git jq
++# shellcheck shell=bash
+ set -euo pipefail
+ cd "$(dirname "${BASH_SOURCE[0]}")"
+ 
+@@ -68,9 +69,10 @@ cd ../../../..
+ 
+ if [[ "${1-default}" != "--deps-only" ]]; then
+     SHA="$(nix-prefetch-git https://github.com/ryujinx/ryujinx --rev "$COMMIT" --quiet | jq -r '.sha256')"
+-    update-source-version ryujinx "$NEW_VERSION" "$SHA" --rev="$COMMIT"
++    SRI=$(nix --experimental-features nix-command hash to-sri "sha256:$SHA")
++    update-source-version ryujinx "$NEW_VERSION" "$SRI" --rev="$COMMIT"
+ fi
+ 
+ echo "building Nuget lockfile"
+ 
+-$(nix-build -A ryujinx.fetch-deps --no-out-link)
++eval "$(nix-build -A ryujinx.fetch-deps --no-out-link)"

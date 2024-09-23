@@ -1,31 +1,19 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bilibili: refactor
-Date: Mon, 23 Sep 2024 03:57:57 +0000
-Message-ID: <332733.rc1770749506@nixpkgs.nixlore.dev>
-In-Reply-To: <332733.rc1739726344@nixpkgs.nixlore.dev>
-References: <332733@nixpkgs.nixlore.dev> <332733.rc1739726344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] klayout: 0.28.12 -> 0.29.6
+Date: Mon, 23 Sep 2024 13:00:20 +0000
+Message-ID: <332860.r2322129316@nixpkgs.nixlore.dev>
+In-Reply-To: <332860@nixpkgs.nixlore.dev>
+References: <332860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332733#discussion_r1770749506
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332860#pullrequestreview-2322129316
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bilibili/package.nix b/pkgs/by-name/bi/bilibili/package.nix
-> @@ -1,29 +1,40 @@
-> [...]
-> +{
-> +  lib,
-> +  stdenv,
-> +  fetchurl,
-> +  electron_30,
-> +  dpkg,
-> +  makeWrapper,
-> +  commandLineArgs ? "",
+Approved.
 
-@kirillrdy 
-```nix
-    pkgs.bilibili.override {
-      commandLineArgs = "--ozone-platform-hint=wayland --enable-wayland-ime";
-    }
+:+1:
+
+Reviewed-by: knedlsepp <knedlsepp@users.noreply.github.com>

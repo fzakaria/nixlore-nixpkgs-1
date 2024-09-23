@@ -1,21 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Consider using python3Full for home-assistant
-Date: Mon, 23 Sep 2024 17:16:21 +0000
-Message-ID: <341001.c2368894528@nixpkgs.nixlore.dev>
-In-Reply-To: <341001@nixpkgs.nixlore.dev>
-References: <341001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] insomnia: 9.0.0 -> 9.3.3
+Date: Mon, 23 Sep 2024 22:31:47 +0000
+Message-ID: <340787.c2369644628@nixpkgs.nixlore.dev>
+In-Reply-To: <340787@nixpkgs.nixlore.dev>
+References: <340787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341001#issuecomment-2368894528
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340787#issuecomment-2369644628
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep! Just send the patches!
-Right now I am adopting and fixing httplib update: https://github.com/NixOS/nixpkgs/pull/343963
-But I can look at Bluez more carefully asap.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Edit:
-
-https://github.com/NixOS/nixpkgs/pull/344094
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4604

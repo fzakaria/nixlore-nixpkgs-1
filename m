@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "223740" <223740@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autosuspend: 7.0.0 -> 7.0.1
-Date: Mon, 23 Sep 2024 07:19:11 +0000
-Message-ID: <343789.merged.1727075951@nixpkgs.nixlore.dev>
-In-Reply-To: <343789@nixpkgs.nixlore.dev>
-References: <343789@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_swift_5.8_=E2=86=92_6.0?=
+Date: Mon, 23 Sep 2024 07:19:59 +0000
+Message-ID: <343877.c2367408033@nixpkgs.nixlore.dev>
+In-Reply-To: <343877@nixpkgs.nixlore.dev>
+References: <343877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343789
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343877#issuecomment-2367408033
+X-GitHub-Login: 223740
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd97534f7e03b266b02e12dce4d2ebec400be118.
+Duplicate to https://github.com/NixOS/nixpkgs/issues/343210

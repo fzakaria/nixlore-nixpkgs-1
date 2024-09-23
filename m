@@ -1,59 +1,49 @@
-From: "Simon Hauser" <simon.hauser@helsinki-systems.de>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.paramiko: 3.4.1 -> 3.5.0
-Date: Mon, 23 Sep 2024 08:16:59 +0000
-Message-ID: <343916.patch.13b28dc48716@nixpkgs.nixlore.dev>
-In-Reply-To: <343916@nixpkgs.nixlore.dev>
-References: <343916@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/pretix: fix database.host option type
+Date: Mon, 23 Sep 2024 08:21:59 +0000
+Message-ID: <343917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343916/commits/13b28dc48716edb2bcb2ac36ca29e779356e28a8
-X-GitHub-Login: Conni2461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343917
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://www.paramiko.org/changelog.html#3.5.0
----
- pkgs/development/python-modules/paramiko/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/paramiko/default.nix b/pkgs/development/python-modules/paramiko/default.nix
-index 27df85a4b768..d486df672adb 100644
---- a/pkgs/development/python-modules/paramiko/default.nix
-+++ b/pkgs/development/python-modules/paramiko/default.nix
-@@ -18,12 +18,12 @@
- 
- buildPythonPackage rec {
-   pname = "paramiko";
--  version = "3.4.1";
-+  version = "3.5.0";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-ixUwKHCvf2ZS8uA4l1wdKXPwYEbLXX1lNVZos+y+zgw=";
-+    hash = "sha256-rRHlQNpPVc7dpSkx8aP4Eqgjinr39ipg3lOM2AuygSQ=";
-   };
- 
-   patches = [
-@@ -65,17 +65,17 @@ buildPythonPackage rec {
- 
-   __darwinAllowLocalNetworking = true;
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/paramiko/paramiko/";
-     changelog = "https://github.com/paramiko/paramiko/blob/${version}/sites/www/changelog.rst";
-     description = "Native Python SSHv2 protocol library";
--    license = licenses.lgpl21Plus;
-+    license = lib.licenses.lgpl21Plus;
-     longDescription = ''
-       Library for making SSH2 connections (client or server). Emphasis is
-       on using SSH2 as an alternative to SSL for making secure connections
-       between python scripts. All major ciphers and hash methods are
-       supported. SFTP client and server mode are both supported too.
-     '';
--    maintainers = [ ];
-+    maintainers = lib.teams.helsinki-systems.members;
-   };
- }
+Support database configuration using TCP and not only Unix sockets.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/343917
+base-commit: b4dc369186e622936f99190be73c69cc61a38d4c

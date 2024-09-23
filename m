@@ -1,78 +1,51 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: evdi
-Date: Mon, 23 Sep 2024 20:48:59 +0000
-Message-ID: <344058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scons: add patch to fix builds on sandboxed Darwin
+Date: Mon, 23 Sep 2024 21:11:32 +0000
+Message-ID: <344059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344058
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344059
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. Create nixos configuration with `boot.kernelPackages = pkgs.linuxPackages_6_1;`
-2. Include option: `services.xserver.videoDrivers = [ "displaylink" "modesetting" ];`
-3. `nixos-rebuild build`
-### Build log
-```
-(truncated build log)
+As reported in #335665, derivations using scons currently fail on sandboxed Darwin [due to a permission error][1]. Include a patch from upstream to handle PermissionError, which fixes SCons builds on sandboxed Darwin.
 
-...
-build/source/module/evdi_fb.c: In function 'evdifb_create':
-/build/source/module/evdi_fb.c:408:23: error: 'struct drm_fb_helper' has no member named 'info'
-  408 |         efbdev->helper.info = info;
-      |                       ^
-/build/source/module/evdi_fb.c: In function 'evdi_fbdev_destroy':
-/build/source/module/evdi_fb.c:468:27: error: 'struct drm_fb_helper' has no member named 'info'
-  468 |         if (efbdev->helper.info) {
-      |                           ^
-/build/source/module/evdi_fb.c:469:38: error: 'struct drm_fb_helper' has no member named 'info'
-  469 |                 info = efbdev->helper.info;
-      |                                      ^
-/build/source/module/evdi_fb.c: In function 'evdi_fbdev_unplug':
-/build/source/module/evdi_fb.c:560:27: error: 'struct drm_fb_helper' has no member named 'info'
-  560 |         if (efbdev->helper.info) {
-      |                           ^
-/build/source/module/evdi_fb.c:563:38: error: 'struct drm_fb_helper' has no member named 'info'
-  563 |                 info = efbdev->helper.info;
+[1]: https://github.com/NixOS/nixpkgs/pull/335665#issuecomment-2297464441
 
-...
+## Things done
 
-make[2]: *** [/nix/store/yyp3x1hyllmm490b43h4zqyrbyzxc28v-linux-6.1.111-dev/lib/modules/6.1.111/source/Makefile:2009: /build/source/module] Error 2
-make[1]: *** [Makefile:87: module] Error 2
-make[1]: Leaving directory '/build/source/module'
-make: *** [Makefile:13: module] Error 2
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```
-### Additional context
-
-Without pinning kernel version to 6.1 it's all good (kernel 6.6)
-
-### Notify maintainers
-
-@abbradar
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.102, NixOS, 24.11 (Vicuna), 24.11.20240921.9357f4f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.7`
- - nixpkgs: `/nix/store/y6205wq8hxvpqvl8l9d1n9xah01kg0lq-source`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/344058
+GitHub: https://github.com/NixOS/nixpkgs/pull/344059
+base-commit: b2de93cfe42a28b312fc901f6b641bc1d0d9cee4

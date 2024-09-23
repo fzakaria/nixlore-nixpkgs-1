@@ -1,15 +1,17 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma 6 Digital Clock widget is missing KDE-PIM calendar integration
-Date: Mon, 23 Sep 2024 19:13:32 +0000
-Message-ID: <344025.c2369151444@nixpkgs.nixlore.dev>
-In-Reply-To: <344025@nixpkgs.nixlore.dev>
-References: <344025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httplib: 0.17.3 -> 0.18.0
+Date: Mon, 23 Sep 2024 19:13:35 +0000
+Message-ID: <343819.c2369151528@nixpkgs.nixlore.dev>
+In-Reply-To: <343819@nixpkgs.nixlore.dev>
+References: <343819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344025#issuecomment-2369151444
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343819#issuecomment-2369151528
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How much does it add on top of whatever is pulled in by the plasma6 module?
+> Can I take this?
+
+Go for it.

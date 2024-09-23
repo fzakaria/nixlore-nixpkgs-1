@@ -1,24 +1,32 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "youhaveme9" <youhaveme9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] switch-to-configuration-ng: fix with nix-upgrade
-Date: Mon, 23 Sep 2024 12:47:34 +0000
-Message-ID: <343709.rc1771339820@nixpkgs.nixlore.dev>
-In-Reply-To: <343709.rc1770563366@nixpkgs.nixlore.dev>
-References: <343709@nixpkgs.nixlore.dev> <343709.rc1770563366@nixpkgs.nixlore.dev>
+Subject: Package request: loompy
+Date: Mon, 23 Sep 2024 12:50:33 +0000
+Message-ID: <343953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343709#discussion_r1771339820
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343953
+X-GitHub-Login: youhaveme9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
-> @@ -1293,7 +1293,8 @@ won't take effect until you reboot the system.
->                  units_to_reload.insert(unit.to_string(), ());
->                  record_unit(RELOAD_LIST_FILE, &unit)
->              }
-> -        } else {
-> +        // systemd creates a transient mount unit for /nix/store, that we shouldn't try to unmount
-> +        } else if !matches!(mountpoint.as_str(), "/nix/store") {
+**Project description**
 
-Probably get_active_units should skip those units entirely?
+Python implementation of the Loom file format
+
+**Metadata**
+
+* homepage URL: https://loompy.org/
+* source URL: https://github.com/linnarsson-lab/loompy
+* license: bsd2
+* platforms: all
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/343953

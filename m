@@ -1,12 +1,12 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ftjam: refactor
-Date: Mon, 23 Sep 2024 02:01:51 +0000
-Message-ID: <343849.patch.8c7c8ab880ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] jam: refactor
+Date: Mon, 23 Sep 2024 02:01:52 +0000
+Message-ID: <343849.patch.98ac68511e49@nixpkgs.nixlore.dev>
 In-Reply-To: <343849@nixpkgs.nixlore.dev>
 References: <343849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343849/commits/8c7c8ab880ecf63b9bc5b9210f73abeb9b6e0dc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343849/commits/98ac68511e49f455286dbc172f53a48616c6392d
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,18 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 - migrate to by-name
 - strictDeps
+- split outputs
 - test version
 ---
- pkgs/by-name/ft/ftjam/package.nix | 117 ++++++++++++++++++++++++++++++
- 1 file changed, 117 insertions(+)
- create mode 100644 pkgs/by-name/ft/ftjam/package.nix
+ pkgs/by-name/ja/jam/package.nix | 113 ++++++++++++++++++++++++++++++++
+ 1 file changed, 113 insertions(+)
+ create mode 100644 pkgs/by-name/ja/jam/package.nix
 
-diff --git a/pkgs/by-name/ft/ftjam/package.nix b/pkgs/by-name/ft/ftjam/package.nix
+diff --git a/pkgs/by-name/ja/jam/package.nix b/pkgs/by-name/ja/jam/package.nix
 new file mode 100644
-index 000000000000..7bfdc5f804a4
+index 000000000000..b721f58f9b6a
 --- /dev/null
-+++ b/pkgs/by-name/ft/ftjam/package.nix
-@@ -0,0 +1,117 @@
++++ b/pkgs/by-name/ja/jam/package.nix
+@@ -0,0 +1,113 @@
 +{
 +  lib,
 +  bison,
@@ -38,31 +39,24 @@ index 000000000000..7bfdc5f804a4
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "ftjam";
-+  version = "2.5.2";
++  pname = "jam";
++  version = "2.6.1";
 +
 +  src = fetchurl {
-+    url = "https://downloads.sourceforge.net/project/freetype/ftjam/${finalAttrs.version}/ftjam-${finalAttrs.version}.tar.bz2";
-+    hash = "sha256-6JdzUAqSkS3pGOn+v/q+S2vOedaa8ZRDX04DK4ptZqM=";
++    url = "https://swarm.workshop.perforce.com/downloads/guest/perforce_software/jam/jam-${finalAttrs.version}.tar";
++    hash = "sha256-rOayJ8GpmFk0/RPJwK5Pf/RBccbe2Lg7s9p15u/cs6c=";
 +  };
++
++  outputs = [
++    "out"
++    "doc"
++  ];
 +
 +  depsBuildBuild = [ buildPackages.stdenv.cc ];
 +
 +  nativeBuildInputs = [
 +    bison
 +    installShellFiles
-+  ];
-+
-+  # Doesn't understand how to cross compile once bootstrapped, so we'll just use
-+  # the Makefile for the bootstrapping portion
-+  configurePlatforms = [
-+    "build"
-+    "target"
-+  ];
-+
-+  configureFlags = [
-+    "CC=${buildPackages.stdenv.cc.targetPrefix}cc"
-+    "--host=${stdenv.buildPlatform.config}"
 +  ];
 +
 +  makeFlags = [
@@ -89,21 +83,16 @@ index 000000000000..7bfdc5f804a4
 +  # platform. This looks a little ridiculous because the vast majority of build
 +  # tools don't embed target-specific information into their binary, but in this
 +  # case we behave more like a compiler than a make(1)-alike.
-+  postPatch =
-+    ''
-+      substituteInPlace Jamfile \
-+        --replace "strip" "${stdenv.cc.targetPrefix}strip"
-+    ''
-+    + lib.optionalString (stdenv.hostPlatform != stdenv.targetPlatform) ''
-+      cat >>jam.h <<EOF
-+      #undef OSMAJOR
-+      #undef OSMINOR
-+      #undef OSPLAT
-+      $(
-+         ${pkgsBuildTarget.targetPackages.stdenv.cc}/bin/${pkgsBuildTarget.targetPackages.stdenv.cc.targetPrefix}cc -E -dM jam.h | grep -E '^#define (OSMAJOR|OSMINOR|OSPLAT) '
++  postPatch = lib.optionalString (stdenv.hostPlatform != stdenv.targetPlatform) ''
++     cat >>jam.h <<EOF
++     #undef OSMAJOR
++     #undef OSMINOR
++     #undef OSPLAT
++     $(
++       ${pkgsBuildTarget.targetPackages.stdenv.cc}/bin/${pkgsBuildTarget.targetPackages.stdenv.cc.targetPrefix}cc -E -dM jam.h | grep -E '^#define (OSMAJOR|OSMINOR|OSPLAT) '
 +      )
-+      EOF
-+    '';
++    EOF
++  '';
 +
 +  buildPhase = ''
 +    runHook preBuild
@@ -113,8 +102,6 @@ index 000000000000..7bfdc5f804a4
 +    runHook postBuild
 +  '';
 +
-+  # The configure script does not recognize --docdir; because of it, the outputs
-+  # can't be split
 +  installPhase = ''
 +    runHook preInstall
 +
@@ -132,12 +119,22 @@ index 000000000000..7bfdc5f804a4
 +  };
 +
 +  meta = {
-+    homepage = "https://freetype.org/jam/";
-+    description = "FreeType's enhanced, backwards-compatible Jam clone";
++    homepage = "https://swarm.workshop.perforce.com/projects/perforce_software-jam";
++    description = "Just Another Make";
++    longDescription = ''
++      Jam is a program construction tool, like make(1).
++
++      Jam recursively builds target files from source files, using dependency
++      information and updating actions expressed in the Jambase file, which is
++      written in jam's own interpreted language. The default Jambase is compiled
++      into jam and provides a boilerplate for common use, relying on a
++      user-provide file "Jamfile" to enumerate actual targets and sources.
++    '';
 +    license = lib.licenses.free;
 +    mainProgram = "jam";
 +    maintainers = with lib.maintainers; [
 +      impl
++      orivej
 +      AndersonTorres
 +    ];
 +    platforms = lib.platforms.unix;

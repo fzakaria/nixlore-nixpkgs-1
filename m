@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "inclyc" <inclyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.paramiko: 3.4.1 -> 3.5.0
-Date: Mon, 23 Sep 2024 10:29:15 +0000
-Message-ID: <343916.merged.1727087355@nixpkgs.nixlore.dev>
-In-Reply-To: <343916@nixpkgs.nixlore.dev>
-References: <343916@nixpkgs.nixlore.dev>
+Subject: Re: NVIDIA proprietary drivers fail on Wayland with the latest Linux kernel in NixOS unstable (24.11)
+Date: Mon, 23 Sep 2024 10:30:27 +0000
+Message-ID: <343774.c2367817062@nixpkgs.nixlore.dev>
+In-Reply-To: <343774@nixpkgs.nixlore.dev>
+References: <343774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343916
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343774#issuecomment-2367817062
+X-GitHub-Login: inclyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9defde217a4337e101b3562b08524671e277054d.
+Same issue here, I found workaround trick [here](https://bbs.archlinux.org/viewtopic.php?id=299450).

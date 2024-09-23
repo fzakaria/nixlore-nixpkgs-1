@@ -1,15 +1,27 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "ProjectInitiative" <ProjectInitiative@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nar-serve: remove `with lib;`
-Date: Mon, 23 Sep 2024 13:40:56 +0000
-Message-ID: <343472.merged.1727098856@nixpkgs.nixlore.dev>
-In-Reply-To: <343472@nixpkgs.nixlore.dev>
-References: <343472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsp-ai: init at 0.7.1
+Date: Mon, 23 Sep 2024 13:42:26 +0000
+Message-ID: <343184.rc1771470410@nixpkgs.nixlore.dev>
+In-Reply-To: <343184.rc1770742782@nixpkgs.nixlore.dev>
+References: <343184@nixpkgs.nixlore.dev> <343184.rc1770742782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343472
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343184#discussion_r1771470410
+X-GitHub-Login: ProjectInitiative
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 201d35822e8ab85191ffc9d2c9097ae14d0fd50e.
+> diff --git a/pkgs/by-name/ls/lsp-ai/package.nix b/pkgs/by-name/ls/lsp-ai/package.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +    "--skip=test_fim_completion_sequence"
+> +    "--skip=test_refactor_action_sequence"
+> +  ];
+> +
+> +  cargoLock = {
+> +    lockFile = ./Cargo.lock;
+> +    outputHashes = {
+> +      "hf-hub-0.3.2" = "sha256-1AcishEVkTzO3bU0/cVBI2hiCFoQrrPduQ1diMHuEwo=sha256-1AcishEVkTzO3bU0/cVBI2hiCFoQrrPduQ1diMHuEwo=";
+
+So weird I didn't catch it and the build still succeeded. Thanks for the catch

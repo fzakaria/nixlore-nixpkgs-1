@@ -1,17 +1,17 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "Craftzman7" <Craftzman7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] AMD GPUs and NixOS - 'Cannot find target for triple amdgcn-- Unable to find target for this triple (no targets are registered)'.
-Date: Mon, 23 Sep 2024 20:41:49 +0000
-Message-ID: <343806.c2369341647@nixpkgs.nixlore.dev>
-In-Reply-To: <343806@nixpkgs.nixlore.dev>
-References: <343806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] railway: 3.14.0 -> 3.14.1
+Date: Mon, 23 Sep 2024 20:43:30 +0000
+Message-ID: <344019.r2323271417@nixpkgs.nixlore.dev>
+In-Reply-To: <344019@nixpkgs.nixlore.dev>
+References: <344019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343806#issuecomment-2369341647
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344019#pullrequestreview-2323271417
+X-GitHub-Login: Craftzman7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, so I did try and override `wlroots` and pass that modified derivation to `dwl`. I'm still working it out, but it seems by overriding the Mesa input of `wlroots`, it then can't find things like `libdrm` or `cmake`.
+Approved.
 
-We should likely document this behaviour with Mesa, though.
+Reviewed-by: Craftzman7 <Craftzman7@users.noreply.github.com>

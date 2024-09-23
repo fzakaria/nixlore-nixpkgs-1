@@ -1,153 +1,31 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] dotnet: split sdk packages by platform
-Date: Mon, 23 Sep 2024 00:59:52 +0000
-Message-ID: <343837.c2367074506@nixpkgs.nixlore.dev>
-In-Reply-To: <343837@nixpkgs.nixlore.dev>
-References: <343837@nixpkgs.nixlore.dev>
+Subject: Re: NVIDIA proprietary drivers fail on Wayland with the latest Linux kernel in NixOS unstable (24.11)
+Date: Mon, 23 Sep 2024 01:02:51 +0000
+Message-ID: <343774.c2367076331@nixpkgs.nixlore.dev>
+In-Reply-To: <343774@nixpkgs.nixlore.dev>
+References: <343774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343837#issuecomment-2367074506
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343774#issuecomment-2367076331
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 343837` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+``` console
+9月 22 22:49:03 ccic-desktop sddm-helper-start-wayland[1619]: Starting Wayland process "/nix/store/yxy38krm4jpq9f4xbb3i31bszyp5dvv3-kwin-6.1.5/bin/kwin_wayland --no-global-shortcuts --no-kactivities --no-lockscreen --locale1" "sddm"
+9月 22 22:49:03 ccic-desktop sddm-helper-start-wayland[1619]: started succesfully "/nix/store/yxy38krm4jpq9f4xbb3i31bszyp5dvv3-kwin-6.1.5/bin/kwin_wayland --no-global-shortcuts --no-kactivities --no-lockscreen --locale1"
+9月 22 22:49:03 ccic-desktop sddm-helper-start-wayland[1619]: "No backend specified, automatically choosing drm\n"
+9月 22 22:49:03 ccic-desktop sddm-helper-start-wayland[1619]: Directory "/run/user/175" has changed, checking for Wayland socket
+9月 22 22:49:03 ccic-desktop sddm-helper-start-wayland[1619]: Found Wayland socket "/run/user/175/wayland-0"
+9月 22 22:49:03 ccic-desktop sddm-helper-start-wayland[1619]: "Accepting client connections on sockets: QList(\"wayland-0\")\n"
+9月 22 22:49:03 ccic-desktop sddm-helper-start-wayland[1619]: "kwin_scene_opengl: No render nodes have been found, falling back to primary node\n"
+9月 22 22:49:04 ccic-desktop sddm-helper-start-wayland[1619]: "kwin_scene_opengl: 0x502: GL_INVALID_OPERATION error generated. <image> and <target> are incompatible\n"
+9月 22 22:49:04 ccic-desktop sddm-helper-start-wayland[1619]: "kwin_wayland_drm: Failed to create framebuffer: Invalid argument\n"
+9月 22 22:49:05 ccic-desktop sddm-helper-start-wayland[1619]: "kwin_wayland_drm: Failed to create framebuffer: Invalid argument\n"
+9月 22 22:49:08 ccic-desktop sddm-helper-start-wayland[1619]: "kwin_wayland_drm: Presentation failed! Invalid argument\n"
+9月 22 22:49:09 ccic-desktop sddm-helper-start-wayland[1619]: "kwin_core: Applying output config failed!\n"
+9月 22 22:49:09 ccic-desktop sddm-helper-start-wayland[1619]: "kwin_wayland_drm: Failed to create framebuffer: Invalid argument\n"
+9月 22 22:49:09 ccic-desktop sddm-helper-start-wayland[1619]: "kwin_wayland_drm: Presentation failed! Permission denied\n"
 
-  135 packages built:
-
-- ArchiSteamFarm
-- alttpr-opentracker
-- am2rlauncher
-- avalonia
-- avalonia-ilspy
-- azure-functions-core-tools
-- beatsabermodmanager
-- bicep
-- blendfarm
-- boogie
-- btcpayserver
-- btcpayserver-altcoins
-- cavalier
-- celeste64
-- certdump
-- csharp-ls
-- csharpier
-- csharprepl
-- cyclonedx-cli
-- dafny
-- denaro
-- dependency-track
-- depotdownloader
-- discordchatexporter-cli
-- dotnet-outdated
-- dotnet-sdk
-- dotnet-sdk_7
-- dotnet-sdk_8
-- dotnetCorePackages.dotnet_8.aspnetcore
-- dotnetCorePackages.dotnet_8.runtime
-- dotnetCorePackages.dotnet_8.sdk
-- dotnetCorePackages.dotnet_8.sdk.artifacts
-- dotnetCorePackages.dotnet_8.vmr
-- dotnetCorePackages.dotnet_9.aspnetcore
-- dotnetCorePackages.dotnet_9.runtime
-- dotnetCorePackages.dotnet_9.sdk
-- dotnetCorePackages.dotnet_9.sdk.artifacts
-- dotnetCorePackages.dotnet_9.vmr
-- dotnetCorePackages.sdk_6_0_1xx
-- dotnetCorePackages.sdk_7_0_1xx
-- dotnetCorePackages.sdk_7_0_3xx
-- dotnetCorePackages.sdk_8_0_1xx
-- dotnetCorePackages.sdk_8_0_3xx
-- dotnetCorePackages.sdk_9_0
-- eventstore
-- fable
-- famistudio
-- fantomas
-- formula
-- fsautocomplete
-- galaxy-buds-client
-- garnet
-- gh-gei
-- git-credential-manager
-- github-runner
-- gitversion
-- godot3-mono
-- godot3-mono-debug-server
-- godot3-mono-export-templates
-- godot3-mono-headless
-- godot3-mono-headless.dev
-- godot3-mono-headless.man
-- godot3-mono-server
-- godot3-mono.dev
-- godot3-mono.man
-- ilspycmd
-- inklecate
-- jackett
-- jellyfin
-- jetbrains.clion
-- jetbrains.rider
-- juniper
-- kavita
-- knossosnet
-- kryptor
-- libation
-- lubelogger
-- lumafly
-- marksman
-- mqttmultimeter
-- msbuild
-- naps2
-- nbxplorer
-- netcoredbg
-- networkminer
-- nexusmods-app
-- nexusmods-app-unfree
-- omnisharp-roslyn
-- openra
-- opentabletdriver
-- openutau
-- osu-lazer
-- pablodraw
-- parabolic
-- pbm
-- pinta
-- pre-commit
-- pre-commit.dist
-- ps3-disc-dumper
-- pupdate
-- python311Packages.asteroid-filterbanks
-- python311Packages.asteroid-filterbanks.dist
-- python311Packages.clr-loader
-- python311Packages.clr-loader.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.pythonnet
-- python311Packages.pythonnet.dist
-- python312Packages.asteroid-filterbanks
-- python312Packages.asteroid-filterbanks.dist
-- python312Packages.clr-loader
-- python312Packages.clr-loader.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.pythonnet
-- python312Packages.pythonnet.dist
-- recyclarr
-- retrospy
-- roslyn
-- roslyn-ls
-- ryujinx
-- scarab
-- slskd
-- sonarr
-- space-station-14-launcher
-- tagger
-- technitium-dns-server
-- tone
-- torrentstream
-- vrcadvert
-- wasabibackend
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-- wiseunpacker
-- xivlauncher
+```

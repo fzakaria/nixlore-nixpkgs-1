@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] compose2nix: 0.2.2 -> 0.2.3
-Date: Mon, 23 Sep 2024 00:48:06 +0000
-Message-ID: <343839.patch.17a50105fb05@nixpkgs.nixlore.dev>
-In-Reply-To: <343839@nixpkgs.nixlore.dev>
-References: <343839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: xen: wrap the XSA descriptions inside <details>
+Date: Mon, 23 Sep 2024 00:48:55 +0000
+Message-ID: <343834.rc1770695711@nixpkgs.nixlore.dev>
+In-Reply-To: <343834.rc1770680727@nixpkgs.nixlore.dev>
+References: <343834@nixpkgs.nixlore.dev> <343834.rc1770680727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343839/commits/17a50105fb0541ae9bfa77efa2557a3b6977aab8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343834#discussion_r1770695711
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/compose2nix/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/virtualization/xen/generic/default.nix b/pkgs/applications/virtualization/xen/generic/default.nix
+> @@ -691,10 +691,16 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -          );
+> +          + lib.strings.optionalString (writeAdvisoryDescription != [ ]) ''
+> +
+> +
+> +
+> +              This Xen (${version}) has been patched against the following known security vulnerabilities:
+> +
+> +            ${builtins.concatStringsSep "\n" writeAdvisoryDescription}
 
-diff --git a/pkgs/by-name/co/compose2nix/package.nix b/pkgs/by-name/co/compose2nix/package.nix
-index 87b875ab33f3..af02f0d7c6da 100644
---- a/pkgs/by-name/co/compose2nix/package.nix
-+++ b/pkgs/by-name/co/compose2nix/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "compose2nix";
--  version = "0.2.2";
-+  version = "0.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "aksiksi";
-     repo = "compose2nix";
-     rev = "v${version}";
--    hash = "sha256-2t4pXTzd5TDpAOzNS8MfnE9p8Rm55OPLaEpSPF4/UbE=";
-+    hash = "sha256-qN7MFw6JKBbzwiqURkZ3or/8hT29mRpfITovSHdzDEY=";
-   };
- 
--  vendorHash = "sha256-SwJzyOXE23BLoJ+efFuSIhDTMjirEUmBhGGmgrnKhXw=";
-+  vendorHash = "sha256-yGBdsej6DjRMWzS13WyqCLaY5M/N9BrMARAM3oHsc+s=";
- 
-   passthru.tests = {
-     version = testers.testVersion {
+  *Doesn’t using an HTML tag like this suppress Markdown syntax inside it? Are you sure this would result in paragraph breaks, etc.?*
+I'm reasonably confident that it won't, as `nixos-search` seems to go line-by-line when replacing markdown for HTML. As long as we keep the newlines there, it shouldn't mistake it for more HTML.
+
+  *Perhaps even a definition list with the advisory number and description.*
+Now *that* is just a marvelous idea. `<dt>` the current list topic and `<dl>` the `patch.meta.longDescription`. Should actually be reasonably easy to implement with the current functions.

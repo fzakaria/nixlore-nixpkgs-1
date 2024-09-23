@@ -1,19 +1,15 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/logrotate: harden systemd unit
-Date: Mon, 23 Sep 2024 05:16:36 +0000
-Message-ID: <339050.r2321142842@nixpkgs.nixlore.dev>
-In-Reply-To: <339050@nixpkgs.nixlore.dev>
-References: <339050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fooyin: 0.5.3 -> 0.7.2
+Date: Mon, 23 Sep 2024 07:54:31 +0000
+Message-ID: <338974.c2367473701@nixpkgs.nixlore.dev>
+In-Reply-To: <338974@nixpkgs.nixlore.dev>
+References: <338974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339050#pullrequestreview-2321142842
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338974#issuecomment-2367473701
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nixosTests.logrotate` passes. Restrictions look reasonable to me.
-
-Reviewed-by: tobim <tobim@users.noreply.github.com>
+0.7.1 is out, ref #343598

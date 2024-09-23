@@ -1,50 +1,52 @@
-From: "BrainWart" <BrainWart@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] dotnet: add packages.lock.json support
-Date: Sun, 22 Sep 2024 23:43:14 +0000
-Message-ID: <342670.c2367020969@nixpkgs.nixlore.dev>
+Date: Mon, 23 Sep 2024 00:26:04 +0000
+Message-ID: <342670.c2367040937@nixpkgs.nixlore.dev>
 In-Reply-To: <342670@nixpkgs.nixlore.dev>
 References: <342670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342670#issuecomment-2367020969
-X-GitHub-Login: BrainWart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342670#issuecomment-2367040937
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There are a few things I'm worried about:
-> 
-> - the hard-coded nuget.org thing
+> My thoughts for the next steps are to look up the nuget configs and build urls for each source in the same order they're defined.
 
-This is a concern of mine as well. I have made half a start at it with updating `fetch-nupkg` to optionally take multiple urls.
+I don't really have a good answer for this, but a couple of observations:
 
-My thoughts for the next steps are to look up the nuget configs and build urls for each source in the same order they're defined. 
+- `nuget-to-nix` looks at all the sources in the root nuget.config, but only the root one, and picks the first source containing a package.  nuget actually records which source a package was downloaded from, but it's non-deterministic, and multiple sources can contain a given package.  Similar to `nuget-to-nix`, I think we'd have to figure out which sources actually contain the package.
 
-> - losing the ability to provide packages from nixpkgs
+- there are some oddities like:
 
-Could we put the package's store location in the sources? I'm not sure how that could be included in the build from fresh.
+```
+          # from RestoreAdditionalProjectSources, which isn't supported by nuget-to-nix
+          dotnet nuget add source https://pkgs.dev.azure.com/dnceng/public/_packaging/dotnet8-transport/nuget/v3/index.json
+```
 
-> - pulling in packages don't actually need
+in this case we're adding it in `postPatch`, so after that it should be found if you get sources from nuget.config afterward.
 
-There is some of that at the moment. We are only grabbing packages for the specified project and its project references at the moment though. I wouldn't think that includes many more packages than needed.
+> Could we put the package's store location in the sources? I'm not sure how that could be included in the build from fresh.
 
-> - missing packages we do need (e.g. `dotnet tool restore`?)
+I'm not sure if I understand correctly, but we do put the nixpkgs dependencies in the root nuget.config.  Unfortunately it doesn't look like the lock file has any information about sources used, so even if you regenerated it, you'd still have to do exactly what `nuget-to-nix` does.
 
-I hadn't considered .NET tools.
+> I'm not sure what you mean here. Are runtime dependencies not copied to the build folder and included by default in .NET?
 
-> I also noticed that the lockfiles don't seem to include any runtime packages.  Usually those are covered by `dotnet-sdk.packages`, but there are quite a few things in nixpkgs that still have explicit references to them, likely because of versioning weirdness.
+I was thinking stuff that's implicitly referenced by the SDK like:
 
-I'm not sure what you mean here. Are runtime dependencies not copied to the build folder and included by default in .NET?
+```
+pkgs/tools/security/certdump/deps.nix
+11:  (fetchNuGet { pname = "Microsoft.NETCore.App.Host.linux-arm64"; version = "5.0.17"; sha256 = "07v7vyqm556xr1ypkazfp6gh6drgf20zkwbhkpja8bwdcr6lphbb"; })
+12:  (fetchNuGet { pname = "Microsoft.NETCore.App.Host.linux-x64"; version = "5.0.17"; sha256 = "1lc2jhr4ikffi5ylyf8f6ya6k0hdj0wp1l0017grrwd4m5ajj4vv"; })
+13:  (fetchNuGet { pname = "Microsoft.NETCore.App.Host.osx-x64"; version = "5.0.17"; sha256 = "02g5w41ivrw3n6cy3l3ixhcl8bw1fsv4bzs2m34k9h5fqmliaf3c"; })
+14:  (fetchNuGet { pname = "Microsoft.NETCore.App.Ref"; version = "5.0.0"; sha256 = "1p62khf9zk23lh91lvz7plv3g1nzmm3b5szqrcm6mb8w3sjk03wi"; })
+15:  (fetchNuGet { pname = "Microsoft.NETCore.App.Runtime.linux-arm64"; version = "5.0.17"; sha256 = "16whaq82pj6fqa0vam3a0va9ly843aa1z12hza040vn6252kk9fq"; })
+16:  (fetchNuGet { pname = "Microsoft.NETCore.App.Runtime.linux-x64"; version = "5.0.17"; sha256 = "0jgcfs3jc98jfyaaamssznckbpnaygplk8pjsp6dswpansz5bnnq"; })
+17:  (fetchNuGet { pname = "Microsoft.NETCore.App.Runtime.osx-x64"; version = "5.0.17"; sha256 = "1ph5kx18syinp8bpzw80bgq3njl65gwzws727xcmxnysgm7snmjp"; })
+```
 
-> Also, are we doing anything with the framework/RID information in the lockfiles, like:
-> 
-> ```
->     "net8.0/linux-musl-x64": {
-> ```
-> ?
+Does the lock file only include things from `PackageReference`?
 
-Currently, the RID information is dropped and all of the packages are pulled.
 
-> I'd like to get per-RID dependencies working at some point in `nugetDeps`, and maybe this is a good prototype for it.
-
-I can take a look at being more careful with that info. Is Bicep still a good candidate for this or do you have another in mind?
+I'm not against adding lockfile support, but I'm starting to think it might not be a suitable tool for packages in nixpkgs.  It's not uncommon for packages to be modified by patching and setting msbuild properties.  We also might only build one of multiple configurations.  These things could add or remove dependencies vs. what's in the lockfile.

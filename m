@@ -1,44 +1,65 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/14] sonarr: set RuntimeIdentifier
-Date: Mon, 23 Sep 2024 00:41:38 +0000
-Message-ID: <343837.patch.e40ed3a69735@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/14] ArchiSteamFarm: restore/build for current runtime only
+Date: Mon, 23 Sep 2024 00:41:39 +0000
+Message-ID: <343837.patch.876e81c09dca@nixpkgs.nixlore.dev>
 In-Reply-To: <343837@nixpkgs.nixlore.dev>
 References: <343837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343837/commits/e40ed3a6973519d744ee14651b50168aa3c39964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343837/commits/876e81c09dca0f05d0c8b6a25fe316e8708ca6a0
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/so/sonarr/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ .../misc/ArchiSteamFarm/default.nix            | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/so/sonarr/package.nix b/pkgs/by-name/so/sonarr/package.nix
-index f5967bbb9010..915599971ba4 100644
---- a/pkgs/by-name/so/sonarr/package.nix
-+++ b/pkgs/by-name/so/sonarr/package.nix
-@@ -1,4 +1,5 @@
- { lib
-+, stdenvNoCC
- , fetchFromGitHub
- , buildDotnetModule
- , dotnetCorePackages
-@@ -24,6 +25,7 @@ let
-     rev = "v${version}";
-     hash = "sha256-RDhJUf8P2STTug69EGozW0q87qDE40jf5G7n7pezWeY=";
-   };
-+  rid = dotnetCorePackages.systemToDotnetRid stdenvNoCC.hostPlatform.system;
- in
- buildDotnetModule {
-   pname = "sonarr";
-@@ -100,6 +102,7 @@ buildDotnetModule {
-     "--property:Copyright=Copyright 2014-2024 sonarr.tv (GNU General Public v3)"
-     "--property:AssemblyVersion=${version}"
-     "--property:AssemblyConfiguration=main"
-+    "--property:RuntimeIdentifier=${rid}"
-   ];
+diff --git a/pkgs/applications/misc/ArchiSteamFarm/default.nix b/pkgs/applications/misc/ArchiSteamFarm/default.nix
+index a218ef04c56b..efeb82110cf0 100644
+--- a/pkgs/applications/misc/ArchiSteamFarm/default.nix
++++ b/pkgs/applications/misc/ArchiSteamFarm/default.nix
+@@ -27,22 +27,28 @@ buildDotnetModule rec {
  
-   # Skip manual, integration, automation and platform-dependent tests.
+   projectFile = "ArchiSteamFarm.sln";
+   executable = "ArchiSteamFarm";
++
++  enableParallelBuilding = false;
++
++  useAppHost = false;
+   dotnetFlags = [
++    # useAppHost doesn't explicitly disable this
+     "-p:UseAppHost=false"
+-  ];
+-  dotnetInstallFlags = [
++    "-p:RuntimeIdentifiers="
++  ]
++  ;
++  dotnetBuildFlags = [
+     "--framework=net8.0"
+   ];
++  dotnetInstallFlags = dotnetBuildFlags;
+ 
+   runtimeDeps = [ libkrb5 zlib openssl ];
+ 
+   doCheck = true;
+ 
+-  preBuild = ''
++  preInstall = ''
+     dotnetProjectFiles=(ArchiSteamFarm)
+-  '';
+ 
+-  preInstall = ''
+     # A mutable path, with this directory tree must be set. By default, this would point at the nix store causing errors.
+     makeWrapperArgs+=(
+       --run 'mkdir -p ~/.config/archisteamfarm/{config,logs,plugins}'
+@@ -55,7 +61,7 @@ buildDotnetModule rec {
+       echo "Publishing plugin $1"
+       dotnet publish $1 -p:ContinuousIntegrationBuild=true -p:Deterministic=true \
+         --output $out/lib/ArchiSteamFarm/plugins/$1 --configuration Release \
+-        -p:UseAppHost=false
++        $dotnetFlags $dotnetInstallFlags
+     }
+ 
+     buildPlugin ArchiSteamFarm.OfficialPlugins.ItemsMatcher

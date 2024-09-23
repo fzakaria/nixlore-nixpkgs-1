@@ -1,54 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] limine: reformat, update, build single arch
-Date: Mon, 23 Sep 2024 12:45:25 +0000
-Message-ID: <341087.c2368113895@nixpkgs.nixlore.dev>
-In-Reply-To: <341087@nixpkgs.nixlore.dev>
-References: <341087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arpa2common: 2.2.18 -> 2.6.2
+Date: Mon, 23 Sep 2024 12:49:11 +0000
+Message-ID: <341416.rc1771342273@nixpkgs.nixlore.dev>
+In-Reply-To: <341416.rc1771252851@nixpkgs.nixlore.dev>
+References: <341416@nixpkgs.nixlore.dev> <341416.rc1771252851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341087#issuecomment-2368113895
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341416#discussion_r1771342273
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broken on `x86_64-darwin` I’m afraid, both with `enableAll`:
+> diff --git a/pkgs/development/libraries/arpa2common/default.nix b/pkgs/development/libraries/arpa2common/default.nix
+> @@ -1,29 +1,39 @@
+> [...]
+> +    rev = "v${finalAttrs.version}";
+> +    hash = "sha256-eWfWaO6URCK2FWQ+NYAoeCONkovgsVDPSRQVCGFnW3s=";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://gitlab.com/arpa2/arpa2common/-/commit/13ea82df60b87a5367db00a8c6f3502e8ecb7298.patch";
+> +      hash = "";
 
-```
-limine> checking for clang (i686)... yes
-limine> checking for ld.lld (i686)... yes
-limine> checking for llvm-objcopy (i686)... yes
-limine> checking for llvm-objdump (i686)... yes
-limine> checking for llvm-readelf (i686)... yes
-limine> checking for i686-unknown-none-gcc (i686)... no
-limine> checking for i686-elf-gcc (i686)... no
-limine> checking for i686-none-gcc (i686)... no
-limine> checking for i686-none-elf-gcc (i686)... no
-limine> checking for i686-unknown-none-elf-gcc (i686)... no
-limine> checking for i686-linux-gnu-gcc (i686)... no
-limine> checking for i686-pc-linux-gnu-gcc (i686)... no
-limine> checking for i686-unknown-linux-gnu-gcc (i686)... no
-limine> checking for x86_64-apple-darwin-gcc (i686)... no
-limine> checking for gcc (i686)... no
-limine> error: could not find any valid toolchain for target 'i686'
-```
-
-and without:
-
-```
-limine> checking for clang (x86_64)... yes
-limine> checking for ld.lld (x86_64)... yes
-limine> checking for llvm-objcopy (x86_64)... yes
-limine> checking for llvm-objdump (x86_64)... yes
-limine> checking for x86_64-unknown-none-gcc (x86_64)... no
-limine> checking for x86_64-elf-gcc (x86_64)... no
-limine> checking for x86_64-none-gcc (x86_64)... no
-limine> checking for x86_64-none-elf-gcc (x86_64)... no
-limine> checking for x86_64-unknown-none-elf-gcc (x86_64)... no
-limine> checking for x86_64-linux-gnu-gcc (x86_64)... no
-limine> checking for x86_64-pc-linux-gnu-gcc (x86_64)... no
-limine> checking for x86_64-unknown-linux-gnu-gcc (x86_64)... no
-limine> checking for x86_64-apple-darwin-gcc (x86_64)... no
-limine> checking for gcc (x86_64)... no
-limine> error: could not find any valid toolchain for target 'x86_64'
-```
+Wow, my idiocy knows no limits. Thanks for the push.

@@ -1,15 +1,15 @@
-From: "tembleking" <tembleking@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysdig-cli-scanner: do not use `--dbpath` arg when `--iac` is set
-Date: Sun, 22 Sep 2024 10:19:51 +0000
-Message-ID: <337736.c2366594468@nixpkgs.nixlore.dev>
-In-Reply-To: <337736@nixpkgs.nixlore.dev>
-References: <337736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] deepin desktop environment: 2024.09 update
+Date: Mon, 23 Sep 2024 03:10:38 +0000
+Message-ID: <337842.c2367158438@nixpkgs.nixlore.dev>
+In-Reply-To: <337842@nixpkgs.nixlore.dev>
+References: <337842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337736#issuecomment-2366594468
-X-GitHub-Login: tembleking
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337842#issuecomment-2367158438
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I changed the approach @SuperSandro2000, what do you think?
+@ofborg test deepin

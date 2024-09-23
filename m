@@ -1,23 +1,27 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appimage-run: Add libsecret for bitwarden
-Date: Mon, 23 Sep 2024 06:20:59 +0000
-Message-ID: <343845.rc1770819495@nixpkgs.nixlore.dev>
-In-Reply-To: <343845.patch.8658b1b6481b@nixpkgs.nixlore.dev>
-References: <343845@nixpkgs.nixlore.dev> <343845.patch.8658b1b6481b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.tencentcloud-sdk-python: 3.0.1235 -> 3.0.1236
+Date: Mon, 23 Sep 2024 06:26:03 +0000
+Message-ID: <343883.c2367323841@nixpkgs.nixlore.dev>
+In-Reply-To: <343883@nixpkgs.nixlore.dev>
+References: <343883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343845#discussion_r1770819495
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343883#issuecomment-2367323841
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/appimage/default.nix b/pkgs/build-support/appimage/default.nix
-> @@ -205,6 +205,8 @@ rec {
->        at-spi2-core
->        pciutils # for FreeCAD
->        pipewire # immersed-vr wayland support
-> +
+Result of `nixpkgs-review pr 343883` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-```
+  2 packages failed to build:
+
+- python312Packages.abjad
+- python312Packages.abjad.dist
+
+  4 packages built:
+
+- python311Packages.tencentcloud-sdk-python
+- python311Packages.tencentcloud-sdk-python.dist
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist

@@ -1,19 +1,15 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usage: init at 0.3.1
-Date: Mon, 23 Sep 2024 13:28:31 +0000
-Message-ID: <343947.c2368250341@nixpkgs.nixlore.dev>
-In-Reply-To: <343947@nixpkgs.nixlore.dev>
-References: <343947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rabtap: 1.42 -> 1.43
+Date: Mon, 23 Sep 2024 13:28:35 +0000
+Message-ID: <343852.merged.1727098115@nixpkgs.nixlore.dev>
+In-Reply-To: <343852@nixpkgs.nixlore.dev>
+References: <343852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343947#issuecomment-2368250341
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343852
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 343947` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- usage
+Merged into master as d000129d6ffc39cb62f5ee93f75a101534b96283.

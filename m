@@ -1,17 +1,15 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_corretto{11,17,21}:_{11.0.23.9.1,17.0.11.9.1,21?= =?utf-8?q?.0.3.9.1}_->_{11.0.24.=E2=80=A6?=
-Date: Sun, 22 Sep 2024 23:29:56 +0000
-Message-ID: <342262.r2320944940@nixpkgs.nixlore.dev>
-In-Reply-To: <342262@nixpkgs.nixlore.dev>
-References: <342262@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.angstrom:_0.16.0_=E2=86=92_0.16.1?=
+Date: Mon, 23 Sep 2024 05:28:01 +0000
+Message-ID: <342207.merged.1727069281@nixpkgs.nixlore.dev>
+In-Reply-To: <342207@nixpkgs.nixlore.dev>
+References: <342207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342262#pullrequestreview-2320944940
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342207
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: chayleaf <chayleaf@users.noreply.github.com>
+Merged into master as 5e6bd6eb1d3e3075942f3a0973245a821c98b2bb.

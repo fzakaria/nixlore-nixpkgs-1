@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] credhub-cli: 2.9.37 -> 2.9.38
-Date: Mon, 23 Sep 2024 13:48:19 +0000
-Message-ID: <343941.merged.1727099299@nixpkgs.nixlore.dev>
-In-Reply-To: <343941@nixpkgs.nixlore.dev>
-References: <343941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.xmlschema: 3.4.1 -> 3.4.2
+Date: Mon, 23 Sep 2024 13:49:20 +0000
+Message-ID: <343937.r2322310839@nixpkgs.nixlore.dev>
+In-Reply-To: <343937@nixpkgs.nixlore.dev>
+References: <343937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343937#pullrequestreview-2322310839
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f84f33764d2ebb17d5c67fae0509db8710bf13e.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

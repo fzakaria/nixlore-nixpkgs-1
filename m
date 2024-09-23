@@ -1,19 +1,15 @@
-From: "cottand" <cottand@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad_1_8: 1.8.3 -> 1.8.4
-Date: Mon, 23 Sep 2024 09:39:21 +0000
-Message-ID: <342688.r2321644211@nixpkgs.nixlore.dev>
-In-Reply-To: <342688@nixpkgs.nixlore.dev>
-References: <342688@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_coqPackages.QuickChick:_2.0.2_=E2=86=92_2.0.4?=
+Date: Mon, 23 Sep 2024 10:57:00 +0000
+Message-ID: <342866.merged.1727089020@nixpkgs.nixlore.dev>
+In-Reply-To: <342866@nixpkgs.nixlore.dev>
+References: <342866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342688#pullrequestreview-2321644211
-X-GitHub-Login: cottand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342866
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-thanks for updating!
-
-Reviewed-by: cottand <cottand@users.noreply.github.com>
+Merged into master as 79d3272c536a6f9c9ce7c85383e917db1030be7e.

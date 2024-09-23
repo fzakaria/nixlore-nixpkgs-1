@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caffe: drop nose dependency
-Date: Mon, 23 Sep 2024 09:46:42 +0000
-Message-ID: <343776.merged.1727084802@nixpkgs.nixlore.dev>
-In-Reply-To: <343776@nixpkgs.nixlore.dev>
-References: <343776@nixpkgs.nixlore.dev>
+Subject: Re: go_1_23 is not exported for non-Darwin systems
+Date: Mon, 23 Sep 2024 09:47:06 +0000
+Message-ID: <343923.c2367720264@nixpkgs.nixlore.dev>
+In-Reply-To: <343923@nixpkgs.nixlore.dev>
+References: <343923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343776
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343923#issuecomment-2367720264
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d03ec2e48b5ab9627b6606965cb47250b444da8.
+I was mainy going off of `nix search nixpkgs go_1_23` and I'm unsure how `all-packages` works nowadays. 
+Looks like it's just not propagated yet.

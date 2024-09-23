@@ -1,21 +1,56 @@
-From: "Andrew15-5" <Andrew15-5@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rustdesk-flutter misses some shared libraries (--tray flag doesn't work)
-Date: Mon, 23 Sep 2024 12:14:21 +0000
-Message-ID: <343631.c2368041077@nixpkgs.nixlore.dev>
-In-Reply-To: <343631@nixpkgs.nixlore.dev>
-References: <343631@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] usage: init at 0.3.1
+Date: Mon, 23 Sep 2024 12:15:40 +0000
+Message-ID: <343947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343631#issuecomment-2368041077
-X-GitHub-Login: Andrew15-5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343947
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thank you for letting me know that RustDesk is available in Nixpkgs. However, I don't have prior experience using or developing this package.
+## Description of changes
 
-I mentioned you because you come up in the git blame: https://github.com/NixOS/nixpkgs/blame/71ade9dfb57c26717fe3b973c046e56fdc318145/pkgs/by-name/ru/rustdesk-flutter/package.nix#L66.
+https://usage.jdx.dev/
+A specification for CLIs
 
-> How may I help with this issue?
+Source: https://github.com/jdx/usage
 
-It looks like it has been already resolved. :)
+This a dependency of pkgs/tools/misc/mise/default.nix. Without it, cli completion for mise is broken.
+
+See https://github.com/NixOS/nixpkgs/issues/343832
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/343947
+base-commit: d52c8e7ca0f72b8433eaf67877df068d7a1ff1e5

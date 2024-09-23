@@ -1,19 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.datasalad: 0.2.1 -> 0.3.0
-Date: Mon, 23 Sep 2024 13:21:04 +0000
-Message-ID: <343521.r2322211261@nixpkgs.nixlore.dev>
-In-Reply-To: <343521@nixpkgs.nixlore.dev>
-References: <343521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.billiard: 4.2.0 -> 4.2.1
+Date: Mon, 23 Sep 2024 13:21:39 +0000
+Message-ID: <343519.merged.1727097699@nixpkgs.nixlore.dev>
+In-Reply-To: <343519@nixpkgs.nixlore.dev>
+References: <343519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343521#pullrequestreview-2322211261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343519
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff: https://github.com/datalad/datasalad/compare/v0.2.1...v0.3.0
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 7e47232c975d9cea0069fbffc8c6ca2dc8e86163.

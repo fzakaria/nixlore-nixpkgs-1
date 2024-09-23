@@ -1,37 +1,17 @@
-From: "timothyklim" <timothyklim@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_swift_5.8_=E2=86=92_6.0?=
-Date: Mon, 23 Sep 2024 05:11:06 +0000
-Message-ID: <343877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-upstream: 1.1.0 -> 1.2.0
+Date: Mon, 23 Sep 2024 05:13:20 +0000
+Message-ID: <343844.r2321140487@nixpkgs.nixlore.dev>
+In-Reply-To: <343844@nixpkgs.nixlore.dev>
+References: <343844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343877
-X-GitHub-Login: timothyklim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343844#pullrequestreview-2321140487
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: swift
-- Latest released version: 6.0
+Changes requested.
 
-- Current version on the unstable channel: 5.8
-- Current version on the stable/release channel: 5.8
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-#### Notify maintainers
-
----
-
-@dtzWill @trepetti @dduan @Trundle @stephank
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/343877
+Thanks for your contribution. Would you remove `with lib;`? (ref: https://github.com/NixOS/nixpkgs/issues/208242) Besides this, lgtm.

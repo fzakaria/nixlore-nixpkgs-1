@@ -1,15 +1,112 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/profiles/base: install vim w/nix-syntax plugin"
-Date: Mon, 23 Sep 2024 15:10:08 +0000
-Message-ID: <343800.c2368589605@nixpkgs.nixlore.dev>
-In-Reply-To: <343800@nixpkgs.nixlore.dev>
-References: <343800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet: remove nuget-package-hook from runtime packages
+Date: Mon, 23 Sep 2024 15:11:31 +0000
+Message-ID: <343978.c2368595325@nixpkgs.nixlore.dev>
+In-Reply-To: <343978@nixpkgs.nixlore.dev>
+References: <343978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343800#issuecomment-2368589605
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343978#issuecomment-2368595325
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, vim now provides correct syntax highlighting on nix files by default.
+Result of `nixpkgs-review pr 343978` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  94 packages built:
+
+- ArchiSteamFarm
+- alttpr-opentracker
+- am2rlauncher
+- avalonia-ilspy
+- beatsabermodmanager
+- bicep
+- bililiverecorder
+- blendfarm
+- boogie
+- btcpayserver
+- btcpayserver-altcoins
+- cavalier
+- celeste64
+- certdump
+- csharprepl
+- cyclonedx-cli
+- dafny
+- denaro
+- dependency-track
+- depotdownloader
+- discordchatexporter-cli
+- dotnet-aspnetcore
+- dotnet-aspnetcore_7
+- dotnet-aspnetcore_8
+- dotnet-outdated
+- dotnet-runtime
+- dotnet-runtime_7
+- dotnet-runtime_8
+- dotnetCorePackages.aspnetcore_9_0
+- dotnetCorePackages.dotnet_8.aspnetcore
+- dotnetCorePackages.dotnet_8.runtime
+- dotnetCorePackages.dotnet_9.aspnetcore
+- dotnetCorePackages.dotnet_9.runtime
+- dotnetCorePackages.runtime_9_0
+- eventstore
+- famistudio
+- formula
+- galaxy-buds-client
+- garnet
+- gh-gei
+- git-credential-manager
+- github-runner
+- ilspycmd
+- inklecate
+- jackett
+- jellyfin
+- juniper
+- kavita
+- knossosnet
+- kryptor
+- libation
+- lidarr
+- lubelogger
+- lumafly
+- marksman
+- mqttmultimeter
+- msbuild
+- naps2
+- nbxplorer
+- netcoredbg
+- networkminer
+- nexusmods-app
+- nexusmods-app-unfree
+- openra
+- opentabletdriver
+- openutau
+- osu-lazer
+- pablodraw
+- parabolic
+- pinta
+- prowlarr
+- ps3-disc-dumper
+- pupdate
+- radarr
+- readarr
+- recyclarr
+- renode
+- renode-unstable
+- retrospy
+- roslyn
+- ryujinx
+- scarab
+- slskd
+- sonarr
+- space-station-14-launcher
+- tagger
+- technitium-dns-server
+- tone
+- torrentstream
+- vintagestory
+- vrcadvert
+- wasabibackend
+- wiseunpacker
+- xivlauncher

@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydrus: use the native test runner
-Date: Mon, 23 Sep 2024 15:16:20 +0000
-Message-ID: <343820.merged.1727104580@nixpkgs.nixlore.dev>
-In-Reply-To: <343820@nixpkgs.nixlore.dev>
-References: <343820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kabeljau: replace inkscape with cairosvg for build issues
+Date: Mon, 23 Sep 2024 15:16:33 +0000
+Message-ID: <343629.c2368609473@nixpkgs.nixlore.dev>
+In-Reply-To: <343629@nixpkgs.nixlore.dev>
+References: <343629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343820
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343629#issuecomment-2368609473
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78792321fce3176b4319122596197271afeab9ee.
+Thanks for the feedback. I'll keep working on it.
+
+A silly question: why not bundle the icons with the source? They can't be that big.

@@ -1,15 +1,16 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ignite-cli: 28.5.2 -> 28.5.3
-Date: Mon, 23 Sep 2024 12:36:34 +0000
-Message-ID: <343935.c2368090514@nixpkgs.nixlore.dev>
-In-Reply-To: <343935@nixpkgs.nixlore.dev>
-References: <343935@nixpkgs.nixlore.dev>
+Subject: Re: Mise shell autocompletion fails
+Date: Mon, 23 Sep 2024 12:38:14 +0000
+Message-ID: <343832.c2368094717@nixpkgs.nixlore.dev>
+In-Reply-To: <343832@nixpkgs.nixlore.dev>
+References: <343832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343935#issuecomment-2368090514
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343832#issuecomment-2368094717
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Ok, the first part is packaging `usage` - https://github.com/NixOS/nixpkgs/pull/343947
+After this is merged, I'll be able to wrap `mise` to use it.

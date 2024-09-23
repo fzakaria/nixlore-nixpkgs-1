@@ -1,38 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gpxsee: 13.24 -> 13.26
-Date: Mon, 23 Sep 2024 07:26:46 +0000
-Message-ID: <343903.patch.d533a821bccd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gpxsee: remove qt5compat from buildInputs
+Date: Mon, 23 Sep 2024 07:26:47 +0000
+Message-ID: <343903.patch.f6d6fcd7dc2d@nixpkgs.nixlore.dev>
 In-Reply-To: <343903@nixpkgs.nixlore.dev>
 References: <343903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343903/commits/d533a821bccde13307dadb97e2987a2447669b6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343903/commits/f6d6fcd7dc2d5991be3fe9e77a198449dcb10387
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/gpxsee/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/gpxsee/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/pkgs/applications/misc/gpxsee/default.nix b/pkgs/applications/misc/gpxsee/default.nix
-index 62936d950521..fb53f2417c9c 100644
+index fb53f2417c9c..add7ea7a789c 100644
 --- a/pkgs/applications/misc/gpxsee/default.nix
 +++ b/pkgs/applications/misc/gpxsee/default.nix
-@@ -18,13 +18,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gpxsee";
--  version = "13.24";
-+  version = "13.26";
+@@ -9,7 +9,6 @@
+ , qtpositioning ? null # qt6 only
+ , qtserialport
+ , qtsvg
+-, qt5compat ? null # qt6 only
+ , wrapQtAppsHook
+ }:
  
-   src = fetchFromGitHub {
-     owner = "tumic0";
-     repo = "GPXSee";
-     rev = finalAttrs.version;
--    hash = "sha256-qdfNW29SvY0dQy4rS4IDVuYL3h6BByluCecsNSgHbn8=";
-+    hash = "sha256-EIeUcSHJXpd1/90fAPrP9F/DVyZhkcZk8MJd9VO1D70=";
-   };
- 
-   buildInputs = [
+@@ -33,7 +32,6 @@ stdenv.mkDerivation (finalAttrs: {
+     qtbase
+     qtpositioning
+     qtsvg
+-    qt5compat
+   ] else [
+     qtlocation
+   ]);

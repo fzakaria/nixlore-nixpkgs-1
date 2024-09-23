@@ -1,15 +1,15 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] maestro: 1.37.9 -> 1.38.1
-Date: Mon, 23 Sep 2024 13:41:10 +0000
-Message-ID: <341887.merged.1727098870@nixpkgs.nixlore.dev>
-In-Reply-To: <341887@nixpkgs.nixlore.dev>
-References: <341887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefly-iii-data-importer: 1.5.5 -> 1.5.6
+Date: Mon, 23 Sep 2024 14:00:43 +0000
+Message-ID: <341746.merged.1727100043@nixpkgs.nixlore.dev>
+In-Reply-To: <341746@nixpkgs.nixlore.dev>
+References: <341746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341887
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341746
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42635893daa4136cdcdc479b9778e2b791753316.
+Merged into master as d40eb2f76888d5936a1f91ebce4c01f34ae43f10.

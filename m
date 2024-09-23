@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] tacentview: init at 1.0.46
-Date: Mon, 23 Sep 2024 03:33:42 +0000
-Message-ID: <341239.rc1770741749@nixpkgs.nixlore.dev>
+Date: Mon, 23 Sep 2024 03:34:54 +0000
+Message-ID: <341239.rc1770742131@nixpkgs.nixlore.dev>
 In-Reply-To: <341239.patch.992670d21767@nixpkgs.nixlore.dev>
 References: <341239@nixpkgs.nixlore.dev> <341239.patch.992670d21767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341239#discussion_r1770741749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341239#discussion_r1770742131
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ta/tacentview/package.nix b/pkgs/by-name/ta/tacentview/package.nix
 > @@ -0,0 +1,68 @@
 > [...]
-> +    xorg.libX11
-> +    xorg.libxcb
-> +    zenity
-> +  ];
-> +
-> +  cmakeFlags = [
 > +    "-DFETCHCONTENT_SOURCE_DIR_TACENT=${tacent.src}"
 > +    "-DPACKAGE_NIX=True"
+> +  ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    install -D tacentview -t $out/bin
 
 ```suggestion
-    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_TACENT" "${tacent.src}")
-    (lib.cmakeBool "PACKAGE_NIX" true)
+    installBin tacentview
 ```
+
+and put `installShellFiles` in `nativeBuildInputs`.

@@ -1,67 +1,78 @@
-From: "Ben Chand" <BenChand1995@gmail.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kbld: init at 0.44.1
-Date: Mon, 23 Sep 2024 20:46:40 +0000
-Message-ID: <344057.patch.eeaae0fe8aad@nixpkgs.nixlore.dev>
-In-Reply-To: <344057@nixpkgs.nixlore.dev>
-References: <344057@nixpkgs.nixlore.dev>
+Subject: Build failure: evdi
+Date: Mon, 23 Sep 2024 20:48:59 +0000
+Message-ID: <344058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344057/commits/eeaae0fe8aad1a75cb0fd067db423951449a0bd9
-X-GitHub-Login: BenChand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344058
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update pkgs/by-name/kb/kbld/package.nix
+### Steps To Reproduce
 
-Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
+Steps to reproduce the behavior:
+1. Create nixos configuration with `boot.kernelPackages = pkgs.linuxPackages_6_1;`
+2. Include option: `services.xserver.videoDrivers = [ "displaylink" "modesetting" ];`
+3. `nixos-rebuild build`
+### Build log
+```
+(truncated build log)
 
-Update pkgs/by-name/kb/kbld/package.nix
+...
+build/source/module/evdi_fb.c: In function 'evdifb_create':
+/build/source/module/evdi_fb.c:408:23: error: 'struct drm_fb_helper' has no member named 'info'
+  408 |         efbdev->helper.info = info;
+      |                       ^
+/build/source/module/evdi_fb.c: In function 'evdi_fbdev_destroy':
+/build/source/module/evdi_fb.c:468:27: error: 'struct drm_fb_helper' has no member named 'info'
+  468 |         if (efbdev->helper.info) {
+      |                           ^
+/build/source/module/evdi_fb.c:469:38: error: 'struct drm_fb_helper' has no member named 'info'
+  469 |                 info = efbdev->helper.info;
+      |                                      ^
+/build/source/module/evdi_fb.c: In function 'evdi_fbdev_unplug':
+/build/source/module/evdi_fb.c:560:27: error: 'struct drm_fb_helper' has no member named 'info'
+  560 |         if (efbdev->helper.info) {
+      |                           ^
+/build/source/module/evdi_fb.c:563:38: error: 'struct drm_fb_helper' has no member named 'info'
+  563 |                 info = efbdev->helper.info;
 
-Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
+...
+
+make[2]: *** [/nix/store/yyp3x1hyllmm490b43h4zqyrbyzxc28v-linux-6.1.111-dev/lib/modules/6.1.111/source/Makefile:2009: /build/source/module] Error 2
+make[1]: *** [Makefile:87: module] Error 2
+make[1]: Leaving directory '/build/source/module'
+make: *** [Makefile:13: module] Error 2
+
+```
+### Additional context
+
+Without pinning kernel version to 6.1 it's all good (kernel 6.6)
+
+### Notify maintainers
+
+@abbradar
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.102, NixOS, 24.11 (Vicuna), 24.11.20240921.9357f4f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.7`
+ - nixpkgs: `/nix/store/y6205wq8hxvpqvl8l9d1n9xah01kg0lq-source`
+```
 ---
- pkgs/by-name/kb/kbld/package.nix | 35 ++++++++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/kb/kbld/package.nix
 
-diff --git a/pkgs/by-name/kb/kbld/package.nix b/pkgs/by-name/kb/kbld/package.nix
-new file mode 100644
-index 000000000000..6b2a7f996989
---- /dev/null
-+++ b/pkgs/by-name/kb/kbld/package.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
-+
-+buildGoModule rec {
-+  pname = "kbld";
-+  version = "0.44.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "carvel-dev";
-+    repo = "kbld";
-+    rev = "v${version}";
-+    hash = "sha256-sEzCA32r3nSY1hT1r4EPPWsF9Kgn0rXnaAKlatFjZIo=";
-+  };
-+
-+  vendorHash = null;
-+
-+  subPackages = [ "cmd/kbld" ];
-+
-+  CGO_ENABLED = 0;
-+
-+  ldflags = [
-+    "-X=carvel.dev/kbld/pkg/kbld/version.Version=${version}"
-+  ];
-+
-+  meta = {
-+    description = "Seamlessly incorporates image building and image pushing into your development and deployment workflows";
-+    homepage = "https://carvel.dev/kbld/";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ benchand ];
-+    mainProgram = "kbld";
-+  };
-+}
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/344058

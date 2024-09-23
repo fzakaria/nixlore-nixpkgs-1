@@ -1,22 +1,27 @@
-From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] autotrash: move to pkgs/by-name and include manpage
-Date: Mon, 23 Sep 2024 15:24:44 +0000
-Message-ID: <343855.rc1771669305@nixpkgs.nixlore.dev>
-In-Reply-To: <343855.rc1771525404@nixpkgs.nixlore.dev>
-References: <343855@nixpkgs.nixlore.dev> <343855.rc1771525404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gmt: fix build
+Date: Mon, 23 Sep 2024 15:27:06 +0000
+Message-ID: <343919.rc1771672925@nixpkgs.nixlore.dev>
+In-Reply-To: <343919.rc1771653946@nixpkgs.nixlore.dev>
+References: <343919@nixpkgs.nixlore.dev> <343919.rc1771653946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343855#discussion_r1771669305
-X-GitHub-Login: MithicSpirit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343919#discussion_r1771672925
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -1035,8 +1035,6 @@ self: super: with self; {
->  
->    autoslot = callPackage ../development/python-modules/autoslot { };
->  
-> -  autotrash = callPackage ../development/python-modules/autotrash { };
+> diff --git a/pkgs/by-name/gm/gmt/package.nix b/pkgs/by-name/gm/gmt/package.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +      surfaces and 3D perspective views. It supports many map projections and
+> +      transformations and includes supporting data such as coastlines, rivers,
+> +      and political boundaries and optionally country polygons.
+> +    '';
+> +    platforms = lib.platforms.unix;
+> +    license = licenses.lgpl3Plus;
+> +    maintainers = with maintainers; [ tviti ];
+> +    broken = stdenv.isDarwin && stdenv.isAarch64;
 
-Good idea, thanks!
+@Aleksanaa Build fail for this according to what afh say.

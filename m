@@ -1,15 +1,156 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uiua: 0.12.3 -> 0.13.0-dev.1
-Date: Mon, 23 Sep 2024 02:14:29 +0000
-Message-ID: <343848.c2367121975@nixpkgs.nixlore.dev>
-In-Reply-To: <343848@nixpkgs.nixlore.dev>
-References: <343848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {ftjam,jam}: migrate to by-name
+Date: Mon, 23 Sep 2024 02:19:42 +0000
+Message-ID: <343849.c2367124927@nixpkgs.nixlore.dev>
+In-Reply-To: <343849@nixpkgs.nixlore.dev>
+References: <343849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343848#issuecomment-2367121975
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343849#issuecomment-2367124927
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll merge when ofborg is done (and/or stuck on darwin passthrou), if I forget feel free to ping me :)
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  138 packages built:
+
+- adapta-gtk-theme
+- ansel
+- argyllcms
+- ayatana-indicator-session
+- budgie-analogue-clock-applet
+- budgie-control-center
+- budgie-control-center.debug
+- budgie-desktop
+- budgie-desktop-with-plugins
+- budgie-desktop.dev
+- budgie-desktop.man
+- budgie-gsettings-overrides
+- budgie-session
+- budgie-session.debug
+- budgie-session.man
+- budgie-user-indicator-redux
+- cinnamon-common
+- cinnamon-control-center
+- cinnamon-gsettings-overrides
+- cinnamon-screensaver
+- cinnamon-session
+- cinnamon-settings-daemon
+- cinnamon-settings-daemon.dev
+- colord
+- colord-gtk
+- colord-gtk.dev
+- colord-gtk.devdoc
+- colord-gtk4
+- colord-gtk4.dev
+- colord-gtk4.devdoc
+- colord.dev
+- colord.devdoc
+- colord.installedTests
+- colord.man
+- darktable
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- displaycal
+- displaycal.dist
+- eolie
+- ftjam
+- gargoyle
+- gnome-browser-connector
+- gnome-color-manager
+- gnome-control-center
+- gnome-control-center.debug
+- gnome-disk-utility
+- gnome-session
+- gnome-session.debug
+- gnome-session.sessions
+- gnome-settings-daemon
+- gnome-settings-daemon43
+- gnome-shell
+- gnome-shell.debug
+- gnome-shell.devdoc
+- gnome-tweaks
+- gnome.nixos-gsettings-overrides
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.gsconnect.installedTests
+- img2pdf (python312Packages.img2pdf)
+- img2pdf.dist (python312Packages.img2pdf.dist)
+- jam
+- jam.doc
+- lincity_ng
+- magpie
+- magpie.debug
+- magpie.dev
+- magpie.devdoc
+- manga-cli
+- matrix-gtk-theme
+- mojave-gtk-theme
+- monitor
+- mutter
+- mutter.debug
+- mutter.dev
+- mutter.devdoc
+- mutter.man
+- mutter43
+- mutter43.debug
+- mutter43.dev
+- mutter43.devdoc
+- mutter43.man
+- nhentai
+- nhentai.dist
+- ocrmypdf (python312Packages.ocrmypdf)
+- ocrmypdf.dist (python312Packages.ocrmypdf.dist)
+- p4
+- p4.bin
+- p4.dev
+- pantheon.elementary-greeter
+- pantheon.elementary-gsettings-schemas
+- pantheon.elementary-session-settings
+- pantheon.elementary-shortcut-overlay
+- pantheon.gala
+- pantheon.switchboard-plug-bluetooth
+- pantheon.switchboard-plug-keyboard
+- pantheon.switchboard-plug-mouse-touchpad
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-a11y
+- pantheon.wingpanel-indicator-bluetooth
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-indicator-keyboard
+- pantheon.wingpanel-indicator-network
+- pantheon.wingpanel-indicator-nightlight
+- pantheon.wingpanel-indicator-notifications
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-indicator-sound
+- pantheon.wingpanel-quick-settings
+- pantheon.wingpanel-with-indicators
+- paperless-ngx
+- pdfarranger
+- pdfarranger.dist
+- phoc
+- phosh
+- phosh-mobile-settings
+- photoprism
+- pix
+- python311Packages.img2pdf
+- python311Packages.img2pdf.dist
+- python311Packages.ocrmypdf
+- python311Packages.ocrmypdf.dist
+- simple-scan
+- streamcontroller
+- tokyonight-gtk-theme
+- vimix-gtk-themes
+- whitesur-gtk-theme
+- wingpanel-indicator-ayatana
+- xdg-desktop-portal-gtk
+- xfce.xfce4-settings
+- xfce.xfce4-settings.dev
+- xiccd

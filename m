@@ -1,40 +1,24 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] google-chrome: 128.0.6613.138 -> 129.0.6668.59 (Darwin)
-Date: Mon, 23 Sep 2024 06:04:42 +0000
-Message-ID: <343879.patch.a5cb891595cc@nixpkgs.nixlore.dev>
-In-Reply-To: <343879@nixpkgs.nixlore.dev>
-References: <343879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renpy: 8.2.1 -> 8.3.1
+Date: Mon, 23 Sep 2024 06:05:22 +0000
+Message-ID: <343874.rc1770808706@nixpkgs.nixlore.dev>
+In-Reply-To: <343874.patch.647e5c3a3a45@nixpkgs.nixlore.dev>
+References: <343874@nixpkgs.nixlore.dev> <343874.patch.647e5c3a3a45@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343879/commits/a5cb891595cce446e0ed71d9b6318f5f014ed0a3
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343874#discussion_r1770808706
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update script works now, yay!
+> diff --git a/pkgs/by-name/re/renpy/package.nix b/pkgs/by-name/re/renpy/package.nix
+> @@ -22,8 +22,8 @@ let
+>    # base_version is of the form major.minor.patch
+>    # vc_version is of the form YYMMDDCC
+>    # version corresponds to the tag on GitHub
+> -  base_version = "8.2.1";
+> -  vc_version = "24030407";
+> +  base_version = "8.3.1";
 
-(cherry picked from commit 22d8492295fc3c7f06d9d862bd0fad5e18d8122b)
----
- pkgs/by-name/go/google-chrome/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index 569ed529c9f3..24f266f85d3a 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -258,11 +258,11 @@ let
- 
-   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "128.0.6613.138";
-+    version = "129.0.6668.59";
- 
-     src = fetchurl {
--      url = "http://dl.google.com/release2/chrome/gtm24cqmnwgcp7dtscvlmsbrwa_128.0.6613.138/GoogleChrome-128.0.6613.138.dmg";
--      hash = "sha256-wd6n3AeKxKdz+5X9XxTi1QHzmByzKRgIWcc3iBHhtZs=";
-+      url = "http://dl.google.com/release2/chrome/acinjqjzbtmzhvrebvzymzvzfaoq_129.0.6668.59/GoogleChrome-129.0.6668.59.dmg";
-+      hash = "sha256-02J3TpcAsCvsB71C8/bfgIxiqcGIxjKiTWR32On66+g=";
-     };
- 
-     dontPatch = true;
+There is a version mismatch. The latest package version (as it's also mentioned by the PR message / commit message) is 8.3.2 and not 8.3.1.

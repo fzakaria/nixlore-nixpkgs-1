@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "crschnick" <crschnick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aws-sam-cli: refactor
-Date: Mon, 23 Sep 2024 06:47:52 +0000
-Message-ID: <343891.c2367353069@nixpkgs.nixlore.dev>
-In-Reply-To: <343891@nixpkgs.nixlore.dev>
-References: <343891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpipe: 11.2 -> 11.3
+Date: Mon, 23 Sep 2024 06:49:44 +0000
+Message-ID: <343840.r2321246636@nixpkgs.nixlore.dev>
+In-Reply-To: <343840@nixpkgs.nixlore.dev>
+References: <343840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343891#issuecomment-2367353069
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343840#pullrequestreview-2321246636
+X-GitHub-Login: crschnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 343891` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- aws-sam-cli
-- aws-sam-cli.dist
+Reviewed-by: crschnick <crschnick@users.noreply.github.com>

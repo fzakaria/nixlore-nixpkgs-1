@@ -1,15 +1,17 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] zig: commonify & bootstrap
-Date: Mon, 23 Sep 2024 03:31:27 +0000
-Message-ID: <331011.c2367171965@nixpkgs.nixlore.dev>
-In-Reply-To: <331011@nixpkgs.nixlore.dev>
-References: <331011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencc: 1.1.7 -> 1.1.8
+Date: Mon, 23 Sep 2024 11:35:09 +0000
+Message-ID: <330767.c2367949959@nixpkgs.nixlore.dev>
+In-Reply-To: <330767@nixpkgs.nixlore.dev>
+References: <330767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331011#issuecomment-2367171965
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330767#issuecomment-2367949959
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a new CODEOWNER, blocked on review by current owner. @figsoda , got a chance to block, unblock, or recommend alternative?
+opencc fails to build in staging-next: https://hydra.nixos.org/build/273250179
+
+@sifmelcara Could you take a look at that?

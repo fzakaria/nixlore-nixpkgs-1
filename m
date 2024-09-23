@@ -1,19 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CODEOWNERS: add myself to LLVM
-Date: Mon, 23 Sep 2024 19:11:46 +0000
-Message-ID: <344032.r2323106908@nixpkgs.nixlore.dev>
-In-Reply-To: <344032@nixpkgs.nixlore.dev>
-References: <344032@nixpkgs.nixlore.dev>
+Subject: Re: Plasma 6 Digital Clock widget is missing KDE-PIM calendar integration
+Date: Mon, 23 Sep 2024 19:13:32 +0000
+Message-ID: <344025.c2369151444@nixpkgs.nixlore.dev>
+In-Reply-To: <344025@nixpkgs.nixlore.dev>
+References: <344025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344032#pullrequestreview-2323106908
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344025#issuecomment-2369151444
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Love to see new code owners.
-
-Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
+How much does it add on top of whatever is pulled in by the plasma6 module?

@@ -1,52 +1,115 @@
-From: "Conni2461" <Conni2461@users.noreply.github.com>
+From: "Simon Hauser" <simon.hauser@helsinki-systems.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gawk: 5.2.2 -> 5.3.1
-Date: Mon, 23 Sep 2024 17:08:25 +0000
-Message-ID: <344008@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gawk: 5.2.2 -> 5.3.1
+Date: Mon, 23 Sep 2024 17:08:26 +0000
+Message-ID: <344008.patch.8cd3989e4d47@nixpkgs.nixlore.dev>
+In-Reply-To: <344008@nixpkgs.nixlore.dev>
+References: <344008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344008/commits/8cd3989e4d47ef3745f7554fc9f2c4bf36f2b008
 X-GitHub-Login: Conni2461
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
 Changelog:
 - https://lists.gnu.org/archive/html/info-gnu/2023-11/msg00000.html
 - https://mail.gnu.org/archive/html/info-gnu/2024-09/msg00008.html
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/stdenv/linux/default.nix    |  5 +----
+ pkgs/tools/text/gawk/default.nix | 23 ++++++++---------------
+ 2 files changed, 9 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344008
-base-commit: aa6e6f3ab0ffe248be5202a4ff9e7e4dd38c34b5
+diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+index 145af4a1b567..49d75cbf8a00 100644
+--- a/pkgs/stdenv/linux/default.nix
++++ b/pkgs/stdenv/linux/default.nix
+@@ -647,10 +647,7 @@ in
+             gawk gmp gnumake gnused gnutar gnugrep gnupatch patchelf ed file
+           ]
+         # Library dependencies
+-        ++ map lib.getLib (
+-            [ attr acl zlib gnugrep.pcre2 libidn2 libunistring ]
+-            ++ lib.optional (gawk.libsigsegv != null) gawk.libsigsegv
+-          )
++        ++ map lib.getLib [ attr acl zlib gnugrep.pcre2 libidn2 libunistring ]
+         # More complicated cases
+         ++ (map (x: lib.getOutput x (getLibc prevStage)) [ "out" "dev" "bin" ] )
+         ++  [ linuxHeaders # propagated from .dev
+diff --git a/pkgs/tools/text/gawk/default.nix b/pkgs/tools/text/gawk/default.nix
+index 941e102cb3b0..1087e5e5e1ec 100644
+--- a/pkgs/tools/text/gawk/default.nix
++++ b/pkgs/tools/text/gawk/default.nix
+@@ -1,8 +1,7 @@
+ { lib, stdenv, fetchurl
+ , removeReferencesTo
+ , runtimeShellPackage
+-# TODO: links -lsigsegv but loses the reference for some reason
+-, withSigsegv ? (false && stdenv.hostPlatform.system != "x86_64-cygwin"), libsigsegv
++, texinfo
+ , interactive ? false, readline
+ , autoreconfHook # no-pma fix
+ 
+@@ -20,11 +19,11 @@ assert (doCheck && stdenv.isLinux) -> glibcLocales != null;
+ 
+ stdenv.mkDerivation rec {
+   pname = "gawk" + lib.optionalString interactive "-interactive";
+-  version = "5.2.2";
++  version = "5.3.1";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/gawk/gawk-${version}.tar.xz";
+-    hash = "sha256-PB/OFEa0y+4c0nO9fsZLyH2J9hU3RxzT4F4zqWWiUOk=";
++    hash = "sha256-aU23ZIEqYjZCPU/0DOt7bExEEwG3KtUCu1wn4AzVb3g=";
+   };
+ 
+   # PIE is incompatible with the "persistent malloc" ("pma") feature.
+@@ -42,6 +41,7 @@ stdenv.mkDerivation rec {
+   # no-pma fix
+   nativeBuildInputs = [
+     autoreconfHook
++    texinfo
+   ] ++ lib.optionals interactive [
+     removeReferencesTo
+   ] ++ lib.optionals (doCheck && stdenv.isLinux) [
+@@ -51,14 +51,11 @@ stdenv.mkDerivation rec {
+   buildInputs = lib.optionals interactive [
+     runtimeShellPackage
+     readline
+-  ] ++ lib.optionals withSigsegv [
+-    libsigsegv
+   ] ++ lib.optionals stdenv.isDarwin [
+     locale
+   ];
+ 
+   configureFlags = [
+-    (if withSigsegv then "--with-libsigsegv-prefix=${libsigsegv}" else "--without-libsigsegv")
+     (if interactive then "--with-readline=${readline.dev}" else "--without-readline")
+   ];
+ 
+@@ -78,11 +75,7 @@ stdenv.mkDerivation rec {
+     ln -s gawk.1 "''${!outputMan}"/share/man/man1/awk.1
+   '';
+ 
+-  passthru = {
+-    libsigsegv = if withSigsegv then libsigsegv else null; # for stdenv bootstrap
+-  };
+-
+-  meta = with lib; {
++  meta = {
+     homepage = "https://www.gnu.org/software/gawk/";
+     description = "GNU implementation of the Awk programming language";
+     longDescription = ''
+@@ -98,9 +91,9 @@ stdenv.mkDerivation rec {
+       makes it possible to handle many data-reformatting jobs with just a few
+       lines of code.
+     '';
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.unix ++ platforms.windows;
+-    maintainers = [ ];
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.unix ++ lib.platforms.windows;
++    maintainers = lib.teams.helsinki-systems.members;
+     mainProgram = "gawk";
+   };
+ }

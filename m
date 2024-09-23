@@ -1,27 +1,17 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] boilr: run nixfmt; fix build
-Date: Mon, 23 Sep 2024 07:24:05 +0000
-Message-ID: <343286.rc1770883986@nixpkgs.nixlore.dev>
-In-Reply-To: <343286.rc1770525247@nixpkgs.nixlore.dev>
-References: <343286@nixpkgs.nixlore.dev> <343286.rc1770525247@nixpkgs.nixlore.dev>
+Subject: Re: firewall.service failure on upgrade
+Date: Mon, 23 Sep 2024 07:26:01 +0000
+Message-ID: <343533.c2367418517@nixpkgs.nixlore.dev>
+In-Reply-To: <343533@nixpkgs.nixlore.dev>
+References: <343533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343286#discussion_r1770883986
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343533#issuecomment-2367418517
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bo/boilr/package.nix b/pkgs/by-name/bo/boilr/package.nix
-> @@ -38,10 +39,22 @@ rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } rec {
-> [...]
->      owner = "PhilipK";
->      repo = "BoilR";
-> -    rev = "v.${version}";
-> +    rev = "refs/tags/v.${version}";
->      hash = "sha256-bwCTsoZ/9TeO3wyEcOqxKePnj9glsDXWUBCLd3nVT80=";
->    };
->  
-> +  postPatch = ''
+@Izorkin thank you for the response. How do I disable them?
 
-@Aleksanaa Done.
+I see https://github.com/NixOS/nixpkgs/blob/944b2aea7f0a2d7c79f72468106bc5510cbf5101/nixos/modules/services/networking/firewall-iptables.nix#L43 but I can't see how to set `kernel.features`.

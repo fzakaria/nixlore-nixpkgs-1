@@ -1,32 +1,55 @@
-From: "MithicSpirit" <rpc01234@gmail.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] autotrash: add to python-aliases
-Date: Mon, 23 Sep 2024 02:44:07 +0000
-Message-ID: <343855.patch.5da1088fcec3@nixpkgs.nixlore.dev>
-In-Reply-To: <343855@nixpkgs.nixlore.dev>
-References: <343855@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tflint: moved to by-name and modernized derivation
+Date: Mon, 23 Sep 2024 02:52:00 +0000
+Message-ID: <343856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343855/commits/5da1088fcec3cac9ccd84062ae36147a1487500f
-X-GitHub-Login: MithicSpirit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343856
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was moved out of python packages last commit, but this preserves
-backwards compatibility.
----
- pkgs/top-level/python-aliases.nix | 1 +
- 1 file changed, 1 insertion(+)
+## Description of changes
 
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 73ca96638605..683090c48c68 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -60,6 +60,7 @@ mapAliases ({
-   asyncio-mqtt = throw "asyncio-mqtt has been replaced by aiomqtt, which is not API compatible."; # added 2024-07-07
-   asyncio-nats-client = nats-py; # added 2022-02-08
-   atsim_potentials = atsim-potentials; # added 2023-10-08
-+  inherit (super.pkgs) autotrash; # added 2024-09-23
-   awkward0 = throw "awkward0 has been removed, use awkward instead"; # added 2022-12-13
-   Babel = babel; # added 2022-05-06
-   backports_csv = throw "backports_csv has been removed, since we no longer need to backport to python2"; # added 2023-07-28
+- Removed `with lib;` (ref: https://github.com/NixOS/nixpkgs/issues/208242)
+- Formatted via nixfmt-rfc-style
+- Added `refs/tags` to `rev`
+- Removed `rec` (ref: https://nix.dev/guides/best-practices#recursive-attribute-set-rec)
+- Moved `pkgs/development/tools/analysis` to `pkgs/by-name`
+
+I also add myself to the maintainer list of this package, as it was empty.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/343856
+base-commit: 84665a8df923c724253efe28ecea5e04881fe7df

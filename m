@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fooyin: 0.5.3 -> 0.7.1
-Date: Mon, 23 Sep 2024 07:54:39 +0000
-Message-ID: <343598.closed.1727078079@nixpkgs.nixlore.dev>
-In-Reply-To: <343598@nixpkgs.nixlore.dev>
-References: <343598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fix neovim tests
+Date: Mon, 23 Sep 2024 07:56:21 +0000
+Message-ID: <343769.merged.1727078181@nixpkgs.nixlore.dev>
+In-Reply-To: <343769@nixpkgs.nixlore.dev>
+References: <343769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343598
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343769
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as eae2c94383bcc2e611a77eb3af19d4a23d5ff452.

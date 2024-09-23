@@ -1,17 +1,108 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.phylophlan: init at 3.1.1
-Date: Mon, 23 Sep 2024 02:37:23 +0000
-Message-ID: <343699.c2367136455@nixpkgs.nixlore.dev>
-In-Reply-To: <343699@nixpkgs.nixlore.dev>
-References: <343699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] dotnet: split sdk packages by platform
+Date: Mon, 23 Sep 2024 02:40:06 +0000
+Message-ID: <343837.c2367138468@nixpkgs.nixlore.dev>
+In-Reply-To: <343837@nixpkgs.nixlore.dev>
+References: <343837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343699#issuecomment-2367136455
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343837#issuecomment-2367138468
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1972
+  9 packages marked as broken and skipped:
+
+- avalonia
+- certdump
+- pablodraw
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+
+  78 packages built:
+
+- ArchiSteamFarm
+- avalonia-ilspy
+- azure-functions-core-tools
+- bicep
+- blendfarm
+- boogie
+- btcpayserver
+- btcpayserver-altcoins
+- csharp-ls
+- csharpier
+- csharprepl
+- cyclonedx-cli
+- dafny
+- depotdownloader
+- dotnet-outdated
+- dotnet-sdk
+- dotnet-sdk_7
+- dotnet-sdk_8
+- dotnetCorePackages.dotnet_8.aspnetcore
+- dotnetCorePackages.dotnet_8.runtime
+- dotnetCorePackages.dotnet_8.sdk
+- dotnetCorePackages.dotnet_8.sdk.artifacts
+- dotnetCorePackages.dotnet_8.vmr
+- dotnetCorePackages.dotnet_9.aspnetcore
+- dotnetCorePackages.dotnet_9.runtime
+- dotnetCorePackages.dotnet_9.sdk
+- dotnetCorePackages.dotnet_9.sdk.artifacts
+- dotnetCorePackages.dotnet_9.vmr
+- dotnetCorePackages.sdk_6_0_1xx
+- dotnetCorePackages.sdk_7_0_1xx
+- dotnetCorePackages.sdk_7_0_3xx
+- dotnetCorePackages.sdk_8_0_1xx
+- dotnetCorePackages.sdk_8_0_3xx
+- dotnetCorePackages.sdk_9_0
+- famistudio
+- fantomas
+- formula
+- fsautocomplete
+- garnet
+- gh-gei
+- git-credential-manager
+- github-runner
+- gitversion
+- ilspycmd
+- jackett
+- jellyfin
+- juniper
+- knossosnet
+- kryptor
+- libation
+- lubelogger
+- marksman
+- msbuild
+- nbxplorer
+- netcoredbg
+- omnisharp-roslyn
+- openutau
+- pre-commit
+- pre-commit.dist
+- python311Packages.asteroid-filterbanks
+- python311Packages.asteroid-filterbanks.dist
+- python311Packages.clr-loader
+- python311Packages.clr-loader.dist
+- python311Packages.pythonnet
+- python311Packages.pythonnet.dist
+- python312Packages.asteroid-filterbanks
+- python312Packages.asteroid-filterbanks.dist
+- python312Packages.clr-loader
+- python312Packages.clr-loader.dist
+- python312Packages.pythonnet
+- python312Packages.pythonnet.dist
+- recyclarr
+- roslyn
+- roslyn-ls
+- sonarr
+- torrentstream
+- vrcadvert
+- wiseunpacker

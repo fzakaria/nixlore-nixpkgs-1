@@ -1,48 +1,37 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "running-grass" <running-grass@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] steam: decimate
-Date: Sun, 22 Sep 2024 20:19:51 +0000
-Message-ID: <341219.rc1770628084@nixpkgs.nixlore.dev>
-In-Reply-To: <341219.patch.a3ccb7f562a9@nixpkgs.nixlore.dev>
-References: <341219@nixpkgs.nixlore.dev> <341219.patch.a3ccb7f562a9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype: add commandLineArgs
+Date: Mon, 23 Sep 2024 02:09:24 +0000
+Message-ID: <341140.rc1770716230@nixpkgs.nixlore.dev>
+In-Reply-To: <341140.rc1770286155@nixpkgs.nixlore.dev>
+References: <341140@nixpkgs.nixlore.dev> <341140.rc1770286155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341219#discussion_r1770628084
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341140#discussion_r1770716230
+X-GitHub-Login: running-grass
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
-> @@ -1,340 +1,124 @@
-> -{ lib, stdenv, writeShellScript, buildFHSEnv, steam, mesa-demos-i686
-> -, steam-runtime-wrapped, steam-runtime-wrapped-i686 ? null
-> -, extraPkgs ? pkgs: [ ] # extra packages to add to targetPkgs
-> -, extraLibraries ? pkgs: [ ] # extra packages to add to multiPkgs
-> -, extraProfile ? "" # string to append to profile
-> -, extraPreBwrapCmds ? "" # extra commands to run before calling bubblewrap (real default is at usage site)
+> diff --git a/pkgs/by-name/an/anytype/package.nix b/pkgs/by-name/an/anytype/package.nix
+> @@ -17,7 +17,8 @@ in appimageTools.wrapType2 {
+>    extraInstallCommands = ''
+>      source "${makeWrapper}/nix-support/setup-hook"
+>      wrapProgram $out/bin/${pname} \
+> -      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
+> +      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
+> +      --add-flags ${lib.escapeShellArg commandLineArgs}
 
-Could this be reinstated? I need it: https://github.com/Atemu/nixos-config/blob/b705425db59a87afe9681508a0b4e6051be9b0f9/modules/gaming/module.nix#L39-L48 
+@Aleksanaa 
 
-```patch
-diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
-index 8b697e25268b..85b0ab83c2db 100644
---- a/pkgs/games/steam/fhsenv.nix
-+++ b/pkgs/games/steam/fhsenv.nix
-@@ -6,6 +6,7 @@
-   extraPkgs ? pkgs: [ ], # extra packages to add to targetPkgs
-   extraLibraries ? pkgs: [ ], # extra packages to add to multiPkgs
-   extraProfile ? "", # string to append to profile
-+  extraPreBwrapCmds ? "", # extra commands to run before calling bubblewrap (real default is at usage site)
-   extraBwrapArgs ? [ ], # extra arguments to pass to bubblewrap (real default is at usage site)
-   extraArgs ? "", # arguments to always pass to steam
-   extraEnv ? { }, # Environment variables to pass to Steam
-@@ -105,6 +106,8 @@ let
-       "--bind-try /tmp/dumps /tmp/dumps"
-     ] ++ extraBwrapArgs;
- 
-+    inherit extraPreBwrapCmds;
-+
-     meta =
-       if steam != null
-       then steam.meta // { mainProgram = name; }
+I've tried it, it looks like this below:
+
+```bash
+#! /nix/store/izpf49b74i15pcr9708s3xdwyqs4jxwl-bash-5.2p32/bin/bash -e
+exec -a "$0" "/nix/store/8b47mww94ggxy5nh4zznzw106bs90s6h-anytype-0.42.8/bin/.anytype-wrapped"  ${NIXOS_OZONE_WL:+${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}  "$@" 
+```
+
+if I use ` commandLineArgs = "--enable-wayland-ime"; `, it looks like:
+```bash
+#! /nix/store/izpf49b74i15pcr9708s3xdwyqs4jxwl-bash-5.2p32/bin/bash -e
+exec -a "$0" "/nix/store/3n3vj94sj43h6ykg7wrmawy9cz0bmsp9-anytype-0.42.8/bin/.anytype-wrapped"  ${NIXOS_OZONE_WL:+${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}} --enable-wayland-ime "$@" 
 ```

@@ -1,15 +1,17 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixelorama: 1.0.2 -> 1.0.3
-Date: Mon, 23 Sep 2024 22:11:46 +0000
-Message-ID: <343791.merged.1727129506@nixpkgs.nixlore.dev>
-In-Reply-To: <343791@nixpkgs.nixlore.dev>
-References: <343791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wget: fix build on sandboxed Darwin
+Date: Mon, 23 Sep 2024 22:47:53 +0000
+Message-ID: <343815.r2323650981@nixpkgs.nixlore.dev>
+In-Reply-To: <343815@nixpkgs.nixlore.dev>
+References: <343815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343791
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343815#pullrequestreview-2323650981
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a67d8581216fa4a492d92dcd0b9cb0ccbbbc27ba.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

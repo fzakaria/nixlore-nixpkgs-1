@@ -1,19 +1,26 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plplot: compile optional png support
-Date: Mon, 23 Sep 2024 23:06:52 +0000
-Message-ID: <343908.r2323669918@nixpkgs.nixlore.dev>
-In-Reply-To: <343908@nixpkgs.nixlore.dev>
-References: <343908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: add withCdio option
+Date: Mon, 23 Sep 2024 23:52:05 +0000
+Message-ID: <344016.rc1772349517@nixpkgs.nixlore.dev>
+In-Reply-To: <344016.patch.2e8eda249d78@nixpkgs.nixlore.dev>
+References: <344016@nixpkgs.nixlore.dev> <344016.patch.2e8eda249d78@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343908#pullrequestreview-2323669918
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344016#discussion_r1772349517
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -46,6 +46,7 @@
+>  , withBs2b ? withFullDeps # bs2b DSP library
+>  , withBzlib ? withHeadlessDeps
+>  , withCaca ? withFullDeps # Textual display (ASCII art)
+> +, withCdio ? withFullDeps && withGPL # Audio CD grabbing
 
-LGTM - maybe we want to enable this by default?
+This sounds like something we'd want in regular ffmpeg.
 
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+```suggestion
+, withCdio ? withHeadlessDeps && withGPL # Audio CD grabbing
+```

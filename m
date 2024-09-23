@@ -1,49 +1,54 @@
-From: "AsbjornOlling" <AsbjornOlling@users.noreply.github.com>
+From: "AsbjornOlling" <asbjornolling@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.codecompanion-nvim: init at 2024-09-23
-Date: Mon, 23 Sep 2024 22:11:21 +0000
-Message-ID: <344072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.codecompanion-nvim: init at 2024-09-23
+Date: Mon, 23 Sep 2024 22:11:22 +0000
+Message-ID: <344072.patch.71f7b150f2af@nixpkgs.nixlore.dev>
+In-Reply-To: <344072@nixpkgs.nixlore.dev>
+References: <344072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344072/commits/71f7b150f2aff8735878658a7b46093cb22ec87c
 X-GitHub-Login: AsbjornOlling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds the [codecompanion](https://github.com/olimorris/codecompanion.nvim) plugin to vimPlugins. The plugin provides LLM integration to neovim.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344072
-base-commit: dff313a8933cd4b0a1a1b03b2a43fe247a8d3a0b
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 4464302dde13..a12853d82d51 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -2309,6 +2309,18 @@ final: prev:
+     meta.homepage = "https://github.com/manicmaniac/coconut.vim/";
+   };
+ 
++  codecompanion-nvim = buildVimPlugin {
++    pname = "codecompanion.nvim";
++    version = "2024-09-23";
++    src = fetchFromGitHub {
++      owner = "olimorris";
++      repo = "codecompanion.nvim";
++      rev = "135c6d24efddceb1d5d9db4a302f12cd4cd1105b";
++      sha256 = "0rpkzg9h9474lsm4bng9ribdjc1v36b8dxrwf2k2xsnd3l7fmja1";
++    };
++    meta.homepage = "https://github.com/olimorris/codecompanion.nvim/";
++  };
++
+   codeium-nvim = buildVimPlugin {
+     pname = "codeium.nvim";
+     version = "2024-09-06";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 8838032be3e1..d0c68ce738df 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -192,6 +192,7 @@ https://github.com/coc-extensions/coc-svelte/,,
+ https://github.com/iamcco/coc-tailwindcss/,,
+ https://github.com/neoclide/coc.nvim/,release,
+ https://github.com/manicmaniac/coconut.vim/,HEAD,
++https://github.com/olimorris/codecompanion.nvim/,HEAD,
+ https://github.com/Exafunction/codeium.nvim/,HEAD,
+ https://github.com/Exafunction/codeium.vim/,HEAD,
+ https://github.com/mistricky/codesnap.nvim/,HEAD,

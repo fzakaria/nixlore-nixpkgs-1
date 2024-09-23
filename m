@@ -1,17 +1,21 @@
-From: "fsnkty" <fsnkty@users.noreply.github.com>
+From: "kwaa" <kwaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qbittorrent: init
-Date: Fri, 20 Sep 2024 08:49:59 +0000
-Message-ID: <287923.c2363202784@nixpkgs.nixlore.dev>
-In-Reply-To: <287923@nixpkgs.nixlore.dev>
-References: <287923@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Proxies to Bypass Censorship
+Date: Mon, 23 Sep 2024 13:51:13 +0000
+Message-ID: <287770.c2368333207@nixpkgs.nixlore.dev>
+In-Reply-To: <287770@nixpkgs.nixlore.dev>
+References: <287770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287923#issuecomment-2363202784
-X-GitHub-Login: fsnkty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287770#issuecomment-2368333207
+X-GitHub-Login: kwaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-still unsure on exactly when I'll be able to get back to working on this but at worst sometime in 2-3 months 💀 
-as always if anyone's able and willing to "take over" this work as it is now, be my guest.
-otherwise anyone still currently using this module, now is the best time to explain your experience problematic or not, simply knowing what's already working is helpful etc.
+I packaged [`naiveproxy-bin`](https://github.com/sn0wm1x/ur/blob/main/pkgs/by-name/naiveproxy-bin/default.nix) and it is now available at NUR.
+
+```bash
+nix run github:sn0wm1x/ur#naiveproxy-bin
+```
+
+I could also contribute it to Nixpkgs, but I'm not sure that's a good idea.

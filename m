@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ProjectInitiative" <ProjectInitiative@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.billiard: 4.2.0 -> 4.2.1
-Date: Mon, 23 Sep 2024 13:21:39 +0000
-Message-ID: <343519.merged.1727097699@nixpkgs.nixlore.dev>
-In-Reply-To: <343519@nixpkgs.nixlore.dev>
-References: <343519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsp-ai: init at 0.7.1
+Date: Mon, 23 Sep 2024 13:26:29 +0000
+Message-ID: <343184.rc1771427802@nixpkgs.nixlore.dev>
+In-Reply-To: <343184.rc1770742364@nixpkgs.nixlore.dev>
+References: <343184@nixpkgs.nixlore.dev> <343184.rc1770742364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343519
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343184#discussion_r1771427802
+X-GitHub-Login: ProjectInitiative
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e47232c975d9cea0069fbffc8c6ca2dc8e86163.
+> diff --git a/pkgs/by-name/ls/lsp-ai/package.nix b/pkgs/by-name/ls/lsp-ai/package.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +  zlib,
+> +  perl,
+> +}:
+> +
+> +rustPlatform.buildRustPackage {
+> +
+> +  pname = "lsp-ai";
+> +  version = "0.7.0";
+
+I'll get the change pushed soon

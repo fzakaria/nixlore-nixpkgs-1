@@ -1,13 +1,13 @@
-From: "poperigby" <poperigby@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] tacentview: init at 1.0.46
-Date: Mon, 23 Sep 2024 21:33:46 +0000
-Message-ID: <341239.rc1772161939@nixpkgs.nixlore.dev>
+Date: Mon, 23 Sep 2024 22:07:53 +0000
+Message-ID: <341239.rc1772287350@nixpkgs.nixlore.dev>
 In-Reply-To: <341239.rc1770741749@nixpkgs.nixlore.dev>
 References: <341239@nixpkgs.nixlore.dev> <341239.rc1770741749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341239#discussion_r1772161939
-X-GitHub-Login: poperigby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341239#discussion_r1772287350
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    "-DFETCHCONTENT_SOURCE_DIR_TACENT=${tacent.src}"
 > +    "-DPACKAGE_NIX=True"
 
-Is this necessary? I didn't see any other packages using it.
+A simple `rg --type=nix cmakeBool` returns more than 400 results in `pkgs/by-name`.
+Further, `lib.cmake*` functions type-checks their arguments.

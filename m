@@ -1,32 +1,25 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencc: use system rapidjson to fix gcc 14 error
-Date: Mon, 23 Sep 2024 18:28:12 +0000
-Message-ID: <344004.c2369055227@nixpkgs.nixlore.dev>
-In-Reply-To: <344004@nixpkgs.nixlore.dev>
-References: <344004@nixpkgs.nixlore.dev>
+Subject: Re: NVIDIA proprietary drivers fail on Wayland with the latest Linux kernel in NixOS unstable (24.11)
+Date: Mon, 23 Sep 2024 18:31:29 +0000
+Message-ID: <343774.c2369061862@nixpkgs.nixlore.dev>
+In-Reply-To: <343774@nixpkgs.nixlore.dev>
+References: <343774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344004#issuecomment-2369055227
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343774#issuecomment-2369061862
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 344004` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Same issue here, I found workaround trick [here](https://bbs.archlinux.org/viewtopic.php?id=299450).
 
-  3 packages failed to build:
+That specifically appears to be about the `GL_FRAMEBUFFER_INCOMPLETE_MISSING_ATTACHMENT` + 
+ `GL_FRAMEBUFFER_INCOMPLETE_ATTACHMENT`  errors.
 
-- goldendict-ng
-- kdePackages.fcitx5-chinese-addons
-- libsForQt5.fcitx5-chinese-addons
+The OP issue meanwhile looks like the wayland server and the compositor disagreeing about which drm node is the render node.
 
-  8 packages built:
-
-- brise
-- emacsPackages.rime
-- fcitx5-rime
-- ibus-engines.libpinyin
-- ibus-engines.rime
-- librime
-- opencc
-- rime-data
+If the OP still has the issue, I've got some more diagnostics I could use:
+1. Anything in the journal related to `OpenGL`, looking at similar issues it looks like `kwin_scene_opengl` prints a lot of information about the driver it is using on errors.
+2. While experiencing the issue, use `ctrl+alt+f2` to go to the virtual console, log in and run `nix shell nixpkgs#libdrm^bin -c drmdevice` to get some information about the current drm nodes
+2a. at this point you might want to try `sudo systemctl restart graphical.target` to manually restart the GUI and see if it starts working.

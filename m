@@ -1,17 +1,17 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "iynaix" <iynaix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portfolio: 0.70.4 -> 0.71.1
-Date: Mon, 23 Sep 2024 08:45:26 +0000
-Message-ID: <343912.r2321509487@nixpkgs.nixlore.dev>
-In-Reply-To: <343912@nixpkgs.nixlore.dev>
-References: <343912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.dynamic-crop: 0-unstable-2024-06-22 -> 0-unstable-2024-09-14
+Date: Mon, 23 Sep 2024 08:48:02 +0000
+Message-ID: <343909.r2321515137@nixpkgs.nixlore.dev>
+In-Reply-To: <343909@nixpkgs.nixlore.dev>
+References: <343909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343912#pullrequestreview-2321509487
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343909#pullrequestreview-2321515137
+X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Thank you for your contribution. Would you remove `rec` (ref: https://nix.dev/guides/best-practices#recursive-attribute-set-rec) and `with lib;` (https://github.com/NixOS/nixpkgs/issues/208242) ? Besides, lgtm.
+Reviewed-by: iynaix <iynaix@users.noreply.github.com>

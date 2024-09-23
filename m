@@ -1,27 +1,27 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "eilvelia" <eilvelia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arpa2common: 2.2.18 -> 2.6.2
-Date: Mon, 23 Sep 2024 12:49:11 +0000
-Message-ID: <341416.rc1771342273@nixpkgs.nixlore.dev>
-In-Reply-To: <341416.rc1771252851@nixpkgs.nixlore.dev>
-References: <341416@nixpkgs.nixlore.dev> <341416.rc1771252851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] benzene: init at 0-unstable-2022-12-18
+Date: Mon, 23 Sep 2024 12:49:18 +0000
+Message-ID: <341090.rc1771342423@nixpkgs.nixlore.dev>
+In-Reply-To: <341090.rc1770744250@nixpkgs.nixlore.dev>
+References: <341090@nixpkgs.nixlore.dev> <341090.rc1770744250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341416#discussion_r1771342273
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341090#discussion_r1771342423
+X-GitHub-Login: eilvelia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/arpa2common/default.nix b/pkgs/development/libraries/arpa2common/default.nix
-> @@ -1,29 +1,39 @@
+> diff --git a/pkgs/by-name/be/benzene/package.nix b/pkgs/by-name/be/benzene/package.nix
+> @@ -0,0 +1,48 @@
 > [...]
-> +    rev = "v${finalAttrs.version}";
-> +    hash = "sha256-eWfWaO6URCK2FWQ+NYAoeCONkovgsVDPSRQVCGFnW3s=";
->    };
->  
-> +  patches = [
-> +    (fetchpatch {
-> +      url = "https://gitlab.com/arpa2/arpa2common/-/commit/13ea82df60b87a5367db00a8c6f3502e8ecb7298.patch";
-> +      hash = "";
+> +    cp src/wolve/wolve $out/bin/wolve
+> +    cp -r ../share $out/share/
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    description = "Software for playing and solving the game of Hex";
+> +    homepage = "https://github.com/cgao3/benzene-vanilla-cmake";
 
-Wow, my idiocy knows no limits. Thanks for the push.
+I don't think there's a changelog available for this project

@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texmacs: 2.1.2 -> 2.1.4
-Date: Mon, 23 Sep 2024 11:24:10 +0000
-Message-ID: <340621.merged.1727090650@nixpkgs.nixlore.dev>
-In-Reply-To: <340621@nixpkgs.nixlore.dev>
-References: <340621@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: mpv
+Date: Mon, 23 Sep 2024 13:41:48 +0000
+Message-ID: <340574.c2368304471@nixpkgs.nixlore.dev>
+In-Reply-To: <340574@nixpkgs.nixlore.dev>
+References: <340574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340621
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340574#issuecomment-2368304471
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ed345de43ae0e5d6b5adea86cde97fb1b3abd54.
+The strange thing to me is that  the error looks unrelated to ffmpeg.

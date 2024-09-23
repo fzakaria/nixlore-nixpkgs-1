@@ -1,17 +1,29 @@
-From: "edrex" <edrex@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: clonezilla
-Date: Sun, 22 Sep 2024 17:02:42 +0000
-Message-ID: <339065.c2366875316@nixpkgs.nixlore.dev>
-In-Reply-To: <339065@nixpkgs.nixlore.dev>
-References: <339065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swift-sh: init at 2.4.0
+Date: Mon, 23 Sep 2024 03:44:28 +0000
+Message-ID: <339289.rc1770745207@nixpkgs.nixlore.dev>
+In-Reply-To: <339289.patch.c6fce22c09b1@nixpkgs.nixlore.dev>
+References: <339289@nixpkgs.nixlore.dev> <339289.patch.c6fce22c09b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339065#issuecomment-2366875316
-X-GitHub-Login: edrex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339289#discussion_r1770745207
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Clonezilla seems to be the most popular "high-level / smart" disk imaging tool for linux, so i agree it should be packaged. 
+> diff --git a/pkgs/by-name/sw/swift-sh/package.nix b/pkgs/by-name/sw/swift-sh/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "swift-sh";
+> +  version = "2.4.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "mxcl";
+> +    repo = "swift-sh";
+> +    rev = version;
 
-I want to create a nixos module to create rescue images with common rescue tools so I don't have to reach for some crusty debian based thing when I want to drive image or w/e. Being able to easily customize image with user accounts, extra packages etc would be a big benefit.
+```suggestion
+    rev = "refs/tags/${version}";
+```

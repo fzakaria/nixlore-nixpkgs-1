@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.RoweWilsonFrederiskHolme.wikitext: 3.8.1 -> 3.8.2
-Date: Mon, 23 Sep 2024 06:25:38 +0000
-Message-ID: <343508.c2367323351@nixpkgs.nixlore.dev>
-In-Reply-To: <343508@nixpkgs.nixlore.dev>
-References: <343508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] boilr: run nixfmt; fix build
+Date: Mon, 23 Sep 2024 06:25:46 +0000
+Message-ID: <343286.rc1770823349@nixpkgs.nixlore.dev>
+In-Reply-To: <343286.rc1770525247@nixpkgs.nixlore.dev>
+References: <343286@nixpkgs.nixlore.dev> <343286.rc1770525247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343508#issuecomment-2367323351
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343286#discussion_r1770823349
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR title too
+> diff --git a/pkgs/by-name/bo/boilr/package.nix b/pkgs/by-name/bo/boilr/package.nix
+> @@ -38,10 +39,22 @@ rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } rec {
+> [...]
+>      owner = "PhilipK";
+>      repo = "BoilR";
+> -    rev = "v.${version}";
+> +    rev = "refs/tags/v.${version}";
+>      hash = "sha256-bwCTsoZ/9TeO3wyEcOqxKePnj9glsDXWUBCLd3nVT80=";
+>    };
+>  
+> +  postPatch = ''
+
+Ok I just see other package do patch for cargo.

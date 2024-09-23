@@ -1,15 +1,31 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "eihqnh" <eihqnh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_[Backport_release-24.05]_thunderbird-bin-unwrap?= =?utf-8?q?ped:_115.13.0_=E2=86=92_128.2.0esr?=
-Date: Mon, 23 Sep 2024 10:10:24 +0000
-Message-ID: <342228.merged.1727086224@nixpkgs.nixlore.dev>
-In-Reply-To: <342228@nixpkgs.nixlore.dev>
-References: <342228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rainfrog: init at 0.2.4
+Date: Mon, 23 Sep 2024 10:14:36 +0000
+Message-ID: <342487.rc1771121833@nixpkgs.nixlore.dev>
+In-Reply-To: <342487.patch.9dedab31c0ea@nixpkgs.nixlore.dev>
+References: <342487@nixpkgs.nixlore.dev> <342487.patch.9dedab31c0ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342228
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342487#discussion_r1771121833
+X-GitHub-Login: eihqnh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as dcb0b0f365c9e9df47e8b6141847bb146f0f60e9.
+> diff --git a/pkgs/by-name/ra/rainfrog/package.nix b/pkgs/by-name/ra/rainfrog/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  rustPlatform,
+> +}:
+> +let
+> +  version = "0.2.3";
+> +in
+> +rustPlatform.buildRustPackage {
+> +  inherit version;
+> +  pname = "rainfrog";
+
+```suggestion
+rustPlatform.buildRustPackage rec {
+  pname = "rainfrog";
+  version = "0.2.3";
+```

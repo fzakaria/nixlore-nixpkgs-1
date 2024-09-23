@@ -1,68 +1,65 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] obs-studio-plugins.advanced-scene-switcher: pin httplib sources
-Date: Mon, 23 Sep 2024 13:42:57 +0000
-Message-ID: <343963.patch.8b5c3428d601@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] libremidi: move darwin dependencies inside expression
+Date: Mon, 23 Sep 2024 13:42:58 +0000
+Message-ID: <343963.patch.8d2f1602be57@nixpkgs.nixlore.dev>
 In-Reply-To: <343963@nixpkgs.nixlore.dev>
 References: <343963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343963/commits/8b5c3428d601bcf796ff4c46a2b9d58be8c28767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343963/commits/8d2f1602be57fe9e98ec17ccab933c7aa8c6035a
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../advanced-scene-switcher/default.nix        | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ pkgs/development/libraries/libremidi/default.nix | 12 ++++++++----
+ pkgs/top-level/all-packages.nix                  |  8 +-------
+ 2 files changed, 9 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix b/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix
-index 68d48e71d1c7..9037ccd0ac67 100644
---- a/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix
-@@ -8,6 +8,7 @@
-   alsa-lib,
-   asio,
-   curl,
-+  libremidi,
-   nlohmann_json,
-   obs-studio,
-   opencv,
-@@ -16,12 +17,17 @@
-   stdenv,
-   tesseract,
-   websocketpp,
--  xorg,
--
--  httplib,
--  libremidi,
-+  libXScrnSaver,
+diff --git a/pkgs/development/libraries/libremidi/default.nix b/pkgs/development/libraries/libremidi/default.nix
+index 6717b97203b7..c47ddf4beb9b 100644
+--- a/pkgs/development/libraries/libremidi/default.nix
++++ b/pkgs/development/libraries/libremidi/default.nix
+@@ -1,14 +1,18 @@
+ { alsa-lib
+ , cmake
+-, CoreAudio
+-, CoreFoundation
+-, CoreMIDI
+-, CoreServices
++, darwin
+ , fetchFromGitHub
+ , lib
+ , stdenv
  }:
  
 +let
-+  httplib-src = fetchFromGitHub {
-+    owner = "yhirose";
-+    repo = "cpp-httplib";
-+    rev = "v0.17.3";
-+    hash = "sha256-yvaPIbRqJGkiob3Nrv3H1ieFAC5b+h1tTncJWTy4dmk=";
-+  };
++  inherit (darwin.apple_sdk.frameworks)
++    CoreAudio
++    CoreFoundation
++    CoreMIDI
++    CoreServices;
 +in
  stdenv.mkDerivation rec {
-   pname = "advanced-scene-switcher";
-   version = "1.27.2";
-@@ -50,13 +56,13 @@ stdenv.mkDerivation rec {
-     qtbase
-     tesseract
-     websocketpp
--    xorg.libXScrnSaver
-+    libXScrnSaver
-   ];
+   pname = "libremidi";
+   version = "4.4.0";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 08760e86bb25..81c25aa04630 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21276,13 +21276,7 @@ with pkgs;
  
-   dontWrapQtApps = true;
+   librem = callPackage ../development/libraries/librem { };
  
-   postUnpack = ''
--    cp -r ${httplib.src}/* $sourceRoot/deps/cpp-httplib
-+    cp -r ${httplib-src}/* $sourceRoot/deps/cpp-httplib
-     cp -r ${libremidi.src}/* $sourceRoot/deps/libremidi
-     chmod -R +w $sourceRoot/deps/cpp-httplib
-     chmod -R +w $sourceRoot/deps/libremidi
+-  libremidi = callPackage ../development/libraries/libremidi {
+-      inherit (darwin.apple_sdk.frameworks)
+-        CoreAudio
+-        CoreFoundation
+-        CoreMIDI
+-        CoreServices;
+-  };
++  libremidi = callPackage ../development/libraries/libremidi { };
+ 
+   libremines = qt6.callPackage ../games/libremines { };
+ 

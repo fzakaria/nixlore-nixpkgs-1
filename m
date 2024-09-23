@@ -1,19 +1,15 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "noaccOS" <noaccOS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lean4: 4.9.1 -> 4.10.0
-Date: Mon, 23 Sep 2024 13:01:52 +0000
-Message-ID: <343884.c2368160191@nixpkgs.nixlore.dev>
-In-Reply-To: <343884@nixpkgs.nixlore.dev>
-References: <343884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astartectl: 24.5.0 -> 24.5.2
+Date: Mon, 23 Sep 2024 13:02:08 +0000
+Message-ID: <343824.c2368160832@nixpkgs.nixlore.dev>
+In-Reply-To: <343824@nixpkgs.nixlore.dev>
+References: <343824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343884#issuecomment-2368160191
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343824#issuecomment-2368160832
+X-GitHub-Login: noaccOS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 343884` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- lean4
+@NixOS/nixpkgs-merge-bot merge

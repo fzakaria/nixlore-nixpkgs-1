@@ -1,15 +1,22 @@
-From: "herberteuler" <herberteuler@users.noreply.github.com>
+From: "nialov" <nialov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mathematica: 14.0.0 -> 14.1.0
-Date: Mon, 23 Sep 2024 07:22:15 +0000
-Message-ID: <343491.c2367411849@nixpkgs.nixlore.dev>
-In-Reply-To: <343491@nixpkgs.nixlore.dev>
-References: <343491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.geopandas: add optional dependencies
+Date: Mon, 23 Sep 2024 07:23:42 +0000
+Message-ID: <343267.rc1770883493@nixpkgs.nixlore.dev>
+In-Reply-To: <343267.rc1768897619@nixpkgs.nixlore.dev>
+References: <343267@nixpkgs.nixlore.dev> <343267.rc1768897619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343491#issuecomment-2367411849
-X-GitHub-Login: herberteuler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343267#discussion_r1770883493
+X-GitHub-Login: nialov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! The new script is now named `wolframnb` instead of `mathematica`, and the installed binary works for me.
+> diff --git a/pkgs/development/python-modules/geopandas/default.nix b/pkgs/development/python-modules/geopandas/default.nix
+> @@ -39,10 +50,30 @@ buildPythonPackage rec {
+>      shapely
+>    ];
+>  
+> +  passthru.optional-dependencies = {
+
+Thank you, done!

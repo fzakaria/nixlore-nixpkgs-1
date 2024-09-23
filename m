@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/gns3-server: fix ubridge support
-Date: Sun, 22 Sep 2024 19:39:30 +0000
-Message-ID: <303442.c2366933693@nixpkgs.nixlore.dev>
-In-Reply-To: <303442@nixpkgs.nixlore.dev>
-References: <303442@nixpkgs.nixlore.dev>
+Date: Mon, 23 Sep 2024 01:05:12 +0000
+Message-ID: <303442.rc1770699177@nixpkgs.nixlore.dev>
+In-Reply-To: <303442.patch.c1104aee4de8@nixpkgs.nixlore.dev>
+References: <303442@nixpkgs.nixlore.dev> <303442.patch.c1104aee4de8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303442#issuecomment-2366933693
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303442#discussion_r1770699177
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/networking/gns3-server.nix b/nixos/modules/services/networking/gns3-server.nix
+> @@ -227,14 +233,27 @@ in {
+> [...]
+> +        # Required for ubridge integration to work
+> +        #
+> +        # GNS3 needs to run SUID binaries (ubridge)
+> +        # but NoNewPrivileges breaks execution of SUID binaries
+> +        DynamicUser = lib.mkForce false;
+> +        NoNewPrivileges = lib.mkForce false;
+> +        RestrictSUIDSGID = lib.mkForce false;
+> +        PrivateUsers = lib.mkForce false;
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4601
+Why are these using `lib.mkForce`? If users have to change them to adapt their needs, do they have to use `lib.mkVmOverride`? Just `false` would be okay.

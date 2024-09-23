@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Hardened Kernel updates for 2024-09-22
-Date: Mon, 23 Sep 2024 19:58:59 +0000
-Message-ID: <343751.merged.1727121539@nixpkgs.nixlore.dev>
-In-Reply-To: <343751@nixpkgs.nixlore.dev>
-References: <343751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl_3_3: hotfix for cmake builds
+Date: Mon, 23 Sep 2024 19:59:42 +0000
+Message-ID: <343991.merged.1727121582@nixpkgs.nixlore.dev>
+In-Reply-To: <343991@nixpkgs.nixlore.dev>
+References: <343991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343751
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343991
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d66c938ea32f8d06293b1bab123f0eb790a5fc73.
+Merged into staging as b2de93cfe42a28b312fc901f6b641bc1d0d9cee4.

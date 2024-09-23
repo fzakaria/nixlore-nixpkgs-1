@@ -1,27 +1,23 @@
-From: "kradalby" <kradalby@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] headscale (module and package): 0.22.3 -> 0.23.0
-Date: Mon, 23 Sep 2024 07:25:09 +0000
-Message-ID: <340054.rc1770885471@nixpkgs.nixlore.dev>
-In-Reply-To: <340054.rc1747142639@nixpkgs.nixlore.dev>
-References: <340054@nixpkgs.nixlore.dev> <340054.rc1747142639@nixpkgs.nixlore.dev>
+Subject: Re: CDI devices are not exposed to containers in Docker rootless with nvidia-container-toolkit
+Date: Mon, 23 Sep 2024 15:43:44 +0000
+Message-ID: <339999.c2368683275@nixpkgs.nixlore.dev>
+In-Reply-To: <339999@nixpkgs.nixlore.dev>
+References: <339999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340054#discussion_r1770885471
-X-GitHub-Login: kradalby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339999#issuecomment-2368683275
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/headscale.nix b/nixos/modules/services/networking/headscale.nix
-> @@ -424,33 +487,45 @@ in {
-> [...]
->      (mkRenamedOptionModule ["services" "headscale" "tls" "certFile"] ["services" "headscale" "settings" "tls_cert_path"])
->      (mkRenamedOptionModule ["services" "headscale" "tls" "keyFile"] ["services" "headscale" "settings" "tls_key_path"])
-> -    (mkRenamedOptionModule ["services" "headscale" "aclPolicyFile"] ["services" "headscale" "settings" "acl_policy_path"])
-> +    (mkRenamedOptionModule ["services" "headscale" "aclPolicyFile"] ["services" "headscale" "settings" "policy" "path"])
-> +
-> +    # TODO(kradalby): figure out why these are not working?
-> +    # Since 0.23.0
-> +    # (mkRenamedOptionModule ["services" "headscale" "settings" "db_type"] ["services" "headscale" "settings" "database" "type"])
+Identified the problem and submitted https://github.com/moby/moby/pull/48541 upstream.
 
-I am getting errors whenever I use the function on something that is not defined, are you able to reproduce it?
+I'll create a PR on NixOS to include this patch in the meantime and gather feedback. I can confirm I am able to use Nvidia GPU's with CDI on rootless mode:
+
+```
+❯ DOCKER_HOST=unix:///run/user/1000/docker.sock docker run --rm --device=nvidia.com/gpu=all -it ubuntu:latest nvidia-smi -L
+GPU 0: NVIDIA GeForce RTX 4090 (UUID: GPU-c475e08b-0cc5-f5aa-4326-99699429b449)
+GPU 1: NVIDIA GeForce RTX 2080 SUPER (UUID: GPU-5cca1a6f-7cee-b649-40f0-2d3ecb0aa207
+```

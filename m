@@ -1,30 +1,15 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.teams.linux-kernel.members: add k900
-Date: Mon, 23 Sep 2024 19:34:31 +0000
-Message-ID: <344037.patch.99d0c977fa14@nixpkgs.nixlore.dev>
-In-Reply-To: <344037@nixpkgs.nixlore.dev>
-References: <344037@nixpkgs.nixlore.dev>
+Subject: Re: Plasma 6 Digital Clock widget is missing KDE-PIM calendar integration
+Date: Mon, 23 Sep 2024 19:35:31 +0000
+Message-ID: <344025.c2369198528@nixpkgs.nixlore.dev>
+In-Reply-To: <344025@nixpkgs.nixlore.dev>
+References: <344025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344037/commits/99d0c977fa14a095661f6e8c83ed393b3f7e7af1
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344025#issuecomment-2369198528
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/team-list.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 5081616f1395..e75a2850f2dc 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -565,6 +565,7 @@ with lib.maintainers;
-   linux-kernel = {
-     members = [
-       TredwellGit
-+      k900
-       ma27
-       nequissimus
-       qyliss
+It doesn't have to, technically? We could just have them in the store and not expose them in the user environment. ~~Or we could chop up the addons package~~

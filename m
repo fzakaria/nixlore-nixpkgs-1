@@ -1,27 +1,15 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rainfrog: init at 0.2.4
-Date: Mon, 23 Sep 2024 19:35:22 +0000
-Message-ID: <342487.rc1771977036@nixpkgs.nixlore.dev>
-In-Reply-To: <342487.rc1771271230@nixpkgs.nixlore.dev>
-References: <342487@nixpkgs.nixlore.dev> <342487.rc1771271230@nixpkgs.nixlore.dev>
+Subject: Re: messages about fd8 and fd9 leaking during stage 1
+Date: Mon, 23 Sep 2024 19:42:05 +0000
+Message-ID: <342082.c2369213781@nixpkgs.nixlore.dev>
+In-Reply-To: <342082@nixpkgs.nixlore.dev>
+References: <342082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342487#discussion_r1771977036
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342082#issuecomment-2369213781
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/rainfrog/package.nix b/pkgs/by-name/ra/rainfrog/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    repo = "rainfrog";
-> +    rev = "v${version}";
-> +    hash = "sha256-2eadWYQbCRd9HkTvzwMo6qeCoFB6359TUpLFY5wkl7s=";
-> +  };
-> +
-> +  cargoHash = "sha256-PVSnooNPzaM96iX7BkYI2r9ZtK19plonzbC8RW/jcNU=";
-> +
-> +  passthru.updateScript = nix-update-script { };
-
-Both `-V` and `--version` work locally. No idea why it's not working as a passtthru version check. I don't have the time to figure out and fix it. Would be fine to merge as is and do this in another PR, no?
+I am also getting this message. It does not add a (recognizable) delay in my case.

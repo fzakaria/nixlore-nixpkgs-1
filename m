@@ -1,17 +1,24 @@
-From: "phip1611" <phip1611@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] limine: reformat, update, build single arch
-Date: Mon, 23 Sep 2024 06:07:18 +0000
-Message-ID: <341087.r2321189522@nixpkgs.nixlore.dev>
-In-Reply-To: <341087@nixpkgs.nixlore.dev>
-References: <341087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] steam: decimate
+Date: Mon, 23 Sep 2024 06:07:25 +0000
+Message-ID: <341219.rc1770809843@nixpkgs.nixlore.dev>
+In-Reply-To: <341219.rc1770628084@nixpkgs.nixlore.dev>
+References: <341219@nixpkgs.nixlore.dev> <341219.rc1770628084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341087#pullrequestreview-2321189522
-X-GitHub-Login: phip1611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341219#discussion_r1770809843
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
+> @@ -1,340 +1,124 @@
+> -{ lib, stdenv, writeShellScript, buildFHSEnv, steam, mesa-demos-i686
+> -, steam-runtime-wrapped, steam-runtime-wrapped-i686 ? null
+> -, extraPkgs ? pkgs: [ ] # extra packages to add to targetPkgs
+> -, extraLibraries ? pkgs: [ ] # extra packages to add to multiPkgs
+> -, extraProfile ? "" # string to append to profile
+> -, extraPreBwrapCmds ? "" # extra commands to run before calling bubblewrap (real default is at usage site)
 
-Reviewed-by: phip1611 <phip1611@users.noreply.github.com>
+Oops, got lost somewhere in the refactors. I've put it back now.

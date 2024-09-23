@@ -1,19 +1,20 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] autotrash: move to pkgs/by-name and include manpage
-Date: Mon, 23 Sep 2024 05:14:12 +0000
-Message-ID: <343855.c2367253429@nixpkgs.nixlore.dev>
-In-Reply-To: <343855@nixpkgs.nixlore.dev>
-References: <343855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ogre: 14.2.6 -> 14.3.0
+Date: Mon, 23 Sep 2024 05:17:29 +0000
+Message-ID: <343818.c2367256114@nixpkgs.nixlore.dev>
+In-Reply-To: <343818@nixpkgs.nixlore.dev>
+References: <343818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343855#issuecomment-2367253429
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343818#issuecomment-2367256114
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh hello Mithic! :D
+Result of `nixpkgs-review pr 343818` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-We should probably move it into `pkgs/by-name` rather than python-modules, since it provides a app, and is separate from python ecosystem, like you said earlier 
+  2 packages built:
 
-Put it under `pkgs/by-name/au/autotrash/package.nix`, and remove the entry line from `pkgs/top-level/python-packages.nix`. You'll also need to prefix some elements with `python3.pkgs` (`buildPythonPackage`, `pytestCheckHook` and python packages passed in `build-system`)
+- cegui
+- ogre (ogre_14)

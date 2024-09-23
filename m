@@ -1,49 +1,47 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnu-efi: backport patch to fix memory corruption in rEFInd
-Date: Mon, 23 Sep 2024 08:42:58 +0000
-Message-ID: <343920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnu-efi: backport patch to fix memory corruption in rEFInd
+Date: Mon, 23 Sep 2024 08:42:59 +0000
+Message-ID: <343920.patch.b4f6bfc66f4e@nixpkgs.nixlore.dev>
+In-Reply-To: <343920@nixpkgs.nixlore.dev>
+References: <343920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343920/commits/b4f6bfc66f4e25a3b02e8ca4d04ea8f9f67e0b74
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Still need to do some more testing.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/gnu-efi/default.nix | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343920
-base-commit: 380bf925a31b90eff1390003c6a741eed16aac03
+diff --git a/pkgs/development/libraries/gnu-efi/default.nix b/pkgs/development/libraries/gnu-efi/default.nix
+index 7eb508f27ae9..56052cb8ef89 100644
+--- a/pkgs/development/libraries/gnu-efi/default.nix
++++ b/pkgs/development/libraries/gnu-efi/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, buildPackages, fetchFromGitHub, pciutils
++{ lib, stdenv, buildPackages, fetchFromGitHub, fetchpatch, pciutils
+ , gitUpdater, fwupd-efi, ipxe, refind, syslinux }:
+ 
+ stdenv.mkDerivation rec {
+@@ -12,6 +12,18 @@ stdenv.mkDerivation rec {
+     hash = "sha256-xtiKglLXm9m4li/8tqbOsyM6ThwGhyu/g4kw5sC4URY=";
+   };
+ 
++  patches = [
++    # Backport patch fixing memory corruption in rEFInd
++    (fetchpatch {
++      url = "https://github.com/ncroxon/gnu-efi/commit/f5bb548df572c992fe3389a586bec3a19b092c18.diff";
++      hash = "sha256-lImlcFUWKwm3u5srFkZa0QOQzUcpNfqPXOpVlh7d390=";
++    })
++    (fetchpatch {
++      url = "https://github.com/ncroxon/gnu-efi/commit/6b9dae0bef0fab82230a6672eaadd38d739e3e1e.diff";
++      hash = "sha256-1CRD8EY/RGdi7zEQ8NZ+OjA74xZrvNnAkUG8JkJ8/Y4=";
++    })
++  ];
++
+   buildInputs = [ pciutils ];
+ 
+   hardeningDisable = [ "stackprotector" ];

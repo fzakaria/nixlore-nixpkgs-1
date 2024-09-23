@@ -1,26 +1,17 @@
 From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] switch-to-configuration-ng: fix with nix-upgrade
-Date: Mon, 23 Sep 2024 19:01:21 +0000
-Message-ID: <343709.rc1771941016@nixpkgs.nixlore.dev>
-In-Reply-To: <343709.rc1770563366@nixpkgs.nixlore.dev>
-References: <343709@nixpkgs.nixlore.dev> <343709.rc1770563366@nixpkgs.nixlore.dev>
+Subject: Re: switch-to-configuration-ng: Tries to stop transient mount units
+Date: Mon, 23 Sep 2024 19:03:21 +0000
+Message-ID: <343975.c2369129253@nixpkgs.nixlore.dev>
+In-Reply-To: <343975@nixpkgs.nixlore.dev>
+References: <343975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343709#discussion_r1771941016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343975#issuecomment-2369129253
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
-> @@ -1293,7 +1293,8 @@ won't take effect until you reboot the system.
->                  units_to_reload.insert(unit.to_string(), ());
->                  record_unit(RELOAD_LIST_FILE, &unit)
->              }
-> -        } else {
-> +        // systemd creates a transient mount unit for /nix/store, that we shouldn't try to unmount
-> +        } else if !matches!(mountpoint.as_str(), "/nix/store") {
+> E.g. Gnome creates .scope units for each application.
 
->  Otherwise you'll kill things like people's graphical applications in GNOME
-
-@arianvp Won't those be user units, and thus unaffected?
+@arianvp I don't think these are relevant since they're user units. I think a lot of the stc logic would be awful for gnome if they affected user units.

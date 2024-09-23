@@ -1,29 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gmt: fix build
-Date: Mon, 23 Sep 2024 15:17:01 +0000
-Message-ID: <343919.rc1771657603@nixpkgs.nixlore.dev>
-In-Reply-To: <343919.patch.fafffddcf966@nixpkgs.nixlore.dev>
-References: <343919@nixpkgs.nixlore.dev> <343919.patch.fafffddcf966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.more-itertools: use `unittestCheckHook`
+Date: Mon, 23 Sep 2024 15:17:05 +0000
+Message-ID: <343822.c2368610925@nixpkgs.nixlore.dev>
+In-Reply-To: <343822@nixpkgs.nixlore.dev>
+References: <343822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343919#discussion_r1771657603
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343822#issuecomment-2368610925
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gm/gmt/package.nix b/pkgs/by-name/gm/gmt/package.nix
-> @@ -0,0 +1,104 @@
-> [...]
-> +    ]
-> +    ++ (lib.optionals (!stdenv.isDarwin) [
-> +      (lib.cmakeFeature "FFTW3_ROOT" "${fftwSinglePrec.dev}")
-> +      (lib.cmakeFeature "LAPACK_LIBRARY" "${lib.getLib lapack}/lib/liblapack.so")
-> +      (lib.cmakeFeature "BLAS_LIBRARY" "${lib.getLib blas}/lib/libblas.so")
-> +    ]);
-> +
-> +  meta = with lib; {
-
-```suggestion
-  meta = {
-```
+ofborg won’t build that since it’s unfree.

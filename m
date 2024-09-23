@@ -1,28 +1,36 @@
 From: "Elias Ainsworth" <pilum-murialis@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] mamelon: init at 3.3.5
-Date: Mon, 23 Sep 2024 16:09:34 +0000
-Message-ID: <343995.patch.4a1bbcc25975@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] mamelon: init at 1
+Date: Mon, 23 Sep 2024 16:09:35 +0000
+Message-ID: <343995.patch.22e456e34b5c@nixpkgs.nixlore.dev>
 In-Reply-To: <343995@nixpkgs.nixlore.dev>
 References: <343995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343995/commits/4a1bbcc25975482def2af698c271a70aba0ce2f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343995/commits/22e456e34b5cf19a767d2f3b1a7c70013361cfd9
 X-GitHub-Login: Elias-Ainsworth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/mamelon/default.nix | 35 +++++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
- create mode 100644 pkgs/data/fonts/mamelon/default.nix
+ pkgs/data/fonts/mamelon/default.nix | 39 +++++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
 
 diff --git a/pkgs/data/fonts/mamelon/default.nix b/pkgs/data/fonts/mamelon/default.nix
-new file mode 100644
-index 000000000000..e31fdcda1e07
---- /dev/null
+index e31fdcda1e07..18f0edf9171c 100644
+--- a/pkgs/data/fonts/mamelon/default.nix
 +++ b/pkgs/data/fonts/mamelon/default.nix
-@@ -0,0 +1,35 @@
+@@ -1,3 +1,4 @@
++<<<<<<< HEAD
+ {
+   lib,
+   stdenvNoCC,
+@@ -33,3 +34,41 @@ stdenvNoCC.mkDerivation {
+     maintainers = [ ];
+   };
+ }
++||||||| parent of 78ed81bc7be (mamelon: init at 1)
++=======
 +{
 +  lib,
 +  stdenvNoCC,
@@ -30,7 +38,7 @@ index 000000000000..e31fdcda1e07
 +}:
 +
 +stdenvNoCC.mkDerivation {
-+  pname = "Mamelon";
++  pname = "Mamelon-Hi-Regular";
 +  version = "1";
 +
 +  src = fetchzip {
@@ -55,6 +63,7 @@ index 000000000000..e31fdcda1e07
 +    homepage = "https://moji-waku.com";
 +    license = lib.licenses.gpl3Plus;
 +    platforms = lib.platforms.all;
-+    maintainers = [ ];
++    maintainers = [ "elias-ainsworth" ];
 +  };
 +}
++>>>>>>> 78ed81bc7be (mamelon: init at 1)

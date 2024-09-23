@@ -1,47 +1,49 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/sing-box: unset deprecated geoip and geosite options by default
-Date: Mon, 23 Sep 2024 14:43:07 +0000
-Message-ID: <343976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/sing-box: unset deprecated geoip and geosite options by default
+Date: Mon, 23 Sep 2024 14:43:08 +0000
+Message-ID: <343976.patch.3a661055bb03@nixpkgs.nixlore.dev>
+In-Reply-To: <343976@nixpkgs.nixlore.dev>
+References: <343976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343976/commits/3a661055bb0378c79e6d2989619968c7b03c88ef
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../modules/services/networking/sing-box.nix  | 20 -------------------
+ 1 file changed, 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343976
-base-commit: 9f1fb56dac9f2fb98791c1b154d1195a283c621f
+diff --git a/nixos/modules/services/networking/sing-box.nix b/nixos/modules/services/networking/sing-box.nix
+index becf8b62eb7e..f5ab12537e96 100644
+--- a/nixos/modules/services/networking/sing-box.nix
++++ b/nixos/modules/services/networking/sing-box.nix
+@@ -24,26 +24,6 @@ in
+       settings = lib.mkOption {
+         type = lib.types.submodule {
+           freeformType = settingsFormat.type;
+-          options = {
+-            route = {
+-              geoip.path = lib.mkOption {
+-                type = lib.types.path;
+-                default = "${pkgs.sing-geoip}/share/sing-box/geoip.db";
+-                defaultText = lib.literalExpression "\${pkgs.sing-geoip}/share/sing-box/geoip.db";
+-                description = ''
+-                  The path to the sing-geoip database.
+-                '';
+-              };
+-              geosite.path = lib.mkOption {
+-                type = lib.types.path;
+-                default = "${pkgs.sing-geosite}/share/sing-box/geosite.db";
+-                defaultText = lib.literalExpression "\${pkgs.sing-geosite}/share/sing-box/geosite.db";
+-                description = ''
+-                  The path to the sing-geosite database.
+-                '';
+-              };
+-            };
+-          };
+         };
+         default = { };
+         description = ''

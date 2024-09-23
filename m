@@ -1,36 +1,24 @@
-From: "Brainthoughts" <Brainthoughts@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_soundsource_5.6.3_=E2=86=92_5.7.1?=
-Date: Mon, 23 Sep 2024 22:28:19 +0000
-Message-ID: <344077@nixpkgs.nixlore.dev>
+Subject: RFC: "Official" Compilers Team
+Date: Mon, 23 Sep 2024 22:30:44 +0000
+Message-ID: <344078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344077
-X-GitHub-Login: Brainthoughts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344078
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: soundsource
-- Latest released version: 5.7.1
+Recently brought this up on the compilers team Matrix chat:
 
-- Current version on the unstable channel: 5.6.3
-- Current version on the stable/release channel: 5.6.3
+> Thoughts on having a GitHub team of code owners to own `pkgs/development/compilers`? It might be a good idea so that all of the compiler ecosystem in nixpkgs is kinda on the same page.
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+The idea is to have a team own the compilers side of Nixpkgs entirely. These individuals will have commit access and are familiar with how the compilers ecosystem is in Nixpkgs. Some of these compilers involved are: Flutter, Zig, LLVM, Go, & GCC.
 
-**Notify maintainers**
-@emilytrau
+CC (existing code owners for compilers): @Mic92 @zowoq @winterqt @figsoda @alyssais @raitobezarius @sternenseemann @maralorn @mattpolzin @kalbasit @katexochen @corngood
 
------
-
-Note for maintainers: Please tag this issue in your PR.
+React with 👍 to agree or reply with a comment for any objections.
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/344077
+GitHub: https://github.com/NixOS/nixpkgs/issues/344078

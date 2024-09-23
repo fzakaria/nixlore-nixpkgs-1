@@ -1,17 +1,15 @@
-From: "V3ntus" <V3ntus@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: waybar
-Date: Mon, 23 Sep 2024 16:08:26 +0000
-Message-ID: <342717.c2368742699@nixpkgs.nixlore.dev>
-In-Reply-To: <342717@nixpkgs.nixlore.dev>
-References: <342717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [nixos-24.05] fedifetcher: 7.0.4 -> 7.1.5
+Date: Mon, 23 Sep 2024 16:09:30 +0000
+Message-ID: <342787.merged.1727107770@nixpkgs.nixlore.dev>
+In-Reply-To: <342787@nixpkgs.nixlore.dev>
+References: <342787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342717#issuecomment-2368742699
-X-GitHub-Login: V3ntus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342787
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also had this error, but I too was not using nixpkgs waybar, this is just a current bug for waybar 0.11.4 in this flake I'm using:  https://github.com/Alexays/Waybar/tree/a3e7031fe25421c1f64d4b88ce2298bbd6dd2324
-
-Locking to a specific version (which I should've been doing already) such as 0.11.0 should fix this.
+Merged into release-24.05 as 41629f841b57b8b8fe4ca9966e96ec3e97e23b6d.

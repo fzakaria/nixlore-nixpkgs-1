@@ -1,27 +1,27 @@
 From: "poperigby" <poperigby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] tacentview: init at 1.0.46
-Date: Mon, 23 Sep 2024 21:19:56 +0000
-Message-ID: <341239.rc1772087802@nixpkgs.nixlore.dev>
-In-Reply-To: <341239.rc1770741100@nixpkgs.nixlore.dev>
-References: <341239@nixpkgs.nixlore.dev> <341239.rc1770741100@nixpkgs.nixlore.dev>
+Date: Mon, 23 Sep 2024 21:33:46 +0000
+Message-ID: <341239.rc1772161939@nixpkgs.nixlore.dev>
+In-Reply-To: <341239.rc1770741749@nixpkgs.nixlore.dev>
+References: <341239@nixpkgs.nixlore.dev> <341239.rc1770741749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341239#discussion_r1772087802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341239#discussion_r1772161939
 X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/tacent/package.nix b/pkgs/by-name/ta/tacent/package.nix
-> @@ -0,0 +1,37 @@
+> diff --git a/pkgs/by-name/ta/tacentview/package.nix b/pkgs/by-name/ta/tacentview/package.nix
+> @@ -0,0 +1,68 @@
 > [...]
-> +    longDescription = ''
-> +      A C++ library implementing linear algebra, text and file IO, UTF-N conversions,
-> +      containers, image loading/saving, image quantization/filtering, command-line parsing, etc.
-> +    '';
-> +    homepage = "https://github.com/bluescan/tacent";
-> +    license = lib.licenses.isc;
-> +    maintainers = [ lib.maintainers.PopeRigby ];
-> +    platforms = [ lib.platforms.linux ];
+> +    xorg.libX11
+> +    xorg.libxcb
+> +    zenity
+> +  ];
+> +
+> +  cmakeFlags = [
+> +    "-DFETCHCONTENT_SOURCE_DIR_TACENT=${tacent.src}"
+> +    "-DPACKAGE_NIX=True"
 
-I believe so. It makes no mention of MacOS support.
+Is this necessary? I didn't see any other packages using it.

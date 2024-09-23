@@ -1,15 +1,15 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php83.composerHooks.composerInstallHook: Added variable
-Date: Mon, 23 Sep 2024 14:53:21 +0000
-Message-ID: <343898.closed.1727103201@nixpkgs.nixlore.dev>
-In-Reply-To: <343898@nixpkgs.nixlore.dev>
-References: <343898@nixpkgs.nixlore.dev>
+Subject: Re: switch-to-configuration-ng: Tries to stop transient mount units
+Date: Mon, 23 Sep 2024 14:53:56 +0000
+Message-ID: <343975.c2368531600@nixpkgs.nixlore.dev>
+In-Reply-To: <343975@nixpkgs.nixlore.dev>
+References: <343975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343898
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343975#issuecomment-2368531600
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Can't tell if anything but mount units are affected by this. Maybe the code checks for other types of units, if those files actually exists.

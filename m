@@ -1,15 +1,26 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma 6 Digital Clock widget is missing KDE-PIM calendar integration
-Date: Mon, 23 Sep 2024 19:00:17 +0000
-Message-ID: <344025.c2369122816@nixpkgs.nixlore.dev>
-In-Reply-To: <344025@nixpkgs.nixlore.dev>
-References: <344025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] switch-to-configuration-ng: fix with nix-upgrade
+Date: Mon, 23 Sep 2024 19:01:21 +0000
+Message-ID: <343709.rc1771941016@nixpkgs.nixlore.dev>
+In-Reply-To: <343709.rc1770563366@nixpkgs.nixlore.dev>
+References: <343709@nixpkgs.nixlore.dev> <343709.rc1770563366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344025#issuecomment-2369122816
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343709#discussion_r1771941016
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ouch, that is inconvenient...
+> diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
+> @@ -1293,7 +1293,8 @@ won't take effect until you reboot the system.
+>                  units_to_reload.insert(unit.to_string(), ());
+>                  record_unit(RELOAD_LIST_FILE, &unit)
+>              }
+> -        } else {
+> +        // systemd creates a transient mount unit for /nix/store, that we shouldn't try to unmount
+> +        } else if !matches!(mountpoint.as_str(), "/nix/store") {
+
+>  Otherwise you'll kill things like people's graphical applications in GNOME
+
+@arianvp Won't those be user units, and thus unaffected?

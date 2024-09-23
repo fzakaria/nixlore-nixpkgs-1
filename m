@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ananicy-rules-cachyos: 0-unstable-2024-08-26 -> 0-unstable-2024-09-18
-Date: Mon, 23 Sep 2024 02:06:42 +0000
-Message-ID: <343850.patch.ef9fc9852789@nixpkgs.nixlore.dev>
-In-Reply-To: <343850@nixpkgs.nixlore.dev>
-References: <343850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libraqm: 0.10.1 -> 0.10.2
+Date: Mon, 23 Sep 2024 02:11:23 +0000
+Message-ID: <343842.c2367120241@nixpkgs.nixlore.dev>
+In-Reply-To: <343842@nixpkgs.nixlore.dev>
+References: <343842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343850/commits/ef9fc9852789b388ff79b161fd180539c923c639
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343842#issuecomment-2367120241
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/ananicy-rules-cachyos/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+On a side note, libraqm was packaged for krita but krita ends up applying a custom patch in their build rule for a feature that they didn't upstream to libraqm https://github.com/HOST-Oman/libraqm/issues/191#issuecomment-1669458484
 
-diff --git a/pkgs/by-name/an/ananicy-rules-cachyos/package.nix b/pkgs/by-name/an/ananicy-rules-cachyos/package.nix
-index 695714175c50..c282aff0c4d7 100644
---- a/pkgs/by-name/an/ananicy-rules-cachyos/package.nix
-+++ b/pkgs/by-name/an/ananicy-rules-cachyos/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "ananicy-rules-cachyos";
--  version = "0-unstable-2024-08-26";
-+  version = "0-unstable-2024-09-18";
- 
-   src = fetchFromGitHub {
-     owner = "CachyOS";
-     repo = "ananicy-rules";
--    rev = "a78b76536246898045fd1844aced381d01b7f1c6";
--    hash = "sha256-bDfvWg5r4LmWI8tPrx9qzgEnJuMSYBm6MDf6yOaPqkY=";
-+    rev = "1da705ebab9ab44bb933c1275961f963cc4440eb";
-+    hash = "sha256-6dVY0sZ09H5vdhfk5nGNjt+KG+Qw62b2YbJQCprXBPQ=";
-   };
- 
-   dontConfigure = true;
+So libraqm is not used by any other package in nixpkgs at this moment, but in the future it might be used by krita once they upstream the patch

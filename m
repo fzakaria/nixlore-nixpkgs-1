@@ -1,13 +1,13 @@
-From: "ProjectInitiative" <ProjectInitiative@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lsp-ai: init at 0.7.1
-Date: Mon, 23 Sep 2024 13:03:54 +0000
-Message-ID: <343184.rc1771368306@nixpkgs.nixlore.dev>
+Date: Mon, 23 Sep 2024 13:12:40 +0000
+Message-ID: <343184.rc1771395681@nixpkgs.nixlore.dev>
 In-Reply-To: <343184.rc1770742364@nixpkgs.nixlore.dev>
 References: <343184@nixpkgs.nixlore.dev> <343184.rc1770742364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343184#discussion_r1771368306
-X-GitHub-Login: ProjectInitiative
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343184#discussion_r1771395681
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "lsp-ai";
 > +  version = "0.7.0";
 
-Not sure what this change actually is doing
+delete the blank line.

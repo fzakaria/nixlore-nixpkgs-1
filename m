@@ -1,51 +1,103 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] postgresql: some improvements to the derivation
-Date: Mon, 23 Sep 2024 20:18:38 +0000
-Message-ID: <344051@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] pkgsMusl.postgresql: disable "locale -a" properly
+Date: Mon, 23 Sep 2024 20:18:39 +0000
+Message-ID: <344051.patch.fad9dabf9f04@nixpkgs.nixlore.dev>
+In-Reply-To: <344051@nixpkgs.nixlore.dev>
+References: <344051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344051/commits/fad9dabf9f041ba61c410876e2743b53435261dc
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+/bin/locale doesn't exist on musl and was already effectively disabled
+in #228349. However this still leaves the following warning for initdb:
 
-This fell out of my work on "building with meson / in pkgsStatic", which I have recently been progressing well with. Still nothing to show, yet, though.
+  performing post-bootstrap initialization ... sh: locale: not found
 
-@Ma27 let me know what you think!
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+By applying the alpine patch to disable locale -a entirely, this warning
+will disappear. This will also make one more regression test pass when
+testing "check-world" instead of "check", only.
 ---
+ pkgs/servers/sql/postgresql/12.nix | 6 ++++++
+ pkgs/servers/sql/postgresql/13.nix | 4 ++++
+ pkgs/servers/sql/postgresql/14.nix | 4 ++++
+ pkgs/servers/sql/postgresql/15.nix | 6 ++++++
+ pkgs/servers/sql/postgresql/16.nix | 6 ++++++
+ 5 files changed, 26 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344051
-base-commit: e13e96329655ca3995d6d6ab613c88587b914dc1
+diff --git a/pkgs/servers/sql/postgresql/12.nix b/pkgs/servers/sql/postgresql/12.nix
+index 42e8ef960d42..72e3c88301df 100644
+--- a/pkgs/servers/sql/postgresql/12.nix
++++ b/pkgs/servers/sql/postgresql/12.nix
+@@ -1,4 +1,10 @@
+ import ./generic.nix {
+   version = "12.20";
+   hash = "sha256-LVQ68wCf7H/VrzX3pwyVCF0+72tQjlF6qUk+mbFenqk=";
++  muslPatches = {
++    dont-use-locale-a = {
++      url = "https://git.alpinelinux.org/aports/plain/testing/postgresql12/dont-use-locale-a-on-musl.patch?id=d5227c91adda59d4e7f55f13468f0314e8869174";
++      hash = "sha256-fk+y/SvyA4Tt8OIvDl7rje5dLs3Zw+Ln1oddyYzerOo=";
++    };
++  };
+ }
+diff --git a/pkgs/servers/sql/postgresql/13.nix b/pkgs/servers/sql/postgresql/13.nix
+index ad55c9a55805..1f4483ccc631 100644
+--- a/pkgs/servers/sql/postgresql/13.nix
++++ b/pkgs/servers/sql/postgresql/13.nix
+@@ -6,5 +6,9 @@ import ./generic.nix {
+       url = "https://git.alpinelinux.org/aports/plain/main/postgresql13/disable-test-collate.icu.utf8.patch?id=69faa146ec9fff3b981511068f17f9e629d4688b";
+       hash = "sha256-jS/qxezaiaKhkWeMCXwpz1SDJwUWn9tzN0uKaZ3Ph2Y=";
+     };
++    dont-use-locale-a = {
++      url = "https://git.alpinelinux.org/aports/plain/main/postgresql13/dont-use-locale-a-on-musl.patch?id=69faa146ec9fff3b981511068f17f9e629d4688b";
++      hash = "sha256-fk+y/SvyA4Tt8OIvDl7rje5dLs3Zw+Ln1oddyYzerOo=";
++    };
+   };
+ }
+diff --git a/pkgs/servers/sql/postgresql/14.nix b/pkgs/servers/sql/postgresql/14.nix
+index 91341a3bd1f7..ed6661a474ac 100644
+--- a/pkgs/servers/sql/postgresql/14.nix
++++ b/pkgs/servers/sql/postgresql/14.nix
+@@ -6,5 +6,9 @@ import ./generic.nix {
+       url = "https://git.alpinelinux.org/aports/plain/main/postgresql14/disable-test-collate.icu.utf8.patch?id=56999e6d0265ceff5c5239f85fdd33e146f06cb7";
+       hash = "sha256-jXe23AxnFjEl+TZQm4R7rStk2Leo08ctxMNmu1xr5zM=";
+     };
++    dont-use-locale-a = {
++      url = "https://git.alpinelinux.org/aports/plain/main/postgresql14/dont-use-locale-a-on-musl.patch?id=56999e6d0265ceff5c5239f85fdd33e146f06cb7";
++      hash = "sha256-fk+y/SvyA4Tt8OIvDl7rje5dLs3Zw+Ln1oddyYzerOo=";
++    };
+   };
+ }
+diff --git a/pkgs/servers/sql/postgresql/15.nix b/pkgs/servers/sql/postgresql/15.nix
+index 63f4928401ac..5ede047dc2b0 100644
+--- a/pkgs/servers/sql/postgresql/15.nix
++++ b/pkgs/servers/sql/postgresql/15.nix
+@@ -1,4 +1,10 @@
+ import ./generic.nix {
+   version = "15.8";
+   hash = "sha256-RANRX5pp7rPv68mPMLjGlhIr/fiV6Ss7I/W452nty2o=";
++  muslPatches = {
++    dont-use-locale-a = {
++      url = "https://git.alpinelinux.org/aports/plain/main/postgresql15/dont-use-locale-a-on-musl.patch?id=f424e934e6d076c4ae065ce45e734aa283eecb9c";
++      hash = "sha256-fk+y/SvyA4Tt8OIvDl7rje5dLs3Zw+Ln1oddyYzerOo=";
++    };
++  };
+ }
+diff --git a/pkgs/servers/sql/postgresql/16.nix b/pkgs/servers/sql/postgresql/16.nix
+index 569ef4b9e08b..16215d890be4 100644
+--- a/pkgs/servers/sql/postgresql/16.nix
++++ b/pkgs/servers/sql/postgresql/16.nix
+@@ -1,4 +1,10 @@
+ import ./generic.nix {
+   version = "16.4";
+   hash = "sha256-lxdm1kWqc+k7nvTjvkQgG09FtUdwlbBJElQD+fM4bW8=";
++  muslPatches = {
++    dont-use-locale-a = {
++      url = "https://git.alpinelinux.org/aports/plain/main/postgresql16/dont-use-locale-a-on-musl.patch?id=08a24be262339fd093e641860680944c3590238e";
++      hash = "sha256-fk+y/SvyA4Tt8OIvDl7rje5dLs3Zw+Ln1oddyYzerOo=";
++    };
++  };
+ }

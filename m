@@ -1,47 +1,160 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] {ftjam,jam}: migrate to by-name
-Date: Mon, 23 Sep 2024 02:01:49 +0000
-Message-ID: <343849@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] {ftjam,jam}: "remove"
+Date: Mon, 23 Sep 2024 02:01:50 +0000
+Message-ID: <343849.patch.f46b2c2ca773@nixpkgs.nixlore.dev>
+In-Reply-To: <343849@nixpkgs.nixlore.dev>
+References: <343849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343849/commits/f46b2c2ca77368bacbc961d9b5ad82b820b2cff1
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+They will be split in their own by-name directories.
 ---
+ .../tools/build-managers/jam/default.nix      | 118 ------------------
+ pkgs/top-level/all-packages.nix               |   4 -
+ 2 files changed, 122 deletions(-)
+ delete mode 100644 pkgs/development/tools/build-managers/jam/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343849
-base-commit: 71ade9dfb57c26717fe3b973c046e56fdc318145
+diff --git a/pkgs/development/tools/build-managers/jam/default.nix b/pkgs/development/tools/build-managers/jam/default.nix
+deleted file mode 100644
+index bf06954df4de..000000000000
+--- a/pkgs/development/tools/build-managers/jam/default.nix
++++ /dev/null
+@@ -1,118 +0,0 @@
+-{ lib, stdenv, fetchurl, bison, buildPackages, pkgsBuildTarget }:
+-
+-let
+-  mkJam = { pname, version, src, meta ? { } }: stdenv.mkDerivation {
+-    inherit pname version src;
+-
+-    depsBuildBuild = [ buildPackages.stdenv.cc ];
+-    nativeBuildInputs = [ bison ];
+-
+-    # Jam uses c89 conventions
+-    env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-std=c89";
+-
+-    # Jambase expects ar to have flags.
+-    preConfigure = ''
+-      export AR="$AR rc"
+-    '';
+-
+-    # When cross-compiling, we need to set the preprocessor macros
+-    # OSMAJOR/OSMINOR/OSPLAT to the values from the target platform, not the
+-    # host platform. This looks a little ridiculous because the vast majority of
+-    # build tools don't embed target-specific information into their binary, but
+-    # in this case we behave more like a compiler than a make(1)-alike.
+-    postPatch = lib.optionalString (stdenv.hostPlatform != stdenv.targetPlatform) ''
+-      cat >>jam.h <<EOF
+-      #undef OSMAJOR
+-      #undef OSMINOR
+-      #undef OSPLAT
+-      $(
+-        ${pkgsBuildTarget.targetPackages.stdenv.cc}/bin/${pkgsBuildTarget.targetPackages.stdenv.cc.targetPrefix}cc -E -dM jam.h \
+-          | grep -E '^#define (OSMAJOR|OSMINOR|OSPLAT) '
+-      )
+-      EOF
+-    '';
+-
+-    LOCATE_TARGET = "bin.unix";
+-
+-    buildPhase = ''
+-      runHook preBuild
+-      make $makeFlags jam0
+-      ./jam0 -j$NIX_BUILD_CORES -sCC=${buildPackages.stdenv.cc.targetPrefix}cc jambase.c
+-      ./jam0 -j$NIX_BUILD_CORES
+-      runHook postBuild
+-    '';
+-
+-    installPhase = ''
+-      runHook preInstall
+-      mkdir -p $out/bin $out/doc/jam
+-      cp bin.unix/jam $out/bin/jam
+-      cp *.html $out/doc/jam
+-      runHook postInstall
+-    '';
+-
+-    enableParallelBuilding = true;
+-
+-    meta = with lib; {
+-      license = licenses.free;
+-      mainProgram = "jam";
+-      platforms = platforms.unix;
+-    } // meta;
+-  };
+-in
+-{
+-  jam = let
+-    pname = "jam";
+-    version = "2.6.1";
+-
+-    base = mkJam {
+-      inherit pname version;
+-
+-      src = fetchurl {
+-        url = "https://swarm.workshop.perforce.com/projects/perforce_software-jam/download/main/${pname}-${version}.tar";
+-        sha256 = "19xkvkpycxfsncxvin6yqrql3x3z9ypc1j8kzls5k659q4kv5rmc";
+-      };
+-
+-      meta = with lib; {
+-        description = "Just Another Make";
+-        homepage = "https://www.perforce.com/resources/documentation/jam";
+-        maintainers = with maintainers; [ impl orivej ];
+-      };
+-    };
+-  in base.overrideAttrs (oldAttrs: {
+-    makeFlags = (oldAttrs.makeFlags or []) ++ [
+-      "CC=${buildPackages.stdenv.cc.targetPrefix}cc"
+-    ];
+-  });
+-
+-  ftjam = let
+-    pname = "ftjam";
+-    version = "2.5.2";
+-
+-    base = mkJam {
+-      inherit pname version;
+-
+-      src = fetchurl {
+-        url = "https://downloads.sourceforge.net/project/freetype/${pname}/${version}/${pname}-${version}.tar.bz2";
+-        hash = "sha256-6JdzUAqSkS3pGOn+v/q+S2vOedaa8ZRDX04DK4ptZqM=";
+-      };
+-
+-      meta = with lib; {
+-        description = "FreeType's enhanced, backwards-compatible Jam clone";
+-        homepage = "https://freetype.org/jam/";
+-        maintainers = with maintainers; [ AndersonTorres impl ];
+-      };
+-    };
+-  in base.overrideAttrs (oldAttrs: {
+-    postPatch = (oldAttrs.postPatch or "") + ''
+-      substituteInPlace Jamfile --replace strip ${stdenv.cc.targetPrefix}strip
+-    '';
+-
+-    # Doesn't understand how to cross compile once bootstrapped, so we'll just
+-    # use the Makefile for the bootstrapping portion.
+-    configurePlatforms = [ "build" "target" ];
+-    configureFlags = (oldAttrs.configureFlags or []) ++ [
+-      "CC=${buildPackages.stdenv.cc.targetPrefix}cc"
+-      "--host=${stdenv.buildPlatform.config}"
+-    ];
+-  });
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 20802383bd4c..1c0abcfbb68c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17997,10 +17997,6 @@ with pkgs;
+ 
+   jake = callPackage ../development/tools/jake { };
+ 
+-  inherit (callPackage ../development/tools/build-managers/jam { })
+-    jam
+-    ftjam;
+-
+   javacc = callPackage ../development/tools/parsing/javacc {
+     # Upstream doesn't support anything newer than Java 8.
+     # https://github.com/javacc/javacc/blob/c708628423b71ce8bc3b70143fa5b6a2b7362b3a/README.md#building-javacc-from-source

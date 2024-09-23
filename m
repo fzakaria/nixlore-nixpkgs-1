@@ -1,27 +1,15 @@
-From: "alexandru0-dev" <alexandru0-dev@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aerospace: init at 0.14.2-Beta
-Date: Mon, 23 Sep 2024 19:03:49 +0000
-Message-ID: <344015.rc1771943757@nixpkgs.nixlore.dev>
-In-Reply-To: <344015.rc1771921157@nixpkgs.nixlore.dev>
-References: <344015@nixpkgs.nixlore.dev> <344015.rc1771921157@nixpkgs.nixlore.dev>
+Subject: Re: Plasma 6 Digital Clock widget is missing KDE-PIM calendar integration
+Date: Mon, 23 Sep 2024 19:03:57 +0000
+Message-ID: <344025.c2369130528@nixpkgs.nixlore.dev>
+In-Reply-To: <344025@nixpkgs.nixlore.dev>
+References: <344025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344015#discussion_r1771943757
-X-GitHub-Login: alexandru0-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344025#issuecomment-2369130528
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ae/aerospace/package.nix b/pkgs/by-name/ae/aerospace/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +  inherit pname;
-> +
-> +  version = lib.strings.toLower ghReleaseVersion;
-> +
-> +  src = fetchzip {
-> +    url = "${ghUrl}/releases/download/v${ghReleaseVersion}/AeroSpace-v${ghReleaseVersion}.zip";
-> +    hash = "sha256-v2D/IV9Va0zbGHEwSGt6jvDqQYqha290Lm6u+nZTS3A=";
-> +  };
-
-Ohh thx, I didn't know (first time using gitUpdater)
+We could add an option for `programs.kde-pim.addons` or something, I guess.

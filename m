@@ -1,19 +1,32 @@
-From: "rawkode" <rawkode@users.noreply.github.com>
+From: "expenses" <expenses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 1password unable to build
-Date: Mon, 23 Sep 2024 15:59:40 +0000
-Message-ID: <341801.c2368722097@nixpkgs.nixlore.dev>
-In-Reply-To: <341801@nixpkgs.nixlore.dev>
-References: <341801@nixpkgs.nixlore.dev>
+Subject: Re: Package request: libtorch
+Date: Mon, 23 Sep 2024 16:32:01 +0000
+Message-ID: <341931.c2368795721@nixpkgs.nixlore.dev>
+In-Reply-To: <341931@nixpkgs.nixlore.dev>
+References: <341931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341801#issuecomment-2368722097
-X-GitHub-Login: rawkode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341931#issuecomment-2368795721
+X-GitHub-Login: expenses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Debugging this, I've found that the unbound variable is here:
+Hi @mse63, I've made a start here: https://github.com/NixOS/nixpkgs/compare/master...expenses:nixpkgs:libtorch-src. It _almost_ works, but fails in the `installPhase` due to this error:
+```
+error: builder for '/nix/store/xlvi49q70qb77c7yfwpx74dnyp8llzic-libtorch.drv' failed with exit code 2;
+       last 10 log lines:
+       > -- Set non-toolchain portion of runtime path of "/nix/store/1icla0nl2k9fzcw4fwvgnprgvxqg138z-libtorch/bin/protoc-3.13.0.0" to "$ORIGIN/..//nix/store/1icla0nl2k9fzcw4fwvgnprgvxqg138z-libtorch/lib"
+       > CMake Error at third_party/protobuf/cmake/cmake_install.cmake:1721 (file):
+       >   file INSTALL cannot find
+       >   "/build/source/build/third_party/protobuf/cmake//nix/store/1icla0nl2k9fzcw4fwvgnprgvxqg138z-libtorch/lib/cmake/protobuf":
+       >   No such file or directory.
+       > Call Stack (most recent call first):
+       >   cmake_install.cmake:47 (include)
+       >
+       >
+       > make: *** [Makefile:110: install] Error 1
+       For full logs, run 'nix log /nix/store/xlvi49q70qb77c7yfwpx74dnyp8llzic-libtorch.drv'.
+```
 
-https://github.com/NixOS/nixpkgs/blob/9b9ca77050e3cff7a6c6b1210d3f1a3b5488070b/pkgs/build-support/cc-wrapper/cc-wrapper.sh#L182
-
-Blame shows @pwaller worked on this. Any chance of an assist? As I don't understand what is happening :)
+I imagine that this is easily patched. Building takes a long time, libtorch with submodules is around 2GB and I believe there are around 7000 compilation units.

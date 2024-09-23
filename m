@@ -1,38 +1,19 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] dotnet: infrastructure improvements
-Date: Mon, 23 Sep 2024 14:42:24 +0000
-Message-ID: <336824.c2368494902@nixpkgs.nixlore.dev>
-In-Reply-To: <336824@nixpkgs.nixlore.dev>
-References: <336824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/dhcpcd: harden and run as unprivileged user
+Date: Mon, 23 Sep 2024 16:33:13 +0000
+Message-ID: <336988.c2368798258@nixpkgs.nixlore.dev>
+In-Reply-To: <336988@nixpkgs.nixlore.dev>
+References: <336988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336824#issuecomment-2368494902
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336988#issuecomment-2368798258
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah yeah, I think this is the way to go:
-```
-commit 7e5015015a600a3e35e2835c939bebb3acc6b57c
-Author: David McFarland <corngood@gmail.com>
-Date:   Mon Sep 23 11:40:03 2024 -0300
+hey @rnhmjoj :wave: 
 
-    dotnet: remove nuget-package-hook from runtime packages
+awesome change, thanks for the work
 
-diff --git a/pkgs/development/compilers/dotnet/common.nix b/pkgs/development/compilers/dotnet/common.nix
-index dea6c8c405a7..0d0dc66514fb 100644
---- a/pkgs/development/compilers/dotnet/common.nix
-+++ b/pkgs/development/compilers/dotnet/common.nix
-@@ -45,7 +45,9 @@ stdenv.mkDerivation (
-         inherit lndir xmlstarlet;
-       });
- 
--    propagatedBuildInputs = (args.propagatedBuildInputs or [ ]) ++ [ nugetPackageHook ];
-+    propagatedBuildInputs =
-+      (args.propagatedBuildInputs or [ ])
-+      ++ lib.optional (type == "sdk") nugetPackageHook;
- 
-     nativeBuildInputs = (args.nativeBuildInputs or [ ]) ++ [ installShellFiles ];
- ```
-This removes a bunch of stuff from the `ArchiSteamFarm` closure.
+is it a problem if we keep the `enablePrivSep` logic for the package (and change the default value, of course)? some people (like me) are using this package on systems which aren't nixos so dropping that logic might cause some problems, depending on their setup

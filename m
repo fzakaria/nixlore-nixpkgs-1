@@ -1,15 +1,17 @@
-From: "tom-wegener" <tom-wegener@users.noreply.github.com>
+From: "anewdi" <anewdi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: not possible to add avro-c to cmake project
-Date: Mon, 23 Sep 2024 11:16:32 +0000
-Message-ID: <343938.c2367913837@nixpkgs.nixlore.dev>
-In-Reply-To: <343938@nixpkgs.nixlore.dev>
-References: <343938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] papers: Make thumbnailer file point to absolute path
+Date: Mon, 23 Sep 2024 11:30:09 +0000
+Message-ID: <343940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343938#issuecomment-2367913837
-X-GitHub-Login: tom-wegener
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343940
+X-GitHub-Login: anewdi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes. I also have zlib directly in my dependencies. And I already manipulate the pkg-config-path (I add other paths to it), but that shouldn't be a problem.
+Backport to release-24.05, from https://github.com/NixOS/nixpkgs/pull/340625.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/343940
+base-commit: dcb0b0f365c9e9df47e8b6141847bb146f0f60e9

@@ -1,49 +1,96 @@
-From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
+From: "Sirio Balmelli" <sirio@b-ad.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Sb/fix/render-markdown-nvim
-Date: Mon, 23 Sep 2024 23:46:04 +0000
-Message-ID: <344088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.beancount_payeeverif: init at 1.0.2
+Date: Mon, 23 Sep 2024 23:46:05 +0000
+Message-ID: <344088.patch.73a3661dcfd0@nixpkgs.nixlore.dev>
+In-Reply-To: <344088@nixpkgs.nixlore.dev>
+References: <344088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344088/commits/73a3661dcfd0d42dc500badd4fa2d8fd4c9aface
 X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fix render-markdown-nvim: render-markdown was deprecated, but the plugin was not renamed in the generated nix file.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sirio Balmelli <sirio@b-ad.ch>
 ---
+ .../beancount_payeeverif/default.nix          | 56 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/python-modules/beancount_payeeverif/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344088
-base-commit: 81c2eef9bcdf047cc699e75fb0012d4bb3f35446
+diff --git a/pkgs/development/python-modules/beancount_payeeverif/default.nix b/pkgs/development/python-modules/beancount_payeeverif/default.nix
+new file mode 100644
+index 000000000000..cc701149b555
+--- /dev/null
++++ b/pkgs/development/python-modules/beancount_payeeverif/default.nix
+@@ -0,0 +1,56 @@
++{ lib, buildPythonPackage, fetchPypi, isPy3k
++, setuptools-scm
++, beancount
++, pytestCheckHook, sh
++}:
++
++buildPythonPackage rec {
++  version = "1.0.2";
++  pname = "beancount_payeeverif";
++
++  disabled = !isPy3k;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "03gf07797nbx4f6khapmkjz1mgbhsiqv0pmrzkicd2qyaba65mwk";
++  };
++
++  nativeBuildInputs = [
++    setuptools-scm
++  ];
++
++  propagatedBuildInputs = [
++    beancount
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++    sh
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/siriobalmelli/beancount_payeeverif";
++    description = "Payee verification plugin for Beancount";
++    longDescription = ''
++      beancount_payeeverif is the "payee verification" plugin for beancount,
++      fulfilling the following functions:
++
++      Every transaction has a non-NULL payee field:
++
++      ; this will throw an error
++      2020-06-01  *   ""   "fix faucet leak"
++        Expenses:General
++        Assets:Bank -150 bean
++
++      ; this will pass validation
++      2020-06-02  *   "plumber"   "fix faucet leak"
++        Expenses:General
++        Assets:Bank -150 bean
++
++      *TODO: coming soon* Transactions touching certain accounts
++      must match an allowed_payees regex.
++    '';
++    license = licenses.mit;
++    maintainers = with maintainers; [ siriobalmelli ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 091be094c5b2..40c873988457 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1545,6 +1545,8 @@ self: super: with self; {
+ 
+   beanhub-import = callPackage ../development/python-modules/beanhub-import { };
+ 
++  beancount_payeeverif = callPackage ../development/python-modules/beancount_payeeverif { };
++
+   beanstalkc = callPackage ../development/python-modules/beanstalkc { };
+ 
+   beartype = callPackage ../development/python-modules/beartype { };

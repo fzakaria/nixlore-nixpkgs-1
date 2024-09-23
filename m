@@ -1,43 +1,43 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] snipe-it: 6.4.2 -> 7.0.4
-Date: Mon, 23 Sep 2024 12:47:08 +0000
-Message-ID: <343952.patch.4ce3feb29940@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] snipe-it: 7.0.4 -> 7.0.6
+Date: Mon, 23 Sep 2024 12:47:09 +0000
+Message-ID: <343952.patch.48d685b1115b@nixpkgs.nixlore.dev>
 In-Reply-To: <343952@nixpkgs.nixlore.dev>
 References: <343952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343952/commits/4ce3feb29940f37c07f3dd88de0885399b428153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343952/commits/48d685b1115b7909f5caad0df87aa6cd0a24a07b
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 03f1d515cdd614c9d83179dfd76d8eabb25cf5f8)
+(cherry picked from commit a7b235322eb1b9b60948cd791cf5cd8cdb39a8dd)
 ---
  pkgs/by-name/sn/snipe-it/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/sn/snipe-it/package.nix b/pkgs/by-name/sn/snipe-it/package.nix
-index 16a091dad6a9..475b35f79302 100644
+index 475b35f79302..625ab8f72734 100644
 --- a/pkgs/by-name/sn/snipe-it/package.nix
 +++ b/pkgs/by-name/sn/snipe-it/package.nix
 @@ -8,16 +8,16 @@
  
  php.buildComposerProject (finalAttrs: {
    pname = "snipe-it";
--  version = "6.4.2";
-+  version = "7.0.4";
+-  version = "7.0.4";
++  version = "7.0.6";
  
    src = fetchFromGitHub {
      owner = "snipe";
      repo = "snipe-it";
      rev = "v${finalAttrs.version}";
--    hash = "sha256-wNHFFqi1WNTzI3xv1/aXTPpVXe7oxiTqWMEYhplNM9A=";
-+    hash = "sha256-yu0f2NyHj+5UR1YKD+eZIksBWtykTN6/Pcam1pfyQTM=";
+-    hash = "sha256-yu0f2NyHj+5UR1YKD+eZIksBWtykTN6/Pcam1pfyQTM=";
++    hash = "sha256-WsjUXHbl3HTOrXSeNJrykHv9x5Kbch5GH4yOFKYf+jU=";
    };
  
--  vendorHash = "sha256-KkFoc/fqYVgA5Vv6oEk+1/Rcj9VA52ZnH5O5qmLhmE4=";
-+  vendorHash = "sha256-+h4jj8VBDQ76V3udrr4e54jhRwjsbxqgAtntILCAHy8=";
+-  vendorHash = "sha256-+h4jj8VBDQ76V3udrr4e54jhRwjsbxqgAtntILCAHy8=";
++  vendorHash = "sha256-qAypUevd4qGt5WFYfuVx00nRKdk2qf9a0T6l/la8mpA=";
  
    postInstall = ''
      snipe_it_out="$out/share/php/snipe-it"

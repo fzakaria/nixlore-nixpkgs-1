@@ -1,17 +1,15 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "alexandru0-dev" <alexandru0-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] railway: 3.14.0 -> 3.14.1
-Date: Mon, 23 Sep 2024 21:05:26 +0000
-Message-ID: <344019.r2323308585@nixpkgs.nixlore.dev>
-In-Reply-To: <344019@nixpkgs.nixlore.dev>
-References: <344019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aerospace: init at 0.14.2-Beta
+Date: Mon, 23 Sep 2024 21:12:07 +0000
+Message-ID: <344015.c2369398139@nixpkgs.nixlore.dev>
+In-Reply-To: <344015@nixpkgs.nixlore.dev>
+References: <344015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344019#pullrequestreview-2323308585
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344015#issuecomment-2369398139
+X-GitHub-Login: alexandru0-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
+@SigmaSquadron done, my only concern would be the capitalization of "Beta" as with the gitUpdater the new proposed version wasn't all lowercase

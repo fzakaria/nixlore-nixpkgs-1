@@ -1,52 +1,77 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] deno: 1.46.2 -> 1.46.3
-Date: Mon, 23 Sep 2024 04:14:27 +0000
-Message-ID: <343868@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] deno: format
+Date: Mon, 23 Sep 2024 04:14:28 +0000
+Message-ID: <343868.patch.f1eb876e1b68@nixpkgs.nixlore.dev>
+In-Reply-To: <343868@nixpkgs.nixlore.dev>
+References: <343868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343868/commits/f1eb876e1b682e04bf28cc6652628640624c90ed
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Move to by-name and update. Working on fixing x86 darwin atm but figured I'd do this bump real quick.
-
-Leaving rusty_v8 on same revision, doesn't build with newest bump.
-
-EDIT: Rust toolchain doesn't currently support overriding the darwin SDK. Will revisit enabling x86 darwin after the darwin SDK refactor PR lands.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/web/deno/default.nix | 38 ++++++++++++++++-----------
+ 1 file changed, 23 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343868
-base-commit: 6a52e8ec7fd7ff07dae9afe5ddb458a7b625cd25
+diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
+index 1dcb7fde0136..877a9955f72f 100644
+--- a/pkgs/development/web/deno/default.nix
++++ b/pkgs/development/web/deno/default.nix
+@@ -1,15 +1,15 @@
+-{ stdenv
+-, lib
+-, callPackage
+-, fetchFromGitHub
+-, rustPlatform
+-, cmake
+-, protobuf
+-, installShellFiles
+-, libiconv
+-, darwin
+-, librusty_v8 ? callPackage ./librusty_v8.nix { }
+-,
++{
++  stdenv,
++  lib,
++  callPackage,
++  fetchFromGitHub,
++  rustPlatform,
++  cmake,
++  protobuf,
++  installShellFiles,
++  libiconv,
++  darwin,
++  librusty_v8 ? callPackage ./librusty_v8.nix { },
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "deno";
+@@ -39,8 +39,11 @@ rustPlatform.buildRustPackage rec {
+     protobuf
+     installShellFiles
+   ];
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin (
+-    [ libiconv darwin.libobjc ]
++  buildInputs = lib.optionals stdenv.isDarwin (
++    [
++      libiconv
++      darwin.libobjc
++    ]
+     ++ (with darwin.apple_sdk_11_0.frameworks; [
+       Security
+       CoreServices
+@@ -102,6 +105,11 @@ rustPlatform.buildRustPackage rec {
+     license = licenses.mit;
+     mainProgram = "deno";
+     maintainers = with maintainers; [ jk ];
+-    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++      "x86_64-darwin"
++      "aarch64-darwin"
++    ];
+   };
+ }

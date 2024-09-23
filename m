@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.davidanson.vscode-markdownlint: 0.55.0 -> 0.56.0
-Date: Mon, 23 Sep 2024 14:28:53 +0000
-Message-ID: <343915.merged.1727101733@nixpkgs.nixlore.dev>
-In-Reply-To: <343915@nixpkgs.nixlore.dev>
-References: <343915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.apollographql.vscode-apollo: 2.2.0 -> 2.3.2
+Date: Mon, 23 Sep 2024 14:29:11 +0000
+Message-ID: <343913.merged.1727101751@nixpkgs.nixlore.dev>
+In-Reply-To: <343913@nixpkgs.nixlore.dev>
+References: <343913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343913
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b484ab9f112dea9297702d1a50183e7e57d954d4.
+Merged into master as 2380209dd8b6e3b7e73d0b8bf406d71f2239a71d.

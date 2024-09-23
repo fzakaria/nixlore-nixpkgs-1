@@ -1,27 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.tencentcloud-sdk-python: 3.0.1235 -> 3.0.1236
-Date: Mon, 23 Sep 2024 06:26:03 +0000
-Message-ID: <343883.c2367323841@nixpkgs.nixlore.dev>
-In-Reply-To: <343883@nixpkgs.nixlore.dev>
-References: <343883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httplib: 0.17.3 -> 0.18.0
+Date: Mon, 23 Sep 2024 06:26:22 +0000
+Message-ID: <343819.c2367324275@nixpkgs.nixlore.dev>
+In-Reply-To: <343819@nixpkgs.nixlore.dev>
+References: <343819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343883#issuecomment-2367323841
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343819#issuecomment-2367324275
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 343883` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+The upstream release notes mention a breaking change this time around.
+> Breaking change: Made default server and client read/write timeout settings separately
 
-  2 packages failed to build:
+I no longer maintain any packages that use this library.
 
-- python312Packages.abjad
-- python312Packages.abjad.dist
+Pinging maintainers of dependants to test that this update does not cause any issues.
+- `lime3ds`: @arthsmn 
+- `zeal`: @peterhoeg @AndersonTorres 
+- `obs-studio-plugins.advanced-scene-switcher`
+  No maintainers listed, so pinging `obs-studio` maintainers: @jb55 @materusPL @fpletz
 
-  4 packages built:
-
-- python311Packages.tencentcloud-sdk-python
-- python311Packages.tencentcloud-sdk-python.dist
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
+Now might also be a good time for someone who actually maintains a package that uses `httplib` take over as maintainer.

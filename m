@@ -1,17 +1,27 @@
 From: "ProjectInitiative" <ProjectInitiative@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lsp-ai: init at 0.7.1
-Date: Mon, 23 Sep 2024 13:03:20 +0000
-Message-ID: <343184.c2368163681@nixpkgs.nixlore.dev>
-In-Reply-To: <343184@nixpkgs.nixlore.dev>
-References: <343184@nixpkgs.nixlore.dev>
+Date: Mon, 23 Sep 2024 13:03:54 +0000
+Message-ID: <343184.rc1771368306@nixpkgs.nixlore.dev>
+In-Reply-To: <343184.rc1770742364@nixpkgs.nixlore.dev>
+References: <343184@nixpkgs.nixlore.dev> <343184.rc1770742364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343184#issuecomment-2368163681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343184#discussion_r1771368306
 X-GitHub-Login: ProjectInitiative
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Welcome to nixpkgs! Consider add update-script but not neccessary.
+> diff --git a/pkgs/by-name/ls/lsp-ai/package.nix b/pkgs/by-name/ls/lsp-ai/package.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +  zlib,
+> +  perl,
+> +}:
+> +
+> +rustPlatform.buildRustPackage {
+> +
+> +  pname = "lsp-ai";
+> +  version = "0.7.0";
 
-What is an `update-script`? I am looking at [this](https://wiki.nixos.org/wiki/Nixpkgs/Update_Scripts) not sure it is the most up-to-date, and not sure how to test it.
+Not sure what this change actually is doing

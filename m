@@ -1,15 +1,24 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] postgresqlPackages: refactor extension checks with helper
-Date: Mon, 23 Sep 2024 20:07:00 +0000
-Message-ID: <343486.c2369268437@nixpkgs.nixlore.dev>
-In-Reply-To: <343486@nixpkgs.nixlore.dev>
-References: <343486@nixpkgs.nixlore.dev>
+Date: Mon, 23 Sep 2024 20:09:46 +0000
+Message-ID: <343486.rc1772014254@nixpkgs.nixlore.dev>
+In-Reply-To: <343486.patch.37ac1256c4e3@nixpkgs.nixlore.dev>
+References: <343486@nixpkgs.nixlore.dev> <343486.patch.37ac1256c4e3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343486#issuecomment-2369268437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343486#discussion_r1772014254
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 could you have a look at this one, too? Thanks!
+> diff --git a/pkgs/servers/sql/postgresql/ext/pgjwt.nix b/pkgs/servers/sql/postgresql/ext/pgjwt.nix
+> @@ -19,7 +19,17 @@ stdenv.mkDerivation {
+>  
+>    passthru.updateScript = unstableGitUpdater { };
+>  
+> -  passthru.tests = { inherit (nixosTests) pgjwt; };
+> +  passthru.tests = {
+> +    inherit (nixosTests) pgjwt;
+
+This test fails in CI - but this failure is unrelated to my changes. Have yet to look into this one.

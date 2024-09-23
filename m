@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] thunderbird-unwrapped: 128.1.1esr -> 128.2.3esr
-Date: Mon, 23 Sep 2024 16:28:38 +0000
-Message-ID: <343999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-unwrapped: 128.1.1esr -> 128.2.3esr
+Date: Mon, 23 Sep 2024 16:28:39 +0000
+Message-ID: <343927.c2368788283@nixpkgs.nixlore.dev>
+In-Reply-To: <343927@nixpkgs.nixlore.dev>
+References: <343927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343927#issuecomment-2368788283
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #343927.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343999
-base-commit: 41629f841b57b8b8fe4ca9966e96ec3e97e23b6d
+Successfully created backport PR for `release-24.05`:
+- #343999

@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ajaxbits" <ajaxbits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Hardened Kernel updates for 2024-09-22
-Date: Mon, 23 Sep 2024 15:02:15 +0000
-Message-ID: <343751.c2368557940@nixpkgs.nixlore.dev>
-In-Reply-To: <343751@nixpkgs.nixlore.dev>
-References: <343751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.confusable-homoglyphs: init at 3.3.1
+Date: Mon, 23 Sep 2024 15:05:42 +0000
+Message-ID: <343821.rc1771638625@nixpkgs.nixlore.dev>
+In-Reply-To: <343821.rc1770769613@nixpkgs.nixlore.dev>
+References: <343821@nixpkgs.nixlore.dev> <343821.rc1770769613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343751#issuecomment-2368557940
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343821#discussion_r1771638625
+X-GitHub-Login: ajaxbits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fabianhjr I don't mind the extensions being broken, but what do we do about the failing 5.4 hardened test? This actually seems like a regression.
+> diff --git a/pkgs/development/python-modules/confusable-homoglyphs/default.nix b/pkgs/development/python-modules/confusable-homoglyphs/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +    pname = kebabToSnake pname;
+> +    hash = "sha256-uZUAHJsuG0zqDPXzhAp8eRiKjLutBT1pNXK9jBwexGA=";
+> +  };
+> +
+> +  build-system = [
+> +    setuptools
+> +    wheel
+> +  ];
+
+ty!

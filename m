@@ -1,36 +1,92 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `ruby_3_3`: LoadError: linked to incompatible libruby-3.3.4.so.3.3
-Date: Mon, 23 Sep 2024 09:33:26 +0000
-Message-ID: <343922.c2367685490@nixpkgs.nixlore.dev>
-In-Reply-To: <343922@nixpkgs.nixlore.dev>
-References: <343922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnu-efi: backport patch to fix memory corruption in rEFInd
+Date: Mon, 23 Sep 2024 09:35:17 +0000
+Message-ID: <343920.c2367689510@nixpkgs.nixlore.dev>
+In-Reply-To: <343920@nixpkgs.nixlore.dev>
+References: <343920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343922#issuecomment-2367685490
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343920#issuecomment-2367689510
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-works for me 
+Result of `nixpkgs-review pr 343920` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-nix-shell -p ruby_3_3 --run 'bundle init && bundle add stringio'
-Writing new Gemfile to /home/kirillvr/Gemfile
-Fetching gem metadata from https://rubygems.org/.
-Resolving dependencies...
-Fetching gem metadata from https://rubygems.org/.
-Resolving dependencies...
-```
+  1 package marked as broken and skipped:
 
-i am on unstable
+- ocamlPackages.ocaml-freestanding
 
-```
-nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 6.10.11, NixOS, 24.11 (Vicuna), 24.11.20240921.40540dd`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.7`
- - nixpkgs: `/nix/store/yqnfkr9pwy2kja1qnvinzlggc6pi7vyh-source`
-```
+  70 packages built:
+
+- bootiso
+- distrobuilder
+- efitools
+- fwupd
+- fwupd-efi
+- fwupd.debug
+- fwupd.dev
+- fwupd.devdoc
+- fwupd.installedTests
+- fwupd.lib
+- fwupd.man
+- gnome-firmware
+- gnome-software
+- gnu-efi
+- ipxe
+- kdePackages.discover
+- kdePackages.discover.debug
+- kdePackages.discover.dev
+- kdePackages.discover.devtools
+- lanzaboote-tool
+- libsForQt5.discover
+- libsForQt5.kinfocenter
+- libvmi
+- libvmi.dev
+- libvmi.lib
+- pantheon.elementary-greeter
+- pantheon.elementary-onboarding
+- pantheon.elementary-settings-daemon
+- pantheon.switchboard-plug-about
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-quick-settings
+- pantheon.wingpanel-with-indicators
+- qemu_xen
+- qemu_xen.debug
+- qemu_xen.ga
+- qemu_xen_4_17
+- qemu_xen_4_17.debug
+- qemu_xen_4_17.ga
+- qemu_xen_4_18
+- qemu_xen_4_18.debug
+- qemu_xen_4_18.ga
+- refind
+- sbsigntool
+- solo5
+- solo5.debug
+- syslinux
+- unetbootin
+- wimlib
+- woeusb
+- xen-guest-agent
+- xen-slim
+- xen-slim.boot
+- xen-slim.dev
+- xen-slim.doc
+- xen-slim.man
+- xenPackages.xen_4_17-slim
+- xenPackages.xen_4_17-slim.boot
+- xenPackages.xen_4_17-slim.dev
+- xenPackages.xen_4_17-slim.doc
+- xenPackages.xen_4_17-slim.man
+- xenPackages.xen_4_18-slim
+- xenPackages.xen_4_18-slim.boot
+- xenPackages.xen_4_18-slim.dev
+- xenPackages.xen_4_18-slim.doc
+- xenPackages.xen_4_18-slim.man

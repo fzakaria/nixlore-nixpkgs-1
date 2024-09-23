@@ -1,15 +1,19 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valgrind: fix building with llvm
-Date: Mon, 23 Sep 2024 03:34:09 +0000
-Message-ID: <329995.c2367173751@nixpkgs.nixlore.dev>
-In-Reply-To: <329995@nixpkgs.nixlore.dev>
-References: <329995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: fix build error with llvm
+Date: Mon, 23 Sep 2024 11:32:56 +0000
+Message-ID: <330048.r2321916346@nixpkgs.nixlore.dev>
+In-Reply-To: <330048@nixpkgs.nixlore.dev>
+References: <330048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329995#issuecomment-2367173751
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330048#pullrequestreview-2321916346
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 So based on your previous comments, is there anything blocking this PR or what should we do exactly? I would like to see this PR come in so Mesa can build under LLVM.
+Changes requested.
+
+Once again, we shouldn't be applying patches like this that don't have a patch to an upstream fix, unless we're very confident that it's just not possible to find one.  It doesn't look to me like that's happened here yet.
+
+Have we even determined that the right fix here isn't to do something to our wrapper?

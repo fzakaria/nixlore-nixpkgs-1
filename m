@@ -1,19 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] treewide: drop useless pytest-runner
-Date: Mon, 23 Sep 2024 11:02:33 +0000
-Message-ID: <328922.c2367887036@nixpkgs.nixlore.dev>
+Date: Mon, 23 Sep 2024 11:07:41 +0000
+Message-ID: <328922.c2367897287@nixpkgs.nixlore.dev>
 In-Reply-To: <328922@nixpkgs.nixlore.dev>
 References: <328922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328922#issuecomment-2367887036
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328922#issuecomment-2367897287
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was deprecated upstream 5y ago. Consumers need to move on.
+> Was deprecated upstream 5y ago. Consumers need to move on.
 
-> pytest-runner depends on deprecated features of setuptools and relies on features that break security mechanisms in pip. For example ‘setup_requires’ and ‘tests_require’ bypass pip --require-hashes. See also [pypa/setuptools#1684](https://github.com/pypa/setuptools/issues/1684).
+Well, that's all well and good, if we had control over how all consumers of pytest-runner declared dependencies, but we don't.
 
-https://github.com/pytest-dev/pytest-runner/#deprecation-notice
+My concerns are not about what is the abstract "correct" thing that people should do.
+
+But if we're going down that route, then do you have a suggestion about how poetry2nix should handle this very large break?

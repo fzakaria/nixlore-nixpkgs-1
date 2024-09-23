@@ -1,27 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] httplib: 0.17.3 -> 0.18.0
-Date: Mon, 23 Sep 2024 19:39:09 +0000
-Message-ID: <343963.rc1771980811@nixpkgs.nixlore.dev>
-In-Reply-To: <343963.rc1771957325@nixpkgs.nixlore.dev>
-References: <343963@nixpkgs.nixlore.dev> <343963.rc1771957325@nixpkgs.nixlore.dev>
+Subject: Re: switch-to-configuration-ng: Tries to stop transient mount units
+Date: Mon, 23 Sep 2024 19:40:04 +0000
+Message-ID: <343975.c2369208968@nixpkgs.nixlore.dev>
+In-Reply-To: <343975@nixpkgs.nixlore.dev>
+References: <343975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343963#discussion_r1771980811
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343975#issuecomment-2369208968
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ht/httplib/package.nix b/pkgs/by-name/ht/httplib/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    homepage = "https://github.com/yhirose/cpp-httplib";
-> +    description = "C++ header-only HTTP/HTTPS server and client library";
-> +    changelog = "https://github.com/yhirose/cpp-httplib/releases/tag/${finalAttrs.src.rev}";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [
-> +      AndersonTorres
-> +      aidalgol
-> +    ];
-
-As you wish
+I see `Failed unmounting /nix/store.` with perl stc as well. I wonder if the difference isn't what they're doing; but rather that ng is exiting with a fail code where perl wouldn't.

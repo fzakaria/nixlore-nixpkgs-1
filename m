@@ -1,23 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zimeg" <zimeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pysml: 0.1.2 -> 0.1.3
-Date: Mon, 23 Sep 2024 19:25:18 +0000
-Message-ID: <344027.c2369176554@nixpkgs.nixlore.dev>
-In-Reply-To: <344027@nixpkgs.nixlore.dev>
-References: <344027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-wd: 0.8.0 -> 0.9.0
+Date: Mon, 23 Sep 2024 19:26:04 +0000
+Message-ID: <343869.r2323132537@nixpkgs.nixlore.dev>
+In-Reply-To: <343869@nixpkgs.nixlore.dev>
+References: <343869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344027#issuecomment-2369176554
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343869#pullrequestreview-2323132537
+X-GitHub-Login: zimeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 344027` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  5 packages built:
+@NixOS/nixpkgs-merge-bot merge
 
-- home-assistant-component-tests.edl21
-- python311Packages.pysml
-- python311Packages.pysml.dist
-- python312Packages.pysml
-- python312Packages.pysml.dist
+Reviewed-by: zimeg <zimeg@users.noreply.github.com>

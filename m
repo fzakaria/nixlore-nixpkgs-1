@@ -1,42 +1,33 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] deno: 1.46.2 -> 1.46.3
-Date: Mon, 23 Sep 2024 04:14:30 +0000
-Message-ID: <343868.patch.3b5b2b6fb6fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] deno: mark x86 darwin broken
+Date: Mon, 23 Sep 2024 04:14:31 +0000
+Message-ID: <343868.patch.c0be00a71657@nixpkgs.nixlore.dev>
 In-Reply-To: <343868@nixpkgs.nixlore.dev>
 References: <343868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343868/commits/3b5b2b6fb6fd18526e9ff58c3b5fba63226bd530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343868/commits/c0be00a716576b4d3c5e84ab35d0fa26739e5cbd
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Aligned_alloc error that can't be fixed until SDK refactor work is done
+to allow overriding SDK in rust toolchain.
 ---
- pkgs/by-name/de/deno/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/de/deno/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/de/deno/package.nix b/pkgs/by-name/de/deno/package.nix
-index 0c1ad4d4828f..8412e4e121ac 100644
+index 8412e4e121ac..3635f4027763 100644
 --- a/pkgs/by-name/de/deno/package.nix
 +++ b/pkgs/by-name/de/deno/package.nix
-@@ -13,16 +13,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "deno";
--  version = "1.46.2";
-+  version = "1.46.3";
- 
-   src = fetchFromGitHub {
-     owner = "denoland";
-     repo = "deno";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-6rmAgGX7BnhbyDk0Pmp1uLBDywlK4cptTOfuvNhm0KE=";
-+    hash = "sha256-AM6SjcIHo6Koxcnznhkv3cXoKaMy2TEVpiWe/bczDuA=";
+@@ -111,5 +111,8 @@ rustPlatform.buildRustPackage rec {
+       "x86_64-darwin"
+       "aarch64-darwin"
+     ];
++    # NOTE: `aligned_alloc` error on darwin SDK < 10.15. Can't do usual overrideSDK with rust toolchain in current implementation.
++    # Should be fixed with darwin SDK refactor and can be revisited.
++    broken = stdenv.isDarwin && stdenv.isx86_64;
    };
- 
--  cargoHash = "sha256-B+O2QYQDH+mqbnJhLumFWnv1b7dvnbpR7JG/3IS5tnI=";
-+  cargoHash = "sha256-D+CZpb6OTzM5Il0k8GQB7qSONy4myE5yKlaSkLLqHT8=";
- 
-   postPatch = ''
-     # upstream uses lld on aarch64-darwin for faster builds
+ }

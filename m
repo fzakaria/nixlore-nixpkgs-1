@@ -1,17 +1,22 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: deprecate latestCompatibleLinuxPackages
-Date: Mon, 23 Sep 2024 04:10:49 +0000
-Message-ID: <341596.c2367200551@nixpkgs.nixlore.dev>
-In-Reply-To: <341596@nixpkgs.nixlore.dev>
-References: <341596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefly-iii-data-importer: 1.5.5 -> 1.5.6
+Date: Mon, 23 Sep 2024 06:31:11 +0000
+Message-ID: <341746.rc1770827710@nixpkgs.nixlore.dev>
+In-Reply-To: <341746.patch.52779a7b780c@nixpkgs.nixlore.dev>
+References: <341746@nixpkgs.nixlore.dev> <341746.patch.52779a7b780c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341596#issuecomment-2367200551
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341746#discussion_r1770827710
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do wish this PR had at least added the latest compatible Linux *version number* as a passthru attribute. This doesn't have to be a `linuxPackages` that nixpkgs actually packages; it's just useful to expose the kernel version range that ZFS is compatible with. Then, it would be trivial for out-of-tree uses to re-implement this logic (or improve upon it with broader kernel support ranges) without the nasty `tryEval` / `meta.broken` mechanism. Is that something we could do?
+> diff --git a/pkgs/by-name/fi/firefly-iii-data-importer/package.nix b/pkgs/by-name/fi/firefly-iii-data-importer/package.nix
+> @@ -81,6 +81,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>      ln -s ${dataDir}/cache $out/bootstrap/cache
+>    '';
+>  
+> +  env.COMPOSER_MIRROR_PATH_REPOS = "1";
 
-EDIT: Oh, I misunderstood why the `tryEval` was necessary; it's there because of the `throw "linux 6.9 was removed....`. Regardless, exposing the kernel upper bound would be good, I think.
+I would definitely update the `buildComposerProject` builder so that this is set by default instead.

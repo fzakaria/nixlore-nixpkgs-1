@@ -1,13 +1,13 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "ProjectInitiative" <ProjectInitiative@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lsp-ai: init at 0.7.1
-Date: Mon, 23 Sep 2024 21:23:40 +0000
-Message-ID: <343184.rc1772097846@nixpkgs.nixlore.dev>
+Date: Mon, 23 Sep 2024 21:25:05 +0000
+Message-ID: <343184.rc1772105395@nixpkgs.nixlore.dev>
 In-Reply-To: <343184.rc1772060404@nixpkgs.nixlore.dev>
 References: <343184@nixpkgs.nixlore.dev> <343184.rc1772060404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343184#discussion_r1772097846
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343184#discussion_r1772105395
+X-GitHub-Login: ProjectInitiative
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    rev = "refs/tags/v${version}";
 > +    hash = "sha256-5chIz9uIKmwnZG1HjEjqZqoWi3aTmh51r5YJD21u2OE=";
 
-For fixed input derivations once it's in your store it will just use it 
-
-Try
-
- nix-build -A lsp-ai.src --check
+Submitted change, should be good now.

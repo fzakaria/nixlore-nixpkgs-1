@@ -1,32 +1,26 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: switch-to-configuration-ng: Tries to stop transient mount units
-Date: Mon, 23 Sep 2024 19:53:53 +0000
-Message-ID: <343975.c2369240720@nixpkgs.nixlore.dev>
-In-Reply-To: <343975@nixpkgs.nixlore.dev>
-References: <343975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperless-ngx: 2.11.6 -> 2.12.1
+Date: Mon, 23 Sep 2024 19:55:22 +0000
+Message-ID: <343643.rc1771998701@nixpkgs.nixlore.dev>
+In-Reply-To: <343643.patch.325c42a31504@nixpkgs.nixlore.dev>
+References: <343643@nixpkgs.nixlore.dev> <343643.patch.325c42a31504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343975#issuecomment-2369240720
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343643#discussion_r1771998701
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess the next question is... why is this only happening in this particular test? Isn't this mount unit always transient like this on NixOS, because of the ro bind mount?
-
-EDIT: well, it's the same anyway. Here it is on my machine:
-
-```
-$ systemctl show -p Transient -p IgnoreOnIsolate nix-store.mount 
-IgnoreOnIsolate=yes
-Transient=no
-```
-
-and here it is in the test:
+> diff --git a/pkgs/applications/office/paperless-ngx/default.nix b/pkgs/applications/office/paperless-ngx/default.nix
+> @@ -225,7 +225,8 @@ python.pkgs.buildPythonApplication rec {
+>      pytest-httpx
+>      pytest-mock
+>      pytest-rerunfailures
+> -    pytest-xdist
+> +    # used by upstream but unflaky in nix, TODO: investigate why
+> +    # pytest-xdist
 
 ```
-machine: must succeed: systemctl show -p Transient -p IgnoreOnIsolate nix-store.mount
-(finished: must succeed: systemctl show -p Transient -p IgnoreOnIsolate nix-store.mount, in 0.02 seconds)
-IgnoreOnIsolate=yes
-Transient=no
+__main__.py: error: unrecognized arguments: --numprocesses --maxprocesses=16 src
 ```

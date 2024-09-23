@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mindstorms6" <mindstorms6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.tencentcloud-sdk-python: 3.0.1235 -> 3.0.1236
-Date: Mon, 23 Sep 2024 21:41:41 +0000
-Message-ID: <343883.merged.1727127701@nixpkgs.nixlore.dev>
-In-Reply-To: <343883@nixpkgs.nixlore.dev>
-References: <343883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.knocki: 0.3.2 -> 0.3.5
+Date: Mon, 23 Sep 2024 21:49:46 +0000
+Message-ID: <344010.r2323564394@nixpkgs.nixlore.dev>
+In-Reply-To: <344010@nixpkgs.nixlore.dev>
+References: <344010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343883
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344010#pullrequestreview-2323564394
+X-GitHub-Login: mindstorms6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63a64ace462da06007dfbeadcfd72f1a90e2693c.
+Approved.
+
+Reviewed-by: mindstorms6 <mindstorms6@users.noreply.github.com>

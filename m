@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nanachi-gh" <nanachi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wyoming-satellite service fails to start
-Date: Mon, 23 Sep 2024 09:28:07 +0000
-Message-ID: <343921.c2367672883@nixpkgs.nixlore.dev>
-In-Reply-To: <343921@nixpkgs.nixlore.dev>
-References: <343921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renpy: 8.2.1 -> 8.3.1
+Date: Mon, 23 Sep 2024 09:30:48 +0000
+Message-ID: <343874.rc1771056436@nixpkgs.nixlore.dev>
+In-Reply-To: <343874.rc1770808706@nixpkgs.nixlore.dev>
+References: <343874@nixpkgs.nixlore.dev> <343874.rc1770808706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343921#issuecomment-2367672883
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343874#discussion_r1771056436
+X-GitHub-Login: nanachi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That lambda doesn't immediately stand out to me. Can you try `nix-store --verify --repair --check-contents`?
+> diff --git a/pkgs/by-name/re/renpy/package.nix b/pkgs/by-name/re/renpy/package.nix
+> @@ -22,8 +22,8 @@ let
+>    # base_version is of the form major.minor.patch
+>    # vc_version is of the form YYMMDDCC
+>    # version corresponds to the tag on GitHub
+> -  base_version = "8.2.1";
+> -  vc_version = "24030407";
+> +  base_version = "8.3.1";
+
+I have updated the message to 8.3.1

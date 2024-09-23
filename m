@@ -1,15 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] colloid-gtk-theme: 2024-05-13 -> 2024-06-18
-Date: Mon, 23 Sep 2024 14:39:20 +0000
-Message-ID: <343932.merged.1727102360@nixpkgs.nixlore.dev>
-In-Reply-To: <343932@nixpkgs.nixlore.dev>
-References: <343932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydrus: use the native test runner
+Date: Mon, 23 Sep 2024 14:39:24 +0000
+Message-ID: <343820.r2322495446@nixpkgs.nixlore.dev>
+In-Reply-To: <343820@nixpkgs.nixlore.dev>
+References: <343820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343932
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343820#pullrequestreview-2322495446
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as d986d040d3f72cdae110772cdeb24b8709ba3a13.
+Approved.
+
+Reviewed-by: D4ndellion <D4ndellion@users.noreply.github.com>

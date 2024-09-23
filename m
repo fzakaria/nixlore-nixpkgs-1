@@ -1,17 +1,19 @@
-From: "alexandru0-dev" <alexandru0-dev@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aerospace: init at 0.14.2-Beta
-Date: Mon, 23 Sep 2024 20:23:52 +0000
-Message-ID: <344015.c2369304735@nixpkgs.nixlore.dev>
-In-Reply-To: <344015@nixpkgs.nixlore.dev>
-References: <344015@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking] AMD GPUs and NixOS - 'Cannot find target for triple amdgcn-- Unable to find target for this triple (no targets are registered)'.
+Date: Mon, 23 Sep 2024 20:24:05 +0000
+Message-ID: <343806.c2369305182@nixpkgs.nixlore.dev>
+In-Reply-To: <343806@nixpkgs.nixlore.dev>
+References: <343806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344015#issuecomment-2369304735
-X-GitHub-Login: alexandru0-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343806#issuecomment-2369305182
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SigmaSquadron I got the `updateScript` with `gitUpdater` working but fails to patch automatically (as it's using the `toLower` function) and making the version static with lowercase makes the patch work but revs are case-sensitive.
+Hm, that's an interesting hypothesis.
 
-Is it ok to break convention here or how should I proceed?
+For my use with `dwl`, I'm currently using `nixpkgs-master` (so I can use `dwl` v0.7), but I will try overriding Mesa on that.
+
+EDIT: I was too naive. I can't just 'override' Mesa on `dwl` like that.

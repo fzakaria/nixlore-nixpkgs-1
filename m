@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: switch-to-configuration-ng: Tries to stop transient mount units
-Date: Mon, 23 Sep 2024 19:40:04 +0000
-Message-ID: <343975.c2369208968@nixpkgs.nixlore.dev>
-In-Reply-To: <343975@nixpkgs.nixlore.dev>
-References: <343975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lefthook: 1.7.15 -> 1.7.16
+Date: Mon, 23 Sep 2024 19:40:05 +0000
+Message-ID: <343973.c2369208986@nixpkgs.nixlore.dev>
+In-Reply-To: <343973@nixpkgs.nixlore.dev>
+References: <343973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343975#issuecomment-2369208968
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343973#issuecomment-2369208986
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see `Failed unmounting /nix/store.` with perl stc as well. I wonder if the difference isn't what they're doing; but rather that ng is exiting with a fail code where perl wouldn't.
+@NixOS/nixpkgs-merge-bot merge

@@ -1,19 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Hardened Kernel updates for 2024-09-22
-Date: Mon, 23 Sep 2024 09:18:07 +0000
-Message-ID: <343751.c2367652019@nixpkgs.nixlore.dev>
-In-Reply-To: <343751@nixpkgs.nixlore.dev>
-References: <343751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portfolio: 0.70.4 -> 0.71.1
+Date: Mon, 23 Sep 2024 09:18:36 +0000
+Message-ID: <343912.r2321584780@nixpkgs.nixlore.dev>
+In-Reply-To: <343912@nixpkgs.nixlore.dev>
+References: <343912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343751#issuecomment-2367652019
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343912#pullrequestreview-2321584780
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue I see with marking those as broken is that you always have to maintain that list of broken things and for me hardened kernel is something, very few people want (and they know that most of the stuff doesn't build anyways), so I wouldn't want to invest too much time into that.
+Approved.
 
-OTOH it would obviously save Hydra from scheduling builds that are known to fail.
+LGTM 👍
 
-What I'm wondering is: how many kernel modules to actually build for hardened? Perhaps it's easier to go the other way round and mark everything as broken except for the N things that actually build.
+Reviewed-by: momeemt <momeemt@users.noreply.github.com>

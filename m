@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "0x9c7d0d94" <0x9c7d0d94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sentry-native: 0.7.9 -> 0.7.10
-Date: Mon, 23 Sep 2024 15:48:38 +0000
-Message-ID: <343985.patch.2dffa692b408@nixpkgs.nixlore.dev>
-In-Reply-To: <343985@nixpkgs.nixlore.dev>
-References: <343985@nixpkgs.nixlore.dev>
+Subject: Package request: Nerd Dictation
+Date: Mon, 23 Sep 2024 15:49:38 +0000
+Message-ID: <343986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343985/commits/2dffa692b4087d572f426ba1ce82e9b92cbea60a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343986
+X-GitHub-Login: 0x9c7d0d94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/sentry-native/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/libraries/sentry-native/default.nix b/pkgs/development/libraries/sentry-native/default.nix
-index 7f6325faef25..6e12e19d596a 100644
---- a/pkgs/development/libraries/sentry-native/default.nix
-+++ b/pkgs/development/libraries/sentry-native/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sentry-native";
--  version = "0.7.9";
-+  version = "0.7.10";
- 
-   src = fetchFromGitHub {
-     owner = "getsentry";
-     repo = "sentry-native";
-     rev = version;
--    hash = "sha256-L7VlsxgjWPCceDuJ9OR6Et6wzaBn1hb0AOFbc7PuZWw=";
-+    hash = "sha256-1Pro2BXflitUGVbzvjwdSFqwWM/EeuDC3eHEj+7qwm8=";
-   };
- 
-   nativeBuildInputs = [
+Offline Speech to Text for Desktop Linux. 
+
+This is a utility that provides simple access speech to text for using in Linux without being tied to a desktop environment, using the excellent [VOSK-API](https://github.com/alphacep/vosk-api).
+
+**Metadata**
+
+* homepage URL: https://github.com/ideasman42/nerd-dictation
+* source URL: https://github.com/ideasman42/nerd-dictation
+* license: gpl3.
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/343986

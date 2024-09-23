@@ -1,15 +1,19 @@
-From: "matdibu" <matdibu@users.noreply.github.com>
+From: "aforemny" <aforemny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.rtw8852cu: init at unstable-2024-04-28
-Date: Mon, 23 Sep 2024 09:13:32 +0000
-Message-ID: <340485.closed.1727082812@nixpkgs.nixlore.dev>
-In-Reply-To: <340485@nixpkgs.nixlore.dev>
-References: <340485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: set system.stateVersion from the nixpkgs release, not version
+Date: Mon, 23 Sep 2024 10:17:23 +0000
+Message-ID: <340501.r2321732625@nixpkgs.nixlore.dev>
+In-Reply-To: <340501@nixpkgs.nixlore.dev>
+References: <340501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340485
-X-GitHub-Login: matdibu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340501#pullrequestreview-2321732625
+X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+LGTM thanks!
+
+Reviewed-by: aforemny <aforemny@users.noreply.github.com>

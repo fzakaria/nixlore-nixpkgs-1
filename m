@@ -1,40 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Brainthoughts" <Brainthoughts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord-development: 0.0.28 -> 0.0.27
-Date: Mon, 23 Sep 2024 22:28:07 +0000
-Message-ID: <344076.patch.c1652fea90d4@nixpkgs.nixlore.dev>
-In-Reply-To: <344076@nixpkgs.nixlore.dev>
-References: <344076@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_soundsource_5.6.3_=E2=86=92_5.7.1?=
+Date: Mon, 23 Sep 2024 22:28:19 +0000
+Message-ID: <344077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344076/commits/c1652fea90d4c580728ef53c7893891b61a6bb30
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344077
+X-GitHub-Login: Brainthoughts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Package name: soundsource
+- Latest released version: 5.7.1
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index d095b53185f9..c6e585cdba58 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -5,7 +5,7 @@ let
-       stable = "0.0.67";
-       ptb = "0.0.105";
-       canary = "0.0.492";
--      development = "0.0.28";
-+      development = "0.0.27";
-     } else {
-       stable = "0.0.318";
-       ptb = "0.0.133";
-@@ -29,7 +29,7 @@ let
-       };
-       development = fetchurl {
-         url = "https://dl-development.discordapp.net/apps/linux/${version}/discord-development-${version}.tar.gz";
--        hash = "sha256-326KAuqt3VQSgyJAdsdc7YgrdF3vCVoJoKUCVC2UdaU=";
-+        hash = "sha256-0AfATkHqw5gfbQ27DvM+QoLZgspYWKG09jWWNWERnmQ=";
-       };
-     };
-     x86_64-darwin = {
+- Current version on the unstable channel: 5.6.3
+- Current version on the stable/release channel: 5.6.3
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@emilytrau
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/344077

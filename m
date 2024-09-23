@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyexploitdb: 0.2.35 -> 0.2.36
-Date: Mon, 23 Sep 2024 19:35:33 +0000
-Message-ID: <344030.c2369198613@nixpkgs.nixlore.dev>
-In-Reply-To: <344030@nixpkgs.nixlore.dev>
-References: <344030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oysttyer: remove
+Date: Mon, 23 Sep 2024 19:35:34 +0000
+Message-ID: <344038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344030#issuecomment-2369198613
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344038
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 344030` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+oysttyer is no longer maintained, because Twitter disabled free API access. Upstream archived the repository in 02/2023.
 
-  4 packages built:
-
-- python311Packages.pyexploitdb
-- python311Packages.pyexploitdb.dist
-- python312Packages.pyexploitdb
-- python312Packages.pyexploitdb.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/344038
+base-commit: 2c89157da4f246422ed34f72e34add6ba560c916

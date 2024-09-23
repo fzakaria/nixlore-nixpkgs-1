@@ -1,55 +1,100 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "Mutsuha Asada" <me@momee.mt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tflint: moved to by-name and modernized derivation
-Date: Mon, 23 Sep 2024 02:52:00 +0000
-Message-ID: <343856@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tflint: modernized derivation and formatted via nixfmt-rfc-style - Removed `rec` - Removed `with lib;` - Formatted via nixfmt-rfc-style
+Date: Mon, 23 Sep 2024 02:52:01 +0000
+Message-ID: <343856.patch.5280effa98ac@nixpkgs.nixlore.dev>
+In-Reply-To: <343856@nixpkgs.nixlore.dev>
+References: <343856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343856/commits/5280effa98ac07eae7d3ded1197d65c1a6608ff2
 X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Removed `with lib;` (ref: https://github.com/NixOS/nixpkgs/issues/208242)
-- Formatted via nixfmt-rfc-style
-- Added `refs/tags` to `rev`
-- Removed `rec` (ref: https://nix.dev/guides/best-practices#recursive-attribute-set-rec)
-- Moved `pkgs/development/tools/analysis` to `pkgs/by-name`
-
-I also add myself to the maintainer list of this package, as it was empty.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/analysis/tflint/default.nix         | 47 +++++++++++--------
+ 1 file changed, 28 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/343856
-base-commit: 84665a8df923c724253efe28ecea5e04881fe7df
+diff --git a/pkgs/development/tools/analysis/tflint/default.nix b/pkgs/development/tools/analysis/tflint/default.nix
+index c3a7b65b051d..5ec4650a11a6 100644
+--- a/pkgs/development/tools/analysis/tflint/default.nix
++++ b/pkgs/development/tools/analysis/tflint/default.nix
+@@ -1,21 +1,25 @@
+-{ lib
+-, buildGoModule
+-, fetchFromGitHub
+-, runCommand
+-, makeWrapper
+-, tflint
+-, tflint-plugins
+-, symlinkJoin
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  runCommand,
++  makeWrapper,
++  tflint,
++  tflint-plugins,
++  symlinkJoin,
+ }:
+ 
+-buildGoModule rec {
++let
+   pname = "tflint";
+   version = "0.52.0";
++in
++buildGoModule {
++  inherit pname version;
+ 
+   src = fetchFromGitHub {
+     owner = "terraform-linters";
+     repo = pname;
+-    rev = "v${version}";
++    rev = "refs/tags/v${version}";
+     hash = "sha256-H27krznCX00F0EZ4ahdsMVh+wcAAUC/ErQac9Y4QaJs=";
+   };
+ 
+@@ -25,9 +29,13 @@ buildGoModule rec {
+ 
+   subPackages = [ "." ];
+ 
+-  ldflags = [ "-s" "-w" ];
++  ldflags = [
++    "-s"
++    "-w"
++  ];
+ 
+-  passthru.withPlugins = plugins:
++  passthru.withPlugins =
++    plugins:
+     let
+       actualPlugins = plugins tflint-plugins;
+       pluginDir = symlinkJoin {
+@@ -38,17 +46,18 @@ buildGoModule rec {
+     runCommand "tflint-with-plugins"
+       {
+         nativeBuildInputs = [ makeWrapper ];
+-      } ''
+-      makeWrapper ${tflint}/bin/tflint $out/bin/tflint \
+-        --set TFLINT_PLUGIN_DIR "${pluginDir}"
+-    '';
++      }
++      ''
++        makeWrapper ${tflint}/bin/tflint $out/bin/tflint \
++          --set TFLINT_PLUGIN_DIR "${pluginDir}"
++      '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Terraform linter focused on possible errors, best practices, and so on";
+     mainProgram = "tflint";
+     homepage = "https://github.com/terraform-linters/tflint";
+     changelog = "https://github.com/terraform-linters/tflint/blob/v${version}/CHANGELOG.md";
+-    license = licenses.mpl20;
+-    maintainers = [ ];
++    license = lib.licenses.mpl20;
++    maintainers = with lib.maintainers; [ momeemt ];
+   };
+ }

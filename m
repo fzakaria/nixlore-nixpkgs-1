@@ -1,15 +1,27 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-engines.mozc: 2.29.5374.102 -> 2.30.5544.102
-Date: Sun, 22 Sep 2024 10:49:13 +0000
-Message-ID: <338454.closed.1727002153@nixpkgs.nixlore.dev>
-In-Reply-To: <338454@nixpkgs.nixlore.dev>
-References: <338454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quakejs: init at 0-unstable-2019-03-26
+Date: Mon, 23 Sep 2024 09:17:37 +0000
+Message-ID: <338177.rc1771036873@nixpkgs.nixlore.dev>
+In-Reply-To: <338177.patch.b350f58b67a9@nixpkgs.nixlore.dev>
+References: <338177@nixpkgs.nixlore.dev> <338177.patch.b350f58b67a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338454
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338177#discussion_r1771036873
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/qu/quakejs/package.nix b/pkgs/by-name/qu/quakejs/package.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +      name = "fix_repak_js_compatibility.patch";
+> +    })
+> +
+> +  ];
+> +
+> +  nativeBuildInputs = [
+> +    makeWrapper
+> +    nodejs
+
+I don't think we need that here, do we?

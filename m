@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnu-efi: backport patch to fix memory corruption in rEFInd
-Date: Mon, 23 Sep 2024 09:54:40 +0000
-Message-ID: <343920.closed.1727085280@nixpkgs.nixlore.dev>
-In-Reply-To: <343920@nixpkgs.nixlore.dev>
-References: <343920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apostrophe: fix latex rendering by providing local mathjax
+Date: Mon, 23 Sep 2024 09:56:28 +0000
+Message-ID: <343902.c2367742583@nixpkgs.nixlore.dev>
+In-Reply-To: <343902@nixpkgs.nixlore.dev>
+References: <343902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343920
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343902#issuecomment-2367742583
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+`echo '$x_2$' | pandoc --mathjax --standalone` shows that it emits a working cdn reference.

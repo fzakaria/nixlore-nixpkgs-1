@@ -1,32 +1,49 @@
-From: "expenses" <expenses@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: libtorch
-Date: Mon, 23 Sep 2024 16:32:01 +0000
-Message-ID: <341931.c2368795721@nixpkgs.nixlore.dev>
-In-Reply-To: <341931@nixpkgs.nixlore.dev>
-References: <341931@nixpkgs.nixlore.dev>
+Subject: Re: 1password unable to build
+Date: Mon, 23 Sep 2024 16:39:05 +0000
+Message-ID: <341801.c2368810983@nixpkgs.nixlore.dev>
+In-Reply-To: <341801@nixpkgs.nixlore.dev>
+References: <341801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341931#issuecomment-2368795721
-X-GitHub-Login: expenses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341801#issuecomment-2368810983
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @mse63, I've made a start here: https://github.com/NixOS/nixpkgs/compare/master...expenses:nixpkgs:libtorch-src. It _almost_ works, but fails in the `installPhase` due to this error:
-```
-error: builder for '/nix/store/xlvi49q70qb77c7yfwpx74dnyp8llzic-libtorch.drv' failed with exit code 2;
-       last 10 log lines:
-       > -- Set non-toolchain portion of runtime path of "/nix/store/1icla0nl2k9fzcw4fwvgnprgvxqg138z-libtorch/bin/protoc-3.13.0.0" to "$ORIGIN/..//nix/store/1icla0nl2k9fzcw4fwvgnprgvxqg138z-libtorch/lib"
-       > CMake Error at third_party/protobuf/cmake/cmake_install.cmake:1721 (file):
-       >   file INSTALL cannot find
-       >   "/build/source/build/third_party/protobuf/cmake//nix/store/1icla0nl2k9fzcw4fwvgnprgvxqg138z-libtorch/lib/cmake/protobuf":
-       >   No such file or directory.
-       > Call Stack (most recent call first):
-       >   cmake_install.cmake:47 (include)
-       >
-       >
-       > make: *** [Makefile:110: install] Error 1
-       For full logs, run 'nix log /nix/store/xlvi49q70qb77c7yfwpx74dnyp8llzic-libtorch.drv'.
-```
+A mysterious problem indeed. Happy to help if I can but there isn't enough information to reproduce - what's the nixpkgs hash? Ideally please provide a `nix build nixpkgs/<hash>#package` invocation that reproduces the failure.
 
-I imagine that this is easily patched. Building takes a long time, libtorch with submodules is around 2GB and I believe there are around 7000 compilation units.
+Here's what I get:
+```
+$ NIXPKGS_ALLOW_UNFREE=1 nix build --impure nixpkgs/12228ff1752d7b7624a54e9c1af4b222b3c1073b#pkgsStatic._1password-gui --dry-run
+
+error:
+       … while calling the 'derivationStrict' builtin
+         at <nix/derivation-internal.nix>:34:12:
+           33|
+           34|   strict = derivationStrict drvAttrs;
+             |            ^
+           35|
+
+       … while evaluating derivation '1password-static-x86_64-unknown-linux-musl-8.10.36'
+         whose name attribute is located at /nix/store/bd4fmzws6n5542khxbifbkr6nrygi232-source/pkgs/stdenv/generic/make-derivation.nix:336:7
+
+       … while evaluating attribute 'installPhase' of derivation '1password-static-x86_64-unknown-linux-musl-8.10.36'
+         at /nix/store/bd4fmzws6n5542khxbifbkr6nrygi232-source/pkgs/applications/misc/1password-gui/linux.nix:70:3:
+           69|
+           70|   installPhase =
+             |   ^
+           71|     let
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: attribute 'sharedLibrary' missing
+       at /nix/store/bd4fmzws6n5542khxbifbkr6nrygi232-source/pkgs/development/libraries/gobject-introspection/default.nix:146:33:
+          145|   postCheck = ''
+          146|     rm $out/lib/libregress-1.0${stdenv.targetPlatform.extensions.sharedLibrary}
+             |                                 ^
+          147|   '';
+
+```
+I've passed `pkgsStatic` because I see that your drv has musl in the name, but that's just me trying to guess your machine configuration.

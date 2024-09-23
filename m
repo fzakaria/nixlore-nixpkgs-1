@@ -1,15 +1,29 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "ProjectInitiative" <ProjectInitiative@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.earcut: init at 1.1.5
-Date: Mon, 23 Sep 2024 11:00:47 +0000
-Message-ID: <343101.c2367883671@nixpkgs.nixlore.dev>
-In-Reply-To: <343101@nixpkgs.nixlore.dev>
-References: <343101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsp-ai: init at 0.7.1
+Date: Mon, 23 Sep 2024 12:11:49 +0000
+Message-ID: <343184.rc1771288774@nixpkgs.nixlore.dev>
+In-Reply-To: <343184.rc1770742519@nixpkgs.nixlore.dev>
+References: <343184@nixpkgs.nixlore.dev> <343184.rc1770742519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343101#issuecomment-2367883671
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343184#discussion_r1771288774
+X-GitHub-Login: ProjectInitiative
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please move all packaging code from `maintainers: add mapperfr` commit to 'python312Packages.earcut: init at 1.1.5'
+> diff --git a/pkgs/by-name/ls/lsp-ai/package.nix b/pkgs/by-name/ls/lsp-ai/package.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +rustPlatform.buildRustPackage {
+> +
+> +  pname = "lsp-ai";
+> +  version = "0.7.0";
+> +  src = fetchFromGitHub {
+> +    owner = "SilasMarvin";
+> +    repo = "lsp-ai";
+> +    rev = "476a13ed2dfec064cc4bc8530ba432f30a9dfe9e";
+
+It isn't broken. I used `nix-prefetch-github SilasMarvin lsp-ai --rev release/v0.7.0 --nix`
+
+But I can add that syntax

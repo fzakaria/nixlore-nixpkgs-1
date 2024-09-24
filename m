@@ -1,27 +1,16 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "smartens83" <smartens83@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11: install libraries with correct sonames
-Date: Tue, 24 Sep 2024 11:34:57 +0000
-Message-ID: <343706.rc1773167898@nixpkgs.nixlore.dev>
-In-Reply-To: <343706.rc1773162542@nixpkgs.nixlore.dev>
-References: <343706@nixpkgs.nixlore.dev> <343706.rc1773162542@nixpkgs.nixlore.dev>
+Subject: Re: Orca Slicer 2.1.1 not starting with Unknown GPU error
+Date: Tue, 24 Sep 2024 11:38:19 +0000
+Message-ID: <343580.c2371017767@nixpkgs.nixlore.dev>
+In-Reply-To: <343580@nixpkgs.nixlore.dev>
+References: <343580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343706#discussion_r1773167898
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343580#issuecomment-2371017767
+X-GitHub-Login: smartens83
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nvidia-x11/builder.sh b/pkgs/os-specific/linux/nvidia-x11/builder.sh
-> @@ -185,20 +185,27 @@ installPhase() {
-> [...]
-> +      # Also, the symlink chain must be libfoo.so -> libfoo.so.1 -> libfoo.so.123.45,
-> +      # or ldconfig will explode.
-> +      # See: https://github.com/bminor/glibc/blob/6f3f6c506cdaf981a4374f1f12863b98ac7fea1a/elf/ldconfig.c#L854-L877
-> +
-> +      libbase=$(basename "$libname")
-> +      libdir=$(dirname "$libname")
-> +      soname=$(patchelf --print-soname "$libname")
-> +      unversioned=${libbase/\.so\.[0-9\.]*/.so}
-
-bash is a very normal language that is very normal and also normal
+Hey @shymega unfortunately there is no Orca Slicer Package for 24.05 ... At least that's what I thought... But it seems that I was totally blind and there is one for 24.05. I will test this when I am back at the computer.
+But thanks in advance for pointing that out. :-)

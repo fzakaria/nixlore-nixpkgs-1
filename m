@@ -1,15 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raspberrypifw: 1.20240902 -> 1.20240924
-Date: Tue, 24 Sep 2024 22:06:47 +0000
-Message-ID: <344258.merged.1727215607@nixpkgs.nixlore.dev>
-In-Reply-To: <344258@nixpkgs.nixlore.dev>
-References: <344258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/doc/immich: init
+Date: Tue, 24 Sep 2024 22:06:54 +0000
+Message-ID: <344300.rc1774147319@nixpkgs.nixlore.dev>
+In-Reply-To: <344300.patch.2d4b7ce5e5ee@nixpkgs.nixlore.dev>
+References: <344300@nixpkgs.nixlore.dev> <344300.patch.2d4b7ce5e5ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344258
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344300#discussion_r1774147319
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dbd97393f28350fe3bc989b8f17b5e590389a57e.
+> diff --git a/nixos/modules/services/web-apps/immich.md b/nixos/modules/services/web-apps/immich.md
+> @@ -0,0 +1,265 @@
+> [...]
+> +
+> +```console
+> +# docker exec immich_postgres pg_dump --username immich immich -f /tmp/immich.sql
+> +# docker cp immich_postgres:/tmp/immich.sql ./immich.sql
+> +```
+> +
+> +::: {.note}
+> +While `pg_dump` offers a few output formats, this guide relies on it
+
+```suggestion
+While `pg_dump` offers a few output formats, this guide relies on the format
+```

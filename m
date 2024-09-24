@@ -1,55 +1,55 @@
-From: "K900" <me@0upti.me>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/doc: add release note for DT matching changes
-Date: Tue, 24 Sep 2024 11:20:48 +0000
-Message-ID: <344192.patch.17e1a5cf5d65@nixpkgs.nixlore.dev>
-In-Reply-To: <344192@nixpkgs.nixlore.dev>
-References: <344192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zed-editor: rename zed binary to zeditor, change pname to zed-editor
+Date: Tue, 24 Sep 2024 11:21:01 +0000
+Message-ID: <344193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344192/commits/17e1a5cf5d6560be66cc0181ed477f18c0ff3dcf
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344193
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #341883.
----
- .../manual/release-notes/rl-2411.section.md   | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
+## Description of changes
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index 0d69c3c0dcef..48dc9b31b685 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -487,6 +487,8 @@
-   place. The GUI components related to the project are non-free and not
-   packaged.
- 
-+- Compatible string matching for `hardware.deviceTree.overlays` has been changed to a more correct behavior. See [below](#sec-release-24.11-migration-dto-compatible) for details.
-+
- ## Other Notable Changes {#sec-release-24.11-notable-changes}
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
-@@ -611,3 +613,22 @@ in {
-   ];
- };
- ```
-+
-+### `hardware.deviceTree.overlays` compatible string matching {#sec-release-24.11-migration-dto-compatible}
-+
-+The original compatible string implementation in older NixOS versions relied on substring matching,
-+which is incorrect for overlays with multiple compatible strings and other cases.
-+
-+The new behavior is consistent with what other tools already do - the overlay is considered applicable if,
-+and only if, _any_ of the compatible strings in the overlay match _any_ of the compatible strings in the DT.
-+
-+To provide some examples:
-+
-+| Overlay `compatible` | DT `compatible` | Pre-24.11 behavior | Correct behavior | Notes                                      |
-+|----------------------|-----------------|--------------------|------------------|--------------------------------------------|
-+| `"foo"`              | `"foo", "bar"`  | match              | match            | Most common use case does not change       |
-+| `"foo"`              | `"foobar"`      | match              | no match         | Substrings should not be matched           |
-+| `"foo bar"`          | `"foo", "bar"`  | match              | no match         | Separators should not be matched to spaces |
-+| `"foo", "bar"`       | `"baz", "bar"`  | no match           | match            | One compatible string matching is enough   |
-+
-+Note that this also allows writing overlays that explicitly apply to multiple boards.
+At least three packages provide a "zed" binary including `zfs`, `spicedb-zed`, and `zed` binary which can lead to conflicts.
+
+Renaming the `cli` binary to `zeditor` is even recommmeded in zed-editor official packaging instructions.
+
+https://github.com/zed-industries/zed/blob/main/docs/src/development/linux.md#other-things-to-note
+
+Even arch uses `zeditor`.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/344193
+base-commit: 4e854488ec8abbfc7aa101737f25401b1b7f16c0

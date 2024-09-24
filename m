@@ -1,59 +1,84 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] python27Packages.pytest: don't run tests
-Date: Tue, 24 Sep 2024 17:43:01 +0000
-Message-ID: <344257.patch.340e749ee30a@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] python27Packages.hypothesis: drop
+Date: Tue, 24 Sep 2024 17:43:02 +0000
+Message-ID: <344257.patch.4a6e089fa810@nixpkgs.nixlore.dev>
 In-Reply-To: <344257@nixpkgs.nixlore.dev>
 References: <344257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344257/commits/340e749ee30a82a314ea56693b1341e482621585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344257/commits/4a6e089fa810bb87dd13f8c60fd7a5156145e96e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In order to cleanly drop Python 2 packages we first have to get rid of dependency cycles.
 ---
- .../python2-modules/pytest/default.nix        | 19 +++----------------
- 1 file changed, 3 insertions(+), 16 deletions(-)
+ .../python2-modules/hypothesis/default.nix    | 45 -------------------
+ pkgs/top-level/python2-packages.nix           |  2 -
+ 2 files changed, 47 deletions(-)
+ delete mode 100644 pkgs/development/python2-modules/hypothesis/default.nix
 
-diff --git a/pkgs/development/python2-modules/pytest/default.nix b/pkgs/development/python2-modules/pytest/default.nix
-index 0edfd3039112..98bf8caa566f 100644
---- a/pkgs/development/python2-modules/pytest/default.nix
-+++ b/pkgs/development/python2-modules/pytest/default.nix
-@@ -1,6 +1,6 @@
--{ lib, buildPythonPackage, pythonOlder, fetchPypi, attrs, hypothesis, py
-+{ lib, buildPythonPackage, pythonOlder, fetchPypi, attrs, py
- , setuptools-scm, setuptools, six, pluggy, funcsigs, isPy3k, more-itertools
--, atomicwrites, mock, writeText, pathlib2, wcwidth, packaging, isPyPy
-+, atomicwrites, writeText, pathlib2, wcwidth, packaging, isPyPy
- }:
- buildPythonPackage rec {
-   version = "4.6.11";
-@@ -16,25 +16,12 @@ buildPythonPackage rec {
-       --replace "pluggy>=0.12,<1.0" "pluggy>=0.12,<2.0"
-   '';
- 
--  nativeCheckInputs = [ hypothesis mock ];
-   buildInputs = [ setuptools-scm ];
-   propagatedBuildInputs = [ attrs py setuptools six pluggy more-itertools atomicwrites wcwidth packaging ]
-     ++ lib.optionals (!isPy3k) [ funcsigs ]
-     ++ lib.optionals (pythonOlder "3.6") [ pathlib2 ];
- 
--  doCheck = !isPyPy; # https://github.com/pytest-dev/pytest/issues/3460
+diff --git a/pkgs/development/python2-modules/hypothesis/default.nix b/pkgs/development/python2-modules/hypothesis/default.nix
+deleted file mode 100644
+index 06dd5930aae3..000000000000
+--- a/pkgs/development/python2-modules/hypothesis/default.nix
++++ /dev/null
+@@ -1,45 +0,0 @@
+-{ lib, buildPythonPackage, fetchFromGitHub
+-, isPy3k, attrs, coverage, enum34, pexpect
+-, doCheck ? true, pytest, pytest-xdist, flaky, mock
+-, sortedcontainers
+-}:
+-buildPythonPackage rec {
+-  # https://hypothesis.readthedocs.org/en/latest/packaging.html
+-
+-  # Hypothesis has optional dependencies on the following libraries
+-  # pytz fake_factory django numpy pytest
+-  # If you need these, you can just add them to your environment.
+-
+-  version = "4.57.1";
+-  pname = "hypothesis";
+-
+-  # Use github tarballs that includes tests
+-  src = fetchFromGitHub {
+-    owner = "HypothesisWorks";
+-    repo = "hypothesis-python";
+-    rev = "hypothesis-python-${version}";
+-    sha256 = "1qcpcrk6892hzyjsdr581pw6i4fj9035nv89mcjrcrzcmycdlfds";
+-  };
+-
+-  postUnpack = "sourceRoot=$sourceRoot/hypothesis-python";
+-
+-  propagatedBuildInputs = [
+-    attrs
+-    coverage
+-    sortedcontainers
+-  ] ++ lib.optional (!isPy3k) enum34;
+-
+-  nativeCheckInputs = [ pytest pytest-xdist flaky mock pexpect ];
+-  inherit doCheck;
+-
 -  checkPhase = ''
--    runHook preCheck
--
--    # don't test bash builtins
--    rm testing/test_argcomplete.py
--
--    # determinism - this test writes non deterministic bytecode
--    rm -rf testing/test_assertrewrite.py
--
--    PYTHONDONTWRITEBYTECODE=1 $out/bin/py.test -x testing/ -k "not test_collect_pyargs_with_testpaths"
--    runHook postCheck
+-    rm tox.ini # This file changes how py.test runs and breaks it
+-    py.test tests/cover
 -  '';
-+  doCheck = false;
+-
+-  meta = with lib; {
+-    description = "Python library for property based testing";
+-    homepage = "https://github.com/HypothesisWorks/hypothesis";
+-    license = licenses.mpl20;
+-  };
+-}
+diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
+index c99ef9010243..7015fe5b067a 100644
+--- a/pkgs/top-level/python2-packages.nix
++++ b/pkgs/top-level/python2-packages.nix
+@@ -25,8 +25,6 @@ with self; with super; {
  
-   # Remove .pytest_cache when using py.test in a Nix build
-   setupHook = writeText "pytest-hook" ''
+   futures = callPackage ../development/python2-modules/futures { };
+ 
+-  hypothesis = callPackage ../development/python2-modules/hypothesis { };
+-
+   importlib-metadata = callPackage ../development/python2-modules/importlib-metadata { };
+ 
+   jinja2 = callPackage ../development/python2-modules/jinja2 { };

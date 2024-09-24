@@ -1,39 +1,17 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages: disable tests on darwin (segfault)
-Date: Tue, 24 Sep 2024 14:57:17 +0000
-Message-ID: <344228.patch.322a4669bc71@nixpkgs.nixlore.dev>
-In-Reply-To: <344228@nixpkgs.nixlore.dev>
-References: <344228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dbvisualizer: init at 24.2.4
+Date: Tue, 24 Sep 2024 14:57:27 +0000
+Message-ID: <344225.r2325570280@nixpkgs.nixlore.dev>
+In-Reply-To: <344225@nixpkgs.nixlore.dev>
+References: <344225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344228/commits/322a4669bc71089d5a5b05289930a9b3c042261d
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344225#pullrequestreview-2325570280
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/arviz/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Changes requested.
 
-diff --git a/pkgs/development/python-modules/arviz/default.nix b/pkgs/development/python-modules/arviz/default.nix
-index 2d43abfd70b2..754ea282e83a 100644
---- a/pkgs/development/python-modules/arviz/default.nix
-+++ b/pkgs/development/python-modules/arviz/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   pythonOlder,
-   fetchFromGitHub,
-@@ -104,6 +105,9 @@ buildPythonPackage rec {
-     "test_plot_pair"
-   ];
- 
-+  # Tests segfault on darwin
-+  doCheck = !stdenv.isDarwin;
-+
-   pythonImportsCheck = [ "arviz" ];
- 
-   meta = {
+You should also split the commit into `maintainers: add boldikoller` and `dbvisualizer: init at 24.2.2`. [ref](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions:~:text=When%20adding%20yourself%20as%20maintainer%20in%20the%20same%20pull%20request%2C%20make%20a%20separate%20commit%20with%20the%20message%20maintainers%3A%20add%20%3Chandle%3E.%20Add%20the%20commit%20before%20those%20making%20changes%20to%20the%20package%20or%20module.%20See%20Nixpkgs%20Maintainers%20for%20details.)

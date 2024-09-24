@@ -1,27 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencv: misc cleanups; fix CUDA build
-Date: Mon, 23 Sep 2024 19:41:56 +0000
-Message-ID: <339619.rc1771983664@nixpkgs.nixlore.dev>
-In-Reply-To: <339619.rc1767820073@nixpkgs.nixlore.dev>
-References: <339619@nixpkgs.nixlore.dev> <339619.rc1767820073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-24.05] go: Backport go 1.23 to nixos-24.05
+Date: Tue, 24 Sep 2024 13:22:57 +0000
+Message-ID: <339654.c2371265427@nixpkgs.nixlore.dev>
+In-Reply-To: <339654@nixpkgs.nixlore.dev>
+References: <339654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339619#discussion_r1771983664
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339654#issuecomment-2371265427
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
-> @@ -81,6 +83,45 @@ let
-> [...]
-> +    tests =
-> +      let
-> +        bools = [
-> +          true
-> +          false
-> +        ];
-> +        configs = attrsets.genAttrs [
-> +          "openCVFirst"
-
-Skipping for now; it'll likely be changed in the future so I think it's fine.
+Do we have a chance to get this backported without rebuilding so many packages? https://github.com/NixOS/nixpkgs/pull/344149 needs a backport for a critical vulnerability where upstream already updated to Go 1.23.

@@ -1,17 +1,15 @@
-From: "Coda-Coda" <Coda-Coda@users.noreply.github.com>
+From: "cfhammill" <cfhammill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lean4: 4.9.0 -> 4.11.0
-Date: Mon, 23 Sep 2024 06:20:10 +0000
-Message-ID: <326019.c2367316775@nixpkgs.nixlore.dev>
-In-Reply-To: <326019@nixpkgs.nixlore.dev>
-References: <326019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dash-bootstrap-components: change src location
+Date: Tue, 24 Sep 2024 21:09:44 +0000
+Message-ID: <325647.c2372391608@nixpkgs.nixlore.dev>
+In-Reply-To: <325647@nixpkgs.nixlore.dev>
+References: <325647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326019#issuecomment-2367316775
-X-GitHub-Login: Coda-Coda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325647#issuecomment-2372391608
+X-GitHub-Login: cfhammill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Coda-Coda will you update it further? :)
-
-Yes, @kurnevsky, have just created: https://github.com/NixOS/nixpkgs/pull/343884. :)
+is there anything blocking for merging this @Aleksanaa? Let me know if you want anything changed.

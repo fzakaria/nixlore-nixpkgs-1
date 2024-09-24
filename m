@@ -1,19 +1,15 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "timothyklim" <timothyklim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-upstream: 1.1.0 -> 1.2.0
-Date: Tue, 24 Sep 2024 04:04:08 +0000
-Message-ID: <343844.r2323975031@nixpkgs.nixlore.dev>
-In-Reply-To: <343844@nixpkgs.nixlore.dev>
-References: <343844@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_swift_5.8_=E2=86=92_6.0?=
+Date: Tue, 24 Sep 2024 04:12:47 +0000
+Message-ID: <343877.closed.1727151167@nixpkgs.nixlore.dev>
+In-Reply-To: <343877@nixpkgs.nixlore.dev>
+References: <343877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343844#pullrequestreview-2323975031
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343877
+X-GitHub-Login: timothyklim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM :+1:
-
-Reviewed-by: momeemt <momeemt@users.noreply.github.com>
+Closed.

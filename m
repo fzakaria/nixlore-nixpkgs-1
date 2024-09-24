@@ -1,19 +1,21 @@
-From: "nwjsmith" <nwjsmith@users.noreply.github.com>
+From: "juanibiapina" <juanibiapina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tigerbeetle: add docs on upgrading, add more systemd hardening
-Date: Tue, 24 Sep 2024 13:47:04 +0000
-Message-ID: <332899.r2325338264@nixpkgs.nixlore.dev>
-In-Reply-To: <332899@nixpkgs.nixlore.dev>
-References: <332899@nixpkgs.nixlore.dev>
+Subject: Re: PR #321550 causes bugs with nix and markdown grammars
+Date: Tue, 24 Sep 2024 15:10:34 +0000
+Message-ID: <332580.c2371588911@nixpkgs.nixlore.dev>
+In-Reply-To: <332580@nixpkgs.nixlore.dev>
+References: <332580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332899#pullrequestreview-2325338264
-X-GitHub-Login: nwjsmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332580#issuecomment-2371588911
+X-GitHub-Login: juanibiapina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The nvim-treesitter maintainer has confirmed that external queries are incompatible with nvim-treesitter in this comment: https://github.com/nvim-treesitter/nvim-treesitter/issues/6870#issuecomment-2218056770
 
-Looks good! All of the service configuration align with [the recommendations from TigerBeetle's documentation](https://docs.tigerbeetle.com/operating/linux)
+and also clarified that nvim-treesitter doesn't use locals for highlights: https://github.com/nvim-treesitter/nvim-treesitter/issues/6870#issuecomment-2363589200 which could explain why `is-not?` is not implemented there. It appears that `is-not?` only appears in highlights, even in the official treesitter documentation linked above.
 
-Reviewed-by: nwjsmith <nwjsmith@users.noreply.github.com>
+Does that mean `vimPlugins.nvim-treesitter.withAllGrammars` makes an incorrect assumption, or am I misunderstanding what it does? I'm using it for downloading the compiled grammars since I can't reliably compile them on the fly on nix: https://github.com/juanibiapina/dotfiles/blob/master/nix/packages/nvim.nix#L7
+
+I'm also confused about the relationship between nvim-treesitter and the native treesitter implementation in nvim :confused:

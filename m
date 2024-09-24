@@ -1,72 +1,215 @@
-From: "Radoslaw Sniezek" <radoslaw.sniezek@proton.me>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.copilot-lualine: init at 2024-09-03
-Date: Tue, 24 Sep 2024 19:15:20 +0000
-Message-ID: <344278.patch.2857bad89841@nixpkgs.nixlore.dev>
-In-Reply-To: <344278@nixpkgs.nixlore.dev>
-References: <344278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.openai: 1.46.0 -> 1.47.1
+Date: Tue, 24 Sep 2024 19:21:49 +0000
+Message-ID: <344266.c2372156714@nixpkgs.nixlore.dev>
+In-Reply-To: <344266@nixpkgs.nixlore.dev>
+References: <344266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344278/commits/2857bad8984148a3b220cef50fd2747508830fd2
-X-GitHub-Login: rsniezek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344266#issuecomment-2372156714
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
- pkgs/applications/editors/vim/plugins/overrides.nix  |  6 ++++++
- .../editors/vim/plugins/vim-plugin-names             |  1 +
- 3 files changed, 19 insertions(+)
+Result of `nixpkgs-review pr 344266` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 839205d3e44f..3cd4bb6dfbc8 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -2682,6 +2682,18 @@ final: prev:
-     meta.homepage = "https://github.com/zbirenbaum/copilot-cmp/";
-   };
- 
-+  copilot-lualine = buildVimPlugin {
-+    pname = "copilot-lualine";
-+    version = "2024-09-03";
-+    src = fetchFromGitHub {
-+      owner = "AndreM222";
-+      repo = "copilot-lualine";
-+      rev = "f40450c3e138766026327e7807877ea860618258";
-+      sha256 = "0qx9x28f0c20cz2ax1631rd7qzzkzvhbnv9ivmyw44v5nzp8jy1x";
-+    };
-+    meta.homepage = "https://github.com/AndreM222/copilot-lualine/";
-+  };
-+
-   copilot-lua = buildVimPlugin {
-     pname = "copilot.lua";
-     version = "2024-09-11";
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index cbf552106b3c..219934d8e199 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -561,6 +561,12 @@ in
-     dependencies = with self; [ copilot-lua plenary-nvim ];
-   };
- 
-+  copilot-lualine = super.copilot-lualine.overrideAttrs {
-+    dependencies = with self; [ copilot-lua lualine-nvim ];
-+    doInstallCheck = true;
-+    nvimRequireCheck = "copilot-lualine";
-+  };
-+
-   copilot-vim = super.copilot-vim.overrideAttrs (old: {
-     postInstall = ''
-       substituteInPlace $out/autoload/copilot/client.vim \
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index dbcd60bb3b9a..c94388161d62 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -223,6 +223,7 @@ https://github.com/Olical/conjure/,,
- https://github.com/wellle/context.vim/,,
- https://github.com/Shougo/context_filetype.vim/,,
- https://github.com/zbirenbaum/copilot-cmp/,HEAD,
-+https://github.com/AndreM222/copilot-lualine/,HEAD,
- https://github.com/zbirenbaum/copilot.lua/,HEAD,
- https://github.com/github/copilot.vim/,,
- https://github.com/ms-jpq/coq.artifacts/,HEAD,
+  80 packages marked as broken and skipped:
+
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+- khoj
+- khoj.dist
+- mealie
+- mealie.dist
+- open-interpreter
+- open-interpreter.dist
+- python311Packages.llama-index
+- python311Packages.llama-index-agent-openai
+- python311Packages.llama-index-agent-openai.dist
+- python311Packages.llama-index-cli
+- python311Packages.llama-index-cli.dist
+- python311Packages.llama-index-core
+- python311Packages.llama-index-core.dist
+- python311Packages.llama-index-embeddings-gemini
+- python311Packages.llama-index-embeddings-gemini.dist
+- python311Packages.llama-index-embeddings-google
+- python311Packages.llama-index-embeddings-google.dist
+- python311Packages.llama-index-embeddings-huggingface
+- python311Packages.llama-index-embeddings-huggingface.dist
+- python311Packages.llama-index-embeddings-ollama
+- python311Packages.llama-index-embeddings-ollama.dist
+- python311Packages.llama-index-embeddings-openai
+- python311Packages.llama-index-embeddings-openai.dist
+- python311Packages.llama-index-graph-stores-nebula
+- python311Packages.llama-index-graph-stores-nebula.dist
+- python311Packages.llama-index-graph-stores-neo4j
+- python311Packages.llama-index-graph-stores-neo4j.dist
+- python311Packages.llama-index-graph-stores-neptune
+- python311Packages.llama-index-graph-stores-neptune.dist
+- python311Packages.llama-index-indices-managed-llama-cloud
+- python311Packages.llama-index-indices-managed-llama-cloud.dist
+- python311Packages.llama-index-legacy
+- python311Packages.llama-index-legacy.dist
+- python311Packages.llama-index-llms-ollama
+- python311Packages.llama-index-llms-ollama.dist
+- python311Packages.llama-index-llms-openai
+- python311Packages.llama-index-llms-openai-like
+- python311Packages.llama-index-llms-openai-like.dist
+- python311Packages.llama-index-llms-openai.dist
+- python311Packages.llama-index-multi-modal-llms-openai
+- python311Packages.llama-index-multi-modal-llms-openai.dist
+- python311Packages.llama-index-program-openai
+- python311Packages.llama-index-program-openai.dist
+- python311Packages.llama-index-question-gen-openai
+- python311Packages.llama-index-question-gen-openai.dist
+- python311Packages.llama-index-readers-database
+- python311Packages.llama-index-readers-database.dist
+- python311Packages.llama-index-readers-file
+- python311Packages.llama-index-readers-file.dist
+- python311Packages.llama-index-readers-json
+- python311Packages.llama-index-readers-json.dist
+- python311Packages.llama-index-readers-llama-parse
+- python311Packages.llama-index-readers-llama-parse.dist
+- python311Packages.llama-index-readers-s3
+- python311Packages.llama-index-readers-s3.dist
+- python311Packages.llama-index-readers-twitter
+- python311Packages.llama-index-readers-twitter.dist
+- python311Packages.llama-index-readers-txtai
+- python311Packages.llama-index-readers-txtai.dist
+- python311Packages.llama-index-readers-weather
+- python311Packages.llama-index-readers-weather.dist
+- python311Packages.llama-index-vector-stores-chroma
+- python311Packages.llama-index-vector-stores-chroma.dist
+- python311Packages.llama-index-vector-stores-google
+- python311Packages.llama-index-vector-stores-google.dist
+- python311Packages.llama-index-vector-stores-postgres
+- python311Packages.llama-index-vector-stores-postgres.dist
+- python311Packages.llama-index-vector-stores-qdrant
+- python311Packages.llama-index-vector-stores-qdrant.dist
+- python311Packages.llama-index.dist
+- python311Packages.llama-parse
+- python311Packages.llama-parse.dist
+- python311Packages.open-interpreter
+- python311Packages.open-interpreter.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+- python312Packages.open-interpreter
+- python312Packages.open-interpreter.dist
+
+  114 packages built:
+
+- aider-chat
+- aider-chat.dist
+- chatblade
+- chatblade.dist
+- checkov
+- checkov.dist
+- imaginer
+- llm (python312Packages.llm)
+- llm.dist (python312Packages.llm.dist)
+- open-webui
+- open-webui.dist
+- openai (python312Packages.openai)
+- openai.dist (python312Packages.openai.dist)
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.graphrag
+- python311Packages.graphrag.dist
+- python311Packages.guidance
+- python311Packages.guidance.dist
+- python311Packages.instructor
+- python311Packages.instructor.dist
+- python311Packages.langchain
+- python311Packages.langchain-aws
+- python311Packages.langchain-aws.dist
+- python311Packages.langchain-azure-dynamic-sessions
+- python311Packages.langchain-azure-dynamic-sessions.dist
+- python311Packages.langchain-chroma
+- python311Packages.langchain-chroma.dist
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-huggingface
+- python311Packages.langchain-huggingface.dist
+- python311Packages.langchain-mongodb
+- python311Packages.langchain-mongodb.dist
+- python311Packages.langchain-ollama
+- python311Packages.langchain-ollama.dist
+- python311Packages.langchain-openai
+- python311Packages.langchain-openai.dist
+- python311Packages.langchain-standard-tests
+- python311Packages.langchain-standard-tests.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python311Packages.langgraph
+- python311Packages.langgraph-checkpoint
+- python311Packages.langgraph-checkpoint-postgres
+- python311Packages.langgraph-checkpoint-postgres.dist
+- python311Packages.langgraph-checkpoint-sqlite
+- python311Packages.langgraph-checkpoint-sqlite.dist
+- python311Packages.langgraph-checkpoint.dist
+- python311Packages.langgraph.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist
+- python311Packages.litellm
+- python311Packages.litellm.dist
+- python311Packages.llm
+- python311Packages.llm.dist
+- python311Packages.llmx
+- python311Packages.llmx.dist
+- python311Packages.openai
+- python311Packages.openai.dist
+- python312Packages.graphrag
+- python312Packages.graphrag.dist
+- python312Packages.guidance
+- python312Packages.guidance.dist
+- python312Packages.instructor
+- python312Packages.instructor.dist
+- python312Packages.langchain
+- python312Packages.langchain-aws
+- python312Packages.langchain-aws.dist
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-azure-dynamic-sessions.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-mongodb.dist
+- python312Packages.langchain-ollama
+- python312Packages.langchain-ollama.dist
+- python312Packages.langchain-openai
+- python312Packages.langchain-openai.dist
+- python312Packages.langchain-standard-tests
+- python312Packages.langchain-standard-tests.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint
+- python312Packages.langgraph-checkpoint-postgres
+- python312Packages.langgraph-checkpoint-postgres.dist
+- python312Packages.langgraph-checkpoint-sqlite
+- python312Packages.langgraph-checkpoint-sqlite.dist
+- python312Packages.langgraph-checkpoint.dist
+- python312Packages.langgraph.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- python312Packages.litellm
+- python312Packages.litellm.dist
+- python312Packages.llmx
+- python312Packages.llmx.dist
+- shell-genie
+- shell-genie.dist
+- shell-gpt
+- shell-gpt.dist
+- sploitscan
+- sploitscan.dist
+- vimPlugins.aider-nvim

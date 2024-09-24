@@ -1,34 +1,30 @@
-From: "Ailsa Sun" <135079815+ailsa-sun@users.noreply.github.com>
+From: "Ailsa Sun" <you@example.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add ailsa-sun
-Date: Tue, 24 Sep 2024 09:09:30 +0000
-Message-ID: <344165.patch.cdc116c038fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: add ailsa-sun; fixed lack of github ID
+Date: Tue, 24 Sep 2024 09:09:31 +0000
+Message-ID: <344165.patch.fad6537e1223@nixpkgs.nixlore.dev>
 In-Reply-To: <344165@nixpkgs.nixlore.dev>
 References: <344165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344165/commits/cdc116c038fe743285f9d6ff4c67cbfb7e86b855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344165/commits/fad6537e12235dfa4e8bb028e3574c0e758555ed
 X-GitHub-Login: ailsa-sun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ maintainers/maintainer-list.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 5431ce9a489d..3acc8415a746 100644
+index 3acc8415a746..2cff49005f99 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -718,6 +718,11 @@
-     githubId = 79667753;
-     keys = [ { fingerprint = "B0D7 2955 235F 6AB5 ACFA  1619 8C7F F5BB 1ADE F191"; } ];
+@@ -722,6 +722,7 @@
+     name = "Ailsa Sun";
+     email = "jjshenw@gmail.com";
+     github = "ailsa-sun";
++    githubId = 135079815;
    };
-+  ailsa-sun = {
-+    name = "Ailsa Sun";
-+    email = "jjshenw@gmail.com";
-+    github = "ailsa-sun";
-+  };
    aimpizza = {
      email = "rickomo.us@gmail.com";
-     name = "Rick Omonsky";

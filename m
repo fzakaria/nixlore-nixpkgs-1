@@ -1,29 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] materia-theme-transparent: init at 0-unstable-2024-03-22
-Date: Tue, 24 Sep 2024 03:22:11 +0000
-Message-ID: <343373.rc1772504937@nixpkgs.nixlore.dev>
-In-Reply-To: <343373@nixpkgs.nixlore.dev>
-References: <343373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: 24.11: fix taskwarrior typo
+Date: Tue, 24 Sep 2024 03:27:23 +0000
+Message-ID: <343217.merged.1727148443@nixpkgs.nixlore.dev>
+In-Reply-To: <343217@nixpkgs.nixlore.dev>
+References: <343217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343373#discussion_r1772504937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343217
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/materia-theme-transparent/default.nix b/pkgs/data/themes/materia-theme-transparent/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  sassc,
-> +  gnome-shell,
-> +  gnome-themes-extra,
-> +  gtk-engine-murrine,
-> +  gdk-pixbuf,
-> +  librsvg,
-> +}:
-> +stdenv.mkDerivation rec {
-
-```suggestion
-stdenvNoCC.mkDerivation rec {
-```
+Merged into master as f56dcfffb6cc8fabde8136b633179b7d6174c3a9.

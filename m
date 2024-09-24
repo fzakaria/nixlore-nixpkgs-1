@@ -1,101 +1,51 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/20] odoo15: update and enable tests
-Date: Tue, 24 Sep 2024 09:45:53 +0000
-Message-ID: <344173.patch.99f527374db3@nixpkgs.nixlore.dev>
-In-Reply-To: <344173@nixpkgs.nixlore.dev>
-References: <344173@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvidia-container-toolkit: add "nvidia" to services.xserver.videoDrivers
+Date: Tue, 24 Sep 2024 09:52:17 +0000
+Message-ID: <344174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344173/commits/99f527374db3157c97d1f0d84e4733b2bc0dd823
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344174
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
----
- pkgs/by-name/od/odoo15/package.nix | 53 +++++++-----------------------
- 1 file changed, 12 insertions(+), 41 deletions(-)
+This will ensure that all requirements are met when the nvidia-container-toolkit is enabled in order to generate the CDI specs for the machine.
 
-diff --git a/pkgs/by-name/od/odoo15/package.nix b/pkgs/by-name/od/odoo15/package.nix
-index 0ea859435e9e..cbedb93b2af2 100644
---- a/pkgs/by-name/od/odoo15/package.nix
-+++ b/pkgs/by-name/od/odoo15/package.nix
-@@ -1,45 +1,18 @@
--{ lib, fetchFromGitHub, fetchzip, python310, rtlcss, wkhtmltopdf
--, nixosTests }:
-+{ lib
-+, fetchFromGitHub
-+, fetchzip
-+, python310
-+, rtlcss
-+, wkhtmltopdf
-+, nixosTests
-+, odoo_version ? "15.0"
-+, odoo_release ? "20240924"
-+}:
- 
- let
-   python = python310.override {
-     self = python;
--    packageOverrides = self: super: {
--      pypdf2 = super.pypdf2.overridePythonAttrs (old: rec {
--        version = "1.28.6";
--        format = "setuptools";
--
--        src = fetchFromGitHub {
--          owner = "py-pdf";
--          repo = "pypdf";
--          rev = version;
--          fetchSubmodules = true;
--          hash = "sha256-WnRbsy/PJcotZqY9mJPLadrYqkXykOVifLIbDyNf4s4=";
--        };
--
--        nativeBuildInputs = [ ];
--
--        nativeCheckInputs = with self; [ pytestCheckHook pillow ];
--      });
--      flask = super.flask.overridePythonAttrs (old: rec {
--        version = "2.1.3";
--        src = old.src.override {
--          inherit version;
--          hash = "sha256-FZcuUBffBXXD1sCQuhaLbbkCWeYgrI1+qBOjlrrVtss=";
--        };
--      });
--      werkzeug = super.werkzeug.overridePythonAttrs (old: rec {
--        version = "2.1.2";
--        src = old.src.override {
--          inherit version;
--          hash = "sha256-HOCOgJPtZ9Y41jh5/Rujc1gX96gN42dNKT9ZhPJftuY=";
--        };
--      });
--    };
-   };
--
--  odoo_version = "15.0";
--  odoo_release = "20230816";
- in python.pkgs.buildPythonApplication rec {
-   pname = "odoo15";
-   version = "${odoo_version}.${odoo_release}";
-@@ -50,12 +23,9 @@ in python.pkgs.buildPythonApplication rec {
-   src = fetchzip {
-     url = "https://nightly.odoo.com/${odoo_version}/nightly/src/odoo_${version}.zip";
-     name = "${pname}-${version}";
--    hash = "sha256-h81JA0o44DVtl/bZ52rGQfg54TigwQcNpcMjQbi0zIQ="; # odoo
-+    hash = "sha256-v448wQdj8qMDA35wSgBt+SqeX+VfN/hvquf8K6hfleA="; # odoo
-   };
- 
--  # needs some investigation
--  doCheck = false;
--
-   makeWrapperArgs = [
-     "--prefix"
-     "PATH"
-@@ -76,6 +46,7 @@ in python.pkgs.buildPythonApplication rec {
-     jinja2
-     libsass
-     lxml
-+    lxml-html-clean
-     markupsafe
-     mock
-     num2words
+Also, if `config.virtualisation.docker.rootless.enable` is true, automatically enable the CDI feature if the Docker version > 25 for the rootless installation.
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/344174
+base-commit: d6d9755640704a5ee45c0e6b62c94b86e6cbe659

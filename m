@@ -1,15 +1,15 @@
-From: "KczBen" <KczBen@users.noreply.github.com>
+From: "plaflamme" <plaflamme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] AMD GPUs and NixOS - 'Cannot find target for triple amdgcn-- Unable to find target for this triple (no targets are registered)'.
-Date: Tue, 24 Sep 2024 13:35:00 +0000
-Message-ID: <343806.c2371296384@nixpkgs.nixlore.dev>
-In-Reply-To: <343806@nixpkgs.nixlore.dev>
-References: <343806@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: qemu
+Date: Tue, 24 Sep 2024 13:39:53 +0000
+Message-ID: <344013.c2371308438@nixpkgs.nixlore.dev>
+In-Reply-To: <344013@nixpkgs.nixlore.dev>
+References: <344013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343806#issuecomment-2371296384
-X-GitHub-Login: KczBen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344013#issuecomment-2371308438
+X-GitHub-Login: plaflamme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see a report yet for Debian, though I may just be looking in the wrong place since Mesa has lots of packages. I'll see if I can make one once I find the package that's causing the issue
+I see. I misread [this line](https://github.com/cmacrae/flakelight-darwin/blob/3e211e1cf6e4b08e1669dd96db911809c027f273/flake.nix#L12); I assumed this meant it was using whatever `flakelight` was following. I'll dig around to see how to specify its `nixpkgs` dependency. Sorry for the noise.

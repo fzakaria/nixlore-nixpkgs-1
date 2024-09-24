@@ -1,15 +1,27 @@
-From: "timothyklim" <timothyklim@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_swift_5.8_=E2=86=92_6.0?=
-Date: Tue, 24 Sep 2024 04:12:47 +0000
-Message-ID: <343877.closed.1727151167@nixpkgs.nixlore.dev>
-In-Reply-To: <343877@nixpkgs.nixlore.dev>
-References: <343877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gmt: fix build
+Date: Tue, 24 Sep 2024 04:42:56 +0000
+Message-ID: <343919.rc1772576703@nixpkgs.nixlore.dev>
+In-Reply-To: <343919.rc1771828927@nixpkgs.nixlore.dev>
+References: <343919@nixpkgs.nixlore.dev> <343919.rc1771828927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343877
-X-GitHub-Login: timothyklim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343919#discussion_r1772576703
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/gm/gmt/package.nix b/pkgs/by-name/gm/gmt/package.nix
+> @@ -0,0 +1,106 @@
+> [...]
+> +  version = "6.5.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "GenericMappingTools";
+> +    repo = "gmt";
+> +    rev = "refs/tags/${finalAttrs.version}";
+> +    hash = "sha256-KKIYhljCtk9t9CuvTLsSGvUkUwazWTm9ymBB3wLwSoI=";
+> +  };
+
+Are you sure it is int or long long?

@@ -1,18 +1,17 @@
-From: "mrgiles" <mrgiles@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: podman-remote
-Date: Mon, 23 Sep 2024 22:13:41 +0000
-Message-ID: <335021.c2369617846@nixpkgs.nixlore.dev>
-In-Reply-To: <335021@nixpkgs.nixlore.dev>
-References: <335021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] reSnap: init at 2.5.2
+Date: Tue, 24 Sep 2024 05:02:04 +0000
+Message-ID: <334700.c2370161905@nixpkgs.nixlore.dev>
+In-Reply-To: <334700@nixpkgs.nixlore.dev>
+References: <334700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335021#issuecomment-2369617846
-X-GitHub-Login: mrgiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334700#issuecomment-2370161905
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It doesn't seem necessary to install podman-remote for your use case. 
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-See the following statement in the [Podman Docs](https://github.com/containers/podman/blob/main/docs/tutorials/remote_client.md#client-machine): 
-_If you already have Podman installed, you do not need to install podman-remote._
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4607

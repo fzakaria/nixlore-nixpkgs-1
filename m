@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-dcgm-exporter: 3.2.5-3.1.7 -> 3.3.0-3.2.0
-Date: Wed, 11 Sep 2024 17:17:50 +0000
-Message-ID: <275098.closed.1726075070@nixpkgs.nixlore.dev>
-In-Reply-To: <275098@nixpkgs.nixlore.dev>
-References: <275098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel: add relro to the list of disabled hardening flags
+Date: Tue, 24 Sep 2024 03:30:39 +0000
+Message-ID: <275442.c2370039696@nixpkgs.nixlore.dev>
+In-Reply-To: <275442@nixpkgs.nixlore.dev>
+References: <275442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275098
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275442#issuecomment-2370039696
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Why was this closed?

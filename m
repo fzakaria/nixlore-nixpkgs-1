@@ -1,19 +1,21 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Sytten" <Sytten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: Caido
-Date: Tue, 24 Sep 2024 19:51:49 +0000
-Message-ID: <267005.c2372243646@nixpkgs.nixlore.dev>
+Date: Tue, 24 Sep 2024 20:57:30 +0000
+Message-ID: <267005.c2372373400@nixpkgs.nixlore.dev>
 In-Reply-To: <267005@nixpkgs.nixlore.dev>
 References: <267005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267005#issuecomment-2372243646
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267005#issuecomment-2372373400
+X-GitHub-Login: Sytten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package is marked as "x64_64-linux"-only here:
+I think we have two packages now, I have not followed to much. What is currently possible from our side:
+- Desktop: Linux (x86_64), MacOS (x86_64, aarch64)
+- CLI: Linux (x86_64, aarch64), MacOS (x86_64, aarch64)
 
-https://github.com/NixOS/nixpkgs/blob/ac35e3b0e0d81c433012534bc213d4cf44da4fd7/pkgs/by-name/ca/caido/package.nix#L73
+We will add the desktop aarch64 build next release. We also have an official doc for integrations: https://docs.caido.io/concepts/internals/download.html
 
-You can try building it on aarch64-darwin and if it works (or you can fix it), extend the `platforms` argument there.
+We switched our download URLs + API to something officially supported.

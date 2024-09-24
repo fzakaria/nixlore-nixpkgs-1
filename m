@@ -1,15 +1,27 @@
 From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwlb: init at 0-unstable-2024-05-16
-Date: Tue, 24 Sep 2024 08:51:52 +0000
-Message-ID: <341168.c2370665736@nixpkgs.nixlore.dev>
-In-Reply-To: <341168@nixpkgs.nixlore.dev>
-References: <341168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] benzene: init at 0-unstable-2022-12-18
+Date: Tue, 24 Sep 2024 09:03:56 +0000
+Message-ID: <341090.rc1772953624@nixpkgs.nixlore.dev>
+In-Reply-To: <341090.rc1770744250@nixpkgs.nixlore.dev>
+References: <341090@nixpkgs.nixlore.dev> <341090.rc1770744250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341168#issuecomment-2370665736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341090#discussion_r1772953624
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kirillrdy Done.
+> diff --git a/pkgs/by-name/be/benzene/package.nix b/pkgs/by-name/be/benzene/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    cp src/wolve/wolve $out/bin/wolve
+> +    cp -r ../share $out/share/
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    description = "Software for playing and solving the game of Hex";
+> +    homepage = "https://github.com/cgao3/benzene-vanilla-cmake";
+
+That's OK.

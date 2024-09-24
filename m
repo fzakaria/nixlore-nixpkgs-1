@@ -1,27 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gmt: fix build
-Date: Tue, 24 Sep 2024 15:17:30 +0000
-Message-ID: <343919.rc1773574532@nixpkgs.nixlore.dev>
-In-Reply-To: <343919.rc1773556399@nixpkgs.nixlore.dev>
-References: <343919@nixpkgs.nixlore.dev> <343919.rc1773556399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] activemq: 6.1.2 -> 6.1.3
+Date: Tue, 24 Sep 2024 15:19:11 +0000
+Message-ID: <343794.c2371612213@nixpkgs.nixlore.dev>
+In-Reply-To: <343794@nixpkgs.nixlore.dev>
+References: <343794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343919#discussion_r1773574532
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343794#issuecomment-2371612213
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gm/gmt/package.nix b/pkgs/by-name/gm/gmt/package.nix
-> @@ -0,0 +1,109 @@
-> [...]
-> +
-> +  env = {
-> +    NIX_LDFLAGS = "-lxml2 -L${lib.getLib (libxml2.override { enableHttp = true; })}/lib";
-> +    NIX_CFLAGS_COMPILE =
-> +      lib.optionalString stdenv.cc.isClang "-Wno-implicit-function-declaration "
-> +      + lib.optionalString (
-> +        stdenv.isDarwin && lib.versionOlder darwin.apple_sdk.MacOSX-SDK.version "13.3"
-> +      ) "-D__LAPACK_int=int";
+Result of `nixpkgs-review pr 343794` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Note that `overrideSDK` won’t be supported for newer SDKs in the rework and `darwin.apple_sdk` will be a temporary compatibility shim, so this is going to be `false` forever. The correct thing to do will be to just add `apple-sdk_13` to `buildInputs` once the rework is merged.
+  1 package built:
+
+- activemq

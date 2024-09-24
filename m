@@ -1,20 +1,17 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usage: init at 0.3.1
-Date: Tue, 24 Sep 2024 11:59:55 +0000
-Message-ID: <343947.r2325013567@nixpkgs.nixlore.dev>
-In-Reply-To: <343947@nixpkgs.nixlore.dev>
-References: <343947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avro-c: 1.11.3 -> 1.12.0
+Date: Tue, 24 Sep 2024 12:01:54 +0000
+Message-ID: <344041.r2325019033@nixpkgs.nixlore.dev>
+In-Reply-To: <344041@nixpkgs.nixlore.dev>
+References: <344041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343947#pullrequestreview-2325013567
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344041#pullrequestreview-2325019033
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Seems to work :)
-Aarch64 darwin confirmed
-
-Reviewed-by: viraptor <viraptor@users.noreply.github.com>
+Reviewed-by: lblasc <lblasc@users.noreply.github.com>

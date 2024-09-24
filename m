@@ -1,28 +1,24 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFC: "Official" Compilers Team
-Date: Tue, 24 Sep 2024 17:05:05 +0000
-Message-ID: <344078.c2371851174@nixpkgs.nixlore.dev>
-In-Reply-To: <344078@nixpkgs.nixlore.dev>
-References: <344078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.types: attrsWith named placeholder
+Date: Tue, 24 Sep 2024 17:06:49 +0000
+Message-ID: <344216.c2371854211@nixpkgs.nixlore.dev>
+In-Reply-To: <344216@nixpkgs.nixlore.dev>
+References: <344216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344078#issuecomment-2371851174
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344216#issuecomment-2371854211
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [Matrix invite](https://matrix.to/#/!kxOJEqURGkuOHTRRQB:matrix.org?via=matrix.org&via=tchncs.de&via=nixos.org), it's fairly active.
+> Apart from that everything should behave the same.
 
-Thanks!  At a glance that seems to be mostly discussion of llvm/gcc stuff?  I'm sure that's a subject that needs a forum, since nixpkgs abstracts the compiler in `stdenv`, and there are a lot of tricky details.
+Seems like a wasted opportunity actually. The type could accept a function from name to type so you really have a name, that you can even feed into the submodule specialArgs using a different name name, etc.
 
-I think what @Mic92 suggested covers this pretty well:
-> I also think the scope of a compiler team is set a bit too broad. I would say an stdenv team is better (gcc, clang, binutils, cc-wrapper).
+Anyway, I guess what I'm getting at is that the attrs types should be factored into a single more capable function, because this property is not mutually exclusive with the other property about laziness (`attrsOf`/`lazyAttrsOf`).
 
-So it would be specifically for stdenv+CC stuff. 
+See also
+- https://github.com/NixOS/nixpkgs/issues/295872
 
-Maybe it would also be useful to have a forum/team for:
-
-`stdenvNoCC` -> language-agnostic stdenv stuff, build-support, etc.
-
-Assuming there isn't one already.
+I'll add that to the description as well, because this would close that.

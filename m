@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] traefik: 3.0.4 -> 3.1.0
-Date: Tue, 24 Sep 2024 14:04:14 +0000
-Message-ID: <344222.patch.ee5154414f18@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] traefik: 3.1.0 -> 3.1.1
+Date: Tue, 24 Sep 2024 14:04:15 +0000
+Message-ID: <344222.patch.498d121bf472@nixpkgs.nixlore.dev>
 In-Reply-To: <344222@nixpkgs.nixlore.dev>
 References: <344222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344222/commits/ee5154414f18ee7c23354dd6d59a3454928a215f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344222/commits/498d121bf472e7e424f61ecc01ec9a3941680d24
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,26 +17,26 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/servers/traefik/default.nix b/pkgs/servers/traefik/default.nix
-index b778ad455c5f..6953213b7762 100644
+index 6953213b7762..7c81f09c087b 100644
 --- a/pkgs/servers/traefik/default.nix
 +++ b/pkgs/servers/traefik/default.nix
 @@ -2,16 +2,16 @@
  
  buildGoModule rec {
    pname = "traefik";
--  version = "3.0.4";
-+  version = "3.1.0";
+-  version = "3.1.0";
++  version = "3.1.1";
  
    # Archive with static assets for webui
    src = fetchzip {
      url = "https://github.com/traefik/traefik/releases/download/v${version}/traefik-v${version}.src.tar.gz";
--    hash = "sha256-9dxg9UL6wkoIs2ql+pLHzd2z+w83vzXYN6zRRLtIegQ=";
-+    hash = "sha256-DSGWpTshVj8GkDQBK+XasgcNhdvIzwhjefVCQfbxAf0=";
+-    hash = "sha256-DSGWpTshVj8GkDQBK+XasgcNhdvIzwhjefVCQfbxAf0=";
++    hash = "sha256-+OLjR46I2cPVdtrFYQsWNGhibYhc+T6PiR9NAoq2/1Y=";
      stripRoot = false;
    };
  
--  vendorHash = "sha256-4zI4OL4UlaaefxRPQoUtjyn9M8yfuYOBOyYh6vTnMJg=";
-+  vendorHash = "sha256-L2vjfrtx2lJjfJZlH5c1l4Aefa+iryAYay3aC5/pHas=";
+-  vendorHash = "sha256-L2vjfrtx2lJjfJZlH5c1l4Aefa+iryAYay3aC5/pHas=";
++  vendorHash = "sha256-XmRIrPHI0YOUqUP/dynlM4OlaOL0kuoKoX3SWAo3L64=";
  
    subPackages = [ "cmd/traefik" ];
  

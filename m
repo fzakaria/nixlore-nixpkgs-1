@@ -1,17 +1,19 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zed-editor: rename zed binary to zeditor, change pname to zed-editor
-Date: Tue, 24 Sep 2024 12:46:08 +0000
-Message-ID: <344193.r2325140945@nixpkgs.nixlore.dev>
-In-Reply-To: <344193@nixpkgs.nixlore.dev>
-References: <344193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] odoo: fix tests and update
+Date: Tue, 24 Sep 2024 12:46:30 +0000
+Message-ID: <344173.c2371174164@nixpkgs.nixlore.dev>
+In-Reply-To: <344173@nixpkgs.nixlore.dev>
+References: <344173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344193#pullrequestreview-2325140945
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344173#issuecomment-2371174164
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > Can we put the aiohttp, flake8, and pyflakes changes in a separate PR?
+> 
+> odoo test requires these to pass, how does having these in a separate pr help?
 
-Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
+How so? The packages build just fine on master.

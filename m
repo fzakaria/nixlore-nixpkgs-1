@@ -1,37 +1,27 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NVIDIA proprietary drivers fail on Wayland with the latest Linux kernel in NixOS unstable (24.11)
-Date: Tue, 24 Sep 2024 11:28:31 +0000
-Message-ID: <343774.c2370998157@nixpkgs.nixlore.dev>
-In-Reply-To: <343774@nixpkgs.nixlore.dev>
-References: <343774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11: install libraries with correct sonames
+Date: Tue, 24 Sep 2024 11:30:53 +0000
+Message-ID: <343706.rc1773162542@nixpkgs.nixlore.dev>
+In-Reply-To: <343706.patch.6663591207ae@nixpkgs.nixlore.dev>
+References: <343706@nixpkgs.nixlore.dev> <343706.patch.6663591207ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343774#issuecomment-2370998157
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343706#discussion_r1773162542
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Same issue here, I found workaround trick [here](https://bbs.archlinux.org/viewtopic.php?id=299450).
-> 
-> I'd like to try this trick, but I am a beginner with NixOS, and I don't know how to apply patches to the open kernel module.
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/builder.sh b/pkgs/os-specific/linux/nvidia-x11/builder.sh
+> @@ -185,20 +185,27 @@ installPhase() {
+> [...]
+> +      # Also, the symlink chain must be libfoo.so -> libfoo.so.1 -> libfoo.so.123.45,
+> +      # or ldconfig will explode.
+> +      # See: https://github.com/bminor/glibc/blob/6f3f6c506cdaf981a4374f1f12863b98ac7fea1a/elf/ldconfig.c#L854-L877
+> +
+> +      libbase=$(basename "$libname")
+> +      libdir=$(dirname "$libname")
+> +      soname=$(patchelf --print-soname "$libname")
+> +      unversioned=${libbase/\.so\.[0-9\.]*/.so}
 
-I created a patch using the following commands from [the pull request submitted by leigh123linux](https://github.com/NVIDIA/open-gpu-kernel-modules/pull/692): 
-
-```bash
-git clone https://github.com/leigh123linux/open-gpu-kernel-modules.git -b 611_drm_change 
-cd open-gpu-kernel-modules 
-git diff HEAD^1 > kernel-modules.patch
-```
-
-Then I applied the patch with the following settings:
-
-```nix
-hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.beta.overrideAttrs {
-  open = config.boot.kernelPackages.nvidiaPackages.beta.open.overrideAttrs {
-    patches = [ ./kernel-modules.patch ];
-  };
-};
-```
-
-This change did not have any effect; SDDM still does not work properly.
+Nitpick: `"$(...)"`

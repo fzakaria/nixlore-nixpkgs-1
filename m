@@ -1,15 +1,20 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] koboldcpp: 1.74 -> 1.75.2
-Date: Tue, 24 Sep 2024 13:29:27 +0000
-Message-ID: <344052.merged.1727184567@nixpkgs.nixlore.dev>
-In-Reply-To: <344052@nixpkgs.nixlore.dev>
-References: <344052@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: qemu
+Date: Tue, 24 Sep 2024 13:31:48 +0000
+Message-ID: <344013.c2371288192@nixpkgs.nixlore.dev>
+In-Reply-To: <344013@nixpkgs.nixlore.dev>
+References: <344013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344052
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344013#issuecomment-2371288192
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 48c3030083c46042584531bc9d931020f1975677.
+>   flakelight-darwin.url = "github:cmacrae/flakelight-darwin";
+
+This does not have `follows` and uses nixpkgs from 3 weeks ago (around the time that `qemu` build failure happened):
+https://github.com/cmacrae/flakelight-darwin/blob/3e211e1cf6e4b08e1669dd96db911809c027f273/flake.lock#L48
+But after looking, it seems to take `nixpkgs` in some other input there.
+You probably want `follows` there with something that uses your pinned nixpkgs (`nix-darwin` and `flakelight` ?)

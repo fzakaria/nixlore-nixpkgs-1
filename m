@@ -1,15 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/piped: init module
-Date: Wed, 18 Sep 2024 08:00:19 +0000
-Message-ID: <317817.r2311896717@nixpkgs.nixlore.dev>
-In-Reply-To: <317817@nixpkgs.nixlore.dev>
-References: <317817@nixpkgs.nixlore.dev>
+Subject: Re: libreoffice: trying to open the help crashes the application
+Date: Tue, 24 Sep 2024 15:31:09 +0000
+Message-ID: <318018.c2371643446@nixpkgs.nixlore.dev>
+In-Reply-To: <318018@nixpkgs.nixlore.dev>
+References: <318018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317817#pullrequestreview-2311896717
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318018#issuecomment-2371643446
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have some feedback, though the merge conflict also needs to be addressed
+I'm also affected. Ping to current maintainer @7c6f434c. Any workarounds?

@@ -1,15 +1,15 @@
-From: "aos" <aos@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.llm-claude-3: init at v0.4
-Date: Tue, 24 Sep 2024 02:01:29 +0000
-Message-ID: <327800.c2369958804@nixpkgs.nixlore.dev>
-In-Reply-To: <327800@nixpkgs.nixlore.dev>
-References: <327800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] nixos/sssd: fix KCM to use new krb5 settings
+Date: Tue, 24 Sep 2024 14:32:51 +0000
+Message-ID: <327930.merged.1727188371@nixpkgs.nixlore.dev>
+In-Reply-To: <327930@nixpkgs.nixlore.dev>
+References: <327930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327800#issuecomment-2369958804
-X-GitHub-Login: aos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327930
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey y'all - looks like this package has stalled. Is there anything I can do to move it forward? I've been using a copy of this PR in my config and it works. Lemme know if I can help in anyway
+Merged into release-24.05 as 830f6d4a19da969ffacdfa4a9d74f5da2368689a.

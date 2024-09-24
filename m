@@ -1,29 +1,17 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add package sm64coopdx
-Date: Tue, 24 Sep 2024 23:01:16 +0000
-Message-ID: <344305.rc1774190080@nixpkgs.nixlore.dev>
-In-Reply-To: <344305.patch.6ddf796d4c6a@nixpkgs.nixlore.dev>
-References: <344305@nixpkgs.nixlore.dev> <344305.patch.6ddf796d4c6a@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nixosTests.influxdb2
+Date: Tue, 24 Sep 2024 23:01:49 +0000
+Message-ID: <344229.c2372536498@nixpkgs.nixlore.dev>
+In-Reply-To: <344229@nixpkgs.nixlore.dev>
+References: <344229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344305#discussion_r1774190080
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344229#issuecomment-2372536498
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sm/sm64coopdx/package.nix b/pkgs/by-name/sm/sm64coopdx/package.nix
-> @@ -0,0 +1,130 @@
-> [...]
-> +    destination = "/include/libc.h";
-> +  };
-> +  baserom = sm64baserom.override {
-> +    region = "us";
-> +    showRegionMessage = false;
-> +  };
-> +  pname = "sm64coopdx";
-> +  version = "1.0.3";
+Looks good to me. I have an idea how to fix the flakyness, since I encountered something similar in kanidm recently. ~~I'll make a separate PR for that.~~
 
-unless there's some benefit in being generic, it's easier to read the package if you just inline `sm64coopdx` instead of making it variable.
-
-for `version`, you can either change `stdenv.mkDerivation { ... }` to `stdenv.mkDerivation (finalAttrs: { version = "1.0.3"; ... })` and refer to `finalAttrs.version`, or use `stdenv.mkDerivation rec { version = "1.0.3"; ... }`.
+Actually, you can just try to delete the whole `if ! kill -0 ...` block. I originally added this to speed up stopping in case of an early failure but found this to be the problem in kanidm too. There seems to be some kind of data race in systemd service creation where the main pid is not yet allocated (although it somehow must be known already...) while the post start script already runs. I can't explain the problem but we don't need that block so taking this out should resolve it.

@@ -1,34 +1,21 @@
-From: "cfhammill" <christopher.hammill@unityhealth.to>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openai-triton: fix stubs path
-Date: Tue, 24 Sep 2024 17:49:17 +0000
-Message-ID: <344259.patch.9b0f1c2ced19@nixpkgs.nixlore.dev>
-In-Reply-To: <344259@nixpkgs.nixlore.dev>
-References: <344259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexusmods-app: add a warning about its experimental state
+Date: Tue, 24 Sep 2024 17:51:04 +0000
+Message-ID: <344251.c2371936515@nixpkgs.nixlore.dev>
+In-Reply-To: <344251@nixpkgs.nixlore.dev>
+References: <344251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344259/commits/9b0f1c2ced1949ff64d45363162d5dfcfc3ba9d2
-X-GitHub-Login: cfhammill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344251#issuecomment-2371936515
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was unable to get flash-attn to test clean because triton
-couldn't find cuda. The previous path does not exist any longer
-so needed to be moved.
----
- pkgs/development/python-modules/triton/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This is a shitty situation, but I think maybe it's best to just let it behave the way it does upstream.
 
-diff --git a/pkgs/development/python-modules/triton/default.nix b/pkgs/development/python-modules/triton/default.nix
-index 98585b850e91..654e131034a9 100644
---- a/pkgs/development/python-modules/triton/default.nix
-+++ b/pkgs/development/python-modules/triton/default.nix
-@@ -70,7 +70,7 @@ buildPythonPackage rec {
-           new = [
-             "-lcuda"
-             "-L${addDriverRunpath.driverLink}"
--            "-L${cudaPackages.cuda_cudart}/lib/stubs/"
-+            "-L${cudaPackages.cuda_cudart.stubs}/lib/"
-           ];
-         in
-         {
+https://nexus-mods.github.io/NexusMods.App/users/Uninstall/
+
+What happens if you take their advice and do `NexusMods.App uninstall-app`?
+
+Sorry, I just realised you mentioned that in your warning message.  I assume it works then?  If so, I think the upstream docs explain the problem in a suitable way for nixpkgs users...

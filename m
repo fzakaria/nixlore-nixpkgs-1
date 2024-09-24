@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "liyangau" <liyangau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.aioitertools: 0.11.0 -> 0.12.0
-Date: Tue, 24 Sep 2024 06:52:18 +0000
-Message-ID: <342016.merged.1727160738@nixpkgs.nixlore.dev>
-In-Reply-To: <342016@nixpkgs.nixlore.dev>
-References: <342016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deck: 1.39.6 -> 1.40.1
+Date: Tue, 24 Sep 2024 07:28:46 +0000
+Message-ID: <341935.c2370413870@nixpkgs.nixlore.dev>
+In-Reply-To: <341935@nixpkgs.nixlore.dev>
+References: <341935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342016
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341935#issuecomment-2370413870
+X-GitHub-Login: liyangau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9eb05103a8bfa81a22c70ed5c2663887edebfe10.
+@NixOS/nixpkgs-merge-bot merge

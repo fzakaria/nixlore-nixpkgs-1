@@ -1,25 +1,25 @@
-From: "sbancuz" <sbancuz@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Cairo with gl support
-Date: Tue, 24 Sep 2024 09:13:39 +0000
-Message-ID: <344166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: add ailsa-sun
+Date: Tue, 24 Sep 2024 09:14:48 +0000
+Message-ID: <344165.rc1772969991@nixpkgs.nixlore.dev>
+In-Reply-To: <344165.patch.fad6537e1223@nixpkgs.nixlore.dev>
+References: <344165@nixpkgs.nixlore.dev> <344165.patch.fad6537e1223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344166
-X-GitHub-Login: sbancuz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344165#discussion_r1772969991
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -718,6 +718,11 @@
+>      githubId = 79667753;
+>      keys = [ { fingerprint = "B0D7 2955 235F 6AB5 ACFA  1619 8C7F F5BB 1ADE F191"; } ];
+>    };
+> +  ailsa-sun = {
+> +    name = "Ailsa Sun";
+> +    email = "jjshenw@gmail.com";
+> +    github = "ailsa-sun";
 
-Currently it doesn't seem that cairo has any gl/glx/egl support in the package. Looking at the configure.ac of the project it seems disabled by default.
-
-**Metadata**
-
-* homepage URL:https://www.cairographics.org/
-* source URL:https://github.com/msteinert/cairo
-* license: lgpl-2.1
-* platforms: unix, linux, darwin,windows
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/344166
+missing `githubId` (Your id is `135079815`, see https://api.github.com/users/ailsa-sun)

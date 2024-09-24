@@ -1,30 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alive2: init at 0-unstable-2024-09-23
-Date: Tue, 24 Sep 2024 02:46:43 +0000
-Message-ID: <341643.rc1772486598@nixpkgs.nixlore.dev>
-In-Reply-To: <341643.patch.f0961222c906@nixpkgs.nixlore.dev>
-References: <341643@nixpkgs.nixlore.dev> <341643.patch.f0961222c906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] modules/noneGraphicalOverlay: rename from noXlibs to reduce confusion
+Date: Tue, 24 Sep 2024 05:06:40 +0000
+Message-ID: <341909.r2324051325@nixpkgs.nixlore.dev>
+In-Reply-To: <341909@nixpkgs.nixlore.dev>
+References: <341909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341643#discussion_r1772486598
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341909#pullrequestreview-2324051325
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/alive2/package.nix b/pkgs/by-name/al/alive2/package.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +  '';
-> +
-> +  meta = {
-> +    description = "Automatic verification of LLVM optimizations";
-> +    homepage = "https://github.com/AliveToolkit/alive2";
-> +    license = lib.licenses.mit;
-> +    platforms = lib.platforms.all;
-> +    maintainers = with lib.maintainers; [ shogo ];
+Approved.
 
-```suggestion
-    maintainers = with lib.maintainers; [ shogo ];
-    mainProgram = "alive";
-```
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>

@@ -1,30 +1,31 @@
-From: "Thom Cameron" <thomcm@proton.me>
+From: "loicreynier" <loicreynier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Run nixfmt
-Date: Tue, 24 Sep 2024 12:58:17 +0000
-Message-ID: <344207.patch.6e3ebddc7cc5@nixpkgs.nixlore.dev>
-In-Reply-To: <344207@nixpkgs.nixlore.dev>
-References: <344207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yudit: init at 3.1.0
+Date: Tue, 24 Sep 2024 12:58:28 +0000
+Message-ID: <344189.rc1773296736@nixpkgs.nixlore.dev>
+In-Reply-To: <344189.patch.e7baca71a74e@nixpkgs.nixlore.dev>
+References: <344189@nixpkgs.nixlore.dev> <344189.patch.e7baca71a74e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344207/commits/6e3ebddc7cc531f775568f5d9274b628ee3ac8ac
-X-GitHub-Login: thom-cameron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344189#discussion_r1773296736
+X-GitHub-Login: loicreynier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/is/isw/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/yu/yudit/package.nix b/pkgs/by-name/yu/yudit/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +
+> +  buildInputs = [
+> +    xorg.libX11
+> +  ];
+> +
+> +  meta = {
+> +    description = "a free Unicode plain-text editor for Unix-like systems";
+> +    homepage = "https://www.yudit.org/";
 
-diff --git a/pkgs/by-name/is/isw/default.nix b/pkgs/by-name/is/isw/default.nix
-index 5665794d3024..5a071899ce7b 100644
---- a/pkgs/by-name/is/isw/default.nix
-+++ b/pkgs/by-name/is/isw/default.nix
-@@ -20,6 +20,6 @@ rustPlatform.buildRustPackage rec {
-     description = "a simple terminal stopwatch application";
-     homepage = "https://gitlab.com/thom-cameron/isw";
-     license = licenses.gpl3Only;
--    maintainers = with maintainers; [thom-cameron];
-+    maintainers = with maintainers; [ thom-cameron ];
-   };
- }
+```suggestion
+    homepage = "https://www.yudit.org/";
+    changelog = "https://www.yudit.org/download/CHANGELOG.TXT";
+    mainProgram = "yudit";
+```

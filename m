@@ -1,52 +1,34 @@
-From: "cfhammill" <cfhammill@users.noreply.github.com>
+From: "cfhammill" <christopher.hammill@unityhealth.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openai-triton: fix stubs path
-Date: Tue, 24 Sep 2024 17:49:16 +0000
-Message-ID: <344259@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openai-triton: fix stubs path
+Date: Tue, 24 Sep 2024 17:49:17 +0000
+Message-ID: <344259.patch.9b0f1c2ced19@nixpkgs.nixlore.dev>
+In-Reply-To: <344259@nixpkgs.nixlore.dev>
+References: <344259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344259/commits/9b0f1c2ced1949ff64d45363162d5dfcfc3ba9d2
 X-GitHub-Login: cfhammill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was unable to get flash-attn to test clean because triton couldn't find cuda. The previous path does not exist any longer so needed to be moved.
-
-## Description of changes
-
-changes a lib path flag for triton.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-@SomeoneSerge @Madouura
+I was unable to get flash-attn to test clean because triton
+couldn't find cuda. The previous path does not exist any longer
+so needed to be moved.
 ---
+ pkgs/development/python-modules/triton/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344259
-base-commit: ae8a436bc79e20e05d16f4df99aae01527602f0f
+diff --git a/pkgs/development/python-modules/triton/default.nix b/pkgs/development/python-modules/triton/default.nix
+index 98585b850e91..654e131034a9 100644
+--- a/pkgs/development/python-modules/triton/default.nix
++++ b/pkgs/development/python-modules/triton/default.nix
+@@ -70,7 +70,7 @@ buildPythonPackage rec {
+           new = [
+             "-lcuda"
+             "-L${addDriverRunpath.driverLink}"
+-            "-L${cudaPackages.cuda_cudart}/lib/stubs/"
++            "-L${cudaPackages.cuda_cudart.stubs}/lib/"
+           ];
+         in
+         {

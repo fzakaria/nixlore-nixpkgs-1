@@ -1,99 +1,49 @@
-From: "Boldi Koller" <boldi.koller@wtss.eu>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dbvisualizer: init at 24.2.4
-Date: Tue, 24 Sep 2024 14:38:36 +0000
-Message-ID: <344225.patch.2bd8a88ea5b7@nixpkgs.nixlore.dev>
-In-Reply-To: <344225@nixpkgs.nixlore.dev>
-References: <344225@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] usb-modeswitch: set `mainProgram`
+Date: Tue, 24 Sep 2024 14:39:02 +0000
+Message-ID: <344226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344225/commits/2bd8a88ea5b78b1bced95a926b3f056b821c092c
-X-GitHub-Login: boldikoller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344226
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/db/dbvisualizer/package.nix | 74 ++++++++++++++++++++++++
- 1 file changed, 74 insertions(+)
- create mode 100644 pkgs/by-name/db/dbvisualizer/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/db/dbvisualizer/package.nix b/pkgs/by-name/db/dbvisualizer/package.nix
-new file mode 100644
-index 000000000000..e18ef962aaa8
---- /dev/null
-+++ b/pkgs/by-name/db/dbvisualizer/package.nix
-@@ -0,0 +1,74 @@
-+{
-+  lib,
-+  copyDesktopItems,
-+  fetchurl,
-+  makeDesktopItem,
-+  makeWrapper,
-+  openjdk17,
-+  stdenv,
-+}:
-+
-+let
-+  pname = "dbvisualizer";
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  inherit pname;
-+  version = "24.2.4";
-+
-+  src =
-+    let
-+      underscoreVersion = builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version;
-+    in
-+    fetchurl {
-+      url = "https://www.dbvis.com/product_download/dbvis-${finalAttrs.version}/media/dbvis_linux_${underscoreVersion}.tar.gz";
-+      hash = "sha256-vZm8rLkNpnWbKFrH/Q7yMhVhq+zfb0I00hJNT6JaPrw=";
-+    };
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    copyDesktopItems
-+    makeWrapper
-+  ];
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = pname;
-+      desktopName = "DB Visualizer";
-+      tryExec = "dbvis";
-+      exec = "dbvis";
-+      icon = "dbvisualizer";
-+      categories = [ "Development" ];
-+      terminal = false;
-+      keywords = [
-+        "Database"
-+        "SQL"
-+      ];
-+    })
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin
-+    cp -a . $out
-+
-+    mkdir -p $out/share/icons/hicolor/128x128/apps
-+    ln -s $out/resources/images/tool/dbvis-icon128x128.png \
-+      $out/share/icons/hicolor/128x128/apps/dbvisualizer.png
-+
-+    ln -s $out/dbvis $out/bin/
-+    wrapProgram $out/bin/dbvis --set INSTALL4J_JAVA_HOME ${openjdk17}
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "The universal database tool";
-+    homepage = "https://www.dbvis.com/";
-+    maintainers = with lib.maintainers; [ boldikoller ];
-+    license = lib.licenses.unfree;
-+    mainProgram = "dbvis";
-+    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+  };
-+})
+This sets a default `mainProgram`, since the actual binary is called `usb_modeswitch`, this is required for e.g. `nix run`.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/344226
+base-commit: 33e735b40ef344ac246c93462684fc8c927434dd

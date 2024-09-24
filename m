@@ -1,18 +1,15 @@
-From: "NiklasVousten" <NiklasVousten@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Adding crab hole
-Date: Tue, 24 Sep 2024 14:12:59 +0000
-Message-ID: <341598.c2371424618@nixpkgs.nixlore.dev>
-In-Reply-To: <341598@nixpkgs.nixlore.dev>
-References: <341598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-memory-allocator: Apply fix to allow specifying version constraints on CMake module
+Date: Tue, 24 Sep 2024 20:22:25 +0000
+Message-ID: <341851.merged.1727209345@nixpkgs.nixlore.dev>
+In-Reply-To: <341851@nixpkgs.nixlore.dev>
+References: <341851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341598#issuecomment-2371424618
-X-GitHub-Login: NiklasVousten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341851
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Documentation is now in a separate file.
-I had to add the user and group again due to permission issues with certificates.
-
-Should I add you as coauthor, because I used a lot of your suggestions?
+Merged into master as 54eba24b87df0b0599bb56c1c83e36a4b516418c.

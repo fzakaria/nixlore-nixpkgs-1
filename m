@@ -1,17 +1,15 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] luaPackages, vimPlugins: update on 2024-09-24
-Date: Tue, 24 Sep 2024 16:39:39 +0000
-Message-ID: <343814.r2325828304@nixpkgs.nixlore.dev>
-In-Reply-To: <343814@nixpkgs.nixlore.dev>
-References: <343814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/iptsd: Touch was renamed to Touchscreen in v3
+Date: Tue, 24 Sep 2024 16:59:14 +0000
+Message-ID: <344036.merged.1727197154@nixpkgs.nixlore.dev>
+In-Reply-To: <344036@nixpkgs.nixlore.dev>
+References: <344036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343814#pullrequestreview-2325828304
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344036
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>
+Merged into master as eb28b94bd14835836b539bc3854a6abf929876d4.

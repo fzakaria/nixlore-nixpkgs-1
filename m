@@ -1,51 +1,46 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/zfs: remove incorrect conditional use of spl kmod; remove `with`s
-Date: Tue, 24 Sep 2024 18:51:15 +0000
-Message-ID: <344271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/zfs: remove incorrect conditional use of spl kmod
+Date: Tue, 24 Sep 2024 18:51:16 +0000
+Message-ID: <344271.patch.06ed2c46fb92@nixpkgs.nixlore.dev>
+In-Reply-To: <344271@nixpkgs.nixlore.dev>
+References: <344271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344271/commits/06ed2c46fb92ef241c90e374cd10782690ec3b8d
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-See individual commits.
-
-## Things done
-
-`nix-build -A nixosTests.zfs` on x86_64-linux.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This was incorrectly getting `lib.version` which is e.g.
+`"24.11pre-git"`, but should have been the ZFS package version. However,
+the condition, at least per the comment, is reversed and should be
+instead `versionOlder cfgZfs.package.version "2.2.0"`. However, the
+entire premise seems to be incorrect, as ZFS 2.2.6 includes the spl
+module. Since the previous condition here was effectively always true,
+it would initially seem the best move is to remove the conditional
+altogether and always include the spl kmod. However, going back to
+4360a87c45f69f7444c7b87546705de7fbc8681f where this condition was added,
+the intent appears to be that spl was no longer needed here in
+the-pre-release ZFS (long since in all supported versions), due to it
+being merged into ZFS mainline. Given that intent and that our boot
+tests on all versions succeed without including it in the initrd, remove
+it.
 ---
+ nixos/modules/tasks/filesystems/zfs.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344271
-base-commit: 1174fd6678cac8f036b202d300e6449f3eea2027
+diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+index 1bcfd6ccba93..294e2e100ef4 100644
+--- a/nixos/modules/tasks/filesystems/zfs.nix
++++ b/nixos/modules/tasks/filesystems/zfs.nix
+@@ -592,8 +592,7 @@ in
+       };
+ 
+       boot.initrd = mkIf inInitrd {
+-        # spl has been removed in ≥ 2.2.0.
+-        kernelModules = [ "zfs" ] ++ lib.optional (lib.versionOlder "2.2.0" version) "spl";
++        kernelModules = [ "zfs" ];
+         extraUtilsCommands =
+           mkIf (!config.boot.initrd.systemd.enable) ''
+             copy_bin_and_libs ${cfgZfs.package}/sbin/zfs

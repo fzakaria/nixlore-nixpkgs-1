@@ -1,19 +1,23 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: skip some TLS tests on 20.x and 18.x
-Date: Tue, 24 Sep 2024 10:16:46 +0000
-Message-ID: <344086.c2370859987@nixpkgs.nixlore.dev>
-In-Reply-To: <344086@nixpkgs.nixlore.dev>
-References: <344086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.airgradient: 0.8.0 -> 0.9.0
+Date: Tue, 24 Sep 2024 10:17:17 +0000
+Message-ID: <344161.c2370861054@nixpkgs.nixlore.dev>
+In-Reply-To: <344161@nixpkgs.nixlore.dev>
+References: <344161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344086#issuecomment-2370859987
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344161#issuecomment-2370861054
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> nodejs_18 might still need other patches or disabling of tests
+Result of `nixpkgs-review pr 344161` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/NixOS/nixpkgs/blob/6030d7893fe38c8e7655c707ee1d9748958c177b/pkgs/development/web/nodejs/nodejs.nix#L261-L267
+  5 packages built:
 
-~v18.x is fine actually, no test runs -> no test failures :D~ EDIT: I read it wrong, it's only disabled on macOS.
+- home-assistant-component-tests.airgradient
+- python311Packages.airgradient
+- python311Packages.airgradient.dist
+- python312Packages.airgradient
+- python312Packages.airgradient.dist

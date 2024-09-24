@@ -1,27 +1,22 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mamelon: init at 3.3.5
-Date: Tue, 24 Sep 2024 02:41:29 +0000
-Message-ID: <343995.rc1772483559@nixpkgs.nixlore.dev>
-In-Reply-To: <343995.patch.384ac2782e03@nixpkgs.nixlore.dev>
-References: <343995@nixpkgs.nixlore.dev> <343995.patch.384ac2782e03@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] emacsPackages: fix build for a few hundred packages
+Date: Tue, 24 Sep 2024 02:53:32 +0000
+Message-ID: <343925.rc1772490187@nixpkgs.nixlore.dev>
+In-Reply-To: <343925.rc1771866639@nixpkgs.nixlore.dev>
+References: <343925@nixpkgs.nixlore.dev> <343925.rc1771866639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343995#discussion_r1772483559
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343925#discussion_r1772490187
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/mamelon/default.nix b/pkgs/data/fonts/mamelon/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    description = "Mamelon Hi-Regular";
-> +    longDescription = ''
-> +      マメロン Hi Regularは、デジタル時代の日常語と俗語の文章表現の視覚化と共有を目的とした書体です。令和2年の昨今、スマホやタブレット端末、PC環境では明朝体やゴシック体を用いることがもっぱら。そこに「丸形書体」という選択肢を導入することで、これまでアナログとデジタルの間で抜け落ちてしまっていた感情表現や、漢字が多いだけで苦痛と感じる状況に何かしらの変化が生まれることを期待しています。
-> +    '';
-> +    homepage = "https://moji-waku.com";
-> +    license = lib.licenses.gpl3Plus;
-> +    platforms = lib.platforms.all;
-> +    maintainers = [ ];
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+> @@ -733,6 +733,9 @@ let
+>            })
+>            else super.osx-dictionary;
+>  
+> +        # https://github.com/skeeto/at-el/issues/9
 
-We don't allow adding package without maintainers now. See https://github.com/NixOS/nixpkgs/tree/master/pkgs#new-packages
+resolved

@@ -1,21 +1,27 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] alvr: build from source
-Date: Tue, 24 Sep 2024 16:41:04 +0000
-Message-ID: <308097.r2325830178@nixpkgs.nixlore.dev>
-In-Reply-To: <308097@nixpkgs.nixlore.dev>
-References: <308097@nixpkgs.nixlore.dev>
+Date: Tue, 24 Sep 2024 17:10:30 +0000
+Message-ID: <308097.rc1773736008@nixpkgs.nixlore.dev>
+In-Reply-To: <308097.rc1773694174@nixpkgs.nixlore.dev>
+References: <308097@nixpkgs.nixlore.dev> <308097.rc1773694174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308097#pullrequestreview-2325830178
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308097#discussion_r1773736008
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/al/alvr/package.nix b/pkgs/by-name/al/alvr/package.nix
+> @@ -1,34 +1,154 @@
+> [...]
+> +    repo = "ALVR";
+> +    rev = "refs/tags/v${version}";
+> +    fetchSubmodules = true; #TODO devendor openvr
+> +    hash = "sha256-zqeh9U0A/KHlRieq9Lf+7f04K3JG/vpE2gZ916ReXLc=";
+> +  };
+> +
+> +  cargoLock = {
+> +    lockFile = ./Cargo.lock;
 
-Commit should have the form of `alvr: 20.6.1 -> 20.11.0; build from source`, based on what I see from other commits.
-I have made one comment about vendoring the lock file as well.
-If you have the energy after this HUGE PR and interaction, it would be nice to update it to `20.11.1`, if not, then it's fine, it can be a separate PR.
-
-But otherwise, this works _really_ well. I tested it yesterday without any issues. I really appreciate you undertaking this huge challenge :)
+That would be an IFD and from what I remember hydra refuses to build those.

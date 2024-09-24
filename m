@@ -1,17 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xorg session fails to launch, probably due to mesa 24.2.1 -> 24.2.2 update
-Date: Tue, 24 Sep 2024 16:37:47 +0000
-Message-ID: <342763.c2371798246@nixpkgs.nixlore.dev>
-In-Reply-To: <342763@nixpkgs.nixlore.dev>
-References: <342763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] nixos/prometheus-smartctl-exporter: fix NVMe scanning
+Date: Tue, 24 Sep 2024 17:02:37 +0000
+Message-ID: <343049.r2325877580@nixpkgs.nixlore.dev>
+In-Reply-To: <343049@nixpkgs.nixlore.dev>
+References: <343049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342763#issuecomment-2371798246
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343049#pullrequestreview-2325877580
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Phew, finally bisected (thank Linus and the team for `git bisect start --first-parent`): the culprit **is** Mesa, but #339741 specifically.
+Approved.
 
-Should I file an issue to the Mesa devs?
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

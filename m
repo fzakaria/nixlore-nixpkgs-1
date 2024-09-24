@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.mapclassify: 2.8.0 -> 2.8.1
-Date: Tue, 24 Sep 2024 18:45:59 +0000
-Message-ID: <344268.patch.fee14d09eae4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.mapclassify: add meta.changelog
+Date: Tue, 24 Sep 2024 18:46:00 +0000
+Message-ID: <344268.patch.0edc89b463f6@nixpkgs.nixlore.dev>
 In-Reply-To: <344268@nixpkgs.nixlore.dev>
 References: <344268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344268/commits/fee14d09eae469cd28b323a1c91d140a1d24d320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344268/commits/0edc89b463f6a3e43f1f349c992bc563cd323dde
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mapclassify/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/mapclassify/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/mapclassify/default.nix b/pkgs/development/python-modules/mapclassify/default.nix
-index 67fac8b840f2..872b199710e0 100644
+index 872b199710e0..9a01fd479016 100644
 --- a/pkgs/development/python-modules/mapclassify/default.nix
 +++ b/pkgs/development/python-modules/mapclassify/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "mapclassify";
--  version = "2.8.0";
-+  version = "2.8.1";
-   pyproject = true;
-   disabled = pythonOlder "3.9";
- 
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "pysal";
-     repo = "mapclassify";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-JrFKWkMUu8rjJJb1KK8+R9ANkLhTPf1EmWpzhfE7MAE=";
-+    hash = "sha256-VClkMOR8P9sX3slVjJ2xYYLVnvZuOgVYZiCGrBxoZEc=";
+@@ -57,6 +57,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Classification Schemes for Choropleth Maps";
+     homepage = "https://pysal.org/mapclassify/";
++    changelog = "https://github.com/pysal/mapclassify/releases/tag/v${version}";
+     license = lib.licenses.bsd3;
+     maintainers = lib.teams.geospatial.members;
    };
- 
-   build-system = [ setuptools-scm ];

@@ -1,15 +1,33 @@
-From: "humemm" <humemm@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] playwright-test 1.47.0 -> 1.47.2 plus update script
-Date: Tue, 24 Sep 2024 21:01:39 +0000
-Message-ID: <343383.c2372379435@nixpkgs.nixlore.dev>
-In-Reply-To: <343383@nixpkgs.nixlore.dev>
-References: <343383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] postgresqlPackages: refactor extension checks with helper
+Date: Tue, 24 Sep 2024 21:10:42 +0000
+Message-ID: <343486.rc1774098577@nixpkgs.nixlore.dev>
+In-Reply-To: <343486.rc1772014254@nixpkgs.nixlore.dev>
+References: <343486@nixpkgs.nixlore.dev> <343486.rc1772014254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343383#issuecomment-2372379435
-X-GitHub-Login: humemm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343486#discussion_r1774098577
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kalekseev I just tested if playwright python cares if it's on the same version as the main package and it seems like it doesn't. I think this is only applicable for the main driver and browsers. So if we update the package ```playwright-driver``` independently from the python package we should be fine. I can change the update script in python-packages however it almost doesn't make sense for the python package to be updating the main playwright package. Would it be better if we had separate update scripts for each package?
+> diff --git a/pkgs/servers/sql/postgresql/ext/pgjwt.nix b/pkgs/servers/sql/postgresql/ext/pgjwt.nix
+> @@ -19,7 +19,17 @@ stdenv.mkDerivation {
+>  
+>    passthru.updateScript = unstableGitUpdater { };
+>  
+> -  passthru.tests = { inherit (nixosTests) pgjwt; };
+> +  passthru.tests = {
+> +    inherit (nixosTests) pgjwt;
+
+Oof, this doesn't even evaluate:
+
+```
+       error: undefined variable 'pgjwt'
+       at /home/ma27/Projects/nixpkgs/nixos/tests/pgjwt.nix:28:131:
+           27|     master.succeed(
+           28|         "${pkgs.gnused}/bin/sed -e '12 i CREATE EXTENSION pgcrypto;\\nCREATE EXTENSION pgtap;\\nSET search_path TO tap,public;' ${pgjwt.src}/test.sql > /tmp/test.sql"
+             |                                                                                                                                   ^
+           29|     )
+```

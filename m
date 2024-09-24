@@ -1,53 +1,136 @@
-From: "xddxdd" <xddxdd@users.noreply.github.com>
+From: "Lan Tian" <xuyh0120@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] svp: 4.5.210-2 -> 4.6.263
-Date: Tue, 24 Sep 2024 07:44:49 +0000
-Message-ID: <344152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] svp: 4.5.210-2 -> 4.6.263
+Date: Tue, 24 Sep 2024 07:44:50 +0000
+Message-ID: <344152.patch.432d89099f04@nixpkgs.nixlore.dev>
+In-Reply-To: <344152@nixpkgs.nixlore.dev>
+References: <344152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344152/commits/432d89099f0440db935c9b45897e21e1477af5b7
 X-GitHub-Login: xddxdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes #344148
-
-Fixes #295429
-
-Supersedes #295503
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sv/svp/mpv.nix     |  8 ++--
+ pkgs/by-name/sv/svp/package.nix | 69 ++++++++++++++++++++-------------
+ 2 files changed, 46 insertions(+), 31 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344152
-base-commit: 32f0bfd993cac795a9b98f853a71c4af469f0636
+diff --git a/pkgs/by-name/sv/svp/mpv.nix b/pkgs/by-name/sv/svp/mpv.nix
+index ac597bd91708..8c4e7839c1ca 100644
+--- a/pkgs/by-name/sv/svp/mpv.nix
++++ b/pkgs/by-name/sv/svp/mpv.nix
+@@ -1,7 +1,7 @@
+-{ lib
+-, mpv-unwrapped
+-, ocl-icd
+-, ...
++{
++  lib,
++  mpv-unwrapped,
++  ocl-icd,
+ }:
+ 
+ mpv-unwrapped.wrapper {
+diff --git a/pkgs/by-name/sv/svp/package.nix b/pkgs/by-name/sv/svp/package.nix
+index 30e540ba7416..0978a9e64f69 100644
+--- a/pkgs/by-name/sv/svp/package.nix
++++ b/pkgs/by-name/sv/svp/package.nix
+@@ -1,25 +1,26 @@
+-{ stdenv
+-, buildFHSEnv
+-, writeShellScriptBin
+-, fetchurl
+-, callPackage
+-, makeDesktopItem
+-, copyDesktopItems
+-, ffmpeg
+-, glibc
+-, jq
+-, lib
+-, libmediainfo
+-, libsForQt5
+-, libusb1
+-, ocl-icd
+-, p7zip
+-, patchelf
+-, socat
+-, vapoursynth
+-, xdg-utils
+-, xorg
+-, zenity
++{
++  stdenv,
++  buildFHSEnv,
++  writeShellScriptBin,
++  fetchurl,
++  callPackage,
++  makeDesktopItem,
++  copyDesktopItems,
++  ffmpeg,
++  glibc,
++  jq,
++  lib,
++  libmediainfo,
++  libsForQt5,
++  libusb1,
++  ocl-icd,
++  p7zip,
++  patchelf,
++  socat,
++  vapoursynth,
++  xdg-utils,
++  xorg,
++  zenity,
+ }:
+ let
+   mpvForSVP = callPackage ./mpv.nix { };
+@@ -60,13 +61,16 @@ let
+ 
+   svp-dist = stdenv.mkDerivation rec {
+     pname = "svp-dist";
+-    version = "4.5.210-2";
++    version = "4.6.263";
+     src = fetchurl {
+       url = "https://www.svp-team.com/files/svp4-linux.${version}.tar.bz2";
+-      hash = "sha256-dY9uQ9jzTHiN2XSnOrXtHD11IIJW6t9BUzGGQFfZ+yg=";
++      sha256 = "sha256-HyRDVFHVmTan/Si3QjGQpC3za30way10d0Hk79oXG98=";
+     };
+ 
+-    nativeBuildInputs = [ p7zip patchelf ];
++    nativeBuildInputs = [
++      p7zip
++      patchelf
++    ];
+     dontFixup = true;
+ 
+     unpackPhase = ''
+@@ -129,14 +133,25 @@ stdenv.mkDerivation {
+       desktopName = "SVP 4 Linux";
+       genericName = "Real time frame interpolation";
+       icon = "svp-manager4";
+-      categories = [ "AudioVideo" "Player" "Video" ];
+-      mimeTypes = [ "video/x-msvideo" "video/x-matroska" "video/webm" "video/mpeg" "video/mp4" ];
++      categories = [
++        "AudioVideo"
++        "Player"
++        "Video"
++      ];
++      mimeTypes = [
++        "video/x-msvideo"
++        "video/x-matroska"
++        "video/webm"
++        "video/mpeg"
++        "video/mp4"
++      ];
+       terminal = false;
+       startupNotify = true;
+     })
+   ];
+ 
+   meta = with lib; {
++    mainProgram = "SVPManager";
+     description = "SmoothVideo Project 4 (SVP4) converts any video to 60 fps (and even higher) and performs this in real time right in your favorite video player";
+     homepage = "https://www.svp-team.com/wiki/SVP:Linux";
+     platforms = [ "x86_64-linux" ];

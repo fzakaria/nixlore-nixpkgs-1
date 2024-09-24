@@ -1,16 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Sh0g0-1758" <Sh0g0-1758@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-memory-allocator: Apply fix to allow specifying version constraints on CMake module
-Date: Tue, 24 Sep 2024 10:49:28 +0000
-Message-ID: <341851.c2370920576@nixpkgs.nixlore.dev>
-In-Reply-To: <341851@nixpkgs.nixlore.dev>
-References: <341851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alive2: init at 0-unstable-2024-09-23
+Date: Tue, 24 Sep 2024 10:49:58 +0000
+Message-ID: <341643.rc1773106816@nixpkgs.nixlore.dev>
+In-Reply-To: <341643.rc1773102014@nixpkgs.nixlore.dev>
+References: <341643@nixpkgs.nixlore.dev> <341643.rc1773102014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341851#issuecomment-2370920576
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341643#discussion_r1773106816
+X-GitHub-Login: Sh0g0-1758
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
-@ofborg build vulkan-memory-allocator
+> diff --git a/pkgs/by-name/al/alive2/package.nix b/pkgs/by-name/al/alive2/package.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +    hiredis
+> +    llvm_18
+> +    ninja
+> +  ];
+> +
+> +  postPatch = ''
+> +    substituteInPlace CMakeLists.txt \
+> +      --replace-fail 'find_package(Git REQUIRED)' "" \
+
+Done. Well yeah it build and works fine for me locally.

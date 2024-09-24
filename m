@@ -1,47 +1,205 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <36977733+linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] amberol: 0.10.3 -> 2024.1
-Date: Tue, 24 Sep 2024 11:29:17 +0000
-Message-ID: <344195@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] amberol: migrate to by-name
+Date: Tue, 24 Sep 2024 11:29:18 +0000
+Message-ID: <344195.patch.b9c923584256@nixpkgs.nixlore.dev>
+In-Reply-To: <344195@nixpkgs.nixlore.dev>
+References: <344195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344195/commits/b9c9235842568bb21884f2c8fae847b4cb3746e6
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/amberol/default.nix | 79 ---------------------
+ pkgs/by-name/am/amberol/package.nix         | 79 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 -
+ 3 files changed, 79 insertions(+), 81 deletions(-)
+ delete mode 100644 pkgs/applications/audio/amberol/default.nix
+ create mode 100644 pkgs/by-name/am/amberol/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344195
-base-commit: 7e8303600d865a322aade9d6b3b15da07075fd7e
+diff --git a/pkgs/applications/audio/amberol/default.nix b/pkgs/applications/audio/amberol/default.nix
+deleted file mode 100644
+index 8ec6c3e6b1ab..000000000000
+--- a/pkgs/applications/audio/amberol/default.nix
++++ /dev/null
+@@ -1,79 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitLab
+-, rustPlatform
+-, cargo
+-, desktop-file-utils
+-, appstream-glib
+-, meson
+-, ninja
+-, pkg-config
+-, reuse
+-, rustc
+-, m4
+-, wrapGAppsHook4
+-, glib
+-, gtk4
+-, gst_all_1
+-, libadwaita
+-, dbus
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "amberol";
+-  version = "0.10.3";
+-
+-  src = fetchFromGitLab {
+-    domain = "gitlab.gnome.org";
+-    owner = "World";
+-    repo = pname;
+-    rev = version;
+-    hash = "sha256-nAoUO0bGToNGD2W8qJmTegrETOJDdM04hI1jjiYkZXI=";
+-  };
+-
+-  cargoDeps = rustPlatform.fetchCargoTarball {
+-    inherit src;
+-    name = "${pname}-${version}";
+-    hash = "sha256-4ZoliqQ665KPDFl+1eBCE+1fZgr+FA7vesPstoRs0RU=";
+-  };
+-
+-  postPatch = ''
+-    patchShebangs build-aux
+-  '';
+-
+-  nativeBuildInputs = [
+-    appstream-glib
+-    desktop-file-utils
+-    meson
+-    ninja
+-    pkg-config
+-    reuse
+-    m4
+-    wrapGAppsHook4
+-    rustPlatform.cargoSetupHook
+-    cargo
+-    rustc
+-  ];
+-
+-  buildInputs = [
+-    glib
+-    gtk4
+-    libadwaita
+-    gst_all_1.gstreamer
+-    gst_all_1.gst-plugins-base
+-    gst_all_1.gst-plugins-good
+-    gst_all_1.gst-plugins-bad
+-    gst_all_1.gst-plugins-ugly
+-    gst_all_1.gst-libav
+-    dbus
+-  ];
+-
+-  meta = with lib; {
+-    homepage = "https://gitlab.gnome.org/World/amberol";
+-    description = "Small and simple sound and music player";
+-    maintainers = with maintainers; [ linsui ];
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.linux;
+-    mainProgram = "amberol";
+-  };
+-}
+diff --git a/pkgs/by-name/am/amberol/package.nix b/pkgs/by-name/am/amberol/package.nix
+new file mode 100644
+index 000000000000..8ec6c3e6b1ab
+--- /dev/null
++++ b/pkgs/by-name/am/amberol/package.nix
+@@ -0,0 +1,79 @@
++{ lib
++, stdenv
++, fetchFromGitLab
++, rustPlatform
++, cargo
++, desktop-file-utils
++, appstream-glib
++, meson
++, ninja
++, pkg-config
++, reuse
++, rustc
++, m4
++, wrapGAppsHook4
++, glib
++, gtk4
++, gst_all_1
++, libadwaita
++, dbus
++}:
++
++stdenv.mkDerivation rec {
++  pname = "amberol";
++  version = "0.10.3";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    owner = "World";
++    repo = pname;
++    rev = version;
++    hash = "sha256-nAoUO0bGToNGD2W8qJmTegrETOJDdM04hI1jjiYkZXI=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    name = "${pname}-${version}";
++    hash = "sha256-4ZoliqQ665KPDFl+1eBCE+1fZgr+FA7vesPstoRs0RU=";
++  };
++
++  postPatch = ''
++    patchShebangs build-aux
++  '';
++
++  nativeBuildInputs = [
++    appstream-glib
++    desktop-file-utils
++    meson
++    ninja
++    pkg-config
++    reuse
++    m4
++    wrapGAppsHook4
++    rustPlatform.cargoSetupHook
++    cargo
++    rustc
++  ];
++
++  buildInputs = [
++    glib
++    gtk4
++    libadwaita
++    gst_all_1.gstreamer
++    gst_all_1.gst-plugins-base
++    gst_all_1.gst-plugins-good
++    gst_all_1.gst-plugins-bad
++    gst_all_1.gst-plugins-ugly
++    gst_all_1.gst-libav
++    dbus
++  ];
++
++  meta = with lib; {
++    homepage = "https://gitlab.gnome.org/World/amberol";
++    description = "Small and simple sound and music player";
++    maintainers = with maintainers; [ linsui ];
++    license = licenses.gpl3Plus;
++    platforms = platforms.linux;
++    mainProgram = "amberol";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bcc9af48f461..3aa114fcb758 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2995,8 +2995,6 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+ 
+-  amberol = callPackage ../applications/audio/amberol { };
+-
+   inherit (callPackages ../development/tools/ammonite {})
+     ammonite_2_12
+     ammonite_2_13;

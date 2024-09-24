@@ -1,76 +1,33 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] bluez: nixfmt-rfc-style
-Date: Tue, 24 Sep 2024 01:08:01 +0000
-Message-ID: <344094.patch.d16cc54433bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] bluez-no-python: init
+Date: Tue, 24 Sep 2024 01:08:02 +0000
+Message-ID: <344094.patch.4852c7d7701d@nixpkgs.nixlore.dev>
 In-Reply-To: <344094@nixpkgs.nixlore.dev>
 References: <344094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344094/commits/d16cc54433bb4ef54340d764dfa7028f0cd668c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344094/commits/4852c7d7701d104a2e985cb3feed5fe18531a1b8
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Again, because list concatenation mess the formatter...
 ---
- pkgs/by-name/bl/bluez/package.nix | 45 +++++++++++++++++--------------
- 1 file changed, 25 insertions(+), 20 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/bl/bluez/package.nix b/pkgs/by-name/bl/bluez/package.nix
-index e27c9b3c8fe2..16493e35c8ed 100644
---- a/pkgs/by-name/bl/bluez/package.nix
-+++ b/pkgs/by-name/bl/bluez/package.nix
-@@ -56,27 +56,32 @@ stdenv.mkDerivation (finalAttrs: {
-       })
-     ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index efae104aa9bf..9cd267bf29d1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25690,6 +25690,10 @@ with pkgs;
+     enableExperimental = true;
+   };
  
--  buildInputs = [
--    alsa-lib
--    dbus
--    ell
--    glib
--    json_c
--    libical
--    readline
--    udev
--  ] ++ lib.optionals withPython [
--    python3Packages.python
--  ];
-+  buildInputs =
-+    [
-+      alsa-lib
-+      dbus
-+      ell
-+      glib
-+      json_c
-+      libical
-+      readline
-+      udev
-+    ]
-+    ++ lib.optionals withPython [
-+      python3Packages.python
-+    ];
++  bluez-no-python = bluez.override {
++    withPython = false;
++  };
++
+   bolt = callPackage ../os-specific/linux/bolt { };
  
--  nativeBuildInputs = [
--    docutils
--    pkg-config
--  ] ++ lib.optionals installTests [
--    python3Packages.wrapPython
--  ] ++ lib.optionals withPython [
--    python3Packages.pygments
--  ];
-+  nativeBuildInputs =
-+    [
-+      docutils
-+      pkg-config
-+    ]
-+    ++ lib.optionals installTests [
-+      python3Packages.wrapPython
-+    ]
-+    ++ lib.optionals withPython [
-+      python3Packages.pygments
-+    ];
- 
-   outputs =
-     [
+   bpf-linker = callPackage ../development/tools/bpf-linker { };

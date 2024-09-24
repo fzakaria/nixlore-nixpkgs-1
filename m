@@ -1,18 +1,27 @@
-From: "SpiderUnderUrBed" <SpiderUnderUrBed@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add programs.chromium.package back?
-Date: Tue, 24 Sep 2024 21:45:01 +0000
-Message-ID: <344311.c2372444316@nixpkgs.nixlore.dev>
-In-Reply-To: <344311@nixpkgs.nixlore.dev>
-References: <344311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/doc/immich: init
+Date: Tue, 24 Sep 2024 21:45:24 +0000
+Message-ID: <344300.rc1774130095@nixpkgs.nixlore.dev>
+In-Reply-To: <344300.patch.2d4b7ce5e5ee@nixpkgs.nixlore.dev>
+References: <344300@nixpkgs.nixlore.dev> <344300.patch.2d4b7ce5e5ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344311#issuecomment-2372444316
-X-GitHub-Login: SpiderUnderUrBed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344300#discussion_r1774130095
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I recognize it was removed intentionally:
-https://github.com/NixOS/nixpkgs/commit/2c8c689cd7643f326e2782d8d8b28572d946816a
+> diff --git a/nixos/modules/services/web-apps/immich.md b/nixos/modules/services/web-apps/immich.md
+> @@ -0,0 +1,265 @@
+> [...]
+> +```
+> +
+> +::: {.note}
+> +While `pg_dump` offers a few output formats, this guide relies on it
+> +being `plain` (default), as we will have to modify it later.
+> +:::
+> +
+> +### Fixing up Database Dump  {#module-immich-migrating-from-docker-compose-fixup-dump}
 
-I will think about whether or not I want this issue to be up
+nit: double space

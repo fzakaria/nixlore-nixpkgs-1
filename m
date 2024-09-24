@@ -1,27 +1,23 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add package sm64coopdx
-Date: Tue, 24 Sep 2024 23:03:26 +0000
-Message-ID: <344305.rc1774191227@nixpkgs.nixlore.dev>
-In-Reply-To: <344305.patch.6ddf796d4c6a@nixpkgs.nixlore.dev>
-References: <344305@nixpkgs.nixlore.dev> <344305.patch.6ddf796d4c6a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/zfs: remove incorrect conditional use of spl kmod; remove `with`s
+Date: Tue, 24 Sep 2024 23:12:00 +0000
+Message-ID: <344271.rc1774198623@nixpkgs.nixlore.dev>
+In-Reply-To: <344271.rc1773862568@nixpkgs.nixlore.dev>
+References: <344271@nixpkgs.nixlore.dev> <344271.rc1773862568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344305#discussion_r1774191227
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344271#discussion_r1774198623
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sm/sm64coopdx/package.nix b/pkgs/by-name/sm/sm64coopdx/package.nix
-> @@ -0,0 +1,130 @@
-> [...]
-> +    # workaround a bug in the build
-> +    # see https://github.com/coop-deluxe/sm64coopdx/issues/186#issuecomment-2216163935
-> +    # this can likely be removed when the next version releases
-> +    make build/us_pc/sound/sequences.bin
-> +  '';
-> +
-> +  installPhase = ''
-> +    runHook preInstall
+> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+> @@ -593,7 +593,7 @@ in
+>  
+>        boot.initrd = mkIf inInitrd {
+>          # spl has been removed in ≥ 2.2.0.
+> -        kernelModules = [ "zfs" ] ++ lib.optional (lib.versionOlder "2.2.0" version) "spl";
+> +        kernelModules = [ "zfs" ] ++ lib.optional (lib.versionOlder "2.2.0" cfgZfs.package.version) "spl";
 
-should be fine to change `installPhase = ...` to `postInstall = ...` and remove the `runHook` calls.
+Actually, it makes sense to remove including spl at all, I think. See the commit message for more details.

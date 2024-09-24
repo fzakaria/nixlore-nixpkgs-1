@@ -1,12 +1,12 @@
 From: "Sh0g0-1758" <Sh0g0-1758@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] alive2: init at 0-unstable-2024-09-23
-Date: Tue, 24 Sep 2024 06:31:29 +0000
-Message-ID: <341643.rc1772709875@nixpkgs.nixlore.dev>
-In-Reply-To: <341643.rc1772486598@nixpkgs.nixlore.dev>
-References: <341643@nixpkgs.nixlore.dev> <341643.rc1772486598@nixpkgs.nixlore.dev>
+Date: Tue, 24 Sep 2024 06:31:39 +0000
+Message-ID: <341643.rc1772710039@nixpkgs.nixlore.dev>
+In-Reply-To: <341643.rc1772484603@nixpkgs.nixlore.dev>
+References: <341643@nixpkgs.nixlore.dev> <341643.rc1772484603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341643#discussion_r1772709875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341643#discussion_r1772710039
 X-GitHub-Login: Sh0g0-1758
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/al/alive2/package.nix b/pkgs/by-name/al/alive2/package.nix
 > @@ -0,0 +1,69 @@
 > [...]
-> +  '';
+> +  pname = "alive2";
+> +  version = "unstable-2024-09-23";
 > +
-> +  meta = {
-> +    description = "Automatic verification of LLVM optimizations";
-> +    homepage = "https://github.com/AliveToolkit/alive2";
-> +    license = lib.licenses.mit;
-> +    platforms = lib.platforms.all;
-> +    maintainers = with lib.maintainers; [ shogo ];
+> +  src = fetchFromGitHub {
+> +    owner = "AliveToolkit";
+> +    repo = "alive2";
+> +    rev = "05a964284056b38a6dc1f807e7acad64a0308328";
+> +    sha256 = "sha256-9Wwt5p6Zg+A8CRs5DSMqxMmapNRBzdL5IzaqXp0drDA=";
 
 okay.

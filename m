@@ -1,15 +1,17 @@
-From: "Pleune" <Pleune@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pyside2: use python.pkgs.distutils
-Date: Tue, 24 Sep 2024 16:06:35 +0000
-Message-ID: <342948.c2371724600@nixpkgs.nixlore.dev>
-In-Reply-To: <342948@nixpkgs.nixlore.dev>
-References: <342948@nixpkgs.nixlore.dev>
+Subject: Re: Xorg session fails to launch, probably due to mesa 24.2.1 -> 24.2.2 update
+Date: Tue, 24 Sep 2024 16:37:47 +0000
+Message-ID: <342763.c2371798246@nixpkgs.nixlore.dev>
+In-Reply-To: <342763@nixpkgs.nixlore.dev>
+References: <342763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342948#issuecomment-2371724600
-X-GitHub-Login: Pleune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342763#issuecomment-2371798246
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested this in my use case and it is working perfectly the same 👍
+Phew, finally bisected (thank Linus and the team for `git bisect start --first-parent`): the culprit **is** Mesa, but #339741 specifically.
+
+Should I file an issue to the Mesa devs?

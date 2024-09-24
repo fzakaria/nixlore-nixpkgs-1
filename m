@@ -1,15 +1,23 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xorg session fails to launch, probably due to mesa 24.2.1 -> 24.2.2 update
-Date: Tue, 24 Sep 2024 00:07:34 +0000
-Message-ID: <342763.c2369814518@nixpkgs.nixlore.dev>
-In-Reply-To: <342763@nixpkgs.nixlore.dev>
-References: <342763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecapture: init at 0.8.6
+Date: Tue, 24 Sep 2024 04:50:29 +0000
+Message-ID: <343001.rc1772582003@nixpkgs.nixlore.dev>
+In-Reply-To: <343001.rc1771751586@nixpkgs.nixlore.dev>
+References: <343001@nixpkgs.nixlore.dev> <343001.rc1771751586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342763#issuecomment-2369814518
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343001#discussion_r1772582003
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unless @vcunat has another hunch, you're going to have to bisect staging which is painful at best and, depending on your hardware, possibly not feasible.
+> diff --git a/pkgs/by-name/ec/ecapture/package.nix b/pkgs/by-name/ec/ecapture/package.nix
+> @@ -0,0 +1,126 @@
+> +{
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +  stdenv,
+> +  bpftool,
+
+Done.

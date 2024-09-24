@@ -1,89 +1,94 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] unicorn: 2.0.1.post1 -> 2.1.0
-Date: Tue, 24 Sep 2024 19:00:02 +0000
-Message-ID: <344273.patch.d28bcd25ddb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] python312Packages.unicorn: remove patch
+Date: Tue, 24 Sep 2024 19:00:03 +0000
+Message-ID: <344273.patch.c65843edf452@nixpkgs.nixlore.dev>
 In-Reply-To: <344273@nixpkgs.nixlore.dev>
 References: <344273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344273/commits/d28bcd25ddb39437af410fb4bf2c1a37ec056329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344273/commits/c65843edf452acfcc42fcfe9a3a98f2dc4fdb84e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/unicorn-engine/unicorn/compare/refs/tags/2.0.1.post1...2.1.0
+- refactor
 ---
- .../development/libraries/unicorn/default.nix | 46 ++++++++++---------
- 1 file changed, 25 insertions(+), 21 deletions(-)
+ .../unicorn/avoid-distutils-python312.patch   | 29 -------------------
+ .../python-modules/unicorn/default.nix        | 11 ++-----
+ 2 files changed, 3 insertions(+), 37 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/unicorn/avoid-distutils-python312.patch
 
-diff --git a/pkgs/development/libraries/unicorn/default.nix b/pkgs/development/libraries/unicorn/default.nix
-index 6b160a852d6c..94e9efeea808 100644
---- a/pkgs/development/libraries/unicorn/default.nix
-+++ b/pkgs/development/libraries/unicorn/default.nix
-@@ -1,33 +1,34 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, pkg-config
--, cmake
--, IOKit
--, cctools
-+{
-+  lib,
-+  stdenv,
-+  cctools,
-+  cmake,
-+  fetchFromGitHub,
-+  IOKit,
-+  pkg-config,
- }:
- 
- stdenv.mkDerivation rec {
+diff --git a/pkgs/development/python-modules/unicorn/avoid-distutils-python312.patch b/pkgs/development/python-modules/unicorn/avoid-distutils-python312.patch
+deleted file mode 100644
+index 904538880a22..000000000000
+--- a/pkgs/development/python-modules/unicorn/avoid-distutils-python312.patch
++++ /dev/null
+@@ -1,29 +0,0 @@
+-From bcc65c0be18fc6ea6ec39da89d0de77544fa18c7 Mon Sep 17 00:00:00 2001
+-From: Mrmaxmeier <Mrmaxmeier@gmail.com>
+-Date: Tue, 9 Jul 2024 17:41:08 +0200
+-Subject: [PATCH] Drop removed `distutils` import in favor of `sysconfig`
+-
+-This patch is available online as https://github.com/unicorn-engine/unicorn/pull/1973
+-
+-diff --git a/unicorn/unicorn.py b/unicorn/unicorn.py
+-index 2e6a938f43..7204b8215f 100644
+---- a/unicorn/unicorn.py
+-+++ b/unicorn/unicorn.py
+-@@ -2,7 +2,7 @@
+- from __future__ import annotations
+- import ctypes
+- import ctypes.util
+--import distutils.sysconfig
+-+import sysconfig
+- from functools import wraps
+- from typing import Any, Callable, List, Tuple, Union
+- import pkg_resources
+-@@ -85,7 +85,7 @@ def _load_lib(path, lib_name):
+-               pkg_resources.resource_filename(__name__, 'lib'),
+-               os.path.join(os.path.split(__file__)[0], 'lib'),
+-               '',
+--              distutils.sysconfig.get_python_lib(),
+-+              sysconfig.get_path('platlib'),
+-               "/usr/local/lib/" if sys.platform == 'darwin' else '/usr/lib64',
+-               os.getenv('PATH', '')]
+- 
+diff --git a/pkgs/development/python-modules/unicorn/default.nix b/pkgs/development/python-modules/unicorn/default.nix
+index 0814b63ef41b..6ce310bfb5d1 100644
+--- a/pkgs/development/python-modules/unicorn/default.nix
++++ b/pkgs/development/python-modules/unicorn/default.nix
+@@ -9,22 +9,17 @@
+ buildPythonPackage rec {
    pname = "unicorn";
--  version = "2.0.1.post1";
-+  version = "2.1.0";
+   version = lib.getVersion unicorn-emu;
+-  format = "setuptools";
++  pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "unicorn-engine";
--    repo = pname;
--    rev = version;
--    hash = "sha256-Jz5C35rwnDz0CXcfcvWjkwScGNQO1uijF7JrtZhM7mI=";
-+    repo = "unicorn";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-o2syI3kBmofC9OFkUbUFCMpXGL5JlGviCLum+9Bi0LQ=";
-   };
+   src = unicorn-emu.src;
  
--  nativeBuildInputs = [
--    cmake
--    pkg-config
--  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    cctools
+   sourceRoot = "${src.name}/bindings/python";
+ 
+-  patches = [
+-    # Python 3.12 compatibility: Drop removed `distutils` import in favor of `sysconfig`
+-    ./avoid-distutils-python312.patch
 -  ];
-+  nativeBuildInputs =
-+    [
-+      cmake
-+      pkg-config
-+    ]
-+    ++ lib.optionals stdenv.isDarwin [
-+      cctools
-+    ];
+-
+   prePatch = ''
+     ln -s ${unicorn-emu}/lib/libunicorn.* prebuilt/
+   '';
  
--  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
--    IOKit
--  ];
-+  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ IOKit ];
+-  # needed on non-x86 linux
++  # Needed on non-x86 linux
+   setupPyBuildFlags =
+     lib.optionals stdenv.hostPlatform.isLinux [
+       "--plat-name"
+@@ -37,7 +32,7 @@ buildPythonPackage rec {
+       "macosx_11_0"
+     ];
  
-   # Ensure the linker is using atomic when compiling for RISC-V, otherwise fails
-   NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isRiscV "-latomic";
-@@ -44,6 +45,9 @@ stdenv.mkDerivation rec {
-     homepage = "https://www.unicorn-engine.org";
-     license = licenses.gpl2Only;
-     platforms = platforms.unix;
--    maintainers = with maintainers; [ thoughtpolice luc65r ];
-+    maintainers = with maintainers; [
-+      thoughtpolice
-+      luc65r
-+    ];
-   };
- }
+-  propagatedBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
+ 
+   checkPhase = ''
+     runHook preCheck

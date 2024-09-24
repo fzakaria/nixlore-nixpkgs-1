@@ -1,15 +1,24 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nixosTests.influxdb2
-Date: Tue, 24 Sep 2024 15:25:02 +0000
-Message-ID: <344229.c2371627644@nixpkgs.nixlore.dev>
-In-Reply-To: <344229@nixpkgs.nixlore.dev>
-References: <344229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Libpsl: don't depend on python3
+Date: Tue, 24 Sep 2024 15:29:41 +0000
+Message-ID: <344209.rc1773594036@nixpkgs.nixlore.dev>
+In-Reply-To: <344209.patch.29c3e17d28b4@nixpkgs.nixlore.dev>
+References: <344209@nixpkgs.nixlore.dev> <344209.patch.29c3e17d28b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344229#issuecomment-2371627644
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344209#discussion_r1773594036
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, it's flaky. With some re-runs the test passes. For the last two months though, the build has been faililng in Hydra for like 99% of the builds.
+> diff --git a/pkgs/by-name/li/libpsl/package.nix b/pkgs/by-name/li/libpsl/package.nix
+> @@ -23,9 +25,10 @@ stdenv.mkDerivation rec {
+>      hash = "sha256-mp9qjG7bplDPnqVUdc0XLdKEhzFoBOnHMgLZdXLNOi0=";
+>    };
+>  
+> -  outputs = [ "out" "dev" ]
+> -    # bin/psl-make-dafsa brings a large runtime closure through python3
+> -    ++ lib.optional (!stdenv.hostPlatform.isStatic) "bin";
+
+Actually it's not a runtime dependency... Well. Maybe we can keep it for native compilation and only do it for cross.

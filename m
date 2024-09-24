@@ -1,15 +1,28 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sentry-native: 0.7.9 -> 0.7.10
-Date: Tue, 24 Sep 2024 01:01:08 +0000
-Message-ID: <343985.merged.1727139668@nixpkgs.nixlore.dev>
-In-Reply-To: <343985@nixpkgs.nixlore.dev>
-References: <343985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.loompy: init at 3.0.7
+Date: Tue, 24 Sep 2024 01:09:11 +0000
+Message-ID: <344042.rc1772402543@nixpkgs.nixlore.dev>
+In-Reply-To: <344042.patch.857db009bc4a@nixpkgs.nixlore.dev>
+References: <344042@nixpkgs.nixlore.dev> <344042.patch.857db009bc4a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343985
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344042#discussion_r1772402543
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4efad6031d28ff4859148aca6377e4947430bb4.
+> diff --git a/pkgs/development/python-modules/loompy/default.nix b/pkgs/development/python-modules/loompy/default.nix
+> @@ -0,0 +1,46 @@
+> +{
+> +  lib,
+> +  fetchPypi,
+> +  python3Packages,
+
+```suggestion
+  buildPythonPackage,
+  setuptools,
+  ... (other python dependencies)
+```
+Please don't use `python3Packages` in python-modules.
+It can't be built against other python versions, like `python311Packages.loompy`.

@@ -1,66 +1,47 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Parsifa1" <Parsifa1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python312Packages.homeassistant-stubs: 2024.9.2 -> 2024.9.3
-Date: Tue, 24 Sep 2024 09:56:26 +0000
-Message-ID: <344176.patch.94721c1f7340@nixpkgs.nixlore.dev>
-In-Reply-To: <344176@nixpkgs.nixlore.dev>
-References: <344176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] docker_27: 27.2.0 -> 27.3.0
+Date: Tue, 24 Sep 2024 09:58:55 +0000
+Message-ID: <344177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344176/commits/94721c1f73403fdd988286ddcc9b42c279105e58
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344177
+X-GitHub-Login: Parsifa1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/KapJI/homeassistant-stubs/releases/tag/2024.9.3
----
- pkgs/servers/home-assistant/stubs.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
-index 67645e0c578b..93b21249b886 100644
---- a/pkgs/servers/home-assistant/stubs.nix
-+++ b/pkgs/servers/home-assistant/stubs.nix
-@@ -1,14 +1,15 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
--, poetry-core
-+, hatchling
-+, hatch-vcs
- , home-assistant
- , python
- }:
- 
- buildPythonPackage rec {
-   pname = "homeassistant-stubs";
--  version = "2024.9.2";
-+  version = "2024.9.3";
-   pyproject = true;
- 
-   disabled = python.version != home-assistant.python.version;
-@@ -17,19 +18,20 @@ buildPythonPackage rec {
-     owner = "KapJI";
-     repo = "homeassistant-stubs";
-     rev = "refs/tags/${version}";
--    hash = "sha256-o5bk63yErDOqNlYeGD7nMNuQ2p9rQuRYXlmfIMo8w8k=";
-+    hash = "sha256-ohk0Gxq+q7PH/+SRMEu4KFz/xoc/TDeuEzTnMjaYMBU=";
-   };
- 
-   build-system = [
--    poetry-core
-+    hatchling
-+    hatch-vcs
-     home-assistant
-   ];
- 
-   postPatch = ''
-     # Relax constraint to year and month
-     substituteInPlace pyproject.toml --replace-fail \
--      'homeassistant = "${version}"' \
--      'homeassistant = "~${lib.versions.majorMinor home-assistant.version}"'
-+      'homeassistant==${version}' \
-+      'homeassistant~=${lib.versions.majorMinor home-assistant.version}'
-   '';
- 
-   pythonImportsCheck = [
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/344177
+base-commit: d6fce1c6c18632a790f1d405d0613ea005e93701

@@ -1,57 +1,27 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: =?utf-8?q?Marijan_Petri=C4=8Devi=C4=87?= <marijan.petricevic94@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] golem: init at 1.0.26
-Date: Tue, 24 Sep 2024 19:57:38 +0000
-Message-ID: <344289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] golem: init at 1.0.26
+Date: Tue, 24 Sep 2024 19:57:39 +0000
+Message-ID: <344289.patch.ed258c758cb4@nixpkgs.nixlore.dev>
+In-Reply-To: <344289@nixpkgs.nixlore.dev>
+References: <344289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344289/commits/ed258c758cb49f704cbea47b27851aaa8ed6d3c2
 X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/golemcloud/golem
-
-## Things done
-
-As documented in code I had to set two environment variables to point to the correct directories in `cargo-vendor-dir`.
-There might be a better way to refer to these packages.
-```nix
-  # Required for golem-wasm-rpc's build.rs to find the required protobuf files
-  # https://github.com/golemcloud/wasm-rpc/blob/v1.0.3/wasm-rpc/build.rs#L7
-   GOLEM_WASM_AST_ROOT = "../golem-wasm-ast-1.0.0";
- 
-  # Required for golem-examples's build.rs to find the required Wasm Interface Type (WIT) files
-  # https://github.com/golemcloud/golem-examples/blob/v1.0.6/build.rs#L9
-  GOLEM_WIT_ROOT = "../golem-wit-1.0.0";
-```
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/go/golem/Cargo.lock  | 11480 ++++++++++++++++++++++++++++
+ pkgs/by-name/go/golem/package.nix |    76 +
+ 2 files changed, 11556 insertions(+)
+ create mode 100644 pkgs/by-name/go/golem/Cargo.lock
+ create mode 100644 pkgs/by-name/go/golem/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
+[nixlore: this patch is 282657 bytes, so its hunks are left out. The file headers below are complete.]
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+diff --git a/pkgs/by-name/go/golem/Cargo.lock b/pkgs/by-name/go/golem/Cargo.lock
+diff --git a/pkgs/by-name/go/golem/package.nix b/pkgs/by-name/go/golem/package.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344289
-base-commit: 0361bb03c0bad5f32e7d3010da3921cba20b3126
+The whole patch: https://github.com/NixOS/nixpkgs/commit/ed258c758cb49f704cbea47b27851aaa8ed6d3c2.patch

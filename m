@@ -1,22 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libedgetpu: init at 0-unstable-2024-03-14
-Date: Tue, 24 Sep 2024 14:23:41 +0000
-Message-ID: <343786.r2325442605@nixpkgs.nixlore.dev>
-In-Reply-To: <343786@nixpkgs.nixlore.dev>
-References: <343786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.more-itertools: use `unittestCheckHook`
+Date: Tue, 24 Sep 2024 14:24:50 +0000
+Message-ID: <343822.r2325449265@nixpkgs.nixlore.dev>
+In-Reply-To: <343822@nixpkgs.nixlore.dev>
+References: <343822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343786#pullrequestreview-2325442605
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343822#pullrequestreview-2325449265
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Please squash into two commits:
+``NIXPKGS_ALLOW_INSECURE=1 nix build --impure -f. python27Packages.more-itertools`` works as expected
 
-1. maintainers: add frenetic00
-2. libedgetpu: init at 0-unstable-2024-03-14
-
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

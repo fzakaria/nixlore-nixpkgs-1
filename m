@@ -1,17 +1,19 @@
-From: "nazarewk" <nazarewk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rambox: 2.3.4 -> 2.4.0
-Date: Tue, 24 Sep 2024 06:30:18 +0000
-Message-ID: <344112.r2324194417@nixpkgs.nixlore.dev>
-In-Reply-To: <344112@nixpkgs.nixlore.dev>
-References: <344112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.yalexs: 8.6.4 -> 8.7.1
+Date: Tue, 24 Sep 2024 06:31:48 +0000
+Message-ID: <344126.r2324197069@nixpkgs.nixlore.dev>
+In-Reply-To: <344126@nixpkgs.nixlore.dev>
+References: <344126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344112#pullrequestreview-2324194417
-X-GitHub-Login: nazarewk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344126#pullrequestreview-2324197069
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: nazarewk <nazarewk@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

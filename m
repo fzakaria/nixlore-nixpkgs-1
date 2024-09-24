@@ -1,17 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gawk: 5.2.2 -> 5.3.1
-Date: Tue, 24 Sep 2024 14:51:23 +0000
-Message-ID: <344008.c2371537063@nixpkgs.nixlore.dev>
-In-Reply-To: <344008@nixpkgs.nixlore.dev>
-References: <344008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gmt: fix build
+Date: Tue, 24 Sep 2024 15:07:23 +0000
+Message-ID: <343919.rc1773556399@nixpkgs.nixlore.dev>
+In-Reply-To: <343919.patch.fafffddcf966@nixpkgs.nixlore.dev>
+References: <343919@nixpkgs.nixlore.dev> <343919.patch.fafffddcf966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344008#issuecomment-2371537063
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343919#discussion_r1773556399
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No nostalgia? Breaking `pkgsOSF1`? This release sucks! 😆
+> diff --git a/pkgs/by-name/gm/gmt/package.nix b/pkgs/by-name/gm/gmt/package.nix
+> @@ -0,0 +1,109 @@
+> [...]
+> +
+> +  env = {
+> +    NIX_LDFLAGS = "-lxml2 -L${lib.getLib (libxml2.override { enableHttp = true; })}/lib";
+> +    NIX_CFLAGS_COMPILE =
+> +      lib.optionalString stdenv.cc.isClang "-Wno-implicit-function-declaration "
+> +      + lib.optionalString (
+> +        stdenv.isDarwin && lib.versionOlder darwin.apple_sdk.MacOSX-SDK.version "13.3"
+> +      ) "-D__LAPACK_int=int";
 
-Thanks for the bump. ~~We just threw away the current `staging` cycle and started a new one, so this can probably target `staging-next` if we merge ASAP.~~ (nope, too late)
+Nicely done! 😃👍

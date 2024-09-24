@@ -1,57 +1,28 @@
-From: "Humaid Alqasimi" <git@huma.id>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gollama: init at v1.0.0
-Date: Tue, 24 Sep 2024 17:02:08 +0000
-Message-ID: <344252.patch.5cebae1bd0ce@nixpkgs.nixlore.dev>
-In-Reply-To: <344252@nixpkgs.nixlore.dev>
-References: <344252@nixpkgs.nixlore.dev>
+Subject: Re: RFC: "Official" Compilers Team
+Date: Tue, 24 Sep 2024 17:05:05 +0000
+Message-ID: <344078.c2371851174@nixpkgs.nixlore.dev>
+In-Reply-To: <344078@nixpkgs.nixlore.dev>
+References: <344078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344252/commits/5cebae1bd0ce5ad9ffb522c436c63ce7661c0eb5
-X-GitHub-Login: humaidq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344078#issuecomment-2371851174
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Humaid Alqasimi <git@huma.id>
----
- pkgs/by-name/go/gollama/package.nix | 31 +++++++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
- create mode 100644 pkgs/by-name/go/gollama/package.nix
+> [Matrix invite](https://matrix.to/#/!kxOJEqURGkuOHTRRQB:matrix.org?via=matrix.org&via=tchncs.de&via=nixos.org), it's fairly active.
 
-diff --git a/pkgs/by-name/go/gollama/package.nix b/pkgs/by-name/go/gollama/package.nix
-new file mode 100644
-index 000000000000..af3dab7b3a48
---- /dev/null
-+++ b/pkgs/by-name/go/gollama/package.nix
-@@ -0,0 +1,31 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
-+let
-+  inherit (lib) licenses maintainers platforms;
-+in
-+buildGoModule rec {
-+  pname = "gollama";
-+  version = "1.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Gaurav-Gosain";
-+    repo = "gollama";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-bXL7FpWpK1uUR31Y16ZwTDayLi32p10SmXwif905RfA=";
-+  };
-+
-+  vendorHash = "sha256-a1r61QfdZ0z0lVDojjJxHSlpaSZp8Ng4bt9XOgt1HIU=";
-+
-+  meta = {
-+    description = "Your offline conversational AI companion";
-+    homepage = "https://github.com/Gaurav-Gosain/gollama";
-+    changelog = "https://github.com/Gaurav-Gosain/gollama/releases/tag/v${version}";
-+    license = licenses.mit;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ humaidq ];
-+    mainProgram = "gollama";
-+  };
-+}
+Thanks!  At a glance that seems to be mostly discussion of llvm/gcc stuff?  I'm sure that's a subject that needs a forum, since nixpkgs abstracts the compiler in `stdenv`, and there are a lot of tricky details.
+
+I think what @Mic92 suggested covers this pretty well:
+> I also think the scope of a compiler team is set a bit too broad. I would say an stdenv team is better (gcc, clang, binutils, cc-wrapper).
+
+So it would be specifically for stdenv+CC stuff. 
+
+Maybe it would also be useful to have a forum/team for:
+
+`stdenvNoCC` -> language-agnostic stdenv stuff, build-support, etc.
+
+Assuming there isn't one already.

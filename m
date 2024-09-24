@@ -1,17 +1,19 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brev-cli: 0.6.287 -> 0.6.293
-Date: Tue, 24 Sep 2024 08:01:14 +0000
-Message-ID: <344102.r2324442562@nixpkgs.nixlore.dev>
-In-Reply-To: <344102@nixpkgs.nixlore.dev>
-References: <344102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ale-py: 0.9.1 -> 0.10.0
+Date: Tue, 24 Sep 2024 08:04:59 +0000
+Message-ID: <344134.r2324451969@nixpkgs.nixlore.dev>
+In-Reply-To: <344134@nixpkgs.nixlore.dev>
+References: <344134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344102#pullrequestreview-2324442562
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344134#pullrequestreview-2324451969
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>
+Lgtm
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

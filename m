@@ -1,43 +1,62 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python312Packages.airgradient: 0.8.0 -> 0.9.0
-Date: Tue, 24 Sep 2024 09:56:24 +0000
-Message-ID: <344176.patch.ffd815566090@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] home-assistant: 2024.9.2 -> 2024.9.3
+Date: Tue, 24 Sep 2024 09:56:25 +0000
+Message-ID: <344176.patch.564fa97ede1b@nixpkgs.nixlore.dev>
 In-Reply-To: <344176@nixpkgs.nixlore.dev>
 References: <344176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344176/commits/ffd8155660907bd9073c4b5b8f1ee12cddb4878a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344176/commits/564fa97ede1b8549ba398e845bee6e05886e42ea
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/airgradienthq/python-airgradient/compare/refs/tags/v0.8.0...v0.9.0
-
-Changelog: https://github.com/airgradienthq/python-airgradient/releases/tag/v0.9.0
+https://github.com/home-assistant/core/releases/tag/2024.9.3
 ---
- pkgs/development/python-modules/airgradient/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ pkgs/servers/home-assistant/default.nix            | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/airgradient/default.nix b/pkgs/development/python-modules/airgradient/default.nix
-index 2eed753ffa90..86773cfd4c27 100644
---- a/pkgs/development/python-modules/airgradient/default.nix
-+++ b/pkgs/development/python-modules/airgradient/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index eea3a1881e5f..8ef2dda17da7 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
- buildPythonPackage rec {
-   pname = "airgradient";
--  version = "0.8.0";
-+  version = "0.9.0";
-   pyproject = true;
+ {
+-  version = "2024.9.2";
++  version = "2024.9.3";
+   components = {
+     "3_day_blinds" = ps: with ps; [
+     ];
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 5459606f7cb9..a664cf0fa9d7 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -408,7 +408,7 @@ let
+   extraBuildInputs = extraPackages python.pkgs;
  
-   disabled = pythonOlder "3.11";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "airgradienthq";
-     repo = "python-airgradient";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-NONOfM61oCtiNgmKCXvkEvCzSjumwjaeuzg9l/7hX8M=";
-+    hash = "sha256-BBJ9pYE9qAE62FJFwycWBnvsoeobjsg0uIDZffIg18o=";
+   # Don't forget to run update-component-packages.py after updating
+-  hassVersion = "2024.9.2";
++  hassVersion = "2024.9.3";
+ 
+ in python.pkgs.buildPythonApplication rec {
+   pname = "homeassistant";
+@@ -426,13 +426,13 @@ in python.pkgs.buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-qAnEdH1MDPsCKDubpYL5AswcsaPqGm+TrKdBcDD3np8=";
++    hash = "sha256-W/qngUrc/R3lqdIWUFIXtP9IJ6t+VGdeAdJyZuGm94Q=";
    };
  
-   build-system = [ poetry-core ];
+   # Secondary source is pypi sdist for translations
+   sdist = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-gWQU18GfnsxttRzpoN9WeNeHOgioTxF9DmG2SwNuzEY=";
++    hash = "sha256-Qp1AiB89sq1OrAVR7qLEfX1j8kW8L2lb4Z1x4z4AzP0=";
+   };
+ 
+   build-system = with python.pkgs; [

@@ -1,23 +1,27 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CDI devices are not exposed to containers in Docker rootless with nvidia-container-toolkit
-Date: Mon, 23 Sep 2024 15:43:44 +0000
-Message-ID: <339999.c2368683275@nixpkgs.nixlore.dev>
-In-Reply-To: <339999@nixpkgs.nixlore.dev>
-References: <339999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/unl0kr: add settings to the unl0kr module
+Date: Tue, 24 Sep 2024 15:12:27 +0000
+Message-ID: <339787.rc1773564501@nixpkgs.nixlore.dev>
+In-Reply-To: <339787.rc1751023423@nixpkgs.nixlore.dev>
+References: <339787@nixpkgs.nixlore.dev> <339787.rc1751023423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339999#issuecomment-2368683275
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339787#discussion_r1773564501
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Identified the problem and submitted https://github.com/moby/moby/pull/48541 upstream.
+> diff --git a/nixos/modules/system/boot/unl0kr.nix b/nixos/modules/system/boot/unl0kr.nix
+> @@ -10,18 +16,65 @@ in
+> [...]
+> +      {
+> +        assertion = !config.boot.plymouth.enable;
+> +        message = "unl0kr will not work properly if plymouth is enabled.";
+> +      }
+> +      {
+> +        assertion = !config.hardware.amdgpu.initrd.enable;
+> +        message = "unl0kr may not work properly if video drivers are loaded on stage 1.";
+> +      }
 
-I'll create a PR on NixOS to include this patch in the meantime and gather feedback. I can confirm I am able to use Nvidia GPU's with CDI on rootless mode:
-
-```
-❯ DOCKER_HOST=unix:///run/user/1000/docker.sock docker run --rm --device=nvidia.com/gpu=all -it ubuntu:latest nvidia-smi -L
-GPU 0: NVIDIA GeForce RTX 4090 (UUID: GPU-c475e08b-0cc5-f5aa-4326-99699429b449)
-GPU 1: NVIDIA GeForce RTX 2080 SUPER (UUID: GPU-5cca1a6f-7cee-b649-40f0-2d3ecb0aa207
-```
+it does both on Steam Deck and desktop machine

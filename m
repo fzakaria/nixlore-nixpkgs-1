@@ -1,23 +1,19 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rainfrog: init at 0.2.4
-Date: Tue, 24 Sep 2024 11:08:08 +0000
-Message-ID: <342487.c2370955453@nixpkgs.nixlore.dev>
-In-Reply-To: <342487@nixpkgs.nixlore.dev>
-References: <342487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages_{10*,11*}: warn about upcoming removal
+Date: Tue, 24 Sep 2024 14:48:35 +0000
+Message-ID: <342112.c2371529789@nixpkgs.nixlore.dev>
+In-Reply-To: <342112@nixpkgs.nixlore.dev>
+References: <342112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342487#issuecomment-2370955453
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342112#issuecomment-2371529789
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 342487` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+New, grosser warning hack just dropped; let’s see if ofborg is happy now.
 
-  1 package failed to build:
+I didn’t realize the TensorFlow source build is out of date, so I’ve started poking at it but am indeed in hell right now. I think I can probably get it working, but am I right to assume that all the serious CUDA users will be using the binary TensorFlow package anyway and so it doesn’t hugely matter?
 
-- rainfrog
-
-> ld: framework not found SystemConfiguration
-
-Missing the Darwin `SystemConfiguration` framework.
+I also learned that Caffe is currently stuck on CUDA 10. https://github.com/BVLC/caffe/pull/7082 implies that it might work to just bump the CUDA version. If not, though, I’m not sure there’s anything we can really do since it’s been unmaintained for so many years. The package is in a pretty bad state already.

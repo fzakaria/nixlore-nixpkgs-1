@@ -1,26 +1,27 @@
-From: "xieve" <xieve@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: IPTSD: Option "services.iptsd.config.Touch" is called "Touchscreen" in v3
-Date: Tue, 24 Sep 2024 15:16:08 +0000
-Message-ID: <344002.c2371604188@nixpkgs.nixlore.dev>
-In-Reply-To: <344002@nixpkgs.nixlore.dev>
-References: <344002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gmt: fix build
+Date: Tue, 24 Sep 2024 15:17:30 +0000
+Message-ID: <343919.rc1773574532@nixpkgs.nixlore.dev>
+In-Reply-To: <343919.rc1773556399@nixpkgs.nixlore.dev>
+References: <343919@nixpkgs.nixlore.dev> <343919.rc1773556399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344002#issuecomment-2371604188
-X-GitHub-Login: xieve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343919#discussion_r1773574532
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Observe that neither option is effective.
+> diff --git a/pkgs/by-name/gm/gmt/package.nix b/pkgs/by-name/gm/gmt/package.nix
+> @@ -0,0 +1,109 @@
+> [...]
+> +
+> +  env = {
+> +    NIX_LDFLAGS = "-lxml2 -L${lib.getLib (libxml2.override { enableHttp = true; })}/lib";
+> +    NIX_CFLAGS_COMPILE =
+> +      lib.optionalString stdenv.cc.isClang "-Wno-implicit-function-declaration "
+> +      + lib.optionalString (
+> +        stdenv.isDarwin && lib.versionOlder darwin.apple_sdk.MacOSX-SDK.version "13.3"
+> +      ) "-D__LAPACK_int=int";
 
-It's the other way around: 
-```nix
-services.iptsd.config.Touchscreen = {
-  DisableOnStylus = true;
-  DisableOnPalm = true;
-};
-```
-This has no effect! Since the declaration of the default values comes first. That's where my confusion came from.
-
-Is there a good way to avoid this? Maybe set those options at the end of the ini, instead of the beginning? I assume it is parsed top-down and re-declarations are ignored.
+Note that `overrideSDK` won’t be supported for newer SDKs in the rework and `darwin.apple_sdk` will be a temporary compatibility shim, so this is going to be `false` forever. The correct thing to do will be to just add `apple-sdk_13` to `buildInputs` once the rework is merged.

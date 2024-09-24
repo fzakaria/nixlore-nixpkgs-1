@@ -1,29 +1,15 @@
-From: "theobori" <theobori@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.salib: init at 1.5.1
-Date: Tue, 24 Sep 2024 17:47:41 +0000
-Message-ID: <343803.rc1773781545@nixpkgs.nixlore.dev>
-In-Reply-To: <343803.rc1772411775@nixpkgs.nixlore.dev>
-References: <343803@nixpkgs.nixlore.dev> <343803.rc1772411775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] postgresql: some improvements to the derivation
+Date: Tue, 24 Sep 2024 18:06:01 +0000
+Message-ID: <344051.c2371966146@nixpkgs.nixlore.dev>
+In-Reply-To: <344051@nixpkgs.nixlore.dev>
+References: <344051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343803#discussion_r1773781545
-X-GitHub-Login: theobori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344051#issuecomment-2371966146
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/salib/default.nix b/pkgs/development/python-modules/salib/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +      numpy
-> +      scipy
-> +      matplotlib
-> +      pandas
-> +      multiprocess
-> +      pathos
-> +    ];
-> +
-
-I set `pythonImportsCheck` but i cannot set `pytestCheckHook` because it makes the build failed, it collects 0 tests (excluded in the pypi dist).
-
-I should specify it with `doCheck = false` (`pythonImportsCheck` will still be executed).
+Added one more commit to remove the already deprecated `enableSystemd` option.

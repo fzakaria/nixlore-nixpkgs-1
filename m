@@ -1,49 +1,83 @@
-From: "youhaveme9" <youhaveme9@users.noreply.github.com>
+From: "Roshan Kumar" <roshaen09@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.ngs-tools, python312Packages.ngs-tools: init at 1.8.5
-Date: Tue, 24 Sep 2024 16:05:31 +0000
-Message-ID: <344240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.ngs-tools, python312Packages.ngs-tools: init at 1.8.5
+Date: Tue, 24 Sep 2024 16:05:32 +0000
+Message-ID: <344240.patch.717e1a409d60@nixpkgs.nixlore.dev>
+In-Reply-To: <344240@nixpkgs.nixlore.dev>
+References: <344240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344240/commits/717e1a409d60fbd3d3f1f6d2641bfa3f5a1077c4
 X-GitHub-Login: youhaveme9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Reusable tools for working with next-generation sequencing (NGS) data
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/ngs-tools/default.nix      | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ngs-tools/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344240
-base-commit: 3f2126dae791ae2e144ad795e5385ace660ba95c
+diff --git a/pkgs/development/python-modules/ngs-tools/default.nix b/pkgs/development/python-modules/ngs-tools/default.nix
+new file mode 100644
+index 000000000000..a4fe3d3e5314
+--- /dev/null
++++ b/pkgs/development/python-modules/ngs-tools/default.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  joblib,
++  numba,
++  numpy,
++  pysam,
++  shortuuid,
++  tqdm,
++  typing-extensions,
++  setuptools-scm,
++}:
++
++buildPythonPackage rec {
++  pname = "ngs-tools";
++  version = "1.8.5";
++  format = "setuptools";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "OA4jahAcWxrDwPzbzJCKIQF5tu8qk/vqn06w7C7cHeA=";
++  };
++
++  propagatedBuildInputs = [
++    joblib
++    numba
++    numpy
++    pysam
++    shortuuid
++    tqdm
++    typing-extensions
++  ];
++
++  nativeBuildInputs = [ setuptools-scm ];
++  pythonImportsCheck = [ "ngs_tools" ];
++
++  meta = {
++    homepage = "https://github.com/Lioscro/ngs-tools";
++    description = "Reusable tools for working with next-generation sequencing (NGS) data";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ youhaveme9 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 386d2d8be17f..27f861d41f4c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8861,6 +8861,8 @@ self: super: with self; {
+     inherit (pkgs) nftables;
+   };
+ 
++  ngs-tools = callPackage ../development/python-modules/ngs-tools { };
++
+   nh3 = callPackage ../development/python-modules/nh3 { };
+ 
+   niaaml = callPackage ../development/python-modules/niaaml { };

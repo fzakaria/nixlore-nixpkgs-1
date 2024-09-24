@@ -1,17 +1,15 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avro-c: 1.11.3 -> 1.12.0
-Date: Tue, 24 Sep 2024 12:01:54 +0000
-Message-ID: <344041.r2325019033@nixpkgs.nixlore.dev>
-In-Reply-To: <344041@nixpkgs.nixlore.dev>
-References: <344041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.teams.linux-kernel.members: add k900
+Date: Tue, 24 Sep 2024 12:03:56 +0000
+Message-ID: <344037.merged.1727179436@nixpkgs.nixlore.dev>
+In-Reply-To: <344037@nixpkgs.nixlore.dev>
+References: <344037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344041#pullrequestreview-2325019033
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344037
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: lblasc <lblasc@users.noreply.github.com>
+Merged into master as 9423bdbb85ef2157a524a71b5af7b799dafd3396.

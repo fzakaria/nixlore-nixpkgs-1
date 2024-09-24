@@ -1,48 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typstyle: 0.11.32 -> 0.11.34
-Date: Tue, 24 Sep 2024 22:40:59 +0000
-Message-ID: <344319.c2372511921@nixpkgs.nixlore.dev>
-In-Reply-To: <344319@nixpkgs.nixlore.dev>
-References: <344319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/zfs: remove incorrect conditional use of spl kmod; remove `with`s
+Date: Tue, 24 Sep 2024 22:48:21 +0000
+Message-ID: <344271.rc1774178658@nixpkgs.nixlore.dev>
+In-Reply-To: <344271.rc1773862568@nixpkgs.nixlore.dev>
+References: <344271@nixpkgs.nixlore.dev> <344271.rc1773862568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344319#issuecomment-2372511921
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344271#discussion_r1774178658
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+> @@ -593,7 +593,7 @@ in
+>  
+>        boot.initrd = mkIf inInitrd {
+>          # spl has been removed in ≥ 2.2.0.
+> -        kernelModules = [ "zfs" ] ++ lib.optional (lib.versionOlder "2.2.0" version) "spl";
+> +        kernelModules = [ "zfs" ] ++ lib.optional (lib.versionOlder "2.2.0" cfgZfs.package.version) "spl";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-- Command: `nixpkgs-review pr 344319`
-- Systems: `x86_64-linux`,`aarch64-linux`,`x86_64-darwin`,`aarch64-darwin`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- typstyle
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- typstyle
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- typstyle
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- typstyle
+Also it doesn’t seem to be true that spl was removed in 2.2, anyway. It’s in the output and I currently have the module loaded on 2.2.6, so I’m just going to remove this optional.

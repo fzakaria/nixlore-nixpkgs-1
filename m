@@ -1,75 +1,64 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] python27Packages.pytest-xdist: drop
-Date: Tue, 24 Sep 2024 17:43:03 +0000
-Message-ID: <344257.patch.413011f46707@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] python27Packages.coverage: drop
+Date: Tue, 24 Sep 2024 17:43:04 +0000
+Message-ID: <344257.patch.bf106581f58d@nixpkgs.nixlore.dev>
 In-Reply-To: <344257@nixpkgs.nixlore.dev>
 References: <344257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344257/commits/413011f467071201cc7807d3ee34e41d325d4404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344257/commits/bf106581f58d2cbbffb8de21a5799255c36d2569
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python2-modules/pytest-xdist/default.nix  | 36 -------------------
+ .../python2-modules/coverage/default.nix      | 25 -------------------
  pkgs/top-level/python2-packages.nix           |  2 --
- 2 files changed, 38 deletions(-)
- delete mode 100644 pkgs/development/python2-modules/pytest-xdist/default.nix
+ 2 files changed, 27 deletions(-)
+ delete mode 100644 pkgs/development/python2-modules/coverage/default.nix
 
-diff --git a/pkgs/development/python2-modules/pytest-xdist/default.nix b/pkgs/development/python2-modules/pytest-xdist/default.nix
+diff --git a/pkgs/development/python2-modules/coverage/default.nix b/pkgs/development/python2-modules/coverage/default.nix
 deleted file mode 100644
-index 5da424a0c302..000000000000
---- a/pkgs/development/python2-modules/pytest-xdist/default.nix
+index 94da2f4c7b43..000000000000
+--- a/pkgs/development/python2-modules/coverage/default.nix
 +++ /dev/null
-@@ -1,36 +0,0 @@
--{ lib, fetchPypi, buildPythonPackage, execnet, pytest
--, setuptools-scm, pytest-forked, filelock, psutil, six, isPy3k }:
+@@ -1,25 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, fetchPypi
+-, mock
+-}:
 -
 -buildPythonPackage rec {
--  pname = "pytest-xdist";
--  version = "1.34.0";
+-  pname = "coverage";
+-  version = "5.5";
 -
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "1vh4ps32lp5ignch5adbl3pgchvigdfmrl6qpmhxih54wa1qw3il";
+-    sha256 = "ebe78fe9a0e874362175b02371bdfbee64d8edc42a044253ddf4ee7d3c15212c";
 -  };
 -
--  nativeBuildInputs = [ setuptools-scm pytest ];
--  nativeCheckInputs = [ pytest filelock ];
--  propagatedBuildInputs = [ execnet pytest-forked psutil six ];
+-  # No tests in archive
+-  doCheck = false;
+-  nativeCheckInputs = [ mock ];
 -
--  # Encountered a memory leak
--  # https://github.com/pytest-dev/pytest-xdist/issues/462
--  doCheck = !isPy3k;
--
--  checkPhase = ''
--    # Excluded tests access file system
--    py.test testing -k "not test_distribution_rsyncdirs_example \
--                    and not test_rsync_popen_with_path \
--                    and not test_popen_rsync_subdir \
--                    and not test_init_rsync_roots \
--                    and not test_rsyncignore"
--  '';
--
--  meta = with lib; {
--    description = "py.test xdist plugin for distributed testing and loop-on-failing modes";
--    homepage = "https://github.com/pytest-dev/pytest-xdist";
--    license = licenses.mit;
--    maintainers = with maintainers; [ dotlambda ];
+-  meta = {
+-    description = "Code coverage measurement for python";
+-    homepage = "https://coverage.readthedocs.io/";
+-    license = lib.licenses.bsd3;
 -  };
 -}
 diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
-index 7015fe5b067a..a135e5696f7b 100644
+index a135e5696f7b..6985fb8c4984 100644
 --- a/pkgs/top-level/python2-packages.nix
 +++ b/pkgs/top-level/python2-packages.nix
-@@ -57,8 +57,6 @@ with self; with super; {
-       };
-     };
+@@ -17,8 +17,6 @@ with self; with super; {
  
--  pytest-xdist = callPackage ../development/python2-modules/pytest-xdist { };
+   contextlib2 = callPackage ../development/python2-modules/contextlib2 { };
+ 
+-  coverage = callPackage ../development/python2-modules/coverage { };
 -
-   recoll = disabled super.recoll;
+   enum = callPackage ../development/python2-modules/enum { };
  
-   rivet = disabled super.rivet;
+   filelock =  callPackage ../development/python2-modules/filelock { };

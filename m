@@ -1,17 +1,22 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "ajaxbits" <ajaxbits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] activemq: 6.1.2 -> 6.1.3
-Date: Tue, 24 Sep 2024 15:20:33 +0000
-Message-ID: <343794.r2325614278@nixpkgs.nixlore.dev>
-In-Reply-To: <343794@nixpkgs.nixlore.dev>
-References: <343794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.confusable-homoglyphs: init at 3.3.1
+Date: Tue, 24 Sep 2024 15:21:47 +0000
+Message-ID: <343821.c2371619412@nixpkgs.nixlore.dev>
+In-Reply-To: <343821@nixpkgs.nixlore.dev>
+References: <343821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343794#pullrequestreview-2325614278
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343821#issuecomment-2371619412
+X-GitHub-Login: ajaxbits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 343821` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks for your contribution. I left the comment about the `rec` keyword, besides, lgtm.
+  :white_check_mark: 4 packages built:
+
+- python311Packages.confusable-homoglyphs
+- python311Packages.confusable-homoglyphs.dist
+- python312Packages.confusable-homoglyphs
+- python312Packages.confusable-homoglyphs.dist

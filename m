@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zed-editor: rename zed binary to zeditor, change pname to zed-editor
-Date: Tue, 24 Sep 2024 11:37:52 +0000
-Message-ID: <344193.r2324963148@nixpkgs.nixlore.dev>
-In-Reply-To: <344193@nixpkgs.nixlore.dev>
-References: <344193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker_27: 27.2.0 -> 27.3.0
+Date: Tue, 24 Sep 2024 11:40:01 +0000
+Message-ID: <344194.c2371021192@nixpkgs.nixlore.dev>
+In-Reply-To: <344194@nixpkgs.nixlore.dev>
+References: <344194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344193#pullrequestreview-2324963148
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344194#issuecomment-2371021192
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Makes sense indeed. Thanks.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Context: #344177

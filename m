@@ -1,17 +1,21 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.leetcode-nvim: init at 2024-06-27
-Date: Mon, 23 Sep 2024 21:47:48 +0000
-Message-ID: <340378.c2369544376@nixpkgs.nixlore.dev>
-In-Reply-To: <340378@nixpkgs.nixlore.dev>
-References: <340378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.aider-nvim: init at 2023-10-22
+Date: Tue, 24 Sep 2024 08:10:58 +0000
+Message-ID: <340370.r2324468710@nixpkgs.nixlore.dev>
+In-Reply-To: <340370@nixpkgs.nixlore.dev>
+References: <340370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340378#issuecomment-2369544376
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340370#pullrequestreview-2324468710
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> https://github.com/NixOS/nixpkgs/pull/342240 fixes it, no?
+Approved.
 
-I dont think so, it will just expand the derivation `dependencies` without the transitives ones, as mentioned by gaetan.
+LGTM
+
+CC @GaetanLepage
+
+Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>

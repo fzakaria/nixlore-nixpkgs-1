@@ -1,29 +1,15 @@
 From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nexusmods-app: 0.4.1 -> 0.6.1
-Date: Tue, 24 Sep 2024 17:36:04 +0000
-Message-ID: <331150.rc1773767898@nixpkgs.nixlore.dev>
-In-Reply-To: <331150.rc1773754917@nixpkgs.nixlore.dev>
-References: <331150@nixpkgs.nixlore.dev> <331150.rc1773754917@nixpkgs.nixlore.dev>
+Date: Tue, 24 Sep 2024 17:38:38 +0000
+Message-ID: <331150.c2371914473@nixpkgs.nixlore.dev>
+In-Reply-To: <331150@nixpkgs.nixlore.dev>
+References: <331150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331150#discussion_r1773767898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331150#issuecomment-2371914473
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
-> @@ -32,45 +54,92 @@ buildDotnetModule (finalAttrs: {
-> [...]
-> +  # Note: the appstream file lists the "desktop-id" launchable as "com.nexusmods.app.desktop"
-> +  # Other packages seem to interpolate `pname` in the install paths - should I use `finalAttrs.pname`?
-> +  postInstall = ''
-> +    # Desktop entry
-> +    # As per #308324, use mainProgram from PATH, instead of $out/bin/NexusMods.App
-> +    install -D -m 444 -t $out/share/applications src/NexusMods.App/com.nexusmods.app.desktop
-> +    substituteInPlace $out/share/applications/com.nexusmods.app.desktop \
-> +      --replace-fail '${"$"}{INSTALL_EXEC}' "${finalAttrs.meta.mainProgram}"
-
-I think I'd personally just leave the filename as it is in $src, but I wouldn't object to any of the options.
-
-Also not important, but for the --replace-fail, I think you might be able to do `'''${INSTALL_EXEC}'` if you prefer.
+@MattSturgeon you've done a lot of work on this PR, and I want to make sure it's not being held up waiting on feedback/review.  Just let me know if you feel like it's ready, or if you'd like help with anything.

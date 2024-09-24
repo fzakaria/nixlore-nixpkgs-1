@@ -1,26 +1,15 @@
-From: "gshpychka" <gshpychka@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gmt: fix build
-Date: Tue, 24 Sep 2024 14:33:17 +0000
-Message-ID: <343919.c2371480553@nixpkgs.nixlore.dev>
-In-Reply-To: <343919@nixpkgs.nixlore.dev>
-References: <343919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] writeTextFile,doc/build-helpers: assert destination without a leading slash
+Date: Tue, 24 Sep 2024 14:39:11 +0000
+Message-ID: <343595.merged.1727188751@nixpkgs.nixlore.dev>
+In-Reply-To: <343595@nixpkgs.nixlore.dev>
+References: <343595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343919#issuecomment-2371480553
-X-GitHub-Login: gshpychka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343595
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 343919` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages marked as broken and skipped:
-
-- python311Packages.pygmt
-- python311Packages.pygmt.dist
-- python312Packages.pygmt
-- python312Packages.pygmt.dist
-
-  1 package built:
-
-- gmt
+Merged into master as 51296fce6f2b33717f710788af4e134aa7ff0e58.

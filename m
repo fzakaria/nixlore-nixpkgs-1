@@ -1,19 +1,15 @@
-From: "Myaats" <Myaats@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/services.snapserver: fix regression introduced in #339099 by renaming local function
-Date: Tue, 24 Sep 2024 18:46:49 +0000
-Message-ID: <344243.r2326093705@nixpkgs.nixlore.dev>
-In-Reply-To: <344243@nixpkgs.nixlore.dev>
-References: <344243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zed-editor: rename zed binary to zeditor, change pname to zed-editor
+Date: Tue, 24 Sep 2024 18:47:05 +0000
+Message-ID: <344193.merged.1727203625@nixpkgs.nixlore.dev>
+In-Reply-To: <344193@nixpkgs.nixlore.dev>
+References: <344193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344243#pullrequestreview-2326093705
-X-GitHub-Login: Myaats
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344193
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, evaluation passes now with the query option again
-
-Reviewed-by: Myaats <Myaats@users.noreply.github.com>
+Merged into master as 01ce84709d19c1dc33794f682f5a54af1d7228f9.

@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11: install libraries with correct sonames
-Date: Tue, 24 Sep 2024 11:30:53 +0000
-Message-ID: <343706.rc1773162542@nixpkgs.nixlore.dev>
-In-Reply-To: <343706.patch.6663591207ae@nixpkgs.nixlore.dev>
-References: <343706@nixpkgs.nixlore.dev> <343706.patch.6663591207ae@nixpkgs.nixlore.dev>
+Date: Tue, 24 Sep 2024 11:31:58 +0000
+Message-ID: <343706.rc1773163904@nixpkgs.nixlore.dev>
+In-Reply-To: <343706.rc1773162542@nixpkgs.nixlore.dev>
+References: <343706@nixpkgs.nixlore.dev> <343706.rc1773162542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343706#discussion_r1773162542
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343706#discussion_r1773163904
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      soname=$(patchelf --print-soname "$libname")
 > +      unversioned=${libbase/\.so\.[0-9\.]*/.so}
 
-Nitpick: `"$(...)"`
+Not actually relevant for assignments, don't ask.

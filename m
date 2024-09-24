@@ -1,17 +1,15 @@
-From: "nicknovitski" <nicknovitski@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] newsboat: migrate to pkgs/by-name, format using nixfmt-rfc-style, 2.36 -> 2.37
-Date: Tue, 24 Sep 2024 16:22:27 +0000
-Message-ID: <344003.r2325788315@nixpkgs.nixlore.dev>
-In-Reply-To: <344003@nixpkgs.nixlore.dev>
-References: <344003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] luaPackages, vimPlugins: update on 2024-09-24
+Date: Tue, 24 Sep 2024 16:38:50 +0000
+Message-ID: <343814.c2371800166@nixpkgs.nixlore.dev>
+In-Reply-To: <343814@nixpkgs.nixlore.dev>
+References: <343814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344003#pullrequestreview-2325788315
-X-GitHub-Login: nicknovitski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343814#issuecomment-2371800166
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nicknovitski <nicknovitski@users.noreply.github.com>
+the tree-sitter org failures are [not a regression](https://github.com/NixOS/nixpkgs/issues/333372)

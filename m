@@ -1,31 +1,56 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cpython: add availableOn helper
-Date: Tue, 24 Sep 2024 13:16:07 +0000
-Message-ID: <344211.patch.8cbe9a8ca2d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libpsl: don't depend on python when we cross compile
+Date: Tue, 24 Sep 2024 13:16:08 +0000
+Message-ID: <344211.patch.a2637a3a4fbd@nixpkgs.nixlore.dev>
 In-Reply-To: <344211@nixpkgs.nixlore.dev>
 References: <344211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344211/commits/8cbe9a8ca2d8b49ebefb0491f6e6ac9efb88bcd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344211/commits/a2637a3a4fbdfa4cb38af9696c7f205c8ee4c596
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+this is quite a big dependency that we don't want.
 ---
- pkgs/development/interpreters/python/cpython/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/libraries/libpsl/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index 56e0be3ea59c..d679a4a38bdc 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -655,6 +655,8 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
-       nativeBuildInputs = with pkgsBuildBuild.python3.pkgs; [ sphinxHook python-docs-theme ];
-     };
+diff --git a/pkgs/development/libraries/libpsl/default.nix b/pkgs/development/libraries/libpsl/default.nix
+index 1659a55cb4ef..54af3aee0f67 100644
+--- a/pkgs/development/libraries/libpsl/default.nix
++++ b/pkgs/development/libraries/libpsl/default.nix
+@@ -12,6 +12,7 @@
+ , python3
+ , buildPackages
+ , publicsuffix-list
++, enablePython3 ? python3.availableOn stdenv.hostPlatform
+ }:
  
-+    availableOn = platform: !platform.isStatic && lib.meta.availableOn platform self;
-+
-     tests = passthru.tests // {
-       pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-     };
+ stdenv.mkDerivation rec {
+@@ -25,7 +26,7 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "out" "dev" ]
+     # bin/psl-make-dafsa brings a large runtime closure through python3
+-    ++ lib.optional (!stdenv.hostPlatform.isStatic) "bin";
++    ++ lib.optional enablePython3 "bin";
+ 
+   nativeBuildInputs = [
+     autoreconfHook
+@@ -41,13 +42,13 @@ stdenv.mkDerivation rec {
+     libidn2
+     libunistring
+     libxslt
+-  ] ++ lib.optional (!stdenv.hostPlatform.isStatic) python3;
++  ] ++ lib.optional enablePython3 python3;
+ 
+   propagatedBuildInputs = [
+     publicsuffix-list
+   ];
+ 
+-  postPatch = lib.optionalString (!stdenv.hostPlatform.isStatic) ''
++  postPatch = lib.optionalString enablePython3 ''
+     patchShebangs src/psl-make-dafsa
+   '';
+ 

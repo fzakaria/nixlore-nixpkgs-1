@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traefik: 3.1.2 -> 3.1.4
-Date: Tue, 24 Sep 2024 13:41:06 +0000
-Message-ID: <344149.c2371311647@nixpkgs.nixlore.dev>
-In-Reply-To: <344149@nixpkgs.nixlore.dev>
-References: <344149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl_3_3: move cmake rm to correct phase
+Date: Tue, 24 Sep 2024 13:43:54 +0000
+Message-ID: <344139.r2325320255@nixpkgs.nixlore.dev>
+In-Reply-To: <344139@nixpkgs.nixlore.dev>
+References: <344139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344149#issuecomment-2371311647
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344139#pullrequestreview-2325320255
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gross.
+Approved.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

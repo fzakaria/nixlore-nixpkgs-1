@@ -1,80 +1,76 @@
-From: "aleksana" <me@aleksana.moe>
+From: "f0rdprefect" <f0rdprefect@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tex-match: remove
-Date: Tue, 24 Sep 2024 07:55:49 +0000
-Message-ID: <344155.patch.82459a8dc1f9@nixpkgs.nixlore.dev>
-In-Reply-To: <344155@nixpkgs.nixlore.dev>
-References: <344155@nixpkgs.nixlore.dev>
+Subject: Package broken: affine 0.16.0
+Date: Tue, 24 Sep 2024 07:57:09 +0000
+Message-ID: <344156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344155/commits/82459a8dc1f97f9e4a3e96e7b0964b624409de5b
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344156
+X-GitHub-Login: f0rdprefect
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../typesetting/tex/tex-match/default.nix     | 28 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 --
- 3 files changed, 1 insertion(+), 30 deletions(-)
- delete mode 100644 pkgs/tools/typesetting/tex/tex-match/default.nix
+### Describe the bug
 
-diff --git a/pkgs/tools/typesetting/tex/tex-match/default.nix b/pkgs/tools/typesetting/tex/tex-match/default.nix
-deleted file mode 100644
-index 18dffb657c89..000000000000
---- a/pkgs/tools/typesetting/tex/tex-match/default.nix
-+++ /dev/null
-@@ -1,28 +0,0 @@
--{ rustPlatform, fetchFromGitHub, gtk3, pkg-config, glib, lib }:
--
--rustPlatform.buildRustPackage rec {
--  pname = "tex-match";
--  version = "1.2.0";
--
--  src = fetchFromGitHub {
--    owner = "zoeyfyi";
--    repo = "TeX-Match";
--    rev = "v${version}";
--    sha256 = "1yb81j7mbqqb8jcn78dx4ydp7ncbzvaczkli6cqay5jf5j6dbk1z";
--  };
--
--  nativeBuildInputs = [ pkg-config glib ];
--
--  buildInputs = [ gtk3 ];
--
--  cargoHash = "sha256-Vgcfir7Mg0mTpN6nx2P2gGcXSoB7iBRVkGTpO1nmMI4=";
--
--  meta = with lib; {
--    description = "Search through over 1000 different LaTeX symbols by sketching. A desktop version of detexify";
--    mainProgram = "tex-match";
--    homepage = "https://tex-match.zoey.fyi/";
--    license = licenses.mit;
--    maintainers = [ maintainers.bootstrap-prime ];
--    platforms = platforms.linux;
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index bdddfc317658..93e6976a224b 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1244,6 +1244,7 @@ mapAliases {
-   pgtap = postgresqlPackages.pgtap;
-   plv8 = postgresqlPackages.plv8;
-   postgis = postgresqlPackages.postgis;
-+  tex-match = throw "'tex-match' has been removed due to lack of maintenance upstream. Consider using 'hieroglyphic' instead"; # Added 2024-09-24
-   texinfo5 = throw "'texinfo5' has been removed from nixpkgs"; # Added 2024-09-10
-   timescaledb = postgresqlPackages.timescaledb;
-   tsearch_extras = postgresqlPackages.tsearch_extras;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 20802383bd4c..d42330381f5f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5047,8 +5047,6 @@ with pkgs;
- 
-   tetex = callPackage ../tools/typesetting/tex/tetex { libpng = libpng12; };
- 
--  tex-match = callPackage ../tools/typesetting/tex/tex-match { };
--
-   texFunctions = callPackage ../tools/typesetting/tex/nix pkgs;
- 
-   # TeX Live; see https://nixos.org/nixpkgs/manual/#sec-language-texlive
+After the welcome screen I get just a white screen with some error messages:
+
+```
+Unexpected Application Error!
+Cannot read properties of undefined (reading 'status')
+TypeError: Cannot read properties of undefined (reading 'status')
+    at G (file://./js/1067.7520c752.js:2930:509808)
+    at af (file://./js/npm-react.7166c062.js:9:58409)
+    at i (file://./js/npm-react.7166c062.js:9:119367)
+    at oF (file://./js/npm-react.7166c062.js:9:99023)
+    at file://./js/npm-react.7166c062.js:9:98890
+    at oM (file://./js/npm-react.7166c062.js:9:98897)
+    at oS (file://./js/npm-react.7166c062.js:9:95649)
+    at ow (file://./js/npm-react.7166c062.js:9:94204)
+    at E (file://./js/npm-react.7166c062.js:33:1364)
+    at T (file://./js/npm-react.7166c062.js:33:1894)
+    at file://./js/vendor.68479ded.js:84:96161
+    at d (file://./js/vendor.68479ded.js:84:96271)
+    at p (file://./js/vendor.68479ded.js:84:96372)
+```
+
+### Steps To Reproduce
+
+1. in case already run: `rm -rf ~/.config/AFFiNE`
+2. `nix run nixpkgs#affine`
+3. click through  welcome screen  
+
+### Expected behavior
+
+Working app
+
+
+### Additional context
+
+not sure if relevant:wayland / hyprland session. Other Electron apps work fine.
+
+### Notify maintainers
+@ri-char , @redyf 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.10.9-zen1, NixOS, 24.11 (Vicuna), 24.11.20240921.9357f4f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.7`
+ - nixpkgs: `/nix/store/y6205wq8hxvpqvl8l9d1n9xah01kg0lq-source`
+
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/344156

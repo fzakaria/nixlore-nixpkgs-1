@@ -1,48 +1,72 @@
-From: "rsniezek" <rsniezek@users.noreply.github.com>
+From: "Radoslaw Sniezek" <radoslaw.sniezek@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.copilot-lualine: init at 2024-09-03
-Date: Tue, 24 Sep 2024 19:15:19 +0000
-Message-ID: <344278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.copilot-lualine: init at 2024-09-03
+Date: Tue, 24 Sep 2024 19:15:20 +0000
+Message-ID: <344278.patch.2857bad89841@nixpkgs.nixlore.dev>
+In-Reply-To: <344278@nixpkgs.nixlore.dev>
+References: <344278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344278/commits/2857bad8984148a3b220cef50fd2747508830fd2
 X-GitHub-Login: rsniezek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Added vim Plugin for copilot.lua integration with lualine. Works locally.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix  |  6 ++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 3 files changed, 19 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344278
-base-commit: f207b543e2c3b0c14a461dd3ea50f6af55781db1
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 839205d3e44f..3cd4bb6dfbc8 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -2682,6 +2682,18 @@ final: prev:
+     meta.homepage = "https://github.com/zbirenbaum/copilot-cmp/";
+   };
+ 
++  copilot-lualine = buildVimPlugin {
++    pname = "copilot-lualine";
++    version = "2024-09-03";
++    src = fetchFromGitHub {
++      owner = "AndreM222";
++      repo = "copilot-lualine";
++      rev = "f40450c3e138766026327e7807877ea860618258";
++      sha256 = "0qx9x28f0c20cz2ax1631rd7qzzkzvhbnv9ivmyw44v5nzp8jy1x";
++    };
++    meta.homepage = "https://github.com/AndreM222/copilot-lualine/";
++  };
++
+   copilot-lua = buildVimPlugin {
+     pname = "copilot.lua";
+     version = "2024-09-11";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index cbf552106b3c..219934d8e199 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -561,6 +561,12 @@ in
+     dependencies = with self; [ copilot-lua plenary-nvim ];
+   };
+ 
++  copilot-lualine = super.copilot-lualine.overrideAttrs {
++    dependencies = with self; [ copilot-lua lualine-nvim ];
++    doInstallCheck = true;
++    nvimRequireCheck = "copilot-lualine";
++  };
++
+   copilot-vim = super.copilot-vim.overrideAttrs (old: {
+     postInstall = ''
+       substituteInPlace $out/autoload/copilot/client.vim \
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index dbcd60bb3b9a..c94388161d62 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -223,6 +223,7 @@ https://github.com/Olical/conjure/,,
+ https://github.com/wellle/context.vim/,,
+ https://github.com/Shougo/context_filetype.vim/,,
+ https://github.com/zbirenbaum/copilot-cmp/,HEAD,
++https://github.com/AndreM222/copilot-lualine/,HEAD,
+ https://github.com/zbirenbaum/copilot.lua/,HEAD,
+ https://github.com/github/copilot.vim/,,
+ https://github.com/ms-jpq/coq.artifacts/,HEAD,

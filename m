@@ -1,15 +1,29 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lksctp-tools: 1.0.19 -> 1.0.20
-Date: Mon, 23 Sep 2024 21:32:22 +0000
-Message-ID: <334477.merged.1727127142@nixpkgs.nixlore.dev>
-In-Reply-To: <334477@nixpkgs.nixlore.dev>
-References: <334477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] doxygen: clean + python3Packages.doxmlparser: init at 1.12.0
+Date: Tue, 24 Sep 2024 01:41:10 +0000
+Message-ID: <334150.rc1772444759@nixpkgs.nixlore.dev>
+In-Reply-To: <334150.patch.8955bab27aff@nixpkgs.nixlore.dev>
+References: <334150@nixpkgs.nixlore.dev> <334150.patch.8955bab27aff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334477
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334150#discussion_r1772444759
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 705453c225726a7e50570e9b953934d608d87334.
+> diff --git a/pkgs/development/tools/documentation/doxygen/doxmlparser.nix b/pkgs/development/tools/documentation/doxygen/doxmlparser.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  inherit (doxygen) version src;
+> +  pname = "doxmlparser";
+> +
+> +  sourceRoot = "${src.name}/addon/doxmlparser";
+> +
+> +  build-system = [ setuptools ];
+> +
+> +  propagatedBuildInputs = [
+
+```suggestion
+  dependencies = [
+```

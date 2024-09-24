@@ -1,15 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: qemu
-Date: Tue, 24 Sep 2024 13:01:18 +0000
-Message-ID: <344013.c2371209639@nixpkgs.nixlore.dev>
-In-Reply-To: <344013@nixpkgs.nixlore.dev>
-References: <344013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xen: patch with XSA-462
+Date: Tue, 24 Sep 2024 13:08:49 +0000
+Message-ID: <343753.c2371227777@nixpkgs.nixlore.dev>
+In-Reply-To: <343753@nixpkgs.nixlore.dev>
+References: <343753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344013#issuecomment-2371209639
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343753#issuecomment-2371227777
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What channel are you following? Latest `nixos-unstable builds `pkgs.colima` just fine in my case.
+Slim Xens built, optimistically merging while running a full review.

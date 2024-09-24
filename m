@@ -1,15 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xorg session fails to launch, probably due to mesa 24.2.1 -> 24.2.2 update
-Date: Tue, 24 Sep 2024 09:58:29 +0000
-Message-ID: <342763.c2370823151@nixpkgs.nixlore.dev>
-In-Reply-To: <342763@nixpkgs.nixlore.dev>
-References: <342763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.74.0 -> 1.74.1
+Date: Tue, 24 Sep 2024 10:01:12 +0000
+Message-ID: <342881.c2370828616@nixpkgs.nixlore.dev>
+In-Reply-To: <342881@nixpkgs.nixlore.dev>
+References: <342881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342763#issuecomment-2370823151
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342881#issuecomment-2370828616
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do I bisect `staging-next` between two `Merge staging-next into master`?
+@NixOS/nixpkgs-merge-bot merge

@@ -1,28 +1,17 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] cargo-tauri.hook: init
-Date: Tue, 24 Sep 2024 11:26:52 +0000
-Message-ID: <335751.rc1773156226@nixpkgs.nixlore.dev>
-In-Reply-To: <335751.rc1742368923@nixpkgs.nixlore.dev>
-References: <335751@nixpkgs.nixlore.dev> <335751.rc1742368923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloudApps: allow specific multiple licenses
+Date: Tue, 24 Sep 2024 14:34:02 +0000
+Message-ID: <335595.r2325487300@nixpkgs.nixlore.dev>
+In-Reply-To: <335595@nixpkgs.nixlore.dev>
+References: <335595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335751#discussion_r1773156226
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335595#pullrequestreview-2325487300
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cargo-tauri/hook.sh b/pkgs/by-name/ca/cargo-tauri/hook.sh
-> @@ -0,0 +1,125 @@
-> [...]
-> +    if [ ! -z "${buildAndTestSubdir-}" ]; then
-> +        # ensure the output doesn't end up in the subdirectory
-> +        export CARGO_TARGET_DIR="$(pwd)/target"
-> +
-> +        # Tauri doesn't respect $CARGO_TARGET_DIR, but does respect the cargo
-> +        # argument...but that doesn't respect `--target`, so we have to use the
-> +        # config file
-> +        # https://github.com/tauri-apps/tauri/issues/10190
+Approved.
 
-I have worked on a patch to fix this on @getchoo repo. 
-https://github.com/getchoo-contrib/nixpkgs/pull/14
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

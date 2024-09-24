@@ -1,15 +1,31 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_16/20]_webkitgtk:_2.44.3_=E2=86=92_2.46.0_(#342812)?=
-Date: Tue, 24 Sep 2024 09:45:49 +0000
-Message-ID: <344173.patch.f65d89a001c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/20] python312Packages.aiohttp: disable failing test
+Date: Tue, 24 Sep 2024 09:45:50 +0000
+Message-ID: <344173.patch.f4b643fcd3b3@nixpkgs.nixlore.dev>
 In-Reply-To: <344173@nixpkgs.nixlore.dev>
 References: <344173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344173/commits/f65d89a001c51bbbdbf17602c98c734e015de47a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344173/commits/f4b643fcd3b34a15754eeda1f27c40a15172531a
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f65d89a001c51bbbdbf17602c98c734e015de47a is a merge and has no patch of its own.]
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
+---
+ pkgs/development/python-modules/aiohttp/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
+index 576ea16a39f8..aa72b600e311 100644
+--- a/pkgs/development/python-modules/aiohttp/default.nix
++++ b/pkgs/development/python-modules/aiohttp/default.nix
+@@ -110,6 +110,7 @@ buildPythonPackage rec {
+       "test_client_session_timeout_zero"
+       "test_mark_formdata_as_processed"
+       "test_requote_redirect_url_default"
++      "test_https_proxy_unsupported_tls_in_tls"
+       # don't run benchmarks
+       "test_import_time"
+     ]

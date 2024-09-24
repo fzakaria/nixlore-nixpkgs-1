@@ -1,23 +1,35 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/zfs: remove incorrect conditional use of spl kmod; remove `with`s
-Date: Tue, 24 Sep 2024 22:48:21 +0000
-Message-ID: <344271.rc1774178658@nixpkgs.nixlore.dev>
-In-Reply-To: <344271.rc1773862568@nixpkgs.nixlore.dev>
-References: <344271@nixpkgs.nixlore.dev> <344271.rc1773862568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add package sm64coopdx
+Date: Tue, 24 Sep 2024 22:49:32 +0000
+Message-ID: <344305.rc1774179652@nixpkgs.nixlore.dev>
+In-Reply-To: <344305.patch.c78e67859b42@nixpkgs.nixlore.dev>
+References: <344305@nixpkgs.nixlore.dev> <344305.patch.c78e67859b42@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344271#discussion_r1774178658
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344305#discussion_r1774179652
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-> @@ -593,7 +593,7 @@ in
->  
->        boot.initrd = mkIf inInitrd {
->          # spl has been removed in ≥ 2.2.0.
-> -        kernelModules = [ "zfs" ] ++ lib.optional (lib.versionOlder "2.2.0" version) "spl";
-> +        kernelModules = [ "zfs" ] ++ lib.optional (lib.versionOlder "2.2.0" cfgZfs.package.version) "spl";
+> diff --git a/pkgs/games/sm64ex/generic.nix b/pkgs/games/sm64ex/generic.nix
+> @@ -68,16 +65,21 @@ stdenv.mkDerivation rec {
+> [...]
+> +      longDescription =
+> +        extraMeta.description or "Super Mario 64 port based off of decompilation"
+> +        + "\n"
+> +        + ''
+> +          Note that you must supply a baserom yourself to extract assets from.
+> +          If you are not using an US baserom, you must overwrite the "region" attribute with either "eu" or "jp".
+> +          If you would like to use patches sm64ex distributes as makeflags, add them to the "compileFlags" attribute.
+> +        '';
 
-Also it doesn’t seem to be true that spl was removed in 2.2, anyway. It’s in the output and I currently have the module loaded on 2.2.6, so I’m just going to remove this optional.
+```suggestion
+      longDescription = ''
+        ${extraMeta.description or "Super Mario 64 port based off of decompilation"}
+        
+        Note that you must supply a baserom yourself to extract assets from.
+        If you are not using an US baserom, you must overwrite the "region" attribute with either "eu" or "jp".
+        If you would like to use patches sm64ex distributes as makeflags, add them to the "compileFlags" attribute.
+      '';
+```

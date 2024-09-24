@@ -1,21 +1,17 @@
-From: "hexlic" <hexlic@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plasma[56]: SDDM wayland session with no home requires `/bin/bash` (LDAP issue)
-Date: Tue, 24 Sep 2024 12:08:41 +0000
-Message-ID: <344185.c2371088625@nixpkgs.nixlore.dev>
-In-Reply-To: <344185@nixpkgs.nixlore.dev>
-References: <344185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] latexminted: 0.1.0b16 -> 0.1.0
+Date: Tue, 24 Sep 2024 12:09:50 +0000
+Message-ID: <344074.c2371091370@nixpkgs.nixlore.dev>
+In-Reply-To: <344074@nixpkgs.nixlore.dev>
+References: <344074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344185#issuecomment-2371088625
-X-GitHub-Login: hexlic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344074#issuecomment-2371091370
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That would not work on anything other than nixos...
-Maybe modifying the script to point to do `ln -s /bin/sh /run/current-system/sw/bin/bash` would be better?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Do you think something like
-`SHELL="/run/current-system/sw/${SHELL}"`
-makes sense?
-What is the best way of doing it?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4609

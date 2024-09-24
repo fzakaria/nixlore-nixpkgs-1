@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] forecast: init at 0-unstable-2024-09-23
-Date: Tue, 24 Sep 2024 08:45:50 +0000
-Message-ID: <340297.rc1772925358@nixpkgs.nixlore.dev>
+Date: Tue, 24 Sep 2024 09:08:38 +0000
+Message-ID: <340297.rc1772960810@nixpkgs.nixlore.dev>
 In-Reply-To: <340297.rc1759652797@nixpkgs.nixlore.dev>
 References: <340297@nixpkgs.nixlore.dev> <340297.rc1759652797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340297#discussion_r1772925358
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340297#discussion_r1772960810
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --suffix XDG_DATA_DIRS : "${cosmic-icons}/share" \
 > +      --prefix LD_LIBRARY_PATH : "${
 
-sandro means this:
-
-```
-nativeBuildInputs = [ autoPatchelfHook ];
-
-runtimeDependencies = [ libxkbcommon wayland ];
-```
+Thanks ! Indeed it works fine.

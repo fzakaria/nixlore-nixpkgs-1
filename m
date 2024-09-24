@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cyclonedx-gomod: 1.7.0 -> 1.8.0
-Date: Tue, 24 Sep 2024 19:53:49 +0000
-Message-ID: <344288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cyclonedx-gomod: 1.7.0 -> 1.8.0
+Date: Tue, 24 Sep 2024 19:53:50 +0000
+Message-ID: <344288.patch.e3675ab2ecc0@nixpkgs.nixlore.dev>
+In-Reply-To: <344288@nixpkgs.nixlore.dev>
+References: <344288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344288/commits/e3675ab2ecc0a1e5bda53f25241a9c1c10c4df83
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,47 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/CycloneDX/cyclonedx-gomod/compare/refs/tags/v1.7.0...v1.8.0
 
 Changelog: https://github.com/CycloneDX/cyclonedx-gomod/releases/tag/v1.8.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/cyclonedx-gomod/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix                 | 4 +++-
+ 2 files changed, 6 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344288
-base-commit: eca3fb712038c47e7cdeb0f4c8501ea0d653b537
+diff --git a/pkgs/tools/security/cyclonedx-gomod/default.nix b/pkgs/tools/security/cyclonedx-gomod/default.nix
+index 2a27f7b6a35b..a8f75da90f54 100644
+--- a/pkgs/tools/security/cyclonedx-gomod/default.nix
++++ b/pkgs/tools/security/cyclonedx-gomod/default.nix
+@@ -6,16 +6,16 @@
+ 
+ buildGoModule rec {
+   pname = "cyclonedx-gomod";
+-  version = "1.7.0";
++  version = "1.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "CycloneDX";
+     repo = "cyclonedx-gomod";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-RM8ZH1mO+72ptoU7YKXlCZAyDhYZ7MFXyDYrqBQwsDI=";
++    hash = "sha256-s5kzyQPf29RZPnPtgFf4IVHnOtVZOtGSQqy1BNVVykQ=";
+   };
+ 
+-  vendorHash = "sha256-1ibMneSOYs5C6Ul8m/rVXVFBJHZrH1D5eWRwVVJ6a+A=";
++  vendorHash = "sha256-Sz2NCznyD0tMuho9kr+U35I8bS/WK276nPdt83k1zfU=";
+ 
+   ldflags = [
+     "-w"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 09d644f76c64..13bc58fee55f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3485,7 +3485,9 @@ with pkgs;
+ 
+   cyclone-scheme = callPackage ../development/interpreters/cyclone { };
+ 
+-  cyclonedx-gomod = callPackage ../tools/security/cyclonedx-gomod { };
++  cyclonedx-gomod = callPackage ../tools/security/cyclonedx-gomod {
++    buildGoModule = buildGo123Module;
++  };
+ 
+   cyclonedx-python = callPackage ../tools/misc/cyclonedx-python { };
+ 

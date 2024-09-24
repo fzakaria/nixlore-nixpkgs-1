@@ -1,19 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redlib: 0.35.1 -> 0.35.1-unstable-2024-09-22
-Date: Tue, 24 Sep 2024 16:04:02 +0000
-Message-ID: <343649.c2371718982@nixpkgs.nixlore.dev>
-In-Reply-To: <343649@nixpkgs.nixlore.dev>
-References: <343649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] luaPackages, vimPlugins: update on 2024-09-24
+Date: Tue, 24 Sep 2024 16:05:55 +0000
+Message-ID: <343814.c2371723291@nixpkgs.nixlore.dev>
+In-Reply-To: <343814@nixpkgs.nixlore.dev>
+References: <343814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343649#issuecomment-2371718982
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343814#issuecomment-2371723291
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 343649` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Still haven't found what broke the vimPlugins.nvim-treesitter.passthru.tests.check-queries check..
 
-  1 package built:
-
-- redlib
+Where can I find the output?

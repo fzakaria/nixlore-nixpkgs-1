@@ -1,20 +1,20 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] luaPackages, vimPlugins: update on 2024-09-24
-Date: Tue, 24 Sep 2024 16:16:25 +0000
-Message-ID: <343814.c2371746379@nixpkgs.nixlore.dev>
+Date: Tue, 24 Sep 2024 16:20:35 +0000
+Message-ID: <343814.c2371755154@nixpkgs.nixlore.dev>
 In-Reply-To: <343814@nixpkgs.nixlore.dev>
 References: <343814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343814#issuecomment-2371746379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343814#issuecomment-2371755154
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 343814` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 343814` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  12 packages marked as broken and skipped:
+  13 packages marked as broken and skipped:
 
 - lua52Packages.neotest
 - lua52Packages.telescope-manix
@@ -25,6 +25,7 @@ Result of `nixpkgs-review pr 343814` run on aarch64-darwin [1](https://github.co
 - lua54Packages.neorg
 - lua54Packages.neotest
 - lua54Packages.plenary-nvim
+- lua54Packages.sqlite
 - lua54Packages.telescope-manix
 - lua54Packages.telescope-nvim
 - luajitPackages.neotest
@@ -89,7 +90,6 @@ Result of `nixpkgs-review pr 343814` run on aarch64-darwin [1](https://github.co
 - lua54Packages.rocks-git-nvim
 - lua54Packages.rocks-nvim
 - lua54Packages.rustaceanvim
-- lua54Packages.sqlite
 - luajitPackages.fennel
 - luajitPackages.fzf-lua
 - luajitPackages.haskell-tools-nvim
@@ -357,6 +357,7 @@ Result of `nixpkgs-review pr 343814` run on aarch64-darwin [1](https://github.co
 - vimPlugins.vim-sleuth
 - vimPlugins.vim-test
 - vimPlugins.vim-wakatime
+- vimPlugins.vim-xkbswitch
 - vimPlugins.vim-zettel
 - vimPlugins.vimade
 - vimPlugins.vimtex

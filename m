@@ -1,18 +1,23 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portfolio: 0.70.4 -> 0.71.1
-Date: Tue, 24 Sep 2024 05:10:20 +0000
-Message-ID: <343912.c2370183020@nixpkgs.nixlore.dev>
-In-Reply-To: <343912@nixpkgs.nixlore.dev>
-References: <343912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ryujinx: 1.1.1385 -> 1.1.1398, fix updater script
+Date: Tue, 24 Sep 2024 05:18:40 +0000
+Message-ID: <343969.rc1772618499@nixpkgs.nixlore.dev>
+In-Reply-To: <343969.rc1772507267@nixpkgs.nixlore.dev>
+References: <343969@nixpkgs.nixlore.dev> <343969.rc1772507267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343912#issuecomment-2370183020
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343969#discussion_r1772618499
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We might to push up to https://github.com/portfolio-performance/portfolio/releases/tag/0.71.1
+> diff --git a/pkgs/by-name/ry/ryujinx/updater.sh b/pkgs/by-name/ry/ryujinx/updater.sh
+> @@ -68,7 +68,8 @@ cd ../../../..
+>  
+>  if [[ "${1-default}" != "--deps-only" ]]; then
+>      SHA="$(nix-prefetch-git https://github.com/ryujinx/ryujinx --rev "$COMMIT" --quiet | jq -r '.sha256')"
+> -    update-source-version ryujinx "$NEW_VERSION" "$SHA" --rev="$COMMIT"
+> +    SRI=$(nix --experimental-features nix-command hash to-sri sha256:0rxg9an3ibp12d96rb2fkm3jidmnyjhvl492hl25z1jdm28kycyw)
 
-Fyi: I can not test until Thue, die to not having a machine that is capable of running nix rn.
-So don't wait for me.
+No idea how I messed that up.

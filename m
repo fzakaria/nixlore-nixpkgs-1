@@ -1,50 +1,32 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs28-gtk2: remove
-Date: Tue, 24 Sep 2024 11:54:44 +0000
-Message-ID: <343355.rc1773193931@nixpkgs.nixlore.dev>
-In-Reply-To: <343355.rc1772735031@nixpkgs.nixlore.dev>
-References: <343355@nixpkgs.nixlore.dev> <343355.rc1772735031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.datasalad: 0.2.1 -> 0.3.0
+Date: Tue, 24 Sep 2024 13:52:06 +0000
+Message-ID: <343521.c2371342985@nixpkgs.nixlore.dev>
+In-Reply-To: <343521@nixpkgs.nixlore.dev>
+References: <343521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343355#discussion_r1773193931
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343521#issuecomment-2371342985
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
-> @@ -117,14 +114,11 @@
-> [...]
->  assert (withGTK3 && !withNS && variant != "macport") -> withX || withPgtk;
->  
-> -assert noGui -> !(withX || withGTK2 || withGTK3 || withNS || variant == "macport");
-> +assert noGui -> !(withX || withGTK3 || withNS || variant == "macport");
->  assert withAcl -> stdenv.isLinux;
->  assert withAlsaLib -> stdenv.isLinux;
-> -assert withGTK2 -> !(withGTK3 || withPgtk);
-> -assert withGTK3 -> !withGTK2 || withPgtk;
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-I don't think so.
+Result of `nixpkgs-review pr 343521` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-For all the effects and purposes, removing GTK2 support renders `withGtk2` as `false`.
+12 packages built:
 
-Therefore,
-
-```nix
-assert withGTK2 -> !(withGTK3 || withPgtk); 
-assert withGTK3 -> !withGTK2 || withPgtk;
-```
-
-renders as
-
-```nix
-assert false -> !(withGTK3 || withPgtk); 
-assert withGTK3 -> true || withPgtk;
-```
-effectively no-op.
-
-Further, `assert withGTK3 -> withPgtk;` would be problematic: 
-- GTK3 libraries are used in both GTK3-X11 and PGTK (the Wayland-friendly) frontends;
-- however, specific libs and flags for PGTK are not compatible with GTK3-X11. (Indeed, using emacs-pgtk in a X11 wm emits a warning.)
-
-On the other hand, the reversed `assert withPgtk -> withGTK3;` is already covered by the line 124, ` assert withPgtk -> withGTK3 && !withX;`.
+- datalad-gooey (python312Packages.datalad-gooey)
+- datalad-gooey.dist (python312Packages.datalad-gooey.dist)
+- python311Packages.datalad-gooey
+- python311Packages.datalad-gooey.dist
+- python311Packages.datalad-next
+- python311Packages.datalad-next.dist
+- python311Packages.datasalad
+- python311Packages.datasalad.dist
+- python312Packages.datalad-next
+- python312Packages.datalad-next.dist
+- python312Packages.datasalad
+- python312Packages.datasalad.dist

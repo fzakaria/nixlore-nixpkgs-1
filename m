@@ -1,27 +1,16 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "hexlic" <hexlic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] odoo: fix tests and update
-Date: Tue, 24 Sep 2024 12:04:27 +0000
-Message-ID: <344173.rc1773208032@nixpkgs.nixlore.dev>
-In-Reply-To: <344173.rc1773201730@nixpkgs.nixlore.dev>
-References: <344173@nixpkgs.nixlore.dev> <344173.rc1773201730@nixpkgs.nixlore.dev>
+Subject: Re: plasma[56]: SDDM wayland session with no home requires `/bin/bash` (LDAP issue)
+Date: Tue, 24 Sep 2024 12:04:30 +0000
+Message-ID: <344185.c2371078200@nixpkgs.nixlore.dev>
+In-Reply-To: <344185@nixpkgs.nixlore.dev>
+References: <344185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344173#discussion_r1773208032
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344185#issuecomment-2371078200
+X-GitHub-Login: hexlic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/furl/default.nix b/pkgs/development/python-modules/furl/default.nix
-> @@ -36,10 +36,30 @@ buildPythonPackage rec {
-> [...]
-> +            "3.10.15"
-> +            "3.9.20"
-> +            "3.8.20"
-> +          ]
-> +        )
-> +      );
-> +    in
-> +    lib.optionals cond [
-
-make that test to be disabled always?
+I see.
+Then what should it point to on nixos?

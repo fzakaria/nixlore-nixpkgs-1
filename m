@@ -1,24 +1,19 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] luaPackages, vimPlugins: update on 2024-09-24
-Date: Tue, 24 Sep 2024 19:58:18 +0000
-Message-ID: <343814.c2372254125@nixpkgs.nixlore.dev>
-In-Reply-To: <343814@nixpkgs.nixlore.dev>
-References: <343814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gmt: fix build
+Date: Tue, 24 Sep 2024 19:58:33 +0000
+Message-ID: <343919.c2372254484@nixpkgs.nixlore.dev>
+In-Reply-To: <343919@nixpkgs.nixlore.dev>
+References: <343919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343814#issuecomment-2372254125
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343919#issuecomment-2372254484
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ## `nixpkgs-review` result
-> 
-> Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-> 
->     * Command: `nixpkgs-review pr 343814`
-> 
->     * Systems: `x86_64-linux`,`aarch64-linux`,`x86_64-darwin`,`aarch64-darwin`
-> 
+> How come the `dcw-gmt` and `gshhg-gmt` packages are not build with `nixpkgs-review`? Is it because their output hash did not change with the change made in this PR?
 
-Are you getting that neotest test failure? I am working on fixing the deno package for x86 darwin so we stop seeing those deno related failures...
+Their source hashes didn't change nor did the build inputs?
+
+I noticed that both of these are available on Github. DCW has updated to 2.2.0.

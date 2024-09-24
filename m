@@ -1,85 +1,52 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotestwaf: 0.4.19 -> 0.5.5
-Date: Tue, 24 Sep 2024 19:50:12 +0000
-Message-ID: <344286.patch.1b1ad08cdbe5@nixpkgs.nixlore.dev>
-In-Reply-To: <344286@nixpkgs.nixlore.dev>
-References: <344286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zoneminder: 1.36.33 -> 1.36.34
+Date: Tue, 24 Sep 2024 19:53:38 +0000
+Message-ID: <344287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344286/commits/1b1ad08cdbe5b1ae487d246f969041a372ac7484
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344287
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/wallarm/gotestwaf/compare/refs/tags/v0.4.19...v0.5.5
+## Description of changes
 
-Changelog: https://github.com/wallarm/gotestwaf/releases/tag/v0.5.5
+Fixes CVE-2024-43360, CVE-2023-41884, CVE-2024-43359 and CVE-2024-43358.
+
+Changes:
+https://github.com/ZoneMinder/zoneminder/releases/tag/1.36.34
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/security/gotestwaf/default.nix | 13 ++++---------
- pkgs/top-level/all-packages.nix           |  4 +++-
- 2 files changed, 7 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/tools/security/gotestwaf/default.nix b/pkgs/tools/security/gotestwaf/default.nix
-index 28305ceb4e8e..6cbe088d6871 100644
---- a/pkgs/tools/security/gotestwaf/default.nix
-+++ b/pkgs/tools/security/gotestwaf/default.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "gotestwaf";
--  version = "0.4.19";
-+  version = "0.5.5";
- 
-   src = fetchFromGitHub {
-     owner = "wallarm";
-     repo = "gotestwaf";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ax2HPhdaqawpFe2AZg3SVsEJLG7gEgL7632iRADpaa8=";
-+    hash = "sha256-stGjxv9cgYxxclQpyytN6dhFm2G1Gxbf9MdyKw6gEC4=";
-   };
- 
--  vendorHash = null;
-+  vendorHash = "sha256-mPqCphweDF9RQibdjTaXXfXdO8NENHVMdIPxrJEw2g4=";
- 
-   # Some tests require networking as of v0.4.0
-   doCheck = false;
-@@ -28,11 +28,6 @@ buildGoModule rec {
-     "-X=github.com/wallarm/gotestwaf/internal/version.Version=v${version}"
-   ];
- 
--  postFixup = ''
--    # Rename binary
--    mv $out/bin/cmd $out/bin/${pname}
--  '';
--
-   passthru.tests.version = testers.testVersion {
-     command = "gotestwaf --version";
-     package = gotestwaf;
-@@ -41,10 +36,10 @@ buildGoModule rec {
- 
-   meta = with lib; {
-     description = "Tool for API and OWASP attack simulation";
--    mainProgram = "gotestwaf";
-     homepage = "https://github.com/wallarm/gotestwaf";
-     changelog = "https://github.com/wallarm/gotestwaf/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-+    mainProgram = "gotestwaf";
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 09d644f76c64..fdc14b7078ba 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -37589,7 +37589,9 @@ with pkgs;
- 
-   gobuster = callPackage ../tools/security/gobuster { };
- 
--  gotestwaf = callPackage ../tools/security/gotestwaf { };
-+  gotestwaf = callPackage ../tools/security/gotestwaf {
-+    buildGoModule = buildGo123Module;
-+  };
- 
-   gotrue = callPackage ../tools/security/gotrue { };
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/344287
+base-commit: eca3fb712038c47e7cdeb0f4c8501ea0d653b537

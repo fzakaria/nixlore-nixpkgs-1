@@ -1,47 +1,58 @@
-From: "kmein" <kmein@users.noreply.github.com>
+From: =?utf-8?q?Kier=C3=A1n_Meinhardt?= <kmein@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] CLTK
-Date: Tue, 24 Sep 2024 18:06:31 +0000
-Message-ID: <344260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.greek-accentuation: init at 1.2.0
+Date: Tue, 24 Sep 2024 18:06:32 +0000
+Message-ID: <344260.patch.05f6d87a0149@nixpkgs.nixlore.dev>
+In-Reply-To: <344260@nixpkgs.nixlore.dev>
+References: <344260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344260/commits/05f6d87a0149308afeb6b0e503092e3c22bef5e0
 X-GitHub-Login: kmein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../greek-accentuation/default.nix            | 19 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/development/python-modules/greek-accentuation/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344260
-base-commit: c7b07f61337ae61a0a5d95699ff2f686e1db802e
+diff --git a/pkgs/development/python-modules/greek-accentuation/default.nix b/pkgs/development/python-modules/greek-accentuation/default.nix
+new file mode 100644
+index 000000000000..a40448f569a9
+--- /dev/null
++++ b/pkgs/development/python-modules/greek-accentuation/default.nix
+@@ -0,0 +1,19 @@
++{
++  buildPythonPackage,
++  lib,
++  fetchPypi,
++}:
++buildPythonPackage rec {
++  pname = "greek-accentuation";
++  version = "1.2.0";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-l2HZXdqlLubvy2bWhhZVYGMpF0DXVKTDFehkcGF5xdk=";
++  };
++  meta = with lib; {
++    description = "Python 3 library for accenting (and analyzing the accentuation of) Ancient Greek words";
++    homepage = "https://github.com/jtauber/greek-accentuation";
++    license = licenses.mit;
++    maintainers = with maintainers; [ kmein ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 839d53a8d48c..6fa0edb293d5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5195,6 +5195,8 @@ self: super: with self; {
+ 
+   greeclimate = callPackage ../development/python-modules/greeclimate { };
+ 
++  greek-accentuation = callPackage ../development/python-modules/greek-accentuation { };
++
+   green = callPackage ../development/python-modules/green { };
+ 
+   greeneye-monitor = callPackage ../development/python-modules/greeneye-monitor { };

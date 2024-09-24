@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nexusmods-app: 0.4.1 -> 0.6.1
-Date: Tue, 24 Sep 2024 17:26:24 +0000
-Message-ID: <331150.rc1773754917@nixpkgs.nixlore.dev>
-In-Reply-To: <331150.patch.631c290176cd@nixpkgs.nixlore.dev>
-References: <331150@nixpkgs.nixlore.dev> <331150.patch.631c290176cd@nixpkgs.nixlore.dev>
+Date: Tue, 24 Sep 2024 17:36:04 +0000
+Message-ID: <331150.rc1773767898@nixpkgs.nixlore.dev>
+In-Reply-To: <331150.rc1773754917@nixpkgs.nixlore.dev>
+References: <331150@nixpkgs.nixlore.dev> <331150.rc1773754917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331150#discussion_r1773754917
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331150#discussion_r1773767898
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace $out/share/applications/com.nexusmods.app.desktop \
 > +      --replace-fail '${"$"}{INSTALL_EXEC}' "${finalAttrs.meta.mainProgram}"
 
-Does anyone have views on this? I'd ideally like to resolve the FIXME before merging.
+I think I'd personally just leave the filename as it is in $src, but I wouldn't object to any of the options.
+
+Also not important, but for the --replace-fail, I think you might be able to do `'''${INSTALL_EXEC}'` if you prefer.

@@ -1,74 +1,49 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wezterm: add headless package for mux server
-Date: Tue, 24 Sep 2024 22:15:03 +0000
-Message-ID: <344317.patch.e6e229dc20b3@nixpkgs.nixlore.dev>
-In-Reply-To: <344317@nixpkgs.nixlore.dev>
-References: <344317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mesa: make wayland/x11 libs dependend on eglPlatform
+Date: Tue, 24 Sep 2024 22:15:53 +0000
+Message-ID: <344318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344317/commits/e6e229dc20b3492c2f2b7789f61b6fb8adf43ee3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344318
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../terminal-emulators/wezterm/default.nix    | 31 ++++++++++++++++++-
- 1 file changed, 30 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/applications/terminal-emulators/wezterm/default.nix b/pkgs/applications/terminal-emulators/wezterm/default.nix
-index 2fb094420407..c13c9819476e 100644
---- a/pkgs/applications/terminal-emulators/wezterm/default.nix
-+++ b/pkgs/applications/terminal-emulators/wezterm/default.nix
-@@ -36,7 +36,7 @@ rustPlatform.buildRustPackage rec {
- 
-   src = fetchFromGitHub {
-     owner = "wez";
--    repo = pname;
-+    repo = "wezterm";
-     rev = version;
-     fetchSubmodules = true;
-     hash = "sha256-Az+HlnK/lRJpUSGm5UKyma1l2PaBKNCGFiaYnLECMX8=";
-@@ -49,6 +49,13 @@ rustPlatform.buildRustPackage rec {
- 
-     # tests are failing with: Unable to exchange encryption keys
-     rm -r wezterm-ssh/tests
-+
-+    # hash does not work well with NixOS
-+    substituteInPlace assets/shell-integration/wezterm.sh \
-+      --replace-fail 'hash wezterm 2>/dev/null' 'command type -P wezterm &>/dev/null' \
-+      --replace-fail 'hash base64 2>/dev/null' 'command type -P base64 &>/dev/null' \
-+      --replace-fail 'hash hostname 2>/dev/null' 'command type -P hostname &>/dev/null' \
-+      --replace-fail 'hash hostnamectl 2>/dev/null' 'command type -P hostnamectl &>/dev/null'
-   '';
- 
-   cargoLock = {
-@@ -123,6 +130,28 @@ rustPlatform.buildRustPackage rec {
-   '';
- 
-   passthru = {
-+    # the headless variant is useful when deploying wezterm's mux server on remote severs
-+    headless = rustPlatform.buildRustPackage {
-+      pname = "${pname}-headless";
-+      inherit version src postPatch cargoLock meta;
-+
-+      nativeBuildInputs = [ pkg-config ];
-+
-+      buildInputs = [ openssl ];
-+
-+      cargoBuildFlags = [
-+        "--package" "wezterm"
-+        "--package" "wezterm-mux-server"
-+      ];
-+
-+      doCheck = false;
-+
-+      postInstall = ''
-+        install -Dm644 assets/shell-integration/wezterm.sh -t $out/etc/profile.d
-+        install -Dm644 ${passthru.terminfo}/share/terminfo/w/wezterm -t $out/share/terminfo/w
-+      '';
-+    };
-+
-     terminfo = runCommand "wezterm-terminfo" {
-       nativeBuildInputs = [ ncurses ];
-     } ''
+This is important because otherwise overrides to eglPlatforms do not properly change the required dependencies.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/344318
+base-commit: b58b2e829ca31d3d7f10378312c4b15a45c77061

@@ -1,49 +1,52 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: emphasize trade-off between versionCheckHook and testers.testVersion
-Date: Tue, 24 Sep 2024 22:27:32 +0000
-Message-ID: <344321@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: emphasize trade-off between versionCheckHook and testers.testVersion
+Date: Tue, 24 Sep 2024 22:27:33 +0000
+Message-ID: <344321.patch.4762d9ba6e8c@nixpkgs.nixlore.dev>
+In-Reply-To: <344321@nixpkgs.nixlore.dev>
+References: <344321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344321/commits/4762d9ba6e8c623932dbecad224351bf8d092ea7
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I'm not a fan of the recent push to migrate to `versionCheckHook`. This is a decision better left to each package maintainer, rather than drive-by fixups or some notion of prescribed "best practice".
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ doc/build-helpers/testers.chapter.md  | 2 +-
+ doc/hooks/versionCheckHook.section.md | 6 +++++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344321
-base-commit: cf127ccf21d64cb94d8c97a3bf9b374c338e02bb
+diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
+index 5c1b704655cf..ad1aa0fc8294 100644
+--- a/doc/build-helpers/testers.chapter.md
++++ b/doc/build-helpers/testers.chapter.md
+@@ -169,7 +169,7 @@ The build will fail if `shellcheck` finds any issues.
+ 
+ Checks that the output from running a command contains the specified version string in it as a whole word.
+ 
+-NOTE: In most cases, [`versionCheckHook`](#versioncheckhook) should be preferred, but this function is provided and documented here anyway. The motivation for adding either tests would be:
++NOTE: This is a check you add to `passthru.tests` which is mainly run by OfBorg, but not in Hydra. If you want a version check failure to block the build altogether, then [`versionCheckHook`](#versioncheckhook) is the tool you're looking for (and recommended for quick builds). The motivation for adding either of these checks would be:
+ 
+ - Catch dynamic linking errors and such and missing environment variables that should be added by wrapping.
+ - Probable protection against accidentally building the wrong version, for example when using an "old" hash in a fixed-output derivation.
+diff --git a/doc/hooks/versionCheckHook.section.md b/doc/hooks/versionCheckHook.section.md
+index 55b9fa916c40..6bb29fadcdae 100644
+--- a/doc/hooks/versionCheckHook.section.md
++++ b/doc/hooks/versionCheckHook.section.md
+@@ -1,6 +1,8 @@
+ # versionCheckHook {#versioncheckhook}
+ 
+-This hook adds a `versionCheckPhase` to the [`preInstallCheckHooks`](#ssec-installCheck-phase) that runs the main program of the derivation with a `--help` or `--version` argument, and checks that the `${version}` string is found in that output. You use it like this:
++This hook adds a `versionCheckPhase` to the [`preInstallCheckHooks`](#ssec-installCheck-phase) that runs the main program of the derivation with a `--help` or `--version` argument, and checks that the `${version}` string is found in that output. If this check fails then the whole build will fail. _(A softer option is [`testers.testVersion`](#tester-testVersion).)_
++
++You use it like this:
+ 
+ ```nix
+ {
+@@ -33,3 +35,5 @@ The variables that this phase control are:
+ - `versionCheckProgramArg`: The argument that needs to be passed to `versionCheckProgram`. If undefined the hook tries first `--help` and then `--version`. Examples: `version`, `-V`, `-v`.
+ - `preVersionCheck`: A hook to run before the check is done.
+ - `postVersionCheck`: A hook to run after the check is done.
++
++This check assumes the executable is _hermetic_. If environment variables such as `PATH` or `HOME` are required for the program to function, then [`testers.testVersion`](#tester-testVersion) is currently the better alternative.

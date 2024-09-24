@@ -1,125 +1,73 @@
-From: "cfhammill" <christopher.hammill@unityhealth.to>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.flash-attn: init at 2.6.3
-Date: Tue, 24 Sep 2024 21:04:48 +0000
-Message-ID: <344306.patch.8cef20fcdd4b@nixpkgs.nixlore.dev>
-In-Reply-To: <344306@nixpkgs.nixlore.dev>
-References: <344306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] unicorn: 2.0.1.post1 -> 2.1.0
+Date: Tue, 24 Sep 2024 21:05:44 +0000
+Message-ID: <344273.c2372385736@nixpkgs.nixlore.dev>
+In-Reply-To: <344273@nixpkgs.nixlore.dev>
+References: <344273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344306/commits/8cef20fcdd4b41089fe774b944d9952c55c53aaa
-X-GitHub-Login: cfhammill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344273#issuecomment-2372385736
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/flash-attn/default.nix     | 86 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 88 insertions(+)
- create mode 100644 pkgs/development/python-modules/flash-attn/default.nix
+Result of `nixpkgs-review pr 344273` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/flash-attn/default.nix b/pkgs/development/python-modules/flash-attn/default.nix
-new file mode 100644
-index 000000000000..cc4b25a083c8
---- /dev/null
-+++ b/pkgs/development/python-modules/flash-attn/default.nix
-@@ -0,0 +1,86 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  einops,
-+  ninja,
-+  setuptools,
-+  torch,
-+  transformers,
-+  triton,
-+  cudaPackages,
-+  config,
-+  cudaSupport ? config.cudaSupport,
-+  which,
-+  git,
-+  psutil
-+}:
-+
-+let
-+  cutlass = fetchFromGitHub {
-+    owner = "NVIDIA";
-+    repo = "cutlass";
-+    rev = "refs/tags/v3.5.0";
-+    sha256 = "sha256-D/s7eYsa5l/mfx73tE4mnFcTQdYqGmXa9d9TCryw4e4=";
-+  };
-+in
-+
-+buildPythonPackage rec {
-+  pname = "flash-attn";
-+  version = "2.6.3";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Dao-AILab";
-+    repo = "flash-attention";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-9AmmoUlyh4x0CuasZeXML7N3TETmG0vhHMm8cirsblk=";
-+  };
-+
-+  build-system = [
-+    ninja
-+    setuptools
-+    torch
-+    psutil
-+  ];
-+
-+  nativeBuildInputs = [ which git ];
-+
-+  buildInputs = (
-+    lib.optionals cudaSupport (
-+      with cudaPackages;
-+      [
-+        cuda_cudart # cuda_runtime.h, -lcudart
-+        cuda_cccl
-+        libcusparse # cusparse.h
-+        libcusolver # cusolverDn.h
-+        cuda_nvcc
-+        libcublas
-+        cutlass
-+      ]
-+    )
-+  );
-+
-+  dependencies = [
-+    einops
-+    torch
-+    triton
-+  ];
-+
-+  env = {
-+    FLASHATTENTION_FORCE_BUILD = "TRUE";
-+  } // lib.optionalAttrs cudaSupport { CUDA_HOME = "${lib.getDev cudaPackages.cuda_nvcc}"; };
-+
-+  # pytest tests not enabled due to nvidia GPU dependency
-+  pythonImportsCheck = [ "flash_attn" ];
-+
-+  meta = with lib; {
-+    description = "Fast and Memory-Efficient Exact Attention with IO-Awareness";
-+    homepage = "https://github.com/Dao-AILab/flash-attention";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ cfhammill ];
-+    # The package requires CUDA or ROCm, the ROCm build hasn't
-+    # been completed or tested, so broken if not using cuda.
-+    broken = !cudaSupport;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1390548108c6..3406c5e08a97 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4454,6 +4454,8 @@ self: super: with self; {
- 
-   flashtext = callPackage ../development/python-modules/flashtext { };
- 
-+  flash-attn = callPackage ../development/python-modules/flash-attn { };
-+
-   flask-admin = callPackage ../development/python-modules/flask-admin { };
- 
-   flask-api = callPackage ../development/python-modules/flask-api { };
+  12 packages marked as broken and skipped:
+
+- python311Packages.angr
+- python311Packages.angr.dist
+- python311Packages.angrcli
+- python311Packages.angrcli.dist
+- python311Packages.angrop
+- python311Packages.angrop.dist
+- python312Packages.angr
+- python312Packages.angr.dist
+- python312Packages.angrcli
+- python312Packages.angrcli.dist
+- python312Packages.angrop
+- python312Packages.angrop.dist
+
+  40 packages built:
+
+- adenum
+- gef
+- pwndbg
+- pwntools (python312Packages.pwntools)
+- pwntools.dist (python312Packages.pwntools.dist)
+- python311Packages.ailment
+- python311Packages.ailment.dist
+- python311Packages.archinfo
+- python311Packages.archinfo.dist
+- python311Packages.claripy
+- python311Packages.claripy.dist
+- python311Packages.cle
+- python311Packages.cle.dist
+- python311Packages.pwndbg
+- python311Packages.pwndbg.dist
+- python311Packages.pwntools
+- python311Packages.pwntools.dist
+- python311Packages.pyvex
+- python311Packages.pyvex.dist
+- python311Packages.qiling
+- python311Packages.qiling.dist
+- python311Packages.unicorn
+- python311Packages.unicorn.dist
+- python312Packages.ailment
+- python312Packages.ailment.dist
+- python312Packages.archinfo
+- python312Packages.archinfo.dist
+- python312Packages.claripy
+- python312Packages.claripy.dist
+- python312Packages.cle
+- python312Packages.cle.dist
+- python312Packages.pwndbg
+- python312Packages.pwndbg.dist
+- python312Packages.pyvex
+- python312Packages.pyvex.dist
+- python312Packages.qiling
+- python312Packages.qiling.dist
+- python312Packages.unicorn
+- python312Packages.unicorn.dist
+- unicorn

@@ -1,49 +1,111 @@
-From: "Conni2461" <Conni2461@users.noreply.github.com>
+From: "Simon Hauser" <simon.hauser@helsinki-systems.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libsbml: 5.20.2 -> 5.20.4 and add python support
-Date: Tue, 24 Sep 2024 05:46:24 +0000
-Message-ID: <344137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsbml: 5.20.2 -> 5.20.4 and add python support
+Date: Tue, 24 Sep 2024 05:46:25 +0000
+Message-ID: <344137.patch.9c0358736e77@nixpkgs.nixlore.dev>
+In-Reply-To: <344137@nixpkgs.nixlore.dev>
+References: <344137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344137/commits/9c0358736e77bafc9d62500d26f9362487ad3d93
 X-GitHub-Login: Conni2461
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Changelog: https://github.com/sbmlteam/libsbml/releases/tag/v5.20.4
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/libsbml/package.nix | 30 ++++++++++++++---------------
+ pkgs/top-level/python-packages.nix  |  4 ++++
+ 2 files changed, 18 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344137
-base-commit: dfc19bdd561cac848a7658811e0aad5587b7b9bf
+diff --git a/pkgs/by-name/li/libsbml/package.nix b/pkgs/by-name/li/libsbml/package.nix
+index 513e72f322bc..9fbb674f5d62 100644
+--- a/pkgs/by-name/li/libsbml/package.nix
++++ b/pkgs/by-name/li/libsbml/package.nix
+@@ -2,43 +2,35 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch,
+   cmake,
+   pkg-config,
+   bzip2,
+   libxml2,
+   swig,
++  python ? null,
++  withPython ? false,
+ }:
+ stdenv.mkDerivation (attrs: {
+   pname = "libsbml";
+-  version = "5.20.2";
++  version = "5.20.4";
+ 
+   src = fetchFromGitHub {
+     owner = "sbmlteam";
+     repo = "libsbml";
+     rev = "v${attrs.version}";
+-    hash = "sha256-8JT2r0zuf61VewtZaOAccaOUmDlQPnllA0fXE9rT5X8=";
++    hash = "sha256-qWTN033YU4iWzt+mXQaP5W/6IF5nebF4PwNVkyL8wTg=";
+   };
+ 
+-  patches = [
+-    # This should be in next release, remember to remove fetchpatch
+-    (fetchpatch { # https://github.com/sbmlteam/libsbml/pull/358
+-      name = "fix-xmlerror-conversion.patch";
+-      url = "https://github.com/sbmlteam/libsbml/commit/de2f77ee6766fe933a1472200f5e08e7c5ba6f8c.patch";
+-      hash = "sha256-uirG6XJ+w0hqBUEAGDnzhHoVtJVRdN1eqBYeneKMBao=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+     swig
+-  ];
++  ] ++ lib.optional withPython python.pkgs.pythonImportsCheckHook;
+ 
+   buildInputs = [
+     bzip2.dev
+     libxml2
+-  ];
++  ] ++ lib.optional withPython python;
+ 
+   # libSBML doesn't always make use of pkg-config
+   cmakeFlags = [
+@@ -46,13 +38,19 @@ stdenv.mkDerivation (attrs: {
+     "-DLIBXML_LIBRARY=${lib.getLib libxml2}/lib/libxml2${stdenv.hostPlatform.extensions.sharedLibrary}"
+     "-DPKG_CONFIG_EXECUTABLE=${lib.getBin pkg-config}/bin/pkg-config"
+     "-DSWIG_EXECUTABLE=${lib.getBin swig}/bin/swig"
+-  ];
++  ] ++ lib.optional withPython "-DWITH_PYTHON=ON";
++
++  postInstall = lib.optional withPython ''
++    mv $out/${python.sitePackages}/libsbml/libsbml.py $out/${python.sitePackages}/libsbml/__init__.py
++  '';
++
++  pythonImportsCheck = [ "libsbml" ];
+ 
+   meta = with lib; {
+     description = "Library for manipulating Systems Biology Markup Language (SBML)";
+     homepage = "https://github.com/sbmlteam/libsbml";
+     license = licenses.lgpl21Only;
+-    maintainers = [maintainers.kupac];
++    maintainers = [ maintainers.kupac ];
+     platforms = platforms.all;
+   };
+ })
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2c4b0027a301..2b93bfd81a53 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7103,6 +7103,10 @@ self: super: with self; {
+ 
+   libsavitar = callPackage ../development/python-modules/libsavitar { };
+ 
++  libsbml = toPythonModule (pkgs.libsbml.override {
++    withPython = true;
++    inherit (self) python;
++  });
+ 
+   libsixel = callPackage ../development/python-modules/libsixel {
+     inherit (pkgs) libsixel;

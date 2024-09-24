@@ -1,137 +1,49 @@
-From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvidia-container-toolkit: add "nvidia" to services.xserver.videoDrivers
-Date: Tue, 24 Sep 2024 09:52:18 +0000
-Message-ID: <344174.patch.0d3c3735e577@nixpkgs.nixlore.dev>
-In-Reply-To: <344174@nixpkgs.nixlore.dev>
-References: <344174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wxmacmolplt: add wrapGAppsHook for non GTK desktops
+Date: Tue, 24 Sep 2024 09:53:18 +0000
+Message-ID: <344175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344174/commits/0d3c3735e57706f8f5640f7f62c572c92adc3d2d
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344175
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will ensure that all requirements are met when the
-nvidia-container-toolkit is enabled in order to generate the CDI specs
-for the machine.
+## Description of changes
 
-Also, if `config.virtualisation.docker.rootless.enable` is true,
-automatically enable the CDI feature if the Docker version > 25 for
-the rootless installation.
+This PR adds the `wrapGAppsHook` to wxmacmolplt. This fixes the `No GSettings schemas are installed on the system` error on non-GTK desktops when opening the file dialogues.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../nvidia-container-toolkit/default.nix      | 101 ++++++++++--------
- 1 file changed, 57 insertions(+), 44 deletions(-)
 
-diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix b/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
-index a188c16141e1..450651e8b601 100644
---- a/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
-+++ b/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
-@@ -77,50 +77,63 @@
- 
-   };
- 
--  config = {
--
--    virtualisation.docker.daemon.settings = lib.mkIf
--      (config.hardware.nvidia-container-toolkit.enable &&
--       (lib.versionAtLeast config.virtualisation.docker.package.version "25")) {
--         features.cdi = true;
--       };
--
--    hardware.nvidia-container-toolkit.mounts = let
--      nvidia-driver = config.hardware.nvidia.package;
--    in (lib.mkMerge [
--      [{ hostPath = pkgs.addDriverRunpath.driverLink;
--         containerPath = pkgs.addDriverRunpath.driverLink; }
--       { hostPath = "${lib.getLib nvidia-driver}/etc";
--         containerPath = "${lib.getLib nvidia-driver}/etc"; }
--       { hostPath = "${lib.getLib nvidia-driver}/share";
--         containerPath = "${lib.getLib nvidia-driver}/share"; }
--       { hostPath = "${lib.getLib pkgs.glibc}/lib";
--         containerPath = "${lib.getLib pkgs.glibc}/lib"; }
--       { hostPath = "${lib.getLib pkgs.glibc}/lib64";
--         containerPath = "${lib.getLib pkgs.glibc}/lib64"; }]
--      (lib.mkIf config.hardware.nvidia-container-toolkit.mount-nvidia-executables
--        [{ hostPath = lib.getExe' nvidia-driver "nvidia-cuda-mps-control";
--           containerPath = "/usr/bin/nvidia-cuda-mps-control"; }
--         { hostPath = lib.getExe' nvidia-driver "nvidia-cuda-mps-server";
--           containerPath = "/usr/bin/nvidia-cuda-mps-server"; }
--         { hostPath = lib.getExe' nvidia-driver "nvidia-debugdump";
--           containerPath = "/usr/bin/nvidia-debugdump"; }
--         { hostPath = lib.getExe' nvidia-driver "nvidia-powerd";
--           containerPath = "/usr/bin/nvidia-powerd"; }
--         { hostPath = lib.getExe' nvidia-driver "nvidia-smi";
--           containerPath = "/usr/bin/nvidia-smi"; }])
--      # nvidia-docker 1.0 uses /usr/local/nvidia/lib{,64}
--      #   e.g.
--      #     - https://gitlab.com/nvidia/container-images/cuda/-/blob/e3ff10eab3a1424fe394899df0e0f8ca5a410f0f/dist/12.3.1/ubi9/base/Dockerfile#L44
--      #     - https://github.com/NVIDIA/nvidia-docker/blob/01d2c9436620d7dde4672e414698afe6da4a282f/src/nvidia/volumes.go#L104-L173
--      (lib.mkIf config.hardware.nvidia-container-toolkit.mount-nvidia-docker-1-directories
--        [{ hostPath = "${lib.getLib nvidia-driver}/lib";
--           containerPath = "/usr/local/nvidia/lib"; }
--         { hostPath = "${lib.getLib nvidia-driver}/lib";
--           containerPath = "/usr/local/nvidia/lib64"; }])
--    ]);
--
--    systemd.services.nvidia-container-toolkit-cdi-generator = lib.mkIf config.hardware.nvidia-container-toolkit.enable {
-+  config = lib.mkIf config.hardware.nvidia-container-toolkit.enable {
-+    virtualisation.docker = {
-+      daemon.settings = lib.mkIf
-+        (lib.versionAtLeast config.virtualisation.docker.package.version "25") {
-+          features.cdi = true;
-+        };
-+
-+      rootless.daemon.settings = lib.mkIf
-+        (config.virtualisation.docker.rootless.enable &&
-+         (lib.versionAtLeast config.virtualisation.docker.package.version "25")) {
-+           features.cdi = true;
-+         };
-+    };
-+
-+    hardware = {
-+      graphics.enable = lib.mkIf (!config.hardware.nvidia.datacenter.enable) true;
-+
-+      nvidia-container-toolkit.mounts = let
-+        nvidia-driver = config.hardware.nvidia.package;
-+      in (lib.mkMerge [
-+        [{ hostPath = pkgs.addDriverRunpath.driverLink;
-+           containerPath = pkgs.addDriverRunpath.driverLink; }
-+         { hostPath = "${lib.getLib nvidia-driver}/etc";
-+           containerPath = "${lib.getLib nvidia-driver}/etc"; }
-+         { hostPath = "${lib.getLib nvidia-driver}/share";
-+           containerPath = "${lib.getLib nvidia-driver}/share"; }
-+         { hostPath = "${lib.getLib pkgs.glibc}/lib";
-+           containerPath = "${lib.getLib pkgs.glibc}/lib"; }
-+         { hostPath = "${lib.getLib pkgs.glibc}/lib64";
-+           containerPath = "${lib.getLib pkgs.glibc}/lib64"; }]
-+        (lib.mkIf config.hardware.nvidia-container-toolkit.mount-nvidia-executables
-+          [{ hostPath = lib.getExe' nvidia-driver "nvidia-cuda-mps-control";
-+             containerPath = "/usr/bin/nvidia-cuda-mps-control"; }
-+           { hostPath = lib.getExe' nvidia-driver "nvidia-cuda-mps-server";
-+             containerPath = "/usr/bin/nvidia-cuda-mps-server"; }
-+           { hostPath = lib.getExe' nvidia-driver "nvidia-debugdump";
-+             containerPath = "/usr/bin/nvidia-debugdump"; }
-+           { hostPath = lib.getExe' nvidia-driver "nvidia-powerd";
-+             containerPath = "/usr/bin/nvidia-powerd"; }
-+           { hostPath = lib.getExe' nvidia-driver "nvidia-smi";
-+             containerPath = "/usr/bin/nvidia-smi"; }])
-+        # nvidia-docker 1.0 uses /usr/local/nvidia/lib{,64}
-+        #   e.g.
-+        #     - https://gitlab.com/nvidia/container-images/cuda/-/blob/e3ff10eab3a1424fe394899df0e0f8ca5a410f0f/dist/12.3.1/ubi9/base/Dockerfile#L44
-+        #     - https://github.com/NVIDIA/nvidia-docker/blob/01d2c9436620d7dde4672e414698afe6da4a282f/src/nvidia/volumes.go#L104-L173
-+        (lib.mkIf config.hardware.nvidia-container-toolkit.mount-nvidia-docker-1-directories
-+          [{ hostPath = "${lib.getLib nvidia-driver}/lib";
-+             containerPath = "/usr/local/nvidia/lib"; }
-+           { hostPath = "${lib.getLib nvidia-driver}/lib";
-+             containerPath = "/usr/local/nvidia/lib64"; }])
-+      ]);
-+    };
-+
-+    services.xserver.videoDrivers = lib.mkIf
-+      (!config.hardware.nvidia.datacenter.enable) [ "nvidia" ];
-+
-+    systemd.services.nvidia-container-toolkit-cdi-generator = {
-       description = "Container Device Interface (CDI) for Nvidia generator";
-       wantedBy = [ "multi-user.target" ];
-       after = [ "systemd-udev-settle.service" ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/344175
+base-commit: dcfdb366661e4ac4b4d209fe0a412000deb9f61f

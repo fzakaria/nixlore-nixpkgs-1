@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ollama-rocm
-Date: Tue, 24 Sep 2024 21:15:40 +0000
-Message-ID: <344182.closed.1727212540@nixpkgs.nixlore.dev>
-In-Reply-To: <344182@nixpkgs.nixlore.dev>
-References: <344182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwg-panel: 0.9.38 -> 0.9.39
+Date: Tue, 24 Sep 2024 21:16:21 +0000
+Message-ID: <344197.c2372401013@nixpkgs.nixlore.dev>
+In-Reply-To: <344197@nixpkgs.nixlore.dev>
+References: <344197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344182
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344197#issuecomment-2372401013
+X-GitHub-Login: LudovicoPiero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@NixOS/nixpkgs-merge-bot merge

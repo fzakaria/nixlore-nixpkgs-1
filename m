@@ -1,51 +1,45 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "Markus Theil" <theil.markus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openssl_3_3: move cmake rm to correct phase
-Date: Tue, 24 Sep 2024 05:58:37 +0000
-Message-ID: <344139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openssl_3_3: move cmake rm to correct phase
+Date: Tue, 24 Sep 2024 05:58:38 +0000
+Message-ID: <344139.patch.12b97a409bac@nixpkgs.nixlore.dev>
+In-Reply-To: <344139@nixpkgs.nixlore.dev>
+References: <344139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344139/commits/12b97a409bac470b2d6e53e09e512a723e836266
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I messed things up in a cleanup commit of #343991. Cmake + pkg-config helpers get moved to -dev in the fixup phase. So remove the cmake part in post-fixup again.
-
-@emilazy Sry for the garbage I produced in my last PR :(
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Markus Theil <theil.markus@gmail.com>
 ---
+ pkgs/development/libraries/openssl/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344139
-base-commit: ffeea32b7f76bebdceed69aff7c0120262338068
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index 4058ccd6c59f..993f9cdf9aa2 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -224,10 +224,6 @@ let
+       rmdir $etc/etc/ssl/{certs,private}
+     '' + lib.optionalString (conf != null) ''
+       cat ${conf} > $etc/etc/ssl/openssl.cnf
+-    '' + lib.optionalString (lib.versionAtLeast version "3.3.0") ''
+-      # cleanup cmake helpers for now (for OpenSSL >= 3.3), only rely on pkg-config.
+-      # pkg-config gets its paths fixed correctly
+-      rm -rf $dev/lib/cmake
+     '';
+ 
+     postFixup = lib.optionalString (!stdenv.hostPlatform.isWindows) ''
+@@ -237,6 +233,10 @@ let
+         echo "Found an erroneous dependency on perl ^^^" >&2
+         exit 1
+       fi
++    '' + lib.optionalString (lib.versionAtLeast version "3.3.0") ''
++      # cleanup cmake helpers for now (for OpenSSL >= 3.3), only rely on pkg-config.
++      # pkg-config gets its paths fixed correctly
++      rm -rf $dev/lib/cmake
+     '';
+ 
+     passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;

@@ -1,50 +1,121 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@gitea.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nomad-pack: move to pkgs/by-name, nixfmt, 0.1.2 -> nightly-2024-09-23
-Date: Tue, 24 Sep 2024 18:08:59 +0000
-Message-ID: <344262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nomad-pack: move to pkgs/by-name
+Date: Tue, 24 Sep 2024 18:09:00 +0000
+Message-ID: <344262.patch.24b7b81e8f1a@nixpkgs.nixlore.dev>
+In-Reply-To: <344262@nixpkgs.nixlore.dev>
+References: <344262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344262/commits/24b7b81e8f1a71bb96b1be74b523aa0027964160
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-most recent tag of `nightly`: https://github.com/hashicorp/nomad-pack/releases/tag/nightly
-nomad-pack is in active development with few actual tags being created.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/cluster/nomad-pack/default.nix | 37 -------------------
+ pkgs/by-name/no/nomad-pack/package.nix        | 37 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 37 insertions(+), 39 deletions(-)
+ delete mode 100644 pkgs/applications/networking/cluster/nomad-pack/default.nix
+ create mode 100644 pkgs/by-name/no/nomad-pack/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344262
-base-commit: 5aaceeaf016fe2187f3fc6bda0520b8b468a1c3e
+diff --git a/pkgs/applications/networking/cluster/nomad-pack/default.nix b/pkgs/applications/networking/cluster/nomad-pack/default.nix
+deleted file mode 100644
+index c5c7cdb08efb..000000000000
+--- a/pkgs/applications/networking/cluster/nomad-pack/default.nix
++++ /dev/null
+@@ -1,37 +0,0 @@
+-{ lib
+-, fetchFromGitHub
+-, buildGoModule
+-}:
+-
+-buildGoModule rec {
+-  pname = "nomad-pack";
+-  version = "0.1.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "hashicorp";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-5OTGBO2EMGPJ4J2Eu3pIlZmYGXYxgL/6uGQgdB+8nPk=";
+-  };
+-
+-  vendorHash = "sha256-8hWiVtya/TlVLUlYVJSjOzZUI8vsPm355ksIRPhB2rA=";
+-
+-  # skip running go tests as they require network access
+-  doCheck = false;
+-
+-  doInstallCheck = true;
+-  installCheckPhase = ''
+-    runHook preInstallCheck
+-    $out/bin/nomad-pack --version
+-    runHook postInstallCheck
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/hashicorp/nomad-pack";
+-    changelog = "https://github.com/hashicorp/nomad-pack/blob/main/CHANGELOG.md";
+-    description = "Nomad Pack is a templating and packaging tool used with HashiCorp Nomad";
+-    license = licenses.mpl20;
+-    maintainers = with maintainers; [ techknowlogick ];
+-  };
+-
+-}
+diff --git a/pkgs/by-name/no/nomad-pack/package.nix b/pkgs/by-name/no/nomad-pack/package.nix
+new file mode 100644
+index 000000000000..c5c7cdb08efb
+--- /dev/null
++++ b/pkgs/by-name/no/nomad-pack/package.nix
+@@ -0,0 +1,37 @@
++{ lib
++, fetchFromGitHub
++, buildGoModule
++}:
++
++buildGoModule rec {
++  pname = "nomad-pack";
++  version = "0.1.2";
++
++  src = fetchFromGitHub {
++    owner = "hashicorp";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-5OTGBO2EMGPJ4J2Eu3pIlZmYGXYxgL/6uGQgdB+8nPk=";
++  };
++
++  vendorHash = "sha256-8hWiVtya/TlVLUlYVJSjOzZUI8vsPm355ksIRPhB2rA=";
++
++  # skip running go tests as they require network access
++  doCheck = false;
++
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++    $out/bin/nomad-pack --version
++    runHook postInstallCheck
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/hashicorp/nomad-pack";
++    changelog = "https://github.com/hashicorp/nomad-pack/blob/main/CHANGELOG.md";
++    description = "Nomad Pack is a templating and packaging tool used with HashiCorp Nomad";
++    license = licenses.mpl20;
++    maintainers = with maintainers; [ techknowlogick ];
++  };
++
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bcc9af48f461..8a2edd040a28 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10489,8 +10489,6 @@ with pkgs;
+ 
+   nomad-driver-podman = callPackage ../applications/networking/cluster/nomad-driver-podman { };
+ 
+-  nomad-pack = callPackage ../applications/networking/cluster/nomad-pack { };
+-
+   nova = callPackage ../applications/networking/cluster/nova { };
+ 
+   nomino = callPackage ../tools/misc/nomino { };

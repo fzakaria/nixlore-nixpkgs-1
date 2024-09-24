@@ -1,21 +1,26 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nexusmods-app: add a warning about its experimental state
-Date: Tue, 24 Sep 2024 18:18:43 +0000
-Message-ID: <344251.c2371992343@nixpkgs.nixlore.dev>
-In-Reply-To: <344251@nixpkgs.nixlore.dev>
-References: <344251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aioautomower: 2024.9.1 -> 2024.9.2
+Date: Tue, 24 Sep 2024 18:22:45 +0000
+Message-ID: <344264.c2371999429@nixpkgs.nixlore.dev>
+In-Reply-To: <344264@nixpkgs.nixlore.dev>
+References: <344264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344251#issuecomment-2371992343
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344264#issuecomment-2371999429
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I do see value in the low-effort warning, though, even if it is an ugly solution.
+Result of `nixpkgs-review pr 344264` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I'm not against this, I just think doing it at evaluation time has some potential problems and would be really easy to miss.
+  1 package failed to build:
 
-> IIRC ofborg will now complain about any usages of the package.
+- home-assistant-component-tests.husqvarna_automower
 
-This sounds bad, but I don't understand what it means exactly.
+  4 packages built:
+
+- python311Packages.aioautomower
+- python311Packages.aioautomower.dist
+- python312Packages.aioautomower
+- python312Packages.aioautomower.dist

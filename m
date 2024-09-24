@@ -1,35 +1,47 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "Sh0g0-1758" <Sh0g0-1758@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: skip some TLS tests on 20.x and 18.x
-Date: Tue, 24 Sep 2024 15:31:11 +0000
-Message-ID: <344086.rc1773596677@nixpkgs.nixlore.dev>
-In-Reply-To: <344086.rc1773531626@nixpkgs.nixlore.dev>
-References: <344086@nixpkgs.nixlore.dev> <344086.rc1773531626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dokieli: init at 0-unstable-2024-09-23
+Date: Tue, 24 Sep 2024 15:33:35 +0000
+Message-ID: <344234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344086#discussion_r1773596677
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344234
+X-GitHub-Login: Sh0g0-1758
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-> @@ -294,18 +294,13 @@ let
-> [...]
->          "test-process-euid-egid"
->          "test-process-initgroups"
->          "test-process-setgroups"
->          "test-process-uid-gid"
->          "test-setproctitle"
-> -        "test-tls-cli-max-version-1.3"
-> -        "test-tls-client-auth"
-> +        # The next test will be fixed by https://github.com/nodejs/node/pull/55089:
+## Description of changes
 
-> It’ll never be merged into 18.x or 20.x, presumably.
+## Things done
 
-No reason it wouldn't. For v20.x, all (non-semver-minor) patches are typically always backported after a maturation period until it reaches maintenance (next month). For v18.x, I've opened https://github.com/nodejs/node/pull/55101 and plan to include it as well – having passing tests with OpenSSL 3.2 is useful not just for the Nix project.
-It will definitely land on v22.x anyway, which is also affected.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
+---
 
-> Do we want to just vendor this patch since we’re applying so many anyway? 
+Add a :+1: [reaction] to [pull requests you find important].
 
-I'm not against it, but also I don't think it's necessary, it seems fine to keep the test on that list while we wait for the fix to land upstream. The minimum wait time is 48 hours for that kind of PRs in the Node.js project, so depending on whether this PR has landed, I'll either update it or I'll open a new one targeting `staging` once that happens.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/344234
+base-commit: 760c41ba9dcc41622b7d264453473d1b8d2ff3ce

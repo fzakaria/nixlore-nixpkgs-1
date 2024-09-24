@@ -1,79 +1,57 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] ocamlPackages.httpun-ws: init at 0.2.0
-Date: Tue, 24 Sep 2024 18:45:15 +0000
-Message-ID: <344267.patch.d36afdce9f33@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] ocamlPackages.h2-eio: init at 0.13.0
+Date: Tue, 24 Sep 2024 18:45:16 +0000
+Message-ID: <344267.patch.057657992831@nixpkgs.nixlore.dev>
 In-Reply-To: <344267@nixpkgs.nixlore.dev>
 References: <344267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344267/commits/d36afdce9f331c7679806069e321c4cdadcfc198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344267/commits/057657992831d6c63003c1b7ec70725c119e9553
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/httpun-ws/default.nix       | 40 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/httpun-ws/default.nix
+ pkgs/development/ocaml-modules/h2/eio.nix | 18 ++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix         |  2 ++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/h2/eio.nix
 
-diff --git a/pkgs/development/ocaml-modules/httpun-ws/default.nix b/pkgs/development/ocaml-modules/httpun-ws/default.nix
+diff --git a/pkgs/development/ocaml-modules/h2/eio.nix b/pkgs/development/ocaml-modules/h2/eio.nix
 new file mode 100644
-index 000000000000..89ac696301b3
+index 000000000000..0beb6f3e086e
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/httpun-ws/default.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, fetchurl
-+, buildDunePackage
-+, angstrom
-+, base64
-+, bigstringaf
-+, faraday
-+, gluten
-+, httpun
-+, alcotest
++++ b/pkgs/development/ocaml-modules/h2/eio.nix
+@@ -0,0 +1,18 @@
++{ buildDunePackage
++, h2
++, eio
++, gluten-eio
 +}:
 +
-+buildDunePackage rec {
-+  pname = "httpun-ws";
-+  version = "0.2.0";
++buildDunePackage {
++  pname = "h2-eio";
 +
-+  src = fetchurl {
-+    url = "https://github.com/anmonteiro/httpun-ws/releases/download/${version}/httpun-ws-${version}.tbz";
-+    hash = "sha256-6uDNLg61tPyctthitxFqbw/IUDsuQ5BGvw5vTLLCl/0=";
-+  };
++  inherit (h2) src version;
 +
-+  propagatedBuildInputs = [
-+    angstrom
-+    base64
-+    bigstringaf
-+    faraday
-+    gluten
-+    httpun
-+  ];
++  propagatedBuildInputs = [ eio gluten-eio h2 ];
 +
-+  doCheck = true;
-+  checkInputs = [ alcotest ];
-+
-+  meta = {
-+    description = "Websocket implementation for httpun";
-+    license = lib.licenses.bsd3;
-+    homepage = "https://github.com/anmonteiro/httpun-ws";
-+    maintainers = [ lib.maintainers.vbgl ];
++  meta = h2.meta // {
++    description = "EIO support for h2";
 +  };
 +}
++
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 4f98f1ff6963..152270cf5fab 100644
+index 152270cf5fab..3cbb1dc8a4bc 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -697,6 +697,8 @@ let
+@@ -660,6 +660,8 @@ let
  
-     httpun-types = callPackage ../development/ocaml-modules/httpun/types.nix { };
+     h2 = callPackage ../development/ocaml-modules/h2 { };
  
-+    httpun-ws = callPackage ../development/ocaml-modules/httpun-ws { };
++    h2-eio = callPackage ../development/ocaml-modules/h2/eio.nix { };
 +
-     hxd = callPackage ../development/ocaml-modules/hxd { };
+     hack_parallel = callPackage ../development/ocaml-modules/hack_parallel { };
  
-     ### I ###
+     hacl-star = callPackage ../development/ocaml-modules/hacl-star { };

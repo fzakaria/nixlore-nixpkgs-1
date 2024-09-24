@@ -1,50 +1,111 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] python27Packages: drop some
-Date: Tue, 24 Sep 2024 17:42:55 +0000
-Message-ID: <344257@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] fahcontrol: drop
+Date: Tue, 24 Sep 2024 17:42:56 +0000
+Message-ID: <344257.patch.ac307ce07e21@nixpkgs.nixlore.dev>
+In-Reply-To: <344257@nixpkgs.nixlore.dev>
+References: <344257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344257/commits/ac307ce07e21734b3802a61fd73f9f26bd86f6a7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be merged after GIMP moves to Python 3.
+The build fails with
 
-## Description of changes
-fixes https://github.com/NixOS/nixpkgs/issues/75478
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+    error: cannot download fahcontrol_7.6.21-1_all.deb from any mirror
 ---
+ .../science/misc/foldingathome/control.nix    | 57 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  1 -
+ 3 files changed, 1 insertion(+), 58 deletions(-)
+ delete mode 100644 pkgs/applications/science/misc/foldingathome/control.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344257
-base-commit: ae8a436bc79e20e05d16f4df99aae01527602f0f
+diff --git a/pkgs/applications/science/misc/foldingathome/control.nix b/pkgs/applications/science/misc/foldingathome/control.nix
+deleted file mode 100644
+index a64c973914c6..000000000000
+--- a/pkgs/applications/science/misc/foldingathome/control.nix
++++ /dev/null
+@@ -1,57 +0,0 @@
+-{ lib, stdenv
+-, dpkg
+-, fahviewer
+-, fetchurl
+-, makeWrapper
+-, python2
+-}:
+-let
+-  majMin = lib.versions.majorMinor version;
+-  version = "7.6.21";
+-
+-  python = python2.withPackages
+-    (
+-      ps: [
+-        ps.pycairo
+-        ps.pygobject2
+-        ps.pygtk
+-      ]
+-    );
+-in
+-stdenv.mkDerivation rec {
+-  inherit version;
+-  pname = "fahcontrol";
+-
+-  src = fetchurl {
+-    url = "https://download.foldingathome.org/releases/public/release/fahcontrol/debian-stable-64bit/v${majMin}/fahcontrol_${version}-1_all.deb";
+-    sha256 = "1vfrdqkrvdlyxaw3f6z92w5dllrv6810lmf8yhcmjcwmphipvf71";
+-  };
+-
+-  nativeBuildInputs = [
+-    dpkg
+-    makeWrapper
+-  ];
+-
+-  buildInputs = [ fahviewer python ];
+-
+-  unpackPhase = ''
+-    dpkg-deb -x ${src} ./
+-  '';
+-
+-  installPhase = "cp -ar usr $out";
+-
+-  postFixup = ''
+-    sed -e "s|/usr/bin|$out/bin|g" -i $out/share/applications/FAHControl.desktop
+-    wrapProgram "$out/bin/FAHControl" \
+-      --suffix PATH : "${fahviewer.outPath}/bin" \
+-      --set PYTHONPATH "$out/lib/python2.7/dist-packages"
+-  '';
+-
+-  meta = {
+-    description = "Folding@home control";
+-    homepage = "https://foldingathome.org/";
+-    license = lib.licenses.unfree;
+-    maintainers = [ lib.maintainers.zimbatm ];
+-    platforms = [ "x86_64-linux" ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 18957005dd3c..f39f4f7cde6c 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -453,6 +453,7 @@ mapAliases {
+ 
+   ### F ###
+ 
++  fahcontrol = throw "fahcontrol has been removed because the download is no longer available"; # added 2024-09-24
+   fam = throw "'fam' (aliased to 'gamin') has been removed as it is unmaintained upstream"; # Added 2024-04-19
+   fancypp = throw "'fancypp' was removed because it and its dependants are unmaintained"; # Added 2024-02-14
+   faustStk = faustPhysicalModeling; # Added 2023-05-16
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bcc9af48f461..82c76cea5b93 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -37549,7 +37549,6 @@ with pkgs;
+   flockit = callPackage ../tools/backup/flockit { };
+ 
+   fahclient = callPackage ../applications/science/misc/foldingathome/client.nix { };
+-  fahcontrol = callPackage ../applications/science/misc/foldingathome/control.nix { };
+   fahviewer = callPackage ../applications/science/misc/foldingathome/viewer.nix { };
+ 
+   fbmark = callPackage ../tools/misc/fbmark { };

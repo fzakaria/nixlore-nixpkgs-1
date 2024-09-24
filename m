@@ -1,19 +1,77 @@
 From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pyfa: init at 2.60.1
-Date: Tue, 24 Sep 2024 15:52:09 +0000
-Message-ID: <314934.c2371691691@nixpkgs.nixlore.dev>
+Date: Tue, 24 Sep 2024 15:59:04 +0000
+Message-ID: <314934.c2371707670@nixpkgs.nixlore.dev>
 In-Reply-To: <314934@nixpkgs.nixlore.dev>
 References: <314934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314934#issuecomment-2371691691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314934#issuecomment-2371707670
 X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 314934` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+```
+# Maintainer: Tomas S. <me+aur at wereii.cz>
+# Controbutor: Martin Petrus <martin.petrus@example.com>
+# Contributor: Simon Perry <aur [at] sanxion [dot] net>
+# Contributor: Kochetkov Andrey <gornet@gmail.com>
+# Contributor: Fabian Schoelzel <myfirstname.mylastname@googlemail.com>
 
-  1 package built:
+pkgname=pyfa
+pkgver=2.60.0
+pkgrel=1
+_distname="Pyfa-${pkgver}"
+pkgdesc="EVE Online Fitting Assistant"
+arch=('any')
+url="https://github.com/pyfa-org/Pyfa"
+license=('GPL3')
+makedepends=('python-pip')
+depends=('python' 'python-wxpython' 'python-logbook' 'python-matplotlib' 'python-dateutil' 'python-setuptools' 'python-requests' 'python-sqlalchemy1.4' 'python-cryptography' 'python-markdown2' 'python-packaging' 'python-beautifulsoup4' 'python-yaml' 'python-roman' 'python-numpy' 'python-jose' 'python-requests-cache' 'webkit2gtk')
+optdepends=()
+options=(!strip)
+source=(${pkgname}-${pkgver}.tar.gz::https://github.com/pyfa-org/Pyfa/archive/v$pkgver.tar.gz
+        pyfa.desktop
+        pyfa-start.sh
+       )
 
-- pyfa
+sha256sums=('3ca1d188791862fce66ae9e1a8234190a0ba4cbdfd12f913e8bd96d856535309'
+            '4a9b543a8cbf4c4fef6758a4be2b3c9ff9aa6e7f8281d8b0efbfb0dcd39bc635'
+            '0fa4a1cb835ddbb764957cd00426f9bfa52b17bcb6d5dc7428afc256da5e01da')
+
+build() {
+  cd "${srcdir}"/"${_distname}"
+
+  PYTHONDONTWRITEBYTECODE=1 python db_update.py
+  #find . -name "__pycache__" -type d -prune -exec rm -r "{}" \;
+}
+
+package() {
+  install -dm755 "${pkgdir}"/usr/share/pyfa
+  install -dm755 "${pkgdir}"/usr/share/licenses/pyfa
+
+  install -Dm644 "${srcdir}"/"${_distname}"/config.py "${pkgdir}"/usr/share/pyfa
+  install -Dm644 "${srcdir}"/"${_distname}"/db_update.py "${pkgdir}"/usr/share/pyfa
+  install -Dm644 "${srcdir}"/"${_distname}"/eve.db "${pkgdir}"/usr/share/pyfa
+  install -Dm755 "${srcdir}"/"${_distname}"/pyfa.py "${pkgdir}"/usr/share/pyfa
+  install -Dm644 "${srcdir}"/"${_distname}"/README.md "${pkgdir}"/usr/share/pyfa
+  install -Dm644 "${srcdir}"/"${_distname}"/version.yml "${pkgdir}"/usr/share/pyfa
+
+  install -Dm644 "${srcdir}"/"${_distname}"/LICENSE "${pkgdir}"/usr/share/licenses/pyfa
+
+  cp -a "${srcdir}"/"${_distname}"/eos "${pkgdir}"/usr/share/pyfa
+  cp -a "${srcdir}"/"${_distname}"/graphs "${pkgdir}"/usr/share/pyfa
+  cp -a "${srcdir}"/"${_distname}"/gui "${pkgdir}"/usr/share/pyfa
+  cp -a "${srcdir}"/"${_distname}"/imgs "${pkgdir}"/usr/share/pyfa
+  cp -a "${srcdir}"/"${_distname}"/service "${pkgdir}"/usr/share/pyfa
+  cp -a "${srcdir}"/"${_distname}"/utils "${pkgdir}"/usr/share/pyfa
+
+  install -dm755 "${pkgdir}"/usr/share/pixmaps
+  install -Dm644 "${srcdir}"/"${_distname}"/imgs/gui/pyfa64.png "${pkgdir}"/usr/share/pixmaps/pyfa.png
+
+  install -Dm644 "${srcdir}"/pyfa.desktop "${pkgdir}"/usr/share/applications/pyfa.desktop
+  install -Dm755 "${srcdir}"/pyfa-start.sh "${pkgdir}"/usr/bin/pyfa
+}
+```
+Just found the Archgit install script, they seem to build from source, @ToasterUwU seems like you can look into improving this package :D

@@ -1,40 +1,49 @@
-From: "opl-" <opl-@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE/SDDM fails to start on NVIDIA proprietary driver v560.35.03 + Kernel 6.11.0 (Could not initialize egl/EGL not available)
-Date: Tue, 24 Sep 2024 10:46:54 +0000
-Message-ID: <344167.c2370915680@nixpkgs.nixlore.dev>
-In-Reply-To: <344167@nixpkgs.nixlore.dev>
-References: <344167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] soundsource: 5.6.3 -> 5.7.1
+Date: Tue, 24 Sep 2024 10:47:28 +0000
+Message-ID: <344186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344167#issuecomment-2370915680
-X-GitHub-Login: opl-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344186
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's already a PR to the NVIDIA open-gpu-kernel-modules repository which adds support for the renamed kernel header files.
+## Description of changes
 
-I tried to test it with the following NixOS configuration change after [merging](https://github.com/opl-/open-gpu-kernel-modules/commit/358864a6879a15a6b1db261b661e1d96d3886206) the PR into the v560.35.03 kernel module. I think this is technically incorrect as I'm not globally overriding the `linuxPackages.nvidia_x11` package, but the Nix documentation again failed to assist me in doing that.
+Closes: #344077
 
-As a result SDDM was no longer crashing, but wasn't rendering correctly either, staying as a black screen. The only reason I realized it's running is because it briefly flashed (at the wrong resolution) when I switched to a console TTY.
+## Things done
 
-After blindly entering my password into the black SDDM, KDE crashed with the errors from #343774 appearing in it.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I guess I'm finally experiencing the reasons why people always say not to run the latest kernel with NVIDIA proprietary drivers.
+---
 
-```nix
-{ config, pkgs }: {
-  # This does not work. Kind of.
-  hardware.nvidia.open = true;
-  hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.beta.overrideAttrs {
-    open = config.boot.kernelPackages.nvidiaPackages.beta.open.overrideAttrs {
-      src = pkgs.fetchFromGitHub {
-        owner = "opl-";
-        repo = "open-gpu-kernel-modules";
-        rev = "main";
-        hash = "sha256-SzbXewSU1Mn8uFtLlDGiJKJSEkXBoTRpLlFzlvZiliU=";
-      };
-    };
-  };
-}
-```
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/344186
+base-commit: 965289e5e07243f1cde3212d8bcaf726d36c5c46

@@ -1,15 +1,23 @@
-From: "opl-" <opl-@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Starting SDDM/KDE Plasma 6 on NVIDIA proprietary driver crashes
-Date: Tue, 24 Sep 2024 11:26:23 +0000
-Message-ID: <323396.c2370993994@nixpkgs.nixlore.dev>
-In-Reply-To: <323396@nixpkgs.nixlore.dev>
-References: <323396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rust: make pkgsCross.wasi32.rustPlatform.buildRustPackage work
+Date: Tue, 24 Sep 2024 14:36:13 +0000
+Message-ID: <323161.rc1773492417@nixpkgs.nixlore.dev>
+In-Reply-To: <323161.rc1767353884@nixpkgs.nixlore.dev>
+References: <323161@nixpkgs.nixlore.dev> <323161.rc1767353884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323396#issuecomment-2370993994
-X-GitHub-Login: opl-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323161#discussion_r1773492417
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed, `hardware.graphics.package = config.hardware.nvidia.package;` is no longer necessary for me on Kernel v6.10.11 with NVIDIA proprietary v560.35.03 (current latest/beta as of 3a4ac243bf3ec40a2cd558f1dfcfe540b42b62c6).
+> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+> @@ -146,14 +146,16 @@ in stdenv.mkDerivation (finalAttrs: {
+>      # Since fastCross only builds std, it doesn't make sense (and
+>      # doesn't work) to build a linker.
+>      "--disable-llvm-bitcode-linker"
+> -  ] ++ optionals (stdenv.isLinux && !stdenv.targetPlatform.isRedox) [
+> +  ] ++ optionals (stdenv.isLinux && !stdenv.targetPlatform.isRedox && !stdenv.targetPlatform.isWasi) [
+
+Mass rebuilds are fine; just merge to staging and wait a bit.

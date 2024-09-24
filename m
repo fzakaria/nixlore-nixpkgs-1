@@ -1,27 +1,27 @@
-From: "petertriho" <petertriho@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] superhtml: init at 0.5.0
-Date: Tue, 24 Sep 2024 14:10:38 +0000
-Message-ID: <343878.rc1773434910@nixpkgs.nixlore.dev>
-In-Reply-To: <343878.rc1773290886@nixpkgs.nixlore.dev>
-References: <343878@nixpkgs.nixlore.dev> <343878.rc1773290886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/privatebin: init module & privatebin: init at 1.7.4
+Date: Tue, 24 Sep 2024 14:13:10 +0000
+Message-ID: <344014.rc1773439254@nixpkgs.nixlore.dev>
+In-Reply-To: <344014.patch.22e2e02118b2@nixpkgs.nixlore.dev>
+References: <344014@nixpkgs.nixlore.dev> <344014.patch.22e2e02118b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343878#discussion_r1773434910
-X-GitHub-Login: petertriho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344014#discussion_r1773439254
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/su/superhtml/package.nix b/pkgs/by-name/su/superhtml/package.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/nixos/modules/services/web-apps/privatebin.nix b/nixos/modules/services/web-apps/privatebin.nix
+> @@ -0,0 +1,228 @@
 > [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "superhtml";
-> +  version = "0.5.0";
+> +            group = group;
+> +            mode = "0750";
+> +            user = user;
+> +          };
+> +        });
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "kristoff-it";
-> +    repo = "superhtml";
-> +    rev = "v${version}";
+> +    users = {
+> +      users = lib.mkIf (user == defaultUser) {
 
-Fixed
+Is it possible to use Systemd's `dynamicUser` directive instead?

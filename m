@@ -1,37 +1,28 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rainfrog: init at 0.2.4
-Date: Mon, 23 Sep 2024 21:57:29 +0000
-Message-ID: <342487.rc1772277528@nixpkgs.nixlore.dev>
-In-Reply-To: <342487.rc1771271230@nixpkgs.nixlore.dev>
-References: <342487@nixpkgs.nixlore.dev> <342487.rc1771271230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.dash: 2.18.0 -> 2.18.1
+Date: Tue, 24 Sep 2024 03:42:38 +0000
+Message-ID: <342085.c2370056692@nixpkgs.nixlore.dev>
+In-Reply-To: <342085@nixpkgs.nixlore.dev>
+References: <342085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342487#discussion_r1772277528
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342085#issuecomment-2370056692
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/rainfrog/package.nix b/pkgs/by-name/ra/rainfrog/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    repo = "rainfrog";
-> +    rev = "v${version}";
-> +    hash = "sha256-2eadWYQbCRd9HkTvzwMo6qeCoFB6359TUpLFY5wkl7s=";
-> +  };
-> +
-> +  cargoHash = "sha256-PVSnooNPzaM96iX7BkYI2r9ZtK19plonzbC8RW/jcNU=";
-> +
-> +  passthru.updateScript = nix-update-script { };
+Result of `nixpkgs-review pr 342085` at 226cac0b run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-The test fails because `VERGEN` info has not been filled properly:
-```
-❮ ./result/bin/rainfrog --version
-rainfrog 0.2.4-VERGEN_IDEMPOTENT_OUTPUT (1980-01-01)
+  :fast_forward: 2 packages marked as broken and skipped:
 
-Authors: achristmascarl <carl@rainfrog.dev>
+- python311Packages.meshtastic
+- python312Packages.meshtastic
 
-Config directory: /home/gaetan/.config/rainfrog
-Data directory: /home/gaetan/.local/share/rainfrog
-```
-For sure, we can merge without this.
+  :white_check_mark: 5 packages built:
+
+- das
+- python311Packages.dash
+- python311Packages.dash-bootstrap-components
+- python312Packages.dash
+- python312Packages.dash-bootstrap-components

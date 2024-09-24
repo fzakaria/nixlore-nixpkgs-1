@@ -1,27 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "alexyao2015" <alexyao2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/services.snapserver: remove `with lib;`
-Date: Tue, 24 Sep 2024 16:11:04 +0000
-Message-ID: <339099.rc1773656117@nixpkgs.nixlore.dev>
-In-Reply-To: <339099.rc1773586458@nixpkgs.nixlore.dev>
-References: <339099@nixpkgs.nixlore.dev> <339099.rc1773586458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-desktop: fix system authentication
+Date: Tue, 24 Sep 2024 17:45:10 +0000
+Message-ID: <339384.c2371925794@nixpkgs.nixlore.dev>
+In-Reply-To: <339384@nixpkgs.nixlore.dev>
+References: <339384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339099#discussion_r1773656117
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339384#issuecomment-2371925794
+X-GitHub-Login: alexyao2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/snapserver.nix b/nixos/modules/services/audio/snapserver.nix
-> @@ -30,43 +27,43 @@ let
-> [...]
-> +        lib.optionalString (val != null) (prefix + "${val}");
->        flatten = key: value:
->          "&${key}=${value}";
->      in
->        "--stream.stream=\"${opt.type}://" + os opt.location + "?" + os' "name=" name
->          + os' "&sampleformat=" opt.sampleFormat + os' "&codec=" opt.codec
-> -        + concatStrings (mapAttrsToList flatten opt.query) + "\"";
-> +        + lib.concatStrings (lib.mapAttrsToList lib.flatten opt.query) + "\"";
-
-Thanks for the alert. I've opened https://github.com/NixOS/nixpkgs/pull/344243 to resolve this issue.
+I wish I had seen this before! I created #344073 after several days of manually digging through each thing. Would you also be able to fix the startup app path issue as well in here?

@@ -1,27 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gmt: fix build
-Date: Tue, 24 Sep 2024 10:53:18 +0000
-Message-ID: <343919.rc1773110968@nixpkgs.nixlore.dev>
-In-Reply-To: <343919.rc1773107028@nixpkgs.nixlore.dev>
-References: <343919@nixpkgs.nixlore.dev> <343919.rc1773107028@nixpkgs.nixlore.dev>
+Subject: Re: Orca Slicer 2.1.1 not starting with Unknown GPU error
+Date: Tue, 24 Sep 2024 10:53:25 +0000
+Message-ID: <343580.c2370927623@nixpkgs.nixlore.dev>
+In-Reply-To: <343580@nixpkgs.nixlore.dev>
+References: <343580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343919#discussion_r1773110968
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343580#issuecomment-2370927623
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gm/gmt/package.nix b/pkgs/by-name/gm/gmt/package.nix
-> @@ -0,0 +1,107 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [ cmake ];
-> +
-> +  env = {
-> +    NIX_LDFLAGS = "-lxml2 -L${lib.getLib (libxml2.override { enableHttp = true; })}/lib";
-> +    NIX_CFLAGS_COMPILE =
-> +      lib.optionalString stdenv.cc.isClang "-Wno-implicit-function-declaration"
-
-@Aleksanaa Done.
+@TheLux83 As per [this](https://github.com/NixOS/nixpkgs/issues/343806#issuecomment-2368835641) theory, can you confirm the package works when using the NixOS 24.05 channel? You may also want to try overriding the Mesa input.

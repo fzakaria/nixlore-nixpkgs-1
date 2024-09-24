@@ -1,29 +1,18 @@
-From: "inclyc" <inclyc@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NVIDIA proprietary drivers fail on Wayland with the latest Linux kernel in NixOS unstable (24.11)
-Date: Tue, 24 Sep 2024 06:22:12 +0000
-Message-ID: <343774.c2370293678@nixpkgs.nixlore.dev>
-In-Reply-To: <343774@nixpkgs.nixlore.dev>
-References: <343774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.render-markdown-nvim: add nvim-treesitter dependency
+Date: Tue, 24 Sep 2024 06:32:36 +0000
+Message-ID: <343557.c2370310486@nixpkgs.nixlore.dev>
+In-Reply-To: <343557@nixpkgs.nixlore.dev>
+References: <343557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343774#issuecomment-2370293678
-X-GitHub-Login: inclyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343557#issuecomment-2370310486
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @ccicnce113424,
+This is one of those cases where the plugin doesn't actually depend on nvim-treesitter, but it [requires one or multiple parsers to be installed](https://github.com/MeanderingProgrammer/render-markdown.nvim/blob/75a0a9596a91130fae43d3b7c0d6c651645ef1df/.github/workflows/luarocks.yml#L37).
 
-> I'd like to try this trick, but I am a beginner with NixOS, and I don't know how to apply patches to the open kernel module.
-
-I added the kernel params according to [pbo's reply](https://bbs.archlinux.org/viewtopic.php?pid=2196837#p2196837) to my configuration.
-
-> using initcall_blacklist=simpledrm_platform_driver_init : simpledrm isnt loaded, tty is black with [drm] User-defined mode not supported: "1920x1080" , but if I enter login, password and launch Hyprland blindy it works.
-
-```nix
-boot.kernelParams = [
-  "initcall_blacklist=simpledrm_platform_driver_init"
-]
-```
-
-And I can confirm that the tty is black (sad) but the desktop environment (kde-wayland for me) works.
+In such cases, adding nvim-treesitter as a dependency won't make the plugin work out of the box. Users will still have to specify `nvim-treesitter.withPlugins ...`
+There's no need to add nvim-treesitter as a dependency if the plugin doesn't actually try to `require` one of its [(legacy)](https://github.com/nvim-treesitter/nvim-treesitter/issues/4767) modules.

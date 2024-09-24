@@ -1,60 +1,54 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] ocamlPackages.httpun: init at 0.2.0
-Date: Tue, 24 Sep 2024 18:45:13 +0000
-Message-ID: <344267.patch.3614f6103905@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] ocamlPackages.httpun-eio: init at 0.2.0
+Date: Tue, 24 Sep 2024 18:45:14 +0000
+Message-ID: <344267.patch.926093efd324@nixpkgs.nixlore.dev>
 In-Reply-To: <344267@nixpkgs.nixlore.dev>
 References: <344267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344267/commits/3614f610390596d2745bd2c8d7964f0ef70756a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344267/commits/926093efd324b0e68b45874a586b2af2ca329583
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/httpun/default.nix          | 22 +++++++++++++++++++
+ pkgs/development/ocaml-modules/httpun/eio.nix | 16 ++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/httpun/default.nix
+ 2 files changed, 18 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/httpun/eio.nix
 
-diff --git a/pkgs/development/ocaml-modules/httpun/default.nix b/pkgs/development/ocaml-modules/httpun/default.nix
+diff --git a/pkgs/development/ocaml-modules/httpun/eio.nix b/pkgs/development/ocaml-modules/httpun/eio.nix
 new file mode 100644
-index 000000000000..f45ffe5eca2e
+index 000000000000..1b3160d699f1
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/httpun/default.nix
-@@ -0,0 +1,22 @@
++++ b/pkgs/development/ocaml-modules/httpun/eio.nix
+@@ -0,0 +1,16 @@
 +{ buildDunePackage
-+, httpun-types
-+, angstrom
-+, bigstringaf
-+, faraday
-+, alcotest
++, httpun
++, gluten-eio
 +}:
 +
 +buildDunePackage {
-+  pname = "httpun";
++  pname = "httpun-eio";
 +
-+  inherit (httpun-types) src version;
++  inherit (httpun) src version;
 +
-+  propagatedBuildInputs = [ angstrom bigstringaf faraday httpun-types ];
++  propagatedBuildInputs = [ gluten-eio httpun ];
 +
-+  doCheck = true;
-+  checkInputs = [ alcotest ];
-+
-+  meta = httpun-types.meta // {
-+    description = "A high-performance, memory-efficient, and scalable HTTP library for OCaml";
++  meta = httpun.meta // {
++    description = "EIO support for httpun";
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 61429ca4bfaf..c3c71efa41e0 100644
+index c3c71efa41e0..4f98f1ff6963 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -691,6 +691,8 @@ let
+@@ -693,6 +693,8 @@ let
  
-     httpaf-lwt-unix = callPackage ../development/ocaml-modules/httpaf/lwt-unix.nix { };
+     httpun = callPackage ../development/ocaml-modules/httpun { };
  
-+    httpun = callPackage ../development/ocaml-modules/httpun { };
++    httpun-eio = callPackage ../development/ocaml-modules/httpun/eio.nix { };
 +
      httpun-types = callPackage ../development/ocaml-modules/httpun/types.nix { };
  

@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "vedantmgoyal9" <vedantmgoyal9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFC: "Official" Compilers Team
-Date: Tue, 24 Sep 2024 06:02:55 +0000
-Message-ID: <344078.c2370264654@nixpkgs.nixlore.dev>
-In-Reply-To: <344078@nixpkgs.nixlore.dev>
-References: <344078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aliae: 0.22.1 -> 0.22.2
+Date: Tue, 24 Sep 2024 06:15:08 +0000
+Message-ID: <344097.c2370282277@nixpkgs.nixlore.dev>
+In-Reply-To: <344097@nixpkgs.nixlore.dev>
+References: <344097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344078#issuecomment-2370264654
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344097#issuecomment-2370282277
+X-GitHub-Login: vedantmgoyal9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-«Everyone is in touch» for a large set of people doing quite different work is a lot of communication cost. Towards what end?
+@NixOS/nixpkgs-merge-bot merge

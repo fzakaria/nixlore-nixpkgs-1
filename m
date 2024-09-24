@@ -1,34 +1,60 @@
-From: "athyfr" <athyfr@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Buster Client
-Date: Tue, 24 Sep 2024 16:52:44 +0000
-Message-ID: <344250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.coffea: 2024.8.3 -> 2024.9.0
+Date: Tue, 24 Sep 2024 16:59:21 +0000
+Message-ID: <344232.c2371840003@nixpkgs.nixlore.dev>
+In-Reply-To: <344232@nixpkgs.nixlore.dev>
+References: <344232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344250
-X-GitHub-Login: athyfr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344232#issuecomment-2371840003
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+## `nixpkgs-review` result
 
-Buster Client is a native app used by the [Buster](https://github.com/dessant/buster#readme) browser extension to simulate user interactions (solve captchas).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Here is what it says in the Buster description:
-"The client app enables you to simulate user interactions and improves the success rate of the extension. Follow the instructions from the extension's options to download and install the client app on Windows, Linux and macOS, or get the app from this repository."
-
-**Metadata**
-
-* homepage URL: https://addons.mozilla.org/en-US/firefox/addon/buster-captcha-solver/
-* source URL: https://github.com/dessant/buster
-* license: gpl3
-* platforms: linux, unix
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- Command: `nixpkgs-review pr 344232`
+- Systems: `x86_64-linux`,`aarch64-linux`,`x86_64-darwin`,`aarch64-darwin`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/344250
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist

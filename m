@@ -1,15 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traefik: 3.1.2 -> 3.1.4
-Date: Tue, 24 Sep 2024 11:47:22 +0000
-Message-ID: <344149.c2371036469@nixpkgs.nixlore.dev>
-In-Reply-To: <344149@nixpkgs.nixlore.dev>
-References: <344149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zed-editor: rename zed binary to zeditor, change pname to zed-editor
+Date: Tue, 24 Sep 2024 11:47:49 +0000
+Message-ID: <344193.r2324984358@nixpkgs.nixlore.dev>
+In-Reply-To: <344193@nixpkgs.nixlore.dev>
+References: <344193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344149#issuecomment-2371036469
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344193#pullrequestreview-2324984358
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test traefik
+Approved.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>

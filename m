@@ -1,19 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: fix description
-Date: Tue, 24 Sep 2024 12:49:14 +0000
-Message-ID: <344196.r2325153767@nixpkgs.nixlore.dev>
-In-Reply-To: <344196@nixpkgs.nixlore.dev>
-References: <344196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pynmeagps: 1.0.41 -> 1.0.42
+Date: Tue, 24 Sep 2024 12:50:27 +0000
+Message-ID: <344142.merged.1727182227@nixpkgs.nixlore.dev>
+In-Reply-To: <344142@nixpkgs.nixlore.dev>
+References: <344142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344196#pullrequestreview-2325153767
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344142
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Always thought the description was confusing, LGTM.
-
-Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
+Merged into master as 151ae51c00afc00a4789f1a55c86969471fe8f28.

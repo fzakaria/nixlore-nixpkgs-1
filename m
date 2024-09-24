@@ -1,13 +1,13 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nextcloudApps: allow specific multiple licenses
-Date: Tue, 24 Sep 2024 21:29:45 +0000
-Message-ID: <335595.rc1774116137@nixpkgs.nixlore.dev>
+Date: Tue, 24 Sep 2024 21:41:06 +0000
+Message-ID: <335595.rc1774125788@nixpkgs.nixlore.dev>
 In-Reply-To: <335595.rc1774068175@nixpkgs.nixlore.dev>
 References: <335595@nixpkgs.nixlore.dev> <335595.rc1774068175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335595#discussion_r1774116137
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335595#discussion_r1774125788
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +  licenses' = lib.optional (license != null) license ++ licenses;
 > +  licenses'' = assert lib.assertMsg (lib.length licenses' > 0) "License(s) for ${url} must be specified"; licenses';
 
-Isn't it a little weird to have two ways of achieving the same thing? Especially if the `license` just gets prepended to the list of other licenses?
+It's a little odd, but not too bad, and a definite step up from the previous state of the world where it was impossible to specify more than one license.
 
-While I do think we should leave it that way for now, I think it makes sense to actually deprecate the `license` arg.
+I expect the vast majority of cases to specify through the license door -- there's just one license, and it's this one -- and a few specific cases where there's multiple licenses to use the `licenses` door, since they need to do so in order to mark their terms.
+
+In any case, blocking the PR on forcing the majority of single cases where they are already perfectly in compliance to migrate to a plural form doesn't seem worth it to me at all. I think we ought to merge 🙂

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "miniBill" <miniBill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] storj-uplink: 1.111.4 -> 1.113.4
-Date: Tue, 24 Sep 2024 22:37:47 +0000
-Message-ID: <343615.merged.1727217467@nixpkgs.nixlore.dev>
-In-Reply-To: <343615@nixpkgs.nixlore.dev>
-References: <343615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Lamdera 1.3.0
+Date: Tue, 24 Sep 2024 23:02:21 +0000
+Message-ID: <343684.c2372537168@nixpkgs.nixlore.dev>
+In-Reply-To: <343684@nixpkgs.nixlore.dev>
+References: <343684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343615
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343684#issuecomment-2372537168
+X-GitHub-Login: miniBill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2fb0e017bd9091c538a1bdd39df1a5c47956f350.
+@turboMaCk this looks fine?

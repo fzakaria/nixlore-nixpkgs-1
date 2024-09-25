@@ -1,30 +1,48 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] thunderbird-bin-unwrapped: remove adwaita-icon-theme
-Date: Wed, 25 Sep 2024 10:39:24 +0000
-Message-ID: <344410.patch.44f8f6536645@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] uwsm: 0.18.2 -> 0.19.0
+Date: Wed, 25 Sep 2024 10:39:25 +0000
+Message-ID: <344410.patch.2143122291a8@nixpkgs.nixlore.dev>
 In-Reply-To: <344410@nixpkgs.nixlore.dev>
 References: <344410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344410/commits/44f8f65366454df1fde87bad1ad7a4df9b8c4e00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344410/commits/2143122291a8e2fd7a718057144a893eacfb3c89
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/Vladimir-csp/uwsm/releases/tag/v0.19.0
+(cherry picked from commit e32ed381ecf07fac29d2d89aa59755ffc6c33f4c)
 ---
- pkgs/top-level/all-packages.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/by-name/uw/uwsm/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 512c0534e0f8..f98fd3e20abe 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -34757,7 +34757,6 @@ with pkgs;
-     desktopName = "Thunderbird";
-   };
-   thunderbird-bin-unwrapped = callPackage ../applications/networking/mailreaders/thunderbird-bin {
--    inherit (gnome) adwaita-icon-theme;
-     generated = import ../applications/networking/mailreaders/thunderbird-bin/release_sources.nix;
+diff --git a/pkgs/by-name/uw/uwsm/package.nix b/pkgs/by-name/uw/uwsm/package.nix
+index fa5ad6f3692b..3e6db1d64791 100644
+--- a/pkgs/by-name/uw/uwsm/package.nix
++++ b/pkgs/by-name/uw/uwsm/package.nix
+@@ -27,13 +27,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "uwsm";
+-  version = "0.18.2";
++  version = "0.19.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Vladimir-csp";
+     repo = "uwsm";
+     rev = "refs/tags/v${finalAttrs.version}";
+-    hash = "sha256-/LmSc1AKNZ/VZ2rkUsOvwqpJmPgb6dThTtOu44BriQs=";
++    hash = "sha256-gptZld9BIQaujg9fGAgKD7wXjKeL5quXnSGOKn25jn8=";
    };
  
+   nativeBuildInputs = [
+@@ -88,6 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Universal wayland session manager";
+     homepage = "https://github.com/Vladimir-csp/uwsm";
++    changelog = "https://github.com/Vladimir-csp/uwsm/releases/tag/v${finalAttrs.version}";
+     mainProgram = "uwsm";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [

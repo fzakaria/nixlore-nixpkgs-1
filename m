@@ -1,48 +1,55 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] uwsm: 0.18.2 -> 0.19.0
-Date: Wed, 25 Sep 2024 10:39:25 +0000
-Message-ID: <344410.patch.2143122291a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] uwsm: pass python-bin meson option
+Date: Wed, 25 Sep 2024 10:39:26 +0000
+Message-ID: <344410.patch.5d28a3e31a5b@nixpkgs.nixlore.dev>
 In-Reply-To: <344410@nixpkgs.nixlore.dev>
 References: <344410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344410/commits/2143122291a8e2fd7a718057144a893eacfb3c89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344410/commits/5d28a3e31a5b353e9338b51dc218c77524f42994
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Vladimir-csp/uwsm/releases/tag/v0.19.0
-(cherry picked from commit e32ed381ecf07fac29d2d89aa59755ffc6c33f4c)
+enable man output dir
+
+(cherry picked from commit 04e88717732460acb7ef1cce758b8a63f0cce3ec)
 ---
- pkgs/by-name/uw/uwsm/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/by-name/uw/uwsm/package.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/uw/uwsm/package.nix b/pkgs/by-name/uw/uwsm/package.nix
-index fa5ad6f3692b..3e6db1d64791 100644
+index 3e6db1d64791..7df5b832c746 100644
 --- a/pkgs/by-name/uw/uwsm/package.nix
 +++ b/pkgs/by-name/uw/uwsm/package.nix
-@@ -27,13 +27,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "uwsm";
--  version = "0.18.2";
-+  version = "0.19.0";
+@@ -60,12 +60,9 @@ stdenv.mkDerivation (finalAttrs: {
+       "uuctl" = uuctlSupport;
+       "man-pages" = true;
+     })
++    (lib.mesonOption "python-bin" python.interpreter)
+   ];
  
-   src = fetchFromGitHub {
-     owner = "Vladimir-csp";
-     repo = "uwsm";
-     rev = "refs/tags/v${finalAttrs.version}";
--    hash = "sha256-/LmSc1AKNZ/VZ2rkUsOvwqpJmPgb6dThTtOu44BriQs=";
-+    hash = "sha256-gptZld9BIQaujg9fGAgKD7wXjKeL5quXnSGOKn25jn8=";
-   };
+-  passthru = {
+-    updateScript = nix-update-script { };
+-  };
+-
+   postInstall =
+     let
+       wrapperArgs = ''
+@@ -85,6 +82,15 @@ stdenv.mkDerivation (finalAttrs: {
+       ''}
+     '';
  
-   nativeBuildInputs = [
-@@ -88,6 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
++  outputs = [
++    "out"
++    "man"
++  ];
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
    meta = {
      description = "Universal wayland session manager";
      homepage = "https://github.com/Vladimir-csp/uwsm";
-+    changelog = "https://github.com/Vladimir-csp/uwsm/releases/tag/v${finalAttrs.version}";
-     mainProgram = "uwsm";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [

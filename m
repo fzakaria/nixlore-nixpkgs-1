@@ -1,51 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basedpyright: 1.17.5 -> 1.18.0
-Date: Wed, 25 Sep 2024 22:49:53 +0000
-Message-ID: <344536.c2375407304@nixpkgs.nixlore.dev>
-In-Reply-To: <344536@nixpkgs.nixlore.dev>
-References: <344536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.*.open: fix for linux 6.11
+Date: Wed, 25 Sep 2024 22:52:50 +0000
+Message-ID: <344460.rc1776077227@nixpkgs.nixlore.dev>
+In-Reply-To: <344460.rc1776038491@nixpkgs.nixlore.dev>
+References: <344460@nixpkgs.nixlore.dev> <344460.rc1776038491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344536#issuecomment-2375407304
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344460#discussion_r1776077227
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/open.nix b/pkgs/os-specific/linux/nvidia-x11/open.nix
+> @@ -18,6 +19,13 @@ stdenv.mkDerivation ({
+>      inherit hash;
+>    };
+>  
+> +  patches =
+> +    # Fixes framebuffer with linux 6.11
+> +    lib.optional (lib.versionOlder "550.40.71" nvidia_x11.version) (fetchpatch {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 344536`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- basedpyright
-- emacsPackages.lsp-bridge
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- basedpyright
-- emacsPackages.lsp-bridge
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- basedpyright
-- emacsPackages.lsp-bridge
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- basedpyright
-- emacsPackages.lsp-bridge
+Oh, I see, that makes more sense. I'll fix that.

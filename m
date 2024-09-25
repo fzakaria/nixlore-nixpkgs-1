@@ -1,48 +1,55 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: =?utf-8?q?Th=C3=A9o_Bori?= <theo1.bori@epitech.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] veracrypt: 1.26.14 -> 1.26.15
+Subject: [PATCH 1/1] reader: init at 0.4.5
 Date: Wed, 25 Sep 2024 17:49:06 +0000
-Message-ID: <344488.patch.3f03d48cd36c@nixpkgs.nixlore.dev>
-In-Reply-To: <344488@nixpkgs.nixlore.dev>
-References: <344488@nixpkgs.nixlore.dev>
+Message-ID: <344489.patch.55b2896c69eb@nixpkgs.nixlore.dev>
+In-Reply-To: <344489@nixpkgs.nixlore.dev>
+References: <344489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344488/commits/3f03d48cd36cbfe568ad408bbd3ab4a0ce86c916
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344489/commits/55b2896c69ebb00a3f359d4d1f89cbd94051875a
+X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ve/veracrypt/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/re/reader/package.nix | 30 ++++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+ create mode 100644 pkgs/by-name/re/reader/package.nix
 
-diff --git a/pkgs/by-name/ve/veracrypt/package.nix b/pkgs/by-name/ve/veracrypt/package.nix
-index 192ef1832726..fc41522a4b20 100644
---- a/pkgs/by-name/ve/veracrypt/package.nix
-+++ b/pkgs/by-name/ve/veracrypt/package.nix
-@@ -19,11 +19,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "veracrypt";
--  version = "1.26.14";
-+  version = "1.26.15";
- 
-   src = fetchurl {
--    url = "https://launchpad.net/veracrypt/trunk/${lib.toLower finalAttrs.version}/+download/VeraCrypt_${finalAttrs.version}_Source.tar.bz2";
--    hash = "sha256-2oetZxTXF+vdwlJww4txiVAcKvlxjupkp64bwKPMruE=";
-+    url = "https://launchpad.net/veracrypt/trunk/${finalAttrs.version}/+download/VeraCrypt_${finalAttrs.version}_Source.tar.bz2";
-+    hash = "sha256-upcCUDDiG5sjMbfrCJcBFjwyr0t+BFNfM1uvjXSnSRY=";
-   };
- 
-   patches = [
-@@ -61,8 +61,8 @@ stdenv.mkDerivation (finalAttrs: {
-     install -Dm 444 License.txt -t "$out/share/doc/veracrypt/"
-     install -d $out/share/applications
-     substitute Setup/Linux/veracrypt.desktop $out/share/applications/veracrypt.desktop \
--      --replace "Exec=/usr/bin/veracrypt" "Exec=$out/bin/veracrypt" \
--      --replace "Icon=veracrypt" "Icon=veracrypt.xpm"
-+      --replace-fail "Exec=/usr/bin/veracrypt" "Exec=$out/bin/veracrypt" \
-+      --replace-fail "Icon=veracrypt" "Icon=veracrypt.xpm"
-   '';
- 
-   meta = {
+diff --git a/pkgs/by-name/re/reader/package.nix b/pkgs/by-name/re/reader/package.nix
+new file mode 100644
+index 000000000000..2d9d5a16a070
+--- /dev/null
++++ b/pkgs/by-name/re/reader/package.nix
+@@ -0,0 +1,30 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildGoModule,
++}:
++let
++  self = buildGoModule {
++    pname = "reader";
++    version = "0.4.5";
++
++    src = fetchFromGitHub {
++      owner = "mrusme";
++      repo = "reader";
++      rev = "v${self.version}";
++      hash = "sha256-9hZ7ZS+p6PoLKcuHS2re537wxojN2SzhOm5gBuRX9Xc=";
++    };
++
++    vendorHash = "sha256-obYdifg3WrTyxgN/VtzgpL31ZOyPNtVT8UDQts0WodQ=";
++
++    meta = {
++      description = "Lightweight tool offering better readability of web pages on the CLI";
++      homepage = "https://github.com/mrusme/reader";
++      changelog = "https://github.com/mrusme/reader/releases";
++      license = lib.licenses.gpl3Plus;
++      maintainers = with lib.maintainers; [ theobori ];
++      mainProgram = "reader";
++    };
++  };
++in
++self

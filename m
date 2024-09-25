@@ -1,48 +1,49 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] incus-lts: 6.0.1 -> 6.0.2
-Date: Wed, 25 Sep 2024 02:19:40 +0000
-Message-ID: <344337.patch.5a084d21e8bb@nixpkgs.nixlore.dev>
-In-Reply-To: <344337@nixpkgs.nixlore.dev>
-References: <344337@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.wandb: Remove pathtools dependency
+Date: Wed, 25 Sep 2024 02:24:54 +0000
+Message-ID: <344338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344337/commits/5a084d21e8bbd3c3eb1c484c449cdd257aaa3cea
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344338
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://discuss.linuxcontainers.org/t/incus-6-0-2-lts-has-been-released/21633
-(cherry picked from commit ee30c817cbc73eb81fbbcb2fd263597d396e4736)
----
- nixos/modules/virtualisation/incus.nix | 1 +
- pkgs/by-name/in/incus/lts.nix          | 6 +++---
- 2 files changed, 4 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
-index 87568390bd3b..5e58831e4853 100644
---- a/nixos/modules/virtualisation/incus.nix
-+++ b/nixos/modules/virtualisation/incus.nix
-@@ -108,6 +108,7 @@ let
- 
-   environment = lib.mkMerge [
-     {
-+      INCUS_EDK2_PATH = ovmf;
-       INCUS_LXC_TEMPLATE_CONFIG = "${pkgs.lxcfs}/share/lxc/config";
-       INCUS_OVMF_PATH = ovmf;
-       INCUS_USBIDS_PATH = "${pkgs.hwdata}/share/hwdata/usb.ids";
-diff --git a/pkgs/by-name/in/incus/lts.nix b/pkgs/by-name/in/incus/lts.nix
-index 3e266bd1e446..15e74c4c0f5e 100644
---- a/pkgs/by-name/in/incus/lts.nix
-+++ b/pkgs/by-name/in/incus/lts.nix
-@@ -1,7 +1,7 @@
- import ./generic.nix {
--  hash = "sha256-8GgzMiXn/78HkMuJ49cQA9BEQVAzPbG7jOxTScByR6Q=";
--  version = "6.0.1";
--  vendorHash = "sha256-dFg3LSG/ao73ODWcPDq5s9xUjuHabCMOB2AtngNCrlA=";
-+  hash = "sha256-roPBHqy5toYF0X9mATl6QYb5GGlgPoGZYOC9vKpca88=";
-+  version = "6.0.2";
-+  vendorHash = "sha256-TP1NaUpsHF54mWQDcHS4uabfRJWu3k51ANNPdA4k1Go=";
-   patches = [ ];
-   lts = true;
-   updateScriptArgs = "--lts=true --regex '6.0.*'";
+`pathtools` has no longer been needed by W&B since https://github.com/wandb/wandb/pull/3443 (included in 0.16.0). This blocks Python 3.12 support.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/344338
+base-commit: 962b73a5bc826e45f733f83ed330414e245067cc

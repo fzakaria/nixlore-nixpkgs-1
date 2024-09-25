@@ -1,29 +1,22 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nexusmods-app: add a warning about its experimental state
-Date: Wed, 25 Sep 2024 07:20:29 +0000
-Message-ID: <344251.c2373256861@nixpkgs.nixlore.dev>
-In-Reply-To: <344251@nixpkgs.nixlore.dev>
-References: <344251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1238 -> 3.0.1239
+Date: Wed, 25 Sep 2024 07:22:34 +0000
+Message-ID: <344369.c2373261234@nixpkgs.nixlore.dev>
+In-Reply-To: <344369@nixpkgs.nixlore.dev>
+References: <344369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344251#issuecomment-2373256861
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344369#issuecomment-2373261234
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Result of `nixpkgs-review pr 344369` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> > IIRC ofborg will now complain about any usages of the package.
-> 
-> This sounds bad, but I don't understand what it means exactly.
+  4 packages built:
 
-Turns out to be the case:
-
-```
-nix-env did not evaluate cleanly:
- ["trace: evaluation warning: `nexusmods-app` is currently in an unstable and experimental state.",
-```
-
-https://gist.github.com/GrahamcOfBorg/965b4e3eceb6437594d6aed04786f3ed
-
-I'll close this for now, it seems the consensus is we don't really want to do this.
+- python311Packages.tencentcloud-sdk-python
+- python311Packages.tencentcloud-sdk-python.dist
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist

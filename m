@@ -1,20 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basedpyright: 1.17.5 -> 1.18.0
-Date: Wed, 25 Sep 2024 22:27:17 +0000
-Message-ID: <344536.c2375377018@nixpkgs.nixlore.dev>
-In-Reply-To: <344536@nixpkgs.nixlore.dev>
-References: <344536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frog-protocols: init at 0.01-unstable-2024-09-25
+Date: Wed, 25 Sep 2024 22:35:00 +0000
+Message-ID: <344515.rc1776065591@nixpkgs.nixlore.dev>
+In-Reply-To: <344515.patch.64ac27b97fcd@nixpkgs.nixlore.dev>
+References: <344515@nixpkgs.nixlore.dev> <344515.patch.64ac27b97fcd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344536#issuecomment-2375377018
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344515#discussion_r1776065591
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The package now needs a new dependency `@detachhead/ts-helpers`, so the `package.json` and the lockfile must be changed accordingly.
-> 
-> I was thinking of creating the `package-lock.json` in another derivation. Would that be OK?
+> diff --git a/pkgs/by-name/fr/frog-protocols/package.nix b/pkgs/by-name/fr/frog-protocols/package.nix
+> @@ -0,0 +1,36 @@
+> +{
+> +  fetchFromGitHub,
+> +  lib,
+> +  meson,
+> +  ninja,
+> +  nix-update-script,
 
-I am unfortunately not familiar at all with the node ecosystem. Maybe, try to ask someone in the _nixpkgs contributors_ room.
-But anyway, if you are confident in your choice and if it works fine, let's go for it, we don't need to ask the permission to anyone else.
+```suggestion
+```
+I believe using this right now can make the package auto-update to 0.0.1. We should be using `unstableGitUpdater` instead

@@ -1,19 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "alexyao2015" <alexyao2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.yarl: 1.9.4 -> 1.13.1, python312Packages.aiohttp: 3.10.5 -> 3.10.7, python312Packages.aiohappyeyeballs: 2.3.6 -> 2.4.2
-Date: Wed, 25 Sep 2024 00:24:12 +0000
-Message-ID: <339112.c2372621694@nixpkgs.nixlore.dev>
-In-Reply-To: <339112@nixpkgs.nixlore.dev>
-References: <339112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-desktop: fix system authentication
+Date: Wed, 25 Sep 2024 04:00:06 +0000
+Message-ID: <339384.c2372865011@nixpkgs.nixlore.dev>
+In-Reply-To: <339384@nixpkgs.nixlore.dev>
+References: <339384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339112#issuecomment-2372621694
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339384#issuecomment-2372865011
+X-GitHub-Login: alexyao2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests of hass-nabucasa fail with
-```
-AttributeError: 'AiohttpClientMockResponse' object has no attribute '__aenter__'.
-```
-I opened https://github.com/NabuCasa/hass-nabucasa/issues/700.
+I tested it and it seems to work well. On this particular version (2024.8.x) with a new Bitwarden extension (2024.9.x), I noticed that the system unlock didn't function correctly. Updating the package to the latest version (2024.9.0) fixed the issue and I was able to unlock the extension once again. You might want to rebase your change on master again to pull in the change that updates Bitwarden to 2024.9.0. 
+
+I created a separate branch with a few cherry picked commits to test this [here](https://github.com/alexyao2015/nixpkgs/commits/bitwarden-fix-system-auth-upgrade/).

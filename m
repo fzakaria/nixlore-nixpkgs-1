@@ -1,125 +1,48 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "Vinetos" <Vinetos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.manifold3d: init at 2.5.1
-Date: Wed, 25 Sep 2024 07:51:35 +0000
-Message-ID: <344375.patch.a52f0060b645@nixpkgs.nixlore.dev>
-In-Reply-To: <344375@nixpkgs.nixlore.dev>
-References: <344375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kchat: 3.3.1 -> 3.3.3
+Date: Wed, 25 Sep 2024 07:52:54 +0000
+Message-ID: <344376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344375/commits/a52f0060b6458356f076aa59e60d5d11e0344193
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344376
+X-GitHub-Login: Vinetos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/manifold3d/default.nix     | 86 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 88 insertions(+)
- create mode 100644 pkgs/development/python-modules/manifold3d/default.nix
+## Description of changes
+Standard update of kchat
 
-diff --git a/pkgs/development/python-modules/manifold3d/default.nix b/pkgs/development/python-modules/manifold3d/default.nix
-new file mode 100644
-index 000000000000..62852fe60a0c
---- /dev/null
-+++ b/pkgs/development/python-modules/manifold3d/default.nix
-@@ -0,0 +1,86 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  python,
-+  fetchFromGitHub,
-+  scikit-build-core,
-+  cmake,
-+  ninja,
-+  nanobind,
-+  pkg-config,
-+  numpy,
-+  clipper2,
-+  tbb,
-+  glm,
-+  pytestCheckHook,
-+  trimesh,
-+}:
-+
-+let
-+  # archived library, but manifold3d has removed this on master
-+  thrust-src = fetchFromGitHub {
-+    owner = "NVIDIA";
-+    repo = "thrust";
-+    rev = "refs/tags/2.1.0";
-+    hash = "sha256-U9WgRZva7R/bNOF5VZTvIwIQDQDD3/bRO08j2TPLl9Q=";
-+    fetchSubmodules = true;
-+  };
-+
-+in
-+
-+buildPythonPackage rec {
-+  pname = "manifold3d";
-+  version = "2.5.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "elalish";
-+    repo = "manifold";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-0zjS4ygt85isP1jyiTCeD/umhQ8ffIN+u2CeLeybX9U=";
-+    fetchSubmodules = true;
-+  };
-+
-+  dontUseCmakeConfigure = true;
-+
-+  build-system = [
-+    scikit-build-core
-+    cmake
-+    ninja
-+    nanobind
-+    pkg-config
-+  ];
-+
-+  dependencies = [
-+    numpy
-+  ];
-+
-+  buildInputs = [
-+    glm
-+    tbb
-+    clipper2
-+  ];
-+
-+  env.SKBUILD_CMAKE_DEFINE = "FETCHCONTENT_SOURCE_DIR_THRUST=${thrust-src}";
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    trimesh
-+  ];
-+
-+  preCheck = ''
-+    ${python.interpreter} bindings/python/examples/run_all.py
-+  '';
-+
-+  pythonImportsCheck = [
-+    "manifold3d"
-+  ];
-+
-+  meta = {
-+    description = "Geometry library for topological robustness";
-+    homepage = "https://github.com/elalish/manifold";
-+    changelog = "https://github.com/elalish/manifold/releases/tag/v${version}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ pbsds ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 584ca15af3d4..b66538ff8956 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7577,6 +7577,8 @@ self: super: with self; {
- 
-   manifest-ml = callPackage ../development/python-modules/manifest-ml { };
- 
-+  manifold3d = callPackage ../development/python-modules/manifold3d { };
-+
-   manifestoo = callPackage ../development/python-modules/manifestoo { };
- 
-   manifestoo-core = callPackage ../development/python-modules/manifestoo-core { };
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/344376
+base-commit: 09736ade0236118cc032d8ca229fef150c0e29fb

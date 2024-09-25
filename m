@@ -1,37 +1,39 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] nixos/ups: set env vars in the global environment
-Date: Wed, 25 Sep 2024 10:38:44 +0000
-Message-ID: <344410.patch.6ecc647b4e0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] gowall: 0.1.7 -> 0.1.8
+Date: Wed, 25 Sep 2024 10:38:45 +0000
+Message-ID: <344410.patch.a6b9c9658652@nixpkgs.nixlore.dev>
 In-Reply-To: <344410@nixpkgs.nixlore.dev>
 References: <344410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344410/commits/6ecc647b4e0cf2e17f9d2a45b64e2a8df06ae516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344410/commits/a6b9c9658652f7f1f4c219e07711581bd6a7e1b2
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows using upsdrvctl interactively, which otherwise tries to use
-a missing ups.conf in the Nix store, instead of the correct
-/etc/nut/ups.conf.
-
-(cherry picked from commit 1cb392fdcd14fb7a4dbf6ad79b303aaccc682ca7)
+(cherry picked from commit 16b85ae6ad5f75b64c8a41f7d8cf4f40748cfe96)
 ---
- nixos/modules/services/monitoring/ups.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/go/gowall/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/monitoring/ups.nix b/nixos/modules/services/monitoring/ups.nix
-index 1d2968b3b485..adc403e66360 100644
---- a/nixos/modules/services/monitoring/ups.nix
-+++ b/nixos/modules/services/monitoring/ups.nix
-@@ -501,7 +501,9 @@ in
-       })
-     ];
+diff --git a/pkgs/by-name/go/gowall/package.nix b/pkgs/by-name/go/gowall/package.nix
+index 5a11fc766372..328661d770a6 100644
+--- a/pkgs/by-name/go/gowall/package.nix
++++ b/pkgs/by-name/go/gowall/package.nix
+@@ -8,13 +8,13 @@
  
-+    # For interactive use.
-     environment.systemPackages = [ pkgs.nut ];
-+    environment.variables = envVars;
+ buildGoModule rec {
+   pname = "gowall";
+-  version = "0.1.7";
++  version = "0.1.8";
  
-     networking.firewall = mkIf cfg.openFirewall {
-       allowedTCPPorts =
+   src = fetchFromGitHub {
+     owner = "Achno";
+     repo = "gowall";
+     rev = "v${version}";
+-    hash = "sha256-R7dOONfyzj6V3101Rp/WhUcFpqrSKWEkVm4a2riXZAI=";
++    hash = "sha256-r2IvwpvtWMlIKG0TNM4cLUPKFRgUV8E06VzkPSVCorI=";
+   };
+ 
+   vendorHash = "sha256-H2Io1K2LEFmEPJYVcEaVAK2ieBrkV6u+uX82XOvNXj4=";

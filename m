@@ -1,19 +1,17 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] protonvpn-gui: 4.4.4 -> 4.6.0
-Date: Wed, 25 Sep 2024 20:40:13 +0000
-Message-ID: <343204.r2329494431@nixpkgs.nixlore.dev>
-In-Reply-To: <343204@nixpkgs.nixlore.dev>
-References: <343204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2024-09-21
+Date: Wed, 25 Sep 2024 20:43:32 +0000
+Message-ID: <343421.c2375219774@nixpkgs.nixlore.dev>
+In-Reply-To: <343421@nixpkgs.nixlore.dev>
+References: <343421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343204#pullrequestreview-2329494431
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343421#issuecomment-2375219774
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Build issue appears to be related to port/local unstable state, builds fine on master
-
-Reviewed-by: SebTM <SebTM@users.noreply.github.com>
+https://discourse.nixos.org/t/2024-09-25-nix-team-meeting-minutes-181-180/52712/1

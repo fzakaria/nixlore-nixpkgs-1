@@ -1,17 +1,26 @@
-From: "matdibu" <matdibu@users.noreply.github.com>
+From: "gshpychka" <gshpychka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] superhtml: init at 0.5.0
-Date: Wed, 25 Sep 2024 07:28:45 +0000
-Message-ID: <343878.r2327372107@nixpkgs.nixlore.dev>
-In-Reply-To: <343878@nixpkgs.nixlore.dev>
-References: <343878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gmt: fix build
+Date: Wed, 25 Sep 2024 07:54:10 +0000
+Message-ID: <343919.c2373331661@nixpkgs.nixlore.dev>
+In-Reply-To: <343919@nixpkgs.nixlore.dev>
+References: <343919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343878#pullrequestreview-2327372107
-X-GitHub-Login: matdibu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343919#issuecomment-2373331661
+X-GitHub-Login: gshpychka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 343919` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: matdibu <matdibu@users.noreply.github.com>
+  4 packages marked as broken and skipped:
+
+- python311Packages.pygmt
+- python311Packages.pygmt.dist
+- python312Packages.pygmt
+- python312Packages.pygmt.dist
+
+  1 package built:
+
+- gmt

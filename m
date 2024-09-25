@@ -1,29 +1,29 @@
 From: "Valter Nazianzeno" <manipuladordedados@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] emiluaPlugins.bech32: init at 1.1.0
-Date: Wed, 25 Sep 2024 01:48:39 +0000
-Message-ID: <344333.patch.e155d9124580@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] emiluaPlugins.this-thread: init at 1.0.0
+Date: Wed, 25 Sep 2024 01:48:40 +0000
+Message-ID: <344333.patch.ed425763a526@nixpkgs.nixlore.dev>
 In-Reply-To: <344333@nixpkgs.nixlore.dev>
 References: <344333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344333/commits/e155d912458007965c4de439886f1e2c47104c07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344333/commits/ed425763a5266e3b1677c359f80e4886ce918f64
 X-GitHub-Login: manipuladordedados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emilua-plugins/bech32/default.nix         | 64 +++++++++++++++++++
+ .../emilua-plugins/this-thread/default.nix    | 60 +++++++++++++++++++
  pkgs/top-level/emilua-plugins.nix             |  1 +
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/development/emilua-plugins/bech32/default.nix
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/emilua-plugins/this-thread/default.nix
 
-diff --git a/pkgs/development/emilua-plugins/bech32/default.nix b/pkgs/development/emilua-plugins/bech32/default.nix
+diff --git a/pkgs/development/emilua-plugins/this-thread/default.nix b/pkgs/development/emilua-plugins/this-thread/default.nix
 new file mode 100644
-index 000000000000..338913764b66
+index 000000000000..1430359d133c
 --- /dev/null
-+++ b/pkgs/development/emilua-plugins/bech32/default.nix
-@@ -0,0 +1,64 @@
++++ b/pkgs/development/emilua-plugins/this-thread/default.nix
+@@ -0,0 +1,60 @@
 +{
 +  lib,
 +  stdenv,
@@ -41,26 +41,23 @@ index 000000000000..338913764b66
 +  liburing,
 +  openssl,
 +  fmt,
-+  cmake,
-+  range-v3,
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "emilua-bech32";
-+  version = "1.1.0";
++  pname = "emilua-this-thread";
++  version = "1.0.0";
 +
 +  src = fetchFromGitLab {
 +    owner = "emilua";
-+    repo = "bech32";
++    repo = "this-thread";
 +    rev = "v${version}";
-+    hash = "sha256-f4KFL2RV+fAVJrgaAQWKuLwlN440j9vBbiyk5fHrwiE=";
++    hash = "sha256-JmAe69heZ406LE2aaSxQXJYu/iv1cS90KHecQJYoiKQ=";
 +  };
 +
 +  buildInputs = [
 +    emilua
 +    liburing
 +    fmt
-+    range-v3
 +    luajit_openresty
 +    openssl
 +    boost
@@ -73,7 +70,6 @@ index 000000000000..338913764b66
 +    asciidoctor
 +    meson
 +    ninja
-+    cmake
 +  ];
 +
 +  passthru = {
@@ -81,7 +77,7 @@ index 000000000000..338913764b66
 +  };
 +
 +  meta = with lib; {
-+    description = "Bech32 codec for Emilua";
++    description = "Access C++'s this_thread from Lua";
 +    homepage = "https://emilua.org/";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ manipuladordedados ];
@@ -89,14 +85,12 @@ index 000000000000..338913764b66
 +  };
 +}
 diff --git a/pkgs/top-level/emilua-plugins.nix b/pkgs/top-level/emilua-plugins.nix
-index 9706ef5ce9a8..59c7502cb38f 100644
+index 59c7502cb38f..e0c1a45f59e2 100644
 --- a/pkgs/top-level/emilua-plugins.nix
 +++ b/pkgs/top-level/emilua-plugins.nix
-@@ -9,6 +9,7 @@ emilua:
- (lib.makeScope newScope (self: {
-   inherit emilua;
-   beast = self.callPackage ../development/emilua-plugins/beast { };
-+  bech32 = self.callPackage ../development/emilua-plugins/bech32 { };
-   botan = self.callPackage ../development/emilua-plugins/botan {
-     inherit (pkgs) botan3;
+@@ -18,4 +18,5 @@ emilua:
+   secp256k1 = self.callPackage ../development/emilua-plugins/secp256k1 {
+     inherit (pkgs) secp256k1;
    };
++  this-thread = self.callPackage ../development/emilua-plugins/this-thread { };
+ }))

@@ -1,34 +1,34 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] linux_4_19: 4.19.321 -> 4.19.322
-Date: Wed, 25 Sep 2024 10:38:08 +0000
-Message-ID: <344410.patch.9650804e3b6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] linux_latest-libre: 19624 -> 19631
+Date: Wed, 25 Sep 2024 10:38:09 +0000
+Message-ID: <344410.patch.cd70dfe3f839@nixpkgs.nixlore.dev>
 In-Reply-To: <344410@nixpkgs.nixlore.dev>
 References: <344410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344410/commits/9650804e3b6c139cd9318cb0f2ee0781e1c256ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344410/commits/cd70dfe3f839de395ff91426481dd057a246a6e3
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a4821155b872ac32eeac19989d2b950c99e03836)
+(cherry picked from commit e05f91dc7b4953b0c205f96727ee143bdfb029b3)
 ---
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-libre.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 38c63bc86ea9..5007b5bf8ccc 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -20,8 +20,8 @@
-         "hash": "sha256:0axkwfhvq3w2072xjqww476qa3rjglxyqmf72mlp9b5ymswil8kp"
-     },
-     "4.19": {
--        "version": "4.19.321",
--        "hash": "sha256:1n86dfv8qcm21z3inrz0n7gnwik7s51xfrabyq8ajy15b93a2fpi"
-+        "version": "4.19.322",
-+        "hash": "sha256:0qj106lj554y1kdqj8kwyf7pk9bvrrpgz6s8zyh7d61mk7wws9sf"
-     },
-     "6.6": {
-         "version": "6.6.51",
+diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
+index a2ab4a5cbe8a..e4a67262485a 100644
+--- a/pkgs/os-specific/linux/kernel/linux-libre.nix
++++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
+@@ -1,8 +1,8 @@
+ { stdenv, lib, fetchsvn, linux
+ , scripts ? fetchsvn {
+     url = "https://www.fsfla.org/svn/fsfla/software/linux-libre/releases/branches/";
+-    rev = "19624";
+-    sha256 = "0q3kg7dqvsiar3m70mvmn6bkkm4k1zn4fbh5r8ynib753wlhf504";
++    rev = "19631";
++    sha256 = "0hydmrdwqrrmrnk6r583m7c2hq1k68c9c8yqjc0bd6q4x7ys32ci";
+   }
+ , ...
+ }:

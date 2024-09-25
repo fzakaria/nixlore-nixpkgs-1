@@ -1,15 +1,24 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages: replace custom installPhase with buildPostgresqlExtension helper
-Date: Wed, 25 Sep 2024 21:03:20 +0000
-Message-ID: <344039.r2329516790@nixpkgs.nixlore.dev>
-In-Reply-To: <344039@nixpkgs.nixlore.dev>
-References: <344039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/qemu-vm: Ensure 9pnet_virtio module is loaded for shared dirs
+Date: Wed, 25 Sep 2024 21:36:45 +0000
+Message-ID: <343574.rc1776020831@nixpkgs.nixlore.dev>
+In-Reply-To: <343574.rc1775410109@nixpkgs.nixlore.dev>
+References: <343574@nixpkgs.nixlore.dev> <343574.rc1775410109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344039#pullrequestreview-2329516790
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343574#discussion_r1776020831
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure I'm qualified to review this, but here's what questions came up for me:
+> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+> @@ -1045,7 +1045,8 @@ in
+>  
+>      boot.initrd.availableKernelModules =
+>        optional (cfg.qemu.diskInterface == "scsi") "sym53c8xx"
+> -      ++ optional (cfg.tpm.enable) "tpm_tis";
+> +      ++ optional (cfg.tpm.enable) "tpm_tis"
+> +      ++ optional  (cfg.sharedDirectories != {}) "9pnet_virtio";
+
+Ah, fair point. I'll fix, test, and merge.

@@ -1,15 +1,15 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cosmic-settings: 1.0.0-alpha.1 -> 1.0.0-alpha.2
-Date: Wed, 25 Sep 2024 18:11:43 +0000
-Message-ID: <344472.c2374832271@nixpkgs.nixlore.dev>
-In-Reply-To: <344472@nixpkgs.nixlore.dev>
-References: <344472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php84Extensions.mongodb: 1.19.4 -> 1.20.0
+Date: Wed, 25 Sep 2024 18:11:48 +0000
+Message-ID: <344412.merged.1727287908@nixpkgs.nixlore.dev>
+In-Reply-To: <344412@nixpkgs.nixlore.dev>
+References: <344412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344472#issuecomment-2374832271
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344412
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe it needs updated icons: https://github.com/NixOS/nixpkgs/pull/344473 ?
+Merged into master as 40576378ab537aa6531b6728ba3528fc8bf865e8.

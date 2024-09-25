@@ -1,25 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "ipetkov" <ipetkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGo{Module,Package}: Support PIE mode on Linux
-Date: Wed, 25 Sep 2024 05:39:38 +0000
-Message-ID: <344325.rc1774530742@nixpkgs.nixlore.dev>
-In-Reply-To: <344325.rc1774261770@nixpkgs.nixlore.dev>
-References: <344325@nixpkgs.nixlore.dev> <344325.rc1774261770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] photoprism: correct heif-convert binary name
+Date: Wed, 25 Sep 2024 05:41:01 +0000
+Message-ID: <344347.c2373070683@nixpkgs.nixlore.dev>
+In-Reply-To: <344347@nixpkgs.nixlore.dev>
+References: <344347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344325#discussion_r1774530742
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344347#issuecomment-2373070683
+X-GitHub-Login: ipetkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
-> @@ -175,10 +180,14 @@ in
->          (lib.optional (!finalAttrs.proxyVendor) "-mod=vendor")
->        ++ lib.warnIf (builtins.elem "-trimpath" GOFLAGS) "`-trimpath` is added by default to GOFLAGS by buildGoModule when allowGoReference isn't set to true"
->          (lib.optional (!allowGoReference) "-trimpath");
-> -    inherit CGO_ENABLED enableParallelBuilding GO111MODULE GOTOOLCHAIN;
-> +    inherit enableParallelBuilding GO111MODULE GOTOOLCHAIN;
-> +
-> +    CGO_ENABLED = linuxGnuPie || CGO_ENABLED;
+For posterity: this broke with afe278a98d4d72ce6cd2a658701e520165f881d4 / https://github.com/NixOS/nixpkgs/pull/326431 and as per the [release notes](https://github.com/strukturag/libheif/releases/tag/v1.18.0) this is when `heif-convert` was renamed to `heif-dec`
 
-..or string. CGO_ENABLED = "0" is also common
+For anyone running photoprism which might contain HEIC images (often created by iPhones), you may want to reindex all photos ingested by your instance since July 2024 once this lands and is deployed to your devices

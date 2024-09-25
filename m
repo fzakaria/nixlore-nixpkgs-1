@@ -1,15 +1,19 @@
-From: "humemm" <humemm@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] playwright-test 1.47.0 -> 1.47.2 plus update script
-Date: Wed, 25 Sep 2024 20:30:46 +0000
-Message-ID: <343383.c2375195903@nixpkgs.nixlore.dev>
-In-Reply-To: <343383@nixpkgs.nixlore.dev>
-References: <343383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] protonvpn-gui: 4.4.4 -> 4.6.0
+Date: Wed, 25 Sep 2024 20:37:11 +0000
+Message-ID: <343204.c2375207884@nixpkgs.nixlore.dev>
+In-Reply-To: <343204@nixpkgs.nixlore.dev>
+References: <343204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343383#issuecomment-2375195903
-X-GitHub-Login: humemm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343204#issuecomment-2375207884
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or now that I think about it's probably better to keep the update steps in the python package as well just in case and only change the version pinning that was in place. Let me know I can change it back if you think it's better that way.
+> Unfortunately, I can't replicate the issue, but can you give it a try and see if it's still reproducing? I've added the library commit on top of this PR.
+
+You are right, I could reproduce it working with the reproduced directory structure - thought that's somehow not needed/handled by nix as it prefers (without renaming) to put it into "lib/name.so".
+
+Again something learned.

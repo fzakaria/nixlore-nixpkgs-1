@@ -1,25 +1,15 @@
-From: "ailsa-sun" <ailsa-sun@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: add ailsa-sun
-Date: Wed, 25 Sep 2024 02:46:38 +0000
-Message-ID: <344165.rc1774330085@nixpkgs.nixlore.dev>
-In-Reply-To: <344165.rc1772969991@nixpkgs.nixlore.dev>
-References: <344165@nixpkgs.nixlore.dev> <344165.rc1772969991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typstyle: 0.11.32 -> 0.11.34
+Date: Wed, 25 Sep 2024 02:47:07 +0000
+Message-ID: <344319.merged.1727232427@nixpkgs.nixlore.dev>
+In-Reply-To: <344319@nixpkgs.nixlore.dev>
+References: <344319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344165#discussion_r1774330085
-X-GitHub-Login: ailsa-sun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344319
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -718,6 +718,11 @@
->      githubId = 79667753;
->      keys = [ { fingerprint = "B0D7 2955 235F 6AB5 ACFA  1619 8C7F F5BB 1ADE F191"; } ];
->    };
-> +  ailsa-sun = {
-> +    name = "Ailsa Sun";
-> +    email = "jjshenw@gmail.com";
-> +    github = "ailsa-sun";
-
-Ah, thank you. Appreciate it!
+Merged into master as 186335656ca8b57a884cb7dc943902c9105ebe43.

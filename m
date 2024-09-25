@@ -1,45 +1,20 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: librewolf: defaults to google search engine
-Date: Wed, 25 Sep 2024 11:12:13 +0000
-Message-ID: <344417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] do not pass VFILES if version >= 1.1.0
+Date: Wed, 25 Sep 2024 11:18:05 +0000
+Message-ID: <344418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344417
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344418
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Copied from #338439.
+Bot-based backport to `release-24.05`, triggered by a label in #341171.
 
-### Describe the bug
-Default search engine is Google instead of DuckDuckGo.
-
-### Steps To Reproduce
-1. Delete ~/.librewolf
-2. Start LW browser
-
-### Expected behavior
-Default search should be DDG, and google shouldn't even be available, per https://librewolf.net/docs/faq/#how-do-i-add-a-search-engine
-
-### Screenshots
-
-### Additional context
-
-### Notify maintainers
-
-@dotlambda @squalus
-
-### Metadata
-
-Tested using 33b95d073c3de8866da1f3e3d0c23c61f4e5205e
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/344417
+GitHub: https://github.com/NixOS/nixpkgs/pull/344418
+base-commit: c3f8b0a2f4a409261aa5b6af5a5b96301ab0e153

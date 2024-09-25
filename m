@@ -1,27 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] zig: commonify & bootstrap
-Date: Wed, 25 Sep 2024 15:07:41 +0000
-Message-ID: <331011.rc1775421710@nixpkgs.nixlore.dev>
-In-Reply-To: <331011.rc1774765163@nixpkgs.nixlore.dev>
-References: <331011@nixpkgs.nixlore.dev> <331011.rc1774765163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cupsd: typo
+Date: Wed, 25 Sep 2024 17:27:19 +0000
+Message-ID: <330884.merged.1727285239@nixpkgs.nixlore.dev>
+In-Reply-To: <330884@nixpkgs.nixlore.dev>
+References: <330884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331011#discussion_r1775421710
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330884
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zig/bootstrap.nix b/pkgs/development/compilers/zig/bootstrap.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +      if targetPlatform.isDarwin then "macos" else targetPlatform.parsed.kernel.name
-> +    }-${targetPlatform.parsed.cpu.name}";
-> +  in
-> +  {
-> +    pname = "zig-bootstrap";
-> +    inherit version;
-> +
-> +    bootstrap = builtins.fetchTarball {
-
-I think it needs to be a bit more worked out than this before it goes in, because it's difficult to evaluate currently whether this is actually a positive change.  If we're adding a new package set in a way that's different from how we'd normally do it (get it working with cross first, cross compile the bootstrap binaries, then upload them to tarballs.nixos.org), that needs to be justified.
+Merged into master as f1901cf0b0893c3e1b0a6356e0603d3160351515.

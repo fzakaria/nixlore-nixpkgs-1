@@ -1,57 +1,49 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "dietmarw" <dietmarw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: LibreOffice: Doesn't detect JRE runtime when trying to run Base or install extensions
-Date: Wed, 25 Sep 2024 18:24:37 +0000
-Message-ID: <344494@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vokoscreen-ng: 4.0.0 -> 4.2.0
+Date: Wed, 25 Sep 2024 18:32:46 +0000
+Message-ID: <344495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344494
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344495
+X-GitHub-Login: dietmarw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-LibreOffice not detecting JRE runtime when `jre_minimal` isn't installed, even though a JRE version should be installed by default? (https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/office/libreoffice/default.nix#L180), when uninstalling `jre_minimal` a bunch of weirdness happens as well as explained in additional context.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install LibreOffice(-fresh in this case).
-2. Try to open LibreOffice Base or install an extension.
-3. See error.
+[Feature and Bugfix-Release 4.2.0 from Jul 01, 2024](https://github.com/vkohaupt/vokoscreenNG/releases/tag/4.2.0)
 
-### Expected behavior
-LibreOffice to detect JRE is installed and run as normal
+## Things done
 
-### Screenshots
-![Screenshot from 2024-09-25 14-00-10](https://github.com/user-attachments/assets/fd77ed08-b855-4b1a-a87a-e6afff96f59f)
-![Screenshot from 2024-09-25 14-02-11](https://github.com/user-attachments/assets/784f2476-4ce6-4476-887c-dcb7a3839ca5)
-![Screenshot from 2024-09-25 14-04-20](https://github.com/user-attachments/assets/65fed42d-c185-42be-98c8-41976b202232)
-![Screenshot from 2024-09-25 14-05-04](https://github.com/user-attachments/assets/ab2dca6f-1d26-45c1-89f2-45a0ecc8c6a9)
-![Screenshot from 2024-09-25 14-05-11](https://github.com/user-attachments/assets/d6d3b0fd-37fa-455f-9262-8a3aed661cec)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Additional context
-The behavior is very strange, as if you install, the `jre_minimal` the issues stop. Even when you uninstall the package, the issue continues to not pop up even though it theoretically should since the thing fixing it (jre_minimal being installed) has been uninstalled. In this case, extensions seemingly install fine (but don't work in my case) and LibreOffice Base crashes instead of popping up an error in both cases of `jre_minimal` being installed on your system and it not being installed. The only way to reproduce the original issue again of LibreOffice not detecting the JRE is removing the `~/.config/libreoffice/` folder.
-Related: https://discourse.nixos.org/t/jre-required-for-libre-base/45036
-
-### Notify maintainers
-@7c6f434c
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.11.0, NixOS, 24.11 (Vicuna), 24.11.20240921.9357f4f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.25.0pre20240920_ca3fc169`
- - nixpkgs: `/nix/store/y6205wq8hxvpqvl8l9d1n9xah01kg0lq-source`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/344494
+GitHub: https://github.com/NixOS/nixpkgs/pull/344495
+base-commit: 40576378ab537aa6531b6728ba3528fc8bf865e8

@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.aiorun: 2023.7.2 -> 2024.5.1
-Date: Wed, 25 Sep 2024 07:16:08 +0000
-Message-ID: <320104.c2373246504@nixpkgs.nixlore.dev>
+Date: Wed, 25 Sep 2024 07:20:14 +0000
+Message-ID: <320104.c2373256283@nixpkgs.nixlore.dev>
 In-Reply-To: <320104@nixpkgs.nixlore.dev>
 References: <320104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320104#issuecomment-2373246504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320104#issuecomment-2373256283
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,9 +21,8 @@ Result of `nixpkgs-review pr 320104` run on x86_64-linux [1](https://github.com/
 - home-assistant-component-tests.logi_circle
 - home-assistant-component-tests.mailbox
 
-  11 packages failed to build:
+  7 packages failed to build:
 
-- home-assistant
 - home-assistant-component-tests.dremel_3d_printer
 - home-assistant-component-tests.google_generative_ai_conversation
 - home-assistant-component-tests.hassio
@@ -31,12 +30,10 @@ Result of `nixpkgs-review pr 320104` run on x86_64-linux [1](https://github.com/
 - home-assistant-component-tests.insteon
 - home-assistant-component-tests.jellyfin
 - home-assistant-component-tests.sql
-- home-assistant.dist
-- python312Packages.homeassistant-stubs
-- python312Packages.homeassistant-stubs.dist
 
-  827 packages built:
+  831 packages built:
 
+- home-assistant
 - home-assistant-component-tests.abode
 - home-assistant-component-tests.accuweather
 - home-assistant-component-tests.acmeda
@@ -852,6 +849,7 @@ Result of `nixpkgs-review pr 320104` run on x86_64-linux [1](https://github.com/
 - home-assistant-component-tests.zone
 - home-assistant-component-tests.zwave_js
 - home-assistant-component-tests.zwave_me
+- home-assistant.dist
 - python-matter-server
 - python-matter-server.dist
 - python311Packages.aiorun
@@ -860,6 +858,8 @@ Result of `nixpkgs-review pr 320104` run on x86_64-linux [1](https://github.com/
 - python311Packages.python-matter-server.dist
 - python312Packages.aiorun
 - python312Packages.aiorun.dist
+- python312Packages.homeassistant-stubs
+- python312Packages.homeassistant-stubs.dist
 - python312Packages.python-matter-server
 - python312Packages.python-matter-server.dist
 - unifi-protect-backup

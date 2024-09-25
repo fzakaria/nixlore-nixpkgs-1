@@ -1,55 +1,66 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "gaykitty" <126119280+gaykitty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] uwsm: pass python-bin meson option
-Date: Wed, 25 Sep 2024 10:39:26 +0000
-Message-ID: <344410.patch.5d28a3e31a5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] framework-laptop-kmod: 0-unstable-2024-01-02 -> 0-unstable-2024-09-15
+Date: Wed, 25 Sep 2024 10:39:27 +0000
+Message-ID: <344410.patch.c7a8d4301971@nixpkgs.nixlore.dev>
 In-Reply-To: <344410@nixpkgs.nixlore.dev>
 References: <344410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344410/commits/5d28a3e31a5b353e9338b51dc218c77524f42994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344410/commits/c7a8d43019710b991a7f3ab742d5f04acb3c6f3a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-enable man output dir
+add updateScript
 
-(cherry picked from commit 04e88717732460acb7ef1cce758b8a63f0cce3ec)
+(cherry picked from commit f388ebdb19c6e0dda3e2860d76addda00a791bf4)
 ---
- pkgs/by-name/uw/uwsm/package.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ .../linux/framework-laptop-kmod/default.nix        | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/uw/uwsm/package.nix b/pkgs/by-name/uw/uwsm/package.nix
-index 3e6db1d64791..7df5b832c746 100644
---- a/pkgs/by-name/uw/uwsm/package.nix
-+++ b/pkgs/by-name/uw/uwsm/package.nix
-@@ -60,12 +60,9 @@ stdenv.mkDerivation (finalAttrs: {
-       "uuctl" = uuctlSupport;
-       "man-pages" = true;
-     })
-+    (lib.mesonOption "python-bin" python.interpreter)
-   ];
+diff --git a/pkgs/os-specific/linux/framework-laptop-kmod/default.nix b/pkgs/os-specific/linux/framework-laptop-kmod/default.nix
+index b5cb505e09a2..f598b326ab0a 100644
+--- a/pkgs/os-specific/linux/framework-laptop-kmod/default.nix
++++ b/pkgs/os-specific/linux/framework-laptop-kmod/default.nix
+@@ -1,19 +1,19 @@
+ { lib
+ , stdenv
+-, linuxPackages
+ , kernel
+ , fetchFromGitHub
++, unstableGitUpdater
+ }:
  
--  passthru = {
--    updateScript = nix-update-script { };
--  };
--
-   postInstall =
-     let
-       wrapperArgs = ''
-@@ -85,6 +82,15 @@ stdenv.mkDerivation (finalAttrs: {
-       ''}
-     '';
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "framework-laptop-kmod";
+-  version = "0-unstable-2024-01-02";
++  version = "0-unstable-2024-09-15";
  
-+  outputs = [
-+    "out"
-+    "man"
-+  ];
+   src = fetchFromGitHub {
+     owner = "DHowett";
+     repo = "framework-laptop-kmod";
+-    rev = "a9e8db9ba2959b75c1fb820ffac8fa189f0f63c3";
+-    hash = "sha256-Ai/OxvkaKPltri8R0oyfmxQLUVfaj6Q8vebrhmWYhUU=";
++    rev = "6164bc3dec24b6bb2806eedd269df6a170bcc930";
++    hash = "sha256-OwtXQR0H4GNlYjVZ5UU5MEM6ZOjlV3B0x2auYawbS2U=";
+   };
+ 
+   nativeBuildInputs = kernel.moduleBuildDependencies;
+@@ -28,11 +28,15 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
 +
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
++  passthru.updateScript = unstableGitUpdater { };
 +
-   meta = {
-     description = "Universal wayland session manager";
-     homepage = "https://github.com/Vladimir-csp/uwsm";
+   meta = with lib; {
+     description = "A kernel module that exposes the Framework Laptop (13, 16)'s battery charge limit and LEDs to userspace.";
+     homepage = "https://github.com/DHowett/framework-laptop-kmod";
+     license = licenses.gpl2;
+     maintainers = with maintainers; [ gaykitty ];
+     platforms = platforms.linux;
++    broken = lib.versionOlder kernel.version "6.1";
+   };
+ }

@@ -1,44 +1,57 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] python312Packages.mercurial: fix build by upstream patch
-Date: Wed, 25 Sep 2024 10:37:56 +0000
-Message-ID: <344410.patch.b0b618ebc9dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] chromium,chromedriver: 128.0.6613.119 -> 128.0.6613.137
+Date: Wed, 25 Sep 2024 10:37:57 +0000
+Message-ID: <344410.patch.41e73a6bc83c@nixpkgs.nixlore.dev>
 In-Reply-To: <344410@nixpkgs.nixlore.dev>
 References: <344410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344410/commits/b0b618ebc9dc4fa6d9c22740258638b4d4dd327b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344410/commits/41e73a6bc83c39952114a087216d988a07ff3427
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/272412560/nixlog/1/tail
----
- .../version-management/mercurial/default.nix             | 9 +++++++++
- 1 file changed, 9 insertions(+)
+https://chromereleases.googleblog.com/2024/09/stable-channel-update-for-desktop_10.html
 
-diff --git a/pkgs/applications/version-management/mercurial/default.nix b/pkgs/applications/version-management/mercurial/default.nix
-index b6bf52048f5e..d9e80637367f 100644
---- a/pkgs/applications/version-management/mercurial/default.nix
-+++ b/pkgs/applications/version-management/mercurial/default.nix
-@@ -1,4 +1,5 @@
- { lib, stdenv, fetchurl, python3Packages, makeWrapper, gettext, installShellFiles
-+, fetchpatch
- , re2Support ? true
- # depends on rust-cpython which won't support python312
- # https://github.com/dgrunwald/rust-cpython/commit/e815555629e557be084813045ca1ddebc2f76ef9
-@@ -30,6 +31,14 @@ let
-       hash = "sha256-911qSnWCOht9cTpJZ+yi9Zb0ZuWPxrwG1yZCky/X4wc=";
+This update includes 5 security fixes.
+
+CVEs:
+CVE-2024-8636 CVE-2024-8637 CVE-2024-8638 CVE-2024-8639
+
+(cherry picked from commit bae4c09c77fea7200a067370d9ae7a73e28e5543)
+---
+ .../networking/browsers/chromium/upstream-info.nix   | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+index c354b4e997cc..efda9bfc45da 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+@@ -1,11 +1,11 @@
+ {
+   stable = {
+     chromedriver = {
+-      hash_darwin = "sha256-jqBrEpqHRjpxi7sp/dSzQFzROS21bPTfwvco/UzKMug=";
++      hash_darwin = "sha256-UtBJZG+pRdqwxWsvuxYrRJsmFdMEa5h6lWXt39cPxF0=";
+       hash_darwin_aarch64 =
+-        "sha256-7T9uargLSXs4uqBmS00eUNvhYiA42UC7DPTkTI2sM8U=";
+-      hash_linux = "sha256-Li4f3+zZl2HCbxwIyLpylRJ1PMRbV3LKW7dBEnKyIdo=";
+-      version = "128.0.6613.119";
++        "sha256-2HFrIwc8Jzlg6/eKkJqfd8kwS8c6powU2RnpBGMSBak=";
++      hash_linux = "sha256-8EEJL0A/t0VabaKHEHC2WHwygUo+PCsKeU09SqRzkVE=";
++      version = "128.0.6613.137";
      };
- 
-+    patches = lib.optionals (!python3Packages.isPy311) [ # avoid rebuild on 3.11
-+      (fetchpatch {
-+        name = "circular-import.patch";
-+        url = "https://foss.heptapod.net/mercurial/mercurial-devel/-/commit/63ede7a43a3731fecc7e5b535144c6bd59911284.diff";
-+        hash = "sha256-qoqg1QCHhfzTXmp0sfJvsH2SCP+KRjuIy+TJZFHqAQw=";
-+      })
-+    ];
-+
-     format = "other";
- 
-     passthru = { inherit python; }; # pass it so that the same version can be used in hg2git
+     deps = {
+       gn = {
+@@ -15,8 +15,8 @@
+         version = "2024-06-11";
+       };
+     };
+-    hash = "sha256-WCemrL5jPRn5P1olLwfrAM1xLc0hcaBYDj0CZPoPucU=";
+-    version = "128.0.6613.119";
++    hash = "sha256-/q+Z1a1EFZRQvC3pmuDbzJWzSSYkI7bfgUAaJRBaj00=";
++    version = "128.0.6613.137";
+   };
+   ungoogled-chromium = {
+     deps = {

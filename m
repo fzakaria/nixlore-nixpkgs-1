@@ -1,13 +1,13 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nfsd: settings for /etc/nfs.conf
-Date: Wed, 25 Sep 2024 17:30:16 +0000
-Message-ID: <298068.rc1775667081@nixpkgs.nixlore.dev>
-In-Reply-To: <298068.patch.ee2b899ff708@nixpkgs.nixlore.dev>
-References: <298068@nixpkgs.nixlore.dev> <298068.patch.ee2b899ff708@nixpkgs.nixlore.dev>
+Date: Wed, 25 Sep 2024 21:37:45 +0000
+Message-ID: <298068.rc1776021686@nixpkgs.nixlore.dev>
+In-Reply-To: <298068.rc1775667081@nixpkgs.nixlore.dev>
+References: <298068@nixpkgs.nixlore.dev> <298068.rc1775667081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298068#discussion_r1775667081
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298068#discussion_r1776021686
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    } // optionalAttrs (cfg.server.hostName != null) {
 > +      nfsd.host= cfg.hostName;
 
-https://github.com/NixOS/nixpkgs/pull/342200
+thanks for the ping @Artturin! apologies for the trouble

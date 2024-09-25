@@ -1,50 +1,17 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.pysmb: switch to pypa builder
-Date: Wed, 25 Sep 2024 15:56:59 +0000
-Message-ID: <344464.patch.25f4610b3eec@nixpkgs.nixlore.dev>
-In-Reply-To: <344464@nixpkgs.nixlore.dev>
-References: <344464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] geos: 3.12.2 -> 3.13.0
+Date: Wed, 25 Sep 2024 15:57:04 +0000
+Message-ID: <344310.c2374489426@nixpkgs.nixlore.dev>
+In-Reply-To: <344310@nixpkgs.nixlore.dev>
+References: <344310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344464/commits/25f4610b3eec8f2dd61f653c734f64ca96e1b828
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344310#issuecomment-2374489426
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pysmb/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+gdal failure looks a lot like https://github.com/NixOS/nixpkgs/issues/302137#issuecomment-2225820147
 
-diff --git a/pkgs/development/python-modules/pysmb/default.nix b/pkgs/development/python-modules/pysmb/default.nix
-index 69023a4db8e5..d58336d0019c 100644
---- a/pkgs/development/python-modules/pysmb/default.nix
-+++ b/pkgs/development/python-modules/pysmb/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  setuptools,
-   pyasn1,
-   pythonOlder,
-   tqdm,
-@@ -10,7 +11,7 @@
- buildPythonPackage rec {
-   pname = "pysmb";
-   version = "1.2.10";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -21,7 +22,9 @@ buildPythonPackage rec {
-     hash = "sha256-Zid6KGNr7BBuyHaxdXkhRC/Ug93HmVXKMtreFf+M7OE=";
-   };
- 
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     pyasn1
-     tqdm
-   ];
+I've just built locally and it passed. Either we wait for next release or we add some more patches ;-) (gdal is released roughly once a month apparently)

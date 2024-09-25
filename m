@@ -1,19 +1,24 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/nginx: add option typesHashMaxSize
-Date: Wed, 25 Sep 2024 12:42:16 +0000
-Message-ID: <341072.r2328141063@nixpkgs.nixlore.dev>
-In-Reply-To: <341072@nixpkgs.nixlore.dev>
-References: <341072@nixpkgs.nixlore.dev>
+Date: Wed, 25 Sep 2024 12:43:26 +0000
+Message-ID: <341072.rc1775159150@nixpkgs.nixlore.dev>
+In-Reply-To: <341072.rc1752904535@nixpkgs.nixlore.dev>
+References: <341072@nixpkgs.nixlore.dev> <341072.rc1752904535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341072#pullrequestreview-2328141063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341072#discussion_r1775159150
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -896,6 +893,22 @@ in
+>            '';
+>        };
+>  
+> +      typesHashMaxSize = mkOption {
+> +        type = types.ints.positive;
+> +        default = if cfg.defaultMimeTypes == "${pkgs.mailcap}/etc/nginx/mime.types" then 2688 else 1024;
 
-LGTM. I think we don't need the nginx test to be a release blocker since this technically doesn't render nginx to be broken. It should only incur a small performance hit. The failing test should be enough to cover this.
-
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+Do you mean `defaultText`? That option is in the very next line.

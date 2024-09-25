@@ -1,19 +1,17 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "undefined-moe" <undefined-moe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/qemu-vm: Ensure 9pnet_virtio module is loaded for shared dirs
-Date: Wed, 25 Sep 2024 15:30:29 +0000
-Message-ID: <343574.r2328567324@nixpkgs.nixlore.dev>
-In-Reply-To: <343574@nixpkgs.nixlore.dev>
-References: <343574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esbuild: 0.23.1 -> 0.24.0
+Date: Wed, 25 Sep 2024 15:41:58 +0000
+Message-ID: <343722.r2328679243@nixpkgs.nixlore.dev>
+In-Reply-To: <343722@nixpkgs.nixlore.dev>
+References: <343722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343574#pullrequestreview-2328567324
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343722#pullrequestreview-2328679243
+X-GitHub-Login: undefined-moe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks good. We should just remove the duplicate 9pnet_virtio module
-
-Reviewed-by: nikstur <nikstur@users.noreply.github.com>
+Reviewed-by: undefined-moe <undefined-moe@users.noreply.github.com>

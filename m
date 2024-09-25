@@ -1,32 +1,34 @@
-From: "Ahwxorg" <Ahwxorg@users.noreply.github.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: reader
-Date: Wed, 25 Sep 2024 11:41:49 +0000
-Message-ID: <344420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.autobahn: 23.6.2 -> 24.4.2
+Date: Wed, 25 Sep 2024 11:45:53 +0000
+Message-ID: <344348.rc1775076937@nixpkgs.nixlore.dev>
+In-Reply-To: <344348.patch.49ab8d1bc4fe@nixpkgs.nixlore.dev>
+References: <344348@nixpkgs.nixlore.dev> <344348.patch.49ab8d1bc4fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344420
-X-GitHub-Login: Ahwxorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344348#discussion_r1775076937
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/development/python-modules/autobahn/default.nix b/pkgs/development/python-modules/autobahn/default.nix
+> @@ -87,7 +84,10 @@ buildPythonPackage rec {
+>      export USE_ASYNCIO=1
+>    '';
+>  
+> -  pytestFlagsArray = [ "--pyargs autobahn" ];
+> +  pytestFlagsArray = [
+> +    "--ignore=./autobahn/twisted"
+> +    "./autobahn"
+> +  ];
 
-reader is for your command line what the “readability” view is for modern browsers: A lightweight tool offering better readability of web pages on the CLI.
+```suggestion
+  pytestFlagsArray = [
+    "autobahn"
+  ];
 
-**Metadata**
-
-* homepage URL: https://github.com/mrusme/reader
-* source URL: https://github.com/mrusme/reader
-* license: gpl3
-* platforms: linux, darwin(?)
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/344420
+  disabledTestPaths = [
+    "autobahn/twisted"
+  ];
+```

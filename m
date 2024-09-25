@@ -1,19 +1,20 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cosmic-launcher: 1.0.0-alpha.1 -> 1.0.0-alpha.2
-Date: Wed, 25 Sep 2024 19:59:37 +0000
-Message-ID: <344514.c2375139412@nixpkgs.nixlore.dev>
-In-Reply-To: <344514@nixpkgs.nixlore.dev>
-References: <344514@nixpkgs.nixlore.dev>
+Subject: Re: Errors when loading RCDT provided by rPackages.RCDT
+Date: Wed, 25 Sep 2024 19:59:53 +0000
+Message-ID: <344213.c2375139928@nixpkgs.nixlore.dev>
+In-Reply-To: <344213@nixpkgs.nixlore.dev>
+References: <344213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344514#issuecomment-2375139412
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344213#issuecomment-2375139928
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 344514` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I wouldn't know because I can't reproduce the rgl segfault either.
 
-  1 package built:
+BTW, the X connection in --pure shell can be restored if you keep the display and xauthority variables. Like so:
+`nix-shell --pure --keep DISPLAY --keep XAUTHORITY -p 'radianWrapper.override{packages = [ rPackages.rgl ];}'`
 
-- cosmic-launcher
+(or rWrapper)

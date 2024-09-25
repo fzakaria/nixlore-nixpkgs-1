@@ -1,15 +1,23 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pragtical: 3.4.4 -> 3.5.0
-Date: Wed, 25 Sep 2024 09:16:13 +0000
-Message-ID: <343149.c2373522382@nixpkgs.nixlore.dev>
-In-Reply-To: <343149@nixpkgs.nixlore.dev>
-References: <343149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.geopandas: add optional dependencies
+Date: Wed, 25 Sep 2024 09:33:35 +0000
+Message-ID: <343267.rc1774900387@nixpkgs.nixlore.dev>
+In-Reply-To: <343267.patch.0294b22f2eee@nixpkgs.nixlore.dev>
+References: <343267@nixpkgs.nixlore.dev> <343267.patch.0294b22f2eee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343149#issuecomment-2373522382
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343267#discussion_r1774900387
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/development/python-modules/geopandas/default.nix b/pkgs/development/python-modules/geopandas/default.nix
+> @@ -13,6 +13,17 @@
+>    pyproj,
+>    rtree,
+>    shapely,
+> +
+> +  # optional-dependencies
+
+Would you please reorder this list alphabetically ? Thanks

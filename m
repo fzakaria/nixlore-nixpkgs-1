@@ -1,15 +1,15 @@
-From: "tom-wegener" <tom-wegener@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avro-c: 1.11.3 -> 1.12.0
-Date: Wed, 25 Sep 2024 07:00:05 +0000
-Message-ID: <344041.c2373203283@nixpkgs.nixlore.dev>
-In-Reply-To: <344041@nixpkgs.nixlore.dev>
-References: <344041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: update roshaen
+Date: Wed, 25 Sep 2024 07:10:34 +0000
+Message-ID: <343954.merged.1727248234@nixpkgs.nixlore.dev>
+In-Reply-To: <343954@nixpkgs.nixlore.dev>
+References: <343954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344041#issuecomment-2373203283
-X-GitHub-Login: tom-wegener
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343954
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lblasc how do we continue/merge this PR?
+Merged into master as 69f0d6e8f181fbff9718d200497f0d62c31b1fc8.

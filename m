@@ -1,50 +1,84 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.html5lib: switch to maintained fork
-Date: Wed, 25 Sep 2024 07:10:14 +0000
-Message-ID: <344370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] html5lib: switch to maintained fork
+Date: Wed, 25 Sep 2024 07:10:15 +0000
+Message-ID: <344370.patch.414352faa36d@nixpkgs.nixlore.dev>
+In-Reply-To: <344370@nixpkgs.nixlore.dev>
+References: <344370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344370/commits/414352faa36dbfc134ca6021b12e234ba8ff0fe0
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This also allows us to re-enable tests.
-~Unsure if this needs to be staging or not.~ Definitely needs staging.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/html5lib/default.nix       | 36 ++++++-------------
+ 1 file changed, 11 insertions(+), 25 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344370
-base-commit: c2f78a95625af3f7e75733a44a21ff5680078dae
+diff --git a/pkgs/development/python-modules/html5lib/default.nix b/pkgs/development/python-modules/html5lib/default.nix
+index 0d294f93b7a6..559f53b0de17 100644
+--- a/pkgs/development/python-modules/html5lib/default.nix
++++ b/pkgs/development/python-modules/html5lib/default.nix
+@@ -2,49 +2,35 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
+-  fetchpatch,
+-  six,
+-  webencodings,
+-  mock,
+   pytest-expect,
+   pytestCheckHook,
++  lxml,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "html5lib";
+-  version = "1.1";
++  version = "1.2";
+   format = "setuptools";
+ 
++  # html5lib has not received any updates since 2020
++  # This fork mainly focus on fixing compatibility issues
++  # and remove ancient python versions support
++  # See https://github.com/html5lib/html5lib-python/issues/577
+   src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "b2e5b40261e20f354d198eae92afc10d750afb487ed5e50f9c4eaf07c184146f";
++    pname = "html5lib_modern";
++    inherit version;
++    sha256 = "sha256-H62/wn6pVUMScOTnmkpMKQuhHDowmKlcwi3HPjEqF2g=";
+   };
+ 
+-  patches = [
+-    # Fix compatibility with pytest 6.
+-    # Will be included in the next release after 1.1.
+-    (fetchpatch {
+-      url = "https://github.com/html5lib/html5lib-python/commit/2c19b9899ab3a3e8bd0ca35e5d78544334204169.patch";
+-      hash = "sha256-VGCeB6o2QO/skeCZs8XLPfgEYVOSRL8cCpG7ajbZWEs=";
+-    })
+-  ];
+-
+-  propagatedBuildInputs = [
+-    six
+-    webencodings
+-  ];
++  checkInputs = [ lxml ];
+ 
+-  # latest release not compatible with pytest 6
+-  doCheck = false;
+   nativeCheckInputs = [
+-    mock
+     pytest-expect
+     pytestCheckHook
+   ];
+ 
+   meta = {
+-    homepage = "https://github.com/html5lib/html5lib-python";
+-    downloadPage = "https://github.com/html5lib/html5lib-python/releases";
++    homepage = "https://pypi.org/project/html5lib-modern/";
+     description = "HTML parser based on WHAT-WG HTML5 specification";
+     longDescription = ''
+       html5lib is a pure-python library for parsing HTML. It is designed to

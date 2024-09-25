@@ -1,21 +1,27 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] immich: init at 1.115.0; nixos/immich: init module
-Date: Tue, 24 Sep 2024 21:38:59 +0000
-Message-ID: <324127.c2372436391@nixpkgs.nixlore.dev>
+Date: Wed, 25 Sep 2024 02:56:36 +0000
+Message-ID: <324127.c2372800873@nixpkgs.nixlore.dev>
 In-Reply-To: <324127@nixpkgs.nixlore.dev>
 References: <324127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#issuecomment-2372436391
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#issuecomment-2372800873
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have written more in the last hour than I did on average per day for my bachelor's thesis. :sweat_smile:
+Found an issue with the module, when running `immich` and changing the group `services.immich.group = "test";` the redis service will have the wrong group and fail to start. The issue is this line, so it would make sense to just create the group if the user is `immich`.
 
-See https://github.com/NixOS/nixpkgs/pull/344300 for my proposed NixOS manual documentation.
+https://github.com/NixOS/nixpkgs/blob/23cbb250f3bf4f516a2d0bf03c51a30900848075/nixos/modules/services/databases/redis.nix#L356
 
-It also includes a much better `sed` expression than I have commented here, that might be less prone to issues.
-
-I'll keep "Allow edits and access to secrets by maintainers" on in case someone with commit access wants to commit changes into my PR. I will go to bed now! :zzz:
+```
+> journalctl -r -u redis-immich.service
+Sep 25 04:42:53 HOSTNAME systemd[1]: Failed to start Redis Server - redis-immich.
+Sep 25 04:42:53 HOSTNAME systemd[1]: redis-immich.service: Failed with result 'exit-code'.
+Sep 25 04:42:53 HOSTNAME systemd[1]: redis-immich.service: Control process exited, code=exited, status=216/GROUP
+Sep 25 04:42:53 HOSTNAME (rep-conf)[13315]: redis-immich.service: Failed at step GROUP spawning /nix/store/338pjs37wgmhghid8wbai5qgyssihq2n-redis-immich-prep-conf: No such process
+Sep 25 04:42:53 HOSTNAME (rep-conf)[13315]: redis-immich.service: Failed to determine group credentials: No such process
+Sep 25 04:42:53 HOSTNAME systemd[1]: Starting Redis Server - redis-immich...
+````

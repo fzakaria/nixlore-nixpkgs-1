@@ -1,95 +1,51 @@
-From: "deng232" <deng232@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: cmake Error as BuildInputs
-Date: Wed, 25 Sep 2024 02:15:00 +0000
-Message-ID: <344336@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-24.05] lxc/incus LTS upgrades: 6.0.1 -> 6.0.2
+Date: Wed, 25 Sep 2024 02:19:37 +0000
+Message-ID: <344337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344336
-X-GitHub-Login: deng232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344337
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. add cmake to BuildInputs or nativeBuildInputs in mkDerviation
-```
-{
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    infer_source =
-      {
-        url = "github:facebook/infer";
-        flake = false;
-      };
-    flake-utils.url = "github:numtide/flake-utils";
-  };
-  outputs = {self, nixpkgs, infer_source, flake-utils }:
-    flake-utils.lib.eachDefaultSystem (system:
-    let
-     pkgs = import nixpkgs { inherit system; };
-     infer = pkgs.clangStdenv.mkDerivation {
-     name = "infer";
-     src = infer_source;
-     nativeBuildInputs =with pkgs; [cmake ];
-     buildInputs = with pkgs; [
-     #cmake
-      ];
-      buildPhase = ''
-       '';
-       installPhase = ''
-       '';
+- **lxc: 6.0.1 -> 6.0.2**
+- **lxcfs: 6.0.1 -> 6.0.2**
+- **incus-lts: 6.0.1 -> 6.0.2**
 
-     };
+## Things done
 
-    in
-    {
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-    devShells.default = pkgs.mkShell {
-    packages = with pkgs;[      infer  ];
-    };
-    });
-}
-
-```
-### Build log
-```
-cmake flags: -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=ON -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DCMAKE_INSTALL_LOCALEDIR=/nix/store/r839dsv09wz5cvnvigp7qz3lm1x4fa9r-infer/share/locale -DCMAKE_INSTALL_LIBEXECDIR=/nix/store/r839dsv09wz5cvnvigp7qz3lm1x4fa9r-infer/libexec -DCMAKE_INSTALL_LIBDIR=/nix/store/r839dsv09wz5cvnvigp7qz3lm1x4fa9r-infer/lib -DCMAKE_INSTALL_DOCDIR=/nix/store/r839dsv09wz5cvnvigp7qz3lm1x4fa9r-infer/share/doc/infer -DCMAKE_INSTALL_INFODIR=/nix/store/r839dsv09wz5cvnvigp7qz3lm1x4fa9r-infer/share/info -DCMAKE_INSTALL_MANDIR=/nix/store/r839dsv09wz5cvnvigp7qz3lm1x4fa9r-infer/share/man -DCMAKE_INSTALL_OLDINCLUDEDIR=/nix/store/r839dsv09wz5cvnvigp7qz3lm1x4fa9r-infer/include -DCMAKE_INSTALL_INCLUDEDIR=/nix/store/r839dsv09wz5cvnvigp7qz3lm1x4fa9r-infer/include -DCMAKE_INSTALL_SBINDIR=/nix/store/r839dsv09wz5cvnvigp7qz3lm1x4fa9r-infer/sbin -DCMAKE_INSTALL_BINDIR=/nix/store/r839dsv09wz5cvnvigp7qz3lm1x4fa9r-infer/bin -DCMAKE_INSTALL_NAME_DIR=/nix/store/r839dsv09wz5cvnvigp7qz3lm1x4fa9r-infer/lib -DCMAKE_POLICY_DEFAULT_CMP0025=NEW -DCMAKE_OSX_SYSROOT= -DCMAKE_FIND_FRAMEWORK=LAST -DCMAKE_STRIP=/nix/store/4rz4z2bkb68vwbdxcwq0jxh2fyhhiqkh-clang-wrapper-18.1.8/bin/strip -DCMAKE_RANLIB=/nix/store/4rz4z2bkb68vwbdxcwq0jxh2fyhhiqkh-clang-wrapper-18.1.8/bin/ranlib -DCMAKE_AR=/nix/store/4rz4z2bkb68vwbdxcwq0jxh2fyhhiqkh-clang-wrapper-18.1.8/bin/ar -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_INSTALL_PREFIX=/nix/store/r839dsv09wz5cvnvigp7qz3lm1x4fa9r-infer
-CMake Warning:
-  Ignoring extra path from command line:
-
-   ".."
-
-
-CMake Error: The source directory "/build/source" does not appear to contain CMakeLists.txt.
-```
-### Additional context
-
-Add any other context about the problem here.
-
-### Notify maintainers
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
- nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.51, NixOS, 24.11 (Vicuna), 24.11.20240916.99dc878`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - nixpkgs: `/nix/store/cjz8w4dgc3rd2n3dqv5c208vygndjyba-source`
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/344336
+GitHub: https://github.com/NixOS/nixpkgs/pull/344337
+base-commit: 656f967583f9f725b16f94172ccba2ec541c70f1

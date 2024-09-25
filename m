@@ -1,17 +1,17 @@
-From: "shiryel" <shiryel@users.noreply.github.com>
+From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tracy: 0.10 -> 0.11.1 + other changes
-Date: Mon, 23 Sep 2024 06:47:01 +0000
-Message-ID: <328253.r2321242326@nixpkgs.nixlore.dev>
-In-Reply-To: <328253@nixpkgs.nixlore.dev>
-References: <328253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/system: drop requiredKernelConfig
+Date: Wed, 25 Sep 2024 07:04:20 +0000
+Message-ID: <328442.c2373221601@nixpkgs.nixlore.dev>
+In-Reply-To: <328442@nixpkgs.nixlore.dev>
+References: <328442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328253#pullrequestreview-2321242326
-X-GitHub-Login: shiryel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328442#issuecomment-2373221601
+X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I think it's reasonable to drop `system.requiredKernelConfig` since it's not enforced on nixpkgs kernels anyway.
 
-Reviewed-by: shiryel <shiryel@users.noreply.github.com>
+Are we happy with the ergonomics of `boot.kernel.features`?  Could most of the `requiredKernelConfig` checks be migrated to use `boot.kernel.features`?

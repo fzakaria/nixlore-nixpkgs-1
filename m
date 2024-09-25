@@ -1,42 +1,44 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] jwasm: fix install path
-Date: Wed, 25 Sep 2024 10:38:35 +0000
-Message-ID: <344410.patch.419cfdd0c58c@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] python312Packages.executing: patch build with python-3.12.5
+Date: Wed, 25 Sep 2024 10:38:36 +0000
+Message-ID: <344410.patch.42fb94a04cae@nixpkgs.nixlore.dev>
 In-Reply-To: <344410@nixpkgs.nixlore.dev>
 References: <344410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344410/commits/419cfdd0c58c2fca6bbf6f6147037d26e24ea7ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344410/commits/42fb94a04caea94c4ece0c22da8bbb11ef77500e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3db409b5cbf484b2f50329cf0251f8418f519b97)
 ---
- pkgs/development/compilers/jwasm/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/executing/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/compilers/jwasm/default.nix b/pkgs/development/compilers/jwasm/default.nix
-index fa004bca3117..faaeae431e85 100644
---- a/pkgs/development/compilers/jwasm/default.nix
-+++ b/pkgs/development/compilers/jwasm/default.nix
-@@ -24,6 +24,10 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace "/usr/local/bin" "${placeholder "out"}/bin"
-   '';
+diff --git a/pkgs/development/python-modules/executing/default.nix b/pkgs/development/python-modules/executing/default.nix
+index 7eb94f3b1348..68617d003475 100644
+--- a/pkgs/development/python-modules/executing/default.nix
++++ b/pkgs/development/python-modules/executing/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
+   pythonAtLeast,
+   pythonOlder,
  
-+  preInstall = ''
-+    mkdir -p ${placeholder "out"}/bin
-+  '';
+@@ -30,6 +31,13 @@ buildPythonPackage rec {
+     hash = "sha256-PBvfkv9GQ5Vj5I5SygtmHXtqqHMJ4XgNV1/I+lSU0/U=";
+   };
+ 
++  patches = lib.optionals (pythonAtLeast "3.12") [
++    (fetchpatch { # https://github.com/alexmojaki/executing/pull/83
++      url = "https://github.com/alexmojaki/executing/commit/230ef110f004a8cecf03e983561f26a5fecede8f.diff";
++      hash = "sha256-McMUIbOWozoDDQSfrJqcxBjuAZ/rrHePfqp5+AVUKI4=";
++    })
++  ];
 +
-   postInstall = ''
-     install -Dpm644 $src/Html/License.html \
-                     $src/Html/Manual.html \
-@@ -35,6 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/Baron-von-Riedesel/JWasm/";
-     description = "A MASM-compatible x86 assembler";
-     changelog = "https://github.com/Baron-von-Riedesel/JWasm/releases/tag/v${finalAttrs.version}";
-+    mainProgram = "jwasm";
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ AndersonTorres ];
-     platforms = platforms.unix;
+   nativeBuildInputs = [
+     setuptools
+     setuptools-scm

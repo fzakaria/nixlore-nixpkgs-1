@@ -1,116 +1,144 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] mysql-workbench: modernize
-Date: Wed, 25 Sep 2024 23:16:34 +0000
-Message-ID: <344547.patch.f6d470c386d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] mysql-workbench: clean up unnecessary dependencies
+Date: Wed, 25 Sep 2024 23:16:35 +0000
+Message-ID: <344547.patch.37cbc94dc6a0@nixpkgs.nixlore.dev>
 In-Reply-To: <344547@nixpkgs.nixlore.dev>
 References: <344547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344547/commits/f6d470c386d609c88dcbb4a3953feefc63a0ceeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344547/commits/37cbc94dc6a08f65471bd3f916cd26927839dff6
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/my/mysql-workbench/package.nix | 44 +++++++++++----------
- 1 file changed, 23 insertions(+), 21 deletions(-)
+ pkgs/by-name/my/mysql-workbench/package.nix | 64 +++++++--------------
+ pkgs/top-level/all-packages.nix             |  1 -
+ 2 files changed, 20 insertions(+), 45 deletions(-)
 
 diff --git a/pkgs/by-name/my/mysql-workbench/package.nix b/pkgs/by-name/my/mysql-workbench/package.nix
-index 38fa42462732..799827233f31 100644
+index 799827233f31..9828074955f2 100644
 --- a/pkgs/by-name/my/mysql-workbench/package.nix
 +++ b/pkgs/by-name/my/mysql-workbench/package.nix
-@@ -25,7 +25,7 @@
+@@ -3,45 +3,38 @@
+   stdenv,
+   fetchurl,
+   replaceVars,
++
+   cmake,
+   ninja,
+   pkg-config,
+-  glibc,
+-  gtk3,
+-  gtkmm3,
+-  pcre,
++  jre,
+   swig,
+-  antlr4_12,
++  wrapGAppsHook3,
++
++  bash,
++  coreutils,
++  glibc,
+   sudo,
++
++  cairo,
+   mysql,
++  libiodbc,
++  proj,
++
++  antlr4_12,
++  gtkmm3,
+   libxml2,
+   libmysqlconnectorcpp,
+   vsqlite,
+   gdal,
+-  libiodbc,
+-  libpthreadstubs,
+-  libXdmcp,
++  boost,
++  libssh,
++  openssl,
++  rapidjson,
+   libuuid,
    libzip,
    libsecret,
-   libssh,
--  python3,
-+  python3Packages,
-   jre,
-   boost,
-   libsigcxx,
-@@ -53,7 +53,9 @@ let
-     };
-   });
+-  libssh,
+   python3Packages,
+-  jre,
+-  boost,
+-  libsigcxx,
+-  libX11,
+-  openssl,
+-  rapidjson,
+-  proj,
+-  cairo,
+-  libxkbcommon,
+-  libepoxy,
+-  wrapGAppsHook3,
+-  at-spi2-core,
+-  dbus,
+-  bash,
+-  coreutils,
+-  zstd,
+ }:
  
--  inherit (python3.pkgs) paramiko pycairo pyodbc;
-+  getCoreExe = lib.getExe' coreutils;
-+
-+  inherit (python3Packages) paramiko pycairo pyodbc;
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mysql-workbench";
-@@ -66,23 +68,23 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   patches = [
-     (replaceVars ./hardcode-paths.patch {
--      catchsegv = "${glibc.bin}/bin/catchsegv";
--      bash = "${bash}/bin/bash";
--      cp = "${coreutils}/bin/cp";
--      dd = "${coreutils}/bin/dd";
--      ls = "${coreutils}/bin/ls";
--      mkdir = "${coreutils}/bin/mkdir";
--      nohup = "${coreutils}/bin/nohup";
--      rm = "${coreutils}/bin/rm";
--      rmdir = "${coreutils}/bin/rmdir";
--      stat = "${coreutils}/bin/stat";
--      sudo = "${sudo}/bin/sudo";
-+      bash = lib.getExe bash;
-+      catchsegv = lib.getExe' glibc "catchsegv";
-+      cp = getCoreExe "cp";
-+      dd = getCoreExe "dd";
-+      ls = getCoreExe "ls";
-+      mkdir = getCoreExe "mkdir";
-+      nohup = getCoreExe "nohup";
-+      rm = getCoreExe "rm";
-+      rmdir = getCoreExe "rmdir";
-+      stat = getCoreExe "stat";
-+      sudo = lib.getExe sudo;
-     })
- 
-     # Fix swig not being able to find headers
-     # https://github.com/NixOS/nixpkgs/pull/82362#issuecomment-597948461
-     (replaceVars ./fix-swig-build.patch {
--      cairoDev = "${cairo.dev}";
-+      cairoDev = lib.getDev cairo;
-     })
- 
-     # Don't try to override the ANTLR_JAR_PATH specified in cmakeFlags
-@@ -110,7 +112,7 @@ stdenv.mkDerivation (finalAttrs: {
-     gtkmm3
-     libX11
-     antlr4_12.runtime.cpp
--    python3
-+    python3Packages.python
-     mysql
-     (libxml2.override { enableHttp = true; })
-     libmysqlconnectorcpp
-@@ -161,13 +163,13 @@ stdenv.mkDerivation (finalAttrs: {
-   );
- 
-   cmakeFlags = [
--    "-DMySQL_CONFIG_PATH=${mysql}/bin/mysql_config"
--    "-DIODBC_CONFIG_PATH=${libiodbc}/bin/iodbc-config"
-+    (lib.cmakeFeature "MySQL_CONFIG_PATH" (lib.getExe' mysql "mysql_config"))
-+    (lib.cmakeFeature "IODBC_CONFIG_PATH" (lib.getExe' libiodbc "iodbc-config"))
-+    (lib.cmakeFeature "ANTLR_JAR_PATH" "${antlr4_12.jarLocation}")
-     # mysql-workbench 8.0.21 depends on libmysqlconnectorcpp 1.1.8.
-     # Newer versions of connector still provide the legacy library when enabled
-     # but the headers are in a different location.
--    "-DANTLR_JAR_PATH=${antlr4_12.jarLocation}"
--    "-DMySQLCppConn_INCLUDE_DIR=${libmysqlconnectorcpp}/include/jdbc"
-+    (lib.cmakeFeature "MySQLCppConn_INCLUDE_DIR" "${lib.getDev libmysqlconnectorcpp}/include/jdbc")
+ let
+@@ -108,12 +101,8 @@ stdenv.mkDerivation (finalAttrs: {
    ];
  
-   # There is already an executable and a wrapper in bindir
-@@ -176,8 +178,8 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+-    gtk3
+-    gtkmm3
+-    libX11
+     antlr4_12.runtime.cpp
+-    python3Packages.python
+-    mysql
++    gtkmm3
+     (libxml2.override { enableHttp = true; })
+     libmysqlconnectorcpp
+     vsqlite
+@@ -122,29 +111,16 @@ stdenv.mkDerivation (finalAttrs: {
+     libssh
+     openssl
+     rapidjson
+-    libiodbc
+-    pcre
+-    cairo
+     libuuid
+     libzip
+     libsecret
+-    libsigcxx
+-    proj
++    libiodbc
  
-   preFixup = ''
-     gappsWrapperArgs+=(
--      --prefix PATH : "${python3}/bin"
--      --prefix PROJSO : "${proj}/lib/libproj.so"
-+      --prefix PATH : "${lib.makeBinPath [ python3Packages.python ]}"
-+      --prefix PROJSO : "${lib.getLib proj}/lib/libproj.so"
-       --set PYTHONPATH $PYTHONPATH
-     )
-   '';
+     # python dependencies:
+     paramiko
+     pycairo
+     pyodbc
+     # TODO: package sqlanydb and add it here
+-
+-    # transitive dependencies:
+-    libpthreadstubs
+-    libXdmcp
+-    libxkbcommon
+-    libepoxy
+-    at-spi2-core
+-    dbus
+-    zstd
+   ];
+ 
+   env.NIX_CFLAGS_COMPILE = toString (
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 841f225681fa..d65e0026d344 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18153,7 +18153,6 @@ with pkgs;
+       libmysqlclient = mysql;
+     };
+     mysql = mysql;
+-    pcre = pcre-cpp;
+   });
+ 
+   resp-app = libsForQt5.callPackage ../applications/misc/resp-app { };

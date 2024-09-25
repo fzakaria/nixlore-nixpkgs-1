@@ -1,13 +1,13 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] zig: commonify & bootstrap
-Date: Wed, 25 Sep 2024 14:55:03 +0000
-Message-ID: <331011.rc1775400551@nixpkgs.nixlore.dev>
+Date: Wed, 25 Sep 2024 15:07:41 +0000
+Message-ID: <331011.rc1775421710@nixpkgs.nixlore.dev>
 In-Reply-To: <331011.rc1774765163@nixpkgs.nixlore.dev>
 References: <331011@nixpkgs.nixlore.dev> <331011.rc1774765163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331011#discussion_r1775400551
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331011#discussion_r1775421710
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    bootstrap = builtins.fetchTarball {
 
-Idk, it's mostly experimental stuff until it can actually be worked out.
+I think it needs to be a bit more worked out than this before it goes in, because it's difficult to evaluate currently whether this is actually a positive change.  If we're adding a new package set in a way that's different from how we'd normally do it (get it working with cross first, cross compile the bootstrap binaries, then upload them to tarballs.nixos.org), that needs to be justified.

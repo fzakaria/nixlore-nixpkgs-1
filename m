@@ -1,15 +1,32 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "deniz-hofmeister" <deniz-hofmeister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [Backport 321178 to release 24.05] keepassxc: 2.7.7 -> 2.7.9
-Date: Wed, 25 Sep 2024 10:41:43 +0000
-Message-ID: <344410.closed.1727260903@nixpkgs.nixlore.dev>
-In-Reply-To: <344410@nixpkgs.nixlore.dev>
-References: <344410@nixpkgs.nixlore.dev>
+Subject: Package request: vimPlugins.workspace-diagnostics-nvim
+Date: Wed, 25 Sep 2024 10:43:40 +0000
+Message-ID: <344411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344410
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344411
+X-GitHub-Login: deniz-hofmeister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+**Project description**
+
+Populates project-wide lsp diagnostcs, regardless of what files are opened. 
+
+**Metadata**
+
+* homepage URL: https://github.com/artemave/workspace-diagnostics.nvim
+* source URL: https://github.com/artemave/workspace-diagnostics.nvim
+* license: MIT
+* platforms: unix, linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/344411

@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] zig: commonify & bootstrap
-Date: Wed, 25 Sep 2024 14:53:38 +0000
-Message-ID: <331011.rc1775396863@nixpkgs.nixlore.dev>
+Date: Wed, 25 Sep 2024 14:55:03 +0000
+Message-ID: <331011.rc1775400551@nixpkgs.nixlore.dev>
 In-Reply-To: <331011.rc1774765163@nixpkgs.nixlore.dev>
 References: <331011@nixpkgs.nixlore.dev> <331011.rc1774765163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331011#discussion_r1775396863
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331011#discussion_r1775400551
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    bootstrap = builtins.fetchTarball {
 
-In that case, wouldn't it make more sense to build our own bootstrap binaries in the normal way, rather than downloading a binary from elsewhere?
+Idk, it's mostly experimental stuff until it can actually be worked out.

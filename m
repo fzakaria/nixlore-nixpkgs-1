@@ -1,15 +1,31 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydra: 0-unstable-2024-09-20 -> 0-unstable-2024-09-24
-Date: Wed, 25 Sep 2024 08:14:54 +0000
-Message-ID: <344312.c2373383341@nixpkgs.nixlore.dev>
-In-Reply-To: <344312@nixpkgs.nixlore.dev>
-References: <344312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spike: 1.1.0 -> 1.1.0-unstable-2024-09-21
+Date: Wed, 25 Sep 2024 08:17:19 +0000
+Message-ID: <344380.rc1774780307@nixpkgs.nixlore.dev>
+In-Reply-To: <344380.patch.700164b47989@nixpkgs.nixlore.dev>
+References: <344380@nixpkgs.nixlore.dev> <344380.patch.700164b47989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344312#issuecomment-2373383341
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344380#discussion_r1774780307
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would be great if you'd link to a diff in these PRs.
+> diff --git a/pkgs/applications/virtualization/spike/default.nix b/pkgs/applications/virtualization/spike/default.nix
+> @@ -1,30 +1,21 @@
+> [...]
+> -    })
+> -  ];
+> -
+>    nativeBuildInputs = [ dtc ];
+>    enableParallelBuilding = true;
+>  
+> -  postPatch = ''
+> +  patchPhase = ''
+
+```suggestion
+  postPatch = ''
+```
+
+... why change this?

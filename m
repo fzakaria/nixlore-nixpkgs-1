@@ -1,31 +1,15 @@
-From: "workflow" <workflow@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: wealthfolio
-Date: Wed, 25 Sep 2024 20:22:43 +0000
-Message-ID: <341027.c2375180384@nixpkgs.nixlore.dev>
-In-Reply-To: <341027@nixpkgs.nixlore.dev>
-References: <341027@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: mpv
+Date: Wed, 25 Sep 2024 22:57:23 +0000
+Message-ID: <340574.c2375415087@nixpkgs.nixlore.dev>
+In-Reply-To: <340574@nixpkgs.nixlore.dev>
+References: <340574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341027#issuecomment-2375180384
-X-GitHub-Login: workflow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340574#issuecomment-2375415087
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thx for starting this!
-
-Getting a similar GUI result without the error, just a popup window to upgrade, and then an empty GUI with nothing useful in the file menu:
-
-![image](https://github.com/user-attachments/assets/7d6d732e-e787-4091-9dcb-335c4dd2ff9e)
-
-and the following output on stderr:
-
-```
-** (wealthfolio:3455679): WARNING **: 21:20:11.309: webkit_settings_set_enable_offline_web_application_cache is deprecated and does nothing.
-Could not determine the accessibility bus address
-src/nv_gbm.c:288: GBM-DRV error (nv_gbm_create_device_native): nv_common_gbm_create_device failed (ret=-1)
-```
-
-`strace`d it briefly and it was repeatedly trying to access the X server, not realy sure if intended or failing.
-
-Guess we need to figure out how to put Tauri apps into debug mode!
+This error is because mpv now detects which protocols are supported and renders the desktop file accordingly. Note that the reporter uses a git snapshot of mpv. This is thus unsupported and has to be fixed in the overlay. It will be fixed with the next version upgrade to 0.39.0: #344452.

@@ -1,40 +1,15 @@
-From: "Philip White" <philip@0xfff.me>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] oink: 1.1.1 -> 1.3.0
-Date: Wed, 25 Sep 2024 10:39:11 +0000
-Message-ID: <344410.patch.e3537f969812@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] [release-24.05] envoy: 1.30.4 -> 1.30.5 (#342065)
+Date: Wed, 25 Sep 2024 10:39:12 +0000
+Message-ID: <344410.patch.80f4210173e7@nixpkgs.nixlore.dev>
 In-Reply-To: <344410@nixpkgs.nixlore.dev>
 References: <344410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344410/commits/e3537f96981225fb0c3ffaf9831a56c7b50306ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344410/commits/80f4210173e7744733d6a245fa298cd1dd75e581
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a backport from unstable to 24.05. The version on 24.05 is suffering from
-https://github.com/RLado/Oink/issues/7 , making it unusable (at least for me).
----
- pkgs/by-name/oi/oink/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/oi/oink/package.nix b/pkgs/by-name/oi/oink/package.nix
-index b7198abacc54..405e807e4c33 100644
---- a/pkgs/by-name/oi/oink/package.nix
-+++ b/pkgs/by-name/oi/oink/package.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "oink";
--  version = "1.1.1";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "rlado";
-     repo = "oink";
-     rev = "v${version}";
--    hash = "sha256-nSLoochU0mRxD83EXH3xsrfBBg4SnvIyf5qUiwSeh0c=";
-+    hash = "sha256-nA1M+TIj2mWhaftS5y4D2zIs7HAI4eDRjSdmLUifGKg=";
-   };
- 
-   vendorHash = null;
+[nixlore: commit 80f4210173e7744733d6a245fa298cd1dd75e581 is a merge and has no patch of its own.]

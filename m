@@ -1,33 +1,33 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] linux_testing: 6.11-rc6 -> 6.11-rc7
-Date: Wed, 25 Sep 2024 10:38:01 +0000
-Message-ID: <344410.patch.79843e49eb5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] linux_6_10: 6.10.9 -> 6.10.10
+Date: Wed, 25 Sep 2024 10:38:02 +0000
+Message-ID: <344410.patch.76cd2249fae6@nixpkgs.nixlore.dev>
 In-Reply-To: <344410@nixpkgs.nixlore.dev>
 References: <344410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344410/commits/79843e49eb5b4d772fafe886cb0b428fe4ea9159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344410/commits/76cd2249fae6540e710619381cabe43336b46ee5
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7689b6f5dd56f95ae067ee4074829efd350009f1)
+(cherry picked from commit 9082362fda01d868a432d2a16e11b4747a1fc825)
 ---
  pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 870d954fb07e..42feed6114d3 100644
+index 42feed6114d3..479293c83177 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -1,7 +1,7 @@
- {
-     "testing": {
--        "version": "6.11-rc6",
--        "hash": "sha256:15lx6da4kdsipxlv7my8wamss5i001r4cc2ab1icvw1ms207b5in"
-+        "version": "6.11-rc7",
-+        "hash": "sha256:17c8vwvra042mib1s60nqqai0s7qc0qkvrf0j7ziqmy2llq8cbxy"
+@@ -36,7 +36,7 @@
+         "hash": "sha256:08ngskni7d9wi93vlwcmbdg7sb2jl1drhhzn62k9nsrg1r7crrss"
      },
-     "6.1": {
-         "version": "6.1.109",
+     "6.10": {
+-        "version": "6.10.9",
+-        "hash": "sha256:0n385x7hc5pqxiiy26ampgzf56wqfvydg70va27xrhm7w1q9nj54"
++        "version": "6.10.10",
++        "hash": "sha256:1kcvh1g3p1sj4q34ylcmm43824f97z4k695lcxnzp7pbnlsyg1z6"
+     }
+ }

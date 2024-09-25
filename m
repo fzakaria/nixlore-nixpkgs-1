@@ -1,40 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.aioopenexchangerates: 0.6.2 -> 0.6.3
-Date: Wed, 25 Sep 2024 08:07:33 +0000
-Message-ID: <344382.patch.e72c41d7b5e2@nixpkgs.nixlore.dev>
-In-Reply-To: <344382@nixpkgs.nixlore.dev>
-References: <344382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiorussound: 3.0.5 -> 3.1.5
+Date: Wed, 25 Sep 2024 08:08:30 +0000
+Message-ID: <344381.c2373367671@nixpkgs.nixlore.dev>
+In-Reply-To: <344381@nixpkgs.nixlore.dev>
+References: <344381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344382/commits/e72c41d7b5e2c76e3e05774fa9e7177a6a66f608
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344381#issuecomment-2373367671
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/aioopenexchangerates/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 344381` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/aioopenexchangerates/default.nix b/pkgs/development/python-modules/aioopenexchangerates/default.nix
-index bb6227377203..960ba0dc9f84 100644
---- a/pkgs/development/python-modules/aioopenexchangerates/default.nix
-+++ b/pkgs/development/python-modules/aioopenexchangerates/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "aioopenexchangerates";
--  version = "0.6.2";
-+  version = "0.6.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "MartinHjelmare";
-     repo = "aioopenexchangerates";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-XsNeIUgHFPatGAhxcwtfSXUi+0sCQf9E6GH5C8OrpJg=";
-+    hash = "sha256-JWf8MXwYKUF0brS+NcsPZkMS5XBtpZyFPD7dOS3g/6M=";
-   };
- 
-   pythonRelaxDeps = [ "pydantic" ];
+  3 packages built:
+
+- home-assistant-component-tests.russound_rio
+- python312Packages.aiorussound
+- python312Packages.aiorussound.dist

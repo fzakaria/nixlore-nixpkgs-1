@@ -1,18 +1,18 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] timetagger: 24.4.1 -> 24.07.1
-Date: Wed, 25 Sep 2024 10:38:49 +0000
-Message-ID: <344410.patch.47f81b3d5213@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python312Packages.timetagger: 24.4.1 -> 24.07.1
+Date: Wed, 25 Sep 2024 10:38:50 +0000
+Message-ID: <344410.patch.8c2d7530d3d2@nixpkgs.nixlore.dev>
 In-Reply-To: <344410@nixpkgs.nixlore.dev>
 References: <344410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344410/commits/47f81b3d5213968e6f2f0d6b59c911f3ecb21bda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344410/commits/8c2d7530d3d292e374471db439fd47e65622a9fe
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 92c68739ef82131733cc1f4f045cef628f8e99f6)
+(cherry picked from commit 491caca6862e826b480c7252040e0c3f9e9e6f43)
 ---
  pkgs/development/python-modules/timetagger/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)

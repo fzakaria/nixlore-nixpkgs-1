@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jumppad: 0.13.3 -> 0.14.0
-Date: Wed, 25 Sep 2024 13:01:53 +0000
-Message-ID: <344386.merged.1727269313@nixpkgs.nixlore.dev>
-In-Reply-To: <344386@nixpkgs.nixlore.dev>
-References: <344386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3: add support for netbsd
+Date: Wed, 25 Sep 2024 13:02:36 +0000
+Message-ID: <344157.c2374028365@nixpkgs.nixlore.dev>
+In-Reply-To: <344157@nixpkgs.nixlore.dev>
+References: <344157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344386
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344157#issuecomment-2374028365
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 564d4134679966cd22ec0a67b28b24741b569287.
+I don't understand from that what it's needed for.

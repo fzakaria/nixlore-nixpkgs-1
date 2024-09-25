@@ -1,37 +1,15 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "humemm" <humemm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] protonvpn-gui: 4.4.4 -> 4.6.0
-Date: Wed, 25 Sep 2024 20:24:38 +0000
-Message-ID: <343204.c2375183666@nixpkgs.nixlore.dev>
-In-Reply-To: <343204@nixpkgs.nixlore.dev>
-References: <343204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] playwright-test 1.47.0 -> 1.47.2 plus update script
+Date: Wed, 25 Sep 2024 20:26:43 +0000
+Message-ID: <343383.c2375187579@nixpkgs.nixlore.dev>
+In-Reply-To: <343383@nixpkgs.nixlore.dev>
+References: <343383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343204#issuecomment-2375183666
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343383#issuecomment-2375187579
+X-GitHub-Login: humemm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 343204` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  19 packages built:
-
-- proton-vpn-local-agent
-- protonvpn-gui
-- protonvpn-gui.dist
-- python311Packages.proton-vpn-api-core
-- python311Packages.proton-vpn-api-core.dist
-- python311Packages.proton-vpn-killswitch-network-manager
-- python311Packages.proton-vpn-killswitch-network-manager-wireguard
-- python311Packages.proton-vpn-killswitch-network-manager-wireguard.dist
-- python311Packages.proton-vpn-killswitch-network-manager.dist
-- python311Packages.proton-vpn-network-manager
-- python311Packages.proton-vpn-network-manager.dist
-- python312Packages.proton-vpn-api-core
-- python312Packages.proton-vpn-api-core.dist
-- python312Packages.proton-vpn-killswitch-network-manager
-- python312Packages.proton-vpn-killswitch-network-manager-wireguard
-- python312Packages.proton-vpn-killswitch-network-manager-wireguard.dist
-- python312Packages.proton-vpn-killswitch-network-manager.dist
-- python312Packages.proton-vpn-network-manager
-- python312Packages.proton-vpn-network-manager.dist
+@kalekseev OK then this should work, let me know. I just updated the PR to remove the ```playwright-driver``` steps from the update script of the python package. Now the python package would update itself only and the main package will do the same. Since the two packages are released in sync by Microsoft this should trigger both update scripts to run in nix for each package independently.

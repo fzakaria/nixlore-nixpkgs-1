@@ -1,31 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloudApps: allow specific multiple licenses
-Date: Tue, 24 Sep 2024 21:41:06 +0000
-Message-ID: <335595.rc1774125788@nixpkgs.nixlore.dev>
-In-Reply-To: <335595.rc1774068175@nixpkgs.nixlore.dev>
-References: <335595@nixpkgs.nixlore.dev> <335595.rc1774068175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] cargo-tauri.hook: init
+Date: Wed, 25 Sep 2024 18:44:51 +0000
+Message-ID: <335751.rc1775779479@nixpkgs.nixlore.dev>
+In-Reply-To: <335751.rc1742366188@nixpkgs.nixlore.dev>
+References: <335751@nixpkgs.nixlore.dev> <335751.rc1742366188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335595#discussion_r1774125788
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335751#discussion_r1775779479
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchnextcloudapp/default.nix b/pkgs/build-support/fetchnextcloudapp/default.nix
-> @@ -4,18 +4,23 @@
+> diff --git a/pkgs/by-name/ca/cargo-tauri/hook.nix b/pkgs/by-name/ca/cargo-tauri/hook.nix
+> @@ -0,0 +1,55 @@
 > [...]
->  , patches ? [ ]
->  , description ? null
->  , homepage ? null
->  , unpack ? false # whether to use fetchzip rather than fetchurl
->  }:
-> +let
-> +  licenses' = lib.optional (license != null) license ++ licenses;
-> +  licenses'' = assert lib.assertMsg (lib.length licenses' > 0) "License(s) for ${url} must be specified"; licenses';
+> +    installScript =
+> +      {
+> +        darwin = ''
+> +          mv "$tmpDir"/bundle/macos $out/Applications
+> +        '';
+> +
+> +        linux = ''
+> +          mv "$tmpDir"/bundle/deb/*/data/usr $out
 
-It's a little odd, but not too bad, and a definite step up from the previous state of the world where it was impossible to specify more than one license.
-
-I expect the vast majority of cases to specify through the license door -- there's just one license, and it's this one -- and a few specific cases where there's multiple licenses to use the `licenses` door, since they need to do so in order to mark their terms.
-
-In any case, blocking the PR on forcing the majority of single cases where they are already perfectly in compliance to migrate to a plural form doesn't seem worth it to me at all. I think we ought to merge 🙂
+Now I think about it again: a better option would be to use `jq` on `tauri.conf`. We should reliably be able to find that file based on the current build directory (`buildAndTestSubdir`)

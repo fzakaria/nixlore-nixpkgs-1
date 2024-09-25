@@ -1,17 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_git: 20.0.0-git-2024-09-16 -> 20.0.0-git-2024-09-22
-Date: Wed, 25 Sep 2024 14:04:28 +0000
-Message-ID: <343867.r2328381179@nixpkgs.nixlore.dev>
-In-Reply-To: <343867@nixpkgs.nixlore.dev>
-References: <343867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] almo: init at 0.9.5-alpha
+Date: Wed, 25 Sep 2024 14:40:54 +0000
+Message-ID: <343864.rc1775369020@nixpkgs.nixlore.dev>
+In-Reply-To: <343864.rc1774829229@nixpkgs.nixlore.dev>
+References: <343864@nixpkgs.nixlore.dev> <343864.rc1774829229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343867#pullrequestreview-2328381179
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343864#discussion_r1775369020
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/al/almo/package.nix b/pkgs/by-name/al/almo/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  buildInputs = [
+> +    gcc
+> +    python312Packages.pybind11
+> +  ];
+> +
+> +  buildPhase = ''
+> +    make all
+> +  '';
 
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+I forgot about pre hook and post hook, thank you very much.

@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_git: 20.0.0-git-2024-09-16 -> 20.0.0-git-2024-09-22
-Date: Wed, 25 Sep 2024 08:33:40 +0000
-Message-ID: <343867.r2327566126@nixpkgs.nixlore.dev>
-In-Reply-To: <343867@nixpkgs.nixlore.dev>
-References: <343867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] granian: 1.5.2 -> 1.6.0
+Date: Wed, 25 Sep 2024 08:38:00 +0000
+Message-ID: <344012.merged.1727253480@nixpkgs.nixlore.dev>
+In-Reply-To: <344012@nixpkgs.nixlore.dev>
+References: <344012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343867#pullrequestreview-2327566126
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344012
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as d52f217509563766d9e1aa5777ca6ef03e6ffe04.

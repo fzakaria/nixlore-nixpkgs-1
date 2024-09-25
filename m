@@ -1,31 +1,19 @@
-From: "Mike Thai" <15115669+m1kethai@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sddm-astronaut: fix meta.homepage url
-Date: Wed, 25 Sep 2024 20:23:09 +0000
-Message-ID: <344519.patch.880b31fcf78c@nixpkgs.nixlore.dev>
-In-Reply-To: <344519@nixpkgs.nixlore.dev>
-References: <344519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cosmic-settings-daemon: unstable-2023-12-29 -> 1.0.0-alpha.2
+Date: Wed, 25 Sep 2024 20:26:33 +0000
+Message-ID: <344518.c2375187144@nixpkgs.nixlore.dev>
+In-Reply-To: <344518@nixpkgs.nixlore.dev>
+References: <344518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344519/commits/880b31fcf78c2bb48d39807709f91d261cd74553
-X-GitHub-Login: m1kethai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344518#issuecomment-2375187144
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/sddm-astronaut/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 344518` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/data/themes/sddm-astronaut/default.nix b/pkgs/data/themes/sddm-astronaut/default.nix
-index ef8071f1e858..39064b3c7a8e 100644
---- a/pkgs/data/themes/sddm-astronaut/default.nix
-+++ b/pkgs/data/themes/sddm-astronaut/default.nix
-@@ -29,7 +29,7 @@ stdenvNoCC.mkDerivation rec {
- 
-   meta = {
-     description = "Modern looking qt6 sddm theme";
--    homepage = "https://github.com/${src.owner}/${pname}";
-+    homepage = "https://github.com/${src.owner}/${src.repo}";
-     license = lib.licenses.gpl3;
- 
-     platforms = lib.platforms.linux;
+  1 package built:
+
+- cosmic-settings-daemon

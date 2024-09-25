@@ -1,38 +1,34 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] team-list: create cosmic team
-Date: Wed, 25 Sep 2024 09:24:22 +0000
-Message-ID: <344397.patch.b5bac2fc3ff7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] CODEOWNERS: add COSMIC Desktop Environment
+Date: Wed, 25 Sep 2024 09:24:23 +0000
+Message-ID: <344397.patch.f54412dd9eb2@nixpkgs.nixlore.dev>
 In-Reply-To: <344397@nixpkgs.nixlore.dev>
 References: <344397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344397/commits/b5bac2fc3ff789990d85668cc37d99a83b881100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344397/commits/f54412dd9eb269c7c6a744dfbfca1cc8a08c0099
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/team-list.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ .github/CODEOWNERS | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 5081616f1395..8ade8b71e7e6 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -172,6 +172,15 @@ with lib.maintainers;
-     enableFeatureFreezePing = true;
-   };
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index 6521a59e6443..20cf2c4e7dec 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -201,6 +201,11 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
+ /pkgs/kde @K900 @NickCao @SuperSandro2000 @ttuegel
+ /maintainers/scripts/kde @K900 @NickCao @SuperSandro2000 @ttuegel
  
-+  cosmic = {
-+    members = [
-+      aleksana
-+    ];
-+    scope = "Maintain the COSMIC desktop environment.";
-+    shortName = "COSMIC";
-+    enableFeatureFreezePing = true;
-+  };
++# COSMIC Desktop Environment
++/pkgs/by-name/co/cosmic-* @Aleksanaa
++/nixos/modules/services/desktop-managers/cosmic.nix @Aleksanaa
++/nixos/modules/services/display-managers/cosmic-greeter.nix @Aleksanaa
 +
-   cuda = {
-     members = [
-       connorbaker
+ # PostgreSQL and related stuff
+ /pkgs/servers/sql/postgresql @thoughtpolice
+ /nixos/modules/services/databases/postgresql.xml @thoughtpolice

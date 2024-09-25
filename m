@@ -1,15 +1,31 @@
-From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
+From: "natsukagami" <natsukagami@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python312Packages.pytest-django:_drop_xdist_aga?= =?utf-8?q?in_due_to_too_many_rac=E2=80=A6?=
-Date: Tue, 24 Sep 2024 15:42:18 +0000
-Message-ID: <336569.c2371669857@nixpkgs.nixlore.dev>
-In-Reply-To: <336569@nixpkgs.nixlore.dev>
-References: <336569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scala-next: Init at 3.5.1
+Date: Wed, 25 Sep 2024 09:04:42 +0000
+Message-ID: <336735.rc1774853476@nixpkgs.nixlore.dev>
+In-Reply-To: <336735.patch.a03eab619f78@nixpkgs.nixlore.dev>
+References: <336735@nixpkgs.nixlore.dev> <336735.patch.a03eab619f78@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336569#issuecomment-2371669857
-X-GitHub-Login: Titaniumtown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336735#discussion_r1774853476
+X-GitHub-Login: natsukagami
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can reproduce the race-y tests. Thank you for the fix.
+> diff --git a/pkgs/development/compilers/scala/bare.nix b/pkgs/development/compilers/scala/bare.nix
+> @@ -20,23 +30,27 @@ stdenv.mkDerivation rec {
+> [...]
+> -       Dotty is a platform to try out new language concepts and compiler technologies for Scala.
+> -       The focus is mainly on simplification. We remove extraneous syntax (e.g. no XML literals),
+> -       and try to boil down Scala’s types into a smaller set of more fundamental constructs.
+> -       The theory behind these constructs is researched in DOT, a calculus for dependent object types.
+> +      Dotty is a platform to try out new language concepts and compiler technologies for Scala.
+> +      The focus is mainly on simplification. We remove extraneous syntax (e.g. no XML literals),
+> +      and try to boil down Scala’s types into a smaller set of more fundamental constructs.
+> +      The theory behind these constructs is researched in DOT, a calculus for dependent object types.
+
+I think we should no longer advertise Dotty as an experimental platform, as it is now *the* Scala 3 compiler. Simplifying it to just
+
+> The Scala 3 compiler, also known as Dotty.
+
+Should work imo.

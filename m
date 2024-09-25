@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surrealdb: 2.0.1 -> 2.0.2
-Date: Wed, 25 Sep 2024 21:24:37 +0000
-Message-ID: <344504.merged.1727299477@nixpkgs.nixlore.dev>
-In-Reply-To: <344504@nixpkgs.nixlore.dev>
-References: <344504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ddev: match upstream usage of git tag in ldflags version constants
+Date: Wed, 25 Sep 2024 21:31:00 +0000
+Message-ID: <344503.r2329573511@nixpkgs.nixlore.dev>
+In-Reply-To: <344503@nixpkgs.nixlore.dev>
+References: <344503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344504
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344503#pullrequestreview-2329573511
+X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27cf93c040c0f7502ab8556b681764abafba02a1.
+Approved.
+
+Reviewed-by: Princemachiavelli <Princemachiavelli@users.noreply.github.com>

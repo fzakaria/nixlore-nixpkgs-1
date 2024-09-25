@@ -1,39 +1,41 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] gowall: 0.1.7 -> 0.1.8
-Date: Wed, 25 Sep 2024 10:38:45 +0000
-Message-ID: <344410.patch.a6b9c9658652@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] discord-development: 0.0.27 -> 0.0.28
+Date: Wed, 25 Sep 2024 10:38:46 +0000
+Message-ID: <344410.patch.14cb97791552@nixpkgs.nixlore.dev>
 In-Reply-To: <344410@nixpkgs.nixlore.dev>
 References: <344410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344410/commits/a6b9c9658652f7f1f4c219e07711581bd6a7e1b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344410/commits/14cb97791552c04e1852bea41859d6debc5898aa
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 16b85ae6ad5f75b64c8a41f7d8cf4f40748cfe96)
+(cherry picked from commit 7ff689061ea1641a1394c692078434e8a556af3d)
 ---
- pkgs/by-name/go/gowall/package.nix | 4 ++--
+ .../networking/instant-messengers/discord/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/go/gowall/package.nix b/pkgs/by-name/go/gowall/package.nix
-index 5a11fc766372..328661d770a6 100644
---- a/pkgs/by-name/go/gowall/package.nix
-+++ b/pkgs/by-name/go/gowall/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "gowall";
--  version = "0.1.7";
-+  version = "0.1.8";
- 
-   src = fetchFromGitHub {
-     owner = "Achno";
-     repo = "gowall";
-     rev = "v${version}";
--    hash = "sha256-R7dOONfyzj6V3101Rp/WhUcFpqrSKWEkVm4a2riXZAI=";
-+    hash = "sha256-r2IvwpvtWMlIKG0TNM4cLUPKFRgUV8E06VzkPSVCorI=";
-   };
- 
-   vendorHash = "sha256-H2Io1K2LEFmEPJYVcEaVAK2ieBrkV6u+uX82XOvNXj4=";
+diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+index 720ed0af7bcb..891bc2423b98 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
+@@ -5,7 +5,7 @@ let
+       stable = "0.0.67";
+       ptb = "0.0.103";
+       canary = "0.0.483";
+-      development = "0.0.27";
++      development = "0.0.28";
+     } else {
+       stable = "0.0.318";
+       ptb = "0.0.133";
+@@ -29,7 +29,7 @@ let
+       };
+       development = fetchurl {
+         url = "https://dl-development.discordapp.net/apps/linux/${version}/discord-development-${version}.tar.gz";
+-        hash = "sha256-0AfATkHqw5gfbQ27DvM+QoLZgspYWKG09jWWNWERnmQ=";
++        hash = "sha256-326KAuqt3VQSgyJAdsdc7YgrdF3vCVoJoKUCVC2UdaU=";
+       };
+     };
+     x86_64-darwin = {

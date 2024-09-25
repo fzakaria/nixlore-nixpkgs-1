@@ -1,13 +1,13 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] esp-idf: init at v5.3
-Date: Tue, 24 Sep 2024 21:12:11 +0000
-Message-ID: <336992.rc1774099922@nixpkgs.nixlore.dev>
+Date: Wed, 25 Sep 2024 09:00:25 +0000
+Message-ID: <336992.rc1774847086@nixpkgs.nixlore.dev>
 In-Reply-To: <336992.rc1774030453@nixpkgs.nixlore.dev>
 References: <336992@nixpkgs.nixlore.dev> <336992.rc1774030453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336992#discussion_r1774099922
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336992#discussion_r1774847086
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  openocd-esp32 = callPackage ../by-name/es/esp-idf/openocd-esp32.nix { };
 
-oh, I see this could make trouble because you are referencing the `source-info.json` from all these packages.
+exactly. But I'm open to alternatives, but I think it is more clear this way. I don't know if we have more precise guidelines on this topic.

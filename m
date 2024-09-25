@@ -1,42 +1,55 @@
 From: "Honnip" <me@honnip.page>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] typos-lsp: 0.1.19 -> 0.1.26
-Date: Wed, 25 Sep 2024 15:10:52 +0000
-Message-ID: <344455.patch.c6bf161ba4de@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vscode-extensions.tekumara.typos-vscode: 0.1.19 -> 0.1.26
+Date: Wed, 25 Sep 2024 15:10:53 +0000
+Message-ID: <344455.patch.e20f20acaed4@nixpkgs.nixlore.dev>
 In-Reply-To: <344455@nixpkgs.nixlore.dev>
 References: <344455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344455/commits/c6bf161ba4dea5881865eb2e9be43f962767c0c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344455/commits/e20f20acaed49e8cebf6ec6a30ca9c33f15df5c3
 X-GitHub-Login: honnip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ty/typos-lsp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../extensions/tekumara.typos-vscode/default.nix       | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/ty/typos-lsp/package.nix b/pkgs/by-name/ty/typos-lsp/package.nix
-index 46e370cfa291..df3a8d4e9651 100644
---- a/pkgs/by-name/ty/typos-lsp/package.nix
-+++ b/pkgs/by-name/ty/typos-lsp/package.nix
-@@ -6,16 +6,16 @@ rustPlatform.buildRustPackage rec {
-   pname = "typos-lsp";
-   # Please update the corresponding VSCode extension too.
-   # See pkgs/applications/editors/vscode/extensions/tekumara.typos-vscode/default.nix
--  version = "0.1.19";
-+  version = "0.1.26";
- 
-   src = fetchFromGitHub {
-     owner = "tekumara";
-     repo = "typos-lsp";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-3bXOMW6aU4ryJqrUmpCIbBqRWrh4R6tlkEHPqpPSsVI=";
-+    hash = "sha256-wyVNHWMxkRjfo2qOrAOIwUyTYdRyvwD+AfEBoLSchrA=";
+diff --git a/pkgs/applications/editors/vscode/extensions/tekumara.typos-vscode/default.nix b/pkgs/applications/editors/vscode/extensions/tekumara.typos-vscode/default.nix
+index f56f477c8560..8f3ba7cfad61 100644
+--- a/pkgs/applications/editors/vscode/extensions/tekumara.typos-vscode/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/tekumara.typos-vscode/default.nix
+@@ -13,19 +13,19 @@ let
+     {
+       x86_64-linux = {
+         arch = "linux-x64";
+-        hash = "sha256-fvDzsFOG1pdmpC3RDY8zGP0yL/TzX6i00LnIX+yceVU=";
++        hash = "sha256-NdVSQQ5OeBPGSLbynUArNbfm+a2HCc/gwJMKfEDgzDM=";
+       };
+       aarch64-linux = {
+         arch = "linux-arm64";
+-        hash = "sha256-3yRZzOTuiTbkUUz1D3mZo7G5vayM6W9YBbJxTiVou9g=";
++        hash = "sha256-4FjA3mUz+DVBiMUJAlGkUbpDtZuDYuUHPWA4QUiqd5w=";
+       };
+       x86_64-darwin = {
+         arch = "darwin-x64";
+-        hash = "sha256-fKvR2bea4UxvnZ+LlWR/ahpKe8mk5f4mZrjqTFpsC5A=";
++        hash = "sha256-aexe9hrUxb3ZnrgJrvEXu2PZPmxOGdkk9exrfDaXA7s=";
+       };
+       aarch64-darwin = {
+         arch = "darwin-arm64";
+-        hash = "sha256-nkK3BH+MRi6KdThq4kYR9ZAfnuSkC2r/lKWpEtmD7Ak=";
++        hash = "sha256-ijmKU+eU3R3mxeFxFr5AtVwGYVBuYWecD8W+0gHzP5w=";
+       };
+     }
+     .${system} or (throw "Unsupported system: ${system}");
+@@ -37,7 +37,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
+     # Please update the corresponding binary (typos-lsp)
+     # when updating this extension.
+     # See pkgs/by-name/ty/typos-lsp/package.nix
+-    version = "0.1.19";
++    version = "0.1.26";
+     inherit (extInfo) hash arch;
    };
  
--  cargoHash = "sha256-3GHVGjn4upI7U8GyxwlrLpchWALGFuMSektCrwLiIIM=";
-+  cargoHash = "sha256-1wvDMAS0q0UzGb/jUNyq7G4cBxeRc+MSn7er378jaOw=";
- 
-   # fix for compilation on aarch64
-   # see https://github.com/NixOS/nixpkgs/issues/145726

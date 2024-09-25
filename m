@@ -1,15 +1,23 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "nialov" <nialov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.blake3: init at 0.4.1
-Date: Wed, 25 Sep 2024 13:00:29 +0000
-Message-ID: <343277.c2374023141@nixpkgs.nixlore.dev>
-In-Reply-To: <343277@nixpkgs.nixlore.dev>
-References: <343277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.geopandas: add optional dependencies
+Date: Wed, 25 Sep 2024 13:04:29 +0000
+Message-ID: <343267.rc1775193857@nixpkgs.nixlore.dev>
+In-Reply-To: <343267.rc1774900387@nixpkgs.nixlore.dev>
+References: <343267@nixpkgs.nixlore.dev> <343267.rc1774900387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343277#issuecomment-2374023141
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343267#discussion_r1775193857
+X-GitHub-Login: nialov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I resolved the conflict in `pkgs/top-level/python-packages.nix`.
+> diff --git a/pkgs/development/python-modules/geopandas/default.nix b/pkgs/development/python-modules/geopandas/default.nix
+> @@ -13,6 +13,17 @@
+>    pyproj,
+>    rtree,
+>    shapely,
+> +
+> +  # optional-dependencies
+
+Ty, done!

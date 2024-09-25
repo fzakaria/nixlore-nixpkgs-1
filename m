@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xorg session fails to launch, probably due to mesa 24.2.1 -> 24.2.2 update
-Date: Wed, 25 Sep 2024 16:38:14 +0000
-Message-ID: <342763.closed.1727282294@nixpkgs.nixlore.dev>
-In-Reply-To: <342763@nixpkgs.nixlore.dev>
-References: <342763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spade: 0.9.0 -> 0.10.0
+Date: Wed, 25 Sep 2024 16:40:29 +0000
+Message-ID: <343047.merged.1727282429@nixpkgs.nixlore.dev>
+In-Reply-To: <343047@nixpkgs.nixlore.dev>
+References: <343047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342763
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343047
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as c264e0eb6701dec7e92f29f6b114f88c068e80d2.

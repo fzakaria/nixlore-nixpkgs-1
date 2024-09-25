@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoekt: 3.7.2-2-unstable-2024-09-10 -> 3.7.2-2-unstable-2024-09-19
-Date: Wed, 25 Sep 2024 01:50:47 +0000
-Message-ID: <344048.c2372719644@nixpkgs.nixlore.dev>
-In-Reply-To: <344048@nixpkgs.nixlore.dev>
-References: <344048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_git: 20.0.0-git-2024-09-16 -> 20.0.0-git-2024-09-22
+Date: Wed, 25 Sep 2024 02:01:38 +0000
+Message-ID: <343867.c2372732892@nixpkgs.nixlore.dev>
+In-Reply-To: <343867@nixpkgs.nixlore.dev>
+References: <343867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344048#issuecomment-2372719644
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343867#issuecomment-2372732892
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Replaced the patch I made with a proper fix for the vt_gen issue, https://github.com/llvm/llvm-project/pull/109817

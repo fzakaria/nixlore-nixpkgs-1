@@ -1,27 +1,17 @@
-From: "Mastermindaxe" <Mastermindaxe@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rainfrog: init at 0.2.4
-Date: Wed, 25 Sep 2024 12:11:59 +0000
-Message-ID: <342487.rc1775112515@nixpkgs.nixlore.dev>
-In-Reply-To: <342487.rc1775109306@nixpkgs.nixlore.dev>
-References: <342487@nixpkgs.nixlore.dev> <342487.rc1775109306@nixpkgs.nixlore.dev>
+Date: Wed, 25 Sep 2024 12:15:06 +0000
+Message-ID: <342487.c2373918384@nixpkgs.nixlore.dev>
+In-Reply-To: <342487@nixpkgs.nixlore.dev>
+References: <342487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342487#discussion_r1775112515
-X-GitHub-Login: Mastermindaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342487#issuecomment-2373918384
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/rainfrog/package.nix b/pkgs/by-name/ra/rainfrog/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  };
-> +
-> +  cargoHash = "sha256-rO9tSgtO9q1ad0lzD8aINZhDupR5Q27ZPZPX/S7BM+I=";
-> +
-> +  buildInputs = lib.optionals stdenv.isDarwin (
-> +    with darwin.apple_sdk.frameworks;
-> +    [
-> +      Appkit
+@patka-123 You may want to consider asking for an account on the [community Darwin builder](https://nix-community.org/community-builder/).
 
-That builds successfully 👌 Just a typo. Just saw the conversation above
+But it’s also worth noting that you won’t have to specify these frameworks in a few weeks after Randy’s SDK rework lands; all of them will be available by default.

@@ -1,143 +1,116 @@
 From: "Robert James Hernandez" <rob@sarcasticadmin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/scion: init scion-ip-gateway module
-Date: Wed, 25 Sep 2024 01:26:53 +0000
-Message-ID: <344332.patch.8d2de5ae38ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/scion: init scion ip gateway config in test
+Date: Wed, 25 Sep 2024 01:26:54 +0000
+Message-ID: <344332.patch.c298095464c8@nixpkgs.nixlore.dev>
 In-Reply-To: <344332@nixpkgs.nixlore.dev>
 References: <344332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344332/commits/8d2de5ae38baf2e6985b8090080de0bfb294330d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344332/commits/c298095464c80af97241473dc9c9648813b43dab
 X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+create a scion-ip-gateway between scion04 and scion05
 ---
- nixos/modules/module-list.nix                 |  1 +
- .../networking/scion/scion-ip-gateway.nix     | 92 +++++++++++++++++++
- .../services/networking/scion/scion.nix       |  1 +
- 3 files changed, 94 insertions(+)
- create mode 100644 nixos/modules/services/networking/scion/scion-ip-gateway.nix
+ .../scion/freestanding-deployment/default.nix | 42 +++++++++++++++++++
+ .../freestanding-deployment/topology4.json    |  6 +++
+ .../freestanding-deployment/topology5.json    |  6 +++
+ 3 files changed, 54 insertions(+)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 68cd01c3c6f4..36744aacff9c 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1192,6 +1192,7 @@
-   ./services/networking/scion/scion-daemon.nix
-   ./services/networking/scion/scion-dispatcher.nix
-   ./services/networking/scion/scion-router.nix
-+  ./services/networking/scion/scion-ip-gateway.nix
-   ./services/networking/seafile.nix
-   ./services/networking/searx.nix
-   ./services/networking/shadowsocks.nix
-diff --git a/nixos/modules/services/networking/scion/scion-ip-gateway.nix b/nixos/modules/services/networking/scion/scion-ip-gateway.nix
-new file mode 100644
-index 000000000000..1801828c8ad0
---- /dev/null
-+++ b/nixos/modules/services/networking/scion/scion-ip-gateway.nix
-@@ -0,0 +1,92 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+
-+with lib;
-+
-+let
-+  globalCfg = config.services.scion;
-+  cfg = config.services.scion.scion-ip-gateway;
-+  toml = pkgs.formats.toml { };
-+  json = pkgs.formats.json { };
-+  connectionDir = if globalCfg.stateless then "/run" else "/var/lib";
-+  defaultConfig = {
-+    tunnel = { };
-+    gateway = {
-+      traffic_policy_file = "${trafficConfigFile}";
-+    };
-+  };
-+  defaultTrafficConfig = {
-+    ASes = { };
-+    ConfigVersion = 9001;
-+  };
-+  configFile = toml.generate "scion-ip-gateway.toml" (recursiveUpdate defaultConfig cfg.config);
-+  trafficConfigFile = json.generate "scion-ip-gateway-traffic.json" (
-+    recursiveUpdate defaultTrafficConfig cfg.trafficConfig
-+  );
-+in
-+{
-+  options.services.scion.scion-ip-gateway = {
-+    enable = mkEnableOption "the scion-ip-gateway service";
-+    config = mkOption {
-+      default = { };
-+      type = toml.type;
-+      example = literalExpression ''
-+        {
+diff --git a/nixos/tests/scion/freestanding-deployment/default.nix b/nixos/tests/scion/freestanding-deployment/default.nix
+index 90f4326affc1..55b2322ab02d 100644
+--- a/nixos/tests/scion/freestanding-deployment/default.nix
++++ b/nixos/tests/scion/freestanding-deployment/default.nix
+@@ -48,9 +48,47 @@ in
+     };
+     scion04 = { ... }: {
+       imports = (imports 4);
++      networking.interfaces."lo".ipv4.addresses = [{ address = "172.16.1.1"; prefixLength = 32; }];
++      services.scion.scion-ip-gateway = {
++        enable = true;
++        config = {
 +          tunnel = {
-+            src_ipv4 = "172.16.100.1";
++            src_ipv4 = "172.16.1.1";
 +          };
-+        }
-+      '';
-+      description = ''
-+        scion-ip-gateway daemon configuration
-+      '';
-+    };
-+    trafficConfig = mkOption {
-+      default = { };
-+      type = json.type;
-+      example = literalExpression ''
-+        {
++        };
++        trafficConfig = {
 +          ASes = {
-+            "2-ffaa:0:b" = {
++            "42-ffaa:1:5" = {
 +              Nets = [
-+                  "172.16.1.0/24"
++                "172.16.100.0/24"
 +              ];
 +            };
 +          };
 +          ConfigVersion = 9001;
-+        }
-+      '';
-+      description = ''
-+        scion-ip-gateway traffic configuration
-+      '';
-+    };
-+  };
-+  config = mkIf cfg.enable {
-+    systemd.services.scion-ip-gateway = {
-+      description = "SCION IP Gateway Service";
-+      after = [
-+        "network-online.target"
-+        "scion-dispatcher.service"
-+      ];
-+      wants = [
-+        "network-online.target"
-+        "scion-dispatcher.service"
-+      ];
-+      wantedBy = [ "multi-user.target" ];
-+      serviceConfig = {
-+        Type = "simple";
-+        Group = if (config.services.scion.scion-dispatcher.enable == true) then "scion" else null;
-+        ExecStart = "${globalCfg.package}/bin/scion-ip-gateway --config ${configFile}";
-+        DynamicUser = true;
-+        AmbientCapabilities = [ "CAP_NET_ADMIN" ];
-+        Restart = "on-failure";
-+        KillMode = "control-group";
-+        RemainAfterExit = false;
++        };
 +      };
-+    };
-+  };
-+}
-diff --git a/nixos/modules/services/networking/scion/scion.nix b/nixos/modules/services/networking/scion/scion.nix
-index efab97f7cd8d..0b26f24e7ed0 100644
---- a/nixos/modules/services/networking/scion/scion.nix
-+++ b/nixos/modules/services/networking/scion/scion.nix
-@@ -42,6 +42,7 @@ in
-       scion-daemon.enable = true;
-       scion-router.enable = true;
-       scion-control.enable = true;
-+      scion-ip-gateway.enable = true;
      };
-     assertions = [
-       { assertion = cfg.bypassBootstrapWarning == true;
+     scion05 = { ... }: {
+       imports = (imports 5);
++      networking.interfaces."lo".ipv4.addresses = [{ address = "172.16.100.1"; prefixLength = 32; }];
++      services.scion.scion-ip-gateway = {
++        enable = true;
++        config = {
++          tunnel = {
++            src_ipv4 = "172.16.100.1";
++          };
++        };
++        trafficConfig = {
++          ASes = {
++            "42-ffaa:1:4" = {
++              Nets = [
++                "172.16.1.0/24"
++              ];
++            };
++          };
++          ConfigVersion = 9001;
++        };
++      };
+     };
+   };
+   testScript = let
+@@ -126,6 +164,10 @@ in
+     # Execute pingAll command on all instances
+     succeed("${pingAll} >&2")
+ 
++    # Execute ICMP pings across scion-ip-gateway
++    scion04.succeed("ping -c 3 172.16.100.1 >&2")
++    scion05.succeed("ping -c 3 172.16.1.1 >&2")
++
+     # Restart all scion services and ping again to test robustness
+     succeed("systemctl restart scion-* >&2")
+     succeed("${pingAll} >&2")
+diff --git a/nixos/tests/scion/freestanding-deployment/topology4.json b/nixos/tests/scion/freestanding-deployment/topology4.json
+index 03c507a4daf5..0526c1f1edd6 100644
+--- a/nixos/tests/scion/freestanding-deployment/topology4.json
++++ b/nixos/tests/scion/freestanding-deployment/topology4.json
+@@ -36,5 +36,11 @@
+         }
+       }
+     }
++  },
++  "sigs": {
++    "sig-1": {
++      "ctrl_addr": "127.0.0.1:30256",
++      "data_addr": "127.0.0.1:30056"
++    }
+   }
+ }
+diff --git a/nixos/tests/scion/freestanding-deployment/topology5.json b/nixos/tests/scion/freestanding-deployment/topology5.json
+index 6114c1f73c2a..1326bd3c2955 100644
+--- a/nixos/tests/scion/freestanding-deployment/topology5.json
++++ b/nixos/tests/scion/freestanding-deployment/topology5.json
+@@ -36,5 +36,11 @@
+         }
+       }
+     }
++  },
++  "sigs": {
++    "sig-1": {
++      "ctrl_addr": "127.0.0.1:30256",
++      "data_addr": "127.0.0.1:30056"
++    }
+   }
+ }

@@ -1,19 +1,51 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CODEOWNERS: Add ElvishJerricco to ISO image.
-Date: Wed, 25 Sep 2024 22:48:51 +0000
-Message-ID: <344537.r2329664277@nixpkgs.nixlore.dev>
-In-Reply-To: <344537@nixpkgs.nixlore.dev>
-References: <344537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basedpyright: 1.17.5 -> 1.18.0
+Date: Wed, 25 Sep 2024 22:49:53 +0000
+Message-ID: <344536.c2375407304@nixpkgs.nixlore.dev>
+In-Reply-To: <344536@nixpkgs.nixlore.dev>
+References: <344536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344537#pullrequestreview-2329664277
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344536#issuecomment-2375407304
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-my condolences
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: emilazy <emilazy@users.noreply.github.com>
+Command: `nixpkgs-review pr 344536`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- basedpyright
+- emacsPackages.lsp-bridge
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- basedpyright
+- emacsPackages.lsp-bridge
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- basedpyright
+- emacsPackages.lsp-bridge
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- basedpyright
+- emacsPackages.lsp-bridge

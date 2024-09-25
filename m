@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aioopenexchangerates: 0.6.2 -> 0.6.3
-Date: Wed, 25 Sep 2024 12:35:15 +0000
-Message-ID: <344382.r2328124140@nixpkgs.nixlore.dev>
-In-Reply-To: <344382@nixpkgs.nixlore.dev>
-References: <344382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] odoo: fix tests and update
+Date: Wed, 25 Sep 2024 12:35:48 +0000
+Message-ID: <344173.c2373964331@nixpkgs.nixlore.dev>
+In-Reply-To: <344173@nixpkgs.nixlore.dev>
+References: <344173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344382#pullrequestreview-2328124140
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344173#issuecomment-2373964331
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@phanirithvij I currently don't have any odoo install to test, but since the tests also check if the odoo instance responds to requests after starting it also checks (a bit) of the runtime stuff.
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Shouldn't cause any big breakage.

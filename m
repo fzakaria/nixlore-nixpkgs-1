@@ -1,31 +1,39 @@
 From: "a-kenji" <aks.kenji@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] cosmic-settings-daemon: inline pname repo
-Date: Wed, 25 Sep 2024 20:20:31 +0000
-Message-ID: <344518.patch.102e9867c1aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] cosmic-settings-daemon: install polkit rules
+Date: Wed, 25 Sep 2024 20:20:32 +0000
+Message-ID: <344518.patch.d046f3e3d9f5@nixpkgs.nixlore.dev>
 In-Reply-To: <344518@nixpkgs.nixlore.dev>
 References: <344518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344518/commits/102e9867c1aa68ef4ad15ba3ae5145b581531ffb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344518/commits/d046f3e3d9f5ca4819916aff585af0dc93e0e94d
 X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-settings-daemon/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/co/cosmic-settings-daemon/package.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/co/cosmic-settings-daemon/package.nix b/pkgs/by-name/co/cosmic-settings-daemon/package.nix
-index 69299fd0d382..8f261cc76442 100644
+index 8f261cc76442..f2ddef390d63 100644
 --- a/pkgs/by-name/co/cosmic-settings-daemon/package.nix
 +++ b/pkgs/by-name/co/cosmic-settings-daemon/package.nix
-@@ -13,7 +13,7 @@ rustPlatform.buildRustPackage rec {
- 
-   src = fetchFromGitHub {
-     owner = "pop-os";
--    repo = pname;
-+    repo = "cosmic-settings-daemon";
-     rev = "epoch-${version}";
-     hash = "sha256-mtnMqG3aUSgtN3+Blj3w90UsX8NUu/QlzYgr64KPE9s=";
+@@ -37,7 +37,15 @@ rustPlatform.buildRustPackage rec {
    };
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ libinput udev ];
++  buildInputs = [
++    libinput
++    udev
++  ];
++
++  postInstall = ''
++    mkdir -p $out/share/polkit-1/rules.d
++    cp data/polkit-1/rules.d/*.rules $out/share/polkit-1/rules.d/
++  '';
+ 
+   meta = with lib; {
+     homepage = "https://github.com/pop-os/cosmic-settings-daemon";

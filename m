@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update request: paperless-ngx 2.11.6 -> 2.12.1
-Date: Wed, 25 Sep 2024 15:08:05 +0000
-Message-ID: <343545.closed.1727276885@nixpkgs.nixlore.dev>
-In-Reply-To: <343545@nixpkgs.nixlore.dev>
-References: <343545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.proton-core: 0.2.0 -> 0.3.3
+Date: Wed, 25 Sep 2024 15:09:41 +0000
+Message-ID: <343131.c2374371799@nixpkgs.nixlore.dev>
+In-Reply-To: <343131@nixpkgs.nixlore.dev>
+References: <343131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343545
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343131#issuecomment-2374371799
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@ofBorg build python3Packages.proton-core

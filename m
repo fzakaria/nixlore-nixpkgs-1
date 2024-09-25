@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] macchina: 6.1.8 -> 6.2.1
-Date: Wed, 25 Sep 2024 15:23:37 +0000
-Message-ID: <341499.merged.1727277817@nixpkgs.nixlore.dev>
-In-Reply-To: <341499@nixpkgs.nixlore.dev>
-References: <341499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: add option typesHashMaxSize
+Date: Wed, 25 Sep 2024 17:58:27 +0000
+Message-ID: <341072.c2374798051@nixpkgs.nixlore.dev>
+In-Reply-To: <341072@nixpkgs.nixlore.dev>
+References: <341072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341499
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341072#issuecomment-2374798051
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2fcd81a663c580b154354039a935c5250ce274c.
+Updated and rebased PR.

@@ -1,24 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taler-{sync,challenger}: add aliases
-Date: Wed, 25 Sep 2024 15:34:02 +0000
-Message-ID: <339528.rc1775463634@nixpkgs.nixlore.dev>
-In-Reply-To: <339528.patch.7edb25d28418@nixpkgs.nixlore.dev>
-References: <339528@nixpkgs.nixlore.dev> <339528.patch.7edb25d28418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ente-auth: init at 4.0.2
+Date: Wed, 25 Sep 2024 15:56:18 +0000
+Message-ID: <339059.c2374487558@nixpkgs.nixlore.dev>
+In-Reply-To: <339059@nixpkgs.nixlore.dev>
+References: <339059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339528#discussion_r1775463634
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339059#issuecomment-2374487558
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1469,6 +1470,7 @@ mapAliases ({
->    swtpm-tpm2 = swtpm; # Added 2021-02-26
->    Sylk = sylk; # Added 2024-06-12
->    symbiyosys = sby; # Added 2024-08-18
-> +  sync = throw "'sync' has been renamed to/replaced by 'taler-sync'"; # Added 2024-09-04
+> I had the same issue installing ente-auth.
+> I figured out that you have to install the xdg-user-dirs package to fix this issue.
+> Unforunatly I can't rember were I read this.
 
-```suggestion
-  sync = taler-sync; # Added 2024-09-04
-```
+Upstream issue on arch: https://github.com/ente-io/ente/issues/2046
+Going into a nix shell with `xdg-user-dirs` fixes this error, but then there's a new error:
+`** (ente_auth:42549): WARNING **: 17:51:53.995: libsecret_error: Failed to unlock the keyring
+[ERROR:flutter/runtime/dart_vm_initializer.cc(41)] Unhandled Exception: PlatformException(Lib
+secret error, Failed to unlock the keyring, null, null) `
+On arch this is fixed by installing `gnome-keyring`, on NixOS going into a nix-shell with `gnome-keyring` doesn't fix it.
+A weird thing is putting `xdg-user-dirs` into `buildInputs` doesn't fix the first error.
+
+I'll check what keyring related NixOS options are later, thanks everyone for the help!

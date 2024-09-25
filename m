@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/mailman:_configure_web_frontend_with_post?= =?utf-8?q?fix_when_enablePostfix=E2=80=A6?=
-Date: Wed, 25 Sep 2024 16:33:50 +0000
-Message-ID: <333295.merged.1727282030@nixpkgs.nixlore.dev>
-In-Reply-To: <333295@nixpkgs.nixlore.dev>
-References: <333295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] nextcloud: add recognize app
+Date: Wed, 25 Sep 2024 17:15:11 +0000
+Message-ID: <333545.c2374688050@nixpkgs.nixlore.dev>
+In-Reply-To: <333545@nixpkgs.nixlore.dev>
+References: <333545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333295
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333545#issuecomment-2374688050
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ac83e940695cf422c3ff4f6097c791dcdf08711.
+@beardhatcode I assume you already saw the [hacky workaround in this comment](https://github.com/NixOS/nixpkgs/pull/211631#issuecomment-1398334152)? If not, I figured it might be useful to make the  node tfjs thing build.

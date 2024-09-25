@@ -1,83 +1,24 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] nixos: Update s-t-c and apply help text
-Date: Wed, 25 Sep 2024 10:18:49 +0000
-Message-ID: <344407.patch.514ea1800608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] NixOS `apply` script
+Date: Wed, 25 Sep 2024 10:26:50 +0000
+Message-ID: <344407.c2373691563@nixpkgs.nixlore.dev>
 In-Reply-To: <344407@nixpkgs.nixlore.dev>
 References: <344407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344407/commits/514ea18006083d222bb7c50340593ce61c08c5de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344407#issuecomment-2373691563
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/activation/apply/apply.sh  | 17 +++++++++++++++++
- .../activation/switch-to-configuration.pl       |  7 ++-----
- .../switch-to-configuration-ng/src/src/main.rs  |  5 +----
- 3 files changed, 20 insertions(+), 9 deletions(-)
-
-diff --git a/nixos/modules/system/activation/apply/apply.sh b/nixos/modules/system/activation/apply/apply.sh
-index f3dd9a658b2e..c494b76b7c29 100644
---- a/nixos/modules/system/activation/apply/apply.sh
-+++ b/nixos/modules/system/activation/apply/apply.sh
-@@ -28,6 +28,23 @@ die() {
-     exit 1
- }
- 
-+usage() {
-+    log "NixOS apply invocation error: $*"
-+cat >&2 <<EOF
-+Usage: apply [switch|boot|test|dry-activate] [OPTIONS]
-+Subcommands:
-+    switch        make the configuration the boot default and activate it
-+    boot          make the configuration the boot default
-+    test          activate the configuration, but don\'t make it the boot default
-+    dry-activate  show what would be done if this configuration were activated
-+Options:
-+    --install-bootloader    install the bootloader
-+    --profile PROFILE       use PROFILE as the target profile (if applicable)
-+    --specialisation NAME   use the specialisation NAME
-+EOF
-+}
-+
-+
- parse_args() {
-     while [[ $# -gt 0 ]]; do
-         case "$1" in
-diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
-index 4beca4f0a42a..622e25bc10e4 100755
---- a/nixos/modules/system/activation/switch-to-configuration.pl
-+++ b/nixos/modules/system/activation/switch-to-configuration.pl
-@@ -80,12 +80,9 @@ if ("@localeArchive@" ne "") {
- 
- if (!defined($action) || ($action ne "switch" && $action ne "boot" && $action ne "test" && $action ne "dry-activate")) {
-     print STDERR <<"EOF";
-+error: Unknown action $action
- Usage: $0 [switch|boot|test|dry-activate]
--
--switch:       make the configuration the boot default and activate now
--boot:         make the configuration the boot default
--test:         activate the configuration, but don\'t make it the boot default
--dry-activate: show what would be done if this configuration were activated
-+Consider calling `apply` instead of `switch-to-configuration`.
- EOF
-     exit(1);
- }
-diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
-index 61932cb55591..7996d1454a65 100644
---- a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
-+++ b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
-@@ -940,10 +940,7 @@ fn do_user_switch(parent_exe: String) -> anyhow::Result<()> {
- fn usage(argv0: &str) -> ! {
-     eprintln!(
-         r#"Usage: {} [switch|boot|test|dry-activate]
--switch:       make the configuration the boot default and activate now
--boot:         make the configuration the boot default
--test:         activate the configuration, but don't make it the boot default
--dry-activate: show what would be done if this configuration were activated
-+Consider calling `apply` instead of `switch-to-configuration`.
- "#,
-         argv0
-     );
+@ofborg test installer.simple
+@ofborg test nixos-rebuild-install-bootloader
+@ofborg test nixos-rebuild-specialisations
+@ofborg test nixos-rebuild-specialisations-legacy
+@ofborg test nixos-rebuild-target-host
+@ofborg test nixos-rebuild-target-host-legacy
+@ofborg test non-switchable-system
+@ofborg build nixosTests.apply
+@ofborg test switchTest
+@ofborg test switchTestNg

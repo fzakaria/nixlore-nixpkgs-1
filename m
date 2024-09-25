@@ -1,17 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smbclient-ng: init at 2.1.5
-Date: Wed, 25 Sep 2024 11:25:50 +0000
-Message-ID: <344394.r2327967245@nixpkgs.nixlore.dev>
-In-Reply-To: <344394@nixpkgs.nixlore.dev>
-References: <344394@nixpkgs.nixlore.dev>
+Subject: Re: fetchPypi - predicted wheel urls return error 404 and pypi.org resets connection
+Date: Wed, 25 Sep 2024 11:27:39 +0000
+Message-ID: <344218.c2373817477@nixpkgs.nixlore.dev>
+In-Reply-To: <344218@nixpkgs.nixlore.dev>
+References: <344218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344394#pullrequestreview-2327967245
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344218#issuecomment-2373817477
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> curl: (6) Could not resolve host: tarballs.nixos.org
 
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+That sounds like a problem on your end.

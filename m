@@ -1,53 +1,55 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "Augustin Trancart" <augustin.trancart@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] entwine: setup passthru.updateScript + update + add geospatial team to maintainers
-Date: Wed, 25 Sep 2024 14:36:51 +0000
-Message-ID: <344443@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] entwine: setup passthru.updateScript
+Date: Wed, 25 Sep 2024 14:36:52 +0000
+Message-ID: <344443.patch.07fff726e4a4@nixpkgs.nixlore.dev>
+In-Reply-To: <344443@nixpkgs.nixlore.dev>
+References: <344443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344443/commits/07fff726e4a406f6d4f6b67f3ddd0b6fe121c229
 X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-While starting the geos update process, I noticed entwine hasn't been updated for a while.
-
-I took the opportunity to setup a `passthru.updateScript`, so that we can be lazy again.
-
-I think this project could be adopted by the geospatial team, is that ok for you @MatthewCroughan and @NixOS/geospatial?
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/graphics/entwine/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344443
-base-commit: aab25b64c04501084e1189c624ea1549f5876ecd
+diff --git a/pkgs/applications/graphics/entwine/default.nix b/pkgs/applications/graphics/entwine/default.nix
+index 5a79bc38c553..e1dfbdfd03d1 100644
+--- a/pkgs/applications/graphics/entwine/default.nix
++++ b/pkgs/applications/graphics/entwine/default.nix
+@@ -1,20 +1,21 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, gitUpdater
+ , cmake
+ , pdal
+ , curl
+ , openssl
+ }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "entwine";
+   version = "unstable-2023-04-27";
+ 
+   src = fetchFromGitHub {
+     owner = "connormanning";
+     repo = "entwine";
+-    rev = "8bd179c38e6da1688f42376b88ff30427672c4e3";
++    rev = version;
+     sha256 = "sha256-RlNxTtqxQoniI1Ugj5ot0weu7ji3WqDJZpMu2n8vBkw=";
+   };
+ 
+@@ -28,6 +29,8 @@ stdenv.mkDerivation {
+     cmake
+   ];
+ 
++  passthru.updateScript = gitUpdater {};
++
+   meta = with lib; {
+     description = "Point cloud organization for massive datasets";
+     homepage = "https://entwine.io/";

@@ -1,19 +1,19 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resticprofile: 0.27.1 -> 0.28.0
-Date: Tue, 24 Sep 2024 21:30:52 +0000
-Message-ID: <336074.c2372424224@nixpkgs.nixlore.dev>
-In-Reply-To: <336074@nixpkgs.nixlore.dev>
-References: <336074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.txtorcon: 23.11.0 -> 24.8.0
+Date: Wed, 25 Sep 2024 03:03:06 +0000
+Message-ID: <336229.r2326879535@nixpkgs.nixlore.dev>
+In-Reply-To: <336229@nixpkgs.nixlore.dev>
+References: <336229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336074#issuecomment-2372424224
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336229#pullrequestreview-2326879535
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 336074` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+`tahoe-lafs` is broken on master.
 
-- resticprofile
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

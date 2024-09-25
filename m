@@ -1,15 +1,25 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "rayhem" <rayhem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.ngs-tools, python312Packages.ngs-tools: init at 1.8.5
-Date: Wed, 25 Sep 2024 00:25:50 +0000
-Message-ID: <344240.r2326732451@nixpkgs.nixlore.dev>
-In-Reply-To: <344240@nixpkgs.nixlore.dev>
-References: <344240@nixpkgs.nixlore.dev>
+Subject: Package request: MyGene.py
+Date: Wed, 25 Sep 2024 00:34:57 +0000
+Message-ID: <344328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344240#pullrequestreview-2326732451
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344328
+X-GitHub-Login: rayhem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+**Project description**
+
+[MyGene.Info](http://mygene.info/) provides simple-to-use REST web services to query/retrieve gene annotation data. mygene.py is an easy-to-use Python wrapper to access [MyGene.Info](http://mygene.info/) services.
+
+**Metadata**
+
+* homepage URL: [https://docs.mygene.info/projects/mygene-py/en/latest/](https://docs.mygene.info/projects/mygene-py/en/latest/)
+* source URL: [https://github.com/biothings/mygene.py](https://github.com/biothings/mygene.py)
+* license: Redistributable (must include copyright). [Link](https://github.com/biothings/mygene.py?tab=License-1-ov-file#readme)
+* platforms: All
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/344328

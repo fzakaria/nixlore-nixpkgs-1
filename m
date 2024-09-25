@@ -1,17 +1,29 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: QGis fails to start with an exception
-Date: Wed, 25 Sep 2024 11:21:55 +0000
-Message-ID: <341351.c2373805091@nixpkgs.nixlore.dev>
-In-Reply-To: <341351@nixpkgs.nixlore.dev>
-References: <341351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yutto: 2.0.0-beta.40 -> 2.0.0-beta.43
+Date: Wed, 25 Sep 2024 11:50:35 +0000
+Message-ID: <341333.rc1775082756@nixpkgs.nixlore.dev>
+In-Reply-To: <341333.patch.58a08b59ae07@nixpkgs.nixlore.dev>
+References: <341333@nixpkgs.nixlore.dev> <341333.patch.58a08b59ae07@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341351#issuecomment-2373805091
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341333#discussion_r1775082756
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This issue prevails, even with nixGL enabled. The attempt below uses [the new geo-spatial flake](https://github.com/imincik/my-geospatial-nix-flake).
+> diff --git a/pkgs/development/python-modules/biliass/default.nix b/pkgs/development/python-modules/biliass/default.nix
+> @@ -3,28 +3,30 @@
+> [...]
+>  
+>  buildPythonPackage rec {
+>    pname = "biliass";
+> -  version = "1.3.11";
+> +  version = "1.3.13";
+>    format = "pyproject";
+>  
+>    disabled = pythonOlder "3.7";
 
-You are not running qgis with nixGL. See updated [README](https://github.com/imincik/my-geospatial-nix-flake/blob/master/README.md) for correct instructions.
+```suggestion
+```
+I recommend you to drop this as it is not that useful and requires to be kept up to date.

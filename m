@@ -1,17 +1,15 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.cython_0: 0.29.36 -> 0.29.37
-Date: Wed, 25 Sep 2024 05:43:30 +0000
-Message-ID: <341644.r2327125985@nixpkgs.nixlore.dev>
-In-Reply-To: <341644@nixpkgs.nixlore.dev>
-References: <341644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluidd: 1.30.3 -> 1.30.4
+Date: Wed, 25 Sep 2024 05:46:12 +0000
+Message-ID: <341756.c2373078249@nixpkgs.nixlore.dev>
+In-Reply-To: <341756@nixpkgs.nixlore.dev>
+References: <341756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341644#pullrequestreview-2327125985
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341756#issuecomment-2373078249
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: hacker1024 <hacker1024@users.noreply.github.com>
+Result of `nixpkgs-review pr 341756` at e181e1b5 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)

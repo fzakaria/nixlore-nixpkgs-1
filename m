@@ -1,17 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "g5pw" <g5pw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cosmic-osd: 1.0.0-alpha.1 -> 1.0.0-alpha.2
-Date: Wed, 25 Sep 2024 19:24:44 +0000
-Message-ID: <344491.r2329349781@nixpkgs.nixlore.dev>
-In-Reply-To: <344491@nixpkgs.nixlore.dev>
-References: <344491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanidm: add support for Darwin
+Date: Wed, 25 Sep 2024 19:26:09 +0000
+Message-ID: <344391.c2375061377@nixpkgs.nixlore.dev>
+In-Reply-To: <344391@nixpkgs.nixlore.dev>
+References: <344391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344491#pullrequestreview-2329349781
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344391#issuecomment-2375061377
+X-GitHub-Login: g5pw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+Yes, that's what I meant, sorry, not really that skilled in Nix yet :)

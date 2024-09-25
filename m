@@ -1,48 +1,95 @@
-From: "Damage6969" <117930700+Damage6969@users.noreply.github.com>
+From: "deng232" <deng232@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update client.nix
-Date: Wed, 25 Sep 2024 02:10:16 +0000
-Message-ID: <344335.patch.3a94a63f7f7a@nixpkgs.nixlore.dev>
-In-Reply-To: <344335@nixpkgs.nixlore.dev>
-References: <344335@nixpkgs.nixlore.dev>
+Subject: Build failure: cmake Error as BuildInputs
+Date: Wed, 25 Sep 2024 02:15:00 +0000
+Message-ID: <344336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344335/commits/3a94a63f7f7adedc00bd826360dabf407b758f92
-X-GitHub-Login: Damage6969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344336
+X-GitHub-Login: deng232
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update fah-client from version 8.3.7 to 8.3.18. No other changes
----
- pkgs/applications/science/misc/foldingathome/client.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/applications/science/misc/foldingathome/client.nix b/pkgs/applications/science/misc/foldingathome/client.nix
-index 6ff159cc54cb..15dbdf169e53 100644
---- a/pkgs/applications/science/misc/foldingathome/client.nix
-+++ b/pkgs/applications/science/misc/foldingathome/client.nix
-@@ -13,13 +13,13 @@
- , extraPkgs ? [ ]
- }:
- let
--  version = "8.3.7";
-+  version = "8.3.18";
- 
-   cbangSrc = fetchFromGitHub {
-     owner = "cauldrondevelopmentllc";
-     repo = "cbang";
-     rev = "bastet-v${version}";
--    sha256 = "sha256-acAImItdkgo6PBFL6Vu/caIdcnvp/3VEW2lgVDgKy9g=";
-+    sha256 = "sha256-BQNomjz6Bhod3FOC5iICwt1rPrZgIxGQ08yspSvAnJc=";
-   };
- 
-   fah-client = stdenv.mkDerivation {
-@@ -30,7 +30,7 @@ let
-       owner = "FoldingAtHome";
-       repo = "fah-client-bastet";
-       rev = "v${version}";
--      sha256 = "sha256-d+LY/R4TAko+2e2W76KEBQ8fXj0hzzmBOm+c4tksXMA=";
-+      sha256 = "sha256-lqpC1fAMFb8iX02daVre/pE0c7DkwswlFigJS3ZGEjM=";
+Steps to reproduce the behavior:
+1. add cmake to BuildInputs or nativeBuildInputs in mkDerviation
+```
+{
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    infer_source =
+      {
+        url = "github:facebook/infer";
+        flake = false;
+      };
+    flake-utils.url = "github:numtide/flake-utils";
+  };
+  outputs = {self, nixpkgs, infer_source, flake-utils }:
+    flake-utils.lib.eachDefaultSystem (system:
+    let
+     pkgs = import nixpkgs { inherit system; };
+     infer = pkgs.clangStdenv.mkDerivation {
+     name = "infer";
+     src = infer_source;
+     nativeBuildInputs =with pkgs; [cmake ];
+     buildInputs = with pkgs; [
+     #cmake
+      ];
+      buildPhase = ''
+       '';
+       installPhase = ''
+       '';
+
      };
- 
-     nativeBuildInputs = [ scons re2 libevent git ];
+
+    in
+    {
+
+    devShells.default = pkgs.mkShell {
+    packages = with pkgs;[      infer  ];
+    };
+    });
+}
+
+```
+### Build log
+```
+cmake flags: -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=ON -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DCMAKE_INSTALL_LOCALEDIR=/nix/store/r839dsv09wz5cvnvigp7qz3lm1x4fa9r-infer/share/locale -DCMAKE_INSTALL_LIBEXECDIR=/nix/store/r839dsv09wz5cvnvigp7qz3lm1x4fa9r-infer/libexec -DCMAKE_INSTALL_LIBDIR=/nix/store/r839dsv09wz5cvnvigp7qz3lm1x4fa9r-infer/lib -DCMAKE_INSTALL_DOCDIR=/nix/store/r839dsv09wz5cvnvigp7qz3lm1x4fa9r-infer/share/doc/infer -DCMAKE_INSTALL_INFODIR=/nix/store/r839dsv09wz5cvnvigp7qz3lm1x4fa9r-infer/share/info -DCMAKE_INSTALL_MANDIR=/nix/store/r839dsv09wz5cvnvigp7qz3lm1x4fa9r-infer/share/man -DCMAKE_INSTALL_OLDINCLUDEDIR=/nix/store/r839dsv09wz5cvnvigp7qz3lm1x4fa9r-infer/include -DCMAKE_INSTALL_INCLUDEDIR=/nix/store/r839dsv09wz5cvnvigp7qz3lm1x4fa9r-infer/include -DCMAKE_INSTALL_SBINDIR=/nix/store/r839dsv09wz5cvnvigp7qz3lm1x4fa9r-infer/sbin -DCMAKE_INSTALL_BINDIR=/nix/store/r839dsv09wz5cvnvigp7qz3lm1x4fa9r-infer/bin -DCMAKE_INSTALL_NAME_DIR=/nix/store/r839dsv09wz5cvnvigp7qz3lm1x4fa9r-infer/lib -DCMAKE_POLICY_DEFAULT_CMP0025=NEW -DCMAKE_OSX_SYSROOT= -DCMAKE_FIND_FRAMEWORK=LAST -DCMAKE_STRIP=/nix/store/4rz4z2bkb68vwbdxcwq0jxh2fyhhiqkh-clang-wrapper-18.1.8/bin/strip -DCMAKE_RANLIB=/nix/store/4rz4z2bkb68vwbdxcwq0jxh2fyhhiqkh-clang-wrapper-18.1.8/bin/ranlib -DCMAKE_AR=/nix/store/4rz4z2bkb68vwbdxcwq0jxh2fyhhiqkh-clang-wrapper-18.1.8/bin/ar -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_INSTALL_PREFIX=/nix/store/r839dsv09wz5cvnvigp7qz3lm1x4fa9r-infer
+CMake Warning:
+  Ignoring extra path from command line:
+
+   ".."
+
+
+CMake Error: The source directory "/build/source" does not appear to contain CMakeLists.txt.
+```
+### Additional context
+
+Add any other context about the problem here.
+
+### Notify maintainers
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.51, NixOS, 24.11 (Vicuna), 24.11.20240916.99dc878`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - nixpkgs: `/nix/store/cjz8w4dgc3rd2n3dqv5c208vygndjyba-source`
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/344336

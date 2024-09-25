@@ -1,39 +1,39 @@
 From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lxc: 6.0.1 -> 6.0.2
-Date: Wed, 25 Sep 2024 02:19:38 +0000
-Message-ID: <344337.patch.298d62ae7a27@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] lxcfs: 6.0.1 -> 6.0.2
+Date: Wed, 25 Sep 2024 02:19:39 +0000
+Message-ID: <344337.patch.d0708e5ebc78@nixpkgs.nixlore.dev>
 In-Reply-To: <344337@nixpkgs.nixlore.dev>
 References: <344337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344337/commits/298d62ae7a27b95a98ad2dc7709cf341d35989aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344337/commits/d0708e5ebc782e67bfdf535e7b75765fde8ef803
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 136c5b746ea974e6af4318d53f414a5be6718d00)
+(cherry picked from commit e82be94deb46c9665e5f7490b1d7948740e901b5)
 ---
- pkgs/by-name/lx/lxc/package.nix | 4 ++--
+ pkgs/by-name/lx/lxcfs/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/lx/lxc/package.nix b/pkgs/by-name/lx/lxc/package.nix
-index 7b24d70b5d0a..a163ae2109cf 100644
---- a/pkgs/by-name/lx/lxc/package.nix
-+++ b/pkgs/by-name/lx/lxc/package.nix
-@@ -19,13 +19,13 @@
+diff --git a/pkgs/by-name/lx/lxcfs/package.nix b/pkgs/by-name/lx/lxcfs/package.nix
+index 6105b6ecd6a6..358a1be6900c 100644
+--- a/pkgs/by-name/lx/lxcfs/package.nix
++++ b/pkgs/by-name/lx/lxcfs/package.nix
+@@ -16,13 +16,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lxc";
+ stdenv.mkDerivation rec {
+   pname = "lxcfs";
 -  version = "6.0.1";
 +  version = "6.0.2";
  
    src = fetchFromGitHub {
      owner = "lxc";
-     repo = "lxc";
-     rev = "refs/tags/v${finalAttrs.version}";
--    hash = "sha256-fJMNdMXlV1z9q1pMDh046tNmLDuK6zh6uPahTWzWMvc=";
-+    hash = "sha256-qc60oSs2KahQJpSmhrctXpV2Zumv7EvlnGFaOCSCX/E=";
+     repo = "lxcfs";
+     rev = "v${version}";
+-    sha256 = "sha256-kJ9QaNI8v03E0//UyU6fsav1YGOlKGMxsbE8Pr1Dtic=";
++    hash = "sha256-5r1X/yUXTMC/2dNhpI+BVYeClIydefg2lurCGt7iA8Y=";
    };
  
-   nativeBuildInputs = [
+   patches = [

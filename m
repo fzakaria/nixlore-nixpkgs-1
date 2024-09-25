@@ -1,17 +1,27 @@
-From: "thornycrackers" <thornycrackers@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dbf: fix build on Darwin
-Date: Tue, 24 Sep 2024 22:24:14 +0000
-Message-ID: <298070.c2372494693@nixpkgs.nixlore.dev>
-In-Reply-To: <298070@nixpkgs.nixlore.dev>
-References: <298070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nfsd: settings for /etc/nfs.conf
+Date: Wed, 25 Sep 2024 17:30:16 +0000
+Message-ID: <298068.rc1775667081@nixpkgs.nixlore.dev>
+In-Reply-To: <298068.patch.ee2b899ff708@nixpkgs.nixlore.dev>
+References: <298068@nixpkgs.nixlore.dev> <298068.patch.ee2b899ff708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298070#issuecomment-2372494693
-X-GitHub-Login: thornycrackers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298068#discussion_r1775667081
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any word on getting this fix merged? This has been making it challenging to upgrade from 23.11 to 24.05.
+> diff --git a/nixos/modules/tasks/filesystems/nfs.nix b/nixos/modules/tasks/filesystems/nfs.nix
+> @@ -13,7 +13,46 @@ let
+> [...]
+> -  nfsConfFile = pkgs.writeText "nfs.conf" cfg.extraConfig;
+> +
+> +  # merge parameters from services.nfs.server
+> +  nfsConfSettings =
+> +    optionalAttrs (cfg.server.nproc != null) {
+> +      nfsd.threads = cfg.server.nproc;
+> +    } // optionalAttrs (cfg.server.hostName != null) {
+> +      nfsd.host= cfg.hostName;
 
-Just pinging to make sure this doesn't get missed. Currently a blocker for getting to 24.05 on Darwin.
+https://github.com/NixOS/nixpkgs/pull/342200

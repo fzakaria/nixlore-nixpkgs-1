@@ -1,56 +1,47 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: onedrive client (via services.onedrive) exhausts GitHub API rate limit
-Date: Wed, 25 Sep 2024 19:37:05 +0000
-Message-ID: <344510@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cosmic-greeter: 1.0.0-alpha.1 -> 1.0.0-alpha.2
+Date: Wed, 25 Sep 2024 19:39:35 +0000
+Message-ID: <344511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344510
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344511
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-This is best described via a short backstory (also should help other people searching for this issue):
-I was wondering why my GitHub API limit was exhausted within a minute or so after resetting and I could no longer `nix flake update`. A bit of investigation led me to a machine where I still had the onedrive client enabled via [`services.onedrive.enable = true;`](https://search.nixos.org/options?channel=24.05&show=services.onedrive.enable&from=0&size=50&sort=relevance&type=packages&query=services.onedrive.enable) but the auth for one user had expired (or been removed). This led to onedrive exiting immediately and the systemd service restarting (restart counter was close to 5000 within a few hours after the machine had booted).
-Unfortunately onedrive checks for updates at each startup, using the GitHub API...
+## Things done
 
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Set up a NixOS 25.05 machine with `services.onedrive.enable = true;` configured
-2. Configure onedrive for one user
-3. ensure that the systemd service is running a onedrive client in the context of this user
-4. bork/remove the auth credentials for this user
-5. observe the  systemd serivce restarting every few seconds
-6. observe the GitHub API limit being permanently exhausted (e.g. via `curl -I https://api.github.com/repos/NixOS/nixpkgs/commits/master`)
-
-### Expected behavior
-- onedrive should not check for updates at each startup
-  - this is not useful as version is fixed by nixpkgs
-  - upstream refuses to add a flag to disable the update check: https://github.com/abraunegg/onedrive/issues/2807
-  - we should simply remove [these two lines responsible for the update check](https://github.com/abraunegg/onedrive/blob/5c086dd6ece36c5acd0ae666a16743f7d47e7fe9/src/main.d#L443-L444) during packaging
-- the systemd service should have limits for restart in case of failure
-  - maybe adjusting https://github.com/NixOS/nixpkgs/blob/f9e2eb32daacbd95447a800c0af231da919586a7/nixos/modules/services/networking/onedrive.nix#L55 is sufficient
-
-### Additional context
-While creating the PR to nixpkgs is straightforward I don't use onedrive actively and can't spend the time on testing the patch, hence I opted for creating this issue.
-
-### Notify maintainers
-
-@AndersonTorres (most recently added to https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/on/onedrive/package.nix)
-
-### Metadata
-NixOS 24.05 (x86-64) last updated ~mid-September 2024 (relevant Nix expressions haven't been touched for ~5 months)
-Laptop with basic KDE install for office work, no fancy config/overlays/etc.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/344510
+GitHub: https://github.com/NixOS/nixpkgs/pull/344511
+base-commit: 07111496e5bd5bc31fb729183ef1520b6c6a5885

@@ -1,13 +1,13 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvmPackages_git: 20.0.0-git-2024-09-16 -> 20.0.0-git-2024-09-22
-Date: Wed, 25 Sep 2024 13:45:21 +0000
-Message-ID: <343867.rc1775265478@nixpkgs.nixlore.dev>
+Date: Wed, 25 Sep 2024 13:53:19 +0000
+Message-ID: <343867.rc1775279797@nixpkgs.nixlore.dev>
 In-Reply-To: <343867.rc1774805103@nixpkgs.nixlore.dev>
 References: <343867@nixpkgs.nixlore.dev> <343867.rc1774805103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343867#discussion_r1775265478
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343867#discussion_r1775279797
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                fetchpatch {
 > +                  url = "https://github.com/llvm/llvm-project/commit/af97bd22fd75eb84f27b0106ae7a7080dd06669b.patch";
 
-So we should use https://github.com/llvm/llvm-project/commit/cace9869775a185793122f845d81a5ff46f15728 instead?
+Yeah.

@@ -1,49 +1,28 @@
-From: "nezia1" <nezia1@users.noreply.github.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Zen Browser
-Date: Wed, 25 Sep 2024 04:47:36 +0000
-Message-ID: <327982.c2372942363@nixpkgs.nixlore.dev>
-In-Reply-To: <327982@nixpkgs.nixlore.dev>
-References: <327982@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: swift
+Date: Wed, 25 Sep 2024 06:36:40 +0000
+Message-ID: <327836.c2373155902@nixpkgs.nixlore.dev>
+In-Reply-To: <327836@nixpkgs.nixlore.dev>
+References: <327836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327982#issuecomment-2372942363
-X-GitHub-Login: nezia1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327836#issuecomment-2373155902
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > I've been waiting 2 weeks for the flake to be updated, really hope either the flake gets updated or Zen becomes a Nixpkg
-> 
-> > 
-> 
-> > There is a PR that is open for more than a week and you can use it as your input
-> 
-> 
-> 
-> Quick install into nix profile to play with it:
-> 
-> ```sh
-> 
-> nix profile install github:ch4og/zen-browser-flake
-> 
-> zen
-> 
-> ```
-> 
-> 
-> 
-> The Zen folks release fast, the PRs already out of date :fast_forward: , but thanks. :beer: 
-> 
-> 
+> The PR has now been merged and I successfully built Swift on `aarch64-linux` and `x86_64-darwin`. Would be good to hear more build reports to see if the problem here is fixed. We still don’t know what’s up with the builds on Hydra, though.
 
-It just got updated by the person who made the PR! Try using this fork as your input: https://github.com/ch4og/zen-browser-flake
+I have tried this on macOS 15.0 x86_64 and it builds failed 😭
 
-In the future, if the release is too slow for you, it's very simple to update:
+```
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 24.0.0, macOS 10.16`
+ - multi-user?: `yes`
+ - sandbox: `relaxed`
+ - version: `nix-env (Nix) 2.18.5`
+ - nixpkgs: `/nix/store/cjz8w4dgc3rd2n3dqv5c208vygndjyba-source`
+```
 
-1. Fork the flake
-2. Update the version to its new version number
-3. Update the hash using nix-prefetch tools 
-
-You can see how they did it in the PR. It's a few lines to change :) 
-
-EDIT: That is of course implying that the build system didn't change in the mean-time. If it does, you'd have to obviously rewrite it but for 99% of cases it should be just fine.
+[swift.log](https://github.com/user-attachments/files/17126202/swift.log)

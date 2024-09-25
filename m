@@ -1,51 +1,44 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "Olli Helenius" <liff@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zoom-us: fix web view and add pulseaudio dependency
-Date: Wed, 25 Sep 2024 07:57:02 +0000
-Message-ID: <344377@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zoom-us: patch `ZoomWebviewHost`
+Date: Wed, 25 Sep 2024 07:57:03 +0000
+Message-ID: <344377.patch.610229611958@nixpkgs.nixlore.dev>
+In-Reply-To: <344377@nixpkgs.nixlore.dev>
+References: <344377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344377/commits/6102296119580aebbd4e5cf0588060334fd07972
 X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adopting the fix from #327271, as there hasn’t been any progress on that PR. `ZoomWebviewHost` is needed for the calendar view in the main window to work.
-
-Pulseaudio is needed for computer audio sharing to have a chance of working. Zoom tries to find `pacmd` and/or `pactrl` and only allows audio sharing to be started when those are found.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/zo/zoom-us/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344377
-base-commit: e357fe9260fe2c233c8009f93958a6a0acaab1f8
+diff --git a/pkgs/by-name/zo/zoom-us/package.nix b/pkgs/by-name/zo/zoom-us/package.nix
+index 230825c93564..e9388c085b23 100644
+--- a/pkgs/by-name/zo/zoom-us/package.nix
++++ b/pkgs/by-name/zo/zoom-us/package.nix
+@@ -158,7 +158,7 @@ stdenv.mkDerivation rec {
+     substituteInPlace $out/share/applications/Zoom.desktop \
+         --replace-fail "Exec=/usr/bin/zoom" "Exec=$out/bin/zoom"
+ 
+-    for i in aomhost zopen zoom ZoomLauncher; do
++    for i in aomhost zopen zoom ZoomLauncher ZoomWebviewHost; do
+       patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $out/opt/zoom/$i
+     done
+ 
+@@ -181,6 +181,12 @@ stdenv.mkDerivation rec {
+       --prefix PATH : ${lib.makeBinPath [ coreutils glib.dev pciutils procps util-linux ]} \
+       --prefix LD_LIBRARY_PATH ":" ${libs}
+ 
++    wrapProgram $out/opt/zoom/ZoomWebviewHost \
++      --unset QML2_IMPORT_PATH \
++      --unset QT_PLUGIN_PATH \
++      --unset QT_SCREEN_SCALE_FACTORS \
++      --prefix LD_LIBRARY_PATH ":" ${libs}
++
+     # Backwards compatibility: we used to call it zoom-us
+     ln -s $out/bin/{zoom,zoom-us}
+   '';

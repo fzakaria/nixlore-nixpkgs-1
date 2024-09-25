@@ -1,19 +1,15 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Crash when a program uses openCL with AMD
-Date: Tue, 24 Sep 2024 21:23:03 +0000
-Message-ID: <305108.c2372411239@nixpkgs.nixlore.dev>
-In-Reply-To: <305108@nixpkgs.nixlore.dev>
-References: <305108@nixpkgs.nixlore.dev>
+Subject: Re: Legacy LLVM Version Removal
+Date: Wed, 25 Sep 2024 23:06:39 +0000
+Message-ID: <305146.c2375424396@nixpkgs.nixlore.dev>
+In-Reply-To: <305146@nixpkgs.nixlore.dev>
+References: <305146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305108#issuecomment-2372411239
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305146#issuecomment-2375424396
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i dont know if it's related but `rocmPackages` causes GPU hangs and crashes like on the pictures below  every time any application tries to use HIP or OpenCL
-Using `rocmPackages_5` instead of `rocmPackages`/`rocmPackages_6` fixes this
-
-![20240924_212926_50](https://github.com/user-attachments/assets/8a25940a-62dd-4960-bac3-217cecbd588d)
-![Screenshot_20240924_211642_Telegram](https://github.com/user-attachments/assets/51660aac-30a0-43f7-a55f-d9860c94f1d8)
+Had a discussion with @maralorn & @emilazy on the subject of LLVM 12 and GHC. It seems GHC 9.6 is recommended and GHC 9.4.5 could theoretically be bumped to LLVM 13. Been thinking of adding a warning to LLVM 12 for NixOS 24.05 that it will be up for removal and so packages should move away from using it unless we can find any other valid reason to keep it. Imo, if someone wants to use LLVM 12 or a GHC version which depends on LLVM 12 then they should just pull in an old nixpkgs version. 24.05 would be the last without the warning and is in a pretty good state. So any objections to adding a deprecation warning or should we still keep LLVM 11 around? If we still want to keep it around, how long should we keep it for?

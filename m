@@ -1,145 +1,49 @@
-From: "William Edwards" <shadowapex@gmail.com>
+From: "ipetkov" <ipetkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] inputplumber: init at 0.39.2
-Date: Wed, 25 Sep 2024 04:39:31 +0000
-Message-ID: <344346.patch.11d10df01add@nixpkgs.nixlore.dev>
-In-Reply-To: <344346@nixpkgs.nixlore.dev>
-References: <344346@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] photoprism: correct heif-convert binary name
+Date: Wed, 25 Sep 2024 04:43:01 +0000
+Message-ID: <344347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344346/commits/11d10df01add476e40001cc3e7548c185e855ea6
-X-GitHub-Login: ShadowApex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344347
+X-GitHub-Login: ipetkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual/release-notes/rl-2505.section.md   |  2 +
- nixos/modules/module-list.nix                 |  1 +
- .../services/hardware/inputplumber.nix        | 37 ++++++++++++++
- pkgs/by-name/in/inputplumber/package.nix      | 48 +++++++++++++++++++
- 4 files changed, 88 insertions(+)
- create mode 100644 nixos/modules/services/hardware/inputplumber.nix
- create mode 100644 pkgs/by-name/in/inputplumber/package.nix
+## Description of changes
 
-diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-index 948f097395fe..06f96ab91bd6 100644
---- a/nixos/doc/manual/release-notes/rl-2505.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2505.section.md
-@@ -50,6 +50,8 @@
- 
- - [nvidia-gpu](https://github.com/utkuozdemir/nvidia_gpu_exporter), a Prometheus exporter that scrapes `nvidia-smi` for GPU metrics. Available as [services.prometheus.exporters.nvidia-gpu](#opt-services.prometheus.exporters.nvidia-gpu.enable).
- 
-+- [InputPlumber](https://github.com/ShadowBlip/InputPlumber/), an open source input router and remapper daemon for Linux. Available as [services.inputplumber](#opt-services.inputplumber.enable).
-+
- - [Buffyboard](https://gitlab.postmarketos.org/postmarketOS/buffybox/-/tree/master/buffyboard), a framebuffer on-screen keyboard. Available as [services.buffyboard](option.html#opt-services.buffyboard).
- 
- - [KanBoard](https://github.com/kanboard/kanboard), a project management tool that focuses on the Kanban methodology. Available as [services.kanboard](#opt-services.kanboard.enable).
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 783f20546af4..b0be0d159fd9 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -604,6 +604,7 @@
-   ./services/hardware/handheld-daemon.nix
-   ./services/hardware/hddfancontrol.nix
-   ./services/hardware/illum.nix
-+  ./services/hardware/inputplumber.nix
-   ./services/hardware/interception-tools.nix
-   ./services/hardware/iptsd.nix
-   ./services/hardware/irqbalance.nix
-diff --git a/nixos/modules/services/hardware/inputplumber.nix b/nixos/modules/services/hardware/inputplumber.nix
-new file mode 100644
-index 000000000000..ebefa3263961
---- /dev/null
-+++ b/nixos/modules/services/hardware/inputplumber.nix
-@@ -0,0 +1,37 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+
-+let
-+  cfg = config.services.inputplumber;
-+in
-+{
-+  options.services.inputplumber = {
-+    enable = lib.mkEnableOption "InputPlumber";
-+    package = lib.mkPackageOption pkgs "inputplumber" { };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    environment.systemPackages = [ cfg.package ];
-+
-+    systemd.services.inputplumber = {
-+      description = "InputPlumber Service";
-+      wantedBy = [ "multi-user.target" ];
-+      environment = {
-+        XDG_DATA_DIRS = "/run/current-system/sw/share";
-+      };
-+      restartIfChanged = true;
-+
-+      serviceConfig = {
-+        ExecStart = "${lib.getExe cfg.package}";
-+        Restart = "on-failure";
-+        RestartSec = "5";
-+      };
-+    };
-+  };
-+
-+  meta.maintainers = with lib.maintainers; [ shadowapex ];
-+}
-diff --git a/pkgs/by-name/in/inputplumber/package.nix b/pkgs/by-name/in/inputplumber/package.nix
-new file mode 100644
-index 000000000000..dbaacd37d51d
---- /dev/null
-+++ b/pkgs/by-name/in/inputplumber/package.nix
-@@ -0,0 +1,48 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  udev,
-+  libiio,
-+  libevdev,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "inputplumber";
-+  version = "0.39.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "ShadowBlip";
-+    repo = "InputPlumber";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-Glq7iJ1AHy99AGXYg5P3wAd3kAMJnt5P2vZzyn7qBY4=";
-+  };
-+
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-pcbW/Od5f+hFCrVpH2yioq+qCmlZ1m3TbUc6rBkYCEs=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    rustPlatform.bindgenHook
-+  ];
-+
-+  buildInputs = [
-+    udev
-+    libevdev
-+    libiio
-+  ];
-+
-+  postInstall = ''
-+    cp -r rootfs/usr/* $out/
-+  '';
-+
-+  meta = {
-+    description = "Open source input router and remapper daemon for Linux";
-+    homepage = "https://github.com/ShadowBlip/InputPlumber";
-+    license = lib.licenses.gpl3Plus;
-+    changelog = "https://github.com/ShadowBlip/InputPlumber/releases/tag/v${version}";
-+    maintainers = with lib.maintainers; [ shadowapex ];
-+    mainProgram = "inputplumber";
-+  };
-+}
+libheif does not provide a utility named `heif-convert`, but it does provide `heif-dec`, which is what the upstream version of photoprism also defaults to if PHOTOPRISM_HEIFCONVERT_BIN is not defined.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/344347
+base-commit: 84bd184f8179ff6999d6d10e6b0ca575b4118674

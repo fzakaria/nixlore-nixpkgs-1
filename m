@@ -1,38 +1,65 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] strace: 6.10 -> 6.11
-Date: Wed, 25 Sep 2024 10:39:05 +0000
-Message-ID: <344410.patch.53ce4db9de7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] [Backport release-24.05] nixos/doc: update `Installing` section (#342125)
+Date: Wed, 25 Sep 2024 10:39:06 +0000
+Message-ID: <344410.patch.19adb9847edc@nixpkgs.nixlore.dev>
 In-Reply-To: <344410@nixpkgs.nixlore.dev>
 References: <344410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344410/commits/53ce4db9de7f5ec9b5603c4d7e6f780e48417584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344410/commits/19adb9847edcc1f93d475d9761f4a30fef4bbcc3
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/strace/strace/releases/tag/v6.11
-(cherry picked from commit 31146b0c4453d403bce131bbf8539d392294b88e)
----
- pkgs/development/tools/misc/strace/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+nixos/doc: update `Installing` section (#341995)
 
-diff --git a/pkgs/development/tools/misc/strace/default.nix b/pkgs/development/tools/misc/strace/default.nix
-index c3d5ecd5cd20..56fd222f989f 100644
---- a/pkgs/development/tools/misc/strace/default.nix
-+++ b/pkgs/development/tools/misc/strace/default.nix
-@@ -2,11 +2,11 @@
+Mention how to set a user password right after installation.
+Also don't suggest to use `useradd` to add users.
+
+(cherry picked from commit 4c1d53818b5766629cfb4c4dce890a4571a7abd9)
+
+Co-authored-by: misuzu <bakalolka@gmail.com>
+---
+ .../manual/installation/installing.chapter.md | 20 +++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/doc/manual/installation/installing.chapter.md b/nixos/doc/manual/installation/installing.chapter.md
+index b6db40878ba7..ebe75844f777 100644
+--- a/nixos/doc/manual/installation/installing.chapter.md
++++ b/nixos/doc/manual/installation/installing.chapter.md
+@@ -500,6 +500,12 @@ Use the following commands:
+     Retype new password: ***
+     ```
  
- stdenv.mkDerivation rec {
-   pname = "strace";
--  version = "6.10";
-+  version = "6.11";
++    If you have a user account declared in your `configuration.nix` and plan to log in using this user, set a password before rebooting, e.g. for the `alice` user:
++
++    ```ShellSession
++    # nixos-enter --root /mnt -c 'passwd alice'
++    ```
++
+     ::: {.note}
+     For unattended installations, it is possible to use
+     `nixos-install --no-root-passwd` in order to disable the password
+@@ -519,15 +525,13 @@ Use the following commands:
+     menu. This allows you to easily roll back to a previous
+     configuration if something goes wrong.
  
-   src = fetchurl {
-     url = "https://strace.io/files/${version}/${pname}-${version}.tar.xz";
--    hash = "sha256-dl7HGqHeL+NzY8HkDHt2afwdQMRLtdOLqOjNgsTtzwc=";
-+    hash = "sha256-gyYlg6NSnwLDUBqouKx3K0y8A9yTTpi6tuSINibig6U=";
-   };
+-    You should log in and change the `root` password with `passwd`.
+-
+-    You'll probably want to create some user accounts as well, which can
+-    be done with `useradd`:
++    Use your declared user account to log in.
++    If you didn’t declare one, you should still be able to log in using the `root` user.
  
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+-    ```ShellSession
+-    $ useradd -c 'Eelco Dolstra' -m eelco
+-    $ passwd eelco
+-    ```
++    ::: {.note}
++    Some graphical display managers such as SDDM do not allow `root` login by default, so you might need to switch to TTY.
++    Refer to [](#sec-user-management) for details on declaring user accounts.
++    :::
+ 
+     You may also want to install some software. This will be covered in
+     [](#sec-package-management).

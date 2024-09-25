@@ -1,47 +1,37 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.153.6 -> 0.154.1
-Date: Wed, 25 Sep 2024 21:48:07 +0000
-Message-ID: <344362.c2375322962@nixpkgs.nixlore.dev>
-In-Reply-To: <344362@nixpkgs.nixlore.dev>
-References: <344362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: emphasize trade-off between versionCheckHook and testers.testVersion
+Date: Wed, 25 Sep 2024 21:52:22 +0000
+Message-ID: <344321.rc1776033767@nixpkgs.nixlore.dev>
+In-Reply-To: <344321.rc1775585505@nixpkgs.nixlore.dev>
+References: <344321@nixpkgs.nixlore.dev> <344321.rc1775585505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344362#issuecomment-2375322962
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344321#discussion_r1776033767
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like we need `cmake` in `nativeBuildInputs` now.
+> diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
+> @@ -169,7 +169,7 @@ The build will fail if `shellcheck` finds any issues.
+>  
+>  Checks that the output from running a command contains the specified version string in it as a whole word.
+>  
+> -NOTE: In most cases, [`versionCheckHook`](#versioncheckhook) should be preferred, but this function is provided and documented here anyway. The motivation for adding either tests would be:
+> +NOTE: If you want a version check failure to trigger a build failure, then [`versionCheckHook`](#versioncheckhook) is preferred. The motivation for adding either tests would be:
+
+Here are some arguments for and against. I'm not sure whether including it is beneficial, but I can do it if you prefer so. Please help me flesh out the arguments in that case :)
 
 ```
-$ nix build github:GaetanLepage/nixpkgs/zed#zed-editor
-error: builder for '/nix/store/gdqdkwvy9rjscfr4rib0rpnrx94zafmm-zed-editor-0.154.1.drv' failed with exit code 101;
-       last 25 log lines:
-       >    Compiling serde_json_lenient v0.2.1
-       >    Compiling tree-sitter-json v0.23.0
-       >    Compiling wasmtime-c-api-macros v24.0.0
-       >    Compiling spin v0.5.2
-       >    Compiling rustls v0.20.9
-       >    Compiling pem-rfc7468 v0.7.0
-       >    Compiling untrusted v0.7.1
-       >    Compiling zstd-safe v5.0.2+zstd.1.5.2
-       >    Compiling data-encoding v2.6.0
-       >    Compiling palette v0.7.6
-       >    Compiling by_address v1.2.1
-       > error: failed to run custom build command for `wasmtime-c-api-impl v24.0.0`
-       >
-       > Caused by:
-       >   process didn't exit successfully: `/build/source/target/release/build/wasmtime-c-api-impl-df8f3b445655ca4e/build-script-build` (exit status: 101)
-       >   --- stdout
-       >   cargo:rerun-if-changed=cmake/features.cmake
-       >   cargo:rerun-if-changed=cmake/install-headers.cmake
-       >   cargo:rerun-if-changed=include
-       >
-       >   --- stderr
-       >   thread 'main' panicked at /build/cargo-vendor-dir/wasmtime-c-api-impl-24.0.0/build.rs:41:33:
-       >   failed to spawn `cmake`: Os { code: 2, kind: NotFound, message: "No such file or directory" }
-       >   note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-       > warning: build failed, waiting for other jobs to finish...
-       For full logs, run 'nix log /nix/store/gdqdkwvy9rjscfr4rib0rpnrx94zafmm-zed-editor-0.154.1.drv'.
+Cases for versionCheckHook
+
+* Stricter, blocks build on version check failure
+* Requires the entrypoint to be hermetic enough to print its version
+
+Cases for testers.testVersion
+
+* Does not block build on version check failure
+    * The output of potentially long running builds are thus not discarded
+    * Bot updates such as r-ryantm will happen more often, in turn triggering maintainer pings and review.
+* Works with non-hermetic entrypoints, dependant on certain environment variables
 ```

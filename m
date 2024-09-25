@@ -1,17 +1,20 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zoom-us: fix web view and add pulseaudio dependency
-Date: Wed, 25 Sep 2024 19:47:34 +0000
-Message-ID: <344377.r2329397959@nixpkgs.nixlore.dev>
-In-Reply-To: <344377@nixpkgs.nixlore.dev>
-References: <344377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-randr: 1.0.0-alpha.1 -> 1.0.0-alpha.2
+Date: Wed, 25 Sep 2024 19:51:03 +0000
+Message-ID: <344493.c2375121851@nixpkgs.nixlore.dev>
+In-Reply-To: <344493@nixpkgs.nixlore.dev>
+References: <344493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344377#pullrequestreview-2329397959
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344493#issuecomment-2375121851
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 344493` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+  2 packages built:
+
+- cosmic-randr
+- cosmic-settings

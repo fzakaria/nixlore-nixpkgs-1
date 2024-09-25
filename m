@@ -1,17 +1,15 @@
-From: "ahoneybun" <ahoneybun@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cosmic-settings: 1.0.0-alpha.1 -> 1.0.0-alpha.2
-Date: Wed, 25 Sep 2024 18:42:41 +0000
-Message-ID: <344472.c2374891495@nixpkgs.nixlore.dev>
-In-Reply-To: <344472@nixpkgs.nixlore.dev>
-References: <344472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] closure-info: switch to stdenvNoCC
+Date: Wed, 25 Sep 2024 18:44:29 +0000
+Message-ID: <344456.merged.1727289869@nixpkgs.nixlore.dev>
+In-Reply-To: <344456@nixpkgs.nixlore.dev>
+References: <344456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344472#issuecomment-2374891495
-X-GitHub-Login: ahoneybun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344456
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe it needs updated icons: #344473 ?
-
-Maybe? They are all missing like it was before cosmic-icons was added into this packaging. Like all of the icons are missing completely.
+Merged into master as 58dd4924b9e7683cb767f80ad7213a574f0a4cbd.

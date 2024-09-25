@@ -1,147 +1,113 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "tlvince" <tlvince@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv: 0.38.0 -> 0.39.0
-Date: Wed, 25 Sep 2024 16:04:19 +0000
-Message-ID: <344452.r2328734596@nixpkgs.nixlore.dev>
-In-Reply-To: <344452@nixpkgs.nixlore.dev>
-References: <344452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] upower: update percentage defaults
+Date: Wed, 25 Sep 2024 16:05:40 +0000
+Message-ID: <344466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344452#pullrequestreview-2328734596
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344466
+X-GitHub-Login: tlvince
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Description of changes
 
-Result of `nixpkgs-review pr 344452` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Current defaults were added in aecfea098e17eaf5cd4a80fab440e0e29b12420c, which were in turn based on upstream:
+https://gitlab.freedesktop.org/upower/upower/-/blob/28bd86c181e2510ef6a1dc7cfa26f97803698a79/etc/UPower.conf.
 
-  2 packages failed to build:
+Current upstream config:
+https://gitlab.freedesktop.org/upower/upower/-/blob/94c91f93f133e23da25a9a7be57db745a30dc5f1/etc/UPower.conf
 
-- hydrus
-- hydrus.doc
+diff
+```diff
+--- /tmp/old-UPower.conf	2024-09-25 16:57:49.073614746 +0100
++++ /tmp/new-UPower.conf	2024-09-25 16:57:52.676666351 +0100
+@@ -59,16 +59,16 @@
+ # will be used.
+ #
+ # Defaults:
+-# PercentageLow=10
+-# PercentageCritical=3
+-# PercentageAction=2
+-PercentageLow=10
+-PercentageCritical=3
+-PercentageAction=2
++# PercentageLow=20.0
++# PercentageCritical=5.0
++# PercentageAction=2.0
++PercentageLow=20.0
++PercentageCritical=5.0
++PercentageAction=2.0
+ 
+-# When UsePercentageForPolicy is false, the time remaining at which UPower
+-# will consider the battery low, critical, or take action for the critical
+-# battery level.
++# When UsePercentageForPolicy is false, the time remaining in seconds at
++# which UPower will consider the battery low, critical, or take action for
++# the critical battery level.
+ #
+ # If any value is invalid, or not in descending order, the defaults
+ # will be used.
+@@ -81,6 +81,13 @@
+ TimeCritical=300
+ TimeAction=120
+ 
++# Enable the risky CriticalPowerAction-Suspend
++# This option is not recommended, but it is here for users who
++# want to enable the riscky CriticalPowerAction, such as "Suspend"
++# to fulfil their needs.
++# Default is false
++AllowRiskyCriticalPowerAction=false
++
+ # The action to take when "TimeAction" or "PercentageAction" above has been
+ # reached for the batteries (UPS or laptop batteries) supplying the computer
+ #
+@@ -88,7 +95,10 @@
+ # PowerOff
+ # Hibernate
+ # HybridSleep
++# Suspend (AllowRiskyCriticalPowerAction should be true to use this option but risky)
++# Ignore (AllowRiskyCriticalPowerAction should be true to use this option but risky)
+ #
++# If Suspend isn't available or AllowRiskyCriticalPowerAction=false, HybridSleep will be used
+ # If HybridSleep isn't available, Hibernate will be used
+ # If Hibernate isn't available, PowerOff will be used
+ CriticalPowerAction=HybridSleep
+```
+The rest of the changes are already in #341086.
 
-  118 packages built:
+## Things done
 
-- adl
-- ani-cli
-- anilibria-winmaclinux
-- anime-downloader
-- anime-downloader.dist
-- anki
-- anki.dist
-- anki.doc
-- anki.man
-- castero
-- castero.dist
-- celluloid
-- cplay-ng
-- cplay-ng.dist
-- curseradio
-- curseradio.dist
-- deepin.dde-gsettings-schemas
-- deepin.deepin-movie-reborn
-- deepin.deepin-movie-reborn.dev
-- deepin.deepin-voice-note
-- delfin
-- dmlive
-- dra-cla
-- ff2mpv
-- ff2mpv-go
-- finamp
-- finamp.debug
-- finamp.pubcache
-- flet-client-flutter
-- flet-client-flutter.debug
-- flet-client-flutter.pubcache
-- gonic
-- gtk-pipe-viewer
-- gtk-pipe-viewer.devdoc
-- haruna
-- hypnotix
-- invidtui
-- jellyfin-media-player
-- jellyfin-mpv-shim
-- jellyfin-mpv-shim.dist
-- jftui
-- kdePackages.mpvqt
-- kdePackages.mpvqt.debug
-- kdePackages.mpvqt.dev
-- kdePackages.mpvqt.devtools
-- kdePackages.plasmatube
-- kdePackages.plasmatube.debug
-- kdePackages.plasmatube.dev
-- kdePackages.plasmatube.devtools
-- kdePackages.tokodon
-- kdePackages.tokodon.debug
-- kdePackages.tokodon.dev
-- kdePackages.tokodon.devtools
-- ki
-- ki.dist
-- klipperscreen
-- libsForQt5.plasmatube
-- libsForQt5.tokodon
-- memento
-- minitube
-- mnemosyne
-- mnemosyne.dist
-- mov-cli
-- mov-cli.dist
-- mpc-qt
-- mpv
-- mpv-unwrapped
-- mpv-unwrapped.dev
-- mpv-unwrapped.doc
-- mpv-unwrapped.man
-- mpvScripts.acompressor
-- mpvScripts.autocrop
-- mpvScripts.autodeint
-- mpvScripts.autoload
-- mpvScripts.inhibit-gnome
-- mpvScripts.mpris
-- mpvpaper
-- musicpod
-- musicpod.debug
-- musicpod.pubcache
-- photoqt
-- pipe-viewer
-- pipe-viewer.devdoc
-- plex-media-player
-- plex-mpv-shim
-- plex-mpv-shim.dist
-- previewqt
-- python311Packages.flet
-- python311Packages.flet-runtime
-- python311Packages.flet-runtime.dist
-- python311Packages.flet.dist
-- python311Packages.mpv
-- python311Packages.mpv.dist
-- python312Packages.flet
-- python312Packages.flet-runtime
-- python312Packages.flet-runtime.dist
-- python312Packages.flet.dist
-- python312Packages.mpv
-- python312Packages.mpv.dist
-- qimgv
-- radio-cli
-- radioboat
-- somafm-cli
-- spotube
-- stremio
-- sublime-music
-- sublime-music.dist
-- subtitleedit
-- supersonic
-- supersonic-wayland
-- svp
-- termusic
-- tomato-c
-- tsukimi
-- wiliwili
-- wtwitch
-- youtube-tui
-- ytfzf
+Updated option defaults.
 
-hydrus is outdated. I will try to fix it first.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/344466
+base-commit: 10c5cc0810960c5f3ed08fc48e93f337eb6a1c92

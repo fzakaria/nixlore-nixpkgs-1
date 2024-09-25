@@ -1,19 +1,19 @@
-From: "NorfairKing" <NorfairKing@users.noreply.github.com>
+From: "jocelynthode" <jocelynthode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ra-multiplex: 0.2.2 -> 0.2.5
-Date: Wed, 25 Sep 2024 15:53:19 +0000
-Message-ID: <344462.r2328706960@nixpkgs.nixlore.dev>
-In-Reply-To: <344462@nixpkgs.nixlore.dev>
-References: <344462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-node-shell: enable for all unix platforms
+Date: Wed, 25 Sep 2024 15:55:29 +0000
+Message-ID: <344450.r2328714035@nixpkgs.nixlore.dev>
+In-Reply-To: <344450@nixpkgs.nixlore.dev>
+References: <344450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344462#pullrequestreview-2328706960
-X-GitHub-Login: NorfairKing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344450#pullrequestreview-2328714035
+X-GitHub-Login: jocelynthode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+LGTM to me although I can’t test it under mac the shell script seems compatible indeed
 
-Reviewed-by: NorfairKing <NorfairKing@users.noreply.github.com>
+Reviewed-by: jocelynthode <jocelynthode@users.noreply.github.com>

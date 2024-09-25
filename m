@@ -1,17 +1,15 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] janet: 1.35.2 -> 1.36.0
-Date: Wed, 25 Sep 2024 03:02:14 +0000
-Message-ID: <341936.r2326878913@nixpkgs.nixlore.dev>
+Date: Wed, 25 Sep 2024 03:02:20 +0000
+Message-ID: <341936.merged.1727233340@nixpkgs.nixlore.dev>
 In-Reply-To: <341936@nixpkgs.nixlore.dev>
 References: <341936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341936#pullrequestreview-2326878913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341936
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: natsukium <natsukium@users.noreply.github.com>
+Merged into master as ff7ebf514ddd778713582d17bbcd0a244b54f5b8.

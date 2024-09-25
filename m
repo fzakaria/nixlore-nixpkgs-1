@@ -1,24 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: Disable shadowstack
-Date: Wed, 25 Sep 2024 19:23:35 +0000
-Message-ID: <344292.c2375048822@nixpkgs.nixlore.dev>
-In-Reply-To: <344292@nixpkgs.nixlore.dev>
-References: <344292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cosmic-osd: 1.0.0-alpha.1 -> 1.0.0-alpha.2
+Date: Wed, 25 Sep 2024 19:24:44 +0000
+Message-ID: <344491.r2329349781@nixpkgs.nixlore.dev>
+In-Reply-To: <344491@nixpkgs.nixlore.dev>
+References: <344491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344292#issuecomment-2375048822
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344491#pullrequestreview-2329349781
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~pkgsExtraHardening.systemd is still failing for me with a different hardening issue.~~~
+Approved.
 
-I ran against the wrong nixpkgs clone, ignore this.
-
-```
-> error: option 'cf-protection=return' cannot be specified on this target
-       > 1 error generated.
-```
-
-@ofborg build pkgsExtraHardening.systemd
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>

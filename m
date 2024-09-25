@@ -1,17 +1,17 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/6]_ocamlPackages.piaf:_0.1.0_=E2=86=92_0.2.0?=
-Date: Wed, 25 Sep 2024 12:49:46 +0000
-Message-ID: <344267.r2328160130@nixpkgs.nixlore.dev>
-In-Reply-To: <344267@nixpkgs.nixlore.dev>
-References: <344267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.protobuf5: 5.28.0 -> 5.28.1
+Date: Wed, 25 Sep 2024 12:50:04 +0000
+Message-ID: <344424.c2373996773@nixpkgs.nixlore.dev>
+In-Reply-To: <344424@nixpkgs.nixlore.dev>
+References: <344424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344267#pullrequestreview-2328160130
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344424#issuecomment-2373996773
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> It's hard to search...
 
-Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
+Yes, especially that this specific change was pushed directly on `staging`  (by mistake) and has no corresponding PR.

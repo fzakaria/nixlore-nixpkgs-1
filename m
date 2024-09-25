@@ -1,16 +1,19 @@
-From: "bvngee" <bvngee@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-desktop: fix system authentication
-Date: Tue, 24 Sep 2024 22:35:29 +0000
-Message-ID: <339384.c2372506673@nixpkgs.nixlore.dev>
-In-Reply-To: <339384@nixpkgs.nixlore.dev>
-References: <339384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.yarl: 1.9.4 -> 1.13.1, python312Packages.aiohttp: 3.10.5 -> 3.10.7, python312Packages.aiohappyeyeballs: 2.3.6 -> 2.4.2
+Date: Wed, 25 Sep 2024 00:24:12 +0000
+Message-ID: <339112.c2372621694@nixpkgs.nixlore.dev>
+In-Reply-To: <339112@nixpkgs.nixlore.dev>
+References: <339112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339384#issuecomment-2372506673
-X-GitHub-Login: bvngee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339112#issuecomment-2372621694
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright @alexyao2015 @amarshall I've changed # 3 to replace all instances of `app.getPath("exe")` with the wrapper script path instead of just the one instance of `return this.exePath`, as suggested by alexyao. Now both the native messaging manifest file and the autostart desktop entry are correct. I used a global find/replaced in src/, but I'd be happy to do a more manual approach instead; in that case I'd make a patch that replaces two current `app.getPath("exe")` usages with  `@out@/bin/bitwarden` and uses a substituteAllInPlace on them. LMK if you'd prefer that instead. 
-@jamesbirtles if you could test this again too that would be great, though I'm (fairly) confident this is done correctly :P
+The tests of hass-nabucasa fail with
+```
+AttributeError: 'AiohttpClientMockResponse' object has no attribute '__aenter__'.
+```
+I opened https://github.com/NabuCasa/hass-nabucasa/issues/700.

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wivrn: init at 0.19
-Date: Tue, 24 Sep 2024 23:30:41 +0000
-Message-ID: <316975.c2372567566@nixpkgs.nixlore.dev>
-In-Reply-To: <316975@nixpkgs.nixlore.dev>
-References: <316975@nixpkgs.nixlore.dev>
+Subject: Re: Scrutiny tries to start before influxdb has started
+Date: Wed, 25 Sep 2024 13:51:05 +0000
+Message-ID: <317017.c2374152959@nixpkgs.nixlore.dev>
+In-Reply-To: <317017@nixpkgs.nixlore.dev>
+References: <317017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316975#issuecomment-2372567566
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317017#issuecomment-2374152959
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1975
+Here's a fix for this issue, waiting to be reviewed: https://github.com/NixOS/nixpkgs/pull/344246

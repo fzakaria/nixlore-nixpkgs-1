@@ -1,15 +1,45 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] [24.05] sonarr: 4.0.4.1491 -> 4.0.9.2244 (#340745)
-Date: Wed, 25 Sep 2024 10:39:14 +0000
-Message-ID: <344410.patch.086b448a5d54@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] python312Packages.uvloop: 0.19.0 -> 0.20.0
+Date: Wed, 25 Sep 2024 10:39:15 +0000
+Message-ID: <344410.patch.713b09b71cd9@nixpkgs.nixlore.dev>
 In-Reply-To: <344410@nixpkgs.nixlore.dev>
 References: <344410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344410/commits/086b448a5d54fd117f4dc2dee55c9f0ff461bdc1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344410/commits/713b09b71cd9da800ee17ca07ec8fffef328254d
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 086b448a5d54fd117f4dc2dee55c9f0ff461bdc1 is a merge and has no patch of its own.]
+https://github.com/MagicStack/uvloop/releases/tag/v0.20.0
+(cherry picked from commit fca63549ac4dcd414225889b3fc025e93baedac3)
+---
+ pkgs/development/python-modules/uvloop/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/uvloop/default.nix b/pkgs/development/python-modules/uvloop/default.nix
+index 4f2ff7d11cea..533efe1f81ca 100644
+--- a/pkgs/development/python-modules/uvloop/default.nix
++++ b/pkgs/development/python-modules/uvloop/default.nix
+@@ -23,17 +23,17 @@
+ 
+ buildPythonPackage rec {
+   pname = "uvloop";
+-  version = "0.19.0";
++  version = "0.20.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-Akb0/Rvyv3AuBrDUXukWd+5cMSQvOaq06m/gxRrt0P0=";
++    hash = "sha256-RgPKcUp1T8jZsZfjJdslsuoEU4Xoo60F00Y95yX99Gk=";
+   };
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     cython_0
+     setuptools
+   ];

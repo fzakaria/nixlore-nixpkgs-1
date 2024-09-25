@@ -1,26 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.autobahn: 23.6.2 -> 24.4.2
-Date: Wed, 25 Sep 2024 13:49:29 +0000
-Message-ID: <344348.rc1775272972@nixpkgs.nixlore.dev>
-In-Reply-To: <344348.rc1775076937@nixpkgs.nixlore.dev>
-References: <344348@nixpkgs.nixlore.dev> <344348.rc1775076937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman: 5.2.2 -> 5.2.3
+Date: Wed, 25 Sep 2024 13:50:41 +0000
+Message-ID: <344385.r2328338828@nixpkgs.nixlore.dev>
+In-Reply-To: <344385@nixpkgs.nixlore.dev>
+References: <344385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344348#discussion_r1775272972
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344385#pullrequestreview-2328338828
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/autobahn/default.nix b/pkgs/development/python-modules/autobahn/default.nix
-> @@ -87,7 +84,10 @@ buildPythonPackage rec {
->      export USE_ASYNCIO=1
->    '';
->  
-> -  pytestFlagsArray = [ "--pyargs autobahn" ];
-> +  pytestFlagsArray = [
-> +    "--ignore=./autobahn/twisted"
-> +    "./autobahn"
-> +  ];
+Approved.
 
-Yes that's an option but I wanted to be as close to upstream as possible.
+LGTM 🐯
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>

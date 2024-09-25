@@ -1,80 +1,25 @@
-From: "Connor Glosser" <49202382+rayhem@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.biothings-client: init at 0.3.1
-Date: Wed, 25 Sep 2024 02:32:37 +0000
-Message-ID: <344340.patch.0667d782323f@nixpkgs.nixlore.dev>
-In-Reply-To: <344340@nixpkgs.nixlore.dev>
-References: <344340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.05] lxc/incus LTS upgrades: 6.0.1 -> 6.0.2
+Date: Wed, 25 Sep 2024 02:32:53 +0000
+Message-ID: <344337.c2372766646@nixpkgs.nixlore.dev>
+In-Reply-To: <344337@nixpkgs.nixlore.dev>
+References: <344337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344340/commits/0667d782323fcfb5bcf8add4f81c35a73810e61e
-X-GitHub-Login: rayhem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344337#issuecomment-2372766646
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Intended for use with mygene library
----
- .../biothings-client/default.nix              | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/biothings-client/default.nix
+x86 incus-lts.passthru.tests
 
-diff --git a/pkgs/development/python-modules/biothings-client/default.nix b/pkgs/development/python-modules/biothings-client/default.nix
-new file mode 100644
-index 000000000000..67334498240c
---- /dev/null
-+++ b/pkgs/development/python-modules/biothings-client/default.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  pytestCheckHook,
-+  requests,
-+}:
-+buildPythonPackage rec {
-+  pname = "biothings-client";
-+  version = "0.3.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "biothings";
-+    repo = "biothings_client.py";
-+    rev = "v${version}";
-+    hash = "sha256-rCpzBX2H+7R8ulnJgtVlBA45ASa4DaY5jQ1bO2+bAC8=";
-+  };
-+
-+  build-system = [ setuptools ];
-+  dependencies = [ requests ];
-+  pythonImportsCheck = [ "biothings_client" ];
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pytestFlagsArray = [
-+    # All other tests make network requests to exercise the API
-+    "tests/gene.py::TestGeneClient::test_http"
-+    "tests/test.py::TestBiothingsClient::test_generate_settings_from_url"
-+    "tests/variant.py::TestVariantClient::test_format_hgvs"
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/biothings/biothings_client.py/blob/v${version}/CHANGES.txt";
-+    description = "Wrapper to access Biothings.api-based backend services";
-+    homepage = "https://github.com/biothings/biothings_client.py";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ rayhem ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9179287a858f..260428828097 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1625,6 +1625,8 @@ self: super: with self; {
- 
-   biopython = callPackage ../development/python-modules/biopython { };
- 
-+  biothings-client = callPackage ../development/python-modules/biothings-client { };
-+
-   biplist = callPackage ../development/python-modules/biplist { };
- 
-   bip-utils = callPackage ../development/python-modules/bip-utils { };
+/nix/store/8aplfcihhyb5ipbjdapx0wchx4c4qp9w-vm-test-run-container-legacy-init
+/nix/store/47k7zzsz7mj3mnsjbz7y74l8gr7pfvcj-vm-test-run-container-systemd-init
+/nix/store/hgqxbrr21y5dpayigck84748qpyv4sc1-vm-test-run-incusd-options
+/nix/store/qnmxcx49hncvcg8gvcp60d5da8p5dcag-vm-test-run-lxd-to-incus
+/nix/store/8xcain2h9pm7q0kv9k4xi8yz446aclg6-vm-test-run-incus-openvswitch
+/nix/store/08c2ah4raqh76af3nvsh0x2diybn9nsb-vm-test-run-incus-socket-activated
+/nix/store/4v7jq4415dbr0r7xr8k1m491w7vsw4xk-vm-test-run-incus-storage
+/nix/store/yhjq76g0mpwn29ifcxkkyan1px6dd6w1-vm-test-run-incus-ui
+/nix/store/8yp49vhfp5vyvg0pcs88pnnnkg3z878n-vm-test-run-incus-virtual-machine

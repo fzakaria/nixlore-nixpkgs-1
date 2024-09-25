@@ -1,20 +1,15 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Errors when loading RCDT provided by rPackages.RCDT
-Date: Wed, 25 Sep 2024 19:59:53 +0000
-Message-ID: <344213.c2375139928@nixpkgs.nixlore.dev>
-In-Reply-To: <344213@nixpkgs.nixlore.dev>
-References: <344213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.stookwijzer: 1.4.9 -> 1.4.10
+Date: Wed, 25 Sep 2024 20:01:32 +0000
+Message-ID: <344463.merged.1727294492@nixpkgs.nixlore.dev>
+In-Reply-To: <344463@nixpkgs.nixlore.dev>
+References: <344463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344213#issuecomment-2375139928
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344463
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wouldn't know because I can't reproduce the rgl segfault either.
-
-BTW, the X connection in --pure shell can be restored if you keep the display and xauthority variables. Like so:
-`nix-shell --pure --keep DISPLAY --keep XAUTHORITY -p 'radianWrapper.override{packages = [ rPackages.rgl ];}'`
-
-(or rWrapper)
+Merged into master as 2e5923b8a78a9498a42a250bbbe8f9b136124e06.

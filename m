@@ -1,186 +1,143 @@
 From: "Robert James Hernandez" <rob@sarcasticadmin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/scion: breakout bootstrap.sh in freestanding
-Date: Wed, 25 Sep 2024 01:26:52 +0000
-Message-ID: <344332.patch.c2d3171841ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/scion: init scion-ip-gateway module
+Date: Wed, 25 Sep 2024 01:26:53 +0000
+Message-ID: <344332.patch.8d2de5ae38ba@nixpkgs.nixlore.dev>
 In-Reply-To: <344332@nixpkgs.nixlore.dev>
 References: <344332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344332/commits/c2d3171841ad2049afb92ff03d1b5b16dd2d2c10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344332/commits/8d2de5ae38baf2e6985b8090080de0bfb294330d
 X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../freestanding-deployment/bootstrap.sh      | 73 ++++++++++++++++++
- .../scion/freestanding-deployment/default.nix | 75 +------------------
- 2 files changed, 74 insertions(+), 74 deletions(-)
- create mode 100644 nixos/tests/scion/freestanding-deployment/bootstrap.sh
+ nixos/modules/module-list.nix                 |  1 +
+ .../networking/scion/scion-ip-gateway.nix     | 92 +++++++++++++++++++
+ .../services/networking/scion/scion.nix       |  1 +
+ 3 files changed, 94 insertions(+)
+ create mode 100644 nixos/modules/services/networking/scion/scion-ip-gateway.nix
 
-diff --git a/nixos/tests/scion/freestanding-deployment/bootstrap.sh b/nixos/tests/scion/freestanding-deployment/bootstrap.sh
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 68cd01c3c6f4..36744aacff9c 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1192,6 +1192,7 @@
+   ./services/networking/scion/scion-daemon.nix
+   ./services/networking/scion/scion-dispatcher.nix
+   ./services/networking/scion/scion-router.nix
++  ./services/networking/scion/scion-ip-gateway.nix
+   ./services/networking/seafile.nix
+   ./services/networking/searx.nix
+   ./services/networking/shadowsocks.nix
+diff --git a/nixos/modules/services/networking/scion/scion-ip-gateway.nix b/nixos/modules/services/networking/scion/scion-ip-gateway.nix
 new file mode 100644
-index 000000000000..3e2f7da07443
+index 000000000000..1801828c8ad0
 --- /dev/null
-+++ b/nixos/tests/scion/freestanding-deployment/bootstrap.sh
-@@ -0,0 +1,73 @@
-+set -euo pipefail
++++ b/nixos/modules/services/networking/scion/scion-ip-gateway.nix
+@@ -0,0 +1,92 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
 +
-+mkdir /tmp/tutorial-scion-certs && cd /tmp/tutorial-scion-certs
-+mkdir AS{1..5}
++with lib;
 +
-+# Create voting and root keys and (self-signed) certificates for core ASes
-+pushd AS1
-+scion-pki certificate create --not-after=3650d --profile=sensitive-voting <(echo '{"isd_as": "42-ffaa:1:1", "common_name": "42-ffaa:1:1 sensitive voting cert"}') sensitive-voting.pem sensitive-voting.key
-+scion-pki certificate create --not-after=3650d --profile=regular-voting <(echo '{"isd_as": "42-ffaa:1:1", "common_name": "42-ffaa:1:1 regular voting cert"}') regular-voting.pem regular-voting.key
-+scion-pki certificate create --not-after=3650d --profile=cp-root <(echo '{"isd_as": "42-ffaa:1:1", "common_name": "42-ffaa:1:1 cp root cert"}') cp-root.pem cp-root.key
-+popd
-+
-+pushd AS2
-+scion-pki certificate create --not-after=3650d --profile=cp-root <(echo '{"isd_as": "42-ffaa:1:2", "common_name": "42-ffaa:1:2 cp root cert"}') cp-root.pem cp-root.key
-+popd
-+
-+pushd AS3
-+scion-pki certificate create --not-after=3650d --profile=sensitive-voting <(echo '{"isd_as": "42-ffaa:1:3", "common_name": "42-ffaa:1:3 sensitive voting cert"}') sensitive-voting.pem sensitive-voting.key
-+scion-pki certificate create --not-after=3650d --profile=regular-voting <(echo '{"isd_as": "42-ffaa:1:3", "common_name": "42-ffaa:1:3 regular voting cert"}') regular-voting.pem regular-voting.key
-+popd
-+
-+# Create the TRC (Trust Root Configuration)
-+mkdir tmp
-+echo '
-+isd = 42
-+description = "Demo ISD 42"
-+serial_version = 1
-+base_version = 1
-+voting_quorum = 2
-+
-+core_ases = ["ffaa:1:1", "ffaa:1:2", "ffaa:1:3"]
-+authoritative_ases = ["ffaa:1:1", "ffaa:1:2", "ffaa:1:3"]
-+cert_files = ["AS1/sensitive-voting.pem", "AS1/regular-voting.pem", "AS1/cp-root.pem", "AS2/cp-root.pem", "AS3/sensitive-voting.pem", "AS3/regular-voting.pem"]
-+
-+[validity]
-+not_before = '$(date +%s)'
-+validity = "365d"' \
-+> trc-B1-S1-pld.tmpl
-+
-+scion-pki trc payload --out=tmp/ISD42-B1-S1.pld.der --template trc-B1-S1-pld.tmpl
-+rm trc-B1-S1-pld.tmpl
-+
-+# Sign and bundle the TRC
-+scion-pki trc sign tmp/ISD42-B1-S1.pld.der AS1/sensitive-voting.{pem,key} --out tmp/ISD42-B1-S1.AS1-sensitive.trc
-+scion-pki trc sign tmp/ISD42-B1-S1.pld.der AS1/regular-voting.{pem,key} --out tmp/ISD42-B1-S1.AS1-regular.trc
-+scion-pki trc sign tmp/ISD42-B1-S1.pld.der AS3/sensitive-voting.{pem,key} --out tmp/ISD42-B1-S1.AS3-sensitive.trc
-+scion-pki trc sign tmp/ISD42-B1-S1.pld.der AS3/regular-voting.{pem,key} --out tmp/ISD42-B1-S1.AS3-regular.trc
-+
-+scion-pki trc combine tmp/ISD42-B1-S1.AS{1,3}-{sensitive,regular}.trc --payload tmp/ISD42-B1-S1.pld.der --out ISD42-B1-S1.trc
-+rm tmp -r
-+
-+# Create CA key and certificate for issuing ASes
-+pushd AS1
-+scion-pki certificate create --profile=cp-ca <(echo '{"isd_as": "42-ffaa:1:1", "common_name": "42-ffaa:1:1 CA cert"}') cp-ca.pem cp-ca.key --ca cp-root.pem --ca-key cp-root.key
-+popd
-+pushd AS2
-+scion-pki certificate create --profile=cp-ca <(echo '{"isd_as": "42-ffaa:1:2", "common_name": "42-ffaa:1:2 CA cert"}') cp-ca.pem cp-ca.key --ca cp-root.pem --ca-key cp-root.key
-+popd
-+
-+# Create AS key and certificate chains
-+scion-pki certificate create --profile=cp-as <(echo '{"isd_as": "42-ffaa:1:1", "common_name": "42-ffaa:1:1 AS cert"}') AS1/cp-as.pem AS1/cp-as.key --ca AS1/cp-ca.pem --ca-key AS1/cp-ca.key --bundle
-+scion-pki certificate create --profile=cp-as <(echo '{"isd_as": "42-ffaa:1:2", "common_name": "42-ffaa:1:2 AS cert"}') AS2/cp-as.pem AS2/cp-as.key --ca AS2/cp-ca.pem --ca-key AS2/cp-ca.key --bundle
-+scion-pki certificate create --profile=cp-as <(echo '{"isd_as": "42-ffaa:1:3", "common_name": "42-ffaa:1:3 AS cert"}') AS3/cp-as.pem AS3/cp-as.key --ca AS1/cp-ca.pem --ca-key AS1/cp-ca.key --bundle
-+scion-pki certificate create --profile=cp-as <(echo '{"isd_as": "42-ffaa:1:4", "common_name": "42-ffaa:1:4 AS cert"}') AS4/cp-as.pem AS4/cp-as.key --ca AS1/cp-ca.pem --ca-key AS1/cp-ca.key --bundle
-+scion-pki certificate create --profile=cp-as <(echo '{"isd_as": "42-ffaa:1:5", "common_name": "42-ffaa:1:5 AS cert"}') AS5/cp-as.pem AS5/cp-as.key --ca AS2/cp-ca.pem --ca-key AS2/cp-ca.key --bundle
-+
-+for i in {1..5}
-+do
-+  mkdir -p $out/AS$i
-+  cp AS$i/cp-as.{key,pem} $out/AS$i
-+done
-+
-+mv *.trc $out
-diff --git a/nixos/tests/scion/freestanding-deployment/default.nix b/nixos/tests/scion/freestanding-deployment/default.nix
-index ff022b34dde6..90f4326affc1 100644
---- a/nixos/tests/scion/freestanding-deployment/default.nix
-+++ b/nixos/tests/scion/freestanding-deployment/default.nix
-@@ -5,81 +5,8 @@ let
-     buildInputs = [
-       pkgs.scion
-     ];
--  } ''
--    set -euo pipefail
-+  } (builtins.readFile ./bootstrap.sh);
- 
--    mkdir /tmp/tutorial-scion-certs && cd /tmp/tutorial-scion-certs
--    mkdir AS{1..5}
--
--    # Create voting and root keys and (self-signed) certificates for core ASes
--    pushd AS1
--    scion-pki certificate create --not-after=3650d --profile=sensitive-voting <(echo '{"isd_as": "42-ffaa:1:1", "common_name": "42-ffaa:1:1 sensitive voting cert"}') sensitive-voting.pem sensitive-voting.key
--    scion-pki certificate create --not-after=3650d --profile=regular-voting <(echo '{"isd_as": "42-ffaa:1:1", "common_name": "42-ffaa:1:1 regular voting cert"}') regular-voting.pem regular-voting.key
--    scion-pki certificate create --not-after=3650d --profile=cp-root <(echo '{"isd_as": "42-ffaa:1:1", "common_name": "42-ffaa:1:1 cp root cert"}') cp-root.pem cp-root.key
--    popd
--
--    pushd AS2
--    scion-pki certificate create --not-after=3650d --profile=cp-root <(echo '{"isd_as": "42-ffaa:1:2", "common_name": "42-ffaa:1:2 cp root cert"}') cp-root.pem cp-root.key
--    popd
--
--    pushd AS3
--    scion-pki certificate create --not-after=3650d --profile=sensitive-voting <(echo '{"isd_as": "42-ffaa:1:3", "common_name": "42-ffaa:1:3 sensitive voting cert"}') sensitive-voting.pem sensitive-voting.key
--    scion-pki certificate create --not-after=3650d --profile=regular-voting <(echo '{"isd_as": "42-ffaa:1:3", "common_name": "42-ffaa:1:3 regular voting cert"}') regular-voting.pem regular-voting.key
--    popd
--
--    # Create the TRC (Trust Root Configuration)
--    mkdir tmp
--    echo '
--    isd = 42
--    description = "Demo ISD 42"
--    serial_version = 1
--    base_version = 1
--    voting_quorum = 2
--
--    core_ases = ["ffaa:1:1", "ffaa:1:2", "ffaa:1:3"]
--    authoritative_ases = ["ffaa:1:1", "ffaa:1:2", "ffaa:1:3"]
--    cert_files = ["AS1/sensitive-voting.pem", "AS1/regular-voting.pem", "AS1/cp-root.pem", "AS2/cp-root.pem", "AS3/sensitive-voting.pem", "AS3/regular-voting.pem"]
--
--    [validity]
--    not_before = '$(date +%s)'
--    validity = "365d"' \
--    > trc-B1-S1-pld.tmpl
--
--    scion-pki trc payload --out=tmp/ISD42-B1-S1.pld.der --template trc-B1-S1-pld.tmpl
--    rm trc-B1-S1-pld.tmpl
--
--    # Sign and bundle the TRC
--    scion-pki trc sign tmp/ISD42-B1-S1.pld.der AS1/sensitive-voting.{pem,key} --out tmp/ISD42-B1-S1.AS1-sensitive.trc
--    scion-pki trc sign tmp/ISD42-B1-S1.pld.der AS1/regular-voting.{pem,key} --out tmp/ISD42-B1-S1.AS1-regular.trc
--    scion-pki trc sign tmp/ISD42-B1-S1.pld.der AS3/sensitive-voting.{pem,key} --out tmp/ISD42-B1-S1.AS3-sensitive.trc
--    scion-pki trc sign tmp/ISD42-B1-S1.pld.der AS3/regular-voting.{pem,key} --out tmp/ISD42-B1-S1.AS3-regular.trc
--
--    scion-pki trc combine tmp/ISD42-B1-S1.AS{1,3}-{sensitive,regular}.trc --payload tmp/ISD42-B1-S1.pld.der --out ISD42-B1-S1.trc
--    rm tmp -r
--
--    # Create CA key and certificate for issuing ASes
--    pushd AS1
--    scion-pki certificate create --profile=cp-ca <(echo '{"isd_as": "42-ffaa:1:1", "common_name": "42-ffaa:1:1 CA cert"}') cp-ca.pem cp-ca.key --ca cp-root.pem --ca-key cp-root.key
--    popd
--    pushd AS2
--    scion-pki certificate create --profile=cp-ca <(echo '{"isd_as": "42-ffaa:1:2", "common_name": "42-ffaa:1:2 CA cert"}') cp-ca.pem cp-ca.key --ca cp-root.pem --ca-key cp-root.key
--    popd
--
--    # Create AS key and certificate chains
--    scion-pki certificate create --profile=cp-as <(echo '{"isd_as": "42-ffaa:1:1", "common_name": "42-ffaa:1:1 AS cert"}') AS1/cp-as.pem AS1/cp-as.key --ca AS1/cp-ca.pem --ca-key AS1/cp-ca.key --bundle
--    scion-pki certificate create --profile=cp-as <(echo '{"isd_as": "42-ffaa:1:2", "common_name": "42-ffaa:1:2 AS cert"}') AS2/cp-as.pem AS2/cp-as.key --ca AS2/cp-ca.pem --ca-key AS2/cp-ca.key --bundle
--    scion-pki certificate create --profile=cp-as <(echo '{"isd_as": "42-ffaa:1:3", "common_name": "42-ffaa:1:3 AS cert"}') AS3/cp-as.pem AS3/cp-as.key --ca AS1/cp-ca.pem --ca-key AS1/cp-ca.key --bundle
--    scion-pki certificate create --profile=cp-as <(echo '{"isd_as": "42-ffaa:1:4", "common_name": "42-ffaa:1:4 AS cert"}') AS4/cp-as.pem AS4/cp-as.key --ca AS1/cp-ca.pem --ca-key AS1/cp-ca.key --bundle
--    scion-pki certificate create --profile=cp-as <(echo '{"isd_as": "42-ffaa:1:5", "common_name": "42-ffaa:1:5 AS cert"}') AS5/cp-as.pem AS5/cp-as.key --ca AS2/cp-ca.pem --ca-key AS2/cp-ca.key --bundle
--
--    for i in {1..5}
--    do
--      mkdir -p $out/AS$i
--      cp AS$i/cp-as.{key,pem} $out/AS$i
--    done
--
--    mv *.trc $out
--  '';
-   imports = hostId: [
-     ({
-       services.scion = {
++let
++  globalCfg = config.services.scion;
++  cfg = config.services.scion.scion-ip-gateway;
++  toml = pkgs.formats.toml { };
++  json = pkgs.formats.json { };
++  connectionDir = if globalCfg.stateless then "/run" else "/var/lib";
++  defaultConfig = {
++    tunnel = { };
++    gateway = {
++      traffic_policy_file = "${trafficConfigFile}";
++    };
++  };
++  defaultTrafficConfig = {
++    ASes = { };
++    ConfigVersion = 9001;
++  };
++  configFile = toml.generate "scion-ip-gateway.toml" (recursiveUpdate defaultConfig cfg.config);
++  trafficConfigFile = json.generate "scion-ip-gateway-traffic.json" (
++    recursiveUpdate defaultTrafficConfig cfg.trafficConfig
++  );
++in
++{
++  options.services.scion.scion-ip-gateway = {
++    enable = mkEnableOption "the scion-ip-gateway service";
++    config = mkOption {
++      default = { };
++      type = toml.type;
++      example = literalExpression ''
++        {
++          tunnel = {
++            src_ipv4 = "172.16.100.1";
++          };
++        }
++      '';
++      description = ''
++        scion-ip-gateway daemon configuration
++      '';
++    };
++    trafficConfig = mkOption {
++      default = { };
++      type = json.type;
++      example = literalExpression ''
++        {
++          ASes = {
++            "2-ffaa:0:b" = {
++              Nets = [
++                  "172.16.1.0/24"
++              ];
++            };
++          };
++          ConfigVersion = 9001;
++        }
++      '';
++      description = ''
++        scion-ip-gateway traffic configuration
++      '';
++    };
++  };
++  config = mkIf cfg.enable {
++    systemd.services.scion-ip-gateway = {
++      description = "SCION IP Gateway Service";
++      after = [
++        "network-online.target"
++        "scion-dispatcher.service"
++      ];
++      wants = [
++        "network-online.target"
++        "scion-dispatcher.service"
++      ];
++      wantedBy = [ "multi-user.target" ];
++      serviceConfig = {
++        Type = "simple";
++        Group = if (config.services.scion.scion-dispatcher.enable == true) then "scion" else null;
++        ExecStart = "${globalCfg.package}/bin/scion-ip-gateway --config ${configFile}";
++        DynamicUser = true;
++        AmbientCapabilities = [ "CAP_NET_ADMIN" ];
++        Restart = "on-failure";
++        KillMode = "control-group";
++        RemainAfterExit = false;
++      };
++    };
++  };
++}
+diff --git a/nixos/modules/services/networking/scion/scion.nix b/nixos/modules/services/networking/scion/scion.nix
+index efab97f7cd8d..0b26f24e7ed0 100644
+--- a/nixos/modules/services/networking/scion/scion.nix
++++ b/nixos/modules/services/networking/scion/scion.nix
+@@ -42,6 +42,7 @@ in
+       scion-daemon.enable = true;
+       scion-router.enable = true;
+       scion-control.enable = true;
++      scion-ip-gateway.enable = true;
+     };
+     assertions = [
+       { assertion = cfg.bypassBootstrapWarning == true;

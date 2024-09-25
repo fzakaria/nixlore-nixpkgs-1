@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefoxpwa: missing support for custom runtimes
-Date: Wed, 25 Sep 2024 14:13:10 +0000
-Message-ID: <344442.c2374212173@nixpkgs.nixlore.dev>
-In-Reply-To: <344442@nixpkgs.nixlore.dev>
-References: <344442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shellhub-agent: 0.16.0 -> 0.16.2
+Date: Wed, 25 Sep 2024 14:23:43 +0000
+Message-ID: <344422.r2328437216@nixpkgs.nixlore.dev>
+In-Reply-To: <344422@nixpkgs.nixlore.dev>
+References: <344422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344442#issuecomment-2374212173
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344422#pullrequestreview-2328437216
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no plan to extend support beyond the standard firefox package. At most I'll review a PR to make sure it doesn't break firefox, but otherwise someone else will need to do the work.
+Approved.
+
+Reviewed-by: otavio <otavio@users.noreply.github.com>

@@ -1,19 +1,15 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: "tom-wegener" <tom-wegener@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: update roshaen
-Date: Wed, 25 Sep 2024 06:13:35 +0000
-Message-ID: <343954.r2327168989@nixpkgs.nixlore.dev>
-In-Reply-To: <343954@nixpkgs.nixlore.dev>
-References: <343954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avro-c: 1.11.3 -> 1.12.0
+Date: Wed, 25 Sep 2024 07:00:05 +0000
+Message-ID: <344041.c2373203283@nixpkgs.nixlore.dev>
+In-Reply-To: <344041@nixpkgs.nixlore.dev>
+References: <344041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343954#pullrequestreview-2327168989
-X-GitHub-Login: Steinhagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344041#issuecomment-2373203283
+X-GitHub-Login: tom-wegener
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me.
-
-Reviewed-by: Steinhagen <Steinhagen@users.noreply.github.com>
+@lblasc how do we continue/merge this PR?

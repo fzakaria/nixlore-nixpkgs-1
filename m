@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] JDK updates and removals
-Date: Wed, 25 Sep 2024 23:19:16 +0000
-Message-ID: <344544.c2375435942@nixpkgs.nixlore.dev>
-In-Reply-To: <344544@nixpkgs.nixlore.dev>
-References: <344544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rPackages.{sf, terra, vapour}: fix builds on darwin
+Date: Wed, 25 Sep 2024 23:25:04 +0000
+Message-ID: <344498.c2375440726@nixpkgs.nixlore.dev>
+In-Reply-To: <344498@nixpkgs.nixlore.dev>
+References: <344498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344544#issuecomment-2375435942
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344498#issuecomment-2375440726
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not going to fix the nixpkgs-vet warning given that it would result in inconsistency with all the other Zulu versions (and the Zulu packaging pattern wouldn’t work with `pkgs/by-name` anyway). Not going to fix the formatting warning for similar reasons (consistency with the other versions is more important; if I deduplicate the expressions then I’ll format it then).
+I think you're fixing the issue in the wrong place, the problem is `PROJ`'s pkg-config configuration file. Pkg-config on linux is patched to ignore `Requires.private` (except for static building) as all those libraries are in the rpath, not sure why this isn't ignored here on darwin though. No idea who to ping here, pkg-config has no listed maintainers.

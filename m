@@ -1,17 +1,15 @@
-From: "justinlovinger" <justinlovinger@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rofimoji: 6.4.0 -> 6.5.0
-Date: Wed, 25 Sep 2024 20:44:51 +0000
-Message-ID: <342744.r2329502889@nixpkgs.nixlore.dev>
-In-Reply-To: <342744@nixpkgs.nixlore.dev>
-References: <342744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubetui: init at 1.5.3
+Date: Wed, 25 Sep 2024 22:28:35 +0000
+Message-ID: <342818.c2375378563@nixpkgs.nixlore.dev>
+In-Reply-To: <342818@nixpkgs.nixlore.dev>
+References: <342818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342744#pullrequestreview-2329502889
-X-GitHub-Login: justinlovinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342818#issuecomment-2375378563
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: justinlovinger <justinlovinger@users.noreply.github.com>
+@ofborg build kubetui

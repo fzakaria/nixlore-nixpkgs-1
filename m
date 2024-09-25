@@ -1,19 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "ProjectInitiative" <ProjectInitiative@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] open-webui: 0.3.21 -> 0.3.28
-Date: Wed, 25 Sep 2024 02:10:53 +0000
-Message-ID: <343205.r2326822171@nixpkgs.nixlore.dev>
-In-Reply-To: <343205@nixpkgs.nixlore.dev>
-References: <343205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsp-ai: init at 0.7.1
+Date: Wed, 25 Sep 2024 02:18:42 +0000
+Message-ID: <343184.c2372752186@nixpkgs.nixlore.dev>
+In-Reply-To: <343184@nixpkgs.nixlore.dev>
+References: <343184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343205#pullrequestreview-2326822171
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343184#issuecomment-2372752186
+X-GitHub-Login: ProjectInitiative
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @ProjectInitiative All build fails because of the wrong cargo vendor hash according to ofborg.
 
-If we batch up enough versions I guess we'll find a working one? :)
+@Bot-wxt1221 Lastest changes I just pushed show the following working for me locally.
+```
+nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"
+nix-build -A lsp-ai.src --check
+nix-build -A lsp-ai
+```
 
-Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
+If you have any additional checks I can run against, please let me know so I don't waste more reviewing time :)
+
+
+Furthermore, I see ofborg passthrough failed on darwin. I don't have a mac to test with, so not sure how to solve that problem.

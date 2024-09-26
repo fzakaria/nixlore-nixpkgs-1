@@ -1,55 +1,28 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `hardware.nvidia-container-toolkit.enable` doesn't work with Jetson devices
-Date: Thu, 26 Sep 2024 20:39:29 +0000
-Message-ID: <344729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.twilio: 9.3.1 -> 9.3.2
+Date: Thu, 26 Sep 2024 20:39:30 +0000
+Message-ID: <344707.r2332305911@nixpkgs.nixlore.dev>
+In-Reply-To: <344707@nixpkgs.nixlore.dev>
+References: <344707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344729
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344707#pullrequestreview-2332305911
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Approved.
 
-Doing something like `podman run --device=nvidia.com/gpu=all ubuntu` on a jetson device with `hardware.nvidia-container-toolkit.enable = true` does not successfully pass through the nvidia hardware to the container.
+Result of `nixpkgs-review pr 344707` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Enable `hardware.nvidia-container-toolkit.enable` for a nixos config targeting a jetson device
-2. Run a container with the nvidia gpu passed through (using `--device=nvidia.com/gpu=all`
-3. Notice that none of the char devices (such as `/dev/nvidiactl`) is available for usage in the container
+  6 packages built:
 
-### Expected behavior
-It just works (TM)
+- authentik
+- home-assistant-component-tests.twilio
+- python311Packages.twilio
+- python311Packages.twilio.dist
+- python312Packages.twilio
+- python312Packages.twilio.dist
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-In [jetpack-nixos](https://github.com/anduril/jetpack-nixos), `nvidia-ctk` is invoked with slightly different arguments that are tailored to work with jetson devices. IMO, this work should be integrated with the nvidia-container-toolkit module in order to get this working OOTB.
-
-### Notify maintainers
-
-@ereslibre
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-linux"`
- - host os: `Linux 5.10.120, NixOS, 24.05 (Uakari), 24.05.20240919.1dafd10`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - nixpkgs: `/nix/store/jjka9bivixcs2v7qmj89j35g71x6f322-source`
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/344729
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

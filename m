@@ -1,54 +1,136 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.cltk: modernize and fix build
-Date: Thu, 26 Sep 2024 21:46:10 +0000
-Message-ID: <344745@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.cltk: modernize and fix build
+Date: Thu, 26 Sep 2024 21:46:11 +0000
+Message-ID: <344745.patch.13bc6217b950@nixpkgs.nixlore.dev>
+In-Reply-To: <344745@nixpkgs.nixlore.dev>
+References: <344745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344745/commits/13bc6217b95036579018fb747a480f9f2921de94
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Currently failing on `master` with:
-```
- Checking runtime dependencies for cltk-1.3.0-py3-none-any.whl
-┃        >   - spacy==3.7.4 not satisfied by version 3.7.6
-```
-cc @kmein
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/cltk/default.nix           | 83 ++++++++++++-------
+ 1 file changed, 55 insertions(+), 28 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344745
-base-commit: aaf00645f1521259cf501280f63dd8dca5e50985
+diff --git a/pkgs/development/python-modules/cltk/default.nix b/pkgs/development/python-modules/cltk/default.nix
+index c1f88ddfa326..7635ace28648 100644
+--- a/pkgs/development/python-modules/cltk/default.nix
++++ b/pkgs/development/python-modules/cltk/default.nix
+@@ -1,31 +1,42 @@
+ {
+-  buildPythonPackage,
+   lib,
+-  fetchPypi,
+-  gitpython,
+-  gensim,
+-  tqdm,
+-  torch,
+-  stringcase,
+-  stanza,
+-  spacy,
+-  scipy,
+-  scikit-learn,
+-  requests,
+-  rapidfuzz,
+-  pyyaml,
+-  nltk,
+-  boltons,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
+   poetry-core,
++
++  # dependencies
++  boltons,
++  gensim,
++  gitpython,
+   greek-accentuation,
++  nltk,
++  pyyaml,
++  rapidfuzz,
++  requests,
++  scikit-learn,
++  scipy,
++  spacy,
++  stanza,
++  stringcase,
++  torch,
++  tqdm,
++
++  # tests
++  pytestCheckHook,
+ }:
+ buildPythonPackage rec {
+   pname = "cltk";
+-  format = "pyproject";
+   version = "1.3.0";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-jAxvToUIo333HSVQDYVyUBY3YP+m1RnlNGelcvktp6s=";
++
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "cltk";
++    repo = "cltk";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-/rdv96lnSGN+aJJmPSIan79zoXxnStokFEAjBtCLKy4=";
+   };
+ 
+   postPatch = ''
+@@ -36,13 +47,19 @@ buildPythonPackage rec {
+       --replace-fail 'boltons = "^21.0.0"' 'boltons = "^24.0.0"'
+   '';
+ 
+-  propagatedBuildInputs = [
+-    gitpython
+-    gensim
++  build-system = [ poetry-core ];
++
++  pythonRelaxDeps = [
++    "spacy"
++  ];
++
++  dependencies = [
+     boltons
++    gensim
++    gitpython
+     greek-accentuation
+-    pyyaml
+     nltk
++    pyyaml
+     rapidfuzz
+     requests
+     scikit-learn
+@@ -54,12 +71,22 @@ buildPythonPackage rec {
+     tqdm
+   ];
+ 
+-  nativeBuildInputs = [ poetry-core ];
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
++
++  # Most of tests fail as they require local files to be present and also internet access
++  doCheck = false;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Natural language processing (NLP) framework for pre-modern languages";
+     homepage = "https://cltk.org";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ kmein ];
++    changelog = "https://github.com/cltk/cltk/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ kmein ];
+   };
+ }

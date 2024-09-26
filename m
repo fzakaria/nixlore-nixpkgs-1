@@ -1,15 +1,26 @@
-From: "matt1432" <matt1432@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: spotifyd: maintainer needed
-Date: Thu, 26 Sep 2024 16:33:02 +0000
-Message-ID: <344198.c2377435327@nixpkgs.nixlore.dev>
-In-Reply-To: <344198@nixpkgs.nixlore.dev>
-References: <344198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frog-protocols: init at 0.01-unstable-2024-09-25
+Date: Thu, 26 Sep 2024 17:10:20 +0000
+Message-ID: <344515.rc1777465862@nixpkgs.nixlore.dev>
+In-Reply-To: <344515.rc1776065591@nixpkgs.nixlore.dev>
+References: <344515@nixpkgs.nixlore.dev> <344515.rc1776065591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344198#issuecomment-2377435327
-X-GitHub-Login: matt1432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344515#discussion_r1777465862
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added myself as maintainer for the module in my PR https://github.com/NixOS/nixpkgs/pull/342913
+> diff --git a/pkgs/by-name/fr/frog-protocols/package.nix b/pkgs/by-name/fr/frog-protocols/package.nix
+> @@ -0,0 +1,36 @@
+> +{
+> +  fetchFromGitHub,
+> +  lib,
+> +  meson,
+> +  ninja,
+> +  nix-update-script,
+
+We could always revert this on the next stable release (or omit it now). I'm just concerned about triggering a downgrade in a nixpkgs-update PR
+
+Minor nitpick though honestly

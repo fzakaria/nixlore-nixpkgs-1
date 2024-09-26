@@ -1,15 +1,17 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "honnip" <honnip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildDunePackage: allow overriding `stdenv`
-Date: Thu, 26 Sep 2024 08:26:05 +0000
-Message-ID: <342785.merged.1727339165@nixpkgs.nixlore.dev>
-In-Reply-To: <342785@nixpkgs.nixlore.dev>
-References: <342785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grim: adopt and refactor
+Date: Thu, 26 Sep 2024 10:32:19 +0000
+Message-ID: <342840.r2330802406@nixpkgs.nixlore.dev>
+In-Reply-To: <342840@nixpkgs.nixlore.dev>
+References: <342840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342785
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342840#pullrequestreview-2330802406
+X-GitHub-Login: honnip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c61754ed9bb59c1c27b025cd9374d9716b3e38df.
+Approved.
+
+Reviewed-by: honnip <honnip@users.noreply.github.com>

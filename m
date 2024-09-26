@@ -1,15 +1,18 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "leungbk" <leungbk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mapnik: make the geospatial team adopt the package
-Date: Thu, 26 Sep 2024 11:51:31 +0000
-Message-ID: <344613.merged.1727351491@nixpkgs.nixlore.dev>
-In-Reply-To: <344613@nixpkgs.nixlore.dev>
-References: <344613@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs: do not allow webkitgtk for now
+Date: Thu, 26 Sep 2024 11:52:54 +0000
+Message-ID: <344631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344613
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344631
+X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4cc84c0817311ec571c14768d28b3ae01fe6f82.
+An incompatibility with newer versions of webkit2gtk was revealed
+upstream (https://lists.gnu.org/archive/html/bug-gnu-emacs/2024-09/msg00695.html).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/344631
+base-commit: 1518039f12eef9565d75f1c2c86852983c74aa20

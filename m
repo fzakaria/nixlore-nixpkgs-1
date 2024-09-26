@@ -1,8 +1,8 @@
 From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.tokenizers: 0.19.1 -> 0.20.0
-Date: Thu, 26 Sep 2024 09:42:00 +0000
-Message-ID: <341649.closed.1727343720@nixpkgs.nixlore.dev>
+Date: Thu, 26 Sep 2024 09:42:02 +0000
+Message-ID: <341649.reopened.1727343722@nixpkgs.nixlore.dev>
 In-Reply-To: <341649@nixpkgs.nixlore.dev>
 References: <341649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

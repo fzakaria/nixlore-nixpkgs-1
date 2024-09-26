@@ -1,17 +1,27 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musicpod: 1.11.0 -> 1.12.0
-Date: Thu, 26 Sep 2024 14:27:16 +0000
-Message-ID: <344101.c2377135701@nixpkgs.nixlore.dev>
-In-Reply-To: <344101@nixpkgs.nixlore.dev>
-References: <344101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flclash: init at 0.8.62
+Date: Thu, 26 Sep 2024 14:29:02 +0000
+Message-ID: <344492.rc1777189411@nixpkgs.nixlore.dev>
+In-Reply-To: <344492.rc1777135151@nixpkgs.nixlore.dev>
+References: <344492@nixpkgs.nixlore.dev> <344492.rc1777135151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344101#issuecomment-2377135701
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344492#discussion_r1777189411
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![截图 2024-09-26 22-22-27](https://github.com/user-attachments/assets/b94df3ae-0acc-430d-957e-c90875108b24)
+> diff --git a/pkgs/by-name/fl/flclash/package.nix b/pkgs/by-name/fl/flclash/package.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +      rev = "refs/tags/v${version}";
+> +      hash = "sha256-6S4o3v78s2m90nJ8AdeFCl0hTolQD2a6D/UwStEovEw=";
+> +      fetchSubmodules = true;
+> +    }).overrideAttrs
+> +      (_: {
+> +        GIT_CONFIG_COUNT = 1;
+> +        GIT_CONFIG_KEY_0 = "url.https://github.com/.insteadOf";
+> +        GIT_CONFIG_VALUE_0 = "git@github.com:";
 
-Yep!  all works fine.
+Why switch to ssh. Just do the same thing as other package.

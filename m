@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qubes-vmm-xen: init at 4.19.0-5, qubes-seabios: init at 4.0.2
-Date: Thu, 26 Sep 2024 22:00:52 +0000
-Message-ID: <341429.c2378013492@nixpkgs.nixlore.dev>
-In-Reply-To: <341429@nixpkgs.nixlore.dev>
-References: <341429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgmoneta: 0.13.0 -> 0.14.0
+Date: Thu, 26 Sep 2024 22:35:59 +0000
+Message-ID: <341538.merged.1727390159@nixpkgs.nixlore.dev>
+In-Reply-To: <341538@nixpkgs.nixlore.dev>
+References: <341538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341429#issuecomment-2378013492
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341538
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The label works!
+Merged into master as b6f81fab2d85d6883287c9dd93eacdab9e477075.

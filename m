@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nextcloud30: init at 30.0.0; nextcloud30Packages: init
-Date: Wed, 25 Sep 2024 20:44:03 +0000
-Message-ID: <342521.c2375220751@nixpkgs.nixlore.dev>
-In-Reply-To: <342521@nixpkgs.nixlore.dev>
-References: <342521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages_{10*,11*}: warn about upcoming removal
+Date: Thu, 26 Sep 2024 00:20:24 +0000
+Message-ID: <342112.c2375492057@nixpkgs.nixlore.dev>
+In-Reply-To: <342112@nixpkgs.nixlore.dev>
+References: <342112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342521#issuecomment-2375220751
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342112#issuecomment-2375492057
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> WIll take another look today.
-
-Sorry, will take me until tomorrow.
+Hopefully this should work. If it does I think this should be ready to merge, although my TensorFlow question in https://github.com/NixOS/nixpkgs/pull/342112#issuecomment-2371529789 is still relevant.

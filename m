@@ -1,52 +1,95 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openvswitch: remove kernel, add tests
-Date: Thu, 26 Sep 2024 13:28:14 +0000
-Message-ID: <344653@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openvswitch: remove legacy kernel module building
+Date: Thu, 26 Sep 2024 13:28:15 +0000
+Message-ID: <344653.patch.666014dbf92c@nixpkgs.nixlore.dev>
+In-Reply-To: <344653@nixpkgs.nixlore.dev>
+References: <344653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344653/commits/666014dbf92c1a5d07e1eb0dce0be0852fab62be
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- **openvswitch: remove legacy kernel module building**
- As of Linux 3.3 the openvswitch kernel module is part of the mainline kernel.
-
-- **openvswitch: init simple bridge test and add incus test**
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+As of Linux 3.3 the openvswitch kernel module is part of the mainline
+kernel.
 ---
+ pkgs/by-name/op/openvswitch/package.nix | 36 +++++++++++--------------
+ 1 file changed, 15 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344653
-base-commit: d860680e32525cc72bff6c00512d0dae2ebe37de
+diff --git a/pkgs/by-name/op/openvswitch/package.nix b/pkgs/by-name/op/openvswitch/package.nix
+index 4502031120c0..3db85c0036a3 100644
+--- a/pkgs/by-name/op/openvswitch/package.nix
++++ b/pkgs/by-name/op/openvswitch/package.nix
+@@ -1,40 +1,37 @@
+ {
++  withDPDK ? false,
++
+   lib,
+   stdenv,
+-  fetchFromGitHub,
++
+   autoconf,
+   automake,
++  dpdk,
++  fetchFromGitHub,
+   installShellFiles,
+   iproute2,
+-  kernel ? null,
+   libcap_ng,
++  libpcap,
+   libtool,
++  makeWrapper,
+   nix-update-script,
++  nixosTests,
++  numactl,
+   openssl,
+   perl,
+   pkg-config,
+   procps,
+   python3,
+-  tcpdump,
+   sphinxHook,
++  tcpdump,
+   util-linux,
+   which,
+-  makeWrapper,
+-  withDPDK ? false,
+-  dpdk,
+-  numactl,
+-  libpcap,
+ }:
+ 
+-let
+-  _kernel = kernel;
+-in
+ stdenv.mkDerivation rec {
+   pname = if withDPDK then "openvswitch-dpdk" else "openvswitch";
+   version = "3.4.0";
+ 
+-  kernel = lib.optional (_kernel != null) _kernel.dev;
+-
+   src = fetchFromGitHub {
+     owner = "openvswitch";
+     repo = "ovs";
+@@ -84,14 +81,11 @@ stdenv.mkDerivation rec {
+ 
+   preConfigure = "./boot.sh";
+ 
+-  configureFlags =
+-    [
+-      "--localstatedir=/var"
+-      "--sharedstatedir=/var"
+-      "--sbindir=$(out)/bin"
+-    ]
+-    ++ (lib.optionals (_kernel != null) [ "--with-linux" ])
+-    ++ (lib.optionals withDPDK [ "--with-dpdk=shared" ]);
++  configureFlags = [
++    "--localstatedir=/var"
++    "--sharedstatedir=/var"
++    "--sbindir=$(out)/bin"
++  ] ++ (lib.optionals withDPDK [ "--with-dpdk=shared" ]);
+ 
+   # Leave /var out of this!
+   installFlags = [

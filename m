@@ -1,66 +1,65 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] docify: init at 1.0.0
-Date: Thu, 26 Sep 2024 19:22:19 +0000
-Message-ID: <344717.patch.c7b43733ae3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] basedpyright: unvendor docify
+Date: Thu, 26 Sep 2024 19:22:20 +0000
+Message-ID: <344717.patch.29a7153a59dd@nixpkgs.nixlore.dev>
 In-Reply-To: <344717@nixpkgs.nixlore.dev>
 References: <344717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344717/commits/c7b43733ae3f5d8d68371585e9ce29f5be9894a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344717/commits/29a7153a59dd0522522a24454958b4309084b06c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/do/docify/package.nix | 41 ++++++++++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
- create mode 100644 pkgs/by-name/do/docify/package.nix
+ pkgs/by-name/ba/basedpyright/package.nix | 22 +++-------------------
+ 1 file changed, 3 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/by-name/do/docify/package.nix b/pkgs/by-name/do/docify/package.nix
-new file mode 100644
-index 000000000000..5d9991752c4c
---- /dev/null
-+++ b/pkgs/by-name/do/docify/package.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "docify";
-+  version = "1.0.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "AThePeanut4";
-+    repo = "docify";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-pt35Kw0kaZsIGTutXPhjdp8czGtWrSUFWMV3NyFQ/NM=";
-+  };
-+
-+  build-system = with python3Packages; [
-+    pdm-backend
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    libcst
-+    tqdm
-+  ];
-+
-+  pythonImportsCheck = [ "docify" ];
-+
-+  # upstream has no tests
-+  doCheck = false;
-+
-+  meta = {
-+    changelog = "https://github.com/AThePeanut4/docify/releases/tag/v${version}";
-+    description = "Script to add docstrings to Python type stubs using reflection";
-+    homepage = "https://github.com/AThePeanut4/docify";
-+    license = lib.licenses.mit;
-+    mainProgram = "docify";
-+    maintainers = with lib.maintainers; [ dotlambda ];
-+  };
-+}
+diff --git a/pkgs/by-name/ba/basedpyright/package.nix b/pkgs/by-name/ba/basedpyright/package.nix
+index 9ef5ebab3be5..97cc7be20293 100644
+--- a/pkgs/by-name/ba/basedpyright/package.nix
++++ b/pkgs/by-name/ba/basedpyright/package.nix
+@@ -4,6 +4,7 @@
+   runCommand,
+   buildNpmPackage,
+   stdenvNoCC,
++  docify,
+   testers,
+   writeText,
+   jq,
+@@ -61,32 +62,15 @@ let
+     '';
+   };
+ 
+-  docify = python3.pkgs.buildPythonApplication {
+-    pname = "docify";
+-    version = "unstable";
+-    format = "pyproject";
+-    src = fetchFromGitHub {
+-      owner = "AThePeanut4";
+-      repo = "docify";
+-      rev = "7380a6faa6d1e8a3dc790a00254e6d77f84cbd91";
+-      hash = "sha256-BPR1rc/JzdBweiWmdHxgardDDrJZVWkUIF3ZEmEYf/A=";
+-    };
+-    buildInputs = [ python3.pkgs.setuptools ];
+-    propagatedBuildInputs = [
+-      python3.pkgs.libcst
+-      python3.pkgs.tqdm
+-    ];
+-  };
+-
+   docstubs = stdenvNoCC.mkDerivation {
+     name = "docstubs";
+     inherit src;
+-    buildInputs = [ docify ];
++    nativeBuildInputs = [ docify ];
+ 
+     installPhase = ''
+       runHook preInstall
+       cp -r packages/pyright-internal/typeshed-fallback docstubs
+-      ${docify}/bin/docify docstubs/stdlib --builtins-only --in-place
++      docify docstubs/stdlib --builtins-only --in-place
+       cp -rv docstubs "$out"
+       runHook postInstall
+     '';

@@ -1,55 +1,161 @@
-From: "priegger" <priegger@users.noreply.github.com>
+From: "Philipp Riegger" <philipp@riegger.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] teamspeak_client: update pluginsdk
-Date: Thu, 26 Sep 2024 09:12:14 +0000
-Message-ID: <344608@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] teamspeak_{client,server}: move distribution note
+Date: Thu, 26 Sep 2024 09:12:15 +0000
+Message-ID: <344608.patch.8b13497049e1@nixpkgs.nixlore.dev>
+In-Reply-To: <344608@nixpkgs.nixlore.dev>
+References: <344608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344608/commits/8b13497049e13643c06d8106c4ce07a8e1af2663
 X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The old url was not reachable for me. This replaces it with the current version from teamspeak.com and updates the package for it.
-
-In addition:
-* move distribution permit email to a separate txt file
-* reformat file using nixfmt
-
-Fixes https://github.com/NixOS/nixpkgs/issues/344885
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Move the distribution permit to a separate file to prevent mangling by
+formatters.
 ---
+ .../instant-messengers/teamspeak/client.nix   | 36 +------------------
+ .../teamspeak/distribution-permit.txt         | 32 +++++++++++++++++
+ .../instant-messengers/teamspeak/server.nix   | 36 +------------------
+ 3 files changed, 34 insertions(+), 70 deletions(-)
+ create mode 100644 pkgs/applications/networking/instant-messengers/teamspeak/distribution-permit.txt
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344608
-base-commit: 27e30d177e57d912d614c88c622dcfdb2e6e6515
+diff --git a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
+index 53f4338ac4d8..801cedbacc04 100644
+--- a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
++++ b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
+@@ -110,6 +110,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://teamspeak.com/";
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     license = {
++      # See distribution-permit.txt for a confirmation that nixpkgs is allowed to distribute TeamSpeak.
+       fullName = "Teamspeak client license";
+       url = "https://www.teamspeak.com/en/privacy-and-terms/";
+       free = false;
+@@ -119,38 +120,3 @@ stdenv.mkDerivation rec {
+     platforms = [ "x86_64-linux" ];
+   };
+ }
+-
+-/*
+-License issues:
+-Date: Mon, 10 Dec 2007 19:55:16 -0500
+-From: TeamSpeak Sales <sales@tritoncia.com>
+-To: 'Marc Weber' <marco-oweber@gmx.de>
+-Subject: RE: teamspeak on nix?
+-
+-Yes, that would be fine.  As long as you are not renting servers or selling
+-TeamSpeak then you are more than welcome to distribute it.
+-
+-Thank you,
+-
+-TeamSpeak Sales Team
+-________________________________
+-e-Mail: sales@tritoncia.com
+-TeamSpeak: http://www.TeamSpeak.com
+-Account Login: https://sales.TritonCIA.com/users
+-
+-
+-
+------Original Message-----
+-From: Marc Weber [mailto:marco-oweber@gmx.de]
+-Sent: Monday, December 10, 2007 5:03 PM
+-To: sales@tritoncia.com
+-Subject: teamspeak on nix?
+-
+-Hello,
+-
+-nix is very young software distribution system (http://nix.cs.uu.nl/)
+-I'd like to ask wether you permit us to add teamspeak (server/ client?)
+-
+-Sincerly
+-Marc Weber (small nix contributor)
+-*/
+diff --git a/pkgs/applications/networking/instant-messengers/teamspeak/distribution-permit.txt b/pkgs/applications/networking/instant-messengers/teamspeak/distribution-permit.txt
+new file mode 100644
+index 000000000000..e053d470b316
+--- /dev/null
++++ b/pkgs/applications/networking/instant-messengers/teamspeak/distribution-permit.txt
+@@ -0,0 +1,32 @@
++License issues:
++Date: Mon, 10 Dec 2007 19:55:16 -0500
++From: TeamSpeak Sales <sales@tritoncia.com>
++To: 'Marc Weber' <marco-oweber@gmx.de>
++Subject: RE: teamspeak on nix?
++
++Yes, that would be fine.  As long as you are not renting servers or selling
++TeamSpeak then you are more than welcome to distribute it.
++
++Thank you,
++
++TeamSpeak Sales Team
++________________________________
++e-Mail: sales@tritoncia.com
++TeamSpeak: http://www.TeamSpeak.com
++Account Login: https://sales.TritonCIA.com/users
++
++
++
++-----Original Message-----
++From: Marc Weber [mailto:marco-oweber@gmx.de]
++Sent: Monday, December 10, 2007 5:03 PM
++To: sales@tritoncia.com
++Subject: teamspeak on nix?
++
++Hello,
++
++nix is very young software distribution system (http://nix.cs.uu.nl/)
++I'd like to ask wether you permit us to add teamspeak (server/ client?)
++
++Sincerly
++Marc Weber (small nix contributor)
+diff --git a/pkgs/applications/networking/instant-messengers/teamspeak/server.nix b/pkgs/applications/networking/instant-messengers/teamspeak/server.nix
+index f77da2638c3d..d1be4c251fc7 100644
+--- a/pkgs/applications/networking/instant-messengers/teamspeak/server.nix
++++ b/pkgs/applications/networking/instant-messengers/teamspeak/server.nix
+@@ -59,43 +59,9 @@ in stdenv.mkDerivation rec {
+     description = "TeamSpeak voice communication server";
+     homepage = "https://teamspeak.com/";
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    # See distribution-permit.txt for a confirmation that nixpkgs is allowed to distribute TeamSpeak.
+     license = licenses.unfreeRedistributable;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ arobyn gerschtli ];
+   };
+ }
+-
+-/*
+-License issues:
+-Date: Mon, 10 Dec 2007 19:55:16 -0500
+-From: TeamSpeak Sales <sales@tritoncia.com>
+-To: 'Marc Weber' <marco-oweber@gmx.de>
+-Subject: RE: teamspeak on nix?
+-
+-Yes, that would be fine.  As long as you are not renting servers or selling
+-TeamSpeak then you are more than welcome to distribute it.
+-
+-Thank you,
+-
+-TeamSpeak Sales Team
+-________________________________
+-e-Mail: sales@tritoncia.com
+-TeamSpeak: http://www.TeamSpeak.com
+-Account Login: https://sales.TritonCIA.com/users
+-
+-
+-
+------Original Message-----
+-From: Marc Weber [mailto:marco-oweber@gmx.de]
+-Sent: Monday, December 10, 2007 5:03 PM
+-To: sales@tritoncia.com
+-Subject: teamspeak on nix?
+-
+-Hello,
+-
+-nix is very young software distribution system (http://nix.cs.uu.nl/)
+-I'd like to ask wether you permit us to add teamspeak (server/ client?)
+-
+-Sincerly
+-Marc Weber (small nix contributor)
+-*/

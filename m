@@ -1,79 +1,51 @@
-From: "ocfox" <i@ocfox.me>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] datafusion-cli: 33.0.0 -> 42.0.0
+Subject: [PATCH 0/1] nixos/clash-verge: add serviceMode; delete tunMode
 Date: Thu, 26 Sep 2024 13:40:54 +0000
-Message-ID: <344658.patch.893117bbd581@nixpkgs.nixlore.dev>
-In-Reply-To: <344658@nixpkgs.nixlore.dev>
-References: <344658@nixpkgs.nixlore.dev>
+Message-ID: <344659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344658/commits/893117bbd58163d68b4f0bdfbe0a47f1b11408ec
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344659
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog readed by ocfox <i@ocfox.me>
----
- pkgs/development/misc/datafusion/default.nix | 32 ++++++++++++--------
- 1 file changed, 20 insertions(+), 12 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/misc/datafusion/default.nix b/pkgs/development/misc/datafusion/default.nix
-index 78b8023c5f6d..87e1e845595f 100644
---- a/pkgs/development/misc/datafusion/default.nix
-+++ b/pkgs/development/misc/datafusion/default.nix
-@@ -1,35 +1,43 @@
--{ lib
--, rustPlatform
--, fetchFromGitHub
--, stdenv
--, darwin
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  stdenv,
-+  darwin,
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "datafusion-cli";
--  version = "33.0.0";
-+  version = "42.0.0";
- 
-   src = fetchFromGitHub {
-     name = "datafusion-cli-source";
-     owner = "apache";
-     repo = "arrow-datafusion";
-     rev = version;
--    sha256 = "sha256-ywyzvk50Fr9TSaCrqd14lSi1PJ9ggA1YQ/X0aFGFk1M=";
-+    sha256 = "sha256-d8DR9I+6ddl5h8WSYBM3UyLUhZe+ICsTfraQkBouMYY=";
-   };
- 
-   sourceRoot = "${src.name}/datafusion-cli";
- 
--  cargoHash = "sha256-0a/O9nNi3JLufQxG+5EgCXtV0y03X7R6UY+f/tVGB90=";
-+  cargoHash = "sha256-/ofwZI+v0zoszq5zAQRCyqeVrF/ozS8mHHpPdaklhaE=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.Security
-   ];
- 
-   checkFlags = [
--    # fails even outside the Nix sandbox
--    "--skip=object_storage::tests::s3_region_validation"
--    # broken
--    "--skip=exec::tests::create_object_store_table_gcs"
-+    # Some tests not found fake path
-+    "--skip=catalog::tests::query_gs_location_test"
-+    "--skip=catalog::tests::query_http_location_test"
-+    "--skip=catalog::tests::query_s3_location_test"
-+    "--skip=exec::tests::copy_to_external_object_store_test"
-+    "--skip=exec::tests::copy_to_object_store_table_s3"
-+    "--skip=exec::tests::create_object_store_table_cos"
-+    "--skip=exec::tests::create_object_store_table_http"
-+    "--skip=exec::tests::create_object_store_table_oss"
-+    "--skip=exec::tests::create_object_store_table_s3"
-+    "--skip=tests::test_parquet_metadata_works_with_strings"
-   ];
- 
-   meta = with lib; {
+Old PR doesn't response for so long and have merge conflict.
+
+Introduce in https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v1.7.2
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/344659
+base-commit: f5a27bfa74ea50887e566b47b2016dd72caebcec

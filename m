@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/89] python312Packages.mypy-boto3-organizations: 1.35.20 -> 1.35.28
-Date: Thu, 26 Sep 2024 17:46:53 +0000
-Message-ID: <344699.patch.44066a3b4999@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/89] python312Packages.mypy-boto3-quicksight: 1.35.23 -> 1.35.29
+Date: Thu, 26 Sep 2024 17:46:54 +0000
+Message-ID: <344699.patch.d19a060dcac8@nixpkgs.nixlore.dev>
 In-Reply-To: <344699@nixpkgs.nixlore.dev>
 References: <344699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344699/commits/44066a3b499995c429f220eac620b076e39b37e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344699/commits/d19a060dcac8e905f96ce620bd6a987ab329d012
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index ecc076b341d8..75ed782af234 100644
+index 75ed782af234..dc12ea0547de 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -986,8 +986,8 @@ rec {
-       "sha256-qyUZN9Gz8Q6TBDg1LW+M58TLwDlmqJ9aCr4021LbSL0=";
+@@ -1074,8 +1074,8 @@ rec {
+       "sha256-mtpp+ro3b7tOrN4TrWr8BjLzaPo264ty8Sng6wtciMs=";
  
-   mypy-boto3-organizations =
--    buildMypyBoto3Package "organizations" "1.35.20"
--      "sha256-SqZDiV8VrLmcdW+cO7LjCFipeJtPlL04uXx58UDgsg0=";
-+    buildMypyBoto3Package "organizations" "1.35.28"
-+      "sha256-lT/74MV0ZKA1rBoHOuZBM0uAf4/aOQ2V5AMxzGY5RFM=";
+   mypy-boto3-quicksight =
+-    buildMypyBoto3Package "quicksight" "1.35.23"
+-      "sha256-ljk8uB17CDpGT9TIAncsrZBGbI9UrPAPU3HQ9Cz2zYE=";
++    buildMypyBoto3Package "quicksight" "1.35.29"
++      "sha256-CzKgkJToddpBtTnmVJCc+jbAeAxQVC1h++UMrXjiry0=";
  
-   mypy-boto3-osis =
-     buildMypyBoto3Package "osis" "1.35.0"
+   mypy-boto3-ram =
+     buildMypyBoto3Package "ram" "1.35.0"

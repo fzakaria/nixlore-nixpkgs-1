@@ -1,31 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "alexandru0-dev" <alexandru0-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresql: some improvements to the derivation
-Date: Thu, 26 Sep 2024 10:01:14 +0000
-Message-ID: <344051.rc1776761671@nixpkgs.nixlore.dev>
-In-Reply-To: <344051.rc1776599540@nixpkgs.nixlore.dev>
-References: <344051@nixpkgs.nixlore.dev> <344051.rc1776599540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aerospace: init at 0.14.2-Beta
+Date: Thu, 26 Sep 2024 10:01:42 +0000
+Message-ID: <344015.c2376502866@nixpkgs.nixlore.dev>
+In-Reply-To: <344015@nixpkgs.nixlore.dev>
+References: <344015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344051#discussion_r1776761671
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344015#issuecomment-2376502866
+X-GitHub-Login: alexandru0-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-> @@ -102,16 +98,17 @@ let
-> [...]
->        ++ lib.optionals zstdEnabled [ zstd ]
-> -      ++ lib.optionals systemdSupport' [ systemdLibs ]
-> +      ++ lib.optionals systemdSupport [ systemdLibs ]
->        ++ lib.optionals pythonSupport [ python3 ]
->        ++ lib.optionals gssSupport [ libkrb5 ]
->        ++ lib.optionals stdenv'.hostPlatform.isLinux [ linux-pam ]
-> -      ++ lib.optionals (!stdenv'.hostPlatform.isDarwin) [ libossp_uuid ];
-> +      ++ lib.optionals (!stdenv'.hostPlatform.isDarwin) [ e2fsprogs ];
+@wattmto thxx, just rebased
+tho I need to "fix" the updateScript bc as of now `gitUpdater` is incapable of recognizing to update the `ghVersion` var and fails
+this can be solved using `Beta` (allowing uppercase in the version) instead of trying to force it lowercase
+any guidance?
 
-> Can you explain why both libossp_uuid & e2fsprogs are needed?
-
-libossp_uuid is removed, but you mean `libuuid` (further up) and `e2fsprogs`, I guess.
-
-I'll need to look into that again, I am as confused as you are right now ;)
+EDIT: the build is broken right now as the fetcher has been switched from zip to github

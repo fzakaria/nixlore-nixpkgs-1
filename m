@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "humemm" <humemm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devbox: 0.12.0 -> 0.13.0
-Date: Thu, 26 Sep 2024 16:10:41 +0000
-Message-ID: <343377.c2377390730@nixpkgs.nixlore.dev>
-In-Reply-To: <343377@nixpkgs.nixlore.dev>
-References: <343377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] playwright-test 1.47.0 -> 1.47.2 plus update script
+Date: Thu, 26 Sep 2024 17:42:46 +0000
+Message-ID: <343383.closed.1727372566@nixpkgs.nixlore.dev>
+In-Reply-To: <343383@nixpkgs.nixlore.dev>
+References: <343383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343377#issuecomment-2377390730
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343383
+X-GitHub-Login: humemm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4616
+Closed without merging.

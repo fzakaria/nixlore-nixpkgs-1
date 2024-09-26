@@ -1,24 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: 0.40.0 -> 0.41.1
-Date: Thu, 26 Sep 2024 17:58:02 +0000
-Message-ID: <343360.c2377599081@nixpkgs.nixlore.dev>
-In-Reply-To: <343360@nixpkgs.nixlore.dev>
-References: <343360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slackdump: init at 2.5.11
+Date: Thu, 26 Sep 2024 18:19:07 +0000
+Message-ID: <343156.c2377636920@nixpkgs.nixlore.dev>
+In-Reply-To: <343156@nixpkgs.nixlore.dev>
+References: <343156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343360#issuecomment-2377599081
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343156#issuecomment-2377636920
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+> I wonder why ofborg fails.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-343360-to-release-24.05 origin/release-24.05
-cd .worktree/backport-343360-to-release-24.05
-git switch --create backport-343360-to-release-24.05
-git cherry-pick -x 1bbe1fee60c10d628efbc639783197d1020c5463
-```
+Test failures on Darwin: `TestSession_saveUserCache` and `TestSession_GetUsers`. Both fail with `exec: "ioreg": executable file not found in $PATH`. `ioreg` is a Darwin system command to get a list of all the hardware devices. [man 8 ioreg](https://www.manpagez.com/man/8/ioreg/)
+
+I would disable these tests on Darwin.

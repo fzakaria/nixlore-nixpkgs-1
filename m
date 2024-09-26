@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.twitchapi: 4.2.1 -> 4.3.1
-Date: Thu, 26 Sep 2024 18:31:12 +0000
-Message-ID: <342914.merged.1727375472@nixpkgs.nixlore.dev>
-In-Reply-To: <342914@nixpkgs.nixlore.dev>
-References: <342914@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_webkitgtk:_2.44.3_=E2=86=92_2.46.0?=
+Date: Thu, 26 Sep 2024 18:46:58 +0000
+Message-ID: <342812.r2332100120@nixpkgs.nixlore.dev>
+In-Reply-To: <342812@nixpkgs.nixlore.dev>
+References: <342812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342914
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342812#pullrequestreview-2332100120
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 396ea4dc88db49c377848897c837e88834335f40.
+Approved.
+
+NEWS and diff look good to me.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>

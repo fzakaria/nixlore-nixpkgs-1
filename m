@@ -1,39 +1,38 @@
-From: "Andrew Kvalheim" <andrew@kvalhe.im>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/89] input-remapper: correct icon path
-Date: Thu, 26 Sep 2024 17:47:11 +0000
-Message-ID: <344699.patch.09f924700f9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/89] ollama: 0.3.11 -> 0.3.12
+Date: Thu, 26 Sep 2024 17:47:12 +0000
+Message-ID: <344699.patch.a4676ca1929b@nixpkgs.nixlore.dev>
 In-Reply-To: <344699@nixpkgs.nixlore.dev>
 References: <344699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344699/commits/09f924700f9d94f1981b66b65f19545f55b85087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344699/commits/a4676ca1929b6fbf99088726fac2fc22743dc052
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/inputmethods/input-remapper/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/ol/ollama/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/inputmethods/input-remapper/default.nix b/pkgs/tools/inputmethods/input-remapper/default.nix
-index cded6d4b9af4..8431baa1526b 100644
---- a/pkgs/tools/inputmethods/input-remapper/default.nix
-+++ b/pkgs/tools/inputmethods/input-remapper/default.nix
-@@ -121,6 +121,8 @@ in
-       --replace-fail 'RUN+="/bin/input-remapper-control' "RUN+=\"$out/bin/input-remapper-control"
-     substituteInPlace data/input-remapper.service \
-       --replace-fail 'ExecStart=/usr/bin/input-remapper-service' "ExecStart=$out/bin/input-remapper-service"
-+    substituteInPlace data/input-remapper-*.desktop \
-+      --replace-fail 'Icon=/usr/share/input-remapper/input-remapper.svg' 'Icon=input-remapper.svg'
+diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+index ababb3f68a70..86d8a0dd0139 100644
+--- a/pkgs/by-name/ol/ollama/package.nix
++++ b/pkgs/by-name/ol/ollama/package.nix
+@@ -40,13 +40,13 @@ assert builtins.elem acceleration [
+ let
+   pname = "ollama";
+   # don't forget to invalidate all hashes each update
+-  version = "0.3.11";
++  version = "0.3.12";
  
-     install -m644 -D -t $out/share/applications/ data/*.desktop
-     install -m644 -D -t $out/share/polkit-1/actions/ data/input-remapper.policy
-@@ -128,6 +130,7 @@ in
-     install -m644 -D data/input-remapper.service $out/lib/systemd/system/input-remapper.service
-     install -m644 -D data/input-remapper.policy $out/share/polkit-1/actions/input-remapper.policy
-     install -m644 -D data/inputremapper.Control.conf $out/etc/dbus-1/system.d/inputremapper.Control.conf
-+    install -m644 -D data/input-remapper.svg $out/share/icons/hicolor/scalable/apps/input-remapper.svg
-     install -m644 -D -t $out/usr/share/input-remapper/ data/*
+   src = fetchFromGitHub {
+     owner = "ollama";
+     repo = "ollama";
+     rev = "v${version}";
+-    hash = "sha256-YYrNrlXL6ytLfnrvSHybi0va0lvgVNuIRP+IFE5XZX8=";
++    hash = "sha256-K1FYXEP0bTZa8M+V4/SxI+Q+LWs2rsAMZ/ETJCaO7P8=";
+     fetchSubmodules = true;
+   };
  
-     # Only install input-remapper prefixed binaries, we don't care about deprecated key-mapper ones

@@ -1,15 +1,18 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] datafusion-cli: 33.0.0 -> 42.0.0
-Date: Thu, 26 Sep 2024 16:21:38 +0000
-Message-ID: <344658.merged.1727367698@nixpkgs.nixlore.dev>
-In-Reply-To: <344658@nixpkgs.nixlore.dev>
-References: <344658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux: allow building with ld.lld (for LTO)
+Date: Thu, 26 Sep 2024 16:21:57 +0000
+Message-ID: <344665.c2377414708@nixpkgs.nixlore.dev>
+In-Reply-To: <344665@nixpkgs.nixlore.dev>
+References: <344665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344658
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344665#issuecomment-2377414708
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f366dad70bca0af4dac8fa319944270517e6ba3c.
+Full build failure log is here: 
+[build-failure.log.gz](https://github.com/user-attachments/files/17152330/build-failure.log.gz)
+
+I'm not quite sure what is failing. Will continue looking into it.

@@ -1,17 +1,15 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caido: 0.40 -> 0.41
-Date: Thu, 26 Sep 2024 09:00:10 +0000
-Message-ID: <344501.c2376366287@nixpkgs.nixlore.dev>
-In-Reply-To: <344501@nixpkgs.nixlore.dev>
-References: <344501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicedb: 1.35.3 -> 1.36.2
+Date: Thu, 26 Sep 2024 09:00:23 +0000
+Message-ID: <344124.merged.1727341223@nixpkgs.nixlore.dev>
+In-Reply-To: <344124@nixpkgs.nixlore.dev>
+References: <344124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344501#issuecomment-2376366287
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344124
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Sytten @D3vil0p3r backport failed, you will need to create PR manually ( if you still wish to back port it ) . feel free to tag me
-
-Thank you, November is near (24.11 release), so I think I would avoid to create a dedicated PR for backporting.
+Merged into master as b3d61d912573ba2eb1eb79c40ce6b5d7d08f010e.

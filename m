@@ -1,30 +1,47 @@
-From: "h7x4" <h7x4@nani.wtf>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] terramate: add meta.changelog
-Date: Thu, 26 Sep 2024 06:44:38 +0000
-Message-ID: <344589.patch.678f3a73b91c@nixpkgs.nixlore.dev>
-In-Reply-To: <344589@nixpkgs.nixlore.dev>
-References: <344589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.154.1 -> 0.154.2
+Date: Thu, 26 Sep 2024 06:45:32 +0000
+Message-ID: <344583.c2376069567@nixpkgs.nixlore.dev>
+In-Reply-To: <344583@nixpkgs.nixlore.dev>
+References: <344583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344589/commits/678f3a73b91c9d770489a8c55b93fd016dafaeb4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344583#issuecomment-2376069567
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/terramate/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/tools/misc/terramate/default.nix b/pkgs/development/tools/misc/terramate/default.nix
-index ba375cad8e63..5d2be8f5a4c8 100644
---- a/pkgs/development/tools/misc/terramate/default.nix
-+++ b/pkgs/development/tools/misc/terramate/default.nix
-@@ -28,6 +28,7 @@ buildGoModule rec {
-   meta = with lib; {
-     description = "Adds code generation, stacks, orchestration, change detection, data sharing and more to Terraform";
-     homepage = "https://github.com/terramate-io/terramate";
-+    changelog = "https://github.com/terramate-io/terramate/releases/tag/v${version}";
-     license = licenses.mpl20;
-     maintainers = with maintainers; [ dit7ya ];
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 344583`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zed-editor
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zed-editor
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- zed-editor
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- zed-editor

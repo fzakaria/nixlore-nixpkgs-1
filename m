@@ -1,27 +1,27 @@
 From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] edex-ui: init to 2.2.8
-Date: Thu, 26 Sep 2024 13:55:55 +0000
-Message-ID: <344553.rc1777131173@nixpkgs.nixlore.dev>
-In-Reply-To: <344553.patch.77adf02c8929@nixpkgs.nixlore.dev>
-References: <344553@nixpkgs.nixlore.dev> <344553.patch.77adf02c8929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flclash: init at 0.8.62
+Date: Thu, 26 Sep 2024 13:58:13 +0000
+Message-ID: <344492.rc1777135151@nixpkgs.nixlore.dev>
+In-Reply-To: <344492.patch.4ba3432c65c7@nixpkgs.nixlore.dev>
+References: <344492@nixpkgs.nixlore.dev> <344492.patch.4ba3432c65c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344553#discussion_r1777131173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344492#discussion_r1777135151
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ed/edex-ui/package.nix b/pkgs/by-name/ed/edex-ui/package.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/by-name/fl/flclash/package.nix b/pkgs/by-name/fl/flclash/package.nix
+> @@ -0,0 +1,95 @@
 > [...]
-> +    install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/512x512/apps/${pname}.png \
-> +      $out/share/icons/hicolor/512x512/apps/${pname}.png
-> +    substituteInPlace $out/share/applications/${pname}.desktop \
-> +      --replace 'Exec=AppRun' 'Exec=${pname} %U'
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "A cross-platform, customizable science fiction terminal emulator with advanced monitoring & touchscreen support.";
+> +      rev = "refs/tags/v${version}";
+> +      hash = "sha256-6S4o3v78s2m90nJ8AdeFCl0hTolQD2a6D/UwStEovEw=";
+> +      fetchSubmodules = true;
+> +    }).overrideAttrs
+> +      (_: {
+> +        GIT_CONFIG_COUNT = 1;
+> +        GIT_CONFIG_KEY_0 = "url.https://github.com/.insteadOf";
+> +        GIT_CONFIG_VALUE_0 = "git@github.com:";
 
-miss changelog.
+What is this for?

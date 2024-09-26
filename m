@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picotool: 1.1.2 -> 2.0.0
-Date: Thu, 26 Sep 2024 06:53:37 +0000
-Message-ID: <342959.merged.1727333617@nixpkgs.nixlore.dev>
-In-Reply-To: <342959@nixpkgs.nixlore.dev>
-References: <342959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubetui: init at 1.5.3
+Date: Thu, 26 Sep 2024 07:11:28 +0000
+Message-ID: <342818.merged.1727334688@nixpkgs.nixlore.dev>
+In-Reply-To: <342818@nixpkgs.nixlore.dev>
+References: <342818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342959
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342818
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec22f5123146d859bb11b74733c53a7bee5f9f61.
+Merged into master as 561ea1d3960719b4dd7a293bae00548fb1424531.

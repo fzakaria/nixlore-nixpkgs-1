@@ -1,15 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cupsd: typo
-Date: Wed, 25 Sep 2024 17:27:19 +0000
-Message-ID: <330884.merged.1727285239@nixpkgs.nixlore.dev>
-In-Reply-To: <330884@nixpkgs.nixlore.dev>
-References: <330884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zig: commonify & bootstrap
+Date: Thu, 26 Sep 2024 02:46:53 +0000
+Message-ID: <331011.rc1776252808@nixpkgs.nixlore.dev>
+In-Reply-To: <331011.rc1774765163@nixpkgs.nixlore.dev>
+References: <331011@nixpkgs.nixlore.dev> <331011.rc1774765163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330884
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331011#discussion_r1776252808
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1901cf0b0893c3e1b0a6356e0603d3160351515.
+> diff --git a/pkgs/development/compilers/zig/bootstrap.nix b/pkgs/development/compilers/zig/bootstrap.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +      if targetPlatform.isDarwin then "macos" else targetPlatform.parsed.kernel.name
+> +    }-${targetPlatform.parsed.cpu.name}";
+> +  in
+> +  {
+> +    pname = "zig-bootstrap";
+> +    inherit version;
+> +
+> +    bootstrap = builtins.fetchTarball {
+
+Hmm, so we drop the bootstrap stuff and save it for a later PR?

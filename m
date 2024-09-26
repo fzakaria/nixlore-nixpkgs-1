@@ -1,164 +1,283 @@
-From: "Malte Poll" <1780588+malt3@users.noreply.github.com>
+From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] bazel-watcher: 0.25.2 -> 0.25.3
-Date: Thu, 26 Sep 2024 10:47:28 +0000
-Message-ID: <344622.patch.4955487fc10f@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] go_1_21/buildGo121Module: remove
+Date: Thu, 26 Sep 2024 10:47:29 +0000
+Message-ID: <344622.patch.6e839b8f99ac@nixpkgs.nixlore.dev>
 In-Reply-To: <344622@nixpkgs.nixlore.dev>
 References: <344622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344622/commits/4955487fc10f3e0b195c08fb3e2ab8f40a4047bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344622/commits/6e839b8f99ac7b3c5922b4c97f1e2fdc11c6f1bf
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
- .../tools/bazel-watcher/default.nix           | 104 +++---------------
- .../tools/bazel-watcher/use-go-in-path.patch  |  13 ---
- 2 files changed, 18 insertions(+), 99 deletions(-)
- delete mode 100644 pkgs/development/tools/bazel-watcher/use-go-in-path.patch
+ nixos/modules/services/development/athens.nix |   2 +-
+ pkgs/development/compilers/go/1.21.nix        | 189 ------------------
+ .../go/go_no_vendor_checks-1.21.patch         |  23 ---
+ pkgs/top-level/all-packages.nix               |  11 -
+ 4 files changed, 1 insertion(+), 224 deletions(-)
+ delete mode 100644 pkgs/development/compilers/go/1.21.nix
+ delete mode 100644 pkgs/development/compilers/go/go_no_vendor_checks-1.21.patch
 
-diff --git a/pkgs/development/tools/bazel-watcher/default.nix b/pkgs/development/tools/bazel-watcher/default.nix
-index ae152a3782ab..f8300db3c064 100644
---- a/pkgs/development/tools/bazel-watcher/default.nix
-+++ b/pkgs/development/tools/bazel-watcher/default.nix
-@@ -1,102 +1,34 @@
--{ buildBazelPackage
--, bazel_5
--, fetchFromGitHub
--, git
--, go_1_21
--, python3
--, lib, stdenv
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildGoModule,
-+  testers,
-+  bazel-watcher,
- }:
+diff --git a/nixos/modules/services/development/athens.nix b/nixos/modules/services/development/athens.nix
+index 235d234609c0..ddd4699fea2a 100644
+--- a/nixos/modules/services/development/athens.nix
++++ b/nixos/modules/services/development/athens.nix
+@@ -168,7 +168,7 @@ in
+       type = lib.types.package;
+       default = pkgs.go;
+       defaultText = lib.literalExpression "pkgs.go";
+-      example = "pkgs.go_1_21";
++      example = "pkgs.go_1_23";
+       description = ''
+         The Go package used by Athens at runtime.
  
+diff --git a/pkgs/development/compilers/go/1.21.nix b/pkgs/development/compilers/go/1.21.nix
+deleted file mode 100644
+index a4cb04351031..000000000000
+--- a/pkgs/development/compilers/go/1.21.nix
++++ /dev/null
+@@ -1,189 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, tzdata
+-, substituteAll
+-, iana-etc
+-, Security
+-, Foundation
+-, xcbuild
+-, mailcap
+-, buildPackages
+-, pkgsBuildTarget
+-, threadsCross
+-, testers
+-, skopeo
+-, buildGo121Module
+-}:
+-
 -let
+-  goBootstrap = buildPackages.callPackage ./bootstrap121.nix { };
+-
+-  skopeoTest = skopeo.override { buildGoModule = buildGo121Module; };
+-
+-  goarch = platform: {
+-    "aarch64" = "arm64";
+-    "arm" = "arm";
+-    "armv5tel" = "arm";
+-    "armv6l" = "arm";
+-    "armv7l" = "arm";
+-    "i686" = "386";
+-    "mips" = "mips";
+-    "mips64el" = "mips64le";
+-    "mipsel" = "mipsle";
+-    "powerpc64" = "ppc64";
+-    "powerpc64le" = "ppc64le";
+-    "riscv64" = "riscv64";
+-    "s390x" = "s390x";
+-    "x86_64" = "amd64";
+-  }.${platform.parsed.cpu.name} or (throw "Unsupported system: ${platform.parsed.cpu.name}");
+-
+-  # We need a target compiler which is still runnable at build time,
+-  # to handle the cross-building case where build != host == target
+-  targetCC = pkgsBuildTarget.targetPackages.stdenv.cc;
+-
+-  isCross = stdenv.buildPlatform != stdenv.targetPlatform;
+-in
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "go";
+-  version = "1.21.13";
+-
+-  src = fetchurl {
+-    url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
+-    hash = "sha256-cfsxYGod5I0SnVkehxemPgxVZf+6CaJOqfiZoTIUw00=";
+-  };
+-
+-  strictDeps = true;
+-  buildInputs = [ ]
+-    ++ lib.optionals stdenv.hostPlatform.isLinux [ stdenv.cc.libc.out ]
+-    ++ lib.optionals (stdenv.hostPlatform.libc == "glibc") [ stdenv.cc.libc.static ];
+-
+-  depsTargetTargetPropagated = lib.optionals stdenv.targetPlatform.isDarwin [ Foundation Security xcbuild ];
+-
+-  depsBuildTarget = lib.optional isCross targetCC;
+-
+-  depsTargetTarget = lib.optional stdenv.targetPlatform.isWindows threadsCross.package;
+-
+-  postPatch = ''
+-    patchShebangs .
+-  '';
+-
 -  patches = [
--    ./use-go-in-path.patch
+-    (substituteAll {
+-      src = ./iana-etc-1.17.patch;
+-      iana = iana-etc;
+-    })
+-    # Patch the mimetype database location which is missing on NixOS.
+-    # but also allow static binaries built with NixOS to run outside nix
+-    (substituteAll {
+-      src = ./mailcap-1.17.patch;
+-      inherit mailcap;
+-    })
+-    # prepend the nix path to the zoneinfo files but also leave the original value for static binaries
+-    # that run outside a nix server
+-    (substituteAll {
+-      src = ./tzdata-1.19.patch;
+-      inherit tzdata;
+-    })
+-    ./remove-tools-1.11.patch
+-    ./go_no_vendor_checks-1.21.patch
 -  ];
 -
--  # Patch the protoc alias so that it always builds from source.
--  rulesProto = fetchFromGitHub {
--    owner = "bazelbuild";
--    repo = "rules_proto";
--    rev = "4.0.0";
--    hash = "sha256-WVPZx14thneAC4PdiDhBibnPwlCKEF9c93CHR0t1Efo=";
--    postFetch = ''
--      sed -i 's|name = "protoc"|name = "_protoc_original"|' $out/proto/private/BUILD.release
--      cat <<EOF >>$out/proto/private/BUILD.release
--      alias(name = "protoc", actual = "@com_github_protocolbuffers_protobuf//:protoc", visibility = ["//visibility:public"])
--      EOF
--    '';
+-  GOOS = stdenv.targetPlatform.parsed.kernel.name;
+-  GOARCH = goarch stdenv.targetPlatform;
+-  # GOHOSTOS/GOHOSTARCH must match the building system, not the host system.
+-  # Go will nevertheless build a for host system that we will copy over in
+-  # the install phase.
+-  GOHOSTOS = stdenv.buildPlatform.parsed.kernel.name;
+-  GOHOSTARCH = goarch stdenv.buildPlatform;
+-
+-  # {CC,CXX}_FOR_TARGET must be only set for cross compilation case as go expect those
+-  # to be different from CC/CXX
+-  CC_FOR_TARGET =
+-    if isCross then
+-      "${targetCC}/bin/${targetCC.targetPrefix}cc"
+-    else
+-      null;
+-  CXX_FOR_TARGET =
+-    if isCross then
+-      "${targetCC}/bin/${targetCC.targetPrefix}c++"
+-    else
+-      null;
+-
+-  GOARM = toString (lib.intersectLists [ (stdenv.hostPlatform.parsed.cpu.version or "") ] [ "5" "6" "7" ]);
+-  GO386 = "softfloat"; # from Arch: don't assume sse2 on i686
+-  CGO_ENABLED = 1;
+-
+-  GOROOT_BOOTSTRAP = "${goBootstrap}/share/go";
+-
+-  buildPhase = ''
+-    runHook preBuild
+-    export GOCACHE=$TMPDIR/go-cache
+-    # this is compiled into the binary
+-    export GOROOT_FINAL=$out/share/go
+-
+-    export PATH=$(pwd)/bin:$PATH
+-
+-    ${lib.optionalString isCross ''
+-    # Independent from host/target, CC should produce code for the building system.
+-    # We only set it when cross-compiling.
+-    export CC=${buildPackages.stdenv.cc}/bin/cc
+-    ''}
+-    ulimit -a
+-
+-    pushd src
+-    ./make.bash
+-    popd
+-    runHook postBuild
+-  '';
+-
+-  preInstall = ''
+-    # Contains the wrong perl shebang when cross compiling,
+-    # since it is not used for anything we can deleted as well.
+-    rm src/regexp/syntax/make_perl_groups.pl
+-  '' + (if (stdenv.buildPlatform.system != stdenv.hostPlatform.system) then ''
+-    mv bin/*_*/* bin
+-    rmdir bin/*_*
+-    ${lib.optionalString (!(finalAttrs.GOHOSTARCH == finalAttrs.GOARCH && finalAttrs.GOOS == finalAttrs.GOHOSTOS)) ''
+-      rm -rf pkg/${finalAttrs.GOHOSTOS}_${finalAttrs.GOHOSTARCH} pkg/tool/${finalAttrs.GOHOSTOS}_${finalAttrs.GOHOSTARCH}
+-    ''}
+-  '' else lib.optionalString (stdenv.hostPlatform.system != stdenv.targetPlatform.system) ''
+-    rm -rf bin/*_*
+-    ${lib.optionalString (!(finalAttrs.GOHOSTARCH == finalAttrs.GOARCH && finalAttrs.GOOS == finalAttrs.GOHOSTOS)) ''
+-      rm -rf pkg/${finalAttrs.GOOS}_${finalAttrs.GOARCH} pkg/tool/${finalAttrs.GOOS}_${finalAttrs.GOARCH}
+-    ''}
+-  '');
+-
+-  installPhase = ''
+-    runHook preInstall
+-    mkdir -p $GOROOT_FINAL
+-    cp -a bin pkg src lib misc api doc go.env $GOROOT_FINAL
+-    mkdir -p $out/bin
+-    ln -s $GOROOT_FINAL/bin/* $out/bin
+-    runHook postInstall
+-  '';
+-
+-  disallowedReferences = [ goBootstrap ];
+-
+-  passthru = {
+-    inherit goBootstrap skopeoTest;
+-    tests = {
+-      skopeo = testers.testVersion { package = skopeoTest; };
+-      version = testers.testVersion {
+-        package = finalAttrs.finalPackage;
+-        command = "go version";
+-        version = "go${finalAttrs.version}";
+-      };
+-    };
 -  };
 -
--in
--buildBazelPackage rec {
-+buildGoModule rec {
-   pname = "bazel-watcher";
--  version = "0.25.2";
-+  version = "0.25.3";
- 
-   src = fetchFromGitHub {
-     owner = "bazelbuild";
-     repo = "bazel-watcher";
-     rev = "v${version}";
--    hash = "sha256-lreGKA0DZiOd1bJq8NNQ+80cyDwiughoXCkKu1RaZmc=";
-+    hash = "sha256-5cRj04e5VVG4NSe4LOLkZIrerT4laLEDeXCqTiJj6MM=";
-   };
- 
--  nativeBuildInputs = [ go_1_21 git python3 ];
--  removeRulesCC = false;
--
--  bazel = bazel_5;
--  bazelFlags = [ "--override_repository=rules_proto=${rulesProto}" ];
--  bazelBuildFlags = lib.optionals stdenv.cc.isClang [ "--cxxopt=-x" "--cxxopt=c++" "--host_cxxopt=-x" "--host_cxxopt=c++" ];
--  bazelTargets = [ "//cmd/ibazel" ];
--
--  fetchConfigured = false; # we want to fetch all dependencies, regardless of the current system
--  fetchAttrs = {
--    inherit patches;
--
--    preBuild = ''
--      patchShebangs .
--
--      echo ${bazel_5.version} > .bazelversion
--    '';
-+  vendorHash = "sha256-0I/bvuyosN55oNSMuom4C8rVjxneUaqV19l9OMiwWhU=";
- 
--    preInstall = ''
--      # Remove the go_sdk (it's just a copy of the go derivation) and all
--      # references to it from the marker files. Bazel does not need to download
--      # this sdk because we have patched the WORKSPACE file to point to the one
--      # currently present in PATH. Without removing the go_sdk from the marker
--      # file, the hash of it will change anytime the Go derivation changes and
--      # that would lead to impurities in the marker files which would result in
--      # a different hash for the fetch phase.
--      rm -rf $bazelOut/external/{go_sdk,\@go_sdk.marker}
--      sed -e '/^FILE:@go_sdk.*/d' -i $bazelOut/external/\@*.marker
--
--      # Retains go build input markers
--      chmod -R 755 $bazelOut/external/{bazel_gazelle_go_repository_cache,@\bazel_gazelle_go_repository_cache.marker}
--      rm -rf $bazelOut/external/{bazel_gazelle_go_repository_cache,@\bazel_gazelle_go_repository_cache.marker}
--
--      # Remove the gazelle tools, they contain go binaries that are built
--      # non-deterministically. As long as the gazelle version matches the tools
--      # should be equivalent.
--      rm -rf $bazelOut/external/{bazel_gazelle_go_repository_tools,\@bazel_gazelle_go_repository_tools.marker}
--      sed -e '/^FILE:@bazel_gazelle_go_repository_tools.*/d' -i $bazelOut/external/\@*.marker
--
--      # remove com_google_protobuf because it had files with different permissions on linux and darwin
--      rm -rf $bazelOut/external/com_google_protobuf
--    '';
--
--    sha256 = "sha256-B2KVD/FmkAa7MNhLaH286gF3uA20qjN3CoA83KRB9E8=";
+-  meta = with lib; {
+-    changelog = "https://go.dev/doc/devel/release#go${lib.versions.majorMinor finalAttrs.version}";
+-    description = "Go Programming language";
+-    homepage = "https://go.dev/";
+-    license = licenses.bsd3;
+-    maintainers = teams.golang.members;
+-    platforms = platforms.darwin ++ platforms.linux ++ platforms.freebsd;
+-    mainProgram = "go";
 -  };
--
--  buildAttrs = {
--    inherit patches;
--
--    preBuild = ''
--      patchShebangs .
-+  CGO_ENABLED = "0";
-+  ldflags = [
-+    "-s"
-+    "-X main.Version=${version}"
-+  ];
- 
--      substituteInPlace cmd/ibazel/BUILD.bazel --replace '{STABLE_GIT_VERSION}' ${version}
--      echo ${bazel_5.version} > .bazelversion
--    '';
-+  subPackages = [ "cmd/ibazel" ];
- 
--    installPhase = ''
--      install -Dm755 bazel-bin/cmd/ibazel/ibazel_/ibazel $out/bin/ibazel
--    '';
-+  passthru = {
-+    tests.version = testers.testVersion { package = bazel-watcher; };
-   };
- 
-   meta = with lib; {
-diff --git a/pkgs/development/tools/bazel-watcher/use-go-in-path.patch b/pkgs/development/tools/bazel-watcher/use-go-in-path.patch
+-})
+diff --git a/pkgs/development/compilers/go/go_no_vendor_checks-1.21.patch b/pkgs/development/compilers/go/go_no_vendor_checks-1.21.patch
 deleted file mode 100644
-index 5ce4f81ff3ae..000000000000
---- a/pkgs/development/tools/bazel-watcher/use-go-in-path.patch
+index 1adbf46398c5..000000000000
+--- a/pkgs/development/compilers/go/go_no_vendor_checks-1.21.patch
 +++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/WORKSPACE b/WORKSPACE
--index 51273b6..fcf9ffb 100644
----- a/WORKSPACE
--+++ b/WORKSPACE
--@@ -61,7 +61,7 @@ load("@io_bazel_rules_go//go:deps.bzl", "go_register_toolchains", "go_rules_depe
-- 
-- go_rules_dependencies()
-- 
---go_register_toolchains(version = "1.19.4")
--+go_register_toolchains(go_version = "host")
-- 
-- load("@bazel_gazelle//:deps.bzl", "gazelle_dependencies")
-- 
+@@ -1,23 +0,0 @@
+-Starting from go1.14, go verifes that vendor/modules.txt matches the requirements
+-and replacements listed in the main module go.mod file, and it is a hard failure if
+-vendor/modules.txt is missing.
+-
+-Relax module consistency checks and switch back to pre go1.14 behaviour if
+-vendor/modules.txt is missing regardless of go version requirement in go.mod.
+-
+-This has been ported from FreeBSD: https://reviews.freebsd.org/D24122
+-See https://github.com/golang/go/issues/37948 for discussion.
+-
+-diff --git a/src/cmd/go/internal/modload/vendor.go b/src/cmd/go/internal/modload/vendor.go
+-index ffc79bb93f..2d0311975d 100644
+---- a/src/cmd/go/internal/modload/vendor.go
+-+++ b/src/cmd/go/internal/modload/vendor.go
+-@@ -144,7 +144,7 @@ func checkVendorConsistency(index *modFileIndex, modFile *modfile.File) {
+- 	readVendorList(MainModules.mustGetSingleMainModule())
+-
+- 	pre114 := false
+--	if gover.Compare(index.goVersion, "1.14") < 0 {
+-+	if gover.Compare(index.goVersion, "1.14") < 0 || (os.Getenv("GO_NO_VENDOR_CHECKS") == "1" && len(vendorMeta) == 0) {
+- 		// Go versions before 1.14 did not include enough information in
+- 		// vendor/modules.txt to check for consistency.
+- 		// If we know that we're on an earlier version, relax the consistency check.
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 436a4ea8d8b9..dfd8a75d7494 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24066,17 +24066,6 @@ with pkgs;
+   buildGoModule = buildGo122Module;
+   buildGoPackage = buildGo122Package;
+ 
+-  # requires a newer Apple SDK
+-  go_1_21 = darwin.apple_sdk_11_0.callPackage ../development/compilers/go/1.21.nix {
+-    inherit (darwin.apple_sdk_11_0.frameworks) Foundation Security;
+-  };
+-  buildGo121Module = darwin.apple_sdk_11_0.callPackage ../build-support/go/module.nix {
+-    go = buildPackages.go_1_21;
+-  };
+-  buildGo121Package = darwin.apple_sdk_11_0.callPackage ../build-support/go/package.nix {
+-    go = buildPackages.go_1_21;
+-  };
+-
+   # requires a newer Apple SDK
+   go_1_22 = darwin.apple_sdk_11_0.callPackage ../development/compilers/go/1.22.nix {
+     inherit (darwin.apple_sdk_11_0.frameworks) Foundation Security;

@@ -1,49 +1,34 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] trivial: make symlinkJoin support pname+version alone
-Date: Thu, 26 Sep 2024 12:56:36 +0000
-Message-ID: <344645.patch.6fd3990534fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] turbo: don't redefine `name`
+Date: Thu, 26 Sep 2024 12:56:37 +0000
+Message-ID: <344645.patch.0eb7e098fe24@nixpkgs.nixlore.dev>
 In-Reply-To: <344645@nixpkgs.nixlore.dev>
 References: <344645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344645/commits/6fd3990534fa4d69c945217a8faa948e1e742e53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344645/commits/0eb7e098fe24dade07604ad44a48c3a13f958000
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/build-helpers/trivial-build-helpers.chapter.md | 2 +-
- pkgs/build-support/trivial-builders/default.nix    | 6 +++++-
- 2 files changed, 6 insertions(+), 2 deletions(-)
+ pkgs/by-name/tu/turbo/package.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/doc/build-helpers/trivial-build-helpers.chapter.md b/doc/build-helpers/trivial-build-helpers.chapter.md
-index ff00548e049a..13b1835ee505 100644
---- a/doc/build-helpers/trivial-build-helpers.chapter.md
-+++ b/doc/build-helpers/trivial-build-helpers.chapter.md
-@@ -732,7 +732,7 @@ writeShellApplication {
+diff --git a/pkgs/by-name/tu/turbo/package.nix b/pkgs/by-name/tu/turbo/package.nix
+index c1966e982117..bfc1255eb029 100644
+--- a/pkgs/by-name/tu/turbo/package.nix
++++ b/pkgs/by-name/tu/turbo/package.nix
+@@ -10,10 +10,9 @@
+   disableUpdateNotifier ? true,
+ }:
  
- ## `symlinkJoin` {#trivial-builder-symlinkJoin}
+-symlinkJoin rec {
++symlinkJoin {
+   pname = "turbo";
+   inherit (turbo-unwrapped) version;
+-  name = "${pname}-${version}";
  
--This can be used to put many derivations into the same directory structure. It works by creating a new derivation and adding symlinks to each of the paths listed. It expects two arguments, `name`, and `paths`. `name` is the name used in the Nix store path for the created derivation. `paths` is a list of paths that will be symlinked. These paths can be to Nix store derivations or any other subdirectory contained within.
-+This can be used to put many derivations into the same directory structure. It works by creating a new derivation and adding symlinks to each of the paths listed. It expects two arguments, `name`, and `paths`. `name` (or alternatively `pname` and `version`) is the name used in the Nix store path for the created derivation. `paths` is a list of paths that will be symlinked. These paths can be to Nix store derivations or any other subdirectory contained within.
- Here is an example:
- ```nix
- # adds symlinks of hello and stack to current build and prints "links added"
-diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-index a02fe1fd6d0a..7d68a2ae6ea8 100644
---- a/pkgs/build-support/trivial-builders/default.nix
-+++ b/pkgs/build-support/trivial-builders/default.nix
-@@ -469,7 +469,11 @@ rec {
-     as a easy way to build multiple derivations at once.
-    */
-   symlinkJoin =
--    args_@{ name
-+    args_@{
-+      name ?
-+        assert lib.assertMsg (args_ ? pname && args_ ? version)
-+          "symlinkJoin requires either a `name` OR `pname` and `version`";
-+        "${args_.pname}-${args_.version}"
-     , paths
-     , preferLocalBuild ? true
-     , allowSubstitutes ? false
+   nativeBuildInputs = [ makeBinaryWrapper ];
+ 

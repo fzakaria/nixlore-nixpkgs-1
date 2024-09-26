@@ -1,19 +1,27 @@
-From: "wattmto" <wattmto@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aerospace: init at 0.14.2-Beta
-Date: Thu, 26 Sep 2024 13:07:17 +0000
-Message-ID: <344015.r2331199827@nixpkgs.nixlore.dev>
-In-Reply-To: <344015@nixpkgs.nixlore.dev>
-References: <344015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/privatebin: init module & privatebin: init at 1.7.4
+Date: Thu, 26 Sep 2024 13:14:26 +0000
+Message-ID: <344014.rc1777059254@nixpkgs.nixlore.dev>
+In-Reply-To: <344014.rc1773439254@nixpkgs.nixlore.dev>
+References: <344014@nixpkgs.nixlore.dev> <344014.rc1773439254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344015#pullrequestreview-2331199827
-X-GitHub-Login: wattmto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344014#discussion_r1777059254
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/privatebin.nix b/nixos/modules/services/web-apps/privatebin.nix
+> @@ -0,0 +1,228 @@
+> [...]
+> +            group = group;
+> +            mode = "0750";
+> +            user = user;
+> +          };
+> +        });
+> +
+> +    users = {
+> +      users = lib.mkIf (user == defaultUser) {
 
-LGTM
-
-Reviewed-by: wattmto <wattmto@users.noreply.github.com>
+@drupol Does this answer your question?

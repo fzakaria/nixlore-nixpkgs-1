@@ -1,61 +1,50 @@
-From: "Cathal Mullan" <contact@cathal.dev>
+From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dioxus-cli: 0.5.6 -> 0.5.7
-Date: Thu, 26 Sep 2024 23:01:32 +0000
-Message-ID: <344754.patch.0a221ab2dedc@nixpkgs.nixlore.dev>
-In-Reply-To: <344754@nixpkgs.nixlore.dev>
-References: <344754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] unicode-character-database: 15.1.0 -> 16.0.0, +gucharmap
+Date: Thu, 26 Sep 2024 23:02:04 +0000
+Message-ID: <344755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344754/commits/0a221ab2dedc11c89ed4e565b82155fe9cf0321b
-X-GitHub-Login: CathalMullan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344755
+X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/dioxus-cli/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/tools/rust/dioxus-cli/default.nix b/pkgs/development/tools/rust/dioxus-cli/default.nix
-index b66b99b87bd3..148bb86601f6 100644
---- a/pkgs/development/tools/rust/dioxus-cli/default.nix
-+++ b/pkgs/development/tools/rust/dioxus-cli/default.nix
-@@ -7,20 +7,21 @@
- , cacert
- , openssl
- , darwin
-+, nix-update-script
- , testers
- , dioxus-cli
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "dioxus-cli";
--  version = "0.5.6";
-+  version = "0.5.7";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-cOd8OGkmebUYw6fNLO/kja81qKwqBuVpJqCix1Izf64=";
-+    hash = "sha256-/LeMh5WX4dvkveu5w6qBQLbtoi5yUW6iad0YatA/tMQ=";
-   };
- 
--  cargoHash = "sha256-shllaNdg9g6fD8qRyCKpN47keFUTu0g96MzVX4BrhXI=";
-+  cargoHash = "sha256-D6y2NiFqSf0u6icSKCRZK7ycR+GswOX627M7PEy/D6U=";
- 
-   nativeBuildInputs = [ pkg-config cacert ];
-   buildInputs = [ openssl ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-@@ -38,10 +39,9 @@ rustPlatform.buildRustPackage rec {
-     "--skip=server::web::proxy::test::add_proxy_trailing_slash"
-   ];
- 
--  passthru.tests.version = testers.testVersion {
--    package = dioxus-cli;
--    command = "${meta.mainProgram} --version";
--    inherit version;
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    tests.version = testers.testVersion { package = dioxus-cli; };
-   };
- 
-   meta = with lib; {
+* Bump UCD to 16.0.0, since the new Unicode version is out ([announcement on unicode.org](https://www.unicode.org/versions/Unicode16.0.0/))
+* Bump gucharmap to 16.0.1, since it explicitly specifies the version of UCD it wants, so it has to be updated in lockstep
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/344755
+base-commit: 9bdff57ac7c42726feba81cd41a0c18e0c3685b7

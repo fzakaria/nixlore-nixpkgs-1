@@ -1,15 +1,29 @@
-From: "mahtaran" <mahtaran@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mkdocs-git-committers-plugin-2: init at 2.3.0
-Date: Thu, 26 Sep 2024 10:09:42 +0000
-Message-ID: <343787.closed.1727345382@nixpkgs.nixlore.dev>
-In-Reply-To: <343787@nixpkgs.nixlore.dev>
-References: <343787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] postgresql: some improvements to the derivation
+Date: Thu, 26 Sep 2024 10:25:22 +0000
+Message-ID: <344051.rc1776793296@nixpkgs.nixlore.dev>
+In-Reply-To: <344051.rc1776599540@nixpkgs.nixlore.dev>
+References: <344051@nixpkgs.nixlore.dev> <344051.rc1776599540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343787
-X-GitHub-Login: mahtaran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344051#discussion_r1776793296
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
+> @@ -102,16 +98,17 @@ let
+> [...]
+>        ++ lib.optionals zstdEnabled [ zstd ]
+> -      ++ lib.optionals systemdSupport' [ systemdLibs ]
+> +      ++ lib.optionals systemdSupport [ systemdLibs ]
+>        ++ lib.optionals pythonSupport [ python3 ]
+>        ++ lib.optionals gssSupport [ libkrb5 ]
+>        ++ lib.optionals stdenv'.hostPlatform.isLinux [ linux-pam ]
+> -      ++ lib.optionals (!stdenv'.hostPlatform.isDarwin) [ libossp_uuid ];
+> +      ++ lib.optionals (!stdenv'.hostPlatform.isDarwin) [ e2fsprogs ];
+
+> libossp_uuid is removed, but you mean libuuid (further up) and e2fsprogs, I guess.
+
+Correct, good morning ma27 🙃

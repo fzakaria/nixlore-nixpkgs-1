@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "uku3lig" <uku3lig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] rustdesk-flutter: 1.3.0 -> 1.3.1
-Date: Thu, 26 Sep 2024 09:28:41 +0000
-Message-ID: <344379.merged.1727342921@nixpkgs.nixlore.dev>
-In-Reply-To: <344379@nixpkgs.nixlore.dev>
-References: <344379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains: 2024.2.2 -> 2024.2.3
+Date: Thu, 26 Sep 2024 09:32:04 +0000
+Message-ID: <344405.c2376437499@nixpkgs.nixlore.dev>
+In-Reply-To: <344405@nixpkgs.nixlore.dev>
+References: <344405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344379
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344405#issuecomment-2376437499
+X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 89a6369f7f2ad45559c58b3a22c36f7c41ad3cd6.
+hello, intellij idea 2024.2.3 and rustrover 2024.2.2 released since you made your pr, would it be possible to add them or should a separate pr be made?

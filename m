@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multiplex: 0.1.4 -> 0.1.5
-Date: Thu, 26 Sep 2024 23:19:57 +0000
-Message-ID: <344099.merged.1727392797@nixpkgs.nixlore.dev>
-In-Reply-To: <344099@nixpkgs.nixlore.dev>
-References: <344099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.biothings-client: init at 0.3.1
+Date: Thu, 26 Sep 2024 23:26:15 +0000
+Message-ID: <344340.rc1777840094@nixpkgs.nixlore.dev>
+In-Reply-To: <344340.patch.c2862ede74e9@nixpkgs.nixlore.dev>
+References: <344340@nixpkgs.nixlore.dev> <344340.patch.c2862ede74e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344099
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344340#discussion_r1777840094
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1d3d513c104a8a88a56f4a150260b7f031f354c.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+
+This should be done in a separate commit.

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libidn2
-Date: Tue, 24 Sep 2024 00:59:16 +0000
-Message-ID: <315742.c2369891580@nixpkgs.nixlore.dev>
-In-Reply-To: <315742@nixpkgs.nixlore.dev>
-References: <315742@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_Cantata_CDrummond_=E2=86=92_fork?=
+Date: Thu, 26 Sep 2024 20:20:32 +0000
+Message-ID: <315695.c2377860653@nixpkgs.nixlore.dev>
+In-Reply-To: <315695@nixpkgs.nixlore.dev>
+References: <315695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315742#issuecomment-2369891580
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315695#issuecomment-2377860653
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nixos-unstable-steam-install-fail-because-of-libidn2/38582/5
+Care to open a PR @RamKromberg ?

@@ -1,29 +1,29 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "alexandru0-dev" <alexandru0-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresql: some improvements to the derivation
-Date: Thu, 26 Sep 2024 10:25:22 +0000
-Message-ID: <344051.rc1776793296@nixpkgs.nixlore.dev>
-In-Reply-To: <344051.rc1776599540@nixpkgs.nixlore.dev>
-References: <344051@nixpkgs.nixlore.dev> <344051.rc1776599540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aerospace: init at 0.14.2-Beta
+Date: Thu, 26 Sep 2024 10:35:02 +0000
+Message-ID: <344015.rc1776806281@nixpkgs.nixlore.dev>
+In-Reply-To: <344015.rc1771921157@nixpkgs.nixlore.dev>
+References: <344015@nixpkgs.nixlore.dev> <344015.rc1771921157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344051#discussion_r1776793296
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344015#discussion_r1776806281
+X-GitHub-Login: alexandru0-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-> @@ -102,16 +98,17 @@ let
+> diff --git a/pkgs/by-name/ae/aerospace/package.nix b/pkgs/by-name/ae/aerospace/package.nix
+> @@ -0,0 +1,53 @@
 > [...]
->        ++ lib.optionals zstdEnabled [ zstd ]
-> -      ++ lib.optionals systemdSupport' [ systemdLibs ]
-> +      ++ lib.optionals systemdSupport [ systemdLibs ]
->        ++ lib.optionals pythonSupport [ python3 ]
->        ++ lib.optionals gssSupport [ libkrb5 ]
->        ++ lib.optionals stdenv'.hostPlatform.isLinux [ linux-pam ]
-> -      ++ lib.optionals (!stdenv'.hostPlatform.isDarwin) [ libossp_uuid ];
-> +      ++ lib.optionals (!stdenv'.hostPlatform.isDarwin) [ e2fsprogs ];
+> +  inherit pname;
+> +
+> +  version = lib.strings.toLower ghReleaseVersion;
+> +
+> +  src = fetchzip {
+> +    url = "${ghUrl}/releases/download/v${ghReleaseVersion}/AeroSpace-v${ghReleaseVersion}.zip";
+> +    hash = "sha256-v2D/IV9Va0zbGHEwSGt6jvDqQYqha290Lm6u+nZTS3A=";
+> +  };
 
-> libossp_uuid is removed, but you mean libuuid (further up) and e2fsprogs, I guess.
+fetchFromGithub breaks the install phase as i'm using the binaries
 
-Correct, good morning ma27 🙃
+Reverting to old behaviour

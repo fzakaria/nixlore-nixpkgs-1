@@ -1,17 +1,27 @@
-From: "Redhawk18" <Redhawk18@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plexamp: 4.11.1 -> 4.11.2
-Date: Thu, 26 Sep 2024 22:11:49 +0000
-Message-ID: <344712.r2332425201@nixpkgs.nixlore.dev>
-In-Reply-To: <344712@nixpkgs.nixlore.dev>
-References: <344712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] light: fetch source from gitlab
+Date: Thu, 26 Sep 2024 22:13:36 +0000
+Message-ID: <344563.rc1777785876@nixpkgs.nixlore.dev>
+In-Reply-To: <344563.patch.7edefa553108@nixpkgs.nixlore.dev>
+References: <344563@nixpkgs.nixlore.dev> <344563.patch.7edefa553108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344712#pullrequestreview-2332425201
-X-GitHub-Login: Redhawk18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344563#discussion_r1777785876
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/light/default.nix b/pkgs/os-specific/linux/light/default.nix
+> @@ -1,13 +1,20 @@
+> [...]
+> -  src = fetchFromGitHub {
+> -    owner = "haikarainen";
+> +  src = fetchFromGitLab {
+> +    owner = "dpeukert";
+>      repo = "light";
+> -    rev = "v${version}";
+> -    sha256 = "1a70zcf88ifsnwll486aicjnh48zisdf8f7vi34ihw61kdadsq9s";
+> +    rev = "2a54078cbe3814105ee4f565f451b1b5947fbde0";
 
-Reviewed-by: Redhawk18 <Redhawk18@users.noreply.github.com>
+Not tagged upstream?

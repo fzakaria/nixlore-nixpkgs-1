@@ -1,28 +1,37 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 88/89] srcOnly: Add warning if dontUnpack is set
-Date: Thu, 26 Sep 2024 17:48:05 +0000
-Message-ID: <344699.patch.19a4eba9ce3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 89/89] srcOnly: switch to stdenvNoCC
+Date: Thu, 26 Sep 2024 17:48:06 +0000
+Message-ID: <344699.patch.b49e3778afd7@nixpkgs.nixlore.dev>
 In-Reply-To: <344699@nixpkgs.nixlore.dev>
 References: <344699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344699/commits/19a4eba9ce3f2a7f70218622621dd57992d2cdab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344699/commits/b49e3778afd7827f06a2d19c99599c1a645976b4
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/src-only/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/build-support/src-only/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/build-support/src-only/default.nix b/pkgs/build-support/src-only/default.nix
-index 13a768f7f36b..46650060dbf0 100644
+index 46650060dbf0..e52dffa1e6a8 100644
 --- a/pkgs/build-support/src-only/default.nix
 +++ b/pkgs/build-support/src-only/default.nix
-@@ -31,4 +31,4 @@ let
-     }
-   );
- in
--drv
-+lib.warnIf (args.dontUnpack or false) "srcOnly: derivation has dontUnpack set, overriding" drv
+@@ -1,4 +1,4 @@
+-{ lib, stdenv }:
++{ lib, stdenvNoCC }:
+ 
+ # srcOnly is a utility builder that only fetches and unpacks the given `src`,
+ # and optionally patching with `patches` or adding build inputs.
+@@ -12,7 +12,7 @@ attrs:
+ let
+   args = attrs.drvAttrs or attrs;
+   name = args.name or "${args.pname}-${args.version}";
+-  drv = stdenv.mkDerivation (
++  drv = stdenvNoCC.mkDerivation (
+     args
+     // {
+       name = "${name}-source";

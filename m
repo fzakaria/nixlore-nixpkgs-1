@@ -1,22 +1,19 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasm-tools: 1.216.0 -> 1.217.0
-Date: Thu, 26 Sep 2024 20:55:01 +0000
-Message-ID: <341059.rc1777723160@nixpkgs.nixlore.dev>
-In-Reply-To: <341059.rc1777713713@nixpkgs.nixlore.dev>
-References: <341059@nixpkgs.nixlore.dev> <341059.rc1777713713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bbin: 0.2.3 -> 0.2.4
+Date: Thu, 26 Sep 2024 20:56:19 +0000
+Message-ID: <341119.c2377921723@nixpkgs.nixlore.dev>
+In-Reply-To: <341119@nixpkgs.nixlore.dev>
+References: <341119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341059#discussion_r1777723160
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341119#issuecomment-2377921723
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/wasm-tools/default.nix b/pkgs/tools/misc/wasm-tools/default.nix
-> @@ -1,25 +1,28 @@
->  { lib
->  , rustPlatform
->  , fetchFromGitHub
-> +, stdenv
+Result of `nixpkgs-review pr 341119` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Oops,leftover. Fixed. Thanks!
+  1 package built:
+
+- bbin

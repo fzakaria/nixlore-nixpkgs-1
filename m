@@ -1,49 +1,36 @@
-From: "Andrew Kvalheim" <andrew@kvalhe.im>
+From: "eveeifyeve" <88671402+Eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/89] input-remapper: don't mark configuration files as executable
-Date: Thu, 26 Sep 2024 17:47:06 +0000
-Message-ID: <344699.patch.f594aeceedc5@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/89] lib.maintainers: add eveeifyeve to maintainer list
+Date: Thu, 26 Sep 2024 17:47:07 +0000
+Message-ID: <344699.patch.ee0514b6df08@nixpkgs.nixlore.dev>
 In-Reply-To: <344699@nixpkgs.nixlore.dev>
 References: <344699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344699/commits/f594aeceedc578ec3d42a7f061ba8e3aa6865749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344699/commits/ee0514b6df08eb92ce1563c6078a548326f35284
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves warning:
-
-    Configuration file /etc/systemd/system/input-remapper.service is marked
-    executable. Please remove executable permission bits. Proceeding anyway.
 ---
- .../inputmethods/input-remapper/default.nix      | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/tools/inputmethods/input-remapper/default.nix b/pkgs/tools/inputmethods/input-remapper/default.nix
-index c90eb780e7d6..e892b5f4fe35 100644
---- a/pkgs/tools/inputmethods/input-remapper/default.nix
-+++ b/pkgs/tools/inputmethods/input-remapper/default.nix
-@@ -120,15 +120,13 @@ in
-     sed -r "s#RUN\+\=\"/bin/input-remapper-control#RUN\+\=\"$out/bin/input-remapper-control#g" -i data/99-input-remapper.rules
-     sed -r "s#ExecStart\=/usr/bin/input-remapper-service#ExecStart\=$out/bin/input-remapper-service#g" -i data/input-remapper.service
- 
--    chmod +x data/*.desktop
--
--    install -D -t $out/share/applications/ data/*.desktop
--    install -D -t $out/share/polkit-1/actions/ data/input-remapper.policy
--    install -D data/99-input-remapper.rules $out/etc/udev/rules.d/99-input-remapper.rules
--    install -D data/input-remapper.service $out/lib/systemd/system/input-remapper.service
--    install -D data/input-remapper.policy $out/share/polkit-1/actions/input-remapper.policy
--    install -D data/inputremapper.Control.conf $out/etc/dbus-1/system.d/inputremapper.Control.conf
--    install -D -t $out/usr/share/input-remapper/ data/*
-+    install -m644 -D -t $out/share/applications/ data/*.desktop
-+    install -m644 -D -t $out/share/polkit-1/actions/ data/input-remapper.policy
-+    install -m644 -D data/99-input-remapper.rules $out/etc/udev/rules.d/99-input-remapper.rules
-+    install -m644 -D data/input-remapper.service $out/lib/systemd/system/input-remapper.service
-+    install -m644 -D data/input-remapper.policy $out/share/polkit-1/actions/input-remapper.policy
-+    install -m644 -D data/inputremapper.Control.conf $out/etc/dbus-1/system.d/inputremapper.Control.conf
-+    install -m644 -D -t $out/usr/share/input-remapper/ data/*
- 
-     # Only install input-remapper prefixed binaries, we don't care about deprecated key-mapper ones
-     install -m755 -D -t $out/bin/ bin/input-remapper*
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d1690081b374..e6916bb1c5b7 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6584,6 +6584,13 @@
+     githubId = 195032;
+     name = "Eric Evenchick";
+   };
++  eveeifyeve = {
++    name = "Eveeifyeve";
++    github = "eveeifyeve";
++    githubId = 88671402;
++    matrix = "@eveeifyeve:matrix.org";
++    email = "eveeg1971@gmail.com";
++  };
+   evenbrenden = {
+     email = "packages@anythingexternal.com";
+     github = "evenbrenden";

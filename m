@@ -1,36 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Savyasachee Jha" <genghizkhan91@hawkradius.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/89] libretro.fceumm: unstable-2024-07-20 -> unstable-2024-09-23
-Date: Thu, 26 Sep 2024 17:47:17 +0000
-Message-ID: <344699.patch.5afabbdc4eed@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/89] firefly-iii: 6.1.19 -> 6.1.20
+Date: Thu, 26 Sep 2024 17:47:18 +0000
+Message-ID: <344699.patch.c4f77e0fc532@nixpkgs.nixlore.dev>
 In-Reply-To: <344699@nixpkgs.nixlore.dev>
 References: <344699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344699/commits/5afabbdc4eed31eb2ce31438b55964ed47320659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344699/commits/c4f77e0fc532377309afdac75e5eb9b5f2277510
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/emulators/retroarch/hashes.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/fi/firefly-iii/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index 268e77276a00..ba78dd8cb43c 100644
---- a/pkgs/applications/emulators/retroarch/hashes.json
-+++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -297,10 +297,10 @@
-         "src": {
-             "owner": "libretro",
-             "repo": "libretro-fceumm",
--            "rev": "744f5d9c8b976a431dcb5417a520c0c709b17fbe",
--            "hash": "sha256-ENkG4H2PiZFHRBbX5GRN/kCFTCZDzbJAV5CplThqaEE="
-+            "rev": "e226068f979cd8fbfc3be9780d16cfb1405095b0",
-+            "hash": "sha256-2G5EzcDJkEhaN+nXi/wu3+Ejim04ZzOr+LW69cLAEuM="
-         },
--        "version": "unstable-2024-07-20"
-+        "version": "unstable-2024-09-23"
-     },
-     "flycast": {
-         "fetcher": "fetchFromGitHub",
+diff --git a/pkgs/by-name/fi/firefly-iii/package.nix b/pkgs/by-name/fi/firefly-iii/package.nix
+index b84ec2044032..fe284605faed 100644
+--- a/pkgs/by-name/fi/firefly-iii/package.nix
++++ b/pkgs/by-name/fi/firefly-iii/package.nix
+@@ -12,15 +12,15 @@
+ 
+ let
+   pname = "firefly-iii";
+-  version = "6.1.19";
++  version = "6.1.20";
+   phpPackage = php83;
+-  npmDepsHash = "sha256-/oz0raI0/AV5NamvMWxlUdiQbVsSKHRplsw2/KrMOwg=";
++  npmDepsHash = "sha256-N4o7FKdya6bGakNKNq2QUV8HKRfuov5ahvbjR/rsimU=";
+ 
+   src = fetchFromGitHub {
+     owner = "firefly-iii";
+     repo = "firefly-iii";
+     rev = "v${version}";
+-    hash = "sha256-SIvYRmCCzQI+qUr5aA78NQLLmO+EPO1ZEL7vcqJ5puw=";
++    hash = "sha256-vb9pGupa4cRy/p9iHJT7SMNchRQSU9Nnh6FphEcvt+k=";
+   };
+ in
+ 
+@@ -43,7 +43,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   composerStrictValidation = true;
+   strictDeps = true;
+ 
+-  vendorHash = "sha256-qps/dWubCVqqvzgSizJJvx2MUzRZKiMeQCnWz08Ft+E=";
++  vendorHash = "sha256-d5WwrVOVG9ZRZEsG2iKcbp2fk27laHvcJPJUwY3YgDg=";
+ 
+   npmDeps = fetchNpmDeps {
+     inherit src;

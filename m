@@ -1,69 +1,33 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "JustNoon" <JustNoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/printing: add option to disable browsed daemon
-Date: Thu, 26 Sep 2024 18:01:10 +0000
-Message-ID: <344702.patch.981a63b00547@nixpkgs.nixlore.dev>
-In-Reply-To: <344702@nixpkgs.nixlore.dev>
-References: <344702@nixpkgs.nixlore.dev>
+Subject: Package request: Tactical RMM
+Date: Thu, 26 Sep 2024 18:08:43 +0000
+Message-ID: <344703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344702/commits/981a63b005475121efadf9a6bcead017b101bee4
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344703
+X-GitHub-Login: JustNoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is currently tied to `services.avahi.enable` which might not be
-desirable.
+**Project description**
+A remote monitoring & management tool (RMM) for Windows/ MacOS/ Linux computers. 
+The server is built with Django, Vue and Go. 
+The agent is written in Go with a strong MeshCentral integration. 
 
-With this change it is possible to disable the service with
-`services.printing.browsed.enable = false`
+**Metadata**
+
+* homepage URL: https://docs.tacticalrmm.com/
+* source URL: https://github.com/amidaware/tacticalrmm
+* license: [Tactical RMM License](https://github.com/amidaware/tacticalrmm/blob/develop/LICENSE.md)
+* platforms: linux, darwin
+
 ---
- nixos/modules/services/printing/cupsd.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/printing/cupsd.nix b/nixos/modules/services/printing/cupsd.nix
-index 668bccab2e2d..2e128f49c86b 100644
---- a/nixos/modules/services/printing/cupsd.nix
-+++ b/nixos/modules/services/printing/cupsd.nix
-@@ -9,7 +9,6 @@ let
-   cfg = config.services.printing;
-   cups = cfg.package;
- 
--  avahiEnabled = config.services.avahi.enable;
-   polkitEnabled = config.security.polkit.enable;
- 
-   additionalBackends = pkgs.runCommand "additional-cups-backends" {
-@@ -99,7 +98,7 @@ let
-       cupsdFile
-       (writeConf "client.conf" cfg.clientConf)
-       (writeConf "snmp.conf" cfg.snmpConf)
--    ] ++ optional avahiEnabled browsedFile
-+    ] ++ optional cfg.browsed.enable browsedFile
-       ++ cfg.drivers;
-     pathsToLink = [ "/etc/cups" ];
-     ignoreCollisions = true;
-@@ -270,6 +269,15 @@ in
-         '';
-       };
- 
-+      browsed.enable = mkOption {
-+        type = types.bool;
-+        default = config.services.avahi.enable;
-+        defaultText = literalExpression "config.services.avahi.enable";
-+        description = ''
-+          Whether to enable the CUPS Remote Printer Discovery (browsed) daemon.
-+        '';
-+      };
-+
-       browsedConf = mkOption {
-         type = types.lines;
-         default = "";
-@@ -419,7 +427,7 @@ in
-           serviceConfig.PrivateTmp = true;
-       };
- 
--    systemd.services.cups-browsed = mkIf avahiEnabled
-+    systemd.services.cups-browsed = mkIf cfg.browsed.enable
-       { description = "CUPS Remote Printer Discovery";
- 
-         wantedBy = [ "multi-user.target" ];
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/344703

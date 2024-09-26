@@ -1,142 +1,15 @@
-From: "Luka Leer" <luka.leer@gmail.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mkdocs-material-insiders: init at 9.5.49-insiders-4.53.14
-Date: Thu, 26 Sep 2024 10:12:49 +0000
-Message-ID: <344616.patch.daf2506c851e@nixpkgs.nixlore.dev>
-In-Reply-To: <344616@nixpkgs.nixlore.dev>
-References: <344616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lnd: add default release tags to tags
+Date: Thu, 26 Sep 2024 10:16:10 +0000
+Message-ID: <344612.c2376535205@nixpkgs.nixlore.dev>
+In-Reply-To: <344612@nixpkgs.nixlore.dev>
+References: <344612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344616/commits/daf2506c851e123649fe524c7899e6a13ffbd6ac
-X-GitHub-Login: mahtaran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344612#issuecomment-2376535205
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../mkdocs-material-insiders/default.nix      | 103 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 105 insertions(+)
- create mode 100644 pkgs/development/python-modules/mkdocs-material-insiders/default.nix
-
-diff --git a/pkgs/development/python-modules/mkdocs-material-insiders/default.nix b/pkgs/development/python-modules/mkdocs-material-insiders/default.nix
-new file mode 100644
-index 000000000000..75c15bb17405
---- /dev/null
-+++ b/pkgs/development/python-modules/mkdocs-material-insiders/default.nix
-@@ -0,0 +1,103 @@
-+{
-+  # Evaluation
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pythonOlder,
-+
-+  # Build
-+  hatchling,
-+  hatch-requirements-txt,
-+  hatch-nodejs-version,
-+  trove-classifiers,
-+
-+  # Dependencies
-+  jinja2,
-+  markdown,
-+  mkdocs,
-+  mkdocs-material-extensions,
-+  pygments,
-+  pymdown-extensions,
-+  babel,
-+  colorama,
-+  mergedeep,
-+  paginate,
-+  regex,
-+  requests,
-+
-+  # Optional dependencies
-+  mkdocs-minify-plugin,
-+  mkdocs-redirects,
-+  mkdocs-rss-plugin,
-+  mkdocs-git-committers-plugin-2,
-+  mkdocs-git-revision-date-localized-plugin,
-+  pillow,
-+  cairosvg,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "mkdocs-material";
-+  version = "9.5.49-insiders-4.53.14";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "squidfunk";
-+    repo = "mkdocs-material-insiders";
-+    private = true;
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-o1ptZO8hoNwDEP6G9PiTebyWUSTEOJnwxpMn9K+KcgU=";
-+  };
-+
-+  disabled = pythonOlder "3.8";
-+
-+  build-system = [
-+    hatchling
-+    hatch-requirements-txt
-+    hatch-nodejs-version
-+    trove-classifiers
-+  ];
-+
-+  dependencies = [
-+    jinja2
-+    markdown
-+    mkdocs
-+    mkdocs-material-extensions
-+    pygments
-+    pymdown-extensions
-+    babel
-+    colorama
-+    mergedeep
-+    paginate
-+    regex
-+    requests
-+  ];
-+
-+  optional-dependencies = {
-+    recommended = [
-+      mkdocs-minify-plugin
-+      mkdocs-redirects
-+      mkdocs-rss-plugin
-+    ];
-+
-+    git = [
-+      mkdocs-git-committers-plugin-2
-+      mkdocs-git-revision-date-localized-plugin
-+    ];
-+
-+    imaging = [
-+      pillow
-+      cairosvg
-+    ];
-+  };
-+
-+  pythonImportsCheck = [ "material" ];
-+
-+  meta = {
-+    changelog = "https://github.com/squidfunk/mkdocs-material-insiders/blob/${version}/CHANGELOG";
-+    description = "Sponsor's edition of Material for MkDocs";
-+    downloadPage = "https://github.com/squidfunk/mkdocs-material-insiders";
-+    homepage = "https://squidfunk.github.io/mkdocs-material/insiders";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ mahtaran ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1938c997034a..3b96ea659ecc 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8291,6 +8291,8 @@ self: super: with self; {
- 
-   mkdocs-material-extensions = callPackage ../development/python-modules/mkdocs-material/mkdocs-material-extensions.nix { };
- 
-+  mkdocs-material-insiders = callPackage ../development/python-modules/mkdocs-material-insiders { };
-+
-   mkdocs-mermaid2-plugin = callPackage ../development/python-modules/mkdocs-mermaid2-plugin { };
- 
-   mkdocs-minify-plugin = callPackage ../development/python-modules/mkdocs-minify-plugin { };
+@GrahamcOfBorg build lnd

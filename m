@@ -1,60 +1,20 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.psd-tools: refactor inputs
-Date: Thu, 26 Sep 2024 04:49:37 +0000
-Message-ID: <344575.patch.8d31f5e0fe89@nixpkgs.nixlore.dev>
-In-Reply-To: <344575@nixpkgs.nixlore.dev>
-References: <344575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] nixos/influxdb2: wait until service is ready
+Date: Thu, 26 Sep 2024 04:55:39 +0000
+Message-ID: <344576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344575/commits/8d31f5e0fe893ffc33570626f36956293757bb37
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344576
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/psd-tools/default.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #344246.
 
-diff --git a/pkgs/development/python-modules/psd-tools/default.nix b/pkgs/development/python-modules/psd-tools/default.nix
-index f59c1a5c329b..9a5c0cf60fdc 100644
---- a/pkgs/development/python-modules/psd-tools/default.nix
-+++ b/pkgs/development/python-modules/psd-tools/default.nix
-@@ -12,7 +12,7 @@
-   numpy,
-   aggdraw,
-   pytestCheckHook,
--  pytest-cov,
-+  pytest-cov-stub,
-   ipython,
-   cython,
- }:
-@@ -31,10 +31,6 @@ buildPythonPackage rec {
-     hash = "sha256-H3Szd8/NjXCkWyG/q+6O5L0Iq5u/g4UNdEmhDqQsAY8=";
-   };
- 
--  postPatch = ''
--    sed -i "/addopts =/d" pyproject.toml
--  '';
--
-   build-system = [
-     setuptools
-     cython
-@@ -44,7 +40,6 @@ buildPythonPackage rec {
-     aggdraw
-     attrs
-     docopt
--    ipython
-     numpy
-     pillow
-     scikit-image
-@@ -53,7 +48,8 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     pytestCheckHook
--    pytest-cov
-+    pytest-cov-stub
-+    ipython
-   ];
- 
-   pythonImportsCheck = [ "psd_tools" ];
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/344576
+base-commit: 37df9bcf93431c7f9f9358aec2d7ed0a52d7ba1d

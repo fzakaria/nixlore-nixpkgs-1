@@ -1,51 +1,49 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] trivial: make symlinkJoin support pname+version alone
-Date: Thu, 26 Sep 2024 12:56:35 +0000
-Message-ID: <344645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] trivial: make symlinkJoin support pname+version alone
+Date: Thu, 26 Sep 2024 12:56:36 +0000
+Message-ID: <344645.patch.6fd3990534fa@nixpkgs.nixlore.dev>
+In-Reply-To: <344645@nixpkgs.nixlore.dev>
+References: <344645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344645/commits/6fd3990534fa4d69c945217a8faa948e1e742e53
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-inspired by https://github.com/Mic92/nix-update/issues/284
-
-should be 0 rebuilds
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ doc/build-helpers/trivial-build-helpers.chapter.md | 2 +-
+ pkgs/build-support/trivial-builders/default.nix    | 6 +++++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344645
-base-commit: 9e447b48546c8ccf80ad039cbb56cc936fd82889
+diff --git a/doc/build-helpers/trivial-build-helpers.chapter.md b/doc/build-helpers/trivial-build-helpers.chapter.md
+index ff00548e049a..13b1835ee505 100644
+--- a/doc/build-helpers/trivial-build-helpers.chapter.md
++++ b/doc/build-helpers/trivial-build-helpers.chapter.md
+@@ -732,7 +732,7 @@ writeShellApplication {
+ 
+ ## `symlinkJoin` {#trivial-builder-symlinkJoin}
+ 
+-This can be used to put many derivations into the same directory structure. It works by creating a new derivation and adding symlinks to each of the paths listed. It expects two arguments, `name`, and `paths`. `name` is the name used in the Nix store path for the created derivation. `paths` is a list of paths that will be symlinked. These paths can be to Nix store derivations or any other subdirectory contained within.
++This can be used to put many derivations into the same directory structure. It works by creating a new derivation and adding symlinks to each of the paths listed. It expects two arguments, `name`, and `paths`. `name` (or alternatively `pname` and `version`) is the name used in the Nix store path for the created derivation. `paths` is a list of paths that will be symlinked. These paths can be to Nix store derivations or any other subdirectory contained within.
+ Here is an example:
+ ```nix
+ # adds symlinks of hello and stack to current build and prints "links added"
+diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
+index a02fe1fd6d0a..7d68a2ae6ea8 100644
+--- a/pkgs/build-support/trivial-builders/default.nix
++++ b/pkgs/build-support/trivial-builders/default.nix
+@@ -469,7 +469,11 @@ rec {
+     as a easy way to build multiple derivations at once.
+    */
+   symlinkJoin =
+-    args_@{ name
++    args_@{
++      name ?
++        assert lib.assertMsg (args_ ? pname && args_ ? version)
++          "symlinkJoin requires either a `name` OR `pname` and `version`";
++        "${args_.pname}-${args_.version}"
+     , paths
+     , preferLocalBuild ? true
+     , allowSubstitutes ? false

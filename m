@@ -1,16 +1,15 @@
-From: "nartsisss" <nartsisss@users.noreply.github.com>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] silicon: 0.5.2 -> 0.5.3
-Date: Thu, 26 Sep 2024 12:29:32 +0000
-Message-ID: <344634.c2376819074@nixpkgs.nixlore.dev>
-In-Reply-To: <344634@nixpkgs.nixlore.dev>
-References: <344634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] linux_6_11: fix perf
+Date: Thu, 26 Sep 2024 12:30:15 +0000
+Message-ID: <344636.c2376820659@nixpkgs.nixlore.dev>
+In-Reply-To: <344636@nixpkgs.nixlore.dev>
+References: <344636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344634#issuecomment-2376819074
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344636#issuecomment-2376820659
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`result/bin/silicon pkgs/by-name/si/silicon/package.nix -o test.png -l nix`
-![silicon](https://github.com/user-attachments/assets/ccdf3915-4ec0-4f2f-8e3e-a332a450e7dd)
+@arianvp Why did you close this fix?

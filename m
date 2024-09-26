@@ -1,27 +1,24 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/doc/immich: init
-Date: Thu, 26 Sep 2024 16:17:42 +0000
-Message-ID: <344300.rc1777399259@nixpkgs.nixlore.dev>
-In-Reply-To: <344300.rc1776647202@nixpkgs.nixlore.dev>
-References: <344300@nixpkgs.nixlore.dev> <344300.rc1776647202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emiluaPlugins: introduce bech32, tdlib and this-thread
+Date: Thu, 26 Sep 2024 16:31:48 +0000
+Message-ID: <344333.c2377433105@nixpkgs.nixlore.dev>
+In-Reply-To: <344333@nixpkgs.nixlore.dev>
+References: <344333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344300#discussion_r1777399259
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344333#issuecomment-2377433105
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/immich.md b/nixos/modules/services/web-apps/immich.md
-> @@ -0,0 +1,277 @@
-> [...]
-> +dump:
-> +
-> +```sql
-> +\i /tmp/immich-new-path.sql
-> +```
-> +
-> +After this command finishes, you can exit `psql` either by pressing
-> +`Ctrl + D` or entering `\q`.
+Result of `nixpkgs-review pr 344333` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Applied!
+  1 package failed to build:
+
+- emiluaPlugins.tdlib
+
+  2 packages built:
+
+- emiluaPlugins.bech32
+- emiluaPlugins.this-thread

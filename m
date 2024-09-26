@@ -1,20 +1,41 @@
-From: "eqfae" <eqfae@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: smartdns-rs
-Date: Thu, 26 Sep 2024 14:56:43 +0000
-Message-ID: <342484.c2377214162@nixpkgs.nixlore.dev>
-In-Reply-To: <342484@nixpkgs.nixlore.dev>
-References: <342484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nextcloud30: init at 30.0.0; nextcloud30Packages: init
+Date: Thu, 26 Sep 2024 20:50:09 +0000
+Message-ID: <342521.rc1777718467@nixpkgs.nixlore.dev>
+In-Reply-To: <342521.rc1769542487@nixpkgs.nixlore.dev>
+References: <342521@nixpkgs.nixlore.dev> <342521.rc1769542487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342484#issuecomment-2377214162
-X-GitHub-Login: eqfae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342521#discussion_r1777718467
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't know what you mean. You need open issue at smartdns-rs, not here.
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -862,7 +862,8 @@ in {
+>                `pkgs.nextcloud`.
+>              ''
+>            else if versionOlder stateVersion "24.05" then nextcloud27
+> -          else nextcloud29
+> +          else if versionOlder stateVersion "24.11" then nextcloud28
+> +          else nextcloud30
 
-他们共用同一份配置 rust的提供额外的选项quic
-smartdns相关教程很少 上面是我得到最终配置 但没成功 你可以在测试rust版本时提供一份可用配置吗
-They share the same configuration, rust provides additional options quic
-There are very few smartdns related tutorials above. I got the final configuration but failed. Can you provide a usable configuration when testing the rust version?
+Wait no, I'm stupid :facepalm: 
+
+This now gives `nextcloud30` for stateVersion 24.05 which seems wrong.
+My assumption above was that we have nc27 for 24.05 and unstable can move one major forward.
+
+So what we actually need here is
+
+```nix
+if versionOlder stateVersion "24.05" then nextcloud27  # if stateVersion is 23.11 or older, try nextcloud27
+else if versionOlder stateVersion "24.11" then nextcloud29 # if stateVersion is 24.05, try nextcloud nextcloud29 (as it is currently)
+else nextcloud30 #(for 24.11) 
+```
+
+Perhaps we should rephrase the `versionOlder` to `==` where appropriate.
+
+Phew. Sorry.
+
+Perhaps we should just kill the `stateVersion` part here. The recommendation has been to set it on your own for four years now.

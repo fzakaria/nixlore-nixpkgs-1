@@ -1,17 +1,15 @@
-From: "honnip" <honnip@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [gnome] handle GNOME 47 extensions
-Date: Thu, 26 Sep 2024 04:16:34 +0000
-Message-ID: <343905.c2375836281@nixpkgs.nixlore.dev>
-In-Reply-To: <343905@nixpkgs.nixlore.dev>
-References: <343905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] thunderbird-unwrapped: 128.1.1esr -> 128.2.3esr
+Date: Thu, 26 Sep 2024 05:17:43 +0000
+Message-ID: <343999.merged.1727327863@nixpkgs.nixlore.dev>
+In-Reply-To: <343999@nixpkgs.nixlore.dev>
+References: <343999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343905#issuecomment-2375836281
-X-GitHub-Login: honnip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343999
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bobby285271 I will keep this up to date
-
-Please close when you cherry-picked
+Merged into release-24.05 as 901baee020e5a3f223733fa85f38adf3051bd59a.

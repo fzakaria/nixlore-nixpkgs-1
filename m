@@ -1,26 +1,21 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frog-protocols: init at 0.01-unstable-2024-09-25
-Date: Thu, 26 Sep 2024 17:10:20 +0000
-Message-ID: <344515.rc1777465862@nixpkgs.nixlore.dev>
-In-Reply-To: <344515.rc1776065591@nixpkgs.nixlore.dev>
-References: <344515@nixpkgs.nixlore.dev> <344515.rc1776065591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emiluaPlugins: introduce bech32, tdlib and this-thread
+Date: Thu, 26 Sep 2024 17:19:58 +0000
+Message-ID: <344333.c2377518838@nixpkgs.nixlore.dev>
+In-Reply-To: <344333@nixpkgs.nixlore.dev>
+References: <344333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344515#discussion_r1777465862
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344333#issuecomment-2377518838
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/frog-protocols/package.nix b/pkgs/by-name/fr/frog-protocols/package.nix
-> @@ -0,0 +1,36 @@
-> +{
-> +  fetchFromGitHub,
-> +  lib,
-> +  meson,
-> +  ninja,
-> +  nix-update-script,
+Result of `nixpkgs-review pr 344333` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-We could always revert this on the next stable release (or omit it now). I'm just concerned about triggering a downgrade in a nixpkgs-update PR
+  3 packages built:
 
-Minor nitpick though honestly
+- emiluaPlugins.bech32
+- emiluaPlugins.tdlib
+- emiluaPlugins.this-thread

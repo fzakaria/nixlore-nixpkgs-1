@@ -1,19 +1,27 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "fsnkty" <fsnkty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Proxies to Bypass Censorship
-Date: Tue, 24 Sep 2024 17:03:43 +0000
-Message-ID: <287770.c2371848530@nixpkgs.nixlore.dev>
-In-Reply-To: <287770@nixpkgs.nixlore.dev>
-References: <287770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qbittorrent: init
+Date: Thu, 26 Sep 2024 03:31:59 +0000
+Message-ID: <287923.c2375784701@nixpkgs.nixlore.dev>
+In-Reply-To: <287923@nixpkgs.nixlore.dev>
+References: <287923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287770#issuecomment-2371848530
-X-GitHub-Login: oluceps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287923#issuecomment-2375784701
+X-GitHub-Login: fsnkty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I'll give it a try, but it's a bit difficult. I want to avoid using chromium packages.
+> `meta.mainProgram` isn't being set correctly. I'm still getting this warning when building my system:
 > 
-> Hmm... building `naiveproxy` is very complex and requires a specific version of `clang` (chromium-browser-clang, llvmorg-19-init-10646-g084e2b53-57).
+> ```
+> trace: evaluation warning: getExe: Package "qbittorrent-nox-4.6.5" does not have the meta.mainProgram attribute. We'll assume that the main program has the same name for now, but this behavior is deprecated, because it leads to surprising errors when the assumption does not hold. If the package has a main program, please set `meta.mainProgram` in its definition to make this warning go away. Otherwise, if the package does not have a main program, or if you don't control its definition, use getExe' to specify the name to the program, such as lib.getExe' foo "bar".
+> ```
 
-Maybe you could take a look at [KiruyaMomochi/nix](https://github.com/KiruyaMomochi/nix/blob/main/packages/naiveproxy/default.nix) and find some help. That's indeed super complex.
+unable to replicate please link to the code that encountered this.
+
+
+
+> @fsnkty wouldn't it be best to make `torrentingPort` default to `null`? Then people wouldn't have to set it if they didn't want to.
+
+isn't not giving the option a default `null` already? it is nullOr port

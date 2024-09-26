@@ -1,26 +1,23 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.reflex: 0.5.10 -> 0.6.0
-Date: Thu, 26 Sep 2024 15:44:34 +0000
-Message-ID: <344324.rc1777346636@nixpkgs.nixlore.dev>
-In-Reply-To: <344324.rc1776868246@nixpkgs.nixlore.dev>
-References: <344324@nixpkgs.nixlore.dev> <344324.rc1776868246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] JDK updates and removals
+Date: Thu, 26 Sep 2024 15:54:57 +0000
+Message-ID: <344544.rc1777361656@nixpkgs.nixlore.dev>
+In-Reply-To: <344544.rc1777125260@nixpkgs.nixlore.dev>
+References: <344544@nixpkgs.nixlore.dev> <344544.rc1777125260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344324#discussion_r1777346636
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344544#discussion_r1777361656
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/reflex/default.nix b/pkgs/development/python-modules/reflex/default.nix
-> @@ -46,7 +46,7 @@
+> diff --git a/pkgs/development/compilers/openjdk/17.nix b/pkgs/development/compilers/openjdk/17.nix
+> @@ -93,7 +93,7 @@ let
 >  
->  buildPythonPackage rec {
->    pname = "reflex";
-> -  version = "0.5.10";
-> +  version = "0.6.0";
->    pyproject = true;
->  
->    disabled = pythonOlder "3.8";
+>      configureFlags = [
+>        "--with-boot-jdk=${openjdk-bootstrap.home}"
+> -      "--with-version-build=${version.build}"
+> +      #"--with-version-build=${version.build}"
 
-thanks!
+OK, done. Didn’t touch 8 or 23 since they were already like that. We should just be consistent with Temurin but it’ll have to wait until after refactoring. It’s too many builds for me to bother running again, but this should be consistent with the previous state.

@@ -1,15 +1,15 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] agdaPackages.standard-library: 2.1.1-rc2 -> 2.1.1
-Date: Thu, 26 Sep 2024 13:27:36 +0000
-Message-ID: <339651.c2376977911@nixpkgs.nixlore.dev>
+Date: Thu, 26 Sep 2024 22:10:31 +0000
+Message-ID: <339651.merged.1727388631@nixpkgs.nixlore.dev>
 In-Reply-To: <339651@nixpkgs.nixlore.dev>
 References: <339651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339651#issuecomment-2376977911
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339651
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps you, @ncfavier, have the time and energy to review and merge this pull request? :-) (Pinging you because you also merged the precursor pull request #336351.)
+Merged into master as 18abc922b9c5a29aecb78cf1912b5bfb7bb5ed9c.

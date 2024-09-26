@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "leungbk" <leungbk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.6.7 -> 0.6.8
-Date: Thu, 26 Sep 2024 14:56:37 +0000
-Message-ID: <344646.r2331569563@nixpkgs.nixlore.dev>
-In-Reply-To: <344646@nixpkgs.nixlore.dev>
-References: <344646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: do not allow webkitgtk for now
+Date: Thu, 26 Sep 2024 15:01:07 +0000
+Message-ID: <344631.c2377227073@nixpkgs.nixlore.dev>
+In-Reply-To: <344631@nixpkgs.nixlore.dev>
+References: <344631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344646#pullrequestreview-2331569563
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344631#issuecomment-2377227073
+X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> LGTM. Since they are still investigating the bug, let's take it as false by default.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+I tested `M-x xwidget-webkit-browse-url` using the pgtk variants of both Emacs 29.4 and 30.0.91 and found no issues with the former version of Emacs, only the latter. So I added a check for Emacs < 30 per and retargeted the `master` branch per @jian-lin's suggestions.

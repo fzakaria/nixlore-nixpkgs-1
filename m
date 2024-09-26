@@ -1,12 +1,12 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/doc/immich: init
-Date: Thu, 26 Sep 2024 21:53:07 +0000
-Message-ID: <344300.rc1777771599@nixpkgs.nixlore.dev>
+Date: Thu, 26 Sep 2024 21:55:07 +0000
+Message-ID: <344300.rc1777773018@nixpkgs.nixlore.dev>
 In-Reply-To: <344300.patch.2d4b7ce5e5ee@nixpkgs.nixlore.dev>
 References: <344300@nixpkgs.nixlore.dev> <344300.patch.2d4b7ce5e5ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344300#discussion_r1777771599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344300#discussion_r1777773018
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,18 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,276 @@
 > [...]
 > +
-> +As a last step you should confirm that your previous library works
-> +and shows up on the Web UI. You should also observe Immich's logs
-> +closely for any missing file paths until you are confident that
-> +everything works.
+> +If you have been running Immich using the Docker Compose setup as
+> +recommended by upstream, you can follow this guide to migrate your
+> +existing installation to NixOS.
 > +
-> +You may tear down your previous Docker Compose deployment once you are
-> +confident.
+> +This guide is going to reference variables in its examples, so make
+> +sure to either set those in your shell or replace them with the actual
+> +values.
 
-This feels a bit repetitive
-```suggestion
-closely for any missing file paths.
-
-You may tear down your previous Docker Compose deployment once you are
-confident everything works and no loss of data occurred.
-```
+Couldn't we also suggest sourcing `.env` directly?

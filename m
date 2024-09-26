@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/influxdb2: wait until service is ready
-Date: Thu, 26 Sep 2024 04:55:40 +0000
-Message-ID: <344246.c2375870449@nixpkgs.nixlore.dev>
-In-Reply-To: <344246@nixpkgs.nixlore.dev>
-References: <344246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] closure-info: switch to stdenvNoCC
+Date: Thu, 26 Sep 2024 05:09:03 +0000
+Message-ID: <344456.c2375883497@nixpkgs.nixlore.dev>
+In-Reply-To: <344456@nixpkgs.nixlore.dev>
+References: <344456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344246#issuecomment-2375870449
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344456#issuecomment-2375883497
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #344576
+Isn't this unnecessarily large rebuild for `master`?

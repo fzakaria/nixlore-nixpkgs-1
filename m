@@ -1,17 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deck: migrate to pkgs/by-name
-Date: Thu, 26 Sep 2024 06:39:26 +0000
-Message-ID: <344172.r2330251374@nixpkgs.nixlore.dev>
-In-Reply-To: <344172@nixpkgs.nixlore.dev>
-References: <344172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yudit: init at 3.1.0
+Date: Thu, 26 Sep 2024 06:59:06 +0000
+Message-ID: <344189.merged.1727333946@nixpkgs.nixlore.dev>
+In-Reply-To: <344189@nixpkgs.nixlore.dev>
+References: <344189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344172#pullrequestreview-2330251374
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344189
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+Merged into master as 7b067a12a807aa58ac65d397f15db7cd4af8316e.

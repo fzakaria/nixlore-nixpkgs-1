@@ -1,23 +1,17 @@
-From: "phip1611" <phip1611@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_6_11: init at 6.11
-Date: Thu, 26 Sep 2024 12:25:18 +0000
-Message-ID: <342117.rc1776970076@nixpkgs.nixlore.dev>
-In-Reply-To: <342117.rc1760216850@nixpkgs.nixlore.dev>
-References: <342117@nixpkgs.nixlore.dev> <342117.rc1760216850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages_{10*,11*}: warn about upcoming removal
+Date: Thu, 26 Sep 2024 13:27:48 +0000
+Message-ID: <342112.c2376978425@nixpkgs.nixlore.dev>
+In-Reply-To: <342112@nixpkgs.nixlore.dev>
+References: <342112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342117#discussion_r1776970076
-X-GitHub-Login: phip1611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342112#issuecomment-2376978425
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/perf/default.nix b/pkgs/os-specific/linux/kernel/perf/default.nix
-> @@ -63,7 +63,7 @@ stdenv.mkDerivation {
->  
->    # Fix 6.10.0 holding pkg-config completely wrong.
->    # Patches from perf-tools-next, should be in 6.11 or hopefully backported.
-> -  patches = lib.optionals (lib.versionAtLeast kernel.version "6.10") [
-> +  patches = lib.optionals (lib.versions.majorMinor kernel.version == "6.10") [
+ofborg is happy 🎉
 
-Interesting. My failure only happens with `kernelPackages_6_11` from `nixos-24.05`
+Thanks for the response @hacker1024. I agree that having a working source build of TensorFlow is a good thing and that we should have it. Would it be reasonable to say, though, that since the TensorFlow source build is multiple versions behind, if nobody manages to wrangle it into shape by 25.05 it’d be okay to set `tensorflow = tensorflow-bin;` for now until someone can revive it? I have a local work‐in‐progress commit trying to update the source package to the newest TensorFlow and CUDA 12.x, but I just wanted to get a sense of how useful the from‐source package is in its present, cobweb‐covered state.

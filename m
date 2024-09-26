@@ -1,19 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_webkitgtk:_2.44.3_=E2=86=92_2.46.0?=
-Date: Thu, 26 Sep 2024 18:46:58 +0000
-Message-ID: <342812.r2332100120@nixpkgs.nixlore.dev>
-In-Reply-To: <342812@nixpkgs.nixlore.dev>
-References: <342812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensearch: 2.16.0 -> 2.17.0
+Date: Thu, 26 Sep 2024 21:39:28 +0000
+Message-ID: <342700.merged.1727386768@nixpkgs.nixlore.dev>
+In-Reply-To: <342700@nixpkgs.nixlore.dev>
+References: <342700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342812#pullrequestreview-2332100120
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342700
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-NEWS and diff look good to me.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Merged into master as 58772849f3145ec79cfe17b31364332c40985a76.

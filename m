@@ -1,37 +1,41 @@
 From: "Dee Anzorge" <d.anzorge@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] unicode-character-database: 15.1.0 -> 16.0.0
-Date: Thu, 26 Sep 2024 23:02:05 +0000
-Message-ID: <344755.patch.0fbfad403a76@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gucharmap: 15.1.5 -> 16.0.1
+Date: Thu, 26 Sep 2024 23:02:06 +0000
+Message-ID: <344755.patch.8039b13d00fd@nixpkgs.nixlore.dev>
 In-Reply-To: <344755@nixpkgs.nixlore.dev>
 References: <344755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344755/commits/0fbfad403a76651f41739a410597aec659e3f0bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344755/commits/8039b13d00fd1910ea706591086ca88e80c45ddb
 X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release announcement: https://www.unicode.org/versions/Unicode16.0.0/
+Diff: https://gitlab.gnome.org/GNOME/gucharmap/-/compare/15.1.5...16.0.1
 ---
- pkgs/data/misc/unicode-character-database/default.nix | 4 ++--
+ pkgs/by-name/gu/gucharmap/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/data/misc/unicode-character-database/default.nix b/pkgs/data/misc/unicode-character-database/default.nix
-index 393fe7d2a806..cf61d30108f4 100644
---- a/pkgs/data/misc/unicode-character-database/default.nix
-+++ b/pkgs/data/misc/unicode-character-database/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/by-name/gu/gucharmap/package.nix b/pkgs/by-name/gu/gucharmap/package.nix
+index c22eae151402..f6fd425d434b 100644
+--- a/pkgs/by-name/gu/gucharmap/package.nix
++++ b/pkgs/by-name/gu/gucharmap/package.nix
+@@ -45,7 +45,7 @@ let
+   };
+ in stdenv.mkDerivation (finalAttrs: {
+   pname = "gucharmap";
+-  version = "15.1.5";
++  version = "16.0.1";
  
- stdenvNoCC.mkDerivation rec {
-   pname = "unicode-character-database";
--  version = "15.1.0";
-+  version = "16.0.0";
+   outputs = [ "out" "lib" "dev" "devdoc" ];
  
-   src = fetchurl {
-     url = "https://www.unicode.org/Public/zipped/${version}/UCD.zip";
--    sha256 = "sha256-yxxmPQU5JlAM1QEilzYEV1JxOgZr11gCCYWYt6cFYXc=";
-+    sha256 = "sha256-yG3YHysUpDsMwGSqX4mqckE4aAHjXFnHmE5XmDJjTrI=";
+@@ -54,7 +54,7 @@ in stdenv.mkDerivation (finalAttrs: {
+     owner = "GNOME";
+     repo = "gucharmap";
+     rev = finalAttrs.version;
+-    hash = "sha256-PG86D8QvqHdmo3aJseCerngmuWUqtSMdWzbixWE2HOQ=";
++    hash = "sha256-eQ27TIggwQ2RjDQO5ytVrUT7iNtbP5HOwMcpzweMW8A=";
    };
  
-   nativeBuildInputs = [
+   strictDeps = true;

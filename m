@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gittuf: 0.5.2 -> 0.6.0
-Date: Thu, 26 Sep 2024 18:07:33 +0000
-Message-ID: <344365.c2377617235@nixpkgs.nixlore.dev>
-In-Reply-To: <344365@nixpkgs.nixlore.dev>
-References: <344365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton9-13 -> GE-Proton9-14
+Date: Thu, 26 Sep 2024 18:26:01 +0000
+Message-ID: <344206.r2332062900@nixpkgs.nixlore.dev>
+In-Reply-To: <344206@nixpkgs.nixlore.dev>
+References: <344206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344365#issuecomment-2377617235
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344206#pullrequestreview-2332062900
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+lgtm
+
+Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>

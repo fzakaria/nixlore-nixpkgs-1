@@ -1,15 +1,29 @@
-From: "KczBen" <KczBen@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] AMD GPUs and NixOS - 'Cannot find target for triple amdgcn-- Unable to find target for this triple (no targets are registered)'.
-Date: Thu, 26 Sep 2024 17:29:09 +0000
-Message-ID: <343806.c2377540411@nixpkgs.nixlore.dev>
-In-Reply-To: <343806@nixpkgs.nixlore.dev>
-References: <343806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages: replace custom installPhase with buildPostgresqlExtension helper
+Date: Thu, 26 Sep 2024 18:03:37 +0000
+Message-ID: <344039.rc1777535097@nixpkgs.nixlore.dev>
+In-Reply-To: <344039.rc1775979913@nixpkgs.nixlore.dev>
+References: <344039@nixpkgs.nixlore.dev> <344039.rc1775979913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343806#issuecomment-2377540411
-X-GitHub-Login: KczBen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344039#discussion_r1777535097
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know where `dwl` puts its cache, so I can't help with that sadly. But for Electron apps, they put their shader cache in `~/.config/<app_name>/GPUCache`, because... Electron. That's just how they do things.
+> diff --git a/pkgs/servers/sql/postgresql/buildPostgresExtension.nix b/pkgs/servers/sql/postgresql/buildPostgresExtension.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +    "DESTDIR=${placeholder "out"}"
+> +  ] ++ prevAttrs.installFlags or [ ];
+> +
+> +  postInstall =
+> +    ''
+> +      # DESTDIR + pg_config install the files into
+> +      # /nix/store/<extension>/nix/store/<postgresql>/...
+> +      # We'll now remove the /nix/store/<postgresql> part:
+
+I wrote a small book about it it as a comment ;).
+
+Looking forwad to reading this again in a few months when I have forgotten about all of this.

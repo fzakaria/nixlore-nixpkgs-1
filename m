@@ -1,12 +1,12 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] sensu-go: bump Go version to 1.22
-Date: Thu, 26 Sep 2024 10:47:26 +0000
-Message-ID: <344622.patch.13aafe03ff4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] zincsearch: unpin Go version, mark broken
+Date: Thu, 26 Sep 2024 10:47:27 +0000
+Message-ID: <344622.patch.2c7cfbb88c19@nixpkgs.nixlore.dev>
 In-Reply-To: <344622@nixpkgs.nixlore.dev>
 References: <344622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344622/commits/13aafe03ff4d7d62c7e0bee777559a579dc801ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344622/commits/2c7cfbb88c1949886bd437f5520ec6aaa4eed321
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,21 +14,33 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
- pkgs/servers/monitoring/sensu-go/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/search/zincsearch/default.nix | 3 +++
+ pkgs/top-level/all-packages.nix            | 2 +-
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/monitoring/sensu-go/default.nix b/pkgs/servers/monitoring/sensu-go/default.nix
-index c95b4d764449..97c2dcde13f6 100644
---- a/pkgs/servers/monitoring/sensu-go/default.nix
-+++ b/pkgs/servers/monitoring/sensu-go/default.nix
-@@ -1,8 +1,8 @@
--{ buildGo121Module, fetchFromGitHub, lib }:
-+{ buildGo122Module, fetchFromGitHub, lib }:
+diff --git a/pkgs/servers/search/zincsearch/default.nix b/pkgs/servers/search/zincsearch/default.nix
+index beef1758422f..2a1d3fc6faba 100644
+--- a/pkgs/servers/search/zincsearch/default.nix
++++ b/pkgs/servers/search/zincsearch/default.nix
+@@ -55,5 +55,8 @@ buildGoModule rec {
+     homepage = "https://zincsearch-docs.zinc.dev/";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ dit7ya ];
++    # Doesn't build with Go version later v1.21 (which is EOL).
++    # Upstream issue: https://github.com/zincsearch/zincsearch/issues/975
++    broken = true;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b5d6cac78946..436a4ea8d8b9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14214,7 +14214,7 @@ with pkgs;
+   zip = callPackage ../tools/archivers/zip { };
  
- let
-   generic = { subPackages, pname, postInstall ? "", mainProgram }:
--    buildGo121Module rec {
-+    buildGo122Module rec {
-       inherit pname;
-       version = "6.11.0";
-       shortRev = "9587df6"; # for internal version info
+   zincsearch = callPackage ../servers/search/zincsearch {
+-    buildGoModule = buildGo121Module;
++    buildGoModule = buildGo122Module;
+   };
+ 
+   zkfuse = callPackage ../tools/filesystems/zkfuse { };

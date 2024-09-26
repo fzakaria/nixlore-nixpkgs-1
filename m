@@ -1,15 +1,16 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.catppuccin.catppuccin-vsc-icons: 1.13.0 -> 1.16.0
-Date: Thu, 26 Sep 2024 20:00:27 +0000
-Message-ID: <344522.merged.1727380827@nixpkgs.nixlore.dev>
-In-Reply-To: <344522@nixpkgs.nixlore.dev>
-References: <344522@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_keyd_2.4.3_=E2=86=92_2.5.0?=
+Date: Thu, 26 Sep 2024 20:01:21 +0000
+Message-ID: <344339.c2377826745@nixpkgs.nixlore.dev>
+In-Reply-To: <344339@nixpkgs.nixlore.dev>
+References: <344339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344522
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344339#issuecomment-2377826745
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as daf78b9023f5ed701aa796bbb810e714587984b2.
+
+I really should be removed from the maintainer for keyd as I am not using it. I'm not going to work on this.

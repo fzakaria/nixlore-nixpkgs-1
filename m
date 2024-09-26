@@ -1,50 +1,22 @@
-From: "Christoph Heiss" <christoph@c8h4.io>
+From: "leungbk" <leungbk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] floorp-unwrapped: 11.17.8 -> 11.18.1
-Date: Thu, 26 Sep 2024 21:23:22 +0000
-Message-ID: <344739.patch.e985bf725f5c@nixpkgs.nixlore.dev>
-In-Reply-To: <344739@nixpkgs.nixlore.dev>
-References: <344739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [24.05] emacs: do not allow webkitgtk on Emacs >= 30
+Date: Thu, 26 Sep 2024 21:28:32 +0000
+Message-ID: <344740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344739/commits/e985bf725f5cac1d41ea70ce74a4d0f35afffdcf
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344740
+X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Christoph Heiss <christoph@c8h4.io>
-(cherry picked from commit 8336f9d9b69a5a8fadc30d34ea5e9ec2bdcb45d5)
----
- pkgs/applications/networking/browsers/floorp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+An incompatibility with newer versions of webkit2gtk was revealed
+upstream (https://lists.gnu.org/archive/html/bug-gnu-emacs/2024-09/msg00695.html).
 
-diff --git a/pkgs/applications/networking/browsers/floorp/default.nix b/pkgs/applications/networking/browsers/floorp/default.nix
-index 01b65a6bf255..dcb53249ed4d 100644
---- a/pkgs/applications/networking/browsers/floorp/default.nix
-+++ b/pkgs/applications/networking/browsers/floorp/default.nix
-@@ -9,7 +9,7 @@
- 
- ((buildMozillaMach rec {
-   pname = "floorp";
--  packageVersion = "11.17.8";
-+  packageVersion = "11.18.1";
-   applicationName = "Floorp";
-   binaryName = "floorp";
-   branding = "browser/branding/official";
-@@ -17,14 +17,14 @@
-   allowAddonSideload = true;
- 
-   # Must match the contents of `browser/config/version.txt` in the source tree
--  version = "128.2.0";
-+  version = "128.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "Floorp-Projects";
-     repo = "Floorp";
-     fetchSubmodules = true;
-     rev = "v${packageVersion}";
--    hash = "sha256-1hHp8LZxGJmLSoe8NNzmx2QxPosrIcLqggeGhf+iMPI=";
-+    hash = "sha256-w7b3s8/ekDzGbjbdqK/9W9S5e79fbE9ftJkSsz2sQtA=";
-   };
- 
-   extraConfigureFlags = [
+(cherry picked from commit a755ead8efa1716cf72cdbe552835270281d65a6)
+
+Backport of https://github.com/NixOS/nixpkgs/pull/344631
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/344740
+base-commit: 7bd0461b6d5ed20ee507a106faffb5cede26b11c

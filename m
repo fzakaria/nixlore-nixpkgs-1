@@ -1,15 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "ilaumjd" <ilaumjd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.lsp: 1.18.0 -> 1.19.0
-Date: Thu, 26 Sep 2024 08:22:21 +0000
-Message-ID: <336423.c2376276754@nixpkgs.nixlore.dev>
-In-Reply-To: <336423@nixpkgs.nixlore.dev>
-References: <336423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linearmouse: init at 0.10.0
+Date: Thu, 26 Sep 2024 12:01:54 +0000
+Message-ID: <336421.c2376743670@nixpkgs.nixlore.dev>
+In-Reply-To: <336421@nixpkgs.nixlore.dev>
+References: <336421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336423#issuecomment-2376276754
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336421#issuecomment-2376743670
+X-GitHub-Login: ilaumjd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`linol` is only used for `ligo` currently right? I'm not actively maintaining ligo anymore so either we should ask @EduardoRFS or someone on his team to step up as maintainer or it might be time to drop it as it's only getting more out of date.
+closing this, might not be ideal to put impurity `/usr/bin/hdiutil` here

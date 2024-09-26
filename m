@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "HVinther" <HVinther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.solax_modbus: 2024.09.4 -> 2024.09.5
-Date: Thu, 26 Sep 2024 12:36:09 +0000
-Message-ID: <344431.merged.1727354169@nixpkgs.nixlore.dev>
-In-Reply-To: <344431@nixpkgs.nixlore.dev>
-References: <344431@nixpkgs.nixlore.dev>
+Subject: Re: Errors when loading RCDT provided by rPackages.RCDT
+Date: Thu, 26 Sep 2024 12:57:57 +0000
+Message-ID: <344213.c2376881946@nixpkgs.nixlore.dev>
+In-Reply-To: <344213@nixpkgs.nixlore.dev>
+References: <344213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344431
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344213#issuecomment-2376881946
+X-GitHub-Login: HVinther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6860b45c4a17dce6b5fbbb89cf255bce08507ef6.
+Are theese related?
+https://nixos.wiki/wiki/Nixpkgs_with_OpenGL_on_non-NixOS
+https://github.com/NixOS/nixpkgs/issues/9415

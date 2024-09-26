@@ -1,13 +1,13 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/privatebin: init module & privatebin: init at 1.7.4
-Date: Thu, 26 Sep 2024 13:14:26 +0000
-Message-ID: <344014.rc1777059254@nixpkgs.nixlore.dev>
+Date: Thu, 26 Sep 2024 13:16:42 +0000
+Message-ID: <344014.rc1777062784@nixpkgs.nixlore.dev>
 In-Reply-To: <344014.rc1773439254@nixpkgs.nixlore.dev>
 References: <344014@nixpkgs.nixlore.dev> <344014.rc1773439254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344014#discussion_r1777059254
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344014#discussion_r1777062784
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    users = {
 > +      users = lib.mkIf (user == defaultUser) {
 
-@drupol Does this answer your question?
+> Okay, so it doesn't work because php-fpm has to run as root currently.
+
+So we have a php-fpm module. Is it possible to use that instead?

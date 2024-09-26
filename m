@@ -1,15 +1,19 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CLTK
-Date: Thu, 26 Sep 2024 11:21:06 +0000
-Message-ID: <344260.merged.1727349666@nixpkgs.nixlore.dev>
-In-Reply-To: <344260@nixpkgs.nixlore.dev>
-References: <344260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] JDK updates and removals
+Date: Thu, 26 Sep 2024 11:23:44 +0000
+Message-ID: <344544.c2376670052@nixpkgs.nixlore.dev>
+In-Reply-To: <344544@nixpkgs.nixlore.dev>
+References: <344544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344260
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344544#issuecomment-2376670052
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2d419d3b7d94530c5757c1188fbe76fbe7241a7.
+```
+configure: error: "ga" is not a valid numerical value for VERSION_BUILD
+```
+
+Sigh.

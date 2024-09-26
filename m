@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anydesk: 6.3.2 -> 6.3.3
-Date: Thu, 26 Sep 2024 21:21:12 +0000
-Message-ID: <344737.patch.d16a573e0483@nixpkgs.nixlore.dev>
-In-Reply-To: <344737@nixpkgs.nixlore.dev>
-References: <344737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: do not allow webkitgtk for now
+Date: Thu, 26 Sep 2024 21:22:31 +0000
+Message-ID: <344631.c2377962187@nixpkgs.nixlore.dev>
+In-Reply-To: <344631@nixpkgs.nixlore.dev>
+References: <344631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344737/commits/d16a573e0483ef171c010a45a27dcc8c15b37708
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344631#issuecomment-2377962187
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/remote/anydesk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/applications/networking/remote/anydesk/default.nix b/pkgs/applications/networking/remote/anydesk/default.nix
-index ef1c08ef2dcc..35da8969ae2e 100644
---- a/pkgs/applications/networking/remote/anydesk/default.nix
-+++ b/pkgs/applications/networking/remote/anydesk/default.nix
-@@ -7,14 +7,14 @@ let
-   description = "Desktop sharing application, providing remote support and online meetings";
- in stdenv.mkDerivation (finalAttrs: {
-   pname = "anydesk";
--  version = "6.3.2";
-+  version = "6.3.3";
- 
-   src = fetchurl {
-     urls = [
-       "https://download.anydesk.com/linux/anydesk-${finalAttrs.version}-amd64.tar.gz"
-       "https://download.anydesk.com/linux/generic-linux/anydesk-${finalAttrs.version}-amd64.tar.gz"
-     ];
--    hash = "sha256-nSY4qHRsEvQk4M3JDHalAk3C6Y21WlfDQ2Gpp6/jjMs=";
-+    hash = "sha256-uSotkFOpuC2a2sRTagY9KFx3F2VJmgrsn+dBa5ycdck=";
-   };
- 
-   buildInputs = [
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-344631-to-release-24.05 origin/release-24.05
+cd .worktree/backport-344631-to-release-24.05
+git switch --create backport-344631-to-release-24.05
+git cherry-pick -x a755ead8efa1716cf72cdbe552835270281d65a6
+```

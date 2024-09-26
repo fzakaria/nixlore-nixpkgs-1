@@ -1,33 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] python312Packages.mypy-boto3-sagemaker: 1.35.24 -> 1.35.26
-Date: Thu, 26 Sep 2024 11:20:49 +0000
-Message-ID: <344625.patch.1a5bbac75f11@nixpkgs.nixlore.dev>
-In-Reply-To: <344625@nixpkgs.nixlore.dev>
-References: <344625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pylyzer: 0.0.62 -> 0.0.63
+Date: Thu, 26 Sep 2024 11:37:17 +0000
+Message-ID: <344624.c2376695840@nixpkgs.nixlore.dev>
+In-Reply-To: <344624@nixpkgs.nixlore.dev>
+References: <344624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344625/commits/1a5bbac75f11a7ac784ec9546ea870a6a2e4312f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344624#issuecomment-2376695840
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index f37ea15fdc13..c7ec8081ff43 100644
---- a/pkgs/development/python-modules/mypy-boto3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -1174,8 +1174,8 @@ rec {
-       "sha256-P2Yg3qvcdAcjY+uwPg2DpTgT6ZXb1XYCOeu4bVfgFKI=";
- 
-   mypy-boto3-sagemaker =
--    buildMypyBoto3Package "sagemaker" "1.35.24"
--      "sha256-VLhoJLXWsQIWK+N9KC2nNi2VDC5SUeN/FJJJLefWix8=";
-+    buildMypyBoto3Package "sagemaker" "1.35.26"
-+      "sha256-mVFsFO7dOxHCkNxbxYUED0OjAabQ1ZuO/3MQiuy/ynQ=";
- 
-   mypy-boto3-sagemaker-a2i-runtime =
-     buildMypyBoto3Package "sagemaker-a2i-runtime" "1.35.0"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 344624`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pylyzer
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pylyzer
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- pylyzer
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- pylyzer

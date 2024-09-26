@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_picotool_1.2.2_=E2=86=92_2.0.0?=
-Date: Thu, 26 Sep 2024 06:53:38 +0000
-Message-ID: <340366.closed.1727333618@nixpkgs.nixlore.dev>
-In-Reply-To: <340366@nixpkgs.nixlore.dev>
-References: <340366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] monolith: 2.8.1 -> 2.8.3
+Date: Thu, 26 Sep 2024 15:12:49 +0000
+Message-ID: <340178.r2331621493@nixpkgs.nixlore.dev>
+In-Reply-To: <340178@nixpkgs.nixlore.dev>
+References: <340178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340366
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340178#pullrequestreview-2331621493
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+There's a merge conflicts.

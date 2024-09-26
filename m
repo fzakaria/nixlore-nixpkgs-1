@@ -1,33 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/89] androidStudioPackages.beta: 2024.2.1.7 -> 2024.2.1.8
-Date: Thu, 26 Sep 2024 17:46:59 +0000
-Message-ID: <344699.patch.16ed7dc5a6a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/89] python312Packages.rfc8785: 0.1.3 -> 0.1.4
+Date: Thu, 26 Sep 2024 17:47:00 +0000
+Message-ID: <344699.patch.58920639137e@nixpkgs.nixlore.dev>
 In-Reply-To: <344699@nixpkgs.nixlore.dev>
 References: <344699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344699/commits/16ed7dc5a6a8a6034cfa67dd2b2227010c4f826c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344699/commits/58920639137e765c1dba49719fbf3fcbe7687db5
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/trailofbits/rfc8785.py/compare/refs/tags/v0.1.3...v0.1.4
+
+Changelog: https://github.com/trailofbits/rfc8785.py/releases/tag/v0.1.4
 ---
- pkgs/applications/editors/android-studio/default.nix | 4 ++--
+ pkgs/development/python-modules/rfc8785/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
-index a053707f7612..4a32605b7bf2 100644
---- a/pkgs/applications/editors/android-studio/default.nix
-+++ b/pkgs/applications/editors/android-studio/default.nix
-@@ -13,8 +13,8 @@ let
-     sha256Hash = "sha256-dFFogg6YmpCF/4QtR85UFAfbCd97irIHcPbqieQabpI=";
+diff --git a/pkgs/development/python-modules/rfc8785/default.nix b/pkgs/development/python-modules/rfc8785/default.nix
+index c3505ebc460e..e4eb48964d08 100644
+--- a/pkgs/development/python-modules/rfc8785/default.nix
++++ b/pkgs/development/python-modules/rfc8785/default.nix
+@@ -8,7 +8,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "rfc8785";
+-  version = "0.1.3";
++  version = "0.1.4";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "trailofbits";
+     repo = "rfc8785.py";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-hMH//DpxgNoNLZJ8XL8SikcTfj0w0FvlBMfnPCkqzZ4=";
++    hash = "sha256-0Gze3voFXEhf13DuTuBWDbYPmqHXs0FSRn2NprFWoB8=";
    };
-   betaVersion = {
--    version = "2024.2.1.7"; # "Android Studio Ladybug | 2024.2.1 Beta 2"
--    sha256Hash = "sha256-YNUtRsKwXHfb7McJmTTT39/wW1rHjzw4kFQRwa12kJE=";
-+    version = "2024.2.1.8"; # "Android Studio Ladybug | 2024.2.1 RC 1"
-+    sha256Hash = "sha256-Kb/1+g9rIuU/pAO1ue5h0+BU7OCE09QqV9XFoiJxBL4=";
-   };
-   latestVersion = {
-     version = "2024.2.2.2"; # "Android Studio Ladybug Feature Drop | 2024.2.2 Canary 2"
+ 
+   build-system = [

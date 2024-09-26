@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] amiberry: init at 5.7.4
-Date: Thu, 26 Sep 2024 14:30:36 +0000
-Message-ID: <344667.rc1777192226@nixpkgs.nixlore.dev>
+Date: Thu, 26 Sep 2024 14:30:45 +0000
+Message-ID: <344667.rc1777192441@nixpkgs.nixlore.dev>
 In-Reply-To: <344667.patch.b82dd5b61753@nixpkgs.nixlore.dev>
 References: <344667@nixpkgs.nixlore.dev> <344667.patch.b82dd5b61753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344667#discussion_r1777192226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344667#discussion_r1777192441
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,19 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/am/amiberry/package.nix b/pkgs/by-name/am/amiberry/package.nix
 > @@ -0,0 +1,91 @@
 > [...]
-> +
-> +stdenv.mkDerivation rec {
 > +  pname = "amiberry";
 > +  version = "5.7.4";
 > +
 > +  src = fetchFromGitHub {
 > +    owner = "BlitterStudio";
 > +    repo = pname;
+> +    rev = "refs/tags/v${version}";
+> +    sha256 = "sha256-EOoVJYefX2pQ2Zz9bLD1RS47u/+7ZWTMwZYha0juF64=";
 
-Please don't use this.
+Prefer `hash = ...` to `sha256 = ...` Both currently work, but the former will make it easier if the algorithm ever needs to change.
 
-`repo = pname;` is nice for DRY but creates a binding that goes too far.
+Since there could be different hashing algorithms in use, this make sense.
 
-See further information about this here: https://github.com/nix-community/nixpkgs-lint/issues/21
+More info: https://nixos.org/manual/nixpkgs/stable/#fetchurl
+
+> Nixpkgs contributors are currently recommended to use hash.

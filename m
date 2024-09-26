@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] thelounge: 4.4.1 -> 4.4.3
-Date: Thu, 26 Sep 2024 16:00:45 +0000
-Message-ID: <343550.merged.1727366445@nixpkgs.nixlore.dev>
-In-Reply-To: <343550@nixpkgs.nixlore.dev>
-References: <343550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devbox: 0.12.0 -> 0.13.0
+Date: Thu, 26 Sep 2024 16:10:41 +0000
+Message-ID: <343377.c2377390730@nixpkgs.nixlore.dev>
+In-Reply-To: <343377@nixpkgs.nixlore.dev>
+References: <343377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343550
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343377#issuecomment-2377390730
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2996ede76e73bfe7a161f0e7bd9d26937d00ba05.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4616

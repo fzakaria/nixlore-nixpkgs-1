@@ -1,16 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Gren
-Date: Thu, 26 Sep 2024 09:26:48 +0000
-Message-ID: <344528.c2376426083@nixpkgs.nixlore.dev>
-In-Reply-To: <344528@nixpkgs.nixlore.dev>
-References: <344528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] rustdesk-flutter: 1.3.0 -> 1.3.1
+Date: Thu, 26 Sep 2024 09:28:41 +0000
+Message-ID: <344379.merged.1727342921@nixpkgs.nixlore.dev>
+In-Reply-To: <344379@nixpkgs.nixlore.dev>
+References: <344379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344528#issuecomment-2376426083
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344379
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like, other than the top 2 lines, the License text is exactly the same as the BSD-3-Clause License (bsd3)
-Also: https://github.com/gren-lang/compiler/blob/acda43a69583a826d74a12314f67186cc5d3a805/package.json#L28
+Merged into release-24.05 as 89a6369f7f2ad45559c58b3a22c36f7c41ad3cd6.

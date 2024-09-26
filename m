@@ -1,18 +1,17 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] protonvpn-gui: 4.4.4 -> 4.6.0
-Date: Thu, 26 Sep 2024 20:51:21 +0000
-Message-ID: <343204.c2377913997@nixpkgs.nixlore.dev>
+Date: Thu, 26 Sep 2024 21:22:45 +0000
+Message-ID: <343204.c2377962465@nixpkgs.nixlore.dev>
 In-Reply-To: <343204@nixpkgs.nixlore.dev>
 References: <343204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343204#issuecomment-2377913997
-X-GitHub-Login: Steinhagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343204#issuecomment-2377962465
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For now I've created revert PRs for the dependencies bumps that are breaking ProtonVPN version 4.4.
-Those 2 version bumps will be added as commits to this PR and to have them merged only when we can confirm that there isn't any functionality regression.
+Thanks for taking care of the reverts 👍🏻 I've approved and merged them to keep the time it's broken (even it's unstable) as low as possible and I don't see a big risk in these MRs anyway.
 
-Until those are merged and this PR is completely functional, I've also marked it as draft to make sure that this isn't merged by mistake.
+I'm still trying to figure out the connection timeouts when using wireguard - but besides that how does the issue [here](https://github.com/NixOS/nixpkgs/pull/343204#issuecomment-2377755122) occur/reproduce?

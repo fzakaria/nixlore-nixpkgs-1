@@ -1,17 +1,19 @@
-From: "mjm" <mjm@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/plasma6: install xdg-desktop-portal-gtk
-Date: Thu, 26 Sep 2024 16:01:38 +0000
-Message-ID: <344681.r2331752550@nixpkgs.nixlore.dev>
-In-Reply-To: <344681@nixpkgs.nixlore.dev>
-References: <344681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/doc, nixosTests.zfs: remove latestCompatibleLinuxPackages
+Date: Thu, 26 Sep 2024 16:03:31 +0000
+Message-ID: <344649.r2331756690@nixpkgs.nixlore.dev>
+In-Reply-To: <344649@nixpkgs.nixlore.dev>
+References: <344649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344681#pullrequestreview-2331752550
-X-GitHub-Login: mjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344649#pullrequestreview-2331756690
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: mjm <mjm@users.noreply.github.com>
+Docs are indeed no longer relevant. Code change is functionally equivalent.
+
+Reviewed-by: amarshall <amarshall@users.noreply.github.com>

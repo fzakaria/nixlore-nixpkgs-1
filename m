@@ -1,162 +1,68 @@
 From: "Philipp Riegger" <philipp@riegger.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] teamspeak_client: format with nixfmt
-Date: Thu, 26 Sep 2024 09:12:16 +0000
-Message-ID: <344608.patch.519c9638421e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] teamspeak_client: update pluginsdk
+Date: Thu, 26 Sep 2024 09:12:17 +0000
+Message-ID: <344608.patch.fa3a54cd0701@nixpkgs.nixlore.dev>
 In-Reply-To: <344608@nixpkgs.nixlore.dev>
 References: <344608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344608/commits/519c9638421e7412d51e37aefe7f3db19a3f16a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344608/commits/fa3a54cd07014a17df3e24946c5138d5501a416c
 X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The old url is not reachable anymore.
 ---
- .../instant-messengers/teamspeak/client.nix   | 108 +++++++++++++-----
- 1 file changed, 78 insertions(+), 30 deletions(-)
+ .../instant-messengers/teamspeak/client.nix          | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
-index 801cedbacc04..edbdce0d8f6c 100644
+index edbdce0d8f6c..6aa7e45ac117 100644
 --- a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
 +++ b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
-@@ -1,6 +1,30 @@
--{ lib, stdenv, fetchurl, makeWrapper, makeDesktopItem, zlib, glib, libpng, freetype, openssl
--, xorg, fontconfig, qtbase, qtwebengine, qtwebchannel, qtsvg, qtwebsockets, xkeyboard_config
--, alsa-lib, libpulseaudio ? null, libredirect, quazip, which, unzip, perl, llvmPackages
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  makeWrapper,
-+  makeDesktopItem,
-+  zlib,
-+  glib,
-+  libpng,
-+  freetype,
-+  openssl,
-+  xorg,
-+  fontconfig,
-+  qtbase,
-+  qtwebengine,
-+  qtwebchannel,
-+  qtsvg,
-+  qtwebsockets,
-+  xkeyboard_config,
-+  alsa-lib,
-+  libpulseaudio ? null,
-+  libredirect,
-+  quazip,
-+  which,
-+  unzip,
-+  perl,
-+  llvmPackages,
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  fetchzip,
+   makeWrapper,
+   makeDesktopItem,
+   zlib,
+@@ -22,7 +23,6 @@
+   libredirect,
+   quazip,
+   which,
+-  unzip,
+   perl,
+   llvmPackages,
  }:
- 
- let
-@@ -9,12 +33,33 @@ let
- 
-   libDir = "lib64";
- 
--  deps =
--    [ zlib glib libpng freetype xorg.libSM xorg.libICE xorg.libXrender openssl
--      xorg.libXrandr xorg.libXfixes xorg.libXcursor xorg.libXinerama
--      xorg.libxcb fontconfig xorg.libXext xorg.libX11 alsa-lib qtbase qtwebengine qtwebchannel qtsvg
--      qtwebsockets libpulseaudio quazip llvmPackages.libcxx
--    ];
-+  deps = [
-+    zlib
-+    glib
-+    libpng
-+    freetype
-+    xorg.libSM
-+    xorg.libICE
-+    xorg.libXrender
-+    openssl
-+    xorg.libXrandr
-+    xorg.libXfixes
-+    xorg.libXcursor
-+    xorg.libXinerama
-+    xorg.libxcb
-+    fontconfig
-+    xorg.libXext
-+    xorg.libX11
-+    alsa-lib
-+    qtbase
-+    qtwebengine
-+    qtwebchannel
-+    qtsvg
-+    qtwebsockets
-+    libpulseaudio
-+    quazip
-+    llvmPackages.libcxx
-+  ];
- 
-   desktopItem = makeDesktopItem {
-     name = "teamspeak";
-@@ -54,23 +99,21 @@ stdenv.mkDerivation rec {
-   # ++ exec
-   # + PAGER_PATH=
-   # it's looking for a dependency and didn't find it. Check the script and make sure the dep is in nativeBuildInputs.
--  unpackPhase =
--    ''
--      echo -e '\ny' | PAGER=cat sh -xe $src
--      cd TeamSpeak*
--    '';
--
--  buildPhase =
--    ''
--      mv ts3client_linux_${arch} ts3client
--      echo "patching ts3client..."
--      patchelf --replace-needed libquazip.so ${quazip}/lib/libquazip1-qt5.so ts3client
--      patchelf \
--        --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
--        --set-rpath ${lib.makeLibraryPath deps}:$(cat $NIX_CC/nix-support/orig-cc)/${libDir} \
--        --force-rpath \
--        ts3client
--    '';
-+  unpackPhase = ''
-+    echo -e '\ny' | PAGER=cat sh -xe $src
-+    cd TeamSpeak*
-+  '';
-+
-+  buildPhase = ''
-+    mv ts3client_linux_${arch} ts3client
-+    echo "patching ts3client..."
-+    patchelf --replace-needed libquazip.so ${quazip}/lib/libquazip1-qt5.so ts3client
-+    patchelf \
-+      --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-+      --set-rpath ${lib.makeLibraryPath deps}:$(cat $NIX_CC/nix-support/orig-cc)/${libDir} \
-+      --force-rpath \
-+      ts3client
-+  '';
- 
-   installPhase =
-     ''
-@@ -97,9 +140,10 @@ stdenv.mkDerivation rec {
-       wrapProgram $out/bin/ts3client \
-         --set LD_PRELOAD "${libredirect}/lib/libredirect.so" \
-         --set QT_PLUGIN_PATH "${qtbase}/${qtbase.qtPluginPrefix}" \
--    '' /* wayland is currently broken, remove when TS3 fixes that */ + ''
--        --set QT_QPA_PLATFORM xcb \
--        --set NIX_REDIRECTS /usr/share/X11/xkb=${xkeyboard_config}/share/X11/xkb
-+    '' # wayland is currently broken, remove when TS3 fixes that
-+    + ''
-+      --set QT_QPA_PLATFORM xcb \
-+      --set NIX_REDIRECTS /usr/share/X11/xkb=${xkeyboard_config}/share/X11/xkb
-     '';
- 
-   dontStrip = true;
-@@ -115,7 +159,11 @@ stdenv.mkDerivation rec {
-       url = "https://www.teamspeak.com/en/privacy-and-terms/";
-       free = false;
-     };
--    maintainers = with maintainers; [ lhvwb lukegb atemu ];
-+    maintainers = with maintainers; [
-+      lhvwb
-+      lukegb
-+      atemu
-+    ];
-     mainProgram = "ts3client";
-     platforms = [ "x86_64-linux" ];
+@@ -83,15 +83,14 @@ stdenv.mkDerivation rec {
    };
+ 
+   # grab the plugin sdk for the desktop icon
+-  pluginsdk = fetchurl {
+-    url = "http://dl.4players.de/ts/client/pluginsdk/pluginsdk_3.1.1.1.zip";
+-    sha256 = "1bywmdj54glzd0kffvr27r84n4dsd0pskkbmh59mllbxvj0qwy7f";
++  pluginsdk = fetchzip {
++    url = "https://files.teamspeak-services.com/releases/sdk/3.3.1/ts_sdk_3.3.1.zip";
++    hash = "sha256-wx4pBZHpFPoNvEe4xYE80KnXGVda9XcX35ho4R8QxrQ=";
+   };
+ 
+   nativeBuildInputs = [
+     makeWrapper
+     which
+-    unzip
+     perl # Installer script needs `shasum`
+   ];
+ 
+@@ -129,8 +128,7 @@ stdenv.mkDerivation rec {
+ 
+       # Make a desktop item
+       mkdir -p $out/share/applications/ $out/share/icons/hicolor/64x64/apps/
+-      unzip ${pluginsdk}
+-      cp pluginsdk/docs/client_html/images/logo.png $out/share/icons/hicolor/64x64/apps/teamspeak.png
++      cp ${pluginsdk}/doc/_static/logo.png $out/share/icons/hicolor/64x64/apps/teamspeak.png
+       cp ${desktopItem}/share/applications/* $out/share/applications/
+ 
+       # Make a symlink to the binary from bin.

@@ -1,27 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwlb: init at 0-unstable-2024-05-16
-Date: Thu, 26 Sep 2024 09:02:30 +0000
-Message-ID: <341168.rc1776673794@nixpkgs.nixlore.dev>
-In-Reply-To: <341168.rc1776669851@nixpkgs.nixlore.dev>
-References: <341168@nixpkgs.nixlore.dev> <341168.rc1776669851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.bodymiscale: init at 2024.6.0
+Date: Thu, 26 Sep 2024 12:36:55 +0000
+Message-ID: <341368.merged.1727354215@nixpkgs.nixlore.dev>
+In-Reply-To: <341368@nixpkgs.nixlore.dev>
+References: <341368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341168#discussion_r1776673794
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341368
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dw/dwlb/package.nix b/pkgs/by-name/dw/dwlb/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  pixman,
-> +  fcft,
-> +  wayland,
-> +}:
-> +
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "dwlb";
-> +  version = "unstable-2024-09-11";
-
-Fixed.
+Merged into master as 77cfc584b2ca4f9c339e831984b987800a28aa85.

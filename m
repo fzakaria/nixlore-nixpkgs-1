@@ -1,12 +1,12 @@
 From: "rayhem" <rayhem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.biothings-client: init at 0.3.1
-Date: Thu, 26 Sep 2024 23:12:53 +0000
-Message-ID: <344340.rc1777832945@nixpkgs.nixlore.dev>
-In-Reply-To: <344340.rc1777590763@nixpkgs.nixlore.dev>
-References: <344340@nixpkgs.nixlore.dev> <344340.rc1777590763@nixpkgs.nixlore.dev>
+Date: Thu, 26 Sep 2024 23:13:01 +0000
+Message-ID: <344340.rc1777833020@nixpkgs.nixlore.dev>
+In-Reply-To: <344340.rc1777590440@nixpkgs.nixlore.dev>
+References: <344340@nixpkgs.nixlore.dev> <344340.rc1777590440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344340#discussion_r1777832945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344340#discussion_r1777833020
 X-GitHub-Login: rayhem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/biothings-client/default.nix b/pkgs/development/python-modules/biothings-client/default.nix
 > @@ -0,0 +1,34 @@
 > [...]
-> +    };
 > +
 > +    build-system = [ setuptools ];
 > +    dependencies = [ requests ];
@@ -23,5 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    meta = {
 > +      changelog = "https://raw.githubusercontent.com/biothings/biothings_client.py/refs/heads/master/CHANGES.txt";
+> +      description = "biothings_client is an easy-to-use Python wrapper to access any Biothings.api -based backend service.";
 
 Fixed

@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.unisim_archisec: 0.0.8 -> 0.0.9
-Date: Thu, 26 Sep 2024 20:54:09 +0000
-Message-ID: <341712.merged.1727384049@nixpkgs.nixlore.dev>
-In-Reply-To: <341712@nixpkgs.nixlore.dev>
-References: <341712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluidd: 1.30.3 -> 1.30.4
+Date: Thu, 26 Sep 2024 21:13:29 +0000
+Message-ID: <341756.merged.1727385209@nixpkgs.nixlore.dev>
+In-Reply-To: <341756@nixpkgs.nixlore.dev>
+References: <341756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341756
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 144b10c8a3ff49666c092f9809ba77073cfa4a5a.
+Merged into master as 6c1f9880542fb908b09030b02a4af1323ed096fa.

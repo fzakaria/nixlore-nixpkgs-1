@@ -1,17 +1,27 @@
-From: "leungbk" <leungbk@users.noreply.github.com>
+From: "michaelshmitty" <michaelshmitty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: do not allow webkitgtk for now
-Date: Thu, 26 Sep 2024 15:01:07 +0000
-Message-ID: <344631.c2377227073@nixpkgs.nixlore.dev>
-In-Reply-To: <344631@nixpkgs.nixlore.dev>
-References: <344631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amiberry: init at 5.7.4
+Date: Thu, 26 Sep 2024 15:01:45 +0000
+Message-ID: <344667.rc1777275264@nixpkgs.nixlore.dev>
+In-Reply-To: <344667.rc1777192041@nixpkgs.nixlore.dev>
+References: <344667@nixpkgs.nixlore.dev> <344667.rc1777192041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344631#issuecomment-2377227073
-X-GitHub-Login: leungbk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344667#discussion_r1777275264
+X-GitHub-Login: michaelshmitty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM. Since they are still investigating the bug, let's take it as false by default.
+> diff --git a/pkgs/by-name/am/amiberry/package.nix b/pkgs/by-name/am/amiberry/package.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +  libserialport,
+> +  portmidi,
+> +  SDL2,
+> +  SDL2_image,
+> +  SDL2_ttf,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
 
-I tested `M-x xwidget-webkit-browse-url` using the pgtk variants of both Emacs 29.4 and 30.0.91 and found no issues with the former version of Emacs, only the latter. So I added a check for Emacs < 30 per and retargeted the `master` branch per @jian-lin's suggestions.
+Thank you very much for the resources. I'll check it out and implement the pattern.

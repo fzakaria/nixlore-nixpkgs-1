@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencomposite: 0-unstable-2024-07-23 -> 0-unstable-2024-09-13
-Date: Thu, 26 Sep 2024 22:52:07 +0000
-Message-ID: <344752.patch.717ebfc056b2@nixpkgs.nixlore.dev>
-In-Reply-To: <344752@nixpkgs.nixlore.dev>
-References: <344752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mbedtls: make `-Wno-error conditional` on gcc version
+Date: Thu, 26 Sep 2024 22:58:19 +0000
+Message-ID: <344753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344752/commits/717ebfc056b220a0654ca44554b152fed7da808f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344753
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opencomposite/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://hydra.nixos.org/build/273869701/nixlog/2
 
-diff --git a/pkgs/by-name/op/opencomposite/package.nix b/pkgs/by-name/op/opencomposite/package.nix
-index db42ea0f9f78..af7d7f0e3ec7 100644
---- a/pkgs/by-name/op/opencomposite/package.nix
-+++ b/pkgs/by-name/op/opencomposite/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation {
-   pname = "opencomposite";
--  version = "0-unstable-2024-07-23";
-+  version = "0-unstable-2024-09-13";
- 
-   src = fetchFromGitLab {
-     owner = "znixian";
-     repo = "OpenOVR";
--    rev = "632e5cc50b913e93194ca2970e6f13021182579f";
--    hash = "sha256-KQmNyGRlbUrntTPNn5rzTyyR+Bvh3EfSqBgyNGGDo04=";
-+    rev = "f8db7aa35831753f00215a2d9ba7197a80d7bacd";
-+    hash = "sha256-3fqh7Kth5XFcDsJUMmR2af+r5QPW3/mAsEauGUXaWq8=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Targetting https://github.com/NixOS/nixpkgs/pull/343421
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/344753
+base-commit: e5a08c88596139e9267cc57abde51bc4cbecb20b

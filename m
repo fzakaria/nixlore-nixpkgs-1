@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: opencv with cuda support
-Date: Wed, 25 Sep 2024 22:52:43 +0000
-Message-ID: <338315.closed.1727304763@nixpkgs.nixlore.dev>
-In-Reply-To: <338315@nixpkgs.nixlore.dev>
-References: <338315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ac-library: init at 1.5.1
+Date: Thu, 26 Sep 2024 06:23:03 +0000
+Message-ID: <338071.c2376036568@nixpkgs.nixlore.dev>
+In-Reply-To: <338071@nixpkgs.nixlore.dev>
+References: <338071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338315
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338071#issuecomment-2376036568
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@kirillrdy Done.

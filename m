@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oapi-codegen: 2.3.0 -> 2.4.0
-Date: Thu, 26 Sep 2024 23:13:53 +0000
-Message-ID: <343398.merged.1727392433@nixpkgs.nixlore.dev>
-In-Reply-To: <343398@nixpkgs.nixlore.dev>
-References: <343398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsp-ai: init at 0.7.1
+Date: Thu, 26 Sep 2024 23:29:34 +0000
+Message-ID: <343184.c2378115620@nixpkgs.nixlore.dev>
+In-Reply-To: <343184@nixpkgs.nixlore.dev>
+References: <343184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343398
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343184#issuecomment-2378115620
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06420279174ab004d83e2257d2a33a210a46749c.
+@ProjectInitiative Wait for an nixpkgs commiter for reviewing.

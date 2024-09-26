@@ -1,34 +1,22 @@
-From: "Christian Friedow" <christian.friedow@understand.ai>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mongodb-compass: add friedow as a maintainer
-Date: Thu, 26 Sep 2024 13:44:49 +0000
-Message-ID: <344661.patch.32c814eae042@nixpkgs.nixlore.dev>
-In-Reply-To: <344661@nixpkgs.nixlore.dev>
-References: <344661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] go_1_21/buildGo121Module: remove
+Date: Thu, 26 Sep 2024 13:46:30 +0000
+Message-ID: <344622.rc1777113487@nixpkgs.nixlore.dev>
+In-Reply-To: <344622.rc1777078116@nixpkgs.nixlore.dev>
+References: <344622@nixpkgs.nixlore.dev> <344622.rc1777078116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344661/commits/32c814eae0425d6cb90e12e629143dea167db4fa
-X-GitHub-Login: friedow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344622#discussion_r1777113487
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mongodb-compass/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/networking/cluster/nomad/default.nix b/pkgs/applications/networking/cluster/nomad/default.nix
+> @@ -62,7 +61,7 @@ rec {
+>    nomad_1_5 = throwUnsupportaed "nomad_1_5";
+>  
+>    nomad_1_6 = generic {
+> -    buildGoModule = buildGo121Module;
 
-diff --git a/pkgs/by-name/mo/mongodb-compass/package.nix b/pkgs/by-name/mo/mongodb-compass/package.nix
-index 62bab311ad55..b09fe75f6107 100644
---- a/pkgs/by-name/mo/mongodb-compass/package.nix
-+++ b/pkgs/by-name/mo/mongodb-compass/package.nix
-@@ -136,7 +136,10 @@ stdenv.mkDerivation {
- 
-   meta = {
-     description = "GUI for MongoDB";
--    maintainers = with lib.maintainers; [ bryanasdev000 ];
-+    maintainers = with lib.maintainers; [
-+      bryanasdev000
-+      friedow
-+    ];
-     homepage = "https://github.com/mongodb-js/compass";
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-     license = lib.licenses.sspl;
+Sure!

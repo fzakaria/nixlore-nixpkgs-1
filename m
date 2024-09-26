@@ -1,20 +1,17 @@
-From: "honnip" <honnip@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] biome: 1.9.0 -> 1.9.2
-Date: Thu, 26 Sep 2024 14:55:23 +0000
-Message-ID: <344668.c2377210898@nixpkgs.nixlore.dev>
-In-Reply-To: <344668@nixpkgs.nixlore.dev>
-References: <344668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/doc, nixosTests.zfs: remove latestCompatibleLinuxPackages
+Date: Thu, 26 Sep 2024 14:55:52 +0000
+Message-ID: <344649.c2377212032@nixpkgs.nixlore.dev>
+In-Reply-To: <344649@nixpkgs.nixlore.dev>
+References: <344649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344668#issuecomment-2377210898
-X-GitHub-Login: honnip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344649#issuecomment-2377212032
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 344668` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Isn’t a week a bit of a short deprecation period, if we want a deprecation period at all? Is this waiting for branch‐off?
 
-  :white_check_mark: 2 packages built:
-
-- biome
-- commafeed
+Edit: Never mind, I misunderstood the PR.

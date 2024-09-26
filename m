@@ -1,80 +1,48 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "ocfox" <ocfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] naja, omnom, taler-depolymerization, taler-wallet-core: update maintainers
-Date: Thu, 26 Sep 2024 14:21:57 +0000
-Message-ID: <344669.patch.0303ea1f2e77@nixpkgs.nixlore.dev>
-In-Reply-To: <344669@nixpkgs.nixlore.dev>
-References: <344669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mchprs: 0.4.1 -> 0.5.1
+Date: Thu, 26 Sep 2024 14:24:10 +0000
+Message-ID: <344670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344669/commits/0303ea1f2e77478a9c36935c3a5809ff2ef22a22
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344670
+X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/naja/package.nix                   | 4 +---
- pkgs/by-name/om/omnom/package.nix                  | 4 +---
- pkgs/by-name/ta/taler-depolymerization/package.nix | 4 +---
- pkgs/by-name/ta/taler-wallet-core/package.nix      | 4 +---
- 4 files changed, 4 insertions(+), 12 deletions(-)
+## Description of changes
+part of #332957
 
-diff --git a/pkgs/by-name/na/naja/package.nix b/pkgs/by-name/na/naja/package.nix
-index a342c091f708..261de178ff20 100644
---- a/pkgs/by-name/na/naja/package.nix
-+++ b/pkgs/by-name/na/naja/package.nix
-@@ -66,9 +66,7 @@ stdenv.mkDerivation {
-     description = "Structural Netlist API (and more) for EDA post synthesis flow development";
-     homepage = "https://github.com/najaeda/naja";
-     license = lib.licenses.asl20;
--    maintainers = [
--      # maintained by the team working on NGI-supported software, no group for this yet
--    ];
-+    maintainers = lib.teams.ngi.members;
-     mainProgram = "naja_edit";
-     platforms = lib.platforms.all;
-   };
-diff --git a/pkgs/by-name/om/omnom/package.nix b/pkgs/by-name/om/omnom/package.nix
-index 20660906a712..6d89e3005b4d 100644
---- a/pkgs/by-name/om/omnom/package.nix
-+++ b/pkgs/by-name/om/omnom/package.nix
-@@ -52,9 +52,7 @@ buildGoModule {
-     description = "A webpage bookmarking and snapshotting service";
-     homepage = "https://github.com/asciimoo/omnom";
-     license = lib.licenses.agpl3Only;
--    maintainers = [
--      # maintained by the team working on NGI-supported software, no group for this yet
--    ];
-+    maintainers = lib.teams.ngi.members;
-     mainProgram = "omnom";
-   };
- }
-diff --git a/pkgs/by-name/ta/taler-depolymerization/package.nix b/pkgs/by-name/ta/taler-depolymerization/package.nix
-index d61478b32583..1189a6eebcaa 100644
---- a/pkgs/by-name/ta/taler-depolymerization/package.nix
-+++ b/pkgs/by-name/ta/taler-depolymerization/package.nix
-@@ -48,8 +48,6 @@ rustPlatform.buildRustPackage {
-     description = "Wire gateway for Bitcoin/Ethereum";
-     homepage = "https://git.taler.net/depolymerization.git/";
-     license = lib.licenses.agpl3Only;
--    maintainers = [
--      # maintained by the team working on NGI-supported software, no group for this yet
--    ];
-+    maintainers = lib.teams.ngi.members;
-   };
- }
-diff --git a/pkgs/by-name/ta/taler-wallet-core/package.nix b/pkgs/by-name/ta/taler-wallet-core/package.nix
-index 944c0afc177e..fac494785855 100644
---- a/pkgs/by-name/ta/taler-wallet-core/package.nix
-+++ b/pkgs/by-name/ta/taler-wallet-core/package.nix
-@@ -101,9 +101,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://git.taler.net/wallet-core.git/";
-     description = "CLI wallet for GNU Taler written in TypeScript and Anastasis Web UI";
-     license = lib.licenses.gpl3Plus;
--    maintainers = [
--      # maintained by the team working on NGI-supported software, no group for this yet
--    ];
-+    maintainers = lib.teams.ngi.members;
-     platforms = lib.platforms.linux;
-     mainProgram = "taler-wallet-cli";
-   };
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/344670
+base-commit: 798c026b94b9089fda88a1bd854cb67d0414adc3

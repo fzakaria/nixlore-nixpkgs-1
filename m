@@ -1,355 +1,75 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] geos: 3.12.2 -> 3.13.0
-Date: Thu, 26 Sep 2024 00:30:19 +0000
-Message-ID: <344310.c2375501673@nixpkgs.nixlore.dev>
-In-Reply-To: <344310@nixpkgs.nixlore.dev>
-References: <344310@nixpkgs.nixlore.dev>
+Subject: Build failure: teams-for-linux
+Date: Thu, 26 Sep 2024 00:43:27 +0000
+Message-ID: <344550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344310#issuecomment-2375501673
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344550
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 344310` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Steps To Reproduce
 
-  12 packages marked as broken and skipped:
+Steps to reproduce the behavior:
+1. `nix --experimental-features "nix-command flakes" build github:nixos/nixpkgs#teams-for-linux`
 
-- khoj
-- khoj.dist
-- python311Packages.private-gpt
-- python311Packages.private-gpt.dist
-- python311Packages.worldengine
-- python311Packages.worldengine.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python312Packages.worldengine
-- python312Packages.worldengine.dist
-- worldengine-cli
-- worldengine-cli.dist
+### Build log
+```
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+no configure script, doing nothing
+Running phase: buildPhase
+  • electron-builder  version=24.13.3 os=6.8.0-45-generic
+  • loaded configuration  file=package.json ("build" field)
+  • writing effective config  file=dist/builder-effective-config.yaml
+  • packaging       platform=linux arch=x64 electron=30.5.1 appOutDir=dist/linux-unpacked
+  • copying Electron  source=/tmp/nix-build-teams-for-linux-1.10.2.drv-0/source/electron-dist destination=/tmp/nix-build-teams-for-linux-1.10.2.drv-0/source/dist/linux-unpacked
+buildPhase completed in 2 minutes 30 seconds
+Running phase: installPhase
+~/source/build/icons ~/source
+~/source
+Copying '/nix/store/8879mjrx3v9wvrnkzx0rvrl78pcsb7kn-teams-for-linux.desktop/share/applications/teams-for-linux.desktop' into '/nix/store/0mdd9wyxbb8xkw6agskx5xls75w5w8ja-teams-for-linux-1.10>
+Running phase: fixupPhase
+shrinking RPATHs of ELF executables and libraries in /nix/store/0mdd9wyxbb8xkw6agskx5xls75w5w8ja-teams-for-linux-1.10.2
+checking for references to /tmp/nix-build-teams-for-linux-1.10.2.drv-0/ in /nix/store/0mdd9wyxbb8xkw6agskx5xls75w5w8ja-teams-for-linux-1.10.2...
+patching script interpreter paths in /nix/store/0mdd9wyxbb8xkw6agskx5xls75w5w8ja-teams-for-linux-1.10.2
+Running phase: installCheckPhase
+Executing versionCheckPhase
+Did not find version 1.10.2 in the output of the command /nix/store/0mdd9wyxbb8xkw6agskx5xls75w5w8ja-teams-for-linux-1.10.2/bin/teams-for-linux --help
+[173053:0925/172457.795216:FATAL:setuid_sandbox_host.cc(158)] The SUID sandbox helper binary was found, but is not configured correctly. Rather than run without sandboxing I'm aborting now. Y>
+[173073:0100/000000.257880:ERROR:zygote_linux.cc(672)] write: Broken pipe (32)
+Did not find version 1.10.2 in the output of the command /nix/store/0mdd9wyxbb8xkw6agskx5xls75w5w8ja-teams-for-linux-1.10.2/bin/teams-for-linux --version
+[173093:0925/172458.605491:FATAL:setuid_sandbox_host.cc(158)] The SUID sandbox helper binary was found, but is not configured correctly. Rather than run without sandboxing I'm aborting now. Y>
+[173115:0100/000000.041296:ERROR:zygote_linux.cc(672)] write: Broken pipe (32)
+```
+### Additional context
 
-  69 packages failed to build:
+Add any other context about the problem here.
 
-- apacheHttpdPackages.mod_tile (apacheHttpdPackages_2_4.mod_tile)
-- authentik
-- azure-cli-extensions.rdbms-connect
-- azure-cli-extensions.rdbms-connect.dist
-- cura
-- gmt
-- mysql-workbench
-- paperless-ngx
-- pgadmin4
-- pgadmin4-desktopmode
-- pgadmin4-desktopmode.dist
-- pgadmin4.dist
-- pgcli (python312Packages.pgcli)
-- pgcli.dist (python312Packages.pgcli.dist)
-- python311Packages.cartopy
-- python311Packages.cartopy.dist
-- python311Packages.langgraph
-- python311Packages.langgraph-checkpoint-postgres
-- python311Packages.langgraph-checkpoint-postgres.dist
-- python311Packages.langgraph.dist
-- python311Packages.llama-index-vector-stores-postgres
-- python311Packages.llama-index-vector-stores-postgres.dist
-- python311Packages.mayim
-- python311Packages.mayim.dist
-- python311Packages.pgcli
-- python311Packages.pgcli.dist
-- python311Packages.pgspecial
-- python311Packages.pgspecial.dist
-- python311Packages.pgvector
-- python311Packages.pgvector.dist
-- python311Packages.psycopg
-- python311Packages.psycopg.dist
-- python311Packages.psycopg.doc
-- python311Packages.pygmt
-- python311Packages.pygmt.dist
-- python311Packages.pytest-postgresql
-- python311Packages.pytest-postgresql.dist
-- python311Packages.python-mapnik
-- python311Packages.python-mapnik.dist
-- python311Packages.uranium
-- python312Packages.cartopy
-- python312Packages.cartopy.dist
-- python312Packages.langgraph
-- python312Packages.langgraph-checkpoint-postgres
-- python312Packages.langgraph-checkpoint-postgres.dist
-- python312Packages.langgraph.dist
-- python312Packages.mayim
-- python312Packages.mayim.dist
-- python312Packages.opensfm
-- python312Packages.opensfm.dist
-- python312Packages.pgspecial
-- python312Packages.pgspecial.dist
-- python312Packages.pgvector
-- python312Packages.pgvector.dist
-- python312Packages.psycopg
-- python312Packages.psycopg.dist
-- python312Packages.psycopg.doc
-- python312Packages.pygmt
-- python312Packages.pygmt.dist
-- python312Packages.pytest-postgresql
-- python312Packages.pytest-postgresql.dist
-- python312Packages.python-mapnik
-- python312Packages.python-mapnik.dist
-- python312Packages.uranium
-- python312Packages.wrf-python
-- python312Packages.wrf-python.dist
-- pytrainer
-- pytrainer.dist
-- t-rex
+### Notify maintainers
 
-  250 packages built:
+@muscaln @qjoly @chvp @khaneliman
 
-- cloudcompare
-- easyocr (python312Packages.easyocr)
-- easyocr.dist (python312Packages.easyocr.dist)
-- entwine
-- gdal (python312Packages.gdal)
-- gdalMinimal
-- geos
-- gplates
-- grass
-- haskellPackages.hgdal
-- haskellPackages.hgdal.doc
-- haskellPackages.hgeos
-- haskellPackages.hgeos.data
-- haskellPackages.hgeos.doc
-- imposm
-- kicadAddons.kikit
-- kicadAddons.kikit-library
-- kikit
-- kikit.dist
-- librasterlite2
-- librttopo
-- librttopo.dev
-- libspatialite
-- libspatialite.dev
-- mapcache
-- mapnik
-- mapproxy
-- mapproxy.dist
-- mapserver
-- merkaartor
-- mokuro
-- mokuro.dist
-- moonraker
-- nominatim
-- octavePackages.mapping
-- open-webui
-- open-webui.dist
-- openorienteering-mapper
-- osm2pgsql
-- osmscout-server
-- paraview
-- pdal
-- perl536Packages.Tirex
-- perl536Packages.Tirex.devdoc
-- perl538Packages.Tirex
-- perl538Packages.Tirex.devdoc
-- postgresql12JitPackages.postgis
-- postgresql12JitPackages.postgis.doc
-- postgresql12Packages.postgis
-- postgresql12Packages.postgis.doc
-- postgresql13JitPackages.postgis
-- postgresql13JitPackages.postgis.doc
-- postgresql13Packages.postgis
-- postgresql13Packages.postgis.doc
-- postgresql14JitPackages.postgis
-- postgresql14JitPackages.postgis.doc
-- postgresql14Packages.postgis
-- postgresql14Packages.postgis.doc
-- postgresql15JitPackages.postgis
-- postgresql15JitPackages.postgis.doc
-- postgresql15Packages.postgis
-- postgresql15Packages.postgis.doc
-- postgresqlJitPackages.postgis (postgresql16JitPackages.postgis)
-- postgresqlJitPackages.postgis.doc (postgresql16JitPackages.postgis.doc)
-- postgresqlPackages.postgis (postgresql16Packages.postgis)
-- postgresqlPackages.postgis.doc (postgresql16Packages.postgis.doc)
-- python311Packages.aplpy
-- python311Packages.aplpy.dist
-- python311Packages.asf-search
-- python311Packages.asf-search.dist
-- python311Packages.avwx-engine
-- python311Packages.avwx-engine.dist
-- python311Packages.basemap
-- python311Packages.basemap.dist
-- python311Packages.bsuite
-- python311Packages.bsuite.dist
-- python311Packages.cf-xarray
-- python311Packages.cf-xarray.dist
-- python311Packages.django-bootstrap4
-- python311Packages.django-bootstrap4.dist
-- python311Packages.django-bootstrap5
-- python311Packages.django-bootstrap5.dist
-- python311Packages.easyocr
-- python311Packages.easyocr.dist
-- python311Packages.fiona
-- python311Packages.fiona.dist
-- python311Packages.flask-admin
-- python311Packages.flask-admin.dist
-- python311Packages.folium
-- python311Packages.folium.dist
-- python311Packages.gdal
-- python311Packages.geoalchemy2
-- python311Packages.geoalchemy2.dist
-- python311Packages.geodatasets
-- python311Packages.geodatasets.dist
-- python311Packages.geopandas
-- python311Packages.geopandas.dist
-- python311Packages.geoparquet
-- python311Packages.geoparquet.dist
-- python311Packages.glueviz
-- python311Packages.glueviz.dist
-- python311Packages.inequality
-- python311Packages.inequality.dist
-- python311Packages.labelbox
-- python311Packages.labelbox.dist
-- python311Packages.libpysal
-- python311Packages.libpysal.dist
-- python311Packages.mapclassify
-- python311Packages.mapclassify.dist
-- python311Packages.momepy
-- python311Packages.momepy.dist
-- python311Packages.morecantile
-- python311Packages.morecantile.dist
-- python311Packages.opensfm
-- python311Packages.opensfm.dist
-- python311Packages.osmnx
-- python311Packages.osmnx.dist
-- python311Packages.owslib
-- python311Packages.owslib.dist
-- python311Packages.plotnine
-- python311Packages.plotnine.dist
-- python311Packages.preprocess-cancellation
-- python311Packages.preprocess-cancellation.dist
-- python311Packages.pvextractor
-- python311Packages.pvextractor.dist
-- python311Packages.pyogrio
-- python311Packages.pyogrio.dist
-- python311Packages.pyosmium
-- python311Packages.pyosmium.dist
-- python311Packages.pyproj
-- python311Packages.pyproj.dist
-- python311Packages.qcodes
-- python311Packages.qcodes-contrib-drivers
-- python311Packages.qcodes-contrib-drivers.dist
-- python311Packages.qcodes.dist
-- python311Packages.rapidocr-onnxruntime
-- python311Packages.rapidocr-onnxruntime.dist
-- python311Packages.rasterio
-- python311Packages.rasterio.dist
-- python311Packages.rio-tiler
-- python311Packages.rio-tiler.dist
-- python311Packages.rioxarray
-- python311Packages.rioxarray.dist
-- python311Packages.shapely
-- python311Packages.shapely.dist
-- python311Packages.shimmy
-- python311Packages.shimmy.dist
-- python311Packages.spectral-cube
-- python311Packages.spectral-cube.dist
-- python311Packages.visions
-- python311Packages.visions.dist
-- python311Packages.wktutils
-- python311Packages.wktutils.dist
-- python311Packages.wrf-python
-- python311Packages.wrf-python.dist
-- python311Packages.ydata-profiling
-- python311Packages.ydata-profiling.dist
-- python312Packages.aplpy
-- python312Packages.aplpy.dist
-- python312Packages.asf-search
-- python312Packages.asf-search.dist
-- python312Packages.avwx-engine
-- python312Packages.avwx-engine.dist
-- python312Packages.basemap
-- python312Packages.basemap.dist
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
-- python312Packages.cf-xarray
-- python312Packages.cf-xarray.dist
-- python312Packages.django-bootstrap4
-- python312Packages.django-bootstrap4.dist
-- python312Packages.django-bootstrap5
-- python312Packages.django-bootstrap5.dist
-- python312Packages.fiona
-- python312Packages.fiona.dist
-- python312Packages.flask-admin
-- python312Packages.flask-admin.dist
-- python312Packages.folium
-- python312Packages.folium.dist
-- python312Packages.geoalchemy2
-- python312Packages.geoalchemy2.dist
-- python312Packages.geodatasets
-- python312Packages.geodatasets.dist
-- python312Packages.geopandas
-- python312Packages.geopandas.dist
-- python312Packages.geoparquet
-- python312Packages.geoparquet.dist
-- python312Packages.glueviz
-- python312Packages.glueviz.dist
-- python312Packages.inequality
-- python312Packages.inequality.dist
-- python312Packages.labelbox
-- python312Packages.labelbox.dist
-- python312Packages.libpysal
-- python312Packages.libpysal.dist
-- python312Packages.mapclassify
-- python312Packages.mapclassify.dist
-- python312Packages.momepy
-- python312Packages.momepy.dist
-- python312Packages.morecantile
-- python312Packages.morecantile.dist
-- python312Packages.osmnx
-- python312Packages.osmnx.dist
-- python312Packages.owslib
-- python312Packages.owslib.dist
-- python312Packages.plotnine
-- python312Packages.plotnine.dist
-- python312Packages.preprocess-cancellation
-- python312Packages.preprocess-cancellation.dist
-- python312Packages.pvextractor
-- python312Packages.pvextractor.dist
-- python312Packages.pyogrio
-- python312Packages.pyogrio.dist
-- python312Packages.pyosmium
-- python312Packages.pyosmium.dist
-- python312Packages.pyproj
-- python312Packages.pyproj.dist
-- python312Packages.qcodes
-- python312Packages.qcodes-contrib-drivers
-- python312Packages.qcodes-contrib-drivers.dist
-- python312Packages.qcodes.dist
-- python312Packages.rapidocr-onnxruntime
-- python312Packages.rapidocr-onnxruntime.dist
-- python312Packages.rasterio
-- python312Packages.rasterio.dist
-- python312Packages.rio-tiler
-- python312Packages.rio-tiler.dist
-- python312Packages.rioxarray
-- python312Packages.rioxarray.dist
-- python312Packages.shapely
-- python312Packages.shapely.dist
-- python312Packages.spectral-cube
-- python312Packages.spectral-cube.dist
-- python312Packages.visions
-- python312Packages.visions.dist
-- python312Packages.wktutils
-- python312Packages.wktutils.dist
-- python312Packages.ydata-profiling
-- python312Packages.ydata-profiling.dist
-- qgis
-- qgis-ltr
-- qmapshack
-- saga
-- spatialite_gui
-- spatialite_tools
-- sumo
-- tests.pkg-config.defaultPkgConfigPackages.geos
-- udig
-- valhalla
-- vpv
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ ❄️ | nixos | ~ |  :  nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.10.10-xanmod1, NixOS, 24.11 (Vicuna), 24.11.20240923.ea9a0ae`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.25.0pre20240920_68ba6ff`
+ - nixpkgs: `/nix/store/41hh0alwd982zdhfiv8rzs7r42x28002-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/344550

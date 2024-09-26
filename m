@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscaled: after NetworkManager-wait-online
-Date: Thu, 26 Sep 2024 16:06:25 +0000
-Message-ID: <344678.c2377379969@nixpkgs.nixlore.dev>
-In-Reply-To: <344678@nixpkgs.nixlore.dev>
-References: <344678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc/rl-2411: sort incompatibilites by impact
+Date: Thu, 26 Sep 2024 16:09:52 +0000
+Message-ID: <344677.c2377388660@nixpkgs.nixlore.dev>
+In-Reply-To: <344677@nixpkgs.nixlore.dev>
+References: <344677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344678#issuecomment-2377379969
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344677#issuecomment-2377388660
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please squash the two commits; it's one logical change.
+I'll combine the commits later today.

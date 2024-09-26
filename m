@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/plasma6: install xdg-desktop-portal-gtk
-Date: Thu, 26 Sep 2024 16:21:22 +0000
-Message-ID: <344681.merged.1727367682@nixpkgs.nixlore.dev>
-In-Reply-To: <344681@nixpkgs.nixlore.dev>
-References: <344681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datafusion-cli: 33.0.0 -> 42.0.0
+Date: Thu, 26 Sep 2024 16:21:38 +0000
+Message-ID: <344658.merged.1727367698@nixpkgs.nixlore.dev>
+In-Reply-To: <344658@nixpkgs.nixlore.dev>
+References: <344658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344681
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344658
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42dd3057514ff24e2d86b543564bf6a655e030f2.
+Merged into master as f366dad70bca0af4dac8fa319944270517e6ba3c.

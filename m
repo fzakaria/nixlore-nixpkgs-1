@@ -1,99 +1,38 @@
-From: "eveeifyeve" <88671402+Eveeifyeve@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/89] pythonPackages.macholib: init at 1.16.3
-Date: Thu, 26 Sep 2024 17:47:08 +0000
-Message-ID: <344699.patch.ab3b27222861@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/89] Revert "php82Extensions.soap: fix tests"
+Date: Thu, 26 Sep 2024 17:47:09 +0000
+Message-ID: <344699.patch.5c8b1b25bf33@nixpkgs.nixlore.dev>
 In-Reply-To: <344699@nixpkgs.nixlore.dev>
 References: <344699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344699/commits/ab3b272228618dbf204c63403e3c526b5cac4fad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344699/commits/5c8b1b25bf33171b2cbd08dd248652049e802ae5
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pythonPackages.macholib: fix readability
+This reverts commit bc9dacde24956f300faaa7a7cecc57ff4ff0cb77.
 
-pythonPackages.macholib.test: init
-
-pythonPackages.macholib: fix platforms
+Patch is now upstream.
 ---
- .../python-modules/macholib/default.nix       | 55 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/macholib/default.nix
+ pkgs/top-level/php-packages.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/macholib/default.nix b/pkgs/development/python-modules/macholib/default.nix
-new file mode 100644
-index 000000000000..f58bcfe18057
---- /dev/null
-+++ b/pkgs/development/python-modules/macholib/default.nix
-@@ -0,0 +1,55 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pythonOlder,
-+  unittestCheckHook,
-+  altgraph,
-+  setuptools,
-+  typing-extensions,
-+  pyinstaller,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "macholib";
-+  version = "1.16.3";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "ronaldoussoren";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-bTql10Ceny4fBCxnEWz1m1wi03EWMDW9u99IQiWYbnY=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies =
-+    [
-+      altgraph
-+    ]
-+    ++ lib.optionals (pythonOlder "3.11") [
-+      typing-extensions
-+    ];
-+
-+  nativeCheckInputs = [
-+    unittestCheckHook
-+  ];
-+
-+  passthru.tests = {
-+    inherit pyinstaller; # Requires macholib for darwin
-+  };
-+
-+  preCheck = ''
-+    export PATH="$PATH:$out/bin"
-+  '';
-+
-+  meta = with lib; {
-+    description = "Analyze and edit Mach-O headers, the executable format used by Mac OS X.";
-+    homepage = "https://github.com/ronaldoussoren/macholib";
-+    changelog = "https://github.com/ronaldoussoren/macholib/releases/tag/v${version}";
-+    license = licenses.mit;
-+    platforms = platforms.darwin;
-+    maintainers = with maintainers; [ eveeifyeve ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5f4c18055d16..09fbd6fd81de 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7509,6 +7509,8 @@ self: super: with self; {
-     inherit (pkgs.darwin.apple_sdk.frameworks) CoreFoundation CoreServices;
-   };
- 
-+  macholib = callPackage ../development/python-modules/macholib { };
-+
-   macropy = callPackage ../development/python-modules/macropy { };
- 
-   maec = callPackage ../development/python-modules/maec { };
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 8710dd6d977d..b4fa04978ace 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -705,12 +705,6 @@ in {
+               url = "https://github.com/php/php-src/commit/4fe821311cafb18ca8bdf20b9d796c48a13ba552.diff?full_index=1";
+               hash = "sha256-YC3I0BQi3o3+VmRu/UqpqPpaSC+ekPqzbORTHftbPvY=";
+             })
+-          ] ++ lib.optionals (lib.versions.majorMinor php.version == "8.2") [
+-            # Fix test 'bug55639.phpt'
+-            (fetchpatch {
+-              url = "https://github.com/php/php-src/commit/1b52ecd78ad1a211a4a9db65975df34d2539125b.patch";
+-              hash = "sha256-LVk9sfwl5D+rHzyYjfV4pAuhBjSPXj1WjTfnrzBJXhY";
+-            })
+           ] ++ lib.optionals (lib.versions.majorMinor php.version == "8.3" && lib.versionOlder php.version "8.3.10") [
+             (fetchpatch {
+               url = "https://github.com/php/php-src/commit/ecf0bb0fd12132d853969c5e9a212e5f627f2da2.diff?full_index=1";

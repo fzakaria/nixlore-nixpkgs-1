@@ -1,15 +1,15 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "mags-issues" <mags-issues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] geos: 3.12.2 -> 3.13.0
-Date: Thu, 26 Sep 2024 10:15:05 +0000
-Message-ID: <344310.c2376532934@nixpkgs.nixlore.dev>
-In-Reply-To: <344310@nixpkgs.nixlore.dev>
-References: <344310@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Gren
+Date: Thu, 26 Sep 2024 10:20:56 +0000
+Message-ID: <344528.c2376545170@nixpkgs.nixlore.dev>
+In-Reply-To: <344528@nixpkgs.nixlore.dev>
+References: <344528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344310#issuecomment-2376532934
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344528#issuecomment-2376545170
+X-GitHub-Login: mags-issues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well gmt seems already broken on master.
+Yeah, you're right! Just saw the same in `gren.cabal` now.

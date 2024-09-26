@@ -1,25 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vincentbernat" <vincentbernat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resticprofile: 0.27.1 -> 0.28.0
-Date: Wed, 25 Sep 2024 15:03:59 +0000
-Message-ID: <336074.rc1775415762@nixpkgs.nixlore.dev>
-In-Reply-To: <336074.rc1775201393@nixpkgs.nixlore.dev>
-References: <336074@nixpkgs.nixlore.dev> <336074.rc1775201393@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_thunderbird-bin-unwrapped:_115.13.0_=E2=86=92_1?= =?utf-8?q?28.1.0esr?=
+Date: Thu, 26 Sep 2024 08:50:54 +0000
+Message-ID: <336105.c2376344984@nixpkgs.nixlore.dev>
+In-Reply-To: <336105@nixpkgs.nixlore.dev>
+References: <336105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336074#discussion_r1775415762
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336105#issuecomment-2376344984
+X-GitHub-Login: vincentbernat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/resticprofile/package.nix b/pkgs/by-name/re/resticprofile/package.nix
-> @@ -9,15 +10,19 @@
->    resticprofile,
->  }:
->  
-> -buildGoModule rec {
-> +let
-> +  # can be removed when the default go version is at least 1.23
-> +  buildGoModule' = buildGoModule.override { go = go_1_23; };
-
-#344453
+Any reason we don't get 128.2.3esr PR automatically? Dunno where to look for a failure.

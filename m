@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] JDK updates and removals
-Date: Thu, 26 Sep 2024 13:51:59 +0000
-Message-ID: <344544.r2331337030@nixpkgs.nixlore.dev>
-In-Reply-To: <344544@nixpkgs.nixlore.dev>
-References: <344544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-manager: use inetutils for hostname
+Date: Thu, 26 Sep 2024 13:52:09 +0000
+Message-ID: <344341.merged.1727358729@nixpkgs.nixlore.dev>
+In-Reply-To: <344341@nixpkgs.nixlore.dev>
+References: <344341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344544#pullrequestreview-2331337030
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344341
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Merged into master as 19630aa75d6748dc38f46a401f7ea508509b13ef.

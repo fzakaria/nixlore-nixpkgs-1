@@ -1,45 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Andrew Kvalheim" <andrew@kvalhe.im>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/89] trufflehog: 3.82.3 -> 3.82.6
-Date: Thu, 26 Sep 2024 17:47:05 +0000
-Message-ID: <344699.patch.d58a5a920ddb@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/89] input-remapper: don't mark configuration files as executable
+Date: Thu, 26 Sep 2024 17:47:06 +0000
+Message-ID: <344699.patch.f594aeceedc5@nixpkgs.nixlore.dev>
 In-Reply-To: <344699@nixpkgs.nixlore.dev>
 References: <344699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344699/commits/d58a5a920ddb39b672ecc0e30b54ac9fd9e57ca6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344699/commits/f594aeceedc578ec3d42a7f061ba8e3aa6865749
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/trufflesecurity/trufflehog/compare/refs/tags/v3.82.3...v3.82.6
+Resolves warning:
 
-Changelog: https://github.com/trufflesecurity/trufflehog/releases/tag/v3.82.6
+    Configuration file /etc/systemd/system/input-remapper.service is marked
+    executable. Please remove executable permission bits. Proceeding anyway.
 ---
- pkgs/tools/security/trufflehog/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../inputmethods/input-remapper/default.nix      | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/tools/security/trufflehog/default.nix b/pkgs/tools/security/trufflehog/default.nix
-index 0362b8545d7e..124115e637c3 100644
---- a/pkgs/tools/security/trufflehog/default.nix
-+++ b/pkgs/tools/security/trufflehog/default.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/tools/inputmethods/input-remapper/default.nix b/pkgs/tools/inputmethods/input-remapper/default.nix
+index c90eb780e7d6..e892b5f4fe35 100644
+--- a/pkgs/tools/inputmethods/input-remapper/default.nix
++++ b/pkgs/tools/inputmethods/input-remapper/default.nix
+@@ -120,15 +120,13 @@ in
+     sed -r "s#RUN\+\=\"/bin/input-remapper-control#RUN\+\=\"$out/bin/input-remapper-control#g" -i data/99-input-remapper.rules
+     sed -r "s#ExecStart\=/usr/bin/input-remapper-service#ExecStart\=$out/bin/input-remapper-service#g" -i data/input-remapper.service
  
- buildGoModule rec {
-   pname = "trufflehog";
--  version = "3.82.3";
-+  version = "3.82.6";
+-    chmod +x data/*.desktop
+-
+-    install -D -t $out/share/applications/ data/*.desktop
+-    install -D -t $out/share/polkit-1/actions/ data/input-remapper.policy
+-    install -D data/99-input-remapper.rules $out/etc/udev/rules.d/99-input-remapper.rules
+-    install -D data/input-remapper.service $out/lib/systemd/system/input-remapper.service
+-    install -D data/input-remapper.policy $out/share/polkit-1/actions/input-remapper.policy
+-    install -D data/inputremapper.Control.conf $out/etc/dbus-1/system.d/inputremapper.Control.conf
+-    install -D -t $out/usr/share/input-remapper/ data/*
++    install -m644 -D -t $out/share/applications/ data/*.desktop
++    install -m644 -D -t $out/share/polkit-1/actions/ data/input-remapper.policy
++    install -m644 -D data/99-input-remapper.rules $out/etc/udev/rules.d/99-input-remapper.rules
++    install -m644 -D data/input-remapper.service $out/lib/systemd/system/input-remapper.service
++    install -m644 -D data/input-remapper.policy $out/share/polkit-1/actions/input-remapper.policy
++    install -m644 -D data/inputremapper.Control.conf $out/etc/dbus-1/system.d/inputremapper.Control.conf
++    install -m644 -D -t $out/usr/share/input-remapper/ data/*
  
-   src = fetchFromGitHub {
-     owner = "trufflesecurity";
-     repo = "trufflehog";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Kv7IS7kladdTbPPWbgylqPrqSdn4r9USUMm4rnC4H08=";
-+    hash = "sha256-zJVP7uXmGvpI8pyhNiK70iMy+RW+UwenDpXBe98VbMo=";
-   };
- 
--  vendorHash = "sha256-dRxnxwxQKdFNf6Ng0E2AQDef1zb3RlBH7glczfYKWMQ=";
-+  vendorHash = "sha256-69APqkjBNs6FUCeHm6lF8QqAuu76pLdam2LJJrx3WXg=";
- 
-   proxyVendor = true;
- 
+     # Only install input-remapper prefixed binaries, we don't care about deprecated key-mapper ones
+     install -m755 -D -t $out/bin/ bin/input-remapper*

@@ -1,91 +1,51 @@
-From: "Luka Leer" <luka.leer@gmail.com>
+From: "mahtaran" <mahtaran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.mkdocs-git-committers-plugin-2: init at 2.4.1
-Date: Thu, 26 Sep 2024 10:11:43 +0000
-Message-ID: <344615.patch.c61fc34b47d7@nixpkgs.nixlore.dev>
-In-Reply-To: <344615@nixpkgs.nixlore.dev>
-References: <344615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.mkdocs-material-insiders: init at 9.5.40-insiders-4.53.14
+Date: Thu, 26 Sep 2024 10:12:48 +0000
+Message-ID: <344616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344615/commits/c61fc34b47d71894d4514e1440de5e1929db4b75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344616
 X-GitHub-Login: mahtaran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../default.nix                               | 52 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/mkdocs-git-committers-plugin-2/default.nix
+(Same as #343788, renamed branch in my repo. Apologies for spam.)
 
-diff --git a/pkgs/development/python-modules/mkdocs-git-committers-plugin-2/default.nix b/pkgs/development/python-modules/mkdocs-git-committers-plugin-2/default.nix
-new file mode 100644
-index 000000000000..6ff5a1c51101
---- /dev/null
-+++ b/pkgs/development/python-modules/mkdocs-git-committers-plugin-2/default.nix
-@@ -0,0 +1,52 @@
-+{
-+  # Evaluation
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pythonOlder,
-+
-+  # Build
-+  setuptools,
-+
-+  # Dependencies
-+  gitpython,
-+  mkdocs,
-+  requests,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "mkdocs-git-committers-plugin-2";
-+  version = "2.4.1";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "ojacques";
-+    repo = "mkdocs-git-committers-plugin-2";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-hKt0K5gOkdUDwTlyMTwodl4gD1RD+s+CM+zEpngSnlc=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-+    gitpython
-+    mkdocs
-+    requests
-+  ];
-+
-+  # Upstream has no tests
-+  doCheck = false;
-+  pythonImportsCheck = [ "mkdocs_git_committers_plugin_2" ];
-+
-+  meta = {
-+    description = "MkDocs plugin for displaying a list of contributors on each page";
-+    homepage = "https://github.com/ojacques/mkdocs-git-committers-plugin-2";
-+    changelog = "https://github.com/ojacques/mkdocs-git-committers-plugin-2/releases/tag/${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ mahtaran ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index eaa610cde265..b1825cae52c6 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8167,6 +8167,8 @@ self: super: with self; {
- 
-   mkdocs-git-authors-plugin = callPackage ../development/python-modules/mkdocs-git-authors-plugin { };
- 
-+  mkdocs-git-committers-plugin-2 = callPackage ../development/python-modules/mkdocs-git-committers-plugin-2 { };
-+
-   mkdocs-git-revision-date-localized-plugin = callPackage ../development/python-modules/mkdocs-git-revision-date-localized-plugin { };
- 
-   mkdocs-gitlab = callPackage ../development/python-modules/mkdocs-gitlab-plugin { };
+[Insiders version](https://squidfunk.github.io/mkdocs-material/insiders) of [Material for MkDocs](https://squidfunk.github.io/mkdocs-material)
+
+Depends on #344615
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/344616
+base-commit: 5b37e2df1a20150bfdfd8b06af1cf7b84c3df8e1

@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: backport patch to fix libhwy on aarch64
-Date: Thu, 26 Sep 2024 05:14:43 +0000
-Message-ID: <344179.c2375888970@nixpkgs.nixlore.dev>
-In-Reply-To: <344179@nixpkgs.nixlore.dev>
-References: <344179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/graphics: fix typo
+Date: Thu, 26 Sep 2024 05:18:28 +0000
+Message-ID: <344551.merged.1727327908@nixpkgs.nixlore.dev>
+In-Reply-To: <344551@nixpkgs.nixlore.dev>
+References: <344551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344179#issuecomment-2375888970
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344551
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This isn't needed now that we've downgraded default gcc to 14?
+Merged into master as 26afe129f54db6e915cbc475b7a60dd83db93e9d.

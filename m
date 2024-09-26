@@ -1,43 +1,37 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/89] python312Packages.rns: 0.7.9 -> 0.8.0
-Date: Thu, 26 Sep 2024 17:47:01 +0000
-Message-ID: <344699.patch.a7bc5bf3e03c@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/89] diffoscope: 277 -> 278
+Date: Thu, 26 Sep 2024 17:47:02 +0000
+Message-ID: <344699.patch.5e169ca8693b@nixpkgs.nixlore.dev>
 In-Reply-To: <344699@nixpkgs.nixlore.dev>
 References: <344699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344699/commits/a7bc5bf3e03c19b0244e4bb47ca24ddd661c4072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344699/commits/5e169ca8693bf5100c12ae5e43905f998786bb2a
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/markqvist/Reticulum/compare/refs/tags/0.7.9...0.8.0
-
-Changelog: https://github.com/markqvist/Reticulum/releases/tag/0.8.0
+Changes: https://diffoscope.org/news/diffoscope-278-released/
 ---
- pkgs/development/python-modules/rns/default.nix | 4 ++--
+ pkgs/tools/misc/diffoscope/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rns/default.nix b/pkgs/development/python-modules/rns/default.nix
-index d77410a53a8b..22e26ee31133 100644
---- a/pkgs/development/python-modules/rns/default.nix
-+++ b/pkgs/development/python-modules/rns/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
+index 96d8976922bd..596de8dc1a88 100644
+--- a/pkgs/tools/misc/diffoscope/default.nix
++++ b/pkgs/tools/misc/diffoscope/default.nix
+@@ -102,11 +102,11 @@ in
+ # Note: when upgrading this package, please run the list-missing-tools.sh script as described below!
+ python.pkgs.buildPythonApplication rec {
+   pname = "diffoscope";
+-  version = "277";
++  version = "278";
  
- buildPythonPackage rec {
-   pname = "rns";
--  version = "0.7.9";
-+  version = "0.8.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "markqvist";
-     repo = "Reticulum";
-     rev = "refs/tags/${version}";
--    hash = "sha256-O3dxfO8MrTKaYRCBNygZlXKuIA3rjEr8TCtR/vrUYmo=";
-+    hash = "sha256-I4H2f49xYw7z1487WYbspztxprIecBV07TiwyK9aX6c=";
+   src = fetchurl {
+     url = "https://diffoscope.org/archive/diffoscope-${version}.tar.bz2";
+-    hash = "sha256-ZDW9EzoQG5b0dmydKi850rdf0a8UWKFjrk+toxgBicY=";
++    hash = "sha256-42yZ/PkyiL/epqdGLZiteh3rvDiHBhGL04VDysKRLKA=";
    };
  
-   patches = [
+   outputs = [

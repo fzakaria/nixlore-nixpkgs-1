@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kubetui: init at 1.5.3
-Date: Thu, 26 Sep 2024 02:58:40 +0000
-Message-ID: <342818.rc1776281482@nixpkgs.nixlore.dev>
-In-Reply-To: <342818.patch.c4fc0521a90c@nixpkgs.nixlore.dev>
-References: <342818@nixpkgs.nixlore.dev> <342818.patch.c4fc0521a90c@nixpkgs.nixlore.dev>
+Date: Thu, 26 Sep 2024 06:29:42 +0000
+Message-ID: <342818.rc1776456685@nixpkgs.nixlore.dev>
+In-Reply-To: <342818.rc1776281482@nixpkgs.nixlore.dev>
+References: <342818@nixpkgs.nixlore.dev> <342818.rc1776281482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342818#discussion_r1776281482
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342818#discussion_r1776456685
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,11 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +
 
-```suggestion
-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-    darwin.apple_sdk.frameworks.CoreGraphics
-    darwin.apple_sdk.frameworks.AppKit
-  ];
-```
-
-(This is the full list)
+Done. Wait for ofborg or an darwin user to test.

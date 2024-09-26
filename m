@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Yaroslav Bolyukin" <iam@lach.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/89] pupdate: 3.15.0 -> 3.18.0
-Date: Thu, 26 Sep 2024 17:47:03 +0000
-Message-ID: <344699.patch.db4a423c8ccb@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/89] nixos/plasma6: use xwayland module
+Date: Thu, 26 Sep 2024 17:47:04 +0000
+Message-ID: <344699.patch.fba92705b03f@nixpkgs.nixlore.dev>
 In-Reply-To: <344699@nixpkgs.nixlore.dev>
 References: <344699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344699/commits/db4a423c8ccb798fb005f148d7bb369f9e8caca0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344699/commits/fba92705b03fe8c76f2e5f2608566e6f61e41595
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+For ability to override used xwayland package
 ---
- pkgs/by-name/pu/pupdate/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/desktop-managers/plasma6.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/pu/pupdate/package.nix b/pkgs/by-name/pu/pupdate/package.nix
-index 9067c323c3ce..b89d472dfb7b 100644
---- a/pkgs/by-name/pu/pupdate/package.nix
-+++ b/pkgs/by-name/pu/pupdate/package.nix
-@@ -11,13 +11,13 @@
+diff --git a/nixos/modules/services/desktop-managers/plasma6.nix b/nixos/modules/services/desktop-managers/plasma6.nix
+index a7f71f13fbbd..6056ff99e3cc 100644
+--- a/nixos/modules/services/desktop-managers/plasma6.nix
++++ b/nixos/modules/services/desktop-managers/plasma6.nix
+@@ -58,6 +58,7 @@ in {
+     ];
  
- buildDotnetModule rec {
-   pname = "pupdate";
--  version = "3.15.0";
-+  version = "3.18.0";
+     qt.enable = true;
++    programs.xwayland.enable = true;
+     environment.systemPackages = with kdePackages; let
+       requiredPackages = [
+         qtwayland # Hack? To make everything run on Wayland
+@@ -87,7 +88,6 @@ in {
  
-   src = fetchFromGitHub {
-     owner = "mattpannella";
-     repo = "pupdate";
-     rev = "${version}";
--    hash = "sha256-oe5Z9psxyPhxwrGVJpq5yXzmCUh3ugBQ4NQ/eoCD9AA=";
-+    hash = "sha256-GTdca47Jp/q1IpX1IAMZgOgHjBPNSotFSL9O6bfTfnM=";
-   };
- 
-   buildInputs = [
+         # Core Plasma parts
+         kwin
+-        pkgs.xwayland
+         kscreen
+         libkscreen
+         kscreenlocker

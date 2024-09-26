@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] monolith: 2.8.1 -> 2.8.3
-Date: Thu, 26 Sep 2024 15:12:49 +0000
-Message-ID: <340178.r2331621493@nixpkgs.nixlore.dev>
-In-Reply-To: <340178@nixpkgs.nixlore.dev>
-References: <340178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nixos-containers: fix shellcheck errors in systemd scripts
+Date: Thu, 26 Sep 2024 18:37:13 +0000
+Message-ID: <340483.r2332083127@nixpkgs.nixlore.dev>
+In-Reply-To: <340483@nixpkgs.nixlore.dev>
+References: <340483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340178#pullrequestreview-2331621493
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340483#pullrequestreview-2332083127
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's a merge conflicts.
+Approved.
+
+seems fine. can you still change the commit message to `nixos/nixos-containers`?
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

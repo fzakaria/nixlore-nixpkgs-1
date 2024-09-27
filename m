@@ -1,32 +1,15 @@
-From: "Izumemori" <Izumemori@users.noreply.github.com>
+From: "flexiondotorg" <flexiondotorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pcscd NOT authorized for action: access_pcsc
-Date: Sun, 08 Sep 2024 10:18:53 +0000
-Message-ID: <290926.c2336629377@nixpkgs.nixlore.dev>
-In-Reply-To: <290926@nixpkgs.nixlore.dev>
-References: <290926@nixpkgs.nixlore.dev>
+Subject: Re: Shotcut 21.09.20 crash to desktop (NixOS 23.11)
+Date: Fri, 27 Sep 2024 14:38:07 +0000
+Message-ID: <290687.c2379435649@nixpkgs.nixlore.dev>
+In-Reply-To: <290687@nixpkgs.nixlore.dev>
+References: <290687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290926#issuecomment-2336629377
-X-GitHub-Login: Izumemori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290687#issuecomment-2379435649
+X-GitHub-Login: flexiondotorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was also running into the same problem with the latest unstable.
-It seems like there were no polkit rules for pcsc-lite at `/run/current-system/sw/share/polkit-1/rules.d/`.
-Adding these, albeit very liberal, rules resolved the issue for me.
-```nix
-security.polkit.extraConfig = ''
-  polkit.addRule(function(action, subject) {
-    if (action.id == "org.debian.pcsc-lite.access_card") {
-      return polkit.Result.YES;
-    }
-  });
-
-  polkit.addRule(function(action, subject) {
-    if (action.id == "org.debian.pcsc-lite.access_pcsc") {
-      return polkit.Result.YES;
-    }
-  });
-'';
-```
+This was fixed via https://github.com/NixOS/nixpkgs/commit/66f8bb337ade76dbe6e0ddf2e62593046753ac90

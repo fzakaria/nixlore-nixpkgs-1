@@ -1,24 +1,21 @@
-From: "wojciech-kulik" <wojciech-kulik@users.noreply.github.com>
+From: "poperigby" <poperigby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyPackages: update
-Date: Thu, 26 Sep 2024 22:32:19 +0000
-Message-ID: <287917.c2378052114@nixpkgs.nixlore.dev>
-In-Reply-To: <287917@nixpkgs.nixlore.dev>
-References: <287917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qbittorrent: init
+Date: Fri, 27 Sep 2024 18:45:21 +0000
+Message-ID: <287923.c2379862934@nixpkgs.nixlore.dev>
+In-Reply-To: <287923@nixpkgs.nixlore.dev>
+References: <287923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287917#issuecomment-2378052114
-X-GitHub-Login: wojciech-kulik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287923#issuecomment-2379862934
+X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marsam  I noticed that this PR downgraded `xcodeproj` package from:
-```
-    version = "1.23.0";
-```
-to
-```
-    version = "0.28.2";
-```
+> unable to replicate please link to the code that encountered this.
 
-Why? Now this package is not up-to-date and contains ancient version.
+This is my configuration which gives that warning: https://gist.github.com/poperigby/8e669dd14165320a81d714b673e84eae
+
+> isn't not giving the option a default null already? it is nullOr port
+
+I don't think so, because not specifying `torrentingPort` makes it fail to evaluate saying that it's `used but not defined`, meaning there's no default value.

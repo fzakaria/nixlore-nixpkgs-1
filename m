@@ -1,12 +1,12 @@
 From: "Zh40Le1ZOOB" <Zh40Le1ZOOB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: Zen Browser
-Date: Thu, 26 Sep 2024 12:39:25 +0000
-Message-ID: <327982.c2376840478@nixpkgs.nixlore.dev>
+Date: Fri, 27 Sep 2024 01:23:57 +0000
+Message-ID: <327982.c2378224982@nixpkgs.nixlore.dev>
 In-Reply-To: <327982@nixpkgs.nixlore.dev>
 References: <327982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327982#issuecomment-2376840478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327982#issuecomment-2378224982
 X-GitHub-Login: Zh40Le1ZOOB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -54,4 +54,4 @@ Content-Transfer-Encoding: 8bit
 > 
 > `MOZ_PGO=1` has been written in Zen's [build config](https://github.com/zen-browser/desktop/blob/1.0.1-a.5/configs/linux/mozconfig#L30), but Zen's CI doesn't fail.
 
-Firefox's source code docs already mentioned [`l10n-merge`](https://firefox-source-docs.mozilla.org/build/buildsystem/locales.html#l10n-merge), but why drv gots errors while Zen's CI success?
+`export MOZ_PGO=0` doesn't fix this issue.

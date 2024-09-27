@@ -1,12 +1,12 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] mkuimage: init at 0-unstable-2024-02-28
-Date: Fri, 27 Sep 2024 10:12:04 +0000
-Message-ID: <344853.patch.1bb473ae6235@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] u-root: add minimal kernel in passthru for local testing
+Date: Fri, 27 Sep 2024 10:12:05 +0000
+Message-ID: <344853.patch.7273516ff448@nixpkgs.nixlore.dev>
 In-Reply-To: <344853@nixpkgs.nixlore.dev>
 References: <344853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344853/commits/1bb473ae6235e5e0f02b674f4e72c1e791e6cdc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344853/commits/7273516ff448f97de563725d065fe7ea68b747e4
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,70 +14,52 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
- pkgs/by-name/mk/mkuimage/package.nix | 57 ++++++++++++++++++++++++++++
- 1 file changed, 57 insertions(+)
- create mode 100644 pkgs/by-name/mk/mkuimage/package.nix
+ pkgs/by-name/u-/u-root/package.nix | 26 ++++++++++++++++++++++++--
+ 1 file changed, 24 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mk/mkuimage/package.nix b/pkgs/by-name/mk/mkuimage/package.nix
-new file mode 100644
-index 000000000000..355b69a37225
---- /dev/null
-+++ b/pkgs/by-name/mk/mkuimage/package.nix
-@@ -0,0 +1,57 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  coreutils,
-+  bash,
-+  stdenv,
-+}:
+diff --git a/pkgs/by-name/u-/u-root/package.nix b/pkgs/by-name/u-/u-root/package.nix
+index 9617c5d68553..f027050d8e21 100644
+--- a/pkgs/by-name/u-/u-root/package.nix
++++ b/pkgs/by-name/u-/u-root/package.nix
+@@ -4,6 +4,10 @@
+   fetchFromGitHub,
+   coreutils,
+   bash,
 +
-+buildGoModule {
-+  pname = "mkuimage";
-+  version = "0-unstable-2024-02-28";
-+
-+  src = fetchFromGitHub {
-+    owner = "u-root";
-+    repo = "mkuimage";
-+    rev = "899a47eaaa318bd2327dc94d964ccda40a784037";
-+    hash = "sha256-sb/LtwAN7RN8jWG/x6pomz2Q+vKekA/teC7U5NVb2qY=";
++  linuxManualConfig,
++  fetchurl,
++  linux_latest,
+ }:
+ 
+ buildGoModule rec {
+@@ -37,10 +41,28 @@ buildGoModule rec {
+       --replace-fail '-files=/bin/bash' '-files=${bash}/bin/bash'
+   '';
+ 
++  passthru = {
++    # Somewhat minimal kernel config for Go/u-root, used by upstream for testing.
++    # This can be used to quickly run u-root locally with proper serial console output.
++    kernel-amd64 = linuxManualConfig {
++      inherit (linux_latest) version src;
++      configfile = fetchurl {
++        url = "https://raw.githubusercontent.com/hugelgupf/vmtest/5d9f3d34a58dc7b13bca786e8ac32d3e2ce4e95d/images/kernel-amd64/config_linux.txt";
++        hash = "sha256-CjhWWK6YwSOXP10mpnJjG5nwLWs2cDtebvlDBLzN5fI=";
++      };
++      allowImportFromDerivation = true;
++    };
 +  };
 +
-+  vendorHash = "sha256-KX9uv5m4N4+7gOgjhotRac9sz8tWSJ1krq98RWdsbzg=";
+   meta = {
+     description = "A fully Go userland with Linux bootloaders";
+-    longDescription = "u-root can create a one-binary root file system (initramfs) containing a busybox-like set of tools written in Go";
+-    homepage = "https://github.com/u-root/u-root";
++    longDescription = ''
++      u-root can create a one-binary root file system (initramfs) containing a busybox-like set of tools written in Go.
 +
-+  subPackages = [
-+    "cmd/gentpldeps"
-+    "cmd/mkuimage"
-+  ];
-+
-+  CGO_ENABLED = "0";
-+
-+  ldflags = [ "-s" ];
-+
-+  # Tests are failing on darwin as they try to compile u-root binaries
-+  # that only work on linux.
-+  #
-+  # Notice that due to some legacy/bug in buildGoModule, the build isn't
-+  # failing even the tests are, as we get a false-positive the output
-+  # filtering: https://github.com/NixOS/nixpkgs/issues/349468
-+  doCheck = stdenv.isLinux;
-+
-+  # The tests want to copy /bin/bash and /bin/ls, but we don't have those.
-+  # As these are interesting e2e tests to check if things work, we substitute
-+  # them with the actual paths instead of just skipping the tests.
-+  preCheck = ''
-+    substituteInPlace ./cmd/mkuimage/main_test.go \
-+      --replace-fail '-files=/bin/bash"' '-files=${bash}/bin/bash:bin/bash"' \
-+      --replace-fail '-files=/bin/ls"' '-files=${coreutils}/bin/ls:bin/ls"' \
-+      --replace-fail '-files=/bin/bash' '-files=${bash}/bin/bash'
-+  '';
-+
-+  meta = {
-+    description = "Create small Go-based root file systems -- with support for CPIOs and (TBD) Docker images";
-+    homepage = "https://github.com/u-root/mkuimage";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ katexochen ];
-+    mainProgram = "mkuimage";
-+  };
-+}
++      The package exposes `u-root.kernel-amd64` passthru for a minimal and pre-configured kernel to be used locally with QEMU.
++    '';
++    homepage = "https://u-root.org/";
++    downloadPage = "https://github.com/u-root/u-root";
+     changelog = "https://github.com/u-root/u-root/blob/${src.rev}/RELEASES";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ katexochen ];

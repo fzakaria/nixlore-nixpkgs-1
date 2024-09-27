@@ -1,27 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.cord-nvim: 2024-07-19 -> unstable-2024-09-26
-Date: Fri, 27 Sep 2024 00:48:49 +0000
-Message-ID: <344478.rc1777885251@nixpkgs.nixlore.dev>
-In-Reply-To: <344478.patch.8b432ef8ddfe@nixpkgs.nixlore.dev>
-References: <344478@nixpkgs.nixlore.dev> <344478.patch.8b432ef8ddfe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sddm-astronaut: Fix meta.homepage url
+Date: Fri, 27 Sep 2024 00:52:48 +0000
+Message-ID: <344519.merged.1727398368@nixpkgs.nixlore.dev>
+In-Reply-To: <344519@nixpkgs.nixlore.dev>
+References: <344519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344478#discussion_r1777885251
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344519
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -590,19 +590,19 @@ in
-> [...]
->        };
->        extension = if stdenv.isDarwin then "dylib" else "so";
->        rustPackage = rustPlatform.buildRustPackage {
->          pname = "cord.nvim-rust";
->          inherit version src;
->  
-> -        cargoHash = "sha256-6FYf4pHEPxvhKHHPmkjQ40zPxaiypnpDxF8kNH+h+tg=";
-> +        cargoHash = "sha256-sRqzgzvhyhLYp8I1E1RGelCRxEFWrhFeW8vtdgYZr6c=";
-
-Hash is meant to be: `sha256-RS+0iLndye4U5eOoHLmwI+yxKAWS3JGHDbOK5jxf14Y=`
+Merged into master as 4984a56ad1a6dad341c0eca3f60c23128c7bc74c.

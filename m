@@ -1,36 +1,17 @@
-From: "wojciech-kulik" <wojciech-kulik@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_rubyPackages.xcodeproj_0.28.2_=E2=86=92_1.25.0?=
-Date: Fri, 27 Sep 2024 20:59:43 +0000
-Message-ID: <344946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trivial: make symlinkJoin support pname+version alone
+Date: Fri, 27 Sep 2024 21:01:04 +0000
+Message-ID: <344645.r2334637326@nixpkgs.nixlore.dev>
+In-Reply-To: <344645@nixpkgs.nixlore.dev>
+References: <344645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344946
-X-GitHub-Login: wojciech-kulik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344645#pullrequestreview-2334637326
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: rubyPackages.xcodeproj
-- Latest released version: 1.25.0
+Changes requested.
 
-- Current version on the unstable channel: 0.28.2
-- Current version on the stable/release channel: 0.28.2
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@marsam
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/344946
++1 on the errors mention by Philip, but the removal of `pname` and `version` here is a requirement IMO

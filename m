@@ -1,15 +1,16 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "xave" <xave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.succulent: 0.3.4 -> 0.4.0
-Date: Fri, 27 Sep 2024 20:40:26 +0000
-Message-ID: <344876.r2334601114@nixpkgs.nixlore.dev>
-In-Reply-To: <344876@nixpkgs.nixlore.dev>
-References: <344876@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: this derivation has bad 'meta.outputsToInstall
+Date: Fri, 27 Sep 2024 20:40:34 +0000
+Message-ID: <344632.c2380018062@nixpkgs.nixlore.dev>
+In-Reply-To: <344632@nixpkgs.nixlore.dev>
+References: <344632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344876#pullrequestreview-2334601114
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344632#issuecomment-2380018062
+X-GitHub-Login: xave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+1. ["out"]
+2. "24.05pre628827.5a5ac83292c7"

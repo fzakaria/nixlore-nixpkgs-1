@@ -1,107 +1,109 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tcl-9_0: init
-Date: Fri, 27 Sep 2024 09:45:03 +0000
-Message-ID: <344852.patch.6ae6cbedad66@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tk-9_0: init
+Date: Fri, 27 Sep 2024 09:45:04 +0000
+Message-ID: <344852.patch.e52b73a1b951@nixpkgs.nixlore.dev>
 In-Reply-To: <344852@nixpkgs.nixlore.dev>
 References: <344852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344852/commits/6ae6cbedad66db12bb2aa4a91a2913dc88ff1f06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344852/commits/e52b73a1b9513106ebfa7925ad8998188b37b730
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/tcl/9.0.nix     | 16 ++++++++++++
- pkgs/development/interpreters/tcl/generic.nix | 26 +++++++++++++++++--
- pkgs/top-level/all-packages.nix               |  1 +
- 3 files changed, 41 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/interpreters/tcl/9.0.nix
+ pkgs/development/libraries/tk/9.0.nix     | 23 +++++++++++++++++++++
+ pkgs/development/libraries/tk/generic.nix | 25 ++++++++++++++++++++---
+ pkgs/top-level/all-packages.nix           |  1 +
+ 3 files changed, 46 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/development/libraries/tk/9.0.nix
 
-diff --git a/pkgs/development/interpreters/tcl/9.0.nix b/pkgs/development/interpreters/tcl/9.0.nix
+diff --git a/pkgs/development/libraries/tk/9.0.nix b/pkgs/development/libraries/tk/9.0.nix
 new file mode 100644
-index 000000000000..48a9570675a1
+index 000000000000..ff99ca8b4f63
 --- /dev/null
-+++ b/pkgs/development/interpreters/tcl/9.0.nix
-@@ -0,0 +1,16 @@
-+{ callPackage, fetchzip, ... }@args:
++++ b/pkgs/development/libraries/tk/9.0.nix
+@@ -0,0 +1,23 @@
++{
++  callPackage,
++  fetchzip,
++  tcl,
++  ...
++}@args:
 +
 +callPackage ./generic.nix (
 +  args
-+  // rec {
-+    release = "9.0";
-+    version = "${release}.0";
-+
-+    # Note: when updating, the hash in pkgs/development/libraries/tk/9.0.nix must also be updated!
++  // {
 +
 +    src = fetchzip {
-+      url = "mirror://sourceforge/tcl/tcl${version}-src.tar.gz";
-+      sha256 = "sha256-QaPSY6kfxyc3x+2ptzEmN2puZ0gSFSeeNjPuxsVKXYE=";
++      url = "mirror://sourceforge/tcl/tk${tcl.version}-src.tar.gz";
++      sha256 = "sha256-jQ9kZuFx6ikQ+SpY7kSbvXJ5hjw4WB9VgRaNlQLtG0s=";
 +    };
++
++    patches = [
++      # https://core.tcl-lang.org/tk/tktview/765642ffffffffffffff
++      ./tk-8_6_13-find-library.patch
++    ];
++
 +  }
 +)
-diff --git a/pkgs/development/interpreters/tcl/generic.nix b/pkgs/development/interpreters/tcl/generic.nix
-index 5df6fb28a304..7746034c357d 100644
---- a/pkgs/development/interpreters/tcl/generic.nix
-+++ b/pkgs/development/interpreters/tcl/generic.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, callPackage, makeSetupHook, runCommand
--, tzdata
-+, tzdata, zip, zlib
+diff --git a/pkgs/development/libraries/tk/generic.nix b/pkgs/development/libraries/tk/generic.nix
+index 8094ed169fa3..7a4b0a76d3b4 100644
+--- a/pkgs/development/libraries/tk/generic.nix
++++ b/pkgs/development/libraries/tk/generic.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, src, pkg-config, tcl, libXft, patches ? []
++{ stdenv, lib, src, pkg-config, tcl, libXft, zip, zlib, patches ? []
+ , enableAqua ? stdenv.hostPlatform.isDarwin, darwin
+ , ... }:
  
- # Version specific stuff
- , release, version, src
-@@ -24,17 +24,39 @@ let
-           --replace "/usr/local/etc/zoneinfo" ""
-       '';
+@@ -39,9 +39,26 @@ tcl.mkTclDerivation {
+   configureFlags = [
+     "--enable-threads"
+   ] ++ lib.optional stdenv.hostPlatform.is64bit "--enable-64bit"
+-    ++ lib.optional enableAqua "--enable-aqua";
++    ++ lib.optional enableAqua "--enable-aqua"
++    ++ lib.optional (lib.versionAtLeast tcl.version "9.0")
++       # By default, tk libraries get zipped and embedded into libtcl9tk*.so,
++       # which gets `zipfs mount`ed at runtime. This is fragile (for example
++       # stripping the .so removes the zip trailer), so we install them as
++       # traditional files.
++       # This might make tcl slower to start from slower storage on cold cache,
++       # however according to my benchmarks on fast storage and warm cache
++       # tcl built with --disable-zipfs actually starts in half the time.
++       "--disable-zipfs";
  
-+      nativeBuildInputs = lib.optionals (lib.versionAtLeast version "9.0") [
-+        # Only used to detect the presence of zlib. Could be replaced with a stub.
-+        zip
-+      ];
-+
-+      buildInputs = lib.optionals (lib.versionAtLeast version "9.0") [
-+        zlib
-+      ];
-+
-       preConfigure = ''
-         cd unix
-       '';
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [
++    pkg-config
++  ] ++ lib.optionals (lib.versionAtLeast tcl.version "9.0") [
++    # Only used to detect the presence of zlib. Could be replaced with a stub.
++    zip
++  ];
++  buildInputs = lib.optionals (lib.versionAtLeast tcl.version "9.0") [
++    zlib
++  ];
  
--      configureFlags = [
-+      # Note: pre-9.0 flags are temporarily interspersed to avoid a mass rebuild.
-+      configureFlags = lib.optionals (lib.versionOlder version "9.0") [
-         "--enable-threads"
-+      ] ++ [
-         # Note: using $out instead of $man to prevent a runtime dependency on $man.
-         "--mandir=${placeholder "out"}/share/man"
-+      ] ++ lib.optionals (lib.versionOlder version "9.0") [
-         "--enable-man-symlinks"
-         # Don't install tzdata because NixOS already has a more up-to-date copy.
-         "--with-tzdata=no"
-+      ] ++ lib.optionals (lib.versionAtLeast version "9.0") [
-+        # By default, tcl libraries get zipped and embedded into libtcl*.so,
-+        # which gets `zipfs mount`ed at runtime. This is fragile (for example
-+        # stripping the .so removes the zip trailer), so we install them as
-+        # traditional files.
-+        # This might make tcl slower to start from slower storage on cold cache,
-+        # however according to my benchmarks on fast storage and warm cache
-+        # tcl built with --disable-zipfs actually starts in half the time.
-+        "--disable-zipfs"
-+      ] ++ [
-         "tcl_cv_strtod_unbroken=ok"
-       ] ++ lib.optional stdenv.hostPlatform.is64bit "--enable-64bit";
- 
+   propagatedBuildInputs = [
+     libXft
+@@ -69,5 +86,7 @@ tcl.mkTclDerivation {
+     license = licenses.tcltk;
+     platforms = platforms.all;
+     maintainers = [ ];
++    broken = stdenv.hostPlatform.isDarwin
++      && lib.elem (lib.versions.majorMinor tcl.version) ["8.5" "9.0"];
+   };
+ }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 93aa314ef3d8..14b55251e2c3 100644
+index 14b55251e2c3..60b70456dc8e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16628,6 +16628,7 @@ with pkgs;
-   tcl = tcl-8_6;
-   tcl-8_5 = callPackage ../development/interpreters/tcl/8.5.nix { };
-   tcl-8_6 = callPackage ../development/interpreters/tcl/8.6.nix { };
-+  tcl-9_0 = callPackage ../development/interpreters/tcl/9.0.nix { };
+@@ -23298,6 +23298,7 @@ with pkgs;
  
-   tclreadline = callPackage ../development/interpreters/tclreadline { };
+   tk = tk-8_6;
+ 
++  tk-9_0 = callPackage ../development/libraries/tk/9.0.nix { tcl = tcl-9_0; };
+   tk-8_6 = callPackage ../development/libraries/tk/8.6.nix { };
+   tk-8_5 = callPackage ../development/libraries/tk/8.5.nix { tcl = tcl-8_5; };
  

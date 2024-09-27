@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "derekcollison" <derekcollison@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aiortsp: 1.3.7 -> 1.4.0
-Date: Fri, 27 Sep 2024 16:44:28 +0000
-Message-ID: <344909.merged.1727455468@nixpkgs.nixlore.dev>
-In-Reply-To: <344909@nixpkgs.nixlore.dev>
-References: <344909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nats-server: 2.10.20 -> 2.10.21
+Date: Fri, 27 Sep 2024 16:45:00 +0000
+Message-ID: <344777.r2334200080@nixpkgs.nixlore.dev>
+In-Reply-To: <344777@nixpkgs.nixlore.dev>
+References: <344777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344909
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344777#pullrequestreview-2334200080
+X-GitHub-Login: derekcollison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ad2def3ab0a690cdff75e584984a7a6911597ab.
+Approved.
+
+LGTM
+
+Reviewed-by: derekcollison <derekcollison@users.noreply.github.com>

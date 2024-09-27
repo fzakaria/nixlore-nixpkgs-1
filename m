@@ -1,15 +1,23 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/doc/immich: init
-Date: Fri, 27 Sep 2024 04:03:11 +0000
-Message-ID: <344300.c2378357327@nixpkgs.nixlore.dev>
-In-Reply-To: <344300@nixpkgs.nixlore.dev>
-References: <344300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fahclient: 8.3.7 -> 8.3.18
+Date: Fri, 27 Sep 2024 04:17:02 +0000
+Message-ID: <344335.r2332712372@nixpkgs.nixlore.dev>
+In-Reply-To: <344335@nixpkgs.nixlore.dev>
+References: <344335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344300#issuecomment-2378357327
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344335#pullrequestreview-2332712372
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@getchoo if you have this many tiny adjustments to recommend, it's usually easier for everyone involved to just PR them against the PR branch.
+Changes requested.
+
+Thanks for your first contribution!
+There's two things that block this from being merged right now:
+
+1. Please read [this](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging) for instructions on how to change the target branch on your PR without **spamming hundreds of contributors**, and getting this PR locked. Follow the linked instructions to change the target branch to `master`.
+
+2. Also the commit message should follow the repositories' convention:
+`fahclient: 8.3.7 -> 8.3.18`

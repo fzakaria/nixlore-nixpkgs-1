@@ -1,19 +1,15 @@
-From: "sinrohit" <sinrohit@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netdataCloud: enable cloud support for darwin.
-Date: Fri, 27 Sep 2024 10:46:27 +0000
-Message-ID: <342708.c2378990351@nixpkgs.nixlore.dev>
-In-Reply-To: <342708@nixpkgs.nixlore.dev>
-References: <342708@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_webkitgtk:_2.44.3_=E2=86=92_2.46.0?=
+Date: Fri, 27 Sep 2024 12:46:51 +0000
+Message-ID: <342812.merged.1727441211@nixpkgs.nixlore.dev>
+In-Reply-To: <342812@nixpkgs.nixlore.dev>
+References: <342812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342708#issuecomment-2378990351
-X-GitHub-Login: sinrohit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342812
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Drop the merge commit and instead rebase to keep the history clean.
-> 
-> Found the reason why it used to be disabled [#123709 (comment)](https://github.com/NixOS/nixpkgs/pull/123709#issuecomment-846107376) and as long as it builds its fixed
-
-@Artturin I have resolved it.
+Merged into master as f65d89a001c51bbbdbf17602c98c734e015de47a.

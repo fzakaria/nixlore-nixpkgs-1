@@ -1,40 +1,38 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.mobly: 1.12.3 -> 1.12.4
-Date: Fri, 27 Sep 2024 13:27:12 +0000
-Message-ID: <344879.patch.6a5dd51e4283@nixpkgs.nixlore.dev>
-In-Reply-To: <344879@nixpkgs.nixlore.dev>
-References: <344879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux: 3.4 -> 3.5
+Date: Fri, 27 Sep 2024 13:32:06 +0000
+Message-ID: <344844.c2379296069@nixpkgs.nixlore.dev>
+In-Reply-To: <344844@nixpkgs.nixlore.dev>
+References: <344844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344879/commits/6a5dd51e4283227cedd1f9c4b04d1223394eed2f
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344844#issuecomment-2379296069
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/google/mobly/blob/refs/tags/1.12.4/CHANGELOG.md
----
- pkgs/development/python-modules/mobly/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+#### Review per https://github.com/NixOS/nixpkgs/tree/14d4ef8a2e575a25d0a2bfa9ed790a21c6ddc41c/pkgs#package-updates
 
-diff --git a/pkgs/development/python-modules/mobly/default.nix b/pkgs/development/python-modules/mobly/default.nix
-index 046edf9a3da1..dc76a6d6ea09 100644
---- a/pkgs/development/python-modules/mobly/default.nix
-+++ b/pkgs/development/python-modules/mobly/default.nix
-@@ -21,14 +21,14 @@
- 
- buildPythonPackage rec {
-   pname = "mobly";
--  version = "1.12.3";
-+  version = "1.12.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "mobly";
-     rev = "refs/tags/${version}";
--    hash = "sha256-hhI1jrHJk4wo49MK8J4VTS2dGmHG2kwzgZeSWBXdXkA=";
-+    hash = "sha256-77wZK5dqxXUkOgWE7NBpGJBbbtYYxRCJwPbtwLIX09I=";
-   };
- 
-   build-system = [ setuptools ];
+##### Reviewed points
+
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package builds on x86-64
+- [x] executables tested on x86-64
+- [ ] all depending packages build
+
+Not applicable:
+
+- [ ] ~~patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed~~
+- [ ] ~~patches that are remotely available are fetched rather than vendored~~
+
+Works nice on my machine, some things tested:
+
+- [x] changed key bindings
+- [x] split windows
+- [x] individual status line with variable expansion and colors
+
+##### Comments
+
+Looks really good, I recommend merging.

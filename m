@@ -1,16 +1,48 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: this derivation has bad 'meta.outputsToInstall
-Date: Fri, 27 Sep 2024 10:13:29 +0000
-Message-ID: <344632.c2378934350@nixpkgs.nixlore.dev>
-In-Reply-To: <344632@nixpkgs.nixlore.dev>
-References: <344632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [24.05] electron: init at 32.1.2, 30.4.0 -> 30.5.1, 31.4.0 -> 31.6.0, electron-chromedriver_32: init at 32.1.1, bitwarden-desktop: 2024.8.2 -> 2024.9.0
+Date: Fri, 27 Sep 2024 10:18:44 +0000
+Message-ID: <344854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344632#issuecomment-2378934350
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344854
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* What does running `nix-instantiate --eval --strict -A cabal2nix.meta.outputsToInstall '<nixpkgs>'` yield?
-* Find out what revision your nixpkgs channel is using, e.g. via `nix-instantiate --eval --strict '<nixpkgs>' -A lib.version`.
+## Description of changes
+Manual backports of #341531, #341973 and #343097.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/344854
+base-commit: 7da1d417b36c66621d1ae43aa44ea5617b66fa0e

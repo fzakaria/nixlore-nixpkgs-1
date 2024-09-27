@@ -1,64 +1,60 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] electron_32-bin: init at 32.1.1
-Date: Fri, 27 Sep 2024 10:18:45 +0000
-Message-ID: <344854.patch.429b1240e080@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] bitwarden-desktop: 2024.8.1 -> 2024.8.2
+Date: Fri, 27 Sep 2024 10:18:46 +0000
+Message-ID: <344854.patch.96ee64ceb5c3@nixpkgs.nixlore.dev>
 In-Reply-To: <344854@nixpkgs.nixlore.dev>
 References: <344854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344854/commits/429b1240e080e014a76176165fb9300cbe1b5afd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344854/commits/96ee64ceb5c395182097d6a466529886a5c2a1e9
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 90effb99edf82b41a082c3cf6e8726585f4b59c6)
----
- pkgs/development/tools/electron/binary/info.json | 11 +++++++++++
- pkgs/top-level/all-packages.nix                  |  5 ++++-
- 2 files changed, 15 insertions(+), 1 deletion(-)
+Diff: https://github.com/bitwarden/clients/compare/desktop-v2024.8.1...desktop-v2024.8.2
 
-diff --git a/pkgs/development/tools/electron/binary/info.json b/pkgs/development/tools/electron/binary/info.json
-index 89308480266e..8aa43f8213e5 100644
---- a/pkgs/development/tools/electron/binary/info.json
-+++ b/pkgs/development/tools/electron/binary/info.json
-@@ -64,5 +64,16 @@
-             "x86_64-linux": "9b95e66cb4d55bb632e37bcb6083992a5d665f0b378466a771a2948c1aab57b7"
-         },
-         "version": "31.4.0"
-+    },
-+    "32": {
-+        "hashes": {
-+            "aarch64-darwin": "b0e04b765702c35341e587e41b01eb9bcb1233953ab243a0c82e9555c04b269b",
-+            "aarch64-linux": "1bf3b53cba77e070fb0da4b32540fedc29586b2111700b897fd62e3577708d53",
-+            "armv7l-linux": "6e52f9fd163e54cb482354645dc32d42b24c6624bbb8927d194dbbb9eaf92959",
-+            "headers": "0gw7yvj9i3kwmxbjj6w4l442saac3pcn3g7m42kvbpbwbfds1h4d",
-+            "x86_64-darwin": "e3bb68b37e723af4aab8d9694661e5e9ecbe7b1fbc253fe263940dafffd66864",
-+            "x86_64-linux": "5a9980bc3c80d1d2af0965eba2bc3c0f532b4ccc29194a595cefdd4dbe98e7dc"
-+        },
-+        "version": "32.1.1"
-     }
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6568285fd62b..3ee20e1838dc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17970,7 +17970,9 @@ with pkgs;
-     electron_28-bin
-     electron_29-bin
-     electron_30-bin
--    electron_31-bin;
-+    electron_31-bin
-+    electron_32-bin
-+    ;
- 
-   inherit (callPackages ../development/tools/electron/chromedriver { })
-     electron-chromedriver_29
-@@ -17983,6 +17985,7 @@ with pkgs;
-   electron_29 = electron_29-bin;
-   electron_30 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_30 then electron-source.electron_30 else electron_30-bin;
-   electron_31 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_31 then electron-source.electron_31 else electron_31-bin;
-+  electron_32 = electron_32-bin;
+Changelog: https://github.com/bitwarden/clients/releases/tag/desktop-v2024.8.2
+(cherry picked from commit 5a917406275ee76a0ccdd9f598a6eed57d7f5cff)
+---
+ pkgs/by-name/bi/bitwarden-desktop/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
+index ec7a96cda087..be34bd6107a3 100644
+--- a/pkgs/by-name/bi/bitwarden-desktop/package.nix
++++ b/pkgs/by-name/bi/bitwarden-desktop/package.nix
+@@ -28,13 +28,13 @@ let
    electron = electron_31;
-   electron-bin = electron_31-bin;
+ in buildNpmPackage rec {
+   pname = "bitwarden-desktop";
+-  version = "2024.8.1";
++  version = "2024.8.2";
+ 
+   src = fetchFromGitHub {
+     owner = "bitwarden";
+     repo = "clients";
+     rev = "desktop-v${version}";
+-    hash = "sha256-FBNqgPjWSY8SCIGyKpoOl7I3pWQxDbWiFtcPZScDE4A=";
++    hash = "sha256-KATT4W2pP7VTcoHeshGx5VrBwlg3UqzKPcRY0Rzo7II=";
+   };
+ 
+   patches = [
+@@ -51,7 +51,7 @@ in buildNpmPackage rec {
+   makeCacheWritable = true;
+   npmFlags = [ "--engine-strict" "--legacy-peer-deps" ];
+   npmWorkspace = "apps/desktop";
+-  npmDepsHash = "sha256-8cxhor90GqgO34AD8Jhd3N7PCnBnbhg8h7agVq0i3jk=";
++  npmDepsHash = "sha256-SnrK26QaxHYKX0532rGBASjx9PwxKSsVFRzZ3Cs2GPk=";
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     name = "${pname}-${version}";
+@@ -67,7 +67,7 @@ in buildNpmPackage rec {
+       patches;
+     patchFlags = [ "-p4" ];
+     sourceRoot = "${src.name}/${cargoRoot}";
+-    hash = "sha256-zc5AarCbrJixcin8t+Ws8fH0ULM9rp3sUFsDb0htPuM=";
++    hash = "sha256-MjGKQky6LGtpG1maBWd+WkMZlnZfdl9Sm2dlvdD8ANw=";
+   };
+   cargoRoot = "apps/desktop/desktop_native";
  

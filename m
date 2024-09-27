@@ -1,43 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SullivanNagler" <SullivanNagler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skypeforlinux: 8.127.0.200 -> 8.129.0.201
-Date: Fri, 27 Sep 2024 14:56:48 +0000
-Message-ID: <344903.patch.80237d8fc0c4@nixpkgs.nixlore.dev>
-In-Reply-To: <344903@nixpkgs.nixlore.dev>
-References: <344903@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: minecraft
+Date: Fri, 27 Sep 2024 14:57:05 +0000
+Message-ID: <344888.c2379472831@nixpkgs.nixlore.dev>
+In-Reply-To: <344888@nixpkgs.nixlore.dev>
+References: <344888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344903/commits/80237d8fc0c4a6614aaec68543802cad5bbd3e09
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344888#issuecomment-2379472831
+X-GitHub-Login: SullivanNagler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cc4f6b06f31410655e366ec17dcec726571d1429)
----
- pkgs/by-name/sk/skypeforlinux/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Thx for the information and the context.
+I've a better understarding now !
 
-diff --git a/pkgs/by-name/sk/skypeforlinux/package.nix b/pkgs/by-name/sk/skypeforlinux/package.nix
-index 81bb6f0f32d5..ce8cbc9c89fa 100644
---- a/pkgs/by-name/sk/skypeforlinux/package.nix
-+++ b/pkgs/by-name/sk/skypeforlinux/package.nix
-@@ -42,8 +42,8 @@ let
- 
-   # Please keep the version x.y.0.z and do not update to x.y.76.z because the
-   # source of the latter disappears much faster.
--  version = "8.127.0.200";
--  revision = "359";
-+  version = "8.129.0.201";
-+  revision = "364";
- 
-   rpath =
-     lib.makeLibraryPath [
-@@ -103,7 +103,7 @@ let
-       fetchurl {
-         name = "skypeforlinux-${version}-${revision}.snap";
-         url = "https://api.snapcraft.io/api/v1/snaps/download/QRDEfjn4WJYnm0FzDKwqqRZZI77awQEV_${revision}.snap";
--        hash = "sha512-C0UQ9mUhrt3CXBPG1BEz4CjjYfy/mRkgrBpjTxhYpeACJq0rNwTUMacicF7BHDgllQmfAdr2/feLyqbsr9HTBQ==";
-+        hash = "sha512-b1tA6Su7Ij89/SdEY1WCBu6IeKuSlEH5OpD5qE+w1B8xEX2Bj9axe4s/YYDb2FvuDhWJn86oZpFf7N6ATt16tg==";
-       }
-     else
-       throw "Skype for linux is not supported on ${stdenv.hostPlatform.system}";
+> The evaluation error is telling you Minecraft is marked as broken. You've verified that by disabling the broken check and running the game anyway, only to have the game stop working, because it is broken. This is intended behaviour in Nixpkgs: we mark packages that don't work as broken to prevent users from using broken software.
+> 
+> The comment you found shows it's probably Microsoft breaking things, in which case, there's nothing we can do to patch the game/launcher.
+> 
+> https://github.com/NixOS/nixpkgs/blob/4c030cf309bffa9cd87336705e96ce941ce977d9/pkgs/games/minecraft/default.nix#L154-L156

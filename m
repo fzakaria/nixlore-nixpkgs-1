@@ -1,19 +1,19 @@
-From: "honnip" <honnip@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lubelogger: 1.3.7 -> 1.3.8
-Date: Fri, 27 Sep 2024 13:18:27 +0000
-Message-ID: <344477.r2333728411@nixpkgs.nixlore.dev>
-In-Reply-To: <344477@nixpkgs.nixlore.dev>
-References: <344477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.dvc-data: 3.16.5 -> 3.16.6
+Date: Fri, 27 Sep 2024 13:49:51 +0000
+Message-ID: <344448.r2333809940@nixpkgs.nixlore.dev>
+In-Reply-To: <344448@nixpkgs.nixlore.dev>
+References: <344448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344477#pullrequestreview-2333728411
-X-GitHub-Login: honnip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344448#pullrequestreview-2333809940
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-https://github.com/hargata/lubelog/compare/v1.3.7...v1.3.8
+Change looks good to me.
 
-Reviewed-by: honnip <honnip@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

@@ -1,49 +1,57 @@
-From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
+From: "shivaraj-bh" <me@shivaraj-bh.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] osrm-backend: fix build on `x86_64-darwin`
-Date: Fri, 27 Sep 2024 15:29:50 +0000
-Message-ID: <344906@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] osrm-backend: fix build on `x86_64-darwin`
+Date: Fri, 27 Sep 2024 15:29:51 +0000
+Message-ID: <344906.patch.fee5c26d7c70@nixpkgs.nixlore.dev>
+In-Reply-To: <344906@nixpkgs.nixlore.dev>
+References: <344906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344906/commits/fee5c26d7c70de94ca27cfcac35217b21e3cbeac
 X-GitHub-Login: shivaraj-bh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds `"-faligned-allocation”` to `NIX_CFLAGS_COMPILE` fixing: `error: aligned deallocation function of type 'void (void *, std::align_val_t) noexcept' is only available on macOS 10.13 or newer` on `x86_64-darwin`
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/osrm-backend/default.nix | 28 ++++++++++++++++++++-------
+ 1 file changed, 21 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344906
-base-commit: 140312592066d24c9834fb167b2fd3cc3bdd6b5e
+diff --git a/pkgs/servers/osrm-backend/default.nix b/pkgs/servers/osrm-backend/default.nix
+index 23a3d85b91e2..9adbf38811ef 100644
+--- a/pkgs/servers/osrm-backend/default.nix
++++ b/pkgs/servers/osrm-backend/default.nix
+@@ -53,13 +53,27 @@ stdenv.mkDerivation rec {
+     })
+   ];
+ 
+-  env.NIX_CFLAGS_COMPILE = toString [
+-    # Needed with GCC 12
+-    "-Wno-error=stringop-overflow"
+-    "-Wno-error=uninitialized"
+-    # Needed for GCC 13
+-    "-Wno-error=array-bounds"
+-  ];
++  env.NIX_CFLAGS_COMPILE = toString (
++    [
++      # Needed with GCC 12
++      "-Wno-error=stringop-overflow"
++      "-Wno-error=uninitialized"
++      # Needed for GCC 13
++      "-Wno-error=array-bounds"
++    ]
++    ++
++      # error: aligned deallocation function of type 'void (void *, std::align_val_t) noexcept' is only available on macOS 10.13 or newer
++      (lib.optionals
++        (
++          stdenv.hostPlatform.isDarwin
++          && stdenv.hostPlatform.isx86_64
++          && lib.versionOlder stdenv.hostPlatform.darwinMinVersion "10.13"
++        )
++        [
++          "-faligned-allocation"
++        ]
++      )
++  );
+ 
+   postInstall = ''
+     mkdir -p $out/share/osrm-backend

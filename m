@@ -1,43 +1,19 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lsp-ai: init at 0.7.1
-Date: Fri, 27 Sep 2024 04:02:19 +0000
-Message-ID: <343184.c2378356658@nixpkgs.nixlore.dev>
-In-Reply-To: <343184@nixpkgs.nixlore.dev>
-References: <343184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] playwright-test 1.47.0 -> 1.47.2 plus update script
+Date: Fri, 27 Sep 2024 04:04:16 +0000
+Message-ID: <343383.c2378358189@nixpkgs.nixlore.dev>
+In-Reply-To: <343383@nixpkgs.nixlore.dev>
+References: <343383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343184#issuecomment-2378356658
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343383#issuecomment-2378358189
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails downloading the dependencies when running in a sandbox on Darwin:
+@humemm the change doesn't handle a situation when playwright has new minor version in latest release, eg. python module uses driver version 1.47.0 and latest playwright is version 1.48.0, in this case the script must update playwright to 1.47.2 not 1.48.0
 
-```sh
-error: builder for '/nix/store/hh67saalia7zjwcdd1znvgfzfvkmqnkv-hf-hub-6303587.drv' failed with exit code 1;
-       last 6 log lines:
-       > exporting https://github.com/huggingface/hf-hub (rev 6303587576f8a1ce9f91f8274265a153b89afb6e) into /nix/store/h8cpn2clz3znfysp353n4b19s8mcrflm-hf-hub-6303587
-       > Initialized empty Git repository in /nix/store/h8cpn2clz3znfysp353n4b19s8mcrflm-hf-hub-6303587/.git/
-       > fatal: unable to access 'https://github.com/huggingface/hf-hub/': OpenSSL/3.0.14: error:16000069:STORE routines::unregistered scheme
-       > fatal: unable to access 'https://github.com/huggingface/hf-hub/': OpenSSL/3.0.14: error:16000069:STORE routines::unregistered scheme
-       > fatal: unable to access 'https://github.com/huggingface/hf-hub/': OpenSSL/3.0.14: error:16000069:STORE routines::unregistered scheme
-       > Unable to checkout 6303587576f8a1ce9f91f8274265a153b89afb6e from https://github.com/huggingface/hf-hub.
-       For full logs, run 'nix log /nix/store/hh67saalia7zjwcdd1znvgfzfvkmqnkv-hf-hub-6303587.drv'.
-error: 1 dependencies of derivation '/nix/store/5491jjd7b64yan5jw5lfziv4nfhxp97w-hf-hub-0.3.2.drv' failed to build
-error: builder for '/nix/store/mf2i7rmfanafkwpgqhyp9jshq5ybh48c-tree-sitter-zig-7c5a29b.drv' failed with exit code 1;
-       last 6 log lines:
-       > exporting https://github.com/maxxnino/tree-sitter-zig (rev 7c5a29b721d409be8842017351bf007d7e384401) into /nix/store/5b5ba6dhbhyqd0y3i24x5lspcnrlnq6k-tree-sitter-zig-7c5a29b
-       > Initialized empty Git repository in /nix/store/5b5ba6dhbhyqd0y3i24x5lspcnrlnq6k-tree-sitter-zig-7c5a29b/.git/
-       > fatal: unable to access 'https://github.com/maxxnino/tree-sitter-zig/': OpenSSL/3.0.14: error:16000069:STORE routines::unregistered scheme
-       > fatal: unable to access 'https://github.com/maxxnino/tree-sitter-zig/': OpenSSL/3.0.14: error:16000069:STORE routines::unregistered scheme
-       > fatal: unable to access 'https://github.com/maxxnino/tree-sitter-zig/': OpenSSL/3.0.14: error:16000069:STORE routines::unregistered scheme
-       > Unable to checkout 7c5a29b721d409be8842017351bf007d7e384401 from https://github.com/maxxnino/tree-sitter-zig.
-       For full logs, run 'nix log /nix/store/mf2i7rmfanafkwpgqhyp9jshq5ybh48c-tree-sitter-zig-7c5a29b.drv'.
-error: 1 dependencies of derivation '/nix/store/gk9q51gmcbrsmjixc8lqxcz9039z41pi-tree-sitter-zig-0.0.1.drv' failed to build
-error: 2 dependencies of derivation '/nix/store/92vk52df40l5cgl4j2621j9scql3l6sj-cargo-vendor-dir.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/g8j14w4ww570rz1m4ff1s2s2jwbkp7c9-lsp-ai-0.7.0.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/nvk0zwcq15kgcjrxprlcq9r4rnwl5dks-review-shell.drv' failed to build
-```
+> The updated script takes in some positional arguments that are not documented at all and passes an invalid flag to nix store namely --unpack that throws errors and results in hashes for browsers to be stripped and set to an empty string.
 
-Try adding darwin's CoreServices to your build inputs. (I added a suggested change)
+The upack was added recently, you probably use older version of nix https://nix.dev/manual/nix/2.24/command-ref/new-cli/nix3-store-prefetch-file#opt-unpack

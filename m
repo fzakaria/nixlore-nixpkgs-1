@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ratchet: 0.9.2 -> 0.10.0
-Date: Fri, 27 Sep 2024 00:43:23 +0000
-Message-ID: <343749.merged.1727397803@nixpkgs.nixlore.dev>
-In-Reply-To: <343749@nixpkgs.nixlore.dev>
-References: <343749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpt4all: 3.2.1 -> 3.3.0
+Date: Fri, 27 Sep 2024 00:47:50 +0000
+Message-ID: <344001.r2332566556@nixpkgs.nixlore.dev>
+In-Reply-To: <344001@nixpkgs.nixlore.dev>
+References: <344001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343749
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344001#pullrequestreview-2332566556
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c5794427fb225ce16ff3af590bf48747eae0837.
+Approved.
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>

@@ -1,17 +1,23 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_drogon:_1.9.4_=E2=86=92_1.9.7?=
-Date: Fri, 27 Sep 2024 20:50:02 +0000
-Message-ID: <344727.r2334624504@nixpkgs.nixlore.dev>
-In-Reply-To: <344727@nixpkgs.nixlore.dev>
-References: <344727@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: this derivation has bad 'meta.outputsToInstall
+Date: Fri, 27 Sep 2024 20:52:58 +0000
+Message-ID: <344632.c2380045463@nixpkgs.nixlore.dev>
+In-Reply-To: <344632@nixpkgs.nixlore.dev>
+References: <344632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344727#pullrequestreview-2334624504
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344632#issuecomment-2380045463
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is a weird error which sometimes happens with no known definite cause
 
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+Maybe `-vvvvvvvv` with `nix-env` would show something useful.
+
+You may be able to find a fix
+
+https://discourse.nixos.org/t/error-this-derivation-has-bad-meta-outputstoinstall/20019
+https://github.com/NixOS/nixpkgs/issues/189555
+https://github.com/NixOS/nix/issues/9340

@@ -1,17 +1,35 @@
-From: "supermarin" <supermarin@users.noreply.github.com>
+From: "poperigby" <poperigby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscaled: after NetworkManager-wait-online
-Date: Fri, 27 Sep 2024 23:14:57 +0000
-Message-ID: <344678.c2380264275@nixpkgs.nixlore.dev>
-In-Reply-To: <344678@nixpkgs.nixlore.dev>
-References: <344678@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_immich_1.115.0_=E2=86=92_1.116.2?=
+Date: Fri, 27 Sep 2024 23:18:59 +0000
+Message-ID: <344968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344678#issuecomment-2380264275
-X-GitHub-Login: supermarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344968
+X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW I tried to reproduce the real issue yesterday night without any hacks, and I couldn't (but think because it wasn't restarting network manager on activation). 
-I think you're safe to merge as is, and I'll try to reproduce before / after in a VM or on a spare box.
-If I find that the issue doesn't exist anymore in todays revision of nixpkgs, will report back here and we can revert.
+- Package name: immich
+- Latest released version: 1.116.2
+- Current version on the unstable channel: 1.115.0
+- Current version on the stable/release channel: N/A
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@jvanbruegge
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/344968

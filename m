@@ -1,35 +1,66 @@
 From: "eklairs" <eklairs@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add eklairs
-Date: Fri, 27 Sep 2024 14:22:25 +0000
-Message-ID: <344896.patch.81ecc353064c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tlock: init at 1.0.0
+Date: Fri, 27 Sep 2024 14:22:26 +0000
+Message-ID: <344896.patch.c6e762d37c9d@nixpkgs.nixlore.dev>
 In-Reply-To: <344896@nixpkgs.nixlore.dev>
 References: <344896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344896/commits/81ecc353064cdb4f71e676571e8f2d0a95ab34e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344896/commits/c6e762d37c9da443add2eaf99cc8b6f615ca6dde
 X-GitHub-Login: eklairs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/tl/tlock/package.nix | 41 +++++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/tl/tlock/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d1690081b374..01c7eec4b587 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6040,6 +6040,12 @@
-     name = "Edward Kimber";
-     githubId = 99987;
-   };
-+  eklairs = {
-+    name = "Eklairs";
-+    email = "eklairs@proton.me";
-+    github = "eklairs";
-+    githubId = 142717667;
+diff --git a/pkgs/by-name/tl/tlock/package.nix b/pkgs/by-name/tl/tlock/package.nix
+new file mode 100644
+index 000000000000..99df2eb8123f
+--- /dev/null
++++ b/pkgs/by-name/tl/tlock/package.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildGoModule,
++}:
++
++buildGoModule rec {
++  pname = "tlock";
++  version = "1.0.0";
++
++  src = fetchFromGitHub {
++    owner = "eklairs";
++    repo = "tlock";
++    rev = "v${version}";
++    hash = "sha256-O6erxzanSO5BjMnSSmn89w9SA+xyHhp0SSDkCk5hp8Y=";
++    fetchSubmodules = true;
 +  };
-   ekleog = {
-     email = "leo@gaspard.io";
-     matrix = "@leo:gaspard.ninja";
++
++  vendorHash = "sha256-G402CigSvloF/SI9Wbcts/So1impMUH5kroxDD/KKew=";
++
++  excludedPackages = [
++    "bubbletea"
++    "scripts"
++  ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/eklairs/tlock/tlock-internal/constants.VERSION=v${version}"
++  ];
++
++  meta = {
++    mainProgram = "tlock";
++    license = lib.licenses.mit;
++    homepage = "https://github.com/eklairs/tlock";
++    description = "Two-Factor Authentication Tokens Manager in Terminal";
++    changelog = "https://github.com/eklairs/tlock/releases/tag/v${version}";
++    maintainers = with lib.maintainers; [ eklairs ];
++    platforms = lib.platforms.unix;
++  };
++}

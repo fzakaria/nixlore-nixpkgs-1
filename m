@@ -1,44 +1,35 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pulsectl: 24.4.0 -> 24.8.0
-Date: Fri, 27 Sep 2024 13:36:31 +0000
-Message-ID: <344877.c2379305140@nixpkgs.nixlore.dev>
-In-Reply-To: <344877@nixpkgs.nixlore.dev>
-References: <344877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Bump elmPackages
+Date: Fri, 27 Sep 2024 13:37:42 +0000
+Message-ID: <344866.c2379307616@nixpkgs.nixlore.dev>
+In-Reply-To: <344866@nixpkgs.nixlore.dev>
+References: <344866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344877#issuecomment-2379305140
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344866#issuecomment-2379307616
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 344877` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 344866` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  26 packages built:
+  1 package failed to build:
 
-- caffeine-ng
-- discover-overlay
-- discover-overlay.dist
-- patray
-- patray.dist
-- python311Packages.pulsectl
-- python311Packages.pulsectl-asyncio
-- python311Packages.pulsectl-asyncio.dist
-- python311Packages.pulsectl.dist
-- python311Packages.qtile
-- python311Packages.qtile-extras
-- python311Packages.qtile-extras.dist
-- python311Packages.qtile.dist
-- python312Packages.pulsectl
-- python312Packages.pulsectl-asyncio
-- python312Packages.pulsectl-asyncio.dist
-- python312Packages.pulsectl.dist
-- python312Packages.qtile
-- python312Packages.qtile-extras
-- python312Packages.qtile-extras.dist
-- python312Packages.qtile.dist
-- recapp
-- streamcontroller
-- tauon
-- volctl
-- volctl.dist
+- elmPackages.elm-verify-examples
+
+  13 packages built:
+
+- elmPackages.create-elm-app
+- elmPackages.elm-analyse
+- elmPackages.elm-coverage
+- elmPackages.elm-doc-preview
+- elmPackages.elm-git-install
+- elmPackages.elm-graphql
+- elmPackages.elm-land
+- elmPackages.elm-language-server
+- elmPackages.elm-live
+- elmPackages.elm-pages
+- elmPackages.elm-review
+- elmPackages.elm-spa
+- elmPackages.elm-upgrade

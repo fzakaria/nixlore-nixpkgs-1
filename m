@@ -1,21 +1,23 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] podman-desktop: 0.12.0 -> 1.13.2
-Date: Fri, 27 Sep 2024 15:19:13 +0000
-Message-ID: <343648.c2379530090@nixpkgs.nixlore.dev>
-In-Reply-To: <343648@nixpkgs.nixlore.dev>
-References: <343648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] msmtp: add updateScript, 1.8.25 -> 1.8.26 & specify that msmtpq is a wrapper
+Date: Fri, 27 Sep 2024 16:04:55 +0000
+Message-ID: <343831.r2334130347@nixpkgs.nixlore.dev>
+In-Reply-To: <343831@nixpkgs.nixlore.dev>
+References: <343831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343648#issuecomment-2379530090
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343831#pullrequestreview-2334130347
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `passthru` tests for linux fail with permission denied when building the Electron bundle too:
+Approved.
 
-```
-  ⨯ EACCES: permission denied, open '/build/source-patched/dist/linux-unpacked/podman-desktop'  failedTask=build stackTrace=Error: EACCES: permission denied, open '/build/source-patched/dist/linux-unpacked/podman-desktop'
-```
+Result of `nixpkgs-review pr 343831` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I wonder if perhaps the "ugly hack" to fix it with `chmod` will have to be applied for all platforms.
+  1 package built:
+
+- msmtp
+
+Reviewed-by: abathur <abathur@users.noreply.github.com>

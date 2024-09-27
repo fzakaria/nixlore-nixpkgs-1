@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minigalaxy: 1.2.2 -> 1.3.0
-Date: Fri, 20 Sep 2024 23:29:07 +0000
-Message-ID: <294275.c2364748461@nixpkgs.nixlore.dev>
-In-Reply-To: <294275@nixpkgs.nixlore.dev>
-References: <294275@nixpkgs.nixlore.dev>
+Subject: Re: Package `nodePackages.rollup` failed to execute, NixOS 23.11
+Date: Fri, 27 Sep 2024 16:37:33 +0000
+Message-ID: <294183.c2379669165@nixpkgs.nixlore.dev>
+In-Reply-To: <294183@nixpkgs.nixlore.dev>
+References: <294183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294275#issuecomment-2364748461
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294183#issuecomment-2379669165
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested minigalaxy on another machine and it just works as expected but I am on wayland.
+It seems like rollup comes with a [Rust binary](https://github.com/rollup/rollup/tree/master/rust) that needs to be [wired up](https://github.com/rollup/rollup/blob/master/native.js)

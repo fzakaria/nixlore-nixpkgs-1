@@ -1,17 +1,15 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.05] floorp: 11.17.5 -> 11.18.1
-Date: Fri, 27 Sep 2024 10:28:48 +0000
-Message-ID: <344739.c2378961622@nixpkgs.nixlore.dev>
-In-Reply-To: <344739@nixpkgs.nixlore.dev>
-References: <344739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deck: 1.40.1 -> 1.40.2
+Date: Fri, 27 Sep 2024 10:40:38 +0000
+Message-ID: <344763.c2378981349@nixpkgs.nixlore.dev>
+In-Reply-To: <344763@nixpkgs.nixlore.dev>
+References: <344763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344739#issuecomment-2378961622
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344763#issuecomment-2378981349
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The cherry-pick CI workflow fails, but IMO can be ignored in this case. It fails (or rather, spits out a warning as it says itself in the log) since the cherry-picked commits do not match 1:1 due to indentation differences. 
-
-These are simply a result from the `nixfmt`ing which has been done on `master`, but I'd rather not backport formatting commits.
+My recollection is that mergebot can only be used for PRs created by r-ryantm, but I can hold off on merging this PR so you can give it a try.

@@ -1,17 +1,17 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rPackages.{sf, terra, vapour}: fix builds on darwin
-Date: Fri, 27 Sep 2024 21:50:39 +0000
-Message-ID: <344498.r2334701617@nixpkgs.nixlore.dev>
-In-Reply-To: <344498@nixpkgs.nixlore.dev>
-References: <344498@nixpkgs.nixlore.dev>
+Subject: Re: `systemd --user enable` links to `/nix/store/**` directly rather than to `/etc/systemd/user/*`
+Date: Fri, 27 Sep 2024 22:00:13 +0000
+Message-ID: <344371.c2380159974@nixpkgs.nixlore.dev>
+In-Reply-To: <344371@nixpkgs.nixlore.dev>
+References: <344371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344498#pullrequestreview-2334701617
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344371#issuecomment-2380159974
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I see.
 
-This is working around an issue with pkg-config including the Requires.private dependencies. It would be better to work out the issue with pkg-config rather than avoiding pkg-config by directly specifying the dependency, as this issue may affect other packages.
+Since you said I already enabled the service in the config, then what does `systemd.user.services.foo.enable` do?

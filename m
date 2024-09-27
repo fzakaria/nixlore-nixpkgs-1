@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gotenberg Core dumped on service start
-Date: Fri, 27 Sep 2024 15:22:12 +0000
-Message-ID: <341605.closed.1727450532@nixpkgs.nixlore.dev>
-In-Reply-To: <341605@nixpkgs.nixlore.dev>
-References: <341605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] modules/noneGraphicalOverlay: rename from noXlibs to reduce confusion
+Date: Fri, 27 Sep 2024 20:44:15 +0000
+Message-ID: <341909.c2380025265@nixpkgs.nixlore.dev>
+In-Reply-To: <341909@nixpkgs.nixlore.dev>
+References: <341909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341605
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341909#issuecomment-2380025265
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@SuperSandro2000 Now that noXlibs has been unfortunately ripped out of nixpkgs, do you plan on putting this module in a public flake somewhere? I'll fix my builds by using a copy of the last available version, but I'd rather follow an 'upstream' where these overrides can be shared.

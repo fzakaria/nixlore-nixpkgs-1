@@ -1,19 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unicode-character-database: 15.1.0 -> 16.0.0, +gucharmap
-Date: Fri, 27 Sep 2024 07:34:55 +0000
-Message-ID: <344755.r2332980089@nixpkgs.nixlore.dev>
-In-Reply-To: <344755@nixpkgs.nixlore.dev>
-References: <344755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups-filters: apply patch for CVE-2024-47076
+Date: Fri, 27 Sep 2024 07:35:52 +0000
+Message-ID: <344748.c2378609951@nixpkgs.nixlore.dev>
+In-Reply-To: <344748@nixpkgs.nixlore.dev>
+References: <344748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344755#pullrequestreview-2332980089
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344748#issuecomment-2378609951
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Thanks. Did not test but upstream diff for gucharmap looks okay.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+https://discourse.nixos.org/t/cups-cups-filters-and-libppd-security-issues/52780/1

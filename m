@@ -1,17 +1,22 @@
-From: "liyangau" <liyangau@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deck: 1.40.1 -> 1.40.2
-Date: Fri, 27 Sep 2024 04:02:20 +0000
-Message-ID: <344763.c2378356662@nixpkgs.nixlore.dev>
-In-Reply-To: <344763@nixpkgs.nixlore.dev>
-References: <344763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rio: 0.1.15 -> 0.1.16
+Date: Fri, 27 Sep 2024 04:03:30 +0000
+Message-ID: <344751.c2378357602@nixpkgs.nixlore.dev>
+In-Reply-To: <344751@nixpkgs.nixlore.dev>
+References: <344751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344763#issuecomment-2378356662
-X-GitHub-Login: liyangau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344751#issuecomment-2378357602
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.
+Result of `nixpkgs-review pr 344751` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Let's see if I can still use the merge bot after all the checks are done.
+  2 packages built:
+
+- rio
+- rio.terminfo
+
+Built & launched executable.

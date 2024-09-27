@@ -1,21 +1,17 @@
-From: "ilaumjd" <ilaumjd@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swiftformat: add linux plartform, 0.47.10 -> 0.54.3
-Date: Fri, 27 Sep 2024 00:53:05 +0000
-Message-ID: <338533.c2378197985@nixpkgs.nixlore.dev>
-In-Reply-To: <338533@nixpkgs.nixlore.dev>
-References: <338533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Cups browsed 2.x
+Date: Fri, 27 Sep 2024 09:52:24 +0000
+Message-ID: <338374.c2378895560@nixpkgs.nixlore.dev>
+In-Reply-To: <338374@nixpkgs.nixlore.dev>
+References: <338374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338533#issuecomment-2378197985
-X-GitHub-Login: ilaumjd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338374#issuecomment-2378895560
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, been a long time since i take a look at this.
-Yeah, i will update to remove aarch64-linux and the hooks, also with update to the latest version.
+> I have no idea how to update an already pending PR
 
-```
- install -Dm755 ${srcName}_linux $out/bin/swiftformat
-```
-As for this, `srcName` already contains `_linux` so this should not be necessary. I was wondering why is file not found on x86_64-linux, i'm using this for my local testing and it works.
+You can only do that if you have the permissions to do it which IIRC only have commiters and admins.

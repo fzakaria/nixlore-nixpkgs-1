@@ -1,53 +1,130 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] grcov: fix build
-Date: Fri, 27 Sep 2024 08:22:40 +0000
-Message-ID: <344835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] grcov: move to by-name ;nixfmt
+Date: Fri, 27 Sep 2024 08:22:41 +0000
+Message-ID: <344835.patch.cf6ad7f59c50@nixpkgs.nixlore.dev>
+In-Reply-To: <344835@nixpkgs.nixlore.dev>
+References: <344835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344835/commits/cf6ad7f59c50c31f51784b8c4de6d704a5450960
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Tracking issue: https://github.com/NixOS/nixpkgs/issues/332957
-
-Even though upstream already fix this. It's not released and merge conflict with the stable tag. So we should update it manully.
-
-Move to by-name by the way.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gr/grcov/package.nix             | 44 +++++++++++++++++++
+ pkgs/development/tools/misc/grcov/default.nix | 39 ----------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 44 insertions(+), 41 deletions(-)
+ create mode 100644 pkgs/by-name/gr/grcov/package.nix
+ delete mode 100644 pkgs/development/tools/misc/grcov/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344835
-base-commit: f973ef2a8efb59f9ef054cf5592e8df0d13df7a6
+diff --git a/pkgs/by-name/gr/grcov/package.nix b/pkgs/by-name/gr/grcov/package.nix
+new file mode 100644
+index 000000000000..0c7be58e1238
+--- /dev/null
++++ b/pkgs/by-name/gr/grcov/package.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "grcov";
++  version = "0.8.19";
++
++  src = fetchFromGitHub {
++    owner = "mozilla";
++    repo = "grcov";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-1t+hzB9sSApLScCkjBnLk9i2dsoEwZmWCFukEOvHhZI=";
++  };
++
++  cargoHash = "sha256-4KzFbfUqnGmle2fwSaHMPIJHQFDq8H2Qzm4FdYdqpuM=";
++
++  # tests do not find grcov path correctly
++  checkFlags =
++    let
++      skipList = [
++        "test_coveralls_service_job_id_is_not_sufficient"
++        "test_coveralls_service_name_is_not_sufficient"
++        "test_coveralls_works_with_just_service_name_and_job_id_args"
++        "test_coveralls_works_with_just_token_arg"
++        "test_integration"
++        "test_integration_guess_single_file"
++        "test_integration_zip_dir"
++        "test_integration_zip_zip"
++      ];
++      skipFlag = test: "--skip " + test;
++    in
++    builtins.concatStringsSep " " (builtins.map skipFlag skipList);
++
++  meta = {
++    description = "Rust tool to collect and aggregate code coverage data for multiple source files";
++    mainProgram = "grcov";
++    homepage = "https://github.com/mozilla/grcov";
++    license = lib.licenses.mpl20;
++    maintainers = with lib.maintainers; [ DieracDelta ];
++  };
++}
+diff --git a/pkgs/development/tools/misc/grcov/default.nix b/pkgs/development/tools/misc/grcov/default.nix
+deleted file mode 100644
+index d097f389deb9..000000000000
+--- a/pkgs/development/tools/misc/grcov/default.nix
++++ /dev/null
+@@ -1,39 +0,0 @@
+-{ lib, rustPlatform, fetchFromGitHub }:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "grcov";
+-  version = "0.8.19";
+-
+-  src = fetchFromGitHub {
+-    owner = "mozilla";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-1t+hzB9sSApLScCkjBnLk9i2dsoEwZmWCFukEOvHhZI=";
+-  };
+-
+-  cargoHash = "sha256-4KzFbfUqnGmle2fwSaHMPIJHQFDq8H2Qzm4FdYdqpuM=";
+-
+-  # tests do not find grcov path correctly
+-  checkFlags = let
+-    skipList = [
+-      "test_coveralls_service_job_id_is_not_sufficient"
+-      "test_coveralls_service_name_is_not_sufficient"
+-      "test_coveralls_works_with_just_service_name_and_job_id_args"
+-      "test_coveralls_works_with_just_token_arg"
+-      "test_integration"
+-      "test_integration_guess_single_file"
+-      "test_integration_zip_dir"
+-      "test_integration_zip_zip"
+-    ];
+-    skipFlag = test: "--skip " + test;
+-  in builtins.concatStringsSep " " (builtins.map skipFlag skipList);
+-
+-  meta = with lib; {
+-    description =
+-      "Rust tool to collect and aggregate code coverage data for multiple source files";
+-    mainProgram = "grcov";
+-    homepage = "https://github.com/mozilla/grcov";
+-    license = licenses.mpl20;
+-    maintainers = with maintainers; [ DieracDelta ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 146daf3109aa..f32fee513141 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17890,8 +17890,6 @@ with pkgs;
+   gradle_8 = wrapGradle gradle_8-unwrapped;
+   gradle = wrapGradle gradle-unwrapped;
+ 
+-  grcov = callPackage ../development/tools/misc/grcov { };
+-
+   gperf = callPackage ../development/tools/misc/gperf { };
+   # 3.1 changed some parameters from int to size_t, leading to mismatches.
+   gperf_3_0 = callPackage ../development/tools/misc/gperf/3.0.x.nix { };

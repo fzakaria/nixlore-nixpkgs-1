@@ -1,68 +1,281 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: 1.70.117 -> 1.70.119
-Date: Fri, 27 Sep 2024 03:39:54 +0000
-Message-ID: <344789.patch.f0da3076a9e0@nixpkgs.nixlore.dev>
-In-Reply-To: <344789@nixpkgs.nixlore.dev>
-References: <344789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl-impersonate-chrome: 0.7.0 -> 0.8.0
+Date: Fri, 27 Sep 2024 03:40:07 +0000
+Message-ID: <344607.c2378341319@nixpkgs.nixlore.dev>
+In-Reply-To: <344607@nixpkgs.nixlore.dev>
+References: <344607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344789/commits/f0da3076a9e0b5dca749ddd0aa0d6364d70d6fdd
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344607#issuecomment-2378341319
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://community.brave.com/t/release-channel-1-70-119/571141
----
- pkgs/applications/networking/browsers/brave/default.nix | 8 ++++----
- pkgs/applications/networking/browsers/brave/update.sh   | 4 ++--
- 2 files changed, 6 insertions(+), 6 deletions(-)
+Result of `nixpkgs-review pr 344607` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index af50ac1b7593..32a7ab244054 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -6,17 +6,17 @@ callPackage ./make-brave.nix (removeAttrs args [ "callPackage" ])
-     if stdenv.hostPlatform.isAarch64 then
-       rec {
-         pname = "brave";
--        version = "1.70.117";
-+        version = "1.70.119";
-         url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_arm64.deb";
--        hash = "sha256-FUomXWnIbuW8H0/r+fKEmMG8qO0vBAKUS9kijCbH5Mc=";
-+        hash = "sha256-we/M1/hMdnxxKfhS6q+Lc3G2OCj+wyBpoC6pfd0Ta08=";
-         platform = "aarch64-linux";
-       }
-     else if stdenv.hostPlatform.isx86_64 then
-       rec {
-         pname = "brave";
--        version = "1.70.117";
-+        version = "1.70.119";
-         url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--        hash = "sha256-54puHFpg3zqgORoqale9ZNgokn7q8fbI+240azFqrlQ=";
-+        hash = "sha256-GtFkE0R4s0G9pO2Omt1V+YvBv0kvyJrcPc41ba07TTQ=";
-         platform = "x86_64-linux";
-       }
-     else
-diff --git a/pkgs/applications/networking/browsers/brave/update.sh b/pkgs/applications/networking/browsers/brave/update.sh
-index 04fbbc349419..d08c1559d0a4 100755
---- a/pkgs/applications/networking/browsers/brave/update.sh
-+++ b/pkgs/applications/networking/browsers/brave/update.sh
-@@ -23,7 +23,7 @@ cat > $SCRIPT_DIR/default.nix << EOF
- 
- callPackage ./make-brave.nix (removeAttrs args [ "callPackage" ])
-   (
--    if stdenv.isAarch64 then
-+    if stdenv.hostPlatform.isAarch64 then
-       rec {
-         pname = "brave";
-         version = "${latestVersionAarch64}";
-@@ -31,7 +31,7 @@ callPackage ./make-brave.nix (removeAttrs args [ "callPackage" ])
-         hash = "${hashAarch64}";
-         platform = "aarch64-linux";
-       }
--    else if stdenv.isx86_64 then
-+    else if stdenv.hostPlatform.isx86_64 then
-       rec {
-         pname = "brave";
-         version = "${latestVersionAmd64}";
+  17 packages marked as broken and skipped:
+
+- archivebox
+- archivebox.dist
+- python311Packages.llama-index
+- python311Packages.llama-index-readers-file
+- python311Packages.llama-index-readers-file.dist
+- python311Packages.llama-index-readers-s3
+- python311Packages.llama-index-readers-s3.dist
+- python311Packages.llama-index.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- tartube
+- tartube.dist
+- ytui-music
+
+  4 packages failed to build:
+
+- castero
+- castero.dist
+- hydrus
+- hydrus.doc
+
+  236 packages built:
+
+- adl
+- aider-chat
+- aider-chat.dist
+- ani-cli
+- anime-downloader
+- anime-downloader.dist
+- backgroundremover
+- backgroundremover.dist
+- botamusique
+- catt
+- catt.dist
+- celluloid
+- clipgrab
+- cplay-ng
+- cplay-ng.dist
+- curl-impersonate
+- curl-impersonate-chrome
+- curl-impersonate-chrome.dev
+- curseradio
+- curseradio.dist
+- deepin.dde-gsettings-schemas
+- deepin.deepin-movie-reborn
+- deepin.deepin-movie-reborn.dev
+- deepin.deepin-voice-note
+- delfin
+- dmlive
+- dra-cla
+- ff2mpv
+- ff2mpv-go
+- gallery-dl
+- gallery-dl.dist
+- gonic
+- gtk-pipe-viewer
+- gtk-pipe-viewer.devdoc
+- haruna
+- home-assistant-component-tests.media_extractor
+- hypnotix
+- invidtui
+- jellyfin-media-player
+- jellyfin-mpv-shim
+- jellyfin-mpv-shim.dist
+- jftui
+- kdePackages.audiotube
+- kdePackages.audiotube.debug
+- kdePackages.audiotube.dev
+- kdePackages.audiotube.devtools
+- kdePackages.plasmatube
+- kdePackages.plasmatube.debug
+- kdePackages.plasmatube.dev
+- kdePackages.plasmatube.devtools
+- klipperscreen
+- komikku
+- libsForQt5.audiotube (plasma5Packages.audiotube)
+- libsForQt5.plasmatube (plasma5Packages.plasmatube)
+- libsForQt5.tokodon (plasma5Packages.tokodon)
+- liquidsoap
+- lollypop
+- memento
+- minari (python312Packages.minari)
+- minari.dist (python312Packages.minari.dist)
+- minitube
+- monophony
+- moodle-dl
+- moodle-dl.dist
+- mopidy-youtube
+- mopidy-youtube.dist
+- mov-cli
+- mov-cli.dist
+- mpc-qt
+- mpv
+- mpvScripts.mpv-playlistmanager
+- mpvpaper
+- parabolic
+- parrot
+- persepolis
+- photoqt
+- pipe-viewer
+- pipe-viewer.devdoc
+- plex-media-player
+- plex-mpv-shim
+- plex-mpv-shim.dist
+- previewqt
+- python311Packages.ale-py
+- python311Packages.ale-py.dist
+- python311Packages.curl-cffi
+- python311Packages.curl-cffi.dist
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.gymnasium
+- python311Packages.gymnasium.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.llama-index-agent-openai
+- python311Packages.llama-index-agent-openai.dist
+- python311Packages.llama-index-cli
+- python311Packages.llama-index-cli.dist
+- python311Packages.llama-index-core
+- python311Packages.llama-index-core.dist
+- python311Packages.llama-index-embeddings-gemini
+- python311Packages.llama-index-embeddings-gemini.dist
+- python311Packages.llama-index-embeddings-google
+- python311Packages.llama-index-embeddings-google.dist
+- python311Packages.llama-index-embeddings-huggingface
+- python311Packages.llama-index-embeddings-huggingface.dist
+- python311Packages.llama-index-embeddings-ollama
+- python311Packages.llama-index-embeddings-ollama.dist
+- python311Packages.llama-index-embeddings-openai
+- python311Packages.llama-index-embeddings-openai.dist
+- python311Packages.llama-index-graph-stores-nebula
+- python311Packages.llama-index-graph-stores-nebula.dist
+- python311Packages.llama-index-graph-stores-neo4j
+- python311Packages.llama-index-graph-stores-neo4j.dist
+- python311Packages.llama-index-graph-stores-neptune
+- python311Packages.llama-index-graph-stores-neptune.dist
+- python311Packages.llama-index-indices-managed-llama-cloud
+- python311Packages.llama-index-indices-managed-llama-cloud.dist
+- python311Packages.llama-index-legacy
+- python311Packages.llama-index-legacy.dist
+- python311Packages.llama-index-llms-ollama
+- python311Packages.llama-index-llms-ollama.dist
+- python311Packages.llama-index-llms-openai
+- python311Packages.llama-index-llms-openai-like
+- python311Packages.llama-index-llms-openai-like.dist
+- python311Packages.llama-index-llms-openai.dist
+- python311Packages.llama-index-multi-modal-llms-openai
+- python311Packages.llama-index-multi-modal-llms-openai.dist
+- python311Packages.llama-index-program-openai
+- python311Packages.llama-index-program-openai.dist
+- python311Packages.llama-index-question-gen-openai
+- python311Packages.llama-index-question-gen-openai.dist
+- python311Packages.llama-index-readers-database
+- python311Packages.llama-index-readers-database.dist
+- python311Packages.llama-index-readers-json
+- python311Packages.llama-index-readers-json.dist
+- python311Packages.llama-index-readers-llama-parse
+- python311Packages.llama-index-readers-llama-parse.dist
+- python311Packages.llama-index-readers-twitter
+- python311Packages.llama-index-readers-twitter.dist
+- python311Packages.llama-index-readers-txtai
+- python311Packages.llama-index-readers-txtai.dist
+- python311Packages.llama-index-readers-weather
+- python311Packages.llama-index-readers-weather.dist
+- python311Packages.llama-index-vector-stores-chroma
+- python311Packages.llama-index-vector-stores-chroma.dist
+- python311Packages.llama-index-vector-stores-google
+- python311Packages.llama-index-vector-stores-google.dist
+- python311Packages.llama-index-vector-stores-postgres
+- python311Packages.llama-index-vector-stores-postgres.dist
+- python311Packages.llama-index-vector-stores-qdrant
+- python311Packages.llama-index-vector-stores-qdrant.dist
+- python311Packages.llama-parse
+- python311Packages.llama-parse.dist
+- python311Packages.minari
+- python311Packages.minari.dist
+- python311Packages.moviepy
+- python311Packages.moviepy.dist
+- python311Packages.mpv
+- python311Packages.mpv.dist
+- python311Packages.pettingzoo
+- python311Packages.pettingzoo.dist
+- python311Packages.shimmy
+- python311Packages.shimmy.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python311Packages.spacy
+- python311Packages.spacy-loggers
+- python311Packages.spacy-loggers.dist
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- python311Packages.torchrl
+- python311Packages.torchrl.dist
+- python311Packages.tubeup
+- python311Packages.tubeup.dist
+- python311Packages.wandb
+- python311Packages.wandb.dist
+- python311Packages.yark
+- python311Packages.yark.dist
+- python311Packages.yt-dlp
+- python311Packages.yt-dlp-light
+- python311Packages.yt-dlp-light.dist
+- python311Packages.yt-dlp.dist
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.curl-cffi
+- python312Packages.curl-cffi.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.moviepy
+- python312Packages.moviepy.dist
+- python312Packages.mpv
+- python312Packages.mpv.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python312Packages.tubeup
+- python312Packages.tubeup.dist
+- python312Packages.yark
+- python312Packages.yark.dist
+- yt-dlp (python312Packages.yt-dlp)
+- yt-dlp-light (python312Packages.yt-dlp-light)
+- yt-dlp-light.dist (python312Packages.yt-dlp-light.dist)
+- yt-dlp.dist (python312Packages.yt-dlp.dist)
+- qimgv
+- radio-cli
+- radioboat
+- sharedown
+- somafm-cli
+- spotdl
+- spotdl.dist
+- stremio
+- sublime-music
+- sublime-music.dist
+- subtitleedit
+- svp
+- tartube-yt-dlp
+- tartube-yt-dlp.dist
+- tomato-c
+- vimPlugins.aider-nvim
+- wtwitch
+- yewtube
+- yewtube.dist
+- youtube-tui
+- ytcc
+- ytcc.dist
+- ytdownloader
+- ytfzf
+- ytmdl
+- ytmdl.dist

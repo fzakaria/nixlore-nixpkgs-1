@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups-filters: apply patch for CVE-2024-47076
-Date: Fri, 27 Sep 2024 07:35:52 +0000
-Message-ID: <344748.c2378609951@nixpkgs.nixlore.dev>
-In-Reply-To: <344748@nixpkgs.nixlore.dev>
-References: <344748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nixos-containers: partially revert aa4570ca05
+Date: Fri, 27 Sep 2024 07:38:40 +0000
+Message-ID: <344822.c2378615459@nixpkgs.nixlore.dev>
+In-Reply-To: <344822@nixpkgs.nixlore.dev>
+References: <344822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344748#issuecomment-2378609951
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344822#issuecomment-2378615459
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Shit, sorry about that. Thanks for fixing this.
 
-https://discourse.nixos.org/t/cups-cups-filters-and-libppd-security-issues/52780/1
+I will see how to fix it properly then.

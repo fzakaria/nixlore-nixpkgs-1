@@ -1,15 +1,27 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slackdump: init at 2.5.11
-Date: Fri, 27 Sep 2024 08:42:08 +0000
-Message-ID: <343156.c2378763511@nixpkgs.nixlore.dev>
-In-Reply-To: <343156@nixpkgs.nixlore.dev>
-References: <343156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsp-ai: init at 0.7.1
+Date: Fri, 27 Sep 2024 10:14:39 +0000
+Message-ID: <343184.rc1778382455@nixpkgs.nixlore.dev>
+In-Reply-To: <343184.rc1777978401@nixpkgs.nixlore.dev>
+References: <343184@nixpkgs.nixlore.dev> <343184.rc1777978401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343156#issuecomment-2378763511
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343184#discussion_r1778382455
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sarahec Still failed.
+> diff --git a/pkgs/by-name/ls/lsp-ai/package.nix b/pkgs/by-name/ls/lsp-ai/package.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +    pkg-config
+> +    cmake
+> +    perl
+> +  ];
+> +  buildInputs = [
+> +    openssl
+> +    zlib
+> +  ] ++ lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.SystemConfiguration ];
+
+I would suggest `stdenv.hostPlatform.isDarwin` instead following https://github.com/NixOS/nixpkgs/commit/e0464e47880a69896f0fb1810f00e0de469f770a

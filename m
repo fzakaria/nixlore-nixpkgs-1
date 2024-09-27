@@ -1,47 +1,98 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] normcap: add desktop entry, drop patching, fix darwin
-Date: Fri, 27 Sep 2024 08:07:16 +0000
-Message-ID: <344830@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] normcap: add desktop entry, drop patching
+Date: Fri, 27 Sep 2024 08:07:17 +0000
+Message-ID: <344830.patch.a1d785c763ad@nixpkgs.nixlore.dev>
+In-Reply-To: <344830@nixpkgs.nixlore.dev>
+References: <344830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344830/commits/a1d785c763ad9c954c67d94d07051a4247347e4a
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/no/normcap/package.nix | 35 +++++++++++++++++++++++------
+ 1 file changed, 28 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344830
-base-commit: 0bdcca9a956ee3c3c992dba1e1f7021292652ced
+diff --git a/pkgs/by-name/no/normcap/package.nix b/pkgs/by-name/no/normcap/package.nix
+index a93db6de0279..bf34dba250cb 100644
+--- a/pkgs/by-name/no/normcap/package.nix
++++ b/pkgs/by-name/no/normcap/package.nix
+@@ -7,6 +7,8 @@
+ , wl-clipboard
+ , libnotify
+ , xorg
++, makeDesktopItem
++, copyDesktopItems
+ }:
+ 
+ let
+@@ -37,12 +39,6 @@ ps.buildPythonApplication rec {
+     hash = "sha256-iMlW8oEt4OSipJaQ2XzBZeBVqiZP/C1sM0f5LYjv7/A=";
+   };
+ 
+-  postPatch = ''
+-    # disable coverage testing
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "addopts = [" "addopts_ = ["
+-  '';
+-
+   pythonRemoveDeps = [
+     "pyside6-essentials"
+   ];
+@@ -51,11 +47,15 @@ ps.buildPythonApplication rec {
+     "shiboken6"
+   ];
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     ps.hatchling
+     ps.babel
+   ];
+ 
++  nativeBuildInputs = [
++    copyDesktopItems
++  ];
++
+   dependencies = [
+     ps.pyside6
+     ps.jeepney
+@@ -69,8 +69,15 @@ ps.buildPythonApplication rec {
+     )
+   '';
+ 
++  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
++    mkdir -p $out/share/pixmaps
++    ln -s $out/${python3.sitePackages}/normcap/resources/icons/normcap.png $out/share/pixmaps/
++  '';
++
+   nativeCheckInputs = wrapperDeps ++ [
+     ps.pytestCheckHook
++    ps.pytest-cov-stub
++    ps.pytest-instafail
+     ps.pytest-qt
+     ps.toml
+   ] ++ lib.optionals stdenv.hostPlatform.isLinux [
+@@ -136,6 +143,20 @@ ps.buildPythonApplication rec {
+     "tests/tests_gui/test_loading_indicator.py"
+   ];
+ 
++  desktopItems = [
++    (makeDesktopItem {
++      name = "com.github.dynobo.normcap";
++      desktopName = "NormCap";
++      genericName = "OCR powered screen-capture tool";
++      comment = "Extract text from an image directly into clipboard";
++      exec = "normcap";
++      icon = "normcap";
++      terminal = false;
++      categories = ["Utility" "Office"];
++      keywords = ["Text" "Extraction" "OCR"];
++    })
++  ];
++
+   meta = with lib; {
+     description = "OCR powered screen-capture tool to capture information instead of images";
+     homepage = "https://dynobo.github.io/normcap/";

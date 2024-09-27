@@ -1,40 +1,50 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ocamlPackages.ppx_blob: disable for OCaml < 4.08
-Date: Fri, 27 Sep 2024 06:00:29 +0000
-Message-ID: <344815.patch.5bf7ec4c9bcd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ocamlPackages.cfstream: disable for OCaml < 4.08
+Date: Fri, 27 Sep 2024 06:00:30 +0000
+Message-ID: <344815.patch.ee73e03f8c96@nixpkgs.nixlore.dev>
 In-Reply-To: <344815@nixpkgs.nixlore.dev>
 References: <344815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344815/commits/5bf7ec4c9bcddb849260b1ce25622db392bb6902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344815/commits/ee73e03f8c963f329fe09bfff0f5fc2b35467618
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/ppx_blob/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/ocaml-modules/cfstream/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ppx_blob/default.nix b/pkgs/development/ocaml-modules/ppx_blob/default.nix
-index b9665ecc0552..62ac0769d6eb 100644
---- a/pkgs/development/ocaml-modules/ppx_blob/default.nix
-+++ b/pkgs/development/ocaml-modules/ppx_blob/default.nix
-@@ -4,7 +4,7 @@ buildDunePackage rec {
-   pname = "ppx_blob";
-   version = "0.9.0";
+diff --git a/pkgs/development/ocaml-modules/cfstream/default.nix b/pkgs/development/ocaml-modules/cfstream/default.nix
+index 204128adec22..e5de1b648534 100644
+--- a/pkgs/development/ocaml-modules/cfstream/default.nix
++++ b/pkgs/development/ocaml-modules/cfstream/default.nix
+@@ -1,10 +1,10 @@
+-{ lib, buildDunePackage, fetchFromGitHub, ocaml, m4, camlp-streams, core_kernel, ounit }:
++{ lib, buildDunePackage, fetchFromGitHub, m4, camlp-streams, core_kernel, ounit }:
  
--  duneVersion = "3";
+ buildDunePackage rec {
+   pname = "cfstream";
+   version = "1.3.2";
+ 
+-  minimalOCamlVersion = "4.07";
 +  minimalOCamlVersion = "4.08";
  
-   src = fetchurl {
-     url = "https://github.com/johnwhitington/${pname}/releases/download/${version}/ppx_blob-${version}.tbz";
-@@ -13,7 +13,7 @@ buildDunePackage rec {
+   src = fetchFromGitHub {
+     owner = "biocaml";
+@@ -15,13 +15,11 @@ buildDunePackage rec {
  
-   checkInputs = [ alcotest ];
-   propagatedBuildInputs = [ ppxlib ];
+   patches = [ ./git_commit.patch ./janestreet-0.17.patch ];
+ 
+-  strictDeps = true;
+-
+   nativeBuildInputs = [ m4 ];
+   checkInputs = [ ounit ];
+   propagatedBuildInputs = [ camlp-streams core_kernel ];
+ 
 -  doCheck = lib.versionAtLeast ocaml.version "4.08";
 +  doCheck = true;
  
    meta = with lib; {
-     homepage = "https://github.com/johnwhitington/ppx_blob";
+     inherit (src.meta) homepage;

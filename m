@@ -1,49 +1,104 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "uncenter" <47499684+uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nix-your-shell: move to pkgs/by-name, format with nixfmt-rfc-style
-Date: Fri, 27 Sep 2024 01:08:42 +0000
-Message-ID: <344766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nix-your-shell: move to pkgs/by-name, format with nixfmt-rfc-style
+Date: Fri, 27 Sep 2024 01:08:43 +0000
+Message-ID: <344766.patch.97ad77ba73da@nixpkgs.nixlore.dev>
+In-Reply-To: <344766@nixpkgs.nixlore.dev>
+References: <344766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344766/commits/97ad77ba73dada18fccc1cbd14a1fbc34952034a
 X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Modernizes nix-your-shell by moving to by-name/, formatting with nixfmt-rfc-style, and removing some anti-patterns like `repo = pname`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ni/nix-your-shell/package.nix | 29 ++++++++++++++++++++++
+ pkgs/shells/nix-your-shell/default.nix     | 28 ---------------------
+ pkgs/top-level/all-packages.nix            |  2 --
+ 3 files changed, 29 insertions(+), 30 deletions(-)
+ create mode 100644 pkgs/by-name/ni/nix-your-shell/package.nix
+ delete mode 100644 pkgs/shells/nix-your-shell/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344766
-base-commit: 4984a56ad1a6dad341c0eca3f60c23128c7bc74c
+diff --git a/pkgs/by-name/ni/nix-your-shell/package.nix b/pkgs/by-name/ni/nix-your-shell/package.nix
+new file mode 100644
+index 000000000000..8219533474ce
+--- /dev/null
++++ b/pkgs/by-name/ni/nix-your-shell/package.nix
+@@ -0,0 +1,29 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "nix-your-shell";
++  version = "1.4.6";
++
++  src = fetchFromGitHub {
++    owner = "MercuryTechnologies";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-FjGjLq/4qeZz9foA7pfz1hiXvsdmbnzB3BpiTESLE1c=";
++  };
++
++  cargoHash = "sha256-2NgN2/dr48ogkcjOq6UE4jDQBeewceWzdpRlXqi744s=";
++
++  meta = with lib; {
++    mainProgram = "nix-your-shell";
++    description = "`nix` and `nix-shell` wrapper for shells other than `bash`";
++    homepage = "https://github.com/MercuryTechnologies/nix-your-shell";
++    license = [ licenses.mit ];
++    maintainers = [ maintainers._9999years ];
++  };
++
++  passthru.updateScript = nix-update-script { };
++}
+diff --git a/pkgs/shells/nix-your-shell/default.nix b/pkgs/shells/nix-your-shell/default.nix
+deleted file mode 100644
+index 58190591e989..000000000000
+--- a/pkgs/shells/nix-your-shell/default.nix
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{ lib
+-, rustPlatform
+-, fetchFromGitHub
+-, nix-update-script
+-}:
+-rustPlatform.buildRustPackage rec {
+-  pname = "nix-your-shell";
+-  version = "1.4.6";
+-
+-  src = fetchFromGitHub {
+-    owner = "MercuryTechnologies";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-FjGjLq/4qeZz9foA7pfz1hiXvsdmbnzB3BpiTESLE1c=";
+-  };
+-
+-  cargoHash = "sha256-2NgN2/dr48ogkcjOq6UE4jDQBeewceWzdpRlXqi744s=";
+-
+-  meta = with lib; {
+-    mainProgram = "nix-your-shell";
+-    description = "`nix` and `nix-shell` wrapper for shells other than `bash`";
+-    homepage = "https://github.com/MercuryTechnologies/nix-your-shell";
+-    license = [ licenses.mit ];
+-    maintainers = [ maintainers._9999years ];
+-  };
+-
+-  passthru.updateScript = nix-update-script { };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 565fab148e84..b08744b6deeb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14315,8 +14315,6 @@ with pkgs;
+ 
+   agdsn-zsh-config = callPackage ../shells/zsh/agdsn-zsh-config { };
+ 
+-  nix-your-shell = callPackage ../shells/nix-your-shell { };
+-
+   bash = lowPrio (callPackage ../shells/bash/5.nix { });
+   # WARNING: this attribute is used by nix-shell so it shouldn't be removed/renamed
+   bashInteractive = callPackage ../shells/bash/5.nix {

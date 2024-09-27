@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] airshipper 10.0 -> 14.0
-Date: Fri, 27 Sep 2024 09:45:12 +0000
-Message-ID: <344696.c2378882231@nixpkgs.nixlore.dev>
-In-Reply-To: <344696@nixpkgs.nixlore.dev>
-References: <344696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/printing: add option to disable browsed daemon
+Date: Fri, 27 Sep 2024 09:51:20 +0000
+Message-ID: <344702.c2378893464@nixpkgs.nixlore.dev>
+In-Reply-To: <344702@nixpkgs.nixlore.dev>
+References: <344702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344696#issuecomment-2378882231
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344702#issuecomment-2378893464
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, btw... as you don't use the `Cargo.lock` file anymore, you can remove it!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/newly-announced-vulnerabilities-in-cups/52771/12

@@ -1,15 +1,15 @@
-From: "PhDyellow" <PhDyellow@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rPackages: compile r-torch from source
-Date: Fri, 27 Sep 2024 06:33:59 +0000
-Message-ID: <344593.c2378503929@nixpkgs.nixlore.dev>
-In-Reply-To: <344593@nixpkgs.nixlore.dev>
-References: <344593@nixpkgs.nixlore.dev>
+Subject: Re: Firefly III: fails while upgrading the system in firefly-iii-maintenance.sh
+Date: Fri, 27 Sep 2024 06:38:40 +0000
+Message-ID: <344821.c2378509903@nixpkgs.nixlore.dev>
+In-Reply-To: <344821@nixpkgs.nixlore.dev>
+References: <344821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344593#issuecomment-2378503929
-X-GitHub-Login: PhDyellow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344821#issuecomment-2378509903
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[build_log.txt](https://github.com/user-attachments/files/17160004/build_log.txt)
+@rkunschke Could you try removing `/var/lib/firefly-iii/cache/config.php` and retrying?

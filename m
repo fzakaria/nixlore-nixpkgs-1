@@ -1,31 +1,21 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "lzslab" <lzslab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python312Packages.tlsh: refator meta
-Date: Fri, 27 Sep 2024 03:10:43 +0000
-Message-ID: <344783.patch.ab7c2bf24d01@nixpkgs.nixlore.dev>
-In-Reply-To: <344783@nixpkgs.nixlore.dev>
-References: <344783@nixpkgs.nixlore.dev>
+Subject: Re: openvswitch-dpdk add mellanox cx6-lx switchdev port failed
+Date: Fri, 27 Sep 2024 03:13:07 +0000
+Message-ID: <344769.c2378323011@nixpkgs.nixlore.dev>
+In-Reply-To: <344769@nixpkgs.nixlore.dev>
+References: <344769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344783/commits/ab7c2bf24d01266908372382f72605f907fd1f49
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344769#issuecomment-2378323011
+X-GitHub-Login: lzslab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tlsh/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Hi, I do not have a CX6-LX NIC, or any other Mellanox NICs that support switchdev, so I cannot reproduce the problem. I only have a CX3 which works well with OVS-DPDK.
+> 
+> If possible, please try running OVS-DPDK using another Linux distro, and see if the NIC can be used in this case. This will help us find out if it's an issue with OVS-DPDK, or an issue with packaging in nixpkgs.
 
-diff --git a/pkgs/development/python-modules/tlsh/default.nix b/pkgs/development/python-modules/tlsh/default.nix
-index afe2315b8751..ceaea06ebd74 100644
---- a/pkgs/development/python-modules/tlsh/default.nix
-+++ b/pkgs/development/python-modules/tlsh/default.nix
-@@ -34,7 +34,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Trend Micro Locality Sensitive Hash";
-     homepage = "https://tlsh.org/";
-+    changelog = "https://github.com/trendmicro/tlsh/releases/tag/${version}";
-     license = licenses.asl20;
--    platforms = platforms.unix;
-   };
- }
+Hi, CX6 legacy mode work fine,too.
+
+I tried it in ubuntu 24.04, inbox mlx5_core and repo ovs-dpdk, it work fine.

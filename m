@@ -1,26 +1,15 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghidra: 11.1.2 -> 11.2
-Date: Fri, 27 Sep 2024 17:54:43 +0000
-Message-ID: <344917.c2379786962@nixpkgs.nixlore.dev>
-In-Reply-To: <344917@nixpkgs.nixlore.dev>
-References: <344917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.05] floorp: 11.17.5 -> 11.18.1
+Date: Fri, 27 Sep 2024 17:57:33 +0000
+Message-ID: <344739.merged.1727459853@nixpkgs.nixlore.dev>
+In-Reply-To: <344739@nixpkgs.nixlore.dev>
+References: <344739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344917#issuecomment-2379786962
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344739
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 344917` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages built:
-
-- ghidra
-- ghidra-extensions.ghidra-delinker-extension
-- ghidra-extensions.ghidraninja-ghidra-scripts
-- ghidra-extensions.gnudisassembler
-- ghidra-extensions.lightkeeper
-- ghidra-extensions.machinelearning
-- ghidra-extensions.ret-sync
-- ghidra-extensions.sleighdevtools
+Merged into release-24.05 as 073a3401b0a6ac0b6490940bce33fe9d30aab10f.

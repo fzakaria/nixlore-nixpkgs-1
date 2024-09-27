@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "detroyejr" <detroyejr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.adafruit-io: 2.7.2 -> 2.8.0
-Date: Fri, 27 Sep 2024 13:49:56 +0000
-Message-ID: <344882.c2379333637@nixpkgs.nixlore.dev>
-In-Reply-To: <344882@nixpkgs.nixlore.dev>
-References: <344882@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_anydesk_6.3.2_=E2=86=92_6.3.3?=
+Date: Fri, 27 Sep 2024 13:50:40 +0000
+Message-ID: <344558.closed.1727445040@nixpkgs.nixlore.dev>
+In-Reply-To: <344558@nixpkgs.nixlore.dev>
+References: <344558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344882#issuecomment-2379333637
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344558
+X-GitHub-Login: detroyejr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 344882` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python311Packages.adafruit-io
-- python311Packages.adafruit-io.dist
-- python312Packages.adafruit-io
-- python312Packages.adafruit-io.dist
+Closed.

@@ -1,19 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lowdown: 1.1.0 -> 1.1.2
-Date: Fri, 27 Sep 2024 10:53:58 +0000
-Message-ID: <344532.r2333420443@nixpkgs.nixlore.dev>
-In-Reply-To: <344532@nixpkgs.nixlore.dev>
-References: <344532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/zfs: remove incorrect conditional use of spl kmod; remove `with`s
+Date: Fri, 27 Sep 2024 11:46:24 +0000
+Message-ID: <344271.c2379087691@nixpkgs.nixlore.dev>
+In-Reply-To: <344271@nixpkgs.nixlore.dev>
+References: <344271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344532#pullrequestreview-2333420443
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344271#issuecomment-2379087691
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Can't reproduce any failures on aarch64-darwin, probably transient.
-
-Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
+Eval is failing

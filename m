@@ -1,40 +1,19 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mesa: Don't `error: attribute 'driversdev' missing`
-Date: Fri, 27 Sep 2024 20:18:14 +0000
-Message-ID: <344942.patch.cc705b79cb59@nixpkgs.nixlore.dev>
-In-Reply-To: <344942@nixpkgs.nixlore.dev>
-References: <344942@nixpkgs.nixlore.dev>
+Subject: Re: [24.05] nixos/regreet: Unclear NixOS rebuild failure wiith `regreetd` package.
+Date: Fri, 27 Sep 2024 20:21:02 +0000
+Message-ID: <344915.c2379994085@nixpkgs.nixlore.dev>
+In-Reply-To: <344915@nixpkgs.nixlore.dev>
+References: <344915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344942/commits/cc705b79cb597fac42b2fb304a8543ae1b847efc
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344915#issuecomment-2379994085
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`legacyPackages.aarch64-darwin.pkgsCross.aarch64-multiplatform.mesa.nativeBuildInputs`
+Right, but I don't have any settings relating to `regreetd`. That's what is puzzling. Attached is my greetd config:
 
-Missing attribute errors can't be caught
----
- pkgs/development/libraries/mesa/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Can we re-open this?
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index 80eacadd879d..f5d44ff4623a 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -289,11 +289,12 @@ in stdenv.mkDerivation {
-     rustPlatform.bindgenHook
-     wayland-scanner
-   ] ++ lib.optionals needNativeCLC [
--    buildPackages.mesa.driversdev
-+    # `or null` to not break eval with `attribute missing` on darwin to linux cross
-+    (buildPackages.mesa.driversdev or null)
-   ];
- 
-   disallowedRequisites = lib.optionals needNativeCLC [
--    buildPackages.mesa.driversdev
-+    (buildPackages.mesa.driversdev or null)
-   ];
- 
-   propagatedBuildInputs = [ libdrm ];
+[default.nix.txt](https://github.com/user-attachments/files/17169278/default.nix.txt)

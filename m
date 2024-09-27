@@ -1,22 +1,19 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rio: 0.1.15 -> 0.1.16
-Date: Fri, 27 Sep 2024 04:03:30 +0000
-Message-ID: <344751.c2378357602@nixpkgs.nixlore.dev>
-In-Reply-To: <344751@nixpkgs.nixlore.dev>
-References: <344751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] playwright-driver.browsers: expose raw fontconfig file
+Date: Fri, 27 Sep 2024 04:05:14 +0000
+Message-ID: <344614.r2332703873@nixpkgs.nixlore.dev>
+In-Reply-To: <344614@nixpkgs.nixlore.dev>
+References: <344614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344751#issuecomment-2378357602
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344614#pullrequestreview-2332703873
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 344751` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+LGTM
 
-- rio
-- rio.terminfo
-
-Built & launched executable.
+Reviewed-by: kalekseev <kalekseev@users.noreply.github.com>

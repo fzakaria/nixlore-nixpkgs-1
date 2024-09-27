@@ -1,67 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.cleanvision: init at 0.3.6; python312Packages.cleanlab: add missing dependency cleanvision
-Date: Fri, 27 Sep 2024 06:58:05 +0000
-Message-ID: <344816.c2378538296@nixpkgs.nixlore.dev>
-In-Reply-To: <344816@nixpkgs.nixlore.dev>
-References: <344816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hpcg: cleanup, add runHooks to InstallPhase, move to pkgs/by-name
+Date: Fri, 27 Sep 2024 07:01:50 +0000
+Message-ID: <344718.c2378543604@nixpkgs.nixlore.dev>
+In-Reply-To: <344718@nixpkgs.nixlore.dev>
+References: <344718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344816#issuecomment-2378538296
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344718#issuecomment-2378543604
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> While you're here, could you also `nixfmt` this file using what's pinned in the nixpkgs devshell
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 344816`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python311Packages.cleanlab
-- python311Packages.cleanlab.dist
-- python311Packages.cleanvision
-- python311Packages.cleanvision.dist
-- python312Packages.cleanvision
-- python312Packages.cleanvision.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python311Packages.cleanlab
-- python311Packages.cleanlab.dist
-- python311Packages.cleanvision
-- python311Packages.cleanvision.dist
-- python312Packages.cleanvision
-- python312Packages.cleanvision.dist
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 6 packages marked as broken and skipped:
-
-- python311Packages.cleanlab
-- python311Packages.cleanlab.dist
-- python311Packages.cleanvision
-- python311Packages.cleanvision.dist
-- python312Packages.cleanvision
-- python312Packages.cleanvision.dist
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 6 packages marked as broken and skipped:
-
-- python311Packages.cleanlab
-- python311Packages.cleanlab.dist
-- python311Packages.cleanvision
-- python311Packages.cleanvision.dist
-- python312Packages.cleanvision
-- python312Packages.cleanvision.dist
+Done

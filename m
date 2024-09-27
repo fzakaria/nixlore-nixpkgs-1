@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "axelkar" <axelkar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] globalprotect-openconnect: add core logic and packages for 2.x releases
-Date: Sun, 22 Sep 2024 10:07:33 +0000
-Message-ID: <316526.merged.1726999653@nixpkgs.nixlore.dev>
-In-Reply-To: <316526@nixpkgs.nixlore.dev>
-References: <316526@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_frida-python_16.0.19_=E2=86=92_16.2.5?=
+Date: Fri, 27 Sep 2024 13:43:40 +0000
+Message-ID: <316092.c2379320276@nixpkgs.nixlore.dev>
+In-Reply-To: <316092@nixpkgs.nixlore.dev>
+References: <316092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316526
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316092#issuecomment-2379320276
+X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84cd38f77826dfed3273b37397eb3bb16f3898d5.
+Frida 16.2.2 moved the _frida module to frida._frida, and frida-tools 12.4.1 uses frida._frida. As a result, frida-tools on unstable is broken. Why did #336422 get approved without testing?

@@ -1,66 +1,40 @@
-From: "eklairs" <eklairs@proton.me>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tlock: init at 1.0.0
-Date: Fri, 27 Sep 2024 14:22:26 +0000
-Message-ID: <344896.patch.c6e762d37c9d@nixpkgs.nixlore.dev>
-In-Reply-To: <344896@nixpkgs.nixlore.dev>
-References: <344896@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mate.mate-notification-daemon: 1.28.0 -> 1.28.1
+Date: Fri, 27 Sep 2024 14:26:10 +0000
+Message-ID: <344897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344896/commits/c6e762d37c9da443add2eaf99cc8b6f615ca6dde
-X-GitHub-Login: eklairs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344897
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tl/tlock/package.nix | 41 +++++++++++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
- create mode 100644 pkgs/by-name/tl/tlock/package.nix
+https://github.com/mate-desktop/mate-notification-daemon/compare/v1.28.0...v1.28.1
 
-diff --git a/pkgs/by-name/tl/tlock/package.nix b/pkgs/by-name/tl/tlock/package.nix
-new file mode 100644
-index 000000000000..99df2eb8123f
---- /dev/null
-+++ b/pkgs/by-name/tl/tlock/package.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildGoModule,
-+}:
-+
-+buildGoModule rec {
-+  pname = "tlock";
-+  version = "1.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "eklairs";
-+    repo = "tlock";
-+    rev = "v${version}";
-+    hash = "sha256-O6erxzanSO5BjMnSSmn89w9SA+xyHhp0SSDkCk5hp8Y=";
-+    fetchSubmodules = true;
-+  };
-+
-+  vendorHash = "sha256-G402CigSvloF/SI9Wbcts/So1impMUH5kroxDD/KKew=";
-+
-+  excludedPackages = [
-+    "bubbletea"
-+    "scripts"
-+  ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/eklairs/tlock/tlock-internal/constants.VERSION=v${version}"
-+  ];
-+
-+  meta = {
-+    mainProgram = "tlock";
-+    license = lib.licenses.mit;
-+    homepage = "https://github.com/eklairs/tlock";
-+    description = "Two-Factor Authentication Tokens Manager in Terminal";
-+    changelog = "https://github.com/eklairs/tlock/releases/tag/v${version}";
-+    maintainers = with lib.maintainers; [ eklairs ];
-+    platforms = lib.platforms.unix;
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/344897
+base-commit: 51648b2f0bac131d0447a1366e0a6cdafea2b8bf

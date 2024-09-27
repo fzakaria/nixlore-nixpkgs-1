@@ -1,17 +1,42 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "trueNAHO" <trueNAHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-24.05] stdenv: make sure the `env-vars` file created is not world readable
-Date: Tue, 24 Sep 2024 06:56:42 +0000
-Message-ID: <332347.c2370350150@nixpkgs.nixlore.dev>
-In-Reply-To: <332347@nixpkgs.nixlore.dev>
-References: <332347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] antora-lunr-extension: init at 1.0.0-alpha.8
+Date: Fri, 27 Sep 2024 14:22:26 +0000
+Message-ID: <332341.c2379401942@nixpkgs.nixlore.dev>
+In-Reply-To: <332341@nixpkgs.nixlore.dev>
+References: <332341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332347#issuecomment-2370350150
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332341#issuecomment-2379401942
+X-GitHub-Login: trueNAHO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+# Changelog
 
-https://discourse.nixos.org/t/security-advisory-environment-variables-accessible-during-a-build-might-be-world-readable/52601/1
+## v2: https://github.com/NixOS/nixpkgs/commit/465f7f2a4c5336268ac3e1ff3912d1ded43f39b7
+
+* `antora`
+    * verify core functionality with a minimal working example
+    * move package into `pkgs/by-name` directory
+    * declare `passthru.updateScript`
+    * add naho as maintainer
+    * minor code style improvements
+
+* `antora-ui-default`
+    * extract inline `antora-lunr-extension` package into its own package
+    * fetch UI bundle from a fork to make the package reproducible
+
+* `antora-lunr-extension`
+    * verify core functionality with a minimal working example
+    * disable NPM tests that are fetching data at runtime
+    * add `longDescription`
+    * declare `passthru.updateScript`
+
+* add `Link: https://github.com/NixOS/nixpkgs/pull/332341` tag to every commit
+
+## v1: https://github.com/NixOS/nixpkgs/commit/827c50d0f793a06c85460c784002054aec07f0be
+
+* Remove unnecessary `callPackage` in `pkgs/top-level/all-packages.nix`
+
+## v0: https://github.com/NixOS/nixpkgs/commit/0fabb0979de2ebd7ae556d1225b6edc2315825ed

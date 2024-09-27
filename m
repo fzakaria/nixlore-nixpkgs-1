@@ -1,52 +1,35 @@
-From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
+From: "alfarel" <alfarelcynthesis@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] keyd: 2.4.3 -> 2.5.0
-Date: Fri, 27 Sep 2024 15:49:51 +0000
-Message-ID: <344912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] maintainers: add alfarel
+Date: Fri, 27 Sep 2024 15:49:52 +0000
+Message-ID: <344912.patch.b506f2a6cfee@nixpkgs.nixlore.dev>
+In-Reply-To: <344912@nixpkgs.nixlore.dev>
+References: <344912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344912/commits/b506f2a6cfee8e384d079efd01439502ab009a95
 X-GitHub-Login: alfarelcynthesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[Changelog](https://github.com/rvaiya/keyd/blob/master/docs/CHANGELOG.md#v250).
-[Request for someone to take over maintainership](https://github.com/NixOS/nixpkgs/issues/344339#issuecomment-2377826745).
-
-Closes: #344339 
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344912
-base-commit: ed96506b5dcbb8d34ffe8ae0499d194ccfe9c71d
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d1690081b374..69f078bf3c42 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1016,6 +1016,12 @@
+     githubId = 50754358;
+     name = "Alex Winter";
+   };
++  alfarel = {
++    email = "alfarelcynthesis@proton.me";
++    github = "alfarelcynthesis";
++    githubId = 104072649;
++    name = "Cynth";
++  };
+   algram = {
+     email = "aliasgram@gmail.com";
+     github = "Algram";

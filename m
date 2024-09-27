@@ -1,17 +1,15 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chez-racket: Fix build failure
-Date: Fri, 27 Sep 2024 04:54:08 +0000
-Message-ID: <344725.r2332741933@nixpkgs.nixlore.dev>
-In-Reply-To: <344725@nixpkgs.nixlore.dev>
-References: <344725@nixpkgs.nixlore.dev>
+Subject: Re: Hyprland from nixpkgs-unstable on 24.05
+Date: Fri, 27 Sep 2024 04:57:17 +0000
+Message-ID: <344759.c2378400235@nixpkgs.nixlore.dev>
+In-Reply-To: <344759@nixpkgs.nixlore.dev>
+References: <344759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344725#pullrequestreview-2332741933
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344759#issuecomment-2378400235
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>
+Tag the package maintainers

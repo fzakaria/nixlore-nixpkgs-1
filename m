@@ -1,19 +1,44 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl-impersonate-chrome: 0.7.0 -> 0.8.0
-Date: Fri, 27 Sep 2024 13:35:29 +0000
-Message-ID: <344607.r2333772881@nixpkgs.nixlore.dev>
-In-Reply-To: <344607@nixpkgs.nixlore.dev>
-References: <344607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pulsectl: 24.4.0 -> 24.8.0
+Date: Fri, 27 Sep 2024 13:36:31 +0000
+Message-ID: <344877.c2379305140@nixpkgs.nixlore.dev>
+In-Reply-To: <344877@nixpkgs.nixlore.dev>
+References: <344877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344607#pullrequestreview-2333772881
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344877#issuecomment-2379305140
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 344877` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Castero and hydrus issues seem to be unrelated to this PR.
+  26 packages built:
 
-Reviewed-by: GGG-KILLER <GGG-KILLER@users.noreply.github.com>
+- caffeine-ng
+- discover-overlay
+- discover-overlay.dist
+- patray
+- patray.dist
+- python311Packages.pulsectl
+- python311Packages.pulsectl-asyncio
+- python311Packages.pulsectl-asyncio.dist
+- python311Packages.pulsectl.dist
+- python311Packages.qtile
+- python311Packages.qtile-extras
+- python311Packages.qtile-extras.dist
+- python311Packages.qtile.dist
+- python312Packages.pulsectl
+- python312Packages.pulsectl-asyncio
+- python312Packages.pulsectl-asyncio.dist
+- python312Packages.pulsectl.dist
+- python312Packages.qtile
+- python312Packages.qtile-extras
+- python312Packages.qtile-extras.dist
+- python312Packages.qtile.dist
+- recapp
+- streamcontroller
+- tauon
+- volctl
+- volctl.dist

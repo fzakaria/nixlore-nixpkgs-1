@@ -1,30 +1,17 @@
-From: "Augustin Trancart" <augustin.trancart@gmail.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pygmt: adoption by the geospatial team
-Date: Fri, 27 Sep 2024 20:15:03 +0000
-Message-ID: <344941.patch.56c1962a9a44@nixpkgs.nixlore.dev>
-In-Reply-To: <344941@nixpkgs.nixlore.dev>
-References: <344941@nixpkgs.nixlore.dev>
+Subject: Re: [24.05] nixos/regreet: Unclear NixOS rebuild failure wiith `regreetd` package.
+Date: Fri, 27 Sep 2024 20:16:37 +0000
+Message-ID: <344915.c2379988890@nixpkgs.nixlore.dev>
+In-Reply-To: <344915@nixpkgs.nixlore.dev>
+References: <344915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344941/commits/56c1962a9a442715247a0ab0052ac5bd3f68d79b
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344915#issuecomment-2379988890
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pygmt/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I just noticed that the option set here does not exist on 24.05 yet. It's obviously going to fail if you try to set it. (Note that the module system intentionally checks for options definitions even if you "disable" them via `mkIf`.)
 
-diff --git a/pkgs/development/python-modules/pygmt/default.nix b/pkgs/development/python-modules/pygmt/default.nix
-index a5850801030e..73960fec7b17 100644
---- a/pkgs/development/python-modules/pygmt/default.nix
-+++ b/pkgs/development/python-modules/pygmt/default.nix
-@@ -67,6 +67,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/GenericMappingTools/pygmt";
-     license = licenses.bsd3;
-     changelog = "https://github.com/GenericMappingTools/pygmt/releases/tag/v${version}";
--    maintainers = with maintainers; [ sikmir ];
-+    maintainers = with maintainers; teams.geospatial.members;
-   };
- }
+This looks like an error in your config to me.

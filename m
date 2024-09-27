@@ -1,51 +1,68 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] u-root{,-cmds}: init; gobusybox: init; mkuimage: init
-Date: Fri, 27 Sep 2024 10:12:01 +0000
-Message-ID: <344853@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] gobusybox: init at 0.2.0-unstable-2024-03-05
+Date: Fri, 27 Sep 2024 10:12:02 +0000
+Message-ID: <344853.patch.c9f9be351231@nixpkgs.nixlore.dev>
+In-Reply-To: <344853@nixpkgs.nixlore.dev>
+References: <344853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344853/commits/c9f9be35123172a3e3da442429e99cf864635c8d
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This packages u-root and related tools.
-
-@leongross fyi :)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
+ pkgs/by-name/go/gobusybox/package.nix | 42 +++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/go/gobusybox/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344853
-base-commit: b764e61a7375ab9ea1e70269aa6777592671f7be
+diff --git a/pkgs/by-name/go/gobusybox/package.nix b/pkgs/by-name/go/gobusybox/package.nix
+new file mode 100644
+index 000000000000..1ac398570b70
+--- /dev/null
++++ b/pkgs/by-name/go/gobusybox/package.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++
++buildGoModule rec {
++  pname = "gobusybox";
++  version = "0.2.0-unstable-2024-03-05";
++
++  src = fetchFromGitHub {
++    owner = "u-root";
++    repo = "gobusybox";
++    rev = "d8fbaca23e26beab648c86c8a67335ad65d0d15c";
++    hash = "sha256-hS6YwN6eekyDjp7E6sisW+8HO5WHTEC68XyKZFPihK4=";
++  };
++
++  sourceRoot = "${src.name}/src";
++
++  subPackages = [
++    "cmd/gencmddeps"
++    "cmd/goanywhere"
++    "cmd/makebb"
++    "cmd/makebbmain"
++    "cmd/rewritepkg"
++  ];
++
++  CGO_ENABLED = "0";
++
++  vendorHash = "sha256-s4bQLXNFhyAk+UNI1xJXQABjBXtPFXiWvmdttV/6Bm8=";
++
++  ldflags = [ "-s" ];
++
++  meta = {
++    description = "Tools for compiling many Go commands into one binary to save space";
++    longDescription = "Builds are supported for vendor-based Go and module-based Go";
++    homepage = "https://github.com/u-root/gobusybox";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ katexochen ];
++    mainProgram = "makebb";
++  };
++}

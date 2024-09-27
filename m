@@ -1,42 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mikilio" <Mikilio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gosec: 2.21.2 -> 2.21.4
-Date: Fri, 27 Sep 2024 05:00:23 +0000
-Message-ID: <344802.patch.7d8048727888@nixpkgs.nixlore.dev>
-In-Reply-To: <344802@nixpkgs.nixlore.dev>
-References: <344802@nixpkgs.nixlore.dev>
+Subject: tailscaled: missing runtime dependency `su`
+Date: Fri, 27 Sep 2024 05:00:42 +0000
+Message-ID: <344803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344802/commits/7d804872788875672c61a760e4b6e65ba51be830
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344803
+X-GitHub-Login: Mikilio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/gosec/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Problem
+https://github.com/NixOS/nixpkgs/blob/30439d93eb8b19861ccbe3e581abf97bdc91b093/pkgs/by-name/ta/tailscalesd/package.nix
 
-diff --git a/pkgs/development/tools/gosec/default.nix b/pkgs/development/tools/gosec/default.nix
-index a2c6cd85e5ed..be4d2d39dc5f 100644
---- a/pkgs/development/tools/gosec/default.nix
-+++ b/pkgs/development/tools/gosec/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "gosec";
--  version = "2.21.2";
-+  version = "2.21.4";
- 
-   src = fetchFromGitHub {
-     owner = "securego";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-1lVyIytIorxxipDZAf2AYqtO1Slz9aUw6MpC40ji89w=";
-+    hash = "sha256-fu0k+dZyEo2l0PWfN8iryGgUIJsWi7AQD3ku+w1tuGM=";
-   };
- 
--  vendorHash = "sha256-jxbGAEvkjvuK878nkl8TGbZmBzS7n9nG4hH9BL3UGwE=";
-+  vendorHash = "sha256-LYEAQ/7S31Rv2gmkLReV1lKeAHW5DpKkegKb0Js75q0=";
- 
-   subPackages = [
-     "cmd/gosec"
+The newer `tailscale drive` command has a dependency on `su` as can be observed with `journalctl -u tailscaled`:
+```cmd
+  Sep 27 06:36:47 elitebook tailscaled[1328]: can't find su command: exec: "su": executable file not found in $PATH
+  Sep 27 06:36:47 elitebook tailscaled[1328]: user server /nix/store/gq0q640pl49hla6l00ny0r3fif5bj3x3-tailscale-1.74.0/bin/.tailscaled-wrapped stopped with error "System administrator" is root, will try again in 16ms
+```
+
+In tailscale the relevant code is at https://github.com/tailscale/tailscale/blob/cab2e6ea677865f50e3ccfb526603d9f36c9dce8/drive/driveimpl/remote_impl.go#L418
+
+An issue of another NixOS user on tailscale might get solved by this too: https://github.com/tailscale/tailscale/issues/13285
+
+I would make a PR, but I believe that `su` is a bit special and requires extra care, so I'd like to get a second opinion first.
+
+### Maintainer
+@SuperSandro2000
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/344803

@@ -1,74 +1,40 @@
-From: "tschan" <tschan@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nsncd service fails to start on unstable
-Date: Fri, 27 Sep 2024 14:45:51 +0000
-Message-ID: <344901@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pantheon-tweaks: 2.0.2 -> 2.1.0
+Date: Fri, 27 Sep 2024 14:46:30 +0000
+Message-ID: <344902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344901
-X-GitHub-Login: tschan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344902
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-nsncd service fails to start on boot on unstable which results in a boot failure for me. This behavior started for me after upgrading from 9357f4f23713673f310988025d9dc261c20e70c6 to 30439d93eb8b19861ccbe3e581abf97bdc91b093.
+https://github.com/pantheon-tweaks/pantheon-tweaks/compare/2.0.2...2.1.0
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Upgrade to 30439d93eb8b19861ccbe3e581abf97bdc91b093
-2. Profit!
+## Things done
 
-### Expected behavior
-nsncd service should correctly start.
-
-### Additional context
-Output of `journalctl -u nscd -b -1`:
-```
-Sep 27 07:57:38 desktop-nixos systemd[1]: Starting Name Service Cache Daemon (nsncd)...
-Sep 27 07:57:39 desktop-nixos nsncd[2794]: Sep 27 05:57:38.922 INFO started, config: Config { ignored_request_types: {}, worker_count: 8, handoff_timeout: 3s }, path: "/var/run/nscd/socket"
-Sep 27 07:57:39 desktop-nixos nsncd[2794]: Error: Read-only file system (os error 30)
-Sep 27 07:57:38 desktop-nixos systemd[1]: nscd.service: Main process exited, code=exited, status=1/FAILURE
-Sep 27 07:57:38 desktop-nixos systemd[1]: nscd.service: Failed with result 'exit-code'.
-Sep 27 07:57:38 desktop-nixos systemd[1]: Failed to start Name Service Cache Daemon (nsncd).
-Sep 27 07:57:39 desktop-nixos systemd[1]: Stopped Name Service Cache Daemon (nsncd).
-Sep 27 07:57:39 desktop-nixos systemd[1]: Starting Name Service Cache Daemon (nsncd)...
-Sep 27 07:57:39 desktop-nixos nsncd[3194]: Sep 27 05:57:39.031 INFO started, config: Config { ignored_request_types: {}, worker_count: 8, handoff_timeout: 3s }, path: "/var/run/nscd/socket"
-Sep 27 07:57:39 desktop-nixos nsncd[3194]: Error: Read-only file system (os error 30)
-Sep 27 07:57:39 desktop-nixos systemd[1]: nscd.service: Main process exited, code=exited, status=1/FAILURE
-Sep 27 07:57:39 desktop-nixos systemd[1]: nscd.service: Failed with result 'exit-code'.
-Sep 27 07:57:39 desktop-nixos systemd[1]: Failed to start Name Service Cache Daemon (nsncd).
-Sep 27 07:57:39 desktop-nixos systemd[1]: nscd.service: Scheduled restart job, restart counter is at 1.
-Sep 27 07:57:39 desktop-nixos systemd[1]: Starting Name Service Cache Daemon (nsncd)...
-Sep 27 07:57:39 desktop-nixos nsncd[3329]: Sep 27 05:57:39.209 INFO started, config: Config { ignored_request_types: {}, worker_count: 8, handoff_timeout: 3s }, path: "/var/run/nscd/socket"
-Sep 27 07:57:39 desktop-nixos nsncd[3329]: Error: Read-only file system (os error 30)
-Sep 27 07:57:39 desktop-nixos systemd[1]: nscd.service: Main process exited, code=exited, status=1/FAILURE
-Sep 27 07:57:39 desktop-nixos systemd[1]: nscd.service: Failed with result 'exit-code'.
-Sep 27 07:57:39 desktop-nixos systemd[1]: Failed to start Name Service Cache Daemon (nsncd).
-Sep 27 07:57:39 desktop-nixos systemd[1]: nscd.service: Scheduled restart job, restart counter is at 2.
-Sep 27 07:57:39 desktop-nixos systemd[1]: nscd.service: Start request repeated too quickly.
-Sep 27 07:57:39 desktop-nixos systemd[1]: nscd.service: Failed with result 'exit-code'.
-Sep 27 07:57:39 desktop-nixos systemd[1]: Failed to start Name Service Cache Daemon (nsncd).
-```
-### Notify maintainers
-@flokli @picnoir
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.11.0, NixOS, 24.11 (Vicuna), 24.11.20240921.9357f4f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.7`
- - nixpkgs: `/etc/nix/path/nixpkgs
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/344901
+GitHub: https://github.com/NixOS/nixpkgs/pull/344902
+base-commit: 4c030cf309bffa9cd87336705e96ce941ce977d9

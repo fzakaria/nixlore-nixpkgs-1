@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] recyclarr: 7.2.3 -> 7.2.4
-Date: Fri, 27 Sep 2024 00:22:02 +0000
-Message-ID: <342468.merged.1727396522@nixpkgs.nixlore.dev>
-In-Reply-To: <342468@nixpkgs.nixlore.dev>
-References: <342468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openboard: 1.7.0 -> 1.7.1; disable update checks by default
+Date: Fri, 27 Sep 2024 00:30:21 +0000
+Message-ID: <342346.merged.1727397021@nixpkgs.nixlore.dev>
+In-Reply-To: <342346@nixpkgs.nixlore.dev>
+References: <342346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342346
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be81ffaaff66e92433a7b4d6bc7cc804b3238afb.
+Merged into master as b8ad0c034e11cf2663a19e34ef607a969c318371.

@@ -1,32 +1,18 @@
-From: "DADA30000" <DADA30000@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: ollama-python
-Date: Fri, 27 Sep 2024 14:40:38 +0000
-Message-ID: <344899@nixpkgs.nixlore.dev>
+Subject: Re: Plymouth: doesn't have the necessary options
+Date: Fri, 27 Sep 2024 14:42:21 +0000
+Message-ID: <344609.c2379443845@nixpkgs.nixlore.dev>
+In-Reply-To: <344609@nixpkgs.nixlore.dev>
+References: <344609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344899
-X-GitHub-Login: DADA30000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344609#issuecomment-2379443845
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Please use the issue templates next time.
 
-Python library for interacting with ollama (package it please :) )
-
-**Metadata**
-
-* homepage URL: https://github.com/ollama/ollama-python
-* source URL: https://github.com/ollama/ollama-python
-* license: MIT
-* platforms: linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/344899
+@NixOS/gnome: The `extraConfig` should probably be converted into a structured settings option, but I believe the user is referring to the existence of this line overriding any other `ShowDelay` setting:
+https://github.com/NixOS/nixpkgs/blob/30439d93eb8b19861ccbe3e581abf97bdc91b093/nixos/modules/system/boot/plymouth.nix#L50

@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.switchboard-plug-onlineaccounts: 8.0.0 -> 8.0.1
-Date: Fri, 27 Sep 2024 13:53:52 +0000
-Message-ID: <344660.merged.1727445232@nixpkgs.nixlore.dev>
-In-Reply-To: <344660@nixpkgs.nixlore.dev>
-References: <344660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dethrace: init at 0.8.0
+Date: Fri, 27 Sep 2024 13:55:19 +0000
+Message-ID: <344878.rc1778672024@nixpkgs.nixlore.dev>
+In-Reply-To: <344878.patch.905e2db07810@nixpkgs.nixlore.dev>
+References: <344878@nixpkgs.nixlore.dev> <344878.patch.905e2db07810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344660
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344878#discussion_r1778672024
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d8bd790cd15d03f73967d6eb695db9c46143f5e.
+> diff --git a/pkgs/by-name/de/dethrace/package.nix b/pkgs/by-name/de/dethrace/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  nativeBuildInputs = [ cmake perl ];
+> +
+> +  installPhase = ''
+> +    install -Dm755 dethrace $out/bin/dethrace
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://twitter.com/dethrace_labs";
+
+`mainProgram`?

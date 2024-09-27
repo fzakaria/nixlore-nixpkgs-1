@@ -1,20 +1,17 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "gshpychka" <gshpychka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] angular-language-server: init at 18.2.0
-Date: Fri, 27 Sep 2024 04:47:50 +0000
-Message-ID: <343326.c2378392640@nixpkgs.nixlore.dev>
-In-Reply-To: <343326@nixpkgs.nixlore.dev>
-References: <343326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsp-ai: init at 0.7.1
+Date: Fri, 27 Sep 2024 07:02:40 +0000
+Message-ID: <343184.c2378544851@nixpkgs.nixlore.dev>
+In-Reply-To: <343184@nixpkgs.nixlore.dev>
+References: <343184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343326#issuecomment-2378392640
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343184#issuecomment-2378544851
+X-GitHub-Login: gshpychka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your first contribution!
+> From what I gather it is some sort of issue with my networking setup, unrelated to this specifically. If it builds for you we'll take that.
 
-It's a general consensus on `nixpkgs` to no longer add packages to `nodePackages`, and instead prefer to add them as standalone packages: https://github.com/NixOS/nixpkgs/issues/229475
-I thinks this should be better communicated....
-
-`angular/language-server` is packaged with yarn, I assume you could use the newly added yarn-specific hooks to package it: https://nixos.org/manual/nixpkgs/unstable/#javascript-yarn
+Probably due to the fact that I didn't run the build in a sandbox

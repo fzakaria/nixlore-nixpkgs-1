@@ -1,15 +1,17 @@
-From: "jue89" <jue89@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nodejs cross compiling for raspberry pi armv6l
-Date: Thu, 19 Sep 2024 13:24:12 +0000
-Message-ID: <319036.closed.1726752252@nixpkgs.nixlore.dev>
-In-Reply-To: <319036@nixpkgs.nixlore.dev>
-References: <319036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishPlugins.fish-bd: init at 1.3.3
+Date: Fri, 27 Sep 2024 01:19:23 +0000
+Message-ID: <318932.c2378221105@nixpkgs.nixlore.dev>
+In-Reply-To: <318932@nixpkgs.nixlore.dev>
+References: <318932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319036
-X-GitHub-Login: jue89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318932#issuecomment-2378221105
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1978

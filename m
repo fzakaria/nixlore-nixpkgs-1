@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pachyderm: 2.11.2 -> 2.11.3
-Date: Fri, 27 Sep 2024 05:24:01 +0000
-Message-ID: <344810.patch.acc3e5930514@nixpkgs.nixlore.dev>
-In-Reply-To: <344810@nixpkgs.nixlore.dev>
-References: <344810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] asm-lsp: add support for darwin
+Date: Fri, 27 Sep 2024 05:36:46 +0000
+Message-ID: <344556.c2378436773@nixpkgs.nixlore.dev>
+In-Reply-To: <344556@nixpkgs.nixlore.dev>
+References: <344556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344810/commits/acc3e5930514fde147a667cf4d459d3f54b79e10
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344556#issuecomment-2378436773
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/pachyderm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > Please apply formatting in a different commit.
+> 
+> @NotAShelf could you elaborate on this, please? Do you wish me to apply a specific formatting for the changes in an additional commit? By "formatting" you mean a standard way of linting nix files or something else?
 
-diff --git a/pkgs/applications/networking/cluster/pachyderm/default.nix b/pkgs/applications/networking/cluster/pachyderm/default.nix
-index dee29c2fd9c2..56bad49da759 100644
---- a/pkgs/applications/networking/cluster/pachyderm/default.nix
-+++ b/pkgs/applications/networking/cluster/pachyderm/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "pachyderm";
--  version = "2.11.2";
-+  version = "2.11.3";
- 
-   src = fetchFromGitHub {
-     owner = "pachyderm";
-     repo = "pachyderm";
-     rev = "v${version}";
--    hash = "sha256-CNYFaUZBUwa+RF4JFXSmsdHalCPeowM4FYeWBojOOjA=";
-+    hash = "sha256-tn+wOd01zClMcANYTolXHTEMGohXGNnKbsZ5NA4kELc=";
-   };
- 
-   vendorHash = "sha256-d2MSMucGMGGPLE0wh8Y27AUVPkeyOCkCa0JSPawYQmc=";
+~~You are changing the formatting of the file in your commit, from nixpkgs-fmt to nixfmt. I'd prefer if formatting changes and platform changes were done in two separate commits.~~
+
+I've noticed you have already applied my suggestion, though the formatting change should have the commit message `asm-lsp: format with nixfmt` or something similar.

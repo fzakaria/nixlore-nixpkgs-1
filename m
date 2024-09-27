@@ -1,15 +1,19 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers/team-list: add ngi team
-Date: Fri, 27 Sep 2024 07:34:17 +0000
-Message-ID: <344669.c2378606321@nixpkgs.nixlore.dev>
-In-Reply-To: <344669@nixpkgs.nixlore.dev>
-References: <344669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unicode-character-database: 15.1.0 -> 16.0.0, +gucharmap
+Date: Fri, 27 Sep 2024 07:34:55 +0000
+Message-ID: <344755.r2332980089@nixpkgs.nixlore.dev>
+In-Reply-To: <344755@nixpkgs.nixlore.dev>
+References: <344755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344669#issuecomment-2378606321
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344755#pullrequestreview-2332980089
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We probably want to go through this year's list of contributions programmatically and add that to every package that was added.
+Approved.
+
+Thanks. Did not test but upstream diff for gucharmap looks okay.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>

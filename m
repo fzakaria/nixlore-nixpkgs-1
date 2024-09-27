@@ -1,35 +1,23 @@
-From: "poperigby" <poperigby@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_immich_1.115.0_=E2=86=92_1.116.2?=
-Date: Fri, 27 Sep 2024 23:18:59 +0000
-Message-ID: <344968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] invidious sig helper
+Date: Fri, 27 Sep 2024 23:19:28 +0000
+Message-ID: <344967.c2380271547@nixpkgs.nixlore.dev>
+In-Reply-To: <344967@nixpkgs.nixlore.dev>
+References: <344967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344968
-X-GitHub-Login: poperigby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344967#issuecomment-2380271547
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: immich
-- Latest released version: 1.116.2
-- Current version on the unstable channel: 1.115.0
-- Current version on the stable/release channel: N/A
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+Result of `nixpkgs-review pr 344967` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**Notify maintainers**
+  1 package blacklisted:
 
-@jvanbruegge
+- nixos-install-tools
 
------
+  1 package built:
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/344968
+- inv-sig-helper

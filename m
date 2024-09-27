@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Furmark launcher Icon missing under Gnome
-Date: Fri, 27 Sep 2024 20:54:40 +0000
-Message-ID: <342302.c2380047107@nixpkgs.nixlore.dev>
-In-Reply-To: <342302@nixpkgs.nixlore.dev>
-References: <342302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex: 1.40.5.8921-836b34c27 -> 1.41.0.8992-8463ad060
+Date: Fri, 27 Sep 2024 21:16:44 +0000
+Message-ID: <342270.c2380070527@nixpkgs.nixlore.dev>
+In-Reply-To: <342270@nixpkgs.nixlore.dev>
+References: <342270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342302#issuecomment-2380047107
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342270#issuecomment-2380070527
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @surfaceflinger
+Closed since #343481 got merged

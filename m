@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.biothings-client: init at 0.3.1
-Date: Fri, 27 Sep 2024 00:18:19 +0000
-Message-ID: <344340.rc1777869981@nixpkgs.nixlore.dev>
-In-Reply-To: <344340.rc1777840094@nixpkgs.nixlore.dev>
-References: <344340@nixpkgs.nixlore.dev> <344340.rc1777840094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faas-cli: 0.16.34 -> 0.16.36
+Date: Fri, 27 Sep 2024 00:30:37 +0000
+Message-ID: <344433.merged.1727397037@nixpkgs.nixlore.dev>
+In-Reply-To: <344433@nixpkgs.nixlore.dev>
+References: <344433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344340#discussion_r1777869981
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344433
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-
-The prefix is still missing.
+Merged into master as 1973bc8a3d136b53194bca834a0b0be063dc73f2.

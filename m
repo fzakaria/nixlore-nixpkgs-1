@@ -1,27 +1,31 @@
-From: "1e-1xer" <1e-1xer@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wire-desktop: add ozone platform hint for wayland
-Date: Thu, 26 Sep 2024 21:12:16 +0000
-Message-ID: <335608.c2377947391@nixpkgs.nixlore.dev>
-In-Reply-To: <335608@nixpkgs.nixlore.dev>
-References: <335608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] cargo-tauri.hook: init
+Date: Fri, 27 Sep 2024 00:58:45 +0000
+Message-ID: <335751.rc1777889775@nixpkgs.nixlore.dev>
+In-Reply-To: <335751.rc1742366188@nixpkgs.nixlore.dev>
+References: <335751@nixpkgs.nixlore.dev> <335751.rc1742366188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335608#issuecomment-2377947391
-X-GitHub-Login: 1e-1xer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335751#discussion_r1777889775
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-just so you know, this broke wire for me while running X. it was giving me the error:
+> diff --git a/pkgs/by-name/ca/cargo-tauri/hook.nix b/pkgs/by-name/ca/cargo-tauri/hook.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +    installScript =
+> +      {
+> +        darwin = ''
+> +          mv "$tmpDir"/bundle/macos $out/Applications
+> +        '';
+> +
+> +        linux = ''
+> +          mv "$tmpDir"/bundle/deb/*/data/usr $out
 
-`[###/###:ERROR:wayland_connection.cc(196)] Failed to connect to Wayland display: No such file or directory (2)
-[###/###:ERROR:ozone_platform_wayland.cc(264)] Failed to initialize Wayland platform
-[###/###:ERROR:env.cc(257)] The platform failed to initialize.  Exiting.`
+TL;DR: After revisiting this, it seems we will need to keep it
 
-not sure if that's just an issue with my specific setup or whatever. i fixed it for now by changing `wire-desktop` in my packages to
-`(wire-desktop.overrideAttrs (oldAttrs: {
-    preFixup = '''';
-    })
- )`
+Tauri's deb bundles output both a packaged .deb and an unpacked version to `$targetDir/bundle/deb`. The basename of both of these is in the format of `<productName>_<version>_<arch>`, with `<arch>` being determined by [this](https://github.com/tauri-apps/tauri/blob/58bab8b35b6e3d4ddcc229920081c878bd7c7fd6/crates/tauri-bundler/src/bundle/linux/debian.rs#L44-L48) match statement internally. We can grab the `productName` from `tauri.conf.json` (which should always be in the current build directory as said before) and figure out the architecture by reimplementing that same match statement; ***however***, we have no consistent way to find the version as that is read from Cargo.toml, which may have it under `package.version` or `workspace.package.version`. The best we could do is attempt to find it in either of these and fail/fallback to a variable if nothing is found, but IMO this is introducing a lot of complication for something that's still quite fragile
 
-i'm sure an if statement before the `preFixup` declaration to check if the user is on wayland would handle it, however that's done in nix. i'm not good at neither nix nor github or i'd submit a pr myself, sorry
+We should be fine though, as the only way for multiple directories to be matched here would be if we're building multiple targets, which this hook doesn't support in the first place

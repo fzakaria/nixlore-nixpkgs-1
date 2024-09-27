@@ -1,40 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python312Packages.ircrobots: 0.6.6 -> 0.7.2
-Date: Fri, 27 Sep 2024 14:02:29 +0000
-Message-ID: <344884.patch.2f733e239e1a@nixpkgs.nixlore.dev>
-In-Reply-To: <344884@nixpkgs.nixlore.dev>
-References: <344884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pretix: 2024.8.0 -> 2024.9.0
+Date: Fri, 27 Sep 2024 14:03:25 +0000
+Message-ID: <344868.merged.1727445805@nixpkgs.nixlore.dev>
+In-Reply-To: <344868@nixpkgs.nixlore.dev>
+References: <344868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344884/commits/2f733e239e1a3113f5b5e991a74eee91ecd5c8bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344868
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jesopo/ircrobots/compare/v0.6.6...v0.7.2
----
- pkgs/development/python-modules/ircrobots/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/ircrobots/default.nix b/pkgs/development/python-modules/ircrobots/default.nix
-index 89e186f366db..7fcb1280987f 100644
---- a/pkgs/development/python-modules/ircrobots/default.nix
-+++ b/pkgs/development/python-modules/ircrobots/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "ircrobots";
--  version = "0.6.6";
-+  version = "0.7.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jesopo";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-mIh3tERwHtGH9eA0AT8Lcnwp1Wn9lQhKkUjuZcOXO/c=";
-+    hash = "sha256-slz4AH2Mi21N3aV+OrnoXoQsseS7arW2NuUZARQJsf0=";
-   };
- 
-   build-system = [ setuptools ];
+Merged into master as cfb4edeb5b75cee6936e038867b3ebaa6ed1b9cb.

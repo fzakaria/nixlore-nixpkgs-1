@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman-tui: 1.2.1 -> 1.2.2
-Date: Fri, 27 Sep 2024 19:52:35 +0000
-Message-ID: <344908.merged.1727466755@nixpkgs.nixlore.dev>
-In-Reply-To: <344908@nixpkgs.nixlore.dev>
-References: <344908@nixpkgs.nixlore.dev>
+Subject: Re: tailscaled: missing runtime dependency `su`
+Date: Fri, 27 Sep 2024 19:58:19 +0000
+Message-ID: <344803.c2379963406@nixpkgs.nixlore.dev>
+In-Reply-To: <344803@nixpkgs.nixlore.dev>
+References: <344803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344908
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344803#issuecomment-2379963406
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ce829f7d9c5a07b75ff839ba3df32c056ad6932.
+> Yeah, so I was thinking of maybe solving this in the module instead. There we could use the wrapper...
+> 
+> I would just add it to the PATH of the systemd service.
+
+Correct yeah. I don't think anything can or should be done about using this package on a non-nixos distro for now. It should resolve the PATH fine anyways as long as its FHS compliant

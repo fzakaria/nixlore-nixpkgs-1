@@ -1,42 +1,19 @@
-From: "seth" <getchoo@tuta.io>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] slskd: add version test
-Date: Fri, 27 Sep 2024 22:08:27 +0000
-Message-ID: <344958.patch.d4735e4f9964@nixpkgs.nixlore.dev>
-In-Reply-To: <344958@nixpkgs.nixlore.dev>
-References: <344958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rasterio: 1.3.11 -> 1.4.0
+Date: Fri, 27 Sep 2024 22:12:48 +0000
+Message-ID: <344664.r2334743975@nixpkgs.nixlore.dev>
+In-Reply-To: <344664@nixpkgs.nixlore.dev>
+References: <344664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344958/commits/d4735e4f99648afce30ffc13f7b3f4133a12697c
-X-GitHub-Login: melvyn2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344664#pullrequestreview-2334743975
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sl/slskd/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/sl/slskd/package.nix b/pkgs/by-name/sl/slskd/package.nix
-index 804828c5c415..ed60e90b7c63 100644
---- a/pkgs/by-name/sl/slskd/package.nix
-+++ b/pkgs/by-name/sl/slskd/package.nix
-@@ -7,6 +7,8 @@
-   fetchNpmDeps,
-   mono,
-   nodejs_18,
-+  slskd,
-+  testers,
- }:
- 
- let
-@@ -60,6 +62,10 @@ buildDotnetModule rec {
-     mv "$npmRoot"/build $out/lib/slskd/wwwroot
-   '';
- 
-+  passthru = {
-+    tests.version = testers.testVersion { package = slskd; };
-+  };
-+
-   meta = {
-     description = "Modern client-server application for the Soulseek file sharing network";
-     homepage = "https://github.com/slskd/slskd";
+LGTM, thanks!
+
+Reviewed-by: l0b0 <l0b0@users.noreply.github.com>

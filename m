@@ -1,15 +1,26 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/postgresql: set up sandboxing
-Date: Fri, 27 Sep 2024 17:54:39 +0000
-Message-ID: <344925.c2379786872@nixpkgs.nixlore.dev>
-In-Reply-To: <344925@nixpkgs.nixlore.dev>
-References: <344925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghidra: 11.1.2 -> 11.2
+Date: Fri, 27 Sep 2024 17:54:43 +0000
+Message-ID: <344917.c2379786962@nixpkgs.nixlore.dev>
+In-Reply-To: <344917@nixpkgs.nixlore.dev>
+References: <344917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344925#issuecomment-2379786872
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344917#issuecomment-2379786962
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm only using nixpkgs, not NixOS, so no experience with those services/modules. I have only very little experience with running PostgreSQL via systemd either, so.. can't help too much I guess.
+Result of `nixpkgs-review pr 344917` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- ghidra
+- ghidra-extensions.ghidra-delinker-extension
+- ghidra-extensions.ghidraninja-ghidra-scripts
+- ghidra-extensions.gnudisassembler
+- ghidra-extensions.lightkeeper
+- ghidra-extensions.machinelearning
+- ghidra-extensions.ret-sync
+- ghidra-extensions.sleighdevtools

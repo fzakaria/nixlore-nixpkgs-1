@@ -1,21 +1,29 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscaled: after NetworkManager-wait-online
-Date: Fri, 27 Sep 2024 22:32:36 +0000
-Message-ID: <344678.r2334766974@nixpkgs.nixlore.dev>
-In-Reply-To: <344678@nixpkgs.nixlore.dev>
-References: <344678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.macholib: init at 1.16.3
+Date: Fri, 27 Sep 2024 22:33:45 +0000
+Message-ID: <344926.rc1779273517@nixpkgs.nixlore.dev>
+In-Reply-To: <344926.patch.ab3b27222861@nixpkgs.nixlore.dev>
+References: <344926@nixpkgs.nixlore.dev> <344926.patch.ab3b27222861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344678#pullrequestreview-2334766974
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344926#discussion_r1779273517
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/macholib/default.nix b/pkgs/development/python-modules/macholib/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +buildPythonPackage rec {
+> +  pname = "macholib";
+> +  version = "1.16.3";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ronaldoussoren";
+> +    repo = pname;
 
-I think the only good way to test this is to have it land in unstable and thereby hit people's weird systems.
-
-Nobody has been able to repro the issue with this hacked into their config as of yet, so I think this might actually work around the issue.
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+```suggestion
+    repo = "macholib";
+```

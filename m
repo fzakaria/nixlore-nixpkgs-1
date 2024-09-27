@@ -1,44 +1,50 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] electron-chromedriver_32: 32.1.0 -> 32.1.1
-Date: Fri, 27 Sep 2024 10:18:50 +0000
-Message-ID: <344854.patch.b0c0480f5dea@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] chromium: remove superfluous patch
+Date: Fri, 27 Sep 2024 10:18:51 +0000
+Message-ID: <344854.patch.5b4288cf67a8@nixpkgs.nixlore.dev>
 In-Reply-To: <344854@nixpkgs.nixlore.dev>
 References: <344854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344854/commits/b0c0480f5dea0b87780d1599d4443a5f51f1002b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344854/commits/5b4288cf67a846f9e47eea91e1671509601b8737
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bac1f69114aace9b58a5eeb68c15ba9c7f1ae575)
+(cherry picked from commit f01b67406414907f2c95cd132003ae46590c757c)
 ---
- .../tools/electron/chromedriver/info.json          | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ .../applications/networking/browsers/chromium/common.nix | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/chromedriver/info.json b/pkgs/development/tools/electron/chromedriver/info.json
-index 213bc53abf74..f80b67c66eaf 100644
---- a/pkgs/development/tools/electron/chromedriver/info.json
-+++ b/pkgs/development/tools/electron/chromedriver/info.json
-@@ -34,13 +34,13 @@
-     },
-     "32": {
-         "hashes": {
--            "aarch64-darwin": "8f40b497d21a8b7d2b3df168b1cf4311f6a39acab241f05ffee0dad6409e0801",
--            "aarch64-linux": "f92df0fafdf1be14d38a4ed4b1555f71c922ab3c096148c71aef8a46f95e0127",
--            "armv7l-linux": "f8c170268d348411fa5d27642327305aeca539459615a5e7648484728f4e0eed",
--            "headers": "01wwikj54d3fm6bsz9z61dcl7d5mzbk48mcaycrbmq1rg0h0kk5a",
--            "x86_64-darwin": "5efdf72e580336e91d6d696dab79ab9b932a2eaf91ff4da744b63da24f8288ca",
--            "x86_64-linux": "f48ca709758744f6c1ab5062444405c1416c27b57143707bfea321116f641cec"
-+            "aarch64-darwin": "3fff987133294dcc18420500292bdfc32b452cfcf72f2e89af96404aa566aa27",
-+            "aarch64-linux": "cfd75fdd5ec2bc86483b0779f241f98f775b74e4b75407a08b3755103304421a",
-+            "armv7l-linux": "469d23434bca0f8bd4def7d3d9d3e9ff30dfa29e65450bac88cbbc0ae1ffc09c",
-+            "headers": "0gw7yvj9i3kwmxbjj6w4l442saac3pcn3g7m42kvbpbwbfds1h4d",
-+            "x86_64-darwin": "2b0e23c214580716dbeedd7b6bccc2b8994cbaa7827fa34208ed22ccb4ccdf77",
-+            "x86_64-linux": "5d824770f97216138a209f268fbcab3de64bc967046ed9ad92ec0059abef184f"
-         },
--        "version": "32.1.0"
-+        "version": "32.1.1"
-     }
- }
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 888ef5e02dc1..d5c4e012ced2 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, fetchpatch
++{ stdenv, lib, fetchpatch
+ , recompressTarball
+ , buildPackages
+ , buildPlatform
+@@ -67,10 +67,6 @@ let
+   python3WithPackages = python3.pythonOnBuildForHost.withPackages(ps: with ps; [
+     ply jinja2 setuptools
+   ]);
+-  clangFormatPython3 = fetchurl {
+-    url = "https://chromium.googlesource.com/chromium/tools/build/+/e77882e0dde52c2ccf33c5570929b75b4a2a2522/recipes/recipe_modules/chromium/resources/clang-format?format=TEXT";
+-    hash = "sha256-1BRxXP+0QgejAWdFHJzGrLMhk/MsRDoVdK/GVoyFg0U=";
+-  };
+ 
+   # The additional attributes for creating derivations based on the chromium
+   # source tree.
+@@ -348,9 +344,6 @@ let
+       # Allow to put extensions into the system-path.
+       sed -i -e 's,/usr,/run/current-system/sw,' chrome/common/chrome_paths.cc
+ 
+-      # We need the fix for https://bugs.chromium.org/p/chromium/issues/detail?id=1254408:
+-      base64 --decode ${clangFormatPython3} > buildtools/linux64/clang-format
+-
+       # Add final newlines to scripts that do not end with one.
+       # This is a temporary workaround until https://github.com/NixOS/nixpkgs/pull/255463 (or similar) has been merged,
+       # as patchShebangs hard-crashes when it encounters files that contain only a shebang and do not end with a final

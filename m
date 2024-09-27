@@ -1,15 +1,17 @@
-From: "casaca24" <casaca24@users.noreply.github.com>
+From: "xddxdd" <xddxdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picolisp: init at 24.6
-Date: Fri, 27 Sep 2024 01:57:59 +0000
-Message-ID: <344767.closed.1727402279@nixpkgs.nixlore.dev>
-In-Reply-To: <344767@nixpkgs.nixlore.dev>
-References: <344767@nixpkgs.nixlore.dev>
+Subject: Re: openvswitch-dpdk add mellanox cx6-lx switchdev port failed
+Date: Fri, 27 Sep 2024 02:02:06 +0000
+Message-ID: <344769.c2378260197@nixpkgs.nixlore.dev>
+In-Reply-To: <344769@nixpkgs.nixlore.dev>
+References: <344769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344767
-X-GitHub-Login: casaca24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344769#issuecomment-2378260197
+X-GitHub-Login: xddxdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hi, I do not have a CX6-LX NIC, or any other Mellanox NICs that support switchdev, so I cannot reproduce the problem. I only have a CX3 which works well with OVS-DPDK.
+
+If possible, please try running OVS-DPDK using another Linux distro, and see if the NIC can be used in this case. This will help us find out if it's an issue with OVS-DPDK, or an issue with packaging in nixpkgs.

@@ -1,25 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.django-bootstrap4: 24.3 -> 24.4
-Date: Fri, 27 Sep 2024 14:29:13 +0000
-Message-ID: <344890.c2379417638@nixpkgs.nixlore.dev>
-In-Reply-To: <344890@nixpkgs.nixlore.dev>
-References: <344890@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: minecraft
+Date: Fri, 27 Sep 2024 14:30:10 +0000
+Message-ID: <344888.c2379419595@nixpkgs.nixlore.dev>
+In-Reply-To: <344888@nixpkgs.nixlore.dev>
+References: <344888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344890#issuecomment-2379417638
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344888#issuecomment-2379419595
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 344890` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+The evaluation error is telling you Minecraft is marked as broken. You've verified that by disabling the broken check and running the game anyway, only to have the game stop working, because it is broken. This is intended behaviour in Nixpkgs: we mark packages that don't work as broken to prevent users from using broken software.
 
-  7 packages built:
+The comment you found shows it's probably Microsoft breaking things, in which case, there's nothing we can do to patch the game/launcher.
 
-- pretalx
-- pretalx.dist
-- pretalx.static
-- python311Packages.django-bootstrap4
-- python311Packages.django-bootstrap4.dist
-- python312Packages.django-bootstrap4
-- python312Packages.django-bootstrap4.dist
+https://github.com/NixOS/nixpkgs/blob/4c030cf309bffa9cd87336705e96ce941ce977d9/pkgs/games/minecraft/default.nix#L154-L156

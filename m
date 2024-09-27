@@ -1,15 +1,24 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [24.05] nixos/regreet: Unclear NixOS rebuild failure wiith `regreetd` package.
-Date: Fri, 27 Sep 2024 19:37:52 +0000
-Message-ID: <344915.c2379936214@nixpkgs.nixlore.dev>
-In-Reply-To: <344915@nixpkgs.nixlore.dev>
-References: <344915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/caddy: add options for ports and openFirewall
+Date: Fri, 27 Sep 2024 19:40:34 +0000
+Message-ID: <344586.r2334510550@nixpkgs.nixlore.dev>
+In-Reply-To: <344586@nixpkgs.nixlore.dev>
+References: <344586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344915#issuecomment-2379936214
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344586#pullrequestreview-2334510550
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It'd be best if you did that. Give us the minimal config that makes the error appear.
+Hard no from me, sorry.
+
+Our other webserver modules like `nginx` and `apache-httpd` don't have an `openFirewall` option either.
+
+I get why this has been structured and implemented as is.
+I just don't think this module needs even more options that simply repeat Caddyfile global options.  
+
+And finally, this is missing `udp/443` for `http3` which is enabled by default.
+
+Maybe the other `pkgs.caddy` maintainers see more need for this than me: @Br1ght0ne @techknowlogick

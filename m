@@ -1,27 +1,17 @@
-From: "ProjectInitiative" <ProjectInitiative@users.noreply.github.com>
+From: "humemm" <humemm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lsp-ai: init at 0.7.1
-Date: Fri, 27 Sep 2024 18:32:23 +0000
-Message-ID: <343184.rc1779004760@nixpkgs.nixlore.dev>
-In-Reply-To: <343184.rc1777975946@nixpkgs.nixlore.dev>
-References: <343184@nixpkgs.nixlore.dev> <343184.rc1777975946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] playwright-test 1.47.0 -> 1.47.2 plus update script
+Date: Fri, 27 Sep 2024 18:35:54 +0000
+Message-ID: <343383.c2379849345@nixpkgs.nixlore.dev>
+In-Reply-To: <343383@nixpkgs.nixlore.dev>
+References: <343383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343184#discussion_r1779004760
-X-GitHub-Login: ProjectInitiative
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343383#issuecomment-2379849345
+X-GitHub-Login: humemm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ls/lsp-ai/package.nix b/pkgs/by-name/ls/lsp-ai/package.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "lsp-ai";
-> +  version = "0.7.0";
-> +  src = fetchFromGitHub {
-> +    owner = "SilasMarvin";
-> +    repo = "lsp-ai";
-> +    rev = "release/v${version}";
+> @humemm the change doesn't handle a situation when playwright has new minor version in latest release, eg. python module uses driver version 1.47.0 and latest playwright is version 1.48.0, in this case the script must update playwright to 1.47.2 not 1.48.0
 
-@emilazy Your comment didn't come through before I posted my last two comments. That added context is super helpful. I think I have a much better understanding of the semantics of the task at hand. :)
+@kalekseev on this point I'm not sure if you saw my comment above. I tested this scenario by moving playwright-python back to 1.46.0 and keeping playwright on 1.47.2 and it worked just fine. I know you mentioned that there were a lot of new features introduced in 1.47.0 for python but the API is backwards compatible for minor versions. I just don't see a reason to complicate the logic in the update script and potentially introduce bugs for a problem that doesn't exist. As you mentioned in your comment earlier in addition to that Microsoft coordinates those larger releases so I don't think we risk running into a problem.

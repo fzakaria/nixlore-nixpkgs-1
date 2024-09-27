@@ -1,49 +1,130 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.cgal: init at 5.6.1.post202403291426
-Date: Fri, 27 Sep 2024 23:09:39 +0000
-Message-ID: <344966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.cgal: init at 5.6.1.post202403291426
+Date: Fri, 27 Sep 2024 23:09:40 +0000
+Message-ID: <344966.patch.fc958cc14689@nixpkgs.nixlore.dev>
+In-Reply-To: <344966@nixpkgs.nixlore.dev>
+References: <344966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344966/commits/fc958cc14689617075e777abaae0a87085dd07af
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-superseeds and closes https://github.com/NixOS/nixpkgs/pull/173278
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/cgal/default.nix           | 89 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 +
+ 2 files changed, 93 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cgal/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344966
-base-commit: 0b2660cea131aeeec440ce67c172fe4d94c08758
+diff --git a/pkgs/development/python-modules/cgal/default.nix b/pkgs/development/python-modules/cgal/default.nix
+new file mode 100644
+index 000000000000..e66d56879f1a
+--- /dev/null
++++ b/pkgs/development/python-modules/cgal/default.nix
+@@ -0,0 +1,89 @@
++{
++  lib,
++  stdenv,
++  python,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  boost,
++  cgal,
++  cmake,
++  gmp,
++  tbb,
++  LAStools,
++  eigen,
++  mpfr,
++  numpy,
++  swig,
++  zlib,
++  withLAS ? false, # unfree
++}:
++
++buildPythonPackage rec {
++  pname = "cgal";
++  version = "5.6.1.post202403291426";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "CGAL";
++    repo = "cgal-swig-bindings";
++    rev = "v${version}";
++    hash = "sha256-EcvS1TWL3uGCE1G8Lbfiu/AzifMdUSei+z91bzkiKes=";
++  };
++
++  dontUseCmakeConfigure = true;
++
++  build-system = [
++    setuptools
++    cmake
++    swig
++  ];
++
++  buildInputs =
++    [
++      cgal
++      gmp
++      mpfr
++      boost
++      zlib
++      tbb
++      eigen
++    ]
++    ++ lib.optionals withLAS [
++      LAStools
++    ];
++
++  dependencies = [
++    numpy
++  ];
++
++  pythonImportsCheck = [ "CGAL" ];
++
++  postFixup = lib.optionalString stdenv.hostPlatform.isElf ''
++    mv $out/${python.sitePackages}/{lib,CGAL/_lib}
++    for file in $out/${python.sitePackages}/CGAL/_*.so; do
++      patchelf "$file" --add-rpath $out/${python.sitePackages}/CGAL/_lib
++    done
++  '';
++
++  checkPhase = ''
++    runHook preCheck
++    (cd examples/python/
++      bash ./test.sh
++      cat error.txt
++      if grep -qi ' run error$' <error.txt; then
++        false
++      fi
++    )
++    runHook postCheck
++  '';
++
++  meta = {
++    description = "CGAL bindings using SWIG";
++    homepage = "https://github.com/CGAL/cgal-swig-bindings";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ pbsds ];
++    # error: no template named 'unary_function' in namespace 'boost::functional::detail'
++    broken = stdenv.hostPlatform.isDarwin;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a6db98bd998e..f3cc6f90e0ca 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2156,6 +2156,10 @@ self: super: with self; {
+ 
+   cftime = callPackage ../development/python-modules/cftime { };
+ 
++  cgal = callPackage ../development/python-modules/cgal {
++    inherit (pkgs) cgal;
++  };
++
+   cgen = callPackage ../development/python-modules/cgen { };
+ 
+   cgroup-utils = callPackage ../development/python-modules/cgroup-utils { };

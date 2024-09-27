@@ -1,15 +1,17 @@
-From: "mjoerg" <mjoerg@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skypeforlinux: 8.127.0.200 -> 8.128.0.207
-Date: Fri, 27 Sep 2024 14:56:18 +0000
-Message-ID: <342811.closed.1727448978@nixpkgs.nixlore.dev>
-In-Reply-To: <342811@nixpkgs.nixlore.dev>
-References: <342811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdataCloud: enable cloud support for darwin.
+Date: Fri, 27 Sep 2024 16:03:09 +0000
+Message-ID: <342708.r2334127007@nixpkgs.nixlore.dev>
+In-Reply-To: <342708@nixpkgs.nixlore.dev>
+References: <342708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342811
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342708#pullrequestreview-2334127007
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>

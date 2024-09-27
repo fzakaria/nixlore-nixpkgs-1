@@ -1,31 +1,35 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate.mate-notification-daemon: 1.28.0 -> 1.28.1
+Subject: [PATCH 1/1] jitsi-videobridge: 2.3-160-g97a1f15b -> 2.3-174-gd011ddf7
 Date: Fri, 27 Sep 2024 20:38:28 +0000
-Message-ID: <344897.rc1779130231@nixpkgs.nixlore.dev>
-In-Reply-To: <344897.patch.fffa3af2bcd8@nixpkgs.nixlore.dev>
-References: <344897@nixpkgs.nixlore.dev> <344897.patch.fffa3af2bcd8@nixpkgs.nixlore.dev>
+Message-ID: <344945.patch.1cdc18fbbfb0@nixpkgs.nixlore.dev>
+In-Reply-To: <344945@nixpkgs.nixlore.dev>
+References: <344945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344897#discussion_r1779130231
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344945/commits/1cdc18fbbfb05ad76df3c10dc8adddb9edbac210
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/mate/mate-notification-daemon/default.nix b/pkgs/desktops/mate/mate-notification-daemon/default.nix
-> @@ -18,11 +18,11 @@
-> [...]
->    pname = "mate-notification-daemon";
-> -  version = "1.28.0";
-> +  version = "1.28.1";
->  
->    src = fetchurl {
->      url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-> -    sha256 = "pDEDSOrYZsvLm0xGP00mXMapahp4KpQRoIsjvWXbsuA=";
-> +    sha256 = "//71U76hW+z/XtQNZOGMI9O2ScRZnMHrHoL3BTOFOzQ=";
+---
+ pkgs/servers/jitsi-videobridge/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-```suggestion
-    hash = "sha256-//71U76hW+z/XtQNZOGMI9O2ScRZnMHrHoL3BTOFOzQ=";
-```
-
-Nitpick
+diff --git a/pkgs/servers/jitsi-videobridge/default.nix b/pkgs/servers/jitsi-videobridge/default.nix
+index 7a78a1cf3eff..d0747167c780 100644
+--- a/pkgs/servers/jitsi-videobridge/default.nix
++++ b/pkgs/servers/jitsi-videobridge/default.nix
+@@ -2,10 +2,10 @@
+ 
+ let
+   pname = "jitsi-videobridge2";
+-  version = "2.3-160-g97a1f15b";
++  version = "2.3-174-gd011ddf7";
+   src = fetchurl {
+     url = "https://download.jitsi.org/stable/${pname}_${version}-1_all.deb";
+-    sha256 = "fxAmpsScNTwSrITZYE2dsKTlGqlMcAAf8RVixpmcqvI=";
++    sha256 = "qBI++Awoe2NlCedgxXmqm4zXR3fYekVCyXRBF/SirWk=";
+   };
+ in
+ stdenv.mkDerivation {

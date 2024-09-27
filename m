@@ -1,115 +1,57 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] luckybackup: refactor
-Date: Fri, 27 Sep 2024 19:59:28 +0000
-Message-ID: <344939.patch.a689118a3ff4@nixpkgs.nixlore.dev>
-In-Reply-To: <344939@nixpkgs.nixlore.dev>
-References: <344939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/ups: shutdown UPS at host shutdown
+Date: Fri, 27 Sep 2024 20:01:21 +0000
+Message-ID: <344940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344939/commits/a689118a3ff401667f3144f260764f5895b8f869
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344940
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- finalAttrs
-- split outputs
-- strictDeps
-- no nested with
----
- pkgs/by-name/lu/luckybackup/package.nix | 66 ++++++++++++++++++-------
- 1 file changed, 47 insertions(+), 19 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/lu/luckybackup/package.nix b/pkgs/by-name/lu/luckybackup/package.nix
-index 8f51f494b742..7fe889178cf7 100644
---- a/pkgs/by-name/lu/luckybackup/package.nix
-+++ b/pkgs/by-name/lu/luckybackup/package.nix
-@@ -1,31 +1,59 @@
--{ stdenv, lib, fetchurl
--, pkg-config, libtool, qt5
--, rsync, openssh
-+{
-+  lib,
-+  fetchurl,
-+  libtool,
-+  openssh,
-+  pkg-config,
-+  qt5,
-+  rsync,
-+  stdenv,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "luckybackup";
-   version = "0.5.0";
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/project/luckybackup/${version}/source/${pname}-${version}.tar.gz";
--    sha256 = "0nwjsk1j33pm8882jbj8h6nxn6n5ab9dxqpqkay65pfbhcjay0g8";
-+    url = "mirror://sourceforge/project/luckybackup/${finalAttrs.version}/source/luckybackup-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-6AGvJIPL3WK8mvji3tJSxRrbrYFILikQQvWOIcPUkls=";
-   };
- 
--  buildInputs = [ rsync openssh ];
-+  outputs = [
-+    "out"
-+    "doc"
-+    "man"
-+  ];
- 
--  nativeBuildInputs = [ pkg-config libtool qt5.qmake qt5.wrapQtAppsHook ];
-+  nativeBuildInputs = [
-+    libtool
-+    pkg-config
-+    qt5.qmake
-+    qt5.wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    rsync
-+    openssh
-+  ];
-+
-+  strictDeps = true;
- 
-   prePatch = ''
--    for File in luckybackup.pro menu/luckybackup-pkexec \
--        menu/luckybackup-su.desktop menu/luckybackup.desktop \
--        menu/net.luckybackup.su.policy src/functions.cpp \
--        src/global.cpp src/scheduleDialog.cpp; do
--      substituteInPlace $File --replace "/usr" "$out"
-+    for File in \
-+      luckybackup.pro \
-+      menu/luckybackup-pkexec \
-+      menu/luckybackup-su.desktop \
-+      menu/luckybackup.desktop \
-+      menu/net.luckybackup.su.policy \
-+      src/functions.cpp \
-+      src/global.cpp \
-+      src/scheduleDialog.cpp; do
-+        substituteInPlace $File --replace "/usr" "$out"
-     done
-   '';
- 
--  meta = with lib; {
-+  meta = {
-+    homepage = "https://luckybackup.sourceforge.net/";
-     description = "Powerful, fast and reliable backup & sync tool";
-     longDescription = ''
-       luckyBackup is an application for data back-up and synchronization
-@@ -36,9 +64,9 @@ stdenv.mkDerivation rec {
-       before proceeding in any data manipulation), reliable and fully
-       customizable.
-     '';
--    homepage = "https://luckybackup.sourceforge.net/";
--    license = licenses.gpl3;
--    maintainers = with maintainers; [ AndersonTorres ];
--    platforms = platforms.linux;
-+    license = lib.licenses.gpl3Plus;
-+    mainProgram = "luckybackup";
-+    maintainers = with lib.maintainers; [ AndersonTorres ];
-+    platforms = lib.platforms.linux;
-   };
--}
-+})
+Implement the missing bit of the NUT shutdown design[1]. This ensures
+that machines come back up automatically after a power outage. (Without
+this change they will only come back up if the UPS completely empties
+its battery.)
+
+[1] https://networkupstools.org/docs/user-manual.chunked/Configuration_notes.html#Shutdown_design
+
+Tested out-of-tree in NixOS 24.05. (This PR cannot be cherry-picked to
+release-24.05 / has conflicts.)
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/344940
+base-commit: e49f3574ab6123e87fb2a7ee4126dc7941f3a666

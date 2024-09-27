@@ -1,19 +1,28 @@
-From: "liyangau" <liyangau@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deck: 1.40.1 -> 1.40.2
-Date: Fri, 27 Sep 2024 11:16:48 +0000
-Message-ID: <344763.c2379040628@nixpkgs.nixlore.dev>
-In-Reply-To: <344763@nixpkgs.nixlore.dev>
-References: <344763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] spotube: add aarch64 support
+Date: Fri, 27 Sep 2024 11:20:43 +0000
+Message-ID: <344837.r2333474592@nixpkgs.nixlore.dev>
+In-Reply-To: <344837@nixpkgs.nixlore.dev>
+References: <344837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344763#issuecomment-2379040628
-X-GitHub-Login: liyangau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344837#pullrequestreview-2333474592
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My impression of the merge bot is to allow maintainers to quickly release/fix their packages.
-
-If it only works for `PRs created by r-ryantm`, the benefit of using the merge bot is quite limited.  Maintainers has no control when this bot creates the PR after all.
-
-Furthermore, I did not expect to wait so long for ofborg to complete all checks... it has been 8 hours and still in the queue...
+IMO it should be something like this, since it's easier to understand:
+```nix
+src =
+  if stdenv.isAarch64 then
+    fetchArtifact {
+      filename = "Spotube-linux-aarch64.deb";
+      hash = "sha256-s7wrt/7whAvaF0m15bxqhd6g8I7E+tRYLJYrHpTaiwc=";
+    }
+  else
+    fetchArtifact {
+      filename = "Spotube-linux-x86_64.deb";
+      hash = "sha256-R/yHXx29T/7NNc1L1AmevzXp1k98qnmvOEd3cfSlJuA=";
+    };
+```

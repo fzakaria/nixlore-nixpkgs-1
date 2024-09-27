@@ -1,42 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] assemblyscript: 0.27.29 -> 0.27.30
-Date: Fri, 27 Sep 2024 12:29:12 +0000
-Message-ID: <344867.patch.0590cc270c4f@nixpkgs.nixlore.dev>
-In-Reply-To: <344867@nixpkgs.nixlore.dev>
-References: <344867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Bump elmPackages
+Date: Fri, 27 Sep 2024 12:36:32 +0000
+Message-ID: <344866.c2379174425@nixpkgs.nixlore.dev>
+In-Reply-To: <344866@nixpkgs.nixlore.dev>
+References: <344866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344867/commits/0590cc270c4f09fa517d4e3fe9dfb409a1485ca8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344866#issuecomment-2379174425
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/assemblyscript/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**NOTE**: I'll try running it again! **EDIT:** Same result.
 
-diff --git a/pkgs/by-name/as/assemblyscript/package.nix b/pkgs/by-name/as/assemblyscript/package.nix
-index e2755c8dee54..cb0f0cd25948 100644
---- a/pkgs/by-name/as/assemblyscript/package.nix
-+++ b/pkgs/by-name/as/assemblyscript/package.nix
-@@ -5,16 +5,16 @@
- 
- buildNpmPackage rec {
-   pname = "assemblyscript";
--  version = "0.27.29";
-+  version = "0.27.30";
- 
-   src = fetchFromGitHub {
-     owner = "AssemblyScript";
-     repo = "assemblyscript";
-     rev = "v${version}";
--    hash = "sha256-Jhjq+kLRzDesTPHHonImCnuzt1Ay04n7+O9aK4knb5g=";
-+    hash = "sha256-dmtKXU1bu25AzqxBhC9sWulMek5gRVnD0FN0G0XGQxU=";
-   };
- 
--  npmDepsHash = "sha256-mWRQPQVprM+9SCYd8M7NMDtiwDjSH5cr4Xlr5VP9eHo=";
-+  npmDepsHash = "sha256-rj6tvevoDQQihTH+tYkrvhJRzynglG5roHHL7aZ6j+Y=";
- 
-   meta = with lib; {
-     homepage = "https://github.com/AssemblyScript/assemblyscript";
+Result of `nixpkgs-review pr 344866` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- elmPackages.elm-pages
+- elmPackages.elm-verify-examples
+
+  12 packages built:
+
+- elmPackages.create-elm-app
+- elmPackages.elm-analyse
+- elmPackages.elm-coverage
+- elmPackages.elm-doc-preview
+- elmPackages.elm-git-install
+- elmPackages.elm-graphql
+- elmPackages.elm-land
+- elmPackages.elm-language-server
+- elmPackages.elm-live
+- elmPackages.elm-review
+- elmPackages.elm-spa
+- elmPackages.elm-upgrade

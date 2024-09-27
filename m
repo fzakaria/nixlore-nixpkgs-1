@@ -1,19 +1,15 @@
-From: "derekcollison" <derekcollison@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nats-server: 2.10.20 -> 2.10.21
-Date: Fri, 27 Sep 2024 16:45:00 +0000
-Message-ID: <344777.r2334200080@nixpkgs.nixlore.dev>
-In-Reply-To: <344777@nixpkgs.nixlore.dev>
-References: <344777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maa-assistant-arknights: 5.6.1 -> 5.6.2
+Date: Fri, 27 Sep 2024 16:45:09 +0000
+Message-ID: <344861.c2379680804@nixpkgs.nixlore.dev>
+In-Reply-To: <344861@nixpkgs.nixlore.dev>
+References: <344861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344777#pullrequestreview-2334200080
-X-GitHub-Login: derekcollison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344861#issuecomment-2379680804
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: derekcollison <derekcollison@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

@@ -1,71 +1,49 @@
-From: "Angus Dippenaar" <angusdippenaar@gmail.com>
+From: "nbdd0121" <nbdd0121@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] klipper: add calibrate_shaper script as a binary
-Date: Fri, 27 Sep 2024 22:03:44 +0000
-Message-ID: <344956.patch.87cc7fefcc9c@nixpkgs.nixlore.dev>
-In-Reply-To: <344956@nixpkgs.nixlore.dev>
-References: <344956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] google-cloud-sdk: remove bundled python
+Date: Fri, 27 Sep 2024 22:04:56 +0000
+Message-ID: <344957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344956/commits/87cc7fefcc9ca91778c5e05cf1b3d84b923d15c8
-X-GitHub-Login: angaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344957
+X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/klipper/default.nix | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/servers/klipper/default.nix b/pkgs/servers/klipper/default.nix
-index 1bf78698a177..297cffb365ce 100644
---- a/pkgs/servers/klipper/default.nix
-+++ b/pkgs/servers/klipper/default.nix
-@@ -4,6 +4,7 @@
- , python3
- , unstableGitUpdater
- , makeWrapper
-+, writeShellScript
- }:
- 
- stdenv.mkDerivation rec {
-@@ -44,6 +45,18 @@ stdenv.mkDerivation rec {
-       --replace 'GCC_CMD = "gcc"' 'GCC_CMD = "${stdenv.cc.targetPrefix}cc"'
-   '';
- 
-+  pythonInterpreter =
-+    (python3.withPackages (
-+      p: with p; [
-+        numpy
-+        matplotlib
-+      ]
-+    )).interpreter;
-+
-+  pythonScriptWrapper = writeShellScript pname ''
-+    ${pythonInterpreter} "@out@/lib/scripts/@script@" "$@"
-+  '';
-+
-   # NB: We don't move the main entry point into `/bin`, or even symlink it,
-   # because it uses relative paths to find necessary modules. We could wrap but
-   # this is used 99% of the time as a service, so it's not worth the effort.
-@@ -56,6 +69,8 @@ stdenv.mkDerivation rec {
-     # under `klipper_path`
-     cp -r $src/docs $out/lib/docs
-     cp -r $src/config $out/lib/config
-+    cp -r $src/scripts $out/lib/scripts
-+    cp -r $src/klippy $out/lib/klippy
- 
-     # Add version information. For the normal procedure see https://www.klipper3d.org/Packaging.html#versioning
-     # This is done like this because scripts/make_version.py is not available when sourceRoot is set to "${src.name}/klippy"
-@@ -64,6 +79,12 @@ stdenv.mkDerivation rec {
-     mkdir -p $out/bin
-     chmod 755 $out/lib/klipper/klippy.py
-     makeWrapper $out/lib/klipper/klippy.py $out/bin/klippy --chdir $out/lib/klipper
-+
-+    substitute "$pythonScriptWrapper" "$out/bin/klipper-calibrate-shaper" \
-+      --subst-var "out" \
-+      --subst-var-by "script" "calibrate_shaper.py"
-+    chmod 755 "$out/bin/klipper-calibrate-shaper"
-+
-     runHook postInstall
-   '';
- 
+It seems that the bundled python location has changed. This reduces ~500M size.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/344957
+base-commit: afeab53357a5f13d89623a930e270f8dbe1732af

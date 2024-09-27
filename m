@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bbenne10" <bbenne10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.llama-index-core: use nltk-data from nix package
-Date: Tue, 24 Sep 2024 19:33:23 +0000
-Message-ID: <337347.merged.1727206403@nixpkgs.nixlore.dev>
-In-Reply-To: <337347@nixpkgs.nixlore.dev>
-References: <337347@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ruby3.1-grpc-1.56.2
+Date: Fri, 27 Sep 2024 13:24:50 +0000
+Message-ID: <337110.c2379280627@nixpkgs.nixlore.dev>
+In-Reply-To: <337110@nixpkgs.nixlore.dev>
+References: <337110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337347
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337110#issuecomment-2379280627
+X-GitHub-Login: bbenne10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2450bc7d10ecd7e436b7bd31badd191ff7afbcbf.
+This is also an issue on x86-64 Darwin. The problem is in building gprc < 1.60 with clang >= 16. I think a patch to change the pinned version of rb-grpc would fix the problem?

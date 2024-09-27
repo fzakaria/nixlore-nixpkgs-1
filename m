@@ -1,17 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nixos-containers: partially revert aa4570ca05
-Date: Fri, 27 Sep 2024 07:38:40 +0000
-Message-ID: <344822.c2378615459@nixpkgs.nixlore.dev>
-In-Reply-To: <344822@nixpkgs.nixlore.dev>
-References: <344822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mbedtls: make `-Wno-error conditional` on gcc version
+Date: Fri, 27 Sep 2024 07:42:06 +0000
+Message-ID: <344753.merged.1727422926@nixpkgs.nixlore.dev>
+In-Reply-To: <344753@nixpkgs.nixlore.dev>
+References: <344753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344822#issuecomment-2378615459
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344753
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shit, sorry about that. Thanks for fixing this.
-
-I will see how to fix it properly then.
+Merged into staging-next as afa5c5e8fc137575bfdc2d049979e6a36ebe081e.

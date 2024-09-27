@@ -1,73 +1,72 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python312Packages.async-stagger: 0.3.1 -> 0.4.0.post1
-Date: Fri, 27 Sep 2024 14:02:25 +0000
-Message-ID: <344884.patch.be9c69adbf31@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python312Packages.ircstates: 0.12.1 -> 0.13.0
+Date: Fri, 27 Sep 2024 14:02:26 +0000
+Message-ID: <344884.patch.e69ddddccabb@nixpkgs.nixlore.dev>
 In-Reply-To: <344884@nixpkgs.nixlore.dev>
 References: <344884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344884/commits/be9c69adbf3124994eaf5317d64a5a4e19fbfcf7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344884/commits/e69ddddccabb47298ab9845272044e7b8a243594
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/twisteroidambassador/async_stagger/compare/v0.3.1...v0.4.0.post1
+https://github.com/jesopo/ircstates/compare/v0.12.1...v0.13.0
 ---
- .../python-modules/async-stagger/default.nix  | 24 +++++++++++--------
- 1 file changed, 14 insertions(+), 10 deletions(-)
+ .../python-modules/ircstates/default.nix      | 24 +++++++++----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/async-stagger/default.nix b/pkgs/development/python-modules/async-stagger/default.nix
-index 51c18ed36773..27bf138c375a 100644
---- a/pkgs/development/python-modules/async-stagger/default.nix
-+++ b/pkgs/development/python-modules/async-stagger/default.nix
-@@ -1,8 +1,9 @@
- {
+diff --git a/pkgs/development/python-modules/ircstates/default.nix b/pkgs/development/python-modules/ircstates/default.nix
+index ab28fb911aa3..3efe469fe093 100644
+--- a/pkgs/development/python-modules/ircstates/default.nix
++++ b/pkgs/development/python-modules/ircstates/default.nix
+@@ -2,36 +2,36 @@
    lib,
    buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-   pythonOlder,
+   fetchFromGitHub,
+-  pythonOlder,
 +  setuptools,
-   pytestCheckHook,
-   pytest-asyncio,
-   pytest-mock,
-@@ -10,17 +11,20 @@
+   irctokens,
+   pendulum,
+   freezegun,
+-  python,
++  unittestCheckHook,
+ }:
  
  buildPythonPackage rec {
-   pname = "async-stagger";
--  version = "0.3.1";
+   pname = "ircstates";
+-  version = "0.12.1";
 -  format = "setuptools";
-+  version = "0.4.0.post1";
+-  disabled = pythonOlder "3.6"; # f-strings
++  version = "0.13.0";
 +  pyproject = true;
  
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.11";
- 
--  src = fetchPypi {
--    pname = "async_stagger";
--    inherit version;
--    hash = "sha256-qp81fp79J36aUWqUvegSStXkZ+m8Zcn62qrJjpVqQ9Y=";
-+  src = fetchFromGitHub {
-+    owner = "twisteroidambassador";
-+    repo = "async_stagger";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-uJohc3EsAKevqT0J+N0Cqop3xy0PCM5jsP6YYtx+HuQ=";
+   src = fetchFromGitHub {
+     owner = "jesopo";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-F9yOY3YBacyoUzNTvPs7pxp6yNx08tiq1jWQKhGiagc=";
++    hash = "sha256-Mq9aOj6PXzPjaz3ofoPcAbur59oUWffmEg8aHt0v+0Q=";
    };
  
+-  propagatedBuildInputs = [
 +  build-system = [ setuptools ];
 +
-   nativeCheckInputs = [
-     pytestCheckHook
-     pytest-asyncio
-@@ -28,8 +32,8 @@ buildPythonPackage rec {
++  dependencies = [
+     irctokens
+     pendulum
    ];
  
-   disabledTests = [
--    # RuntimeError: Logic bug in...
--    "test_stagger_coro_gen"
-+    # "OSError: [Errno 0] fileno not supported" during teardown
-+    "test_create_connected_sock_normal"
-   ];
+-  nativeCheckInputs = [ freezegun ];
+-
+-  checkPhase = ''
+-    ${python.interpreter} -m unittest test
+-  '';
++  nativeCheckInputs = [
++    freezegun
++    unittestCheckHook
++  ];
  
-   pythonImportsCheck = [ "async_stagger" ];
+   pythonImportsCheck = [ "ircstates" ];
+ 

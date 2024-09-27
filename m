@@ -1,15 +1,19 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] python312Packages.web3: 6.5.0 -> 7.2.0
-Date: Fri, 27 Sep 2024 01:47:34 +0000
-Message-ID: <342749.c2378245373@nixpkgs.nixlore.dev>
-In-Reply-To: <342749@nixpkgs.nixlore.dev>
-References: <342749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdataCloud: enable cloud support for darwin.
+Date: Fri, 27 Sep 2024 02:56:48 +0000
+Message-ID: <342708.r2332661424@nixpkgs.nixlore.dev>
+In-Reply-To: <342708@nixpkgs.nixlore.dev>
+References: <342708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342749#issuecomment-2378245373
-X-GitHub-Login: FlorianFranzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342708#pullrequestreview-2332661424
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda Added all the requested changes. Not sure about the "package prefix" as these are not just python 3.12. specific. Is it just `python3Packages` in that case?
+Changes requested.
+
+Drop the merge commit and instead rebase to keep the history clean.
+
+Found the reason why it used to be disabled https://github.com/NixOS/nixpkgs/pull/123709#issuecomment-846107376 and as long as it builds its fixed

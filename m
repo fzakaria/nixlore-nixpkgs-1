@@ -1,23 +1,54 @@
-From: "mjoerg" <mjoerg@users.noreply.github.com>
+From: "pabloaul" <pabloaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] skypeforlinux: 8.127.0.200 -> 8.129.0.201
-Date: Fri, 27 Sep 2024 16:07:26 +0000
-Message-ID: <344903.r2334135494@nixpkgs.nixlore.dev>
-In-Reply-To: <344903@nixpkgs.nixlore.dev>
-References: <344903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] wireshark: 4.2.6 -> 4.4.2
+Date: Fri, 27 Sep 2024 16:12:20 +0000
+Message-ID: <344914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344903#pullrequestreview-2334135494
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344914
+X-GitHub-Login: pabloaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Description of changes
+- wireshark:
+  - 4.2.6 -> 4.4.2
+  - updated git patch offsets
+  - lua implicit 5.2 -> explicit 5.4
+  - zlib -> zlib-ng
+- pyshark: add https://github.com/KimiNewt/pyshark/pull/670 as a patch (thank you for finding this fpletz)
+- credslayer: mark as broken due to failing tests on wireshark 4.4
 
-Result of `nixpkgs-review pr 344903` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Things done
 
-  1 package built:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- skypeforlinux
+---
 
-Reviewed-by: mjoerg <mjoerg@users.noreply.github.com>
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/344914
+base-commit: 8ad72fe6962ef77520833dc2a03eb2580cf7fc77

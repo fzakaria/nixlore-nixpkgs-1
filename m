@@ -1,17 +1,36 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "MarkusZoppelt" <MarkusZoppelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefly III: fails while upgrading the system in firefly-iii-maintenance.sh
-Date: Fri, 27 Sep 2024 07:25:06 +0000
-Message-ID: <344821.c2378590595@nixpkgs.nixlore.dev>
-In-Reply-To: <344821@nixpkgs.nixlore.dev>
-References: <344821@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_go_1.22_=E2=86=92_1.23?=
+Date: Fri, 27 Sep 2024 07:25:29 +0000
+Message-ID: <344827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344821#issuecomment-2378590595
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344827
+X-GitHub-Login: MarkusZoppelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So `/nix/store/86r39ckr1y52v7zs2ikcf6l2knr7xasy-firefly-iii-6.1.19/artisan cache:clear` is supposed to do that. In fact, if you run the command, `config.php` should disappear. I do not know why it sometimes fails. If we get another bug report on this same issue sometime again, I'll make the change.
+- Package name: go
+- Latest released version: go 1.23.1
 
-Also, were you upgrading to 6.1.19 from something like 6.1.15? I remember I moved the cache clear command to the very top around that time.
+- Current version on the unstable channel: 1.22.7
+- Current version on the stable/release channel: 1.22.6
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@kalbasit @Mic92 @zowoq @qbit @mfrw
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/344827

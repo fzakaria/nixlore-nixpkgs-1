@@ -1,13 +1,13 @@
-From: "ProjectInitiative" <ProjectInitiative@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lsp-ai: init at 0.7.1
-Date: Fri, 27 Sep 2024 12:26:34 +0000
-Message-ID: <343184.rc1778537010@nixpkgs.nixlore.dev>
-In-Reply-To: <343184.rc1777978401@nixpkgs.nixlore.dev>
-References: <343184@nixpkgs.nixlore.dev> <343184.rc1777978401@nixpkgs.nixlore.dev>
+Date: Fri, 27 Sep 2024 12:28:23 +0000
+Message-ID: <343184.rc1778539316@nixpkgs.nixlore.dev>
+In-Reply-To: <343184.rc1777975946@nixpkgs.nixlore.dev>
+References: <343184@nixpkgs.nixlore.dev> <343184.rc1777975946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343184#discussion_r1778537010
-X-GitHub-Login: ProjectInitiative
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343184#discussion_r1778539316
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ls/lsp-ai/package.nix b/pkgs/by-name/ls/lsp-ai/package.nix
 > @@ -0,0 +1,82 @@
 > [...]
-> +    pkg-config
-> +    cmake
-> +    perl
-> +  ];
-> +  buildInputs = [
-> +    openssl
-> +    zlib
-> +  ] ++ lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.SystemConfiguration ];
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "lsp-ai";
+> +  version = "0.7.0";
+> +  src = fetchFromGitHub {
+> +    owner = "SilasMarvin";
+> +    repo = "lsp-ai";
+> +    rev = "release/v${version}";
 
-Implemented both suggestions.
+We should keep the source stable to make sure reducibility. In other words, we should always use a tag instead of a branch.

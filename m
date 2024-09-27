@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "HVinther" <HVinther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice: add zh-TW locale
-Date: Fri, 27 Sep 2024 08:27:44 +0000
-Message-ID: <344294.c2378735547@nixpkgs.nixlore.dev>
-In-Reply-To: <344294@nixpkgs.nixlore.dev>
-References: <344294@nixpkgs.nixlore.dev>
+Subject: Re: Errors when loading RCDT provided by rPackages.RCDT
+Date: Fri, 27 Sep 2024 08:29:10 +0000
+Message-ID: <344213.c2378738294@nixpkgs.nixlore.dev>
+In-Reply-To: <344213@nixpkgs.nixlore.dev>
+References: <344213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344294#issuecomment-2378735547
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344213#issuecomment-2378738294
+X-GitHub-Login: HVinther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not a bug, it's been intentional — as locales have been seen as large even in terms of the LibreOffice package size, we added the specific ones someone PR'd for personal interest. What's the size situation now (I fell into the pattern and stopped tracking the size impact)?
+I've now also removed R and all R-packages from my host system. Now when I call .libPaths() from a nix-shell R session only nix/store paths are returned wether from a rix written expression or from a temporary shell. In both cases the graphics issue persists. Ie. either rgl fails to connect to an X11 display if the shell is pure and the XAUTHORITY is unkeept or there is a seqfault on load.

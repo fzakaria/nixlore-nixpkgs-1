@@ -1,24 +1,23 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gamemode scripts are not merged
-Date: Fri, 27 Sep 2024 20:44:57 +0000
-Message-ID: <343575.c2380026904@nixpkgs.nixlore.dev>
-In-Reply-To: <343575@nixpkgs.nixlore.dev>
-References: <343575@nixpkgs.nixlore.dev>
+Subject: Re: paperless-ngx file permissions seem to be wrong
+Date: Fri, 27 Sep 2024 20:53:37 +0000
+Message-ID: <343961.c2380046099@nixpkgs.nixlore.dev>
+In-Reply-To: <343961@nixpkgs.nixlore.dev>
+References: <343961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343575#issuecomment-2380026904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343961#issuecomment-2380046099
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huh, this is an interesting case because the module uses an RFC42 `settings` option with `inherit (pkgs.formats.ini { }) type`.
+Do you have `consumptionDir = true;`? I think there's a bug here that it doesn't use the defaults with the user and group config:
 
-It'd then be the responsibility of the format to specify how attributes should be merged but it doesn't which makes sense as there isn't a generic defined way to merge any conflicting string values in the INI format.
+https://github.com/NixOS/nixpkgs/blob/3913c72204235cebbc151a875250b96df485ea60/nixos/modules/services/misc/paperless.nix#L249
 
-RFC42 doesn't cover this case AFAICT. Perhaps @infinisil could weigh in on this.
+Although it probably doesn't matter since it's world readable anyways but it should still be fixed.
 
-I guess the correct course of action would be to explicitly define options for these settings with types that do merging?  
-Or perhaps you could do something with `listToValue` here; making it so that a list of lines would be concatenated into a script running each in order?  
+The `index` dir I don't know who creates it or what it's used for. We are not creating it AFAICT which is interesting as everything in that dir should be ran as the paperless user and the parent dir should be owned by paperless too. Could you confirm the latter? It's not shown in your snippet.
 
-@MithicSpirit how would upstream expect you to declare running multiple commands in their INI file?
+What are the paths that it gets the permissions error on?

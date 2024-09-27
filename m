@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grim: adopt and refactor
-Date: Fri, 27 Sep 2024 18:18:26 +0000
-Message-ID: <342840.merged.1727461106@nixpkgs.nixlore.dev>
-In-Reply-To: <342840@nixpkgs.nixlore.dev>
-References: <342840@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Pyinstaller
+Date: Fri, 27 Sep 2024 18:40:59 +0000
+Message-ID: <342931.c2379856831@nixpkgs.nixlore.dev>
+In-Reply-To: <342931@nixpkgs.nixlore.dev>
+References: <342931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342840
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342931#issuecomment-2379856831
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c362e9e298601e5b64971aa4764923a9df5e9b25.
+@h7x4 Macholib is now in a pr: https://github.com/NixOS/nixpkgs/pull/344926

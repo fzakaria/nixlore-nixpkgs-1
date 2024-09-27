@@ -1,15 +1,21 @@
-From: "kraanzu" <kraanzu@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add `kraanzu` to maintainers-list
-Date: Fri, 27 Sep 2024 04:07:49 +0000
-Message-ID: <344557.c2378361170@nixpkgs.nixlore.dev>
-In-Reply-To: <344557@nixpkgs.nixlore.dev>
-References: <344557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deck: 1.40.1 -> 1.40.2
+Date: Fri, 27 Sep 2024 04:12:41 +0000
+Message-ID: <344763.c2378365240@nixpkgs.nixlore.dev>
+In-Reply-To: <344763@nixpkgs.nixlore.dev>
+References: <344763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344557#issuecomment-2378361170
-X-GitHub-Login: kraanzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344763#issuecomment-2378365240
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-done!
+Result of `nixpkgs-review pr 344763` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- deck
+
+Built & launched executable.

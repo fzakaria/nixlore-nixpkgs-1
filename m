@@ -1,37 +1,38 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] php83: 8.3.11 -> 8.3.12
-Date: Fri, 27 Sep 2024 19:36:48 +0000
-Message-ID: <344937.patch.bb8164e2620a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Revert "php82Extensions.soap: fix tests"
+Date: Fri, 27 Sep 2024 19:36:49 +0000
+Message-ID: <344937.patch.5c8b1b25bf33@nixpkgs.nixlore.dev>
 In-Reply-To: <344937@nixpkgs.nixlore.dev>
 References: <344937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344937/commits/bb8164e2620ab83e4dbff753107be1af7c66d923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344937/commits/5c8b1b25bf33171b2cbd08dd248652049e802ae5
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2024-8927, CVE-2024-9026 and CVE-2024-8925.
+This reverts commit bc9dacde24956f300faaa7a7cecc57ff4ff0cb77.
 
-Changes:
-https://www.php.net/ChangeLog-8.php#8.3.12
+Patch is now upstream.
 ---
- pkgs/development/interpreters/php/8.3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/php-packages.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/development/interpreters/php/8.3.nix b/pkgs/development/interpreters/php/8.3.nix
-index bb314d4e854d..cc7d87038a7d 100644
---- a/pkgs/development/interpreters/php/8.3.nix
-+++ b/pkgs/development/interpreters/php/8.3.nix
-@@ -2,8 +2,8 @@
- 
- let
-   base = callPackage ./generic.nix (_args // {
--    version = "8.3.11";
--    hash = "sha256-ZkDiRVCAqJrcQdTle7BPjCv7fuxif+GZr5c7/zTX8O4=";
-+    version = "8.3.12";
-+    hash = "sha256-gHYzSWzNs3CokFRY24K9ZzZumKbVlyiRS3l7h+nK7L8=";
-   });
- in
- base.withExtensions ({ all, ... }: with all; ([
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 8710dd6d977d..b4fa04978ace 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -705,12 +705,6 @@ in {
+               url = "https://github.com/php/php-src/commit/4fe821311cafb18ca8bdf20b9d796c48a13ba552.diff?full_index=1";
+               hash = "sha256-YC3I0BQi3o3+VmRu/UqpqPpaSC+ekPqzbORTHftbPvY=";
+             })
+-          ] ++ lib.optionals (lib.versions.majorMinor php.version == "8.2") [
+-            # Fix test 'bug55639.phpt'
+-            (fetchpatch {
+-              url = "https://github.com/php/php-src/commit/1b52ecd78ad1a211a4a9db65975df34d2539125b.patch";
+-              hash = "sha256-LVk9sfwl5D+rHzyYjfV4pAuhBjSPXj1WjTfnrzBJXhY";
+-            })
+           ] ++ lib.optionals (lib.versions.majorMinor php.version == "8.3" && lib.versionOlder php.version "8.3.10") [
+             (fetchpatch {
+               url = "https://github.com/php/php-src/commit/ecf0bb0fd12132d853969c5e9a212e5f627f2da2.diff?full_index=1";

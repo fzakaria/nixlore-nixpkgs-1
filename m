@@ -1,15 +1,17 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: messages about fd8 and fd9 leaking during stage 1
-Date: Fri, 27 Sep 2024 15:08:48 +0000
-Message-ID: <342082.c2379499947@nixpkgs.nixlore.dev>
-In-Reply-To: <342082@nixpkgs.nixlore.dev>
-References: <342082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shadow: add passthru.binlore for passwd
+Date: Fri, 27 Sep 2024 15:52:16 +0000
+Message-ID: <342536.r2334105631@nixpkgs.nixlore.dev>
+In-Reply-To: <342536@nixpkgs.nixlore.dev>
+References: <342536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342082#issuecomment-2379499947
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342536#pullrequestreview-2334105631
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also getting this message. I don't use LVM, but I do use device-mapper for LUKS. I can still boot.
+Approved.
+
+Reviewed-by: abathur <abathur@users.noreply.github.com>

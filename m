@@ -1,148 +1,49 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pagefind: use available port, fmt, remove with lib
-Date: Fri, 27 Sep 2024 21:28:49 +0000
-Message-ID: <344950.patch.0a35428c2ee6@nixpkgs.nixlore.dev>
-In-Reply-To: <344950@nixpkgs.nixlore.dev>
-References: <344950@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uwsgi: 2.0.26 -> 2.0.27
+Date: Fri, 27 Sep 2024 21:35:02 +0000
+Message-ID: <344951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344950/commits/0a35428c2ee657265aa1ba198664296eded41176
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344951
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
-Co-authored-by: pbsds <pbsds@hotmail.com>
----
- pkgs/applications/misc/pagefind/default.nix | 84 ++++++++++++---------
- 1 file changed, 48 insertions(+), 36 deletions(-)
+https://github.com/unbit/uwsgi/compare/2.0.26...2.0.27
 
-diff --git a/pkgs/applications/misc/pagefind/default.nix b/pkgs/applications/misc/pagefind/default.nix
-index fce13d526eff..9b616010dc30 100644
---- a/pkgs/applications/misc/pagefind/default.nix
-+++ b/pkgs/applications/misc/pagefind/default.nix
-@@ -1,17 +1,19 @@
--{ lib
--, stdenv
--, rustPlatform
--, fetchFromGitHub
--, fetchNpmDeps
--, fetchurl
--, httplz
--, npmHooks
--, binaryen
--, gzip
--, nodejs
--, rustc
--, wasm-bindgen-cli
--, wasm-pack
-+{
-+  lib,
-+  stdenv,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  fetchNpmDeps,
-+  fetchurl,
-+  httplz,
-+  binaryen,
-+  gzip,
-+  nodejs,
-+  npmHooks,
-+  python3,
-+  rustc,
-+  wasm-bindgen-cli,
-+  wasm-pack,
- }:
- 
- let
-@@ -86,10 +88,22 @@ rustPlatform.buildRustPackage rec {
-       cd $cargoDepsCopy/lindera-unidic
-       oldHash=$(sha256sum build.rs | cut -d " " -f 1)
- 
-+      # serve lindera-unidic on localhost vacant port
-+      httplz_port="${
-+        if stdenv.buildPlatform.isDarwin then
-+          ''$(python -c 'import socket; s=socket.socket(); s.bind(("", 0)); print(s.getsockname()[1]); s.close()')''
-+        else
-+          "34567"
-+      }"
-+      mkdir .lindera-http-plz
-+      ln -s ${lindera-unidic-src} .lindera-http-plz/unidic-mecab-2.1.2.tar.gz
-+      httplz --port "$httplz_port" -- .lindera-http-plz/ &
-+      echo $! >$TMPDIR/.httplz_pid
-+
-       # file:// does not work
-       substituteInPlace build.rs --replace-fail \
-           "https://dlwqk3ibdg1xh.cloudfront.net/unidic-mecab-2.1.2.tar.gz" \
--          "http://localhost:34567/unidic-mecab-2.1.2.tar.gz"
-+          "http://localhost:$httplz_port/unidic-mecab-2.1.2.tar.gz"
- 
-       newHash=$(sha256sum build.rs | cut -d " " -f 1)
-       substituteInPlace .cargo-checksum.json --replace-fail $oldHash $newHash
-@@ -98,28 +112,26 @@ rustPlatform.buildRustPackage rec {
- 
-   __darwinAllowLocalNetworking = true;
- 
--  nativeBuildInputs = [
--    binaryen
--    gzip
--    nodejs
--    rustc
--    rustc.llvmPackages.lld
--    wasm-bindgen-92
--    wasm-pack
--    httplz
--  ];
-+  nativeBuildInputs =
-+    [
-+      binaryen
-+      gzip
-+      nodejs
-+      rustc
-+      rustc.llvmPackages.lld
-+      wasm-bindgen-92
-+      wasm-pack
-+      httplz
-+    ]
-+    ++ lib.optionals stdenv.isDarwin [
-+      python3
-+    ];
- 
-   # build wasm and js assets
-   # based on "test-and-build" in https://github.com/CloudCannon/pagefind/blob/main/.github/workflows/release.yml
-   preBuild = ''
-     export HOME=$(mktemp -d)
- 
--    # serve lindera-unidic on localhost
--    mkdir .lindera-http-plz
--    ln -s ${lindera-unidic-src} .lindera-http-plz/unidic-mecab-2.1.2.tar.gz
--    httplz --port 34567 -- .lindera-http-plz/ &
--    httplz_pid=$!
--
-     echo entering pagefind_web_js...
-     (
-       cd pagefind_web_js
-@@ -147,17 +159,17 @@ rustPlatform.buildRustPackage rec {
- 
-   # the file is also fetched during checkPhase
-   preInstall = ''
--    kill ${lib.optionalString stdenv.hostPlatform.isDarwin "-9"} $httplz_pid
-+    kill ${lib.optionalString stdenv.hostPlatform.isDarwin "-9"} $(cat $TMPDIR/.httplz_pid)
-   '';
- 
-   buildFeatures = [ "extended" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Generate low-bandwidth search index for your static website";
-     homepage = "https://pagefind.app/";
--    license = licenses.mit;
--    maintainers = with maintainers; [ pbsds ];
--    platforms = platforms.unix;
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ pbsds ];
-+    platforms = lib.platforms.unix;
-     mainProgram = "pagefind";
-   };
- }
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/344951
+base-commit: 76441cbed430167c9a3e80b726256c760f608a1c

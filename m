@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pypdf: 4.3.1 -> 5.0.0
-Date: Fri, 27 Sep 2024 12:20:44 +0000
-Message-ID: <343968.merged.1727439644@nixpkgs.nixlore.dev>
-In-Reply-To: <343968@nixpkgs.nixlore.dev>
-References: <343968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.tifffile: 2024.6.18 -> 2024.9.20
+Date: Fri, 27 Sep 2024 13:52:56 +0000
+Message-ID: <343710.rc1778668546@nixpkgs.nixlore.dev>
+In-Reply-To: <343710.rc1777341515@nixpkgs.nixlore.dev>
+References: <343710@nixpkgs.nixlore.dev> <343710.rc1777341515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343968
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343710#discussion_r1778668546
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into pretix-2024.9.0 as dc2544066b0f47a3b3fc53aae4381d4730255a69.
+> diff --git a/pkgs/development/python-modules/mmengine/default.nix b/pkgs/development/python-modules/mmengine/default.nix
+
+Thanks for the fix.

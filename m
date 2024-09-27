@@ -1,47 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mirkolenz" <mirkolenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] outline: 0.79.0 -> 0.80.2
-Date: Fri, 27 Sep 2024 06:18:38 +0000
-Message-ID: <344820.patch.01525c4d9795@nixpkgs.nixlore.dev>
-In-Reply-To: <344820@nixpkgs.nixlore.dev>
-References: <344820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/caddy: add options for ports and openFirewall
+Date: Fri, 27 Sep 2024 06:22:22 +0000
+Message-ID: <344586.c2378489367@nixpkgs.nixlore.dev>
+In-Reply-To: <344586@nixpkgs.nixlore.dev>
+References: <344586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344820/commits/01525c4d9795e4f036f296163fe3aed834c91b6d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344586#issuecomment-2378489367
+X-GitHub-Login: mirkolenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/outline/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Thanks for having a look @drupol
 
-diff --git a/pkgs/servers/web-apps/outline/default.nix b/pkgs/servers/web-apps/outline/default.nix
-index 872a87674793..721df17cf193 100644
---- a/pkgs/servers/web-apps/outline/default.nix
-+++ b/pkgs/servers/web-apps/outline/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "outline";
--  version = "0.79.0";
-+  version = "0.80.2";
- 
-   src = fetchFromGitHub {
-     owner = "outline";
-     repo = "outline";
-     rev = "v${version}";
--    hash = "sha256-uu0HlQ3LaVBjSharROKv+mS8/qONV5qND/5kMTsaGeQ=";
-+    hash = "sha256-kmi6H2vdzg7ftUOrzs2b5e9n1bSFHiQ0wk6Q6T/lDdk=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper prefetch-yarn-deps fixup-yarn-lock ];
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = "${src}/yarn.lock";
--    hash = "sha256-S2vKYVIFsSlPqFbpLhBH9S43Invo3hsNLvfLX98922Y=";
-+    hash = "sha256-Ibgn/J2OCP2F0hbPQi35uGAOfoZ2D5HD/E85oOTr6G0=";
-   };
- 
-   configurePhase = ''
+I agree that my solution was not ideal for people that used custom http/https ports. I just pushed a new revision of my change and added two new options for setting the ports used by caddy. I split them up in separate commits for better traceability.
+
+W.r.t. the option of disabling http traffic entirely: caddy by default uses the http port to forward to https (https://caddyserver.com/docs/automatic-https#effects). There also does not exist an option to disable the http port globally, one must disable automatic redirects to achieve this. So I think it should be safe to set the port globally.
+
+However, this could be considered a breaking change: What if someone already extended the global settings of caddy with custom ports. By using types.lines, they would be merged, but I am not sure how caddy handles duplicate settings.
+
+Therefore, I marked this PR as draft to prevent accidental merges before we have some clarity on this point.

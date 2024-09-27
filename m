@@ -1,17 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: fix build error with llvm
-Date: Mon, 23 Sep 2024 19:48:36 +0000
-Message-ID: <330048.c2369228995@nixpkgs.nixlore.dev>
-In-Reply-To: <330048@nixpkgs.nixlore.dev>
-References: <330048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] matrix-gtk-theme: init at 0-unstable-2024-07-22
+Date: Fri, 27 Sep 2024 18:51:14 +0000
+Message-ID: <329678.merged.1727463074@nixpkgs.nixlore.dev>
+In-Reply-To: <329678@nixpkgs.nixlore.dev>
+References: <329678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330048#issuecomment-2369228995
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329678
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe our linker wrapper needs to be smarted about when it sets --dynamic-linker? Hopefully there's _something_ in the flags that would indicate this isn't the sort of thing that should have a dynamic linker set?
-
-Probably, we should check for something which indicates a freestanding or freestanding like environment. `NIX_LOG` will probably help here.
+Merged into release-24.05 as fdb8f5f95dc7a85a1c2bb034cfa69397969f2fe8.

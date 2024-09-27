@@ -1,17 +1,17 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: home-assistant: Setup failed for dependencies: ['map']
-Date: Thu, 26 Sep 2024 23:35:42 +0000
-Message-ID: <342726.c2378120471@nixpkgs.nixlore.dev>
-In-Reply-To: <342726@nixpkgs.nixlore.dev>
-References: <342726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python312Packages.web3: 6.5.0 -> 7.2.0
+Date: Fri, 27 Sep 2024 00:18:14 +0000
+Message-ID: <342749.rc1777869951@nixpkgs.nixlore.dev>
+In-Reply-To: <342749.rc1768101983@nixpkgs.nixlore.dev>
+References: <342749@nixpkgs.nixlore.dev> <342749.rc1768101983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342726#issuecomment-2378120471
-X-GitHub-Login: luochen1990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342749#discussion_r1777869951
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Fixed this by deleting the existing Map dashboard and restarting HomeAssistant.
+> diff --git a/pkgs/development/python-modules/ckzg/default.nix b/pkgs/development/python-modules/ckzg/default.nix
 
-@AndreasBVB Could you please tell me the specific path to delete? Because I'm basically starting from a fresh installation (even though I did install it once before) and encountering this error
+I could not find one.

@@ -1,39 +1,44 @@
 From: "alfarel" <alfarelcynthesis@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] keyd: 2.4.3 -> 2.5.0
-Date: Fri, 27 Sep 2024 15:49:53 +0000
-Message-ID: <344912.patch.3426e32d7788@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] keyd: update deprecated --replace
+Date: Fri, 27 Sep 2024 15:49:54 +0000
+Message-ID: <344912.patch.06ad66b367c8@nixpkgs.nixlore.dev>
 In-Reply-To: <344912@nixpkgs.nixlore.dev>
 References: <344912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344912/commits/3426e32d7788bdfbc409a65694e157b2f5d5ad15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344912/commits/06ad66b367c8f390a5bafa76ca59bd5a938665f9
 X-GitHub-Login: alfarelcynthesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rvaiya/keyd/blob/master/docs/CHANGELOG.md#v250
 ---
- pkgs/tools/inputmethods/keyd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/inputmethods/keyd/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/tools/inputmethods/keyd/default.nix b/pkgs/tools/inputmethods/keyd/default.nix
-index d74cc1525499..9d8bef294483 100644
+index 9d8bef294483..96c61b6d0f02 100644
 --- a/pkgs/tools/inputmethods/keyd/default.nix
 +++ b/pkgs/tools/inputmethods/keyd/default.nix
-@@ -8,13 +8,13 @@
- }:
+@@ -26,7 +26,7 @@ let
  
- let
--  version = "2.4.3";
-+  version = "2.5.0";
+     postPatch = ''
+       substituteInPlace scripts/${pname} \
+-        --replace /bin/sh ${runtimeShell}
++        --replace-fail /bin/sh ${runtimeShell}
+     '';
  
-   src = fetchFromGitHub {
-     owner = "rvaiya";
-     repo = "keyd";
-     rev = "v" + version;
--    hash = "sha256-NhZnFIdK0yHgFR+rJm4cW+uEhuQkOpCSLwlXNQy6jas=";
-+    hash = "sha256-pylfQjTnXiSzKPRJh9Jli1hhin/MIGIkZxLKxqlReVo=";
-   };
+     propagatedBuildInputs = with pypkgs; [ xlib ];
+@@ -47,10 +47,10 @@ stdenv.mkDerivation {
  
-   pypkgs = python3.pkgs;
+   postPatch = ''
+     substituteInPlace Makefile \
+-      --replace /usr ""
++      --replace-fail /usr ""
+ 
+     substituteInPlace keyd.service \
+-      --replace /usr/bin $out/bin
++      --replace-fail /usr/bin $out/bin
+   '';
+ 
+   installFlags = [ "DESTDIR=${placeholder "out"}" ];

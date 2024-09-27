@@ -1,39 +1,18 @@
-From: "detroyejr" <detroyejr@outlook.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anydesk: 6.3.2 -> 6.3.3
-Date: Fri, 27 Sep 2024 00:45:37 +0000
-Message-ID: <344764.patch.d21d0aae6933@nixpkgs.nixlore.dev>
-In-Reply-To: <344764@nixpkgs.nixlore.dev>
-References: <344764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclei: 3.3.2 -> 3.3.3
+Date: Fri, 27 Sep 2024 00:46:52 +0000
+Message-ID: <344695.c2378192599@nixpkgs.nixlore.dev>
+In-Reply-To: <344695@nixpkgs.nixlore.dev>
+References: <344695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344764/commits/d21d0aae693360d014b876ce06ab20371db8250f
-X-GitHub-Login: detroyejr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344695#issuecomment-2378192599
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/remote/anydesk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 344695` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/remote/anydesk/default.nix b/pkgs/applications/networking/remote/anydesk/default.nix
-index ef1c08ef2dcc..35da8969ae2e 100644
---- a/pkgs/applications/networking/remote/anydesk/default.nix
-+++ b/pkgs/applications/networking/remote/anydesk/default.nix
-@@ -7,14 +7,14 @@ let
-   description = "Desktop sharing application, providing remote support and online meetings";
- in stdenv.mkDerivation (finalAttrs: {
-   pname = "anydesk";
--  version = "6.3.2";
-+  version = "6.3.3";
- 
-   src = fetchurl {
-     urls = [
-       "https://download.anydesk.com/linux/anydesk-${finalAttrs.version}-amd64.tar.gz"
-       "https://download.anydesk.com/linux/generic-linux/anydesk-${finalAttrs.version}-amd64.tar.gz"
-     ];
--    hash = "sha256-nSY4qHRsEvQk4M3JDHalAk3C6Y21WlfDQ2Gpp6/jjMs=";
-+    hash = "sha256-uSotkFOpuC2a2sRTagY9KFx3F2VJmgrsn+dBa5ycdck=";
-   };
- 
-   buildInputs = [
+1 package built:
+* nuclei

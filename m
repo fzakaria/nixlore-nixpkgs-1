@@ -1,118 +1,38 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.cleanvision: init at 0.3.6
-Date: Fri, 27 Sep 2024 06:07:44 +0000
-Message-ID: <344816.patch.f231b7dac1ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.cleanlab: add missing dependency cleanvision
+Date: Fri, 27 Sep 2024 06:07:45 +0000
+Message-ID: <344816.patch.cfa3385876f7@nixpkgs.nixlore.dev>
 In-Reply-To: <344816@nixpkgs.nixlore.dev>
 References: <344816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344816/commits/f231b7dac1accf7348b7108d8a87fd6137c2da0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344816/commits/cfa3385876f7cdc1785052e0c2d8573a5a68b448
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cleanvision/default.nix    | 79 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 81 insertions(+)
- create mode 100644 pkgs/development/python-modules/cleanvision/default.nix
+ pkgs/development/python-modules/cleanlab/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/cleanvision/default.nix b/pkgs/development/python-modules/cleanvision/default.nix
-new file mode 100644
-index 000000000000..e82ebeb52f7c
---- /dev/null
-+++ b/pkgs/development/python-modules/cleanvision/default.nix
-@@ -0,0 +1,79 @@
-+{
-+  lib,
-+  stdenv,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-+  fsspec,
-+  imagehash,
-+  matplotlib,
-+  numpy,
-+  pandas,
-+  pillow,
-+  tabulate,
-+  tqdm,
-+
-+  # tests
-+  datasets,
-+  psutil,
-+  pytestCheckHook,
-+  torchvision,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "cleanvision";
-+  version = "0.3.6";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "cleanlab";
-+    repo = "cleanvision";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-QAydDqLJx/jYKXqxRUElTdM5dOFA6nZag8rNAjPZjRg=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    fsspec
-+    imagehash
-+    matplotlib
-+    numpy
-+    pandas
-+    pillow
-+    tabulate
-+    tqdm
-+  ];
-+
-+  pythonImportsCheck = [ "cleanvision" ];
-+
-+  nativeCheckInputs = [
-+    datasets
-+    psutil
-+    pytestCheckHook
-+    torchvision
-+  ];
-+
-+  preCheck = ''
-+    export HOME=$(mktemp -d)
-+  '';
-+
-+  disabledTests = [
-+    # Requires accessing s3 (online)
-+    "test_s3_dataset"
-+  ];
-+
-+  meta = {
-+    description = "Automatically find issues in image datasets and practice data-centric computer vision";
-+    homepage = "https://github.com/cleanlab/cleanvision";
-+    changelog = "https://github.com/cleanlab/cleanvision/releases/tag/v${version}";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+    # Fatal Python error: Aborted
-+    broken = stdenv.isDarwin;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4d4de65cad52..5f4c18055d16 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2282,6 +2282,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/cleanlab/default.nix b/pkgs/development/python-modules/cleanlab/default.nix
+index d2fad3fdd220..66bcee0c48ba 100644
+--- a/pkgs/development/python-modules/cleanlab/default.nix
++++ b/pkgs/development/python-modules/cleanlab/default.nix
+@@ -14,6 +14,7 @@
+   pandas,
  
-   cleanlab = callPackage ../development/python-modules/cleanlab { };
+   # test dependencies
++  cleanvision,
+   datasets,
+   fasttext,
+   hypothesis,
+@@ -58,6 +59,7 @@ buildPythonPackage rec {
+   doCheck = true;
  
-+  cleanvision = callPackage ../development/python-modules/cleanvision { };
-+
-   cleo = callPackage ../development/python-modules/cleo { };
- 
-   clevercsv = callPackage ../development/python-modules/clevercsv { };
+   nativeCheckInputs = [
++    cleanvision
+     datasets
+     fasttext
+     hypothesis

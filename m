@@ -1,30 +1,17 @@
-From: "Pyrox" <pyrox@pyrox.dev>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gotenberg: Fix coredumps on service start
-Date: Fri, 27 Sep 2024 01:40:16 +0000
-Message-ID: <344770.patch.e2c5983f402a@nixpkgs.nixlore.dev>
-In-Reply-To: <344770@nixpkgs.nixlore.dev>
-References: <344770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] asm-lsp: add support for darwin
+Date: Fri, 27 Sep 2024 01:41:18 +0000
+Message-ID: <344556.c2378239843@nixpkgs.nixlore.dev>
+In-Reply-To: <344556@nixpkgs.nixlore.dev>
+References: <344556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344770/commits/e2c5983f402ab1b49cb64bd133f39da3040c7b90
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344556#issuecomment-2378239843
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/gotenberg.nix | 1 -
- 1 file changed, 1 deletion(-)
+> Also, you might want to add yourself as a maintainer if Darwin support is to be feasible: I do not own any Darwin hardware, and I cannot guarantee support for non-Linux.
 
-diff --git a/nixos/modules/services/misc/gotenberg.nix b/nixos/modules/services/misc/gotenberg.nix
-index 57932c656d63..ed8629a7fa46 100644
---- a/nixos/modules/services/misc/gotenberg.nix
-+++ b/nixos/modules/services/misc/gotenberg.nix
-@@ -244,7 +244,6 @@ in
- 
-         SystemCallFilter = [
-           "@system-service"
--          "~@resources"
-           "~@privileged"
-         ];
-         SystemCallArchitectures = "native";
+Can always just ping the darwin maintainers if you ever get tagged with an issue with it working for darwin, too.

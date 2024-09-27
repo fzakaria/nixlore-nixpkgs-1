@@ -1,15 +1,21 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.cltk: modernize and fix build
-Date: Fri, 27 Sep 2024 09:27:57 +0000
-Message-ID: <344745.merged.1727429277@nixpkgs.nixlore.dev>
-In-Reply-To: <344745@nixpkgs.nixlore.dev>
-References: <344745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux: 3.4 -> 3.5
+Date: Fri, 27 Sep 2024 09:31:38 +0000
+Message-ID: <344844.c2378857890@nixpkgs.nixlore.dev>
+In-Reply-To: <344844@nixpkgs.nixlore.dev>
+References: <344844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344745
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344844#issuecomment-2378857890
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fdadb5f0df5d2641c7e4494f4defc31f1e9cb8c0.
+> Thanks for this, @matthiasbeyer, very much looking forward to tmux 3.5 in nixpkgs 🥳
+
+I just saw the notification for the 3.5 release and checked whether there was a PR, and there wasn't... so I figured I can earn some karma points here :laughing: 
+
+> Would it make sense to add this option in the current PR, or would it be better to create a separate PR for it?
+
+Honestly I would keep this PR as simple as possible and only include the update in it. You're welcome to CC me on a PR for adding options to the package - although I do not use tmux, I am still interested in having nice packages in nixpkgs :laughing:

@@ -1,34 +1,19 @@
 From: "vlaci" <vlaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Fix Python venv creation
-Date: Fri, 27 Sep 2024 15:32:41 +0000
-Message-ID: <326094.rc1778811361@nixpkgs.nixlore.dev>
-In-Reply-To: <326094.rc1675587785@nixpkgs.nixlore.dev>
-References: <326094@nixpkgs.nixlore.dev> <326094.rc1675587785@nixpkgs.nixlore.dev>
+Date: Fri, 27 Sep 2024 15:35:54 +0000
+Message-ID: <326094.c2379562420@nixpkgs.nixlore.dev>
+In-Reply-To: <326094@nixpkgs.nixlore.dev>
+References: <326094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326094#discussion_r1778811361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326094#issuecomment-2379562420
 X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/wrapper.nix b/pkgs/development/interpreters/python/wrapper.nix
-> @@ -35,14 +35,22 @@ let
-> [...]
->            for prg in *; do
->              if [ -f "$prg" ]; then
->                rm -f "$out/bin/$prg"
->                if [ -x "$prg" ]; then
-> -                makeWrapper "$path/bin/$prg" "$out/bin/$prg" --set NIX_PYTHONPREFIX "$out" --set NIX_PYTHONEXECUTABLE ${pythonExecutable} --set NIX_PYTHONPATH ${pythonPath} ${lib.optionalString (!permitUserSite) ''--set PYTHONNOUSERSITE "true"''} ${lib.concatStringsSep " " makeWrapperArgs}
-> +                if [ -f ".$prg-wrapped" ]; then
-> +                  echo "#!${pythonExecutable}" > "$out/bin/$prg"
-> +                  sed -e '1d' -e '3d' ".$prg-wrapped" >> "$out/bin/$prg"
+I also tried to take a stab at this.
 
-@RuRo suggests a somewhat hardened sed expression in https://discourse.nixos.org/t/how-to-build-python-virtualenv-with-packages-provided-by-python3-withpackages/24766/20
+It looks like it is a hell of a job to develop, as experimenting with the simplest Python derivation results in mass rebuilds. My idea to circumvent this while testing different approaches is to copy the related wrapping code, and wire up a new python derivation to stop cascading builds and also have some output that I can experiment with.
 
-```
-sed \
-    -e '/^#!\/nix\/store\//d' \
-    -e '/^import sys;import site;import functools;sys\.argv\[0\] = /d' \
-    ".$prg-wrapped" >> "$out/bin/$prg"
-```
+IDK if it is a viable approach.

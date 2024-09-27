@@ -1,19 +1,19 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.hnix-store-core_0_8_0_0: fix build
-Date: Fri, 27 Sep 2024 12:19:03 +0000
-Message-ID: <344806.r2333581375@nixpkgs.nixlore.dev>
-In-Reply-To: <344806@nixpkgs.nixlore.dev>
-References: <344806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Bump elmPackages
+Date: Fri, 27 Sep 2024 12:20:02 +0000
+Message-ID: <344866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344806#pullrequestreview-2333581375
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344866
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Note that elm-verify-examples is still broken.
 
-Thank you!
+Fixes #320127 #267454 #304198
 
-Reviewed-by: sorki <sorki@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/344866
+base-commit: 14d4ef8a2e575a25d0a2bfa9ed790a21c6ddc41c

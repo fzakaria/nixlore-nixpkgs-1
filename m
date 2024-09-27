@@ -1,59 +1,32 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] grafana: 11.2.0 -> 11.2.1
-Date: Fri, 27 Sep 2024 23:44:02 +0000
-Message-ID: <344974.patch.3ec21328e439@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] grafana: update darwin hash for 11.2.1
+Date: Fri, 27 Sep 2024 23:44:03 +0000
+Message-ID: <344974.patch.a98af07ab418@nixpkgs.nixlore.dev>
 In-Reply-To: <344974@nixpkgs.nixlore.dev>
 References: <344974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344974/commits/3ec21328e4396c9f812eb6f68e8545b87abae193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344974/commits/a98af07ab418a471a34eca7572db0fd0bef02727
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/grafana/grafana/releases/tag/v11.2.1
+Wasn't done in the original update change.
 ---
- pkgs/servers/monitoring/grafana/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/servers/monitoring/grafana/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index cb5f14fa28c4..abfbc0c687dc 100644
+index abfbc0c687dc..89b7cec1023d 100644
 --- a/pkgs/servers/monitoring/grafana/default.nix
 +++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -8,7 +8,7 @@
- 
- buildGoModule rec {
-   pname = "grafana";
--  version = "11.2.0";
-+  version = "11.2.1";
- 
-   subPackages = [ "pkg/cmd/grafana" "pkg/cmd/grafana-server" "pkg/cmd/grafana-cli" ];
- 
-@@ -16,7 +16,7 @@ buildGoModule rec {
-     owner = "grafana";
-     repo = "grafana";
-     rev = "v${version}";
--    hash = "sha256-SthxNf8e8LEV0LSdVR/x6UXOXy+lGAUqHtQd0bQufjY=";
-+    hash = "sha256-rMRzrGdTPfGzMtE3xej5dSOjyyEMn66oPjDUWifMjnQ=";
-   };
- 
-   # borrowed from: https://github.com/NixOS/nixpkgs/blob/d70d9425f49f9aba3c49e2c389fe6d42bac8c5b0/pkgs/development/tools/analysis/snyk/default.nix#L20-L22
-@@ -51,7 +51,7 @@ buildGoModule rec {
-     dontFixup = true;
-     outputHashMode = "recursive";
+@@ -53,7 +53,7 @@ buildGoModule rec {
      outputHash = rec {
--      x86_64-linux = "sha256-Fo6WsgrFTp79wk+nPuUbPklneTvE+/ki0hX3IE8WR94=";
-+      x86_64-linux = "sha256-rz/IP6wi4VKWgO8P4Mov3oviwsDe5iBSKamArVR/+T0=";
+       x86_64-linux = "sha256-rz/IP6wi4VKWgO8P4Mov3oviwsDe5iBSKamArVR/+T0=";
        aarch64-linux = x86_64-linux;
-       aarch64-darwin = "sha256-C2zo+ykk5Zr5DDO4AB9wkc8jgn82VY8WlTR3XiqbD/0=";
+-      aarch64-darwin = "sha256-C2zo+ykk5Zr5DDO4AB9wkc8jgn82VY8WlTR3XiqbD/0=";
++      aarch64-darwin = "sha256-9J9wD8nJ4JEUKroxCEBYZytywzjGkGhujdj9FcNe0rM=";
        x86_64-darwin = aarch64-darwin;
-@@ -60,7 +60,7 @@ buildGoModule rec {
- 
-   disallowedRequisites = [ offlineCache ];
- 
--  vendorHash = "sha256-Pmh+tSJR7l34Ncr2DexjvbWRxnWLG3rzuz4n8vpPbx0=";
-+  vendorHash = "sha256-shQ39N9YxksfzHDgHx3qjLbZfv5D1+sqtpALI0hCK3U=";
- 
-   proxyVendor = true;
- 
+     }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+   };

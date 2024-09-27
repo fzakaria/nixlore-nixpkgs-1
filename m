@@ -1,18 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plymouth: doesn't have the necessary options
-Date: Fri, 27 Sep 2024 14:42:21 +0000
-Message-ID: <344609.c2379443845@nixpkgs.nixlore.dev>
-In-Reply-To: <344609@nixpkgs.nixlore.dev>
-References: <344609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux: 3.4 -> 3.5
+Date: Fri, 27 Sep 2024 14:43:27 +0000
+Message-ID: <344844.c2379445962@nixpkgs.nixlore.dev>
+In-Reply-To: <344844@nixpkgs.nixlore.dev>
+References: <344844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344609#issuecomment-2379443845
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344844#issuecomment-2379445962
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please use the issue templates next time.
-
-@NixOS/gnome: The `extraConfig` should probably be converted into a structured settings option, but I believe the user is referring to the existence of this line overriding any other `ShowDelay` setting:
-https://github.com/NixOS/nixpkgs/blob/30439d93eb8b19861ccbe3e581abf97bdc91b093/nixos/modules/system/boot/plymouth.nix#L50
+@ofborg eval

@@ -1,40 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pdm-backend: 2.3.3 -> 2.4.1
-Date: Fri, 27 Sep 2024 22:00:39 +0000
-Message-ID: <344955.patch.11cdf8d9e50f@nixpkgs.nixlore.dev>
-In-Reply-To: <344955@nixpkgs.nixlore.dev>
-References: <344955@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 24.11 - Feature Freeze & Release Blockers
+Date: Fri, 27 Sep 2024 22:03:27 +0000
+Message-ID: <344920.c2380170404@nixpkgs.nixlore.dev>
+In-Reply-To: <344920@nixpkgs.nixlore.dev>
+References: <344920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344955/commits/11cdf8d9e50f1633495bb331e52f77475552d27a
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344920#issuecomment-2380170404
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pdm-project/pdm-backend/releases/tag/2.4.1
----
- pkgs/development/python-modules/pdm-backend/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pdm-backend/default.nix b/pkgs/development/python-modules/pdm-backend/default.nix
-index 64ad22dd1651..b8bc3fd40902 100644
---- a/pkgs/development/python-modules/pdm-backend/default.nix
-+++ b/pkgs/development/python-modules/pdm-backend/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "pdm-backend";
--  version = "2.3.3";
-+  version = "2.4.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pdm-project";
-     repo = "pdm-backend";
-     rev = "refs/tags/${version}";
--    hash = "sha256-gM8Sx6nMiq84e3sLJn35shF2jy6Ce1qPlERi2XpS89k=";
-+    hash = "sha256-YQavUP3RaZns9byli54feVtG92Stozr3T66WouQwF+s=";
-   };
- 
-   env.PDM_BUILD_SCM_VERSION = version;
+For R a significant portion of the package tree is broken due to some packages explicitly enabling http support in libxml2 (notably gdal and libspatialite). The overriding results in multiple versions of libxml in the closure of some packages and causes subsequent loading issues. Not sure what the solution here is.

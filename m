@@ -1,17 +1,17 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "theobori" <theobori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.succulent: 0.3.4 -> 0.4.0
-Date: Fri, 27 Sep 2024 21:16:27 +0000
-Message-ID: <344876.r2334654088@nixpkgs.nixlore.dev>
-In-Reply-To: <344876@nixpkgs.nixlore.dev>
-References: <344876@nixpkgs.nixlore.dev>
+Subject: Re: Package request: ollama-python
+Date: Fri, 27 Sep 2024 21:22:07 +0000
+Message-ID: <344899.c2380075874@nixpkgs.nixlore.dev>
+In-Reply-To: <344899@nixpkgs.nixlore.dev>
+References: <344899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344876#pullrequestreview-2334654088
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344899#issuecomment-2380075874
+X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It already exists.
 
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+See https://github.com/NixOS/nixpkgs/blob/nixos-24.05/pkgs/development/python-modules/ollama/default.nix.

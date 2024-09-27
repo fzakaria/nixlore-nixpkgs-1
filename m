@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] python312Packages.web3: 6.5.0 -> 7.2.0
-Date: Fri, 27 Sep 2024 00:20:57 +0000
-Message-ID: <342749.c2378165780@nixpkgs.nixlore.dev>
-In-Reply-To: <342749@nixpkgs.nixlore.dev>
-References: <342749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bartender: 5.1.2 -> 5.1.5
+Date: Fri, 27 Sep 2024 00:21:50 +0000
+Message-ID: <342965.c2378167926@nixpkgs.nixlore.dev>
+In-Reply-To: <342965@nixpkgs.nixlore.dev>
+References: <342965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342749#issuecomment-2378165780
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342965#issuecomment-2378167926
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please fix the commit message prefixes.
+Result of `nixpkgs-review pr 342965` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- bartender

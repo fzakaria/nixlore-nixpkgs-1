@@ -1,52 +1,76 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.sasmodels: switch to pypa builder
-Date: Fri, 27 Sep 2024 02:54:27 +0000
-Message-ID: <344781.patch.7d1fd25075c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.sasmodels: refactor inputs
+Date: Fri, 27 Sep 2024 02:54:28 +0000
+Message-ID: <344781.patch.4a9f452e171c@nixpkgs.nixlore.dev>
 In-Reply-To: <344781@nixpkgs.nixlore.dev>
 References: <344781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344781/commits/7d1fd25075c2095daebed0d566d3ea2298b3759e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344781/commits/4a9f452e171c379c4225af6186d80574a1dba98a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sasmodels/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../python-modules/sasmodels/default.nix      | 31 ++++++++++++-------
+ 1 file changed, 20 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/development/python-modules/sasmodels/default.nix b/pkgs/development/python-modules/sasmodels/default.nix
-index 2b27dd862da0..cfde1753b645 100644
+index cfde1753b645..5443545d5af5 100644
 --- a/pkgs/development/python-modules/sasmodels/default.nix
 +++ b/pkgs/development/python-modules/sasmodels/default.nix
-@@ -2,6 +2,7 @@
-   lib,
+@@ -3,13 +3,15 @@
    fetchFromGitHub,
    buildPythonPackage,
-+  setuptools,
-   pytest,
+   setuptools,
+-  pytest,
++  pytestCheckHook,
    numpy,
    scipy,
-@@ -15,7 +16,7 @@
- buildPythonPackage rec {
-   pname = "sasmodels";
-   version = "1.0.8";
--  format = "setuptools";
-+  pyproject = true;
+-  matplotlib,
++  bumps,
+   docutils,
+-  pyopencl,
++  matplotlib,
+   opencl-headers,
++  pycuda,
++  pyopencl,
+   pythonOlder,
+ }:
  
-   disabled = pythonOlder "3.7";
- 
-@@ -26,9 +27,11 @@ buildPythonPackage rec {
-     hash = "sha256-fa6/13z11AuTRItZOEmTbjpU1aT6Ur7evi6UvVvXQck=";
-   };
- 
-+  build-system = [ setuptools ];
-+
+@@ -32,19 +34,26 @@ buildPythonPackage rec {
    buildInputs = [ opencl-headers ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     docutils
-     matplotlib
+   dependencies = [
+-    docutils
+-    matplotlib
      numpy
+     scipy
+-    pyopencl
+   ];
+ 
+-  # Note: the 1.0.5 release should be compatible with pytest6, so this can
+-  # be set back to 'pytest' at that point
+-  nativeCheckInputs = [ pytest ];
++  optional-dependencies = {
++    full = [
++      docutils
++      bumps
++      matplotlib
++      # columnize
++    ];
++    server = [ bumps ];
++    opencl = [ pyopencl ];
++    cuda = [ pycuda ];
++  };
++
++  nativeCheckInputs = [ pytestCheckHook ] ++ optional-dependencies.full;
+ 
+-  checkPhase = ''
+-    HOME=$(mktemp -d) py.test -c ./pytest.ini
++  preCheck = ''
++    export HOME=$TMPDIR
+   '';
+ 
+   pythonImportsCheck = [ "sasmodels" ];

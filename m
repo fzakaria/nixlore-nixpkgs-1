@@ -1,15 +1,19 @@
-From: "chetgurevitch" <chetgurevitch@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitstatus: add prompt scripts and share helper
-Date: Fri, 27 Sep 2024 05:42:23 +0000
-Message-ID: <342032.c2378441941@nixpkgs.nixlore.dev>
-In-Reply-To: <342032@nixpkgs.nixlore.dev>
-References: <342032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: remove some unmaintained gtk2 packages
+Date: Fri, 27 Sep 2024 09:40:22 +0000
+Message-ID: <341960.r2333262175@nixpkgs.nixlore.dev>
+In-Reply-To: <341960@nixpkgs.nixlore.dev>
+References: <341960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342032#issuecomment-2378441941
-X-GitHub-Login: chetgurevitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341960#pullrequestreview-2333262175
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 any remaining concerns?
+Approved.
+
+No complaints received. Just needs a rebase to resolve merge conflicts.
+
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>

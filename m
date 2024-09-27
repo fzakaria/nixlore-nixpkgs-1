@@ -1,58 +1,72 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python312Packages.irctokens: modernize
-Date: Fri, 27 Sep 2024 14:02:27 +0000
-Message-ID: <344884.patch.e9ab916f5230@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python312Packages.ircrobots: modernize
+Date: Fri, 27 Sep 2024 14:02:28 +0000
+Message-ID: <344884.patch.663225ca5859@nixpkgs.nixlore.dev>
 In-Reply-To: <344884@nixpkgs.nixlore.dev>
 References: <344884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344884/commits/e9ab916f523086de8c05ff295866763b3c87b845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344884/commits/663225ca5859d170e5d1b827d225130ac0b08361
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/irctokens/default.nix         | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ .../python-modules/ircrobots/default.nix       | 18 +++++++-----------
+ 1 file changed, 7 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/irctokens/default.nix b/pkgs/development/python-modules/irctokens/default.nix
-index 5ad937806155..1e2b962d0f6a 100644
---- a/pkgs/development/python-modules/irctokens/default.nix
-+++ b/pkgs/development/python-modules/irctokens/default.nix
-@@ -3,14 +3,16 @@
+diff --git a/pkgs/development/python-modules/ircrobots/default.nix b/pkgs/development/python-modules/ircrobots/default.nix
+index 370040f2b6fe..89e186f366db 100644
+--- a/pkgs/development/python-modules/ircrobots/default.nix
++++ b/pkgs/development/python-modules/ircrobots/default.nix
+@@ -2,21 +2,20 @@
+   lib,
    buildPythonPackage,
    fetchFromGitHub,
-   pythonOlder,
+-  pythonOlder,
 +  setuptools,
-   pyyaml,
+   anyio,
+   asyncio-rlock,
+   asyncio-throttle,
+   ircstates,
+   async-stagger,
+   async-timeout,
 -  python,
 +  unittestCheckHook,
  }:
  
  buildPythonPackage rec {
-   pname = "irctokens";
-   version = "2.0.2";
+   pname = "ircrobots";
+   version = "0.6.6";
 -  format = "setuptools";
+-  disabled = pythonOlder "3.7";
 +  pyproject = true;
-+
-   disabled = pythonOlder "3.6"; # f-strings
  
    src = fetchFromGitHub {
-@@ -20,10 +22,12 @@ buildPythonPackage rec {
-     hash = "sha256-Y9NBqxGUkt48hnXxsmfydHkJmWWb+sRrElV8C7l9bpw=";
+     owner = "jesopo";
+@@ -25,10 +24,9 @@ buildPythonPackage rec {
+     hash = "sha256-mIh3tERwHtGH9eA0AT8Lcnwp1Wn9lQhKkUjuZcOXO/c=";
    };
  
--  nativeCheckInputs = [ pyyaml ];
--  checkPhase = ''
--    ${python.interpreter} -m unittest test
+-  postPatch = ''
+-    # too specific pins https://github.com/jesopo/ircrobots/issues/3
+-    sed -iE 's/anyio.*/anyio/' requirements.txt
 -  '';
 +  build-system = [ setuptools ];
 +
-+  nativeCheckInputs = [
-+    pyyaml
-+    unittestCheckHook
-+  ];
++  pythonRelaxDeps = true;
  
-   pythonImportsCheck = [ "irctokens" ];
+   propagatedBuildInputs = [
+     anyio
+@@ -39,9 +37,7 @@ buildPythonPackage rec {
+     async-timeout
+   ];
+ 
+-  checkPhase = ''
+-    ${python.interpreter} -m unittest test
+-  '';
++  nativeCheckInputs = [ unittestCheckHook ];
+ 
+   pythonImportsCheck = [ "ircrobots" ];
  

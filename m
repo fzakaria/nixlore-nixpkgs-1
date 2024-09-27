@@ -1,47 +1,90 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcs: 5.21.0 -> 5.27.0
-Date: Fri, 27 Sep 2024 22:38:19 +0000
-Message-ID: <344961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcs: 5.21.0 -> 5.27.0
+Date: Fri, 27 Sep 2024 22:38:20 +0000
+Message-ID: <344961.patch.0804e27a7373@nixpkgs.nixlore.dev>
+In-Reply-To: <344961@nixpkgs.nixlore.dev>
+References: <344961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344961/commits/0804e27a73737cd6a2247560054b8773b6be1841
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gc/gcs/package.nix | 30 +++++++++++++++++++++++-------
+ 1 file changed, 23 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344961
-base-commit: ab95fe0703a939fef246de8f277e560412a98625
+diff --git a/pkgs/by-name/gc/gcs/package.nix b/pkgs/by-name/gc/gcs/package.nix
+index 53fe4896f3b4..20c52faeb4e6 100644
+--- a/pkgs/by-name/gc/gcs/package.nix
++++ b/pkgs/by-name/gc/gcs/package.nix
+@@ -3,6 +3,8 @@
+   buildGoModule,
+   buildNpmPackage,
+   fetchFromGitHub,
++  cacert,
++  unzip,
+   pkg-config,
+   libGL,
+   libX11,
+@@ -20,13 +22,28 @@
+ 
+ buildGoModule rec {
+   pname = "gcs";
+-  version = "5.21.0";
++  version = "5.27.0";
+ 
+   src = fetchFromGitHub {
+     owner = "richardwilkes";
+     repo = "gcs";
+-    rev = "v${version}";
+-    hash = "sha256-mes1aXh4R1re4sW3xYDWtSIcW7lwkWoAxbcbdyT/W+o=";
++    rev = "refs/tags/v${version}";
++
++    nativeBuildInputs = [
++      cacert
++      unzip
++    ];
++
++    # also fetch pdf.js files
++    # note: the version is locked in the file
++    postFetch = ''
++      cd $out/server/pdf
++      substituteInPlace refresh-pdf.js.sh \
++          --replace-fail '/bin/rm' 'rm'
++      . refresh-pdf.js.sh
++    '';
++
++    hash = "sha256-QVkyemBQ7RrV3dpP3n7Pg0XljdxWtCphZIj2T77nKtU=";
+   };
+ 
+   modPostBuild = ''
+@@ -34,15 +51,14 @@ buildGoModule rec {
+     sed -i 's|-lmupdf[^ ]* |-lmupdf |g' vendor/github.com/richardwilkes/pdf/pdf.go
+   '';
+ 
+-  vendorHash = "sha256-H5GCrrqmDwpCneXawu7kZsRfrQ8hcsbqhpAAG6FCawg=";
++  vendorHash = "sha256-+vCc1g5noAl/iwEYhNZJYPiScKqKGKlsuruoUO/4tiU=";
+ 
+   frontend = buildNpmPackage {
+     name = "${pname}-${version}-frontend";
+ 
+     inherit src;
+     sourceRoot = "${src.name}/server/frontend";
+-
+-    npmDepsHash = "sha256-wP6sjdcjljzmTs0GUMbF2BPo83LKpfdn15sUuMEIn6E=";
++    npmDepsHash = "sha256-VWTJg/pluRYVVBDiJ+t2uhyodRuIFfHpzCZMte1krDM=";
+ 
+     installPhase = ''
+       runHook preInstall
+@@ -92,7 +108,7 @@ buildGoModule rec {
+   '';
+ 
+   meta = {
+-    changelog = "https://github.com/richardwilkes/gcs/releases/tag/${src.rev}";
++    changelog = "https://github.com/richardwilkes/gcs/releases/tag/v${version}";
+     description = "Stand-alone, interactive, character sheet editor for the GURPS 4th Edition roleplaying game system";
+     homepage = "https://gurpscharactersheet.com/";
+     license = lib.licenses.mpl20;

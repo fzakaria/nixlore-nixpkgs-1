@@ -1,17 +1,19 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "WilliamHsieh" <WilliamHsieh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cp2k: cleanup, format, move to pkgs/by-name
-Date: Fri, 27 Sep 2024 09:12:18 +0000
-Message-ID: <344847.c2378821238@nixpkgs.nixlore.dev>
-In-Reply-To: <344847@nixpkgs.nixlore.dev>
-References: <344847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux: 3.4 -> 3.5
+Date: Fri, 27 Sep 2024 09:12:32 +0000
+Message-ID: <344844.c2378821671@nixpkgs.nixlore.dev>
+In-Reply-To: <344844@nixpkgs.nixlore.dev>
+References: <344844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344847#issuecomment-2378821238
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344844#issuecomment-2378821671
+X-GitHub-Login: WilliamHsieh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Urgh, not sure if I'm a fan of what nixfmt is doing (my Haskell heart is bleeding seeing this comma style), but otherwise LGTM 😄
+i saw this in the changelog
+> Add --enable-jemalloc to build with jemalloc memory allocator (since glibc
+  malloc is so poor).
 
-Me neither. Some things just look strange, but that is what the RFC decided.
+Would it make sense to add this option in the current PR, or would it be better to create a separate PR for it?

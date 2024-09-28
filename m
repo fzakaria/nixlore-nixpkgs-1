@@ -1,13 +1,13 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] xen: nuke, move to by-name.
-Date: Sat, 28 Sep 2024 23:26:07 +0000
-Message-ID: <345192.rc1779816956@nixpkgs.nixlore.dev>
+Date: Sat, 28 Sep 2024 23:31:22 +0000
+Message-ID: <345192.rc1779817538@nixpkgs.nixlore.dev>
 In-Reply-To: <345192.rc1779814587@nixpkgs.nixlore.dev>
 References: <345192@nixpkgs.nixlore.dev> <345192.rc1779814587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345192#discussion_r1779816956
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345192#discussion_r1779817538
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  inherit (callPackages ../by-name/xe/xen { })
 
-all in favour of just putting `ocamlPackages_4_14` in the generic builder and not looking back? it hasn't changed in years
+Not familiar with ocaml packaging in NixOS, can't we just use last version, or some breaking change breaks xen?

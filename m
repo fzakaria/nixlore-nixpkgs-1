@@ -1,33 +1,20 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: data-migration-desktop-tool
-Date: Sat, 28 Sep 2024 10:07:39 +0000
-Message-ID: <345066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gallery-dl: 1.27.4 -> 1.27.5
+Date: Sat, 28 Sep 2024 10:08:00 +0000
+Message-ID: <345064.c2380590412@nixpkgs.nixlore.dev>
+In-Reply-To: <345064@nixpkgs.nixlore.dev>
+References: <345064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345066
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345064#issuecomment-2380590412
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 345064` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Successor to https://github.com/Azure/azure-documentdb-datamigrationtool
-This is a tool used to migrate data from a multitude of SaaS offerings inside Azure and other cloud providers.
+  2 packages built:
 
-**Metadata**
-
-* homepage URL: https://github.com/AzureCosmosDB/data-migration-desktop-tool
-* source URL: https://github.com/AzureCosmosDB/data-migration-desktop-tool
-* license: mit
-* platforms: unix, linux, darwin
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/345066
+- gallery-dl
+- gallery-dl.dist

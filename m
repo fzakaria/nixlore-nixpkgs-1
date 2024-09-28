@@ -1,53 +1,44 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Andrey Voronkov" <voronkovaa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [24.05] mattermost-desktop: 5.7.0 -> 5.9.0
-Date: Sat, 28 Sep 2024 13:48:20 +0000
-Message-ID: <345104@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mattermost-desktop: 5.7.0 -> 5.8.1
+Date: Sat, 28 Sep 2024 13:48:21 +0000
+Message-ID: <345104.patch.30525facdef7@nixpkgs.nixlore.dev>
+In-Reply-To: <345104@nixpkgs.nixlore.dev>
+References: <345104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345104/commits/30525facdef7a8399ea934bf4dbb6f428d7267f1
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes CVE-2024-39772 and CVE-2024-45835.
-
-Changes:
-https://docs.mattermost.com/about/desktop-app-changelog.html#release-v5-9-extended-support-release
-https://docs.mattermost.com/about/desktop-app-changelog.html#release-v5-8
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 3c2aaa172c297d6b162b600ea6bc8711646e9f49)
 ---
+ .../instant-messengers/mattermost-desktop/default.nix       | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/345104
-base-commit: a77cfcf438029f390fa0e7f77ef50aa6aef0882c
+diff --git a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
+index 8a1052d04df4..8390d7793458 100644
+--- a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
+@@ -8,17 +8,17 @@
+ let
+ 
+   pname = "mattermost-desktop";
+-  version = "5.7.0";
++  version = "5.8.1";
+ 
+   srcs = {
+     "x86_64-linux" = {
+       url = "https://releases.mattermost.com/desktop/${version}/${pname}-${version}-linux-x64.tar.gz";
+-      hash = "sha256-1xfU9+VzjhSVWsP1AYizphhQ2010GbQBgQ4dxvY3TBU=";
++      hash = "sha256-VuYHF5ALdbsKxBI7w5UhcqKYLV8BHZncWSDeuCy/SW0=";
+     };
+ 
+     "aarch64-linux" = {
+       url = "https://releases.mattermost.com/desktop/${version}/${pname}-${version}-linux-arm64.tar.gz";
+-      hash = "sha256-RrH+R9IuokKK+zfmCmOt38hD1HvWJbKqmxTFhQ3RcqQ=";
++      hash = "sha256-b+sVzMX/NDavshR+WsQyVgYyLkIPSuUlZGqK6/ZjLFs=";
+     };
+   };
+ 

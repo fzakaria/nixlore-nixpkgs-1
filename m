@@ -1,69 +1,31 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] (WIP) srcOnly: Add noogle-compatible documentation
-Date: Sat, 28 Sep 2024 22:50:17 +0000
-Message-ID: <345198.patch.28ee6e797940@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] doc/rl-2411: Document srcOnly changes
+Date: Sat, 28 Sep 2024 22:50:18 +0000
+Message-ID: <345198.patch.2402f64fe949@nixpkgs.nixlore.dev>
 In-Reply-To: <345198@nixpkgs.nixlore.dev>
 References: <345198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345198/commits/28ee6e7979405feb704d8715ece9749e57277456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345198/commits/2402f64fe9498708192b77b445ab2e5d121bb1ac
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/src-only/default.nix | 41 ++++++++++++++++++++-----
- 1 file changed, 34 insertions(+), 7 deletions(-)
+ nixos/doc/manual/release-notes/rl-2411.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/build-support/src-only/default.nix b/pkgs/build-support/src-only/default.nix
-index d303d35231a9..86fdda489077 100644
---- a/pkgs/build-support/src-only/default.nix
-+++ b/pkgs/build-support/src-only/default.nix
-@@ -1,12 +1,39 @@
- { lib, stdenvNoCC }:
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index ced4c591e712..18f6b3a1d081 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -38,6 +38,8 @@
+   Users can use it by `services.displayManager.ly.enable` and config it by
+   `services.displayManager.ly.settings` to generate `/etc/ly/config.ini`
  
--# srcOnly is a utility builder that only fetches and unpacks the given `src`,
--# and optionally patching with `patches` or adding build inputs.
--#
--# It can be invoked directly, or be used to wrap an existing derivation. Eg:
--#
--# > srcOnly pkgs.hello
--#
-+/**
-+  A utility builder to get the source code of the input derivation, with any patches applied.
++- `srcOnly` was rewritten to be more readable, have additional warnings in the event that something is probably wrong, use the `stdenv` provided by the derivation, and Noogle-compatible documentation was added.
 +
-+  # Examples
-+
-+  ```nix
-+  srcOnly pkgs.hello
-+  => «derivation /nix/store/gyfk2jg9079ga5g5gfms5i4h0k9jhf0f-hello-2.12.1-source.drv»
-+
-+  srcOnly {
-+    inherit (pkgs.hello) name version src stdenv;
-+  }
-+  => «derivation /nix/store/vf9hdhz38z7rfhzhrk0vi70h755fnsw7-hello-2.12.1-source.drv»
-+  ```
-+
-+  # Type
-+
-+  ```
-+  srcOnly :: (Derivation | AttrSet) -> Derivation
-+  ```
-+
-+  # Input
-+
-+  `attrs`
-+
-+  : One of the following:
-+
-+    - A derivation with (at minimum) an unpackPhase and a patchPhase.
-+    - A set of attributes that would be passed to a `stdenv.mkDerivation` or `stdenvNoCC.mkDerivation` call.
-+
-+  # Output
-+
-+  A derivation that runs a derivation's `unpackPhase` and `patchPhase`, and then copies the result to the output path.
-+*/
- 
- attrs:
- let
+ - The default sound server for most graphical sessions has been switched from PulseAudio to PipeWire.
+   Users that want to keep PulseAudio will want to set `services.pipewire.enable = false;` and `hardware.pulseaudio.enable = true;`.
+   There is currently no plan to fully deprecate and remove PulseAudio, however, PipeWire should generally be preferred for new installs.

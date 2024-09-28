@@ -1,35 +1,35 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] nextcloud28: 28.0.9 -> 28.0.10
-Date: Sat, 28 Sep 2024 21:17:54 +0000
-Message-ID: <345186.patch.a8a70f6265ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] nextcloud29: 29.0.6 -> 29.0.7
+Date: Sat, 28 Sep 2024 21:17:55 +0000
+Message-ID: <345186.patch.9ebd63ff032b@nixpkgs.nixlore.dev>
 In-Reply-To: <345186@nixpkgs.nixlore.dev>
 References: <345186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345186/commits/a8a70f6265ab88002a556bc218ac823c0dec879e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345186/commits/9ebd63ff032b6b2ec06ea65f37b56e2a35f43173
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/nextcloud/server/releases/tag/v28.0.10
-(cherry picked from commit 1ef3f0b371b7e47afc07001ecef328cc2faebc54)
+ChangeLog: https://github.com/nextcloud/server/releases/tag/v29.0.7
+(cherry picked from commit 09fe7f8690ef16c5f4cd6a2849a161d7d00e40bc)
 ---
  pkgs/servers/nextcloud/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index c8dd213ae9f3..0e1ef80b18aa 100644
+index 0e1ef80b18aa..6b0f32253ab5 100644
 --- a/pkgs/servers/nextcloud/default.nix
 +++ b/pkgs/servers/nextcloud/default.nix
-@@ -50,8 +50,8 @@ in {
+@@ -56,8 +56,8 @@ in {
    };
  
-   nextcloud28 = generic {
--    version = "28.0.9";
--    hash = "sha256-DZd3NkDn+A6gqTP7+L0pe/JB2ghy+hzFQ1D/F5Nmmxs=";
-+    version = "28.0.10";
-+    hash = "sha256-LoAVJtKJHBhf6sWYXL084pLOcKQl9Tb5GfkBuftMwhA=";
-     packages = nextcloud28Packages;
+   nextcloud29 = generic {
+-    version = "29.0.6";
+-    hash = "sha256-3GC+A/0X4wuv7ypNT+stCWqnekxrTyHJhXYOU3+EAeM=";
++    version = "29.0.7";
++    hash = "sha256-9TL/wxvlqDdLXgcrhv/4dl7Bn9oMhQnO45hzCB2yxUQ=";
+     packages = nextcloud29Packages;
    };
  

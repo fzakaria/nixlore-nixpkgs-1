@@ -1,20 +1,27 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_input-remapper:_install_desktop_icon,_don?= =?utf-8?q?=E2=80=99t_mark_configuration_files_as_executable?=
-Date: Sat, 28 Sep 2024 18:25:35 +0000
-Message-ID: <345137.c2380857055@nixpkgs.nixlore.dev>
-In-Reply-To: <345137@nixpkgs.nixlore.dev>
-References: <345137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pdns: 4.9.1 -> 4.9.2
+Date: Sat, 28 Sep 2024 18:28:23 +0000
+Message-ID: <345153.rc1779730588@nixpkgs.nixlore.dev>
+In-Reply-To: <345153.patch.fcde12caebb1@nixpkgs.nixlore.dev>
+References: <345153@nixpkgs.nixlore.dev> <345153.patch.fcde12caebb1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345137#issuecomment-2380857055
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345153#discussion_r1779730588
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 345137` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/servers/dns/pdns/default.nix b/pkgs/servers/dns/pdns/default.nix
+> @@ -59,16 +59,16 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    "--enable-reproducible"
+> -    "--enable-tools"
+> -    "--enable-ixfrdist"
+> -    "--enable-systemd"
+> -    "--with-libsodium"
+> -    "--with-sqlite3"
+> -    "--with-libcrypto=${openssl.dev}"
+> +    (lib.enableFeature false "silent-rules")
 
-  2 packages built:
-
-- input-remapper
-- input-remapper.dist
+Might be better clubbing them together in a set with `lib.mapAttrsToList`.

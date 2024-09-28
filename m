@@ -1,29 +1,31 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] php{83,83}Extensions.simplexml: apply upstream patch for libxml2 2.13 compatibility
-Date: Sat, 28 Sep 2024 20:23:41 +0000
-Message-ID: <345177.patch.cb7f447baa9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] php{83,83}Extensions.soap: apply upstream patch for libxml2 2.13 compatibility
+Date: Sat, 28 Sep 2024 20:23:42 +0000
+Message-ID: <345177.patch.69f5c4b67fb0@nixpkgs.nixlore.dev>
 In-Reply-To: <345177@nixpkgs.nixlore.dev>
 References: <345177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345177/commits/cb7f447baa9e0f51e39b2010c81e8cedc5f547ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345177/commits/69f5c4b67fb0016fb140f26187a5a1326ed5a76b
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/php-packages.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/top-level/php-packages.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 8eb515d55ea0..7f73046cf8a4 100644
+index 7f73046cf8a4..455d96256c5e 100644
 --- a/pkgs/top-level/php-packages.nix
 +++ b/pkgs/top-level/php-packages.nix
-@@ -616,6 +616,19 @@ in {
+@@ -644,7 +644,20 @@ in {
            configureFlags = [
-             "--enable-simplexml"
+             "--enable-soap"
            ];
+-          doCheck = false;
++          internalDeps = [ php.extensions.session ];
 +          patches = lib.optionals (lib.versions.majorMinor php.version == "8.2" && lib.versionOlder php.version "8.2.22") [
 +            # Fixes compatibility with libxml2 2.13. Part of 8.3.10RC1+, 8.2.22RC1+
 +            (fetchpatch {
@@ -39,4 +41,4 @@ index 8eb515d55ea0..7f73046cf8a4 100644
 +          ];
          }
          {
-           name = "snmp";
+           name = "sockets";

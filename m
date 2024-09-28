@@ -1,22 +1,25 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caprine-bin: add wayland support
-Date: Fri, 27 Sep 2024 18:42:13 +0000
-Message-ID: <330909.rc1779014535@nixpkgs.nixlore.dev>
-In-Reply-To: <330909.patch.1d8c6d19334c@nixpkgs.nixlore.dev>
-References: <330909@nixpkgs.nixlore.dev> <330909.patch.1d8c6d19334c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zig: commonify & bootstrap
+Date: Sat, 28 Sep 2024 14:04:27 +0000
+Message-ID: <331011.rc1779494133@nixpkgs.nixlore.dev>
+In-Reply-To: <331011.rc1774767545@nixpkgs.nixlore.dev>
+References: <331011@nixpkgs.nixlore.dev> <331011.rc1774767545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330909#discussion_r1779014535
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331011#discussion_r1779494133
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/caprine-bin/build-from-appimage.nix b/pkgs/applications/networking/instant-messengers/caprine-bin/build-from-appimage.nix
-> @@ -27,6 +28,10 @@ in
->    '';
+> diff --git a/pkgs/development/compilers/arocc/package.nix b/pkgs/development/compilers/arocc/package.nix
+> @@ -13,13 +13,23 @@ stdenv.mkDerivation (finalAttrs: {
 >  
->    extraInstallCommands = ''
-> +    source "${makeWrapper}/nix-support/setup-hook"
+>    nativeBuildInputs = [ zig.hook ];
+>  
+> +  outputs = [
+> +    "out"
+> +    "lib"
+> +  ];
 
-`wrapType2` has `nativeBuildInputs` now so use it instead. https://github.com/NixOS/nixpkgs/pull/344516
+That would be my preference.

@@ -1,15 +1,17 @@
-From: "augustebaum" <augustebaum@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scikit-learn: remove unused environment variable in build script
-Date: Fri, 27 Sep 2024 09:49:03 +0000
-Message-ID: <325522.c2378889297@nixpkgs.nixlore.dev>
-In-Reply-To: <325522@nixpkgs.nixlore.dev>
-References: <325522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zathuraPkgs: turn into scope, and other small cleanups
+Date: Sat, 28 Sep 2024 13:19:12 +0000
+Message-ID: <325226.r2335003364@nixpkgs.nixlore.dev>
+In-Reply-To: <325226@nixpkgs.nixlore.dev>
+References: <325226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325522#issuecomment-2378889297
-X-GitHub-Login: augustebaum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325226#pullrequestreview-2335003364
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DavHau would you mind merging this?
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

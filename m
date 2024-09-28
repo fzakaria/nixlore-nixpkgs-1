@@ -1,195 +1,111 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] quickjs: refactor
-Date: Sat, 28 Sep 2024 03:13:30 +0000
-Message-ID: <344999.patch.726d02f644e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] quickjs-ng: adopt and refactor
+Date: Sat, 28 Sep 2024 03:13:31 +0000
+Message-ID: <344999.patch.e100ad4eb7f4@nixpkgs.nixlore.dev>
 In-Reply-To: <344999@nixpkgs.nixlore.dev>
 References: <344999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344999/commits/726d02f644e07887afc65e7227516f0758bf323c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344999/commits/e100ad4eb7f4f7bba61efd967c1ddf28b9c109da
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- finalAttrs
-- split outputs
 - strictDeps
-- remove comments on Bash code
-- passthru.tests.version
-- meta.longDescription
+- pushd/popd instead of subshell
+- adopt by AndersonTorres
 ---
- pkgs/by-name/qu/quickjs/package.nix | 140 +++++++++++++++++++++-------
- 1 file changed, 104 insertions(+), 36 deletions(-)
+ pkgs/by-name/qu/quickjs-ng/package.nix | 55 +++++++++++++++++---------
+ 1 file changed, 36 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/by-name/qu/quickjs/package.nix b/pkgs/by-name/qu/quickjs/package.nix
-index 1366fd03cd55..c22e3e5b6c58 100644
---- a/pkgs/by-name/qu/quickjs/package.nix
-+++ b/pkgs/by-name/qu/quickjs/package.nix
-@@ -1,62 +1,130 @@
+diff --git a/pkgs/by-name/qu/quickjs-ng/package.nix b/pkgs/by-name/qu/quickjs-ng/package.nix
+index 7d39700acf84..b58f2b45d101 100644
+--- a/pkgs/by-name/qu/quickjs-ng/package.nix
++++ b/pkgs/by-name/qu/quickjs-ng/package.nix
+@@ -1,9 +1,10 @@
 -{ lib
 -, stdenv
--, fetchurl
+-, cmake
+-, fetchFromGitHub
+-, testers
 -, texinfo
 +{
 +  lib,
-+  fetchurl,
++  cmake,
++  fetchFromGitHub,
 +  stdenv,
 +  testers,
 +  texinfo,
  }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "quickjs";
-   version = "2024-01-13";
- 
-   src = fetchurl {
--    url = "https://bellard.org/quickjs/quickjs-${version}.tar.xz";
-+    url = "https://bellard.org/quickjs/quickjs-${finalAttrs.version}.tar.xz";
-     hash = "sha256-PEv4+JW/pUvrSGyNEhgRJ3Hs/FrDvhA2hR70FWghLgM=";
+ stdenv.mkDerivation (finalAttrs: {
+@@ -17,7 +18,13 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-gULpJhOOmhzq2Ydl4soNBiiONtdt2T4sgcSqIBCo3SM=";
    };
  
--  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
--    substituteInPlace Makefile --replace "CONFIG_LTO=y" ""
--  '';
--
--  makeFlags = [ "PREFIX=${placeholder "out"}" ];
--  enableParallelBuilding = true;
+-  outputs = [ "bin" "out" "dev" "doc" "info" ];
 +  outputs = [
 +    "out"
++    "bin"
++    "dev"
++    "doc"
 +    "info"
 +  ];
  
    nativeBuildInputs = [
-     texinfo
+     cmake
+@@ -25,18 +32,28 @@ stdenv.mkDerivation (finalAttrs: {
    ];
  
-+  makeFlags = [ "PREFIX=$(out)" ];
-+
-+  doInstallCheck = true;
-+
-+  enableParallelBuilding = true;
+   cmakeFlags = [
+-    "-DBUILD_SHARED_LIBS=ON"
++    (lib.cmakeBool "BUILD_SHARED_LIBS" true)
+     (lib.cmakeBool "BUILD_STATIC_QJS_EXE" stdenv.hostPlatform.isStatic)
+   ];
+ 
+-  env.NIX_CFLAGS_COMPILE = toString (lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+-    "-Wno-error=stringop-overflow"
+-  ]);
++  env.NIX_CFLAGS_COMPILE = toString (
++    lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
++      "-Wno-error=stringop-overflow"
++    ]
++  );
 +
 +  strictDeps = true;
 +
-+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    substituteInPlace Makefile \
-+      --replace "CONFIG_LTO=y" ""
-+  '';
-+
-   postBuild = ''
--    (cd doc
--     makeinfo *texi)
-+    pushd doc
++  postBuild = ''
++    pushd ../doc
 +    makeinfo *texi
 +    popd
-   '';
++  '';
  
    postInstall = ''
--    (cd doc
--     install -Dt $out/share/doc *texi *info)
-+    pushd doc
+-    (cd ../doc
+-     makeinfo --output quickjs.info quickjs.texi
+-     install -Dt $info/share/info/ quickjs.info)
++    pushd ../doc
 +    install -Dm644 -t ''${!outputInfo}/share/info *info
 +    popd
    '';
  
--  doInstallCheck = true;
--  installCheckPhase = ''
--    PATH="$out/bin:$PATH"
-+  installCheckPhase = lib.concatStringsSep "\n" [
-+    ''
-+      runHook preInstallCheck
-+    ''
- 
-+    ''
-+      PATH="$out/bin:$PATH"
-+    ''
-     # Programs exit with code 1 when testing help, so grep for a string
--    set +o pipefail
--    qjs     --help 2>&1 | grep "QuickJS version"
--    qjscalc --help 2>&1 | grep "QuickJS version"
--    set -o pipefail
--
--    temp=$(mktemp).js
--    echo "console.log('Output from compiled program');" > "$temp"
--    set -o verbose
--    out=$(mktemp) && qjsc         -o "$out" "$temp" && "$out" | grep -q "Output from compiled program"
--    out=$(mktemp) && qjsc   -flto -o "$out" "$temp" && "$out" | grep -q "Output from compiled program"
--  '';
-+    ''
-+      set +o pipefail
-+      qjs     --help 2>&1 | grep "QuickJS version"
-+      qjscalc --help 2>&1 | grep "QuickJS version"
-+      set -o pipefail
-+    ''
+   passthru.tests = {
+@@ -46,12 +63,12 @@ stdenv.mkDerivation (finalAttrs: {
+     };
+   };
  
 -  meta = with lib; {
--    description = "Small and embeddable Javascript engine";
-+    ''
-+      temp=$(mktemp).js
-+      echo "console.log('Output from compiled program');" > "$temp"
-+      set -o verbose
-+      out=$(mktemp) && qjsc       -o "$out" "$temp" && "$out" | grep -q "Output from compiled program"
-+      out=$(mktemp) && qjsc -flto -o "$out" "$temp" && "$out" | grep -q "Output from compiled program"
-+    ''
-+
-+    ''
-+      runHook postInstallCheck
-+    ''
-+  ];
-+
-+  passthru.tests = {
-+    version = testers.testVersion {
-+      package = finalAttrs.finalPackage;
-+      command = "qjs --help || true";
-+    };
-+  };
-+
+-    description = "Mighty JavaScript engine";
 +  meta = {
-     homepage = "https://bellard.org/quickjs/";
--    maintainers = with maintainers; [ stesie AndersonTorres ];
--    platforms = platforms.unix;
+     homepage = "https://github.com/quickjs-ng/quickjs";
 -    license = licenses.mit;
-+    description = "Small and embeddable Javascript engine";
-+    longDescription = ''
-+       QuickJS is a small and embeddable Javascript engine. It supports the
-+       ES2023 specification including modules, asynchronous generators, proxies
-+       and BigInt.
-+
-+       It optionally supports mathematical extensions such as big decimal
-+       floating point numbers (BigDecimal), big binary floating point numbers
-+       (BigFloat) and operator overloading.
-+
-+       Main Features:
-+
-+       - Small and easily embeddable: just a few C files, no external
-+         dependency, 210 KiB of x86 code for a simple hello world program.
-+       - Fast interpreter with very low startup time: runs the 76000 tests of
-+         the ECMAScript Test Suite in less than 2 minutes on a single core of a
-+         desktop PC. The complete life cycle of a runtime instance completes in
-+         less than 300 microseconds.
-+       - Almost complete ES2023 support including modules, asynchronous
-+         generators and full Annex B support (legacy web compatibility).
-+       - Passes nearly 100% of the ECMAScript Test Suite tests when selecting
-+         the ES2023 features. A summary is available at Test262 Report.
-+       - Can compile Javascript sources to executables with no external dependency.
-+       - Garbage collection using reference counting (to reduce memory usage and
-+         have deterministic behavior) with cycle removal.
-+       - Mathematical extensions: BigDecimal, BigFloat, operator overloading,
-+         bigint mode, math mode.
-+       - Command line interpreter with contextual colorization implemented in
-+         Javascript.
-+       - Small built-in standard library with C library wrappers.
-+
-+    '';
+-    maintainers = [ ];
+-    platforms = platforms.all;
++    description = "Mighty JavaScript engine";
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      stesie
-+      AndersonTorres
-+    ];
      mainProgram = "qjs";
++    maintainers = with lib.maintainers; [ AndersonTorres ];
 +    platforms = lib.platforms.all;
    };
--}
-+})
+ })

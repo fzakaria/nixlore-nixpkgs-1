@@ -1,26 +1,23 @@
-From: "bornedj" <bornedj@users.noreply.github.com>
+From: "TheNightmanCodeth" <TheNightmanCodeth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] angular-language-server: init at 18.2.0
-Date: Sat, 28 Sep 2024 23:05:07 +0000
-Message-ID: <343326.rc1779814645@nixpkgs.nixlore.dev>
-In-Reply-To: <343326.rc1779810872@nixpkgs.nixlore.dev>
-References: <343326@nixpkgs.nixlore.dev> <343326.rc1779810872@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_swift_5.8_=E2=86=92_6?=
+Date: Sat, 28 Sep 2024 23:23:17 +0000
+Message-ID: <343210.c2381021734@nixpkgs.nixlore.dev>
+In-Reply-To: <343210@nixpkgs.nixlore.dev>
+References: <343210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343326#discussion_r1779814645
-X-GitHub-Login: bornedj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343210#issuecomment-2381021734
+X-GitHub-Login: TheNightmanCodeth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/angular-language-server/package.nix b/pkgs/by-name/an/angular-language-server/package.nix
-> @@ -0,0 +1,32 @@
-> +{
-> +  lib,
-> +  mkYarnPackage,
-> +  fetchYarnDeps,
-> +  fetchFromGitHub,
-> +}:
-> +
-> +mkYarnPackage rec {
+I've been making some progress on this myself.
 
-I was working on a rework to this while you were reviewing. I've switch to a `stdenv.mkDerivation` with the yarn hooks in my latest commit.
+I've had varying degrees of success with a 3 stage bootstrap using swifts build scripts (not too dissimilar from [this approach](https://forums.swift.org/t/building-the-swift-project-on-linux-with-lld-instead-of-gold/73303/24)).
+
+Worst of it is getting caught up at the llvm install phase in stage0, not sure how to move `clang-unwrapped` back to clang before it's installed. I can't find where the `cmake_install` script is generated, otherwise I could probably handle it in there. Once I can get past that I will have a working stage0.
+
+I'm about to pause all that to try and get 6 building using the updated patches with the existing now-functional build script. 
+
+If anyone else is working on this and would like to collab please reach out, I'm not sure where to look for any current work on this (if there is any). Otherwise I'll try and get my build logs human-readable and link them here.

@@ -1,15 +1,27 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wakapi: add database options; gate db creation behind database.createLocally
-Date: Sat, 28 Sep 2024 17:07:18 +0000
-Message-ID: <341176.c2380836664@nixpkgs.nixlore.dev>
-In-Reply-To: <341176@nixpkgs.nixlore.dev>
-References: <341176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qubes-vmm-xen: init at 4.19.0-5, qubes-seabios: init at 4.0.2
+Date: Sat, 28 Sep 2024 18:54:10 +0000
+Message-ID: <341429.rc1779737058@nixpkgs.nixlore.dev>
+In-Reply-To: <341429.rc1764655064@nixpkgs.nixlore.dev>
+References: <341429@nixpkgs.nixlore.dev> <341429.rc1764655064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341176#issuecomment-2380836664
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341429#discussion_r1779737058
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still needs a review.
+> diff --git a/pkgs/applications/qubes/qubes-vmm-xen/default.nix b/pkgs/applications/qubes/qubes-vmm-xen/default.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +let
+> +  pname = "qubes-vmm-xen";
+> +  branch = "4.19";
+> +  version = "4.19.0";
+> +  revision = "3";
+> +  latest = true;
+> +
+> +  xenPatches = import ../../virtualization/xen/generic/patches.nix {
+
+It is also causes nixpkgs-vet failure.

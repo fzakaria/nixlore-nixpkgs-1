@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-annex-remote-googledrive: add missing dependency and refactor
-Date: Fri, 27 Sep 2024 22:39:27 +0000
-Message-ID: <340108.merged.1727476767@nixpkgs.nixlore.dev>
-In-Reply-To: <340108@nixpkgs.nixlore.dev>
-References: <340108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd/initrd: fix shellcheck issues
+Date: Sat, 28 Sep 2024 07:48:29 +0000
+Message-ID: <340486.merged.1727509709@nixpkgs.nixlore.dev>
+In-Reply-To: <340486@nixpkgs.nixlore.dev>
+References: <340486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340108
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340486
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d88947e91716390bdbefccdf16f7bebcc41436eb.
+Merged into master as 4f06ecd5a63da281f65af6a7b0fa26b7e277336c.

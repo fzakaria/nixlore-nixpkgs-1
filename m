@@ -1,15 +1,15 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rio: 0.1.15 -> 0.1.16
-Date: Sat, 28 Sep 2024 14:47:26 +0000
-Message-ID: <344751.merged.1727534846@nixpkgs.nixlore.dev>
-In-Reply-To: <344751@nixpkgs.nixlore.dev>
-References: <344751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux: allow building with ld.lld (for LTO)
+Date: Sat, 28 Sep 2024 14:49:35 +0000
+Message-ID: <344665.c2380665473@nixpkgs.nixlore.dev>
+In-Reply-To: <344665@nixpkgs.nixlore.dev>
+References: <344665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344751
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344665#issuecomment-2380665473
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22eabad32b6c97e4b54be9c70d6aec7b0dddddc9.
+Looks like that should be using the binutils wrapper and not the clang wrapper.

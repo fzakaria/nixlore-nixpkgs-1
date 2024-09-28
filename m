@@ -1,37 +1,30 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diffoscope: 277 -> 278
-Date: Sat, 28 Sep 2024 14:05:10 +0000
-Message-ID: <345110.patch.5e169ca8693b@nixpkgs.nixlore.dev>
-In-Reply-To: <345110@nixpkgs.nixlore.dev>
-References: <345110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.rns: 0.7.9 -> 0.8.0
+Date: Sat, 28 Sep 2024 14:12:26 +0000
+Message-ID: <345106.c2380653930@nixpkgs.nixlore.dev>
+In-Reply-To: <345106@nixpkgs.nixlore.dev>
+References: <345106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345110/commits/5e169ca8693bf5100c12ae5e43905f998786bb2a
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345106#issuecomment-2380653930
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://diffoscope.org/news/diffoscope-278-released/
----
- pkgs/tools/misc/diffoscope/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 345106` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
-index 96d8976922bd..596de8dc1a88 100644
---- a/pkgs/tools/misc/diffoscope/default.nix
-+++ b/pkgs/tools/misc/diffoscope/default.nix
-@@ -102,11 +102,11 @@ in
- # Note: when upgrading this package, please run the list-missing-tools.sh script as described below!
- python.pkgs.buildPythonApplication rec {
-   pname = "diffoscope";
--  version = "277";
-+  version = "278";
- 
-   src = fetchurl {
-     url = "https://diffoscope.org/archive/diffoscope-${version}.tar.bz2";
--    hash = "sha256-ZDW9EzoQG5b0dmydKi850rdf0a8UWKFjrk+toxgBicY=";
-+    hash = "sha256-42yZ/PkyiL/epqdGLZiteh3rvDiHBhGL04VDysKRLKA=";
-   };
- 
-   outputs = [
+  12 packages built:
+
+- python311Packages.lxmf
+- python311Packages.lxmf.dist
+- python311Packages.nomadnet
+- python311Packages.nomadnet.dist
+- python311Packages.rns
+- python311Packages.rns.dist
+- python312Packages.lxmf
+- python312Packages.lxmf.dist
+- python312Packages.nomadnet
+- python312Packages.nomadnet.dist
+- python312Packages.rns
+- python312Packages.rns.dist

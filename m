@@ -1,16 +1,16 @@
-From: "ilaumjd" <ilaumjd@users.noreply.github.com>
+From: "eihqnh" <eihqnh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swiftformat: add linux plartform, 0.47.10 -> 0.54.3
-Date: Fri, 27 Sep 2024 12:45:39 +0000
-Message-ID: <338533.c2379200343@nixpkgs.nixlore.dev>
-In-Reply-To: <338533@nixpkgs.nixlore.dev>
-References: <338533@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_cling_1.0_=E2=86=92_1.1?=
+Date: Sat, 28 Sep 2024 08:59:56 +0000
+Message-ID: <338370.c2380573378@nixpkgs.nixlore.dev>
+In-Reply-To: <338370@nixpkgs.nixlore.dev>
+References: <338370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338533#issuecomment-2379200343
-X-GitHub-Login: ilaumjd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338370#issuecomment-2380573378
+X-GitHub-Login: eihqnh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't understand what is happening here, iirc on `aarch64-linux` it was a binary error, which means the binary file are there right, but why file is not found on `x86_64-linux`? 
-I tested it on my local machine and everything is working fine. Can anyone help?
+https://github.com/NixOS/nixpkgs/compare/master...qwqawawow:nixpkgs:update-cling 
+I made a small commit.

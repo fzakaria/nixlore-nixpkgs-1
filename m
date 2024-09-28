@@ -1,48 +1,20 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mattermost-desktop: 5.8.1 -> 5.9.0
-Date: Sat, 28 Sep 2024 13:48:22 +0000
-Message-ID: <345104.patch.ae75e6ce6634@nixpkgs.nixlore.dev>
-In-Reply-To: <345104@nixpkgs.nixlore.dev>
-References: <345104@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/3]_[Backport_release-24.05]_mozillavpn:_2.23.1_?= =?utf-8?q?=E2=86=92_2.24.0?=
+Date: Sat, 28 Sep 2024 13:50:13 +0000
+Message-ID: <345105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345104/commits/ae75e6ce663433bdd395e19e9a35fae9b5b2ef70
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345105
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2024-39772 and CVE-2024-45835.
+Bot-based backport to `release-24.05`, triggered by a label in #344368.
 
-Changes:
-https://docs.mattermost.com/about/desktop-app-changelog.html#release-v5-9-extended-support-release
-(cherry picked from commit 7551b15350ed87b2cb9df794d997b6fd7b451a0d)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- .../instant-messengers/mattermost-desktop/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
-index 8390d7793458..41c27ed7c19c 100644
---- a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
-@@ -8,17 +8,17 @@
- let
- 
-   pname = "mattermost-desktop";
--  version = "5.8.1";
-+  version = "5.9.0";
- 
-   srcs = {
-     "x86_64-linux" = {
-       url = "https://releases.mattermost.com/desktop/${version}/${pname}-${version}-linux-x64.tar.gz";
--      hash = "sha256-VuYHF5ALdbsKxBI7w5UhcqKYLV8BHZncWSDeuCy/SW0=";
-+      hash = "sha256-zLKdfu5p7TyJOw8vJX7i/uu4j0PrUf2/BDmb1kdqqMc=";
-     };
- 
-     "aarch64-linux" = {
-       url = "https://releases.mattermost.com/desktop/${version}/${pname}-${version}-linux-arm64.tar.gz";
--      hash = "sha256-b+sVzMX/NDavshR+WsQyVgYyLkIPSuUlZGqK6/ZjLFs=";
-+      hash = "sha256-JljK7d4KLAn1+NwF+VcedL/7hEsp/9LzLdzROa1fgJA=";
-     };
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/345105
+base-commit: a77cfcf438029f390fa0e7f77ef50aa6aef0882c

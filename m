@@ -1,27 +1,19 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.macholib: init at 1.16.3
-Date: Sat, 28 Sep 2024 06:53:14 +0000
-Message-ID: <344926.rc1779383747@nixpkgs.nixlore.dev>
-In-Reply-To: <344926.rc1779273772@nixpkgs.nixlore.dev>
-References: <344926@nixpkgs.nixlore.dev> <344926.rc1779273772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] envio: 0.5.1 -> 0.6.0
+Date: Sat, 28 Sep 2024 06:53:56 +0000
+Message-ID: <344873.c2380445894@nixpkgs.nixlore.dev>
+In-Reply-To: <344873@nixpkgs.nixlore.dev>
+References: <344873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344926#discussion_r1779383747
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344873#issuecomment-2380445894
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/macholib/default.nix b/pkgs/development/python-modules/macholib/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  build-system = [ setuptools ];
-> +
-> +  preCheck = ''
-> +    export PATH="$PATH:$out/bin"
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Analyze and edit Mach-O headers, the executable format used by Mac OS X.";
+Result of `nixpkgs-review pr 344873` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-But yeah I guess this is fine.
+  1 package built:
+
+- envio

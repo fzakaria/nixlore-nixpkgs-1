@@ -1,41 +1,52 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.python-opendata-transport: 0.4.0 -> 0.5.0
-Date: Sat, 28 Sep 2024 22:24:33 +0000
-Message-ID: <345194.patch.36e31275ba89@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.python-opendata-transport: refactor
+Date: Sat, 28 Sep 2024 22:24:34 +0000
+Message-ID: <345194.patch.fb6389cb8033@nixpkgs.nixlore.dev>
 In-Reply-To: <345194@nixpkgs.nixlore.dev>
 References: <345194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345194/commits/36e31275ba89b2f49677cae7d24d8aa95ed39953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345194/commits/fb6389cb8033025b6709fd77e9bb8d53441d1f0f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/home-assistant-ecosystem/python-opendata-transport/releases/tag/0.5.0
 ---
- .../python-modules/python-opendata-transport/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/python-opendata-transport/default.nix  | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/python-opendata-transport/default.nix b/pkgs/development/python-modules/python-opendata-transport/default.nix
-index 0473b5dcfe19..47d661b1a587 100644
+index 47d661b1a587..d94ed2604721 100644
 --- a/pkgs/development/python-modules/python-opendata-transport/default.nix
 +++ b/pkgs/development/python-modules/python-opendata-transport/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "python-opendata-transport";
--  version = "0.4.0";
-+  version = "0.5.0";
+@@ -13,7 +13,7 @@ buildPythonPackage rec {
+   version = "0.5.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.9";
++  disabled = pythonOlder "3.11";
+ 
    src = fetchPypi {
      pname = "python_opendata_transport";
-     inherit version;
--    hash = "sha256-2lEKPu5vjyqNUqz1NGmZ5b6YP3oWnCgoubDdiQCbdps=";
-+    hash = "sha256-CtYsks7Q33ww0Mr9ehhq7+fJhCsj4gxKytiCZ6G4Aqc=";
+@@ -21,9 +21,9 @@ buildPythonPackage rec {
+     hash = "sha256-CtYsks7Q33ww0Mr9ehhq7+fJhCsj4gxKytiCZ6G4Aqc=";
    };
  
-   nativeBuildInputs = [ setuptools ];
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     aiohttp
+     urllib3
+   ];
+@@ -37,7 +37,7 @@ buildPythonPackage rec {
+     description = "Python client for interacting with transport.opendata.ch";
+     homepage = "https://github.com/home-assistant-ecosystem/python-opendata-transport";
+     changelog = "https://github.com/home-assistant-ecosystem/python-opendata-transport/releases/tag/${version}";
+-    license = with licenses; [ mit ];
++    license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };
+ }

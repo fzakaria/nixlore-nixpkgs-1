@@ -1,15 +1,21 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scarab: Build on more platforms
-Date: Sat, 28 Sep 2024 23:15:08 +0000
-Message-ID: <345047.c2381020331@nixpkgs.nixlore.dev>
-In-Reply-To: <345047@nixpkgs.nixlore.dev>
-References: <345047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bartender: 5.1.5 -> 5.1.8
+Date: Sat, 28 Sep 2024 23:55:41 +0000
+Message-ID: <345043.c2381027555@nixpkgs.nixlore.dev>
+In-Reply-To: <345043@nixpkgs.nixlore.dev>
+References: <345043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345047#issuecomment-2381020331
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345043#issuecomment-2381027555
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like this is not trivial; cancelling.
+Thanks for all the updates! Would you like to co-maintain this package?
+
+Result of `nixpkgs-review pr 345043` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- bartender

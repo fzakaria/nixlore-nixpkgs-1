@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 24.11 - Feature Freeze & Release Blockers
-Date: Sat, 28 Sep 2024 14:09:48 +0000
-Message-ID: <344920.c2380653076@nixpkgs.nixlore.dev>
-In-Reply-To: <344920@nixpkgs.nixlore.dev>
-References: <344920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.macholib: init at 1.16.3
+Date: Sat, 28 Sep 2024 14:13:16 +0000
+Message-ID: <344926.c2380654140@nixpkgs.nixlore.dev>
+In-Reply-To: <344926@nixpkgs.nixlore.dev>
+References: <344926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344920#issuecomment-2380653076
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344926#issuecomment-2380654140
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we can remove the "Marketing" checkmark from the template. I don't think they do have any release blocker related items. Website updates are handled by NixOS release manager except for the final merge.
+> There are several ways, but the first way that comes to mind is `git reset --soft HEAD~1` to undo the current commit and keep the changes in the staging area, then make two new commits
+
+> There are several ways, but the first way that comes to mind is `git reset --soft HEAD~1` to undo the current commit and keep the changes in the staging area, then make two new commits
+
+I asked in matrix as well but apparently there is a too called `git-revise` when you do `git revise -i <commit-hash>` it gives you an interactive persion to pick, sqrash, index & etc.

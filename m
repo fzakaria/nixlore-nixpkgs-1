@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] level-zero: 1.17.42 -> 1.17.45
-Date: Sat, 28 Sep 2024 22:30:55 +0000
-Message-ID: <345196.patch.3baaaaccee26@nixpkgs.nixlore.dev>
-In-Reply-To: <345196@nixpkgs.nixlore.dev>
-References: <345196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.python-opendata-transport: 0.4.0 -> 0.5.0
+Date: Sat, 28 Sep 2024 22:31:14 +0000
+Message-ID: <345194.c2381012287@nixpkgs.nixlore.dev>
+In-Reply-To: <345194@nixpkgs.nixlore.dev>
+References: <345194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345196/commits/3baaaaccee260cd3a7f41664a1fc803ff00c6d51
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345194#issuecomment-2381012287
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/level-zero/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 345194` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/level-zero/default.nix b/pkgs/development/libraries/level-zero/default.nix
-index 8b87f0af9f9b..e0d130d80f44 100644
---- a/pkgs/development/libraries/level-zero/default.nix
-+++ b/pkgs/development/libraries/level-zero/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "level-zero";
--  version = "1.17.42";
-+  version = "1.17.45";
- 
-   src = fetchFromGitHub {
-     owner = "oneapi-src";
-     repo = "level-zero";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-IjYRzjC7CUPDdVBVoWSZtUQaY7QtSfS/Nej/2BdVziY=";
-+    hash = "sha256-2uWZsy8aIV/ToDVuVxpyXoI1GbwZ9IxeLh+1hgjlfEM=";
-   };
- 
-   nativeBuildInputs = [ cmake addDriverRunpath ];
+  5 packages built:
+
+- home-assistant-component-tests.swiss_public_transport
+- python311Packages.python-opendata-transport
+- python311Packages.python-opendata-transport.dist
+- python312Packages.python-opendata-transport
+- python312Packages.python-opendata-transport.dist

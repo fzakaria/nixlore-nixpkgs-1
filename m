@@ -1,37 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] wavebox: 10.128.5-2 -> 10.128.7-2
-Date: Sat, 28 Sep 2024 21:19:28 +0000
-Message-ID: <345186.patch.4e09c14501dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] davinci-resolve: add icon to desktop item
+Date: Sat, 28 Sep 2024 21:19:29 +0000
+Message-ID: <345186.patch.fc7774c4c618@nixpkgs.nixlore.dev>
 In-Reply-To: <345186@nixpkgs.nixlore.dev>
 References: <345186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345186/commits/4e09c14501dcf3ef322eb62525f8a1d7724e26f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345186/commits/fc7774c4c6180ee152095bd7aa370e7bc03f2f9f
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 276333a8d658f3f9440a0332a8cf86ef43c284ea)
+(cherry picked from commit 5ff3569dc81599e0df35f923938b1164ade8f640)
 ---
- .../networking/instant-messengers/wavebox/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/video/davinci-resolve/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/wavebox/default.nix b/pkgs/applications/networking/instant-messengers/wavebox/default.nix
-index cc244f0c0e4e..211f1af8726e 100644
---- a/pkgs/applications/networking/instant-messengers/wavebox/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/wavebox/default.nix
-@@ -156,11 +156,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wavebox";
--  version = "10.128.5-2";
-+  version = "10.128.7-2";
+diff --git a/pkgs/applications/video/davinci-resolve/default.nix b/pkgs/applications/video/davinci-resolve/default.nix
+index 381fa3e04c8c..be18304386cb 100644
+--- a/pkgs/applications/video/davinci-resolve/default.nix
++++ b/pkgs/applications/video/davinci-resolve/default.nix
+@@ -169,7 +169,7 @@ let
+           desktopName = "Davinci Resolve${lib.optionalString studioVariant " Studio"}";
+           genericName = "Video Editor";
+           exec = "davinci-resolve${lib.optionalString studioVariant "-studio"}";
+-          # icon = "DV_Resolve";
++          icon = "davinci-resolve${lib.optionalString studioVariant "-studio"}";
+           comment = "Professional video editing, color, effects and audio post-processing";
+           categories = [
+             "AudioVideo"
+@@ -255,8 +255,9 @@ buildFHSEnv {
+   }";
  
-   src = fetchurl {
-     url = "https://download.wavebox.app/stable/linux/deb/amd64/wavebox_${finalAttrs.version}_amd64.deb";
--    hash = "sha256-eIiFiRlmnARtyd8YHUHrjDaaF8kQYvcOa2AwT3071Ho=";
-+    hash = "sha256-MRMN/xVs80u3MfdQfALhPW7dpTZrjsVhMjEN/zl7K+U=";
-   };
+   extraInstallCommands = ''
+-    mkdir -p $out/share/applications
++    mkdir -p $out/share/applications $out/share/icons/hicolor/128x128/apps
+     ln -s ${davinci}/share/applications/*.desktop $out/share/applications/
++    ln -s ${davinci}/graphics/DV_Resolve.png $out/share/icons/hicolor/128x128/apps/davinci-resolve${lib.optionalString studioVariant "-studio"}.png
+   '';
  
-   nativeBuildInputs = [
+   passthru = {

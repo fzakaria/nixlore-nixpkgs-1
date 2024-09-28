@@ -1,42 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moon: 1.28.2 -> 1.28.3
-Date: Sat, 28 Sep 2024 09:21:49 +0000
-Message-ID: <345058.patch.b37c665d5ee7@nixpkgs.nixlore.dev>
-In-Reply-To: <345058@nixpkgs.nixlore.dev>
-References: <345058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xdg/icons: add `fallbackThemes` option
+Date: Sat, 28 Sep 2024 09:23:08 +0000
+Message-ID: <345057.rc1779451516@nixpkgs.nixlore.dev>
+In-Reply-To: <345057.patch.ce7068660a63@nixpkgs.nixlore.dev>
+References: <345057@nixpkgs.nixlore.dev> <345057.patch.ce7068660a63@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345058/commits/b37c665d5ee7e33bb5a0e812f25267f5f0d1bd68
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345057#discussion_r1779451516
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/moon/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/config/xdg/icons.nix b/nixos/modules/config/xdg/icons.nix
+> @@ -13,6 +13,14 @@
+>          [XDG Icon Theme specification](https://specifications.freedesktop.org/icon-theme-spec/icon-theme-spec-latest.html).
+>        '';
+>      };
+> +    xdg.icons.fallbackThemes = lib.mkOption {
+> +      type = lib.types.listOf lib.types.str;
+> +      default = [];
+> +      description = ''
+> +        Names of the fallback icon/cursor themes, in order of preference, to be used when no other icon can be found.
 
-diff --git a/pkgs/development/tools/build-managers/moon/default.nix b/pkgs/development/tools/build-managers/moon/default.nix
-index f576caef09df..6204b7869268 100644
---- a/pkgs/development/tools/build-managers/moon/default.nix
-+++ b/pkgs/development/tools/build-managers/moon/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "moon";
--  version = "1.28.2";
-+  version = "1.28.3";
- 
-   src = fetchFromGitHub {
-     owner = "moonrepo";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-T+fPQ9qQ3mdnf80E6L7VYtDQpiGNj209yH+IgmdAgug=";
-+    hash = "sha256-X7O5F/gIkj0EOTMat6koKmCba2V/UiIUq0O46gNiCp8=";
-   };
- 
--  cargoHash = "sha256-PgeVoq0jS7i6WD0cZRHu86zWgxK8fRpJhHujsaFqRy0=";
-+  cargoHash = "sha256-I4QLlvN1F4Ptq43A0KpRCnSIxavsvLGnkbJzbiTxjm4=";
- 
-   env = {
-     RUSTFLAGS = "-C strip=symbols";
+The `default` theme is entirely cursor-specific. In case of icons, `hicolor` is the fallback theme.

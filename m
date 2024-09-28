@@ -1,15 +1,17 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] keyd: 2.4.3 -> 2.5.0
-Date: Sat, 28 Sep 2024 13:28:20 +0000
-Message-ID: <344912.merged.1727530100@nixpkgs.nixlore.dev>
-In-Reply-To: <344912@nixpkgs.nixlore.dev>
-References: <344912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] slskd: 0.21.3 -> 0.21.4
+Date: Sat, 28 Sep 2024 13:32:40 +0000
+Message-ID: <344958.r2335007767@nixpkgs.nixlore.dev>
+In-Reply-To: <344958@nixpkgs.nixlore.dev>
+References: <344958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344958#pullrequestreview-2335007767
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 586d22803fcd15e6c3ee916bcbac585409fa6640.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

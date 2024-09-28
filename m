@@ -1,48 +1,97 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixpkgs-review: use python3Packages instead of python3.pkgs to fix splicing
-Date: Sat, 28 Sep 2024 17:54:37 +0000
-Message-ID: <345147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixpkgs-review: format with nixfmt
+Date: Sat, 28 Sep 2024 17:54:38 +0000
+Message-ID: <345147.patch.72b6eada2d8c@nixpkgs.nixlore.dev>
+In-Reply-To: <345147@nixpkgs.nixlore.dev>
+References: <345147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345147/commits/72b6eada2d8c9eada0b3b68e40725336e8aaabfa
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-This fixes cross compilation.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../nixpkgs-review/default.nix                | 51 +++++++++++--------
+ 1 file changed, 29 insertions(+), 22 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/345147
-base-commit: 5b8a923aeb0b6044071be174489a21c27fcf6dff
+diff --git a/pkgs/tools/package-management/nixpkgs-review/default.nix b/pkgs/tools/package-management/nixpkgs-review/default.nix
+index 3d119f6b846a..34cd5cd2d41b 100644
+--- a/pkgs/tools/package-management/nixpkgs-review/default.nix
++++ b/pkgs/tools/package-management/nixpkgs-review/default.nix
+@@ -1,17 +1,18 @@
+-{ lib
+-, python3
+-, fetchFromGitHub
++{
++  lib,
++  python3,
++  fetchFromGitHub,
+ 
+-, installShellFiles
+-, bubblewrap
+-, nix-output-monitor
+-, cacert
+-, git
+-, nix
++  installShellFiles,
++  bubblewrap,
++  nix-output-monitor,
++  cacert,
++  git,
++  nix,
+ 
+-, withAutocomplete ? true
+-, withSandboxSupport ? false
+-, withNom ? false
++  withAutocomplete ? true,
++  withSandboxSupport ? false,
++  withNom ? false,
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+@@ -26,20 +27,23 @@ python3.pkgs.buildPythonApplication rec {
+     hash = "sha256-dRTKE8gkV298ZmMokyy3Ufer/Lp1GQYdEhIBoLhloEQ=";
+   };
+ 
+-  nativeBuildInputs = [
+-    installShellFiles
+-    python3.pkgs.setuptools
+-  ] ++ lib.optionals withAutocomplete [
+-    python3.pkgs.argcomplete
+-  ];
++  nativeBuildInputs =
++    [
++      installShellFiles
++      python3.pkgs.setuptools
++    ]
++    ++ lib.optionals withAutocomplete [
++      python3.pkgs.argcomplete
++    ];
+ 
+   propagatedBuildInputs = [ python3.pkgs.argcomplete ];
+ 
+   makeWrapperArgs =
+     let
+-      binPath = [ nix git ]
+-        ++ lib.optional withSandboxSupport bubblewrap
+-        ++ lib.optional withNom nix-output-monitor;
++      binPath = [
++        nix
++        git
++      ] ++ lib.optional withSandboxSupport bubblewrap ++ lib.optional withNom nix-output-monitor;
+     in
+     [
+       "--prefix PATH : ${lib.makeBinPath binPath}"
+@@ -65,6 +69,9 @@ python3.pkgs.buildPythonApplication rec {
+     homepage = "https://github.com/Mic92/nixpkgs-review";
+     license = licenses.mit;
+     mainProgram = "nixpkgs-review";
+-    maintainers = with maintainers; [ figsoda mic92 ];
++    maintainers = with maintainers; [
++      figsoda
++      mic92
++    ];
+   };
+ }

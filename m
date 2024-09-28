@@ -1,51 +1,121 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] swim: init at 0.10.0
-Date: Sat, 28 Sep 2024 00:19:54 +0000
-Message-ID: <344979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] swim: init at 0.10.0
+Date: Sat, 28 Sep 2024 00:19:55 +0000
+Message-ID: <344979.patch.7638a48c0d92@nixpkgs.nixlore.dev>
+In-Reply-To: <344979@nixpkgs.nixlore.dev>
+References: <344979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344979/commits/7638a48c0d923c4f133245fb1d1101b7149f0877
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-A build tool for [spade-lang](https://spade-lang.org/)
-
-https://gitlab.com/spade-lang/swim
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sp/spade/package.nix |  5 +++
+ pkgs/by-name/sw/swim/package.nix  | 72 +++++++++++++++++++++++++++++++
+ 2 files changed, 77 insertions(+)
+ create mode 100644 pkgs/by-name/sw/swim/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344979
-base-commit: 51648b2f0bac131d0447a1366e0a6cdafea2b8bf
+diff --git a/pkgs/by-name/sp/spade/package.nix b/pkgs/by-name/sp/spade/package.nix
+index 678bcfc7235d..49b0443fbb4d 100644
+--- a/pkgs/by-name/sp/spade/package.nix
++++ b/pkgs/by-name/sp/spade/package.nix
+@@ -7,6 +7,7 @@
+   writeScript,
+   git,
+   python312,
++  swim,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -44,6 +45,10 @@ rustPlatform.buildRustPackage rec {
+   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ python312 ];
+   env.NIX_CFLAGS_LINK = lib.optionalString stdenv.hostPlatform.isDarwin "-L${python312}/lib/python3.12/config-3.12-darwin -lpython3.12";
+ 
++  passthru.tests = {
++    inherit swim;
++  };
++
+   meta = with lib; {
+     description = "Better hardware description language";
+     homepage = "https://gitlab.com/spade-lang/spade";
+diff --git a/pkgs/by-name/sw/swim/package.nix b/pkgs/by-name/sw/swim/package.nix
+new file mode 100644
+index 000000000000..56e943da211d
+--- /dev/null
++++ b/pkgs/by-name/sw/swim/package.nix
+@@ -0,0 +1,72 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitLab,
++  pkg-config,
++  openssl,
++  spade,
++  stdenv,
++  darwin,
++  git,
++  _experimental-update-script-combinators,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "swim";
++  version = "0.10.0";
++
++  src = fetchFromGitLab {
++    owner = "spade-lang";
++    repo = "swim";
++    rev = "v${version}";
++    hash = "sha256-Yuq1eYjxNnmrydzPyx+UWJJlZnC9sIEP3ZEleKmkzIM=";
++  };
++
++  cargoHash = "sha256-3WcMXvxlY0I7HnR+GTxHPAN+1HQsQLymjGFMM6q18xQ=";
++
++  preConfigure = ''
++    # de-vendor spade git submodule
++    test "$version" = "${spade.version}" || {
++      >&2 echo ERROR: version mismatch between spade and swim!
++      false
++    }
++    ln -s ${spade.src} runt/spade
++  '';
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs =
++    [
++      openssl
++    ]
++    ++ lib.optionals stdenv.isDarwin [
++      darwin.apple_sdk.frameworks.Security
++      darwin.apple_sdk.frameworks.SystemConfiguration
++    ];
++
++  nativeCheckInputs = [ git ];
++
++  checkFlags = [
++    # tries to clone https://gitlab.com/spade-lang/swim-templates
++    "--skip=init::tests::git_init_then_swim_init_works"
++    "--skip=init::tests::init_board_correctly_sets_project_name"
++    "--skip=init::tests::init_board_creates_required_files"
++    "--skip=plugin::test::deny_changes_to_plugins::edits_are_denied"
++    "--skip=plugin::test::deny_changes_to_plugins::restores_work"
++  ];
++
++  passthru.updateScript = _experimental-update-script-combinators.sequence [
++    (nix-update-script { extraArgs = [ "spade" "--commit" "--use-update-script" "--update-script-args" "--argstr skip-prompt true" ]; })
++    (nix-update-script { extraArgs = [ "swim" ]; })
++  ];
++
++  meta = {
++    description = "Build tool for spade";
++    homepage = "https://gitlab.com/spade-lang/swim";
++    changelog = "https://gitlab.com/spade-lang/swim/-/blob/${src.rev}/CHANGELOG.md";
++    license = lib.licenses.eupl12;
++    maintainers = with lib.maintainers; [ pbsds ];
++    mainProgram = "swim";
++  };
++}

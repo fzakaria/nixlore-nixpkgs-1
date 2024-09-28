@@ -1,27 +1,27 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "bornedj" <bornedj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] angular-language-server: init at 18.2.0
-Date: Sat, 28 Sep 2024 22:49:04 +0000
-Message-ID: <343326.rc1779812773@nixpkgs.nixlore.dev>
-In-Reply-To: <343326.patch.c8f25c60d8f5@nixpkgs.nixlore.dev>
-References: <343326@nixpkgs.nixlore.dev> <343326.patch.c8f25c60d8f5@nixpkgs.nixlore.dev>
+Date: Sat, 28 Sep 2024 23:03:53 +0000
+Message-ID: <343326.rc1779814430@nixpkgs.nixlore.dev>
+In-Reply-To: <343326.rc1779809526@nixpkgs.nixlore.dev>
+References: <343326@nixpkgs.nixlore.dev> <343326.rc1779809526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343326#discussion_r1779812773
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343326#discussion_r1779814430
+X-GitHub-Login: bornedj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/an/angular-language-server/package.nix b/pkgs/by-name/an/angular-language-server/package.nix
-> @@ -0,0 +1,59 @@
+> @@ -0,0 +1,32 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "angular";
-> +    repo = "vscode-ng-language-service";
-> +    rev = "v${version}";
-> +    hash = "sha256-9+WWKvy/Vu4k0BzJwPEme+9+eDPI1QP0+Ds1CbErCN8=";
-> +  };
+> +  lib,
+> +  mkYarnPackage,
+> +  fetchYarnDeps,
+> +  fetchFromGitHub,
+> +}:
 > +
-> +  yarnLock = src + "/yarn.lock";
+> +mkYarnPackage rec {
+> +  pname = "vscode-ng-language-service";
 
-Is this necessary?
+Agreed, that's more akin to what it's registered under on npm: `@angular/language-server`.

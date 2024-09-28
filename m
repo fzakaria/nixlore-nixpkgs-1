@@ -1,19 +1,19 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/garage: fix StateDirectory check to work with multiple data_dirs
-Date: Sat, 28 Sep 2024 21:00:55 +0000
-Message-ID: <342903.r2335413431@nixpkgs.nixlore.dev>
-In-Reply-To: <342903@nixpkgs.nixlore.dev>
-References: <342903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] libimobiledevice-drvs: update all with major rebuilds
+Date: Sat, 28 Sep 2024 21:27:17 +0000
+Message-ID: <342961.c2380924862@nixpkgs.nixlore.dev>
+In-Reply-To: <342961@nixpkgs.nixlore.dev>
+References: <342961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342903#pullrequestreview-2335413431
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342961#issuecomment-2380924862
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > it should be suitable for merging into the current staging cycle.
+> 
+> Still would like to get it through a nixpkgs-review.
 
-Not tested but code looks good.
-
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+Valid, I'll unfortunately have to trouble you or someone else with a significantly more powerful PC then, as building a staging PR is not possible on my current system.

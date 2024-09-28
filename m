@@ -1,33 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] android-studio: 2024.1.2.12 -> 2024.1.2.13
-Date: Sat, 28 Sep 2024 08:07:33 +0000
-Message-ID: <345045.patch.7ca165748733@nixpkgs.nixlore.dev>
-In-Reply-To: <345045@nixpkgs.nixlore.dev>
-References: <345045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CONTRIBUTING: add section on getting your PR merged
+Date: Sat, 28 Sep 2024 08:08:05 +0000
+Message-ID: <345033.rc1779440864@nixpkgs.nixlore.dev>
+In-Reply-To: <345033.rc1779438618@nixpkgs.nixlore.dev>
+References: <345033@nixpkgs.nixlore.dev> <345033.rc1779438618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345045/commits/7ca16574873321f1550d9c519726f175be4d6c50
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345033#discussion_r1779440864
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/android-studio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -651,3 +651,79 @@ Names of files and directories should be in lowercase, with dashes between words
+> [...]
+> +2. Whether the code quality of your changes is good
+> +3. Whether the artefacts produced by the code are good
+> +
+> +If you want your PR to get merged quickly and smoothly, it is in your best interest to help convince committers in these three aspects.
+> +
+> +### How to help committers assess your PR
+> +
+> +For the committer to judge your intention, it's best to explain why you've made your change. For trivial changes like version updates, you can omit this part of course because the intention is obvious but for anything more nuanced or even major version upgrades, it helps if you explain the background behind your change a bit. E.g. if you're adding a package, explain what it is and why it should be in Nixpkgs.
 
-diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
-index a053707f7612..0b6164d20815 100644
---- a/pkgs/applications/editors/android-studio/default.nix
-+++ b/pkgs/applications/editors/android-studio/default.nix
-@@ -9,8 +9,8 @@ let
-     inherit tiling_wm;
-   };
-   stableVersion = {
--    version = "2024.1.2.12"; # "Android Studio Koala Feature Drop | 2024.1.2"
--    sha256Hash = "sha256-dFFogg6YmpCF/4QtR85UFAfbCd97irIHcPbqieQabpI=";
-+    version = "2024.1.2.13"; # "Android Studio Koala Feature Drop | 2024.1.2 Patch 1"
-+    sha256Hash = "sha256-aIxlXCMPKYZ6Eq44LMJuxnBr9/ML1Nl/LxXI+WDLG5s=";
-   };
-   betaVersion = {
-     version = "2024.2.1.7"; # "Android Studio Ladybug | 2024.2.1 Beta 2"
+Hm, changelogs are a good point though. They're useful to have but I never bother to include them myself... ^^'

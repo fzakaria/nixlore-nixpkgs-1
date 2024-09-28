@@ -1,27 +1,15 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] xen: nuke, move to by-name.
-Date: Sat, 28 Sep 2024 23:31:22 +0000
-Message-ID: <345192.rc1779817538@nixpkgs.nixlore.dev>
-In-Reply-To: <345192.rc1779814587@nixpkgs.nixlore.dev>
-References: <345192@nixpkgs.nixlore.dev> <345192.rc1779814587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] deck: 1.40.2 -> 1.40.3
+Date: Sat, 28 Sep 2024 23:32:50 +0000
+Message-ID: <345095.c2381023487@nixpkgs.nixlore.dev>
+In-Reply-To: <345095@nixpkgs.nixlore.dev>
+References: <345095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345192#discussion_r1779817538
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345095#issuecomment-2381023487
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -34021,10 +34021,18 @@ with pkgs;
-> [...]
->  
-> -  xenPackages = recurseIntoAttrs (callPackage ../applications/virtualization/xen/packages.nix {});
-> -
-> -  xen = xenPackages.xen_4_19;
-> -  xen-slim = xenPackages.xen_4_19-slim;
-> +  buildXenPackage = callPackage ../build-support/xen { };
-> +
-> +  inherit (callPackages ../by-name/xe/xen { })
-
-Not familiar with ocaml packaging in NixOS, can't we just use last version, or some breaking change breaks xen?
+@ofborg build deck

@@ -1,13 +1,13 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/xdg/icons: add `fallbackThemes` option
-Date: Sat, 28 Sep 2024 09:24:48 +0000
-Message-ID: <345057.rc1779451782@nixpkgs.nixlore.dev>
-In-Reply-To: <345057.patch.ce7068660a63@nixpkgs.nixlore.dev>
-References: <345057@nixpkgs.nixlore.dev> <345057.patch.ce7068660a63@nixpkgs.nixlore.dev>
+Date: Sat, 28 Sep 2024 09:24:51 +0000
+Message-ID: <345057.rc1779451787@nixpkgs.nixlore.dev>
+In-Reply-To: <345057.rc1779451516@nixpkgs.nixlore.dev>
+References: <345057@nixpkgs.nixlore.dev> <345057.rc1779451516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345057#discussion_r1779451782
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345057#discussion_r1779451787
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,8 +18,9 @@ Content-Transfer-Encoding: 8bit
 >        '';
 >      };
 > +    xdg.icons.fallbackThemes = lib.mkOption {
+> +      type = lib.types.listOf lib.types.str;
+> +      default = [];
+> +      description = ''
+> +        Names of the fallback icon/cursor themes, in order of preference, to be used when no other icon can be found.
 
-Maybe this to avoid confusion?
-```suggestion
-    xdg.icons.fallbackCursorThemes = lib.mkOption {
-```
+It's a little weird because some themes also explicitly inherit `default`.

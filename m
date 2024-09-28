@@ -1,15 +1,17 @@
-From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gamemode: use listsAsDuplicateKeys for settings
-Date: Sat, 28 Sep 2024 15:14:14 +0000
-Message-ID: <345121.c2380693913@nixpkgs.nixlore.dev>
-In-Reply-To: <345121@nixpkgs.nixlore.dev>
-References: <345121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] git-workspace: 1.5.0 -> 1.6.0
+Date: Sat, 28 Sep 2024 15:17:35 +0000
+Message-ID: <345077.r2335244127@nixpkgs.nixlore.dev>
+In-Reply-To: <345077@nixpkgs.nixlore.dev>
+References: <345077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345121#issuecomment-2380693913
-X-GitHub-Login: MithicSpirit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345077#pullrequestreview-2335244127
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if this change is significant enough to warrant a release note, so I didn't add one, but lmk if that is desired. Some of the other checked options were ticked as they were vacuously true.
+Approved.
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

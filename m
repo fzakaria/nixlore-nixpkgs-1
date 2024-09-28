@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.publicsuffixlist: 1.0.2.20240920 -> 1.0.2.20240927
-Date: Sat, 28 Sep 2024 11:58:19 +0000
-Message-ID: <344953.merged.1727524699@nixpkgs.nixlore.dev>
-In-Reply-To: <344953@nixpkgs.nixlore.dev>
-References: <344953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghidra: 11.1.2 -> 11.2
+Date: Sat, 28 Sep 2024 12:20:24 +0000
+Message-ID: <344917.c2380622700@nixpkgs.nixlore.dev>
+In-Reply-To: <344917@nixpkgs.nixlore.dev>
+References: <344917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344953
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344917#issuecomment-2380622700
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5b2fecd0cadd82ef107c9583018f381ae70f222.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4621

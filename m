@@ -1,42 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "crabdancing" <crabdancing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] werf: 2.10.6 -> 2.10.7
-Date: Sat, 28 Sep 2024 18:59:21 +0000
-Message-ID: <345161.patch.05bd4e31cc37@nixpkgs.nixlore.dev>
-In-Reply-To: <345161@nixpkgs.nixlore.dev>
-References: <345161@nixpkgs.nixlore.dev>
+Subject: Package request: pake
+Date: Sat, 28 Sep 2024 19:02:49 +0000
+Message-ID: <345162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345161/commits/05bd4e31cc37d102ac7f95a529e19ea0989574ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345162
+X-GitHub-Login: crabdancing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/werf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Project description**
 
-diff --git a/pkgs/by-name/we/werf/package.nix b/pkgs/by-name/we/werf/package.nix
-index 9f55f565d525..deafc456bab6 100644
---- a/pkgs/by-name/we/werf/package.nix
-+++ b/pkgs/by-name/we/werf/package.nix
-@@ -11,16 +11,16 @@
- 
- buildGoModule rec {
-   pname = "werf";
--  version = "2.10.6";
-+  version = "2.10.7";
- 
-   src = fetchFromGitHub {
-     owner = "werf";
-     repo = "werf";
-     rev = "v${version}";
--    hash = "sha256-TVjmPylomSp8WT2YW6x6CPkk6FinKGrGRlDEAtl8vRI=";
-+    hash = "sha256-pIgBYB0EEelpNgNPAxUu2jqFoT4myru5wAu3Oobmqn8=";
-   };
- 
--  vendorHash = "sha256-OR2nIR2q3iRfaSQSQRKn+jbygETx2+WmkOIjOCIB9O8=";
-+  vendorHash = "sha256-MSxqRU9TUYDoUoYubXPrxABwLL5gou52ia0dX7lzQ5Q=";
- 
-   proxyVendor = true;
- 
+"Turn any webpage into a desktop app with Rust."
+
+Pake uses the Tauri framework to make webpages into 'desktop apps', allowing for potentially useful ergonomics / integration. Could be used both as a tool to be run imperatively, or as the core of a new build process for declarative 'webapps'.
+
+Has some [advanced features](https://github.com/tw93/Pake/wiki/Advanced-Usage-of-Pake), including JS listeners, CSS rewriting, and adblocking.
+
+**Metadata**
+
+* homepage URL: https://github.com/tw93/Pake
+* source URL: https://github.com/tw93/Pake
+* license: mit
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/345162

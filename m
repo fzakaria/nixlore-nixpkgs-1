@@ -1,15 +1,15 @@
-From: "tim-tx" <tim-tx@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] find-my-device-server: init at 0.5.0-unstable-2024-07-17
-Date: Fri, 27 Sep 2024 22:59:12 +0000
-Message-ID: <326998.c2380253255@nixpkgs.nixlore.dev>
-In-Reply-To: <326998@nixpkgs.nixlore.dev>
-References: <326998@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: adenum (python-ldap-3.4.4 not supported for interpreter python3.12)
+Date: Sat, 28 Sep 2024 23:03:17 +0000
+Message-ID: <326942.c2381018152@nixpkgs.nixlore.dev>
+In-Reply-To: <326942@nixpkgs.nixlore.dev>
+References: <326942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326998#issuecomment-2380253255
-X-GitHub-Login: tim-tx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326942#issuecomment-2381018152
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eclairevoyant Any reason why this was closed? Maybe just no interest so trashed it? I may integrate it into a personal config, just curious if there was some issue.
+Should be fine according to hydra (https://hydra.nixos.org/build/274038571).

@@ -1,49 +1,48 @@
-From: "myclevorname" <myclevorname@users.noreply.github.com>
+From: "Sam Connelly" <myclevorname@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] piper: 0.7 -> 0.8
-Date: Sat, 28 Sep 2024 16:21:46 +0000
-Message-ID: <345131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] piper: 0.7 -> 0.8
+Date: Sat, 28 Sep 2024 16:21:47 +0000
+Message-ID: <345131.patch.a3036304f3c3@nixpkgs.nixlore.dev>
+In-Reply-To: <345131@nixpkgs.nixlore.dev>
+References: <345131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345131/commits/a3036304f3c3b330a8b04d26e32a3b8ba9bfb7fd
 X-GitHub-Login: myclevorname
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Fixes #344887
-
 ---
+ pkgs/os-specific/linux/piper/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/345131
-base-commit: c9e4eba8f1db8b6602c71bb95ad7a3558690860b
+diff --git a/pkgs/os-specific/linux/piper/default.nix b/pkgs/os-specific/linux/piper/default.nix
+index bba3843f4f4c..b859510173d2 100644
+--- a/pkgs/os-specific/linux/piper/default.nix
++++ b/pkgs/os-specific/linux/piper/default.nix
+@@ -4,7 +4,7 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "piper";
+-  version = "0.7";
++  version = "0.8";
+ 
+   format = "other";
+ 
+@@ -12,7 +12,7 @@ python3.pkgs.buildPythonApplication rec {
+     owner  = "libratbag";
+     repo   = "piper";
+     rev    =  version;
+-    sha256 = "0jsvfy0ihdcgnqljfgs41lys1nlz18qvsa0a8ndx3pyr41f8w8wf";
++    sha256 = "sha256-j58fL6jJAzeagy5/1FmygUhdBm+PAlIkw22Rl/fLff4=";
+   };
+ 
+   nativeBuildInputs = [ meson ninja gettext pkg-config wrapGAppsHook3 desktop-file-utils appstream-glib gobject-introspection ];
+@@ -23,7 +23,6 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   mesonFlags = [
+     "-Druntime-dependency-checks=false"
+-    "-Dtests=false"
+   ];
+ 
+   postPatch = ''

@@ -1,71 +1,48 @@
-From: "pkharvey" <kayharvey@protonmail.com>
+From: "0-a-9-5-6" <0-a-9-5-6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qrq: init at 0.3.5
-Date: Sat, 28 Sep 2024 15:30:47 +0000
-Message-ID: <345123.patch.7d3dae09263c@nixpkgs.nixlore.dev>
-In-Reply-To: <345123@nixpkgs.nixlore.dev>
-References: <345123@nixpkgs.nixlore.dev>
+Subject: immich-machine-learning: pytest in runtime closure
+Date: Sat, 28 Sep 2024 15:34:18 +0000
+Message-ID: <345124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345123/commits/7d3dae09263c8ff09ea1eac3fda4b234e641ae5d
-X-GitHub-Login: pkharvey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345124
+X-GitHub-Login: 0-a-9-5-6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Nikolay Korotkiy <sikmir@disroot.org>
----
- pkgs/by-name/qr/qrq/package.nix | 45 +++++++++++++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
- create mode 100644 pkgs/by-name/qr/qrq/package.nix
+### Describe the bug
+Build `immich-machine-learning` on `master` (b89bdd0a6cb0b46f78384ccab26f55da1b5a4772) and when running `nix-tree $(realpath result)` I find the following in the runtime closure:
 
-diff --git a/pkgs/by-name/qr/qrq/package.nix b/pkgs/by-name/qr/qrq/package.nix
-new file mode 100644
-index 000000000000..47113716ab8e
---- /dev/null
-+++ b/pkgs/by-name/qr/qrq/package.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  ncurses,
-+  pulseaudio,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "qrq";
-+  version = "0.3.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "dj1yfk";
-+    repo = "qrq";
-+    rev = "qrq-${version}";
-+    hash = "sha256-uuETGbv5qm0Z+45+kK66SBHhQ0Puu6I5z+TWIh3iR2g=";
-+  };
-+
-+  buildInputs = [
-+    ncurses
-+    pulseaudio
-+  ];
-+
-+  makeFlags = [
-+    "BUILD_INFO=nix"
-+    "DESTDIR=${builtins.placeholder "out"}"
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace src/qrq.c \
-+      --replace-fail '[80]' '[4000]' \
-+      --replace-fail '80,' '4000,'
-+  '';
-+
-+  meta = {
-+    description = "High Speed Morse trainer - mirror of https://git.fkurz.net/dj1yfk/qrq";
-+    homepage = "https://github.com/dj1yfk/qrq";
-+    changelog = "https://github.com/dj1yfk/qrq/blob/${src.rev}/ChangeLog";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ pkharvey ];
-+    mainProgram = "qrq";
-+    platforms = lib.platforms.all;
-+  };
-+}
+* `python3.12-pytest`
+* `python3.12-pytest-asyncio`
+* `python3.12-pytest-mock`
+
+### Steps To Reproduce
+
+### Expected behavior
+pytest shouldn't be a runtime dependency
+
+### Screenshots
+
+### Additional context
+Seems to be a regression, 2900bc2f17e60014977e10b283aa633fd68f3087 did not have this issue
+Might be able to bisect this one, but it'll take a while
+
+### Notify maintainers
+@jvanbruegge
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/345124

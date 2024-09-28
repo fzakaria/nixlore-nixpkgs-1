@@ -1,52 +1,85 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pdi: init at 1.7.1
-Date: Sat, 28 Sep 2024 00:16:15 +0000
-Message-ID: <344977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.zpp, zpp: init at 1.1.0
+Date: Sat, 28 Sep 2024 00:16:16 +0000
+Message-ID: <344977.patch.252fdee4440d@nixpkgs.nixlore.dev>
+In-Reply-To: <344977@nixpkgs.nixlore.dev>
+References: <344977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344977/commits/252fdee4440dd12cd2956c3d0831afa9b99a9c8d
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add support for [pdi](https://pdi.dev/master/index.html), loose coupling of simulation codes with data handling libraries.
-
-- **python312Packages.zpp, zpp: init at 1.1.0**
-- **pdi: init at 1.7.1**
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/zp/zpp/package.nix               |  3 ++
+ .../python-modules/zpp/default.nix            | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 3 files changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/zp/zpp/package.nix
+ create mode 100644 pkgs/development/python-modules/zpp/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344977
-base-commit: 51648b2f0bac131d0447a1366e0a6cdafea2b8bf
+diff --git a/pkgs/by-name/zp/zpp/package.nix b/pkgs/by-name/zp/zpp/package.nix
+new file mode 100644
+index 000000000000..abf58bc12fca
+--- /dev/null
++++ b/pkgs/by-name/zp/zpp/package.nix
+@@ -0,0 +1,3 @@
++{ python3Packages }:
++
++python3Packages.toPythonApplication python3Packages.zpp
+diff --git a/pkgs/development/python-modules/zpp/default.nix b/pkgs/development/python-modules/zpp/default.nix
+new file mode 100644
+index 000000000000..c30a60fa6466
+--- /dev/null
++++ b/pkgs/development/python-modules/zpp/default.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  testers,
++  zpp,
++}:
++buildPythonPackage rec {
++  pname = "zpp";
++  version = "1.1.0";
++
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "jbigot";
++    repo = "zpp";
++    rev = "refs/tags/${version}";
++    hash = "sha256-Jvh80TfOonZ57lb+4PulVOUKi9Y74nplIcrPzlUPw3M=";
++  };
++
++  build-system = [ setuptools ];
++
++  passthru = {
++    tests.version = testers.testVersion { package = zpp; };
++  };
++
++  meta = {
++    description = "The 'Z' pre-processor, the last preprocessor you'll ever need";
++    homepage = "https://github.com/jbigot/zpp";
++    license = lib.licenses.mit;
++    mainProgram = "zpp";
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5f4c18055d16..1a3266991c1e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -17902,6 +17902,8 @@ self: super: with self; {
+     inherit (pkgs) zopfli;
+   };
+ 
++  zpp = callPackage ../development/python-modules/zpp { };
++
+   zstandard = callPackage ../development/python-modules/zstandard { };
+ 
+   zstd = callPackage ../development/python-modules/zstd {

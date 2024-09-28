@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] brave: 1.70.117 -> 1.70.119
-Date: Sat, 28 Sep 2024 16:26:49 +0000
-Message-ID: <345109.merged.1727540809@nixpkgs.nixlore.dev>
-In-Reply-To: <345109@nixpkgs.nixlore.dev>
-References: <345109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] spotify: 1.2.42.290.g242057a2 -> 1.2.45.454.gc16ec9f6
+Date: Sat, 28 Sep 2024 16:28:25 +0000
+Message-ID: <345093.merged.1727540905@nixpkgs.nixlore.dev>
+In-Reply-To: <345093@nixpkgs.nixlore.dev>
+References: <345093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345109
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345093
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 84f7c1e92849db9798b7dcba8cf29812435ef8e4.
+Merged into release-24.05 as fbca5e745367ae7632731639de5c21f29c8744ed.

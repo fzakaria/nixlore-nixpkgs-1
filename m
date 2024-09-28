@@ -1,15 +1,27 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qubes-vmm-xen: init at 4.19.0-5, qubes-seabios: init at 4.0.2
-Date: Sat, 28 Sep 2024 22:10:53 +0000
-Message-ID: <341429.c2381008027@nixpkgs.nixlore.dev>
-In-Reply-To: <341429@nixpkgs.nixlore.dev>
-References: <341429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] steam: decimate
+Date: Sat, 28 Sep 2024 22:24:17 +0000
+Message-ID: <341219.rc1779809607@nixpkgs.nixlore.dev>
+In-Reply-To: <341219.patch.70cb669a2f56@nixpkgs.nixlore.dev>
+References: <341219@nixpkgs.nixlore.dev> <341219.patch.70cb669a2f56@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341429#issuecomment-2381008027
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341219#discussion_r1779809607
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moved the generic stuff to #345192.
+> diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
+> @@ -98,29 +99,30 @@ let
+> [...]
+> +  # first time we see anything dynamically linked at all.
+> +  #
+> +  # Also, the real init is placed strategically at /init, so we don't
+> +  # have to recompile this every time.
+> +  containerInit = runCommandCC "container-init" {
+> +    buildInputs = [ stdenv.cc.libc.static or null ];
+> +  } ''
+> +    $CXX -static -o $out ${./container-init.cc}
+
+I am not sure how but on my system a reference to container-init.cc is retained at runtime.

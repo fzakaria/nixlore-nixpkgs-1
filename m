@@ -1,12 +1,12 @@
 From: "blanky0230" <blanky0230@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] tuxedo-keyboard: fix compilation for kernel 6.10 and 6.11
-Date: Sat, 28 Sep 2024 19:24:25 +0000
-Message-ID: <336633.rc1779741169@nixpkgs.nixlore.dev>
-In-Reply-To: <336633.patch.c6cb939c84e4@nixpkgs.nixlore.dev>
-References: <336633@nixpkgs.nixlore.dev> <336633.patch.c6cb939c84e4@nixpkgs.nixlore.dev>
+Date: Sat, 28 Sep 2024 19:47:31 +0000
+Message-ID: <336633.rc1779744411@nixpkgs.nixlore.dev>
+In-Reply-To: <336633.rc1779741169@nixpkgs.nixlore.dev>
+References: <336633@nixpkgs.nixlore.dev> <336633.rc1779741169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336633#discussion_r1779741169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336633#discussion_r1779744411
 X-GitHub-Login: blanky0230
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,5 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    '';
 > +    maintainers = [ lib.maintainers.blanky0230 ];
 
-@Keksgesicht @CutestNekoAqua If you like, join yourselves in as maintainers. Certainly better to have a bus-factor > 1 for this package I suppose.
-(I'll soon have a suitable device again too).
+@Keksgesicht As per #343483 -> https://github.com/NixOS/nixpkgs/blob/2c799a1db3bcc5b1c77cb127d219a1fe8fee864d/pkgs/os-specific/linux/tuxedo-drivers/default.nix#L43
+
+Also getting @xaverdh into the loop. So they know we're trying to tighten up all the various loose ends.

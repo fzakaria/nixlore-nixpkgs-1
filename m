@@ -1,27 +1,22 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] xen: nuke, move to by-name.
-Date: Sat, 28 Sep 2024 23:48:41 +0000
-Message-ID: <345192.rc1779819230@nixpkgs.nixlore.dev>
-In-Reply-To: <345192.rc1779814587@nixpkgs.nixlore.dev>
-References: <345192@nixpkgs.nixlore.dev> <345192.rc1779814587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pyinstaller: fix darwin build
+Date: Sat, 28 Sep 2024 23:59:48 +0000
+Message-ID: <345199.c2381028126@nixpkgs.nixlore.dev>
+In-Reply-To: <345199@nixpkgs.nixlore.dev>
+References: <345199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345192#discussion_r1779819230
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345199#issuecomment-2381028126
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -34021,10 +34021,18 @@ with pkgs;
-> [...]
->  
-> -  xenPackages = recurseIntoAttrs (callPackage ../applications/virtualization/xen/packages.nix {});
-> -
-> -  xen = xenPackages.xen_4_19;
-> -  xen-slim = xenPackages.xen_4_19-slim;
-> +  buildXenPackage = callPackage ../build-support/xen { };
-> +
-> +  inherit (callPackages ../by-name/xe/xen { })
+Result of `nixpkgs-review pr 345199` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-the 4.19 build looks fine. if `nixpkgs-review` passes I'm inclined to just send it.
+  4 packages built:
+
+- python311Packages.pyinstaller
+- python311Packages.pyinstaller.dist
+- python312Packages.pyinstaller
+- python312Packages.pyinstaller.dist

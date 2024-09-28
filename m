@@ -1,53 +1,37 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <git@atemu.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] github/PULL_REQUEST_TEMPLATE: replace first heading with comment
-Date: Sat, 28 Sep 2024 06:54:58 +0000
-Message-ID: <345035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] github/PULL_REQUEST_TEMPLATE: replace first heading with comment
+Date: Sat, 28 Sep 2024 06:54:59 +0000
+Message-ID: <345035.patch.347255a29a2f@nixpkgs.nixlore.dev>
+In-Reply-To: <345035@nixpkgs.nixlore.dev>
+References: <345035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345035/commits/347255a29a2f420560647bfc55b912e8ddde47dd
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When creating a PR from a branch that only adds a single commit, this heading would always jankily be left *below* the actual commit message because github simply inserts the commit message before the template.
+When creating a PR from a branch that only adds a single commit, this heading
+would always jankily be left *below* the actual commit message because github
+simply inserts the commit message before the template.
 
-The heading also only served as a light call to action whereas the comment is rather explicit in asking the PR author to provide a proper PR description.
-
-## Description of changes
-
-(See how jank this is?)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The heading also only served as a light call to action whereas the comment is
+rather explicit in asking the PR author to provide a proper PR description.
 ---
+ .github/PULL_REQUEST_TEMPLATE.md | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/345035
-base-commit: 0c839cfcda894af2030d5731414542a92a7af207
+diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+index c2351056bf8b..20e260b40894 100644
+--- a/.github/PULL_REQUEST_TEMPLATE.md
++++ b/.github/PULL_REQUEST_TEMPLATE.md
+@@ -1,6 +1,7 @@
+-## Description of changes
+ 
+ <!--
++^ Please summarise the changes you have done and explain why they are necessary here ^
++
+ For package updates please link to a changelog or describe changes, this helps your fellow maintainers discover breaking updates.
+ For new packages please briefly describe the package or provide a link to its homepage.
+ -->

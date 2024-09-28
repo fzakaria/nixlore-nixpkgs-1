@@ -1,17 +1,19 @@
-From: "fnune" <fnune@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kdePackages.koi: Fix changing theme and icons
-Date: Sat, 28 Sep 2024 10:55:22 +0000
-Message-ID: <344580.c2380601736@nixpkgs.nixlore.dev>
-In-Reply-To: <344580@nixpkgs.nixlore.dev>
-References: <344580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovimUtils: make installing queries in treesitter grammars optional
+Date: Sat, 28 Sep 2024 10:56:10 +0000
+Message-ID: <344849.c2380601946@nixpkgs.nixlore.dev>
+In-Reply-To: <344849@nixpkgs.nixlore.dev>
+References: <344849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344580#issuecomment-2380601736
-X-GitHub-Login: fnune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344849#issuecomment-2380601946
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see now: I was mistaking icons changing in the top panel for the actual icon theme changing. The app is slower after your changes because it's actually doing the right thing.
+> Seems to work well for me! I'm all for it!
 
-So never mind my previous message: the patch looks good.
+Could you also test koka grammars please?
+
+https://github.com/NixOS/nixpkgs/pull/321550#issuecomment-2186207920

@@ -1,37 +1,39 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] pdns: 4.9.1 -> 4.9.2
-Date: Sat, 28 Sep 2024 18:13:48 +0000
-Message-ID: <345153.patch.417ef8781d22@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] pdns: enable experimental-64bit-time_t-support-on-glibc
+Date: Sat, 28 Sep 2024 18:13:49 +0000
+Message-ID: <345153.patch.fcde12caebb1@nixpkgs.nixlore.dev>
 In-Reply-To: <345153@nixpkgs.nixlore.dev>
 References: <345153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345153/commits/417ef8781d22ddce64a919a03bc6a748db590e02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345153/commits/fcde12caebb1bdd5a8e703c51f0952dbb24a90eb
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://doc.powerdns.com/authoritative/changelog/4.9.html#change-4.9.2
 ---
- pkgs/servers/dns/pdns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/dns/pdns/default.nix | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
 
 diff --git a/pkgs/servers/dns/pdns/default.nix b/pkgs/servers/dns/pdns/default.nix
-index 17f351628e5a..e0b8d8216243 100644
+index e0b8d8216243..87b4f65eb51b 100644
 --- a/pkgs/servers/dns/pdns/default.nix
 +++ b/pkgs/servers/dns/pdns/default.nix
-@@ -24,11 +24,11 @@
+@@ -53,15 +53,8 @@ stdenv.mkDerivation (finalAttrs: {
+     tinycdb
+   ];
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pdns";
--  version = "4.9.1";
-+  version = "4.9.2";
- 
-   src = fetchurl {
-     url = "https://downloads.powerdns.com/releases/pdns-${finalAttrs.version}.tar.bz2";
--    hash = "sha256-MNlnG48IR3Tby6IPWlOjE00IIqsu3D75aNoDDmMN0Jo=";
-+    hash = "sha256-9XBkBCcEH0xcVHDRbv+VGnA4w1PdxGGydQKQzpmy48I=";
-   };
-   # redact configure flags from version output to reduce closure size
-   patches = [ ./version.patch ];
+-  # Configure phase requires 64-bit time_t even on 32-bit platforms.
+-  env.NIX_CFLAGS_COMPILE = toString (
+-    lib.optionals stdenv.hostPlatform.is32bit [
+-      "-D_TIME_BITS=64"
+-      "-D_FILE_OFFSET_BITS=64"
+-    ]
+-  );
+-
+   configureFlags = [
++    (lib.enableFeature stdenv.hostPlatform.is32bit "experimental-64bit-time_t-support-on-glibc")
+     (lib.enableFeature false "silent-rules")
+     (lib.enableFeature true "dns-over-tls")
+     (lib.enableFeature true "unit-tests")

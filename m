@@ -1,15 +1,28 @@
-From: "nezia1" <nezia1@users.noreply.github.com>
+From: "felipelalli" <felipelalli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Bolt
-Date: Tue, 03 Sep 2024 16:27:23 +0000
-Message-ID: <296491.c2326952023@nixpkgs.nixlore.dev>
-In-Reply-To: <296491@nixpkgs.nixlore.dev>
-References: <296491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] electrum: 4.5.3 -> 4.5.4
+Date: Sat, 28 Sep 2024 08:53:19 +0000
+Message-ID: <296487.c2380571884@nixpkgs.nixlore.dev>
+In-Reply-To: <296487@nixpkgs.nixlore.dev>
+References: <296487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296491#issuecomment-2326952023
-X-GitHub-Login: nezia1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296487#issuecomment-2380571884
+X-GitHub-Login: felipelalli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, update on Bolt packaging: we are almost done with it, I have a functioning build on my machine but there's still a few nooks and crannies to be figured out when it comes to managing dependencies :)
+As long as SafeT is a dependency for Electrum to work with hard wallets, I think it makes sense to add it. When it's no longer a dependency, then we can remove it.
+
+```
+No hardware device detected.
+
+On Linux, you might have to add a new permission to your udev rules.
+
+
+Debug message
+  safe_t: (error getting device infos)
+    Missing libraries for safe_t.
+        ModuleNotFoundError("No module named 'safetlib'")
+    Make sure you install it with python3
+ ```

@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixd: 2.3.2 -> 2.4.0
-Date: Sat, 28 Sep 2024 10:05:04 +0000
-Message-ID: <345050.merged.1727517904@nixpkgs.nixlore.dev>
-In-Reply-To: <345050@nixpkgs.nixlore.dev>
-References: <345050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uwc: drop
+Date: Sat, 28 Sep 2024 10:16:30 +0000
+Message-ID: <344698.c2380592753@nixpkgs.nixlore.dev>
+In-Reply-To: <344698@nixpkgs.nixlore.dev>
+References: <344698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345050
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344698#issuecomment-2380592753
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 683198ad1a3bb0f39d55d6cfd79f2add059f278b.
+Ah! Now I know why you think the project is going unmaintained. The project repository seems to have been moved to GitHub:
+
+https://github.com/dead10ck/uwc

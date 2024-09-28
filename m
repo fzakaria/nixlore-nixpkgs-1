@@ -1,12 +1,12 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/doc/immich: init
-Date: Sat, 28 Sep 2024 08:39:48 +0000
-Message-ID: <344300.rc1779445256@nixpkgs.nixlore.dev>
-In-Reply-To: <344300.rc1777978134@nixpkgs.nixlore.dev>
-References: <344300@nixpkgs.nixlore.dev> <344300.rc1777978134@nixpkgs.nixlore.dev>
+Date: Sat, 28 Sep 2024 08:40:44 +0000
+Message-ID: <344300.rc1779445480@nixpkgs.nixlore.dev>
+In-Reply-To: <344300.rc1777773018@nixpkgs.nixlore.dev>
+References: <344300@nixpkgs.nixlore.dev> <344300.rc1777773018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344300#discussion_r1779445256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344300#discussion_r1779445480
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-apps/immich.md b/nixos/modules/services/web-apps/immich.md
 > @@ -0,0 +1,276 @@
 > [...]
-> +See [this StackOverflow comment](https://stackoverflow.com/questions/49702964/postgres-import-to-rds-could-not-execute-query-error-type-earth-does-not-ex#comment86441215_49702964)
-> +and [Immich "Backup and Restore" documentation](https://immich.app/docs/administration/backup-and-restore/)
-> +for more information.
 > +
-> +To work around this issue, we can adjust the `search_path` variable
-> +in the database dump. This variable is set within the first 20
-> +lines of your database dump, so you can just open up your database
-> +dump in your preferred text editor and apply the following changes:
+> +If you have been running Immich using the Docker Compose setup as
+> +recommended by upstream, you can follow this guide to migrate your
+> +existing installation to NixOS.
+> +
+> +This guide is going to reference variables in its examples, so make
+> +sure to either set those in your shell or replace them with the actual
+> +values.
 
-Done
+`.env` probably doesn't contain `TARGET_DIRECTORY`

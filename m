@@ -1,57 +1,57 @@
-From: "Iztok Fister Jr." <iztok@iztok.dev>
+From: "Anifyuli" <Anifyuli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.overpy: 0.6 -> 0.7
-Date: Sat, 28 Sep 2024 12:28:50 +0000
-Message-ID: <345083.patch.b5d909476208@nixpkgs.nixlore.dev>
-In-Reply-To: <345083@nixpkgs.nixlore.dev>
-References: <345083@nixpkgs.nixlore.dev>
+Subject: Adw-gtk3 window title bar look transparrent in Electron-based apps
+Date: Sat, 28 Sep 2024 12:30:14 +0000
+Message-ID: <345084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345083/commits/b5d909476208e5868f07912c43f26c3670f16762
-X-GitHub-Login: firefly-cpp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345084
+X-GitHub-Login: Anifyuli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/overpy/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+### Describe the bug
+In latest version of Adw-gtk3, window title bar on Electron-based app be weird transparent
 
-diff --git a/pkgs/development/python-modules/overpy/default.nix b/pkgs/development/python-modules/overpy/default.nix
-index ad08945d95e3..3f29637609ec 100644
---- a/pkgs/development/python-modules/overpy/default.nix
-+++ b/pkgs/development/python-modules/overpy/default.nix
-@@ -2,14 +2,13 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   pytestCheckHook,
-   pythonOlder,
- }:
- 
- buildPythonPackage rec {
-   pname = "overpy";
--  version = "0.6";
-+  version = "0.7";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -18,17 +17,9 @@ buildPythonPackage rec {
-     owner = "DinoTools";
-     repo = "python-overpy";
-     rev = version;
--    hash = "sha256-Tl+tzxnPASL4J6D/BYCEWhXe/mI12OVgNT5lyby3s7A=";
-+    hash = "sha256-+bMpA4xDvnQl6Q0M2iGrsUHGLuR/gLimJgmZCMzsLvA=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      # Remove pytest-runner
--      url = "https://patch-diff.githubusercontent.com/raw/DinoTools/python-overpy/pull/104.patch";
--      hash = "sha256-ScS0vd2P+wyQGyCQV6/4cUcqoQ+S07tGpEovuz9oBMw=";
--    })
--  ];
--
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-   pythonImportsCheck = [ "overpy" ];
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Update Adw-gtk3 to latest version (from Nixpkgs)
+2. Apply it as usual
+3. Open Electron based app
+4. Window title bar be weird transparent
+
+### Expected behavior
+It looks as usual
+
+### Screenshots
+I show screenshots from my installed Electron-based apps, VS Code & YouTube Music by th-ch
+![image](https://github.com/user-attachments/assets/65b35f51-8da7-4bc4-a71c-bb495496d49b)
+![image](https://github.com/user-attachments/assets/77a33f84-df95-4d8c-bc67-936c51275a56)
+
+### Additional context
+I haven't idea sources of this bugs
+
+### Notify maintainers
+@ciferkey @r-ryantm
+
+### Metadata
+```console
+[anifyuli@ThinkPad-X280:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.52, NixOS, 24.11 (Vicuna), 24.11.20240923.30439d9`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.7`
+ - channels(root): `"home-manager, nixos, nixos-hardware"`
+ - nixpkgs: `/nix/store/p2hby44a0qzrnd1vxcpcgfav6160rmcv-source`
+
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/345084

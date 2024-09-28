@@ -1,28 +1,15 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] xen: nuke, move to by-name.
-Date: Sat, 28 Sep 2024 23:24:11 +0000
-Message-ID: <345192.rc1779816714@nixpkgs.nixlore.dev>
-In-Reply-To: <345192.rc1779814587@nixpkgs.nixlore.dev>
-References: <345192@nixpkgs.nixlore.dev> <345192.rc1779814587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] deck: 1.40.2 -> 1.40.3
+Date: Sat, 28 Sep 2024 23:24:45 +0000
+Message-ID: <345095.c2381021988@nixpkgs.nixlore.dev>
+In-Reply-To: <345095@nixpkgs.nixlore.dev>
+References: <345095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345192#discussion_r1779816714
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345095#issuecomment-2381021988
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -34021,10 +34021,18 @@ with pkgs;
-> [...]
->  
-> -  xenPackages = recurseIntoAttrs (callPackage ../applications/virtualization/xen/packages.nix {});
-> -
-> -  xen = xenPackages.xen_4_19;
-> -  xen-slim = xenPackages.xen_4_19-slim;
-> +  buildXenPackage = callPackage ../build-support/xen { };
-> +
-> +  inherit (callPackages ../by-name/xe/xen { })
-
-Built xen 4.19 with that:
-https://gist.github.com/CertainLach/5fe65ffe618ee4cab917463b496a39a0
+@ofborg build

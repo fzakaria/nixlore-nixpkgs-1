@@ -1,27 +1,24 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.types: attrsWith named placeholder
-Date: Sat, 28 Sep 2024 08:43:35 +0000
-Message-ID: <344216.rc1779445846@nixpkgs.nixlore.dev>
-In-Reply-To: <344216.rc1779443655@nixpkgs.nixlore.dev>
-References: <344216@nixpkgs.nixlore.dev> <344216.rc1779443655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoneminder: 1.36.33 -> 1.36.34
+Date: Sat, 28 Sep 2024 09:07:37 +0000
+Message-ID: <344287.c2380575734@nixpkgs.nixlore.dev>
+In-Reply-To: <344287@nixpkgs.nixlore.dev>
+References: <344287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344216#discussion_r1779445846
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344287#issuecomment-2380575734
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/options.nix b/lib/options.nix
-> @@ -427,21 +427,28 @@ rec {
-> [...]
->         (showOption ["foo" "<name>" "bar"]) == "foo.<name>.bar"
-> +       (showOption ["foo" "<myPlaceholder>" "bar"]) == "foo.<myPlaceholder>.bar"
->    */
->    showOption = parts: let
-> +    # If the part is a named placeholder of the form "<...>" don't escape it.
-> +    # Required for compatibility with: namedAttrsOf
-> +    # Can lead to misleading escaping if somebody uses literally "<...>" in their option names.
-> +    # This is the trade-off to allow for named placeholders in option names.
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
 
-This is pre-existing tech debt, so while this is a good opportunity to fix it before making it slightly worse, perhaps this should be done in a follow-up PR instead.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-344287-to-release-24.05 origin/release-24.05
+cd .worktree/backport-344287-to-release-24.05
+git switch --create backport-344287-to-release-24.05
+git cherry-pick -x 68324b7d54eee424a83db49dfbfb652eea0c9cc3
+```

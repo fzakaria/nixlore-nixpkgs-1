@@ -1,47 +1,195 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] quickjs-ng: 0.6.0 -> 0.6.1; quickjs; refactor
-Date: Sat, 28 Sep 2024 03:13:29 +0000
-Message-ID: <344999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] quickjs: refactor
+Date: Sat, 28 Sep 2024 03:13:30 +0000
+Message-ID: <344999.patch.726d02f644e0@nixpkgs.nixlore.dev>
+In-Reply-To: <344999@nixpkgs.nixlore.dev>
+References: <344999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344999/commits/726d02f644e07887afc65e7227516f0758bf323c
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- finalAttrs
+- split outputs
+- strictDeps
+- remove comments on Bash code
+- passthru.tests.version
+- meta.longDescription
 ---
+ pkgs/by-name/qu/quickjs/package.nix | 140 +++++++++++++++++++++-------
+ 1 file changed, 104 insertions(+), 36 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344999
-base-commit: 4471f9f67fe0f95f5fec4cc2ebac59fe32af2b62
+diff --git a/pkgs/by-name/qu/quickjs/package.nix b/pkgs/by-name/qu/quickjs/package.nix
+index 1366fd03cd55..c22e3e5b6c58 100644
+--- a/pkgs/by-name/qu/quickjs/package.nix
++++ b/pkgs/by-name/qu/quickjs/package.nix
+@@ -1,62 +1,130 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, texinfo
++{
++  lib,
++  fetchurl,
++  stdenv,
++  testers,
++  texinfo,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "quickjs";
+   version = "2024-01-13";
+ 
+   src = fetchurl {
+-    url = "https://bellard.org/quickjs/quickjs-${version}.tar.xz";
++    url = "https://bellard.org/quickjs/quickjs-${finalAttrs.version}.tar.xz";
+     hash = "sha256-PEv4+JW/pUvrSGyNEhgRJ3Hs/FrDvhA2hR70FWghLgM=";
+   };
+ 
+-  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    substituteInPlace Makefile --replace "CONFIG_LTO=y" ""
+-  '';
+-
+-  makeFlags = [ "PREFIX=${placeholder "out"}" ];
+-  enableParallelBuilding = true;
++  outputs = [
++    "out"
++    "info"
++  ];
+ 
+   nativeBuildInputs = [
+     texinfo
+   ];
+ 
++  makeFlags = [ "PREFIX=$(out)" ];
++
++  doInstallCheck = true;
++
++  enableParallelBuilding = true;
++
++  strictDeps = true;
++
++  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    substituteInPlace Makefile \
++      --replace "CONFIG_LTO=y" ""
++  '';
++
+   postBuild = ''
+-    (cd doc
+-     makeinfo *texi)
++    pushd doc
++    makeinfo *texi
++    popd
+   '';
+ 
+   postInstall = ''
+-    (cd doc
+-     install -Dt $out/share/doc *texi *info)
++    pushd doc
++    install -Dm644 -t ''${!outputInfo}/share/info *info
++    popd
+   '';
+ 
+-  doInstallCheck = true;
+-  installCheckPhase = ''
+-    PATH="$out/bin:$PATH"
++  installCheckPhase = lib.concatStringsSep "\n" [
++    ''
++      runHook preInstallCheck
++    ''
+ 
++    ''
++      PATH="$out/bin:$PATH"
++    ''
+     # Programs exit with code 1 when testing help, so grep for a string
+-    set +o pipefail
+-    qjs     --help 2>&1 | grep "QuickJS version"
+-    qjscalc --help 2>&1 | grep "QuickJS version"
+-    set -o pipefail
+-
+-    temp=$(mktemp).js
+-    echo "console.log('Output from compiled program');" > "$temp"
+-    set -o verbose
+-    out=$(mktemp) && qjsc         -o "$out" "$temp" && "$out" | grep -q "Output from compiled program"
+-    out=$(mktemp) && qjsc   -flto -o "$out" "$temp" && "$out" | grep -q "Output from compiled program"
+-  '';
++    ''
++      set +o pipefail
++      qjs     --help 2>&1 | grep "QuickJS version"
++      qjscalc --help 2>&1 | grep "QuickJS version"
++      set -o pipefail
++    ''
+ 
+-  meta = with lib; {
+-    description = "Small and embeddable Javascript engine";
++    ''
++      temp=$(mktemp).js
++      echo "console.log('Output from compiled program');" > "$temp"
++      set -o verbose
++      out=$(mktemp) && qjsc       -o "$out" "$temp" && "$out" | grep -q "Output from compiled program"
++      out=$(mktemp) && qjsc -flto -o "$out" "$temp" && "$out" | grep -q "Output from compiled program"
++    ''
++
++    ''
++      runHook postInstallCheck
++    ''
++  ];
++
++  passthru.tests = {
++    version = testers.testVersion {
++      package = finalAttrs.finalPackage;
++      command = "qjs --help || true";
++    };
++  };
++
++  meta = {
+     homepage = "https://bellard.org/quickjs/";
+-    maintainers = with maintainers; [ stesie AndersonTorres ];
+-    platforms = platforms.unix;
+-    license = licenses.mit;
++    description = "Small and embeddable Javascript engine";
++    longDescription = ''
++       QuickJS is a small and embeddable Javascript engine. It supports the
++       ES2023 specification including modules, asynchronous generators, proxies
++       and BigInt.
++
++       It optionally supports mathematical extensions such as big decimal
++       floating point numbers (BigDecimal), big binary floating point numbers
++       (BigFloat) and operator overloading.
++
++       Main Features:
++
++       - Small and easily embeddable: just a few C files, no external
++         dependency, 210 KiB of x86 code for a simple hello world program.
++       - Fast interpreter with very low startup time: runs the 76000 tests of
++         the ECMAScript Test Suite in less than 2 minutes on a single core of a
++         desktop PC. The complete life cycle of a runtime instance completes in
++         less than 300 microseconds.
++       - Almost complete ES2023 support including modules, asynchronous
++         generators and full Annex B support (legacy web compatibility).
++       - Passes nearly 100% of the ECMAScript Test Suite tests when selecting
++         the ES2023 features. A summary is available at Test262 Report.
++       - Can compile Javascript sources to executables with no external dependency.
++       - Garbage collection using reference counting (to reduce memory usage and
++         have deterministic behavior) with cycle removal.
++       - Mathematical extensions: BigDecimal, BigFloat, operator overloading,
++         bigint mode, math mode.
++       - Command line interpreter with contextual colorization implemented in
++         Javascript.
++       - Small built-in standard library with C library wrappers.
++
++    '';
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      stesie
++      AndersonTorres
++    ];
+     mainProgram = "qjs";
++    platforms = lib.platforms.all;
+   };
+-}
++})

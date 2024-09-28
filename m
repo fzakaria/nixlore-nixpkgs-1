@@ -1,15 +1,17 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uwc: drop
-Date: Sat, 28 Sep 2024 10:57:25 +0000
-Message-ID: <344698.closed.1727521045@nixpkgs.nixlore.dev>
-In-Reply-To: <344698@nixpkgs.nixlore.dev>
-References: <344698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.154.2 -> 0.154.3
+Date: Sat, 28 Sep 2024 11:07:21 +0000
+Message-ID: <345016.r2334987213@nixpkgs.nixlore.dev>
+In-Reply-To: <345016@nixpkgs.nixlore.dev>
+References: <345016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344698
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345016#pullrequestreview-2334987213
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

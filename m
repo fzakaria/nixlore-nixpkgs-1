@@ -1,15 +1,15 @@
-From: "zspher" <zspher@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pstoedit: 3.78 -> 4.01
-Date: Sat, 28 Sep 2024 04:17:55 +0000
-Message-ID: <345005.closed.1727497075@nixpkgs.nixlore.dev>
-In-Reply-To: <345005@nixpkgs.nixlore.dev>
-References: <345005@nixpkgs.nixlore.dev>
+Subject: Re: gnome missing 'gnome-backgrounds' attribute, won't rebuild
+Date: Sat, 28 Sep 2024 04:19:38 +0000
+Message-ID: <344987.c2380398815@nixpkgs.nixlore.dev>
+In-Reply-To: <344987@nixpkgs.nixlore.dev>
+References: <344987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345005
-X-GitHub-Login: zspher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344987#issuecomment-2380398815
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+If you're on 24.05, gnome-backgrounds is still under the `gnome` package set.

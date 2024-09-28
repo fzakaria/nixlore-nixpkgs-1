@@ -1,19 +1,26 @@
-From: "myclevorname" <myclevorname@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] piper: 0.7 -> 0.8
-Date: Sat, 28 Sep 2024 19:18:58 +0000
-Message-ID: <345131.c2380870775@nixpkgs.nixlore.dev>
-In-Reply-To: <345131@nixpkgs.nixlore.dev>
-References: <345131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pytenable: 1.5.2 -> 1.5.3
+Date: Sat, 28 Sep 2024 19:20:09 +0000
+Message-ID: <345166.c2380871091@nixpkgs.nixlore.dev>
+In-Reply-To: <345166@nixpkgs.nixlore.dev>
+References: <345166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345131#issuecomment-2380870775
-X-GitHub-Login: myclevorname
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345166#issuecomment-2380871091
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 345131` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 345166` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  8 packages built:
 
-- piper
+- audiness
+- audiness.dist
+- faraday-agent-dispatcher
+- faraday-agent-dispatcher.dist
+- python311Packages.pytenable
+- python311Packages.pytenable.dist
+- python312Packages.pytenable
+- python312Packages.pytenable.dist

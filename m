@@ -1,15 +1,17 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slackdump: init at 2.5.11
-Date: Sat, 28 Sep 2024 00:14:30 +0000
-Message-ID: <343156.c2380308241@nixpkgs.nixlore.dev>
-In-Reply-To: <343156@nixpkgs.nixlore.dev>
-References: <343156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2024-09-21
+Date: Sat, 28 Sep 2024 02:24:47 +0000
+Message-ID: <343421.c2380359053@nixpkgs.nixlore.dev>
+In-Reply-To: <343421@nixpkgs.nixlore.dev>
+References: <343421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343156#issuecomment-2380308241
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343421#issuecomment-2380359053
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build slackdump
+`protobuf_28` breaks cross compilation,  can be fixed by fetching https://github.com/protocolbuffers/protobuf/pull/17888
+
+Edit: implemented an alternative/cleaner fix in https://github.com/NixOS/nixpkgs/pull/344994

@@ -1,19 +1,34 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "felipelalli" <felipelalli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gamemode scripts are not merged
-Date: Fri, 27 Sep 2024 22:30:16 +0000
-Message-ID: <343575.c2380232624@nixpkgs.nixlore.dev>
-In-Reply-To: <343575@nixpkgs.nixlore.dev>
-References: <343575@nixpkgs.nixlore.dev>
+Subject: Re: Support for Coldcard (Coinkite's hardware wallet) in the "electrum" package
+Date: Sat, 28 Sep 2024 05:45:02 +0000
+Message-ID: <343899.c2380419075@nixpkgs.nixlore.dev>
+In-Reply-To: <343899@nixpkgs.nixlore.dev>
+References: <343899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343575#issuecomment-2380232624
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343899#issuecomment-2380419075
+X-GitHub-Login: felipelalli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe support for this could be added directly to `pkgs.formats.ini` (as an option)?
+> Coldcard should be supported because the `ckcc-protocol` dependency is added.
+> 
+> Missing `safet` is a red herring, it has nothing to do with Coldcard integration. Like I said earlier, Safe-T is a now defunct fork of Trezor which breaks Trezor integration.
+> 
+> What error do you see in the console?
 
-If this is indeed a custom format, this would seem like the right thing to do to me.
+Unfortunately, adding `ckcc-protocol` does not solve the problem.
 
-We already have an option to represent lists as duplicate keys, so an option like it could absolutely be a thing. Looking into the code, you'd have to touch a bunch of the core generator functions to do this but it should be doable.
+```
+No hardware device detected.
+
+On Linux, you might have to add a new permission to your udev rules.
+
+
+Debug message
+  safe_t: (error getting device infos)
+    Missing libraries for safe_t.
+        ModuleNotFoundError("No module named 'safetlib'")
+    Make sure you install it with python3
+```

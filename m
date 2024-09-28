@@ -1,17 +1,17 @@
-From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
+From: "nikolaiser" <nikolaiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] scala-next: Init at 3.5.1
-Date: Sat, 28 Sep 2024 08:47:52 +0000
-Message-ID: <336735.r2334971291@nixpkgs.nixlore.dev>
+Date: Sat, 28 Sep 2024 09:05:37 +0000
+Message-ID: <336735.c2380575102@nixpkgs.nixlore.dev>
 In-Reply-To: <336735@nixpkgs.nixlore.dev>
 References: <336735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336735#pullrequestreview-2334971291
-X-GitHub-Login: s0me1newithhand7s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336735#issuecomment-2380575102
+X-GitHub-Login: nikolaiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Thanks for the pointer. I squashed it down to 2 commits
 
-you need to have 1 commit per file. for now we have: 4 files (including `maintainers-list.nix`) and 9 commits.
+I also updated the `scala-next` package to 3.5.1 since it was released in the meantime

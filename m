@@ -1,31 +1,38 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python312Packages.cffconvert: fix typo pythonImportsCheckHook -> pythonImportsCheck
-Date: Sat, 28 Sep 2024 17:23:18 +0000
-Message-ID: <345146.patch.14ff4058cf40@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python312Packages.vharfbuzz: drop explicitly added pythonImportsCheckHook
+Date: Sat, 28 Sep 2024 17:23:19 +0000
+Message-ID: <345146.patch.2dd770f56f2d@nixpkgs.nixlore.dev>
 In-Reply-To: <345146@nixpkgs.nixlore.dev>
 References: <345146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345146/commits/14ff4058cf40ccff20a92140d3e7f084266014cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345146/commits/2dd770f56f2d6eb75389f98015f11a39e48716e5
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cffconvert/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/vharfbuzz/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cffconvert/default.nix b/pkgs/development/python-modules/cffconvert/default.nix
-index befd378ac31d..c7dba79bb5cb 100644
---- a/pkgs/development/python-modules/cffconvert/default.nix
-+++ b/pkgs/development/python-modules/cffconvert/default.nix
-@@ -44,7 +44,7 @@ buildPythonPackage rec {
-     "tests/cli/test_rawify_url.py"
+diff --git a/pkgs/development/python-modules/vharfbuzz/default.nix b/pkgs/development/python-modules/vharfbuzz/default.nix
+index 5d41a3a2e57b..e822dacb633a 100644
+--- a/pkgs/development/python-modules/vharfbuzz/default.nix
++++ b/pkgs/development/python-modules/vharfbuzz/default.nix
+@@ -3,7 +3,6 @@
+   buildPythonPackage,
+   fetchPypi,
+   fonttools,
+-  pythonImportsCheckHook,
+   uharfbuzz,
+ }:
+ 
+@@ -21,7 +20,6 @@ buildPythonPackage rec {
+     fonttools
+     uharfbuzz
    ];
+-  nativeBuildInputs = [ pythonImportsCheckHook ];
  
--  pythonImportsCheckHook = [ "cffconvert" ];
-+  pythonImportsCheck = [ "cffconvert" ];
- 
-   meta = {
-     changelog = "https://github.com/citation-file-format/cffconvert/blob/${src.rev}/CHANGELOG.md";
+   # Package has no tests.
+   doCheck = false;

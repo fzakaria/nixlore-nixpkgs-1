@@ -1,19 +1,19 @@
-From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
+From: "ocfox" <ocfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osrm-backend: fix build on `x86_64-darwin`
-Date: Sat, 28 Sep 2024 10:21:28 +0000
-Message-ID: <344906.c2380594071@nixpkgs.nixlore.dev>
-In-Reply-To: <344906@nixpkgs.nixlore.dev>
-References: <344906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uwc: drop
+Date: Sat, 28 Sep 2024 10:22:15 +0000
+Message-ID: <344698.c2380594254@nixpkgs.nixlore.dev>
+In-Reply-To: <344698@nixpkgs.nixlore.dev>
+References: <344698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344906#issuecomment-2380594071
-X-GitHub-Login: shivaraj-bh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344698#issuecomment-2380594254
+X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 344906` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> Ah! Now I know why you think the project is going unmaintained. The project repository seems to have been moved to GitHub:
+> 
+> https://github.com/dead10ck/uwc
 
-  1 package built:
-
-- osrm-backend
+So we update it? Maybe this package still useful.

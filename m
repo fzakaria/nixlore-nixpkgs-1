@@ -1,53 +1,91 @@
-From: "melvyn2" <melvyn2@users.noreply.github.com>
+From: "melvyn" <melvyn2@dnsense.pub>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.xdis: 6.1.0 -> 6.1.1, python3Packages.uncompyle6: 3.9.1 -> 3.9.2
-Date: Sat, 28 Sep 2024 16:00:08 +0000
-Message-ID: <345128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.xdis: 6.1.0 -> 6.1.1
+Date: Sat, 28 Sep 2024 16:00:09 +0000
+Message-ID: <345128.patch.bb12bc9c790d@nixpkgs.nixlore.dev>
+In-Reply-To: <345128@nixpkgs.nixlore.dev>
+References: <345128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345128/commits/bb12bc9c790d731fd48508108fcb881385685745
 X-GitHub-Login: melvyn2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Adds support for a few extra versions in `xdis`, and `uncompyle6` is updated to keep it in sync.
-Note that the new versions' bytecode are not supported in `uncompyle6`, which can be ran on up-to-date python versions, but only decompiles bytecode of versions 3.8 and below.
-
-Also added myself as a maintainer to both derivations.
-
-This supersedes PR #316214.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/xdis/default.nix           | 30 +++++++++++++++----
+ 1 file changed, 25 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/345128
-base-commit: 818089ba7383b6a8950a8b74d12744850cd46652
+diff --git a/pkgs/development/python-modules/xdis/default.nix b/pkgs/development/python-modules/xdis/default.nix
+index ebbad75f8408..9a17ffa46517 100644
+--- a/pkgs/development/python-modules/xdis/default.nix
++++ b/pkgs/development/python-modules/xdis/default.nix
+@@ -3,6 +3,7 @@
+   buildPythonPackage,
+   click,
+   fetchFromGitHub,
++  fetchpatch,
+   pytestCheckHook,
+   pythonOlder,
+   six,
+@@ -10,7 +11,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "xdis";
+-  version = "6.1.0";
++  version = "6.1.1";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
+@@ -19,9 +20,22 @@ buildPythonPackage rec {
+     owner = "rocky";
+     repo = "python-xdis";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-KgKTO99T2/be1sBs5rY3Oy7/Yl9WGgdG3hqqkZ7D7ZY=";
++    hash = "sha256-Fn1cyUPMrn1SEXl4sdQwJiNHaY+BbxBDz3nKZY965/0=";
+   };
+ 
++  # Backport magics for newer newer python versions
++  # 6.1.1 only supports up to 3.12.4 while nixpkgs is already on 3.12.5+
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/rocky/python-xdis/commit/fcba74a7f64c5e2879ca0779ff10f38f9229e7da.patch";
++      hash = "sha256-D7eJ97g4G6pmYL/guq0Ndf8yKTVBD2gAuUCAKwvlYbE=";
++    })
++    (fetchpatch {
++      url = "https://github.com/rocky/python-xdis/commit/b66976ff53a2c6e17a73fb7652ddd6c8054df8db.patch";
++      hash = "sha256-KO1y0nDTPmEZ+0/3Pjh+CvTdpr/p4AYZ8XdH5J+XzXo=";
++    })
++  ];
++
+   propagatedBuildInputs = [
+     click
+     six
+@@ -41,6 +55,9 @@ buildPythonPackage rec {
+ 
+     # Doesn't run on non-2.7 but has global-level mis-import
+     "test_unit/test_dis27.py"
++
++    # Has Python 2 style prints
++    "test/decompyle/test_nested_scopes.py"
+   ];
+ 
+   disabledTests = [
+@@ -50,11 +67,14 @@ buildPythonPackage rec {
+     "test_basic"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Python cross-version byte-code disassembler and marshal routines";
+     homepage = "https://github.com/rocky/python-xdis";
+     changelog = "https://github.com/rocky/python-xdis/releases/tag/${version}";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ onny ];
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [
++      onny
++      melvyn2
++    ];
+   };
+ }

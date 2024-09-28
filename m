@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yutto: 2.0.0-beta.40 -> 2.0.0-beta.43
-Date: Sat, 28 Sep 2024 16:17:55 +0000
-Message-ID: <341333.merged.1727540275@nixpkgs.nixlore.dev>
-In-Reply-To: <341333@nixpkgs.nixlore.dev>
-References: <341333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wakapi: add database options; gate db creation behind database.createLocally
+Date: Sat, 28 Sep 2024 17:07:18 +0000
+Message-ID: <341176.c2380836664@nixpkgs.nixlore.dev>
+In-Reply-To: <341176@nixpkgs.nixlore.dev>
+References: <341176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341333
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341176#issuecomment-2380836664
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9e4eba8f1db8b6602c71bb95ad7a3558690860b.
+Still needs a review.

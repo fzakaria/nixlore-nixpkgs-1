@@ -1,15 +1,27 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] duckdb: 1.0.0 -> 1.1.1
-Date: Sat, 28 Sep 2024 19:04:03 +0000
-Message-ID: <341169.c2380867115@nixpkgs.nixlore.dev>
-In-Reply-To: <341169@nixpkgs.nixlore.dev>
-References: <341169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qubes-vmm-xen: init at 4.19.0-5, qubes-seabios: init at 4.0.2
+Date: Sat, 28 Sep 2024 20:07:12 +0000
+Message-ID: <341429.rc1779747495@nixpkgs.nixlore.dev>
+In-Reply-To: <341429.rc1764655064@nixpkgs.nixlore.dev>
+References: <341429@nixpkgs.nixlore.dev> <341429.rc1764655064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341169#issuecomment-2380867115
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341429#discussion_r1779747495
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cpcloud I tried to run nixpkgs review here again but this amount of C++ rebuilds is making it freez and then power off. I wonder if you have any idea about the impact of regressions this could cause. Personally I would be for accepting this but I'm not usually working with python package set which seems to be impacted by the bump.
+> diff --git a/pkgs/applications/qubes/qubes-vmm-xen/default.nix b/pkgs/applications/qubes/qubes-vmm-xen/default.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +let
+> +  pname = "qubes-vmm-xen";
+> +  branch = "4.19";
+> +  version = "4.19.0";
+> +  revision = "3";
+> +  latest = true;
+> +
+> +  xenPatches = import ../../virtualization/xen/generic/patches.nix {
+
+No way around it. I'll need to put Xen in build-support.

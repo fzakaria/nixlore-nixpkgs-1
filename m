@@ -1,38 +1,20 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] php83: 8.3.11 -> 8.3.12
-Date: Sat, 28 Sep 2024 20:45:42 +0000
-Message-ID: <345183.patch.8762b8ed44d5@nixpkgs.nixlore.dev>
-In-Reply-To: <345183@nixpkgs.nixlore.dev>
-References: <345183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] firefly-iii: 6.1.19 -> 6.1.20
+Date: Sat, 28 Sep 2024 20:46:04 +0000
+Message-ID: <345184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345183/commits/8762b8ed44d543c4d9e0d2d85fd4dff39bd5d6f1
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345184
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2024-8927, CVE-2024-9026 and CVE-2024-8925.
+Bot-based backport to `release-24.05`, triggered by a label in #345152.
 
-Changes:
-https://www.php.net/ChangeLog-8.php#8.3.12
-(cherry picked from commit bb8164e2620ab83e4dbff753107be1af7c66d923)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/development/interpreters/php/8.3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/interpreters/php/8.3.nix b/pkgs/development/interpreters/php/8.3.nix
-index bb314d4e854d..cc7d87038a7d 100644
---- a/pkgs/development/interpreters/php/8.3.nix
-+++ b/pkgs/development/interpreters/php/8.3.nix
-@@ -2,8 +2,8 @@
- 
- let
-   base = callPackage ./generic.nix (_args // {
--    version = "8.3.11";
--    hash = "sha256-ZkDiRVCAqJrcQdTle7BPjCv7fuxif+GZr5c7/zTX8O4=";
-+    version = "8.3.12";
-+    hash = "sha256-gHYzSWzNs3CokFRY24K9ZzZumKbVlyiRS3l7h+nK7L8=";
-   });
- in
- base.withExtensions ({ all, ... }: with all; ([
+GitHub: https://github.com/NixOS/nixpkgs/pull/345184
+base-commit: 325a45164f8749e90ea54fb691e3dfee7d229c70

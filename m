@@ -1,78 +1,20 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] gpredict: apply nixfmt
-Date: Sat, 28 Sep 2024 12:13:41 +0000
-Message-ID: <345081.patch.ea824089d6d9@nixpkgs.nixlore.dev>
-In-Reply-To: <345081@nixpkgs.nixlore.dev>
-References: <345081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] tor-browser: 13.5.4 -> 13.5.5
+Date: Sat, 28 Sep 2024 12:13:48 +0000
+Message-ID: <345082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345081/commits/ea824089d6d9b0ec81f39a6ad8afa35c999fdbff
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345082
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/astronomy/gpredict/default.nix    | 39 ++++++++++++++++---
- 1 file changed, 33 insertions(+), 6 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #345074.
 
-diff --git a/pkgs/applications/science/astronomy/gpredict/default.nix b/pkgs/applications/science/astronomy/gpredict/default.nix
-index da384fa3827e..7f0e0836d9ca 100644
---- a/pkgs/applications/science/astronomy/gpredict/default.nix
-+++ b/pkgs/applications/science/astronomy/gpredict/default.nix
-@@ -1,6 +1,18 @@
--{ lib, stdenv, fetchFromGitHub, fetchpatch, pkg-config, intltool, autoreconfHook
--, gtk3, glib, curl, goocanvas2, gpsd
--, hamlib, wrapGAppsHook3
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  pkg-config,
-+  intltool,
-+  autoreconfHook,
-+  gtk3,
-+  glib,
-+  curl,
-+  goocanvas2,
-+  gpsd,
-+  hamlib,
-+  wrapGAppsHook3,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -32,8 +44,20 @@ stdenv.mkDerivation rec {
- 
-   ];
- 
--  nativeBuildInputs = [ pkg-config intltool wrapGAppsHook3 autoreconfHook ];
--  buildInputs = [ curl glib gtk3 goocanvas2 gpsd hamlib ];
-+  nativeBuildInputs = [
-+    pkg-config
-+    intltool
-+    wrapGAppsHook3
-+    autoreconfHook
-+  ];
-+  buildInputs = [
-+    curl
-+    glib
-+    gtk3
-+    goocanvas2
-+    gpsd
-+    hamlib
-+  ];
- 
-   meta = {
-     description = "Real time satellite tracking and orbit prediction";
-@@ -48,6 +72,9 @@ stdenv.mkDerivation rec {
-     license = lib.licenses.gpl2Only;
-     platforms = lib.platforms.linux;
-     homepage = "http://gpredict.oz9aec.net/";
--    maintainers = with lib.maintainers; [ markuskowa cmcdragonkai ];
-+    maintainers = with lib.maintainers; [
-+      markuskowa
-+      cmcdragonkai
-+    ];
-   };
- }
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/345082
+base-commit: ebbc94aa01f5b458d72d71cadc3350ec0c2c4890

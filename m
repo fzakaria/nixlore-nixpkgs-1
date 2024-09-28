@@ -1,38 +1,49 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xen: init at 4.19.0
-Date: Sat, 28 Sep 2024 21:17:48 +0000
-Message-ID: <345171.c2380897554@nixpkgs.nixlore.dev>
-In-Reply-To: <345171@nixpkgs.nixlore.dev>
-References: <345171@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] gnucash: fix missing Gnome launcher icon
+Date: Sat, 28 Sep 2024 21:17:51 +0000
+Message-ID: <345186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345171#issuecomment-2380897554
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345186
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why...
+## Description of changes
 
-Result of nixpkgs-review pr 345171:
+Mark the gnucash.desktop file as executable, so that the Gnome launcher application menu will automatically show it if Gnucash is installed.
 
-1 package marked as broken and skipped:
-qubes-core-vchan-xen
+## Things done
 
-8 packages failed to build:
-qemu_xen_4_17 qemu_xen_4_17.debug qemu_xen_4_17.ga xenPackages.xen_4_17-slim xenPackages.xen_4_17-slim.boot xenPackages.xen_4_17-slim.dev xenPackages.xen_4_17-slim.doc xenPackages.xen_4_17-slim.man
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-       > Traceback (most recent call last):
-       >   File "/build/xen-430ce6c/tools/python/setup.py", line 2, in <module>
-       >     from distutils.core import setup, Extension
-       > ModuleNotFoundError: No module named 'distutils'
-       > make[4]: *** [Makefile:24: install] Error 1
-       > make[4]: Leaving directory '/build/xen-430ce6c/tools/python'
-       > make[3]: *** [/build/xen-430ce6c/tools/../tools/Rules.mk:204: subdir-install-python] Error 2
-       > make[3]: Leaving directory '/build/xen-430ce6c/tools'
-       > make[2]: *** [/build/xen-430ce6c/tools/../tools/Rules.mk:199: subdirs-install] Error 2
-       > make[2]: Leaving directory '/build/xen-430ce6c/tools'
-       > make[1]: *** [Makefile:65: install] Error 2
-       > make[1]: Leaving directory '/build/xen-430ce6c/tools'
-       > make: *** [Makefile:147: install-tools] Error 2
-       For full logs, run 'nix log /nix/store/q60mm828jzxvs217p1zrrkg51qqds99n-xen-4.17.5.drv'.
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/345186
+base-commit: 775816a01958f4161829fc15c9e8f3b78de0a8da

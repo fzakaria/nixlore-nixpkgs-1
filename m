@@ -1,15 +1,109 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.kserve: add optional-dependencies
-Date: Sat, 28 Sep 2024 21:37:08 +0000
-Message-ID: <345176.merged.1727559428@nixpkgs.nixlore.dev>
-In-Reply-To: <345176@nixpkgs.nixlore.dev>
-References: <345176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xen: init at 4.19.0
+Date: Sat, 28 Sep 2024 21:37:37 +0000
+Message-ID: <345171.c2380956908@nixpkgs.nixlore.dev>
+In-Reply-To: <345171@nixpkgs.nixlore.dev>
+References: <345171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345176
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345171#issuecomment-2380956908
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e95f5b757ac7507a8d829db387dc023f6a572884.
+Result of `nixpkgs-review pr 345171` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- qubes-core-vchan-xen
+
+  8 packages failed to build:
+
+- qemu_xen_4_17
+- qemu_xen_4_17.debug
+- qemu_xen_4_17.ga
+- xenPackages.xen_4_17-slim
+- xenPackages.xen_4_17-slim.boot
+- xenPackages.xen_4_17-slim.dev
+- xenPackages.xen_4_17-slim.doc
+- xenPackages.xen_4_17-slim.man
+
+  76 packages built:
+
+- appvm
+- collectd
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- docker-machine-kvm2
+- gnome-boxes
+- guestfs-tools
+- htcondor
+- libguestfs
+- libguestfs-with-appliance
+- librenms
+- libvirt
+- libvirt-glib
+- libvirt-glib.dev
+- libvirt-glib.devdoc
+- libvmi
+- libvmi.dev
+- libvmi.lib
+- mgmt
+- minikube
+- multipass
+- ocamlPackages.ocaml_libvirt
+- perl536Packages.SysVirt
+- perl536Packages.SysVirt.devdoc
+- perl538Packages.SysVirt
+- perl538Packages.SysVirt.devdoc
+- python311Packages.guestfs
+- python311Packages.guestfs.dist
+- python311Packages.libvirt
+- python311Packages.libvirt.dist
+- python311Packages.xen
+- python311Packages.xen.boot
+- python311Packages.xen.dev
+- python311Packages.xen.doc
+- python311Packages.xen.man
+- python312Packages.guestfs
+- python312Packages.guestfs.dist
+- python312Packages.libvirt
+- python312Packages.libvirt.dist
+- xen-slim (python312Packages.xen)
+- xen-slim.boot (python312Packages.xen.boot)
+- xen-slim.dev (python312Packages.xen.dev)
+- xen-slim.doc (python312Packages.xen.doc)
+- xen-slim.man (python312Packages.xen.man)
+- qemu_xen
+- qemu_xen.debug
+- qemu_xen.ga
+- qemu_xen_4_18
+- qemu_xen_4_18.debug
+- qemu_xen_4_18.ga
+- rubyPackages.ruby-libvirt
+- rubyPackages_3_1.ruby-libvirt
+- rubyPackages_3_2.ruby-libvirt
+- vagrant
+- virt-manager
+- virt-manager-qt
+- virt-manager.dist
+- virt-top
+- virt-viewer
+- xen
+- xen-guest-agent
+- xen.boot
+- xen.dev
+- xen.doc
+- xen.man
+- xenPackages.xen_4_18
+- xenPackages.xen_4_18-slim
+- xenPackages.xen_4_18-slim.boot
+- xenPackages.xen_4_18-slim.dev
+- xenPackages.xen_4_18-slim.doc
+- xenPackages.xen_4_18-slim.man
+- xenPackages.xen_4_18.boot
+- xenPackages.xen_4_18.dev
+- xenPackages.xen_4_18.doc
+- xenPackages.xen_4_18.man

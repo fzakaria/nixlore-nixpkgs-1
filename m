@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "zspher" <zspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pycaption: 2.2.12 -> 2.2.14
-Date: Sat, 28 Sep 2024 04:12:26 +0000
-Message-ID: <345003.merged.1727496746@nixpkgs.nixlore.dev>
-In-Reply-To: <345003@nixpkgs.nixlore.dev>
-References: <345003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pstoedit: 3.78 -> 4.01
+Date: Sat, 28 Sep 2024 04:17:54 +0000
+Message-ID: <345005.c2380398395@nixpkgs.nixlore.dev>
+In-Reply-To: <345005@nixpkgs.nixlore.dev>
+References: <345005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345003
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345005#issuecomment-2380398395
+X-GitHub-Login: zspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c761bb37cf6fb8c53dab9c9ce757b80c7b0bf2b6.
+nvm, closing in favor of https://github.com/NixOS/nixpkgs/pull/341040

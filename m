@@ -1,31 +1,23 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eza: 0.19.4 -> 0.20.0
-Date: Sat, 28 Sep 2024 16:02:33 +0000
-Message-ID: <345026.r2335306871@nixpkgs.nixlore.dev>
-In-Reply-To: <345026@nixpkgs.nixlore.dev>
-References: <345026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/ups: shutdown UPS at host shutdown
+Date: Sat, 28 Sep 2024 16:07:56 +0000
+Message-ID: <344940.rc1779666649@nixpkgs.nixlore.dev>
+In-Reply-To: <344940.patch.ee7c981a157e@nixpkgs.nixlore.dev>
+References: <344940@nixpkgs.nixlore.dev> <344940.patch.ee7c981a157e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345026#pullrequestreview-2335306871
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344940#discussion_r1779666649
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/monitoring/ups.nix b/nixos/modules/services/monitoring/ups.nix
+> @@ -575,6 +577,23 @@ in
+>        ];
+>      };
+>  
+> +    systemd.services.ups-killpower = {
+> +      enable = cfg.upsd.enable;
 
-Result of `nixpkgs-review pr 345026` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- eza
-- eza.man
-
-Result of `nixpkgs-review pr 345026` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- eza
-- eza.man
-
-Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
+Should we also check `cfg.upsmon.settings.POWERDOWNFLAG != null` here, so that users can easily disable this behavior?

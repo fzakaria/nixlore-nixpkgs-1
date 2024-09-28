@@ -1,27 +1,17 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] xen: nuke, move to by-name.
-Date: Sat, 28 Sep 2024 23:13:05 +0000
-Message-ID: <345192.rc1779815545@nixpkgs.nixlore.dev>
-In-Reply-To: <345192.rc1779814587@nixpkgs.nixlore.dev>
-References: <345192@nixpkgs.nixlore.dev> <345192.rc1779814587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] immich-machine-learning: only add run time dependencies to PYTHONPATH
+Date: Sat, 28 Sep 2024 23:19:51 +0000
+Message-ID: <345200.r2335491185@nixpkgs.nixlore.dev>
+In-Reply-To: <345200@nixpkgs.nixlore.dev>
+References: <345200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345192#discussion_r1779815545
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345200#pullrequestreview-2335491185
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -34021,10 +34021,18 @@ with pkgs;
-> [...]
->  
-> -  xenPackages = recurseIntoAttrs (callPackage ../applications/virtualization/xen/packages.nix {});
-> -
-> -  xen = xenPackages.xen_4_19;
-> -  xen-slim = xenPackages.xen_4_19-slim;
-> +  buildXenPackage = callPackage ../build-support/xen { };
-> +
-> +  inherit (callPackages ../by-name/xe/xen { })
+Approved.
 
-I think I understand what this documentation wants us to do, I'll try
+Reviewed-by: jvanbruegge <jvanbruegge@users.noreply.github.com>

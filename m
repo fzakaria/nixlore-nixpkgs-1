@@ -1,17 +1,19 @@
-From: "CaptainJawZ" <CaptainJawZ@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] modules/obs-studio: optionally enable v4l2loopback
-Date: Sat, 28 Sep 2024 04:51:32 +0000
-Message-ID: <312112.c2380406471@nixpkgs.nixlore.dev>
+Date: Sat, 28 Sep 2024 07:28:09 +0000
+Message-ID: <312112.r2334961669@nixpkgs.nixlore.dev>
 In-Reply-To: <312112@nixpkgs.nixlore.dev>
 References: <312112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312112#issuecomment-2380406471
-X-GitHub-Login: CaptainJawZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312112#pullrequestreview-2334961669
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There is a merge conflict on the release notes.
+Approved.
 
-sorry, I was on a trip, I just fixed it by rebasing it to the current master
+LGTM
+
+Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>

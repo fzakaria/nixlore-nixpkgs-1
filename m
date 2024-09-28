@@ -1,16 +1,75 @@
-From: "pabloaul" <pabloaul@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wireshark: 4.2.6 -> 4.4.2
-Date: Sat, 28 Sep 2024 00:44:02 +0000
-Message-ID: <344914.c2380322081@nixpkgs.nixlore.dev>
-In-Reply-To: <344914@nixpkgs.nixlore.dev>
-References: <344914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pdi: init at 1.7.1
+Date: Sat, 28 Sep 2024 00:44:11 +0000
+Message-ID: <344977.c2380322148@nixpkgs.nixlore.dev>
+In-Reply-To: <344977@nixpkgs.nixlore.dev>
+References: <344977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344914#issuecomment-2380322081
-X-GitHub-Login: pabloaul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344977#issuecomment-2380322148
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Had this issue aswell with the two stuck pytestCheckPhase. The processes for each were stuck sleeping, probably a race condition.
-I am not sure if this is related to my changes though since the Github Actions went through fine
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 344977`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- python311Packages.zpp
+- python311Packages.zpp.dist
+
+  :white_check_mark: 3 packages built:
+
+- pdi
+- zpp (python312Packages.zpp)
+- zpp.dist (python312Packages.zpp.dist)
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- python311Packages.zpp
+- python311Packages.zpp.dist
+
+  :white_check_mark: 3 packages built:
+
+- pdi
+- zpp (python312Packages.zpp)
+- zpp.dist (python312Packages.zpp.dist)
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- pdi
+
+  :x: 4 packages failed to build:
+
+- python311Packages.zpp
+- python311Packages.zpp.dist
+- zpp (python312Packages.zpp)
+- zpp.dist (python312Packages.zpp.dist)
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- pdi
+
+  :x: 4 packages failed to build:
+
+- python311Packages.zpp
+- python311Packages.zpp.dist
+- zpp (python312Packages.zpp)
+- zpp.dist (python312Packages.zpp.dist)

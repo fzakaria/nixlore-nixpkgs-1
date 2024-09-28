@@ -1,12 +1,12 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] php{83,83}Extensions.xml: apply upstream patch for libxml2 2.13 compatibility
-Date: Sat, 28 Sep 2024 20:23:43 +0000
-Message-ID: <345177.patch.6623ccd81965@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] php{83,83}Extensions.xmlwriter: apply upstream patch for libxml2 2.13 compatibility
+Date: Sat, 28 Sep 2024 20:23:44 +0000
+Message-ID: <345177.patch.dbf91bd2cfb8@nixpkgs.nixlore.dev>
 In-Reply-To: <345177@nixpkgs.nixlore.dev>
 References: <345177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345177/commits/6623ccd81965e4d13c3e06527e65e6aa37189e6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345177/commits/dbf91bd2cfb8c2f13bdbbd92ef02d11e2f61e614
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,13 +17,13 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 13 insertions(+)
 
 diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 455d96256c5e..0afc963f6fae 100644
+index 0afc963f6fae..67328eab097e 100644
 --- a/pkgs/top-level/php-packages.nix
 +++ b/pkgs/top-level/php-packages.nix
-@@ -690,6 +690,19 @@ in {
-             "--enable-xml"
+@@ -720,6 +720,19 @@ in {
+           configureFlags = [
+             "--enable-xmlwriter"
            ];
-           doCheck = false;
 +          patches = lib.optionals (lib.versions.majorMinor php.version == "8.2" && lib.versionOlder php.version "8.2.22") [
 +            # Fixes compatibility with libxml2 2.13. Part of 8.3.10RC1+, 8.2.22RC1+
 +            (fetchpatch {
@@ -39,4 +39,4 @@ index 455d96256c5e..0afc963f6fae 100644
 +          ];
          }
          {
-           name = "xmlreader";
+           name = "xsl";

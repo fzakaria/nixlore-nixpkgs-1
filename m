@@ -1,49 +1,145 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] twm: 0.10.2 -> 0.11.0, move to pkgs/by-name
-Date: Sat, 28 Sep 2024 18:49:52 +0000
-Message-ID: <345159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] twm: 0.10.2 -> 0.11.0, move to pkgs/by-name
+Date: Sat, 28 Sep 2024 18:49:53 +0000
+Message-ID: <345159.patch.f6c3b3e8c941@nixpkgs.nixlore.dev>
+In-Reply-To: <345159@nixpkgs.nixlore.dev>
+References: <345159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345159/commits/f6c3b3e8c94114801864f337c43cf94d45c4ad11
 X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updates [twm](https://github.com/vinnymeller/twm) to latest & move to pkgs/by-name so I can use mergebot in the future
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/tw/twm/package.nix | 48 +++++++++++++++++++++++++++++++++
+ pkgs/tools/misc/twm/default.nix | 48 ---------------------------------
+ pkgs/top-level/all-packages.nix |  4 ---
+ 3 files changed, 48 insertions(+), 52 deletions(-)
+ create mode 100644 pkgs/by-name/tw/twm/package.nix
+ delete mode 100644 pkgs/tools/misc/twm/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/345159
-base-commit: 1228db540d18f6435586ebdc12f7e5b5e80788e9
+diff --git a/pkgs/by-name/tw/twm/package.nix b/pkgs/by-name/tw/twm/package.nix
+new file mode 100644
+index 000000000000..20e1d9290e44
+--- /dev/null
++++ b/pkgs/by-name/tw/twm/package.nix
+@@ -0,0 +1,48 @@
++{ lib
++, darwin
++, fetchFromGitHub
++, stdenv
++, rustPlatform
++, openssl
++, pkg-config
++, nix-update-script
++, installShellFiles
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "twm";
++  version = "0.11.0";
++
++  src = fetchFromGitHub {
++    owner = "vinnymeller";
++    repo = "twm";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-SiwLqUq/gC8Tr31jjblLc9YP4yBi9HL38W83kgh7eJI=";
++  };
++
++  cargoHash = "sha256-BjQ7dDXHzX+O/V328TTwl9wGtpOq+NjOMRiZwb9O7ZU=";
++
++  nativeBuildInputs = [ pkg-config installShellFiles ];
++  buildInputs = [ openssl ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.apple_sdk.frameworks.Security ];
++
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd twm \
++      --bash <($out/bin/twm --print-bash-completion) \
++      --zsh <($out/bin/twm --print-zsh-completion) \
++      --fish <($out/bin/twm --print-fish-completion)
++
++    $out/bin/twm --print-man > twm.1
++    installManPage twm.1
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Customizable workspace manager for tmux";
++    homepage = "https://github.com/vinnymeller/twm";
++    changelog = "https://github.com/vinnymeller/twm/releases/tag/${lib.removePrefix "refs/tags/" src.rev}";
++    license = lib.licenses.mit;
++    maintainers =  [ lib.maintainers.vinnymeller ];
++    mainProgram = "twm";
++  };
++}
+diff --git a/pkgs/tools/misc/twm/default.nix b/pkgs/tools/misc/twm/default.nix
+deleted file mode 100644
+index 3625ceef80a9..000000000000
+--- a/pkgs/tools/misc/twm/default.nix
++++ /dev/null
+@@ -1,48 +0,0 @@
+-{ lib
+-, fetchFromGitHub
+-, stdenv
+-, rustPlatform
+-, openssl
+-, pkg-config
+-, Security
+-, nix-update-script
+-, installShellFiles
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "twm";
+-  version = "0.10.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "vinnymeller";
+-    repo = "twm";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-qOOEeaxae7nYbvNzl3BEZkdjO69lgtGrrLS5Q7akN9U=";
+-  };
+-
+-  cargoHash = "sha256-gJ5go9V8c97pQZICUD1ksLJhOyJXyVXAWssH3fhrRVQ=";
+-
+-  nativeBuildInputs = [ pkg-config installShellFiles ];
+-  buildInputs = [ openssl ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ Security ];
+-
+-  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+-    installShellCompletion --cmd twm \
+-      --bash <($out/bin/twm --print-bash-completion) \
+-      --zsh <($out/bin/twm --print-zsh-completion) \
+-      --fish <($out/bin/twm --print-fish-completion)
+-
+-    $out/bin/twm --print-man > twm.1
+-    installManPage twm.1
+-  '';
+-
+-  passthru.updateScript = nix-update-script { };
+-
+-  meta = {
+-    description = "Customizable workspace manager for tmux";
+-    homepage = "https://github.com/vinnymeller/twm";
+-    changelog = "https://github.com/vinnymeller/twm/releases/tag/${lib.removePrefix "refs/tags/" src.rev}";
+-    license = lib.licenses.mit;
+-    maintainers =  [ lib.maintainers.vinnymeller ];
+-    mainProgram = "twm";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 04534695cc86..cbbc7be7c0fa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13198,10 +13198,6 @@ with pkgs;
+ 
+   ttylog = callPackage ../tools/misc/ttylog { };
+ 
+-  twm = callPackage ../tools/misc/twm {
+-    inherit (darwin.apple_sdk.frameworks) Security;
+-  };
+-
+   ipbt = callPackage ../tools/misc/ipbt { };
+ 
+   tuckr = callPackage ../applications/misc/tuckr { };

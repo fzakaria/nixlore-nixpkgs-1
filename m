@@ -1,17 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uwc: drop
-Date: Sat, 28 Sep 2024 10:03:21 +0000
-Message-ID: <344698.c2380588949@nixpkgs.nixlore.dev>
-In-Reply-To: <344698@nixpkgs.nixlore.dev>
-References: <344698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixd: 2.3.2 -> 2.4.0
+Date: Sat, 28 Sep 2024 10:05:04 +0000
+Message-ID: <345050.merged.1727517904@nixpkgs.nixlore.dev>
+In-Reply-To: <345050@nixpkgs.nixlore.dev>
+References: <345050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344698#issuecomment-2380588949
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345050
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for being so patient. I have a lot on my plate and responding will take some time.
-
-The latest upstream commit was made a year ago, which is relatively recent compared to other single-developer FOSS projects. If the build failure is caused by the upstream, we could file an issue there.
+Merged into master as 683198ad1a3bb0f39d55d6cfd79f2add059f278b.

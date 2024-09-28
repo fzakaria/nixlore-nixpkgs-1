@@ -1,17 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Excessive CPU/Memory utilization evaluating cross-compiled packages causing OOMs during evaluation
-Date: Sat, 28 Sep 2024 20:47:53 +0000
-Message-ID: <338231.c2380891176@nixpkgs.nixlore.dev>
-In-Reply-To: <338231@nixpkgs.nixlore.dev>
-References: <338231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: Re-enable some tests
+Date: Sat, 28 Sep 2024 21:47:17 +0000
+Message-ID: <338070.rc1779799339@nixpkgs.nixlore.dev>
+In-Reply-To: <338070.rc1741324804@nixpkgs.nixlore.dev>
+References: <338070@nixpkgs.nixlore.dev> <338070.rc1741324804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338231#issuecomment-2380891176
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338070#discussion_r1779799339
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The cause is the override function introduced in #169475. Bypassing it makes cross evals of python apps much cheaper.
+> diff --git a/pkgs/applications/terminal-emulators/kitty/default.nix b/pkgs/applications/terminal-emulators/kitty/default.nix
+> @@ -104,6 +104,9 @@ buildPythonApplication rec {
+>      # Skip `test_ssh_bootstrap_with_different_launchers` when launcher is `zsh` since it causes:
+>      # OSError: master_fd is in error condition
+>      ./disable-test_ssh_bootstrap_with_different_launchers.patch
+> +
+> +    # Fix test failures due to using global zsh config in build env
+> +    ./0001-Set-IN_NIX_SHELL-1-for-tests.patch
 
-Ah this is the culprit! Applying the patch fixes the unsolved mystery of evaluation failures plaguing my hydra for an entire year and counting.
+I dropped the IN_NIX_SHELL patch since it's no longer needed with the latest nix-darwin updates; and since carrying a patch complicates packaging.

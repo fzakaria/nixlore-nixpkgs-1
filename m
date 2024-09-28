@@ -1,72 +1,148 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] treewide: drop explicitly added pythonImportsCheckHook
-Date: Sat, 28 Sep 2024 17:34:41 +0000
-Message-ID: <345146.c2380843239@nixpkgs.nixlore.dev>
-In-Reply-To: <345146@nixpkgs.nixlore.dev>
-References: <345146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argyllcms 3.2.0 -> 3.3.0
+Date: Sat, 28 Sep 2024 17:38:42 +0000
+Message-ID: <345138.c2380844210@nixpkgs.nixlore.dev>
+In-Reply-To: <345138@nixpkgs.nixlore.dev>
+References: <345138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345146#issuecomment-2380843239
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345138#issuecomment-2380844210
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 345146` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 345138` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  54 packages built:
+  130 packages built:
 
-- cdist
-- cdist.dist
-- cdist.doc
-- cdist.man
-- cffconvert (python312Packages.cffconvert)
-- cffconvert.dist (python312Packages.cffconvert.dist)
-- fontbakery (python312Packages.fontbakery)
-- fontbakery.dist (python312Packages.fontbakery.dist)
-- python311Packages.cffconvert
-- python311Packages.cffconvert.dist
-- python311Packages.fontbakery
-- python311Packages.fontbakery.dist
-- python311Packages.gftools
-- python311Packages.gftools.dist
-- python311Packages.notobuilder
-- python311Packages.notobuilder.dist
-- python311Packages.shaperglot
-- python311Packages.shaperglot.dist
-- python311Packages.sphinx-hoverxref
-- python311Packages.sphinx-hoverxref.dist
-- python311Packages.sphinx-hoverxref.doc
-- python311Packages.sphinx-notfound-page
-- python311Packages.sphinx-notfound-page.dist
-- python311Packages.sphinx-notfound-page.doc
-- python311Packages.sphinx-version-warning
-- python311Packages.sphinx-version-warning.dist
-- python311Packages.sphinx-version-warning.doc
-- python311Packages.stringbrewer
-- python311Packages.stringbrewer.dist
-- python311Packages.vharfbuzz
-- python311Packages.vharfbuzz.dist
-- python312Packages.gftools
-- python312Packages.gftools.dist
-- python312Packages.notobuilder
-- python312Packages.notobuilder.dist
-- shaperglot (python312Packages.shaperglot)
-- shaperglot.dist (python312Packages.shaperglot.dist)
-- python312Packages.sphinx-hoverxref
-- python312Packages.sphinx-hoverxref.dist
-- python312Packages.sphinx-hoverxref.doc
-- python312Packages.sphinx-notfound-page
-- python312Packages.sphinx-notfound-page.dist
-- python312Packages.sphinx-notfound-page.doc
-- python312Packages.sphinx-version-warning
-- python312Packages.sphinx-version-warning.dist
-- python312Packages.sphinx-version-warning.doc
-- python312Packages.stringbrewer
-- python312Packages.stringbrewer.dist
-- python312Packages.vharfbuzz
-- python312Packages.vharfbuzz.dist
-- rocmPackages.rocm-docs-core
-- rocmPackages.rocm-docs-core.dist
-- rocmPackages_5.rocm-docs-core
-- rocmPackages_5.rocm-docs-core.dist
+- adapta-gtk-theme
+- ansel
+- argyllcms
+- ayatana-indicator-session
+- budgie-analogue-clock-applet
+- budgie-control-center
+- budgie-control-center.debug
+- budgie-desktop
+- budgie-desktop-with-plugins
+- budgie-desktop.dev
+- budgie-desktop.man
+- budgie-gsettings-overrides
+- budgie-session
+- budgie-session.debug
+- budgie-session.man
+- budgie-user-indicator-redux
+- cinnamon-common
+- cinnamon-control-center
+- cinnamon-gsettings-overrides
+- cinnamon-screensaver
+- cinnamon-session
+- cinnamon-settings-daemon
+- cinnamon-settings-daemon.dev
+- colord
+- colord-gtk
+- colord-gtk.dev
+- colord-gtk.devdoc
+- colord-gtk4
+- colord-gtk4.dev
+- colord-gtk4.devdoc
+- colord.dev
+- colord.devdoc
+- colord.installedTests
+- colord.man
+- darktable
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- displaycal
+- displaycal.dist
+- eolie
+- gnome-browser-connector
+- gnome-color-manager
+- gnome-control-center
+- gnome-control-center.debug
+- gnome-disk-utility
+- gnome-session
+- gnome-session.debug
+- gnome-session.sessions
+- gnome-settings-daemon
+- gnome-settings-daemon43
+- gnome-shell
+- gnome-shell.debug
+- gnome-shell.devdoc
+- gnome-tweaks
+- gnome.nixos-gsettings-overrides
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.gsconnect.installedTests
+- img2pdf (python312Packages.img2pdf)
+- img2pdf.dist (python312Packages.img2pdf.dist)
+- magpie
+- magpie.debug
+- magpie.dev
+- magpie.devdoc
+- manga-cli
+- matrix-gtk-theme
+- mojave-gtk-theme
+- monitor
+- mutter
+- mutter.debug
+- mutter.dev
+- mutter.devdoc
+- mutter.man
+- mutter43
+- mutter43.debug
+- mutter43.dev
+- mutter43.devdoc
+- mutter43.man
+- nhentai
+- nhentai.dist
+- ocrmypdf (python312Packages.ocrmypdf)
+- ocrmypdf.dist (python312Packages.ocrmypdf.dist)
+- pantheon.elementary-greeter
+- pantheon.elementary-gsettings-schemas
+- pantheon.elementary-session-settings
+- pantheon.elementary-shortcut-overlay
+- pantheon.gala
+- pantheon.switchboard-plug-bluetooth
+- pantheon.switchboard-plug-keyboard
+- pantheon.switchboard-plug-mouse-touchpad
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-a11y
+- pantheon.wingpanel-indicator-bluetooth
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-indicator-keyboard
+- pantheon.wingpanel-indicator-network
+- pantheon.wingpanel-indicator-nightlight
+- pantheon.wingpanel-indicator-notifications
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-indicator-sound
+- pantheon.wingpanel-quick-settings
+- pantheon.wingpanel-with-indicators
+- paperless-ngx
+- pdfarranger
+- pdfarranger.dist
+- phoc
+- phosh
+- phosh-mobile-settings
+- photoprism
+- pix
+- python311Packages.img2pdf
+- python311Packages.img2pdf.dist
+- python311Packages.ocrmypdf
+- python311Packages.ocrmypdf.dist
+- simple-scan
+- streamcontroller
+- tokyonight-gtk-theme
+- vimix-gtk-themes
+- whitesur-gtk-theme
+- wingpanel-indicator-ayatana
+- xdg-desktop-portal-gtk
+- xfce.xfce4-settings
+- xfce.xfce4-settings.dev
+- xiccd

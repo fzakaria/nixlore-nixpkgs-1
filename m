@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xen: init at 4.19.0
-Date: Sat, 28 Sep 2024 20:24:17 +0000
-Message-ID: <345171.c2380885964@nixpkgs.nixlore.dev>
-In-Reply-To: <345171@nixpkgs.nixlore.dev>
-References: <345171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] wip: backport PHP stuff
+Date: Sat, 28 Sep 2024 20:24:48 +0000
+Message-ID: <345177.c2380886076@nixpkgs.nixlore.dev>
+In-Reply-To: <345177@nixpkgs.nixlore.dev>
+References: <345177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345171#issuecomment-2380885964
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345177#issuecomment-2380886076
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, if I understood this correctly, `xen` is still being built with 3.11, and `xen-slim` (and qubes-vmm-xen) will use an unpinned python?
+@ofborg build php81 php82 php83

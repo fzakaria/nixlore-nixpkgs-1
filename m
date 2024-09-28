@@ -1,19 +1,23 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/monero: remove `with lib;`
-Date: Sat, 28 Sep 2024 17:34:42 +0000
-Message-ID: <343474.r2335382114@nixpkgs.nixlore.dev>
-In-Reply-To: <343474@nixpkgs.nixlore.dev>
-References: <343474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slackdump: init at 2.5.11
+Date: Sat, 28 Sep 2024 17:48:58 +0000
+Message-ID: <343156.c2380846925@nixpkgs.nixlore.dev>
+In-Reply-To: <343156@nixpkgs.nixlore.dev>
+References: <343156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343474#pullrequestreview-2335382114
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343156#issuecomment-2380846925
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+It's at `/usr/sbin/ioreg` and is an interface to IOKit.
 
-It doesn't evaluate: you missed `optionalString` at line 16,23,26. Anyway, at this point I would also do `lib.mkOption` and `lib.types`.
+Neither of these worked:
+1. Adding `/usr/sbin` to `PATH`
+2. Adding `darwin.apple_sdk.frameworks.IOKit` to `nativeCheckInputs`
 
-In general I think these sort of "cosmetic" changes are not worth all the merge conflicts and confusing `git blame`, but I guess it's ok for this module.
+It's being called from https://github.com/denisbrodbeck/machineid/blob/master/id_darwin.go to get the machine-specific uuid. I'm not a golang person, so I'm not sure if you could stub this out to return a fixed uuid.
+
+Honestly, these look like integration tests more than unit tests. If you want to run them all the time, it may have to happen in a passthrough  test.

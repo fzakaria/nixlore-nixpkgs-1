@@ -1,17 +1,25 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.macholib: init at 1.16.3
-Date: Sat, 28 Sep 2024 13:56:13 +0000
-Message-ID: <344926.c2380648978@nixpkgs.nixlore.dev>
-In-Reply-To: <344926@nixpkgs.nixlore.dev>
-References: <344926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.70.117 -> 1.70.119
+Date: Sat, 28 Sep 2024 13:57:36 +0000
+Message-ID: <344789.r2335019972@nixpkgs.nixlore.dev>
+In-Reply-To: <344789@nixpkgs.nixlore.dev>
+References: <344789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344926#issuecomment-2380648978
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344789#pullrequestreview-2335019972
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It would be great if you could split it into two commits, one for adding yourself to the maintainers list and one for adding the package. Sorry about the fuzz with the commit stuff
+Approved.
 
-Well it's squashed how could I un-squash it?
+No visible issues after a quick test.
+
+Result of `nixpkgs-review pr 344789` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- brave
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

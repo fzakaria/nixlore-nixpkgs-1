@@ -1,33 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] python312Packages.mypy-boto3-sesv2: 1.35.0 -> 1.35.29
-Date: Sat, 28 Sep 2024 08:32:45 +0000
-Message-ID: <345049.patch.139ce71a6a2a@nixpkgs.nixlore.dev>
-In-Reply-To: <345049@nixpkgs.nixlore.dev>
-References: <345049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.macholib: init at 1.16.3
+Date: Sat, 28 Sep 2024 08:34:07 +0000
+Message-ID: <344926.rc1779444579@nixpkgs.nixlore.dev>
+In-Reply-To: <344926.rc1779273687@nixpkgs.nixlore.dev>
+References: <344926@nixpkgs.nixlore.dev> <344926.rc1779273687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345049/commits/139ce71a6a2aa97a896978417ce6bde4c1dbf1e8
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344926#discussion_r1779444579
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/macholib/default.nix b/pkgs/development/python-modules/macholib/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    unittestCheckHook
+> +  ];
+> +
+> +  build-system = [ setuptools ];
+> +
+> +  preCheck = ''
+> +    export PATH="$PATH:$out/bin"
+> +  '';
 
-diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index af0654c2a742..7e75fa6cf5b6 100644
---- a/pkgs/development/python-modules/mypy-boto3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -1254,8 +1254,8 @@ rec {
-       "sha256-+TyI+ffXN0M9HVWA3iQfg3T/xF49wslYFx9MTxHCfYw=";
- 
-   mypy-boto3-sesv2 =
--    buildMypyBoto3Package "sesv2" "1.35.0"
--      "sha256-bKrU7HufafU0Elt05TLZrPycs3kxEHdJcKp6iwWB7ek=";
-+    buildMypyBoto3Package "sesv2" "1.35.29"
-+      "sha256-rGP+LaoeO6lOMr65C274Qx6EbfwqTau9Q/NgmxIppX0=";
- 
-   mypy-boto3-shield =
-     buildMypyBoto3Package "shield" "1.35.0"
+I know the reason it's for readability so it's now fixed.

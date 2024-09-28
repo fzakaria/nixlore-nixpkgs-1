@@ -1,23 +1,15 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xen: init at 4.19.0
-Date: Sat, 28 Sep 2024 20:34:49 +0000
-Message-ID: <345171.rc1779751363@nixpkgs.nixlore.dev>
-In-Reply-To: <345171.rc1779750627@nixpkgs.nixlore.dev>
-References: <345171@nixpkgs.nixlore.dev> <345171.rc1779750627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] platformsh: 5.0.20 -> 5.0.21
+Date: Sat, 28 Sep 2024 20:34:55 +0000
+Message-ID: <345142.merged.1727555695@nixpkgs.nixlore.dev>
+In-Reply-To: <345142@nixpkgs.nixlore.dev>
+References: <345142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345171#discussion_r1779751363
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345142
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/xen/packages.nix b/pkgs/applications/virtualization/xen/packages.nix
-> @@ -24,10 +24,15 @@ let
->        '';
->      };
->    };
-> +  # Broken with python 3.12+ when using internal QEMU due to https://github.com/NixOS/nixpkgs/issues/253751
-> +  python3 = python311;
-
-Done.
+Merged into master as d20dbe29026f4d96f47b6d54b947b6607c27c56c.

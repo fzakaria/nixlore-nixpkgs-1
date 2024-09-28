@@ -1,25 +1,52 @@
-From: "stevenroose" <stevenroose@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rustup package that just packages rustup
-Date: Sat, 28 Sep 2024 00:14:23 +0000
-Message-ID: <344976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pdi: init at 1.7.1
+Date: Sat, 28 Sep 2024 00:16:15 +0000
+Message-ID: <344977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344976
-X-GitHub-Login: stevenroose
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344977
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `rustup` package (maintainer @Mic92) also packages cargo, rustc and a whole bunch of other rust tools. There doesn't seem to be a way to install rustup alongside nixpkgs's own cargo and rustc..
+## Description of changes
 
-I don't like the patched cargo version that rustup provides, that will read into rust-toolchain.toml files and unsollicitedly install toolchains etc. I want to use nixpkgs's cargo, but I want to have rustup available to easily build certain projects with other toolchain version manually, like `rustup run 1.29.0 cargo build` for example. This doesn't seem possible with the current `rustup` package provided.
+Add support for [pdi](https://pdi.dev/master/index.html), loose coupling of simulation codes with data handling libraries.
 
-Using home-manager, I can do something like this to overcome this, but it's an annoying workaround:
-```
-	home.shellAliases = {
-		rustup = "${pkgs.rustup}/bin/rustup";
-	};
-```
+- **python312Packages.zpp, zpp: init at 1.1.0**
+- **pdi: init at 1.7.1**
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/344976
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/344977
+base-commit: 51648b2f0bac131d0447a1366e0a6cdafea2b8bf

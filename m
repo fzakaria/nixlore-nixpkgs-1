@@ -1,40 +1,22 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.openai-whisper: 20231117 -> 20240927
-Date: Sat, 28 Sep 2024 00:08:12 +0000
-Message-ID: <344975.patch.7ab9765219bf@nixpkgs.nixlore.dev>
-In-Reply-To: <344975@nixpkgs.nixlore.dev>
-References: <344975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trivial: make symlinkJoin support pname+version alone
+Date: Sat, 28 Sep 2024 00:10:15 +0000
+Message-ID: <344645.c2380305377@nixpkgs.nixlore.dev>
+In-Reply-To: <344645@nixpkgs.nixlore.dev>
+References: <344645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344975/commits/7ab9765219bfa618cf1ee9106b79e99be1cfc707
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344645#issuecomment-2380305377
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/openai/whisper/blob/v20240927/CHANGELOG.md
----
- pkgs/development/python-modules/openai-whisper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Handling this request in full is possible, but I'm not sure if I like it.
 
-diff --git a/pkgs/development/python-modules/openai-whisper/default.nix b/pkgs/development/python-modules/openai-whisper/default.nix
-index 06d4a1f55d9a..03c76d909a87 100644
---- a/pkgs/development/python-modules/openai-whisper/default.nix
-+++ b/pkgs/development/python-modules/openai-whisper/default.nix
-@@ -27,14 +27,14 @@
- 
- buildPythonPackage rec {
-   pname = "whisper";
--  version = "20231117";
-+  version = "20240927";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "openai";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-MJ1XjB/GuYUiECCuuHS0NWHvvs+ko0oTvLuDI7zLNiY=";
-+    hash = "sha256-tdBLvsfQpoTO0mhV0Ggb+dnJjpIPUNZM7fXODlv/HCA=";
-   };
- 
-   patches = [
+Here's my attempt, designed to be placed after in the `let` block.
+
+```
+assert lib.assertMsg (args_ ? name -> !(args ? pname || args ? version) "symlinkJoin requires either `name` or `pname` and `version`; to fix this, remove `name` or both of `pname` and `version`"
+assert lib.assertMsg (args_ ? pname == args_ ? version) "symlinkJoin requires `pname` and `version` to be specified together";
+```

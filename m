@@ -1,49 +1,57 @@
-From: "firefly-cpp" <firefly-cpp@users.noreply.github.com>
+From: "Iztok Fister Jr." <iztok@iztok.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.overpy: 0.6 -> 0.7
-Date: Sat, 28 Sep 2024 12:28:49 +0000
-Message-ID: <345083@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.overpy: 0.6 -> 0.7
+Date: Sat, 28 Sep 2024 12:28:50 +0000
+Message-ID: <345083.patch.b5d909476208@nixpkgs.nixlore.dev>
+In-Reply-To: <345083@nixpkgs.nixlore.dev>
+References: <345083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345083/commits/b5d909476208e5868f07912c43f26c3670f16762
 X-GitHub-Login: firefly-cpp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/DinoTools/python-overpy/compare/0.6...0.7
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/overpy/default.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/345083
-base-commit: de228966fec81d1a738f7f3d5afb63bd99915278
+diff --git a/pkgs/development/python-modules/overpy/default.nix b/pkgs/development/python-modules/overpy/default.nix
+index ad08945d95e3..3f29637609ec 100644
+--- a/pkgs/development/python-modules/overpy/default.nix
++++ b/pkgs/development/python-modules/overpy/default.nix
+@@ -2,14 +2,13 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  fetchpatch,
+   pytestCheckHook,
+   pythonOlder,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "overpy";
+-  version = "0.6";
++  version = "0.7";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -18,17 +17,9 @@ buildPythonPackage rec {
+     owner = "DinoTools";
+     repo = "python-overpy";
+     rev = version;
+-    hash = "sha256-Tl+tzxnPASL4J6D/BYCEWhXe/mI12OVgNT5lyby3s7A=";
++    hash = "sha256-+bMpA4xDvnQl6Q0M2iGrsUHGLuR/gLimJgmZCMzsLvA=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      # Remove pytest-runner
+-      url = "https://patch-diff.githubusercontent.com/raw/DinoTools/python-overpy/pull/104.patch";
+-      hash = "sha256-ScS0vd2P+wyQGyCQV6/4cUcqoQ+S07tGpEovuz9oBMw=";
+-    })
+-  ];
+-
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+   pythonImportsCheck = [ "overpy" ];

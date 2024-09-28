@@ -1,17 +1,27 @@
-From: "ppom0" <ppom0@users.noreply.github.com>
+From: "ISibboI" <ISibboI@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] slskd: 0.21.3 -> 0.21.4
-Date: Sat, 28 Sep 2024 07:36:39 +0000
-Message-ID: <344958.r2334962660@nixpkgs.nixlore.dev>
-In-Reply-To: <344958@nixpkgs.nixlore.dev>
-References: <344958@nixpkgs.nixlore.dev>
+Subject: Add immich version configuration option
+Date: Sat, 28 Sep 2024 07:38:38 +0000
+Message-ID: <345040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344958#pullrequestreview-2334962660
-X-GitHub-Login: ppom0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345040
+X-GitHub-Login: ISibboI
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Currently, immich does not expose a version field in NixOS. This means, that users always are forced to use the packaged version in NixOS. However, it is unclear how immich handles upgrades between far-away versions. Compare for example to nextcloud, which allows updates only one version at a time, and hence exposes a version field to allow the user to update gracefully.
 
-Reviewed-by: ppom0 <ppom0@users.noreply.github.com>
+Should immich do the same?
+
+@jvanbruegge 
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/345040

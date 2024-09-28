@@ -1,15 +1,17 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 24.11 - Feature Freeze & Release Blockers
-Date: Sat, 28 Sep 2024 15:42:44 +0000
-Message-ID: <344920.c2380713519@nixpkgs.nixlore.dev>
-In-Reply-To: <344920@nixpkgs.nixlore.dev>
-References: <344920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.macholib: init at 1.16.3
+Date: Sat, 28 Sep 2024 15:46:02 +0000
+Message-ID: <344926.c2380714340@nixpkgs.nixlore.dev>
+In-Reply-To: <344926@nixpkgs.nixlore.dev>
+References: <344926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344920#issuecomment-2380713519
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344926#issuecomment-2380714340
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All quiet on the lisp front. 👍
+> That probably works just as well too :)
+
+There separated the commits.

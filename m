@@ -1,29 +1,42 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] veracrypt: 1.26.7 -> 1.26.15
-Date: Sat, 28 Sep 2024 21:54:19 +0000
-Message-ID: <344488.rc1779805651@nixpkgs.nixlore.dev>
-In-Reply-To: <344488.patch.3f03d48cd36c@nixpkgs.nixlore.dev>
-References: <344488@nixpkgs.nixlore.dev> <344488.patch.3f03d48cd36c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eaphammer: init at 1.14.1
+Date: Sat, 28 Sep 2024 22:57:48 +0000
+Message-ID: <344298.c2381017140@nixpkgs.nixlore.dev>
+In-Reply-To: <344298@nixpkgs.nixlore.dev>
+References: <344298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344488#discussion_r1779805651
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344298#issuecomment-2381017140
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ve/veracrypt/package.nix b/pkgs/by-name/ve/veracrypt/package.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +}:
-> +
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "veracrypt";
-> +  version = "1.26.15";
-> +
-> +  src = fetchurl {
-> +    url = "https://launchpad.net/veracrypt/trunk/${lib.toLower finalAttrs.version}/+download/VeraCrypt_${finalAttrs.version}_Source.tar.bz2";
+By running:
+```
+sudo ./result/bin/eaphammer --interface ens33
+```
+we get the read-only error:
+```
+[?] Am I root?
+[*] Checking for rootness...
+[*] I AM ROOOOOOOOOOOOT
+[*] Root privs confirmed! 8D
+[*] Saving current iptables configuration...
+[*] Reticulating radio frequency splines...
 
-```suggestion
-    url = "https://launchpad.net/veracrypt/trunk/${finalAttrs.version}/+download/VeraCrypt_${finalAttrs.version}_Source.tar.bz2";
+[*] Using nmcli to tell NetworkManager not to manage ens33...
+
+100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 1/1 [00:01<00:00,  1.00s/it]
+
+[*] Success: ens33 no longer controlled by NetworkManager.
+Traceback (most recent call last):
+  File "/nix/store/6r12kmzkqb1xvs96rggsglmz01kdw90g-eaphammer-1.14.1/share/eaphammer/eaphammer", line 1218, in <module>
+    reap_creds()
+  File "/nix/store/6r12kmzkqb1xvs96rggsglmz01kdw90g-eaphammer-1.14.1/share/eaphammer/eaphammer", line 766, in reap_creds
+    hostapd_conf.write()
+  File "/nix/store/6r12kmzkqb1xvs96rggsglmz01kdw90g-eaphammer-1.14.1/share/eaphammer/core/hostapd_config.py", line 59, in write
+    with open(self.path, 'w') as output_handle:
+         ^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 30] Read-only file system: '/nix/store/6r12kmzkqb1xvs96rggsglmz01kdw90g-eaphammer-1.14.1/share/eaphammer/tmp/hostapd-2024-09-29-00-56-27-ve2HlYzsunGiwcDKibYzOyljkmg64I7s.conf'
 ```

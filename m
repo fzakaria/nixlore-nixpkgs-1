@@ -1,49 +1,121 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fcp: fix build
-Date: Sat, 28 Sep 2024 02:15:22 +0000
-Message-ID: <344988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fcp: move to by-name; nixfmt
+Date: Sat, 28 Sep 2024 02:15:23 +0000
+Message-ID: <344988.patch.15d355a6ee47@nixpkgs.nixlore.dev>
+In-Reply-To: <344988@nixpkgs.nixlore.dev>
+References: <344988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344988/commits/15d355a6ee47890424969f4778f71785710d8158
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Apply upstream's patch.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fc/fcp/package.nix | 40 +++++++++++++++++++++++++++++++++
+ pkgs/tools/misc/fcp/default.nix | 34 ----------------------------
+ pkgs/top-level/all-packages.nix |  2 --
+ 3 files changed, 40 insertions(+), 36 deletions(-)
+ create mode 100644 pkgs/by-name/fc/fcp/package.nix
+ delete mode 100644 pkgs/tools/misc/fcp/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344988
-base-commit: c318b34de8857c60f0f997083ae8221be6e8eab5
+diff --git a/pkgs/by-name/fc/fcp/package.nix b/pkgs/by-name/fc/fcp/package.nix
+new file mode 100644
+index 000000000000..3e0096e7c62e
+--- /dev/null
++++ b/pkgs/by-name/fc/fcp/package.nix
+@@ -0,0 +1,40 @@
++{
++  expect,
++  fetchFromGitHub,
++  lib,
++  rustPlatform,
++  stdenv,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "fcp";
++  version = "0.2.1";
++
++  src = fetchFromGitHub {
++    owner = "svetlitski";
++    repo = "fcp";
++    rev = "refs/tags/v${version}";
++    sha256 = "0f242n8w88rikg1srimdifadhggrb2r1z0g65id60ahb4bjm8a0x";
++  };
++
++  cargoHash = "sha256-iS3H87kTS7Iq0FhHE47zBOozPKC1mG9eHiATxp18hz8=";
++
++  nativeBuildInputs = [ expect ];
++
++  # character_device fails with "File name too long" on darwin
++  doCheck = !stdenv.hostPlatform.isDarwin;
++
++  postPatch = ''
++    patchShebangs tests/*.exp
++  '';
++
++  meta = {
++    description = "Significantly faster alternative to the classic Unix cp(1) command";
++    homepage = "https://github.com/svetlitski/fcp";
++    changelog = "https://github.com/svetlitski/fcp/releases/tag/v${version}";
++    license = lib.licenses.bsd3;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ figsoda ];
++    mainProgram = "fcp";
++  };
++}
+diff --git a/pkgs/tools/misc/fcp/default.nix b/pkgs/tools/misc/fcp/default.nix
+deleted file mode 100644
+index 9d3a7c4074fe..000000000000
+--- a/pkgs/tools/misc/fcp/default.nix
++++ /dev/null
+@@ -1,34 +0,0 @@
+-{ expect, fetchFromGitHub, lib, rustPlatform, stdenv }:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "fcp";
+-  version = "0.2.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "svetlitski";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "0f242n8w88rikg1srimdifadhggrb2r1z0g65id60ahb4bjm8a0x";
+-  };
+-
+-  cargoHash = "sha256-iS3H87kTS7Iq0FhHE47zBOozPKC1mG9eHiATxp18hz8=";
+-
+-  nativeBuildInputs = [ expect ];
+-
+-  # character_device fails with "File name too long" on darwin
+-  doCheck = !stdenv.hostPlatform.isDarwin;
+-
+-  postPatch = ''
+-    patchShebangs tests/*.exp
+-  '';
+-
+-  meta = with lib; {
+-    description = "Significantly faster alternative to the classic Unix cp(1) command";
+-    homepage = "https://github.com/svetlitski/fcp";
+-    changelog = "https://github.com/svetlitski/fcp/releases/tag/v${version}";
+-    license = licenses.bsd3;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ figsoda ];
+-    mainProgram = "fcp";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 05c5985bd5c9..3348cd9f3988 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29636,8 +29636,6 @@ with pkgs;
+ 
+   fclones-gui = darwin.apple_sdk_11_0.callPackage ../tools/misc/fclones/gui.nix { };
+ 
+-  fcp = callPackage ../tools/misc/fcp { };
+-
+   fdupes = callPackage ../tools/misc/fdupes { };
+ 
+   feh = callPackage ../applications/graphics/feh {

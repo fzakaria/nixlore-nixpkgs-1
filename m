@@ -1,17 +1,15 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mattermost-desktop: 5.8.1 -> 5.9.0
-Date: Sat, 28 Sep 2024 12:56:31 +0000
-Message-ID: <344301.r2335000138@nixpkgs.nixlore.dev>
+Date: Sat, 28 Sep 2024 12:56:52 +0000
+Message-ID: <344301.merged.1727528212@nixpkgs.nixlore.dev>
 In-Reply-To: <344301@nixpkgs.nixlore.dev>
 References: <344301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344301#pullrequestreview-2335000138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344301
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+Merged into master as 438f280457f54eabb035eb63d18eb7367174992e.

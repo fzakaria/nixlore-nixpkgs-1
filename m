@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Herschenglime" <Herschenglime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyfa: init at 2.60.1
-Date: Fri, 27 Sep 2024 11:40:26 +0000
-Message-ID: <314934.c2379078282@nixpkgs.nixlore.dev>
-In-Reply-To: <314934@nixpkgs.nixlore.dev>
-References: <314934@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_gnome.pomodoro_0.24.1_=E2=86=92_0.25.1?=
+Date: Sat, 28 Sep 2024 19:17:16 +0000
+Message-ID: <314999.c2380870330@nixpkgs.nixlore.dev>
+In-Reply-To: <314999@nixpkgs.nixlore.dev>
+References: <314999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314934#issuecomment-2379078282
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314999#issuecomment-2380870330
+X-GitHub-Login: Herschenglime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1979
+@ljuzig I finally figured out a fix and have opened a PR. It should hopefully be merged soon, but otherwise you should be able to add the changes to your local nix environment early if you've been missing the package.

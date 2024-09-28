@@ -1,49 +1,67 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] waybar: add systemdSupport input
-Date: Sat, 28 Sep 2024 13:52:36 +0000
-Message-ID: <345107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] waybar: add systemdSupport input
+Date: Sat, 28 Sep 2024 13:52:37 +0000
+Message-ID: <345107.patch.d68f1d2354eb@nixpkgs.nixlore.dev>
+In-Reply-To: <345107@nixpkgs.nixlore.dev>
+References: <345107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345107/commits/d68f1d2354eb9a9575d421681b773bb7f487c088
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This was raised in https://github.com/NixOS/nixpkgs/pull/340874#issuecomment-2380639066
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
 ---
+ pkgs/by-name/wa/waybar/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/345107
-base-commit: 42291ce21773766fe52dcab1efae2f8a7aacd275
+diff --git a/pkgs/by-name/wa/waybar/package.nix b/pkgs/by-name/wa/waybar/package.nix
+index e0eb7a76eda0..2c2cc2c2535f 100644
+--- a/pkgs/by-name/wa/waybar/package.nix
++++ b/pkgs/by-name/wa/waybar/package.nix
+@@ -37,6 +37,7 @@
+   scdoc,
+   sndio,
+   spdlog,
++  systemdMinimal,
+   sway,
+   udev,
+   upower,
+@@ -60,6 +61,7 @@
+   rfkillSupport ? true,
+   runTests ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
+   sndioSupport ? true,
++  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdMinimal,
+   swaySupport ? true,
+   traySupport ? true,
+   udevSupport ? true,
+@@ -153,6 +155,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ++ lib.optional pulseSupport libpulseaudio
+     ++ lib.optional sndioSupport sndio
+     ++ lib.optional swaySupport sway
++    ++ lib.optional systemdSupport systemdMinimal
+     ++ lib.optional traySupport libdbusmenu-gtk3
+     ++ lib.optional udevSupport udev
+     ++ lib.optional upowerSupport upower
+@@ -179,14 +182,16 @@ stdenv.mkDerivation (finalAttrs: {
+       "pulseaudio" = pulseSupport;
+       "rfkill" = rfkillSupport;
+       "sndio" = sndioSupport;
+-      "systemd" = true;
++      "systemd" = systemdSupport;
+       "tests" = runTests;
+       "upower_glib" = upowerSupport;
+       "wireplumber" = wireplumberSupport;
+     })
+     ++ lib.optional experimentalPatches (lib.mesonBool "experimental" true);
+ 
+-  PKG_CONFIG_SYSTEMD_SYSTEMDUSERUNITDIR = "${placeholder "out"}/lib/systemd/user";
++  env = lib.optionalAttrs systemdSupport {
++    PKG_CONFIG_SYSTEMD_SYSTEMDUSERUNITDIR = "${placeholder "out"}/lib/systemd/user";
++  };
+ 
+   postPatch = ''
+     substituteInPlace include/util/command.hpp \

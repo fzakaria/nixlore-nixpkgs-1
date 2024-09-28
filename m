@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gate: 0.40.0 -> 0.41.0
-Date: Sat, 28 Sep 2024 04:24:54 +0000
-Message-ID: <344435.c2380400098@nixpkgs.nixlore.dev>
-In-Reply-To: <344435@nixpkgs.nixlore.dev>
-References: <344435@nixpkgs.nixlore.dev>
+Subject: Re: `systemd --user enable` links to `/nix/store/**` directly rather than to `/etc/systemd/user/*`
+Date: Sat, 28 Sep 2024 06:45:37 +0000
+Message-ID: <344371.c2380433573@nixpkgs.nixlore.dev>
+In-Reply-To: <344371@nixpkgs.nixlore.dev>
+References: <344371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344435#issuecomment-2380400098
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344371#issuecomment-2380433573
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Ah `enable` is true by default, I see. Thank you.

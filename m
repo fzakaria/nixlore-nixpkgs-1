@@ -1,15 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slackdump: init at 2.5.11
-Date: Sat, 28 Sep 2024 21:13:21 +0000
-Message-ID: <343156.c2380896486@nixpkgs.nixlore.dev>
-In-Reply-To: <343156@nixpkgs.nixlore.dev>
-References: <343156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] angular-language-server: init at 18.2.0
+Date: Sat, 28 Sep 2024 22:02:08 +0000
+Message-ID: <343326.rc1779806796@nixpkgs.nixlore.dev>
+In-Reply-To: <343326.patch.4b576233baae@nixpkgs.nixlore.dev>
+References: <343326@nixpkgs.nixlore.dev> <343326.patch.4b576233baae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343156#issuecomment-2380896486
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343326#discussion_r1779806796
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ioreg` is not currently packaged and the tests therefore must be disabled.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -2965,6 +2965,12 @@
+> [...]
+>      name = "Boris Babić";
+>    };
+> +  bornedj = {
+> +    email = "borne.danielj@gmail.com";
+> +    github = "bornedj";
+> +    githubId = 65796927;
+> +    name = "Daniel Borne";
+> +  };
+
+This must go in a separate commit that comes before the package, but you should keep it in this PR.

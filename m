@@ -1,80 +1,23 @@
-From: "Gavin John" <gavinnjohn@gmail.com>
+From: "ljrk0" <ljrk0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] treewide: specify stdenv in srcOnly calls
-Date: Sat, 28 Sep 2024 22:50:19 +0000
-Message-ID: <345198.patch.fbcfd5812569@nixpkgs.nixlore.dev>
-In-Reply-To: <345198@nixpkgs.nixlore.dev>
-References: <345198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: Package Valgrind suppression files in non-dev package
+Date: Sat, 28 Sep 2024 22:53:47 +0000
+Message-ID: <345182.c2381016461@nixpkgs.nixlore.dev>
+In-Reply-To: <345182@nixpkgs.nixlore.dev>
+References: <345182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345198/commits/fbcfd5812569148bac57d79ff27225b0afd3c205
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345182#issuecomment-2381016461
+X-GitHub-Login: ljrk0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/vscode.nix                  | 2 ++
- pkgs/development/compilers/ghc/common-hadrian.nix            | 3 +++
- pkgs/development/tools/build-managers/gradle/update-deps.nix | 3 +++
- 3 files changed, 8 insertions(+)
+Hi, thanks for coming back to me so quickly!
 
-diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-index 35f6601d60be..5d1b5926f749 100644
---- a/pkgs/applications/editors/vscode/vscode.nix
-+++ b/pkgs/applications/editors/vscode/vscode.nix
-@@ -1,4 +1,5 @@
- { stdenv
-+, stdenvNoCC
- , lib
- , callPackage
- , fetchurl
-@@ -70,6 +71,7 @@ in
-         url = "https://update.code.visualstudio.com/commit:${rev}/server-linux-x64/stable";
-         sha256 = "0cxpv9q681nk7gjcs1msn2rnj8i86hlrkb0x4ja1id42aj4xwrqy";
-       };
-+      stdenv = stdenvNoCC;
-     };
- 
-     tests = { inherit (nixosTests) vscode-remote-ssh; };
-diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-index 31d1e52ea95b..e6b76dc8ac1e 100644
---- a/pkgs/development/compilers/ghc/common-hadrian.nix
-+++ b/pkgs/development/compilers/ghc/common-hadrian.nix
-@@ -10,6 +10,7 @@
- 
- { lib
- , stdenv
-+, stdenvNoCC
- , pkgsBuildTarget
- , pkgsHostTarget
- , targetPackages
-@@ -201,6 +202,8 @@
-         ++ lib.optionals (lib.elem version [ "9.8.1" "9.8.2" ]) [
-           ../../tools/haskell/hadrian/hadrian-9.8.1-allow-Cabal-3.10.patch
-         ];
-+
-+      stdenv = stdenvNoCC;
-     }
- 
-   # GHC's build system hadrian built from the GHC-to-build's source tree
-diff --git a/pkgs/development/tools/build-managers/gradle/update-deps.nix b/pkgs/development/tools/build-managers/gradle/update-deps.nix
-index 96e46a0d98fd..51959fa69f38 100644
---- a/pkgs/development/tools/build-managers/gradle/update-deps.nix
-+++ b/pkgs/development/tools/build-managers/gradle/update-deps.nix
-@@ -1,6 +1,7 @@
- { lib
- , runtimeShell
- , srcOnly
-+, stdenvNoCC
- , writeTextFile
- , writeShellScript
- , path
-@@ -38,6 +39,8 @@ let
-   source = srcOnly (pkg.overrideAttrs (old: {
-     mitmCache = "";
-     gradleInitScript = ./init-deps.gradle;
-+
-+    stdenv = old.stdenv or stdenvNoCC;
-   }));
-   sourceDrvPath = builtins.unsafeDiscardOutputDependency source.drvPath;
-   nixShellKeep = lib.concatMapStringsSep " " (x: "--keep ${x}") keep;
+Ah, I didn't realize that `devbindir` was a nix-ism from [pkgs/development/libraries/glib/split-dev-programs.patch](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/glib/split-dev-programs.patch#L22)!  Of course the alternative would be to patch the `glib_valgrind_suppressions` variable introduced in [GNOME/glib/#3361](https://gitlab.gnome.org/GNOME/glib/-/merge_requests/3361) to point to `"$dev"` instead, however there are two things (in my opinion) against this:
+
+1. That's quite a recent change and many projects are using `$prefix` to deduce the path. This (using `$prefix`/`datadir`) is even mentioned in the PR as "the way to usually do this", the variable is described as simply a more obvious way to expose the path. Indeed, that's how [libfprint does it](https://gitlab.freedesktop.org/libfprint/libfprint/-/blob/master/tests/meson.build#L352), which is how I stumbled upon this problem :-)
+
+2. I'd argue it's the more sensible place to put things as valgrind is not used in the build process of a binary but afterwards. Moreover, it's not used while debugging anything related to glib, but debugging anything that (even transitively) depends on glib, in order to have better valgrind diagnostics/less false positives. As such, I'd personally expect it to exist everywhere where glib is installed.
+
+That being said, I don't feel strongly about this -- one could also patch the path, but that'd need more adjustment from other projects and would need me to install `glib.dev` even if I don't touch any code ^^'

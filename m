@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixd: 2.3.2 -> 2.4.0
-Date: Sat, 28 Sep 2024 08:32:42 +0000
-Message-ID: <345050.patch.373008cf868e@nixpkgs.nixlore.dev>
-In-Reply-To: <345050@nixpkgs.nixlore.dev>
-References: <345050@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python312Packages.mypy-boto3-sagemaker: 1.35.26 -> 1.35.28
+Date: Sat, 28 Sep 2024 08:32:43 +0000
+Message-ID: <345049.patch.cf6e6a5dab4d@nixpkgs.nixlore.dev>
+In-Reply-To: <345049@nixpkgs.nixlore.dev>
+References: <345049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345050/commits/373008cf868e08c4c06599c524d9365314a4a9bf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345049/commits/cf6e6a5dab4d0578efecf6f7fc8d6059e6e5b329
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/language-servers/nixd/default.nix | 4 ++--
+ pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/language-servers/nixd/default.nix b/pkgs/development/tools/language-servers/nixd/default.nix
-index b4736c0b6173..ffa06bb33933 100644
---- a/pkgs/development/tools/language-servers/nixd/default.nix
-+++ b/pkgs/development/tools/language-servers/nixd/default.nix
-@@ -21,13 +21,13 @@
+diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
+index 9877af79ab96..ee75bd16184e 100644
+--- a/pkgs/development/python-modules/mypy-boto3/default.nix
++++ b/pkgs/development/python-modules/mypy-boto3/default.nix
+@@ -1174,8 +1174,8 @@ rec {
+       "sha256-P2Yg3qvcdAcjY+uwPg2DpTgT6ZXb1XYCOeu4bVfgFKI=";
  
- let
-   common = rec {
--    version = "2.3.2";
-+    version = "2.4.0";
+   mypy-boto3-sagemaker =
+-    buildMypyBoto3Package "sagemaker" "1.35.26"
+-      "sha256-mVFsFO7dOxHCkNxbxYUED0OjAabQ1ZuO/3MQiuy/ynQ=";
++    buildMypyBoto3Package "sagemaker" "1.35.28"
++      "sha256-ivB/tQpf+KLEYFAKnMShvntBS0z5mVXYi1KhvCXxYBk=";
  
-     src = fetchFromGitHub {
-       owner = "nix-community";
-       repo = "nixd";
-       rev = version;
--      hash = "sha256-ffHLKHpqgVlYLGQ/Dc/6hW/inA98QdMJiv/fT2IrH7c=";
-+      hash = "sha256-8F97zAu+icDC9ZYS7m+Y58oZQ7R3gVuXMvzAfgkVmJo=";
-     };
- 
-     nativeBuildInputs = [
+   mypy-boto3-sagemaker-a2i-runtime =
+     buildMypyBoto3Package "sagemaker-a2i-runtime" "1.35.0"

@@ -1,31 +1,26 @@
 From: "damccull" <damccull@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Filebot: replace libmediainfo with working version
-Date: Sat, 28 Sep 2024 19:52:42 +0000
-Message-ID: <345071.rc1779745150@nixpkgs.nixlore.dev>
-In-Reply-To: <345071.rc1779491979@nixpkgs.nixlore.dev>
-References: <345071@nixpkgs.nixlore.dev> <345071.rc1779491979@nixpkgs.nixlore.dev>
+Date: Sat, 28 Sep 2024 19:54:07 +0000
+Message-ID: <345071.rc1779745383@nixpkgs.nixlore.dev>
+In-Reply-To: <345071.rc1779664597@nixpkgs.nixlore.dev>
+References: <345071@nixpkgs.nixlore.dev> <345071.rc1779664597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345071#discussion_r1779745150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345071#discussion_r1779745383
 X-GitHub-Login: damccull
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/fi/filebot/package.nix b/pkgs/by-name/fi/filebot/package.nix
-> @@ -63,9 +70,25 @@ stdenv.mkDerivation (finalAttrs: {
->        --replace '$FILEBOT_HOME/data/.license' '$APP_DATA/.license' \
->        --replace '-jar "$FILEBOT_HOME/jar/filebot.jar"' '-Dcom.googlecode.lanterna.terminal.UnixTerminal.sttyCommand=${coreutils}/bin/stty -jar "$FILEBOT_HOME/jar/filebot.jar"'
->      wrapProgram $out/opt/filebot.sh \
-> -      --prefix PATH : ${lib.makeBinPath [ openjdk17 ]}
-> +      --prefix PATH : ${
-> +        lib.makeBinPath [
-> +          chromaprint
+> @@ -36,6 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    nativeBuildInputs = [
+>      makeWrapper
+>      autoPatchelfHook
+> +    zenity
 
-> Can you add a comment why these dependencies are needed?
+Filebot has a configuration to enable zenity as the file browser and is the current recommended way according to the author rednoah@discord. I added it so it can be used but I am not yet sure how to enable it by default.
 
-These are dependencies the filebot author said are needed for all the features to work and be available. 
+As in other comments, it seems I probably put this in the wrong place.
 
-I'm kind of new to nix lang so maybe I got things in the wrong places. I mostly have worked with flakes so far and I thought buildInputs is where runtime dependencies go, while nativeBuildInputs is where build and dev dependencies go.
-
-Why they weren't in the path before I don't know. I might also have this wrong here because I can get zenity to spawn windows when manually in the nix shell but filebot still can't. I thought I was configuring it wrong though. Advice?
+Edit: After further looking, I added this as a test and meant to delete it. It doesn't belong in this place.

@@ -1,15 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kapacitor: 1.7.0 -> 1.7.5
-Date: Sat, 28 Sep 2024 13:41:07 +0000
-Message-ID: <344895.c2380644096@nixpkgs.nixlore.dev>
-In-Reply-To: <344895@nixpkgs.nixlore.dev>
-References: <344895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nimlangserver: 1.4.0 -> 1.6.0
+Date: Sat, 28 Sep 2024 13:43:24 +0000
+Message-ID: <344923.merged.1727531004@nixpkgs.nixlore.dev>
+In-Reply-To: <344923@nixpkgs.nixlore.dev>
+References: <344923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344895#issuecomment-2380644096
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344923
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build kapacitor
+Merged into master as 004d51eed6d072408a9ddb264e151b0fa03a2db1.

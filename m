@@ -1,47 +1,200 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] eflite: fix build
-Date: Sat, 28 Sep 2024 02:34:30 +0000
-Message-ID: <344991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] eflite: move to by-name; nixfmt
+Date: Sat, 28 Sep 2024 02:34:31 +0000
+Message-ID: <344991.patch.fbb0836d267e@nixpkgs.nixlore.dev>
+In-Reply-To: <344991@nixpkgs.nixlore.dev>
+References: <344991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344991/commits/fbb0836d267ea706a2f26c5aa3e4546bab93ddb2
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/eflite/default.nix  | 52 -----------------
+ pkgs/applications/audio/eflite/format.patch | 11 ----
+ pkgs/by-name/ef/eflite/format.patch         | 11 ++++
+ pkgs/by-name/ef/eflite/package.nix          | 63 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 -
+ 5 files changed, 74 insertions(+), 65 deletions(-)
+ delete mode 100644 pkgs/applications/audio/eflite/default.nix
+ delete mode 100644 pkgs/applications/audio/eflite/format.patch
+ create mode 100644 pkgs/by-name/ef/eflite/format.patch
+ create mode 100644 pkgs/by-name/ef/eflite/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344991
-base-commit: c318b34de8857c60f0f997083ae8221be6e8eab5
+diff --git a/pkgs/applications/audio/eflite/default.nix b/pkgs/applications/audio/eflite/default.nix
+deleted file mode 100644
+index 4808f9488269..000000000000
+--- a/pkgs/applications/audio/eflite/default.nix
++++ /dev/null
+@@ -1,52 +0,0 @@
+-{ lib, stdenv, fetchurl, fetchpatch, flite, alsa-lib, debug ? false }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "eflite";
+-  version = "0.4.1";
+-
+-  src = fetchurl {
+-    url = "https://sourceforge.net/projects/eflite/files/eflite/${version}/${pname}-${version}.tar.gz";
+-    sha256 = "088p9w816s02s64grfs28gai3lnibzdjb9d1jwxzr8smbs2qbbci";
+-  };
+-
+-  buildInputs = [ flite alsa-lib ];
+-
+-  configureFlags = [
+-    "flite_dir=${flite}"
+-    "--with-audio=alsa"
+-    "--with-vox=cmu_us_kal16"
+-  ];
+-
+-  patches = [
+-    (fetchpatch {
+-      url = "https://sources.debian.org/data/main/e/eflite/0.4.1-8/debian/patches/cvs-update";
+-      sha256 = "0r631vzmky7b7qyhm152557y4fr0xqrpi3y4w66fcn6p4rj03j05";
+-    })
+-    (fetchpatch {
+-      url = "https://sources.debian.org/data/main/e/eflite/0.4.1-8/debian/patches/buf-overflow";
+-      sha256 = "071qk133kb7n7bq6kxgh3p9bba6hcl1ixsn4lx8vp8klijgrvkmx";
+-    })
+-    (fetchpatch {
+-      url = "https://sources.debian.org/data/main/e/eflite/0.4.1-8/debian/patches/link";
+-      sha256 = "0p833dp4pdsya72bwh3syvkq85927pm6snxvx13lvcppisbhj0fc";
+-    })
+-    ./format.patch
+-  ];
+-
+-  CFLAGS = lib.optionalString debug " -DDEBUG=2";
+-
+-  meta = {
+-    homepage = "https://eflite.sourceforge.net";
+-    description = "Speech server for screen readers";
+-    longDescription = ''
+-      EFlite is a speech server for Emacspeak and other screen
+-      readers that allows them to interface with Festival Lite,
+-      a free text-to-speech engine developed at the CMU Speech
+-      Center as an off-shoot of Festival.
+-    '';
+-    license = lib.licenses.gpl2;
+-    platforms = lib.platforms.linux;
+-    maintainers = [ ];
+-    mainProgram = "eflite";
+-  };
+-}
+diff --git a/pkgs/applications/audio/eflite/format.patch b/pkgs/applications/audio/eflite/format.patch
+deleted file mode 100644
+index d1a81aac4801..000000000000
+--- a/pkgs/applications/audio/eflite/format.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+---- eflite-0.4.1.orig/es.c	2017-03-02 14:38:36.009731423 +0100
+-+++ eflite-0.4.1/es.c	2017-03-02 14:39:06.285894934 +0100
+-@@ -449,7 +449,7 @@
+-   fclose(fp);
+-   if (flags & LOG_STDERR)
+-   {
+--    fprintf(stderr, buf);
+-+    fprintf(stderr, "%s", buf);
+-     fprintf(stderr, "\n");
+-   }
+- #endif
+diff --git a/pkgs/by-name/ef/eflite/format.patch b/pkgs/by-name/ef/eflite/format.patch
+new file mode 100644
+index 000000000000..d1a81aac4801
+--- /dev/null
++++ b/pkgs/by-name/ef/eflite/format.patch
+@@ -0,0 +1,11 @@
++--- eflite-0.4.1.orig/es.c	2017-03-02 14:38:36.009731423 +0100
+++++ eflite-0.4.1/es.c	2017-03-02 14:39:06.285894934 +0100
++@@ -449,7 +449,7 @@
++   fclose(fp);
++   if (flags & LOG_STDERR)
++   {
++-    fprintf(stderr, buf);
+++    fprintf(stderr, "%s", buf);
++     fprintf(stderr, "\n");
++   }
++ #endif
+diff --git a/pkgs/by-name/ef/eflite/package.nix b/pkgs/by-name/ef/eflite/package.nix
+new file mode 100644
+index 000000000000..7624c2729fcf
+--- /dev/null
++++ b/pkgs/by-name/ef/eflite/package.nix
+@@ -0,0 +1,63 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  fetchpatch,
++  flite,
++  alsa-lib,
++  debug ? false,
++}:
++
++stdenv.mkDerivation (finalAttrs:{
++  pname = "eflite";
++  version = "0.4.1";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/eflite/eflite/${finalAttrs.version}/eflite-${finalAttrs.version}.tar.gz";
++    hash = "sha256-ka2FhV5Vo/w7l6GlJdtf0dIR1UNCu/yI0QJoExBPFyE=";
++  };
++
++  buildInputs = [
++    flite
++    alsa-lib
++  ];
++
++  configureFlags = [
++    "flite_dir=${flite}"
++    "--with-audio=alsa"
++    "--with-vox=cmu_us_kal16"
++  ];
++
++  patches = [
++    (fetchpatch {
++      url = "https://sources.debian.org/data/main/e/eflite/0.4.1-8/debian/patches/cvs-update";
++      sha256 = "0r631vzmky7b7qyhm152557y4fr0xqrpi3y4w66fcn6p4rj03j05";
++    })
++    (fetchpatch {
++      url = "https://sources.debian.org/data/main/e/eflite/0.4.1-8/debian/patches/buf-overflow";
++      sha256 = "071qk133kb7n7bq6kxgh3p9bba6hcl1ixsn4lx8vp8klijgrvkmx";
++    })
++    (fetchpatch {
++      url = "https://sources.debian.org/data/main/e/eflite/0.4.1-8/debian/patches/link";
++      sha256 = "0p833dp4pdsya72bwh3syvkq85927pm6snxvx13lvcppisbhj0fc";
++    })
++    ./format.patch
++  ];
++
++  CFLAGS = lib.optionalString debug " -DDEBUG=2";
++
++  meta = {
++    homepage = "https://eflite.sourceforge.net";
++    description = "Speech server for screen readers";
++    longDescription = ''
++      EFlite is a speech server for Emacspeak and other screen
++      readers that allows them to interface with Festival Lite,
++      a free text-to-speech engine developed at the CMU Speech
++      Center as an off-shoot of Festival.
++    '';
++    license = lib.licenses.gpl2;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ ];
++    mainProgram = "eflite";
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 05c5985bd5c9..a2bc2fc6aa3c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7177,8 +7177,6 @@ with pkgs;
+ 
+   eff = callPackage ../development/interpreters/eff { };
+ 
+-  eflite = callPackage ../applications/audio/eflite { };
+-
+   eid-mw = callPackage ../tools/security/eid-mw {
+     autoreconfHook = buildPackages.autoreconfHook269;
+   };

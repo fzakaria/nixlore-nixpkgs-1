@@ -1,24 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups: apply patches for CVE-2024-47175
-Date: Sat, 28 Sep 2024 08:25:55 +0000
-Message-ID: <344919.c2380565115@nixpkgs.nixlore.dev>
-In-Reply-To: <344919@nixpkgs.nixlore.dev>
-References: <344919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wireshark: 4.2.6 -> 4.4.2
+Date: Sat, 28 Sep 2024 08:26:55 +0000
+Message-ID: <344914.r2334968738@nixpkgs.nixlore.dev>
+In-Reply-To: <344914@nixpkgs.nixlore.dev>
+References: <344914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344919#issuecomment-2380565115
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344914#pullrequestreview-2334968738
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-24.05`, because it was unable to cherry-pick the commit(s).
+`nix-build -A python3Packages.pyshark` builds start to hang with this PR:
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-24.05
-git worktree add -d .worktree/backport-344919-to-staging-24.05 origin/staging-24.05
-cd .worktree/backport-344919-to-staging-24.05
-git switch --create backport-344919-to-staging-24.05
-git cherry-pick -x 053e3fe1f4b5602f05084dba63be651592069231
 ```
+============================= test session starts ==============================
+platform linux -- Python 3.12.5, pytest-8.3.2, pluggy-1.5.0
+rootdir: /build/source
+collected 73 items / 1 deselected / 72 selected                                
+
+../tests/capture/test_capture.py .....                                   [  6%]
+[...waited hours without more output...]
+```
+
+If we can't fix it, I think we should at least turn that hang into a quick fail before merging this PR.

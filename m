@@ -1,24 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Filebot: replace libmediainfo with working version
-Date: Sat, 28 Sep 2024 15:59:32 +0000
-Message-ID: <345071.rc1779664597@nixpkgs.nixlore.dev>
-In-Reply-To: <345071.patch.75db040a5553@nixpkgs.nixlore.dev>
-References: <345071@nixpkgs.nixlore.dev> <345071.patch.75db040a5553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gamemode: use listsAsDuplicateKeys for settings
+Date: Sat, 28 Sep 2024 16:00:04 +0000
+Message-ID: <345121.c2380719249@nixpkgs.nixlore.dev>
+In-Reply-To: <345121@nixpkgs.nixlore.dev>
+References: <345121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345071#discussion_r1779664597
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345121#issuecomment-2380719249
+X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/filebot/package.nix b/pkgs/by-name/fi/filebot/package.nix
-> @@ -36,6 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
->    nativeBuildInputs = [
->      makeWrapper
->      autoPatchelfHook
-> +    zenity
+> You'd then just write a shell script for each which runs all the given commands.
 
-Why is this necessary?
-
-I highly doubt it needs to create a zenity dialog during the build.
+Yeah, that's what I tried doing as a local stopgap [here](https://github.com/MithicSpirit/nixos/blob/8c59411a63d198040690d8d8331bbe8b617f8954/host/gaming/default.nix), although I think joining the strings with `\n  ` would be better.

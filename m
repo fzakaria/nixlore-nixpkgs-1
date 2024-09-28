@@ -1,15 +1,30 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_061/100]_[Backport_release-24.05]_flarum:_fix_installati?= =?utf-8?q?on_and_migration_logic=E2=80=A6?=
-Date: Sat, 28 Sep 2024 21:18:52 +0000
-Message-ID: <345186.patch.c9f334394ee8@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] thunderbird-bin-unwrapped: remove adwaita-icon-theme
+Date: Sat, 28 Sep 2024 21:18:53 +0000
+Message-ID: <345186.patch.44f8f6536645@nixpkgs.nixlore.dev>
 In-Reply-To: <345186@nixpkgs.nixlore.dev>
 References: <345186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345186/commits/c9f334394ee879381cbb9768fc11dad14ae767fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345186/commits/44f8f65366454df1fde87bad1ad7a4df9b8c4e00
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c9f334394ee879381cbb9768fc11dad14ae767fe is a merge and has no patch of its own.]
+---
+ pkgs/top-level/all-packages.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 512c0534e0f8..f98fd3e20abe 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34757,7 +34757,6 @@ with pkgs;
+     desktopName = "Thunderbird";
+   };
+   thunderbird-bin-unwrapped = callPackage ../applications/networking/mailreaders/thunderbird-bin {
+-    inherit (gnome) adwaita-icon-theme;
+     generated = import ../applications/networking/mailreaders/thunderbird-bin/release_sources.nix;
+   };
+ 

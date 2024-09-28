@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon-tweaks: 2.0.2 -> 2.1.0
-Date: Sat, 28 Sep 2024 01:26:54 +0000
-Message-ID: <344902.merged.1727486814@nixpkgs.nixlore.dev>
-In-Reply-To: <344902@nixpkgs.nixlore.dev>
-References: <344902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kapacitor: 1.7.0 -> 1.7.5
+Date: Sat, 28 Sep 2024 01:42:15 +0000
+Message-ID: <344895.c2380344214@nixpkgs.nixlore.dev>
+In-Reply-To: <344895@nixpkgs.nixlore.dev>
+References: <344895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344902
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344895#issuecomment-2380344214
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c318b34de8857c60f0f997083ae8221be6e8eab5.
+@ofborg build kapacitor

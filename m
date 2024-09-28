@@ -1,12 +1,12 @@
 From: "damccull" <damccull@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Filebot: replace libmediainfo with working version
-Date: Sat, 28 Sep 2024 21:14:00 +0000
-Message-ID: <345071.rc1779756926@nixpkgs.nixlore.dev>
+Date: Sat, 28 Sep 2024 21:14:22 +0000
+Message-ID: <345071.rc1779756999@nixpkgs.nixlore.dev>
 In-Reply-To: <345071.rc1779491979@nixpkgs.nixlore.dev>
 References: <345071@nixpkgs.nixlore.dev> <345071.rc1779491979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345071#discussion_r1779756926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345071#discussion_r1779756999
 X-GitHub-Login: damccull
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +        lib.makeBinPath [
 > +          chromaprint
 
-Ah, thank you. Ok, I'll remove the libs and leave the executable dependencies here. Thanks.
+I clicked the wrong button and started a review :( Sorry. Not sure how to undo that.

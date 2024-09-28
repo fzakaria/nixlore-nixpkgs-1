@@ -1,15 +1,37 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xen: init at 4.19.0
+Subject: [PATCH 069/100] firefox-unwrapped: 130.0 -> 130.0.1
 Date: Sat, 28 Sep 2024 21:19:00 +0000
-Message-ID: <345171.c2380897818@nixpkgs.nixlore.dev>
-In-Reply-To: <345171@nixpkgs.nixlore.dev>
-References: <345171@nixpkgs.nixlore.dev>
+Message-ID: <345186.patch.272b8ea28ad1@nixpkgs.nixlore.dev>
+In-Reply-To: <345186@nixpkgs.nixlore.dev>
+References: <345186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345171#issuecomment-2380897818
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345186/commits/272b8ea28ad1bb2baf076a012a2f2283937ff634
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huh, did it only fail with 4.17?
+https://www.mozilla.org/en-US/firefox/130.0.1/releasenotes/
+(cherry picked from commit 0620234cbd19d12448aed5f8ed5eb5f3681fbd86)
+---
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 90269a9b6d08..b95b0043324f 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -3,10 +3,10 @@
+ {
+   firefox = buildMozillaMach rec {
+     pname = "firefox";
+-    version = "130.0";
++    version = "130.0.1";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "d0d11b38d9e02fa15298ec13336bb086668b4f36b3ce9ced218a265327fd4822b9fea4303402631947ea3c20490c414de87f8df3e7c23d2e02b70f0456b9af40";
++      sha512 = "163d1ce9f671a4716686955c43ff23d9f200f6c52dfdabcbb93af6a326c24aa5096404f42447b02b5a3ad02e2f60d17271783638fe027d24865aebb3e70e97fe";
+     };
+ 
+     extraPatches = [

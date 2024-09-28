@@ -1,49 +1,99 @@
-From: "TheRealKeto" <TheRealKeto@users.noreply.github.com>
+From: "Keto" <therealketo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] archivemount: 0.9.1 -> 1
-Date: Sat, 28 Sep 2024 02:28:31 +0000
-Message-ID: <344990@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] archivemount: Migrate to `by-name`
+Date: Sat, 28 Sep 2024 02:28:32 +0000
+Message-ID: <344990.patch.256d33ba46d1@nixpkgs.nixlore.dev>
+In-Reply-To: <344990@nixpkgs.nixlore.dev>
+References: <344990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344990/commits/256d33ba46d12c16deb55eca6b989be69138ce45
 X-GitHub-Login: TheRealKeto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`archivemount` has a new upstream, [per this filed issue indicating the deprecation of the old project and why](https://github.com/cybernoid/archivemount/issues/29)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ar/archivemount/package.nix      | 31 +++++++++++++++++++
+ .../filesystems/archivemount/default.nix      | 21 -------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 31 insertions(+), 23 deletions(-)
+ create mode 100644 pkgs/by-name/ar/archivemount/package.nix
+ delete mode 100644 pkgs/tools/filesystems/archivemount/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/344990
-base-commit: c318b34de8857c60f0f997083ae8221be6e8eab5
+diff --git a/pkgs/by-name/ar/archivemount/package.nix b/pkgs/by-name/ar/archivemount/package.nix
+new file mode 100644
+index 000000000000..026dddc46c24
+--- /dev/null
++++ b/pkgs/by-name/ar/archivemount/package.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  pkg-config,
++  fuse,
++  libarchive,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "archivemount";
++  version = "0.9.1";
++
++  src = fetchurl {
++    url = "https://www.cybernoia.de/software/archivemount/archivemount-${version}.tar.gz";
++    sha256 = "1cy5b6qril9c3ry6fv7ir87s8iyy5vxxmbyx90dm86fbra0vjaf5";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [
++    fuse
++    libarchive
++  ];
++
++  meta = {
++    description = "Gateway between FUSE and libarchive: allows mounting of cpio, .tar.gz, .tar.bz2 archives";
++    mainProgram = "archivemount";
++    license = lib.licenses.gpl2Only;
++    platforms = lib.platforms.unix;
++  };
++}
+diff --git a/pkgs/tools/filesystems/archivemount/default.nix b/pkgs/tools/filesystems/archivemount/default.nix
+deleted file mode 100644
+index 48e78fe7d108..000000000000
+--- a/pkgs/tools/filesystems/archivemount/default.nix
++++ /dev/null
+@@ -1,21 +0,0 @@
+-{ lib, stdenv, fetchurl, pkg-config, fuse, libarchive }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "archivemount";
+-  version = "0.9.1";
+-
+-  src = fetchurl {
+-    url = "https://www.cybernoia.de/software/archivemount/archivemount-${version}.tar.gz";
+-    sha256 = "1cy5b6qril9c3ry6fv7ir87s8iyy5vxxmbyx90dm86fbra0vjaf5";
+-  };
+-
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ fuse libarchive ];
+-
+-  meta = {
+-    description = "Gateway between FUSE and libarchive: allows mounting of cpio, .tar.gz, .tar.bz2 archives";
+-    mainProgram = "archivemount";
+-    license = lib.licenses.gpl2Only;
+-    platforms = lib.platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 05c5985bd5c9..0d2eacc496a5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3062,8 +3062,6 @@ with pkgs;
+ 
+   archivebox = callPackage ../applications/misc/archivebox { };
+ 
+-  archivemount = callPackage ../tools/filesystems/archivemount { };
+-
+   archivy = callPackage ../applications/misc/archivy { };
+ 
+   arandr = callPackage ../tools/X11/arandr { };

@@ -1,33 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python312Packages.mypy-boto3-rds-data: 1.35.0 -> 1.35.28
+Subject: [PATCH 1/1] nixd: 2.3.2 -> 2.4.0
 Date: Sat, 28 Sep 2024 08:32:42 +0000
-Message-ID: <345049.patch.c1358972fdb1@nixpkgs.nixlore.dev>
-In-Reply-To: <345049@nixpkgs.nixlore.dev>
-References: <345049@nixpkgs.nixlore.dev>
+Message-ID: <345050.patch.373008cf868e@nixpkgs.nixlore.dev>
+In-Reply-To: <345050@nixpkgs.nixlore.dev>
+References: <345050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345049/commits/c1358972fdb1b3a47402f509a929f17a2bdf867a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345050/commits/373008cf868e08c4c06599c524d9365314a4a9bf
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
+ pkgs/development/tools/language-servers/nixd/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index dc12ea0547de..9877af79ab96 100644
---- a/pkgs/development/python-modules/mypy-boto3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -1090,8 +1090,8 @@ rec {
-       "sha256-I4lTEWslkWlrayRnTG9wZcSdihSEDd51F37a/zdaMY8=";
+diff --git a/pkgs/development/tools/language-servers/nixd/default.nix b/pkgs/development/tools/language-servers/nixd/default.nix
+index b4736c0b6173..ffa06bb33933 100644
+--- a/pkgs/development/tools/language-servers/nixd/default.nix
++++ b/pkgs/development/tools/language-servers/nixd/default.nix
+@@ -21,13 +21,13 @@
  
-   mypy-boto3-rds-data =
--    buildMypyBoto3Package "rds-data" "1.35.0"
--      "sha256-yLKWipyD8l1Zyh840Ixp70maQBz/aDcnJEznpGaXt+E=";
-+    buildMypyBoto3Package "rds-data" "1.35.28"
-+      "sha256-XPb/7sVSVFkDjPQ2x6w7tJmIBiS1YH10805lv/eGsyw=";
+ let
+   common = rec {
+-    version = "2.3.2";
++    version = "2.4.0";
  
-   mypy-boto3-redshift =
-     buildMypyBoto3Package "redshift" "1.35.0"
+     src = fetchFromGitHub {
+       owner = "nix-community";
+       repo = "nixd";
+       rev = version;
+-      hash = "sha256-ffHLKHpqgVlYLGQ/Dc/6hW/inA98QdMJiv/fT2IrH7c=";
++      hash = "sha256-8F97zAu+icDC9ZYS7m+Y58oZQ7R3gVuXMvzAfgkVmJo=";
+     };
+ 
+     nativeBuildInputs = [

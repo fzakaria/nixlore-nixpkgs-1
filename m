@@ -1,49 +1,131 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] figma-agent: fix build
-Date: Sat, 28 Sep 2024 03:14:47 +0000
-Message-ID: <345000@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] figma-agent: move to by-name; nixfmt
+Date: Sat, 28 Sep 2024 03:14:48 +0000
+Message-ID: <345000.patch.963a5fe26b26@nixpkgs.nixlore.dev>
+In-Reply-To: <345000@nixpkgs.nixlore.dev>
+References: <345000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345000/commits/963a5fe26b2650a484bc009230ff5a59d00169be
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/neetly/figma-agent-linux/pull/186 merge conflist.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../graphics/figma-agent/default.nix          | 45 -------------------
+ pkgs/by-name/fi/figma-agent/package.nix       | 39 ++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 39 insertions(+), 47 deletions(-)
+ delete mode 100644 pkgs/applications/graphics/figma-agent/default.nix
+ create mode 100644 pkgs/by-name/fi/figma-agent/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/345000
-base-commit: 12b2c139d47b49f127537876d67796f729a1633f
+diff --git a/pkgs/applications/graphics/figma-agent/default.nix b/pkgs/applications/graphics/figma-agent/default.nix
+deleted file mode 100644
+index a6bf008e8295..000000000000
+--- a/pkgs/applications/graphics/figma-agent/default.nix
++++ /dev/null
+@@ -1,45 +0,0 @@
+-{ lib
+-, fetchFromGitHub
+-, rustPlatform
+-, pkg-config
+-, fontconfig
+-, freetype
+-}:
+-let
+-  inherit (rustPlatform) buildRustPackage bindgenHook;
+-
+-  version = "0.3.2";
+-in
+-buildRustPackage {
+-  pname = "figma-agent";
+-  inherit version;
+-
+-  src = fetchFromGitHub {
+-    owner = "neetly";
+-    repo = "figma-agent-linux";
+-    rev = version;
+-    sha256 = "sha256-iXLQOc8gomOik+HIIoviw19II5MD6FM0W5DT3aqtIcM=";
+-  };
+-
+-  cargoHash = "sha256-ulYDKMMtKfBYur34CVhac4uaU0kfdkeBCCP/heuUZek=";
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-    bindgenHook
+-  ];
+-
+-  buildInputs = [
+-    fontconfig
+-    freetype
+-  ];
+-
+-  doCheck = true;
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/neetly/figma-agent-linux";
+-    description = "Figma Agent for Linux (a.k.a. Font Helper)";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ ercao ];
+-    mainProgram = "figma-agent";
+-  };
+-}
+diff --git a/pkgs/by-name/fi/figma-agent/package.nix b/pkgs/by-name/fi/figma-agent/package.nix
+new file mode 100644
+index 000000000000..3af45ee0ff1a
+--- /dev/null
++++ b/pkgs/by-name/fi/figma-agent/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  pkg-config,
++  fontconfig,
++  freetype,
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "figma-agent";
++  version = "0.3.2";
++
++  src = fetchFromGitHub {
++    owner = "neetly";
++    repo = "figma-agent-linux";
++    rev = "refs/tags/${version}";
++    sha256 = "sha256-iXLQOc8gomOik+HIIoviw19II5MD6FM0W5DT3aqtIcM=";
++  };
++
++  cargoHash = "sha256-ulYDKMMtKfBYur34CVhac4uaU0kfdkeBCCP/heuUZek=";
++
++  nativeBuildInputs = [
++    pkg-config
++    rustPlatform.bindgenHook
++  ];
++
++  buildInputs = [
++    fontconfig
++    freetype
++  ];
++
++  meta = {
++    homepage = "https://github.com/neetly/figma-agent-linux";
++    description = "Figma Agent for Linux (a.k.a. Font Helper)";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ ercao ];
++    mainProgram = "figma-agent";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a83767058ee7..41ba5a295bdb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -626,8 +626,6 @@ with pkgs;
+ 
+   fh = callPackage ../tools/nix/fh { };
+ 
+-  figma-agent = callPackage ../applications/graphics/figma-agent { };
+-
+   firefly-desktop = callPackage ../applications/misc/firefly-desktop { };
+ 
+   frece = callPackage ../development/tools/frece { };

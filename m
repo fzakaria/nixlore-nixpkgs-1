@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] invidious sig helper
-Date: Sat, 28 Sep 2024 16:18:41 +0000
-Message-ID: <344967.c2380724542@nixpkgs.nixlore.dev>
-In-Reply-To: <344967@nixpkgs.nixlore.dev>
-References: <344967@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: teamspeak_client
+Date: Sat, 28 Sep 2024 16:18:47 +0000
+Message-ID: <344885.c2380724575@nixpkgs.nixlore.dev>
+In-Reply-To: <344885@nixpkgs.nixlore.dev>
+References: <344885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344967#issuecomment-2380724542
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344885#issuecomment-2380724575
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you tested this patch on your system ?
+Not merged yet

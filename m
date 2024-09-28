@@ -1,27 +1,19 @@
 From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.xen: init at 4.19.0
-Date: Sat, 28 Sep 2024 20:25:22 +0000
-Message-ID: <345171.rc1779750010@nixpkgs.nixlore.dev>
-In-Reply-To: <345171.rc1779748317@nixpkgs.nixlore.dev>
-References: <345171@nixpkgs.nixlore.dev> <345171.rc1779748317@nixpkgs.nixlore.dev>
+Date: Sat, 28 Sep 2024 20:26:45 +0000
+Message-ID: <345171.c2380886506@nixpkgs.nixlore.dev>
+In-Reply-To: <345171@nixpkgs.nixlore.dev>
+References: <345171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345171#discussion_r1779750010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345171#issuecomment-2380886506
 X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/xen/generic/default.nix b/pkgs/applications/virtualization/xen/generic/default.nix
-> @@ -323,6 +323,7 @@ stdenv.mkDerivation (finalAttrs: {
->      "doc" # The full Xen documentation in HTML format.
->      "dev" # Development headers.
->      "boot" # xen.gz kernel, policy file if Flask is enabled, xen.efi if EFI is enabled.
-> +    # TODO: Python package to be in separate output/package.
+~~xen-slim will use python 3.11 by default too, as it is based on xen and I don't override it here.~~ fixed.
 
-```shell
-mkdir -p $python/lib
-mv $out/lib/python* $python/lib/
-```
+python3Packages.xen will is pinned to whatever version this package set is pinned to (python311Packages set will have it built with python 3.11, python312Packages with python 3.12, python310 with python 3.10).
 
-Might be enough for python output, but I haven't tested that yet.
+So, xen will be built for every supported python version here, and this is why I would like if we manage to build python package without building rest of xen.

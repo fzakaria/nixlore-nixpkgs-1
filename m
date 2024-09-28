@@ -1,57 +1,62 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixpkgs-review: modernize
-Date: Sat, 28 Sep 2024 17:54:39 +0000
-Message-ID: <345147.patch.2e913231ee30@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixpkgs-review: use python3Packages instead of python3.pkgs to fix splicing
+Date: Sat, 28 Sep 2024 17:54:40 +0000
+Message-ID: <345147.patch.7a96b48e2aa4@nixpkgs.nixlore.dev>
 In-Reply-To: <345147@nixpkgs.nixlore.dev>
 References: <345147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345147/commits/2e913231ee30600d7acb5cc54ff0a435468d934f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345147/commits/7a96b48e2aa4f3a9fc7f17dec9d28e994f5b4d30
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../package-management/nixpkgs-review/default.nix   | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ .../package-management/nixpkgs-review/default.nix      | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/tools/package-management/nixpkgs-review/default.nix b/pkgs/tools/package-management/nixpkgs-review/default.nix
-index 34cd5cd2d41b..3923fbb4449d 100644
+index 3923fbb4449d..895b4300ac45 100644
 --- a/pkgs/tools/package-management/nixpkgs-review/default.nix
 +++ b/pkgs/tools/package-management/nixpkgs-review/default.nix
-@@ -18,7 +18,7 @@
- python3.pkgs.buildPythonApplication rec {
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  python3,
++  python3Packages,
+   fetchFromGitHub,
+ 
+   installShellFiles,
+@@ -15,7 +15,7 @@
+   withNom ? false,
+ }:
+ 
+-python3.pkgs.buildPythonApplication rec {
++python3Packages.buildPythonApplication rec {
    pname = "nixpkgs-review";
    version = "2.10.5";
--  format = "pyproject";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Mic92";
-@@ -27,17 +27,22 @@ python3.pkgs.buildPythonApplication rec {
-     hash = "sha256-dRTKE8gkV298ZmMokyy3Ufer/Lp1GQYdEhIBoLhloEQ=";
+   pyproject = true;
+@@ -28,11 +28,11 @@ python3.pkgs.buildPythonApplication rec {
    };
  
-+  build-system = [
-+    python3.pkgs.setuptools
-+  ];
-+
-+  dependencies = lib.optionals withAutocomplete [
-+    python3.pkgs.argcomplete
-+  ];
-+
+   build-system = [
+-    python3.pkgs.setuptools
++    python3Packages.setuptools
+   ];
+ 
+   dependencies = lib.optionals withAutocomplete [
+-    python3.pkgs.argcomplete
++    python3Packages.argcomplete
+   ];
+ 
    nativeBuildInputs =
-     [
+@@ -40,7 +40,7 @@ python3.pkgs.buildPythonApplication rec {
        installShellFiles
--      python3.pkgs.setuptools
      ]
      ++ lib.optionals withAutocomplete [
-       python3.pkgs.argcomplete
+-      python3.pkgs.argcomplete
++      python3Packages.argcomplete
      ];
  
--  propagatedBuildInputs = [ python3.pkgs.argcomplete ];
--
    makeWrapperArgs =
-     let
-       binPath = [

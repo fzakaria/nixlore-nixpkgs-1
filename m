@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.seatonjiang.gitmoji-vscode: 1.2.2 -> 1.2.5
-Date: Sat, 28 Sep 2024 16:08:25 +0000
-Message-ID: <344526.merged.1727539705@nixpkgs.nixlore.dev>
-In-Reply-To: <344526@nixpkgs.nixlore.dev>
-References: <344526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fahclient: 8.3.7 -> 8.3.18
+Date: Sat, 28 Sep 2024 16:10:21 +0000
+Message-ID: <344335.c2380722380@nixpkgs.nixlore.dev>
+In-Reply-To: <344335@nixpkgs.nixlore.dev>
+References: <344335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344526
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344335#issuecomment-2380722380
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a173ec760e86fbb13ce0628537f05600cd528fd7.
+@lelgenio Unstable can always be changed to master safely as it's, by definition, always behind or at worst equal to master ;)
+
+@Damage6969 please change the commit and PR title though.

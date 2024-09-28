@@ -1,52 +1,38 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] gpredict: switch to fetchFromGitHub
-Date: Sat, 28 Sep 2024 12:13:39 +0000
-Message-ID: <345081.patch.311706db9cf7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] gpredict: add to update TLE download URLs
+Date: Sat, 28 Sep 2024 12:13:40 +0000
+Message-ID: <345081.patch.d036096765a1@nixpkgs.nixlore.dev>
 In-Reply-To: <345081@nixpkgs.nixlore.dev>
 References: <345081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345081/commits/311706db9cf75a710a9e46556d9af19c943f3ae7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345081/commits/d036096765a17acaff011e5c36be7697c42b53f4
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The old URLs do not work anymore
 ---
- .../science/astronomy/gpredict/default.nix           | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/applications/science/astronomy/gpredict/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/applications/science/astronomy/gpredict/default.nix b/pkgs/applications/science/astronomy/gpredict/default.nix
-index 3a6a920e6ab2..049a29a6be5d 100644
+index 049a29a6be5d..da384fa3827e 100644
 --- a/pkgs/applications/science/astronomy/gpredict/default.nix
 +++ b/pkgs/applications/science/astronomy/gpredict/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, fetchpatch, pkg-config, intltool
-+{ lib, stdenv, fetchFromGitHub, fetchpatch, pkg-config, intltool, autoreconfHook
- , gtk3, glib, curl, goocanvas2, gpsd
- , hamlib, wrapGAppsHook3
- }:
-@@ -7,9 +7,11 @@ stdenv.mkDerivation rec {
-   pname = "gpredict";
-   version = "2.2.1";
- 
--  src = fetchurl {
--    url = "https://github.com/csete/gpredict/releases/download/v${version}/gpredict-${version}.tar.bz2";
--    sha256 = "0hwf97kng1zy8rxyglw04x89p0bg07zq30hgghm20yxiw2xc8ng7";
-+  src = fetchFromGitHub {
-+    owner = "csete";
-+    repo = "gpredict";
-+    rev = "v${version}";
-+    hash = "sha256-+hgjImfT3nWMBYwde7+KC/hzd84pwQbpoJvaJSNG4E8=";
-   };
- 
-   patches = [
-@@ -22,7 +24,7 @@ stdenv.mkDerivation rec {
+@@ -22,6 +22,14 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/csete/gpredict/commit/c565bb3d48777bfe17114b5d01cd81150521f056.patch";
+       sha256 = "1jhy9hpqlachq32bkij60q3dxkgi1kkr80rm29jjxqpmambf406a";
      })
++    # Updates URLs for TLE files
++    # https://github.com/csete/gpredict/pull/305
++    (fetchpatch {
++      name = "TLE-urls.patch";
++      url = "https://github.com/csete/gpredict/commit/8f60f856921e8ee143cd6e2d34a9183778cb0fbf.patch";
++      hash = "sha256-X/nKrqh5sjxDMLhA9LQek8AsJFqhvK/k8Ep3ug/0rMI=";
++    })
++
    ];
  
--  nativeBuildInputs = [ pkg-config intltool wrapGAppsHook3 ];
-+  nativeBuildInputs = [ pkg-config intltool wrapGAppsHook3 autoreconfHook ];
-   buildInputs = [ curl glib gtk3 goocanvas2 gpsd hamlib ];
- 
-   meta = {
+   nativeBuildInputs = [ pkg-config intltool wrapGAppsHook3 autoreconfHook ];

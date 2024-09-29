@@ -1,61 +1,21 @@
-From: "aleksana" <me@aleksana.moe>
+From: "dustyhorizon" <dustyhorizon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] golex: init at 1.1.0
-Date: Sun, 29 Sep 2024 16:31:47 +0000
-Message-ID: <345323.patch.d924b523e0bb@nixpkgs.nixlore.dev>
-In-Reply-To: <345323@nixpkgs.nixlore.dev>
-References: <345323@nixpkgs.nixlore.dev>
+Subject: Re: `fetchFromGitHub` with `fetchSubmodules` have issues with HTTPS when using an alternate nix store
+Date: Sun, 29 Sep 2024 16:34:54 +0000
+Message-ID: <345226.c2381419373@nixpkgs.nixlore.dev>
+In-Reply-To: <345226@nixpkgs.nixlore.dev>
+References: <345226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345323/commits/d924b523e0bb70e7f4e07cdc431a3d30f4ac419d
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345226#issuecomment-2381419373
+X-GitHub-Login: dustyhorizon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/golex/package.nix | 36 +++++++++++++++++++++++++++++++
- 1 file changed, 36 insertions(+)
- create mode 100644 pkgs/by-name/go/golex/package.nix
+After hours of attempting to override fetchgit and several amateur hour moments, I can confirm that `NIX_SSL_CERT_FILE` set within  `nixos/nix:2.23.3` is the culprit. 
 
-diff --git a/pkgs/by-name/go/golex/package.nix b/pkgs/by-name/go/golex/package.nix
-new file mode 100644
-index 000000000000..99884d4d2d02
---- /dev/null
-+++ b/pkgs/by-name/go/golex/package.nix
-@@ -0,0 +1,36 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitLab,
-+  fetchpatch2,
-+}:
-+
-+buildGoModule rec {
-+  pname = "golex";
-+  version = "1.1.0";
-+
-+  src = fetchFromGitLab {
-+    owner = "cznic";
-+    repo = "golex";
-+    rev = "v${version}";
-+    hash = "sha256-0Z2oE00vGnH2BBNmKAjRhy//fEbT5AQ+CKLIUr+NPwY=";
-+  };
-+
-+  patches = [
-+    # fix a unicode mismatch to make test pass
-+    (fetchpatch2 {
-+      url = "https://gitlab.com/cznic/golex/-/commit/a735a3b62b5fb36a715ba4e280270f9ca91c5e59.patch";
-+      hash = "sha256-Q/Vyh91IwL3ConWpJU0akslkaVhHTkBmrMbmDVU3Txs=";
-+    })
-+  ];
-+
-+  vendorHash = "sha256-Ig4cxZepvmI1EH0j2fuQ33jHOLWfS40UE+A4UHdo8oE=";
-+
-+  meta = {
-+    description = "Lex/flex like utility rendering .l formated data to Go source code";
-+    homepage = "https://pkg.go.dev/modernc.org/golex";
-+    license = lib.licenses.bsd3;
-+    mainProgram = "golex";
-+    maintainers = with lib.maintainers; [ aleksana ];
-+  };
-+}
+Specifically, `NIX_SSL_CERT_FILE` gets inherited by `nix build ...` and because it still points to the original nix store within my chroot-ed store build, the file essentially does not exists (broken symlink) and the config gets propagated towards the various fetchers which breaks `fetchgit` in my case.
+
+~A file existence check (in both symlinks and non symlinks conditions) should work but not too sure where is appropriate for this check.~
+
+EDIT: Just saw @lukegb 's proposed fix, really appreciate it!

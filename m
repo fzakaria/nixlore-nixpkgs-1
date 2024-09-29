@@ -1,15 +1,15 @@
-From: "trin94" <trin94@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.pyside6: Include missing wheels and scripts
-Date: Fri, 27 Sep 2024 17:31:42 +0000
-Message-ID: <277849.c2379753906@nixpkgs.nixlore.dev>
-In-Reply-To: <277849@nixpkgs.nixlore.dev>
-References: <277849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Golang: add support for the `gcflags` attribute
+Date: Sun, 29 Sep 2024 08:47:59 +0000
+Message-ID: <277609.c2381267672@nixpkgs.nixlore.dev>
+In-Reply-To: <277609@nixpkgs.nixlore.dev>
+References: <277609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277849#issuecomment-2379753906
-X-GitHub-Login: trin94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277609#issuecomment-2381267672
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would be awesome if the PySide6 tools could be added. They are essential to develop PySide6 applications :+1:
+@lopter can this PR be closed, as it is already covered by `GOFLAGS`?

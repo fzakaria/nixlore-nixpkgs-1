@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eflite: fix build
-Date: Sun, 29 Sep 2024 13:58:29 +0000
-Message-ID: <344991.merged.1727618309@nixpkgs.nixlore.dev>
-In-Reply-To: <344991@nixpkgs.nixlore.dev>
-References: <344991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bartender: 5.1.5 -> 5.1.8
+Date: Sun, 29 Sep 2024 14:09:41 +0000
+Message-ID: <345043.r2335864923@nixpkgs.nixlore.dev>
+In-Reply-To: <345043@nixpkgs.nixlore.dev>
+References: <345043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344991
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345043#pullrequestreview-2335864923
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 939a71cf4001818a65d9b8c06cce060b69a91fee.
+Approved.
+
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>

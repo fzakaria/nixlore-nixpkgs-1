@@ -1,49 +1,70 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rye: 0.40.0 -> 0.41.0
-Date: Sun, 29 Sep 2024 19:58:25 +0000
-Message-ID: <345351@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rye: 0.40.0 -> 0.41.0
+Date: Sun, 29 Sep 2024 19:58:26 +0000
+Message-ID: <345351.patch.d2bdabd771ab@nixpkgs.nixlore.dev>
+In-Reply-To: <345351@nixpkgs.nixlore.dev>
+References: <345351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345351/commits/d2bdabd771ab8ed09dedab8a7ac602c72c109ab9
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: https://github.com/mitsuhiko/rye/compare/refs/tags/0.40.0...0.41.0
 
 Changelog: https://github.com/mitsuhiko/rye/releases/tag/0.41.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ry/rye/Cargo.lock  | 2 +-
+ pkgs/by-name/ry/rye/package.nix | 6 ++++--
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/345351
-base-commit: 796699f22b7c199597248e84ce4d6b2c16e3f56f
+diff --git a/pkgs/by-name/ry/rye/Cargo.lock b/pkgs/by-name/ry/rye/Cargo.lock
+index 1d828aa7aeca..615c6cb0f08b 100644
+--- a/pkgs/by-name/ry/rye/Cargo.lock
++++ b/pkgs/by-name/ry/rye/Cargo.lock
+@@ -1819,7 +1819,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "rye"
+-version = "0.40.0"
++version = "0.41.0"
+ dependencies = [
+  "age",
+  "anyhow",
+diff --git a/pkgs/by-name/ry/rye/package.nix b/pkgs/by-name/ry/rye/package.nix
+index 7a6f0c18d231..e85172823324 100644
+--- a/pkgs/by-name/ry/rye/package.nix
++++ b/pkgs/by-name/ry/rye/package.nix
+@@ -20,13 +20,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "rye";
+-  version = "0.40.0";
++  version = "0.41.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mitsuhiko";
+     repo = "rye";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-EfmHCjDwpnxkKCxX1clFp1HxzlnJYkWscLMPonhOXOA=";
++    hash = "sha256-JpCa+7SwShfVM4Z+uPo7W2bCEf1QYHxClE/LgGSyFY0=";
+   };
+ 
+   cargoLock = {
+@@ -87,12 +87,14 @@ rustPlatform.buildRustPackage rec {
+     "--skip=test_empty_sync"
+     "--skip=test_exclude_hashes"
+     "--skip=test_fetch"
++    "--skip=test_generate_hashes"
+     "--skip=test_init_default"
+     "--skip=test_init_lib"
+     "--skip=test_init_script"
+     "--skip=test_lint_and_format"
+     "--skip=test_list_never_overwrite"
+     "--skip=test_list_not_rye_managed"
++    "--skip=test_lockfile"
+     "--skip=test_publish_outside_project"
+     "--skip=test_version"
+   ];

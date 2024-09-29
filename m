@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "mrene" <mrene@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fetch-yarn-deps: handle packages that are locally linked
-Date: Sun, 29 Sep 2024 18:01:03 +0000
-Message-ID: <342186.rc1780099294@nixpkgs.nixlore.dev>
-In-Reply-To: <342186.patch.2462edca106c@nixpkgs.nixlore.dev>
-References: <342186@nixpkgs.nixlore.dev> <342186.patch.2462edca106c@nixpkgs.nixlore.dev>
+Date: Sun, 29 Sep 2024 18:28:25 +0000
+Message-ID: <342186.rc1780104600@nixpkgs.nixlore.dev>
+In-Reply-To: <342186.rc1780099294@nixpkgs.nixlore.dev>
+References: <342186@nixpkgs.nixlore.dev> <342186.rc1780099294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342186#discussion_r1780099294
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342186#discussion_r1780104600
+X-GitHub-Login: mrene
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    	const split = pkg.key.split(marker)
 > +    	if (split.length == 2) {
 
-Ha not quiet accurate :) Should be 2 tabs here.
+yikes. should be fine for real now :D

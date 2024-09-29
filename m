@@ -1,15 +1,31 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "Thatoo" <Thatoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wgpu: init at 22.1.0
-Date: Sun, 29 Sep 2024 09:38:55 +0000
-Message-ID: <345248.c2381285432@nixpkgs.nixlore.dev>
-In-Reply-To: <345248@nixpkgs.nixlore.dev>
-References: <345248@nixpkgs.nixlore.dev>
+Subject: Package request: cosmic-tweaks
+Date: Sun, 29 Sep 2024 09:39:05 +0000
+Message-ID: <345258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345248#issuecomment-2381285432
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345258
+X-GitHub-Login: Thatoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build wgpu
+**Project description**
+
+ A tweaking tool for the COSMIC desktop. 
+
+**Metadata**
+
+* homepage URL:
+* source URL: https://github.com/cosmic-utils/tweaks
+* license:  gpl3
+* platforms:  linux
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/345258

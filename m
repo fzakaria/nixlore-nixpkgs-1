@@ -1,47 +1,61 @@
 From: "trueNAHO" <trueNAHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] antora-lunr-extension: init at 1.0.0-alpha.8
-Date: Sun, 29 Sep 2024 19:57:53 +0000
-Message-ID: <332341.c2381583210@nixpkgs.nixlore.dev>
+Date: Sun, 29 Sep 2024 19:59:39 +0000
+Message-ID: <332341.c2381583766@nixpkgs.nixlore.dev>
 In-Reply-To: <332341@nixpkgs.nixlore.dev>
 References: <332341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332341#issuecomment-2381583210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332341#issuecomment-2381583766
 X-GitHub-Login: trueNAHO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Changelog
+> > how to pass files as an explicit argument when packages are not explicitly defined in `pkgs/top-level/all-packages.nix`, but in `pkgs/by-name/*/*`?
+>
+> [...]
+>
+> In this case, you want to have `pkgs/by-name/an/antora-lunr-extension/package.nix` accept `antora`, then do:
+>
+> ```
+> passthru.tests.run = antora.tests.run.override { antora-lunr-extension-test = true; };
+> ```
+>
+> Instead of taking a dependency in your derivation on a _path_, take a dependency on the _package_.
 
-## v3: https://github.com/NixOS/nixpkgs/commit/b63ef6df743c3164c259524875c896273d0008d5
+I rebased your elegant proposal into commit https://github.com/NixOS/nixpkgs/pull/332341/commits/42a162d8fd736fae6e9d17d8c65cdf5c3dcc7f94 ("antora-lunr-extension: init at 1.0.0-alpha.8"):
+```patch
+From 17c1ec3fff056b4d50c0d5ef2fd9121a5a94e976 Mon Sep 17 00:00:00 2001
+From: NAHO <90870942+trueNAHO@users.noreply.github.com>
+Date: Sun, 29 Sep 2024 12:05:23 +0200
+Subject: [PATCH] antora-lunr-extension: do not access files outside package
 
-* `antora-lunr-extension`
-    * do not access files outside package
+---
+ pkgs/by-name/an/antora-lunr-extension/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-## v2: https://github.com/NixOS/nixpkgs/commit/465f7f2a4c5336268ac3e1ff3912d1ded43f39b7
+diff --git a/pkgs/by-name/an/antora-lunr-extension/package.nix b/pkgs/by-name/an/antora-lunr-extension/package.nix
+index 222580dec7a7..4a3c78554db6 100644
+--- a/pkgs/by-name/an/antora-lunr-extension/package.nix
++++ b/pkgs/by-name/an/antora-lunr-extension/package.nix
+@@ -1,6 +1,6 @@
+ {
++  antora,
+   buildNpmPackage,
+-  callPackage,
+   fetchFromGitLab,
+   lib,
+   nix-update-script,
+@@ -23,7 +23,7 @@ buildNpmPackage rec {
+   npmDepsHash = "sha256-EtjZL6U/uSGSYSqtuatCkdWP0NHxRuht13D9OaM4x00=";
 
-* `antora`
-    * verify core functionality with a minimal working example
-    * move package into `pkgs/by-name` directory
-    * declare `passthru.updateScript`
-    * add naho as maintainer
-    * minor code style improvements
+   passthru = {
+-    tests.run = callPackage ../antora/test {
++    tests.run = antora.tests.run.override {
+       antora-lunr-extension-test = true;
+     };
 
-* `antora-ui-default`
-    * extract inline `antora-lunr-extension` package into its own package
-    * fetch UI bundle from a fork to make the package reproducible
-
-* `antora-lunr-extension`
-    * verify core functionality with a minimal working example
-    * disable NPM tests that are fetching data at runtime
-    * add `longDescription`
-    * declare `passthru.updateScript`
-
-* add `Link: https://github.com/NixOS/nixpkgs/pull/332341` tag to every commit
-
-## v1: https://github.com/NixOS/nixpkgs/commit/827c50d0f793a06c85460c784002054aec07f0be
-
-* Remove unnecessary `callPackage` in `pkgs/top-level/all-packages.nix`
-
-## v0: https://github.com/NixOS/nixpkgs/commit/0fabb0979de2ebd7ae556d1225b6edc2315825ed
+--
+```
+I might have figured this out myself if the error message did not get me stuck on `pkgs/top-level/all-packages.nix`. @philiptaron Should I submit a PR to update it to mention checking other package attributes too?

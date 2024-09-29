@@ -1,37 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] python3Packages.tzdata: 2024.1 -> 2024.2
-Date: Sun, 29 Sep 2024 16:52:36 +0000
-Message-ID: <345326.patch.b560176758a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python3Packages.uamqp: 1.6.8 -> 1.6.9
+Date: Sun, 29 Sep 2024 16:52:37 +0000
+Message-ID: <345326.patch.70f28a9a7e37@nixpkgs.nixlore.dev>
 In-Reply-To: <345326@nixpkgs.nixlore.dev>
 References: <345326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/b560176758a1f727ae188eb2d39ec6b669d655ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/70f28a9a7e37897790efa9caec40d48328508182
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tzdata/default.nix | 4 ++--
+ pkgs/development/python-modules/uamqp/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tzdata/default.nix b/pkgs/development/python-modules/tzdata/default.nix
-index 198df9570b68..7ef57e00a0e8 100644
---- a/pkgs/development/python-modules/tzdata/default.nix
-+++ b/pkgs/development/python-modules/tzdata/default.nix
-@@ -11,12 +11,12 @@
+diff --git a/pkgs/development/python-modules/uamqp/default.nix b/pkgs/development/python-modules/uamqp/default.nix
+index 89063357a565..0e7f1347914c 100644
+--- a/pkgs/development/python-modules/uamqp/default.nix
++++ b/pkgs/development/python-modules/uamqp/default.nix
+@@ -17,14 +17,14 @@
  
  buildPythonPackage rec {
-   pname = "tzdata";
--  version = "2024.1";
-+  version = "2024.2";
-   format = "pyproject";
+   pname = "uamqp";
+-  version = "1.6.8";
++  version = "1.6.9";
+   format = "setuptools";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-JnQSD42JGQl1HDirzf04asCloRJ5VPvDMq9rXOrgfv0=";
-+    hash = "sha256-fYXMQW6TguaQlbe99K/Z44gEGKJBP+7HBp1TPWtOMcw=";
+   src = fetchFromGitHub {
+     owner = "Azure";
+     repo = "azure-uamqp-python";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-L4E7nnsVZ/VrOM0t4KtztU9ALmtGfi1vDzUi0ogtZOc=";
++    hash = "sha256-sDRIM41zey1F6/x1ZioJJBAQCVyf1NKzhS82Ew08pgM=";
    };
  
-   nativeBuildInputs = [ setuptools ];
+   patches =

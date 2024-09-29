@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Kaisia-Estrel" <Kaisia-Estrel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prox: 0.5.2 -> 1.1.0
-Date: Mon, 26 Aug 2024 19:41:50 +0000
-Message-ID: <263866.merged.1724701310@nixpkgs.nixlore.dev>
-In-Reply-To: <263866@nixpkgs.nixlore.dev>
-References: <263866@nixpkgs.nixlore.dev>
+Subject: Re: Plasma5 (Wayland) not working when combined with SDDM and ZSH
+Date: Sun, 29 Sep 2024 01:52:16 +0000
+Message-ID: <263590.c2381059160@nixpkgs.nixlore.dev>
+In-Reply-To: <263590@nixpkgs.nixlore.dev>
+References: <263590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263866
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263590#issuecomment-2381059160
+X-GitHub-Login: Kaisia-Estrel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f24eb58765b82879edd9095926a9775e2f407963.
+It still occurs with plasma 6

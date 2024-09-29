@@ -1,17 +1,25 @@
-From: "schnow265" <schnow265@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-auth: init at 4.0.2
-Date: Sun, 29 Sep 2024 16:43:29 +0000
-Message-ID: <339059.r2335893263@nixpkgs.nixlore.dev>
-In-Reply-To: <339059@nixpkgs.nixlore.dev>
-References: <339059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nextflow: 22.10.6 -> 24.08.0-edge + remove buildFHSEnv + compile from source + add tests
+Date: Sun, 29 Sep 2024 22:07:44 +0000
+Message-ID: <339197.rc1780189705@nixpkgs.nixlore.dev>
+In-Reply-To: <339197.rc1779927407@nixpkgs.nixlore.dev>
+References: <339197@nixpkgs.nixlore.dev> <339197.rc1779927407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339059#pullrequestreview-2335893263
-X-GitHub-Login: schnow265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339197#discussion_r1780189705
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/tests/nextflow.nix b/nixos/tests/nextflow.nix
+> @@ -0,0 +1,60 @@
+> +import ./make-test-python.nix (
+> +  { pkgs, ... }:
+> +  let
+> +    bash = pkgs.dockerTools.pullImage {
+> +      imageName = "quay.io/nextflow/bash";
+> +      imageDigest = "sha256:bea0e244b7c5367b2b0de687e7d28f692013aa18970941c7dd184450125163ac";
+> +      sha256 = "161s9f24njjx87qrwq0c9nmnwvyc6iblcxka7hirw78lm7i9x4w5";
 
-Reviewed-by: schnow265 <schnow265@users.noreply.github.com>
+Currently openjdk doesn't build for me in cross, so I don't think we'll be getting around to running the tests (or the application itself) in cross any time soon anyway. I don't have a big stake in this but I would recommend indeed just disabling the tests for cross.

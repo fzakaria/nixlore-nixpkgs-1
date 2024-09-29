@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] tuxedo drivers module
-Date: Sun, 29 Sep 2024 10:35:53 +0000
-Message-ID: <343483.closed.1727606153@nixpkgs.nixlore.dev>
-In-Reply-To: <343483@nixpkgs.nixlore.dev>
-References: <343483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writers: disable broken test (fsharp)
+Date: Sun, 29 Sep 2024 17:52:47 +0000
+Message-ID: <343507.c2381442985@nixpkgs.nixlore.dev>
+In-Reply-To: <343507@nixpkgs.nixlore.dev>
+References: <343507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343483
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343507#issuecomment-2381442985
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I noticed the error while working on #343510

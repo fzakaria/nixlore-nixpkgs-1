@@ -1,53 +1,84 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "sarahec" <sarahec@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] code-cursor: 0.41.1 -> 0.41.3
-Date: Sun, 29 Sep 2024 21:15:14 +0000
-Message-ID: <345366@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] code-cursor: 0.41.1 -> 0.41.3
+Date: Sun, 29 Sep 2024 21:15:15 +0000
+Message-ID: <345366.patch.6e83d2c0c7b1@nixpkgs.nixlore.dev>
+In-Reply-To: <345366@nixpkgs.nixlore.dev>
+References: <345366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345366/commits/6e83d2c0c7b18765ee3971682b44ae5944695cab
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-1. Version bump
-2. Extracted updater into script instell of shell app
-3. Ensure script substitutes url and hash correctly.
-
-Note: linux-x86_64 only
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/co/code-cursor/package.nix | 43 +++++++++++--------------
+ 1 file changed, 19 insertions(+), 24 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/345366
-base-commit: 9dc3c339a2aecbd61ab2549248d8b64ba1c28af5
+diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
+index a24860fb4d36..41cb3aaec1b1 100644
+--- a/pkgs/by-name/co/code-cursor/package.nix
++++ b/pkgs/by-name/co/code-cursor/package.nix
+@@ -4,18 +4,15 @@
+   fetchurl,
+   appimageTools,
+   makeWrapper,
+-  writeShellApplication,
+-  curl,
+-  yq,
+-  common-updater-scripts,
++  writeScript,
+ }:
+ let
+   pname = "cursor";
+-  version = "0.41.1";
++  version = "0.41.3";
+   appKey = "230313mzl4w4u92";
+   src = fetchurl {
+-    url = "https://download.todesktop.com/${appKey}/cursor-0.41.1-build-2409189xe3envg5-x86_64.AppImage";
+-    hash = "sha256-9zqktOR5UOMLkKLD1uJ8eNSujWnnyKAN9H8ejrgcfVU=";
++    url = "https://download.todesktop.com/230313mzl4w4u92/cursor-0.41.3-build-240925fkhcqg263-x86_64.AppImage";
++    hash = "sha256-WtfyiNGnUn8g1HR0TQPyn3SMJmjqe+otAYeyokMIO+w=";
+   };
+   appimageContents = appimageTools.extractType2 { inherit version pname src; };
+ in
+@@ -46,23 +43,21 @@ stdenvNoCC.mkDerivation {
+     runHook postInstall
+   '';
+ 
+-  passthru = {
+-    updateScript = lib.getExe (writeShellApplication {
+-      name = "update-cursor";
+-      runtimeInputs = [
+-        curl
+-        yq
+-        common-updater-scripts
+-      ];
+-      text = ''
+-        set -o errexit
+-        latestLinux="$(curl -s https://download.todesktop.com/${appKey}/latest-linux.yml)"
+-        version="$(echo "$latestLinux" | yq -r .version)"
+-        filename="$(echo "$latestLinux" | yq -r '.files[] | .url | select(. | endswith(".AppImage"))')"
+-        update-source-version code-cursor "$version" "" "https://download.todesktop.com/${appKey}/$filename" --source-key=src.src
+-      '';
+-    });
+-  };
++  passthru.updateScript = writeScript "update.sh" ''
++    #!/usr/bin/env nix-shell
++    #!nix-shell -i bash -p curl yq coreutils gnused common-updater-scripts
++    set -eu -o pipefail
++    latestLinux="$(curl -s https://download.todesktop.com/${appKey}/latest-linux.yml)"
++    version="$(echo "$latestLinux" | yq -r .version)"
++    filename="$(echo "$latestLinux" | yq -r '.files[] | .url | select(. | endswith(".AppImage"))')"
++    url="https://download.todesktop.com/${appKey}/$filename"
++    currentVersion=$(nix-instantiate --eval -E "with import ./. {}; code-cursor.version or (lib.getVersion code-cursor)" | tr -d '"')
++
++    if [[ "$version" != "$currentVersion" ]]; then
++      hash=$(nix-hash --to-sri --type sha256 "$(nix-prefetch-url "$url")")
++      update-source-version code-cursor "$version" "$hash" "$url" --source-key=src.src
++    fi
++  '';
+ 
+   meta = {
+     description = "AI-powered code editor built on vscode";

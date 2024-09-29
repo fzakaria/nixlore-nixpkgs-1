@@ -1,27 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/postgresql: set up sandboxing
-Date: Sun, 29 Sep 2024 10:57:32 +0000
-Message-ID: <344925.rc1780015179@nixpkgs.nixlore.dev>
-In-Reply-To: <344925.rc1779449291@nixpkgs.nixlore.dev>
-References: <344925@nixpkgs.nixlore.dev> <344925.rc1779449291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Bump elmPackages
+Date: Sun, 29 Sep 2024 11:26:27 +0000
+Message-ID: <344866.rc1780020453@nixpkgs.nixlore.dev>
+In-Reply-To: <344866.rc1779477304@nixpkgs.nixlore.dev>
+References: <344866@nixpkgs.nixlore.dev> <344866.rc1779477304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344925#discussion_r1780015179
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344866#discussion_r1780020453
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-> @@ -622,6 +622,41 @@ in
+> diff --git a/pkgs/development/compilers/elm/packages/node/default.nix b/pkgs/development/compilers/elm/packages/node/default.nix
+> @@ -6,6 +6,20 @@ let
 > [...]
-> +            RestrictRealtime = true;
-> +            RestrictSUIDSGID = true;
-> +            SystemCallArchitectures = "native";
-> +            SystemCallFilter = [
-> +              "@system-service"
-> +              "~@privileged @resources"
-> +            ];
-> +            UMask = "0077";
+> +            repo = "esbuild";
+> +            rev = "v${version}";
+> +            hash = "sha256-h/Vqwax4B4nehRP9TaYbdixAZdb1hx373dNxNHvDrtY=";
+> +          };
+> +          vendorHash = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
+> +        });
+> +      }
+> +    );
 
-I would be fine with 0027, so `u=rwx,g=rx,o=`. WDYT?
+uh that will be a bit painful to maintain. Maybe it would make sense to port these away from node2nix to `buildNpmPackage` right away to prevent potential regression with future bulk updates.

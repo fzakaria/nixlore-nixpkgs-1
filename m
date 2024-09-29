@@ -1,15 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] application-title-bar: 0.7.2 -> 0.7.3
-Date: Sun, 29 Sep 2024 11:29:19 +0000
-Message-ID: <345233.c2381320264@nixpkgs.nixlore.dev>
+Date: Sun, 29 Sep 2024 11:29:26 +0000
+Message-ID: <345233.merged.1727609366@nixpkgs.nixlore.dev>
 In-Reply-To: <345233@nixpkgs.nixlore.dev>
 References: <345233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345233#issuecomment-2381320264
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345233
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 01df3c14cd9999c50029153fc52ad5b37b87c4d2.

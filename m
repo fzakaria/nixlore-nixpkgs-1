@@ -1,17 +1,43 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] xen: nuke, move to by-name.
-Date: Sun, 29 Sep 2024 00:14:52 +0000
-Message-ID: <345192.c2381032722@nixpkgs.nixlore.dev>
-In-Reply-To: <345192@nixpkgs.nixlore.dev>
-References: <345192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pyinstaller: fix darwin build
+Date: Sun, 29 Sep 2024 00:15:02 +0000
+Message-ID: <345199.c2381032760@nixpkgs.nixlore.dev>
+In-Reply-To: <345199@nixpkgs.nixlore.dev>
+References: <345199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345192#issuecomment-2381032722
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345199#issuecomment-2381032760
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem is that `by-name` packages have to look like `callPackage ../by-name/ab/abcd args` and have to be derivations. With the current `pkgs/by-name/xe/xen` structure, it’s impossible to satisfy both.
+> Result of `nixpkgs-review pr 345199` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+>
+>
+>
+>   4 packages built:
+>
+>
+>
+>
+- python311Packages.pyinstaller
+>
+>
+- python311Packages.pyinstaller.dist
+>
+>
+- python312Packages.pyinstaller
+>
+>
+- python312Packages.pyinstaller.dist
+>
+>
+>
+>
+>
+>
+>
+> 🚀
 
-With the `xenVersion` thing, you can even get fancy and make e.g. `pkgs/by-name/xe/xen_4_18-slim/package.nix` be `{ xen }: xen.override { xenVersion = "4.18"; xenSlim = true; }` if you really don’t want any `all-packages.nix` entries.
+It works.

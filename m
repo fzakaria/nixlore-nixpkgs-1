@@ -1,24 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgresql: escape initdbArgs
-Date: Sun, 29 Sep 2024 19:12:12 +0000
-Message-ID: <345341.rc1780143205@nixpkgs.nixlore.dev>
-In-Reply-To: <345341.patch.11d1f8776c7b@nixpkgs.nixlore.dev>
-References: <345341@nixpkgs.nixlore.dev> <345341.patch.11d1f8776c7b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnucash: fix missing Gnome launcher icon
+Date: Sun, 29 Sep 2024 19:17:52 +0000
+Message-ID: <345187.c2381565179@nixpkgs.nixlore.dev>
+In-Reply-To: <345187@nixpkgs.nixlore.dev>
+References: <345187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345341#discussion_r1780143205
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345187#issuecomment-2381565179
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-> @@ -569,6 +569,8 @@
-> 
->  - `restic` module now has an option for inhibiting system sleep while backups are running, defaulting to off (not inhibiting sleep), available as [`services.restic.backups.<name>.inhibitsSleep`](#opt-services.restic.backups._name_.inhibitsSleep).
-> 
-> +- The arguments from [](#opt-services.postgresql.initdbArgs) now get shell-escaped.
+So after some further testing, I am now getting the GnuCash icon appearing in the app launcher without the .desktop file being marked as executable. I was _sure_ I'd tested fairly extensively and it seemed to be necessary, but clearly my testing wasn't extensive enough. My best guess is that I got confused by Gnome not refreshing the application list when I thought it would.
 
-The `[]` looks odd, is it correct?
-
-I tried to build the docs to see whether that would give an error... but I can't even build the docs, it just says something like `error: file 'nixos-config' was not found in the Nix search path`. Not sure whether I'm supposed to build the docs when not on NixOS at all.
+So I think this PR is unnecessary. Apologies for the noise and confusion!

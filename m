@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] python3Packages.sigstore-rekor-types: 0.0.11 -> 0.0.13
-Date: Sun, 29 Sep 2024 16:51:21 +0000
-Message-ID: <345326.patch.d007946944cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] python3Packages.simplejson: 3.19.2 -> 3.19.3
+Date: Sun, 29 Sep 2024 16:51:22 +0000
+Message-ID: <345326.patch.a0deb7fed885@nixpkgs.nixlore.dev>
 In-Reply-To: <345326@nixpkgs.nixlore.dev>
 References: <345326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/d007946944cbe7ec8e83f32c6afc0b904aa63854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/a0deb7fed885fbfef7cdcbde3bdb4a1c9d47d660
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/trailofbits/sigstore-rekor-types/releases/tag/v0.0.13
+https://github.com/simplejson/simplejson/blob/v3.19.3/CHANGES.txt
 ---
- .../python-modules/sigstore-rekor-types/default.nix           | 4 ++--
+ pkgs/development/python-modules/simplejson/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sigstore-rekor-types/default.nix b/pkgs/development/python-modules/sigstore-rekor-types/default.nix
-index 7498a29ee104..9aafd726976e 100644
---- a/pkgs/development/python-modules/sigstore-rekor-types/default.nix
-+++ b/pkgs/development/python-modules/sigstore-rekor-types/default.nix
+diff --git a/pkgs/development/python-modules/simplejson/default.nix b/pkgs/development/python-modules/simplejson/default.nix
+index b8d70a31b7aa..644ae86eb5d8 100644
+--- a/pkgs/development/python-modules/simplejson/default.nix
++++ b/pkgs/development/python-modules/simplejson/default.nix
 @@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "sigstore-rekor-types";
--  version = "0.0.11";
-+  version = "0.0.13";
-   pyproject = true;
+   pname = "simplejson";
+-  version = "3.19.2";
++  version = "3.19.3";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.8";
+   disabled = pythonOlder "3.7";
 @@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "trailofbits";
-     repo = "sigstore-rekor-types";
+     owner = pname;
+     repo = pname;
      rev = "refs/tags/v${version}";
--    hash = "sha256-oOFdRiDp9USc3A+aaPExprEO2i/RERNahiyi2kVpkns=";
-+    hash = "sha256-vZNzNu0Ks0Xp/v406jVqPV9FuHgXORMa7NzmXeWoa+Q=";
+-    hash = "sha256-+HHtU6sxxwISciLxiwa5m1zj7h/SLDmRxOZNqW5FQSY=";
++    hash = "sha256-M6ohYhw7xvZiNVm9uhotvPHeVsBOwYjDpj2sfXAzf0U=";
    };
  
-   build-system = [ flit-core ];
+   nativeCheckInputs = [ pytestCheckHook ];

@@ -1,15 +1,15 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Scarab crashes on startup
-Date: Sun, 29 Sep 2024 07:23:26 +0000
-Message-ID: <345038.c2381181812@nixpkgs.nixlore.dev>
-In-Reply-To: <345038@nixpkgs.nixlore.dev>
-References: <345038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.hnix-store-core_0_8_0_0: fix build
+Date: Sun, 29 Sep 2024 07:49:10 +0000
+Message-ID: <344806.merged.1727596150@nixpkgs.nixlore.dev>
+In-Reply-To: <344806@nixpkgs.nixlore.dev>
+References: <344806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345038#issuecomment-2381181812
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344806
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strange, I was just changing `projectFile` to `Scarab/Scarab.csproj` instead of `Scarab.sln` as a part of another change, and I noticed that this change seemed to fix the issue... Can you confirm? Is this actually the root cause or is this somehow fixing it another way? I'm very confused...
+Merged into master as 6cb41a73058e8cc96be365a437a77895c401e210.

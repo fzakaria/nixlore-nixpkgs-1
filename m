@@ -1,13 +1,13 @@
-From: "nrabulinski" <nrabulinski@users.noreply.github.com>
+From: "Sakooooo" <Sakooooo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] unnamed-sdvx-clone: init at 0.6.0
-Date: Sun, 29 Sep 2024 17:15:52 +0000
-Message-ID: <345325.rc1780091259@nixpkgs.nixlore.dev>
+Date: Sun, 29 Sep 2024 17:17:33 +0000
+Message-ID: <345325.rc1780091563@nixpkgs.nixlore.dev>
 In-Reply-To: <345325.rc1780086393@nixpkgs.nixlore.dev>
 References: <345325@nixpkgs.nixlore.dev> <345325.rc1780086393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345325#discussion_r1780091259
-X-GitHub-Login: nrabulinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345325#discussion_r1780091563
+X-GitHub-Login: Sakooooo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  wrapperScript = writeShellScriptBin "usc-game-wrapped" ''
 > +    DATA_PATH=$HOME/.config/usc
 
-oh, right, you need to escape `${` like so `''${`
+thanks added ill just test the build real quick and force push

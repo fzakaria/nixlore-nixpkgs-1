@@ -1,17 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.eigenpy: 3.9.1 -> 3.10.0
-Date: Sun, 29 Sep 2024 23:09:47 +0000
-Message-ID: <345342.r2336036022@nixpkgs.nixlore.dev>
-In-Reply-To: <345342@nixpkgs.nixlore.dev>
-References: <345342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] xen: nuke, move to by-name.
+Date: Sun, 29 Sep 2024 23:12:03 +0000
+Message-ID: <345192.rc1780200222@nixpkgs.nixlore.dev>
+In-Reply-To: <345192.rc1780195386@nixpkgs.nixlore.dev>
+References: <345192@nixpkgs.nixlore.dev> <345192.rc1780195386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345342#pullrequestreview-2336036022
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345192#discussion_r1780200222
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/xen/default.nix b/pkgs/build-support/xen/default.nix
+> @@ -103,11 +107,22 @@ let
+> [...]
+>      latest
+> +    genericPatchList
+>      pkg
+>      ;
+>  
+>    # Mark versions older than minSupportedVersion as EOL.
+> -  minSupportedVersion = "4.17";
+> +  minSupportedVersion = "4.16";
 
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+Oh, I thought it was a typo during removal of 4.17

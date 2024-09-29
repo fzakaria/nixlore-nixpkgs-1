@@ -1,58 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] python3Packages.sphinx-autodoc-typehints: 2.1.1 -> 2.4.4
-Date: Sun, 29 Sep 2024 16:51:40 +0000
-Message-ID: <345326.patch.3fae4aa5b177@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python3Packages.sphinx-automodapi: 0.17.0 -> 0.18.0
+Date: Sun, 29 Sep 2024 16:51:41 +0000
+Message-ID: <345326.patch.2d31bdc4010e@nixpkgs.nixlore.dev>
 In-Reply-To: <345326@nixpkgs.nixlore.dev>
 References: <345326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/3fae4aa5b17785054855d060c7a899d585705a56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/2d31bdc4010e872899c307471b686bebf5ec433e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tox-dev/sphinx-autodoc-typehints/releases/tag/2.4.4
 ---
- .../sphinx-autodoc-typehints/default.nix             | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/sphinx-automodapi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix b/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix
-index 7d3030c7226a..a5bd5406b0cc 100644
---- a/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix
-+++ b/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix
-@@ -11,27 +11,29 @@
+diff --git a/pkgs/development/python-modules/sphinx-automodapi/default.nix b/pkgs/development/python-modules/sphinx-automodapi/default.nix
+index 371be354dc70..2c3b0820b552 100644
+--- a/pkgs/development/python-modules/sphinx-automodapi/default.nix
++++ b/pkgs/development/python-modules/sphinx-automodapi/default.nix
+@@ -15,7 +15,7 @@
  
- let
-   pname = "sphinx-autodoc-typehints";
--  version = "2.1.1";
-+  version = "2.4.4";
- in
- 
- buildPythonPackage {
-   inherit pname version;
--  format = "pyproject";
-+  pyproject = true;
- 
+ buildPythonPackage rec {
+   pname = "sphinx-automodapi";
+-  version = "0.17.0";
++  version = "0.18.0";
+   pyproject = true;
    disabled = pythonOlder "3.7";
  
-   src = fetchPypi {
-     pname = "sphinx_autodoc_typehints";
-     inherit version;
--    hash = "sha256-AHK2X1qygYwinW1sLMmTdwr1XTa7e/sWAB4vzk0UiAw=";
-+    hash = "sha256-50NRLaWLZ6BleaFGJ5imkHZkq3dGB1ikMjSt6sNQr78=";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "astropy";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-Suu81pWUIwIgp/iTaYambuYRTkC7njP6n5RWZscugnk=";
++    hash = "sha256-YTaoGBYQvuUbMYe4FKmtgxcAxeesU/ruVXPOjZXGLGU=";
+     leaveDotGit = true;
    };
- 
--  nativeBuildInputs = [
-+  pythonRelaxDeps = [ "sphinx" ];
-+
-+  build-system = [
-     hatch-vcs
-     hatchling
-   ];
- 
--  propagatedBuildInputs = [ sphinx ];
-+  dependencies = [ sphinx ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
  

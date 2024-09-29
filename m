@@ -1,33 +1,52 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "Deliganli" <Deliganli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovimUtils: make installing queries in treesitter grammars optional
-Date: Sun, 29 Sep 2024 18:08:24 +0000
-Message-ID: <344849.c2381447839@nixpkgs.nixlore.dev>
-In-Reply-To: <344849@nixpkgs.nixlore.dev>
-References: <344849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gsts: init 5.0.3
+Date: Sun, 29 Sep 2024 18:18:51 +0000
+Message-ID: <344604.c2381451188@nixpkgs.nixlore.dev>
+In-Reply-To: <344604@nixpkgs.nixlore.dev>
+References: <344604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344849#issuecomment-2381447839
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344604#issuecomment-2381451188
+X-GitHub-Login: Deliganli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> perhaps you could give a succinct explanation?
+I have managed to get another error by adding this below to `buildNpmPackage`;
+```nix
+npmFlags = [ "--silent" ];
+```
 
-Treesitter grammars consist of two components: parser and queries. Parse is `.so` file and queries is multiple `.scm` files. I didn't dig too deep to know the function of those, and it doesn't matter. 
+```
+       last 10 log lines:
+       > Validating consistency between /build/source/package-lock.json and /nix/store/c7h4afsifl6vi42pabq50b4wq1s2nbs3-gsts-npm-deps/package-lock.json
+Installing dependencies
+       >
+       > ERROR: npm failed to install dependencies
+       >
+       > Here are a few things you can try, depending on the error:
+       > 1. Set `makeCacheWritable = true`
+       >   Note that this won't help if npm is complaining about not being able to write to the logs directory -- look above that for the actual error.
+       > 2. Set `npmFlags = [ "--legacy-peer-deps" ]`
+```
 
-`koka` grammar required queries to be installed as well, but previous implementation completely ignored them and only installed a parser. https://github.com/NixOS/nixpkgs/pull/321550 fixes this by installing queries for every grammar.
+and I think better error with below added;
 
-But that PR introduced serious regression (https://github.com/NixOS/nixpkgs/issues/332580). Queries in standard grammars are not compatible with `nvim-tressitter` (`nvim-treesitter` and `tree-sitter` are different implementations). To fix this, `nvim-treesitter` is [bundled with all queries](https://github.com/nvim-treesitter/nvim-treesitter/tree/master/queries) for every supported out-of-the-box language (those are listed [here](https://github.com/nvim-treesitter/nvim-treesitter/blob/master/lockfile.json); in nixpkgs, those are available in `vimPlugins.nvim-treesitter-parsers.*`).
+```nix
+makeCacheWritable = true;
+```
 
-For niche languages, custom tree-sitter grammars are available. They are not listed in nvim-treesitter's list of grammars and thus in Nixpkgs they are available in `tree-sitter-grammars.tree-sitter-*`. This is why user has to call `grammarToPlugin` on those (the function makes a vim plugin from provided grammar).
+```log
+       last 10 log lines:
+       > npm error request to https://registry.npmjs.org/@xmldom%2fxmldom failed: cache mode is 'only-if-cached' but no cached response is available.
+       > npm error A complete log of this run can be found in: /build/cache/_logs/2024-09-29T18_15_14_697Z-debug-0.log
+       >
+       > ERROR: npm failed to install dependencies
+       >
+       > Here are a few things you can try, depending on the error:
+       > 1. Set `makeCacheWritable = true`
+       >   Note that this won't help if npm is complaining about not being able to write to the logs directory -- look above that for the actual error.
+       > 2. Set `npmFlags = [ "--legacy-peer-deps" ]`
+```
 
-> My understanding is nu, koka, and the built-in grammars are special, why is installQueries not set to true for these grammars by default?
-
-I would set installQueries to true for every custom grammar, but I am afraid it is a breaking change that fixes niche use-case. As we saw, it breaks many grammars, and the fact that queries are not installed didn't disturb anyone for years.
-
-I reference `nu` here, only because it's queries were copied to `queries/nu/nu/` instead `queries/nu/` (https://github.com/NixOS/nixpkgs/pull/321550#issuecomment-2283363308). It was a one character bug
-
-> Could you add a test in pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix? This would clarify what bug this PR addresses with a minimum working example and make sure it doesn't arise again in the future.
-
-I am afraid I don't really know how to add a test here. Though I will think about this next time I will have some time for the PR
+However couldn't progress further

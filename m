@@ -1,59 +1,49 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Bcachefs unlock generator
-Date: Sun, 29 Sep 2024 00:39:41 +0000
-Message-ID: <345207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bcachefs-fstab-generator: init
+Date: Sun, 29 Sep 2024 00:39:42 +0000
+Message-ID: <345207.patch.4dac46c67d4e@nixpkgs.nixlore.dev>
+In-Reply-To: <345207@nixpkgs.nixlore.dev>
+References: <345207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345207/commits/4dac46c67d4e296282228e6ee047d26ba764637d
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This systemd generator creates units that unlock your encrypted bcachefs file systems, based on the `fstab` file. It parses the `fs_spec` field and orders generated units after the necessary device.
-
-I need to write an installer test for this. The original repo has tests that prove it works but that needs to be migrated into here.
-
-It also respects the `x-systemd.*` FS options. e.g. `x-systemd.requires` is used to order a multi-device bcachefs mount after the requisite devices.
-
-It also uses systemd credentials named `bcachefs$(systemd-escape $mountpoint).mount`, so file systems can be unlocked via keyfile, potentially encrypted with the TPM2.
-
-Requesting review from known bcachefs users, among others.
-
-Closes #317901
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../bc/bcachefs-fstab-generator/package.nix   | 24 +++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+ create mode 100644 pkgs/by-name/bc/bcachefs-fstab-generator/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/345207
-base-commit: 8cf5c55f9e73e2733554e6a2dbeeb44d505a575d
+diff --git a/pkgs/by-name/bc/bcachefs-fstab-generator/package.nix b/pkgs/by-name/bc/bcachefs-fstab-generator/package.nix
+new file mode 100644
+index 000000000000..d2a4d0fc093e
+--- /dev/null
++++ b/pkgs/by-name/bc/bcachefs-fstab-generator/package.nix
+@@ -0,0 +1,24 @@
++{
++  rustPlatform,
++  pkg-config,
++  systemd,
++  fetchFromGitHub,
++}:
++
++rustPlatform.buildRustPackage {
++  pname = "bcachefs-fstab-generator";
++  version = "0.1.0-unstable-2024-11-02";
++
++  src = fetchFromGitHub {
++    owner = "ElvishJerricco";
++    repo = "bcachefs-fstab-generator";
++    rev = "c98b7dd19a1ffda0e3137e417822e3d79e208f5f";
++    hash = "sha256-WeZZ96fq9aQ+OMfpj5yqk2X+qthLJGgITg9cV7VOD7o=";
++  };
++
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-W9p8EEluU0+BSz3zR1LuQ6IgVYaZtuaIfpM4BDRH0WM=";
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ systemd ];
++}

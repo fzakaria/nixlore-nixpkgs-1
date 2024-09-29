@@ -1,43 +1,23 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyinstaller: fix darwin build
-Date: Sun, 29 Sep 2024 00:15:02 +0000
-Message-ID: <345199.c2381032760@nixpkgs.nixlore.dev>
-In-Reply-To: <345199@nixpkgs.nixlore.dev>
-References: <345199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] xen: nuke, move to by-name.
+Date: Sun, 29 Sep 2024 00:15:07 +0000
+Message-ID: <345192.c2381032789@nixpkgs.nixlore.dev>
+In-Reply-To: <345192@nixpkgs.nixlore.dev>
+References: <345192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345199#issuecomment-2381032760
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345192#issuecomment-2381032789
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Result of `nixpkgs-review pr 345199` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
->
->
->
->   4 packages built:
->
->
->
->
-- python311Packages.pyinstaller
->
->
-- python311Packages.pyinstaller.dist
->
->
-- python312Packages.pyinstaller
->
->
-- python312Packages.pyinstaller.dist
->
->
->
->
->
->
->
-> 🚀
+> Ah, yes:
+> 
+> ```
+> For each package directory, pkgs.lib.isDerivation pkgs.${name} must be true.
+> ```
 
-It works.
+I still don't see what exactly is wrong here?
+
+![xen](https://github.com/user-attachments/assets/84c40931-bfd1-4ee0-8bd5-cea9169e5cdc)

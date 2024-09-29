@@ -1,39 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] python3Packages.sh: 2.0.6 -> 2.0.7
-Date: Sun, 29 Sep 2024 16:51:17 +0000
-Message-ID: <345326.patch.8257558a0c65@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] python3Packages.shap: 0.45.1 -> 0.46.0
+Date: Sun, 29 Sep 2024 16:51:18 +0000
+Message-ID: <345326.patch.79611c49531b@nixpkgs.nixlore.dev>
 In-Reply-To: <345326@nixpkgs.nixlore.dev>
 References: <345326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/8257558a0c655db061c056c5a62a996a133bf6d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/79611c49531bb6c4aa97e4cade6746f42b29a758
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/slundberg/shap/releases/tag/v0.46.0
 ---
- pkgs/development/python-modules/sh/default.nix | 4 ++--
+ pkgs/development/python-modules/shap/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sh/default.nix b/pkgs/development/python-modules/sh/default.nix
-index 655e93f4e964..06ae4cd49b4d 100644
---- a/pkgs/development/python-modules/sh/default.nix
-+++ b/pkgs/development/python-modules/sh/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/shap/default.nix b/pkgs/development/python-modules/shap/default.nix
+index e2b3deaa9230..7afee8a3ab1b 100644
+--- a/pkgs/development/python-modules/shap/default.nix
++++ b/pkgs/development/python-modules/shap/default.nix
+@@ -31,7 +31,7 @@
  
  buildPythonPackage rec {
-   pname = "sh";
--  version = "2.0.6";
-+  version = "2.0.7";
-   format = "pyproject";
+   pname = "shap";
+-  version = "0.45.1";
++  version = "0.46.0";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "amoffat";
-     repo = "sh";
-     rev = "refs/tags/${version}";
--    hash = "sha256-c4Ms4ydcW7LgmAI1WuYD74nzILuY/Xg+JePJe0q5AQQ=";
-+    hash = "sha256-O0jS/hO31ou9h0xsMSKAy76vEELjryaHKbvdfzYevJc=";
+   disabled = pythonOlder "3.8";
+@@ -40,7 +40,7 @@ buildPythonPackage rec {
+     owner = "slundberg";
+     repo = "shap";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-REMAubT9WRe0exfhO4UCLt3FFQHq4HApHnI6i2F/V1o=";
++    hash = "sha256-qW36/Xw5oaYKmaMfE5euzkED9CKkjl2O55aO0OpCkfI=";
    };
  
-   nativeBuildInputs = [ poetry-core ];
+   nativeBuildInputs = [

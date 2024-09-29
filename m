@@ -1,40 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python3Packages.sqlparse: 0.5.0 -> 0.5.1
-Date: Sun, 29 Sep 2024 16:51:49 +0000
-Message-ID: <345326.patch.4493ef7deb1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python3Packages.starlette: 0.37.2 -> 0.39.2
+Date: Sun, 29 Sep 2024 16:51:50 +0000
+Message-ID: <345326.patch.d1adcceab141@nixpkgs.nixlore.dev>
 In-Reply-To: <345326@nixpkgs.nixlore.dev>
 References: <345326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/4493ef7deb1a5407abbf46457967b442874324c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/d1adcceab141f4a2f8cfdc8ad0bcf562540ff120
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/andialbrecht/sqlparse/blob/0.5.1/CHANGELOG
+https://www.starlette.io/release-notes/#0392
 ---
- pkgs/development/python-modules/sqlparse/default.nix | 4 ++--
+ pkgs/development/python-modules/starlette/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlparse/default.nix b/pkgs/development/python-modules/sqlparse/default.nix
-index 69c91cf65c0c..18b2a0c43983 100644
---- a/pkgs/development/python-modules/sqlparse/default.nix
-+++ b/pkgs/development/python-modules/sqlparse/default.nix
-@@ -16,14 +16,14 @@
+diff --git a/pkgs/development/python-modules/starlette/default.nix b/pkgs/development/python-modules/starlette/default.nix
+index 21551a5786da..c68e0f515ce5 100644
+--- a/pkgs/development/python-modules/starlette/default.nix
++++ b/pkgs/development/python-modules/starlette/default.nix
+@@ -28,7 +28,7 @@
  
  buildPythonPackage rec {
-   pname = "sqlparse";
--  version = "0.5.0";
-+  version = "0.5.1";
+   pname = "starlette";
+-  version = "0.37.2";
++  version = "0.39.2";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-cU0KSTLAWdFhifWO9UEewih6Q2DxfN0O3S0J1MUIfJM=";
-+    hash = "sha256-u2tN9GVlXvMyVI4k8I4gWvyBuauGyxxFZXp/8XOjoA4=";
+@@ -37,7 +37,7 @@ buildPythonPackage rec {
+     owner = "encode";
+     repo = "starlette";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-GiCN1sfhLu9i19d2OcLZrlY8E64DFrFh+ITRSvLaxdE=";
++    hash = "sha256-sAvtqeyfyMf+xt78bqlaNYW9xYYCFkiW45OVlI9itgg=";
    };
  
    build-system = [ hatchling ];

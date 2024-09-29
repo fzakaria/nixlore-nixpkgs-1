@@ -1,84 +1,59 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] python3Packages.ufo2ft: 3.2.8 -> 3.3.0
-Date: Sun, 29 Sep 2024 16:52:39 +0000
-Message-ID: <345326.patch.18a2011121f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] python3Packages.uharfbuzz: 0.39.0 -> 0.41.0
+Date: Sun, 29 Sep 2024 16:52:40 +0000
+Message-ID: <345326.patch.fc10f7a843ef@nixpkgs.nixlore.dev>
 In-Reply-To: <345326@nixpkgs.nixlore.dev>
 References: <345326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/18a2011121f4e17831511d1378c88a7e6ee90f31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/fc10f7a843ef804443a71e725efdf4bfcd312e53
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/googlefonts/ufo2ft/releases/tag/v3.3.0
 ---
- .../python-modules/ufo2ft/default.nix         | 23 +++++++++++++++----
- 1 file changed, 18 insertions(+), 5 deletions(-)
+ .../python-modules/uharfbuzz/default.nix            | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ufo2ft/default.nix b/pkgs/development/python-modules/ufo2ft/default.nix
-index cd438f890d50..22ea350cf303 100644
---- a/pkgs/development/python-modules/ufo2ft/default.nix
-+++ b/pkgs/development/python-modules/ufo2ft/default.nix
-@@ -7,34 +7,44 @@
-   cu2qu,
-   defcon,
-   fetchPypi,
-+  fetchpatch2,
-   fontmath,
-   fonttools,
-   pytestCheckHook,
+diff --git a/pkgs/development/python-modules/uharfbuzz/default.nix b/pkgs/development/python-modules/uharfbuzz/default.nix
+index de30a7809166..b4d7fa157605 100644
+--- a/pkgs/development/python-modules/uharfbuzz/default.nix
++++ b/pkgs/development/python-modules/uharfbuzz/default.nix
+@@ -5,6 +5,7 @@
+   fetchFromGitHub,
    pythonOlder,
+   cython,
++  pkgconfig,
+   setuptools,
    setuptools-scm,
-   skia-pathops,
-+  syrupy,
-   ufolib2,
- }:
+   pytestCheckHook,
+@@ -13,7 +14,7 @@
  
  buildPythonPackage rec {
-   pname = "ufo2ft";
--  version = "3.2.8";
-+  version = "3.3.0";
+   pname = "uharfbuzz";
+-  version = "0.39.0";
++  version = "0.41.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-HSD66FbCxZyACRq7b8p2uizoO4ZqPAn1O8BFoi1/Mkc=";
-+    hash = "sha256-lw5mLcVw1NFT1c/AOcMyo2a8aGOyxFG+ZAU6Ggnssko=";
+   disabled = pythonOlder "3.5";
+@@ -23,11 +24,17 @@ buildPythonPackage rec {
+     repo = "uharfbuzz";
+     rev = "refs/tags/v${version}";
+     fetchSubmodules = true;
+-    hash = "sha256-I4fCaomq26FdkpiJdj+zyrbdqdynnD2hIutYTuTFvQs=";
++    hash = "sha256-N/Vprr1lJmDLUzf+aX374YbJhDuHOpPzNeYXpLOANeI=";
    };
  
 -  nativeBuildInputs = [
-+  patches = [
-+    (fetchpatch2 {
-+      # update syrupy snapshots
-+      url = "https://github.com/googlefonts/ufo2ft/commit/7a3edb2e4202cf388e3ffe31b5b3783dbb392db2.patch";
-+      hash = "sha256-YEgUgrtgH3PBZlt+xoJme+oPRuDMwq7M/4cJ3JbeuyU=";
-+    })
-+  ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "setuptools >= 36.4, < 72.2" setuptools
++  '';
 +
 +  build-system = [
+     cython
++    pkgconfig
+     setuptools
      setuptools-scm
    ];
- 
-   pythonRelaxDeps = [ "cffsubr" ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     cu2qu
-     fontmath
-     fonttools
-@@ -46,7 +56,10 @@ buildPythonPackage rec {
-     skia-pathops
-   ] ++ fonttools.optional-dependencies.lxml ++ fonttools.optional-dependencies.ufo;
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    syrupy
-+  ];
- 
-   disabledTests = [
-     # Do not depend on skia.

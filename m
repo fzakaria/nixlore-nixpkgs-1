@@ -1,39 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] python3Packages.uamqp: 1.6.8 -> 1.6.9
-Date: Sun, 29 Sep 2024 16:52:37 +0000
-Message-ID: <345326.patch.70f28a9a7e37@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] python3Packages.uarray: 0.8.8 -> 0.9.0
+Date: Sun, 29 Sep 2024 16:52:38 +0000
+Message-ID: <345326.patch.f15e759a4797@nixpkgs.nixlore.dev>
 In-Reply-To: <345326@nixpkgs.nixlore.dev>
 References: <345326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/70f28a9a7e37897790efa9caec40d48328508182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/f15e759a4797b1ffd43e85a98ed1f1ecbb01cd8d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/uamqp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/uarray/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uamqp/default.nix b/pkgs/development/python-modules/uamqp/default.nix
-index 89063357a565..0e7f1347914c 100644
---- a/pkgs/development/python-modules/uamqp/default.nix
-+++ b/pkgs/development/python-modules/uamqp/default.nix
-@@ -17,14 +17,14 @@
+diff --git a/pkgs/development/python-modules/uarray/default.nix b/pkgs/development/python-modules/uarray/default.nix
+index 731da3b75fbe..a151ba1f1d80 100644
+--- a/pkgs/development/python-modules/uarray/default.nix
++++ b/pkgs/development/python-modules/uarray/default.nix
+@@ -14,14 +14,14 @@
  
  buildPythonPackage rec {
-   pname = "uamqp";
--  version = "1.6.8";
-+  version = "1.6.9";
-   format = "setuptools";
+   pname = "uarray";
+-  version = "0.8.8";
++  version = "0.9.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "Azure";
-     repo = "azure-uamqp-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-L4E7nnsVZ/VrOM0t4KtztU9ALmtGfi1vDzUi0ogtZOc=";
-+    hash = "sha256-sDRIM41zey1F6/x1ZioJJBAQCVyf1NKzhS82Ew08pgM=";
+     owner = "Quansight-Labs";
+     repo = pname;
+-    rev = version;
+-    hash = "sha256-wTKqOw64b+/kdZpSYLwCJATOuo807BWCtVHB4pH58fY=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-q9lMU/xA+G2x38yZy3DxCpXTEmg1lZhZ8GFIHDIKE24=";
    };
  
-   patches =
+   nativeBuildInputs = [

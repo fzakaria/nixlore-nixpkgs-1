@@ -1,15 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "fee1-dead" <fee1-dead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Add veilid module
-Date: Sun, 29 Sep 2024 08:30:44 +0000
-Message-ID: <330585.merged.1727598644@nixpkgs.nixlore.dev>
-In-Reply-To: <330585@nixpkgs.nixlore.dev>
-References: <330585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dae: add service `after`
+Date: Sun, 29 Sep 2024 10:04:22 +0000
+Message-ID: <330896.closed.1727604262@nixpkgs.nixlore.dev>
+In-Reply-To: <330896@nixpkgs.nixlore.dev>
+References: <330896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330585
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330896
+X-GitHub-Login: fee1-dead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1336b64235281b4e3b5e564e5201d0bec1f9029d.
+Closed without merging.

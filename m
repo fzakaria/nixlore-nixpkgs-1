@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] python3Packages.smhi-pkg: 1.0.17 -> 1.0.18
-Date: Sun, 29 Sep 2024 16:51:30 +0000
-Message-ID: <345326.patch.7026c39dbe04@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python3Packages.snowflake-sqlalchemy: 1.5.3 -> 1.6.1
+Date: Sun, 29 Sep 2024 16:51:31 +0000
+Message-ID: <345326.patch.d3d4e648faa4@nixpkgs.nixlore.dev>
 In-Reply-To: <345326@nixpkgs.nixlore.dev>
 References: <345326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/7026c39dbe04f7afdf54e56269809a92b69f5d7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/d3d4e648faa458652bb5bbc2b465b8b879879c61
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/joysoftware/pypi_smhi/releases/tag/1.0.18
+https://github.com/snowflakedb/snowflake-sqlalchemy/blob/v1.6.1/DESCRIPTION.md
 ---
- pkgs/development/python-modules/smhi-pkg/default.nix | 4 ++--
+ .../python-modules/snowflake-sqlalchemy/default.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/smhi-pkg/default.nix b/pkgs/development/python-modules/smhi-pkg/default.nix
-index a31cb56a3a36..da71e6b5b7b7 100644
---- a/pkgs/development/python-modules/smhi-pkg/default.nix
-+++ b/pkgs/development/python-modules/smhi-pkg/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix b/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix
+index 26942b6d9118..3e94b4c31d3c 100644
+--- a/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix
++++ b/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix
+@@ -10,14 +10,14 @@
  
  buildPythonPackage rec {
-   pname = "smhi-pkg";
--  version = "1.0.17";
-+  version = "1.0.18";
+   pname = "snowflake-sqlalchemy";
+-  version = "1.5.3";
++  version = "1.6.1";
    format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "joysoftware";
-     repo = "pypi_smhi";
-     rev = "refs/tags/${version}";
--    hash = "sha256-dJh44JGWy3VafTnwwxWcr5cXClmzY1YuySy1RJzOak8=";
-+    hash = "sha256-ygjlUEQpyHjIO1QLB+MrijWQr84v3v+RdlcRwi9H/cs=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-eRkew/6/syvP/s1m8qfdVhvVcTRepLzL9BzB+1wGgv8=";
++    hash = "sha256-eSzekowNHTBxS4iwQE3oHtKXp3RcvMJT3NqXP2V1k4I=";
    };
  
-   propagatedBuildInputs = [ aiohttp ];
+   propagatedBuildInputs = [

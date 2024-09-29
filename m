@@ -1,39 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pkharvey" <pkharvey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ssdfs-utils: 4.43 -> 4.45
-Date: Sun, 29 Sep 2024 00:26:41 +0000
-Message-ID: <345205.patch.a714fcd0ea99@nixpkgs.nixlore.dev>
-In-Reply-To: <345205@nixpkgs.nixlore.dev>
-References: <345205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qrq: init at 0.3.5
+Date: Sun, 29 Sep 2024 00:29:53 +0000
+Message-ID: <345123.c2381037175@nixpkgs.nixlore.dev>
+In-Reply-To: <345123@nixpkgs.nixlore.dev>
+References: <345123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345205/commits/a714fcd0ea99d5f05ce41bac3e397914368ec0e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345123#issuecomment-2381037175
+X-GitHub-Login: pkharvey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/ssdfs-utils/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+`qrq` is working fine, however I have tried to get `qrqscore` to run with perl using the following diff
 
-diff --git a/pkgs/tools/filesystems/ssdfs-utils/default.nix b/pkgs/tools/filesystems/ssdfs-utils/default.nix
-index e77eaa1126ea..1f5127ae5ac4 100644
---- a/pkgs/tools/filesystems/ssdfs-utils/default.nix
-+++ b/pkgs/tools/filesystems/ssdfs-utils/default.nix
-@@ -12,13 +12,13 @@ stdenv.mkDerivation {
-   # as ssdfs-utils, not ssdfs-tools.
-   pname = "ssdfs-utils";
-   # The version is taken from `configure.ac`, there are no tags.
--  version = "4.43";
-+  version = "4.45";
+```
+diff --git a/pkgs/by-name/qr/qrq/package.nix b/pkgs/by-name/qr/qrq/package.nix
+index 47113716ab8e..83ebcbe8cf2a 100644
+--- a/pkgs/by-name/qr/qrq/package.nix
++++ b/pkgs/by-name/qr/qrq/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   ncurses,
++  perl,
+   pulseaudio,
+ }:
  
-   src = fetchFromGitHub {
-     owner = "dubeyko";
-     repo = "ssdfs-tools";
--    rev = "cb0b3d8a01eb2c27d3bf59de6313d14fc7d3b6ac";
--    hash = "sha256-LDxL0+IkQ6sgkFjbiUwB416ZjQGA3JV05o6D6ibAHJE=";
-+    rev = "f78ebf2a19eb338ae6858aa4f28133b117507df7";
-+    hash = "sha256-RKVcXZakYDd7Vfd1w0pNs9/oMRzvzRr8VabpUBRcKc8=";
-   };
+@@ -19,6 +20,7 @@ stdenv.mkDerivation rec {
  
-   strictDeps = true;
+   buildInputs = [
+     ncurses
++    (perl.withPackages (ps: with ps; [ LWP ]))
+     pulseaudio
+   ];
+```
+
+but the perl script seems to get stuck in a loop and I can't yet work out why.  I'm still working on this.
+
+Also, I learned `gnuplot` enables a feature of the program to graph the scores, so I could include this also.
+
+Best to merge this now and fix in the future.

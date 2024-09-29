@@ -1,49 +1,44 @@
-From: "nartsisss" <nartsisss@users.noreply.github.com>
+From: "nartsisss" <nartsiss@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rainfrog: 0.2.5 -> 0.2.6
-Date: Sun, 29 Sep 2024 21:23:07 +0000
-Message-ID: <345368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rainfrog: 0.2.5 -> 0.2.6
+Date: Sun, 29 Sep 2024 21:23:08 +0000
+Message-ID: <345368.patch.a3e3aa258345@nixpkgs.nixlore.dev>
+In-Reply-To: <345368@nixpkgs.nixlore.dev>
+References: <345368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345368/commits/a3e3aa258345b39da49f9cd662e8af36654fe755
 X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update package to [0.2.6](https://github.com/achristmascarl/rainfrog/releases/tag/v0.2.6) ([changes](https://github.com/achristmascarl/rainfrog/compare/v0.2.5...v0.2.6))
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ra/rainfrog/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/345368
-base-commit: c1897bcea75da90675dc3ed13b25c9cb9954e04e
+diff --git a/pkgs/by-name/ra/rainfrog/package.nix b/pkgs/by-name/ra/rainfrog/package.nix
+index 5babac7991de..2152374e1452 100644
+--- a/pkgs/by-name/ra/rainfrog/package.nix
++++ b/pkgs/by-name/ra/rainfrog/package.nix
+@@ -7,7 +7,7 @@
+   stdenv,
+ }:
+ let
+-  version = "0.2.5";
++  version = "0.2.6";
+ in
+ rustPlatform.buildRustPackage {
+   inherit version;
+@@ -17,10 +17,10 @@ rustPlatform.buildRustPackage {
+     owner = "achristmascarl";
+     repo = "rainfrog";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-+jjVowyyjM344LRDl+xFPxQ7qfjIMOMVzFiDgUHBMKw=";
++    hash = "sha256-yY4F5Aw+duXknESjl6hoOUV3er84DkTtIBoX3humWxA=";
+   };
+ 
+-  cargoHash = "sha256-0Wtsquus63fwaP7YUi/QelCJGU2cH1RWAYQWY9YbfMw=";
++  cargoHash = "sha256-QMZUReWrOS0P+hxsV5c/eJxnwYX977+4oI7MPfz4dgg=";
+ 
+   buildInputs = lib.optionals stdenv.isDarwin (
+     with darwin.apple_sdk.frameworks;

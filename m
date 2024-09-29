@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kicad-testing: 9.0-2025-02-21 -> 9.0-2026-01-05
-Date: Thu, 19 Sep 2024 09:18:15 +0000
-Message-ID: <285247.c2360461149@nixpkgs.nixlore.dev>
+Date: Sun, 29 Sep 2024 12:12:01 +0000
+Message-ID: <285247.c2381333465@nixpkgs.nixlore.dev>
 In-Reply-To: <285247@nixpkgs.nixlore.dev>
 References: <285247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285247#issuecomment-2360461149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285247#issuecomment-2381333465
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -50,7 +50,7 @@ kicad-testing-small
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/pi9jjn4kqkdd23fw1m8g0jjs0jx0d9i1-kicad-testing-8.0-2024-09-17 \
+nix-store -r /nix/store/kn0b0wf1sw2sfirrmlcl4afrw9017r27-kicad-testing-8.0-2024-09-28 \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -62,16 +62,16 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A kicad-testing https://github.com/r-ryantm/nixpkgs/archive/be79a4cd18d3797076029b0f77686a5bdd94a651.tar.gz
+nix-build -A kicad-testing https://github.com/r-ryantm/nixpkgs/archive/8fb136c717c768723cf8ec815b1bf5588f06bc44.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/be79a4cd18d3797076029b0f77686a5bdd94a651#kicad-testing
+nix build github:r-ryantm/nixpkgs/8fb136c717c768723cf8ec815b1bf5588f06bc44#kicad-testing
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/pi9jjn4kqkdd23fw1m8g0jjs0jx0d9i1-kicad-testing-8.0-2024-09-17
-ls -la /nix/store/pi9jjn4kqkdd23fw1m8g0jjs0jx0d9i1-kicad-testing-8.0-2024-09-17/bin
+ls -la /nix/store/kn0b0wf1sw2sfirrmlcl4afrw9017r27-kicad-testing-8.0-2024-09-28
+ls -la /nix/store/kn0b0wf1sw2sfirrmlcl4afrw9017r27-kicad-testing-8.0-2024-09-28/bin
 ```
 ---
 

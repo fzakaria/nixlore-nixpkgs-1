@@ -1,82 +1,47 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] postgresql: 16.4 -> 17.0
-Date: Sun, 29 Sep 2024 10:12:03 +0000
-Message-ID: <345260.patch.841334f22e6f@nixpkgs.nixlore.dev>
-In-Reply-To: <345260@nixpkgs.nixlore.dev>
-References: <345260@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netpbm: 11.7.1 -> 11.8.1
+Date: Sun, 29 Sep 2024 10:13:02 +0000
+Message-ID: <345261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345260/commits/841334f22e6f69037f82ac1d9b21f8850a27f0b7
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345261
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As discussed in [1] this change is decoupled from the major version
-update for the NixOS postgresql module.
+## Description of changes
 
-[1]: https://github.com/NixOS/nixpkgs/pull/329611/files#r1701393693
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/ko/kore/package.nix         | 5 +++--
- pkgs/by-name/pg/pg-dump-anon/package.nix | 4 ++--
- pkgs/top-level/all-packages.nix          | 4 ++--
- 3 files changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/ko/kore/package.nix b/pkgs/by-name/ko/kore/package.nix
-index 9105afa52071..9e2bea5aa541 100644
---- a/pkgs/by-name/ko/kore/package.nix
-+++ b/pkgs/by-name/ko/kore/package.nix
-@@ -1,8 +1,9 @@
--{ lib, stdenv, fetchFromGitHub, openssl, curl, postgresql, yajl }:
-+{ lib, stdenv, fetchFromGitHub, openssl, curl, postgresql_16, yajl }:
- 
- 
- stdenv.mkDerivation rec {
-   pname = "kore";
-+  # TODO: Check on next update whether postgresql 17 is supported.
-   version = "4.2.3";
- 
-   src = fetchFromGitHub {
-@@ -12,7 +13,7 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-p0M2P02xwww5EnT28VnEtj5b+/jkPW3YkJMuK79vp4k=";
-   };
- 
--  buildInputs = [ openssl curl postgresql yajl ];
-+  buildInputs = [ openssl curl postgresql_16 yajl ];
- 
-   makeFlags = [
-     "PREFIX=${placeholder "out"}"
-diff --git a/pkgs/by-name/pg/pg-dump-anon/package.nix b/pkgs/by-name/pg/pg-dump-anon/package.nix
-index a097eb8aa9c7..7eada77bfb17 100644
---- a/pkgs/by-name/pg/pg-dump-anon/package.nix
-+++ b/pkgs/by-name/pg/pg-dump-anon/package.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitLab, buildGoModule, nixosTests, postgresql_17, makeWrapper }:
-+{ lib, fetchFromGitLab, buildGoModule, nixosTests, postgresql, makeWrapper }:
- 
- buildGoModule rec {
-   pname = "pg-dump-anon";
-@@ -19,7 +19,7 @@ buildGoModule rec {
-   nativeBuildInputs = [ makeWrapper ];
-   postInstall = ''
-     wrapProgram $out/bin/pg_dump_anon \
--      --prefix PATH : ${lib.makeBinPath [ postgresql_17 ]}
-+      --prefix PATH : ${lib.makeBinPath [ postgresql ]}
-   '';
- 
-   meta = with lib; {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e346c64100bb..04c4a5ec05ef 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12165,8 +12165,8 @@ with pkgs;
-     postgresql_16_jit
-     postgresql_17_jit
-   ;
--  postgresql = postgresql_16;
--  postgresql_jit = postgresql_16_jit;
-+  postgresql = postgresql_17;
-+  postgresql_jit = postgresql_17_jit;
-   postgresqlPackages = recurseIntoAttrs postgresql.pkgs;
-   postgresqlJitPackages = recurseIntoAttrs postgresql_jit.pkgs;
-   postgresql12Packages = recurseIntoAttrs postgresql_12.pkgs;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/345261
+base-commit: ad3e815dfa9181aaa48b9aa62a00cf9f5e4e3da7

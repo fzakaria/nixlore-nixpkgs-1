@@ -1,42 +1,19 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esptool: 4.8.0 -> 4.8.1
-Date: Sun, 29 Sep 2024 05:34:07 +0000
-Message-ID: <345231.patch.bd1ec9901bd8@nixpkgs.nixlore.dev>
-In-Reply-To: <345231@nixpkgs.nixlore.dev>
-References: <345231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twm: 0.10.2 -> 0.11.0, move to pkgs/by-name
+Date: Sun, 29 Sep 2024 05:35:09 +0000
+Message-ID: <345159.c2381115518@nixpkgs.nixlore.dev>
+In-Reply-To: <345159@nixpkgs.nixlore.dev>
+References: <345159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345231/commits/bd1ec9901bd8dd2647a7ebb476fd513bb92d05d2
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345159#issuecomment-2381115518
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/espressif/esptool/compare/refs/tags/v4.8.0...v4.8.1
+Result of `nixpkgs-review pr 345159` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/espressif/esptool/blob/refs/tags/v4.8.1/CHANGELOG.md
----
- pkgs/tools/misc/esptool/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  1 package built:
 
-diff --git a/pkgs/tools/misc/esptool/default.nix b/pkgs/tools/misc/esptool/default.nix
-index fa59cb10191d..1a61e8ae351f 100644
---- a/pkgs/tools/misc/esptool/default.nix
-+++ b/pkgs/tools/misc/esptool/default.nix
-@@ -6,14 +6,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "esptool";
--  version = "4.8.0";
-+  version = "4.8.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "espressif";
-     repo = "esptool";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-BjoeJxtJ2cin6do82MCBjgAaTF0t7zy6JbzhBqnKAw8=";
-+    hash = "sha256-cNEg2a3j7Vql06GwVaE9y86UtMkNsUdJYM00OEUra2w=";
-   };
- 
-   postPatch = ''
+- twm

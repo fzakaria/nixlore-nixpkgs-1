@@ -1,40 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] python3Packages.vllm: 0.5.3.post1 -> 0.6.2
-Date: Sun, 29 Sep 2024 16:52:54 +0000
-Message-ID: <345326.patch.9cb92afbc1b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] python3Packages.voip-utils: 0.1.0 -> 0.2.0
+Date: Sun, 29 Sep 2024 16:52:55 +0000
+Message-ID: <345326.patch.075e79115bd0@nixpkgs.nixlore.dev>
 In-Reply-To: <345326@nixpkgs.nixlore.dev>
 References: <345326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/9cb92afbc1b40b8bbc155bf6034034ec6241c7f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/075e79115bd0c9d5f5465685bfbf3578bbf6ce16
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/home-assistant-libs/voip-utils/blob/refs/tags/0.2.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/vllm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/voip-utils/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
-index fa5b9d848152..0d554e5a5491 100644
---- a/pkgs/development/python-modules/vllm/default.nix
-+++ b/pkgs/development/python-modules/vllm/default.nix
-@@ -58,7 +58,7 @@ in
+diff --git a/pkgs/development/python-modules/voip-utils/default.nix b/pkgs/development/python-modules/voip-utils/default.nix
+index 1799598a2a6b..04e0eb2ede82 100644
+--- a/pkgs/development/python-modules/voip-utils/default.nix
++++ b/pkgs/development/python-modules/voip-utils/default.nix
+@@ -9,14 +9,14 @@
  
  buildPythonPackage rec {
-   pname = "vllm";
--  version = "0.5.3.post1";
-+  version = "0.6.2";
+   pname = "voip-utils";
+-  version = "0.1.0";
++  version = "0.2.0";
    pyproject = true;
  
-   stdenv = if cudaSupport then cudaPackages.backendStdenv else args.stdenv;
-@@ -67,7 +67,7 @@ buildPythonPackage rec {
-     owner = "vllm-project";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-++DK2Y2zz+1KrEcdQc5XFrSjc7fCwMD2DQ/RqY7PoFU=";
-+    hash = "sha256-zUkqAPPhDRdN9rDQ2biCl1B+trV0xIHXub++v9zsQGo=";
+   src = fetchFromGitHub {
+     owner = "home-assistant-libs";
+     repo = "voip-utils";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-PG4L6KphH9JIZO76cCN8eClFE2CneEIExlXS+x79k3U=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-/DBBTL+t0VQJL43HgXGdhMHMKr8uBEkJ7Mf7Xp1mwhU=";
    };
  
-   patches = [
+   postPatch = ''

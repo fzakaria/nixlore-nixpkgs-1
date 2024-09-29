@@ -1,15 +1,17 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marimo: 0.8.18 -> 0.8.20
-Date: Sun, 29 Sep 2024 02:17:14 +0000
-Message-ID: <344795.merged.1727576234@nixpkgs.nixlore.dev>
-In-Reply-To: <344795@nixpkgs.nixlore.dev>
-References: <344795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.wcmatch: 9.0 -> 10.0
+Date: Sun, 29 Sep 2024 02:18:11 +0000
+Message-ID: <344784.r2335667527@nixpkgs.nixlore.dev>
+In-Reply-To: <344784@nixpkgs.nixlore.dev>
+References: <344784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344784#pullrequestreview-2335667527
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4586114432e98ff5e8d9e69f2c6178d58b6b11f.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.py-ocsf-models: init at 0.1.1
-Date: Sun, 29 Sep 2024 21:59:47 +0000
-Message-ID: <345373@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.py-ocsf-models: init at 0.1.1
+Date: Sun, 29 Sep 2024 21:59:48 +0000
+Message-ID: <345373.patch.63306af816bc@nixpkgs.nixlore.dev>
+In-Reply-To: <345373@nixpkgs.nixlore.dev>
+References: <345373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345373/commits/63306af816bc75c40d783fed2a948ea45fb18b20
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,40 +15,79 @@ Content-Transfer-Encoding: 8bit
 OCSF models in Python using Pydantic
 
 https://github.com/prowler-cloud/py-ocsf-models
-
-Needed for prowler >= 4.3.7
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/py-ocsf-models/default.nix | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/py-ocsf-models/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/345373
-base-commit: cde20f04d518eadde607aa8795dec4407796642f
+diff --git a/pkgs/development/python-modules/py-ocsf-models/default.nix b/pkgs/development/python-modules/py-ocsf-models/default.nix
+new file mode 100644
+index 000000000000..b98f5228ec06
+--- /dev/null
++++ b/pkgs/development/python-modules/py-ocsf-models/default.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  buildPythonPackage,
++  cryptography,
++  email-validator,
++  fetchFromGitHub,
++  poetry-core,
++  pydantic,
++  pytestCheckHook,
++  pythonOlder,
++}:
++
++buildPythonPackage rec {
++  pname = "py-ocsf-models";
++  version = "0.1.1";
++  pyproject = true;
++
++  disabled = pythonOlder "3.9";
++
++  src = fetchFromGitHub {
++    owner = "prowler-cloud";
++    repo = "py-ocsf-models";
++    rev = "refs/tags/${version}";
++    hash = "sha256-NGhlMBNoa8V3vo/z6OBAWqNCSlTyUutiyrTcCe1KF+4=";
++  };
++
++  pythonRelaxDeps = true;
++
++  build-system = [ poetry-core ];
++
++  dependencies = [
++    cryptography
++    email-validator
++    pydantic
++  ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  # Tests are outdated
++  doCheck = false;
++
++  pythonImportsCheck = [ "py_ocsf_models" ];
++
++  meta = {
++    description = "OCSF models in Python using Pydantic";
++    homepage = "https://github.com/prowler-cloud/py-ocsf-models";
++    changelog = "https://github.com/prowler-cloud/py-ocsf-models/releases/tag/${version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 09fbd6fd81de..e3eceed3df54 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9119,6 +9119,8 @@ self: super: with self; {
+ 
+   py-machineid = callPackage ../development/python-modules/py-machineid { };
+ 
++  py-ocsf-models = callPackage ../development/python-modules/py-ocsf-models { };
++
+   py-opensonic = callPackage ../development/python-modules/py-opensonic { };
+ 
+   py-radix-sr = callPackage ../development/python-modules/py-radix-sr { };

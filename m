@@ -1,41 +1,29 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.tlsh: 4.10.0 -> 4.12.0
-Date: Sun, 29 Sep 2024 02:32:04 +0000
-Message-ID: <344783.c2381076785@nixpkgs.nixlore.dev>
-In-Reply-To: <344783@nixpkgs.nixlore.dev>
-References: <344783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.sasmodels: 1.0.7 -> 1.0.8
+Date: Sun, 29 Sep 2024 02:40:57 +0000
+Message-ID: <344781.c2381079098@nixpkgs.nixlore.dev>
+In-Reply-To: <344781@nixpkgs.nixlore.dev>
+References: <344781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344783#issuecomment-2381076785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344781#issuecomment-2381079098
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 344783` at ab7c2bf2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 344781` at 4a9f452e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 2 packages built:
 
-- diffoscope
-- diffoscope.man
-- diffoscopeMinimal
-- diffoscopeMinimal.man
-- python311Packages.telfhash
-- python311Packages.tlsh
-- python312Packages.telfhash
-- python312Packages.tlsh
+- python311Packages.sasmodels
+- python312Packages.sasmodels
 
 --------
 
-Result of `nixpkgs-review pr 344783` at ab7c2bf2 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 344781` at 4a9f452e run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 2 packages built:
 
-- diffoscope
-- diffoscope.man
-- diffoscopeMinimal
-- diffoscopeMinimal.man
-- python311Packages.telfhash
-- python311Packages.tlsh
-- python312Packages.telfhash
-- python312Packages.tlsh
+- python311Packages.sasmodels
+- python312Packages.sasmodels

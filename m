@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] superhtml: init at 0.5.0
-Date: Sun, 29 Sep 2024 21:46:22 +0000
-Message-ID: <343878.merged.1727646382@nixpkgs.nixlore.dev>
-In-Reply-To: <343878@nixpkgs.nixlore.dev>
-References: <343878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.python-socks: 2.4.4 -> 2.5.1, python312Packages.asyncwhois: 1.1.4 -> 1.1.5
+Date: Sun, 29 Sep 2024 22:08:36 +0000
+Message-ID: <343573.c2381628232@nixpkgs.nixlore.dev>
+In-Reply-To: <343573@nixpkgs.nixlore.dev>
+References: <343573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343878
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343573#issuecomment-2381628232
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cde20f04d518eadde607aa8795dec4407796642f.
+Part of #345326

@@ -1,40 +1,54 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "bct" <bct@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] python3Packages.stumpy: 1.12.0 -> 1.13.0
+Subject: [PATCH 0/1] nixos/redis: add option services.redis.servers.*.group
 Date: Sun, 29 Sep 2024 16:51:55 +0000
-Message-ID: <345326.patch.a274166eee9e@nixpkgs.nixlore.dev>
-In-Reply-To: <345326@nixpkgs.nixlore.dev>
-References: <345326@nixpkgs.nixlore.dev>
+Message-ID: <345327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/a274166eee9e6c92d4d50941531bb507dde2433a
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345327
+X-GitHub-Login: bct
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/stumpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/stumpy/default.nix b/pkgs/development/python-modules/stumpy/default.nix
-index f8d9015b2840..5b6b4c31c913 100644
---- a/pkgs/development/python-modules/stumpy/default.nix
-+++ b/pkgs/development/python-modules/stumpy/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "stumpy";
--  version = "1.12.0";
-+  version = "1.13.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "TDAmeritrade";
-     repo = "stumpy";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-rVl3tIx8iWx2mnaix3V5YnfWWdPBTP8+K2JJKTfctDA=";
-+    hash = "sha256-S+Rb6pHphXfbqz4VMnN1p7ZrlWB/g7XCdy/T5/Q8VD8=";
-   };
- 
-   propagatedBuildInputs = [
+Previously if you set the "user" option and did not create a group account with the same name the module would create a service that would fail to start.
+
+with this change:
+- the module is more explicit about this behaviour
+- you can configure the group directly, so that you're not forced to use a particular user/group structure
+- you can read the group name used by the redis service. this is useful for giving other services permission to use the redis socket.
+
+This PR is motivated by this bug: https://github.com/NixOS/nixpkgs/issues/344738
+And by this conversation about a fix: https://github.com/NixOS/nixpkgs/pull/345126#discussion_r1779661130
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/345327
+base-commit: e2f08f4d8b3ecb5cf5c9fd9cb2d53bb3c71807da

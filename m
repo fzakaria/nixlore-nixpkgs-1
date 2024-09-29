@@ -1,15 +1,15 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lltex-ls-plus: init at 17.0.1; vscode-extensions.ltex-plus.vscode-ltex-plus: init at 14.0.2
-Date: Sun, 29 Sep 2024 20:58:29 +0000
-Message-ID: <342724.c2381600668@nixpkgs.nixlore.dev>
-In-Reply-To: <342724@nixpkgs.nixlore.dev>
-References: <342724@nixpkgs.nixlore.dev>
+Subject: Re: lgogdownloader 3.12: terminate called after throwing an instance of 'std::length_error'
+Date: Sun, 29 Sep 2024 21:14:41 +0000
+Message-ID: <342829.closed.1727644481@nixpkgs.nixlore.dev>
+In-Reply-To: <342829@nixpkgs.nixlore.dev>
+References: <342829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342724#issuecomment-2381600668
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342829
+X-GitHub-Login: LudovicoPiero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shouldn't this also add the vscode extension as well?
+Closed.

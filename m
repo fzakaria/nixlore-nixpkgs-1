@@ -1,27 +1,17 @@
-From: "nrabulinski" <nrabulinski@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unnamed-sdvx-clone: init at 0.6.0
-Date: Sun, 29 Sep 2024 17:10:09 +0000
-Message-ID: <345325.rc1780090186@nixpkgs.nixlore.dev>
-In-Reply-To: <345325.rc1780087690@nixpkgs.nixlore.dev>
-References: <345325@nixpkgs.nixlore.dev> <345325.rc1780087690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmlrpc_c: 1.51.07 -> 1.59.03, enable parallel building
+Date: Sun, 29 Sep 2024 17:11:51 +0000
+Message-ID: <345299.r2335897871@nixpkgs.nixlore.dev>
+In-Reply-To: <345299@nixpkgs.nixlore.dev>
+References: <345299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345325#discussion_r1780090186
-X-GitHub-Login: nrabulinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345299#pullrequestreview-2335897871
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/un/unnamed-sdvx-clone/package.nix b/pkgs/by-name/un/unnamed-sdvx-clone/package.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +  wrapperScript = writeShellScriptBin "usc-game-wrapped" ''
-> +    DATA_PATH=$HOME/.config/usc
-> +    mkdir -p $DATA_PATH
-> +
-> +    cp -r @out@/bin/audio $DATA_PATH
-> +    cp -r @out@/bin/fonts $DATA_PATH
-> +    cp -r @out@/bin/skins $DATA_PATH
-> +    cp -r @out@/bin/LightPlugins $DATA_PATH
+Approved.
 
-In general looking at the stuff you're copying over I don't like putting that in `CONFIG_HOME`, I'd rather they go into `${XDG_DATA_HOME:-$HOME/.local/share}/usc`
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

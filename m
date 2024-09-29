@@ -1,15 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "thegleich" <thegleich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bws: 0.4.0 -> 1.0.0
-Date: Sun, 29 Sep 2024 18:46:35 +0000
-Message-ID: <344760.merged.1727635595@nixpkgs.nixlore.dev>
-In-Reply-To: <344760@nixpkgs.nixlore.dev>
-References: <344760@nixpkgs.nixlore.dev>
+Subject: Re: Xorg using software rendering with nvidia drivers in NixOS unstable.
+Date: Sun, 29 Sep 2024 19:21:56 +0000
+Message-ID: <345017.c2381570856@nixpkgs.nixlore.dev>
+In-Reply-To: <345017@nixpkgs.nixlore.dev>
+References: <345017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344760
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345017#issuecomment-2381570856
+X-GitHub-Login: thegleich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d16b34d3c1e4107ce8991f197db5d9b04457168.
+> Please test #345316
+
+Works for me too. Also the colors are normal once again. Thanks!

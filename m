@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Problem with the Nvidia GPU
-Date: Sun, 29 Sep 2024 18:33:49 +0000
-Message-ID: <345255.c2381455539@nixpkgs.nixlore.dev>
-In-Reply-To: <345255@nixpkgs.nixlore.dev>
-References: <345255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mission-center: 0.5.2 -> 0.6.0
+Date: Sun, 29 Sep 2024 18:48:55 +0000
+Message-ID: <345332.merged.1727635735@nixpkgs.nixlore.dev>
+In-Reply-To: <345332@nixpkgs.nixlore.dev>
+References: <345332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345255#issuecomment-2381455539
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345332
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One thing I noticed is that it tends to happen more when I launch an app using the nvidia-offload command. glxgears for instance.
+Merged into master as 2cf47d66b71871e9358920d3c7ee1ff1c3d4ac1b.

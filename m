@@ -1,41 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] python3Packages.sqlalchemy-mixins: 2.0.5 -> 2.1.0
-Date: Sun, 29 Sep 2024 16:51:48 +0000
-Message-ID: <345326.patch.e191606bf81f@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] python3Packages.sqlparse: 0.5.0 -> 0.5.1
+Date: Sun, 29 Sep 2024 16:51:49 +0000
+Message-ID: <345326.patch.4493ef7deb1a@nixpkgs.nixlore.dev>
 In-Reply-To: <345326@nixpkgs.nixlore.dev>
 References: <345326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/e191606bf81f481310c5512fe38914ea2e736e0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/4493ef7deb1a5407abbf46457967b442874324c7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/absent1706/sqlalchemy-mixins/releases/tag/v2.1.0
+https://github.com/andialbrecht/sqlparse/blob/0.5.1/CHANGELOG
 ---
- pkgs/development/python-modules/sqlalchemy-mixins/default.nix | 4 ++--
+ pkgs/development/python-modules/sqlparse/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlalchemy-mixins/default.nix b/pkgs/development/python-modules/sqlalchemy-mixins/default.nix
-index 1adb1c21d046..5189413f9f09 100644
---- a/pkgs/development/python-modules/sqlalchemy-mixins/default.nix
-+++ b/pkgs/development/python-modules/sqlalchemy-mixins/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/sqlparse/default.nix b/pkgs/development/python-modules/sqlparse/default.nix
+index 69c91cf65c0c..18b2a0c43983 100644
+--- a/pkgs/development/python-modules/sqlparse/default.nix
++++ b/pkgs/development/python-modules/sqlparse/default.nix
+@@ -16,14 +16,14 @@
  
  buildPythonPackage rec {
-   pname = "sqlalchemy-mixins";
--  version = "2.0.5";
-+  version = "2.1.0";
+   pname = "sqlparse";
+-  version = "0.5.0";
++  version = "0.5.1";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "absent1706";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-iJrRlV/M0Z1IOdrwWSblefm6wjvdk4/v0am+It8VeWI=";
-+    hash = "sha256-0uB3x7RQSNEq3DyTSiOIGajwPQQEBjXK8HOyuXCNa/E=";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-cU0KSTLAWdFhifWO9UEewih6Q2DxfN0O3S0J1MUIfJM=";
++    hash = "sha256-u2tN9GVlXvMyVI4k8I4gWvyBuauGyxxFZXp/8XOjoA4=";
    };
  
-   build-system = [ setuptools ];
+   build-system = [ hatchling ];

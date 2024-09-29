@@ -1,15 +1,15 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bug: Healthchecks migration service failing
-Date: Sun, 29 Sep 2024 11:36:02 +0000
-Message-ID: <345264.c2381322244@nixpkgs.nixlore.dev>
-In-Reply-To: <345264@nixpkgs.nixlore.dev>
-References: <345264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefoxpwa: 2.12.4 -> 2.12.5
+Date: Sun, 29 Sep 2024 11:41:51 +0000
+Message-ID: <345250.merged.1727610111@nixpkgs.nixlore.dev>
+In-Reply-To: <345250@nixpkgs.nixlore.dev>
+References: <345250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345264#issuecomment-2381322244
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345250
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the report. Update is easy, it was just the test failing due to a slight change in wording on the site tested. See https://github.com/NixOS/nixpkgs/pull/345283
+Merged into master as 51a8ed13b90f6e57510d96d308421a084ca0e30c.

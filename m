@@ -1,40 +1,67 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python3Packages.spatialmath-python: 1.1.10 -> 1.1.11
-Date: Sun, 29 Sep 2024 16:51:37 +0000
-Message-ID: <345326.patch.85a07a570f91@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python3Packages.sphinx-argparse: 0.4.0 -> 0.5.2
+Date: Sun, 29 Sep 2024 16:51:38 +0000
+Message-ID: <345326.patch.fdf421f97d36@nixpkgs.nixlore.dev>
 In-Reply-To: <345326@nixpkgs.nixlore.dev>
 References: <345326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/85a07a570f912a04fe05af5a0529f8a824b1c8b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/fdf421f97d3642ea4c8416379d8a5523162dc99d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/spatialmath-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../sphinx-argparse/default.nix               | 25 +++++++++----------
+ 1 file changed, 12 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/spatialmath-python/default.nix b/pkgs/development/python-modules/spatialmath-python/default.nix
-index 259383492a25..16c43e079c30 100644
---- a/pkgs/development/python-modules/spatialmath-python/default.nix
-+++ b/pkgs/development/python-modules/spatialmath-python/default.nix
-@@ -21,7 +21,7 @@
+diff --git a/pkgs/development/python-modules/sphinx-argparse/default.nix b/pkgs/development/python-modules/sphinx-argparse/default.nix
+index 8a88c346dbac..5bc24ba7ec93 100644
+--- a/pkgs/development/python-modules/sphinx-argparse/default.nix
++++ b/pkgs/development/python-modules/sphinx-argparse/default.nix
+@@ -2,32 +2,31 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
+-  pytestCheckHook,
++  flit-core,
+   sphinx,
++  pytestCheckHook,
++  lxml,
+ }:
  
  buildPythonPackage rec {
-   pname = "spatialmath-python";
--  version = "1.1.10";
-+  version = "1.1.11";
-   pyproject = true;
+   pname = "sphinx-argparse";
+-  version = "0.4.0";
+-  format = "setuptools";
++  version = "0.5.2";
++  pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "spatialmath_python";
+     pname = "sphinx_argparse";
      inherit version;
--    hash = "sha256-7h29RHCrxdexpabtxMQx/7RahQmCDGHhdJ1WETvtfYg=";
-+    hash = "sha256-9EUlDGkpV/a73XWvrbtZLK8wrR8Am5EOkv3iSf9J4rM=";
+-    hash = "sha256-4PNBhOtW8S+s53T7yHuICr25AXoJmNHsVZsmfpaX5Ek=";
++    hash = "sha256-5TUvj6iUtvtv2gSYuiip+NQ1lx70u8GmycZBTnZE8DI=";
    };
  
-   nativeBuildInputs = [
+-  postPatch = ''
+-    # Fix tests for python-3.10 and add 3.10 to CI matrix
+-    # Should be fixed in versions > 0.3.1
+-    # https://github.com/ashb/sphinx-argparse/pull/3
+-    substituteInPlace sphinxarg/parser.py \
+-      --replace "if action_group.title == 'optional arguments':" "if action_group.title == 'optional arguments' or action_group.title == 'options':"
+-  '';
++  build-system = [ flit-core ];
+ 
+-  propagatedBuildInputs = [ sphinx ];
++  dependencies = [ sphinx ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    lxml
++    pytestCheckHook
++  ];
+ 
+   pythonImportsCheck = [ "sphinxarg" ];
+ 

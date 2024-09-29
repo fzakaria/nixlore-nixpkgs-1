@@ -1,17 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] superhtml: init at 0.5.0
-Date: Sun, 29 Sep 2024 14:23:26 +0000
-Message-ID: <343878.r2335867547@nixpkgs.nixlore.dev>
-In-Reply-To: <343878@nixpkgs.nixlore.dev>
-References: <343878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] isponsorblocktv: init at 2.2.1
+Date: Sun, 29 Sep 2024 16:18:16 +0000
+Message-ID: <343585.merged.1727626696@nixpkgs.nixlore.dev>
+In-Reply-To: <343585@nixpkgs.nixlore.dev>
+References: <343585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343878#pullrequestreview-2335867547
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343585
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+Merged into master as 21be6da8c784dfd6284f39f9782960387a44ac62.

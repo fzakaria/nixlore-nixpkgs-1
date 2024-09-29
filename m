@@ -1,22 +1,15 @@
 From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] go_1_21/buildGo121Module: remove
-Date: Sun, 29 Sep 2024 13:22:10 +0000
-Message-ID: <344622.rc1780044633@nixpkgs.nixlore.dev>
-In-Reply-To: <344622.rc1777078116@nixpkgs.nixlore.dev>
-References: <344622@nixpkgs.nixlore.dev> <344622.rc1777078116@nixpkgs.nixlore.dev>
+Date: Sun, 29 Sep 2024 13:24:04 +0000
+Message-ID: <344622.c2381356688@nixpkgs.nixlore.dev>
+In-Reply-To: <344622@nixpkgs.nixlore.dev>
+References: <344622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344622#discussion_r1780044633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344622#issuecomment-2381356688
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/nomad/default.nix b/pkgs/applications/networking/cluster/nomad/default.nix
-> @@ -62,7 +61,7 @@ rec {
->    nomad_1_5 = throwUnsupportaed "nomad_1_5";
->  
->    nomad_1_6 = generic {
-> -    buildGoModule = buildGo121Module;
-
-Done.
+@malt3 sent a patch to build `bazel-watcher` with `buildGoModule` instead of the upstream bazel files, removing any issues with upgrading Go. Thanks!

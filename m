@@ -1,32 +1,19 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] superhtml: init at 0.5.0
-Date: Sun, 29 Sep 2024 13:19:35 +0000
-Message-ID: <343878.rc1780044226@nixpkgs.nixlore.dev>
-In-Reply-To: <343878.patch.65dfda6a351c@nixpkgs.nixlore.dev>
-References: <343878@nixpkgs.nixlore.dev> <343878.patch.65dfda6a351c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swift-quit: init at 1.5
+Date: Sun, 29 Sep 2024 13:20:49 +0000
+Message-ID: <343928.c2381355569@nixpkgs.nixlore.dev>
+In-Reply-To: <343928@nixpkgs.nixlore.dev>
+References: <343928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343878#discussion_r1780044226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343928#issuecomment-2381355569
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/su/superhtml/package.nix b/pkgs/by-name/su/superhtml/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  '';
-> +
-> +  meta = {
-> +    description = "HTML Language Server and Templating Language Library";
-> +    homepage = "https://github.com/kristoff-it/superhtml";
-> +    license = lib.licenses.mit;
-> +    mainProgram = "superhtml";
-> +    maintainers = with lib.maintainers; [ petertriho ];
+Result of `nixpkgs-review pr 343928` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    maintainers = with lib.maintainers; [ petertriho ];
-    platforms = lib.platforms.unix;
-```
+  1 package built:
 
-`meta.platforms` is not set: https://github.com/NixOS/nixpkgs/tree/master/pkgs#new-packages
+- swift-quit

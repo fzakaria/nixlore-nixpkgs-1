@@ -1,39 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] python3Packages.tensorflow-metadata: 1.14.0 -> 1.15.0
-Date: Sun, 29 Sep 2024 16:52:05 +0000
-Message-ID: <345326.patch.4b73ba816650@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] python3Packages.threadpoolctl: 3.4.0 -> 3.5.0
+Date: Sun, 29 Sep 2024 16:52:06 +0000
+Message-ID: <345326.patch.b70af97bc48f@nixpkgs.nixlore.dev>
 In-Reply-To: <345326@nixpkgs.nixlore.dev>
 References: <345326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/4b73ba816650c7cab089314b9843418523d16c90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/b70af97bc48f2f4a56fb2fe2797482ca80aec413
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tensorflow-metadata/default.nix            | 4 ++--
+ pkgs/development/python-modules/threadpoolctl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tensorflow-metadata/default.nix b/pkgs/development/python-modules/tensorflow-metadata/default.nix
-index 14a1d00dc450..88f1bbe52a89 100644
---- a/pkgs/development/python-modules/tensorflow-metadata/default.nix
-+++ b/pkgs/development/python-modules/tensorflow-metadata/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/threadpoolctl/default.nix b/pkgs/development/python-modules/threadpoolctl/default.nix
+index 14ae9cca78ce..ae97c9a34732 100644
+--- a/pkgs/development/python-modules/threadpoolctl/default.nix
++++ b/pkgs/development/python-modules/threadpoolctl/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "tensorflow-metadata";
--  version = "1.14.0";
-+  version = "1.15.0";
-   format = "setuptools";
+   pname = "threadpoolctl";
+-  version = "3.4.0";
++  version = "3.5.0";
  
-   src = fetchFromGitHub {
-     owner = "tensorflow";
-     repo = "metadata";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ZfX25CaV+tZVdas+n7O6Gqv1GxOP1iwippIXxfhcOfg=";
-+    hash = "sha256-f3bkDTy45uwqVJaXFb0Dmaj9U1lJTP5R5Ej1yzobEV4=";
+   disabled = pythonOlder "3.6";
+   format = "pyproject";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "joblib";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-nWaBhiFw76azx6dV4I18XodiUnHiLb0gNNhXks6iHIg=";
++    hash = "sha256-XFgiCfcHwzjsjPDKask1X4JHTx1xeHfIFeSJWtbgJmU=";
    };
  
-   patches = [ ./build.patch ];
+   nativeBuildInputs = [ flit-core ];

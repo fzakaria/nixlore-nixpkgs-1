@@ -1,51 +1,17 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "kraftnix" <kraftnix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafanaPlugins.marcusolsson-dynamictext-panel: init at 5.4.0
-Date: Sun, 29 Sep 2024 23:20:06 +0000
-Message-ID: <345385.patch.7fbdbc6850ab@nixpkgs.nixlore.dev>
-In-Reply-To: <345385@nixpkgs.nixlore.dev>
-References: <345385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bcachefs unlock generator
+Date: Sun, 29 Sep 2024 23:35:51 +0000
+Message-ID: <345207.c2381652659@nixpkgs.nixlore.dev>
+In-Reply-To: <345207@nixpkgs.nixlore.dev>
+References: <345207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345385/commits/7fbdbc6850aba5a953ffadd66eaaac64fea04603
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345207#issuecomment-2381652659
+X-GitHub-Login: kraftnix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../marcusolsson-dynamictext-panel/default.nix      | 13 +++++++++++++
- pkgs/servers/monitoring/grafana/plugins/plugins.nix |  1 +
- 2 files changed, 14 insertions(+)
- create mode 100644 pkgs/servers/monitoring/grafana/plugins/marcusolsson-dynamictext-panel/default.nix
+Thanks for this, I just tested it on a native encrypted bcachefs 2 drive mirror and it works perfectly! So I can remove my hacky systemd units to unlock.
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/marcusolsson-dynamictext-panel/default.nix b/pkgs/servers/monitoring/grafana/plugins/marcusolsson-dynamictext-panel/default.nix
-new file mode 100644
-index 000000000000..55b5f39d90ad
---- /dev/null
-+++ b/pkgs/servers/monitoring/grafana/plugins/marcusolsson-dynamictext-panel/default.nix
-@@ -0,0 +1,13 @@
-+{ grafanaPlugin, lib }:
-+
-+grafanaPlugin rec {
-+  pname = "marcusolsson-dynamictext-panel";
-+  version = "5.4.0";
-+  zipHash = "sha256-IgPON60oRqO52W64UvHuwYoa6UG2NfDWIA4S2HfkGQs=";
-+  meta = with lib; {
-+    description = "Dynamic, data-driven text panel for Grafana";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ herbetom ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/servers/monitoring/grafana/plugins/plugins.nix b/pkgs/servers/monitoring/grafana/plugins/plugins.nix
-index bd1e775243f7..94352fc12210 100644
---- a/pkgs/servers/monitoring/grafana/plugins/plugins.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/plugins.nix
-@@ -12,6 +12,7 @@
-   grafana-piechart-panel = callPackage ./grafana-piechart-panel { };
-   grafana-polystat-panel = callPackage ./grafana-polystat-panel { };
-   grafana-worldmap-panel = callPackage ./grafana-worldmap-panel { };
-+  marcusolsson-dynamictext-panel = callPackage ./marcusolsson-dynamictext-panel { };
-   redis-app = callPackage ./redis-app { };
-   redis-datasource = callPackage ./redis-datasource { };
-   redis-explorer-app = callPackage ./redis-explorer-app { };
+I am still having issues with `systemd-remount-fs` trying to unlock the bcachefs disk every rebuild and failing as it has no passphrase, but I had that previously (using a different hacky systemd unit to unlock and mount the bcachefs encrypted mirror).

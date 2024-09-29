@@ -1,15 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] troubadix: 24.9.2 -> 24.9.4
-Date: Sun, 29 Sep 2024 10:44:29 +0000
-Message-ID: <345208.merged.1727606669@nixpkgs.nixlore.dev>
-In-Reply-To: <345208@nixpkgs.nixlore.dev>
-References: <345208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnucash: fix missing Gnome launcher icon
+Date: Sun, 29 Sep 2024 10:45:14 +0000
+Message-ID: <345187.rc1780012669@nixpkgs.nixlore.dev>
+In-Reply-To: <345187.patch.d4126cbecccf@nixpkgs.nixlore.dev>
+References: <345187@nixpkgs.nixlore.dev> <345187.patch.d4126cbecccf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345208
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345187#discussion_r1780012669
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c35e63581dbcf97c6b45d7f90e2c4b291ce7fbd7.
+> diff --git a/pkgs/by-name/gn/gnucash/package.nix b/pkgs/by-name/gn/gnucash/package.nix
+> @@ -131,6 +131,8 @@ stdenv.mkDerivation rec {
+>  
+>      wrapProgram $out/bin/finance-quote-wrapper \
+>        --prefix PERL5LIB : "${with perlPackages; makeFullPerlPath [ JSONParse FinanceQuote ]}"
+> +
+> +    chmod +x $out/share/applications/gnucash.desktop
+
+Why?

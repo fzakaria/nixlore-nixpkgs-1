@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdi: init at 1.7.1
-Date: Sun, 29 Sep 2024 17:22:48 +0000
-Message-ID: <344977.rc1780092572@nixpkgs.nixlore.dev>
-In-Reply-To: <344977.rc1779462525@nixpkgs.nixlore.dev>
-References: <344977@nixpkgs.nixlore.dev> <344977.rc1779462525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bartender: 5.1.5 -> 5.1.8
+Date: Sun, 29 Sep 2024 17:30:55 +0000
+Message-ID: <345043.merged.1727631055@nixpkgs.nixlore.dev>
+In-Reply-To: <345043@nixpkgs.nixlore.dev>
+References: <345043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344977#discussion_r1780092572
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345043
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zp/zpp/package.nix b/pkgs/by-name/zp/zpp/package.nix
-> @@ -0,0 +1,3 @@
-> +{ python3Packages }:
-
-@SuperSandro2000, hexa advised me favor the `by-name` approach.
+Merged into master as b764cb88c0061c382738ac8993c9a787d5635e04.

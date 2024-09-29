@@ -1,39 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python3Packages.siphashc: 2.4.1 -> 2.5
-Date: Sun, 29 Sep 2024 16:51:26 +0000
-Message-ID: <345326.patch.1f8cb6ff160f@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python3Packages.skrl: 1.1.0 -> 1.3.0
+Date: Sun, 29 Sep 2024 16:51:27 +0000
+Message-ID: <345326.patch.0f7ede294542@nixpkgs.nixlore.dev>
 In-Reply-To: <345326@nixpkgs.nixlore.dev>
 References: <345326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/1f8cb6ff160f74c1d59798b4d9c815f0da741060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/0f7ede29454200f5334df43c79bc656df6494e06
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/WeblateOrg/siphashc/blob/2.5/CHANGES.rst
 ---
- pkgs/development/python-modules/siphashc/default.nix | 4 ++--
+ pkgs/development/python-modules/skrl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/siphashc/default.nix b/pkgs/development/python-modules/siphashc/default.nix
-index 639f06ead5f1..5b8b11142d33 100644
---- a/pkgs/development/python-modules/siphashc/default.nix
-+++ b/pkgs/development/python-modules/siphashc/default.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/development/python-modules/skrl/default.nix b/pkgs/development/python-modules/skrl/default.nix
+index eb99c9240a56..921cbf4b2089 100644
+--- a/pkgs/development/python-modules/skrl/default.nix
++++ b/pkgs/development/python-modules/skrl/default.nix
+@@ -16,7 +16,7 @@
  
  buildPythonPackage rec {
-   pname = "siphashc";
--  version = "2.4.1";
-+  version = "2.5";
+   pname = "skrl";
+-  version = "1.1.0";
++  version = "1.3.0";
    pyproject = true;
-   build-system = [ setuptools ];
+   disabled = pythonOlder "3.6";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-ptNpy7VkUXHbjvdir6v+eYOmtQ/j8XPXq4lj7ceS/5s=";
-+    sha256 = "sha256-o7zGnOM96+C0I98iSYzua2MB8TP1okdw/m9O9I2DK00=";
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "Toni-SM";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-JsE8QQNOqvFQylrPuHEjejOTeQL652rM0EteAfLyeVI=";
++    hash = "sha256-kKkAdQymmgJ9V+73nYi4MhOSJvrO2jwJ2BUYhUGPHe0=";
    };
  
-   nativeCheckInputs = [ pytestCheckHook ];
+   nativeBuildInputs = [ setuptools ];

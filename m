@@ -1,28 +1,38 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] signal-desktop: add apple emojis
+Subject: [PATCH 070/100] python3Packages.types-pillow: 10.2.0.20240520 -> 10.2.0.20240822
 Date: Sun, 29 Sep 2024 16:52:26 +0000
-Message-ID: <345265.rc1780086390@nixpkgs.nixlore.dev>
-In-Reply-To: <345265@nixpkgs.nixlore.dev>
-References: <345265@nixpkgs.nixlore.dev>
+Message-ID: <345326.patch.ecc8264225f9@nixpkgs.nixlore.dev>
+In-Reply-To: <345326@nixpkgs.nixlore.dev>
+References: <345326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345265#discussion_r1780086390
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/ecc8264225f953f8d75af0a56a4770becc1b4918
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -12306,7 +12306,8 @@ with pkgs;
->  
->    signal-cli = callPackage ../applications/networking/instant-messengers/signal-cli { };
->  
-> -  inherit (callPackage ../applications/networking/instant-messengers/signal-desktop {}) signal-desktop signal-desktop-beta;
-> +  inherit (callPackage ../applications/networking/instant-messengers/signal-desktop {})
-> +    signal-desktop signal-desktop-beta signal-desktop-apple-emoji signal-desktop-beta-apple-emoji;
+---
+ pkgs/development/python-modules/types-pillow/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Can't you do
-```
-signal-desktop-apple-emoji = signal-desktop.override { apple-emoji = true; };
-```
-?
+diff --git a/pkgs/development/python-modules/types-pillow/default.nix b/pkgs/development/python-modules/types-pillow/default.nix
+index c47eaf243b4b..fadbfb610b19 100644
+--- a/pkgs/development/python-modules/types-pillow/default.nix
++++ b/pkgs/development/python-modules/types-pillow/default.nix
+@@ -6,13 +6,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "types-pillow";
+-  version = "10.2.0.20240520";
++  version = "10.2.0.20240822";
+   format = "setuptools";
+ 
+   src = fetchPypi {
+     inherit version;
+     pname = "types-Pillow";
+-    hash = "sha256-EwuXkZVGX6HhZ22OgcnHwwMZ6OlbEvrpRejw1SUhMQc=";
++    hash = "sha256-VZ+1Ki75kcMm5KDSCsyzu2Onuo1A60k+DssDELpS8NM=";
+   };
+ 
+   # Modules doesn't have tests

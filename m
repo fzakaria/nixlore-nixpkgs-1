@@ -1,19 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waybar: add systemdSupport input
-Date: Sun, 29 Sep 2024 12:36:47 +0000
-Message-ID: <345107.r2335845433@nixpkgs.nixlore.dev>
-In-Reply-To: <345107@nixpkgs.nixlore.dev>
-References: <345107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limine: set enableParallelBuilding true
+Date: Sun, 29 Sep 2024 12:37:11 +0000
+Message-ID: <345091.merged.1727613431@nixpkgs.nixlore.dev>
+In-Reply-To: <345091@nixpkgs.nixlore.dev>
+References: <345091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345107#pullrequestreview-2335845433
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345091
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I have applied the suggested changes, will merge once CI passes.
-
-Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
+Merged into master as 909eb408655b94582fa1cf86a99abfa6360e2058.

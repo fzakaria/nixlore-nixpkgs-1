@@ -1,19 +1,55 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] envio: 0.5.1 -> 0.6.1
-Date: Sun, 29 Sep 2024 15:27:05 +0000
-Message-ID: <345311.c2381398514@nixpkgs.nixlore.dev>
-In-Reply-To: <345311@nixpkgs.nixlore.dev>
-References: <345311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: remove optional nvim-web-devicons dependency
+Date: Sun, 29 Sep 2024 15:36:47 +0000
+Message-ID: <345310.c2381401500@nixpkgs.nixlore.dev>
+In-Reply-To: <345310@nixpkgs.nixlore.dev>
+References: <345310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345311#issuecomment-2381398514
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345310#issuecomment-2381401500
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 345311` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## `nixpkgs-review` result
 
-  1 package built:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- envio
+Command: `nixpkgs-review pr 345310`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- vimPlugins.barbecue-nvim
+- vimPlugins.markview-nvim
+- vimPluginsUpdater
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- vimPlugins.barbecue-nvim
+- vimPlugins.markview-nvim
+- vimPluginsUpdater
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- vimPlugins.barbecue-nvim
+- vimPlugins.markview-nvim
+- vimPluginsUpdater
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- vimPlugins.barbecue-nvim
+- vimPlugins.markview-nvim
+- vimPluginsUpdater

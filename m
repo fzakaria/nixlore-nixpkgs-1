@@ -1,41 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] python3Packages.unicode-rbnf: 1.1.0 -> 1.2.0
-Date: Sun, 29 Sep 2024 16:52:41 +0000
-Message-ID: <345326.patch.2becd051ec2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] python3Packages.unidata-blocks: 0.0.13 -> 0.0.15
+Date: Sun, 29 Sep 2024 16:52:42 +0000
+Message-ID: <345326.patch.44955585c07d@nixpkgs.nixlore.dev>
 In-Reply-To: <345326@nixpkgs.nixlore.dev>
 References: <345326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/2becd051ec2a5cf89876e4b1d8c2a9a63404e2e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/44955585c07dd272e1fb3622aa9d14ca8c2ba20f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rhasspy/unicode-rbnf/blob/v1.2.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/unicode-rbnf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/unidata-blocks/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/unicode-rbnf/default.nix b/pkgs/development/python-modules/unicode-rbnf/default.nix
-index a672feebf5ee..7bc806314a72 100644
---- a/pkgs/development/python-modules/unicode-rbnf/default.nix
-+++ b/pkgs/development/python-modules/unicode-rbnf/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/unidata-blocks/default.nix b/pkgs/development/python-modules/unidata-blocks/default.nix
+index d7e9f274d3d5..793cbc7428a0 100644
+--- a/pkgs/development/python-modules/unidata-blocks/default.nix
++++ b/pkgs/development/python-modules/unidata-blocks/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "unicode-rbnf";
--  version = "1.1.0";
-+  version = "1.2.0";
+   pname = "unidata-blocks";
+-  version = "0.0.13";
++  version = "0.0.15";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "rhasspy";
-     repo = "unicode-rbnf";
--    rev = "v${version}";
--    hash = "sha256-PquPoiaO1rEDMz7jaN9MUB0UQGH07M0O9mlrUCsfhm4=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-dAoDO707qmdDzCbi7EWNaM9txdBV46NlLkOs7xyycz0=";
+   disabled = pythonOlder "3.10";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "unidata_blocks";
+     inherit version;
+-    hash = "sha256-JQwKMEhDdvvsnXI6QsV2TcuB3mw5NcALbi5kM5xl/Pw=";
++    hash = "sha256-dPVJjA+udN6hD8v+pp59/SsHHCwmJLVRYuCDBQIGJQk=";
    };
  
-   nativeBuildInputs = [ setuptools ];
+   build-system = [ hatchling ];

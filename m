@@ -1,21 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgsStatic.postgresql: fix build
-Date: Sun, 29 Sep 2024 18:00:21 +0000
-Message-ID: <345289.r2335905080@nixpkgs.nixlore.dev>
-In-Reply-To: <345289@nixpkgs.nixlore.dev>
-References: <345289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pdns: 4.9.1 -> 4.9.2
+Date: Sun, 29 Sep 2024 18:07:29 +0000
+Message-ID: <345153.rc1780100405@nixpkgs.nixlore.dev>
+In-Reply-To: <345153.patch.fcde12caebb1@nixpkgs.nixlore.dev>
+References: <345153@nixpkgs.nixlore.dev> <345153.patch.fcde12caebb1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345289#pullrequestreview-2335905080
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345153#discussion_r1780100405
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/servers/dns/pdns/default.nix b/pkgs/servers/dns/pdns/default.nix
+> @@ -53,10 +54,12 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    "-D_FILE_OFFSET_BITS=64"
+> -  ]);
+> +  env.NIX_CFLAGS_COMPILE = toString (
+> +    lib.optionals stdenv.hostPlatform.is32bit [
+> +      "-D_TIME_BITS=64"
+> +      "-D_FILE_OFFSET_BITS=64"
+> +    ]
+> +  );
 
-Looks good to me, thank you!
-
-However, this will need to target staging.
-
-@alyssais do you want to take a look? Would wait a few days with merging.
+I wonder if we can do something about this. https://github.com/NixOS/nixpkgs/issues/79303

@@ -1,21 +1,15 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CONTRIBUTING: add section on getting your PR merged
-Date: Sun, 29 Sep 2024 21:21:03 +0000
-Message-ID: <345033.r2335998371@nixpkgs.nixlore.dev>
-In-Reply-To: <345033@nixpkgs.nixlore.dev>
-References: <345033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swim: init at 0.10.0
+Date: Sun, 29 Sep 2024 21:29:35 +0000
+Message-ID: <344979.merged.1727645375@nixpkgs.nixlore.dev>
+In-Reply-To: <344979@nixpkgs.nixlore.dev>
+References: <344979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345033#pullrequestreview-2335998371
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344979
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Nice! This was sorely needed.
-
-Left some stylistic nits. Most importantly, please reformat to [one line per sentence](https://nix.dev/contributing/documentation/style-guide#one-line-per-sentence), you should see from the suggestions why that's useful.
-
-Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>
+Merged into master as 72c1fb5a4939e55955fb6b637d33096f9de79073.

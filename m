@@ -1,15 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] go_1_21/buildGo121Module: remove
-Date: Sun, 29 Sep 2024 13:24:04 +0000
-Message-ID: <344622.c2381356688@nixpkgs.nixlore.dev>
-In-Reply-To: <344622@nixpkgs.nixlore.dev>
-References: <344622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/upower: update percentage defaults
+Date: Sun, 29 Sep 2024 13:38:49 +0000
+Message-ID: <344839.r2335858552@nixpkgs.nixlore.dev>
+In-Reply-To: <344839@nixpkgs.nixlore.dev>
+References: <344839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344622#issuecomment-2381356688
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344839#pullrequestreview-2335858552
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@malt3 sent a patch to build `bazel-watcher` with `buildGoModule` instead of the upstream bazel files, removing any issues with upgrading Go. Thanks!
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

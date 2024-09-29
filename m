@@ -1,15 +1,27 @@
-From: "fee1-dead" <fee1-dead@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dae: add service `after`
-Date: Sun, 29 Sep 2024 10:04:22 +0000
-Message-ID: <330896.closed.1727604262@nixpkgs.nixlore.dev>
-In-Reply-To: <330896@nixpkgs.nixlore.dev>
-References: <330896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zig: commonify & bootstrap
+Date: Sun, 29 Sep 2024 10:42:50 +0000
+Message-ID: <331011.rc1780012189@nixpkgs.nixlore.dev>
+In-Reply-To: <331011.patch.2ca29c56efb8@nixpkgs.nixlore.dev>
+References: <331011@nixpkgs.nixlore.dev> <331011.patch.2ca29c56efb8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330896
-X-GitHub-Login: fee1-dead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331011#discussion_r1780012189
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/compilers/zig/cc.nix b/pkgs/development/compilers/zig/cc.nix
+> @@ -16,21 +18,61 @@ wrapCCWith {
+> [...]
+>              --run "export ZIG_GLOBAL_CACHE_DIR=\$(mktemp -d)"
+>          done
+>  
+>          mv $out/bin/c++ $out/bin/clang++
+>          mv $out/bin/cc $out/bin/clang
+> +
+> +        # Fake lib output needed
+> +        mkdir -p $lib
+
+Should this be dropped too?

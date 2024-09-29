@@ -1,38 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] python3Packages.types-python-dateutil: 2.9.0.20240316 -> 2.9.0.20240906
-Date: Sun, 29 Sep 2024 16:52:24 +0000
-Message-ID: <345326.patch.fedb4caff2aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] python3Packages.types-docutils: 0.21.0.20240423 -> 0.21.0.20240907
+Date: Sun, 29 Sep 2024 16:52:25 +0000
+Message-ID: <345326.patch.51a50807fb26@nixpkgs.nixlore.dev>
 In-Reply-To: <345326@nixpkgs.nixlore.dev>
 References: <345326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/fedb4caff2aab4949ffa8361f86b62ac78a726ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/51a50807fb263e559883e5c043a9fe5e6a45199a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/types-dateutil/default.nix | 4 ++--
+ pkgs/development/python-modules/types-docutils/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/types-dateutil/default.nix b/pkgs/development/python-modules/types-dateutil/default.nix
-index 46f98100ac75..a4027dc808f7 100644
---- a/pkgs/development/python-modules/types-dateutil/default.nix
-+++ b/pkgs/development/python-modules/types-dateutil/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/python-modules/types-docutils/default.nix b/pkgs/development/python-modules/types-docutils/default.nix
+index fd1d57700de5..62e73587ae75 100644
+--- a/pkgs/development/python-modules/types-docutils/default.nix
++++ b/pkgs/development/python-modules/types-docutils/default.nix
+@@ -7,12 +7,12 @@
  
  buildPythonPackage rec {
-   pname = "types-dateutil";
--  version = "2.9.0.20240316";
-+  version = "2.9.0.20240906";
+   pname = "types-docutils";
+-  version = "0.21.0.20240423";
++  version = "0.21.0.20240907";
    pyproject = true;
  
    src = fetchPypi {
-     pname = "types-python-dateutil";
-     inherit version;
--    hash = "sha256-XS8uJAuGkF5AlE3Xh9ttqSY/Deq+8Qdt2u15c1HsAgI=";
-+    hash = "sha256-lwbDtoKEwlrf/Ecxnsx5R+W7hrN3P4Q8c5Bv1Zi8F24=";
+     inherit pname version;
+-    hash = "sha256-dxbsbGi1F5t7oXOMrOLxMm5k359Et6sI2ZBNMsI/wV8=";
++    hash = "sha256-XdKqXi4G/PoJACC8QRVHm03SjaMymrcIVj7imJS9PA0=";
    };
  
-   nativeBuildInputs = [ setuptools ];
+   build-system = [ setuptools ];

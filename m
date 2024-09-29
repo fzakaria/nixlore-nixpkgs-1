@@ -1,41 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] python3Packages.typical: 2.8.1 -> 2.9.0
-Date: Sun, 29 Sep 2024 16:52:35 +0000
-Message-ID: <345326.patch.d86a199d37d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] python3Packages.tzdata: 2024.1 -> 2024.2
+Date: Sun, 29 Sep 2024 16:52:36 +0000
+Message-ID: <345326.patch.b560176758a1@nixpkgs.nixlore.dev>
 In-Reply-To: <345326@nixpkgs.nixlore.dev>
 References: <345326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/d86a199d37d3f554c6b654199d4a2cf6cc1d560a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/b560176758a1f727ae188eb2d39ec6b669d655ff
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/seandstewart/typical/releases/tag/v2.9.0
 ---
- pkgs/development/python-modules/typical/default.nix | 4 ++--
+ pkgs/development/python-modules/tzdata/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/typical/default.nix b/pkgs/development/python-modules/typical/default.nix
-index 357bb8d1094a..d222c05650dd 100644
---- a/pkgs/development/python-modules/typical/default.nix
-+++ b/pkgs/development/python-modules/typical/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/development/python-modules/tzdata/default.nix b/pkgs/development/python-modules/tzdata/default.nix
+index 198df9570b68..7ef57e00a0e8 100644
+--- a/pkgs/development/python-modules/tzdata/default.nix
++++ b/pkgs/development/python-modules/tzdata/default.nix
+@@ -11,12 +11,12 @@
  
  buildPythonPackage rec {
-   pname = "typical";
--  version = "2.8.1";
-+  version = "2.9.0";
-   pyproject = true;
+   pname = "tzdata";
+-  version = "2024.1";
++  version = "2024.2";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.10";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "seandstewart";
-     repo = "typical";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-2t9Jhdy9NmYBNzdtjjgUnoK2RDEUsAvDkYMcBRzEcmI=";
-+    hash = "sha256-RS4hJ7NufClroRPRO3EyHwDaMgg0s0F7D/mqcBr8O18=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-JnQSD42JGQl1HDirzf04asCloRJ5VPvDMq9rXOrgfv0=";
++    hash = "sha256-fYXMQW6TguaQlbe99K/Z44gEGKJBP+7HBp1TPWtOMcw=";
    };
  
-   pythonRelaxDeps = [ "pendulum" ];
+   nativeBuildInputs = [ setuptools ];

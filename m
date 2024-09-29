@@ -1,39 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] python3Packages.tensorflow-datasets: 4.9.4 -> 4.9.6
-Date: Sun, 29 Sep 2024 16:52:04 +0000
-Message-ID: <345326.patch.24d4e2da78e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] python3Packages.tensorflow-metadata: 1.14.0 -> 1.15.0
+Date: Sun, 29 Sep 2024 16:52:05 +0000
+Message-ID: <345326.patch.4b73ba816650@nixpkgs.nixlore.dev>
 In-Reply-To: <345326@nixpkgs.nixlore.dev>
 References: <345326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/24d4e2da78e6e2de5eca5c3803d5d3178617ea81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/4b73ba816650c7cab089314b9843418523d16c90
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tensorflow-datasets/default.nix            | 4 ++--
+ .../python-modules/tensorflow-metadata/default.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tensorflow-datasets/default.nix b/pkgs/development/python-modules/tensorflow-datasets/default.nix
-index 15a8115c2036..fb0f9d589b39 100644
---- a/pkgs/development/python-modules/tensorflow-datasets/default.nix
-+++ b/pkgs/development/python-modules/tensorflow-datasets/default.nix
-@@ -49,14 +49,14 @@
+diff --git a/pkgs/development/python-modules/tensorflow-metadata/default.nix b/pkgs/development/python-modules/tensorflow-metadata/default.nix
+index 14a1d00dc450..88f1bbe52a89 100644
+--- a/pkgs/development/python-modules/tensorflow-metadata/default.nix
++++ b/pkgs/development/python-modules/tensorflow-metadata/default.nix
+@@ -9,14 +9,14 @@
  
  buildPythonPackage rec {
-   pname = "tensorflow-datasets";
--  version = "4.9.4";
-+  version = "4.9.6";
+   pname = "tensorflow-metadata";
+-  version = "1.14.0";
++  version = "1.15.0";
    format = "setuptools";
  
    src = fetchFromGitHub {
      owner = "tensorflow";
-     repo = "datasets";
+     repo = "metadata";
      rev = "refs/tags/v${version}";
--    hash = "sha256-HY/atBEWeEJgBNxEapq9jPFoZbFof2AHEDAiJa/lYAE=";
-+    hash = "sha256-2zR1b/Zkj3hcwiVK7wdxix3taNgFFOxqy7fSge6dAIk=";
+-    hash = "sha256-ZfX25CaV+tZVdas+n7O6Gqv1GxOP1iwippIXxfhcOfg=";
++    hash = "sha256-f3bkDTy45uwqVJaXFb0Dmaj9U1lJTP5R5Ej1yzobEV4=";
    };
  
-   patches = [
+   patches = [ ./build.patch ];

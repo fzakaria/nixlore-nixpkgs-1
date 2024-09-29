@@ -1,30 +1,19 @@
-From: "Boroczki, Lajos" <boroczki.lajos@gmail.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Add SessionSockdirGroup=xrdp to sesman config
-Date: Sun, 29 Sep 2024 17:32:12 +0000
-Message-ID: <345334.patch.2f5a9ad9b430@nixpkgs.nixlore.dev>
-In-Reply-To: <345334@nixpkgs.nixlore.dev>
-References: <345334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-validation-layers: fix cross compilation, set strictDeps
+Date: Sun, 29 Sep 2024 17:36:37 +0000
+Message-ID: <345304.r2335901580@nixpkgs.nixlore.dev>
+In-Reply-To: <345304@nixpkgs.nixlore.dev>
+References: <345304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345334/commits/2f5a9ad9b43021d1baf31d3f9d0a38d7297ffcbb
-X-GitHub-Login: blajos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345304#pullrequestreview-2335901580
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/remote/xrdp/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/applications/networking/remote/xrdp/default.nix b/pkgs/applications/networking/remote/xrdp/default.nix
-index d1882e3ddd13..191a09c422cf 100644
---- a/pkgs/applications/networking/remote/xrdp/default.nix
-+++ b/pkgs/applications/networking/remote/xrdp/default.nix
-@@ -130,6 +130,7 @@ let
-       cp $src/keygen/openssl.conf $out/share/xrdp/openssl.conf
- 
-       substituteInPlace $out/etc/xrdp/sesman.ini --replace /etc/xrdp/pulse $out/etc/xrdp/pulse
-+      substituteInPlace $out/etc/xrdp/sesman.ini --replace '#SessionSockdirGroup=root' 'SessionSockdirGroup=xrdp'
- 
-       # remove all session types except Xorg (they are not supported by this setup)
-       perl -i -ne 'print unless /\[(X11rdp|Xvnc|console|vnc-any|sesman-any|rdp-any|neutrinordp-any)\]/ .. /^$/' $out/etc/xrdp/xrdp.ini
+Nice!
+
+Reviewed-by: Ralith <Ralith@users.noreply.github.com>

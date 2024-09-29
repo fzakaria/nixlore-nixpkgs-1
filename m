@@ -1,55 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "honnip" <honnip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins: remove optional nvim-web-devicons dependency
-Date: Sun, 29 Sep 2024 15:36:47 +0000
-Message-ID: <345310.c2381401500@nixpkgs.nixlore.dev>
-In-Reply-To: <345310@nixpkgs.nixlore.dev>
-References: <345310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vikunja: 0.24.3 -> 0.24.4
+Date: Sun, 29 Sep 2024 15:39:20 +0000
+Message-ID: <345309.r2335882242@nixpkgs.nixlore.dev>
+In-Reply-To: <345309@nixpkgs.nixlore.dev>
+References: <345309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345310#issuecomment-2381401500
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345309#pullrequestreview-2335882242
+X-GitHub-Login: honnip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+https://kolaente.dev/vikunja/vikunja/compare/v0.24.3...v0.24.4
 
-Command: `nixpkgs-review pr 345310`
+Result of `nixpkgs-review pr 345309` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
----
-### `x86_64-linux`
+  :white_check_mark: 1 package built:
 
-  :white_check_mark: 3 packages built:
+- vikunja
 
-- vimPlugins.barbecue-nvim
-- vimPlugins.markview-nvim
-- vimPluginsUpdater
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- vimPlugins.barbecue-nvim
-- vimPlugins.markview-nvim
-- vimPluginsUpdater
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- vimPlugins.barbecue-nvim
-- vimPlugins.markview-nvim
-- vimPluginsUpdater
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- vimPlugins.barbecue-nvim
-- vimPlugins.markview-nvim
-- vimPluginsUpdater
+Reviewed-by: honnip <honnip@users.noreply.github.com>

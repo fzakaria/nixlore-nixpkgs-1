@@ -1,30 +1,23 @@
-From: "sixtysecrun" <sixtysecrun@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-cli: Add xcodebuild to darwin build input.
-Date: Sun, 29 Sep 2024 06:11:32 +0000
-Message-ID: <340138.rc1779918342@nixpkgs.nixlore.dev>
-In-Reply-To: <340138.rc1779908367@nixpkgs.nixlore.dev>
-References: <340138@nixpkgs.nixlore.dev> <340138.rc1779908367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] SDL2: 2.30.6 -> 2.30.9
+Date: Sun, 29 Sep 2024 12:55:22 +0000
+Message-ID: <340077.rc1780039168@nixpkgs.nixlore.dev>
+In-Reply-To: <340077.rc1752243090@nixpkgs.nixlore.dev>
+References: <340077@nixpkgs.nixlore.dev> <340077.rc1752243090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340138#discussion_r1779918342
-X-GitHub-Login: sixtysecrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340077#discussion_r1780039168
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bitwarden-cli/package.nix b/pkgs/by-name/bi/bitwarden-cli/package.nix
-> @@ -34,6 +34,7 @@ buildNpmPackage rec {
->    ] ++ lib.optionals stdenv.isDarwin [
->      cctools
->      xcbuild.xcrun
-> +    xcbuild.xcodebuild
+> diff --git a/pkgs/by-name/sd/SDL2/package.nix b/pkgs/by-name/sd/SDL2/package.nix
+> @@ -63,6 +63,41 @@
+>  # SDL expression too
+>  let
+>    inherit (darwin.apple_sdk.frameworks) AudioUnit Cocoa CoreAudio CoreServices ForceFeedback OpenGL;
+> +  dlopenPropagatedBuildInputs =
+> +    [ ]
 
-@khaneliman With the suggested change there is an error:
-```
-error: undefined variable 'xcodebuild'
-       at /home/runner/work/nixpkgs/nixpkgs/pkgs/by-name/bi/bitwarden-cli/package.nix:38:5:
-           37|     xcbuild.xcrun
-           38|     xcodebuild
-             |     ^
-           39|   ];
-```
+Done

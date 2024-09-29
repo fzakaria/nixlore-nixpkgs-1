@@ -1,15 +1,15 @@
-From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lgogdownloader 3.12: terminate called after throwing an instance of 'std::length_error'
-Date: Sun, 29 Sep 2024 21:14:41 +0000
-Message-ID: <342829.closed.1727644481@nixpkgs.nixlore.dev>
-In-Reply-To: <342829@nixpkgs.nixlore.dev>
-References: <342829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.zeroconf: 0.133.0 -> 0.134.0
+Date: Sun, 29 Sep 2024 21:27:31 +0000
+Message-ID: <342665.c2381612301@nixpkgs.nixlore.dev>
+In-Reply-To: <342665@nixpkgs.nixlore.dev>
+References: <342665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342829
-X-GitHub-Login: LudovicoPiero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342665#issuecomment-2381612301
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Part of #345326

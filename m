@@ -1,31 +1,15 @@
-From: "shitpostalotl" <shitpostalotl@unix.dog>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] keyd: replace toINI with program-specific configuration genorator
-Date: Sun, 29 Sep 2024 08:01:18 +0000
-Message-ID: <345242.patch.8001b9a46b99@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Merge branch 'NixOS:master' into master
+Date: Sun, 29 Sep 2024 08:01:19 +0000
+Message-ID: <345242.patch.7fd41a2865a3@nixpkgs.nixlore.dev>
 In-Reply-To: <345242@nixpkgs.nixlore.dev>
 References: <345242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345242/commits/8001b9a46b997c1b7ad4f19ec9e1e22ba634ee8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345242/commits/7fd41a2865a36bd7493e370972d378e0fe213bc8
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/keyd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/hardware/keyd.nix b/nixos/modules/services/hardware/keyd.nix
-index 92b62fe2e977..0e25d9710c2a 100644
---- a/nixos/modules/services/hardware/keyd.nix
-+++ b/nixos/modules/services/hardware/keyd.nix
-@@ -101,7 +101,7 @@ in
-             [ids]
-             ${lib.concatStringsSep "\n" options.ids}
- 
--            ${lib.generators.toINI {} options.settings}
-+            ${lib.concatLines (lib.attrsets.mapAttrsToList (section: binds: "[${section}]\n"+(lib.concatLines (lib.attrsets.mapAttrsToList (key: value: "${key} = ${value}") binds))) options.settings)}
-             ${options.extraConfig}
-           '';
-         })
+[nixlore: commit 7fd41a2865a36bd7493e370972d378e0fe213bc8 is a merge and has no patch of its own.]

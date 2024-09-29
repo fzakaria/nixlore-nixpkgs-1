@@ -1,55 +1,88 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] envio: 0.5.1 -> 0.6.1
-Date: Sun, 29 Sep 2024 15:18:52 +0000
-Message-ID: <345311.patch.320dac95fb09@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] envio: add manpage, reformat using nixfmt-rfc-style
+Date: Sun, 29 Sep 2024 15:18:53 +0000
+Message-ID: <345311.patch.61e7e2e96590@nixpkgs.nixlore.dev>
 In-Reply-To: <345311@nixpkgs.nixlore.dev>
 References: <345311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345311/commits/320dac95fb09a0d1863fabb4b5ab1ecad7da1731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345311/commits/61e7e2e9659097f26ab7e056c3b7373c3f38506a
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/en/envio/package.nix | 13 +++----------
- 1 file changed, 3 insertions(+), 10 deletions(-)
+ pkgs/by-name/en/envio/package.nix | 45 ++++++++++++++++++++-----------
+ 1 file changed, 30 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/by-name/en/envio/package.nix b/pkgs/by-name/en/envio/package.nix
-index b1037be41ac7..adbd6607eee5 100644
+index adbd6607eee5..c723ba7dc996 100644
 --- a/pkgs/by-name/en/envio/package.nix
 +++ b/pkgs/by-name/en/envio/package.nix
-@@ -13,29 +13,22 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "envio";
--  version = "0.5.1";
-+  version = "0.6.1";
+@@ -1,11 +1,14 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, darwin
+-, gpgme
+-, libgpg-error
+-, pkg-config
+-, rustPlatform
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchpatch,
++  installShellFiles,
++  darwin,
++  gpgme,
++  libgpg-error,
++  pkg-config,
++  rustPlatform,
+ }:
  
-   src = fetchFromGitHub {
-     owner = "envio-cli";
-     repo = "envio";
-     rev = "v${version}";
--    hash = "sha256-KhjHd+1IeKdASeYP2rPtyTmtkPcBbaruylmOwTPtFgo=";
-+    hash = "sha256-je0DBoBIayFK//Aija5bnO/2z+hxNWgVkwOgxMyq5s4=";
-   };
+ let
+@@ -24,14 +27,23 @@ rustPlatform.buildRustPackage rec {
  
--  cargoHash = "sha256-qmJUARwsGln07RAX1Ab0cNDgJq7NkezuT0tZsyd48Mw=";
-+  cargoHash = "sha256-L7GgPocj32zAfR27dgKK7/OM106cATdCqufSvG3MFYQ=";
+   cargoHash = "sha256-L7GgPocj32zAfR27dgKK7/OM106cATdCqufSvG3MFYQ=";
  
-   nativeBuildInputs = [ pkg-config ];
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [
++    pkg-config
++    installShellFiles
++  ];
  
-   buildInputs = [ libgpg-error gpgme ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [ Security ];
+-  buildInputs = [ libgpg-error gpgme ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [ Security ];
++  buildInputs = [
++    libgpg-error
++    gpgme
++  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ Security ];
++
++  postInstall = ''
++    installManPage man/*.1
++  '';
  
--  # Remove postPatch when updating to the next envio release
--  # For details see https://github.com/envio-cli/envio/pull/31
--  postPatch = ''
--    substituteInPlace build.rs\
--      --replace 'fn get_version() -> String {' 'fn get_version() -> String { return "${version}".to_string();'
--  '';
--
    meta = with lib; {
-     homepage    = "https://envio-cli.github.io/home";
-     changelog   = "https://github.com/envio-cli/envio/blob/${version}/CHANGELOG.md";
+-    homepage    = "https://envio-cli.github.io/home";
+-    changelog   = "https://github.com/envio-cli/envio/blob/${version}/CHANGELOG.md";
++    homepage = "https://envio-cli.github.io/home";
++    changelog = "https://github.com/envio-cli/envio/blob/${version}/CHANGELOG.md";
+     description = "Modern and secure CLI tool for managing environment variables";
+     mainProgram = "envio";
+     longDescription = ''
+@@ -40,8 +52,11 @@ rustPlatform.buildRustPackage rec {
+       switch between different configurations and apply them to their current
+       environment.
+     '';
+-    license     = with licenses; [ mit asl20 ];
+-    platforms   = platforms.unix;
++    license = with licenses; [
++      mit
++      asl20
++    ];
++    platforms = platforms.unix;
+     maintainers = with maintainers; [ afh ];
+   };
+ }

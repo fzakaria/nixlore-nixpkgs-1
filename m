@@ -1,17 +1,15 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] libimobiledevice-drvs: update all with major rebuilds
-Date: Sun, 29 Sep 2024 15:56:38 +0000
-Message-ID: <342961.c2381407811@nixpkgs.nixlore.dev>
-In-Reply-To: <342961@nixpkgs.nixlore.dev>
-References: <342961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] seabios refactors
+Date: Sun, 29 Sep 2024 16:49:17 +0000
+Message-ID: <342692.r2335894113@nixpkgs.nixlore.dev>
+In-Reply-To: <342692@nixpkgs.nixlore.dev>
+References: <342692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342961#issuecomment-2381407811
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342692#pullrequestreview-2335894113
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-EDIT: This may be a red-herring.
-
-I've determined both `upower` and `power-profiles-daemon` are failing due to testing timeout. Disabling their testing suites respectively (as a temporary measure) allows me to successfully build. I will submit a temporary push that removes their testing respectively, so that I can run a `nixpkgs-review` and determine if this "fixes" things.
+Is the filename of the non-CSM build still `Csm16.bin`? I've sort of assumed that for #345324.

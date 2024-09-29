@@ -1,39 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] python3Packages.soundcloud-v2: 1.5.4 -> 1.6.0
-Date: Sun, 29 Sep 2024 16:51:33 +0000
-Message-ID: <345326.patch.f816ffe74add@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python3Packages.sounddevice: 0.4.7 -> 0.5.0
+Date: Sun, 29 Sep 2024 16:51:34 +0000
+Message-ID: <345326.patch.7dff3fd490db@nixpkgs.nixlore.dev>
 In-Reply-To: <345326@nixpkgs.nixlore.dev>
 References: <345326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/f816ffe74add15e6d73085f02c4866bff56615a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/7dff3fd490db7885b03ea3c103c07342e421c07e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/soundcloud-v2/default.nix | 4 ++--
+ pkgs/development/python-modules/sounddevice/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/soundcloud-v2/default.nix b/pkgs/development/python-modules/soundcloud-v2/default.nix
-index fa777afe1f41..6fd5c0b67494 100644
---- a/pkgs/development/python-modules/soundcloud-v2/default.nix
-+++ b/pkgs/development/python-modules/soundcloud-v2/default.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/development/python-modules/sounddevice/default.nix b/pkgs/development/python-modules/sounddevice/default.nix
+index a4140a8a7f8a..34255f9cf51e 100644
+--- a/pkgs/development/python-modules/sounddevice/default.nix
++++ b/pkgs/development/python-modules/sounddevice/default.nix
+@@ -12,13 +12,13 @@
  
  buildPythonPackage rec {
-   pname = "soundcloud-v2";
--  version = "1.5.4";
-+  version = "1.6.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
+   pname = "sounddevice";
+-  version = "0.4.7";
++  version = "0.5.0";
+   format = "setuptools";
+   disabled = isPy27;
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-cnM70Yz9xw3TPqGk8VYAag6u1nLjQS2kS7xRBJtFodU=";
-+    hash = "sha256-RiUTFGwP/J7HKcHGFvT3Kw3NM/gUeMZCB/Jl8HLngkM=";
+-    hash = "sha256-abOGgY1QotUYYH1LlzRC6NUkdgx81si4vgPYyY/EvOc=";
++    hash = "sha256-DelSd2VLPUA9nBXe08bO3zB+myfMnOe9mVookdDJVa8=";
    };
  
-   nativeBuildInputs = [ setuptools ];
+   propagatedBuildInputs = [

@@ -1,27 +1,29 @@
-From: "nbdd0121" <nbdd0121@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos-firewall-tool: add nftables support
-Date: Fri, 27 Sep 2024 22:32:57 +0000
-Message-ID: <324615.rc1779273067@nixpkgs.nixlore.dev>
-In-Reply-To: <324615.patch.cabbab19e218@nixpkgs.nixlore.dev>
-References: <324615@nixpkgs.nixlore.dev> <324615.patch.cabbab19e218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/miniflux: vendor & use upstream systemd service
+Date: Sun, 29 Sep 2024 23:38:19 +0000
+Message-ID: <325037.rc1780205438@nixpkgs.nixlore.dev>
+In-Reply-To: <325037.patch.ef039d09941e@nixpkgs.nixlore.dev>
+References: <325037@nixpkgs.nixlore.dev> <325037.patch.ef039d09941e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324615#discussion_r1779273067
-X-GitHub-Login: nbdd0121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325037#discussion_r1780205438
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-firewall-tool/package.nix b/pkgs/by-name/ni/nixos-firewall-tool/package.nix
-> @@ -1,15 +1,16 @@
-> [...]
->  writeShellApplication {
->    name = "nixos-firewall-tool";
-> +
->    text = builtins.readFile ./nixos-firewall-tool.sh;
-> -  runtimeInputs = [
-> -    iptables
-> -  ];
-> +  runtimeInputs = [ ({ inherit iptables nftables; }.${backend}) ];
+> diff --git a/nixos/modules/services/web-apps/miniflux.nix b/nixos/modules/services/web-apps/miniflux.nix
+> @@ -103,45 +105,27 @@ in
+>          ++ lib.optionals cfg.createDatabaseLocally [ "postgresql.service" "miniflux-dbsetup.service" ];
+>  
+>        serviceConfig = {
+> -        Type = "notify";
+> -        ExecStart = lib.getExe cfg.package;
+> +        ExecStart = [ "" (lib.getExe cfg.package) ];
+> +        EnvironmentFile = lib.optional (cfg.adminCredentialsFile != null) [ "" cfg.adminCredentialsFile ];
 
-Given that the firewall module have `cfg.package` added to the environment package. Maybe the `runtimeInputs` can be removed completely and rely on `iptables/nft` being in PATH?
+```suggestion
+        EnvironmentFile = lib.optionals (cfg.adminCredentialsFile != null) [ "" cfg.adminCredentialsFile ];
+```
+
+This should fix the tests.

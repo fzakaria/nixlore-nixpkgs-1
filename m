@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins: remove optional nvim-web-devicons dependency
-Date: Sun, 29 Sep 2024 15:49:00 +0000
-Message-ID: <345310.merged.1727624940@nixpkgs.nixlore.dev>
-In-Reply-To: <345310@nixpkgs.nixlore.dev>
-References: <345310@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_jdk_21_=E2=86=92_23?=
+Date: Sun, 29 Sep 2024 15:49:20 +0000
+Message-ID: <345220.c2381405645@nixpkgs.nixlore.dev>
+In-Reply-To: <345220@nixpkgs.nixlore.dev>
+References: <345220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345310
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345220#issuecomment-2381405645
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d70148c4d3ed710a0f1c12268aa391de92fbdb4.
+jdk23 was added in https://github.com/NixOS/nixpkgs/pull/344544 and is currently in staging
+
+Follow its progress to unstable with https://nixpk.gs/pr-tracker.html?pr=344544

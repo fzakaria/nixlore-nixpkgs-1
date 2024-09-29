@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slackdump: init at 2.5.11
-Date: Sun, 29 Sep 2024 01:38:49 +0000
-Message-ID: <343156.c2381054391@nixpkgs.nixlore.dev>
-In-Reply-To: <343156@nixpkgs.nixlore.dev>
-References: <343156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.datasalad: 0.2.1 -> 0.3.0
+Date: Sun, 29 Sep 2024 03:20:30 +0000
+Message-ID: <343521.c2381088604@nixpkgs.nixlore.dev>
+In-Reply-To: <343521@nixpkgs.nixlore.dev>
+References: <343521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343156#issuecomment-2381054391
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343521#issuecomment-2381088604
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/on-the-future-of-darwin-sdks-or-how-you-can-stop-worrying-and-put-the-sdk-in-build-inputs/50574/9
+There are no logs. The failures seem to be caused by dependencies.

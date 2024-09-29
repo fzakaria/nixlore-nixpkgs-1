@@ -1,62 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] python3Packages.vharfbuzz: 0.3.0 -> 0.3.1
-Date: Sun, 29 Sep 2024 16:52:49 +0000
-Message-ID: <345326.patch.cfdceb9df2a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] python3Packages.viewstate: 0.4.3 -> 0.6.0
+Date: Sun, 29 Sep 2024 16:52:50 +0000
+Message-ID: <345326.patch.1aeb12a6ef77@nixpkgs.nixlore.dev>
 In-Reply-To: <345326@nixpkgs.nixlore.dev>
 References: <345326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/cfdceb9df2a89857602ba03e82c59014ee804e22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/1aeb12a6ef777c1358215f3f89339d2045391c54
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/vharfbuzz/default.nix         | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/viewstate/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/vharfbuzz/default.nix b/pkgs/development/python-modules/vharfbuzz/default.nix
-index e822dacb633a..7b06fe7a8252 100644
---- a/pkgs/development/python-modules/vharfbuzz/default.nix
-+++ b/pkgs/development/python-modules/vharfbuzz/default.nix
-@@ -2,27 +2,35 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  setuptools,
-+  setuptools-scm,
-   fonttools,
-   uharfbuzz,
- }:
+diff --git a/pkgs/development/python-modules/viewstate/default.nix b/pkgs/development/python-modules/viewstate/default.nix
+index 27cb972bb780..d3824b2c36a3 100644
+--- a/pkgs/development/python-modules/viewstate/default.nix
++++ b/pkgs/development/python-modules/viewstate/default.nix
+@@ -8,15 +8,15 @@
  
  buildPythonPackage rec {
-   pname = "vharfbuzz";
--  version = "0.3.0";
--  format = "setuptools";
-+  version = "0.3.1";
-+  pyproject = true;
+   pname = "viewstate";
+-  version = "0.4.3";
++  version = "0.6.0";
+   format = "setuptools";
+   disabled = !isPy3k;
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-bBKmVvLuc/CtQF+TSri8ngglnj4QCh77FV+JHPzsFAI=";
-+    hash = "sha256-zFVw8Nxh7cRJNk/S7D3uiIGShBMiZ/JeuSdX4hN94kc=";
+   src = fetchFromGitHub {
+     owner = "yuvadm";
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "15s0n1lhkz0zwi33waqkkjipal3f7s45rxsj1bw89xpr4dj87qx5";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-cXT5niE3rNdqmNqnITWy9c9/MF0gZ6LU2i1uzfOzkUI=";
    };
  
--  propagatedBuildInputs = [
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-+  dependencies = [
-     fonttools
-     uharfbuzz
-   ];
- 
-   # Package has no tests.
-   doCheck = false;
-+
-   pythonImportsCheck = [ "vharfbuzz" ];
- 
-   meta = with lib; {
+   nativeCheckInputs = [ pytest ];

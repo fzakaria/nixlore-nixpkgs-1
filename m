@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] limine: set enableParallelBuilding true
-Date: Sun, 29 Sep 2024 12:37:11 +0000
-Message-ID: <345091.merged.1727613431@nixpkgs.nixlore.dev>
-In-Reply-To: <345091@nixpkgs.nixlore.dev>
-References: <345091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whitesur-kde: 2022-05-01-unstable-2024-09-10 -> 2022-05-01-unstable-2024-09-26
+Date: Sun, 29 Sep 2024 12:41:04 +0000
+Message-ID: <345080.r2335846388@nixpkgs.nixlore.dev>
+In-Reply-To: <345080@nixpkgs.nixlore.dev>
+References: <345080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345080#pullrequestreview-2335846388
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 909eb408655b94582fa1cf86a99abfa6360e2058.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

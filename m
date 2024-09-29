@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nrabulinski" <nrabulinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youki: fix cross compilation
-Date: Sun, 29 Sep 2024 17:10:02 +0000
-Message-ID: <345297.c2381429965@nixpkgs.nixlore.dev>
-In-Reply-To: <345297@nixpkgs.nixlore.dev>
-References: <345297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unnamed-sdvx-clone: init at 0.6.0
+Date: Sun, 29 Sep 2024 17:10:09 +0000
+Message-ID: <345325.rc1780090186@nixpkgs.nixlore.dev>
+In-Reply-To: <345325.rc1780087690@nixpkgs.nixlore.dev>
+References: <345325@nixpkgs.nixlore.dev> <345325.rc1780087690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345297#issuecomment-2381429965
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345325#discussion_r1780090186
+X-GitHub-Login: nrabulinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pkgsCross.aarch64-multiplatform.youki
+> diff --git a/pkgs/by-name/un/unnamed-sdvx-clone/package.nix b/pkgs/by-name/un/unnamed-sdvx-clone/package.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +  wrapperScript = writeShellScriptBin "usc-game-wrapped" ''
+> +    DATA_PATH=$HOME/.config/usc
+> +    mkdir -p $DATA_PATH
+> +
+> +    cp -r @out@/bin/audio $DATA_PATH
+> +    cp -r @out@/bin/fonts $DATA_PATH
+> +    cp -r @out@/bin/skins $DATA_PATH
+> +    cp -r @out@/bin/LightPlugins $DATA_PATH
+
+In general looking at the stuff you're copying over I don't like putting that in `CONFIG_HOME`, I'd rather they go into `${XDG_DATA_HOME:-$HOME/.local/share}/usc`

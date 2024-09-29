@@ -1,41 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] python3Packages.voip-utils: 0.1.0 -> 0.2.0
-Date: Sun, 29 Sep 2024 16:52:55 +0000
-Message-ID: <345326.patch.075e79115bd0@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] python3Packages.vowpalwabbit: 9.9.0 -> 9.10.0
+Date: Sun, 29 Sep 2024 16:52:56 +0000
+Message-ID: <345326.patch.d37ed2e53b9e@nixpkgs.nixlore.dev>
 In-Reply-To: <345326@nixpkgs.nixlore.dev>
 References: <345326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/075e79115bd0c9d5f5465685bfbf3578bbf6ce16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/d37ed2e53b9e15f75c5e5c9b1ef34435411541d0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant-libs/voip-utils/blob/refs/tags/0.2.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/voip-utils/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/vowpalwabbit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/voip-utils/default.nix b/pkgs/development/python-modules/voip-utils/default.nix
-index 1799598a2a6b..04e0eb2ede82 100644
---- a/pkgs/development/python-modules/voip-utils/default.nix
-+++ b/pkgs/development/python-modules/voip-utils/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/vowpalwabbit/default.nix b/pkgs/development/python-modules/vowpalwabbit/default.nix
+index 558d47529b68..5dbf58739c75 100644
+--- a/pkgs/development/python-modules/vowpalwabbit/default.nix
++++ b/pkgs/development/python-modules/vowpalwabbit/default.nix
+@@ -19,12 +19,12 @@
  
  buildPythonPackage rec {
-   pname = "voip-utils";
--  version = "0.1.0";
-+  version = "0.2.0";
-   pyproject = true;
+   pname = "vowpalwabbit";
+-  version = "9.9.0";
++  version = "9.10.0";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "home-assistant-libs";
-     repo = "voip-utils";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-PG4L6KphH9JIZO76cCN8eClFE2CneEIExlXS+x79k3U=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-/DBBTL+t0VQJL43HgXGdhMHMKr8uBEkJ7Mf7Xp1mwhU=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-YCg2EI4rhEMwcVEzx9ES8Z3CoCddeUFVk4lZ0nuQJUc=";
++    hash = "sha256-Yyqm3MlW6UL+bCufFfzWg9mBBQNhLxR+g++ZrQ6qM/E=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [ cmake ];

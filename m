@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloudPackages.whiteboard: init at 1.0.4; nextcloudPackages: update
-Date: Sun, 29 Sep 2024 09:37:57 +0000
-Message-ID: <342773.r2335808678@nixpkgs.nixlore.dev>
-In-Reply-To: <342773@nixpkgs.nixlore.dev>
-References: <342773@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Pyinstaller
+Date: Sun, 29 Sep 2024 10:43:12 +0000
+Message-ID: <342931.closed.1727606592@nixpkgs.nixlore.dev>
+In-Reply-To: <342931@nixpkgs.nixlore.dev>
+References: <342931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342773#pullrequestreview-2335808678
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342931
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two notes on the module. Everything else is looking good.
+Closed.

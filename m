@@ -1,34 +1,19 @@
-From: "K900" <me@0upti.me>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.nvidia_x11: symlink libglxserver_nvidia.so
-Date: Sun, 29 Sep 2024 15:58:43 +0000
-Message-ID: <345316.patch.10f9466add29@nixpkgs.nixlore.dev>
-In-Reply-To: <345316@nixpkgs.nixlore.dev>
-References: <345316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] envio: 0.5.1 -> 0.6.1
+Date: Sun, 29 Sep 2024 16:00:18 +0000
+Message-ID: <345311.c2381408818@nixpkgs.nixlore.dev>
+In-Reply-To: <345311@nixpkgs.nixlore.dev>
+References: <345311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345316/commits/10f9466add29432b2d6cc8a7c8d1232236a50a63
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345311#issuecomment-2381408818
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nvidia-x11/builder.sh | 5 +++++
- 1 file changed, 5 insertions(+)
+Result of `nixpkgs-review pr 345311` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/builder.sh b/pkgs/os-specific/linux/nvidia-x11/builder.sh
-index 79dd6c1e8c55..00f38b0a3042 100755
---- a/pkgs/os-specific/linux/nvidia-x11/builder.sh
-+++ b/pkgs/os-specific/linux/nvidia-x11/builder.sh
-@@ -207,6 +207,11 @@ installPhase() {
-           ln -s "$soname" "$libdir/$unversioned"
-         fi
-       fi
-+
-+      # FIXME: libglxserver_nvidia does not have a soname, but must still be symlinked
-+      if [[ "$unversioned" == "libglxserver_nvidia.so" ]]; then
-+        ln -s "$libbase" "$libdir/$unversioned"
-+      fi
-     done
- 
-     if [ -n "$bin" ]; then
+  1 package built:
+
+- envio

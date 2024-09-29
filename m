@@ -1,41 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python3Packages.typed-settings: 24.3.0 -> 24.5.0
-Date: Sun, 29 Sep 2024 16:52:22 +0000
-Message-ID: <345326.patch.4ebad554f5ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] python3Packages.typer: 0.12.3 -> 0.12.5
+Date: Sun, 29 Sep 2024 16:52:23 +0000
+Message-ID: <345326.patch.68a3e3c54d3d@nixpkgs.nixlore.dev>
 In-Reply-To: <345326@nixpkgs.nixlore.dev>
 References: <345326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/4ebad554f5eaadca3653f8b34e4e0d757e88fa74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/68a3e3c54d3df33c72c0d3e57b8487e216d0e335
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/sscherfke/typed-settings/-/blob/24.5.0/CHANGELOG.rst
+https://github.com/tiangolo/typer/releases/tag/0.12.5
 ---
- pkgs/development/python-modules/typed-settings/default.nix | 4 ++--
+ pkgs/development/python-modules/typer/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/typed-settings/default.nix b/pkgs/development/python-modules/typed-settings/default.nix
-index 4b3015922146..8e0428051c27 100644
---- a/pkgs/development/python-modules/typed-settings/default.nix
-+++ b/pkgs/development/python-modules/typed-settings/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/development/python-modules/typer/default.nix b/pkgs/development/python-modules/typer/default.nix
+index 74bb969473a7..18da08e71569 100644
+--- a/pkgs/development/python-modules/typer/default.nix
++++ b/pkgs/development/python-modules/typer/default.nix
+@@ -17,14 +17,14 @@
  
  buildPythonPackage rec {
-   pname = "typed-settings";
--  version = "24.3.0";
-+  version = "24.5.0";
-   pyproject = true;
+   pname = "typer";
+-  version = "0.12.3";
++  version = "0.12.5";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.7";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.6";
+ 
    src = fetchPypi {
-     pname = "typed_settings";
-     inherit version;
--    hash = "sha256-x1ojSSZNrKkBHKE9dWw7NzX/G6ggRYRIQ5MMahwL1Ps=";
-+    hash = "sha256-HCVwXiKrvAvPQXU5rD5wxflPBBcB+oqcWriJizdOMS8=";
+     inherit pname version;
+-    hash = "sha256-SecxMUgdgEKI72JZjZehzu8wWJBapTahE0+QiRujVII=";
++    hash = "sha256-9ZLwib7cyOwbl0El1khRApw7GvFF8ErKZNaUEPDJtyI=";
    };
  
-   build-system = [ hatchling ];
+   nativeBuildInputs = [ pdm-backend ];

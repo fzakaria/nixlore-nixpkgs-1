@@ -1,49 +1,77 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/postgresql: escape initdbArgs
-Date: Sun, 29 Sep 2024 18:49:14 +0000
-Message-ID: <345341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/postgresql: escape initdbArgs
+Date: Sun, 29 Sep 2024 18:49:15 +0000
+Message-ID: <345341.patch.11d1f8776c7b@nixpkgs.nixlore.dev>
+In-Reply-To: <345341@nixpkgs.nixlore.dev>
+References: <345341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345341/commits/11d1f8776c7b9e34b0e21516b2cdbf6c7a8a0e3c
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
 It doesn't look correct that this isn't the case already.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/release-notes/rl-2411.section.md | 2 ++
+ nixos/modules/services/databases/postgresql.md    | 4 ++--
+ nixos/modules/services/databases/postgresql.nix   | 3 ++-
+ 3 files changed, 6 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/345341
-base-commit: 73c16dcee745c143be088bc37609b4822c37b92a
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 6f2dd011eaf0..bce2805f74d4 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -569,6 +569,8 @@
+ 
+ - `restic` module now has an option for inhibiting system sleep while backups are running, defaulting to off (not inhibiting sleep), available as [`services.restic.backups.<name>.inhibitsSleep`](#opt-services.restic.backups._name_.inhibitsSleep).
+ 
++- The arguments from [](#opt-services.postgresql.initdbArgs) now get shell-escaped.
++
+ - Support for *runner registration tokens* has been [deprecated](https://gitlab.com/gitlab-org/gitlab/-/issues/380872)
+   in `gitlab-runner` 15.6 and is expected to be removed in `gitlab-runner` 18.0. Configuration of existing runners
+   should be changed to using *runner authentication tokens* by configuring
+diff --git a/nixos/modules/services/databases/postgresql.md b/nixos/modules/services/databases/postgresql.md
+index 0de1d82b4f03..5108f040e968 100644
+--- a/nixos/modules/services/databases/postgresql.md
++++ b/nixos/modules/services/databases/postgresql.md
+@@ -187,7 +187,7 @@ $ nix-instantiate --eval -A postgresql_13.psqlSchema
+ ```
+ For an upgrade, a script like this can be used to simplify the process:
+ ```nix
+-{ config, pkgs, ... }:
++{ config, lib, pkgs, ... }:
+ {
+   environment.systemPackages = [
+     (let
+@@ -211,7 +211,7 @@ For an upgrade, a script like this can be used to simplify the process:
+ 
+       install -d -m 0700 -o postgres -g postgres "$NEWDATA"
+       cd "$NEWDATA"
+-      sudo -u postgres $NEWBIN/initdb -D "$NEWDATA" ${builtins.concatStringsSep " " cfg.initdbArgs}
++      sudo -u postgres $NEWBIN/initdb -D "$NEWDATA" ${lib.escapeShellArgs cfg.initdbArgs}
+ 
+       sudo -u postgres $NEWBIN/pg_upgrade \
+         --old-datadir "$OLDDATA" --new-datadir "$NEWDATA" \
+diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+index 55b3dd282ec4..ceaccde813a0 100644
+--- a/nixos/modules/services/databases/postgresql.nix
++++ b/nixos/modules/services/databases/postgresql.nix
+@@ -7,6 +7,7 @@ let
+     concatStringsSep
+     const
+     elem
++    escapeShellArgs
+     filterAttrs
+     isString
+     literalExpression
+@@ -545,7 +546,7 @@ in
+               rm -f ${cfg.dataDir}/*.conf
+ 
+               # Initialise the database.
+-              initdb -U ${cfg.superUser} ${concatStringsSep " " cfg.initdbArgs}
++              initdb -U ${cfg.superUser} ${escapeShellArgs cfg.initdbArgs}
+ 
+               # See postStart!
+               touch "${cfg.dataDir}/.first_startup"

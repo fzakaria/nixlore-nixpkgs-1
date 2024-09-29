@@ -1,67 +1,36 @@
-From: "wxt" <3264117476@qq.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] libbde: 20221031 -> 20240502
-Date: Sun, 29 Sep 2024 11:04:56 +0000
-Message-ID: <345282.patch.f839f4a48023@nixpkgs.nixlore.dev>
-In-Reply-To: <345282@nixpkgs.nixlore.dev>
-References: <345282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.apprise: 1.8.1 -> 1.9.0
+Date: Sun, 29 Sep 2024 11:06:11 +0000
+Message-ID: <345278.c2381313796@nixpkgs.nixlore.dev>
+In-Reply-To: <345278@nixpkgs.nixlore.dev>
+References: <345278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345282/commits/f839f4a4802390065ee507d4f23487319b13837c
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345278#issuecomment-2381313796
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libbde/package.nix | 21 ++++++++++++---------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+Result of `nixpkgs-review pr 345278` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/li/libbde/package.nix b/pkgs/by-name/li/libbde/package.nix
-index 59ee5342e367..acbdb3e1aa30 100644
---- a/pkgs/by-name/li/libbde/package.nix
-+++ b/pkgs/by-name/li/libbde/package.nix
-@@ -1,22 +1,20 @@
- {
-   lib,
-   stdenv,
--  fetchFromGitHub,
-+  fetchurl,
-   fuse,
-   ncurses,
-   python3,
--  unstableGitUpdater,
-+  nix-update-script,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libbde";
--  version = "0-unstable-20221031";
-+  version = "20240502";
- 
--  src = fetchFromGitHub {
--    owner = "libyal";
--    repo = "libbde";
--    rev = "a7bf86d0907b84dfb551fdd3f6f548bd687fdcac";
--    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
-+  src = fetchurl {
-+    url = "https://github.com/libyal/libbde/releases/download/${finalAttrs.version}/libbde-alpha-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-La6rzBOfyBIXDn78vXb8GUt8jgQkzsqM38kRZ7t3Fp0=";
-   };
- 
-   buildInputs = [
-@@ -25,9 +23,14 @@ stdenv.mkDerivation (finalAttrs: {
-     python3
-   ];
- 
-+  preInstall = ''
-+    substituteInPlace pybde/Makefile \
-+      --replace-fail '$(LIBTOOL) $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=install' ' '
-+  '';
-+
-   configureFlags = [ "--enable-python" ];
- 
--  passthru.updateScript = unstableGitUpdater { };
-+  passthru.updateScript = nix-update-script { };
- 
-   meta = {
-     description = "Library to access the BitLocker Drive Encryption (BDE) format";
+  18 packages built:
+
+- apprise (python312Packages.apprise)
+- apprise.dist (python312Packages.apprise.dist)
+- borgmatic
+- borgmatic.dist
+- changedetection-io
+- changedetection-io.dist
+- healthchecks
+- home-assistant-component-tests.apprise
+- mealie
+- mealie.dist
+- moonraker
+- prometheus-borgmatic-exporter
+- prometheus-borgmatic-exporter.dist
+- python311Packages.apprise
+- python311Packages.apprise.dist
+- sabnzbd
+- unifi-protect-backup
+- unifi-protect-backup.dist

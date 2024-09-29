@@ -1,35 +1,58 @@
-From: "damccull" <damccull@users.noreply.github.com>
+From: "stephen-huan" <stephen-huan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Filebot: replace libmediainfo with working version
-Date: Sun, 29 Sep 2024 10:31:40 +0000
-Message-ID: <345071.rc1780010009@nixpkgs.nixlore.dev>
-In-Reply-To: <345071.rc1779491979@nixpkgs.nixlore.dev>
-References: <345071@nixpkgs.nixlore.dev> <345071.rc1779491979@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] signal-desktop: add apple emojis
+Date: Sun, 29 Sep 2024 10:32:11 +0000
+Message-ID: <345265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345071#discussion_r1780010009
-X-GitHub-Login: damccull
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345265
+X-GitHub-Login: stephen-huan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/filebot/package.nix b/pkgs/by-name/fi/filebot/package.nix
-> @@ -63,9 +70,25 @@ stdenv.mkDerivation (finalAttrs: {
->        --replace '$FILEBOT_HOME/data/.license' '$APP_DATA/.license' \
->        --replace '-jar "$FILEBOT_HOME/jar/filebot.jar"' '-Dcom.googlecode.lanterna.terminal.UnixTerminal.sttyCommand=${coreutils}/bin/stty -jar "$FILEBOT_HOME/jar/filebot.jar"'
->      wrapProgram $out/opt/filebot.sh \
-> -      --prefix PATH : ${lib.makeBinPath [ openjdk17 ]}
-> +      --prefix PATH : ${
-> +        lib.makeBinPath [
-> +          chromaprint
+## Description of changes
 
-> > Can you add a comment why these dependencies are needed?
-> 
-> These are dependencies the filebot author said are needed for all the features to work and be available.
-> 
-> I'm kind of new to nix lang so maybe I got things in the wrong places. I mostly have worked with flakes so far and I thought buildInputs is where runtime dependencies go, while nativeBuildInputs is where build and dev dependencies go.
-> 
-> Why they weren't in the path before I don't know. I might also have this wrong here because I can get zenity to spawn windows when manually in the nix shell but filebot still can't. I thought I was configuring it wrong though. Advice?
+Implement the flag proposed in https://github.com/NixOS/nixpkgs/pull/337161#issuecomment-2380874677, reverting the recent apple emoji changes.
 
-Further info on dependencies: p7zip and unrar are used by filebot to unarchive various distributions of media that may be archived, even with nested archives.
+I tried to avoid the combinatorial explosion of packages, but I couldn't get an overridable `apple-emoji` flag on `signal-desktop` to play well with `nix-update`, so I just followed the same recipe as the x86, aarch, beta variants.
 
-Chromaprint provides fpcalc tool, which is used to identify and catalogue music and music videos.
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- signal-desktop-apple-emoji
+- signal-desktop-beta-apple-emoji
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/345265
+base-commit: aae39856f5020c0b5ac80e5dea20508ce40a7e86

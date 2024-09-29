@@ -1,40 +1,27 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rhythmbox: use brasero-unwrapped instead of brasero
-Date: Sun, 29 Sep 2024 22:55:44 +0000
-Message-ID: <345381.patch.67a452c21843@nixpkgs.nixlore.dev>
-In-Reply-To: <345381@nixpkgs.nixlore.dev>
-References: <345381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] xen: nuke, move to by-name.
+Date: Sun, 29 Sep 2024 22:56:35 +0000
+Message-ID: <345192.rc1780197324@nixpkgs.nixlore.dev>
+In-Reply-To: <345192.rc1780195386@nixpkgs.nixlore.dev>
+References: <345192@nixpkgs.nixlore.dev> <345192.rc1780195386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345381/commits/67a452c21843cf7346d222d2ff74e1eeae3c5463
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345192#discussion_r1780197324
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/rhythmbox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/xen/default.nix b/pkgs/build-support/xen/default.nix
+> @@ -103,11 +107,22 @@ let
+> [...]
+>      latest
+> +    genericPatchList
+>      pkg
+>      ;
+>  
+>    # Mark versions older than minSupportedVersion as EOL.
+> -  minSupportedVersion = "4.17";
+> +  minSupportedVersion = "4.16";
 
-diff --git a/pkgs/applications/audio/rhythmbox/default.nix b/pkgs/applications/audio/rhythmbox/default.nix
-index f09a663454b9..eb4d9629fbb8 100644
---- a/pkgs/applications/audio/rhythmbox/default.nix
-+++ b/pkgs/applications/audio/rhythmbox/default.nix
-@@ -21,7 +21,7 @@
- , libgpod
- , libmtp
- , lirc
--, brasero
-+, brasero-unwrapped # libdvdcss is not needed for rhythmbox
- , grilo
- , tdb
- , json-glib
-@@ -69,7 +69,7 @@ stdenv.mkDerivation rec {
-     libgpod
-     libmtp
-     lirc
--    brasero
-+    brasero-unwrapped
-     grilo
- 
-     python3.pkgs.pygobject3
+I'd rather keep it at the upstream value. My reasoning is that people maintaining their own downstream Xen derivations might want to use the generic builder to build a 4.16 or 4.17 Xen, and since the updateScript that depended on grepping the value no longer exists, we have no reason to restrict the builder arbitrarily.

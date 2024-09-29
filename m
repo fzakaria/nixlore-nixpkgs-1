@@ -1,37 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] python3Packages.types-setuptools: 70.0.0.20240524 -> 70.3.0.20240710
-Date: Sun, 29 Sep 2024 16:52:34 +0000
-Message-ID: <345326.patch.e656df91b082@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] python3Packages.typical: 2.8.1 -> 2.9.0
+Date: Sun, 29 Sep 2024 16:52:35 +0000
+Message-ID: <345326.patch.d86a199d37d3@nixpkgs.nixlore.dev>
 In-Reply-To: <345326@nixpkgs.nixlore.dev>
 References: <345326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/e656df91b0829e7b5e2dd53e63cc1a98b0a8b519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/d86a199d37d3f554c6b654199d4a2cf6cc1d560a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/seandstewart/typical/releases/tag/v2.9.0
 ---
- pkgs/development/python-modules/types-setuptools/default.nix | 4 ++--
+ pkgs/development/python-modules/typical/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/types-setuptools/default.nix b/pkgs/development/python-modules/types-setuptools/default.nix
-index 0c5bcbbb5c48..92ca958d310f 100644
---- a/pkgs/development/python-modules/types-setuptools/default.nix
-+++ b/pkgs/development/python-modules/types-setuptools/default.nix
-@@ -7,12 +7,12 @@
+diff --git a/pkgs/development/python-modules/typical/default.nix b/pkgs/development/python-modules/typical/default.nix
+index 357bb8d1094a..d222c05650dd 100644
+--- a/pkgs/development/python-modules/typical/default.nix
++++ b/pkgs/development/python-modules/typical/default.nix
+@@ -18,7 +18,7 @@
  
  buildPythonPackage rec {
-   pname = "types-setuptools";
--  version = "70.0.0.20240524";
-+  version = "70.3.0.20240710";
+   pname = "typical";
+-  version = "2.8.1";
++  version = "2.9.0";
    pyproject = true;
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-4x/ue50V71OYBSZXmsYImzrlGgBaKBrPlxeOkKxxr/Y=";
-+    hash = "sha256-hCy/OZgS0rZQQsnW/zURO78oLe44eUd5qh+U5Ze6/DU=";
+   disabled = pythonOlder "3.10";
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "seandstewart";
+     repo = "typical";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-2t9Jhdy9NmYBNzdtjjgUnoK2RDEUsAvDkYMcBRzEcmI=";
++    hash = "sha256-RS4hJ7NufClroRPRO3EyHwDaMgg0s0F7D/mqcBr8O18=";
    };
  
-   nativeBuildInputs = [ setuptools ];
+   pythonRelaxDeps = [ "pendulum" ];

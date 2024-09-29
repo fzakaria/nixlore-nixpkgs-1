@@ -1,15 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim: make the derivation more composable
-Date: Sun, 29 Sep 2024 21:55:56 +0000
-Message-ID: <344541.r2336022686@nixpkgs.nixlore.dev>
-In-Reply-To: <344541@nixpkgs.nixlore.dev>
-References: <344541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.prettytable: 3.10.1 -> 3.11.0
+Date: Sun, 29 Sep 2024 22:11:46 +0000
+Message-ID: <344067.c2381629394@nixpkgs.nixlore.dev>
+In-Reply-To: <344067@nixpkgs.nixlore.dev>
+References: <344067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344541#pullrequestreview-2336022686
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344067#issuecomment-2381629394
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(comments and questions only)
+Part of #345326

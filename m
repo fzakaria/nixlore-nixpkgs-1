@@ -1,28 +1,25 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scarab: Add test
-Date: Sun, 29 Sep 2024 07:26:07 +0000
-Message-ID: <345209.c2381190493@nixpkgs.nixlore.dev>
-In-Reply-To: <345209@nixpkgs.nixlore.dev>
-References: <345209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/javascript: fix example usage of yarn hooks
+Date: Sun, 29 Sep 2024 07:32:17 +0000
+Message-ID: <345201.rc1779961926@nixpkgs.nixlore.dev>
+In-Reply-To: <345201.rc1779815252@nixpkgs.nixlore.dev>
+References: <345201@nixpkgs.nixlore.dev> <345201.rc1779815252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345209#issuecomment-2381190493
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345201#discussion_r1779961926
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ngl I'm not too familiar with nix test conventions haha, I'll check later more 
+> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
+> @@ -541,7 +541,7 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    yarnOfflineCache = fetchYarnDeps {
+>      yarnLock = finalAttrs.src + "/yarn.lock";
+> -    hash = "sha256-mo8urQaWIHu33+r0Y7mL9mJ/aSe/5CihuIetTeDHEUQ=";
+> +    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
 
-Are we now sorting arguments alphabetically? I thought we sorted them by first usage... I have no idea where this convention is defined though.
+> Maybe this should be different from `src.hash`? or not changed.
 
-We should probably set
-```nix
-projectFile = "Scarab/Scarab.csproj";
-testProjectFile = "Scarab.Tests/Scarab.Tests.csproj";
-```
-to stop including the unit tests in the release build and also set
-```nix
-doCheck = true;
-``` 
-to actually run the unit tests, in a separate commit.
+It doesn't matter that much :)

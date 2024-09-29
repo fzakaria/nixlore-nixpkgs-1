@@ -1,12 +1,12 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] fix: use pyproject.toml specified version for dooit's textual
-Date: Sun, 29 Sep 2024 04:09:18 +0000
-Message-ID: <344344.rc1779902055@nixpkgs.nixlore.dev>
-In-Reply-To: <344344.patch.7b14260daacb@nixpkgs.nixlore.dev>
-References: <344344@nixpkgs.nixlore.dev> <344344.patch.7b14260daacb@nixpkgs.nixlore.dev>
+Date: Sun, 29 Sep 2024 04:10:24 +0000
+Message-ID: <344344.rc1779902238@nixpkgs.nixlore.dev>
+In-Reply-To: <344344.rc1779902055@nixpkgs.nixlore.dev>
+References: <344344@nixpkgs.nixlore.dev> <344344.rc1779902055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344344#discussion_r1779902055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344344#discussion_r1779902238
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,20 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      };
 > +    }))
 
-```suggestion
- (textual.overridePythonAttrs (oldAttrs: {
-      version = "0.47.1";
-      src = fetchFromGitHub {
-        owner = "Textualize";
-        repo = "textual";
-        rev = "refs/tags/v0.47.1";
-        hash = "sha256-RFaZKQ+0o6ZvfZxx95a1FjSHVJ0VOIAfzkdxYQXYBKU=";
-      };
-      disabledTests = [
-        "test_tracked_slugs"
-        "test_textual_env_var"
-        "test_register_language"
-        "test_register_language_existing_language"
-      ];
-    }))
-```
+This at least gets it building. But, the contents of the tests failing seemed like it would indicate another issue going on. Try this and see if it fixes the issue you were seeing.

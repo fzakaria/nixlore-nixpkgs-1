@@ -1,40 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] python3Packages.sphinx-automodapi: 0.17.0 -> 0.18.0
-Date: Sun, 29 Sep 2024 16:51:41 +0000
-Message-ID: <345326.patch.2d31bdc4010e@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] python3Packages.sphinx-mdinclude: 0.6.1 -> 0.6.2
+Date: Sun, 29 Sep 2024 16:51:42 +0000
+Message-ID: <345326.patch.a5f672080b17@nixpkgs.nixlore.dev>
 In-Reply-To: <345326@nixpkgs.nixlore.dev>
 References: <345326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/2d31bdc4010e872899c307471b686bebf5ec433e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/a5f672080b17eebe451f15a30416c46f2b0a211d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/omnilib/sphinx-mdinclude/blob/v0.6.2/CHANGELOG.md
 ---
- pkgs/development/python-modules/sphinx-automodapi/default.nix | 4 ++--
+ pkgs/development/python-modules/sphinx-mdinclude/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinx-automodapi/default.nix b/pkgs/development/python-modules/sphinx-automodapi/default.nix
-index 371be354dc70..2c3b0820b552 100644
---- a/pkgs/development/python-modules/sphinx-automodapi/default.nix
-+++ b/pkgs/development/python-modules/sphinx-automodapi/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/sphinx-mdinclude/default.nix b/pkgs/development/python-modules/sphinx-mdinclude/default.nix
+index f938f267eb65..be98accba181 100644
+--- a/pkgs/development/python-modules/sphinx-mdinclude/default.nix
++++ b/pkgs/development/python-modules/sphinx-mdinclude/default.nix
+@@ -17,13 +17,13 @@
  
  buildPythonPackage rec {
-   pname = "sphinx-automodapi";
--  version = "0.17.0";
-+  version = "0.18.0";
-   pyproject = true;
-   disabled = pythonOlder "3.7";
+   pname = "sphinx-mdinclude";
+-  version = "0.6.1";
++  version = "0.6.2";
+   format = "pyproject";
  
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "astropy";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Suu81pWUIwIgp/iTaYambuYRTkC7njP6n5RWZscugnk=";
-+    hash = "sha256-YTaoGBYQvuUbMYe4FKmtgxcAxeesU/ruVXPOjZXGLGU=";
-     leaveDotGit = true;
+   src = fetchPypi {
+     pname = "sphinx_mdinclude";
+     inherit version;
+-    hash = "sha256-7OPYEuLVWbTn5H9ntqh7Dipom2svURR5XI7Uf/s5wWk=";
++    hash = "sha256-RHRi6Cy4vmFASiIEIn+SB2nrkj0vV2COMyXzu4goa0w=";
    };
  
+   nativeBuildInputs = [ flit-core ];

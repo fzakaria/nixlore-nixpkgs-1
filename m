@@ -1,22 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xdg/icons: add `fallbackThemes` option
-Date: Sun, 29 Sep 2024 12:30:30 +0000
-Message-ID: <345057.rc1780033489@nixpkgs.nixlore.dev>
-In-Reply-To: <345057.rc1779451852@nixpkgs.nixlore.dev>
-References: <345057@nixpkgs.nixlore.dev> <345057.rc1779451852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-mongodb-exporter: 0.41.0 -> 0.41.1
+Date: Sun, 29 Sep 2024 12:35:45 +0000
+Message-ID: <345099.r2335845223@nixpkgs.nixlore.dev>
+In-Reply-To: <345099@nixpkgs.nixlore.dev>
+References: <345099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345057#discussion_r1780033489
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345099#pullrequestreview-2335845223
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktop-managers/plasma6.nix b/nixos/modules/services/desktop-managers/plasma6.nix
-> @@ -245,6 +245,7 @@ in {
->      systemd.services."drkonqi-coredump-processor@".wantedBy = ["systemd-coredump@.service"];
->  
->      xdg.icons.enable = true;
-> +    xdg.icons.fallbackThemes = ["breeze" "Breeze_Light"];
+Approved.
 
-`kdePackages.breeze`
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

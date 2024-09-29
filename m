@@ -1,19 +1,35 @@
-From: "mariunaise" <mariunaise@users.noreply.github.com>
+From: "Marius Drechsler" <m.drechsler02@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.maintainers: add mariunaise to maintainer list
-Date: Sun, 29 Sep 2024 18:59:49 +0000
-Message-ID: <345345@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.maintainers: add mariunaise to maintainer list
+Date: Sun, 29 Sep 2024 18:59:50 +0000
+Message-ID: <345345.patch.fdeb8a32d553@nixpkgs.nixlore.dev>
+In-Reply-To: <345345@nixpkgs.nixlore.dev>
+References: <345345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345345/commits/fdeb8a32d55326aefe650b7dc6270ce8481c4e34
 X-GitHub-Login: mariunaise
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This change would add information to the maintainer list
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/345345
-base-commit: 73c16dcee745c143be088bc37609b4822c37b92a
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5c51a0805dfd..6b780c90a697 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12916,6 +12916,12 @@
+     github = "marijanp";
+     githubId = 13599169;
+   };
++  mariunaise = {
++    name = "Marius Drechsler";
++    email = "marius@nixfunktioniert.de";
++    github = "mariunaise";
++    githubId = 120025370;
++  };
+   marius851000 = {
+     email = "mariusdavid@laposte.net";
+     name = "Marius David";

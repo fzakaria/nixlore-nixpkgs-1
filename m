@@ -1,17 +1,107 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] xen: nuke, move to by-name.
-Date: Sun, 29 Sep 2024 22:47:23 +0000
-Message-ID: <345192.c2381639499@nixpkgs.nixlore.dev>
-In-Reply-To: <345192@nixpkgs.nixlore.dev>
-References: <345192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.arviz: 0.19.0 -> 0.20.0
+Date: Sun, 29 Sep 2024 22:49:03 +0000
+Message-ID: <345371.c2381639868@nixpkgs.nixlore.dev>
+In-Reply-To: <345371@nixpkgs.nixlore.dev>
+References: <345371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345192#issuecomment-2381639499
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345371#issuecomment-2381639868
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Got an OCaml-related build failure with 4.18. Looks like we'll still have to pin it after all.
+## `nixpkgs-review` result
 
-We can only pin 4.18 and keep building 4.19 with latest ocaml?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 345371`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python311Packages.bambi
+- python311Packages.bambi.dist
+
+  :white_check_mark: 12 packages built:
+
+- python311Packages.arviz
+- python311Packages.arviz.dist
+- python311Packages.corner
+- python311Packages.corner.dist
+- python311Packages.flowmc
+- python311Packages.flowmc.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.corner
+- python312Packages.corner.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python311Packages.bambi
+- python311Packages.bambi.dist
+
+  :white_check_mark: 10 packages built:
+
+- python311Packages.arviz
+- python311Packages.arviz.dist
+- python311Packages.corner
+- python311Packages.corner.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.corner
+- python312Packages.corner.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.arviz
+- python311Packages.arviz.dist
+- python311Packages.corner
+- python311Packages.corner.dist
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.corner
+- python312Packages.corner.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python311Packages.flowmc
+- python311Packages.flowmc.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.arviz
+- python311Packages.arviz.dist
+- python311Packages.corner
+- python311Packages.corner.dist
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.corner
+- python312Packages.corner.dist

@@ -1,75 +1,49 @@
-From: "stephen-huan" <stephen-huan@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] signal-desktop: add apple emojis
-Date: Sun, 29 Sep 2024 21:48:04 +0000
-Message-ID: <345265.rc1780186562@nixpkgs.nixlore.dev>
-In-Reply-To: <345265.rc1780086390@nixpkgs.nixlore.dev>
-References: <345265@nixpkgs.nixlore.dev> <345265.rc1780086390@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.arviz: 0.19.0 -> 0.20.0
+Date: Sun, 29 Sep 2024 21:57:27 +0000
+Message-ID: <345371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345265#discussion_r1780186562
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345371
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -12306,7 +12306,8 @@ with pkgs;
->  
->    signal-cli = callPackage ../applications/networking/instant-messengers/signal-cli { };
->  
-> -  inherit (callPackage ../applications/networking/instant-messengers/signal-desktop {}) signal-desktop signal-desktop-beta;
-> +  inherit (callPackage ../applications/networking/instant-messengers/signal-desktop {})
-> +    signal-desktop signal-desktop-beta signal-desktop-apple-emoji signal-desktop-beta-apple-emoji;
+## Description of changes
 
-If I use
+Changelog: https://github.com/arviz-devs/arviz/blob/v0.20.0/CHANGELOG.md
 
-```nix
-  inherit (callPackage ../applications/networking/instant-messengers/signal-desktop {}) signal-desktop signal-desktop-beta;
+## Things done
 
-  signal-desktop-apple-emoji = signal-desktop.override { apple-emoji = true; };
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  signal-desktop-beta-apple-emoji = signal-desktop-beta.override { apple-emoji = true; };
-```
+---
 
-I get the error
+Add a :+1: [reaction] to [pull requests you find important].
 
-```nix
-error:
-       … while calling a functor (an attribute set with a '__functor' attribute)
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-         at /nix/store/l0idbmripjzp8374jwyap7l85viwci4r-source/pkgs/top-level/all-packages.nix:12311:32:
-
-        12310|
-        12311|   signal-desktop-apple-emoji = signal-desktop.override { apple-emoji = true; };
-             |                                ^
-        12312|
-
-       … while calling a functor (an attribute set with a '__functor' attribute)
-
-         at /nix/store/l0idbmripjzp8374jwyap7l85viwci4r-source/lib/customisation.nix:144:43:
-
-          143|       # Re-call the function but with different arguments
-          144|       overrideArgs = mirrorArgs (newArgs: makeOverridable f (overrideWith newArgs));
-             |                                           ^
-          145|       # Change the result of the function call by applying g to it
-
-       (stack trace truncated; use '--show-trace' to show the full trace)
-
-       error: function 'anonymous lambda' called with unexpected argument 'apple-emoji'
-
-       at /nix/store/l0idbmripjzp8374jwyap7l85viwci4r-source/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix:1:1:
-
-            1| { callPackage }:
-             | ^
-            2| callPackage ./generic.nix { } rec {
-```
-
-I think it's because there's two layers of `callPackage` indirection: first, `signal-desktop/default.nix` runs `callPackage ./signal-desktop.nix { };`, and then  `signal-desktop.nix` runs `callPackage ./generic.nix { }`. The inner function in `generic.nix` is the one that needs to be overridden, but `.override` seems to see only the outer function (whose only argument is `callPackage`). Not sure if there's a way around this.
-
-https://github.com/NixOS/nixpkgs/blob/fbca5e745367ae7632731639de5c21f29c8744ed/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix#L3-L7
-
-https://github.com/NixOS/nixpkgs/blob/fbca5e745367ae7632731639de5c21f29c8744ed/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix#L1-L8
-
-https://github.com/NixOS/nixpkgs/blob/fbca5e745367ae7632731639de5c21f29c8744ed/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix#L55-L60
-
-I can't just add the `apple-emoji` flag to `signal-desktop.nix` because I can't get `nix-update` to update two hashes in the same file, since `nix-update` only takes an attribute, and not an arbitrary nix expression (if I could ask it to update `signal-desktop.override { apple-emoji = true; }`, then that might work).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/345371
+base-commit: cde20f04d518eadde607aa8795dec4407796642f

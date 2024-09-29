@@ -1,12 +1,12 @@
 From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.xen: init at 4.19.0
-Date: Sun, 29 Sep 2024 01:40:03 +0000
-Message-ID: <345171.c2381054819@nixpkgs.nixlore.dev>
+Date: Sun, 29 Sep 2024 01:49:20 +0000
+Message-ID: <345171.c2381058116@nixpkgs.nixlore.dev>
 In-Reply-To: <345171@nixpkgs.nixlore.dev>
 References: <345171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345171#issuecomment-2381054819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345171#issuecomment-2381058116
 X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,7 @@ Result of `nixpkgs-review pr 345171` run on x86_64-linux [1](https://github.com/
 
 - qubes-core-vchan-xen
 
-  67 packages failed to build:
+  89 packages built:
 
 - appvm
 - collectd
@@ -51,13 +51,29 @@ Result of `nixpkgs-review pr 345171` run on x86_64-linux [1](https://github.com/
 - python311Packages.guestfs.dist
 - python311Packages.libvirt
 - python311Packages.libvirt.dist
+- python311Packages.xen
+- python311Packages.xen.boot
+- python311Packages.xen.dev
+- python311Packages.xen.doc
+- python311Packages.xen.man
 - python312Packages.guestfs
 - python312Packages.guestfs.dist
 - python312Packages.libvirt
 - python312Packages.libvirt.dist
+- xen-slim (python312Packages.xen)
+- xen-slim.boot (python312Packages.xen.boot)
+- xen-slim.dev (python312Packages.xen.dev)
+- xen-slim.doc (python312Packages.xen.doc)
+- xen-slim.man (python312Packages.xen.man)
+- qemu_xen
+- qemu_xen.debug
+- qemu_xen.ga
 - qemu_xen_4_17
 - qemu_xen_4_17.debug
 - qemu_xen_4_17.ga
+- qemu_xen_4_18
+- qemu_xen_4_18.debug
+- qemu_xen_4_18.ga
 - rubyPackages.ruby-libvirt
 - rubyPackages_3_1.ruby-libvirt
 - rubyPackages_3_2.ruby-libvirt
@@ -68,6 +84,7 @@ Result of `nixpkgs-review pr 345171` run on x86_64-linux [1](https://github.com/
 - virt-top
 - virt-viewer
 - xen
+- xen-guest-agent
 - xen.boot
 - xen.dev
 - xen.doc
@@ -83,34 +100,12 @@ Result of `nixpkgs-review pr 345171` run on x86_64-linux [1](https://github.com/
 - xenPackages.xen_4_17.doc
 - xenPackages.xen_4_17.man
 - xenPackages.xen_4_18
-- xenPackages.xen_4_18.boot
-- xenPackages.xen_4_18.dev
-- xenPackages.xen_4_18.doc
-- xenPackages.xen_4_18.man
-
-  22 packages built:
-
-- python311Packages.xen
-- python311Packages.xen.boot
-- python311Packages.xen.dev
-- python311Packages.xen.doc
-- python311Packages.xen.man
-- xen-slim (python312Packages.xen)
-- xen-slim.boot (python312Packages.xen.boot)
-- xen-slim.dev (python312Packages.xen.dev)
-- xen-slim.doc (python312Packages.xen.doc)
-- xen-slim.man (python312Packages.xen.man)
-- qemu_xen
-- qemu_xen.debug
-- qemu_xen.ga
-- qemu_xen_4_18
-- qemu_xen_4_18.debug
-- qemu_xen_4_18.ga
-- xen-guest-agent
 - xenPackages.xen_4_18-slim
 - xenPackages.xen_4_18-slim.boot
 - xenPackages.xen_4_18-slim.dev
 - xenPackages.xen_4_18-slim.doc
 - xenPackages.xen_4_18-slim.man
-
-...forgot about overrides in xen/packages.nix
+- xenPackages.xen_4_18.boot
+- xenPackages.xen_4_18.dev
+- xenPackages.xen_4_18.doc
+- xenPackages.xen_4_18.man

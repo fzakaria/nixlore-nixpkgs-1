@@ -1,27 +1,15 @@
-From: "Sakooooo" <Sakooooo@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unnamed-sdvx-clone: init at 0.6.0
-Date: Sun, 29 Sep 2024 17:06:53 +0000
-Message-ID: <345325.rc1780089468@nixpkgs.nixlore.dev>
-In-Reply-To: <345325.rc1780087690@nixpkgs.nixlore.dev>
-References: <345325@nixpkgs.nixlore.dev> <345325.rc1780087690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youki: fix cross compilation
+Date: Sun, 29 Sep 2024 17:07:16 +0000
+Message-ID: <345297.c2381429104@nixpkgs.nixlore.dev>
+In-Reply-To: <345297@nixpkgs.nixlore.dev>
+References: <345297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345325#discussion_r1780089468
-X-GitHub-Login: Sakooooo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345297#issuecomment-2381429104
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/un/unnamed-sdvx-clone/package.nix b/pkgs/by-name/un/unnamed-sdvx-clone/package.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +  wrapperScript = writeShellScriptBin "usc-game-wrapped" ''
-> +    DATA_PATH=$HOME/.config/usc
-> +    mkdir -p $DATA_PATH
-> +
-> +    cp -r @out@/bin/audio $DATA_PATH
-> +    cp -r @out@/bin/fonts $DATA_PATH
-> +    cp -r @out@/bin/skins $DATA_PATH
-> +    cp -r @out@/bin/LightPlugins $DATA_PATH
-
-usually just required for first run as the game by default looks for those files that are usually bundled with the binary then its usually just supposed to stay there unmodified but maybe ill do that
+`youki` depends on `nc`, which runs `getconf` at build time: https://github.com/XuShaohua/nc/blob/2e358d81fe58f3913d438308986865d7754f960c/build.rs#L11. The `getconf` binary already in PATH (which is shouldn't be in, this is another problem) is from host platform glibc thus we need to explicitly add one from build platform.

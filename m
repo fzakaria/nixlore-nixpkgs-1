@@ -1,29 +1,27 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "kraanzu" <kraanzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] inputplumber: init at 0.39.2
-Date: Sun, 29 Sep 2024 04:41:26 +0000
-Message-ID: <344346.rc1779906346@nixpkgs.nixlore.dev>
-In-Reply-To: <344346.patch.11d10df01add@nixpkgs.nixlore.dev>
-References: <344346@nixpkgs.nixlore.dev> <344346.patch.11d10df01add@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fix: use pyproject.toml specified version for dooit's textual
+Date: Sun, 29 Sep 2024 04:42:06 +0000
+Message-ID: <344344.rc1779906381@nixpkgs.nixlore.dev>
+In-Reply-To: <344344.rc1779902055@nixpkgs.nixlore.dev>
+References: <344344@nixpkgs.nixlore.dev> <344344.rc1779902055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344346#discussion_r1779906346
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344344#discussion_r1779906381
+X-GitHub-Login: kraanzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/inputplumber/package.nix b/pkgs/by-name/in/inputplumber/package.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/pkgs/by-name/do/dooit/package.nix b/pkgs/by-name/do/dooit/package.nix
+> @@ -33,7 +34,14 @@ python3.pkgs.buildPythonApplication rec {
 > [...]
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "inputplumber";
-> +  version = "0.35.2";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "ShadowBlip";
-> +    repo = "InputPlumber";
-> +    rev = "v${version}";
+> +    (python3.pkgs.textual.overrideAttrs (oldAttrs: rec {
+> +      version = "0.47.0";
+> +      src = fetchPypi {
+> +        pname = "textual";
+> +        version = "0.47.0";
+> +        sha256 = "sha256-YTkSBBqoc55O9yi7KYttAPK/4/5SisZLwMzAb0/2VuA=";
+> +      };
+> +    }))
 
-```suggestion
-    rev = "refs/tags/v${version}";
-```
+Yes I checked it now. Its failing for some reason, it was working fine a few days ago. idk. Im new to nix myself so maybe I didn't understand something but thank you, I'll test again

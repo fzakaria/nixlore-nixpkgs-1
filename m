@@ -1,48 +1,98 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "zimward" <96021122+zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] quickwit: fix compilation with rust 1.80
-Date: Sun, 29 Sep 2024 03:03:08 +0000
-Message-ID: <345219@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] quickwit: fix compilation with rust 1.80
+Date: Sun, 29 Sep 2024 03:03:09 +0000
+Message-ID: <345219.patch.d1f806d5d892@nixpkgs.nixlore.dev>
+In-Reply-To: <345219@nixpkgs.nixlore.dev>
+References: <345219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345219/commits/d1f806d5d892cf54304993c67009fd1cb0ec475c
 X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-`Cargo.lock` has been patched to update the `time` crate and its dependencies to version `0.3.36` to fix the failing build with rust 1.80 (#332957).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/search/quickwit/Cargo.lock       |  8 +++---
+ pkgs/servers/search/quickwit/default.nix      |  4 +++
+ .../quickwit/update-time-for-rust-1.80.patch  | 28 +++++++++++++++++++
+ 3 files changed, 36 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/servers/search/quickwit/update-time-for-rust-1.80.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/345219
-base-commit: 3a6faa876e1e28b60e196a761850ff4dde5c8371
+diff --git a/pkgs/servers/search/quickwit/Cargo.lock b/pkgs/servers/search/quickwit/Cargo.lock
+index db5e22e698f2..6d48db37fa12 100644
+--- a/pkgs/servers/search/quickwit/Cargo.lock
++++ b/pkgs/servers/search/quickwit/Cargo.lock
+@@ -8225,9 +8225,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "time"
+-version = "0.3.34"
++version = "0.3.36"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c8248b6521bb14bc45b4067159b9b6ad792e2d6d754d6c41fb50e29fefe38749"
++checksum = "5dfd88e563464686c916c7e46e623e520ddc6d79fa6641390f2e3fa86e83e885"
+ dependencies = [
+  "deranged",
+  "itoa",
+@@ -8258,9 +8258,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "time-macros"
+-version = "0.2.17"
++version = "0.2.18"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7ba3a3ef41e6672a2f0f001392bb5dcd3ff0a9992d618ca761a11c3121547774"
++checksum = "3f252a68540fde3a3877aeea552b832b40ab9a69e318efd078774a01ddee1ccf"
+ dependencies = [
+  "num-conv",
+  "time-core",
+diff --git a/pkgs/servers/search/quickwit/default.nix b/pkgs/servers/search/quickwit/default.nix
+index ccc32cb90056..60a18dc4f834 100644
+--- a/pkgs/servers/search/quickwit/default.nix
++++ b/pkgs/servers/search/quickwit/default.nix
+@@ -96,6 +96,10 @@ rustPlatform.buildRustPackage rec {
+     };
+   };
+ 
++  cargoPatches =[
++    ./update-time-for-rust-1.80.patch
++  ];
++
+   CARGO_PROFILE_RELEASE_LTO = "fat";
+   CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "1";
+ 
+diff --git a/pkgs/servers/search/quickwit/update-time-for-rust-1.80.patch b/pkgs/servers/search/quickwit/update-time-for-rust-1.80.patch
+new file mode 100644
+index 000000000000..225bf7f8a1c0
+--- /dev/null
++++ b/pkgs/servers/search/quickwit/update-time-for-rust-1.80.patch
+@@ -0,0 +1,28 @@
++diff --git a/Cargo.lock b/Cargo.lock
++index db5e22e6..6d48db37 100644
++--- a/Cargo.lock
+++++ b/Cargo.lock
++@@ -8225,9 +8225,9 @@ dependencies = [
++ 
++ [[package]]
++ name = "time"
++-version = "0.3.34"
+++version = "0.3.36"
++ source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "c8248b6521bb14bc45b4067159b9b6ad792e2d6d754d6c41fb50e29fefe38749"
+++checksum = "5dfd88e563464686c916c7e46e623e520ddc6d79fa6641390f2e3fa86e83e885"
++ dependencies = [
++  "deranged",
++  "itoa",
++@@ -8258,9 +8258,9 @@ dependencies = [
++ 
++ [[package]]
++ name = "time-macros"
++-version = "0.2.17"
+++version = "0.2.18"
++ source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "7ba3a3ef41e6672a2f0f001392bb5dcd3ff0a9992d618ca761a11c3121547774"
+++checksum = "3f252a68540fde3a3877aeea552b832b40ab9a69e318efd078774a01ddee1ccf"
++ dependencies = [
++  "num-conv",
++  "time-core",

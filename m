@@ -1,26 +1,24 @@
-From: "nvmd" <nvmd@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us-6.2.0.1855 fails to display "Schedule" window and sidebar stuck "Loading sidebar"
-Date: Sun, 29 Sep 2024 01:07:46 +0000
-Message-ID: <344931.c2381045335@nixpkgs.nixlore.dev>
-In-Reply-To: <344931@nixpkgs.nixlore.dev>
-References: <344931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.albucore: 0.0.15 -> 0.0.17
+Date: Sun, 29 Sep 2024 01:39:39 +0000
+Message-ID: <344765.c2381054709@nixpkgs.nixlore.dev>
+In-Reply-To: <344765@nixpkgs.nixlore.dev>
+References: <344765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344931#issuecomment-2381045335
-X-GitHub-Login: nvmd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344765#issuecomment-2381054709
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @unode!
+Result of `nixpkgs-review pr 344765` at 51a4c5aa run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-It's not clear from your issue description, which Zoom version worked for you before, regarding "Schedule" and sidebar?
-And also out of curiosity, did the screen share work if you're on Wayland?
+  :white_check_mark: 6 packages built:
 
-For me none of the versions newer than 6.0.2.4680 (6.1.something) actually worked.
-
-I guess the naming suggests that `ZoomWebviewHost` binary and the sidebar _should_ somehow be related, but, unfortunately, its successful or failed startup doesn't seem to directly affect the issue with "Schedule" and the sidebar.
-
-I've managed to fix the errors visible in the log file using the latest version 6.2.3.2056 – "Schedule" window still doesn't open and the sidebar doesn't load.
-
-Flathub's version 6.2.2.2028 also has the same problem.
+- python311Packages.albucore
+- python311Packages.albumentations
+- python311Packages.insightface
+- python312Packages.albucore
+- python312Packages.albumentations
+- python312Packages.insightface

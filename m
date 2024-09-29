@@ -1,15 +1,17 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.evaluate: 0.4.2 -> 0.4.3
-Date: Sun, 29 Sep 2024 05:15:19 +0000
-Message-ID: <341508.merged.1727586919@nixpkgs.nixlore.dev>
-In-Reply-To: <341508@nixpkgs.nixlore.dev>
-References: <341508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bee: 2.1.0 -> 2.2.0
+Date: Sun, 29 Sep 2024 05:23:56 +0000
+Message-ID: <341509.r2335698312@nixpkgs.nixlore.dev>
+In-Reply-To: <341509@nixpkgs.nixlore.dev>
+References: <341509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341509#pullrequestreview-2335698312
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2dcd9c55e8914017226f5948ac22c53872a13ee2.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

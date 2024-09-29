@@ -1,15 +1,29 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.hnix-store-core_0_8_0_0: fix build
-Date: Sun, 29 Sep 2024 03:54:11 +0000
-Message-ID: <344806.c2381095437@nixpkgs.nixlore.dev>
-In-Reply-To: <344806@nixpkgs.nixlore.dev>
-References: <344806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tlock: init at 1.0.0
+Date: Sun, 29 Sep 2024 04:38:40 +0000
+Message-ID: <344896.rc1779905917@nixpkgs.nixlore.dev>
+In-Reply-To: <344896.patch.c6e762d37c9d@nixpkgs.nixlore.dev>
+References: <344896@nixpkgs.nixlore.dev> <344896.patch.c6e762d37c9d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344806#issuecomment-2381095437
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344896#discussion_r1779905917
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar can you take a look? this is necessary to update the version of hnix-store-core in cachix (https://github.com/cachix/cachix/pull/665) which fixes https://github.com/cachix/cachix/issues/664
+> diff --git a/pkgs/by-name/tl/tlock/package.nix b/pkgs/by-name/tl/tlock/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +buildGoModule rec {
+> +  pname = "tlock";
+> +  version = "1.0.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "eklairs";
+> +    repo = "tlock";
+> +    rev = "v${version}";
+
+```suggestion
+    rev = "refs/tags/v${version}";
+```

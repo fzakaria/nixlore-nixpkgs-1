@@ -1,31 +1,19 @@
-From: "abysssol" <abysssol@pm.me>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ollama: fix darwin build failure by changing dependency version
-Date: Sun, 29 Sep 2024 20:19:32 +0000
-Message-ID: <345356.patch.378d9759cb47@nixpkgs.nixlore.dev>
-In-Reply-To: <345356@nixpkgs.nixlore.dev>
-References: <345356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] usage: init at 0.3.1
+Date: Sun, 29 Sep 2024 20:20:21 +0000
+Message-ID: <345237.r2335991232@nixpkgs.nixlore.dev>
+In-Reply-To: <345237@nixpkgs.nixlore.dev>
+References: <345237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345356/commits/378d9759cb47c74881a35cac9ef82300f15907e9
-X-GitHub-Login: abysssol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345237#pullrequestreview-2335991232
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ol/ollama/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-index 86d8a0dd0139..3bfd0a839957 100644
---- a/pkgs/by-name/ol/ollama/package.nix
-+++ b/pkgs/by-name/ol/ollama/package.nix
-@@ -93,7 +93,7 @@ let
-     ];
-   };
- 
--  metalFrameworks = with darwin.apple_sdk_11_0.frameworks; [
-+  metalFrameworks = with darwin.apple_sdk.frameworks; [
-     Accelerate
-     Metal
-     MetalKit
+looks good, tested on x86_64-darwin
+
+Reviewed-by: konradmalik <konradmalik@users.noreply.github.com>

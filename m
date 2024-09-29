@@ -1,41 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] python3Packages.tensorboard: 2.17.0 -> 2.18.0
-Date: Sun, 29 Sep 2024 16:52:03 +0000
-Message-ID: <345326.patch.5ed206568b8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] python3Packages.tensorflow-datasets: 4.9.4 -> 4.9.6
+Date: Sun, 29 Sep 2024 16:52:04 +0000
+Message-ID: <345326.patch.24d4e2da78e6@nixpkgs.nixlore.dev>
 In-Reply-To: <345326@nixpkgs.nixlore.dev>
 References: <345326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/5ed206568b8a573f029ecc36a6beff8e02a0567b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/24d4e2da78e6e2de5eca5c3803d5d3178617ea81
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tensorflow/tensorboard/blob/2.18.0/RELEASE.md
 ---
- pkgs/development/python-modules/tensorboard/default.nix | 4 ++--
+ .../python-modules/tensorflow-datasets/default.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tensorboard/default.nix b/pkgs/development/python-modules/tensorboard/default.nix
-index 2c09edbf60a4..918df0bb1c91 100644
---- a/pkgs/development/python-modules/tensorboard/default.nix
-+++ b/pkgs/development/python-modules/tensorboard/default.nix
-@@ -23,7 +23,7 @@
+diff --git a/pkgs/development/python-modules/tensorflow-datasets/default.nix b/pkgs/development/python-modules/tensorflow-datasets/default.nix
+index 15a8115c2036..fb0f9d589b39 100644
+--- a/pkgs/development/python-modules/tensorflow-datasets/default.nix
++++ b/pkgs/development/python-modules/tensorflow-datasets/default.nix
+@@ -49,14 +49,14 @@
  
  buildPythonPackage rec {
-   pname = "tensorboard";
--  version = "2.17.0";
-+  version = "2.18.0";
-   format = "wheel";
-   disabled = pythonOlder "3.9";
+   pname = "tensorflow-datasets";
+-  version = "4.9.4";
++  version = "4.9.6";
+   format = "setuptools";
  
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     inherit pname version format;
-     dist = "py3";
-     python = "py3";
--    hash = "sha256-hZpJmpsftooFiFiWRIZicQC3H8shZGhhxh0xhGpkePs=";
-+    hash = "sha256-EHykghdF9z4q76AsUP9wqbaU8595CxHm9oL30yZ0Xqs=";
+   src = fetchFromGitHub {
+     owner = "tensorflow";
+     repo = "datasets";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-HY/atBEWeEJgBNxEapq9jPFoZbFof2AHEDAiJa/lYAE=";
++    hash = "sha256-2zR1b/Zkj3hcwiVK7wdxix3taNgFFOxqy7fSge6dAIk=";
    };
  
- 
+   patches = [

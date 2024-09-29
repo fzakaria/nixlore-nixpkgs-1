@@ -1,15 +1,24 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pytouchlinesl: 0.1.5 -> 0.1.7
-Date: Sun, 29 Sep 2024 12:20:02 +0000
-Message-ID: <345279.merged.1727612402@nixpkgs.nixlore.dev>
-In-Reply-To: <345279@nixpkgs.nixlore.dev>
-References: <345279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waybar: add systemdSupport input
+Date: Sun, 29 Sep 2024 12:21:11 +0000
+Message-ID: <345107.rc1780031404@nixpkgs.nixlore.dev>
+In-Reply-To: <345107.patch.d68f1d2354eb@nixpkgs.nixlore.dev>
+References: <345107@nixpkgs.nixlore.dev> <345107.patch.d68f1d2354eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345279
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345107#discussion_r1780031404
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42291ce21773766fe52dcab1efae2f8a7aacd275.
+> diff --git a/pkgs/by-name/wa/waybar/package.nix b/pkgs/by-name/wa/waybar/package.nix
+> @@ -60,6 +61,7 @@
+>    rfkillSupport ? true,
+>    runTests ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
+>    sndioSupport ? true,
+> +  systemdSupport ? stdenv.hostPlatform.isLinux,
+
+```suggestion
+  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdMinimal
+```

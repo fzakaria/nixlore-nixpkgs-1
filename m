@@ -1,27 +1,15 @@
-From: "stephen-huan" <stephen-huan@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovimUtils: make installing queries in treesitter grammars optional
-Date: Sun, 29 Sep 2024 22:28:19 +0000
-Message-ID: <344849.rc1780192933@nixpkgs.nixlore.dev>
-In-Reply-To: <344849.rc1779733066@nixpkgs.nixlore.dev>
-References: <344849@nixpkgs.nixlore.dev> <344849.rc1779733066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: Don't `error: attribute 'driversdev' missing`
+Date: Sun, 29 Sep 2024 23:10:12 +0000
+Message-ID: <344942.merged.1727651412@nixpkgs.nixlore.dev>
+In-Reply-To: <344942@nixpkgs.nixlore.dev>
+References: <344942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344849#discussion_r1780192933
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344942
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/utils.nix b/pkgs/applications/editors/neovim/utils.nix
-> @@ -215,35 +217,33 @@ let
-> [...]
-> -        fi
-> -      '');
-> +    (toVimPlugin (stdenv.mkDerivation {
-> +      name = "treesitter-grammar-${name}";
-> +
-> +      origGrammar = grammar;
-> +      grammarName = name;
-> +      installQueries = false;
-
-Thanks for the pointer. Here the build needs all of these variables, so passthru can't be used.
+Merged into master as ccc843f7b0f592ba7c4bca5df7bde0e7f0ce37a1.

@@ -1,38 +1,29 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nrabulinski" <nrabulinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python3Packages.types-pillow: 10.2.0.20240520 -> 10.2.0.20240822
-Date: Sun, 29 Sep 2024 16:52:26 +0000
-Message-ID: <345326.patch.ecc8264225f9@nixpkgs.nixlore.dev>
-In-Reply-To: <345326@nixpkgs.nixlore.dev>
-References: <345326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unnamed-sdvx-clone: init at 0.6.0
+Date: Sun, 29 Sep 2024 16:52:27 +0000
+Message-ID: <345325.rc1780086393@nixpkgs.nixlore.dev>
+In-Reply-To: <345325.patch.f3b448bfe5b3@nixpkgs.nixlore.dev>
+References: <345325@nixpkgs.nixlore.dev> <345325.patch.f3b448bfe5b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/ecc8264225f953f8d75af0a56a4770becc1b4918
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345325#discussion_r1780086393
+X-GitHub-Login: nrabulinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-pillow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/un/unnamed-sdvx-clone/package.nix b/pkgs/by-name/un/unnamed-sdvx-clone/package.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +    "-DCMAKE_BUILD_TYPE=Release"
+> +    "-DGIT_COMMIT=260b050569413a04db9d437c5158d2a032873ad6"
+> +  ];
+> +
+> +  # Wrapper script because the things are hardcoded so we just
+> +  # change the game directory via the built in option uhhhhh
+> +  wrapperScript = writeShellScriptBin "usc-game-wrapped" ''
+> +    DATA_PATH=$HOME/.config/usc
 
-diff --git a/pkgs/development/python-modules/types-pillow/default.nix b/pkgs/development/python-modules/types-pillow/default.nix
-index c47eaf243b4b..fadbfb610b19 100644
---- a/pkgs/development/python-modules/types-pillow/default.nix
-+++ b/pkgs/development/python-modules/types-pillow/default.nix
-@@ -6,13 +6,13 @@
- 
- buildPythonPackage rec {
-   pname = "types-pillow";
--  version = "10.2.0.20240520";
-+  version = "10.2.0.20240822";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "types-Pillow";
--    hash = "sha256-EwuXkZVGX6HhZ22OgcnHwwMZ6OlbEvrpRejw1SUhMQc=";
-+    hash = "sha256-VZ+1Ki75kcMm5KDSCsyzu2Onuo1A60k+DssDELpS8NM=";
-   };
- 
-   # Modules doesn't have tests
+```suggestion
+    DATA_PATH="${XDG_CONFIG_HOME:-$HOME/.config}/usc"
+```

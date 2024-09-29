@@ -1,38 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] python3Packages.tqdm: 4.66.4 -> 4.66.5
-Date: Sun, 29 Sep 2024 16:52:11 +0000
-Message-ID: <345326.patch.32c9ae2ffca3@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python3Packages.trafilatura: 1.12.1 -> 1.12.2
+Date: Sun, 29 Sep 2024 16:52:12 +0000
+Message-ID: <345326.patch.51f613da4160@nixpkgs.nixlore.dev>
 In-Reply-To: <345326@nixpkgs.nixlore.dev>
 References: <345326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/32c9ae2ffca39b1bb3cd21dbf137eadc46b01043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/51f613da4160faef9edd3e923b6994c055580b0f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://tqdm.github.io/releases/
+https://github.com/adbar/trafilatura/blob/v1.12.2/HISTORY.md
 ---
- pkgs/development/python-modules/tqdm/default.nix | 4 ++--
+ pkgs/development/python-modules/trafilatura/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tqdm/default.nix b/pkgs/development/python-modules/tqdm/default.nix
-index 4c3e8230fba7..7da990f0b8de 100644
---- a/pkgs/development/python-modules/tqdm/default.nix
-+++ b/pkgs/development/python-modules/tqdm/default.nix
-@@ -16,12 +16,12 @@
+diff --git a/pkgs/development/python-modules/trafilatura/default.nix b/pkgs/development/python-modules/trafilatura/default.nix
+index 06d380df90fd..7617a5f87dab 100644
+--- a/pkgs/development/python-modules/trafilatura/default.nix
++++ b/pkgs/development/python-modules/trafilatura/default.nix
+@@ -16,14 +16,14 @@
  
  buildPythonPackage rec {
-   pname = "tqdm";
--  version = "4.66.4";
-+  version = "4.66.5";
-   format = "pyproject";
+   pname = "trafilatura";
+-  version = "1.12.1";
++  version = "1.12.2";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-5Nk2yd6HJ5KPO+YHlZDpfZq/6NOaWQvmeOtZGf/Bhrs=";
-+    hash = "sha256-4QIK7y5QlnAtigJax9FrFXcnnJ1j+DdbYwg+ml8Py60=";
+-    hash = "sha256-iYkdtkbdhNmPs0ovrte6hMIuVJAAe1h9BZkDbTUWR2A=";
++    hash = "sha256-TJyxQ09+E+8LFstE7h1E6EUj7HJolAuVWcN05+/8mpY=";
    };
  
-   nativeBuildInputs = [
+   # Patch out gui cli because it is not supported in this packaging and

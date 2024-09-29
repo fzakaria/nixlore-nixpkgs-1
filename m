@@ -1,19 +1,39 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "theoparis" <theoparis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xen: support aarch64-linux
-Date: Sun, 29 Sep 2024 03:04:36 +0000
-Message-ID: <345217.r2335683122@nixpkgs.nixlore.dev>
-In-Reply-To: <345217@nixpkgs.nixlore.dev>
-References: <345217@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_jdk_21_=E2=86=92_23?=
+Date: Sun, 29 Sep 2024 03:04:37 +0000
+Message-ID: <345220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345217#pullrequestreview-2335683122
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345220
+X-GitHub-Login: theoparis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+- Package name: jdk and/or jdk23
+- Latest released version: 21.0.3+9
 
-I am extremely surprised it was this trivial. I can't test this as I don't have any ARM hardware, but excellent work!
+- Current version on the unstable channel: 21.0.3+9
+- Current version on the stable/release channel: 21.0.3+9
 
-Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@edwtjo
+
+Also, I'm not sure if this should mean updating `jdk` to be 23 or just adding a `jdk23` derivation by itself...
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/345220

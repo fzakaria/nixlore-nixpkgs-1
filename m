@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vivaldi: 6.9.3447.46 -> 6.9.3447.48
-Date: Sun, 29 Sep 2024 12:11:58 +0000
-Message-ID: <345286.patch.dba66f574552@nixpkgs.nixlore.dev>
-In-Reply-To: <345286@nixpkgs.nixlore.dev>
-References: <345286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waybar: add systemdSupport input
+Date: Sun, 29 Sep 2024 12:17:11 +0000
+Message-ID: <345107.rc1780030587@nixpkgs.nixlore.dev>
+In-Reply-To: <345107.patch.d68f1d2354eb@nixpkgs.nixlore.dev>
+References: <345107@nixpkgs.nixlore.dev> <345107.patch.d68f1d2354eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345286/commits/dba66f574552a4b80a561f6b65ce64bb3a2bcd02
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345107#discussion_r1780030587
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/vivaldi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/wa/waybar/package.nix b/pkgs/by-name/wa/waybar/package.nix
 
-diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
-index 6e6299fb556b..d0a27d825211 100644
---- a/pkgs/applications/networking/browsers/vivaldi/default.nix
-+++ b/pkgs/applications/networking/browsers/vivaldi/default.nix
-@@ -24,7 +24,7 @@ let
-   vivaldiName = if isSnapshot then "vivaldi-snapshot" else "vivaldi";
- in stdenv.mkDerivation rec {
-   pname = "vivaldi";
--  version = "6.9.3447.46";
-+  version = "6.9.3447.48";
- 
-   suffix = {
-     aarch64-linux = "arm64";
-@@ -34,8 +34,8 @@ in stdenv.mkDerivation rec {
-   src = fetchurl {
-     url = "https://downloads.vivaldi.com/${branch}/vivaldi-${branch}_${version}-1_${suffix}.deb";
-     hash = {
--      aarch64-linux = "sha256-r0u7u5R0lMI65zsTxIU0y5A+swJYLAj42ptJWVvFdxs=";
--      x86_64-linux = "sha256-hIdgyh6c+SbeeT6uY1aN7OCPY+U2GGX6V7eHdwgyuzc=";
-+      aarch64-linux = "sha256-pl6vZwIPqfYi/nO/PDEwUyi4CdVP9ciTAbVg0d+DX1w=";
-+      x86_64-linux = "sha256-mhJCCYXP9eyA8YquSZsnm5o04VmY5NRwVM5vKqbdkZs=";
-     }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-   };
- 
+The systemd pkg-config var should be wrapped with systemdSupport as well.
+
+```nix
+  env = lib.optionalAttrs systemdSupport {
+    PKG_CONFIG_SYSTEMD_SYSTEMDUSERUNITDIR = "${placeholder "out"}/lib/systemd/user";
+  };
+```

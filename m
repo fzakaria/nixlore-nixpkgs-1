@@ -1,17 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] application-title-bar: 0.7.2 -> 0.7.3
-Date: Sun, 29 Sep 2024 11:09:08 +0000
-Message-ID: <345233.r2335827861@nixpkgs.nixlore.dev>
-In-Reply-To: <345233@nixpkgs.nixlore.dev>
-References: <345233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wgpu: init at 22.1.0
+Date: Sun, 29 Sep 2024 11:13:09 +0000
+Message-ID: <345248.c2381315732@nixpkgs.nixlore.dev>
+In-Reply-To: <345248@nixpkgs.nixlore.dev>
+References: <345248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345233#pullrequestreview-2335827861
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345248#issuecomment-2381315732
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>
+@ofborg build wgpu

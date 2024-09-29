@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "m1dugh" <m1dugh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_19: 19.1.0-rc3 -> 19.1.0
-Date: Sun, 29 Sep 2024 15:03:11 +0000
-Message-ID: <342693.merged.1727622191@nixpkgs.nixlore.dev>
-In-Reply-To: <342693@nixpkgs.nixlore.dev>
-References: <342693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] msi-ec-kmods: init at 0-unstable-2024-09-19
+Date: Sun, 29 Sep 2024 15:48:12 +0000
+Message-ID: <343038.c2381405292@nixpkgs.nixlore.dev>
+In-Reply-To: <343038@nixpkgs.nixlore.dev>
+References: <343038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342693
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343038#issuecomment-2381405292
+X-GitHub-Login: m1dugh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a95f58cca4fa5d4ef2032d16e65f1be8ed7dfbe3.
+Any idea of when it can be merged ?

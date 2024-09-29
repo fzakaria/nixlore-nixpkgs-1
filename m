@@ -1,17 +1,32 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "0x62797465" <0x62797465@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] xen: nuke, move to by-name.
-Date: Sun, 29 Sep 2024 23:16:55 +0000
-Message-ID: <345192.r2336037295@nixpkgs.nixlore.dev>
-In-Reply-To: <345192@nixpkgs.nixlore.dev>
-References: <345192@nixpkgs.nixlore.dev>
+Subject: Package request: aerial-sddm-theme
+Date: Sun, 29 Sep 2024 23:17:57 +0000
+Message-ID: <345384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345192#pullrequestreview-2336037295
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345384
+X-GitHub-Login: 0x62797465
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Reviewed-by: CertainLach <CertainLach@users.noreply.github.com>
+Just another sddm theme
+
+**Metadata**
+
+* homepage URL: N/A
+* source URL: https://github.com/3ximus/aerial-sddm-theme
+* license: gpl-3.0
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/345384

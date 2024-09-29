@@ -1,27 +1,32 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qubes-vmm-xen: init at 4.19.0-5, qubes-seabios: init at 4.0.2
-Date: Sat, 28 Sep 2024 23:02:50 +0000
-Message-ID: <341429.rc1779814297@nixpkgs.nixlore.dev>
-In-Reply-To: <341429.rc1764655064@nixpkgs.nixlore.dev>
-References: <341429@nixpkgs.nixlore.dev> <341429.rc1764655064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] steam: decimate
+Date: Sun, 29 Sep 2024 00:21:29 +0000
+Message-ID: <341219.rc1779822804@nixpkgs.nixlore.dev>
+In-Reply-To: <341219.rc1779809607@nixpkgs.nixlore.dev>
+References: <341219@nixpkgs.nixlore.dev> <341219.rc1779809607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341429#discussion_r1779814297
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341219#discussion_r1779822804
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/qubes/qubes-vmm-xen/default.nix b/pkgs/applications/qubes/qubes-vmm-xen/default.nix
-> @@ -0,0 +1,85 @@
+> diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
+> @@ -98,29 +99,30 @@ let
 > [...]
-> +let
-> +  pname = "qubes-vmm-xen";
-> +  branch = "4.19";
-> +  version = "4.19.0";
-> +  revision = "3";
-> +  latest = true;
-> +
-> +  xenPatches = import ../../virtualization/xen/generic/patches.nix {
+> +  # first time we see anything dynamically linked at all.
+> +  #
+> +  # Also, the real init is placed strategically at /init, so we don't
+> +  # have to recompile this every time.
+> +  containerInit = runCommandCC "container-init" {
+> +    buildInputs = [ stdenv.cc.libc.static or null ];
+> +  } ''
+> +    $CXX -static -o $out ${./container-init.cc}
 
-Ah, you did split it, I haven't noticed that
+```suggestion
+    $CXX -static -o $out ${./container-init.cc}
+    strip -S $out
+```
+
+based on https://github.com/NixOS/nixpkgs/blob/21576aba43e604a95cc45c25248f39f3989ebe36/pkgs/build-support/writers/scripts.nix#L276

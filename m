@@ -1,15 +1,17 @@
-From: "itsdend" <itsdend@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang-ls: 0.52.0 -> 0.54.0
-Date: Sun, 29 Sep 2024 22:09:15 +0000
-Message-ID: <345328.c2381628581@nixpkgs.nixlore.dev>
-In-Reply-To: <345328@nixpkgs.nixlore.dev>
-References: <345328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rtorrent: 0.9.8-unstable -> 0.10.0
+Date: Sun, 29 Sep 2024 22:11:48 +0000
+Message-ID: <345364.r2336027240@nixpkgs.nixlore.dev>
+In-Reply-To: <345364@nixpkgs.nixlore.dev>
+References: <345364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345328#issuecomment-2381628581
-X-GitHub-Login: itsdend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345364#pullrequestreview-2336027240
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Steinhagen Sorry, i read the guidance wrong, now it's fixed.
+Changes requested.
+
+You also need to replace the `unstableGitUpdater` with `gitUpdater` or this will be bumped to unstable again soon.

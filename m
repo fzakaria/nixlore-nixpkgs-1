@@ -1,17 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] xen: nuke, move to by-name.
-Date: Sun, 29 Sep 2024 00:09:33 +0000
-Message-ID: <345192.c2381031199@nixpkgs.nixlore.dev>
-In-Reply-To: <345192@nixpkgs.nixlore.dev>
-References: <345192@nixpkgs.nixlore.dev>
+Date: Sun, 29 Sep 2024 00:10:00 +0000
+Message-ID: <345192.rc1779821474@nixpkgs.nixlore.dev>
+In-Reply-To: <345192.rc1779814587@nixpkgs.nixlore.dev>
+References: <345192@nixpkgs.nixlore.dev> <345192.rc1779814587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345192#issuecomment-2381031199
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345192#discussion_r1779821474
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hate to say it, but this is a [violation of the `by-name` contract](https://github.com/NixOS/nixpkgs-vet/blob/1724d597cb5060f3fefa83fbfce57977e832aa32/README.md#validity-checks). cc @infinisil for advice on the correct way to handle it, but the one being used for the Darwin SDK rework that seemed okay was to have the package take e.g. a `xenVersion` argument that the `all-packages.nix` calls override appropriately.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -34021,10 +34021,18 @@ with pkgs;
+> [...]
+>  
+> -  xenPackages = recurseIntoAttrs (callPackage ../applications/virtualization/xen/packages.nix {});
+> -
+> -  xen = xenPackages.xen_4_19;
+> -  xen-slim = xenPackages.xen_4_19-slim;
+> +  buildXenPackage = callPackage ../build-support/xen { };
+> +
+> +  inherit (callPackages ../by-name/xe/xen { })
 
-It’s also fine to just not be in `by-name`. It’s not expected that every package can currently fit into the schema.
+I'll finish my rework of this PR and start nixpkgs-review.

@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "liyangau" <liyangau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.manga-ocr: 0.1.11 -> 0.1.12
-Date: Sun, 29 Sep 2024 01:00:03 +0000
-Message-ID: <345145.merged.1727571603@nixpkgs.nixlore.dev>
-In-Reply-To: <345145@nixpkgs.nixlore.dev>
-References: <345145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] deck: 1.40.2 -> 1.40.3
+Date: Sun, 29 Sep 2024 01:10:37 +0000
+Message-ID: <345095.c2381045930@nixpkgs.nixlore.dev>
+In-Reply-To: <345095@nixpkgs.nixlore.dev>
+References: <345095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345145
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345095#issuecomment-2381045930
+X-GitHub-Login: liyangau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a1558c5feaa3a3f558e8512590e68f1a9c87e17.
+@NixOS/nixpkgs-merge-bot merge

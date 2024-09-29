@@ -1,57 +1,27 @@
-From: "nklmilojevic" <nklmilojevic@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: php8.3
-Date: Sun, 29 Sep 2024 17:08:26 +0000
-Message-ID: <345331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unnamed-sdvx-clone: init at 0.6.0
+Date: Sun, 29 Sep 2024 17:08:29 +0000
+Message-ID: <345325.rc1780089695@nixpkgs.nixlore.dev>
+In-Reply-To: <345325.patch.f3b448bfe5b3@nixpkgs.nixlore.dev>
+References: <345325@nixpkgs.nixlore.dev> <345325.patch.f3b448bfe5b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345331
-X-GitHub-Login: nklmilojevic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345325#discussion_r1780089695
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+> diff --git a/pkgs/by-name/un/unnamed-sdvx-clone/package.nix b/pkgs/by-name/un/unnamed-sdvx-clone/package.nix
+> @@ -0,0 +1,107 @@
+> [...]
+> +    rapidjson
+> +  ];
+> +
+> +  # FIXME: Set new commit hash when updating
+> +  cmakeFlags = [
+> +    "-DUSE_SYSTEM_CPR=ON"
+> +    "-DCMAKE_BUILD_TYPE=Release"
+> +    "-DGIT_COMMIT=260b050569413a04db9d437c5158d2a032873ad6"
 
-Steps to reproduce the behavior:
-1. build php8.3
-
-### Build log
-```
-error: builder for '/nix/store/al6qib6cyajff2383xqvpqw11ksqmr61-php-soap-8.3.12.drv' failed with exit code 2;
-       last 10 log lines:
-       > ---------------------------------------------------------------------
-       > Time taken      :     4 seconds
-       > =====================================================================
-       >
-       > =====================================================================
-       > FAILED TEST SUMMARY
-       > ---------------------------------------------------------------------
-       > SOAP Bug #71610 - Type Confusion Vulnerability - SOAP / make_http_soap_request() [tests/bug71610.phpt]
-       > =====================================================================
-       > make: *** [Makefile:136: test] Error 1
-       For full logs, run 'nix log /nix/store/al6qib6cyajff2383xqvpqw11ksqmr61-php-soap-8.3.12.drv'.
-```
-### Additional context
-
-### Notify maintainers
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
- - system: `"aarch64-darwin"`
- - host os: `Darwin 24.0.0, macOS 15.0`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.18.8`
- - nixpkgs: `/nix/store/dgxr8vqspz6cncwy1pqpppsn9abhfn9x-source`
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/345331
+not a requirement, but if you could explore a different way to obtain this value that doesn't involve needing to hardcore it on a per-update basis that'd be really cool. either that, or if you could write a `passthru.updateScript` that handles this requirement automatically. would just leave less surface area for messing up an update to this drv.

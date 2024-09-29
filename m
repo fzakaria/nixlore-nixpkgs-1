@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] python3Packages.virtualenv: 20.26.2 -> 20.26.6
-Date: Sun, 29 Sep 2024 16:52:51 +0000
-Message-ID: <345326.patch.b225ab11b93a@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] python3Packages.viv-utils: 0.7.10 -> 0.7.11
+Date: Sun, 29 Sep 2024 16:52:52 +0000
+Message-ID: <345326.patch.c616868f7f01@nixpkgs.nixlore.dev>
 In-Reply-To: <345326@nixpkgs.nixlore.dev>
 References: <345326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/b225ab11b93a68dd25dd98fd919593148c86d3d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345326/commits/c616868f7f0160862fe68f1efbb833ebab63abed
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pypa/virtualenv/blob/20.26.6/docs/changelog.rst
+https://github.com/williballenthin/viv-utils/releases/tag/v0.7.11
 ---
- pkgs/development/python-modules/virtualenv/default.nix | 4 ++--
+ pkgs/development/python-modules/viv-utils/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/virtualenv/default.nix b/pkgs/development/python-modules/virtualenv/default.nix
-index 6e7904dbe3cd..660859b95769 100644
---- a/pkgs/development/python-modules/virtualenv/default.nix
-+++ b/pkgs/development/python-modules/virtualenv/default.nix
-@@ -21,14 +21,14 @@
- 
+diff --git a/pkgs/development/python-modules/viv-utils/default.nix b/pkgs/development/python-modules/viv-utils/default.nix
+index 59119f85cd2b..47fbbecd820a 100644
+--- a/pkgs/development/python-modules/viv-utils/default.nix
++++ b/pkgs/development/python-modules/viv-utils/default.nix
+@@ -13,14 +13,14 @@
+ }:
  buildPythonPackage rec {
-   pname = "virtualenv";
--  version = "20.26.2";
-+  version = "20.26.6";
-   format = "pyproject";
+   pname = "viv-utils";
+-  version = "0.7.10";
++  version = "0.7.11";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-gr8PTuu7eNNt2u4Cg9Q/5XNrU4gLiozc03OQoHrDdBw=";
-+    hash = "sha256-KArt4JoqXDF+QJoAEC5wd8ZDLFo48O+TjmQ4BaetLEg=";
+   src = fetchFromGitHub {
+     owner = "williballenthin";
+     repo = "viv-utils";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-pQAe4QuOcx5MG+slJkf4UU38TGt4pU0uVZr+vtwsWgM=";
++    hash = "sha256-zYamhG5oeoYYVLEvv1EdZ1buFDByZatuCxbl0uRhk6Y=";
    };
  
-   nativeBuildInputs = [
+   postPatch = ''

@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "shodanx2" <shodanx2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] smtp4dev: init at 3.3.4
-Date: Thu, 26 Sep 2024 13:04:46 +0000
-Message-ID: <301010.c2376898562@nixpkgs.nixlore.dev>
-In-Reply-To: <301010@nixpkgs.nixlore.dev>
-References: <301010@nixpkgs.nixlore.dev>
+Subject: Re: virglrenderer with video hardware decoding
+Date: Sun, 29 Sep 2024 12:52:26 +0000
+Message-ID: <300897.c2381345852@nixpkgs.nixlore.dev>
+In-Reply-To: <300897@nixpkgs.nixlore.dev>
+References: <300897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301010#issuecomment-2376898562
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300897#issuecomment-2381345852
+X-GitHub-Login: shodanx2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #344648
+Hi,
+I'm trying to run nixos with a kde plasma desktop with 3d acceleration using virgl inside of proxmox.
+This issue appears somewhat related and was the top google search for "nixos virgl"
+Could you provide a link to the documentation regarding this issue and how to activate this feature ?
+thanks !

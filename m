@@ -1,27 +1,26 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fix: use pyproject.toml specified version for dooit's textual
-Date: Sun, 29 Sep 2024 04:10:24 +0000
-Message-ID: <344344.rc1779902238@nixpkgs.nixlore.dev>
-In-Reply-To: <344344.rc1779902055@nixpkgs.nixlore.dev>
-References: <344344@nixpkgs.nixlore.dev> <344344.rc1779902055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.pivy: 0.6.8 -> 0.6.9
+Date: Sun, 29 Sep 2024 04:23:21 +0000
+Message-ID: <344470.c2381101668@nixpkgs.nixlore.dev>
+In-Reply-To: <344470@nixpkgs.nixlore.dev>
+References: <344470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344344#discussion_r1779902238
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344470#issuecomment-2381101668
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/dooit/package.nix b/pkgs/by-name/do/dooit/package.nix
-> @@ -33,7 +34,14 @@ python3.pkgs.buildPythonApplication rec {
-> [...]
-> +    (python3.pkgs.textual.overrideAttrs (oldAttrs: rec {
-> +      version = "0.47.0";
-> +      src = fetchPypi {
-> +        pname = "textual";
-> +        version = "0.47.0";
-> +        sha256 = "sha256-YTkSBBqoc55O9yi7KYttAPK/4/5SisZLwMzAb0/2VuA=";
-> +      };
-> +    }))
+Result of `nixpkgs-review pr 344470` at 0137e787 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-This at least gets it building. But, the contents of the tests failing seemed like it would indicate another issue going on. Try this and see if it fixes the issue you were seeing.
+--------
+
+Result of `nixpkgs-review pr 344470` at 0137e787 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  :white_check_mark: 4 packages built:
+
+- freecad
+- freecad-wayland
+- python311Packages.pivy
+- python312Packages.pivy

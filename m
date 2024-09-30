@@ -1,15 +1,15 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqruff: init at 0.11.0
-Date: Sat, 28 Sep 2024 12:24:37 +0000
-Message-ID: <332976.closed.1727526277@nixpkgs.nixlore.dev>
-In-Reply-To: <332976@nixpkgs.nixlore.dev>
-References: <332976@nixpkgs.nixlore.dev>
+Subject: Re: Flaresolverr package and module do not work
+Date: Mon, 30 Sep 2024 05:24:21 +0000
+Message-ID: <332776.c2382139505@nixpkgs.nixlore.dev>
+In-Reply-To: <332776@nixpkgs.nixlore.dev>
+References: <332776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332976
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332776#issuecomment-2382139505
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm actually getting the same issue as well

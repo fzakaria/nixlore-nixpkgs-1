@@ -1,17 +1,37 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spiel: init at 0.5.1
-Date: Mon, 30 Sep 2024 00:50:23 +0000
-Message-ID: <345350.r2336127404@nixpkgs.nixlore.dev>
-In-Reply-To: <345350@nixpkgs.nixlore.dev>
-References: <345350@nixpkgs.nixlore.dev>
+Subject: Update request: pdm 2.18.2 -> 2.19.1
+Date: Mon, 30 Sep 2024 00:51:14 +0000
+Message-ID: <345393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345350#pullrequestreview-2336127404
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345393
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some minor Nix-related things that stood out. I'd wait for another reviewer with more Python experience.
+- Package name: pdm
+- Latest released version: 2.19.1
 
-Your maintainership commit should be named `maintainers: add mariunaise`.
+- Current version on the unstable channel: 2.18.2
+- Current version on the stable/release channel: 2.15.3
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+@cpcloud @natsukium
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/345393

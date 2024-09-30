@@ -1,19 +1,15 @@
-From: "DADA30000" <DADA30000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: ollama-python
-Date: Mon, 30 Sep 2024 12:46:32 +0000
-Message-ID: <344899.c2383091997@nixpkgs.nixlore.dev>
-In-Reply-To: <344899@nixpkgs.nixlore.dev>
-References: <344899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.openai-whisper: 20231117 -> 20240927
+Date: Mon, 30 Sep 2024 13:35:53 +0000
+Message-ID: <344975.merged.1727703353@nixpkgs.nixlore.dev>
+In-Reply-To: <344975@nixpkgs.nixlore.dev>
+References: <344975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344899#issuecomment-2383091997
-X-GitHub-Login: DADA30000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344975
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It already exists.
-> 
-> See https://github.com/NixOS/nixpkgs/blob/nixos-24.05/pkgs/development/python-modules/ollama/default.nix.
-
-oh thanks!
+Merged into master as 39588d4727e78e23b670b379f52481cdf881cfb1.

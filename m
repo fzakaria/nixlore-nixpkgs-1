@@ -1,29 +1,50 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "khumba" <khumba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Filebot: replace libmediainfo with working version
-Date: Mon, 30 Sep 2024 02:07:46 +0000
-Message-ID: <345071.rc1780319137@nixpkgs.nixlore.dev>
-In-Reply-To: <345071.rc1779665220@nixpkgs.nixlore.dev>
-References: <345071@nixpkgs.nixlore.dev> <345071.rc1779665220@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvd: 0.2.3 -> 0.2.4, switch source repository to Sourcehut
+Date: Mon, 30 Sep 2024 02:15:05 +0000
+Message-ID: <345403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345071#discussion_r1780319137
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345403
+X-GitHub-Login: khumba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/filebot/package.nix b/pkgs/by-name/fi/filebot/package.nix
-> @@ -63,9 +70,25 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      # Expose the binary in bin to make runnable.
->      ln -s $out/opt/filebot.sh $out/bin/filebot
-> +
-> +    # Delete the built-in libmediainfo so the program has to use the nixpkgs version
-> +    rm $out/opt/lib/**/libmediainfo.so
-> +    ln -s ${libmediainfo.outPath}/lib/libmediainfo.so $out/opt/lib/Linux-aarch64/libmediainfo.so
-> +    ln -s ${libmediainfo.outPath}/lib/libmediainfo.so $out/opt/lib/Linux-armv7l/libmediainfo.so
-> +    ln -s ${libmediainfo.outPath}/lib/libmediainfo.so $out/opt/lib/Linux-x86_64/libmediainfo.so
+## Description of changes
 
-Right that's a good point.
+A new version of nvd is out, with some new features (a history command, sorting, and an added splash of colour).  Additionally, nvd will be moving from Gitlab to Sourcehut shortly, so this PR updates the repository URL.  The old repository will be archived and removed in the somewhat near future.
 
-How is it loading the dynamic libs then? JNI? I'm not really familiar with how that works or how it could be made to have a library search path. Like, what decides that it looks in that opt dir? It's a store path, so I guess it's dynamic based on executable location (argv[0]?)?
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+  - nixpkgs-review tried to do some weird merge and bailed.  I manually built the only reverse dep, nh, but didn't test it's functionality.
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/345403
+base-commit: a7d1437dc8c97361cbb036e98264764fc6221d89

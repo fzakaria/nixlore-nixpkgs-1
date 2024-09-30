@@ -1,15 +1,20 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/security.cyber-toolnix: add module
-Date: Mon, 30 Sep 2024 12:46:57 +0000
-Message-ID: <345300.c2383092915@nixpkgs.nixlore.dev>
-In-Reply-To: <345300@nixpkgs.nixlore.dev>
-References: <345300@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] chess-clock: 0.6.0 -> 0.6.1
+Date: Mon, 30 Sep 2024 12:47:48 +0000
+Message-ID: <345504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345300#issuecomment-2383092915
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345504
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your feedbacks. If you agree, and there is no a more efficient way or interest to organize pentesting tools, I can close this PR. Please let me know.
+Bot-based backport to `release-24.05`, triggered by a label in #344378.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/345504
+base-commit: 9603a116b8d554f1912f72ccc66dcdfe70cd2850

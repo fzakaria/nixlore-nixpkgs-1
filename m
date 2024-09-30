@@ -1,29 +1,22 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.cxxheaderparser: set platforms
-Date: Mon, 30 Sep 2024 11:28:00 +0000
-Message-ID: <345488.patch.4223e7177a6b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cxxheaderparser: 1.3.4 -> 1.4.0
+Date: Mon, 30 Sep 2024 11:34:04 +0000
+Message-ID: <345488.c2382937790@nixpkgs.nixlore.dev>
 In-Reply-To: <345488@nixpkgs.nixlore.dev>
 References: <345488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345488/commits/4223e7177a6b8b1e48e23b8cc9d10732827dc4da
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345488#issuecomment-2382937790
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cxxheaderparser/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 345488` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/cxxheaderparser/default.nix b/pkgs/development/python-modules/cxxheaderparser/default.nix
-index e423e8ebd5c1..2d6a079f1d60 100644
---- a/pkgs/development/python-modules/cxxheaderparser/default.nix
-+++ b/pkgs/development/python-modules/cxxheaderparser/default.nix
-@@ -35,5 +35,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/robotpy/cxxheaderparser";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ nim65s ];
-+    platforms = lib.platforms.unix;
-   };
- }
+  4 packages built:
+
+- python311Packages.cxxheaderparser
+- python311Packages.cxxheaderparser.dist
+- python312Packages.cxxheaderparser
+- python312Packages.cxxheaderparser.dist

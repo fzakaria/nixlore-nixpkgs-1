@@ -1,15 +1,17 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wayland: add gtk portal to all applicable compositors
-Date: Mon, 30 Sep 2024 13:55:03 +0000
-Message-ID: <342646.c2383267475@nixpkgs.nixlore.dev>
-In-Reply-To: <342646@nixpkgs.nixlore.dev>
-References: <342646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] seabios refactors
+Date: Mon, 30 Sep 2024 16:03:38 +0000
+Message-ID: <342692.c2383604941@nixpkgs.nixlore.dev>
+In-Reply-To: <342692@nixpkgs.nixlore.dev>
+References: <342692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342646#issuecomment-2383267475
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342692#issuecomment-2383604941
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done, ready for review and merge.
+> I'd like to see the commit split into multiple ones, if possible: one for formatting, another for the biosfile stuff, and another for passthru. As it stands the diff is kind of hard to review.
+
+Done!

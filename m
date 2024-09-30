@@ -1,19 +1,15 @@
-From: "midischwarz12" <midischwarz12@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xcursor-pro: init at 2.0.2
-Date: Mon, 30 Sep 2024 04:34:14 +0000
-Message-ID: <335188.r2336309571@nixpkgs.nixlore.dev>
-In-Reply-To: <335188@nixpkgs.nixlore.dev>
-References: <335188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.es-client: 8.14.4 -> 8.15.0, python312Packages.elastic-transport: 8.13.1 -> 8.15.0
+Date: Mon, 30 Sep 2024 06:56:57 +0000
+Message-ID: <335257.c2382263652@nixpkgs.nixlore.dev>
+In-Reply-To: <335257@nixpkgs.nixlore.dev>
+References: <335257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335188#pullrequestreview-2336309571
-X-GitHub-Login: midischwarz12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335257#issuecomment-2382263652
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Besides `updateScript` which I'm a bit unfamiliar with, this LGTM
-
-Reviewed-by: midischwarz12 <midischwarz12@users.noreply.github.com>
+Part of #345326

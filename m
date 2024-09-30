@@ -1,42 +1,15 @@
-From: "nartsisss" <nartsiss@proton.me>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-make: 0.37.16 -> 0.37.18
-Date: Mon, 30 Sep 2024 18:40:36 +0000
-Message-ID: <345572.patch.589ea357b23b@nixpkgs.nixlore.dev>
-In-Reply-To: <345572@nixpkgs.nixlore.dev>
-References: <345572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/common-config: begin carcinization
+Date: Mon, 30 Sep 2024 18:45:47 +0000
+Message-ID: <345560.c2383919044@nixpkgs.nixlore.dev>
+In-Reply-To: <345560@nixpkgs.nixlore.dev>
+References: <345560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345572/commits/589ea357b23b0d59d3d0ed7a421bae5ec40c5aab
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345560#issuecomment-2383919044
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-make/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ca/cargo-make/package.nix b/pkgs/by-name/ca/cargo-make/package.nix
-index b55621333838..cd5eb4a1f9b9 100644
---- a/pkgs/by-name/ca/cargo-make/package.nix
-+++ b/pkgs/by-name/ca/cargo-make/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-make";
--  version = "0.37.16";
-+  version = "0.37.18";
- 
-   src = fetchFromGitHub {
-     owner = "sagiegurari";
-     repo = "cargo-make";
-     rev = version;
--    hash = "sha256-OC1HzoEb9OyusYGC5jmEC4qW4U3oGApYvpy5XkZttSg=";
-+    hash = "sha256-fiS4Z+Ao3DHyIal1GNXsCEgbLy1fsjbOdLcr7jNvhzA=";
-   };
- 
--  cargoHash = "sha256-voa456NCuOVEcLlJeUD1G3phzLufqfE0R88aYxcd3ew=";
-+  cargoHash = "sha256-GyHaVcrrq3v/d1WJmpteGwVkB9mLk+OIRDSkwR+aPMI=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+fwiw I'm planning to look into the aarch64 issue soonish.

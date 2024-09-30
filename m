@@ -1,19 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] envio: 0.5.1 -> 0.6.1
-Date: Mon, 30 Sep 2024 13:16:07 +0000
-Message-ID: <345311.c2383164718@nixpkgs.nixlore.dev>
-In-Reply-To: <345311@nixpkgs.nixlore.dev>
-References: <345311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dracula-theme: 4.0.0-unstable-2024-09-07 -> 4.0.0-unstable-2024-09-24
+Date: Mon, 30 Sep 2024 13:17:06 +0000
+Message-ID: <345418.r2337519454@nixpkgs.nixlore.dev>
+In-Reply-To: <345418@nixpkgs.nixlore.dev>
+References: <345418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345311#issuecomment-2383164718
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345418#pullrequestreview-2337519454
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 345311` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- envio
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

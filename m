@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pcboy" <pcboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] harlequin: init at 1.24.1
-Date: Mon, 30 Sep 2024 13:23:52 +0000
-Message-ID: <343967.rc1781124748@nixpkgs.nixlore.dev>
+Date: Mon, 30 Sep 2024 13:27:54 +0000
+Message-ID: <343967.rc1781131105@nixpkgs.nixlore.dev>
 In-Reply-To: <343967.rc1780984416@nixpkgs.nixlore.dev>
 References: <343967@nixpkgs.nixlore.dev> <343967.rc1780984416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343967#discussion_r1781124748
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343967#discussion_r1781131105
+X-GitHub-Login: pcboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,15 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  meta = {
 
-This test is simply running `harlequin --version`.
-Is this command supposed to exist ? Currently, it is failing with the message you are seeing.
+Yes the command works fine if I do `nix run .\#harlequin -- --version`
+
+```
+➜  nix run .\#harlequin -- --version
+harlequin, version 1.24.0
+
+Installed Adapters:
+  - duckdb, version 1.24.0
+  - sqlite, version 1.24.0
+  - postgres, version 0.4.0
+  - bigquery, version 1.0.2
+```

@@ -1,37 +1,15 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update request: pdm 2.18.2 -> 2.19.1
-Date: Mon, 30 Sep 2024 00:51:14 +0000
-Message-ID: <345393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: only set `updateScript` for `ollama`, not `ollama-{rocm,cuda}`
+Date: Mon, 30 Sep 2024 00:54:19 +0000
+Message-ID: <345375.c2381797028@nixpkgs.nixlore.dev>
+In-Reply-To: <345375@nixpkgs.nixlore.dev>
+References: <345375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345393
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345375#issuecomment-2381797028
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: pdm
-- Latest released version: 2.19.1
-
-- Current version on the unstable channel: 2.18.2
-- Current version on the stable/release channel: 2.15.3
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-@cpcloud @natsukium
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/345393
+Nixpkgs-update supports a skiplist: https://github.com/nix-community/nixpkgs-update/blob/d55f27272f33975d67b13be9fa241cdea297dfb1/src/Skiplist.hs#L47

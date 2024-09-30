@@ -1,17 +1,15 @@
-From: "Eddio0141" <Eddio0141@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uabea: init at 7
-Date: Sun, 29 Sep 2024 01:53:45 +0000
-Message-ID: <339981.c2381059835@nixpkgs.nixlore.dev>
-In-Reply-To: <339981@nixpkgs.nixlore.dev>
-References: <339981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.google-resumable-media: 2.7.1 -> 2.7.2, python312Packages.google-cloud-storage: 2.17.0 -> 2.18.2
+Date: Mon, 30 Sep 2024 09:22:15 +0000
+Message-ID: <339814.c2382591481@nixpkgs.nixlore.dev>
+In-Reply-To: <339814@nixpkgs.nixlore.dev>
+References: <339814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339981#issuecomment-2381059835
-X-GitHub-Login: Eddio0141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339814#issuecomment-2382591481
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cannot open files neither
-File -> Open crashes with the following exception
-`System.InvalidOperationException: Neither DBus nor GTK are available on the system`
+Part of #345326

@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: 4.2.12 -> 4.2.13
-Date: Mon, 30 Sep 2024 12:58:28 +0000
-Message-ID: <345497.c2383121846@nixpkgs.nixlore.dev>
-In-Reply-To: <345497@nixpkgs.nixlore.dev>
-References: <345497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal-hyprland: 1.3.5 -> 1.3.6
+Date: Mon, 30 Sep 2024 12:58:41 +0000
+Message-ID: <345294.r2337467237@nixpkgs.nixlore.dev>
+In-Reply-To: <345294@nixpkgs.nixlore.dev>
+References: <345294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345497#issuecomment-2383121846
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345294#pullrequestreview-2337467237
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.05 with exitcode 1
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

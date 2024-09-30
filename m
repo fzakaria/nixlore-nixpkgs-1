@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "scraptux" <scraptux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liquibase: Use `finalAttrs` for recursive fixpoint
-Date: Mon, 30 Sep 2024 10:18:30 +0000
-Message-ID: <343106.c2382712452@nixpkgs.nixlore.dev>
-In-Reply-To: <343106@nixpkgs.nixlore.dev>
-References: <343106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.sas.sas-lsp: init at 1.10.2
+Date: Mon, 30 Sep 2024 13:42:41 +0000
+Message-ID: <343076.c2383234549@nixpkgs.nixlore.dev>
+In-Reply-To: <343076@nixpkgs.nixlore.dev>
+References: <343076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343106#issuecomment-2382712452
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343076#issuecomment-2383234549
+X-GitHub-Login: scraptux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Is there anything else needed from my side?
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4624
+Would you mind giving me quick feedback, since I saw you being active in other PRs related to vscode-extensions @drupol ?

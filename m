@@ -1,19 +1,17 @@
-From: "nbdd0121" <nbdd0121@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.05] cups: apply patches for CVE-2024-47175
-Date: Mon, 30 Sep 2024 11:47:04 +0000
-Message-ID: <345101.r2337271857@nixpkgs.nixlore.dev>
-In-Reply-To: <345101@nixpkgs.nixlore.dev>
-References: <345101@nixpkgs.nixlore.dev>
+Subject: Re: private-gpt: tensorflow-2.13.0 not supported for interpreter python3.12
+Date: Mon, 30 Sep 2024 11:47:13 +0000
+Message-ID: <345475.c2382964146@nixpkgs.nixlore.dev>
+In-Reply-To: <345475@nixpkgs.nixlore.dev>
+References: <345475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345101#pullrequestreview-2337271857
-X-GitHub-Login: nbdd0121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345475#issuecomment-2382964146
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Is it possible to make tensorflow optional? since as a recommended usage, the model is running in Ollama or something else, and this project is just a frontend.
 
-The failed CI check is a patch difference warning. The difference is caused by 24.05 cups already carrying patches and thus doesn't need to reintroduce `fetchpatch` and `patches = [];`, so the warning could be safely dismissed.
-
-Reviewed-by: nbdd0121 <nbdd0121@users.noreply.github.com>
+You can solve this issue by disabling keras in wandb for python 3.12 or bigger.

@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] betterbird: apply icu patch from thunderbird
-Date: Mon, 30 Sep 2024 06:38:52 +0000
-Message-ID: <344071.merged.1727678332@nixpkgs.nixlore.dev>
-In-Reply-To: <344071@nixpkgs.nixlore.dev>
-References: <344071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsbml: 5.20.2 -> 5.20.4 and add python support
+Date: Mon, 30 Sep 2024 07:24:52 +0000
+Message-ID: <344137.merged.1727681092@nixpkgs.nixlore.dev>
+In-Reply-To: <344137@nixpkgs.nixlore.dev>
+References: <344137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344071
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344137
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c162f76ae1ff5838f753699a66a1aa8f3eaefa3b.
+Merged into master as 3881e06a538c57c2a013caa356b6d9beb45380f2.

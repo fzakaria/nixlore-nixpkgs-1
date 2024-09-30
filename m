@@ -1,36 +1,70 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gawk: 5.2.2 -> 5.3.0
-Date: Mon, 30 Sep 2024 14:37:21 +0000
-Message-ID: <345519.patch.81fac3cd0d0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gawk: remove libsigsegv
+Date: Mon, 30 Sep 2024 14:37:22 +0000
+Message-ID: <345519.patch.c7a2adb7e73f@nixpkgs.nixlore.dev>
 In-Reply-To: <345519@nixpkgs.nixlore.dev>
 References: <345519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345519/commits/81fac3cd0d0f9fb62caea62f1fd9d026ff577370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345519/commits/c7a2adb7e73fbc6629a95fe77cd51444f074c1f1
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/gawk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/stdenv/linux/default.nix    | 1 -
+ pkgs/tools/text/gawk/default.nix | 9 ---------
+ 2 files changed, 10 deletions(-)
 
+diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+index 91ea577570f2..9ac5894bc336 100644
+--- a/pkgs/stdenv/linux/default.nix
++++ b/pkgs/stdenv/linux/default.nix
+@@ -648,7 +648,6 @@ in
+         # Library dependencies
+         ++ map lib.getLib (
+             [ attr acl zlib gnugrep.pcre2 libidn2 libunistring ]
+-            ++ lib.optional (gawk.libsigsegv != null) gawk.libsigsegv
+           )
+         # More complicated cases
+         ++ (map (x: lib.getOutput x (getLibc prevStage)) [ "out" "dev" "bin" ] )
 diff --git a/pkgs/tools/text/gawk/default.nix b/pkgs/tools/text/gawk/default.nix
-index 103f9e16eb66..669aa5f1114e 100644
+index 669aa5f1114e..e4d66435ca59 100644
 --- a/pkgs/tools/text/gawk/default.nix
 +++ b/pkgs/tools/text/gawk/default.nix
-@@ -20,11 +20,11 @@ assert (doCheck && stdenv.hostPlatform.isLinux) -> glibcLocales != null;
+@@ -1,8 +1,6 @@
+ { lib, stdenv, fetchurl
+ , removeReferencesTo
+ , runtimeShellPackage
+-# TODO: links -lsigsegv but loses the reference for some reason
+-, withSigsegv ? (false && stdenv.hostPlatform.system != "x86_64-cygwin"), libsigsegv
+ , interactive ? false, readline
+ , autoreconfHook # no-pma fix
  
- stdenv.mkDerivation rec {
-   pname = "gawk" + lib.optionalString interactive "-interactive";
--  version = "5.2.2";
-+  version = "5.3.0";
+@@ -51,14 +49,11 @@ stdenv.mkDerivation rec {
+   buildInputs = lib.optionals interactive [
+     runtimeShellPackage
+     readline
+-  ] ++ lib.optionals withSigsegv [
+-    libsigsegv
+   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     locale
+   ];
  
-   src = fetchurl {
-     url = "mirror://gnu/gawk/gawk-${version}.tar.xz";
--    hash = "sha256-PB/OFEa0y+4c0nO9fsZLyH2J9hU3RxzT4F4zqWWiUOk=";
-+    hash = "sha256-ypwW09EdD/jGnXncC0cmfhMppps5t5mJVgTtRH08qQs=";
-   };
+   configureFlags = [
+-    (if withSigsegv then "--with-libsigsegv-prefix=${libsigsegv}" else "--without-libsigsegv")
+     (if interactive then "--with-readline=${readline.dev}" else "--without-readline")
+   ];
  
-   # PIE is incompatible with the "persistent malloc" ("pma") feature.
+@@ -78,10 +73,6 @@ stdenv.mkDerivation rec {
+     ln -s gawk.1 "''${!outputMan}"/share/man/man1/awk.1
+   '';
+ 
+-  passthru = {
+-    libsigsegv = if withSigsegv then libsigsegv else null; # for stdenv bootstrap
+-  };
+-
+   meta = with lib; {
+     homepage = "https://www.gnu.org/software/gawk/";
+     description = "GNU implementation of the Awk programming language";

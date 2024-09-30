@@ -1,15 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtrack: 2024.2.41254 -> 2024.3.47197
-Date: Mon, 30 Sep 2024 14:32:10 +0000
-Message-ID: <343555.c2383381395@nixpkgs.nixlore.dev>
-In-Reply-To: <343555@nixpkgs.nixlore.dev>
-References: <343555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liquibase: Use `finalAttrs` for recursive fixpoint
+Date: Mon, 30 Sep 2024 16:54:55 +0000
+Message-ID: <343106.r2338108308@nixpkgs.nixlore.dev>
+In-Reply-To: <343106@nixpkgs.nixlore.dev>
+References: <343106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343555#issuecomment-2383381395
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343106#pullrequestreview-2338108308
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 343555` at da244e37 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
+
+LGTM.
+
+Reviewed-by: Luflosi <Luflosi@users.noreply.github.com>

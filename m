@@ -1,15 +1,19 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.xdis: 6.1.0 -> 6.1.1, python3Packages.uncompyle6: 3.9.1 -> 3.9.2
-Date: Mon, 30 Sep 2024 23:28:56 +0000
-Message-ID: <345128.merged.1727738936@nixpkgs.nixlore.dev>
-In-Reply-To: <345128@nixpkgs.nixlore.dev>
-References: <345128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uwc: 1.0.5 -> 1.0.7, fetch form GitHub, and disable tests
+Date: Mon, 30 Sep 2024 23:37:01 +0000
+Message-ID: <345069.c2384446223@nixpkgs.nixlore.dev>
+In-Reply-To: <345069@nixpkgs.nixlore.dev>
+References: <345069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345128
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345069#issuecomment-2384446223
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da07294858765e3fd8cc75ca44bc01c7f1182fcc.
+Result of `nixpkgs-review pr 345069` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- uwc

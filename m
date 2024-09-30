@@ -1,106 +1,49 @@
-From: "Morten Munk" <mortenmunk97@gmail.com>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] uppaal: init at 5.0.0
-Date: Mon, 30 Sep 2024 18:40:31 +0000
-Message-ID: <345571.patch.4e0b430f1465@nixpkgs.nixlore.dev>
-In-Reply-To: <345571@nixpkgs.nixlore.dev>
-References: <345571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-make: 0.37.16 -> 0.37.18
+Date: Mon, 30 Sep 2024 18:40:35 +0000
+Message-ID: <345572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345571/commits/4e0b430f146589717e139f8e667a81b981154925
-X-GitHub-Login: MortenMunk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345572
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/up/uppaal/package.nix | 81 ++++++++++++++++++++++++++++++
- 1 file changed, 81 insertions(+)
- create mode 100644 pkgs/by-name/up/uppaal/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/up/uppaal/package.nix b/pkgs/by-name/up/uppaal/package.nix
-new file mode 100644
-index 000000000000..f61425fbad55
---- /dev/null
-+++ b/pkgs/by-name/up/uppaal/package.nix
-@@ -0,0 +1,81 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchzip,
-+  makeWrapper,
-+  jdk17,
-+  makeDesktopItem,
-+  copyDesktopItems,
-+  wrapGAppsHook3,
-+  shared-mime-info,
-+  gdk-pixbuf,
-+}:
-+
-+stdenvNoCC.mkDerivation rec {
-+  pname = "uppaal";
-+  version = "5.0";
-+  subversion = "0";
-+  platform = "linux64";
-+
-+  src = fetchzip {
-+    url = "https://download.uppaal.org/uppaal-${version}/uppaal-${version}.${subversion}/uppaal-${version}.${subversion}-${platform}.zip";
-+    hash = "sha256-o71mP2/sDNRpmA1Qx59cvx6t4pk5pP0lrn1CogN3PuM=";
-+  };
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "uppaal";
-+      exec = "uppaal %U";
-+      icon = "uppaal";
-+      comment = "real-time modelling and verification tool";
-+      desktopName = "Uppaal";
-+      genericName = "Uppaal";
-+      categories = [ "Development" ];
-+    })
-+  ];
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+    wrapGAppsHook3
-+    copyDesktopItems
-+  ];
-+
-+  buildInputs = [
-+    jdk17
-+    gdk-pixbuf
-+    shared-mime-info
-+  ];
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin
-+    mkdir -p $out/lib/uppaal
-+    for size in 16 32 48 64 96 128; do
-+      install -Dm444 res/icon-"$size"x"$size".png "$out"/share/icons/hicolor/"$size"x"$size"/apps/uppaal.png
-+    done
-+
-+    cp -r * $out/lib/uppaal
-+
-+    chmod +x $out/lib/uppaal/uppaal
-+
-+    makeWrapper $out/lib/uppaal/uppaal $out/bin/uppaal \
-+      --set JAVA_HOME ${jdk17} \
-+      --set PATH $out/lib/uppaal:$PATH \
-+      --prefix _JAVA_OPTIONS " " -Dawt.useSystemAAFontSettings=lcd
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Integrated tool environment for modeling, validation and verification of real-time systems";
-+    homepage = "https://uppaal.org/";
-+    license = licenses.unfreeRedistributable;
-+    platforms = with platforms; linux ++ darwin ++ windows;
-+    broken = !(stdenvNoCC.hostPlatform.isLinux && stdenvNoCC.hostPlatform.isx86_64);
-+    maintainers = with maintainers; [ mortenmunk ];
-+    mainProgram = "uppaal";
-+  };
-+}
+Update package to [0.37.18](https://github.com/sagiegurari/cargo-make/releases/tag/0.37.18) ([changes](https://github.com/sagiegurari/cargo-make/compare/0.37.16...0.37.18))
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/345572
+base-commit: 7dfd05c8ad1d02e3889edccc555b6c817814b455

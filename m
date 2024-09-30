@@ -1,15 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "brianmcgee" <brianmcgee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scopehal-apps: init at 0-unstable-2024-08-22
-Date: Mon, 30 Sep 2024 19:34:22 +0000
-Message-ID: <336646.merged.1727724862@nixpkgs.nixlore.dev>
-In-Reply-To: <336646@nixpkgs.nixlore.dev>
-References: <336646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] saucectl: init at 0.183.0
+Date: Mon, 30 Sep 2024 20:48:06 +0000
+Message-ID: <336737.c2384117996@nixpkgs.nixlore.dev>
+In-Reply-To: <336737@nixpkgs.nixlore.dev>
+References: <336737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336646
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336737#issuecomment-2384117996
+X-GitHub-Login: brianmcgee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b82e978d66cff89316b604ffd4529cbea4f5d34.
+Is this PR hung on the 2 Darwin checks showing as queued? If so, is this stalled or a consequence of constrained resources?
+
+I'd like to understand better how the review process works. Are there docs outlining it? I've never learnt how the 'sausage was made' and would like to get more involved in reviewing PRs.

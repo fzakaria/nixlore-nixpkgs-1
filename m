@@ -2,14 +2,14 @@ From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zed-editor: 0.154.3 -> 0.155.1-pre
 Date: Mon, 30 Sep 2024 12:35:52 +0000
-Message-ID: <345500.c2383067604@nixpkgs.nixlore.dev>
+Message-ID: <345500.closed.1727699752@nixpkgs.nixlore.dev>
 In-Reply-To: <345500@nixpkgs.nixlore.dev>
 References: <345500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345500#issuecomment-2383067604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345500
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We don't update to pre-releases.
+Closed without merging.

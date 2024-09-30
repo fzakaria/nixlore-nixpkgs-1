@@ -1,15 +1,19 @@
-From: "TheNightmanCodeth" <TheNightmanCodeth@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_swift_5.8_=E2=86=92_6?=
-Date: Mon, 30 Sep 2024 23:35:11 +0000
-Message-ID: <343210.c2384437988@nixpkgs.nixlore.dev>
-In-Reply-To: <343210@nixpkgs.nixlore.dev>
-References: <343210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devbox: 0.12.0 -> 0.13.0
+Date: Mon, 30 Sep 2024 23:49:09 +0000
+Message-ID: <343377.c2384495425@nixpkgs.nixlore.dev>
+In-Reply-To: <343377@nixpkgs.nixlore.dev>
+References: <343377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343210#issuecomment-2384437988
-X-GitHub-Login: TheNightmanCodeth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343377#issuecomment-2384495425
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@b521f771d8991e6f1d8e65ae05a8d783 interesting. I'll give this a shot and see if I can get anywhere. I started trying to get a build to go through with HOSTTOOLS bootstrapping but keep hitting "missing libdispatch.so". Hopefully I have more luck with your solution
+Result of `nixpkgs-review pr 343377` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- devbox

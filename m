@@ -1,15 +1,16 @@
-From: "ravenjoad" <ravenjoad@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `octave.withPackages(ps: [ps.netcdf])` fails to build
-Date: Thu, 26 Sep 2024 15:30:27 +0000
-Message-ID: <328389.c2377298886@nixpkgs.nixlore.dev>
-In-Reply-To: <328389@nixpkgs.nixlore.dev>
-References: <328389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] python312Packages.icalendar: 5.0.13 -> 6.0.0
+Date: Mon, 30 Sep 2024 06:09:11 +0000
+Message-ID: <328227.c2382191715@nixpkgs.nixlore.dev>
+In-Reply-To: <328227@nixpkgs.nixlore.dev>
+References: <328227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328389#issuecomment-2377298886
-X-GitHub-Login: ravenjoad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328227#issuecomment-2382191715
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think so? #304092 seems to have failing unit tests. But ncarray does rely on netcdf, so there may be interplay there.
+This breaks xandikos until https://github.com/jelmer/xandikos/issues/351 is fixed
+cc @0x4A6F @schnusch

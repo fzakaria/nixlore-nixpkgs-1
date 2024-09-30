@@ -1,22 +1,17 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-workspaces: 4.7.0.4312 -> 2024.8.5191
-Date: Mon, 30 Sep 2024 18:09:06 +0000
-Message-ID: <344875.c2383857312@nixpkgs.nixlore.dev>
-In-Reply-To: <344875@nixpkgs.nixlore.dev>
-References: <344875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] airshipper 10.0 -> 14.0
+Date: Mon, 30 Sep 2024 18:13:02 +0000
+Message-ID: <344696.r2338284566@nixpkgs.nixlore.dev>
+In-Reply-To: <344696@nixpkgs.nixlore.dev>
+References: <344696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344875#issuecomment-2383857312
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344696#pullrequestreview-2338284566
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool, just some missing dependencies:
+Approved.
 
-libcrypto.so.1.1
-liblttng-ust.so.0
-libxcb-util.so.1
-libGraphicsMagick++-Q16.so.12
-
-I also agree with Dylan to use the latest distro package available.
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

@@ -1,27 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgsStatic.postgresql: fix build
-Date: Mon, 30 Sep 2024 06:55:31 +0000
-Message-ID: <345289.rc1780533529@nixpkgs.nixlore.dev>
-In-Reply-To: <345289.rc1780169824@nixpkgs.nixlore.dev>
-References: <345289@nixpkgs.nixlore.dev> <345289.rc1780169824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brasero: rename brasero-original to brasero-unwrapped; rhythmbox: use brasero-unwrapped instead of brasero
+Date: Mon, 30 Sep 2024 07:00:27 +0000
+Message-ID: <345381.c2382269434@nixpkgs.nixlore.dev>
+In-Reply-To: <345381@nixpkgs.nixlore.dev>
+References: <345381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345289#discussion_r1780533529
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345381#issuecomment-2382269434
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-> @@ -147,7 +151,11 @@ let
-> [...]
->        ++ lib.optionals pythonSupport [ "--with-python" ]
->        ++ lib.optionals jitSupport [ "--with-llvm" ]
-> -      ++ lib.optionals stdenv'.hostPlatform.isLinux [ "--with-pam" ]
-> +      # Building with linux-pam in pkgsStatic gives a few "undefined reference" errors like this:
-> +      #   /nix/store/3s55icpsbc36sgn7sa8q3qq4z6al6rlr-linux-pam-static-x86_64-unknown-linux-musl-1.6.1/lib/libpam.a(pam_audit.o):
-> +      #     in function `pam_modutil_audit_write':(.text+0x571):
-> +      #     undefined reference to `audit_close'
-> +      ++ lib.optionals (stdenv'.hostPlatform.isLinux && !stdenv'.hostPlatform.isStatic) [ "--with-pam" ]
+Is libburn a library essentially accomplishing the same, but with less license uncertainty? Or is some functionality limited to libdvdcss? Maybe there's some explanation upstream we can link to? 
 
-3 weeks ago, upstream merged a [PR](https://github.com/linux-pam/linux-pam/pull/824) to build with meson. meson generally generates better `.pc` files. So it might be worth trying that.
+In case it doesn't fully replace functionality, I'd propose adding the libdvdcss LD_PRELOAD in a fixupPhase, configurable by a enableLibdvdcss, which we can disable by default.

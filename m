@@ -1,137 +1,51 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "RubikCubed" <RubikCubed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.nutpie: init at 0.13.2
-Date: Mon, 30 Sep 2024 07:53:20 +0000
-Message-ID: <345451.patch.869c766a2577@nixpkgs.nixlore.dev>
-In-Reply-To: <345451@nixpkgs.nixlore.dev>
-References: <345451@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cables: init at 0.3.2
+Date: Mon, 30 Sep 2024 07:53:43 +0000
+Message-ID: <345452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345451/commits/869c766a2577d8aaa88ff3ca4b1bb35fd0d1822a
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345452
+X-GitHub-Login: RubikCubed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/nutpie/default.nix         | 98 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 100 insertions(+)
- create mode 100644 pkgs/development/python-modules/nutpie/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/nutpie/default.nix b/pkgs/development/python-modules/nutpie/default.nix
-new file mode 100644
-index 000000000000..6c31d823c625
---- /dev/null
-+++ b/pkgs/development/python-modules/nutpie/default.nix
-@@ -0,0 +1,98 @@
-+{
-+  lib,
-+  stdenv,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  rustPlatform,
-+
-+  # build-system
-+  cargo,
-+  rustc,
-+
-+  # buildInputs
-+  libiconv,
-+
-+  # dependencies
-+  arviz,
-+  pandas,
-+  pyarrow,
-+  xarray,
-+
-+  # tests
-+  # bridgestan, (not packaged)
-+  jax,
-+  jaxlib,
-+  numba,
-+  pymc,
-+  pytestCheckHook,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "nutpie";
-+  version = "0.13.2";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "pymc-devs";
-+    repo = "nutpie";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-XyUMCnHm5V7oFaf3W+nGpcHfq1ZFppeGMIMCU5OB87s=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoTarball {
-+    inherit src;
-+    name = "${pname}-${version}";
-+    hash = "sha256-9lM1S42Bmnlb0opstZN2aOKYhBnP87Frq+fQxk0ez+c=";
-+  };
-+
-+  build-system = [
-+    cargo
-+    rustPlatform.bindgenHook
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
-+    rustc
-+  ];
-+
-+  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-+    libiconv
-+  ];
-+
-+  dependencies = [
-+    arviz
-+    pandas
-+    pyarrow
-+    xarray
-+  ];
-+
-+  pythonImportsCheck = [ "nutpie" ];
-+
-+  nativeCheckInputs = [
-+    # bridgestan
-+    numba
-+    jax
-+    jaxlib
-+    pymc
-+    pytestCheckHook
-+    setuptools
-+  ];
-+
-+  disabledTestPaths = [
-+    # Require unpackaged bridgestan
-+    "tests/test_stan.py"
-+
-+    # KeyError: "duplicate registration for <class 'numba.core.types.misc.SliceType'>"
-+    "tests/test_pymc.py"
-+  ];
-+
-+  # Currently, no test are working...
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Python wrapper for nuts-rs";
-+    homepage = "https://github.com/pymc-devs/nutpie";
-+    changelog = "https://github.com/pymc-devs/nutpie/blob/${src.rev}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0e4926959ab1..600428df7afb 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9143,6 +9143,8 @@ self: super: with self; {
- 
-   nutils-poly = callPackage ../development/python-modules/nutils-poly { };
- 
-+  nutpie = callPackage ../development/python-modules/nutpie { };
-+
-   nvchecker = callPackage ../development/python-modules/nvchecker { };
- 
-   nvdlib = callPackage ../development/python-modules/nvdlib { };
+This package is for the standalone (electron) version of cables from https://cables.gl/standalone.
+
+I mostly followed https://wiki.nixos.org/wiki/Appimage and would appreciate any feedback, improvements or suggestions.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/345452
+base-commit: b523c0d26ecc835966e597fb08e413b1a7939818

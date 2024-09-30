@@ -1,13 +1,13 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] xen: nuke, move to by-name.
-Date: Mon, 30 Sep 2024 23:05:11 +0000
-Message-ID: <345192.rc1781874362@nixpkgs.nixlore.dev>
+Date: Mon, 30 Sep 2024 23:08:16 +0000
+Message-ID: <345192.rc1781879499@nixpkgs.nixlore.dev>
 In-Reply-To: <345192.rc1781787446@nixpkgs.nixlore.dev>
 References: <345192@nixpkgs.nixlore.dev> <345192.rc1781787446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345192#discussion_r1781874362
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345192#discussion_r1781879499
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  {
 > +    inherit slim;
 
-I believe it's ok to use override for isSlim, that's how users expect to override xen, without reading all of those builder implementation details
+Yeah, people who need more granularity can write their own Xen derivations.

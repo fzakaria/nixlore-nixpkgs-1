@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php81Extensions.opentelemetry: 1.1.0beta2 -> 1.0.3
-Date: Mon, 30 Sep 2024 06:53:17 +0000
-Message-ID: <345439.patch.66690339be27@nixpkgs.nixlore.dev>
-In-Reply-To: <345439@nixpkgs.nixlore.dev>
-References: <345439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pkgsStatic.postgresql: fix build
+Date: Mon, 30 Sep 2024 06:55:31 +0000
+Message-ID: <345289.rc1780533529@nixpkgs.nixlore.dev>
+In-Reply-To: <345289.rc1780169824@nixpkgs.nixlore.dev>
+References: <345289@nixpkgs.nixlore.dev> <345289.rc1780169824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345439/commits/66690339be27677d10cea711b84ab2c28f6811d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345289#discussion_r1780533529
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/opentelemetry/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
+> @@ -147,7 +151,11 @@ let
+> [...]
+>        ++ lib.optionals pythonSupport [ "--with-python" ]
+>        ++ lib.optionals jitSupport [ "--with-llvm" ]
+> -      ++ lib.optionals stdenv'.hostPlatform.isLinux [ "--with-pam" ]
+> +      # Building with linux-pam in pkgsStatic gives a few "undefined reference" errors like this:
+> +      #   /nix/store/3s55icpsbc36sgn7sa8q3qq4z6al6rlr-linux-pam-static-x86_64-unknown-linux-musl-1.6.1/lib/libpam.a(pam_audit.o):
+> +      #     in function `pam_modutil_audit_write':(.text+0x571):
+> +      #     undefined reference to `audit_close'
+> +      ++ lib.optionals (stdenv'.hostPlatform.isLinux && !stdenv'.hostPlatform.isStatic) [ "--with-pam" ]
 
-diff --git a/pkgs/development/php-packages/opentelemetry/default.nix b/pkgs/development/php-packages/opentelemetry/default.nix
-index dadc828e5fe1..044e18060708 100644
---- a/pkgs/development/php-packages/opentelemetry/default.nix
-+++ b/pkgs/development/php-packages/opentelemetry/default.nix
-@@ -5,7 +5,7 @@
- }:
- 
- let
--  version = "1.1.0beta2";
-+  version = "1.0.3";
- in
- buildPecl rec {
-   inherit version;
-@@ -15,7 +15,7 @@ buildPecl rec {
-     owner = "open-telemetry";
-     repo = "opentelemetry-php-instrumentation";
-     rev = version;
--    hash = "sha256-gZby9wr5FN5mNG9YNVqQFYloxd4ws91Mz6IPn5OAGjs=";
-+    hash = "sha256-KqLbKnAHxXbldNYVN7eMQ7NdZmPecu0UKHQdlUm7Ur0=";
-   };
- 
-   sourceRoot = "${src.name}/ext";
+3 weeks ago, upstream merged a [PR](https://github.com/linux-pam/linux-pam/pull/824) to build with meson. meson generally generates better `.pc` files. So it might be worth trying that.

@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flake.nix: Add doc comments
-Date: Mon, 30 Sep 2024 08:45:13 +0000
-Message-ID: <343235.merged.1727685913@nixpkgs.nixlore.dev>
-In-Reply-To: <343235@nixpkgs.nixlore.dev>
-References: <343235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liquibase: Use `finalAttrs` for recursive fixpoint
+Date: Mon, 30 Sep 2024 10:18:30 +0000
+Message-ID: <343106.c2382712452@nixpkgs.nixlore.dev>
+In-Reply-To: <343106@nixpkgs.nixlore.dev>
+References: <343106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343235
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343106#issuecomment-2382712452
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae7e9609f2c3fd77b05329e6b7590a2285686852.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4624

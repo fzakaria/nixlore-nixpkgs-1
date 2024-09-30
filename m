@@ -1,23 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.gcal-sync: 6.1.4 -> 6.1.5
-Date: Mon, 30 Sep 2024 09:57:11 +0000
-Message-ID: <345463.c2382665499@nixpkgs.nixlore.dev>
-In-Reply-To: <345463@nixpkgs.nixlore.dev>
-References: <345463@nixpkgs.nixlore.dev>
+Subject: Re: private-gpt: tensorflow-2.13.0 not supported for interpreter python3.12
+Date: Mon, 30 Sep 2024 09:57:35 +0000
+Message-ID: <345475.c2382666276@nixpkgs.nixlore.dev>
+In-Reply-To: <345475@nixpkgs.nixlore.dev>
+References: <345475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345463#issuecomment-2382665499
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345475#issuecomment-2382666276
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 345463` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> With python 3.11 is also not working :(
 
-  5 packages built:
-
-- home-assistant-component-tests.google
-- python311Packages.gcal-sync
-- python311Packages.gcal-sync.dist
-- python312Packages.gcal-sync
-- python312Packages.gcal-sync.dist
+Well, that's another problem...

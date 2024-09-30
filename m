@@ -1,27 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] xen: nuke, move to by-name.
-Date: Mon, 30 Sep 2024 23:08:16 +0000
-Message-ID: <345192.rc1781879499@nixpkgs.nixlore.dev>
-In-Reply-To: <345192.rc1781787446@nixpkgs.nixlore.dev>
-References: <345192@nixpkgs.nixlore.dev> <345192.rc1781787446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.gitlab-workflow: 5.6.0 -> 5.13.0
+Date: Mon, 30 Sep 2024 23:08:27 +0000
+Message-ID: <345458.merged.1727737707@nixpkgs.nixlore.dev>
+In-Reply-To: <345458@nixpkgs.nixlore.dev>
+References: <345458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345192#discussion_r1781879499
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345458
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xe/xen_4_18/package.nix b/pkgs/by-name/xe/xen_4_18/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  buildXenPackage,
-> +  ocaml-ng,
-> +  slim ? false,
-> +}:
-> +
-> +buildXenPackage.override
-> +  {
-> +    inherit slim;
-
-Yeah, people who need more granularity can write their own Xen derivations.
+Merged into master as 727527cfe8b08d7c4b4ac2a68afdb3c1b4df7dbf.

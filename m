@@ -1,16 +1,17 @@
-From: "NateWright" <NateWright@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wireplumber audio profile changes when opening some apps such as Discord and Helldivers
-Date: Mon, 30 Sep 2024 21:09:20 +0000
-Message-ID: <345313.c2384149273@nixpkgs.nixlore.dev>
-In-Reply-To: <345313@nixpkgs.nixlore.dev>
-References: <345313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dtc: 1.7.0 -> 1.7.1
+Date: Mon, 30 Sep 2024 21:11:20 +0000
+Message-ID: <345465.r2338570550@nixpkgs.nixlore.dev>
+In-Reply-To: <345465@nixpkgs.nixlore.dev>
+References: <345465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345313#issuecomment-2384149273
-X-GitHub-Login: NateWright
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345465#pullrequestreview-2338570550
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added the wrong link. This is a similar issue to mine. It looks like he is using a razer barracuda. 
-https://bbs.archlinux.org/viewtopic.php?id=299486
+Approved.
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

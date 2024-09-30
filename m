@@ -1,62 +1,446 @@
 From: "emily" <ek@kyouma.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] librespeed-rust: init at unstable-2024-09-28
-Date: Mon, 30 Sep 2024 12:55:17 +0000
-Message-ID: <345505.patch.3544550d65d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/librespeed: init module
+Date: Mon, 30 Sep 2024 12:55:18 +0000
+Message-ID: <345505.patch.6af67500fe5d@nixpkgs.nixlore.dev>
 In-Reply-To: <345505@nixpkgs.nixlore.dev>
 References: <345505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345505/commits/3544550d65d789bce9b2afac2d22dd324a8e341e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345505/commits/6af67500fe5d31de58d1ba33362dd548c554036e
 X-GitHub-Login: snaakey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/librespeed-rust/package.nix | 37 +++++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/li/librespeed-rust/package.nix
+ nixos/modules/module-list.nix                 |   1 +
+ .../modules/services/web-apps/librespeed.nix  | 408 ++++++++++++++++++
+ 2 files changed, 409 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/librespeed.nix
 
-diff --git a/pkgs/by-name/li/librespeed-rust/package.nix b/pkgs/by-name/li/librespeed-rust/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 5068a04c8d34..4778a594cf84 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1441,6 +1441,7 @@
+   ./services/web-apps/komga.nix
+   ./services/web-apps/lanraragi.nix
+   ./services/web-apps/lemmy.nix
++  ./services/web-apps/librespeed.nix
+   ./services/web-apps/limesurvey.nix
+   ./services/web-apps/mainsail.nix
+   ./services/web-apps/mastodon.nix
+diff --git a/nixos/modules/services/web-apps/librespeed.nix b/nixos/modules/services/web-apps/librespeed.nix
 new file mode 100644
-index 000000000000..046362d08f3b
+index 000000000000..88e19865b2c0
 --- /dev/null
-+++ b/pkgs/by-name/li/librespeed-rust/package.nix
-@@ -0,0 +1,37 @@
++++ b/nixos/modules/services/web-apps/librespeed.nix
+@@ -0,0 +1,408 @@
 +{
++  config,
 +  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
++  pkgs,
++  ...
 +}:
++let
++  cfg = config.services.librespeed;
++in
++{
++  options.services.librespeed =
++    let
++      inherit (lib) mkOption types;
++    in
++    {
++      enable = lib.mkEnableOption "LibreSpeed server";
++      package = lib.mkPackageOption pkgs "librespeed-rust" { };
++      domain = mkOption {
++        description = ''
++          If not `null`, this will add an entry to `services.librespeed.servers` and
++          configure librespeed to use TLS.
++        '';
++        default = null;
++        type = with types; nullOr nonEmptyStr;
++      };
++      downloadIPDB = mkOption {
++        description = ''
++          Whether to download the IP info database before starting librespeed.
++          Disable this if you want to use the Go implementation.
++        '';
++        default = !(cfg.secrets ? "ipinfo_api_key");
++        defaultText = lib.literalExpression ''!(cfg.secrets ? "ipinfo_api_key")'';
++        type = types.bool;
++      };
++      openFirewall = mkOption {
++        description = ''
++          Whether to open the firewall for the specified port.
++        '';
++        default = false;
++        type = types.bool;
++      };
++      secrets = mkOption {
++        description = ''
++          Attribute set of filesystem paths.
++          The contents of the specified paths will be read at service start time and merged with the attributes provided in `settings`.
++        '';
++        default = { };
++        type = with types; nullOr (attrsOf path);
++      };
++      settings = mkOption {
++        description = ''
++          LibreSpeed configuration written as Nix expression.
++          All values set to `null` will be excluded from the evaluated config.
++          This is useful if you want to omit certain defaults when using a different LibreSpeed implementation.
 +
-+rustPlatform.buildRustPackage {
-+  pname = "librespeed-rust";
-+  version = "unstable-2024-09-28";
++          See [github.com/librespeed][librespeed] for configuration help.
 +
-+  # https://github.com/librespeed/speedtest-rust/pull/7
-+  src = fetchFromGitHub {
-+    owner = "librespeed";
-+    repo = "speedtest-rust";
-+    rev = "a74f25d07da3eb665ce806e015c537264f7254c9";
-+    hash = "sha256-+G1DFHQONXXg/5apSBlBkRvuLT4qCJaeFnQSLWt0CD0=";
-+  };
++          [librespeed]: https://github.com/librespeed/speedtest-rust
++        '';
++        default = { };
++        type =
++          with types;
++          nullOr (
++            attrsOf (oneOf [
++              (nullOr bool)
++              int
++              str
++              package
++            ])
++          );
++      };
++      frontend = {
++        enable = lib.mkEnableOption ''
++          Enables the LibreSpeed frontend and adds a nginx virtual host if
++          not explicetly disabled and `services.librespeed.domain` is not `null`.
++        '';
++        contactEmail = mkOption {
++          description = "Email address listed in the privacy policy.";
++          default =
++            if (cfg.domain != null) then "webmaster@${cfg.domain}" else "webmaster@${config.networking.fqdn}";
++          defaultText = lib.literalExpression ''
++            if (config.services.librespeed.domain != null) then
++              "webmaster@''${config.services.librespeed.domain}"
++            else
++              "webmaster@''${config.networking.fqdn}";
++          '';
++          type = types.str;
++        };
++        pageTitle = mkOption {
++          description = "Title of the webpage.";
++          default = "LibreSpeed";
++          type = types.str;
++        };
++        useNginx = mkOption {
++          description = ''
++            Configure nginx for the LibreSpeed frontend.
++            This will only create a virtual host for the frontend and won't proxy all requests because
++            the reported upload and download speeds are inaccurate if proxied.
++          '';
++          default = cfg.domain != null;
++          defaultText = lib.literalExpression "config.services.librespeed.domain != null";
++          type = types.bool;
++        };
++        settings = mkOption {
++          description = ''
++            Override default settings of the speedtest web client.
++            See [speedtest_worker.js][link] for a list of possible values.
 +
-+  cargoHash = "sha256-4TGm7vesjeJjPxFehFZG1wICs7P0gfKcot+Cu+3Ybt8=";
++            [link]: https://github.com/librespeed/speedtest/blob/master/speedtest_worker.js#L39
++          '';
++          default = {
++            telemetry_level = "basic";
++          };
++          type =
++            with types;
++            nullOr (
++              attrsOf (oneOf [
++                bool
++                int
++                str
++                float
++              ])
++            );
++        };
++        servers = mkOption {
++          description = "LibreSpeed servers that should apper in the server list.";
++          type = types.listOf (
++            types.submodule {
++              options =
++                let
++                  inherit (types) nonEmptyStr;
++                in
++                {
++                  name = mkOption {
++                    description = "Name shown in the server list.";
++                    type = nonEmptyStr;
++                  };
++                  server = mkOption {
++                    description = "URL to the server. You may use `//` instead of `http://` or `https://`.";
++                    type = nonEmptyStr;
++                  };
++                  dlURL = mkOption {
++                    description = ''
++                      URL path to download test on this server.
++                      Append `.php` to the default value if the server uses the php implementation.
++                    '';
++                    default = "backend/garbage";
++                    type = nonEmptyStr;
++                  };
++                  ulURL = mkOption {
++                    description = ''
++                      URL path to upload test on this server.
++                      Append `.php` to the default value if the server uses the php implementation.
++                    '';
++                    default = "backend/empty";
++                    type = nonEmptyStr;
++                  };
++                  pingURL = mkOption {
++                    description = ''
++                      URL path to latency/jitter test on this server.
++                      Append `.php` to the default value if the server uses the php implementation.
++                    '';
++                    default = "backend/empty";
++                    type = nonEmptyStr;
++                  };
++                  getIpURL = mkOption {
++                    description = ''
++                      URL path to IP lookup on this server.
++                      Append `.php` to the default value if the server uses the php implementation.
++                    '';
++                    default = "backend/getIP";
++                    type = nonEmptyStr;
++                  };
++                };
++            }
++          );
++        };
++      };
++    };
++  config = lib.mkIf cfg.enable (
++    let
++      librespeedAssets =
++        pkgs.runCommand "librespeed-assets"
++          (
++            let
++              mapValue =
++                arg:
++                if (lib.isBool arg) then
++                  lib.boolToString arg
++                else if ((lib.isInt arg) || (lib.isFloat arg)) then
++                  toString arg
++                else
++                  "\"${lib.escape [ "\"" ] (toString arg)}\"";
 +
-+  # error: linker `aarch64-linux-gnu-gcc` not found
-+  postPatch = ''
-+    rm .cargo/config.toml
-+  '';
++              mapSettings = lib.pipe cfg.frontend.settings [
++                (lib.mapAttrs (name: val: "  s.setParameter(\"${lib.escape [ "\"" ] name}\",${mapValue val});"))
++                (lib.attrValues)
++                (lib.concatLines)
++              ];
++            in
++            {
++              preferLocal = true;
 +
-+  postInstall = ''
-+    cp -r assets $out/
-+  '';
++              serversList = ''
++                function get_servers() {
++                  return ${builtins.toJSON cfg.frontend.servers}
++                }
++                function override_settings () {
++                ${mapSettings}
++                }
++              '';
++            }
++          )
++          ''
++            cp -r ${pkgs.librespeed-rust}/assets $out
++            chmod 666 $out/servers_list.js
++            cat >$out/servers_list.js <<<"$serversList"
++            substitute ${pkgs.librespeed-rust}/assets/index.html $out/index.html \
++              --replace-fail "s.setParameter(\"telemetry_level\",\"basic\"); //enable telemetry" "override_settings();" \
++              --replace-fail "LibreSpeed Example" ${lib.escapeShellArg (lib.escapeXML cfg.frontend.pageTitle)} \
++              --replace-fail "PUT@YOUR_EMAIL.HERE" ${lib.escapeShellArg (lib.escapeXML cfg.frontend.contactEmail)} \
++              --replace-fail "TO BE FILLED BY DEVELOPER" ${lib.escapeShellArg (lib.escapeXML cfg.frontend.contactEmail)}
++          '';
++    in
++    {
++      assertions = [
++        {
++          assertion = cfg.frontend.useNginx -> cfg.domain != null;
++          message = ''
++            `services.librespeed.frontend.useNginx` requires `services.librespeed.frontend.domain` to be set.
++          '';
++        }
++      ];
 +
-+  meta = {
-+    description = "A very lightweight speed test implementation in Rust";
-+    homepage = "https://github.com/librespeed/speedtest-rust";
-+    license = lib.licenses.lgpl3Plus;
-+    maintainers = with lib.maintainers; [ snaki ];
-+    mainProgram = "librespeed-rs";
-+  };
++      networking.firewall = lib.mkIf cfg.openFirewall {
++        allowedTCPPorts = [ cfg.settings.listen_port ];
++      };
++      services.nginx.virtualHosts = lib.mkIf (cfg.frontend.enable && cfg.frontend.useNginx) {
++        ${cfg.domain} = {
++          locations."/".root = librespeedAssets;
++          locations."= /servers.json".return = "200 '${builtins.toJSON cfg.frontend.servers}'";
++          locations."/backend/".return = "301 https://$host:${toString cfg.settings.listen_port}$request_uri";
++          enableACME = true;
++          forceSSL = true;
++        };
++      };
++      security.acme.certs = lib.mkIf (cfg.domain != null) {
++        ${cfg.domain} = {
++          reloadServices = [ "librespeed.service" ];
++          webroot = "/var/lib/acme/acme-challenge";
++        };
++      };
++
++      services.librespeed.frontend.servers = lib.mkIf (cfg.frontend.enable && (cfg.domain != null)) [
++        {
++          name = cfg.domain;
++          server = "//${cfg.domain}:${toString cfg.settings.listen_port}";
++        }
++      ];
++
++      services.librespeed.settings =
++        let
++          inherit (lib) mkDefault mkIf;
++        in
++        {
++          assets_path =
++            if (cfg.frontend.enable && !cfg.frontend.useNginx) then
++              librespeedAssets
++            else
++              pkgs.writeTextDir "index.html" "";
++
++          bind_address = mkDefault "::";
++          listen_port = mkDefault 8989;
++          base_url = mkDefault "backend";
++          worker_threads = mkDefault "auto";
++
++          database_type = mkDefault "none";
++          database_file = mkDefault "/var/lib/librespeed/speedtest.sqlite";
++
++          #librespeed-rust will fail to start if the following config parameters are omitted.
++          ipinfo_api_key = mkIf (!cfg.secrets ? "ipinfo_api_key") "";
++          stats_password = mkIf (!cfg.secrets ? "stats_password") "";
++          tls_cert_file =
++            if (cfg.domain != null) then
++              (mkDefault "/run/credentials/librespeed.service/cert.pem")
++            else
++              (mkDefault "");
++          tls_key_file =
++            if (cfg.domain != null) then
++              (mkDefault "/run/credentials/librespeed.service/key.pem")
++            else
++              (mkDefault "");
++
++          enable_tls = mkDefault (cfg.domain != null);
++        };
++
++      systemd.services =
++        let
++          configFile =
++            let
++              mapValue =
++                arg:
++                if (lib.isBool arg) then
++                  lib.boolToString arg
++                else if (lib.isInt arg) then
++                  toString arg
++                else
++                  "\"${lib.escape [ "\"" ] (toString arg)}\"";
++            in
++            with lib;
++            pipe cfg.settings [
++              (filterAttrs (_: val: val != null))
++              (mapAttrs (name: val: "${name}=${mapValue val}"))
++              (attrValues)
++              (concatLines)
++              (pkgs.writeText "${cfg.package.name}-config.toml")
++            ];
++        in
++        {
++          librespeed-secrets = lib.mkIf (cfg.secrets != { }) {
++            description = "LibreSpeed secret helper";
++
++            ExecStart =
++              let
++                script = pkgs.writeShellApplication {
++                  name = "librespeed-secrets";
++                  runtimeInputs = [ pkgs.coreutils ];
++                  text =
++                    ''
++                      cp ${configFile} ''${RUNTIME_DIRECTORY%%:*}/config.toml
++                    ''
++                    + lib.pipe cfg.secrets [
++                      (lib.mapAttrs (
++                        name: file: ''
++                          cat >>''${RUNTIME_DIRECTORY%%:*}/config.toml <<EOF
++                          ${name}="$(<${lib.escapeShellArg file})"
++                          EOF
++                        ''
++                      ))
++                      (lib.concatLines lib.attrValues)
++                    ];
++                };
++              in
++              lib.getExe script;
++
++            serviceConfig = {
++              Type = "oneshot";
++              RemainAfterExit = true;
++              RuntimeDirectory = "librespeed";
++              UMask = "u=rw";
++            };
++          };
++          librespeed = {
++            description = "LibreSpeed server daemon";
++            wantedBy = [ "multi-user.target" ];
++            wants = [ "network-online.target" ];
++            requires = lib.optionals (cfg.secrets != { }) [ "librespeed-secrets.service" ];
++
++            serviceConfig = {
++              Type = "simple";
++              Restart = "always";
++
++              DynamicUser = true;
++
++              LoadCredential = lib.mkIf (cfg.domain != null) [
++                "cert.pem:${config.security.acme.certs.${cfg.domain}.directory}/cert.pem"
++                "key.pem:${config.security.acme.certs.${cfg.domain}.directory}/key.pem"
++              ];
++
++              ExecStartPre = lib.mkIf cfg.downloadIPDB "${lib.getExe cfg.package} --update-ipdb";
++              ExecStart = "${lib.getExe cfg.package} -c ${
++                if (cfg.secrets == { }) then configFile else "\${RUNTIME_DIRECTORY%%:*}/config.toml"
++              }";
++              WorkingDirectory = "/var/cache/librespeed";
++              RuntimeDirectory = "librespeed";
++              RuntimeDirectoryPreserve = true;
++              StateDirectory = "librespeed";
++              CacheDirectory = "librespeed";
++              SyslogIdentifier = "librespeed";
++
++              ReadOnlyPaths = [ cfg.package ];
++              RestrictSUIDSGID = true;
++              RestrictNamespaces = true;
++              PrivateTmp = true;
++              PrivateDevices = true;
++              PrivateUsers = true;
++              ProtectHostname = true;
++              ProtectClock = true;
++              ProtectKernelTunables = true;
++              ProtectKernelModules = true;
++              ProtectKernelLogs = true;
++              ProtectControlGroups = true;
++              ProtectSystem = "strict";
++              ProtectHome = true;
++              ProtectProc = "invisible";
++              SystemCallArchitectures = "native";
++              SystemCallFilter = "@system-service";
++              SystemCallErrorNumber = "EPERM";
++              LockPersonality = true;
++              NoNewPrivileges = true;
++            };
++          };
++        };
++    }
++  );
++
++  meta.maintainers = with lib.maintainers; [ snaki ];
 +}

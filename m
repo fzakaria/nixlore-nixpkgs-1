@@ -1,52 +1,32 @@
 From: "Terje Larsen" <terlar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] d2: 0.6.6 -> 0.6.7
-Date: Mon, 30 Sep 2024 19:26:06 +0000
-Message-ID: <345584.patch.3e3c9693233c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] d2: add meta.mainProgram and meta.changelog
+Date: Mon, 30 Sep 2024 19:26:07 +0000
+Message-ID: <345584.patch.9bf06f892d0c@nixpkgs.nixlore.dev>
 In-Reply-To: <345584@nixpkgs.nixlore.dev>
 References: <345584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345584/commits/3e3c9693233c01a097d9c9538fa907751b5d4cb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345584/commits/9bf06f892d0c7fb572020cf5ab3f0353222e20ca
 X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/d2/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/tools/text/d2/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/tools/text/d2/default.nix b/pkgs/tools/text/d2/default.nix
-index 8e0f8f7a8d6d..2ed6e2dfae88 100644
+index 2ed6e2dfae88..4b36b32fe0a2 100644
 --- a/pkgs/tools/text/d2/default.nix
 +++ b/pkgs/tools/text/d2/default.nix
-@@ -1,5 +1,5 @@
- { lib
--, buildGoModule
-+, buildGo123Module
- , fetchFromGitHub
- , installShellFiles
- , git
-@@ -7,18 +7,18 @@
- , d2
- }:
+@@ -48,7 +48,9 @@ buildGo123Module rec {
  
--buildGoModule rec {
-+buildGo123Module rec {
-   pname = "d2";
--  version = "0.6.6";
-+  version = "0.6.7";
- 
-   src = fetchFromGitHub {
-     owner = "terrastruct";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-SAejVwqTa/yV1pAIltAkX25KxITfkbzP9SGcLQdPUCg=";
-+    hash = "sha256-HD59q4GFrkjLvQQdYGA7ISwXJztweRxoV5AWbHinTx8=";
+   meta = with lib; {
+     description = "Modern diagram scripting language that turns text to diagrams";
++    mainProgram = "d2";
+     homepage = "https://d2lang.com";
++    changelog = "https://github.com/terrastruct/d2/releases/tag/v${version}";
+     license = licenses.mpl20;
+     maintainers = with maintainers; [ dit7ya kashw2 ];
    };
- 
--  vendorHash = "sha256-aoc8KSznkWJpn0Ye7FUOH5sNQ4fslIGJhIaQdGrwcqQ=";
-+  vendorHash = "sha256-HcWyhQFRI+dvOhUrVaL9U5PvL/CDBpaOYPXSkYzIYf4=";
- 
-   excludedPackages = [ "./e2etests" ];
- 

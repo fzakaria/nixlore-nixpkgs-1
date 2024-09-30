@@ -1,51 +1,119 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.scikit-optimize: remove
-Date: Mon, 30 Sep 2024 14:10:21 +0000
-Message-ID: <345515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.scikit-optimize: remove
+Date: Mon, 30 Sep 2024 14:10:22 +0000
+Message-ID: <345515.patch.df193d229ba7@nixpkgs.nixlore.dev>
+In-Reply-To: <345515@nixpkgs.nixlore.dev>
+References: <345515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345515/commits/df193d229ba71dc576d8cab6269ed1cd7c0376d0
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/scikit-optimize/scikit-optimize
-
 scikit-optimize has been removed because it is abandoned
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/scikit-optimize/scikit-optimize
 ---
+ .../python-modules/optuna/default.nix         |  2 -
+ .../scikit-optimize/default.nix               | 44 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 4 files changed, 1 insertion(+), 48 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/scikit-optimize/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/345515
-base-commit: 4cffff1c550aef6792a8c746e5a965bfa86af34f
+diff --git a/pkgs/development/python-modules/optuna/default.nix b/pkgs/development/python-modules/optuna/default.nix
+index dfdca6fe6d94..9e42cac29814 100644
+--- a/pkgs/development/python-modules/optuna/default.nix
++++ b/pkgs/development/python-modules/optuna/default.nix
+@@ -27,7 +27,6 @@
+   pyyaml,
+   redis,
+   scikit-learn,
+-  scikit-optimize,
+   scipy,
+   setuptools,
+   shap,
+@@ -83,7 +82,6 @@ buildPythonPackage rec {
+       # pytorch-ignite
+       pytorch-lightning
+       scikit-learn
+-      scikit-optimize
+       shap
+       tensorflow
+       torch
+diff --git a/pkgs/development/python-modules/scikit-optimize/default.nix b/pkgs/development/python-modules/scikit-optimize/default.nix
+deleted file mode 100644
+index bc5beda2b27c..000000000000
+--- a/pkgs/development/python-modules/scikit-optimize/default.nix
++++ /dev/null
+@@ -1,44 +0,0 @@
+-{
+-  lib,
+-  isPy27,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  matplotlib,
+-  numpy,
+-  scipy,
+-  scikit-learn,
+-  pyaml,
+-  pytestCheckHook,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "scikit-optimize";
+-  version = "0.9.0";
+-  format = "setuptools";
+-  disabled = isPy27;
+-
+-  src = fetchFromGitHub {
+-    owner = "scikit-optimize";
+-    repo = "scikit-optimize";
+-    rev = "v${version}";
+-    sha256 = "0hsq6pmryimxc275yrcy4bv217bx7ma6rz0q6m4138bv4zgq18d1";
+-  };
+-
+-  propagatedBuildInputs = [
+-    matplotlib
+-    numpy
+-    scipy
+-    scikit-learn
+-    pyaml
+-  ];
+-
+-  nativeCheckInputs = [ pytestCheckHook ];
+-
+-  meta = with lib; {
+-    description = "Sequential model-based optimization toolbox";
+-    homepage = "https://scikit-optimize.github.io/";
+-    license = licenses.bsd3;
+-    maintainers = [ ];
+-    broken = true; # It will fix by https://github.com/scikit-optimize/scikit-optimize/pull/1123
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 39f52c3dd907..9ee37c81127a 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -570,6 +570,7 @@ mapAliases ({
+   sapi-python-client = kbcstorage; # added 2022-04-20
+   scikitimage = scikit-image; # added 2023-05-14
+   scikitlearn = scikit-learn; # added 2021-07-21
++  scikit-optimize = throw "scikit-optimize has been removed because it is abandoned"; # added 2024-09-30
+   scikits-samplerate = throw "scikits-samplerate has been removed, it was unsed and unmaintained since 2015"; # added 2024-05-23
+   selectors2 = throw "selectors2 has been removed: archived by upstream."; # added 2024-07-27
+   selectors34 = throw "selectors34 has been removed: functionality provided by Python itself; archived by upstream."; # added 2021-06-10
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2830dfafe4b7..13b505734976 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13987,8 +13987,6 @@ self: super: with self; {
+ 
+   scikit-misc = callPackage ../development/python-modules/scikit-misc { };
+ 
+-  scikit-optimize = callPackage ../development/python-modules/scikit-optimize { };
+-
+   scikit-posthocs = callPackage ../development/python-modules/scikit-posthocs { };
+ 
+   scikit-rf = callPackage ../development/python-modules/scikit-rf { };

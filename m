@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "zukigay" <zukigay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] make luaPackages.sqlite work out of the box
-Date: Fri, 27 Sep 2024 18:50:21 +0000
-Message-ID: <315889.merged.1727463021@nixpkgs.nixlore.dev>
-In-Reply-To: <315889@nixpkgs.nixlore.dev>
-References: <315889@nixpkgs.nixlore.dev>
+Subject: Re: Protonup-qt does not start
+Date: Mon, 30 Sep 2024 18:17:38 +0000
+Message-ID: <316005.c2383871391@nixpkgs.nixlore.dev>
+In-Reply-To: <316005@nixpkgs.nixlore.dev>
+References: <316005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315889
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316005#issuecomment-2383871391
+X-GitHub-Login: zukigay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 924d0ecf0b2b56ee2821eb121a310a2d20682d75.
+also encountering the same issue with X11 and i3wm

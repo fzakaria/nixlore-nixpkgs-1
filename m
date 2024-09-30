@@ -1,21 +1,17 @@
-From: "xyven1" <xyven1@users.noreply.github.com>
+From: "stephen-huan" <stephen-huan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sioyek: 2.0.0 -> 2.0.0-unstable-2024-09-29
-Date: Mon, 30 Sep 2024 14:31:01 +0000
-Message-ID: <283813.c2383378560@nixpkgs.nixlore.dev>
+Date: Mon, 30 Sep 2024 14:34:25 +0000
+Message-ID: <283813.c2383387166@nixpkgs.nixlore.dev>
 In-Reply-To: <283813@nixpkgs.nixlore.dev>
 References: <283813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283813#issuecomment-2383378560
-X-GitHub-Login: xyven1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283813#issuecomment-2383387166
+X-GitHub-Login: stephen-huan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just out of curiosity, what have you noticed? 
+> The latest commits in both the development and main branches don’t have this problem, so I’m hoping the PR can be merged to fix this.
 
-I'm not sure which version I was on (it was the `developement` branch version sometime this past month), but there was a noticeable performance regression on scrolling (the document would not be loaded after scrolling, and would take time to load after being brought into view, which significantly disrupted the reading experience for me). My guess is that this was an intentional memory saving or efficiency change which was either being tested, or needed some polish. YMMV
-
-> I can do this after the merge conflict is resolved.
-
-Appreciated.
+@kilesduli I just noticed you mentioned the latest commits in development and main fix your issue; have you tested that this PR actually fixes your issue? It's pinned to [36cff8d](https://github.com/ahrm/sioyek/commit/36cff8dbec4bebdab441c21d4128e01fb89b4237) on development which is relatively old.

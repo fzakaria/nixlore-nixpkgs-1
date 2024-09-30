@@ -1,19 +1,27 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "Sh0g0-1758" <Sh0g0-1758@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] brasero: rename brasero-original to brasero-unwrapped; rhythmbox: use brasero-unwrapped instead of brasero
-Date: Mon, 30 Sep 2024 07:48:55 +0000
-Message-ID: <345381.c2382361804@nixpkgs.nixlore.dev>
-In-Reply-To: <345381@nixpkgs.nixlore.dev>
-References: <345381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tslib: init at 1.23
+Date: Mon, 30 Sep 2024 07:49:53 +0000
+Message-ID: <345302.rc1780600004@nixpkgs.nixlore.dev>
+In-Reply-To: <345302.rc1780303045@nixpkgs.nixlore.dev>
+References: <345302@nixpkgs.nixlore.dev> <345302.rc1780303045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345381#issuecomment-2382361804
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345302#discussion_r1780600004
+X-GitHub-Login: Sh0g0-1758
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-afaik libburn is one of the three supported backbends by brasero according to their site
+> diff --git a/pkgs/by-name/ts/tslib/package.nix b/pkgs/by-name/ts/tslib/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  version = "1.23";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "libts";
+> +    repo = finalAttrs.pname;
+> +    rev = finalAttrs.version;
+> +    sha256 = "sha256-2YJDADh/WCksAEIjngAdji98YGmwjpvxSBZkxAwFc7k=";
+> +  };
 
-https://wiki.gnome.org/Apps/Brasero
-
-Unsure if as feature complete
+How do you mean ? Could you share the change that you are suggesting.

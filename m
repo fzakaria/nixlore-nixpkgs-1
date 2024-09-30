@@ -1,15 +1,17 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Nu Plugins
-Date: Mon, 30 Sep 2024 07:54:15 +0000
-Message-ID: <345441.c2382372030@nixpkgs.nixlore.dev>
-In-Reply-To: <345441@nixpkgs.nixlore.dev>
-References: <345441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] buildFlutterApplication: prevent conflicting app directories
+Date: Mon, 30 Sep 2024 07:55:16 +0000
+Message-ID: <345404.r2336673223@nixpkgs.nixlore.dev>
+In-Reply-To: <345404@nixpkgs.nixlore.dev>
+References: <345404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345441#issuecomment-2382372030
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345404#pullrequestreview-2336673223
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please read the explanation in the PR I referenced.  That's what I was doing until a Nushell update broke compatibility.  When this happened, the plugin could not be built against the version of Nushell in nixpkgs, even after modifying the `Cargo.toml` file.  We will just run into this again at some point if the plugin is reintroduced.
+Changes requested.
+
+intiface-central needs `extraWrapProgramArgs` to be changed to `"--chdir $out/app/$name"` for this change to work, haven't tested any of the other packages

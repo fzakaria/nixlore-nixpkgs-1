@@ -1,17 +1,17 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "cheriimoya" <cheriimoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Scarab crashes on startup
-Date: Mon, 30 Sep 2024 04:14:29 +0000
-Message-ID: <345038.c2381971282@nixpkgs.nixlore.dev>
-In-Reply-To: <345038@nixpkgs.nixlore.dev>
-References: <345038@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_anydesk_6.3.2_=E2=86=92_6.3.3?=
+Date: Mon, 30 Sep 2024 05:40:20 +0000
+Message-ID: <344558.c2382156308@nixpkgs.nixlore.dev>
+In-Reply-To: <344558@nixpkgs.nixlore.dev>
+References: <344558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345038#issuecomment-2381971282
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344558#issuecomment-2382156308
+X-GitHub-Login: cheriimoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Strange, I was just changing `projectFile` to `Scarab/Scarab.csproj` instead of `Scarab.sln` as a part of another change, and I noticed that this change seemed to fix the issue... Can you confirm?
+> Same problem for me
 
-Yep, that fixes it. *No* idea why, but then I'm not a .NET person…
+Its already merged, you just need to wait a little bit longer until the new version is available in nixpkgs unstable

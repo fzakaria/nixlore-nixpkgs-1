@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "TheNightmanCodeth" <TheNightmanCodeth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] berkeleydb: skip tests on macOS to fix build
-Date: Mon, 30 Sep 2024 23:17:09 +0000
-Message-ID: <343230.merged.1727738229@nixpkgs.nixlore.dev>
-In-Reply-To: <343230@nixpkgs.nixlore.dev>
-References: <343230@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_swift_5.8_=E2=86=92_6?=
+Date: Mon, 30 Sep 2024 23:35:11 +0000
+Message-ID: <343210.c2384437988@nixpkgs.nixlore.dev>
+In-Reply-To: <343210@nixpkgs.nixlore.dev>
+References: <343210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343230
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343210#issuecomment-2384437988
+X-GitHub-Login: TheNightmanCodeth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd84ae9ce425335355bed57f0712a36f60123d7f.
+@b521f771d8991e6f1d8e65ae05a8d783 interesting. I'll give this a shot and see if I can get anywhere. I started trying to get a build to go through with HOSTTOOLS bootstrapping but keep hitting "missing libdispatch.so". Hopefully I have more luck with your solution

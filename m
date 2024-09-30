@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tautulli: 2.14.4 -> 2.14.5
-Date: Mon, 30 Sep 2024 02:05:25 +0000
-Message-ID: <345402.patch.de1ef794a6c3@nixpkgs.nixlore.dev>
-In-Reply-To: <345402@nixpkgs.nixlore.dev>
-References: <345402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Filebot: replace libmediainfo with working version
+Date: Mon, 30 Sep 2024 02:07:46 +0000
+Message-ID: <345071.rc1780319137@nixpkgs.nixlore.dev>
+In-Reply-To: <345071.rc1779665220@nixpkgs.nixlore.dev>
+References: <345071@nixpkgs.nixlore.dev> <345071.rc1779665220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345402/commits/de1ef794a6c3224e0a6feb815f6e95b63ad6d683
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345071#discussion_r1780319137
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/tautulli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/fi/filebot/package.nix b/pkgs/by-name/fi/filebot/package.nix
+> @@ -63,9 +70,25 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      # Expose the binary in bin to make runnable.
+>      ln -s $out/opt/filebot.sh $out/bin/filebot
+> +
+> +    # Delete the built-in libmediainfo so the program has to use the nixpkgs version
+> +    rm $out/opt/lib/**/libmediainfo.so
+> +    ln -s ${libmediainfo.outPath}/lib/libmediainfo.so $out/opt/lib/Linux-aarch64/libmediainfo.so
+> +    ln -s ${libmediainfo.outPath}/lib/libmediainfo.so $out/opt/lib/Linux-armv7l/libmediainfo.so
+> +    ln -s ${libmediainfo.outPath}/lib/libmediainfo.so $out/opt/lib/Linux-x86_64/libmediainfo.so
 
-diff --git a/pkgs/servers/tautulli/default.nix b/pkgs/servers/tautulli/default.nix
-index 191a8a0bc23b..c71f91e353e8 100644
---- a/pkgs/servers/tautulli/default.nix
-+++ b/pkgs/servers/tautulli/default.nix
-@@ -2,7 +2,7 @@
- 
- buildPythonApplication rec {
-   pname = "Tautulli";
--  version = "2.14.4";
-+  version = "2.14.5";
-   format = "other";
- 
-   pythonPath = [ setuptools ];
-@@ -12,7 +12,7 @@ buildPythonApplication rec {
-     owner = "Tautulli";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-IV5ZyVuZvr09wQ8SgcHiTBp916B2ZPQvrg9+O8H3xsk=";
-+    sha256 = "sha256-Xb8sby56U6Tc+OlxN7yKdhGGxrkmn6VfSPBhc1/YH24=";
-   };
- 
-   installPhase = ''
+Right that's a good point.
+
+How is it loading the dynamic libs then? JNI? I'm not really familiar with how that works or how it could be made to have a library search path. Like, what decides that it looks in that opt dir? It's a store path, so I guess it's dynamic based on executable location (argv[0]?)?

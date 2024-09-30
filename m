@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.chex: 0.1.86 -> 0.1.87
-Date: Mon, 30 Sep 2024 17:41:52 +0000
-Message-ID: <345526.c2383803939@nixpkgs.nixlore.dev>
+Date: Mon, 30 Sep 2024 17:42:00 +0000
+Message-ID: <345526.c2383804372@nixpkgs.nixlore.dev>
 In-Reply-To: <345526@nixpkgs.nixlore.dev>
 References: <345526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345526#issuecomment-2383803939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345526#issuecomment-2383804372
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

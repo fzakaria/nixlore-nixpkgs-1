@@ -1,51 +1,57 @@
-From: "nicomem" <nicomem@users.noreply.github.com>
+From: =?utf-8?q?Nicolas_M=C3=A9meint?= <git@nicomem.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] authelia: 4.38.10 -> 4.38.15
-Date: Mon, 30 Sep 2024 16:29:49 +0000
-Message-ID: <345542@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] authelia: 4.38.10 -> 4.38.15
+Date: Mon, 30 Sep 2024 16:29:50 +0000
+Message-ID: <345542.patch.ccfbf10de68b@nixpkgs.nixlore.dev>
+In-Reply-To: <345542@nixpkgs.nixlore.dev>
+References: <345542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345542/commits/ccfbf10de68b4b92c53907d3eb3dffd60d8dad81
 X-GitHub-Login: nicomem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update package.
-Use `buildGo123Module` to fix build errors.
-Remove the version pin on `pnpm` as the default is already `pnpm_9`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/authelia/sources.nix | 8 ++++----
+ pkgs/top-level/all-packages.nix   | 4 +++-
+ 2 files changed, 7 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/345542
-base-commit: 31a555a6b7054b45b09626417fcdf04835a6c208
+diff --git a/pkgs/servers/authelia/sources.nix b/pkgs/servers/authelia/sources.nix
+index ac5d8eafaf6c..66dda073909b 100644
+--- a/pkgs/servers/authelia/sources.nix
++++ b/pkgs/servers/authelia/sources.nix
+@@ -1,14 +1,14 @@
+ { fetchFromGitHub }:
+ rec {
+   pname = "authelia";
+-  version = "4.38.10";
++  version = "4.38.15";
+ 
+   src = fetchFromGitHub {
+     owner = "authelia";
+     repo = "authelia";
+     rev = "v${version}";
+-    hash = "sha256-ugLOhFYpdio1XG0OXCWHY78wfRJOIDizY1Mvd4vfp18=";
++    hash = "sha256-brgA485sst/jXjdhKrhQilreCYBhESro9j/63g8qQg4=";
+   };
+-  vendorHash = "sha256-0PkS+mqDPnb4OixWttIIUqX74qzW63OZP+DMMbuClHg=";
+-  pnpmDepsHash = "sha256-K+9yeQGXhqbOS/zwPphYElAEmeYkQ6A9JKgkcaxHAw4=";
++  vendorHash = "sha256-kSuIyL+6ue8voTzHTfnAYr9q4hUzIv/lkRopGSFaLv8=";
++  pnpmDepsHash = "sha256-NAn7ExVmN6Sk2hOFHfBYvbNgXPQDhkFmvF1sZeTMomE=";
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d51f46347610..00e310f8e211 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3136,7 +3136,9 @@ with pkgs;
+ 
+   authenticator = callPackage ../applications/misc/authenticator { };
+ 
+-  authelia = callPackage ../servers/authelia { pnpm = pnpm_9; };
++  authelia = callPackage ../servers/authelia {
++    buildGoModule = buildGo123Module;
++  };
+ 
+   authentik-outposts = recurseIntoAttrs (callPackages ../by-name/au/authentik/outposts.nix { });
+ 

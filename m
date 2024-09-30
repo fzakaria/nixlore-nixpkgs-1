@@ -1,15 +1,15 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wayland: add gtk portal to all applicable compositors
-Date: Mon, 30 Sep 2024 06:43:04 +0000
-Message-ID: <342646.c2382240234@nixpkgs.nixlore.dev>
-In-Reply-To: <342646@nixpkgs.nixlore.dev>
-References: <342646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] fcitx5-fluent: init at 0.4.0-unstable-2024-03-30
+Date: Mon, 30 Sep 2024 07:14:47 +0000
+Message-ID: <342938.closed.1727680487@nixpkgs.nixlore.dev>
+In-Reply-To: <342938@nixpkgs.nixlore.dev>
+References: <342938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342646#issuecomment-2382240234
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342938
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JohnRTitor I agree, it would be best to add xdpg for all standalone compositors, which are less likely to come with a complete portal implementation.
+Closed without merging.

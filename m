@@ -1,50 +1,50 @@
 From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] buildFlutterApplication: prevent conflicting app directories
-Date: Mon, 30 Sep 2024 02:17:22 +0000
-Message-ID: <345404.patch.ca7877a49daa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] yubioath-flutter: use $pname for app dir
+Date: Mon, 30 Sep 2024 02:17:23 +0000
+Message-ID: <345404.patch.15c9e0e39d90@nixpkgs.nixlore.dev>
 In-Reply-To: <345404@nixpkgs.nixlore.dev>
 References: <345404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345404/commits/ca7877a49daa636e2a800f5f1824de336d5a194a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345404/commits/15c9e0e39d9010b5ecc94820e1469ff863ec51ac
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../build-support/build-flutter-application.nix       | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/applications/misc/yubioath-flutter/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/compilers/flutter/build-support/build-flutter-application.nix b/pkgs/development/compilers/flutter/build-support/build-flutter-application.nix
-index ff6c6b31006f..ae89d3720b33 100644
---- a/pkgs/development/compilers/flutter/build-support/build-flutter-application.nix
-+++ b/pkgs/development/compilers/flutter/build-support/build-flutter-application.nix
-@@ -146,21 +146,22 @@ let
-         built=build/linux/*/$flutterMode/bundle
+diff --git a/pkgs/applications/misc/yubioath-flutter/default.nix b/pkgs/applications/misc/yubioath-flutter/default.nix
+index 1bd757557132..a44d249ae3bb 100644
+--- a/pkgs/applications/misc/yubioath-flutter/default.nix
++++ b/pkgs/applications/misc/yubioath-flutter/default.nix
+@@ -46,21 +46,21 @@ flutter322.buildFlutterApplication rec {
  
-         mkdir -p $out/bin
--        mv $built $out/app
-+        mkdir -p $out/app
-+        mv $built $out/app/$pname
+   postInstall = ''
+     # Swap the authenticator-helper symlink with the correct symlink.
+-    ln -fs "${passthru.helper}/bin/authenticator-helper" "$out/app/helper/authenticator-helper"
++    ln -fs "${passthru.helper}/bin/authenticator-helper" "$out/app/$pname/helper/authenticator-helper"
  
--        for f in $(find $out/app -iname "*.desktop" -type f); do
-+        for f in $(find $out/app/$pname -iname "*.desktop" -type f); do
-           install -D $f $out/share/applications/$(basename $f)
-         done
+     # Move the icon.
+     mkdir $out/share/icons
+-    mv $out/app/linux_support/com.yubico.yubioath.png $out/share/icons
++    mv $out/app/$pname/linux_support/com.yubico.yubioath.png $out/share/icons
  
--        for f in $(find $out/app -maxdepth 1 -type f); do
-+        for f in $(find $out/app/$pname -maxdepth 1 -type f); do
-           ln -s $f $out/bin/$(basename $f)
-         done
+     # Cleanup.
+     rm -rf \
+-      "$out/app/README.adoc" \
+-      "$out/app/desktop_integration.sh" \
+-      "$out/app/linux_support" \
++      "$out/app/$pname/README.adoc" \
++      "$out/app/$pname/desktop_integration.sh" \
++      "$out/app/$pname/linux_support" \
+       $out/bin/* # We will repopulate this directory later.
  
-         # make *.so executable
--        find $out/app -iname "*.so" -type f -exec chmod +x {} +
-+        find $out/app/$pname -iname "*.so" -type f -exec chmod +x {} +
+     # Symlink binary.
+-    ln -sf "$out/app/authenticator" "$out/bin/yubioath-flutter"
++    ln -sf "$out/app/$pname/authenticator" "$out/bin/yubioath-flutter"
  
-         # remove stuff like /build/source/packages/ubuntu_desktop_installer/linux/flutter/ephemeral
--        for f in $(find $out/app -executable -type f); do
-+        for f in $(find $out/app/$pname -executable -type f); do
-           if patchelf --print-rpath "$f" | grep /build; then # this ignores static libs (e,g. libapp.so) also
-             echo "strip RPath of $f"
-             newrp=$(patchelf --print-rpath $f | sed -r "s|/build.*ephemeral:||g" | sed -r "s|/build.*profile:||g")
+     # Set the correct path to the binary in desktop file.
+     substituteInPlace "$out/share/applications/com.yubico.authenticator.desktop" \

@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] verapdf: init at 1.26.2
-Date: Mon, 30 Sep 2024 17:25:53 +0000
-Message-ID: <342508.merged.1727717153@nixpkgs.nixlore.dev>
-In-Reply-To: <342508@nixpkgs.nixlore.dev>
-References: <342508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages_{10*,11*}: warn about upcoming removal
+Date: Mon, 30 Sep 2024 20:23:46 +0000
+Message-ID: <342112.c2384080390@nixpkgs.nixlore.dev>
+In-Reply-To: <342112@nixpkgs.nixlore.dev>
+References: <342112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342508
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342112#issuecomment-2384080390
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51cacf496531a9136256e8b0867136a69e961b51.
+@SomeoneSerge @ConnorBaker gentle ping :)

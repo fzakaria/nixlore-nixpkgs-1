@@ -1,54 +1,31 @@
-From: "Bryan Gardiner" <bog@khumba.net>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvd: switch source repository to Sourcehut
-Date: Mon, 30 Sep 2024 02:26:44 +0000
-Message-ID: <345406.patch.488841fed567@nixpkgs.nixlore.dev>
-In-Reply-To: <345406@nixpkgs.nixlore.dev>
-References: <345406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xen: use SeaBIOS' `passthru.firmware` attribute
+Date: Mon, 30 Sep 2024 02:29:31 +0000
+Message-ID: <345324.c2381884097@nixpkgs.nixlore.dev>
+In-Reply-To: <345324@nixpkgs.nixlore.dev>
+References: <345324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345406/commits/488841fed56776f1f3c14a45baf2f8f98e33c743
-X-GitHub-Login: khumba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345324#issuecomment-2381884097
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nvd will be moving from Gitlab to Sourcehut shortly, and the old
-repository will be archived and removed, before NixOS 24.05 is
-out of support.
----
- pkgs/tools/package-management/nvd/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+By reading the Makefile from SeaBIOS project I found this:
 
-diff --git a/pkgs/tools/package-management/nvd/default.nix b/pkgs/tools/package-management/nvd/default.nix
-index 8f33b4a5fbfa..f8109f6b70d0 100644
---- a/pkgs/tools/package-management/nvd/default.nix
-+++ b/pkgs/tools/package-management/nvd/default.nix
-@@ -1,4 +1,4 @@
--{ fetchFromGitLab
-+{ fetchFromSourcehut
- , installShellFiles
- , lib
- , python3
-@@ -9,10 +9,10 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "nvd";
-   version = "0.2.3";
- 
--  src = fetchFromGitLab {
--    owner = "khumba";
-+  src = fetchFromSourcehut {
-+    owner = "~khumba";
-     repo = "nvd";
--    rev = "refs/tags/v${finalAttrs.version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-TmaXsyJLRkmIN9D77jOXd8fLj7kYPCBLg0AHIImAtgA=";
-   };
- 
-@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   meta = {
-     description = "Nix/NixOS package version diff tool";
--    homepage = "https://gitlab.com/khumba/nvd";
-+    homepage = "https://khumba.net/projects/nvd";
-     license = lib.licenses.asl20;
-     mainProgram = "nvd";
-     maintainers = with lib.maintainers; [ khumba ];
+https://github.com/coreboot/seabios/blob/2424e4c04aa30d90e85073ea41d18a7845460783/Makefile#L98
+
+```make
+target-y :=
+target-$(CONFIG_QEMU) += $(OUT)bios.bin
+target-$(CONFIG_CSM) += $(OUT)Csm16.bin
+target-$(CONFIG_COREBOOT) += $(OUT)bios.bin.elf
+target-$(CONFIG_BUILD_VGABIOS) += $(OUT)vgabios.bin
+
+all: $(target-y)
+```
+
+In other words, it can build at least four different files, possibly at the same time.
+So I think the better idea is to create split packages, one for each blob.
+I will do it asap.

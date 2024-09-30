@@ -1,49 +1,123 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/komga: introduce 'settings' option
-Date: Mon, 30 Sep 2024 20:40:18 +0000
-Message-ID: <345594@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/komga: introduce 'settings' option
+Date: Mon, 30 Sep 2024 20:40:19 +0000
+Message-ID: <345594.patch.745f78a683e8@nixpkgs.nixlore.dev>
+In-Reply-To: <345594@nixpkgs.nixlore.dev>
+References: <345594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345594/commits/745f78a683e893579e19540b2571693c06799026
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Makes it easier to set the option, rather than adding environment variables on the systemd service definition.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/web-apps/komga.nix | 62 ++++++++++++++++++++---
+ 1 file changed, 54 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/345594
-base-commit: 88f31ac8837ab15748102da8bbc6e96a9330be0d
+diff --git a/nixos/modules/services/web-apps/komga.nix b/nixos/modules/services/web-apps/komga.nix
+index d7ab2a9e612e..5245552b2130 100644
+--- a/nixos/modules/services/web-apps/komga.nix
++++ b/nixos/modules/services/web-apps/komga.nix
+@@ -9,18 +9,31 @@ let
+   cfg = config.services.komga;
+   inherit (lib) mkOption mkEnableOption maintainers;
+   inherit (lib.types) port str bool;
++
++  settingsFormat = pkgs.formats.yaml { };
+ in
+ {
++  imports = [
++    (lib.mkRenamedOptionModule
++      [
++        "services"
++        "komga"
++        "port"
++      ]
++      [
++        "services"
++        "komga"
++        "settings"
++        "server"
++        "port"
++      ]
++    )
++  ];
++
+   options = {
+     services.komga = {
+       enable = mkEnableOption "Komga, a free and open source comics/mangas media server";
+ 
+-      port = mkOption {
+-        type = port;
+-        default = 8080;
+-        description = "The port that Komga will listen on.";
+-      };
+-
+       user = mkOption {
+         type = str;
+         default = "komga";
+@@ -39,10 +52,25 @@ in
+         description = "State and configuration directory Komga will use.";
+       };
+ 
++      settings = lib.mkOption {
++        inherit (settingsFormat) type;
++        default = { };
++        defaultText = lib.literalExpression ''
++          {
++            server.port = 8080;
++          }
++        '';
++        description = ''
++          Komga configuration.
++
++          See [documentation](https://komga.org/docs/installation/configuration).
++        '';
++      };
++
+       openFirewall = mkOption {
+         type = bool;
+         default = false;
+-        description = "Whether to open the firewall for the port in {option}`services.komga.port`.";
++        description = "Whether to open the firewall for the port in {option}`services.komga.settings.server.port`.";
+       };
+     };
+   };
+@@ -52,6 +80,16 @@ in
+       inherit (lib) mkIf getExe;
+     in
+     mkIf cfg.enable {
++      assertions = [
++        {
++          assertion = (cfg.settings.komga.config-dir or cfg.stateDir) == cfg.stateDir;
++          message = "You must use the `services.komga.stateDir` option to properly configure `komga.config-dir`.";
++        }
++      ];
++
++      services.komga.settings = {
++        server.port = lib.mkDefault 8080;
++      };
+ 
+       networking.firewall.allowedTCPPorts = mkIf cfg.openFirewall [ cfg.port ];
+ 
+@@ -66,9 +104,17 @@ in
+         };
+       };
+ 
++      systemd.tmpfiles.settings."10-komga" = {
++        ${cfg.stateDir}.d = {
++          inherit (cfg) user group;
++        };
++        "${cfg.stateDir}/application.yml"."L+" = {
++          argument = builtins.toString (settingsFormat.generate "application.yml" cfg.settings);
++        };
++      };
++
+       systemd.services.komga = {
+         environment = {
+-          SERVER_PORT = builtins.toString cfg.port;
+           KOMGA_CONFIGDIR = cfg.stateDir;
+         };
+ 

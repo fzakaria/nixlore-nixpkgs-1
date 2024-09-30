@@ -1,51 +1,54 @@
-From: "khumba" <khumba@users.noreply.github.com>
+From: "Bryan Gardiner" <bog@khumba.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] nvd: switch source repository to Sourcehut
-Date: Mon, 30 Sep 2024 02:26:43 +0000
-Message-ID: <345406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nvd: switch source repository to Sourcehut
+Date: Mon, 30 Sep 2024 02:26:44 +0000
+Message-ID: <345406.patch.488841fed567@nixpkgs.nixlore.dev>
+In-Reply-To: <345406@nixpkgs.nixlore.dev>
+References: <345406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345406/commits/488841fed56776f1f3c14a45baf2f8f98e33c743
 X-GitHub-Login: khumba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-nvd will be moving from Gitlab to Sourcehut shortly, and the old repository will be archived and then removed.  There's also a new nvd release out and the bump on master is at the link below, but for 24.05 let's keep the same version -- the new nvd will get more testing on master and until 24.11 is out.
-
-https://github.com/NixOS/nixpkgs/pull/345403
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+nvd will be moving from Gitlab to Sourcehut shortly, and the old
+repository will be archived and removed, before NixOS 24.05 is
+out of support.
 ---
+ pkgs/tools/package-management/nvd/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/345406
-base-commit: e91cee8db967c83f041119233779caa73ff5f328
+diff --git a/pkgs/tools/package-management/nvd/default.nix b/pkgs/tools/package-management/nvd/default.nix
+index 8f33b4a5fbfa..f8109f6b70d0 100644
+--- a/pkgs/tools/package-management/nvd/default.nix
++++ b/pkgs/tools/package-management/nvd/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchFromGitLab
++{ fetchFromSourcehut
+ , installShellFiles
+ , lib
+ , python3
+@@ -9,10 +9,10 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "nvd";
+   version = "0.2.3";
+ 
+-  src = fetchFromGitLab {
+-    owner = "khumba";
++  src = fetchFromSourcehut {
++    owner = "~khumba";
+     repo = "nvd";
+-    rev = "refs/tags/v${finalAttrs.version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-TmaXsyJLRkmIN9D77jOXd8fLj7kYPCBLg0AHIImAtgA=";
+   };
+ 
+@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     description = "Nix/NixOS package version diff tool";
+-    homepage = "https://gitlab.com/khumba/nvd";
++    homepage = "https://khumba.net/projects/nvd";
+     license = lib.licenses.asl20;
+     mainProgram = "nvd";
+     maintainers = with lib.maintainers; [ khumba ];

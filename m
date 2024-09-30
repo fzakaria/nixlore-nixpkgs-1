@@ -1,12 +1,12 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/nextcloud: add backup & restore scripts
-Date: Mon, 30 Sep 2024 16:21:02 +0000
-Message-ID: <278704.rc1781423467@nixpkgs.nixlore.dev>
+Date: Mon, 30 Sep 2024 16:30:27 +0000
+Message-ID: <278704.rc1781435088@nixpkgs.nixlore.dev>
 In-Reply-To: <278704.r2338041959@nixpkgs.nixlore.dev>
 References: <278704@nixpkgs.nixlore.dev> <278704.r2338041959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278704#discussion_r1781423467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278704#discussion_r1781435088
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-apps/nextcloud-backup.nix b/nixos/modules/services/web-apps/nextcloud-backup.nix
 > @@ -0,0 +1,199 @@
 > [...]
-> +      exit 1
-> +    fi
-> +    if [ "$(id -u)" != "0" ] ;then
-> +      echo "This script has to be run as root, aborting."
-> +      exit 1
-> +    fi
-> +    # Read backup metadata
-> +    NEXTCLOUD_MAJOR_VERSION=$(grep "^Nextcloud Version:" "$1/nextcloud-backup/metadata.txt" | sed -r "s/Nextcloud Version: ([0-9]+)\..*/\1/")
+> +    ${cfg.occ}/bin/nextcloud-occ maintenance:mode --off
+> +    echo "Nextcloud backup successfully restored."
+> +    echo "If the backup was not very recent, it might make sense to run \"nextcloud-occ maintenance:data-fingerprint\"."
+> +    echo "See https://docs.nextcloud.com/server/latest/admin_manual/maintenance/restore.html#synchronising-with-clients-after-data-recovery for more information."
+> +  '';
+> +in
+> +{
+> +  options.services.nextcloud = {
 
-Wouldn't it make sense to use some kind of structured data here? Grepping for texts seems a little brittle IMHO.
+I must say, I'm not comfortable with having a non-official backup solution in the `services.nextcloud` namespace.
+
+Would it be OK for everyone to move this into `services.nextcloudBackup` or something like this?
+I think `mysql`/`postgresql` are good precedents for that.

@@ -1,27 +1,36 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/postgresql: set up sandboxing
-Date: Mon, 30 Sep 2024 20:45:08 +0000
-Message-ID: <344925.rc1781714424@nixpkgs.nixlore.dev>
-In-Reply-To: <344925.patch.0f1e2a1cd804@nixpkgs.nixlore.dev>
-References: <344925@nixpkgs.nixlore.dev> <344925.patch.0f1e2a1cd804@nixpkgs.nixlore.dev>
+Subject: Re: zoom-us-6.2.0.1855 fails to display "Schedule" window and sidebar stuck "Loading sidebar"
+Date: Mon, 30 Sep 2024 20:45:12 +0000
+Message-ID: <344931.c2384113644@nixpkgs.nixlore.dev>
+In-Reply-To: <344931@nixpkgs.nixlore.dev>
+References: <344931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344925#discussion_r1781714424
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344931#issuecomment-2384113644
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-> @@ -622,7 +622,46 @@ in
-> [...]
-> +            DevicePolicy = "closed";
-> +            PrivateTmp = true;
-> +            ProtectHome = true;
-> +            ProtectSystem = "strict";
-> +            MemoryDenyWriteExecute = true;
-> +            NoNewPrivileges = true;
-> +            LockPersonality = true;
-> +            PrivateDevices = true;
+I can't replicate the screen sharing issue with `6.2.2 (2028)` but I have:
+```
+    pipewire = {
+      enable = true;
+      alsa.enable = true;
+      alsa.support32Bit = true;
+      pulse.enable = true;
+      jack.enable = true;
+      extraConfig.pipewire = {
+        "01-properties" = {
+          "context.properties" = {
+            "link.max-buffers" = 16;  # version < 3 clients can't handle more than this
+            "log.level"        = 2;   # https://docs.pipewire.org/page_daemon.html
+            "module.x11.bell"  = false;
+          };
+        };
+      };
+    };
+```
+in my system config.
 
-I believe pg-strom might need access to devices: https://heterodb.github.io/pg-strom/ssd2gpu/. Maybe this one could get a `lib.mkDefault` as well? Not sure about `DevicePolicy`
+Thanks for PR link.

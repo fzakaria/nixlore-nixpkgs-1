@@ -1,15 +1,23 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: enable fstrim by default
-Date: Mon, 30 Sep 2024 09:52:13 +0000
-Message-ID: <345285.merged.1727689933@nixpkgs.nixlore.dev>
-In-Reply-To: <345285@nixpkgs.nixlore.dev>
-References: <345285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.gcal-sync: 6.1.4 -> 6.1.5
+Date: Mon, 30 Sep 2024 09:53:21 +0000
+Message-ID: <345463.c2382657612@nixpkgs.nixlore.dev>
+In-Reply-To: <345463@nixpkgs.nixlore.dev>
+References: <345463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345285
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345463#issuecomment-2382657612
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c82e57f79bf590eceba9891fe0d574ebba1d9429.
+Result of `nixpkgs-review pr 345463` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- home-assistant-component-tests.google
+- python311Packages.gcal-sync
+- python311Packages.gcal-sync.dist
+- python312Packages.gcal-sync
+- python312Packages.gcal-sync.dist

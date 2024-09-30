@@ -1,48 +1,30 @@
-From: "stephen-huan" <stephen-huan@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] signal-desktop: add apple emojis
-Date: Mon, 30 Sep 2024 23:19:30 +0000
-Message-ID: <345265.rc1781901483@nixpkgs.nixlore.dev>
-In-Reply-To: <345265.rc1781833679@nixpkgs.nixlore.dev>
-References: <345265@nixpkgs.nixlore.dev> <345265.rc1781833679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.equinusocio.vsc-material-theme: 34.3.1 -> 34.7.5
+Date: Mon, 30 Sep 2024 23:19:38 +0000
+Message-ID: <345369.rc1781901569@nixpkgs.nixlore.dev>
+In-Reply-To: <345369.patch.85373012cded@nixpkgs.nixlore.dev>
+References: <345369@nixpkgs.nixlore.dev> <345369.patch.85373012cded@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345265#discussion_r1781901483
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345369#discussion_r1781901569
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-> @@ -10,4 +10,16 @@
->        platforms = [ "x86_64-linux" ];
->      };
->    });
-> +  signal-desktop-apple-emoji =
-> +    if hostPlatform.system == "aarch64-linux" then
-> +      callPackage ./signal-desktop-aarch64_apple-emoji.nix { }
-> +    else
-> +      callPackage ./signal-desktop_apple-emoji.nix { };
+> diff --git a/pkgs/applications/editors/vscode/extensions/equinusocio.vsc-material-theme/default.nix b/pkgs/applications/editors/vscode/extensions/equinusocio.vsc-material-theme/default.nix
+> @@ -4,22 +4,15 @@ vscode-utils.buildVscodeMarketplaceExtension {
+> [...]
+> -
+>    meta = with lib; {
+>      changelog = "https://marketplace.visualstudio.com/items/Equinusocio.vsc-material-theme/changelog";
+>      description = "Most epic theme now for Visual Studio Code";
+>      downloadPage = "https://marketplace.visualstudio.com/items?itemName=Equinusocio.vsc-material-theme";
+> -    homepage = "https://github.com/material-theme/vsc-material-theme";
+> -    license = licenses.asl20;
+> +    homepage = "https://www.material-theme.dev/";
 
-> I think the filename should match the package name here.
-
-Changed.
-
-> However, I personally think it would be better to support the standard `.override` interface here rather than exposing aliases. 
-
-I agree, but I don't see how to get `nix-update` to update `signal-desktop.override { withUnfree = true; }` since it only takes attributes. Your tip allows for overriding, but I'm not sure how it addresses this.
-
-> To solve the issue with that you brought up, I think you could perhaps instead do something like `signal-desktop = callPackage ({ withUnfree ? false }: if withUnfree then callPackage … else callPackage …)`? I’m not sure how that would work in terms of overriding `signal-desktop`’s dependencies, though.
-
-Implemented this, but I still have the aliases solely for `nix-update` to find it. I agree that this is a bit awkward. About overriding dependencies, I'm not sure this changes much as there was already indirection. That is, we went from
-
-```nix
-nix-repl> legacyPackages.x86_64-linux.signal-desktop.override.__functionArgs
-{ callPackage = false; }
-```
-
-to 
-
-```nix
-nix-repl> legacyPackages.x86_64-linux.signal-desktop.override.__functionArgs
-{ withUnfree = true; }
+```suggestion
+    homepage = "https://www.material-theme.dev/";
+    license = licenses.unfree;
 ```

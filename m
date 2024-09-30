@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.quality-menu: 4.1.1 -> 4.1.2
-Date: Mon, 30 Sep 2024 21:04:51 +0000
-Message-ID: <345405.closed.1727730291@nixpkgs.nixlore.dev>
-In-Reply-To: <345405@nixpkgs.nixlore.dev>
-References: <345405@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ollama (aarch64-darwin, sandbox)
+Date: Mon, 30 Sep 2024 21:07:23 +0000
+Message-ID: <345333.c2384146516@nixpkgs.nixlore.dev>
+In-Reply-To: <345333@nixpkgs.nixlore.dev>
+References: <345333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345405
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345333#issuecomment-2384146516
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Very helpful! It's probably the `iokit-open-user-client`s. I'll make a profile for it later today, unless you beat me to it.

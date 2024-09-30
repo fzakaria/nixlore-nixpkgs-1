@@ -1,19 +1,18 @@
-From: "PhilippWoelfel" <PhilippWoelfel@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lltex-ls-plus: init at 17.0.1; vscode-extensions.ltex-plus.vscode-ltex-plus: init at 14.0.2
-Date: Mon, 30 Sep 2024 03:05:59 +0000
-Message-ID: <342724.c2381912615@nixpkgs.nixlore.dev>
-In-Reply-To: <342724@nixpkgs.nixlore.dev>
-References: <342724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wayland: add gtk portal to all applicable compositors
+Date: Mon, 30 Sep 2024 03:34:29 +0000
+Message-ID: <342646.c2381937206@nixpkgs.nixlore.dev>
+In-Reply-To: <342646@nixpkgs.nixlore.dev>
+References: <342646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342724#issuecomment-2381912615
-X-GitHub-Login: PhilippWoelfel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342646#issuecomment-2381937206
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Shouldn't this also add the vscode extension as well?
+If `enableWlrPortal` is true,  setting `xdg.portal.extraPortals` may conflict
 
-I was thinking that the extension (`vscode-ltex-plus`) could be a separate pull request, if anyone is interested. Personally, I am using `github:nix-community/nix-vscode-extensions` to get the extension, and then configure it so that it uses the binary from this package (by setting the vscode option `ltex.ltex-ls.path` and also `ltex.java.path`). 
-
-Note that if we want to package the extension `vscode-ltex-plus`, we'd probably want to use the "offline" source, which already contains the binary from this package. Otherwise, the extension will just try to download the binary into the store path, which is doomed to fail. So these two packages don't really go together.
+https://github.com/NixOS/nixpkgs/blob/1331a3c64bc9f7afb8115dcd17cd66857838e49b/nixos/modules/programs/wayland/wayland-session.nix#L20
+https://github.com/NixOS/nixpkgs/blob/1925c603f17fc89f4c8f6bf6f631a802ad85d784/nixos/modules/config/xdg/portals/wlr.nix#L53-L56

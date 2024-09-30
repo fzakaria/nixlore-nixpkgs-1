@@ -1,15 +1,32 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.optimistix: init at 0.0.8
-Date: Mon, 30 Sep 2024 09:27:07 +0000
-Message-ID: <345449.merged.1727688427@nixpkgs.nixlore.dev>
-In-Reply-To: <345449@nixpkgs.nixlore.dev>
-References: <345449@nixpkgs.nixlore.dev>
+Subject: Package request: villas-node
+Date: Mon, 30 Sep 2024 09:27:47 +0000
+Message-ID: <345470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345449
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345470
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a12d219b17b678840a8d6f2b57f9c2fb5bfb2e4.
+**Project description**
+
+VILLASnode, a gateway for processing and forwardning simulation data between digital real-time simulators.
+
+**Metadata**
+
+* homepage URL: https://villas.fein-aachen.org/
+* source URL: https://github.com/VILLASframework/node
+* license: apache-2.0
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/345470

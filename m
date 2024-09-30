@@ -1,17 +1,15 @@
-From: "PhilippWoelfel" <PhilippWoelfel@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lltex-ls-plus: init at 17.0.1; vscode-extensions.ltex-plus.vscode-ltex-plus: init at 14.0.2
-Date: Mon, 30 Sep 2024 16:21:40 +0000
-Message-ID: <342724.c2383648343@nixpkgs.nixlore.dev>
-In-Reply-To: <342724@nixpkgs.nixlore.dev>
-References: <342724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] inochi-creator: 0.8.5 -> 0.8.6; inochi-session: 0.8.4 -> 0.8.7
+Date: Mon, 30 Sep 2024 16:22:55 +0000
+Message-ID: <343027.c2383650830@nixpkgs.nixlore.dev>
+In-Reply-To: <343027@nixpkgs.nixlore.dev>
+References: <343027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342724#issuecomment-2383648343
-X-GitHub-Login: PhilippWoelfel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343027#issuecomment-2383650830
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It could be the same PR, but has to be a different commit :3
-
-I added the extension. Not sure what the naming convention for the pull request is, though...?
+I think there is no `0.8.7` for inochi-creator, maybe it got deleted ?

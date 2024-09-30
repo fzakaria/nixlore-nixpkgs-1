@@ -1,27 +1,21 @@
-From: "vlaci" <vlaci@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] unblob: init at 25.1.8
-Date: Mon, 30 Sep 2024 17:24:59 +0000
-Message-ID: <345554.rc1781509595@nixpkgs.nixlore.dev>
-In-Reply-To: <345554.patch.0d8676b6a426@nixpkgs.nixlore.dev>
-References: <345554@nixpkgs.nixlore.dev> <345554.patch.0d8676b6a426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wgpu: init at 22.1.0
+Date: Mon, 30 Sep 2024 17:32:11 +0000
+Message-ID: <345248.c2383780898@nixpkgs.nixlore.dev>
+In-Reply-To: <345248@nixpkgs.nixlore.dev>
+References: <345248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345554#discussion_r1781509595
-X-GitHub-Login: vlaci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345248#issuecomment-2383780898
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/un/unblob/package.nix b/pkgs/by-name/un/unblob/package.nix
-> @@ -0,0 +1,126 @@
-> [...]
-> +
-> +    nativeBuildInputs = with rustPlatform; [
-> +      maturinBuildHook
-> +      cargoSetupHook
-> +    ];
-> +
-> +    buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
-> +    pythonImportsCheck = [ "unblob_native" ];
+> For some reason this is still failing for me with:
 
-IDK if I should put in a separate file or to add it to python3Packages. It is a quite stable and slowly moving code, that's why we keep it in a separate repo upstream.
+I've looked through dozens of packages and  tried dozens of fixes -- there's no commonality in making them work on darwin. The only thing that works for me is building without the sandbox.
+
+Notice whether this builds for Darwin:
+
+@ofBorg build wgpu

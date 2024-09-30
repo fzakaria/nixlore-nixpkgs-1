@@ -1,12 +1,12 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/postgresql: set up sandboxing
-Date: Mon, 30 Sep 2024 15:17:46 +0000
-Message-ID: <344925.rc1781331999@nixpkgs.nixlore.dev>
+Date: Mon, 30 Sep 2024 15:25:52 +0000
+Message-ID: <344925.rc1781344038@nixpkgs.nixlore.dev>
 In-Reply-To: <344925.rc1780003185@nixpkgs.nixlore.dev>
 References: <344925@nixpkgs.nixlore.dev> <344925.rc1780003185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344925#discussion_r1781331999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344925#discussion_r1781344038
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +            DevicePolicy = "closed";
 > +            PrivateTmp = false; #breaks wal-receiver test
 
-I don't think so, the temp dir gets recreated on stop/start which is done in the test.
+Pushed a fix.

@@ -1,27 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.cgal: init at 5.6.1.post202403291426
-Date: Mon, 30 Sep 2024 20:56:04 +0000
-Message-ID: <344966.rc1781725118@nixpkgs.nixlore.dev>
-In-Reply-To: <344966.rc1780810586@nixpkgs.nixlore.dev>
-References: <344966@nixpkgs.nixlore.dev> <344966.rc1780810586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/postgresql: set up sandboxing
+Date: Mon, 30 Sep 2024 20:57:19 +0000
+Message-ID: <344925.rc1781726350@nixpkgs.nixlore.dev>
+In-Reply-To: <344925.rc1781712143@nixpkgs.nixlore.dev>
+References: <344925@nixpkgs.nixlore.dev> <344925.rc1781712143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344966#discussion_r1781725118
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344925#discussion_r1781726350
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cgal/default.nix b/pkgs/development/python-modules/cgal/default.nix
-> @@ -0,0 +1,89 @@
+> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+> @@ -622,7 +622,46 @@ in
 > [...]
-> +    )
-> +    runHook postCheck
-> +  '';
 > +
-> +  meta = {
-> +    description = "CGAL bindings using SWIG";
-> +    homepage = "https://github.com/CGAL/cgal-swig-bindings";
-> +    license = lib.licenses.gpl3Only;
+> +            # Hardening
+> +            CapabilityBoundingSet = [ "" ];
+> +            DevicePolicy = "closed";
+> +            PrivateTmp = true;
+> +            ProtectHome = true;
+> +            ProtectSystem = "strict";
+> +            MemoryDenyWriteExecute = true;
 
-good catch!
+To the extent tthat the nixos tests cover the JIT package testing has been done.

@@ -1,15 +1,24 @@
-From: "nicomem" <nicomem@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] authelia: 4.38.10 -> 4.38.12
-Date: Mon, 30 Sep 2024 16:30:23 +0000
-Message-ID: <344733.closed.1727713823@nixpkgs.nixlore.dev>
-In-Reply-To: <344733@nixpkgs.nixlore.dev>
-References: <344733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/postgresql: set up sandboxing
+Date: Mon, 30 Sep 2024 16:33:50 +0000
+Message-ID: <344925.rc1781439253@nixpkgs.nixlore.dev>
+In-Reply-To: <344925.patch.f800d8e42b97@nixpkgs.nixlore.dev>
+References: <344925@nixpkgs.nixlore.dev> <344925.patch.f800d8e42b97@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344733
-X-GitHub-Login: nicomem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344925#discussion_r1781439253
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/tests/postgresql-wal-receiver.nix b/nixos/tests/postgresql-wal-receiver.nix
+> @@ -32,6 +32,10 @@ let
+>        meta.maintainers = with lib.maintainers; [ pacien ];
+>  
+>        nodes.machine = { ... }: {
+> +        systemd.tmpfiles.rules = [
+> +          "d /var/cache/wals 0750 postgres postgres - -"
+> +        ];
+
+might be worth using `tmpfiles.settings` instead to prevent more PR's like this https://github.com/NixOS/nixpkgs/pull/343796

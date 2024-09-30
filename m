@@ -1,22 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "MMesch" <MMesch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dooit: add maintainer kraanzu
-Date: Mon, 30 Sep 2024 20:19:29 +0000
-Message-ID: <345234.c2384073520@nixpkgs.nixlore.dev>
-In-Reply-To: <345234@nixpkgs.nixlore.dev>
-References: <345234@nixpkgs.nixlore.dev>
+Subject: Re: openshot-qt does not start: ModuleNotFoundError: No module named 'openshot'
+Date: Mon, 30 Sep 2024 20:22:35 +0000
+Message-ID: <345314.c2384078421@nixpkgs.nixlore.dev>
+In-Reply-To: <345314@nixpkgs.nixlore.dev>
+References: <345314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345234#issuecomment-2384073520
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345314#issuecomment-2384078421
+X-GitHub-Login: MMesch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > @ofborg build dooit
-> > 
-> > 
-> > it's a noop change?
-> 
-> and yet https://github.com/NixOS/nixpkgs/pull/345234/checks?check_run_id=30813124983
-
-witch magic!
+Did you find an older version that works?

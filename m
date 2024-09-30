@@ -1,94 +1,223 @@
 From: =?utf-8?q?L=C3=A1szl=C3=B3_Vask=C3=B3?= <1771332+vlaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.pyfatfs: init at 1.1.0
-Date: Mon, 30 Sep 2024 17:23:38 +0000
-Message-ID: <345554.patch.90b1a0b35395@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] unblob: init at 25.1.8
+Date: Mon, 30 Sep 2024 17:23:39 +0000
+Message-ID: <345554.patch.0d8676b6a426@nixpkgs.nixlore.dev>
 In-Reply-To: <345554@nixpkgs.nixlore.dev>
 References: <345554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345554/commits/90b1a0b35395e344e2a5fb7fa6fcde37e776483b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345554/commits/0d8676b6a426eba8004309469374897416eb7a05
 X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a dependency for Unblob (#217836)
+Resolves: #217836
 ---
- .../python-modules/pyfatfs/default.nix        | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyfatfs/default.nix
+ pkgs/by-name/un/unblob/package.nix            | 129 ++++++++++++++++++
+ .../python-modules/unblob-native/default.nix  |  46 +++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 3 files changed, 177 insertions(+)
+ create mode 100644 pkgs/by-name/un/unblob/package.nix
+ create mode 100644 pkgs/development/python-modules/unblob-native/default.nix
 
-diff --git a/pkgs/development/python-modules/pyfatfs/default.nix b/pkgs/development/python-modules/pyfatfs/default.nix
+diff --git a/pkgs/by-name/un/unblob/package.nix b/pkgs/by-name/un/unblob/package.nix
 new file mode 100644
-index 000000000000..0d1914c58efa
+index 000000000000..0dc24850b9ae
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyfatfs/default.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/by-name/un/unblob/package.nix
+@@ -0,0 +1,129 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  fetchpatch,
++  python3,
 +  fetchFromGitHub,
 +  gitUpdater,
-+  setuptools,
-+  setuptools-scm,
-+  fs,
-+  pytestCheckHook,
-+  pytest-mock,
++  makeWrapper,
++  e2fsprogs,
++  jefferson,
++  lz4,
++  lziprecover,
++  lzop,
++  p7zip,
++  sasquatch,
++  sasquatch-v4be,
++  simg2img,
++  ubi_reader,
++  unar,
++  zstd,
++  versionCheckHook,
++}:
++
++let
++  # These dependencies are only added to PATH
++  runtimeDeps = [
++    e2fsprogs
++    jefferson
++    lziprecover
++    lzop
++    p7zip
++    sasquatch
++    sasquatch-v4be
++    ubi_reader
++    simg2img
++    unar
++    zstd
++    lz4
++  ];
++in
++python3.pkgs.buildPythonApplication rec {
++  pname = "unblob";
++  version = "25.1.8";
++  pyproject = true;
++  disabled = python3.pkgs.pythonOlder "3.9";
++
++  src = fetchFromGitHub {
++    owner = "onekey-sec";
++    repo = "unblob";
++    tag = version;
++    hash = "sha256-PGpJPAo9q52gQ3EGusYtDA2e0MG5kFClqCYPB2DvuMs=";
++    forceFetchGit = true;
++    fetchLFS = true;
++  };
++
++  strictDeps = true;
++
++  build-system = with python3.pkgs; [ poetry-core ];
++
++  dependencies = with python3.pkgs; [
++    arpy
++    attrs
++    click
++    cryptography
++    dissect-cstruct
++    lark
++    lief.py
++    python3.pkgs.lz4 # shadowed by pkgs.lz4
++    plotext
++    pluggy
++    pyfatfs
++    pyperscan
++    python-magic
++    rarfile
++    rich
++    structlog
++    treelib
++    unblob-native
++  ];
++
++  nativeBuildInputs = [
++    makeWrapper
++  ];
++
++  # These are runtime-only CLI dependencies, which are used through
++  # their CLI interface
++  pythonRemoveDeps = [
++    "jefferson"
++    "ubi-reader"
++  ];
++
++  pythonImportsCheck = [ "unblob" ];
++
++  makeWrapperArgs = [
++    "--prefix PATH : ${lib.makeBinPath runtimeDeps}"
++  ];
++
++  nativeCheckInputs =
++    with python3.pkgs;
++    [
++      pytestCheckHook
++      pytest-cov
++      versionCheckHook
++    ]
++    ++ runtimeDeps;
++
++  versionCheckProgramArg = "--version";
++
++  pytestFlagsArray = [
++    "--no-cov"
++    # `disabledTests` swallows the parameters between square brackets
++    # https://github.com/tytso/e2fsprogs/issues/152
++    "-k 'not test_all_handlers[filesystem.extfs]'"
++  ];
++
++  passthru = {
++    updateScript = gitUpdater { };
++    # helpful to easily add these to a nix-shell environment
++    inherit runtimeDeps;
++  };
++
++  meta = {
++    description = "Extract files from any kind of container formats";
++    homepage = "https://unblob.org";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.unix;
++    mainProgram = "unblob";
++    maintainers = with lib.maintainers; [ vlaci ];
++  };
++}
+diff --git a/pkgs/development/python-modules/unblob-native/default.nix b/pkgs/development/python-modules/unblob-native/default.nix
+new file mode 100644
+index 000000000000..df754d7b3888
+--- /dev/null
++++ b/pkgs/development/python-modules/unblob-native/default.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  stdenvNoCC,
++  buildPythonPackage,
++  fetchFromGitHub,
++  nix-update-script,
++  rustPlatform,
++  libiconv,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyfatfs";
-+  version = "1.1.0";
++  pname = "unblob-native";
++  version = "0.1.5";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "nathanhi";
-+    repo = "pyfatfs";
++    owner = "onekey-sec";
++    repo = "unblob-native";
 +    tag = "v${version}";
-+    hash = "sha256-26b4EV3WERUqJ10VkYov3PDFhSBcfxCF79P8Eg5xpoM=";
++    hash = "sha256-jpaBxKuQNfU0I3kCs67mM5dzGURSSHvqymhk43P7xXk=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+    setuptools-scm
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit pname version src;
++    hash = "sha256-K2QTf4OlP4AH2JJiJ6r8PRkInSOQdIBQcSvY5tWr4mw=";
++  };
++
++  nativeBuildInputs = with rustPlatform; [
++    maturinBuildHook
++    cargoSetupHook
 +  ];
 +
-+  dependencies = [ fs ];
++  buildInputs = lib.optionals stdenvNoCC.hostPlatform.isDarwin [ libiconv ];
 +
-+  postPatch = ''
-+    substituteInPlace ./pyproject.toml \
-+      --replace-fail 'setuptools ~= 67.8' setuptools \
-+      --replace-fail '"setuptools_scm[toml] ~= 7.1"' ""
-+  '';
++  pythonImportsCheck = [ "unblob_native" ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-mock
-+  ];
-+
-+  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-+  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
++  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Python based FAT12/FAT16/FAT32 implementation with VFAT support";
-+    homepage = "https://github.com/nathanhi/pyfatfs";
++    description = "Performance sensitive parts of Unblob";
++    homepage = "https://unblob.org";
 +    license = lib.licenses.mit;
-+    platforms = lib.platforms.all;
++    platforms = lib.platforms.unix;
 +    maintainers = with lib.maintainers; [ vlaci ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e40bb1c76dbb..806bcbca373d 100644
+index 806bcbca373d..87f9120085bb 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11705,6 +11705,8 @@ self: super: with self; {
+@@ -17489,6 +17489,8 @@ self: super: with self; {
  
-   pyfantom = callPackage ../development/python-modules/pyfantom { };
+   unasync = callPackage ../development/python-modules/unasync { };
  
-+  pyfatfs = callPackage ../development/python-modules/pyfatfs { };
++  unblob-native = callPackage ../development/python-modules/unblob-native { };
 +
-   pyfcm = callPackage ../development/python-modules/pyfcm { };
+   uncertainties = callPackage ../development/python-modules/uncertainties { };
  
-   pyfido = callPackage ../development/python-modules/pyfido { };
+   uncompyle6 = callPackage ../development/python-modules/uncompyle6 { };

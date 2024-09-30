@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dooit: Fix textual version
-Date: Mon, 30 Sep 2024 23:41:56 +0000
-Message-ID: <345228.merged.1727739716@nixpkgs.nixlore.dev>
-In-Reply-To: <345228@nixpkgs.nixlore.dev>
-References: <345228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] nss_latest: 3.104 -> 3.105
+Date: Mon, 30 Sep 2024 23:42:47 +0000
+Message-ID: <345511.merged.1727739767@nixpkgs.nixlore.dev>
+In-Reply-To: <345511@nixpkgs.nixlore.dev>
+References: <345511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345228
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345511
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d71b24d5a8a511e7fbf0a5de290b8cde293109d.
+Merged into release-24.05 as b50244ac6b76ab1b5d85415fcfe07d78b9869ef1.

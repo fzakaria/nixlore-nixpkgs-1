@@ -1,49 +1,15 @@
-From: "h7x4" <h7x4@nani.wtf>
+From: "khumba" <khumba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lib/tests: test `getAttrs`
-Date: Mon, 30 Sep 2024 15:51:37 +0000
-Message-ID: <345535.patch.d243c48b1412@nixpkgs.nixlore.dev>
-In-Reply-To: <345535@nixpkgs.nixlore.dev>
-References: <345535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvd: 0.2.3 -> 0.2.4, switch source repository to Sourcehut
+Date: Mon, 30 Sep 2024 15:51:39 +0000
+Message-ID: <345403.c2383578082@nixpkgs.nixlore.dev>
+In-Reply-To: <345403@nixpkgs.nixlore.dev>
+References: <345403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345535/commits/d243c48b1412e86bb1589b6064ba8d4638129ca7
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345403#issuecomment-2383578082
+X-GitHub-Login: khumba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/tests/misc.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
-
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index 116d86cdfb3f..17617171bec1 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -57,6 +57,7 @@ let
-     functionArgs
-     generators
-     genList
-+    getAttrs
-     getExe
-     getExe'
-     getLicenseFromSpdxIdOr
-@@ -2094,6 +2095,18 @@ runTests {
-     };
-   };
- 
-+  testGetAttrs = {
-+    expr = getAttrs [ "a" "b" "nonexistent" ] {
-+      a = 1;
-+      b = true;
-+      c = "hello";
-+    };
-+    expected = {
-+      a = 1;
-+      b = true;
-+    };
-+  };
-+
-   ## Levenshtein distance functions and co.
-   testCommonPrefixLengthEmpty = {
-     expr = strings.commonPrefixLength "" "hello";
+Thank you!  And sorry, I wasn't aware of that rule, I'll do that next time.  (I thought I saw the hash changing just from the source switch, that's partly why I did a single commit, but that was because `rev = "refs/tags/..."` produces a different directory structure with Sourcehut.)

@@ -1,24 +1,21 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: private-gpt: tensorflow-2.13.0 not supported for interpreter python3.12
-Date: Mon, 30 Sep 2024 09:48:37 +0000
-Message-ID: <345475@nixpkgs.nixlore.dev>
+Subject: Re: private-gpt: tensorflow-2.13.0 not supported for interpreter python3.12
+Date: Mon, 30 Sep 2024 09:51:39 +0000
+Message-ID: <345475.c2382654113@nixpkgs.nixlore.dev>
+In-Reply-To: <345475@nixpkgs.nixlore.dev>
+References: <345475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345475
-X-GitHub-Login: luochen1990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345475#issuecomment-2382654113
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Yes, unfortunately, we have an outdated version of `tensorflow` in nixpkgs.
+Nobody  seems to have the necessary time and/or skills to tackle this highly non-trivial task.
 
-![image](https://github.com/user-attachments/assets/38b928ca-9295-4d96-8b83-7fa4f26af1cf)
+In the meantime, we can maybe pin `private-gpt`'s python to 3.11, but this is a flaky, short-term solution.
+I don't know for how long 3.11 will be supported.
 
-### Reproduce steps:
-
-1. `nix-shell -p private-gpt`
-
-@GaetanLepage
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/345475
+At some point, we might just use the binary version of `tensorflow` by default `tensorflow-bin`.

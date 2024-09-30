@@ -1,17 +1,21 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] inochi-creator: 0.8.5 -> 0.8.6; inochi-session: 0.8.4 -> 0.8.7
-Date: Mon, 30 Sep 2024 18:03:30 +0000
-Message-ID: <343027.c2383847129@nixpkgs.nixlore.dev>
-In-Reply-To: <343027@nixpkgs.nixlore.dev>
-References: <343027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lltex-ls-plus: init at 17.0.1; vscode-extensions.ltex-plus.vscode-ltex-plus: init at 14.0.2
+Date: Mon, 30 Sep 2024 18:12:33 +0000
+Message-ID: <342724.c2383863187@nixpkgs.nixlore.dev>
+In-Reply-To: <342724@nixpkgs.nixlore.dev>
+References: <342724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343027#issuecomment-2383847129
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342724#issuecomment-2383863187
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am just pointing out that in the code, you try to update `inochi-creator` to `0.8.7` which does not exist
+> > It could be the same PR, but has to be a different commit :3
+> 
+> I added the extension. Not sure what the naming convention for the pull request is, though...?
 
-Thanks, I don't know how I missed that.
+ltex-ls-plus: init at 17.0.1; vscode-extensions.ltex-plus.vscode-ltex-plus: init at 14.0.2
+
+should be oki

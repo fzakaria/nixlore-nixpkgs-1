@@ -1,41 +1,15 @@
-From: "Tom Dohrmann" <erbse.13@gmx.de>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana: fix build
-Date: Mon, 30 Sep 2024 19:17:38 +0000
-Message-ID: <345581.patch.1859c5139d2c@nixpkgs.nixlore.dev>
-In-Reply-To: <345581@nixpkgs.nixlore.dev>
-References: <345581@nixpkgs.nixlore.dev>
+Subject: Re: Package request: wush (might be usefull to someone)
+Date: Mon, 30 Sep 2024 19:22:25 +0000
+Message-ID: <345568.c2383981765@nixpkgs.nixlore.dev>
+In-Reply-To: <345568@nixpkgs.nixlore.dev>
+References: <345568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345581/commits/1859c5139d2ca10d7d10ea8b51e6be4e8a6a44b3
-X-GitHub-Login: Freax13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345568#issuecomment-2383981765
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Grafana 11.2 doesn't work with Go 1.23, so revert to 1.22. This can be
-undone once we upgrade to a version containing
-https://github.com/grafana/grafana/pull/92055, presumably grafana 11.3.
----
- pkgs/servers/monitoring/grafana/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index 89b7cec1023d..26f365463bcb 100644
---- a/pkgs/servers/monitoring/grafana/default.nix
-+++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, buildGoModule, fetchFromGitHub, removeReferencesTo
-+{ lib, stdenv, buildGo122Module, fetchFromGitHub, removeReferencesTo
- , tzdata, wire
- , yarn, nodejs, python3, cacert
- , jq, moreutils
-@@ -6,7 +6,8 @@
- , faketty
- }:
- 
--buildGoModule rec {
-+# TODO: Go back to using buildGoModule when upgrading to grafana 11.3.
-+buildGo122Module rec {
-   pname = "grafana";
-   version = "11.2.1";
- 
+Already packaged, just not in 24.05.

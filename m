@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "timbertson" <timbertson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gleam: 1.5.0 -> 1.5.1
-Date: Mon, 30 Sep 2024 03:02:52 +0000
-Message-ID: <345390.merged.1727665372@nixpkgs.nixlore.dev>
-In-Reply-To: <345390@nixpkgs.nixlore.dev>
-References: <345390@nixpkgs.nixlore.dev>
+Subject: Re: `fetchFromGitHub` with `fetchSubmodules` have issues with HTTPS when using an alternate nix store
+Date: Mon, 30 Sep 2024 03:06:10 +0000
+Message-ID: <345226.c2381912747@nixpkgs.nixlore.dev>
+In-Reply-To: <345226@nixpkgs.nixlore.dev>
+References: <345226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345390
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345226#issuecomment-2381912747
+X-GitHub-Login: timbertson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 737720a5f63bf2685bcd4ac50aa01e62523d963e.
+Thanks for the detailed report, I'll make a PR soon 👍 
+
+**Edit** Just saw yours @lukegb , thanks!

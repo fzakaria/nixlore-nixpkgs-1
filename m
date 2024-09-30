@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envision-unwrapped: 0-unstable-2024-09-21 -> 0-unstable-2024-09-28
-Date: Mon, 30 Sep 2024 19:39:59 +0000
-Message-ID: <345540.c2384010464@nixpkgs.nixlore.dev>
-In-Reply-To: <345540@nixpkgs.nixlore.dev>
-References: <345540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dooit: add maintainer kraanzu
+Date: Mon, 30 Sep 2024 20:08:43 +0000
+Message-ID: <345234.c2384056462@nixpkgs.nixlore.dev>
+In-Reply-To: <345234@nixpkgs.nixlore.dev>
+References: <345234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345540#issuecomment-2384010464
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345234#issuecomment-2384056462
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One or more checks are still pending, please retry after they are done. darwin checks can be ignored.
+@ofborg build dooit

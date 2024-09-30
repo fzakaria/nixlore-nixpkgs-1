@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.dirty-equals: 0.7.1-post0 -> 0.8.0
-Date: Sun, 29 Sep 2024 21:24:36 +0000
-Message-ID: <334793.closed.1727645076@nixpkgs.nixlore.dev>
-In-Reply-To: <334793@nixpkgs.nixlore.dev>
-References: <334793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python312Packages.boto3-stubs: 1.34.160 -> 1.34.161, python312Packages.botocore-stubs: 1.34.160 -> 1.34.161
+Date: Mon, 30 Sep 2024 09:24:34 +0000
+Message-ID: <334781.c2382596333@nixpkgs.nixlore.dev>
+In-Reply-To: <334781@nixpkgs.nixlore.dev>
+References: <334781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334781#issuecomment-2382596333
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Part of #345326

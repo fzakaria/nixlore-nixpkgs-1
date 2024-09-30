@@ -1,34 +1,15 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add sphinx immaterial theme at version 12.2
-Date: Sun, 29 Sep 2024 12:01:24 +0000
-Message-ID: <332047.r2335832568@nixpkgs.nixlore.dev>
-In-Reply-To: <332047@nixpkgs.nixlore.dev>
-References: <332047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pebble: 2.4.0 -> 2.6.0
+Date: Mon, 30 Sep 2024 02:22:19 +0000
+Message-ID: <331721.c2381878821@nixpkgs.nixlore.dev>
+In-Reply-To: <331721@nixpkgs.nixlore.dev>
+References: <331721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332047#pullrequestreview-2335832568
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331721#issuecomment-2381878821
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thanks! After including the package in `python-packages.nix` I could get it to work, and create a Sphinx project.
-
-What kind of tests did you do before submitting the PR?
-
-In my case, after the modification, I did this to test the package:
-
-```bash
-# From the nixpkgs main directory
-nix repl .
-nix-repl> :u python3.withPackages (p: [p.sphinx p.sphinx-immaterial])
-# Opens a shell with sphinx and the immaterial extension installed
-sphinx-quickstart
-# ...
-
-# ...Configure the extension in 'conf.py'
-
-make html
-```
+As the project is nearing another release, any chance that this PR might make it into it, @m1cr0man?

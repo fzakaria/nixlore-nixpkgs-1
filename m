@@ -1,34 +1,34 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] linux_6_6: 6.6.52 -> 6.6.53
-Date: Mon, 30 Sep 2024 17:47:16 +0000
-Message-ID: <345562.patch.f7c914b0932c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] linux_6_1: 6.1.111 -> 6.1.112
+Date: Mon, 30 Sep 2024 17:47:17 +0000
+Message-ID: <345562.patch.8749852c4d10@nixpkgs.nixlore.dev>
 In-Reply-To: <345562@nixpkgs.nixlore.dev>
 References: <345562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345562/commits/f7c914b0932cb1fe50f9349babe81940965440df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345562/commits/8749852c4d102ea7854dc3684585f18989d380d1
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 20380379dba41ba46a4a597b7afd74f5560acea6)
+(cherry picked from commit 7df132ae3e345ab8d41452e514e4548b1571b475)
 ---
  pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 908e16e6fe34..528619abbe60 100644
+index 528619abbe60..8ba27041edc8 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -24,8 +24,8 @@
-         "hash": "sha256:0qj106lj554y1kdqj8kwyf7pk9bvrrpgz6s8zyh7d61mk7wws9sf"
+@@ -4,8 +4,8 @@
+         "hash": "sha256:16zwvjcvgndvr0izx0qs2k7v85nvxwlx6j7y2yrdl3shalsdlmx2"
      },
-     "6.6": {
--        "version": "6.6.52",
--        "hash": "sha256:1f5l6y7abscm01dr740fzvq8r756ar854n0i299smm4rhcsap48m"
-+        "version": "6.6.53",
-+        "hash": "sha256:0yfpyiz57wz9rkwif6n3k2n87waw46ad0h7h0pwhnar53cfihp98"
+     "6.1": {
+-        "version": "6.1.111",
+-        "hash": "sha256:1c7d49kppv8xgqlsrfm1286mnvz8vcnbqqh6zgfca2s13px9hwn4"
++        "version": "6.1.112",
++        "hash": "sha256:094z3wfcxqx2rbi072i5frshpy6rdvk39aahwm9nc07vc8sxxn4b"
      },
-     "6.8": {
-         "version": "6.8.12",
+     "5.15": {
+         "version": "5.15.167",

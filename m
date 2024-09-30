@@ -1,355 +1,91 @@
-From: "itzpere" <itzpere@users.noreply.github.com>
+From: "MMesch" <MMesch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Orca slicer not working
-Date: Mon, 30 Sep 2024 19:55:39 +0000
-Message-ID: <345590@nixpkgs.nixlore.dev>
+Subject: Openshot-qt not working
+Date: Mon, 30 Sep 2024 20:09:53 +0000
+Message-ID: <345591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345590
-X-GitHub-Login: itzpere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345591
+X-GitHub-Login: MMesch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
-The orca slicer is not working, it can sometimes start but then freezes and crashes
 
+`nix run nixpkgs#openshot-qt` fails with
+```
+➜ nix run nixpkgs#openshot-qt
+Loaded modules from: /nix/store/gpfhhd1d5sbxgx7j6162f6k920rjbff3-openshot-qt-3.2.1/lib/python3.11/site-packages/openshot_qt
+INFO sentry: No sentry_sdk module detected (error reporting is disabled)
+INFO app: ------------------------------------------------
+INFO app:             Mon Sep 30 22:03:48 2024            
+INFO app:               Starting new session              
+ERROR app: OpenShotApp::Import Error
+Traceback (most recent call last):
+  File "/nix/store/gpfhhd1d5sbxgx7j6162f6k920rjbff3-openshot-qt-3.2.1/lib/python3.11/site-packages/openshot_qt/classes/app.py", line 100, in __init__
+    from classes import settings, project_data, updates, sentry
+  File "/nix/store/gpfhhd1d5sbxgx7j6162f6k920rjbff3-openshot-qt-3.2.1/lib/python3.11/site-packages/openshot_qt/classes/project_data.py", line 48, in <module>
+    import openshot
+ModuleNotFoundError: No module named 'openshot'
+Traceback (most recent call last):
+  File "/nix/store/gpfhhd1d5sbxgx7j6162f6k920rjbff3-openshot-qt-3.2.1/lib/python3.11/site-packages/openshot_qt/launch.py", line 202, in main
+    app = OpenShotApp(argv)
+          ^^^^^^^^^^^^^^^^^
+  File "/nix/store/gpfhhd1d5sbxgx7j6162f6k920rjbff3-openshot-qt-3.2.1/lib/python3.11/site-packages/openshot_qt/classes/app.py", line 100, in __init__
+    from classes import settings, project_data, updates, sentry
+  File "/nix/store/gpfhhd1d5sbxgx7j6162f6k920rjbff3-openshot-qt-3.2.1/lib/python3.11/site-packages/openshot_qt/classes/project_data.py", line 48, in <module>
+    import openshot
+ModuleNotFoundError: No module named 'openshot'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/nix/store/gpfhhd1d5sbxgx7j6162f6k920rjbff3-openshot-qt-3.2.1/bin/.openshot-qt-wrapped", line 9, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/nix/store/gpfhhd1d5sbxgx7j6162f6k920rjbff3-openshot-qt-3.2.1/lib/python3.11/site-packages/openshot_qt/launch.py", line 204, in main
+    app.show_errors()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'show_errors'
+INFO app:             OpenShot's session ended            
+INFO app:             Mon Sep 30 22:03:48 2024            
+INFO app: ================================================
+```
+It seems the culprit is:
+```
+import openshot
+ModuleNotFoundError: No module named 'openshot'`
+```
 ### Steps To Reproduce
+
 Steps to reproduce the behavior:
-1. open
-2. wait
-3. crash
+
+1.  `nix run nixpkgs#openshot-qt`
 
 ### Additional context
-[itzpere@nixos:~]$ orca-slicer
-[2024-09-30 21:49:22.122865] [0x00007f063f650840] [trace]   Initializing StaticPrintConfigs
-add font of HarmonyOS_Sans_SC_Bold returns 1
-add font of HarmonyOS_Sans_SC_Regular returns 1
-add font of NanumGothic-Regular returns 1
-add font of NanumGothic-Bold returns 1
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:22.609: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:22.609: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:22.609: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:22.610: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:22.610: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:22.610: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:22.612: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:22.613: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:22.615: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:22.616: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:22.617: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:22.618: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:22.620: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:22.620: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:22.620: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:22.621: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:22.621: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:22.621: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:22.850: gtk_window_resize: assertion 'height > 0' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:22.854: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:22.854: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:22.854: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:22.854: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:22.854: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:22.854: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:22.854: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:22.854: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:22.863: gtk_window_resize: assertion 'height > 0' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:22.864: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:22.864: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:23.471: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:23.471: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:23.484: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:23.484: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:23.492: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:23.492: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:23.504: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:23.504: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:23.513: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:23.513: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:23.529: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:23.529: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:23.542: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:23.543: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:23.552: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:23.552: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-** (orca-slicer:118743): CRITICAL **: 21:49:23.596: Cannot register URI scheme wxfs more than once
-
-** (orca-slicer:118743): CRITICAL **: 21:49:23.596: Cannot register URI scheme memory more than once
-
-** (orca-slicer:118743): CRITICAL **: 21:49:23.870: Cannot register URI scheme wxfs more than once
-
-** (orca-slicer:118743): CRITICAL **: 21:49:23.870: Cannot register URI scheme memory more than once
-
-** (orca-slicer:118743): CRITICAL **: 21:49:23.942: Cannot register URI scheme wxfs more than once
-
-** (orca-slicer:118743): CRITICAL **: 21:49:23.942: Cannot register URI scheme memory more than once
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.049: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.049: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.049: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.049: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.049: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.049: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.070: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.070: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.070: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.070: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.070: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.070: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.071: gtk_window_resize: assertion 'width > 0' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.071: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.158: gtk_window_resize: assertion 'height > 0' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.158: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.158: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.159: gtk_window_resize: assertion 'height > 0' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.160: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.160: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.161: gtk_window_resize: assertion 'height > 0' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.161: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.161: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.162: gtk_window_resize: assertion 'height > 0' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.163: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.163: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.169: gtk_window_resize: assertion 'height > 0' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.169: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.169: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.353: gtk_window_resize: assertion 'height > 0' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.353: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.353: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.354: gtk_window_resize: assertion 'height > 0' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.355: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.355: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.356: gtk_window_resize: assertion 'height > 0' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.357: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.357: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.358: gtk_window_resize: assertion 'height > 0' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.359: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.359: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.362: gtk_window_resize: assertion 'height > 0' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.362: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.362: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.698: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.698: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.698: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.698: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.699: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.702: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.702: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.703: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.710: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.711: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.711: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.711: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.711: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.713: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.763: gtk_window_resize: assertion 'height > 0' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.764: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.764: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.768: gtk_window_resize: assertion 'height > 0' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.808: gtk_window_resize: assertion 'height > 0' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.808: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.808: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.810: gtk_window_resize: assertion 'height > 0' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.811: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.811: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.811: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.811: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.819: gtk_window_resize: assertion 'height > 0' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.819: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.819: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.835: gtk_window_resize: assertion 'height > 0' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.835: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.835: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.837: gtk_window_resize: assertion 'height > 0' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.855: gtk_window_resize: assertion 'height > 0' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.855: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.855: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:24.857: gtk_window_resize: assertion 'height > 0' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:25.575: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:25.575: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:25.575: gtk_widget_set_size_request: assertion 'width >= -1' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:27.301: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:27.301: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:27.310: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:27.310: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:27.317: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:27.320: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:27.321: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:31.645: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:31.645: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:31.656: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:31.657: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:31.666: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:31.668: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:31.669: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
-
-(orca-slicer:118743): Gtk-CRITICAL **: 21:49:31.729: gtk_widget_set_size_request: assertion 'width >= -1' failed
-Segmentation fault (co
 
 ### Notify maintainers
 
+@AndersonTorres
+
 ### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[itzpere@nixos:~]$ nix-shell -p nix-info --run "nix-info -m"
+
+`nix registry list` shows
+```
+➜ nix registry list
+system flake:nixpkgs path:/nix/store/fpivx4sjcp2vk4rp9nhliln5cwcp3kc6-source?lastModified=1727348695&narHash=sha256-J%2BPeFKSDV%2BpHL7ukkfpVzCOO7mBSrrpJ3svwBFABbhI%3D&rev=1925c603f17fc89f4c8f6bf6f631a802ad85d784
+```
+```
+➜ nix-shell -p nix-info --run "nix-info -m"
  - system: `"x86_64-linux"`
- - host os: `Linux 6.6.52, NixOS, 24.05 (Uakari), 24.05.5366.fbca5e745367`
+ - host os: `Linux 6.6.52, NixOS, 24.11 (Vicuna), 24.11.20240926.1925c60`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.8`
- - channels(root): `"nixos-24.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+ - version: `nix-env (Nix) 2.24.8`
+...
+ - nixpkgs: `/etc/channels/nixpkgs`
+ -
 ```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/345590
+GitHub: https://github.com/NixOS/nixpkgs/issues/345591

@@ -1,49 +1,87 @@
-From: "StarryReverie" <StarryReverie@users.noreply.github.com>
+From: "oo-infty" <oo-infty@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: rename oo-infty to oosquare
-Date: Mon, 30 Sep 2024 07:37:02 +0000
-Message-ID: <345446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: rename oo-infty to oosquare
+Date: Mon, 30 Sep 2024 07:37:03 +0000
+Message-ID: <345446.patch.15b33c77b278@nixpkgs.nixlore.dev>
+In-Reply-To: <345446@nixpkgs.nixlore.dev>
+References: <345446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345446/commits/15b33c77b278bc2165623beff85b300d1da74033
 X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The `-` character in my original username leads to troubles, so a new username is chosen.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix              | 12 ++++++------
+ pkgs/by-name/fc/fcitx5-fluent/package.nix    |  2 +-
+ pkgs/by-name/lx/lx-music-desktop/package.nix |  2 +-
+ pkgs/by-name/ug/ugm/package.nix              |  2 +-
+ 4 files changed, 9 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/345446
-base-commit: 220530a7bcf1f5597e52f06cfdb1cd5b1bed4290
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d357ba059999..20ed8057bb1b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15749,12 +15749,6 @@
+     github = "ony";
+     githubId = 11265;
+   };
+-  oo-infty = {
+-    name = "Justin Chen";
+-    email = "oo-infty@outlook.com";
+-    github = "oo-infty";
+-    githubId = 42143810;
+-  };
+   ooliver1 = {
+     name = "Oliver Wilkes";
+     email = "oliverwilkes2006@icloud.com";
+@@ -15762,6 +15756,12 @@
+     githubId = 34910574;
+     keys = [ { fingerprint = "D055 8A23 3947 B7A0 F966  B07F 0B41 0348 9833 7273"; } ];
+   };
++  oosquare = {
++    name = "Justin Chen";
++    email = "oosquare@outlook.com";
++    github = "oosquare";
++    githubId = 42143810;
++  };
+   opeik = {
+     email = "sandro@stikic.com";
+     github = "opeik";
+diff --git a/pkgs/by-name/fc/fcitx5-fluent/package.nix b/pkgs/by-name/fc/fcitx5-fluent/package.nix
+index 532469bc69d6..ab1c46e10f0b 100644
+--- a/pkgs/by-name/fc/fcitx5-fluent/package.nix
++++ b/pkgs/by-name/fc/fcitx5-fluent/package.nix
+@@ -33,6 +33,6 @@ stdenvNoCC.mkDerivation {
+     homepage = "https://github.com/Reverier-Xu/Fluent-fcitx5";
+     license = licenses.mpl20;
+     platforms = platforms.all;
+-    maintainers = with maintainers; [ oo-infty ];
++    maintainers = with maintainers; [ oosquare ];
+   };
+ }
+diff --git a/pkgs/by-name/lx/lx-music-desktop/package.nix b/pkgs/by-name/lx/lx-music-desktop/package.nix
+index 08d4967d8342..ea066fc7ba3d 100644
+--- a/pkgs/by-name/lx/lx-music-desktop/package.nix
++++ b/pkgs/by-name/lx/lx-music-desktop/package.nix
+@@ -83,6 +83,6 @@ stdenv.mkDerivation {
+     platforms = [ "x86_64-linux" "aarch64-linux" "armv7l-linux" ];
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     mainProgram = "lx-music-desktop";
+-    maintainers = with maintainers; [ oo-infty ];
++    maintainers = with maintainers; [ oosquare ];
+   };
+ }
+diff --git a/pkgs/by-name/ug/ugm/package.nix b/pkgs/by-name/ug/ugm/package.nix
+index 4a5825219b96..df62946c4452 100644
+--- a/pkgs/by-name/ug/ugm/package.nix
++++ b/pkgs/by-name/ug/ugm/package.nix
+@@ -35,6 +35,6 @@ buildGoModule rec {
+     license = licenses.mit;
+     mainProgram = "ugm";
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ oo-infty ];
++    maintainers = with maintainers; [ oosquare ];
+   };
+ }

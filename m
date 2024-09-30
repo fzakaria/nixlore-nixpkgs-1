@@ -1,15 +1,17 @@
-From: "batonac" <batonac@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] code-oss: init at 1.89.1
-Date: Mon, 30 Sep 2024 17:29:05 +0000
-Message-ID: <318673.c2383775235@nixpkgs.nixlore.dev>
-In-Reply-To: <318673@nixpkgs.nixlore.dev>
-References: <318673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishPlugins.fish-you-should-use: init at 0-unstable-2022-02-13
+Date: Mon, 30 Sep 2024 17:58:30 +0000
+Message-ID: <318939.r2338260489@nixpkgs.nixlore.dev>
+In-Reply-To: <318939@nixpkgs.nixlore.dev>
+References: <318939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318673#issuecomment-2383775235
-X-GitHub-Login: batonac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318939#pullrequestreview-2338260489
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @inclyc, apparently this stalled?
+Approved.
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>

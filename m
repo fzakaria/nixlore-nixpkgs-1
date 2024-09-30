@@ -1,15 +1,15 @@
-From: "khumba" <khumba@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvd: 0.2.3 -> 0.2.4, switch source repository to Sourcehut
-Date: Mon, 30 Sep 2024 15:51:39 +0000
-Message-ID: <345403.c2383578082@nixpkgs.nixlore.dev>
-In-Reply-To: <345403@nixpkgs.nixlore.dev>
-References: <345403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bluemap: move to `web-apps`
+Date: Mon, 30 Sep 2024 15:53:28 +0000
+Message-ID: <345353.merged.1727711608@nixpkgs.nixlore.dev>
+In-Reply-To: <345353@nixpkgs.nixlore.dev>
+References: <345353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345403#issuecomment-2383578082
-X-GitHub-Login: khumba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345353
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!  And sorry, I wasn't aware of that rule, I'll do that next time.  (I thought I saw the hash changing just from the source switch, that's partly why I did a single commit, but that was because `rev = "refs/tags/..."` produces a different directory structure with Sourcehut.)
+Merged into master as 11f77694ac2f580e9463eabb80c46b2d0347fb84.

@@ -1,13 +1,13 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/postgresql: set up sandboxing
-Date: Mon, 30 Sep 2024 16:33:50 +0000
-Message-ID: <344925.rc1781439253@nixpkgs.nixlore.dev>
-In-Reply-To: <344925.patch.f800d8e42b97@nixpkgs.nixlore.dev>
-References: <344925@nixpkgs.nixlore.dev> <344925.patch.f800d8e42b97@nixpkgs.nixlore.dev>
+Date: Mon, 30 Sep 2024 17:15:47 +0000
+Message-ID: <344925.rc1781498207@nixpkgs.nixlore.dev>
+In-Reply-To: <344925.rc1781439253@nixpkgs.nixlore.dev>
+References: <344925@nixpkgs.nixlore.dev> <344925.rc1781439253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344925#discussion_r1781439253
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344925#discussion_r1781498207
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,6 @@ Content-Transfer-Encoding: 8bit
 > +          "d /var/cache/wals 0750 postgres postgres - -"
 > +        ];
 
-might be worth using `tmpfiles.settings` instead to prevent more PR's like this https://github.com/NixOS/nixpkgs/pull/343796
+Thanks for bringing this up.
+
+Personally, I have some reservations about this (will comment in the other PR), but if that's the direction we want to go, then yeah, I can change this.

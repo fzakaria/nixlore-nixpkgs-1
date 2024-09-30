@@ -1,17 +1,22 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: disable test_circular_imports test
-Date: Mon, 30 Sep 2024 18:30:01 +0000
-Message-ID: <340324.c2383892780@nixpkgs.nixlore.dev>
-In-Reply-To: <340324@nixpkgs.nixlore.dev>
-References: <340324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] :house_with_garden: Home Assistant Refresh
+Date: Mon, 30 Sep 2024 19:37:16 +0000
+Message-ID: <340251.rc1781647892@nixpkgs.nixlore.dev>
+In-Reply-To: <340251.rc1781547440@nixpkgs.nixlore.dev>
+References: <340251@nixpkgs.nixlore.dev> <340251.rc1781547440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340324#issuecomment-2383892780
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340251#discussion_r1781647892
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh yep I was ignoring them up until `ipykernel` started depending on debugpy (which pushed the review to over 1000 linux rebuilds). After that, I started merging a few updates through staging, but then decided to look through if debugpy was really necessary in those dependents.
+> diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
+> @@ -398,7 +406,7 @@ in {
+>              themes = "!include_dir_merge_named themes";
+>            };
+>            http = {};
+> -          feedreader.urls = [ "https://nixos.org/blogs.xml" ];
 
-Turns out it wasn't necessary in `ipykernel`: https://github.com/NixOS/nixpkgs/pull/339807, and was only used in `test_circular_imports` here, which imported a few components (including the debugpy component). Since each individual build of those components should already import those modules in their respective tests, I thought it made sense to disable `test_circular_imports`.
+It's an example, and I think pointing to the nix tag at lobsters is much more interesting than the announcements on the homepage.

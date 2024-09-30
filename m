@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Talia-12" <Talia-12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.langfuse: 2.50.2 -> 2.51.2
-Date: Mon, 30 Sep 2024 07:41:23 +0000
-Message-ID: <345448.patch.802c33e246db@nixpkgs.nixlore.dev>
-In-Reply-To: <345448@nixpkgs.nixlore.dev>
-References: <345448@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Nu Plugins
+Date: Mon, 30 Sep 2024 07:42:16 +0000
+Message-ID: <345441.c2382348196@nixpkgs.nixlore.dev>
+In-Reply-To: <345441@nixpkgs.nixlore.dev>
+References: <345441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345448/commits/802c33e246dba701714621e5fb4b9e6e20dce7fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345441#issuecomment-2382348196
+X-GitHub-Login: Talia-12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/langfuse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/langfuse/default.nix b/pkgs/development/python-modules/langfuse/default.nix
-index cd7ac3a36cc5..6a434fb0cb00 100644
---- a/pkgs/development/python-modules/langfuse/default.nix
-+++ b/pkgs/development/python-modules/langfuse/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "langfuse";
--  version = "2.50.2";
-+  version = "2.51.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "langfuse";
-     repo = "langfuse-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-CKydYXcwWB4fnomPBdOLTwRBLBtxqoNHdP2RBzcrjpk=";
-+    hash = "sha256-MaTR7hEE+Ed9pCXJ2JSxzLAJ0O0SnN3M3b5/7tdmQBw=";
-   };
- 
-   build-system = [ poetry-core ];
+The difference between the version of nu that upstream depends on and 0.97.1 was sufficiently small that updating the toml and lock with nix is all that was required to get it working for me, although if you'd prefer I fork upstream and fix the nushell version in the fork I'm happy to do that

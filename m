@@ -1,39 +1,47 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Inconsistent `dates` input types between `nix.gc`, `nix.optimise`, and `system.autoUpgrade`
-Date: Mon, 30 Sep 2024 18:46:21 +0000
-Message-ID: <345573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] live555: 2024.08.01 -> 2024.09.20
+Date: Mon, 30 Sep 2024 18:47:25 +0000
+Message-ID: <345574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345573
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345574
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-`nix.gc`, `nix.optimise` and `system.autoUpgrade` all provide a `dates` option that lets you control when their timers go off. All of these options follow the same specification for `systemd.time`. However, they disagree on how the time should be inputted. 
+## Description of changes
 
-`nix.gc` and `system.autoUpgrade` expect an inputted string. Their implementation *slightly* differs, as only `nix.gc` uses a `singleLineStr` rather than an `str`, but in practice it's the same. For providing multiple dates to check for, you would set it with a comma and no spaces, like this: 
-```nix
-dates = "Sat,Sun";
-```
-However, `nix.optimise` takes a different stance. It expects a list of strings. For multiple dates, you would input it like this: 
-```nix
-dates = [ "Sat" "Sun" ];
-```
-There's a quirk here, though. You could also input it like this, and it still seems to be valid syntax: 
-```nix
-dates = [ "Sat,Sun" ];
-```
+## Things done
 
-I think ideally, these would be more standardized. The list approach seems like the more sensible approach to take. There is the slight bit of cursed logic with a single list value being able to contain multiple dates, but I'm not sure of a way around this. 
-
-(I would make the PR myself, but I'm not really experienced with deprecating existing options. If anyone has a good example of how this is done, let me know, and I'll make a PR!)
-
-Relevant links: 
-[`nix.optimise` source code](https://github.com/NixOS/nixpkgs/blob/7eee17a8a5868ecf596bbb8c8beb527253ea8f4d/nixos/modules/services/misc/nix-optimise.nix)
-[`system.autoUpgrade` source code](https://github.com/NixOS/nixpkgs/blob/59216d70ef8c65b1e71ebe90e9c7f1c066b15e67/nixos/modules/tasks/auto-upgrade.nix#L3)
-[`nix.gc` source code](https://github.com/NixOS/nixpkgs/blob/7eee17a8a5868ecf596bbb8c8beb527253ea8f4d/nixos/modules/services/misc/nix-gc.nix)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/345573
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/345574
+base-commit: b07508a6db45994d7d7121d44fb724a3f3aabcd5

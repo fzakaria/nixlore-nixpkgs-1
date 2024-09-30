@@ -1,15 +1,15 @@
-From: "tom-wegener" <tom-wegener@users.noreply.github.com>
+From: "hellodword" <hellodword@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: not possible to add avro-c to cmake project
-Date: Mon, 30 Sep 2024 08:33:59 +0000
-Message-ID: <343938.closed.1727685239@nixpkgs.nixlore.dev>
-In-Reply-To: <343938@nixpkgs.nixlore.dev>
-References: <343938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sing-box: test distribution specific features
+Date: Mon, 30 Sep 2024 09:11:57 +0000
+Message-ID: <343641.c2382568652@nixpkgs.nixlore.dev>
+In-Reply-To: <343641@nixpkgs.nixlore.dev>
+References: <343641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343938
-X-GitHub-Login: tom-wegener
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343641#issuecomment-2382568652
+X-GitHub-Login: hellodword
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@NickCao

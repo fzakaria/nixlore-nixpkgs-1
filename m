@@ -1,15 +1,22 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dooit: add maintainer kraanzu
-Date: Mon, 30 Sep 2024 20:14:24 +0000
-Message-ID: <345234.merged.1727727264@nixpkgs.nixlore.dev>
+Date: Mon, 30 Sep 2024 20:19:29 +0000
+Message-ID: <345234.c2384073520@nixpkgs.nixlore.dev>
 In-Reply-To: <345234@nixpkgs.nixlore.dev>
 References: <345234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345234
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345234#issuecomment-2384073520
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d6e3bf20d3343dd131f8cf258fdd57176f8a6e2.
+> > > @ofborg build dooit
+> > 
+> > 
+> > it's a noop change?
+> 
+> and yet https://github.com/NixOS/nixpkgs/pull/345234/checks?check_run_id=30813124983
+
+witch magic!

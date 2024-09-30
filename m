@@ -1,15 +1,17 @@
-From: "ciferkey" <ciferkey@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Adw-gtk3 window title bar look transparrent in Electron-based apps
-Date: Mon, 30 Sep 2024 13:30:15 +0000
-Message-ID: <345084.c2383201069@nixpkgs.nixlore.dev>
-In-Reply-To: <345084@nixpkgs.nixlore.dev>
-References: <345084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] albert: 0.26.3 -> 0.26.4
+Date: Mon, 30 Sep 2024 13:31:47 +0000
+Message-ID: <345387.r2337564044@nixpkgs.nixlore.dev>
+In-Reply-To: <345387@nixpkgs.nixlore.dev>
+References: <345387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345084#issuecomment-2383201069
-X-GitHub-Login: ciferkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345387#pullrequestreview-2337564044
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This [PR](https://github.com/NixOS/nixpkgs/pull/333911) for Gnome 47 needs to merge first.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

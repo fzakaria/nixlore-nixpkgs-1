@@ -1,15 +1,27 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ollama (aarch64-darwin, sandbox)
-Date: Mon, 30 Sep 2024 21:34:55 +0000
-Message-ID: <345333.c2384184034@nixpkgs.nixlore.dev>
-In-Reply-To: <345333@nixpkgs.nixlore.dev>
-References: <345333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] xen: nuke, move to by-name.
+Date: Mon, 30 Sep 2024 21:48:20 +0000
+Message-ID: <345192.rc1781787446@nixpkgs.nixlore.dev>
+In-Reply-To: <345192.r2338640327@nixpkgs.nixlore.dev>
+References: <345192@nixpkgs.nixlore.dev> <345192.r2338640327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345333#issuecomment-2384184034
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345192#discussion_r1781787446
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nope, I'm headed to work for the evening and don't know how to do that -- happy to learn from your example though, thanks!
+> diff --git a/pkgs/by-name/xe/xen_4_18/package.nix b/pkgs/by-name/xe/xen_4_18/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  buildXenPackage,
+> +  ocaml-ng,
+> +  slim ? false,
+> +}:
+> +
+> +buildXenPackage.override
+> +  {
+> +    inherit slim;
+
+Perhaps this should be part of the main parameters rather than something you have to `.override`?

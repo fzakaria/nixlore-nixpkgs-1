@@ -1,31 +1,39 @@
 From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] matrix-authentication-service: mark x86-64-darwin as a badPlatform
-Date: Mon, 30 Sep 2024 17:08:09 +0000
-Message-ID: <345549.patch.846019f06002@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] matrix-authentication-service: fix aarch64-darwin build
+Date: Mon, 30 Sep 2024 17:08:10 +0000
+Message-ID: <345549.patch.7337fc192893@nixpkgs.nixlore.dev>
 In-Reply-To: <345549@nixpkgs.nixlore.dev>
 References: <345549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345549/commits/846019f060029085f458e5f3f18d392c482f393d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345549/commits/7337fc192893734c51f4d9c0dd69573fde5eb3c2
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/matrix-authentication-service/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/ma/matrix-authentication-service/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ma/matrix-authentication-service/package.nix b/pkgs/by-name/ma/matrix-authentication-service/package.nix
-index 8b2dacbb6fbc..5e4ebdcdee74 100644
+index 5e4ebdcdee74..96318e3d4b0b 100644
 --- a/pkgs/by-name/ma/matrix-authentication-service/package.nix
 +++ b/pkgs/by-name/ma/matrix-authentication-service/package.nix
-@@ -98,5 +98,8 @@ rustPlatform.buildRustPackage rec {
-     license = lib.licenses.agpl3Only;
-     maintainers = with lib.maintainers; [ teutat3s ];
-     mainProgram = "mas-cli";
-+    # Note: broken on x86_64-darwin because of aligned_alloc, can be revisited after
-+    # https://github.com/NixOS/nixpkgs/pull/346043 is merged
-+    badPlatforms = [ "x86_64-darwin" ];
-   };
- }
+@@ -12,6 +12,7 @@
+   stdenv,
+   darwin,
+   open-policy-agent,
++  cctools,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -46,7 +47,7 @@ rustPlatform.buildRustPackage rec {
+     npmHooks.npmConfigHook
+     nodejs
+     (python3.withPackages (ps: [ ps.setuptools ])) # Used by gyp
+-  ];
++  ] ++ lib.optional stdenv.isDarwin cctools; # libtool used by gyp;
+ 
+   buildInputs =
+     [

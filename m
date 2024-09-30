@@ -1,38 +1,31 @@
-From: "pcboy" <pcboy@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harlequin: init at 1.24.1
-Date: Mon, 30 Sep 2024 13:27:54 +0000
-Message-ID: <343967.rc1781131105@nixpkgs.nixlore.dev>
-In-Reply-To: <343967.rc1780984416@nixpkgs.nixlore.dev>
-References: <343967@nixpkgs.nixlore.dev> <343967.rc1780984416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esbuild: 0.23.1 -> 0.24.0
+Date: Mon, 30 Sep 2024 13:34:16 +0000
+Message-ID: <343722.c2383212679@nixpkgs.nixlore.dev>
+In-Reply-To: <343722@nixpkgs.nixlore.dev>
+References: <343722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343967#discussion_r1781131105
-X-GitHub-Login: pcboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343722#issuecomment-2383212679
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/harlequin/package.nix b/pkgs/by-name/ha/harlequin/package.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +  pythonImportsCheck = [
-> +    "harlequin"
-> +    "harlequin_duckdb"
-> +    "harlequin_sqlite"
-> +    "harlequin_vscode"
-> +  ];
-> +
-> +  meta = {
+Result of `nixpkgs-review pr 343722` at 341442bd run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Yes the command works fine if I do `nix run .\#harlequin -- --version`
+  :fast_forward: 2 packages marked as broken and skipped:
 
-```
-➜  nix run .\#harlequin -- --version
-harlequin, version 1.24.0
+- libsForQt5.bismuth
+- plasma5Packages.bismuth
 
-Installed Adapters:
-  - duckdb, version 1.24.0
-  - sqlite, version 1.24.0
-  - postgres, version 0.4.0
-  - bigquery, version 1.0.2
-```
+  :x: 1 package failed to build:
+
+- opcua-commander <https://gist.github.com/natsukium/8a255006b120178dd3f16b32cf9ba2c6>
+
+  :white_check_mark: 4 packages built:
+
+- esbuild
+- quarto
+- quartoMinimal
+- vscode-extensions.rust-lang.rust-analyzer

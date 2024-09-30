@@ -1,15 +1,15 @@
-From: "414owen" <414owen@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.llama-cpp-python: init at 0.2.18
-Date: Mon, 16 Sep 2024 13:10:11 +0000
-Message-ID: <268712.c2352877880@nixpkgs.nixlore.dev>
-In-Reply-To: <268712@nixpkgs.nixlore.dev>
-References: <268712@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_draft:_make_pdm_build_on_mac_by_adding_the_pyth?= =?utf-8?q?on_package_'first'_as_a_build=E2=80=A6?=
+Date: Mon, 30 Sep 2024 13:52:28 +0000
+Message-ID: <268692.closed.1727704348@nixpkgs.nixlore.dev>
+In-Reply-To: <268692@nixpkgs.nixlore.dev>
+References: <268692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268712#issuecomment-2352877880
-X-GitHub-Login: 414owen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268692
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@elohmeier are you still seeing an issue here? llama-cpp-python has moved on a bit, and the patches no longer apply.
+Closed without merging.

@@ -1,23 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "melvyn2" <melvyn2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-workspaces: 4.7.0.4312 -> 2024.8.5191
-Date: Mon, 30 Sep 2024 20:59:27 +0000
-Message-ID: <344875.c2384134754@nixpkgs.nixlore.dev>
-In-Reply-To: <344875@nixpkgs.nixlore.dev>
-References: <344875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] slskd: 0.21.3 -> 0.21.4
+Date: Mon, 30 Sep 2024 21:01:53 +0000
+Message-ID: <344958.c2384138500@nixpkgs.nixlore.dev>
+In-Reply-To: <344958@nixpkgs.nixlore.dev>
+References: <344958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344875#issuecomment-2384134754
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344958#issuecomment-2384138500
+X-GitHub-Login: melvyn2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added the missing `atk` lib, it's a bit different now:
-
-```
-❯ ./result/bin/workspacesclient
-
-(workspacesclient:2420294): GLib-GIO-ERROR **: 22:58:48.023: No GSettings schemas are installed on the system
-fish: Job 1, './result/bin/workspacesclient' terminated by signal SIGTRAP (Trace or breakpoint trap)
-❯
-```
+Oops, forgot that https://github.com/NixOS/nixpkgs/pull/334090 hasn't been merged yet

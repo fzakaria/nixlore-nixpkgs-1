@@ -2,14 +2,14 @@ From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] python312Packages.boto3-stubs: 1.34.160 -> 1.34.161, python312Packages.botocore-stubs: 1.34.160 -> 1.34.161
 Date: Mon, 30 Sep 2024 09:24:34 +0000
-Message-ID: <334781.c2382596333@nixpkgs.nixlore.dev>
+Message-ID: <334781.closed.1727688274@nixpkgs.nixlore.dev>
 In-Reply-To: <334781@nixpkgs.nixlore.dev>
 References: <334781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334781#issuecomment-2382596333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334781
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #345326
+Closed without merging.

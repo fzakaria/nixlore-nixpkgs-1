@@ -1,189 +1,86 @@
 From: "hellodword" <46193371+hellodword@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/logrotate: nixfmt
-Date: Mon, 30 Sep 2024 09:02:11 +0000
-Message-ID: <345466.patch.1b34407a92b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/logrotate: test hardened logrotate service
+Date: Mon, 30 Sep 2024 09:02:12 +0000
+Message-ID: <345466.patch.a656be75d9d1@nixpkgs.nixlore.dev>
 In-Reply-To: <345466@nixpkgs.nixlore.dev>
 References: <345466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345466/commits/1b34407a92b152e73067e79d9aea2ff45835cf65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345466/commits/a656be75d9d1df2432512c360bf7cca5b65c3ed0
 X-GitHub-Login: hellodword
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/logrotate.nix | 145 +++++++++++++++++++++-----------------
- 1 file changed, 79 insertions(+), 66 deletions(-)
+ nixos/tests/logrotate.nix | 43 ++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 42 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/tests/logrotate.nix b/nixos/tests/logrotate.nix
-index 8d5887abec94..1efbcc4cfed5 100644
+index 1efbcc4cfed5..ce95c17f151e 100644
 --- a/nixos/tests/logrotate.nix
 +++ b/nixos/tests/logrotate.nix
-@@ -1,82 +1,94 @@
- # Test logrotate service works and is enabled by default
- 
- let
--  importTest = { ... }: {
--    services.logrotate.settings.import = {
--      olddir = false;
-+  importTest =
-+    { ... }:
-+    {
-+      services.logrotate.settings.import = {
-+        olddir = false;
-+      };
-     };
--  };
- 
+@@ -12,7 +12,7 @@ let
  in
  
--import ./make-test-python.nix ({ pkgs, ... }: rec {
--  name = "logrotate";
--  meta = with pkgs.lib.maintainers; {
--    maintainers = [ martinetd ];
--  };
--
--  nodes = {
--    defaultMachine = { ... }: {
--      services.logrotate.enable = true;
--    };
--    failingMachine = { ... }: {
--      services.logrotate = {
--        enable = true;
--        configFile = pkgs.writeText "logrotate.conf" ''
--          # self-written config file
--          su notarealuser notagroupeither
--        '';
--      };
-+import ./make-test-python.nix (
-+  { pkgs, ... }:
-+  rec {
-+    name = "logrotate";
-+    meta = with pkgs.lib.maintainers; {
-+      maintainers = [ martinetd ];
-     };
--    machine = { config, ... }: {
--      imports = [ importTest ];
- 
--      services.logrotate = {
--        enable = true;
--        settings = {
--          # remove default frequency header and add another
--          header = {
--            frequency = null;
--            delaycompress = true;
--          };
--          # extra global setting... affecting nothing
--          last_line = {
--            global = true;
--            priority = 2000;
--            shred = true;
--          };
--          # using mail somewhere should add --mail to logrotate invocation
--          sendmail = {
--            mail = "user@domain.tld";
--          };
--          # postrotate should be suffixed by 'endscript'
--          postrotate = {
--            postrotate = "touch /dev/null";
--          };
--          # check checkConfig works as expected: there is nothing to check here
--          # except that the file build passes
--          checkConf = {
--            su = "root utmp";
--            createolddir = "0750 root utmp";
--            create = "root utmp";
--            "create " = "0750 root utmp";
--          };
--          # multiple paths should be aggregated
--          multipath = {
--            files = [ "file1" "file2" ];
-+    nodes = {
-+      defaultMachine =
-+        { ... }:
-+        {
-+          services.logrotate.enable = true;
-+        };
-+      failingMachine =
-+        { ... }:
-+        {
-+          services.logrotate = {
-+            enable = true;
-+            configFile = pkgs.writeText "logrotate.conf" ''
-+              # self-written config file
-+              su notarealuser notagroupeither
-+            '';
+ import ./make-test-python.nix (
+-  { pkgs, ... }:
++  { pkgs, lib, ... }:
+   rec {
+     name = "logrotate";
+     meta = with pkgs.lib.maintainers; {
+@@ -86,6 +86,42 @@ import ./make-test-python.nix (
+             };
            };
--          # overriding imported path should keep existing attributes
--          # (e.g. olddir is still set)
--          import = {
--            notifempty = true;
-+        };
-+      machine =
-+        { config, ... }:
+         };
++      keepPerm =
++        { ... }:
 +        {
-+          imports = [ importTest ];
++          systemd.services.foo =
++            let
++              exe = pkgs.writeShellScript "exe" ''
++                while true; do
++                  echo 0123456789abcdef >> /var/log/foo/log
++                  sleep 1s
++                done
++              '';
++            in
++            {
++              wantedBy = [ "multi-user.target" ];
++              serviceConfig = {
++                DynamicUser = true;
++                LogsDirectory = "foo";
++                ExecStart = "${exe}";
++              };
++            };
++
++          systemd.services.logrotate = {
++            serviceConfig = {
++              RestrictAddressFamilies = lib.mkForce "AF_UNIX";
++            };
++          };
 +
 +          services.logrotate = {
 +            enable = true;
-+            settings = {
-+              # remove default frequency header and add another
-+              header = {
-+                frequency = null;
-+                delaycompress = true;
-+              };
-+              # extra global setting... affecting nothing
-+              last_line = {
-+                global = true;
-+                priority = 2000;
-+                shred = true;
-+              };
-+              # using mail somewhere should add --mail to logrotate invocation
-+              sendmail = {
-+                mail = "user@domain.tld";
-+              };
-+              # postrotate should be suffixed by 'endscript'
-+              postrotate = {
-+                postrotate = "touch /dev/null";
-+              };
-+              # check checkConfig works as expected: there is nothing to check here
-+              # except that the file build passes
-+              checkConf = {
-+                su = "root utmp";
-+                createolddir = "0750 root utmp";
-+                create = "root utmp";
-+                "create " = "0750 root utmp";
-+              };
-+              # multiple paths should be aggregated
-+              multipath = {
-+                files = [
-+                  "file1"
-+                  "file2"
-+                ];
-+              };
-+              # overriding imported path should keep existing attributes
-+              # (e.g. olddir is still set)
-+              import = {
-+                notifempty = true;
-+              };
++            settings.foo = {
++              files = [ "/var/log/private/foo/log" ];
++              size = "16";
++              postrotate = "systemctl restart foo";
 +            };
-           };
-         };
--      };
++          };
++        };
      };
--  };
  
--  testScript =
--    ''
-+    testScript = ''
-       with subtest("whether logrotate works"):
-           # we must rotate once first to create logrotate stamp
-           defaultMachine.succeed("systemctl start logrotate.service")
-@@ -130,4 +142,5 @@ import ./make-test-python.nix ({ pkgs, ... }: rec {
+     testScript = ''
+@@ -138,6 +174,11 @@ import ./make-test-python.nix (
+           info = failingMachine.get_unit_info("logrotate-checkconf.service")
+           if info["ActiveState"] != "failed":
+               raise Exception('logrotate-checkconf.service was not failed')
++      with subtest("Keep permission"):
++          keepPerm.wait_for_unit("foo.service")
++          keepPerm.wait_for_file("/var/log/private/foo/log")
++          keepPerm.succeed("systemctl start logrotate.service")
++          keepPerm.wait_for_file("/var/log/private/foo/log.1")
+ 
        machine.log(machine.execute("systemd-analyze security logrotate.service | grep -v ✓")[1])
  
-     '';
--})
-+  }
-+)

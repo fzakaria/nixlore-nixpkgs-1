@@ -1,43 +1,31 @@
 From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] expidus.file-manager: use $pname for app dir
-Date: Mon, 30 Sep 2024 02:17:26 +0000
-Message-ID: <345404.patch.c53017ddcb02@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] finamp: use $pname for app dir
+Date: Mon, 30 Sep 2024 02:17:27 +0000
+Message-ID: <345404.patch.10bf5e1c0f1f@nixpkgs.nixlore.dev>
 In-Reply-To: <345404@nixpkgs.nixlore.dev>
 References: <345404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345404/commits/c53017ddcb024555713795b3f717bc33c590f757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345404/commits/10bf5e1c0f1f9240cfa129e29a0d2fc851a61e30
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/expidus/file-manager/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/fi/finamp/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/expidus/file-manager/default.nix b/pkgs/desktops/expidus/file-manager/default.nix
-index fa8e50475fde..8de6262d86ba 100644
---- a/pkgs/desktops/expidus/file-manager/default.nix
-+++ b/pkgs/desktops/expidus/file-manager/default.nix
-@@ -23,16 +23,16 @@ flutter.buildFlutterApplication rec {
+diff --git a/pkgs/by-name/fi/finamp/package.nix b/pkgs/by-name/fi/finamp/package.nix
+index fd7a7da55c3f..b061859ac498 100644
+--- a/pkgs/by-name/fi/finamp/package.nix
++++ b/pkgs/by-name/fi/finamp/package.nix
+@@ -33,7 +33,7 @@ flutter322.buildFlutterApplication {
+   };
+ 
+   postFixup = ''
+-    patchelf $out/app/finamp --add-needed libisar.so --add-needed libmpv.so --add-rpath ${lib.makeLibraryPath [ mpv-unwrapped ]}
++    patchelf $out/app/$pname/finamp --add-needed libisar.so --add-needed libmpv.so --add-rpath ${lib.makeLibraryPath [ mpv-unwrapped ]}
+   '';
  
    postInstall = ''
-     rm $out/bin/file_manager
--    ln -s $out/app/file_manager $out/bin/expidus-file-manager
-+    ln -s $out/app/$pname/file_manager $out/bin/expidus-file-manager
- 
-     mkdir -p $out/share/applications
--    mv $out/app/data/com.expidusos.file_manager.desktop $out/share/applications
-+    mv $out/app/$pname/data/com.expidusos.file_manager.desktop $out/share/applications
- 
-     mkdir -p $out/share/icons
--    mv $out/app/data/com.expidusos.file_manager.png $out/share/icons
-+    mv $out/app/$pname/data/com.expidusos.file_manager.png $out/share/icons
- 
-     mkdir -p $out/share/metainfo
--    mv $out/app/data/com.expidusos.file_manager.metainfo.xml $out/share/metainfo
-+    mv $out/app/$pname/data/com.expidusos.file_manager.metainfo.xml $out/share/metainfo
- 
-     substituteInPlace "$out/share/applications/com.expidusos.file_manager.desktop" \
-       --replace "Exec=file_manager" "Exec=$out/bin/expidus-file-manager" \

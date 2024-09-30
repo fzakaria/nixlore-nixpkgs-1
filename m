@@ -1,58 +1,89 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] matrix-authentication-service: fix darwin build
-Date: Mon, 30 Sep 2024 17:08:07 +0000
-Message-ID: <345549@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] matrix-authentication-service: format with nixfmt-rfc-style
+Date: Mon, 30 Sep 2024 17:08:08 +0000
+Message-ID: <345549.patch.da77e713b4c3@nixpkgs.nixlore.dev>
+In-Reply-To: <345549@nixpkgs.nixlore.dev>
+References: <345549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345549/commits/da77e713b4c3c596cbbca63352198d370c88ec8a
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Whatever version of libtool was exposed to the build env, it's not compatible with the project. Similar node-gyp issues are solved by using the Xcode-provided libtool, and we have libtool in cctools.
-
-https://hydra.nixos.org/build/273110687/nixlog/78
-
-Note: still fails on x86-darwin because of:
-```
-       > npm error /nix/store/5z5xmh8vlg3ifmcpjxi6csafw112x0g0-libcxx-16.0.6-dev/include/c++/v1/new:355:14: error: no member named 'aligned_alloc' in the global namespace
-       > npm error     return ::aligned_alloc(__alignment, __size > __rounded_size ? __size : __rounded_size);
-```
-...but this will be solved by https://discourse.nixos.org/t/on-the-future-of-darwin-sdks-or-how-you-can-stop-worrying-and-put-the-sdk-in-build-inputs/50574
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../matrix-authentication-service/package.nix | 49 ++++++++++---------
+ 1 file changed, 26 insertions(+), 23 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/345549
-base-commit: 4f60bd6add62e71c11c51aead8122437b39dafed
+diff --git a/pkgs/by-name/ma/matrix-authentication-service/package.nix b/pkgs/by-name/ma/matrix-authentication-service/package.nix
+index c6de3b3a0a09..8b2dacbb6fbc 100644
+--- a/pkgs/by-name/ma/matrix-authentication-service/package.nix
++++ b/pkgs/by-name/ma/matrix-authentication-service/package.nix
+@@ -1,16 +1,17 @@
+-{ lib
+-, rustPlatform
+-, fetchFromGitHub
+-, fetchNpmDeps
+-, npmHooks
+-, nodejs
+-, python3
+-, pkg-config
+-, sqlite
+-, zstd
+-, stdenv
+-, darwin
+-, open-policy-agent
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  fetchNpmDeps,
++  npmHooks,
++  nodejs,
++  python3,
++  pkg-config,
++  sqlite,
++  zstd,
++  stdenv,
++  darwin,
++  open-policy-agent,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -27,8 +28,8 @@ rustPlatform.buildRustPackage rec {
+   cargoLock = {
+     lockFile = ./Cargo.lock;
+     outputHashes = {
+-       "sea-query-0.32.0-rc.1" = "sha256-Q/NFiIBu8L5rQj4jwcIo8ACmAhLBy4HSTcJv06UdK8E=";
+-     };
++      "sea-query-0.32.0-rc.1" = "sha256-Q/NFiIBu8L5rQj4jwcIo8ACmAhLBy4HSTcJv06UdK8E=";
++    };
+   };
+ 
+   npmDeps = fetchNpmDeps {
+@@ -47,14 +48,16 @@ rustPlatform.buildRustPackage rec {
+     (python3.withPackages (ps: [ ps.setuptools ])) # Used by gyp
+   ];
+ 
+-  buildInputs = [
+-    sqlite
+-    zstd
+-  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    darwin.apple_sdk_11_0.frameworks.CoreFoundation
+-    darwin.apple_sdk_11_0.frameworks.Security
+-    darwin.apple_sdk_11_0.frameworks.SystemConfiguration
+-  ];
++  buildInputs =
++    [
++      sqlite
++      zstd
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      darwin.apple_sdk_11_0.frameworks.CoreFoundation
++      darwin.apple_sdk_11_0.frameworks.Security
++      darwin.apple_sdk_11_0.frameworks.SystemConfiguration
++    ];
+ 
+   env = {
+     ZSTD_SYS_USE_PKG_CONFIG = true;

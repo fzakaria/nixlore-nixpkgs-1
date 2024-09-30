@@ -1,42 +1,107 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-js-debug: 1.93.0 -> 1.94.0
-Date: Mon, 30 Sep 2024 01:48:23 +0000
-Message-ID: <345399.patch.55a058b26d6b@nixpkgs.nixlore.dev>
-In-Reply-To: <345399@nixpkgs.nixlore.dev>
-References: <345399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netpbm: 11.7.1 -> 11.8.1
+Date: Mon, 30 Sep 2024 01:59:45 +0000
+Message-ID: <345261.c2381859652@nixpkgs.nixlore.dev>
+In-Reply-To: <345261@nixpkgs.nixlore.dev>
+References: <345261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345399/commits/55a058b26d6b2844b284b56e645daf09a4ea8c03
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345261#issuecomment-2381859652
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vs/vscode-js-debug/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 345261` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/vs/vscode-js-debug/package.nix b/pkgs/by-name/vs/vscode-js-debug/package.nix
-index bde7ae221517..065bfb2238da 100644
---- a/pkgs/by-name/vs/vscode-js-debug/package.nix
-+++ b/pkgs/by-name/vs/vscode-js-debug/package.nix
-@@ -16,16 +16,16 @@
- 
- buildNpmPackage rec {
-   pname = "vscode-js-debug";
--  version = "1.93.0";
-+  version = "1.94.0";
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "vscode-js-debug";
-     rev = "v${version}";
--    hash = "sha256-8+ZoTddzgwLwPUduT+G5zVgt/ZxLWKojz1PKvOxLX6o=";
-+    hash = "sha256-Mh4g0YBgZ3u0zLwfzbcc1/24dsgq/7l9fu/KdurhLks=";
-   };
- 
--  npmDepsHash = "sha256-4GTZevbQg1LhxVw6WQYGvWHVuaWTwpCf50gMZWAHE7c=";
-+  npmDepsHash = "sha256-s+kulnn4yE2rNPtm2MYJ36kFZStYgjePc7zdX7FwrNk=";
- 
-   nativeBuildInputs = [
-     pkg-config
+  3 packages marked as broken and skipped:
+
+- ezminc
+- spring
+- springLobby
+
+  2 packages failed to build:
+
+- cqrlog
+- pynac
+
+  78 packages built:
+
+- asciidoc-full
+- asciidoc-full-with-plugins
+- asciidoc-full-with-plugins.dist
+- asciidoc-full.dist
+- auto-multiple-choice
+- bicgl
+- bicpl
+- cantor
+- clevis
+- clevis.man
+- conglomerate
+- denemo
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- diffoscopeMinimal
+- diffoscopeMinimal.dist
+- diffoscopeMinimal.man
+- disorderfs
+- dosbox-x
+- fbcat
+- foomatic-db-ppds
+- foomatic-db-ppds-withNonfreeDb
+- fped
+- frescobaldi
+- frescobaldi.dist
+- geeqie
+- img2pdf (python312Packages.img2pdf)
+- img2pdf.dist (python312Packages.img2pdf.dist)
+- kakounePlugins.rep
+- kstars
+- labplot
+- latex2html
+- lilypond
+- lilypond-unstable
+- lilypond-unstable-with-fonts
+- lilypond-with-fonts
+- luksmeta
+- manga-cli
+- mpvScripts.convert
+- mup
+- netpbm
+- netpbm.bin
+- netpbm.dev
+- nhentai
+- nhentai.dist
+- ocrmypdf (python312Packages.ocrmypdf)
+- ocrmypdf.dist (python312Packages.ocrmypdf.dist)
+- oobicpl
+- paperless-ngx
+- pcb
+- pdfarranger
+- pdfarranger.dist
+- pnglatex (python312Packages.pnglatex)
+- pnglatex.dist (python312Packages.pnglatex.dist)
+- polymake
+- protontricks
+- protontricks.dist
+- python311Packages.abjad
+- python311Packages.abjad.dist
+- python311Packages.img2pdf
+- python311Packages.img2pdf.dist
+- python311Packages.ocrmypdf
+- python311Packages.ocrmypdf.dist
+- python311Packages.pnglatex
+- python311Packages.pnglatex.dist
+- sage
+- sageWithDoc
+- singular
+- sng
+- sng.man
+- solfege
+- steamtinkerlaunch
+- tang
+- tang.man
+- tuxpaint
+- xplanet
+- yad

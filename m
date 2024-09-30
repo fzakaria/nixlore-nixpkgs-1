@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yakimant" <yakimant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.json5: 0.9.14 -> 0.9.25
-Date: Sun, 29 Sep 2024 21:23:27 +0000
-Message-ID: <339763.closed.1727645007@nixpkgs.nixlore.dev>
-In-Reply-To: <339763@nixpkgs.nixlore.dev>
-References: <339763@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: bitwarden-cli
+Date: Mon, 30 Sep 2024 12:22:35 +0000
+Message-ID: <339576.c2383038420@nixpkgs.nixlore.dev>
+In-Reply-To: <339576@nixpkgs.nixlore.dev>
+References: <339576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339763
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339576#issuecomment-2383038420
+X-GitHub-Login: yakimant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+`2024.7.2` is the last one ok

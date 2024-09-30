@@ -1,27 +1,49 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xen: use SeaBIOS' `passthru.firmware` attribute
+Subject: [PATCH 0/1] python312Packages.ancp-bids: unbreak and minor refactor
 Date: Mon, 30 Sep 2024 01:26:32 +0000
-Message-ID: <345324.rc1780301886@nixpkgs.nixlore.dev>
-In-Reply-To: <345324.rc1780299987@nixpkgs.nixlore.dev>
-References: <345324@nixpkgs.nixlore.dev> <345324.rc1780299987@nixpkgs.nixlore.dev>
+Message-ID: <345396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345324#discussion_r1780301886
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345396
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/xen/generic/default.nix b/pkgs/applications/virtualization/xen/generic/default.nix
-> @@ -390,7 +390,7 @@ stdenv.mkDerivation (finalAttrs: {
->      ]
->      ++ lib.lists.optional (!withInternalQEMU) "--with-system-qemu"
->  
-> -    ++ lib.lists.optional withSeaBIOS "--with-system-seabios=${seabios}/share/seabios"
-> +    ++ lib.lists.optional withSeaBIOS "--with-system-seabios=${seabios.firmware}"
+## Description of changes
 
-I named it `firmware` for parity with OVMF: https://github.com/NixOS/nixpkgs/blob/fe370c252d033f31e138582a8c5d4d8d2e3d8897/pkgs/applications/virtualization/OVMF/default.nix#L192
+Unbreak by removing obsolete patch (broken by mass Python updates); add changelog; slightly refactor `buildPythonPackage` arguments.
 
-It looks pretty when they're close together, like in the Xen `with-system` options.
+## Things done
 
-Still, this is a minor thing. Renamed.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/345396
+base-commit: fe370c252d033f31e138582a8c5d4d8d2e3d8897

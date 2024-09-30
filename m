@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gnome-pomodoro 0.24.1 -> 0.26.0
-Date: Mon, 30 Sep 2024 23:23:46 +0000
-Message-ID: <345165.merged.1727738626@nixpkgs.nixlore.dev>
-In-Reply-To: <345165@nixpkgs.nixlore.dev>
-References: <345165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dooit: add maintainer kraanzu
+Date: Mon, 30 Sep 2024 23:24:25 +0000
+Message-ID: <345234.c2384397513@nixpkgs.nixlore.dev>
+In-Reply-To: <345234@nixpkgs.nixlore.dev>
+References: <345234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345165
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345234#issuecomment-2384397513
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3bf7592d519123ff056cb34d015866da06b726ef.
+lol, and I've learned something too
+
+`dooit` builds but `dooit.tests` fails, i guess in future I should have run the tests

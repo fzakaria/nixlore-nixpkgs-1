@@ -1,45 +1,17 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "23andreas" <23andreas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] reSnap: init at 2.5.2
-Date: Mon, 30 Sep 2024 14:54:35 +0000
-Message-ID: <334700.rc1781297229@nixpkgs.nixlore.dev>
-In-Reply-To: <334700.patch.e2039ee404e8@nixpkgs.nixlore.dev>
-References: <334700@nixpkgs.nixlore.dev> <334700.patch.e2039ee404e8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/bazarr: set systemd config KillSignal to SIGINT to fix timeout
+Date: Mon, 30 Sep 2024 17:51:54 +0000
+Message-ID: <334675.r2338249413@nixpkgs.nixlore.dev>
+In-Reply-To: <334675@nixpkgs.nixlore.dev>
+References: <334675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334700#discussion_r1781297229
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334675#pullrequestreview-2338249413
+X-GitHub-Login: 23andreas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/resnap/package.nix b/pkgs/by-name/re/resnap/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    install -D reSnap.sh $out/bin/reSnap
-> +
-> +    runHook postInstall
-> +  '';
+Approved.
 
-```suggestion
-  installPhase = ''
-    runHook preInstall
-
-    install -D reSnap.sh $out/bin/reSnap
-
-    runHook postInstall
-  '';
-
-  postFixup = ''
-    substituteInPlace $out/bin/reSnap \
-      --replace-fail "\$0" reSnap
-
-    wrapProgram $out/bin/reSnap \
-      --suffix PATH : "${lib.makeBinPath finalAttrs.runtimeInputs}"
-  '';
-```
-
-Fixup is executed after install
+Reviewed-by: 23andreas <23andreas@users.noreply.github.com>

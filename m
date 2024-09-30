@@ -1,31 +1,30 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esbuild: 0.23.1 -> 0.24.0
-Date: Mon, 30 Sep 2024 13:34:16 +0000
-Message-ID: <343722.c2383212679@nixpkgs.nixlore.dev>
-In-Reply-To: <343722@nixpkgs.nixlore.dev>
-References: <343722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harlequin: init at 1.24.1
+Date: Mon, 30 Sep 2024 13:35:31 +0000
+Message-ID: <343967.rc1781147569@nixpkgs.nixlore.dev>
+In-Reply-To: <343967.patch.e6c6c55f40ff@nixpkgs.nixlore.dev>
+References: <343967@nixpkgs.nixlore.dev> <343967.patch.e6c6c55f40ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343722#issuecomment-2383212679
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343967#discussion_r1781147569
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 343722` at 341442bd run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/ha/harlequin/package.nix b/pkgs/by-name/ha/harlequin/package.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +  testers,
+> +  nix-update-script,
+> +  withPostgresAdapter ? true,
+> +  withBigQueryAdapter ? true,
+> +}:
+> +python3.pkgs.buildPythonApplication rec {
+> +  pname = "harlequin";
+> +  version = "1.24.0";
 
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- libsForQt5.bismuth
-- plasma5Packages.bismuth
-
-  :x: 1 package failed to build:
-
-- opcua-commander <https://gist.github.com/natsukium/8a255006b120178dd3f16b32cf9ba2c6>
-
-  :white_check_mark: 4 packages built:
-
-- esbuild
-- quarto
-- quartoMinimal
-- vscode-extensions.rust-lang.rust-analyzer
+```suggestion
+  version = "1.24.1";
+```
+1.24.1 is out.

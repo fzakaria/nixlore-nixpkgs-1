@@ -1,17 +1,32 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us-6.2.0.1855 fails to display "Schedule" window and sidebar stuck "Loading sidebar"
-Date: Mon, 30 Sep 2024 08:54:01 +0000
-Message-ID: <344931.c2382517403@nixpkgs.nixlore.dev>
-In-Reply-To: <344931@nixpkgs.nixlore.dev>
-References: <344931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cgal: init at 5.6.1.post202403291426
+Date: Mon, 30 Sep 2024 10:13:54 +0000
+Message-ID: <344966.rc1780810586@nixpkgs.nixlore.dev>
+In-Reply-To: <344966.patch.fc958cc14689@nixpkgs.nixlore.dev>
+References: <344966@nixpkgs.nixlore.dev> <344966.patch.fc958cc14689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344931#issuecomment-2382517403
-X-GitHub-Login: dschrempf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344966#discussion_r1780810586
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm the sidebar issue. (EDIT: See also https://github.com/NixOS/nixpkgs/pull/344377.)
+> diff --git a/pkgs/development/python-modules/cgal/default.nix b/pkgs/development/python-modules/cgal/default.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +    )
+> +    runHook postCheck
+> +  '';
+> +
+> +  meta = {
+> +    description = "CGAL bindings using SWIG";
+> +    homepage = "https://github.com/CGAL/cgal-swig-bindings";
+> +    license = lib.licenses.gpl3Only;
 
-I also can not share my screen anymore since the last update (I have version 6.2.0 (1855) now, and I am using X). Screen sharing starts to work, but then Zoom does something weird and all goes black.
+```suggestion
+    license = lib.licenses.gpl3Plus;
+```
+https://github.com/CGAL/cgal-swig-bindings/blob/211c77ee99b579c62e3236f011926a11d4b5637a/SWIG_CGAL/Python/Input_iterator_wrapper.h#L3
+
+besides this lgtm

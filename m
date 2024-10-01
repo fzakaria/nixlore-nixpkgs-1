@@ -1,45 +1,31 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] build-support/ocaml: deprecate minimumOCamlVersion
-Date: Tue, 01 Oct 2024 13:41:33 +0000
-Message-ID: <345708.patch.c8a89ccd4da2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] ocamlPackages.ocaml-sat-solvers: use minimalOCamlVersion
+Date: Tue, 01 Oct 2024 13:41:34 +0000
+Message-ID: <345708.patch.194c9c2c4dfb@nixpkgs.nixlore.dev>
 In-Reply-To: <345708@nixpkgs.nixlore.dev>
 References: <345708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345708/commits/c8a89ccd4da2b30a34fa68f8e086354608662bea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345708/commits/194c9c2c4dfb10b02a26afe55ec0561a42a421d3
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/ocaml/oasis.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/development/ocaml-modules/ocaml-sat-solvers/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/ocaml/oasis.nix b/pkgs/build-support/ocaml/oasis.nix
-index 91daad59050d..6fc0bd919bba 100644
---- a/pkgs/build-support/ocaml/oasis.nix
-+++ b/pkgs/build-support/ocaml/oasis.nix
-@@ -1,16 +1,17 @@
- { lib, stdenv, ocaml_oasis, ocaml, findlib, ocamlbuild }:
+diff --git a/pkgs/development/ocaml-modules/ocaml-sat-solvers/default.nix b/pkgs/development/ocaml-modules/ocaml-sat-solvers/default.nix
+index c7779b098e73..083a66e5178c 100644
+--- a/pkgs/development/ocaml-modules/ocaml-sat-solvers/default.nix
++++ b/pkgs/development/ocaml-modules/ocaml-sat-solvers/default.nix
+@@ -4,7 +4,7 @@ buildOasisPackage rec {
+   pname = "ocaml-sat-solvers";
+   version = "0.4";
  
- { pname, version, nativeBuildInputs ? [], meta ? { platforms = ocaml.meta.platforms or []; },
--  minimumOCamlVersion ? null,
-   createFindlibDestdir ? true,
-   dontStrip ? true,
-   ...
- }@args:
+-  minimumOCamlVersion = "4.03.0";
++  minimalOCamlVersion = "4.03.0";
  
--if args ? minimumOCamlVersion &&
--   lib.versionOlder ocaml.version args.minimumOCamlVersion
--then throw "${pname}-${version} is not available for OCaml ${ocaml.version}"
--else
-+lib.warnIf (args ? minimumOCamlVersion)
-+  "The `minimumOCamlVersion` argument is deprecated, use `minimalOCamlVersion` instead."
-+
-+lib.throwIf ((args ? minimumOCamlVersion && lib.versionOlder ocaml.version args.minimumOCamlVersion) ||
-+             (args ? minimalOCamlVersion && lib.versionOlder ocaml.version args.minimalOCamlVersion))
-+  "${pname}-${version} is not available for OCaml ${ocaml.version}"
- 
- stdenv.mkDerivation (args // {
-   name = "ocaml${ocaml.version}-${pname}-${version}";
+   src = fetchFromGitHub {
+     owner  = "tcsprojects";

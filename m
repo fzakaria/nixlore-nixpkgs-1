@@ -1,37 +1,38 @@
-From: "David" <158768360+anewdi@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] papers: Make thumbnailer file point to absolute path
-Date: Tue, 01 Oct 2024 03:21:17 +0000
-Message-ID: <345635.patch.06bd95b2a387@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] strace: 6.10 -> 6.11
+Date: Tue, 01 Oct 2024 03:21:18 +0000
+Message-ID: <345635.patch.53ce4db9de7f@nixpkgs.nixlore.dev>
 In-Reply-To: <345635@nixpkgs.nixlore.dev>
 References: <345635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345635/commits/06bd95b2a3870a9802229d355022f6c1678d2e7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345635/commits/53ce4db9de7f5ec9b5603c4d7e6f780e48417584
 X-GitHub-Login: i-am-logger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allows use with nautilus(bubblewrap) even if installed in home.packages
-
-(cherry picked from commit 8ce371c4840c624f49796e32913287ae94092038)
+ChangeLog: https://github.com/strace/strace/releases/tag/v6.11
+(cherry picked from commit 31146b0c4453d403bce131bbf8539d392294b88e)
 ---
- pkgs/by-name/pa/papers/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/tools/misc/strace/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pa/papers/package.nix b/pkgs/by-name/pa/papers/package.nix
-index e599b4a779d1..7595558fbd3d 100644
---- a/pkgs/by-name/pa/papers/package.nix
-+++ b/pkgs/by-name/pa/papers/package.nix
-@@ -105,6 +105,11 @@ stdenv.mkDerivation (finalAttrs: {
-     "-Dkeyring=disabled"
-   ];
+diff --git a/pkgs/development/tools/misc/strace/default.nix b/pkgs/development/tools/misc/strace/default.nix
+index c3d5ecd5cd20..56fd222f989f 100644
+--- a/pkgs/development/tools/misc/strace/default.nix
++++ b/pkgs/development/tools/misc/strace/default.nix
+@@ -2,11 +2,11 @@
  
-+  postInstall = ''
-+    substituteInPlace $out/share/thumbnailers/papers.thumbnailer \
-+      --replace-fail '=papers-thumbnailer' "=$out/bin/papers-thumbnailer"
-+  '';
-+
-   preFixup = ''
-     gappsWrapperArgs+=(--prefix XDG_DATA_DIRS : "${shared-mime-info}/share")
-   '';
+ stdenv.mkDerivation rec {
+   pname = "strace";
+-  version = "6.10";
++  version = "6.11";
+ 
+   src = fetchurl {
+     url = "https://strace.io/files/${version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-dl7HGqHeL+NzY8HkDHt2afwdQMRLtdOLqOjNgsTtzwc=";
++    hash = "sha256-gyYlg6NSnwLDUBqouKx3K0y8A9yTTpi6tuSINibig6U=";
+   };
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];

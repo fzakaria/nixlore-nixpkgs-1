@@ -1,76 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Julia-Roman" <Julia-Roman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.blackjax: 1.2.3 -> 1.2.4
-Date: Tue, 01 Oct 2024 07:09:17 +0000
-Message-ID: <345654.c2384967440@nixpkgs.nixlore.dev>
-In-Reply-To: <345654@nixpkgs.nixlore.dev>
-References: <345654@nixpkgs.nixlore.dev>
+Subject: Re: chatterino2: no window decoration in Gnome on non NixOS
+Date: Tue, 01 Oct 2024 07:10:03 +0000
+Message-ID: <345644.c2384968652@nixpkgs.nixlore.dev>
+In-Reply-To: <345644@nixpkgs.nixlore.dev>
+References: <345644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345654#issuecomment-2384967440
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345644#issuecomment-2384968652
+X-GitHub-Login: Julia-Roman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 345654`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- python311Packages.bambi
-- python311Packages.bambi.dist
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.blackjax
-- python311Packages.blackjax.dist
-- python312Packages.blackjax
-- python312Packages.blackjax.dist
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- python311Packages.bambi
-- python311Packages.bambi.dist
-
-  :x: 4 packages failed to build:
-
-- python311Packages.blackjax
-- python311Packages.blackjax.dist
-- python312Packages.blackjax
-- python312Packages.blackjax.dist
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 6 packages marked as broken and skipped:
-
-- python311Packages.bambi
-- python311Packages.bambi.dist
-- python311Packages.blackjax
-- python311Packages.blackjax.dist
-- python312Packages.blackjax
-- python312Packages.blackjax.dist
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- python311Packages.bambi
-- python311Packages.bambi.dist
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.blackjax
-- python311Packages.blackjax.dist
-- python312Packages.blackjax
-- python312Packages.blackjax.dist
+This doesn't seem like an issue with the package itself. Could you see if https://github.com/NixOS/nixpkgs/issues/339608#issuecomment-2331172290 fixes your issue?

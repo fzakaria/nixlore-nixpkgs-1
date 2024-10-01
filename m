@@ -1,20 +1,19 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] icu76: init at 76.1rc
-Date: Tue, 01 Oct 2024 21:49:54 +0000
-Message-ID: <345784.c2387138670@nixpkgs.nixlore.dev>
-In-Reply-To: <345784@nixpkgs.nixlore.dev>
-References: <345784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rio: Restrict test execution inside nixosTests for Linux devices
+Date: Tue, 01 Oct 2024 21:56:14 +0000
+Message-ID: <345722.c2387146697@nixpkgs.nixlore.dev>
+In-Reply-To: <345722@nixpkgs.nixlore.dev>
+References: <345722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345784#issuecomment-2387138670
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345722#issuecomment-2387146697
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 345784` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@NickCao Honestly, I don't have too much detail about the Darwin issue, so it would be better if someone with more involvement in Darwin can report that. I'm totally fine to update the code and the commit log to mention this issue so it can be searched in the future.
 
-  2 packages built:
+Don't get me wrong, I'm fine in reporting issues, just I don't have the details to be able to do a proper issue with helpful information.
 
-- icu76
-- icu76.dev
+@mattpolzin Could you help on that?

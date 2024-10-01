@@ -1,15 +1,20 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireshark: 4.2.6 -> 4.2.7
-Date: Tue, 01 Oct 2024 06:56:48 +0000
-Message-ID: <345583.merged.1727765808@nixpkgs.nixlore.dev>
-In-Reply-To: <345583@nixpkgs.nixlore.dev>
-References: <345583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] wireshark: 4.2.6 -> 4.2.7
+Date: Tue, 01 Oct 2024 06:57:29 +0000
+Message-ID: <345655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345583
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345655
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c5fac3edf2d00d948253e392ec1604b29b38f14.
+Bot-based backport to `release-24.05`, triggered by a label in #345583.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/345655
+base-commit: aa700ed44e34cdd64d432d2efaede2b7d8534e33

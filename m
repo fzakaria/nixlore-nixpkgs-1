@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] headscale (module and package): 0.22.3 -> 0.23.0
-Date: Tue, 01 Oct 2024 18:25:14 +0000
-Message-ID: <340054.rc1783313021@nixpkgs.nixlore.dev>
+Date: Tue, 01 Oct 2024 18:36:40 +0000
+Message-ID: <340054.rc1783325816@nixpkgs.nixlore.dev>
 In-Reply-To: <340054.rc1747142639@nixpkgs.nixlore.dev>
 References: <340054@nixpkgs.nixlore.dev> <340054.rc1747142639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340054#discussion_r1783313021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340054#discussion_r1783325816
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Since 0.23.0
 > +    # (mkRenamedOptionModule ["services" "headscale" "settings" "db_type"] ["services" "headscale" "settings" "database" "type"])
 
-Now I understand what is going on. We cannot have a rename for an option which exists in the path of the new options.
-
-eg: settings.dns_config.nameservers -> settings.dns_config.nameservers.global doesn't work because nameservers exists before and after.
-
-But that seems to not apply to all. Hmmm, I guess this is just not supported.
+Found it https://github.com/NixOS/nixpkgs/blob/cd9c62afca390a4b9390e526a495736d183ca6e1/nixos/modules/programs/tsm-client.nix#L102-L111 🎉

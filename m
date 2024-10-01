@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unicorn: 2.1.0 -> 2.1.1
-Date: Tue, 01 Oct 2024 21:14:28 +0000
-Message-ID: <343642.merged.1727817268@nixpkgs.nixlore.dev>
-In-Reply-To: <343642@nixpkgs.nixlore.dev>
-References: <343642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] almo: init at 0.9.5-alpha
+Date: Tue, 01 Oct 2024 22:23:19 +0000
+Message-ID: <343864.c2387190018@nixpkgs.nixlore.dev>
+In-Reply-To: <343864@nixpkgs.nixlore.dev>
+References: <343864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343642
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343864#issuecomment-2387190018
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4b2f2dbd45b26e6c75ec0a4f9fb20c7bc41e500.
+Result of `nixpkgs-review pr 343864` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- almo

@@ -1,19 +1,15 @@
-From: "stefan-bordei" <stefan-bordei@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rke2: refactor update-script and update rke2 channel versions
-Date: Tue, 01 Oct 2024 16:33:50 +0000
-Message-ID: <344692.r2340830183@nixpkgs.nixlore.dev>
-In-Reply-To: <344692@nixpkgs.nixlore.dev>
-References: <344692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-workspaces: 4.7.0.4312 -> 2024.8.5191
+Date: Tue, 01 Oct 2024 16:47:57 +0000
+Message-ID: <344875.c2386501036@nixpkgs.nixlore.dev>
+In-Reply-To: <344875@nixpkgs.nixlore.dev>
+References: <344875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344692#pullrequestreview-2340830183
-X-GitHub-Login: stefan-bordei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344875#issuecomment-2386501036
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for not being so active lately, been stuck with work. Left a couple of things that stood out to me and will do my best to continue reviewing the rest of the changes in this PR as soon as I can. Mainly the `update-script.sh` changes.
-
-In the meantime if someone else gets a chance to review before me that will be brilliant.
-
-Thank you!
+My branch is writable by maintainers, you should not have issue pushing to it. In any case, feel free to fork from it and add your commits, I'll cherry pick them.

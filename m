@@ -1,19 +1,17 @@
-From: "n0emis" <n0emis@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radarr: 5.9.1.9070 -> 5.11.0.9244
-Date: Tue, 01 Oct 2024 11:48:25 +0000
-Message-ID: <344507.r2339969104@nixpkgs.nixlore.dev>
-In-Reply-To: <344507@nixpkgs.nixlore.dev>
-References: <344507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bibletime: migrate to by-name
+Date: Tue, 01 Oct 2024 11:48:44 +0000
+Message-ID: <344546.c2385567184@nixpkgs.nixlore.dev>
+In-Reply-To: <344546@nixpkgs.nixlore.dev>
+References: <344546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344507#pullrequestreview-2339969104
-X-GitHub-Login: n0emis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344546#issuecomment-2385567184
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Builds and works
-
-Reviewed-by: n0emis <n0emis@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4626

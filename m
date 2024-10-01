@@ -1,19 +1,26 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mpv: fix build on darwin
-Date: Tue, 01 Oct 2024 15:58:46 +0000
-Message-ID: <345600.c2386399238@nixpkgs.nixlore.dev>
-In-Reply-To: <345600@nixpkgs.nixlore.dev>
-References: <345600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] inochi-session: 0.8.4 -> 0.8.7, fix aarch64-linux; inochi-creator: 0.8.5 -> 0.8.6
+Date: Tue, 01 Oct 2024 16:00:50 +0000
+Message-ID: <345646.rc1783128465@nixpkgs.nixlore.dev>
+In-Reply-To: <345646.patch.02583b3274e8@nixpkgs.nixlore.dev>
+References: <345646@nixpkgs.nixlore.dev> <345646.patch.02583b3274e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345600#issuecomment-2386399238
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345646#discussion_r1783128465
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @JohnRTitor In the future, it would be nice to give the package maintainers even 24 hours to respond before you merge.
+> diff --git a/pkgs/applications/misc/inochi2d/generic.nix b/pkgs/applications/misc/inochi2d/generic.nix
+> @@ -99,6 +100,7 @@ buildDubPackage (
+>        . gentl.sh
+>  
+>        # Use the fake git to generate version info
+> +      dub build --config=update-version
+>        dub build --skip-registry=all --compiler=ldc2 --build=release --config=meta
 
-Thanks I will keep that in my mind, changes looked good and I needed the fix to get merged for darwin, so I merged in haste. Will be more careful in future
-
-(so used to just keeping an eye for linux checks and not looking at darwin checks as they fail often)
+```suggestion
+      dub build --skip-registry=all --compiler=ldc2 --build=release --config=update-version
+```
+The meta task is no longer necessary, it's windows-only logic.

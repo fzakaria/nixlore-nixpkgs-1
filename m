@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {ftjam,jam}: migrate to by-name
-Date: Tue, 01 Oct 2024 11:51:25 +0000
-Message-ID: <343849.merged.1727783485@nixpkgs.nixlore.dev>
-In-Reply-To: <343849@nixpkgs.nixlore.dev>
-References: <343849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipenv: 2024.0.1 -> 2024.1.0
+Date: Tue, 01 Oct 2024 13:24:35 +0000
+Message-ID: <343830.merged.1727789075@nixpkgs.nixlore.dev>
+In-Reply-To: <343830@nixpkgs.nixlore.dev>
+References: <343830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343849
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343830
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a92b1e187b019f93ebbd70e9f4e846ee8b82935d.
+Merged into master as 4c4e520fbc0ebd5fe3748ea28b8c42c99f58f0e6.

@@ -1,222 +1,47 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "guttermonk" <guttermonk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mpv: fix build on darwin
-Date: Tue, 01 Oct 2024 01:45:13 +0000
-Message-ID: <345600.c2384617262@nixpkgs.nixlore.dev>
-In-Reply-To: <345600@nixpkgs.nixlore.dev>
-References: <345600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update default.nix
+Date: Tue, 01 Oct 2024 01:45:29 +0000
+Message-ID: <345624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345600#issuecomment-2384617262
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345624
+X-GitHub-Login: guttermonk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Had to rebuild swift on x86 darwin box so waiting on that before redoing the nixpkgs-review for that platform.
+Updated version to 2.77 of libinput-gestures.
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 345600`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- ytui-music
-
-  :white_check_mark: 116 packages built:
-
-- adl
-- ani-cli
-- anilibria-winmaclinux
-- anime-downloader
-- anime-downloader.dist
-- anki
-- anki.dist
-- anki.doc
-- anki.man
-- castero
-- castero.dist
-- celluloid
-- cplay-ng
-- cplay-ng.dist
-- curseradio
-- curseradio.dist
-- deepin.dde-gsettings-schemas
-- deepin.deepin-movie-reborn
-- deepin.deepin-movie-reborn.dev
-- deepin.deepin-voice-note
-- delfin
-- dmlive
-- dra-cla
-- ff2mpv
-- ff2mpv-go
-- finamp
-- finamp.debug
-- finamp.pubcache
-- flet-client-flutter
-- flet-client-flutter.debug
-- flet-client-flutter.pubcache
-- gonic
-- gtk-pipe-viewer
-- gtk-pipe-viewer.devdoc
-- haruna
-- hydrus
-- hydrus.doc
-- hypnotix
-- invidtui
-- jellyfin-media-player
-- jellyfin-mpv-shim
-- jellyfin-mpv-shim.dist
-- jftui
-- kdePackages.mpvqt
-- kdePackages.mpvqt.debug
-- kdePackages.mpvqt.dev
-- kdePackages.mpvqt.devtools
-- kdePackages.plasmatube
-- kdePackages.plasmatube.debug
-- kdePackages.plasmatube.dev
-- kdePackages.plasmatube.devtools
-- kdePackages.tokodon
-- kdePackages.tokodon.debug
-- kdePackages.tokodon.dev
-- kdePackages.tokodon.devtools
-- ki
-- ki.dist
-- klipperscreen
-- libsForQt5.plasmatube (plasma5Packages.plasmatube)
-- libsForQt5.tokodon (plasma5Packages.tokodon)
-- memento
-- minitube
-- mnemosyne
-- mnemosyne.dist
-- mov-cli
-- mov-cli.dist
-- mpc-qt
-- mpv
-- mpv-unwrapped
-- mpv-unwrapped.dev
-- mpv-unwrapped.doc
-- mpv-unwrapped.man
-- mpvScripts.inhibit-gnome
-- mpvScripts.mpris
-- mpvpaper
-- musicpod
-- musicpod.debug
-- musicpod.pubcache
-- photoqt
-- pipe-viewer
-- pipe-viewer.devdoc
-- plex-media-player
-- plex-mpv-shim
-- plex-mpv-shim.dist
-- previewqt
-- python311Packages.flet
-- python311Packages.flet-runtime
-- python311Packages.flet-runtime.dist
-- python311Packages.flet.dist
-- python311Packages.mpv
-- python311Packages.mpv.dist
-- python312Packages.flet
-- python312Packages.flet-runtime
-- python312Packages.flet-runtime.dist
-- python312Packages.flet.dist
-- python312Packages.mpv
-- python312Packages.mpv.dist
-- qimgv
-- radio-cli
-- radioboat
-- somafm-cli
-- spotube
-- stremio
-- sublime-music
-- sublime-music.dist
-- subtitleedit
-- supersonic
-- supersonic-wayland
-- svp
-- termusic
-- tomato-c
-- tsukimi
-- wiliwili
-- wtwitch
-- youtube-tui
-- ytfzf
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-darwin`
 
-  :fast_forward: 28 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- anilibria-winmaclinux
-- anki
-- anki.dist
-- anki.doc
-- anki.man
-- flet-client-flutter
-- flet-client-flutter.debug
-- flet-client-flutter.pubcache
-- jellyfin-mpv-shim
-- jellyfin-mpv-shim.dist
-- ki
-- ki.dist
-- libsForQt5.tokodon
-- mnemosyne
-- mnemosyne.dist
-- mpc-qt
-- plasma5Packages.tokodon
-- python311Packages.flet
-- python311Packages.flet-runtime
-- python311Packages.flet-runtime.dist
-- python311Packages.flet.dist
-- python312Packages.flet
-- python312Packages.flet-runtime
-- python312Packages.flet-runtime.dist
-- python312Packages.flet.dist
-- sublime-music
-- sublime-music.dist
-- ytui-music
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :x: 3 packages failed to build:
-
-- gonic
-- hydrus
-- hydrus.doc
-
-  :white_check_mark: 32 packages built:
-
-- ani-cli
-- cplay-ng
-- cplay-ng.dist
-- curseradio
-- curseradio.dist
-- dmlive
-- dra-cla
-- ff2mpv-go
-- gtk-pipe-viewer
-- gtk-pipe-viewer.devdoc
-- invidtui
-- klipperscreen
-- mov-cli
-- mov-cli.dist
-- mpv-unwrapped
-- mpv-unwrapped.dev
-- mpv-unwrapped.doc
-- mpv-unwrapped.man
-- pipe-viewer
-- pipe-viewer.devdoc
-- python311Packages.mpv
-- python311Packages.mpv.dist
-- python312Packages.mpv
-- python312Packages.mpv.dist
-- somafm-cli
-- subtitleedit
-- supersonic
-- termusic
-- tomato-c
-- wtwitch
-- youtube-tui
-- ytfzf
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/345624
+base-commit: fbca5e745367ae7632731639de5c21f29c8744ed

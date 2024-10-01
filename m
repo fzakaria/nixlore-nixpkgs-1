@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {ftjam,jam}: migrate to by-name
+Subject: Re: [PATCH 0/9] httplib: 0.17.3 -> 0.18.0
 Date: Tue, 01 Oct 2024 11:48:46 +0000
-Message-ID: <343849.c2385567270@nixpkgs.nixlore.dev>
-In-Reply-To: <343849@nixpkgs.nixlore.dev>
-References: <343849@nixpkgs.nixlore.dev>
+Message-ID: <343963.c2385567250@nixpkgs.nixlore.dev>
+In-Reply-To: <343963@nixpkgs.nixlore.dev>
+References: <343963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343849#issuecomment-2385567270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343963#issuecomment-2385567250
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

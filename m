@@ -1,49 +1,40 @@
-From: "blackheaven" <blackheaven@users.noreply.github.com>
+From: "Gautier DI FOLCO" <gautier.difolco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/minidlna: add package option
-Date: Tue, 01 Oct 2024 20:24:59 +0000
-Message-ID: <345770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/minidlna: add package option
+Date: Tue, 01 Oct 2024 20:25:00 +0000
+Message-ID: <345770.patch.5970720f1cad@nixpkgs.nixlore.dev>
+In-Reply-To: <345770@nixpkgs.nixlore.dev>
+References: <345770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345770/commits/5970720f1cadf2d0c6ef665ad7f673c2e919bce3
 X-GitHub-Login: blackheaven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have added a parameter to `services.minidlna` (I'll add ReadyMedia in another PR).
-
-## Things done
-
-I have added a parameter to `services.minidlna`
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/minidlna.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/345770
-base-commit: 2a6764d5134c3ac3d0d14a75a279afffd308e147
+diff --git a/nixos/modules/services/networking/minidlna.nix b/nixos/modules/services/networking/minidlna.nix
+index 7f3e63dd055a..caebb3f08fc2 100644
+--- a/nixos/modules/services/networking/minidlna.nix
++++ b/nixos/modules/services/networking/minidlna.nix
+@@ -21,6 +21,8 @@ in
+     '';
+   };
+ 
++  options.services.minidlna.package = lib.mkPackageOption pkgs "minidlna" { };
++
+   options.services.minidlna.openFirewall = mkOption {
+     type = types.bool;
+     default = false;
+@@ -141,7 +143,7 @@ in
+         CacheDirectory = "minidlna";
+         RuntimeDirectory = "minidlna";
+         PIDFile = "/run/minidlna/pid";
+-        ExecStart = "${pkgs.minidlna}/sbin/minidlnad -S -P /run/minidlna/pid -f ${settingsFile}";
++        ExecStart = "${lib.getExe cfg.package} -S -P /run/minidlna/pid -f ${settingsFile}";
+       };
+     };
+   };

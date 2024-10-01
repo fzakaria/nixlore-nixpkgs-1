@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "farnoy" <farnoy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] textidote: init at 0.8.3
-Date: Sat, 28 Sep 2024 03:17:21 +0000
-Message-ID: <321054.r2334866880@nixpkgs.nixlore.dev>
-In-Reply-To: <321054@nixpkgs.nixlore.dev>
-References: <321054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graalvm-oracle: init at 22
+Date: Tue, 01 Oct 2024 09:34:53 +0000
+Message-ID: <321026.c2385292631@nixpkgs.nixlore.dev>
+In-Reply-To: <321026@nixpkgs.nixlore.dev>
+References: <321026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321054#pullrequestreview-2334866880
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321026#issuecomment-2385292631
+X-GitHub-Login: farnoy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+Resolved conflicts again

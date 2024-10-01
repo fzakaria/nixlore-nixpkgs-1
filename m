@@ -1,49 +1,92 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "sarahec" <sarahec@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scalene: 1.5.44.1 -> 1.5.45
-Date: Tue, 01 Oct 2024 16:47:46 +0000
-Message-ID: <345729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scalene: 1.5.44.1 -> 1.5.45
+Date: Tue, 01 Oct 2024 16:47:47 +0000
+Message-ID: <345729.patch.5135f7dce08b@nixpkgs.nixlore.dev>
+In-Reply-To: <345729@nixpkgs.nixlore.dev>
+References: <345729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345729/commits/5135f7dce08bfcae896b038df28d8ccbe69cebff
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Version bump
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../02-pyproject-unpin-setuptools.patch       | 23 -------------------
+ .../python-modules/scalene/default.nix        |  7 +++---
+ 2 files changed, 4 insertions(+), 26 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/scalene/02-pyproject-unpin-setuptools.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+diff --git a/pkgs/development/python-modules/scalene/02-pyproject-unpin-setuptools.patch b/pkgs/development/python-modules/scalene/02-pyproject-unpin-setuptools.patch
+deleted file mode 100644
+index 80ab0080e631..000000000000
+--- a/pkgs/development/python-modules/scalene/02-pyproject-unpin-setuptools.patch
++++ /dev/null
+@@ -1,23 +0,0 @@
+-From 777be9c46c4caed5f3fcde65b70ada4d773f4298 Mon Sep 17 00:00:00 2001
+-From: Sarah Clark <seclark@nextquestion.net>
+-Date: Sat, 24 Aug 2024 11:26:30 -0700
+-Subject: [PATCH] Unpin setuptools
+-
+----
+- pyproject.toml | 2 +-
+- 1 file changed, 1 insertion(+), 1 deletion(-)
+-
+-diff --git a/pyproject.toml b/pyproject.toml
+-index d17d12dc8..6bf1c7a38 100644
+---- a/pyproject.toml
+-+++ b/pyproject.toml
+-@@ -54,7 +54,7 @@ scalene = "scalene.__main__:main"
+- [build-system]
+- build-backend = "setuptools.build_meta"
+- requires = [
+--    "setuptools>=65.5.1,<71.0", # Pin to setuptools<71.0 to avoid this bug: https://github.com/pypa/setuptools/issues/4496
+-+    "setuptools>=65.5.1",
+-     "setuptools_scm>=8",
+-     "wheel",
+-     "cython",
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/345729
-base-commit: 9133b9f5554437083a6618581eeae88c53593b0d
+diff --git a/pkgs/development/python-modules/scalene/default.nix b/pkgs/development/python-modules/scalene/default.nix
+index 820de7be473b..7040e8d57256 100644
+--- a/pkgs/development/python-modules/scalene/default.nix
++++ b/pkgs/development/python-modules/scalene/default.nix
+@@ -10,6 +10,7 @@
+   numpy,
+   nvidia-ml-py,
+   psutil,
++  pydantic,
+   pynvml,
+   pytestCheckHook,
+   pythonOlder,
+@@ -38,7 +39,7 @@ in
+ 
+ buildPythonPackage rec {
+   pname = "scalene";
+-  version = "1.5.44.1";
++  version = "1.5.45";
+   pyproject = true;
+   disabled = pythonOlder "3.9";
+ 
+@@ -46,12 +47,11 @@ buildPythonPackage rec {
+     owner = "plasma-umass";
+     repo = "scalene";
+     rev = "v${version}";
+-    hash = "sha256-XMz+gwiNaKiKplD4kOE1yhcg+dkzjEdDYjW0JsDEMQE=";
++    hash = "sha256-0DhoLsXv2tUEkynMkoA14pNxF6GGLe30bfUOii7+PYE=";
+   };
+ 
+   patches = [
+     ./01-manifest-no-git.patch
+-    ./02-pyproject-unpin-setuptools.patch
+   ];
+ 
+   prePatch = ''
+@@ -74,6 +74,7 @@ buildPythonPackage rec {
+     jinja2
+     numpy
+     psutil
++    pydantic
+     pynvml
+     rich
+   ] ++ lib.optionals stdenv.hostPlatform.isLinux [ nvidia-ml-py ];

@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yt-dlp: 2024.8.6 -> 2024.9.27
-Date: Tue, 01 Oct 2024 16:04:19 +0000
-Message-ID: <345013.c2386412946@nixpkgs.nixlore.dev>
+Date: Tue, 01 Oct 2024 16:04:27 +0000
+Message-ID: <345013.c2386413268@nixpkgs.nixlore.dev>
 In-Reply-To: <345013@nixpkgs.nixlore.dev>
 References: <345013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345013#issuecomment-2386412946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345013#issuecomment-2386413268
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

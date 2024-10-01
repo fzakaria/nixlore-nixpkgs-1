@@ -1,49 +1,75 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "Mutsuha Asada" <me@momee.mt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] satyrographos: init at 0.0.2.13
-Date: Tue, 01 Oct 2024 06:20:52 +0000
-Message-ID: <345651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] satyrographos: init at 0.0.2.13
+Date: Tue, 01 Oct 2024 06:20:53 +0000
+Message-ID: <345651.patch.efe62b612a8b@nixpkgs.nixlore.dev>
+In-Reply-To: <345651@nixpkgs.nixlore.dev>
+References: <345651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345651/commits/efe62b612a8b99fd2015f5e2caa386eaafc97c29
 X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-satyrographos is a package manager for SATySFi.
-
-https://github.com/na4zagin3/satyrographos
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sa/satyrographos/package.nix | 50 +++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/sa/satyrographos/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/345651
-base-commit: bd975acefb9ed8fbb94efd2e4dab389c2e3416d3
+diff --git a/pkgs/by-name/sa/satyrographos/package.nix b/pkgs/by-name/sa/satyrographos/package.nix
+new file mode 100644
+index 000000000000..611fdd4331e8
+--- /dev/null
++++ b/pkgs/by-name/sa/satyrographos/package.nix
+@@ -0,0 +1,50 @@
++{
++  ocamlPackages,
++  fetchFromGitHub,
++  lib,
++}:
++
++let
++  pname = "satyrographos";
++  version = "0.0.2.13";
++  src = fetchFromGitHub {
++    owner = "na4zagin3";
++    repo = "satyrographos";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-f9iJTr4nV7dFCMkI8+zv9qvYWRSw8H/xbbZm2LR9cB4=";
++  };
++in
++ocamlPackages.buildDunePackage {
++  inherit pname version src;
++
++  duneVersion = "3";
++
++  nativeBuildInputs = with ocamlPackages; [
++    menhir
++  ];
++
++  buildInputs = with ocamlPackages; [
++    core_unix
++    fileutils
++    opam-format
++    opam-state
++    ppx_deriving
++    ppx_deriving_yojson
++    ppx_import
++    ppx_jane
++    shexp
++    uri
++    uri-sexp
++    yaml-sexp
++    yojson
++  ];
++
++  meta = {
++    changelog = "https://github.com/na4zagin3/satyrographos/releases/tag/${src.rev}";
++    description = "Package manager for SATySFi";
++    homepage = "https://github.com/na4zagin3/satyrographos";
++    maintainers = with lib.maintainers; [ momeemt ];
++    mainProgram = "satyrographos";
++    license = lib.licenses.lgpl3Plus;
++  };
++}

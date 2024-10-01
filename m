@@ -1,17 +1,17 @@
-From: "zi3m5f" <zi3m5f@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ente-auth: init at 4.0.2
-Date: Tue, 01 Oct 2024 04:28:11 +0000
-Message-ID: <339059.r2339088686@nixpkgs.nixlore.dev>
+Date: Tue, 01 Oct 2024 05:48:55 +0000
+Message-ID: <339059.r2339178169@nixpkgs.nixlore.dev>
 In-Reply-To: <339059@nixpkgs.nixlore.dev>
 References: <339059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339059#pullrequestreview-2339088686
-X-GitHub-Login: zi3m5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339059#pullrequestreview-2339178169
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: zi3m5f <zi3m5f@users.noreply.github.com>
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

@@ -1,15 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ockam: 0.132.0 -> 0.134.0
-Date: Tue, 01 Oct 2024 22:11:47 +0000
-Message-ID: <345660.merged.1727820707@nixpkgs.nixlore.dev>
-In-Reply-To: <345660@nixpkgs.nixlore.dev>
-References: <345660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.tensorflow: use tensorflow-bin by default
+Date: Tue, 01 Oct 2024 22:12:44 +0000
+Message-ID: <345658.c2387169903@nixpkgs.nixlore.dev>
+In-Reply-To: <345658@nixpkgs.nixlore.dev>
+References: <345658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345660
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345658#issuecomment-2387169903
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9150641739164b3b8f5794b04544222de848cb43.
+The main blocker for this PR is the failure of `tf-keras` which errors as follows:
+```
+Checking runtime dependencies for tf_keras-2.17.0-py3-none-any.whl
+>   - tensorflow not installed
+```

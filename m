@@ -1,28 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.replicate: init at 0.34.1
-Date: Tue, 01 Oct 2024 14:45:53 +0000
-Message-ID: <345710.rc1783000996@nixpkgs.nixlore.dev>
-In-Reply-To: <345710.patch.47142b84f97e@nixpkgs.nixlore.dev>
-References: <345710@nixpkgs.nixlore.dev> <345710.patch.47142b84f97e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] inochi-session: 0.8.4 -> 0.8.7, fix aarch64-linux; inochi-creator: 0.8.5 -> 0.8.6
+Date: Tue, 01 Oct 2024 14:46:09 +0000
+Message-ID: <345646.c2386207904@nixpkgs.nixlore.dev>
+In-Reply-To: <345646@nixpkgs.nixlore.dev>
+References: <345646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345710#discussion_r1783000996
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345646#issuecomment-2386207904
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/replicate/default.nix b/pkgs/development/python-modules/replicate/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +    repo = "replicate-python";
-> +    rev = version;
-> +    hash = "sha256-DhmuGh0OASd4rBvizf1qx537j4RGs4eVe0jH1BrhZa4=";
-> +  };
-> +
-> +  build-system = [
-> +    setuptools
-> +    wheel
+Just noticed: PR and commit message says 0.8.5 instead of 0.8.4
 
-```suggestion
-```
+Also, would it not make sense to also update inochi-creator? I'd close my own PR, then.

@@ -1,39 +1,44 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] smassh: 3.1.5 -> 3.1.6
-Date: Tue, 01 Oct 2024 02:31:48 +0000
-Message-ID: <345631.patch.fe9836b27b32@nixpkgs.nixlore.dev>
-In-Reply-To: <345631@nixpkgs.nixlore.dev>
-References: <345631@nixpkgs.nixlore.dev>
+Subject: appimage-run: Cannot properly run MuseScore 4.4.2 AppImage
+Date: Tue, 01 Oct 2024 02:41:03 +0000
+Message-ID: <345632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345631/commits/fe9836b27b320017c61f7a637a8d3d4fa67036a7
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345632
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sm/smassh/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+When using appimage-run to run MuseScore 4.4.2, I cannot click any button on the UI.
 
-diff --git a/pkgs/by-name/sm/smassh/package.nix b/pkgs/by-name/sm/smassh/package.nix
-index 6b8e56a3b804..d288733fb4f1 100644
---- a/pkgs/by-name/sm/smassh/package.nix
-+++ b/pkgs/by-name/sm/smassh/package.nix
-@@ -11,14 +11,14 @@ let
- in
- python3.pkgs.buildPythonApplication rec {
-   pname = "smassh";
--  version = "3.1.5";
-+  version = "3.1.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "kraanzu";
-     repo = "smassh";
-     rev = "v${version}";
--    hash = "sha256-1XwuvEDROG4XLUs9uP7VKBOnho4WMyrZU884U+OMHkQ=";
-+    hash = "sha256-P0fZHSsaKIwJspEBxM5MEK3Z4kemXJWlIOQI9cmvlF4=";
-   };
- 
-   nativeBuildInputs = with python3.pkgs; [ poetry-core ];
+### Steps To Reproduce
+
+1. Download [MuseScore 4.4.2 AppImage](https://cdn.jsdelivr.net/musescore/v4.4.2/MuseScore-Studio-4.4.2.242570931-x86_64.AppImage) (SHA256sum: e1882368d554ab59620142b58afb4bc2e42afed7cd24ac37b6f0c4ca9554b89e)
+2. Run `appimage-run MuseScore-Studio-4.4.2.242570931-x86_64.AppImage`. The UI should show up.
+3. Click any button. The buttons are darkened as a UI response, but nothing happens after that, and the buttons are not lit up again.
+
+### Expected behavior
+I can use the app normally like on any other distro.
+
+### Notify maintainers
+
+### Metadata
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.111, NixOS, 24.05 (Uakari), 24.05.5218.23cbb250f3bf`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(root): `"nixos-24.05, nixos-hardware, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/345632

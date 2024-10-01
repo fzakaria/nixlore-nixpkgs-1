@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wireplumber audio profile changes when opening some apps such as Discord and Helldivers
-Date: Tue, 01 Oct 2024 05:35:53 +0000
-Message-ID: <345313.c2384841193@nixpkgs.nixlore.dev>
-In-Reply-To: <345313@nixpkgs.nixlore.dev>
-References: <345313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prowlarr: 1.23.1.4708 -> 1.24.3.4754
+Date: Tue, 01 Oct 2024 05:48:47 +0000
+Message-ID: <345056.c2384856053@nixpkgs.nixlore.dev>
+In-Reply-To: <345056@nixpkgs.nixlore.dev>
+References: <345056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345313#issuecomment-2384841193
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345056#issuecomment-2384856053
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please report this upstream.
+Result of `nixpkgs-review pr 345056` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- prowlarr

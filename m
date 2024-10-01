@@ -1,54 +1,17 @@
-From: "Merlin Humml" <megoettlinger@gmail.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tatl: init at 1.0
-Date: Tue, 01 Oct 2024 06:03:35 +0000
-Message-ID: <345648.patch.92cf95af709e@nixpkgs.nixlore.dev>
-In-Reply-To: <345648@nixpkgs.nixlore.dev>
-References: <345648@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nchat:_3.67_=E2=86=92_5.2.11,_move_to_by-name,_?= =?utf-8?q?add_luftmensch-luftmensch_to_maintainers?=
+Date: Tue, 01 Oct 2024 06:08:09 +0000
+Message-ID: <345606.r2339202118@nixpkgs.nixlore.dev>
+In-Reply-To: <345606@nixpkgs.nixlore.dev>
+References: <345606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345648/commits/92cf95af709ee88f4f4635dbf8027b16c367981e
-X-GitHub-Login: mgttlinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345606#pullrequestreview-2339202118
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tatl/package.nix | 29 +++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
- create mode 100644 pkgs/by-name/ta/tatl/package.nix
+Approved.
 
-diff --git a/pkgs/by-name/ta/tatl/package.nix b/pkgs/by-name/ta/tatl/package.nix
-new file mode 100644
-index 000000000000..c4e1baa0c3f7
---- /dev/null
-+++ b/pkgs/by-name/ta/tatl/package.nix
-@@ -0,0 +1,29 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  ocamlPackages,
-+}:
-+
-+ocamlPackages.buildDunePackage rec {
-+  duneVersion = "3";
-+  pname = "tatl";
-+  version = "1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "theoremprover-museum";
-+    repo = "TATL";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-leP02141kZSUmCDXOfV0TsEn+OQ6WoyM7+9NutLX1qk=";
-+  };
-+
-+  nativeBuildInputs = [ ocamlPackages.menhir ];
-+  propagatedBuildInputs = [ ocamlPackages.ocamlgraph ];
-+
-+  meta = {
-+    description = "Implementation of a tableau-based decision procedure for the full Alternating-time Temporal Logic (ATL*)";
-+    homepage = "https://atila.ibisc.univ-evry.fr/tableau_ATL_star/";
-+    license = lib.licenses.asl20;
-+    maintainers = [ lib.maintainers.mgttlinger ];
-+  };
-+}
+Reviewed-by: luftmensch-luftmensch <luftmensch-luftmensch@users.noreply.github.com>

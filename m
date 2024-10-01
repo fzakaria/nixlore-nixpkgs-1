@@ -1,35 +1,53 @@
 From: "nartsisss" <nartsiss@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add nartsiss
-Date: Tue, 01 Oct 2024 21:21:00 +0000
-Message-ID: <345779.patch.c74d1a5ca31b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] protols: init at 0.6.0
+Date: Tue, 01 Oct 2024 21:21:01 +0000
+Message-ID: <345779.patch.e58e08e7b437@nixpkgs.nixlore.dev>
 In-Reply-To: <345779@nixpkgs.nixlore.dev>
 References: <345779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345779/commits/c74d1a5ca31b3805349c65af3ec2881335a5db9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345779/commits/e58e08e7b437acec89905822cdc08aa19d2c9ac0
 X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/pr/protols/package.nix | 28 ++++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+ create mode 100644 pkgs/by-name/pr/protols/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1a22d7487a80..78c219ff823a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14694,6 +14694,12 @@
-     githubId = 6709831;
-     name = "Jake Hill";
-   };
-+  nartsiss = {
-+    name = "Daniil Nartsissov";
-+    email = "nartsiss@proton.me";
-+    github = "nartsisss";
-+    githubId = 54633007;
+diff --git a/pkgs/by-name/pr/protols/package.nix b/pkgs/by-name/pr/protols/package.nix
+new file mode 100644
+index 000000000000..8dbd16020bc0
+--- /dev/null
++++ b/pkgs/by-name/pr/protols/package.nix
+@@ -0,0 +1,28 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "protols";
++  version = "0.6.0";
++
++  src = fetchFromGitHub {
++    owner = "coder3101";
++    repo = "protols";
++    rev = "refs/tags/${version}";
++    hash = "sha256-oxcC+PRQ+gyYyg5r9C3N7lP8ZJj+8sqJMA+Ovoxq+P4=";
 +  };
-   nasageek = {
-     github = "NasaGeek";
-     githubId = 474937;
++
++  cargoHash = "sha256-rrurR/3OgjaAAq5Z9RTFOC6j13eBI34+z+aTLQkKjV4=";
++
++  meta = {
++    description = "Protocol Buffers language server written in Rust";
++    homepage = "https://github.com/coder3101/protols";
++    changelog = "https://github.com/coder3101/protols/releases/tag/${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ nartsiss ];
++    mainProgram = "protols";
++  };
++}

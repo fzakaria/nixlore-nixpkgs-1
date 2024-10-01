@@ -1,50 +1,83 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.langchain-chroma: fix broken tests
-Date: Tue, 01 Oct 2024 23:42:33 +0000
-Message-ID: <345803@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.langchain-chroma: fix broken tests
+Date: Tue, 01 Oct 2024 23:42:34 +0000
+Message-ID: <345803.patch.6101b565b1e7@nixpkgs.nixlore.dev>
+In-Reply-To: <345803@nixpkgs.nixlore.dev>
+References: <345803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345803/commits/6101b565b1e7d44bca4234236185e90e726be434
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-1. Mark `test_chroma_async` as an async test. Not doing this was causing warnings and breaking the following test.
-2. Added `sarahec` as maintainer.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../langchain-chroma/001-async-test.patch           | 13 +++++++++++++
+ .../python-modules/langchain-chroma/default.nix     | 13 +++++++++++--
+ 2 files changed, 24 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/python-modules/langchain-chroma/001-async-test.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/345803
-base-commit: 85f203be10a81beba12c08b2d12967a52d0cff8c
+diff --git a/pkgs/development/python-modules/langchain-chroma/001-async-test.patch b/pkgs/development/python-modules/langchain-chroma/001-async-test.patch
+new file mode 100644
+index 000000000000..178fd37199f8
+--- /dev/null
++++ b/pkgs/development/python-modules/langchain-chroma/001-async-test.patch
+@@ -0,0 +1,13 @@
++diff --git a/libs/partners/chroma/tests/integration_tests/test_vectorstores.py b/libs/partners/chroma/tests/integration_tests/test_vectorstores.py
++index 382b24cb5..f99a34112 100644
++--- a/tests/integration_tests/test_vectorstores.py
+++++ b/tests/integration_tests/test_vectorstores.py
++@@ -36,7 +36,7 @@ def test_chroma() -> None:
++ 
++     assert output == [Document(page_content="foo")]
++ 
++-
+++@pytest.mark.asyncio
++ async def test_chroma_async() -> None:
++     """Test end to end construction and search."""
++     texts = ["foo", "bar", "baz"]
+diff --git a/pkgs/development/python-modules/langchain-chroma/default.nix b/pkgs/development/python-modules/langchain-chroma/default.nix
+index f9a35e759c8e..817676cbb189 100644
+--- a/pkgs/development/python-modules/langchain-chroma/default.nix
++++ b/pkgs/development/python-modules/langchain-chroma/default.nix
+@@ -7,6 +7,7 @@
+   numpy,
+   poetry-core,
+   pytestCheckHook,
++  pytest-asyncio,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -23,6 +24,8 @@ buildPythonPackage rec {
+ 
+   sourceRoot = "${src.name}/libs/partners/chroma";
+ 
++  patches = [ ./001-async-test.patch ];
++
+   build-system = [ poetry-core ];
+ 
+   pythonRelaxDeps = [ "chromadb" ];
+@@ -35,7 +38,10 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "langchain_chroma" ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ];
+ 
+   passthru = {
+     inherit (langchain-core) updateScript;
+@@ -46,6 +52,9 @@ buildPythonPackage rec {
+     description = "Integration package connecting Chroma and LangChain";
+     homepage = "https://github.com/langchain-ai/langchain/tree/master/libs/partners/chroma";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ natsukium ];
++    maintainers = with lib.maintainers; [
++      natsukium
++      sarahec
++    ];
+   };
+ }

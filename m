@@ -1,19 +1,27 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ezminc: unstable-2019-03-12 -> unstable-2023-10-06; unbreak
-Date: Tue, 01 Oct 2024 00:11:47 +0000
-Message-ID: <342963.c2384531890@nixpkgs.nixlore.dev>
-In-Reply-To: <342963@nixpkgs.nixlore.dev>
-References: <342963@nixpkgs.nixlore.dev>
+Date: Tue, 01 Oct 2024 01:01:34 +0000
+Message-ID: <342963.rc1781993584@nixpkgs.nixlore.dev>
+In-Reply-To: <342963.rc1781969325@nixpkgs.nixlore.dev>
+References: <342963@nixpkgs.nixlore.dev> <342963.rc1781969325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342963#issuecomment-2384531890
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342963#discussion_r1781993584
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 342963` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/science/biology/EZminc/default.nix b/pkgs/applications/science/biology/EZminc/default.nix
+> @@ -1,30 +1,60 @@
+> [...]
+> +    "-DEZMINC_BUILD_MRFSEG=TRUE"
+> +    # "-DEZMINC_BUILD_DD=TRUE" # numerous compilation issues
+> +  ];
+> +
+> +  doCheck = false; # test programs/data exist but no actual test harness
+> +
+> +  meta = {
+> +    homepage = "https://github.com/BIC-MNI/${finalAttrs.pname}";
 
-  1 package built:
-
-- ezminc
+Inlined.

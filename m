@@ -1,17 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "luh-05" <luh-05@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages_{10*,11*}: warn about upcoming removal
-Date: Tue, 01 Oct 2024 14:53:26 +0000
-Message-ID: <342112.r2340612383@nixpkgs.nixlore.dev>
-In-Reply-To: <342112@nixpkgs.nixlore.dev>
-References: <342112@nixpkgs.nixlore.dev>
+Subject: Re: Mission Center does not show GPU stats on NVIDIA GPU
+Date: Tue, 01 Oct 2024 16:26:17 +0000
+Message-ID: <342274.c2386459987@nixpkgs.nixlore.dev>
+In-Reply-To: <342274@nixpkgs.nixlore.dev>
+References: <342274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342112#pullrequestreview-2340612383
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342274#issuecomment-2386459987
+X-GitHub-Login: luh-05
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
+Same problem here, did you manage to fix it?

@@ -1,17 +1,23 @@
-From: "0poss" <0poss@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: Disable shadowstack
-Date: Tue, 01 Oct 2024 11:38:55 +0000
-Message-ID: <344292.r2339950385@nixpkgs.nixlore.dev>
-In-Reply-To: <344292@nixpkgs.nixlore.dev>
-References: <344292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apotris: init at 4.1.0
+Date: Tue, 01 Oct 2024 11:41:55 +0000
+Message-ID: <344427.r2339956343@nixpkgs.nixlore.dev>
+In-Reply-To: <344427@nixpkgs.nixlore.dev>
+References: <344427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344292#pullrequestreview-2339950385
-X-GitHub-Login: 0poss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344427#pullrequestreview-2339956343
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: 0poss <0poss@users.noreply.github.com>
+Result of `nixpkgs-review pr 344427` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- apotris
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

@@ -1,36 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ciferkey" <ciferkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beeper: 3.108.3 -> 3.109.1
-Date: Tue, 01 Oct 2024 17:04:16 +0000
-Message-ID: <345730.patch.3e379e40eb94@nixpkgs.nixlore.dev>
-In-Reply-To: <345730@nixpkgs.nixlore.dev>
-References: <345730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adw-gtk3: 5.4 -> 5.3
+Date: Tue, 01 Oct 2024 17:05:16 +0000
+Message-ID: <345640.r2340942049@nixpkgs.nixlore.dev>
+In-Reply-To: <345640@nixpkgs.nixlore.dev>
+References: <345640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345730/commits/3e379e40eb947dcf52278213cad32c9d2ff0ff29
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345640#pullrequestreview-2340942049
+X-GitHub-Login: ciferkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/beeper/default.nix        | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/instant-messengers/beeper/default.nix b/pkgs/applications/networking/instant-messengers/beeper/default.nix
-index b9ce525a9cbb..918d07863734 100644
---- a/pkgs/applications/networking/instant-messengers/beeper/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/beeper/default.nix
-@@ -10,10 +10,10 @@
- }:
- let
-   pname = "beeper";
--  version = "3.108.3";
-+  version = "3.109.1";
-   src = fetchurl {
--    url = "https://download.todesktop.com/2003241lzgn20jd/beeper-3.108.3-build-2407188w36frwla-x86_64.AppImage";
--    hash = "sha256-mlbw5K7+xZqz05FWKgKnro5SiVG+uSTI7muErAt8PM0=";
-+    url = "https://download.todesktop.com/2003241lzgn20jd/beeper-3.109.1-build-240923466rji1i4-x86_64.AppImage";
-+    hash = "sha256-RXpoOgnoPmNID5Jx/lNxqsHsifFSS9dZzhjSu8kGtXc=";
-   };
-   appimage = appimageTools.wrapType2 {
-     inherit version pname src;
+Thank you for this roll back!
+
+Reviewed-by: ciferkey <ciferkey@users.noreply.github.com>

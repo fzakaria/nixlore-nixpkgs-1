@@ -1,15 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "daandemeyer" <daandemeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/miniflux: vendor & use upstream systemd service
-Date: Tue, 01 Oct 2024 05:36:49 +0000
-Message-ID: <325037.c2384842223@nixpkgs.nixlore.dev>
-In-Reply-To: <325037@nixpkgs.nixlore.dev>
-References: <325037@nixpkgs.nixlore.dev>
+Subject: Re: Towards unified image builders
+Date: Tue, 01 Oct 2024 07:37:51 +0000
+Message-ID: <324817.c2385018386@nixpkgs.nixlore.dev>
+In-Reply-To: <324817@nixpkgs.nixlore.dev>
+References: <324817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325037#issuecomment-2384842223
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324817#issuecomment-2385018386
+X-GitHub-Login: daandemeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay this should be good to go now, thank you @adamcstephens for the pointer :)
+@msanft If you're actually able to figure out El Torito, we wouldn't mind supporting that in repart itself (directly, no `xorisso` or similar tools allowed)

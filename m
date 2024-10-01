@@ -1,17 +1,36 @@
-From: "ruro" <ruro@users.noreply.github.com>
+From: "charmoniumQ" <charmoniumQ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix Python venv creation
-Date: Fri, 27 Sep 2024 16:24:13 +0000
-Message-ID: <326094.c2379648813@nixpkgs.nixlore.dev>
-In-Reply-To: <326094@nixpkgs.nixlore.dev>
-References: <326094@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.pyarrow segmentation faults depening on import order
+Date: Tue, 01 Oct 2024 05:43:24 +0000
+Message-ID: <326230.c2384850145@nixpkgs.nixlore.dev>
+In-Reply-To: <326230@nixpkgs.nixlore.dev>
+References: <326230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326094#issuecomment-2379648813
-X-GitHub-Login: ruro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326230#issuecomment-2384850145
+X-GitHub-Login: charmoniumQ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vlaci my understanding is that the hardened `sed` expression I suggested is still a suboptimal solution, and the proper solution should avoid [adding those magic lines](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/interpreters/python/wrap-python.nix) in the first place. I'd recommend you to try contacting @cwp directly about this, since they previously mentioned that they have an idea about how to best implement this.
+I'm hitting a very similar fault:
 
-But I am totally in agreement with you, that fixing this issue is a pain due to the need to rebuild python itself and everything python-related from source. Also, the fact that the previous PR was reverted due to regressions indicates that python packages might not have sufficient integration tests, so it's borderline impossible to get this right without breaking things.
+```py
+import polars
+import sklearn
+```
+
+causes segmentation fault
+
+```py
+import sklearn
+import polars
+```
+
+is completely fine.
+
+I'm using Nixpkgs `ef7226d68ba45b2de3e428e5d4bb4532caffec7b`.
+
+```
+$ nix-info
+system: "x86_64-linux", multi-user?: yes, version: nix-env (Nix) 2.25.0pre20240920_ca3fc169, nixpkgs: /home/sam/.nix-defexpr/channels/nixpkgs
+```

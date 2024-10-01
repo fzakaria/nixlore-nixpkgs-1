@@ -1,145 +1,47 @@
-From: "Mutsuha Asada" <me@momee.mt>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] buildpack: moved to by-name
-Date: Tue, 01 Oct 2024 05:25:18 +0000
-Message-ID: <345645.patch.b5b06a23ec63@nixpkgs.nixlore.dev>
-In-Reply-To: <345645@nixpkgs.nixlore.dev>
-References: <345645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] inochi-session: 0.8.4 -> 0.8.7, fix aarch64-linux; inochi-creator: 0.8.5 -> 0.8.6
+Date: Tue, 01 Oct 2024 05:32:10 +0000
+Message-ID: <345646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345645/commits/b5b06a23ec63f12ad68914bff7b977be9bedf087
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345646
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/buildpack/package.nix        | 49 ++++++++++++++++++++
- pkgs/development/tools/buildpack/default.nix | 49 --------------------
- pkgs/top-level/all-packages.nix              |  2 -
- 3 files changed, 49 insertions(+), 51 deletions(-)
- create mode 100644 pkgs/by-name/bu/buildpack/package.nix
- delete mode 100644 pkgs/development/tools/buildpack/default.nix
+## Things done
 
-diff --git a/pkgs/by-name/bu/buildpack/package.nix b/pkgs/by-name/bu/buildpack/package.nix
-new file mode 100644
-index 000000000000..548550164391
---- /dev/null
-+++ b/pkgs/by-name/bu/buildpack/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  installShellFiles,
-+}:
-+
-+let
-+  pname = "pack";
-+  version = "0.35.1";
-+in
-+buildGoModule {
-+  inherit pname version;
-+
-+  src = fetchFromGitHub {
-+    owner = "buildpacks";
-+    repo = pname;
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-iQkYtnobhAt73JMRrejk0DkOH1ZW2bqfZx05ZrDG5bA=";
-+  };
-+
-+  vendorHash = "sha256-gp6Hd0MZxtUX0yYshFIGwrm6yY2pdSOtUs6xmzXBqc4=";
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  subPackages = [ "cmd/pack" ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/buildpacks/pack.Version=${version}"
-+  ];
-+
-+  postInstall = ''
-+    installShellCompletion --cmd pack \
-+      --zsh $(PACK_HOME=$PWD $out/bin/pack completion --shell zsh) \
-+      --bash $(PACK_HOME=$PWD $out/bin/pack completion --shell bash) \
-+      --fish $(PACK_HOME=$PWD $out/bin/pack completion --shell fish)
-+  '';
-+
-+  meta = {
-+    homepage = "https://buildpacks.io/";
-+    changelog = "https://github.com/buildpacks/pack/releases/tag/v${version}";
-+    description = "CLI for building apps using Cloud Native Buildpacks";
-+    mainProgram = "pack";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ momeemt ];
-+  };
-+}
-diff --git a/pkgs/development/tools/buildpack/default.nix b/pkgs/development/tools/buildpack/default.nix
-deleted file mode 100644
-index 548550164391..000000000000
---- a/pkgs/development/tools/buildpack/default.nix
-+++ /dev/null
-@@ -1,49 +0,0 @@
--{
--  lib,
--  buildGoModule,
--  fetchFromGitHub,
--  installShellFiles,
--}:
--
--let
--  pname = "pack";
--  version = "0.35.1";
--in
--buildGoModule {
--  inherit pname version;
--
--  src = fetchFromGitHub {
--    owner = "buildpacks";
--    repo = pname;
--    rev = "refs/tags/v${version}";
--    hash = "sha256-iQkYtnobhAt73JMRrejk0DkOH1ZW2bqfZx05ZrDG5bA=";
--  };
--
--  vendorHash = "sha256-gp6Hd0MZxtUX0yYshFIGwrm6yY2pdSOtUs6xmzXBqc4=";
--
--  nativeBuildInputs = [ installShellFiles ];
--
--  subPackages = [ "cmd/pack" ];
--
--  ldflags = [
--    "-s"
--    "-w"
--    "-X github.com/buildpacks/pack.Version=${version}"
--  ];
--
--  postInstall = ''
--    installShellCompletion --cmd pack \
--      --zsh $(PACK_HOME=$PWD $out/bin/pack completion --shell zsh) \
--      --bash $(PACK_HOME=$PWD $out/bin/pack completion --shell bash) \
--      --fish $(PACK_HOME=$PWD $out/bin/pack completion --shell fish)
--  '';
--
--  meta = {
--    homepage = "https://buildpacks.io/";
--    changelog = "https://github.com/buildpacks/pack/releases/tag/v${version}";
--    description = "CLI for building apps using Cloud Native Buildpacks";
--    mainProgram = "pack";
--    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ momeemt ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 131cca72e54e..51dae615f91b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4189,8 +4189,6 @@ with pkgs;
- 
-   btrbk = callPackage ../tools/backup/btrbk { };
- 
--  buildpack = callPackage ../development/tools/buildpack { };
--
-   bonk = callPackage ../tools/misc/bonk { };
- 
-   bottom-rs = callPackage ../tools/misc/bottom-rs { };
+Now we can do VTuber stuff on Ampere Altra and Asahi NixOS!
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/345646
+base-commit: 9133b9f5554437083a6618581eeae88c53593b0d

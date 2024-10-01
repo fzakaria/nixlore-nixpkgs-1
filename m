@@ -1,17 +1,27 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] inochi-session: 0.8.4 -> 0.8.7, fix aarch64-linux; inochi-creator: 0.8.5 -> 0.8.6
-Date: Tue, 01 Oct 2024 13:43:48 +0000
-Message-ID: <345646.c2385963467@nixpkgs.nixlore.dev>
-In-Reply-To: <345646@nixpkgs.nixlore.dev>
-References: <345646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Uppaal: init at 5.0.0
+Date: Tue, 01 Oct 2024 13:44:26 +0000
+Message-ID: <345571.rc1782872586@nixpkgs.nixlore.dev>
+In-Reply-To: <345571.patch.4e0b430f1465@nixpkgs.nixlore.dev>
+References: <345571@nixpkgs.nixlore.dev> <345571.patch.4e0b430f1465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345646#issuecomment-2385963467
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345571#discussion_r1782872586
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems fine, can't test it ATM.
+> diff --git a/pkgs/by-name/up/uppaal/package.nix b/pkgs/by-name/up/uppaal/package.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +  lib,
+> +  stdenvNoCC,
+> +  fetchzip,
+> +  makeWrapper,
+> +  jdk17,
+> +  makeDesktopItem,
+> +  copyDesktopItems,
+> +  wrapGAppsHook,
 
-Is this patch from somewhere, or did you come up with it for this PR?
+Seems like ofborg is complaining about this, recommending to use either `wrapGAppsHook3` or `wrapGAppsHook4`. Not sure which to choose, but they are used for GTK 3 and GTK 4 respectively. Maybe you know?

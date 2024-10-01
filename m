@@ -1,54 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mariuskimmina" <mariuskimmina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.elkm1-lib: 2.2.7 -> 2.2.8
-Date: Tue, 01 Oct 2024 20:55:07 +0000
-Message-ID: <345775.patch.8ea44823ce5b@nixpkgs.nixlore.dev>
-In-Reply-To: <345775@nixpkgs.nixlore.dev>
-References: <345775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnspec: 11.23.1 -> 11.24.0
+Date: Tue, 01 Oct 2024 20:55:42 +0000
+Message-ID: <345749.r2341443015@nixpkgs.nixlore.dev>
+In-Reply-To: <345749@nixpkgs.nixlore.dev>
+References: <345749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345775/commits/8ea44823ce5bb93b4ef68bb155e5941eb3252734
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345749#pullrequestreview-2341443015
+X-GitHub-Login: mariuskimmina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/gwww/elkm1/blob/2.2.8/CHANGELOG.md
----
- pkgs/development/python-modules/elkm1-lib/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/elkm1-lib/default.nix b/pkgs/development/python-modules/elkm1-lib/default.nix
-index a1c04262a5bb..911f33b809f7 100644
---- a/pkgs/development/python-modules/elkm1-lib/default.nix
-+++ b/pkgs/development/python-modules/elkm1-lib/default.nix
-@@ -3,7 +3,7 @@
-   async-timeout,
-   buildPythonPackage,
-   fetchFromGitHub,
--  poetry-core,
-+  hatchling,
-   pyserial-asyncio-fast,
-   pytest-asyncio,
-   pytestCheckHook,
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "elkm1-lib";
--  version = "2.2.7";
-+  version = "2.2.8";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -21,10 +21,10 @@ buildPythonPackage rec {
-     owner = "gwww";
-     repo = "elkm1";
-     rev = "refs/tags/${version}";
--    hash = "sha256-5YdmZO/8HimQ9Ft/K/I6xu0Av2SjUBp3+poBe7aVUpM=";
-+    hash = "sha256-tUHpDVHx3eIWGftAViVbW9zt7wyWqD+5vJeOPf9jeIg=";
-   };
- 
--  build-system = [ poetry-core ];
-+  build-system = [ hatchling ];
- 
-   dependencies = [
-     async-timeout
+LGTM
+
+Reviewed-by: mariuskimmina <mariuskimmina@users.noreply.github.com>

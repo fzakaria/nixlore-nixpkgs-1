@@ -1,43 +1,28 @@
-From: "Emily" <vcs@emily.moe>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] gbenchmark: disable `-Werror`
-Date: Tue, 01 Oct 2024 13:25:51 +0000
-Message-ID: <345705.patch.2a9be238cf0c@nixpkgs.nixlore.dev>
-In-Reply-To: <345705@nixpkgs.nixlore.dev>
-References: <345705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] root: 6.32.04 -> 6.32.06
+Date: Tue, 01 Oct 2024 13:34:22 +0000
+Message-ID: <345692.rc1782837134@nixpkgs.nixlore.dev>
+In-Reply-To: <345692.patch.abf904bfc09e@nixpkgs.nixlore.dev>
+References: <345692@nixpkgs.nixlore.dev> <345692.patch.abf904bfc09e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345705/commits/2a9be238cf0c4d26b2a2fc48c023c38094120325
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345692#discussion_r1782837134
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the build on Darwin.
----
- pkgs/development/libraries/gbenchmark/default.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+> diff --git a/pkgs/applications/science/misc/root/default.nix b/pkgs/applications/science/misc/root/default.nix
+> @@ -56,7 +56,7 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "root";
+> -  version = "6.32.04";
+> +  version = "6.32.06";
 
-diff --git a/pkgs/development/libraries/gbenchmark/default.nix b/pkgs/development/libraries/gbenchmark/default.nix
-index fcb95d088f8d..4aea6433c813 100644
---- a/pkgs/development/libraries/gbenchmark/default.nix
-+++ b/pkgs/development/libraries/gbenchmark/default.nix
-@@ -20,6 +20,19 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake ninja ];
- 
-+  cmakeFlags = [
-+    # We ran into issues with gtest 1.8.5 conditioning on
-+    # `#if __has_cpp_attribute(maybe_unused)`, which was, for some
-+    # reason, going through even when C++14 was being used and
-+    # breaking the build on Darwin by triggering warnings about using
-+    # C++17 features.
-+    #
-+    # This might be a problem with our Clang, as it does not reproduce
-+    # with Xcode, but since `-Werror` is painful for us anyway and
-+    # upstream exposes a CMake flag to turn it off, we just use that.
-+    (lib.cmakeBool "BENCHMARK_ENABLE_WERROR" false)
-+  ];
-+
-   postPatch = ''
-     cp -r ${gtest.src} googletest
-     chmod -R u+w googletest
+```
+error: hash mismatch in fixed-output derivation '/nix/store/k1apb5rg6953jpk3hc2xivcbfvvmkqrf-root_v6.32.06.source.tar.gz.drv':
+         specified: sha256-Ey8Saq59MO+8zX3NmRt62hiQrleYDvMAwWQh+dTQfqg=
+            got:    sha256-P8Ay2T/oSN6lrbG0fY8KhieVIyk/7gqis81Sof+rckc=
+```
+you forgot to update the hash for src

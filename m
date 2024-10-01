@@ -1,27 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wgpu: init at 22.1.0
-Date: Tue, 01 Oct 2024 20:27:14 +0000
-Message-ID: <345248.rc1783491524@nixpkgs.nixlore.dev>
-In-Reply-To: <345248.rc1780050975@nixpkgs.nixlore.dev>
-References: <345248@nixpkgs.nixlore.dev> <345248.rc1780050975@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_[Backport_release-24.05]_mozillavpn:_2.23.1_?= =?utf-8?q?=E2=86=92_2.24.0?=
+Date: Tue, 01 Oct 2024 21:11:35 +0000
+Message-ID: <345105.r2341471296@nixpkgs.nixlore.dev>
+In-Reply-To: <345105@nixpkgs.nixlore.dev>
+References: <345105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345248#discussion_r1783491524
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345105#pullrequestreview-2341471296
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wg/wgpu/package.nix b/pkgs/by-name/wg/wgpu/package.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +  buildInputs =
-> +    [
-> +      fontconfig
-> +    ]
-> +    ++ lib.optionals stdenv.hostPlatform.isDarwin (
-> +      with darwin.apple_sdk.frameworks;
-> +      [
-> +        CoreServices
+Approved.
 
-Not resolved...
+Reviewed-by: andersk <andersk@users.noreply.github.com>

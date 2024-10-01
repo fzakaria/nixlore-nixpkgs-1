@@ -1,15 +1,28 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ente-auth: init at 4.0.2
-Date: Tue, 01 Oct 2024 17:35:43 +0000
-Message-ID: <339059.merged.1727804143@nixpkgs.nixlore.dev>
-In-Reply-To: <339059@nixpkgs.nixlore.dev>
-References: <339059@nixpkgs.nixlore.dev>
+Date: Tue, 01 Oct 2024 20:53:24 +0000
+Message-ID: <339059.rc1783520789@nixpkgs.nixlore.dev>
+In-Reply-To: <339059.patch.fcea60c49c23@nixpkgs.nixlore.dev>
+References: <339059@nixpkgs.nixlore.dev> <339059.patch.fcea60c49c23@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339059
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339059#discussion_r1783520789
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c0783332adb8ed93c310ff0aac0017df3d9960f.
+> diff --git a/pkgs/by-name/en/ente-auth/package.nix b/pkgs/by-name/en/ente-auth/package.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +    webkitgtk
+> +    sqlite
+> +    libayatana-appindicator
+> +  ];
+> +
+> +  # Based on https://github.com/ente-io/ente/blob/main/auth/linux/packaging/rpm/make_config.yaml
+> +  # and https://github.com/ente-io/ente/blob/main/auth/linux/packaging/ente_auth.appdata.xml
+> +  desktopItems = makeDesktopItem {
+
+```suggestion
+  desktopItems = [ (makeDesktopItem {

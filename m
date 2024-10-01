@@ -1,53 +1,17 @@
-From: "nartsisss" <nartsiss@proton.me>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] protols: init at 0.6.0
-Date: Tue, 01 Oct 2024 21:21:01 +0000
-Message-ID: <345779.patch.e58e08e7b437@nixpkgs.nixlore.dev>
-In-Reply-To: <345779@nixpkgs.nixlore.dev>
-References: <345779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rio: Restrict test execution inside nixosTests for Linux devices
+Date: Tue, 01 Oct 2024 21:22:17 +0000
+Message-ID: <345722.c2387099621@nixpkgs.nixlore.dev>
+In-Reply-To: <345722@nixpkgs.nixlore.dev>
+References: <345722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345779/commits/e58e08e7b437acec89905822cdc08aa19d2c9ac0
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345722#issuecomment-2387099621
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/protols/package.nix | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
- create mode 100644 pkgs/by-name/pr/protols/package.nix
+> Meanwhile, I think that this should not forbid the value of this pull request, as this solves a real problem and other derivations do the same already.
 
-diff --git a/pkgs/by-name/pr/protols/package.nix b/pkgs/by-name/pr/protols/package.nix
-new file mode 100644
-index 000000000000..8dbd16020bc0
---- /dev/null
-+++ b/pkgs/by-name/pr/protols/package.nix
-@@ -0,0 +1,28 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "protols";
-+  version = "0.6.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "coder3101";
-+    repo = "protols";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-oxcC+PRQ+gyYyg5r9C3N7lP8ZJj+8sqJMA+Ovoxq+P4=";
-+  };
-+
-+  cargoHash = "sha256-rrurR/3OgjaAAq5Z9RTFOC6j13eBI34+z+aTLQkKjV4=";
-+
-+  meta = {
-+    description = "Protocol Buffers language server written in Rust";
-+    homepage = "https://github.com/coder3101/protols";
-+    changelog = "https://github.com/coder3101/protols/releases/tag/${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ nartsiss ];
-+    mainProgram = "protols";
-+  };
-+}
+Could you open a tracking issue (if there isn't one already) and link to it in a comment. So we can just grep and replace all the occurrences of this hack when the underlying issue is fixed.

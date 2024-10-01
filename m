@@ -1,19 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "jakuzure" <jakuzure@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waveterm: init at 0.8.7
-Date: Tue, 01 Oct 2024 19:00:56 +0000
-Message-ID: <345714.r2341165310@nixpkgs.nixlore.dev>
-In-Reply-To: <345714@nixpkgs.nixlore.dev>
-References: <345714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glasskube: 0.21.0 -> 0.23.0
+Date: Tue, 01 Oct 2024 19:02:00 +0000
+Message-ID: <345736.r2341167118@nixpkgs.nixlore.dev>
+In-Reply-To: <345736@nixpkgs.nixlore.dev>
+References: <345736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345714#pullrequestreview-2341165310
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345736#pullrequestreview-2341167118
+X-GitHub-Login: jakuzure
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Overall looks good except for the few nits above. I'll try a build once those are fixed. 
+Approved.
 
-For darwin CC @DontEatOreo for checking if it builds but I am afraid to use the package on Darwin we might need to do https://github.com/NixOS/nixpkgs/pull/330918#issuecomment-2266051274
-
-Note: as of now all CI passes (darwin and linux)
+Reviewed-by: jakuzure <jakuzure@users.noreply.github.com>

@@ -1,17 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-workspaces: 4.7.0.4312 -> 2024.8.5191
-Date: Tue, 01 Oct 2024 13:43:54 +0000
-Message-ID: <344875.c2385963921@nixpkgs.nixlore.dev>
-In-Reply-To: <344875@nixpkgs.nixlore.dev>
-References: <344875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux: allow building with ld.lld (for LTO)
+Date: Tue, 01 Oct 2024 13:58:59 +0000
+Message-ID: <344665.rc1782920333@nixpkgs.nixlore.dev>
+In-Reply-To: <344665.rc1782659106@nixpkgs.nixlore.dev>
+References: <344665@nixpkgs.nixlore.dev> <344665.rc1782659106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344875#issuecomment-2385963921
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344665#discussion_r1782920333
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> From what I understand, gitkraken had the same gsettings issue and they used wrapgappshook to fix it. See https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/version-management/gitkraken/default.nix
+> diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
+> @@ -171,12 +171,23 @@ let
+> [...]
+>        export HOSTLD=$LD_FOR_BUILD
+>  
+> +      # Absolute paths for tools avoid any PATH-clobbering issues.
+> +      export CC=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc
+> +      export LD=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}ld
+> +      export AR=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}ar
+> +      export NM=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}nm
+> +      export STRIP=${stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}strip
 
-I'm not feeling comfortable with this, I never used it yet. If you want, feel free to commit stuff in the PR, I don't mind at all.
+That looks like a bug to me — LLVM strip is compatible with GNU strip, so it should probably have the same wrapper.  LLVM strip is relatively recent, so probably just nobody added it yet.  Does adding LLVM to the conditional make strip show up?

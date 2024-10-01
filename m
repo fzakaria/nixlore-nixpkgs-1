@@ -1,33 +1,31 @@
-From: "MortenMunk" <MortenMunk@users.noreply.github.com>
+From: "216598762" <216598762@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Uppaal: init at 5.0.0
-Date: Tue, 01 Oct 2024 18:04:36 +0000
-Message-ID: <345571.rc1783283584@nixpkgs.nixlore.dev>
-In-Reply-To: <345571.rc1782872586@nixpkgs.nixlore.dev>
-References: <345571@nixpkgs.nixlore.dev> <345571.rc1782872586@nixpkgs.nixlore.dev>
+Subject: Package request: harmonoid
+Date: Tue, 01 Oct 2024 18:08:48 +0000
+Message-ID: <345740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345571#discussion_r1783283584
-X-GitHub-Login: MortenMunk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345740
+X-GitHub-Login: 216598762
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/up/uppaal/package.nix b/pkgs/by-name/up/uppaal/package.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +  lib,
-> +  stdenvNoCC,
-> +  fetchzip,
-> +  makeWrapper,
-> +  jdk17,
-> +  makeDesktopItem,
-> +  copyDesktopItems,
-> +  wrapGAppsHook,
+**Project description**
 
-> Seems like ofborg is complaining about this, recommending to use either `wrapGAppsHook3` or `wrapGAppsHook4`. Not sure which to choose, but they are used for GTK 3 and GTK 4 respectively. Maybe you know?
+Plays & manages your music library. Looks beautiful & juicy.
 
-I am not sure, but since Uppaal is very mature software, I find it hard to believe it supports GTK4... It is only relevant when selecting the GTK+ theme in Uppaal, so it is not crucial to the core functionality anyway.
+**Metadata**
 
-I tested with wrapGAppsHook, and I did not get any warnings, so I believe it is fine.
+* homepage URL: https://harmonoid.com/
+* source URL: https://github.com/harmonoid/harmonoid.git
+* license: EULA - https://github.com/harmonoid/harmonoid/blob/master/EULA.txt
+* platforms: linux
+---
+I think I got all of the necessary info, please respond if I miss anything so I can correct it (:
+Add a :+1: [reaction] to [issues you find important].
 
-Thanks for your help!
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/345740

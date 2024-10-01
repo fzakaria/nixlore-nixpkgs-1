@@ -1,15 +1,15 @@
-From: "kraanzu" <kraanzu@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] smassh: 3.1.4 -> 3.1.6
-Date: Tue, 01 Oct 2024 03:06:59 +0000
-Message-ID: <345631.c2384689664@nixpkgs.nixlore.dev>
-In-Reply-To: <345631@nixpkgs.nixlore.dev>
-References: <345631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jawiki-all-titles-in-ns0: 0-unstable-2024-09-11 -> 0-unstable-2024-10-01
+Date: Tue, 01 Oct 2024 03:11:21 +0000
+Message-ID: <345628.c2384693187@nixpkgs.nixlore.dev>
+In-Reply-To: <345628@nixpkgs.nixlore.dev>
+References: <345628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345631#issuecomment-2384689664
-X-GitHub-Login: kraanzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345628#issuecomment-2384693187
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @khaneliman, The dooit PR had some tests issue right due to textual version mismatch? Instead of pinning textual version, I can update the repo instead
+@NixOS/nixpkgs-merge-bot merge

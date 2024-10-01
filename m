@@ -1,49 +1,115 @@
-From: "blackheaven" <blackheaven@users.noreply.github.com>
+From: "Gautier DI FOLCO" <gautier.difolco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/vivid: init module
-Date: Tue, 01 Oct 2024 07:01:54 +0000
-Message-ID: <345656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/vivid: init module
+Date: Tue, 01 Oct 2024 07:01:55 +0000
+Message-ID: <345656.patch.4e57e466e4b8@nixpkgs.nixlore.dev>
+In-Reply-To: <345656@nixpkgs.nixlore.dev>
+References: <345656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345656/commits/4e57e466e4b807a0f6526c9f11400b00f7cffc13
 X-GitHub-Login: blackheaven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wanted a way to configure `vivid` (a `LS_COLORS` manager) simply, but it requires disable default flags from other moducle, so it seems more foolproof to have a dedicated module for this.
-
-## Things done
-
-Created a module `programs.vivid`.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../manual/release-notes/rl-2505.section.md   |  2 +
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/programs/vivid.nix              | 63 +++++++++++++++++++
+ 3 files changed, 66 insertions(+)
+ create mode 100644 nixos/modules/programs/vivid.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/345656
-base-commit: 79a93b5d52be77c87d2d082eecd25c0c1500cd80
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index db753bbdf4ae..8720ac8d2d9e 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -59,6 +59,8 @@
+ 
+ - [agorakit](https://github.com/agorakit/agorakit), an organization tool for citizens' collectives. Available with [services.agorakit](options.html#opt-services.agorakit.enable).
+ 
++- [vivid](https://github.com/sharkdp/vivid), a generator for LS_COLOR. Available as [programs.vivid](#opt-programs.vivid.enable).
++
+ - [waagent](https://github.com/Azure/WALinuxAgent), the Microsoft Azure Linux Agent (waagent) manages Linux provisioning and VM interaction with the Azure Fabric Controller. Available with [services.waagent](options.html#opt-services.waagent.enable).
+ 
+ - [nostr-rs-relay](https://git.sr.ht/~gheartsfield/nostr-rs-relay/), This is a nostr relay, written in Rust. Available as [services.nostr-rs-relay](options.html#opt-services.nostr-rs-relay.enable).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index ae286756200c..7bdd8fa43f2c 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -317,6 +317,7 @@
+   ./programs/usbtop.nix
+   ./programs/vim.nix
+   ./programs/virt-manager.nix
++  ./programs/vivid.nix
+   ./programs/wavemon.nix
+   ./programs/wayland/cardboard.nix
+   ./programs/wayland/hyprlock.nix
+diff --git a/nixos/modules/programs/vivid.nix b/nixos/modules/programs/vivid.nix
+new file mode 100644
+index 000000000000..06c618e23fc1
+--- /dev/null
++++ b/nixos/modules/programs/vivid.nix
+@@ -0,0 +1,63 @@
++{
++  pkgs,
++  config,
++  lib,
++  ...
++}:
++
++let
++  cfg = config.programs.vivid;
++in
++{
++  options = {
++    programs.vivid = {
++      enable = lib.mkOption {
++        default = false;
++        description = "Whether to configure LS_COLORS with vivid.";
++        type = lib.types.bool;
++      };
++
++      package = lib.mkPackageOption pkgs "vivid" { example = "vivid"; };
++
++      theme = lib.mkOption {
++        default = "gruvbox-dark-soft";
++        description = "Theme to be used (see `vivid themes`)";
++        example = "solarized-dark";
++        type = lib.types.str;
++      };
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
++
++    programs =
++      let
++        interactiveShellInit = lib.mkAfter ''
++          export LS_COLORS="$(${lib.getExe cfg.package} generate ${cfg.theme})"
++        '';
++        enableLsColors = lib.mkOverride 999 false;
++      in
++      {
++        bash = {
++          inherit interactiveShellInit enableLsColors;
++        };
++        zsh = {
++          inherit interactiveShellInit enableLsColors;
++        };
++      };
++
++    assertions = [
++      {
++        assertion = !config.programs.bash.enableLsColors;
++        message = "`programs.vivid.enable` is incompatible with `programs.bash.enableLsColors`.";
++      }
++      {
++        assertion = !config.programs.zsh.enableLsColors;
++        message = "`programs.vivid.enable` is incompatible with `programs.zsh.enableLsColors`.";
++      }
++    ];
++  };
++
++  meta.maintainers = with lib.maintainers; [ blackheaven ];
++}

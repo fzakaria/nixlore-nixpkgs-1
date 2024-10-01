@@ -1,19 +1,30 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] modules/virtualisation: add shared options, merge various diskSize options
-Date: Tue, 01 Oct 2024 12:22:54 +0000
-Message-ID: <341058.rc1782671254@nixpkgs.nixlore.dev>
-In-Reply-To: <341058.rc1761806176@nixpkgs.nixlore.dev>
-References: <341058@nixpkgs.nixlore.dev> <341058.rc1761806176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] tetrio-plus: split into seperate derivation
+Date: Tue, 01 Oct 2024 15:00:08 +0000
+Message-ID: <341251.rc1783025076@nixpkgs.nixlore.dev>
+In-Reply-To: <341251.patch.d7d7797b1325@nixpkgs.nixlore.dev>
+References: <341251@nixpkgs.nixlore.dev> <341251.patch.d7d7797b1325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341058#discussion_r1782671254
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341251#discussion_r1783025076
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/virtualisation-options.nix b/nixos/modules/virtualisation/virtualisation-options.nix
+> diff --git a/pkgs/by-name/te/tetrio-plus/package.nix b/pkgs/by-name/te/tetrio-plus/package.nix
+> @@ -148,16 +148,21 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>  
+>    meta = {
+> -    description = "TETR.IO customization tool suite";
+> -    downloadPage = "https://gitlab.com/UniQMG/tetrio-plus/-/releases";
+> +    description = "Modified TETR.IO desktop app.asar with many customization tools";
+> +    longDescription = ''
+> +      Modified TETR.IO desktop app.asar with the TETR.IO PLUS customization toolkit.
+> +
 
-> Assertions will work just fine. 
+```suggestion
+```
 
-Yes, this was to explain why the fine contained modules, as opposed to just the options as i.e. lib/nixos/systemd-unit-options.nix did. :)
+longDescription should not repeat description

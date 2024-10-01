@@ -1,49 +1,55 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] jprofiler: fix `desktopItems`
-Date: Tue, 01 Oct 2024 21:18:00 +0000
-Message-ID: <345778.patch.6e07a06d7364@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] conduktor: fix `desktopItems`
+Date: Tue, 01 Oct 2024 21:18:01 +0000
+Message-ID: <345778.patch.a20f787cbc71@nixpkgs.nixlore.dev>
 In-Reply-To: <345778@nixpkgs.nixlore.dev>
 References: <345778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345778/commits/6e07a06d7364e1e942deb484efeaca837a24f097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345778/commits/a20f787cbc7192b6e83895fbcbc09256064993d5
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/java/jprofiler/default.nix          | 20 ++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+ pkgs/applications/misc/conduktor/default.nix | 26 +++++++++++---------
+ 1 file changed, 14 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/tools/java/jprofiler/default.nix b/pkgs/development/tools/java/jprofiler/default.nix
-index 400c339475fe..3e86ea7b702a 100644
---- a/pkgs/development/tools/java/jprofiler/default.nix
-+++ b/pkgs/development/tools/java/jprofiler/default.nix
-@@ -39,15 +39,17 @@ let
-     hash = "sha256-4T0j2ctHmgWOSCmFG2PZCLJS57nIa5MxmJBpMYzy9FI=";
-   };
+diff --git a/pkgs/applications/misc/conduktor/default.nix b/pkgs/applications/misc/conduktor/default.nix
+index 574bd3bf922e..e45edf248b41 100644
+--- a/pkgs/applications/misc/conduktor/default.nix
++++ b/pkgs/applications/misc/conduktor/default.nix
+@@ -11,18 +11,20 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ makeWrapper copyDesktopItems ];
  
 -  desktopItems = makeDesktopItem {
+-    type = "Application";
 -    name = pname;
+-    desktopName = "Conduktor";
+-    genericName = meta.description;
 -    exec = pname;
--    icon = pname;
--    comment = meta.description;
--    desktopName = nameApp;
--    genericName = "Java Profiler Tool";
--    categories = [ "Development" ];
+-    icon = fetchurl {
+-      url = "https://github.com/conduktor/builds/raw/v${version}/.github/resources/Conduktor.png";
+-      sha256 = "0s7p74qclvac8xj2m22gfxx5m2c7cf0nqpk5sb049p2wvryhn2j4";
+-    };
+-    comment = "A beautiful and fully-featured desktop client for Apache Kafka";
 -  };
 +  desktopItems = [
 +    (makeDesktopItem {
++      type = "Application";
 +      name = pname;
++      desktopName = "Conduktor";
++      genericName = meta.description;
 +      exec = pname;
-+      icon = pname;
-+      comment = meta.description;
-+      desktopName = nameApp;
-+      genericName = "Java Profiler Tool";
-+      categories = [ "Development" ];
++      icon = fetchurl {
++        url = "https://github.com/conduktor/builds/raw/v${version}/.github/resources/Conduktor.png";
++        sha256 = "0s7p74qclvac8xj2m22gfxx5m2c7cf0nqpk5sb049p2wvryhn2j4";
++      };
++      comment = "A beautiful and fully-featured desktop client for Apache Kafka";
 +    })
 +  ];
  
-   linux = stdenv.mkDerivation {
-     inherit pname version src desktopItems;
+   dontConfigure = true;
+   dontBuild = true;

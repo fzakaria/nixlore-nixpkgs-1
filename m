@@ -1,15 +1,27 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xen: init at 4.19.0
-Date: Tue, 01 Oct 2024 18:41:10 +0000
-Message-ID: <345171.merged.1727808070@nixpkgs.nixlore.dev>
-In-Reply-To: <345171@nixpkgs.nixlore.dev>
-References: <345171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.equinusocio.vsc-material-theme: 34.3.1 -> 34.7.5
+Date: Tue, 01 Oct 2024 19:18:37 +0000
+Message-ID: <345369.rc1783369105@nixpkgs.nixlore.dev>
+In-Reply-To: <345369.rc1781901569@nixpkgs.nixlore.dev>
+References: <345369@nixpkgs.nixlore.dev> <345369.rc1781901569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345171
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345369#discussion_r1783369105
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2193f8e1e24d37c122840efa7d93f31402070bfc.
+> diff --git a/pkgs/applications/editors/vscode/extensions/equinusocio.vsc-material-theme/default.nix b/pkgs/applications/editors/vscode/extensions/equinusocio.vsc-material-theme/default.nix
+> @@ -4,22 +4,15 @@ vscode-utils.buildVscodeMarketplaceExtension {
+> [...]
+> -
+>    meta = with lib; {
+>      changelog = "https://marketplace.visualstudio.com/items/Equinusocio.vsc-material-theme/changelog";
+>      description = "Most epic theme now for Visual Studio Code";
+>      downloadPage = "https://marketplace.visualstudio.com/items?itemName=Equinusocio.vsc-material-theme";
+> -    homepage = "https://github.com/material-theme/vsc-material-theme";
+> -    license = licenses.asl20;
+> +    homepage = "https://www.material-theme.dev/";
+
+is resolved

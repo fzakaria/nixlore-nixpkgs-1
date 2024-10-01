@@ -1,40 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] backrest: fix darwin build
-Date: Tue, 01 Oct 2024 03:27:39 +0000
-Message-ID: <345546.c2384706793@nixpkgs.nixlore.dev>
-In-Reply-To: <345546@nixpkgs.nixlore.dev>
-References: <345546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bcachefs unlock generator
+Date: Tue, 01 Oct 2024 03:32:43 +0000
+Message-ID: <345207.c2384711359@nixpkgs.nixlore.dev>
+In-Reply-To: <345207@nixpkgs.nixlore.dev>
+References: <345207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345546#issuecomment-2384706793
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345207#issuecomment-2384711359
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 345546`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- backrest
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- backrest
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- backrest
+@mjm Yea, I'm debugging some issues with the generator on my test system, but my intention is to add the `--credential` option to the `systemd-ask-password` call so that it can work pretty seamlessly with the TPM.

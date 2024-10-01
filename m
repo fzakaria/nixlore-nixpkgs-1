@@ -1,29 +1,28 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.anthropic: 0.34.0 -> 0.34.2
-Date: Tue, 01 Oct 2024 18:17:13 +0000
-Message-ID: <337240.c2386668354@nixpkgs.nixlore.dev>
+Date: Tue, 01 Oct 2024 18:30:49 +0000
+Message-ID: <337240.c2386692354@nixpkgs.nixlore.dev>
 In-Reply-To: <337240@nixpkgs.nixlore.dev>
 References: <337240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337240#issuecomment-2386668354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337240#issuecomment-2386692354
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 337240` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 337240` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages marked as broken and skipped:
+  4 packages marked as broken and skipped:
 
 - khoj
 - khoj.dist
-
-  79 packages built:
-
-- home-assistant-component-tests.anthropic
 - open-webui
 - open-webui.dist
+
+  76 packages built:
+
 - pentestgpt
 - pentestgpt.dist
 - python311Packages.anthropic

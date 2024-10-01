@@ -1,15 +1,27 @@
-From: "angaz" <angaz@users.noreply.github.com>
+From: "akeeman" <akeeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klipper: add calibrate_shaper script as a binary
-Date: Tue, 01 Oct 2024 08:03:29 +0000
-Message-ID: <344956.c2385067779@nixpkgs.nixlore.dev>
-In-Reply-To: <344956@nixpkgs.nixlore.dev>
-References: <344956@nixpkgs.nixlore.dev>
+Subject: Re: gnome missing 'gnome-backgrounds' attribute, won't rebuild
+Date: Tue, 01 Oct 2024 08:26:08 +0000
+Message-ID: <344987.c2385117986@nixpkgs.nixlore.dev>
+In-Reply-To: <344987@nixpkgs.nixlore.dev>
+References: <344987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344956#issuecomment-2385067779
-X-GitHub-Login: angaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344987#issuecomment-2385117986
+X-GitHub-Login: akeeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cab404, yeah I guess that's a good idea. I've moved the script to the klipper package.
+I also got this error, and used an [overlay](https://nixos.wiki/wiki/Overlays) that adds an alias to the package under `pkgs` to resolve the issue for now.
+
+> In NixOS
+> In /etc/nixos/configuration.nix, use the nixpkgs.overlays option:
+```nix
+{ config, pkgs, lib, ... }:
+{
+  # [...]
+  nixpkgs.overlays = [ (final: prev: {
+    gnome-backgrounds = final.gnome.gnome-backgrounds;
+  }) ];
+}
+```

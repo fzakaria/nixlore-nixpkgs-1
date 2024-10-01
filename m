@@ -1,15 +1,17 @@
-From: "claes" <claes@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatpak: Don't propagate $TZDIR into sandbox
-Date: Tue, 01 Oct 2024 17:34:41 +0000
-Message-ID: <343704.c2386583161@nixpkgs.nixlore.dev>
-In-Reply-To: <343704@nixpkgs.nixlore.dev>
-References: <343704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sing-box: test distribution specific features
+Date: Tue, 01 Oct 2024 17:42:54 +0000
+Message-ID: <343641.r2341010061@nixpkgs.nixlore.dev>
+In-Reply-To: <343641@nixpkgs.nixlore.dev>
+References: <343641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343704#issuecomment-2386583161
-X-GitHub-Login: claes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343641#pullrequestreview-2341010061
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @h7x4 !
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,20 +1,19 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] inochi-session: 0.8.4 -> 0.8.7, fix aarch64-linux; inochi-creator: 0.8.5 -> 0.8.6
-Date: Tue, 01 Oct 2024 14:51:19 +0000
-Message-ID: <345646.c2386222599@nixpkgs.nixlore.dev>
-In-Reply-To: <345646@nixpkgs.nixlore.dev>
-References: <345646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smtp4dev: 3.3.4 -> 3.6.1
+Date: Tue, 01 Oct 2024 14:53:27 +0000
+Message-ID: <345712.c2386228047@nixpkgs.nixlore.dev>
+In-Reply-To: <345712@nixpkgs.nixlore.dev>
+References: <345712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345646#issuecomment-2386222599
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345712#issuecomment-2386228047
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Result of `nixpkgs-review pr 345712` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> > Also, would it not make sense to also update inochi-creator?
-> 
-> Does creator use Lua as well and could have the same issue so a similar patch would have to be made?
+  1 package built:
 
-Nope, just a version bump. But if you think it's better, we can keep it in another PR.
+- smtp4dev

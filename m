@@ -1,15 +1,17 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coursier: 2.1.11 -> 2.1.13
-Date: Tue, 01 Oct 2024 11:43:08 +0000
-Message-ID: <343698.merged.1727782988@nixpkgs.nixlore.dev>
-In-Reply-To: <343698@nixpkgs.nixlore.dev>
-References: <343698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {ftjam,jam}: migrate to by-name
+Date: Tue, 01 Oct 2024 11:48:46 +0000
+Message-ID: <343849.c2385567270@nixpkgs.nixlore.dev>
+In-Reply-To: <343849@nixpkgs.nixlore.dev>
+References: <343849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343698
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343849#issuecomment-2385567270
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9fbc876a0d291e37510f2c10976bc6c21fb85282.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4626

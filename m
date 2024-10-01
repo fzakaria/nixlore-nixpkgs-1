@@ -1,19 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Towards unified image builders
-Date: Mon, 30 Sep 2024 18:02:13 +0000
-Message-ID: <324817.c2383844876@nixpkgs.nixlore.dev>
-In-Reply-To: <324817@nixpkgs.nixlore.dev>
-References: <324817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/miniflux: vendor & use upstream systemd service
+Date: Tue, 01 Oct 2024 05:36:49 +0000
+Message-ID: <325037.c2384842223@nixpkgs.nixlore.dev>
+In-Reply-To: <325037@nixpkgs.nixlore.dev>
+References: <325037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324817#issuecomment-2383844876
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325037#issuecomment-2384842223
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Interesting, I may need to experiment with this. But isn't the resulting image still GPT?
-
-It's specific to grub I think.   You put (part of) GRUB in the MBR;   that code the loads the rest of the GRUB bootloader from the GRUB partition.  And then the grub bootloader reads the kernels and initrds from the ESP
-
-https://en.wikipedia.org/wiki/BIOS_boot_partition
+Okay this should be good to go now, thank you @adamcstephens for the pointer :)

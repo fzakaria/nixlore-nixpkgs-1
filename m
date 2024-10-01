@@ -1,60 +1,32 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.apischema: refactor
-Date: Tue, 01 Oct 2024 19:24:35 +0000
-Message-ID: <345761.patch.ebbbece626f1@nixpkgs.nixlore.dev>
-In-Reply-To: <345761@nixpkgs.nixlore.dev>
-References: <345761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.py-serializable: 1.1.1 -> 1.1.2
+Date: Tue, 01 Oct 2024 19:24:37 +0000
+Message-ID: <345747.c2386785072@nixpkgs.nixlore.dev>
+In-Reply-To: <345747@nixpkgs.nixlore.dev>
+References: <345747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345761/commits/ebbbece626f1d0eca24a84a82e212f16c9b65190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345747#issuecomment-2386785072
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/apischema/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 345747` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/apischema/default.nix b/pkgs/development/python-modules/apischema/default.nix
-index c750c20ab516..59ba920c1577 100644
---- a/pkgs/development/python-modules/apischema/default.nix
-+++ b/pkgs/development/python-modules/apischema/default.nix
-@@ -6,12 +6,13 @@
-   pytest-asyncio,
-   pytestCheckHook,
-   pythonOlder,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "apischema";
-   version = "0.18.3";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -22,6 +23,14 @@ buildPythonPackage rec {
-     hash = "sha256-YFJbNxCwDrJb603Bf8PDrvhVt4T53PNWOYs716c0f1I=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "setuptools==75.1.0" "setuptools" \
-+      --replace-fail "wheel~=0.44.0" "wheel"
-+  '';
-+
-+  build-system = [ setuptools ];
-+
-   optional-dependencies = {
-     graphql = [ graphql-core ];
-   };
-@@ -36,6 +45,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "JSON (de)serialization, GraphQL and JSON schema generation using typing";
-     homepage = "https://github.com/wyfo/apischema";
-+    changelog = "https://github.com/wyfo/apischema/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-   };
+  14 packages built:
+
+- checkov
+- checkov.dist
+- cyclonedx-python
+- cyclonedx-python.dist
+- pip-audit
+- pip-audit.dist
+- python311Packages.cyclonedx-python-lib
+- python311Packages.cyclonedx-python-lib.dist
+- python311Packages.py-serializable
+- python311Packages.py-serializable.dist
+- python312Packages.cyclonedx-python-lib
+- python312Packages.cyclonedx-python-lib.dist
+- python312Packages.py-serializable
+- python312Packages.py-serializable.dist

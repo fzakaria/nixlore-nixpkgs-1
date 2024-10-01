@@ -1,43 +1,22 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.python-linkplay: 0.0.11 -> 0.0.14
-Date: Tue, 01 Oct 2024 22:19:50 +0000
-Message-ID: <345788.patch.e65eafd2f753@nixpkgs.nixlore.dev>
-In-Reply-To: <345788@nixpkgs.nixlore.dev>
-References: <345788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.johnnycanencrypt: 0.14.1 -> 0.15.0
+Date: Tue, 01 Oct 2024 22:19:56 +0000
+Message-ID: <345787.c2387186364@nixpkgs.nixlore.dev>
+In-Reply-To: <345787@nixpkgs.nixlore.dev>
+References: <345787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345788/commits/e65eafd2f7535a24239593558015002bd3f352d2
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345787#issuecomment-2387186364
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Velleman/python-linkplay/compare/refs/tags/v0.0.11...v0.0.14
+Result of `nixpkgs-review pr 345787` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/Velleman/python-linkplay/releases/tag/v0.0.12
-           https://github.com/Velleman/python-linkplay/releases/tag/v0.0.14
----
- pkgs/development/python-modules/python-linkplay/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  4 packages built:
 
-diff --git a/pkgs/development/python-modules/python-linkplay/default.nix b/pkgs/development/python-modules/python-linkplay/default.nix
-index cc7671ebc3f1..9b6509591ed3 100644
---- a/pkgs/development/python-modules/python-linkplay/default.nix
-+++ b/pkgs/development/python-modules/python-linkplay/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "python-linkplay";
--  version = "0.0.11";
-+  version = "0.0.14";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Velleman";
-     repo = "python-linkplay";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-IFDVIUBB/8FZMn6CKmZBbOEB3ghzer7Fe6YLhwtjJSU=";
-+    hash = "sha256-Sj22bbSJoD52WQBWzdFW36WFQcfvPadpd6mv84vN73U=";
-   };
- 
-   build-system = [ setuptools ];
+- python311Packages.johnnycanencrypt
+- python311Packages.johnnycanencrypt.dist
+- python312Packages.johnnycanencrypt
+- python312Packages.johnnycanencrypt.dist

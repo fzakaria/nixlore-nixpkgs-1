@@ -1,27 +1,53 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "detroyejr" <detroyejr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waveterm: init at 0.8.7
-Date: Tue, 01 Oct 2024 18:54:49 +0000
-Message-ID: <345714.rc1783344871@nixpkgs.nixlore.dev>
-In-Reply-To: <345714.patch.7552231e3555@nixpkgs.nixlore.dev>
-References: <345714@nixpkgs.nixlore.dev> <345714.patch.7552231e3555@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] plex-desktop: remove version number from name
+Date: Tue, 01 Oct 2024 18:54:51 +0000
+Message-ID: <345754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345714#discussion_r1783344871
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345754
+X-GitHub-Login: detroyejr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/waveterm/package.nix b/pkgs/by-name/wa/waveterm/package.nix
-> @@ -0,0 +1,189 @@
-> [...]
-> +      runHook preInstall
-> +      mkdir -p $out/${pname} $out/bin
-> +      cp -r ./* $out/${pname}/
-> +      runHook postInstall
-> +    '';
-> +
-> +    preFixup = ''
-> +      makeWrapper $out/${pname}/${pname} $out/bin/${pname} \
+plex-desktop: remove version number from name.
 
-Don't use pname, here and above, it'll break the whole derivation, if someone just overrides pname.
+The command `plex-desktop-1.96.0` becomes `plex-desktop` and won't change when the package is updated.
+
+Closes https://github.com/NixOS/nixpkgs/issues/345618.
+
+Replaces: https://github.com/NixOS/nixpkgs/pull/328708 - Also included 2 small changes  from a previous unmerged PR.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/345754
+base-commit: 20fbfb3921aa431559c8dd71db89b107670b9d14

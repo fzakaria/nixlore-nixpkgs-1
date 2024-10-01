@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tigerbeetle: 0.16.2 -> 0.16.3
-Date: Tue, 01 Oct 2024 13:33:06 +0000
-Message-ID: <345416.c2385897988@nixpkgs.nixlore.dev>
-In-Reply-To: <345416@nixpkgs.nixlore.dev>
-References: <345416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdm: 2.18.2 -> 2.19.1
+Date: Tue, 01 Oct 2024 14:18:38 +0000
+Message-ID: <345513.merged.1727792318@nixpkgs.nixlore.dev>
+In-Reply-To: <345513@nixpkgs.nixlore.dev>
+References: <345513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345416#issuecomment-2385897988
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345513
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as 41ee7f1a971865ae7041484308ebbda0e7815c51.

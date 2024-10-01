@@ -1,47 +1,45 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] vintagestory: fix `desktopItems`
-Date: Tue, 01 Oct 2024 21:18:03 +0000
-Message-ID: <345778.patch.9f4fda9f6e25@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] gaphor: fix `desktopItems`
+Date: Tue, 01 Oct 2024 21:18:04 +0000
+Message-ID: <345778.patch.b6411eb1fe18@nixpkgs.nixlore.dev>
 In-Reply-To: <345778@nixpkgs.nixlore.dev>
 References: <345778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345778/commits/9f4fda9f6e25dcee5a9a8c026d22b01ebdd24b60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345778/commits/b6411eb1fe18418e21fb107593e8635828919e35
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/vintagestory/default.nix | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+ pkgs/tools/misc/gaphor/default.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/games/vintagestory/default.nix b/pkgs/games/vintagestory/default.nix
-index b32417d7754b..1c5c17189511 100644
---- a/pkgs/games/vintagestory/default.nix
-+++ b/pkgs/games/vintagestory/default.nix
-@@ -48,14 +48,16 @@ stdenv.mkDerivation rec {
-     libXi
-   ]));
+diff --git a/pkgs/tools/misc/gaphor/default.nix b/pkgs/tools/misc/gaphor/default.nix
+index 3079a620df45..5f173a945af3 100644
+--- a/pkgs/tools/misc/gaphor/default.nix
++++ b/pkgs/tools/misc/gaphor/default.nix
+@@ -51,13 +51,15 @@ buildPythonApplication rec {
+     tinycss2
+   ];
  
 -  desktopItems = makeDesktopItem {
--    name = "vintagestory";
--    desktopName = "Vintage Story";
--    exec = "vintagestory";
--    icon = "vintagestory";
--    comment = "Innovate and explore in a sandbox world";
--    categories = [ "Game" ];
+-    name = pname;
+-    exec = "gaphor";
+-    icon = "gaphor";
+-    comment = meta.description;
+-    desktopName = "Gaphor";
 -  };
 +  desktopItems = [
 +    (makeDesktopItem {
-+      name = "vintagestory";
-+      desktopName = "Vintage Story";
-+      exec = "vintagestory";
-+      icon = "vintagestory";
-+      comment = "Innovate and explore in a sandbox world";
-+      categories = [ "Game" ];
++      name = pname;
++      exec = "gaphor";
++      icon = "gaphor";
++      comment = meta.description;
++      desktopName = "Gaphor";
 +    })
 +  ];
  
-   installPhase = ''
-     runHook preInstall
+   # Disable automatic wrapGAppsHook3 to prevent double wrapping
+   dontWrapGApps = true;

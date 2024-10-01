@@ -1,16 +1,15 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: "eliasp" <eliasp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Yandex updated stable and beta packages
-Date: Tue, 01 Oct 2024 09:44:17 +0000
-Message-ID: <345218.c2385315994@nixpkgs.nixlore.dev>
-In-Reply-To: <345218@nixpkgs.nixlore.dev>
-References: <345218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libbde: refactor
+Date: Tue, 01 Oct 2024 09:44:20 +0000
+Message-ID: <345282.r2339693252@nixpkgs.nixlore.dev>
+In-Reply-To: <345282@nixpkgs.nixlore.dev>
+References: <345282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345218#issuecomment-2385315994
-X-GitHub-Login: Steinhagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345282#pullrequestreview-2339693252
+X-GitHub-Login: eliasp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR title (as well as the commit title) should be formatted like this:
-yandex-browser: 24.7.1.1120-1 -> 24.7.3.1253-1
+Why is `pkgs/development/libraries/libbde/default.nix` still there when it should've been moved to `by-name`?

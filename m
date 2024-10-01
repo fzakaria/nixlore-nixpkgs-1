@@ -1,17 +1,15 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jbigkit: add Archlinux patches, build shared object, set broken on Darwin
-Date: Tue, 01 Oct 2024 19:36:23 +0000
-Message-ID: <345659.r2341246645@nixpkgs.nixlore.dev>
-In-Reply-To: <345659@nixpkgs.nixlore.dev>
-References: <345659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.154.3 -> 0.154.4
+Date: Tue, 01 Oct 2024 19:37:05 +0000
+Message-ID: <345728.merged.1727811425@nixpkgs.nixlore.dev>
+In-Reply-To: <345728@nixpkgs.nixlore.dev>
+References: <345728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345659#pullrequestreview-2341246645
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345728
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nim65s <nim65s@users.noreply.github.com>
+Merged into master as b461e407bd63dbfd91c133b7474d48aa7b341149.

@@ -1,15 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.speechbrain: update hash
-Date: Tue, 01 Oct 2024 14:15:11 +0000
-Message-ID: <345684.merged.1727792111@nixpkgs.nixlore.dev>
-In-Reply-To: <345684@nixpkgs.nixlore.dev>
-References: <345684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gbenchmark: 1.8.5 -> 1.9.0, disable `-Werror`, tweaks
+Date: Tue, 01 Oct 2024 14:20:58 +0000
+Message-ID: <345705.rc1782958945@nixpkgs.nixlore.dev>
+In-Reply-To: <345705.rc1782940478@nixpkgs.nixlore.dev>
+References: <345705@nixpkgs.nixlore.dev> <345705.rc1782940478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345684
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345705#discussion_r1782958945
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 962da5b6c5f0f587a58f2c34b6b50ba0e8f0e18b.
+> diff --git a/pkgs/development/libraries/gbenchmark/default.nix b/pkgs/development/libraries/gbenchmark/default.nix
+> @@ -2,32 +2,40 @@
+> [...]
+> -    chmod -R u+w googletest
+> -
+> -    # https://github.com/google/benchmark/issues/1396
+> -    substituteInPlace cmake/benchmark.pc.in \
+> -      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
+> -      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
+> -  '';
+> +    cp -r --no-preserve=mode ${gtest.src} googletest
+
+Good point. Dropped that commit.

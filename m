@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Excessive CPU/Memory utilization evaluating cross-compiled packages causing OOMs during evaluation
-Date: Mon, 30 Sep 2024 16:35:01 +0000
-Message-ID: <338231.c2383673647@nixpkgs.nixlore.dev>
-In-Reply-To: <338231@nixpkgs.nixlore.dev>
-References: <338231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cups vm tests: fix race condition, add more tests
+Date: Tue, 01 Oct 2024 19:17:21 +0000
+Message-ID: <338193.c2386772450@nixpkgs.nixlore.dev>
+In-Reply-To: <338193@nixpkgs.nixlore.dev>
+References: <338193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338231#issuecomment-2383673647
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338193#issuecomment-2386772450
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But doesn't that break cross?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-If the interpreter is overridden, yes. But normally that's not the case?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4628

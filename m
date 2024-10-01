@@ -1,17 +1,15 @@
-From: "matthiasdotsh" <matthiasdotsh@users.noreply.github.com>
+From: "kradalby" <kradalby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] waydroid: 1.4.2 -> 1.4.3; add update script, move to by-name, format, and other cleanup
-Date: Tue, 01 Oct 2024 09:13:46 +0000
-Message-ID: <339882.c2385244192@nixpkgs.nixlore.dev>
-In-Reply-To: <339882@nixpkgs.nixlore.dev>
-References: <339882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] headscale (module and package): 0.22.3 -> 0.23.0
+Date: Tue, 01 Oct 2024 10:04:20 +0000
+Message-ID: <340054.c2385362351@nixpkgs.nixlore.dev>
+In-Reply-To: <340054@nixpkgs.nixlore.dev>
+References: <340054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339882#issuecomment-2385244192
-X-GitHub-Login: matthiasdotsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340054#issuecomment-2385362351
+X-GitHub-Login: kradalby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any reason, why this PR was closed?
-
-Would be very nice to have waydroid 1.4.3 in nixpkgs to get [this](https://github.com/waydroid/waydroid/issues/1191) fixed.
+Any other things to sort before merging? Not sure who has the power to merge either.

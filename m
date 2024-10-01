@@ -1,15 +1,39 @@
-From: "i-am-logger" <i-am-logger@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] [release-24.05] Firefox: 130.0 -> 130.0.1 (#342421)
-Date: Tue, 01 Oct 2024 03:22:24 +0000
-Message-ID: <345635.patch.e3f90cdb37b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] fedifetcher: 7.0.4 -> 7.0.5
+Date: Tue, 01 Oct 2024 03:22:25 +0000
+Message-ID: <345635.patch.9abb177dc841@nixpkgs.nixlore.dev>
 In-Reply-To: <345635@nixpkgs.nixlore.dev>
 References: <345635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345635/commits/e3f90cdb37b10d9bca626a7c84269862f171e25f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345635/commits/9abb177dc8414fe2d950d5d5659ae0d08a055e89
 X-GitHub-Login: i-am-logger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e3f90cdb37b10d9bca626a7c84269862f171e25f is a merge and has no patch of its own.]
+---
+ pkgs/tools/misc/fedifetcher/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/fedifetcher/default.nix b/pkgs/tools/misc/fedifetcher/default.nix
+index ac34847ab234..70500d6dfc2e 100644
+--- a/pkgs/tools/misc/fedifetcher/default.nix
++++ b/pkgs/tools/misc/fedifetcher/default.nix
+@@ -2,14 +2,14 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "fedifetcher";
+-  version = "7.0.4";
++  version = "7.0.5";
+   format = "other";
+ 
+   src = fetchFromGitHub {
+     owner = "nanos";
+     repo = "FediFetcher";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-19ZpOpvDj2/qMufH2qPPAj8hRPlViSuC64WqJp6+xSk=";
++    hash = "sha256-60TYgvAvdNI9vVK9gy4n2aYukWCp3UP+8FTywKb07bI=";
+   };
+ 
+   propagatedBuildInputs = with python3.pkgs; [

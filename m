@@ -1,15 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] isync: 1.4.4 -> 1.5.0
-Date: Tue, 01 Oct 2024 06:41:53 +0000
-Message-ID: <331813.c2384925238@nixpkgs.nixlore.dev>
-In-Reply-To: <331813@nixpkgs.nixlore.dev>
-References: <331813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] earlyoom: use upstream systemd service and add proper test
+Date: Tue, 01 Oct 2024 07:45:17 +0000
+Message-ID: <331580.rc1782272475@nixpkgs.nixlore.dev>
+In-Reply-To: <331580.rc1701019369@nixpkgs.nixlore.dev>
+References: <331580@nixpkgs.nixlore.dev> <331580.rc1701019369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331813#issuecomment-2384925238
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331580#discussion_r1782272475
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Jdogzz, any chance you could do up a PR with the required patches?
+> diff --git a/pkgs/by-name/ea/earlyoom/package.nix b/pkgs/by-name/ea/earlyoom/package.nix
+> @@ -24,22 +23,22 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    installShellFiles
+> -    pandoc
+> -  ];
+> +  nativeBuildInputs = lib.optionals withManpage [ pandoc ];
+>  
+>    makeFlags = [
+>      "VERSION=${finalAttrs.version}"
+> +    "DESTDIR=${placeholder "out"}"
+
+Updated according to the new patch.

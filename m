@@ -1,31 +1,19 @@
-From: "360ied" <19516527+360ied@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] checkpoint
-Date: Tue, 01 Oct 2024 18:46:50 +0000
-Message-ID: <345753.patch.4cd3a1b6845d@nixpkgs.nixlore.dev>
-In-Reply-To: <345753@nixpkgs.nixlore.dev>
-References: <345753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Uppaal: init at 5.0.0
+Date: Tue, 01 Oct 2024 18:48:48 +0000
+Message-ID: <345571.r2341144529@nixpkgs.nixlore.dev>
+In-Reply-To: <345571@nixpkgs.nixlore.dev>
+References: <345571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345753/commits/4cd3a1b6845dbf5e8e2720e4362cb866e761985e
-X-GitHub-Login: 360ied
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345571#pullrequestreview-2341144529
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/classicube/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/games/classicube/default.nix b/pkgs/games/classicube/default.nix
-index cee0656943a5..e17c8bffd336 100644
---- a/pkgs/games/classicube/default.nix
-+++ b/pkgs/games/classicube/default.nix
-@@ -49,7 +49,7 @@ stdenv.mkDerivation rec {
-     ./font-location.patch
-     # For some reason, the Makefile doesn't link
-     # with libcurl and openal when ClassiCube requires them.
--    # ./fix-linking.patch
-+    ./fix-linking.patch
-   ];
- 
-   font_path = "${liberation_ttf}/share/fonts/truetype";
+Program built and displayed fine on my machine. Don't have a license though, so that's about the extent of testing I'm able to do :grin:
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

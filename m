@@ -1,24 +1,17 @@
-From: "i-am-logger" <i-am-logger@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waybar: libcava 0.10.2 -> 0.10.3
-Date: Tue, 01 Oct 2024 21:10:51 +0000
-Message-ID: <345774.c2387083507@nixpkgs.nixlore.dev>
-In-Reply-To: <345774@nixpkgs.nixlore.dev>
-References: <345774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langchain-core: 0.3.0 -> 0.3.7, python3Packages.langchain-community: 0.3.0 -> 0.3.1, python3Packages.langchain: 0.3.0 -> 0.3.1, python3Packages.langchain-openai: 0.2.0 -> 0.2.1
+Date: Tue, 01 Oct 2024 21:15:07 +0000
+Message-ID: <345773.r2341476085@nixpkgs.nixlore.dev>
+In-Reply-To: <345773@nixpkgs.nixlore.dev>
+References: <345773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345774#issuecomment-2387083507
-X-GitHub-Login: i-am-logger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345773#pullrequestreview-2341476085
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Please go to the Nixpkgs root directory, run `nix-shell`, then:
-> > ```
-> > nixfmt 'pkgs/by-name/wa/waybar/package.nix'
-> > ```
-> 
-> Did you do that? :)
+Approved.
 
-yes
-
-![image](https://github.com/user-attachments/assets/7ce3b7b7-3753-4b06-b775-57b311c94e67)
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

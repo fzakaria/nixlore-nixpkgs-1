@@ -1,205 +1,53 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lowdown: 1.1.0 -> 1.1.2
-Date: Tue, 01 Oct 2024 02:28:56 +0000
-Message-ID: <344532.c2384656796@nixpkgs.nixlore.dev>
+Date: Tue, 01 Oct 2024 04:24:03 +0000
+Message-ID: <344532.c2384757919@nixpkgs.nixlore.dev>
 In-Reply-To: <344532@nixpkgs.nixlore.dev>
 References: <344532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344532#issuecomment-2384656796
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344532#issuecomment-2384757919
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 344532` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I tried to build this package again, but nix shows the following error. Is my local environment causing this?
 
-  1 package blacklisted:
-
-- nixos-install-tools
-
-  183 packages built:
-
-- appvm
-- attic-client
-- attic-server
-- bundix
-- cabal2nix
-- cached-nix-shell
-- cachix (cachix.bin ,cachix.doc)
-- certspotter
-- clightning
-- colmena
-- common-updater-scripts
-- crate2nix
-- crystal2nix
-- devenv
-- disko
-- dub-to-nix
-- dydisnix
-- fusionInventory
-- harmonia
-- hci
-- hercules-ci-agent
-- home-manager
-- hydra
-- libnixxml
-- lix
-- lix.debug
-- lix.dev
-- lix.devdoc
-- lix.doc
-- lix.man
-- lixStatic
-- lixStatic.dev
-- lixVersions.lix_2_90
-- lixVersions.lix_2_90.debug
-- lixVersions.lix_2_90.dev
-- lixVersions.lix_2_90.devdoc
-- lixVersions.lix_2_90.doc
-- lixVersions.lix_2_90.man
-- lowdown
-- lowdown.dev
-- lowdown.lib
-- lowdown.man
-- lua51Packages.luarocks-nix
-- lua52Packages.luarocks-nix
-- lua53Packages.luarocks-nix
-- lua54Packages.luarocks-nix
-- luajitPackages.luarocks-nix
-- luarocks-packages-updater
-- luarocks-packages-updater.dist
-- nil
-- nim_lk
-- niv (niv.bin ,niv.data)
-- nix (nixVersions.nix_2_18)
-- nix-binary-cache
-- nix-bundle
-- nix-direnv
-- nix-du
-- nix-eval-jobs
-- nix-fast-build
-- nix-fast-build.dist
-- nix-index
-- nix-init
-- nix-inspect
-- nix-pin
-- nix-plugin-pijul
-- nix-plugins
-- nix-prefetch
-- nix-prefetch-bzr
-- nix-prefetch-cvs
-- nix-prefetch-docker
-- nix-prefetch-git
-- nix-prefetch-hg
-- nix-prefetch-scripts
-- nix-prefetch-svn
-- nix-required-mounts
-- nix-required-mounts.dist
-- nix-serve
-- nix-serve-ng
-- nix-template
-- nix-unit
-- nix-update
-- nix-update-source
-- nix-update-source.dist
-- nix-update.dist
-- nix-visualize
-- nix-visualize.dist
-- nix-web
-- nix.debug (nixVersions.nix_2_18.debug)
-- nix.dev (nixVersions.nix_2_18.dev)
-- nix.doc (nixVersions.nix_2_18.doc)
-- nix.man (nixVersions.nix_2_18.man)
-- nixStatic
-- nixStatic.dev
-- nixStatic.doc
-- nixStatic.man
-- nixVersions.git
-- nixVersions.git.debug
-- nixVersions.git.dev
-- nixVersions.git.doc
-- nixVersions.git.man
-- nixVersions.latest
-- nixVersions.latest.debug
-- nixVersions.latest.dev
-- nixVersions.latest.doc
-- nixVersions.latest.man
-- nixVersions.minimum
-- nixVersions.minimum.debug
-- nixVersions.minimum.dev
-- nixVersions.minimum.doc
-- nixVersions.minimum.man
-- nixVersions.nix_2_19
-- nixVersions.nix_2_19.debug
-- nixVersions.nix_2_19.dev
-- nixVersions.nix_2_19.doc
-- nixVersions.nix_2_19.man
-- nixVersions.nix_2_20
-- nixVersions.nix_2_20.debug
-- nixVersions.nix_2_20.dev
-- nixVersions.nix_2_20.doc
-- nixVersions.nix_2_20.man
-- nixVersions.nix_2_21
-- nixVersions.nix_2_21.debug
-- nixVersions.nix_2_21.dev
-- nixVersions.nix_2_21.doc
-- nixVersions.nix_2_21.man
-- nixVersions.nix_2_22
-- nixVersions.nix_2_22.debug
-- nixVersions.nix_2_22.dev
-- nixVersions.nix_2_22.doc
-- nixVersions.nix_2_22.man
-- nixVersions.nix_2_23
-- nixVersions.nix_2_23.debug
-- nixVersions.nix_2_23.dev
-- nixVersions.nix_2_23.doc
-- nixVersions.nix_2_23.man
-- nixci
-- nixd
-- nixos-anywhere
-- nixos-generators
-- nixos-install
-- nixos-option
-- nixos-rebuild
-- nixos-shell
-- nixpkgs-hammering
-- nixpkgs-manual
-- nixpkgs-review
-- nixpkgs-review.dist
-- nixt
-- nixt.dev
-- nixtract
-- node2nix
-- npins
-- nuget-to-nix
-- nurl
-- nvfetcher
-- outline
-- prefetch-yarn-deps
-- python311Packages.nix-kernel
-- python311Packages.nix-kernel.dist
-- python311Packages.nixpkgs
-- python311Packages.nixpkgs.dist
-- python311Packages.pythonix
-- python312Packages.nix-kernel
-- python312Packages.nix-kernel.dist
-- python312Packages.nixpkgs
-- python312Packages.nixpkgs.dist
-- python312Packages.pythonix
-- sbomnix
-- sbomnix.dist
-- sonarr
-- swiftPackages.swiftpm2nix
-- terranix
-- typescript-language-server
-- update-nix-fetchgit
-- update-python-libraries
-- vimPluginsUpdater
-- vulnix
-- vulnix.dist
-- vulnix.doc
-- vulnix.man
-- wp4nix
-- yarn2nix
-- zon2nix
+```
+❯ nixpkgs-review pr 344532                                                                                                                                                                    [332/1932]
+$ git -c fetch.prune=false fetch --no-tags --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0 pull/344532/head:refs/nixpkgs-review/1
+remote: Enumerating objects: 5042, done.
+remote: Counting objects: 100% (3607/3607), done.
+remote: Compressing objects: 100% (1135/1135), done.
+remote: Total 5042 (delta 2902), reused 2909 (delta 2397), pack-reused 1435 (from 1)
+Receiving objects: 100% (5042/5042), 3.55 MiB | 8.64 MiB/s, done.
+Resolving deltas: 100% (2985/2985), completed with 870 local objects.
+From https://github.com/NixOS/nixpkgs
+   6710d0dd013f..b2dd9cd1e1b7  master                -> refs/nixpkgs-review/0
+ + bb89119ec78a...1c9f2c6f473f refs/pull/344532/head -> refs/nixpkgs-review/1  (forced update)
+$ git worktree add /Users/momeemt/.cache/nixpkgs-review/pr-344532-1/nixpkgs b2dd9cd1e1b7cafb7d380ed9357e005ae1773f6c
+Preparing worktree (detached HEAD b2dd9cd1e1b7)
+Updating files: 100% (43493/43493), done.
+HEAD is now at b2dd9cd1e1b7 mpv: fix build on darwin (#345600)
+$ git merge --no-commit --no-ff 1c9f2c6f473f637518e521c9de7c9abf39e1a03f
+Automatic merge went well; stopped before committing as requested
+$ nix build --file /nix/store/dz06k69xdrhw0cgm7a9irmg27sva0v79-nixpkgs-review-2.10.5/lib/python3.12/site-packages/nixpkgs_review/nix/review-shell.nix --nix-path 'nixpkgs=/Users/momeemt/.cache/nixpkgs-review/pr-3445
+32-1/nixpkgs nixpkgs-overlays=/var/folders/09/9ttjqns51hx4cl_3c96llt_r0000gp/T/tmp3hlbp1er' --extra-experimental-features 'nix-command no-url-literals' --no-link --keep-going --no-allow-import-from-derivation --arg
+str system aarch64-darwin --argstr nixpkgs-path /Users/momeemt/.cache/nixpkgs-review/pr-344532-1/nixpkgs --argstr nixpkgs-config-path /var/folders/09/9ttjqns51hx4cl_3c96llt_r0000gp/T/tmprtf_5hv7.nix --argstr attrs-
+path /Users/momeemt/.cache/nixpkgs-review/pr-344532-1/attrs.nix
+error: builder for '/nix/store/wai9gb2y8cazmzd6gx3pl70rbvkpl3ys-lowdown-1.1.2.drv' failed with exit code 1;
+       last 10 log lines:
+       > install -m 0444 liblowdown.so.1 /nix/store/rky9sfqpkcim4qrqwm4vb8paii9ddyyn-lowdown-1.1.2-lib/lib
+       > ( cd /nix/store/rky9sfqpkcim4qrqwm4vb8paii9ddyyn-lowdown-1.1.2-lib/lib && ln -sf liblowdown.so.1 liblowdown.so )
+       > Running phase: fixupPhase
+       > Moving /nix/store/rky9sfqpkcim4qrqwm4vb8paii9ddyyn-lowdown-1.1.2-lib/lib/pkgconfig to /nix/store/v6y2xlz0vck20bcglaxv3s6zzykfjp68-lowdown-1.1.2-dev/lib/pkgconfig
+       > Patching '/nix/store/v6y2xlz0vck20bcglaxv3s6zzykfjp68-lowdown-1.1.2-dev/lib/pkgconfig/lowdown.pc' includedir to output /nix/store/v6y2xlz0vck20bcglaxv3s6zzykfjp68-lowdown-1.1.2-dev
+       > checking for references to /private/tmp/nix-build-lowdown-1.1.2.drv-0/ in /nix/store/hx19ngh6z3ds3wxrnr6x92ynx4a3blr9-lowdown-1.1.2...
+       > patching script interpreter paths in /nix/store/hx19ngh6z3ds3wxrnr6x92ynx4a3blr9-lowdown-1.1.2
+       > stripping (with command strip and flags -S) in  /nix/store/hx19ngh6z3ds3wxrnr6x92ynx4a3blr9-lowdown-1.1.2/bin
+       > /nix/store/rky9sfqpkcim4qrqwm4vb8paii9ddyyn-lowdown-1.1.2-lib/lib/liblowdown.1.dylib: fixing dylib
+       > error: install_name_tool: changing install names or rpaths can't be redone for: /nix/store/rky9sfqpkcim4qrqwm4vb8paii9ddyyn-lowdown-1.1.2-lib/lib/liblowdown.1.dylib (for architecture arm64) because larger
+updated load commands do not fit (the program must be relinked, and you may need to use -headerpad or -headerpad_max_install_names)
+       For full logs, run 'nix-store -l /nix/store/wai9gb2y8cazmzd6gx3pl70rbvkpl3ys-lowdown-1.1.2.drv'.
+```

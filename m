@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sing-box: test distribution specific features
-Date: Tue, 01 Oct 2024 17:24:57 +0000
-Message-ID: <343641.c2386566388@nixpkgs.nixlore.dev>
-In-Reply-To: <343641@nixpkgs.nixlore.dev>
-References: <343641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatpak: Don't propagate $TZDIR into sandbox
+Date: Tue, 01 Oct 2024 17:32:32 +0000
+Message-ID: <343704.merged.1727803952@nixpkgs.nixlore.dev>
+In-Reply-To: <343704@nixpkgs.nixlore.dev>
+References: <343704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343641#issuecomment-2386566388
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343704
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test sing-box
+Merged into master as 0da9641c505a5b8559696789d2d494caaffb9d38.

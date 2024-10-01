@@ -1,17 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rio: Restrict test execution inside nixosTests for Linux devices
-Date: Tue, 01 Oct 2024 21:19:12 +0000
-Message-ID: <345722.c2387095340@nixpkgs.nixlore.dev>
-In-Reply-To: <345722@nixpkgs.nixlore.dev>
-References: <345722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gimoji: 1.1.0 -> 1.1.1
+Date: Tue, 01 Oct 2024 21:19:14 +0000
+Message-ID: <345765.merged.1727817554@nixpkgs.nixlore.dev>
+In-Reply-To: <345765@nixpkgs.nixlore.dev>
+References: <345765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345722#issuecomment-2387095340
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345765
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This would be for sure the best solution, however I don't have access for the Darwin. So, I believe that someone using this operating system will need to work on that.
-
-Meanwhile, I think that this should not forbid the value of this pull request, as this solves a real problem and other derivations do the same already.
+Merged into master as 06f6b50f170f1c11ef1c9bcd743b078c5b845001.

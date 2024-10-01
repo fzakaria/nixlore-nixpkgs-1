@@ -1,15 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] luaPackages, vimPlugins: update on 2024-09-30
-Date: Tue, 01 Oct 2024 15:08:31 +0000
-Message-ID: <345555.merged.1727795311@nixpkgs.nixlore.dev>
-In-Reply-To: <345555@nixpkgs.nixlore.dev>
-References: <345555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brasero: rename brasero-original to brasero-unwrapped; rhythmbox: use brasero-unwrapped instead of brasero
+Date: Tue, 01 Oct 2024 15:51:30 +0000
+Message-ID: <345381.rc1783115059@nixpkgs.nixlore.dev>
+In-Reply-To: <345381.rc1782356815@nixpkgs.nixlore.dev>
+References: <345381@nixpkgs.nixlore.dev> <345381.rc1782356815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345555
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345381#discussion_r1783115059
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e277415cfed1a4c5bd96183e8ba51c60f046fe22.
+> diff --git a/pkgs/tools/cd-dvd/brasero/wrapper.nix b/pkgs/tools/cd-dvd/brasero/wrapper.nix
+> @@ -14,5 +14,8 @@ in symlinkJoin {
+>        --prefix LD_PRELOAD : ${lib.makeLibraryPath [ libdvdcss ]}/libdvdcss.so
+>    '';
+>  
+> -  inherit (brasero-original) meta;
+> +  meta = brasero-unwrapped.meta // {
+> +    # - cdrtools is non-redistributable when mixed with GPL code
+
+Dropped this commit

@@ -1,13 +1,13 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] voicevox: init at 0.20.0
-Date: Tue, 01 Oct 2024 04:01:19 +0000
-Message-ID: <319403.rc1782079982@nixpkgs.nixlore.dev>
+Date: Tue, 01 Oct 2024 16:54:03 +0000
+Message-ID: <319403.rc1783197789@nixpkgs.nixlore.dev>
 In-Reply-To: <319403.rc1781861459@nixpkgs.nixlore.dev>
 References: <319403@nixpkgs.nixlore.dev> <319403.rc1781861459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319403#discussion_r1782079982
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319403#discussion_r1783197789
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # this patch makes the package installable via poetry-core
 > +    (replaceVars ./make-installable.patch {
 
-@version@ is the var
-.
-I only supply it for correctness's sake, but it's not strictly required. (It's not used anywhere in the app, so I could just set it to a dummy value)
+Ah, right. Thank you.

@@ -1,27 +1,26 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gbenchmark: 1.8.5 -> 1.9.0, disable `-Werror`, tweaks
-Date: Tue, 01 Oct 2024 15:29:02 +0000
-Message-ID: <345705.rc1783083100@nixpkgs.nixlore.dev>
-In-Reply-To: <345705.rc1782970080@nixpkgs.nixlore.dev>
-References: <345705@nixpkgs.nixlore.dev> <345705.rc1782970080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] mongodb: mongodb-5_0 -> mongodb-7_0; mongodb-5_0: drop; unifi: unifi7 -> unifi8; unifi{7,-video}: drop
+Date: Tue, 01 Oct 2024 15:30:33 +0000
+Message-ID: <345625.c2386336101@nixpkgs.nixlore.dev>
+In-Reply-To: <345625@nixpkgs.nixlore.dev>
+References: <345625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345705#discussion_r1783083100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345625#issuecomment-2386336101
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gbenchmark/default.nix b/pkgs/development/libraries/gbenchmark/default.nix
-> @@ -2,31 +2,40 @@
-> [...]
-> +    # reason, going through even when C++14 was being used and
-> +    # breaking the build on Darwin by triggering warnings about using
-> +    # C++17 features.
-> +    #
-> +    # This might be a problem with our Clang, as it does not reproduce
-> +    # with Xcode, but since `-Werror` is painful for us anyway and
-> +    # upstream exposes a CMake flag to turn it off, we just use that.
-> +    (lib.cmakeBool "BENCHMARK_ENABLE_WERROR" false)
+`unifi7` was marked as vulnerable anyway, so I’ve dropped it.
 
-Bit late now, sadly :( but if you want me to send a PR dropping the comment I can.
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 tests built:
+
+- nixosTests.mongodb
+- nixosTests.unifi.unifi8
+
+  1 package built:
+
+- mongodb

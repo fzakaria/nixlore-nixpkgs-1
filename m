@@ -1,47 +1,102 @@
-From: "Jdogzz" <Jdogzz@users.noreply.github.com>
+From: "flakeuser" <jerzor@pacbell.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] isync: add post-1.5.0 commits
-Date: Tue, 01 Oct 2024 14:28:20 +0000
-Message-ID: <345713@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] isync: add post-1.5.0 commits and build from git
+Date: Tue, 01 Oct 2024 14:28:21 +0000
+Message-ID: <345713.patch.787e3e6fdbae@nixpkgs.nixlore.dev>
+In-Reply-To: <345713@nixpkgs.nixlore.dev>
+References: <345713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345713/commits/787e3e6fdbae411e40cb4c6b852faf488eb0006e
 X-GitHub-Login: Jdogzz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds post-1.5.0 commits to fix breaking changes. See for example: https://bugzilla.redhat.com/show_bug.cgi?id=2314719
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/isync/default.nix | 62 +++++++++++++++++++------
+ 1 file changed, 47 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/345713
-base-commit: b293f6561ea74ccd9ddafe49f8227caf5b85f720
+diff --git a/pkgs/tools/networking/isync/default.nix b/pkgs/tools/networking/isync/default.nix
+index 280be724a8aa..14d57703a320 100644
+--- a/pkgs/tools/networking/isync/default.nix
++++ b/pkgs/tools/networking/isync/default.nix
+@@ -1,32 +1,64 @@
+-{ lib, stdenv, fetchurl, pkg-config, perl
+-, openssl, db, cyrus_sasl, zlib
+-, Security
+-# Disabled by default as XOAUTH2 is an "OBSOLETE" SASL mechanism and this relies
+-# on a package that isn't really maintained anymore:
+-, withCyrusSaslXoauth2 ? false, cyrus-sasl-xoauth2, makeWrapper
++{
++  lib,
++  stdenv,
++  fetchgit,
++  pkg-config,
++  perl,
++  openssl,
++  db,
++  cyrus_sasl,
++  zlib,
++  perl538Packages,
++  autoreconfHook,
++  Security,
++  # Disabled by default as XOAUTH2 is an "OBSOLETE" SASL mechanism and this relies
++  # on a package that isn't really maintained anymore:
++  withCyrusSaslXoauth2 ? false,
++  cyrus-sasl-xoauth2,
++  makeWrapper,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "isync";
+-  version = "1.5.0";
++  version = "1.5.0-unstable-2024-09-29";
+ 
+-  src = fetchurl {
+-    url = "mirror://sourceforge/isync/isync-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-oMgeEJOHvyedoWFFMQM5nneUav7PXFH5QTxedzVX940=";
++  src = fetchgit {
++    url = "https://git.code.sf.net/p/isync/isync";
++    rev = "3c4b5f1c83a568f18c14c93aab95c9a853edfd15";
++    hash = "sha256-MRjWr88sxd3C+YTMCqEymxmLj5h+uJKh9mcG+aEqf64=";
+   };
+ 
+   # Fixes "Fatal: buffer too small" error
+   # see https://sourceforge.net/p/isync/mailman/isync-devel/thread/87fsevvebj.fsf%40steelpick.2x.cz/
+   env.NIX_CFLAGS_COMPILE = "-DQPRINTF_BUFF=4000";
+ 
+-  nativeBuildInputs = [ pkg-config perl ]
+-    ++ lib.optionals withCyrusSaslXoauth2 [ makeWrapper ];
+-  buildInputs = [ openssl db cyrus_sasl zlib ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [ Security ];
++  autoreconfPhase = ''
++    echo "1.5.0-3c4b5" > VERSION
++    echo "See https://sourceforge.net/p/isync/isync/ci/3c4b5f1c83a568f18c14c93aab95c9a853edfd15/log/?path=" > ChangeLog
++    ./autogen.sh
++  '';
++
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++    perl
++  ] ++ lib.optionals withCyrusSaslXoauth2 [ makeWrapper ];
++  buildInputs = [
++    perl538Packages.TimeDate
++    openssl
++    db
++    cyrus_sasl
++    zlib
++  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ Security ];
+ 
+   postInstall = lib.optionalString withCyrusSaslXoauth2 ''
+     wrapProgram "$out/bin/mbsync" \
+-        --prefix SASL_PATH : "${lib.makeSearchPath "lib/sasl2" [ cyrus-sasl-xoauth2 cyrus_sasl.out ]}"
++        --prefix SASL_PATH : "${
++          lib.makeSearchPath "lib/sasl2" [
++            cyrus-sasl-xoauth2
++            cyrus_sasl.out
++          ]
++        }"
+   '';
+ 
+   meta = with lib; {

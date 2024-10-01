@@ -1,27 +1,27 @@
-From: "mgttlinger" <mgttlinger@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oink-solver: init at 1.0.0
-Date: Tue, 01 Oct 2024 14:04:47 +0000
-Message-ID: <345703.rc1782931987@nixpkgs.nixlore.dev>
-In-Reply-To: <345703.rc1782899604@nixpkgs.nixlore.dev>
-References: <345703@nixpkgs.nixlore.dev> <345703.rc1782899604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gbenchmark: 1.8.5 -> 1.9.0, disable `-Werror`, tweaks
+Date: Tue, 01 Oct 2024 14:09:58 +0000
+Message-ID: <345705.rc1782940478@nixpkgs.nixlore.dev>
+In-Reply-To: <345705.patch.2a9be238cf0c@nixpkgs.nixlore.dev>
+References: <345705@nixpkgs.nixlore.dev> <345705.patch.2a9be238cf0c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345703#discussion_r1782931987
-X-GitHub-Login: mgttlinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345705#discussion_r1782940478
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/oi/oink-solver/package.nix b/pkgs/by-name/oi/oink-solver/package.nix
-> @@ -0,0 +1,49 @@
+> diff --git a/pkgs/development/libraries/gbenchmark/default.nix b/pkgs/development/libraries/gbenchmark/default.nix
+> @@ -2,32 +2,40 @@
 > [...]
-> +
-> +  postInstall = lib.optional build-extra-tools ''
-> +    install -m755 {nudge,dotty,verify,simple,rngame,stgame,counter_rr,counter_dp,counter_m,counter_core,counter_rob,counter_symsi,counter_ortl,counter_qpt,tc,tc+} $out/bin/
-> +  '';
-> +
-> +  cmakeFlags = [
-> +    ''-DOINK_BUILD_EXTRA_TOOLS=${if build-extra-tools then "ON" else "OFF"}''
-> +    ''-DOINK_BUILD_TESTS=${if doCheck then "ON" else "OFF"}''
+> -    chmod -R u+w googletest
+> -
+> -    # https://github.com/google/benchmark/issues/1396
+> -    substituteInPlace cmake/benchmark.pc.in \
+> -      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
+> -      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
+> -  '';
+> +    cp -r --no-preserve=mode ${gtest.src} googletest
 
-Oh right. Fixed. Thanks!
+--no-preserve=mode is not generally a good idea for source files, because it clears the executable bit on scripts.

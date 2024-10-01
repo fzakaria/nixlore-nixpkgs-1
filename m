@@ -1,45 +1,66 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.tensorflow: use tensorflow-bin by default
-Date: Tue, 01 Oct 2024 07:31:21 +0000
-Message-ID: <345658.patch.fb13561ac916@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.tf-keras: clean derivation
+Date: Tue, 01 Oct 2024 07:31:22 +0000
+Message-ID: <345658.patch.804211c4c43e@nixpkgs.nixlore.dev>
 In-Reply-To: <345658@nixpkgs.nixlore.dev>
 References: <345658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345658/commits/fb13561ac91671eb10016aa97a3c5762aeeab615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345658/commits/804211c4c43ee5da01af307d9cf503d2f95f290a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix    | 2 +-
- pkgs/top-level/python-packages.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/tf-keras/default.nix        | 18 ++++++------------
+ 1 file changed, 6 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fcd1dcbfb404..a8dc453f27df 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4098,7 +4098,7 @@ with pkgs;
+diff --git a/pkgs/development/python-modules/tf-keras/default.nix b/pkgs/development/python-modules/tf-keras/default.nix
+index c6d9e0c6fdb4..1664a05c2914 100644
+--- a/pkgs/development/python-modules/tf-keras/default.nix
++++ b/pkgs/development/python-modules/tf-keras/default.nix
+@@ -1,12 +1,16 @@
+ {
+   lib,
+   buildPythonPackage,
+-  pythonOlder,
+   fetchPypi,
++
++  # build-system
+   setuptools,
+-  wheel,
++
++  # dependencies
+   numpy,
+   tensorflow,
++
++  # tests
+   pytestCheckHook,
+ }:
  
-   tensor = libsForQt5.callPackage ../applications/networking/instant-messengers/tensor { };
+@@ -15,24 +19,14 @@ buildPythonPackage rec {
+   version = "2.17.0";
+   pyproject = true;
  
--  libtensorflow = python3.pkgs.tensorflow.libtensorflow;
-+  libtensorflow = python3.pkgs.tensorflow-build.libtensorflow;
+-  disabled = pythonOlder "3.9";
+-
+   src = fetchPypi {
+     pname = "tf_keras";
+     inherit version;
+     hash = "sha256-/al8GNow2g9ypafoDz7uNDsJ9MIG2tbFfJRPss0YVg4=";
+   };
  
-   libtorch-bin = callPackage ../development/libraries/science/math/libtorch/bin.nix { };
+-  nativeBuildInputs = [
+-  ];
+-
+-  pythonRelaxDeps = [
+-    "tensorflow"
+-  ];
+-
+   build-system = [
+     setuptools
+-    wheel
+   ];
  
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e26247c259f2..152dc8184a51 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15399,7 +15399,7 @@ self: super: with self; {
- 
-   tensorflow-probability = callPackage ../development/python-modules/tensorflow-probability { };
- 
--  tensorflow = self.tensorflow-build;
-+  tensorflow = self.tensorflow-bin;
- 
-   tensorflowWithCuda = self.tensorflow.override {
-     cudaSupport = true;
+   dependencies = [

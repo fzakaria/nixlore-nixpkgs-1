@@ -1,38 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kernald" <Kernald@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openvswitch: 3.4.0 -> 3.4.1
-Date: Tue, 01 Oct 2024 01:05:01 +0000
-Message-ID: <345621.patch.58627b0c2930@nixpkgs.nixlore.dev>
-In-Reply-To: <345621@nixpkgs.nixlore.dev>
-References: <345621@nixpkgs.nixlore.dev>
+Subject: Package request: darawich
+Date: Tue, 01 Oct 2024 01:13:03 +0000
+Message-ID: <345622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345621/commits/58627b0c2930a3968fc5e702c009e14473e7092f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345622
+X-GitHub-Login: Kernald
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openvswitch/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/by-name/op/openvswitch/package.nix b/pkgs/by-name/op/openvswitch/package.nix
-index e6c891b22674..03bfc4f7a525 100644
---- a/pkgs/by-name/op/openvswitch/package.nix
-+++ b/pkgs/by-name/op/openvswitch/package.nix
-@@ -30,13 +30,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = if withDPDK then "openvswitch-dpdk" else "openvswitch";
--  version = "3.4.0";
-+  version = "3.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "openvswitch";
-     repo = "ovs";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-oe6RnSEaK/mFPzTLfsyyd7wijKbv2/tlNUlXZYrb+ko=";
-+    hash = "sha256-EudcANZ0aUImQ/HWSX1PRklvhP2D5L3ugXaC0GKyF0Q=";
-   };
- 
-   outputs = [
+Darawich is a self-hosted alternative to Google Location History/Maps timeline, supporting multiple data-sources (including OwnTracks, Immich, Google Maps...)
+
+**Metadata**
+
+* homepage URL: https://dawarich.app/
+* source URL: https://github.com/Freika/dawarich
+* license: AGPL 3.0
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/345622

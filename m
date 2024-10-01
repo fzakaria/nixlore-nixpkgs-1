@@ -1,17 +1,23 @@
-From: "MMesch" <MMesch@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openshot-qt does not start: ModuleNotFoundError: No module named 'openshot'
-Date: Tue, 01 Oct 2024 08:49:28 +0000
-Message-ID: <345314.c2385181788@nixpkgs.nixlore.dev>
-In-Reply-To: <345314@nixpkgs.nixlore.dev>
-References: <345314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/repart-image: pass partition attrs to builder instead of JSON file
+Date: Tue, 01 Oct 2024 08:51:06 +0000
+Message-ID: <345524.rc1782385025@nixpkgs.nixlore.dev>
+In-Reply-To: <345524.patch.93c61c1e58dd@nixpkgs.nixlore.dev>
+References: <345524@nixpkgs.nixlore.dev> <345524.patch.93c61c1e58dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345314#issuecomment-2385181788
-X-GitHub-Login: MMesch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345524#discussion_r1782385025
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@raas . I found a good version in latest stable:
+> diff --git a/nixos/modules/image/repart-verity-store.nix b/nixos/modules/image/repart-verity-store.nix
+> @@ -194,6 +193,24 @@ in
+>                  chmod +w ${config.image.repart.imageFileBasename}.raw
+>                '';
+>  
+> +              # replace "TBD" with the original roothash values
+> +              preInstall = ''
 
-`nix run github:nixos/nixpkgs/nixos-24.05#openshot-qt` << this one works for me. Does it work for you?
+Shouldn't the second derivation already return a repart-output.json that contains the final values?

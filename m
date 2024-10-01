@@ -1,41 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jp-zip-codes: 0-unstable-2024-09-01 -> 0-unstable-2024-10-01
-Date: Tue, 01 Oct 2024 02:29:35 +0000
-Message-ID: <345629.patch.100c948cdd05@nixpkgs.nixlore.dev>
-In-Reply-To: <345629@nixpkgs.nixlore.dev>
-References: <345629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] mongodb: mongodb-5_0 -> mongodb-7_0; mongodb-5_0: drop; unifi: unifi7 -> unifi8; unifi{7,-video}: drop
+Date: Tue, 01 Oct 2024 02:30:45 +0000
+Message-ID: <345625.c2384658392@nixpkgs.nixlore.dev>
+In-Reply-To: <345625@nixpkgs.nixlore.dev>
+References: <345625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345629/commits/100c948cdd053d7ab8e5559ebf9baf80603883e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345625#issuecomment-2384658392
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jp/jp-zip-codes/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+It looks like the `unifi` module still calls for `mongodb-5_0` https://github.com/NixOS/nixpkgs/blob/9682b2197dabc185fcca802ac1ac21136e48fcc2/nixos/modules/services/networking/unifi.nix#L42
 
-diff --git a/pkgs/by-name/jp/jp-zip-codes/package.nix b/pkgs/by-name/jp/jp-zip-codes/package.nix
-index bec361fb6579..adf99b7ab1cd 100644
---- a/pkgs/by-name/jp/jp-zip-codes/package.nix
-+++ b/pkgs/by-name/jp/jp-zip-codes/package.nix
-@@ -7,15 +7,15 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "jp-zip-code";
--  version = "0-unstable-2024-09-01";
-+  version = "0-unstable-2024-10-01";
- 
-   # This package uses a mirror as the source because the
-   # original provider uses the same URL for updated content.
-   src = fetchFromGitHub {
-     owner = "musjj";
-     repo = "jp-zip-codes";
--    rev = "995d7cce9ae68a31efe4b5882137dd67ac26f7ff";
--    hash = "sha256-VnzczwIbYPUpWpWLMm2TYGqiDxzZaDDKs7xh4F3xA0E=";
-+    rev = "94ddc993224a6e2c65480f9109564f7f68125665";
-+    hash = "sha256-/2f/HXxrxKc6dv5E67S59xIpdJUkh0fX0lyTuo2y1N4=";
-   };
- 
-   installPhase = ''
+It does seem like controller > 8.1 [supports 7 though](https://community.ui.com/releases/UniFi-Network-Application-8-1-113/af46fd38-8afe-4cef-8de1-89636b02b52c).

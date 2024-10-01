@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oh-my-zsh: 2024-09-22 -> 2024-10-01
-Date: Tue, 01 Oct 2024 15:57:59 +0000
-Message-ID: <345721.patch.c3406f56f597@nixpkgs.nixlore.dev>
-In-Reply-To: <345721@nixpkgs.nixlore.dev>
-References: <345721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mpv: fix build on darwin
+Date: Tue, 01 Oct 2024 15:58:46 +0000
+Message-ID: <345600.c2386399238@nixpkgs.nixlore.dev>
+In-Reply-To: <345600@nixpkgs.nixlore.dev>
+References: <345600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345721/commits/c3406f56f5978444ae0b31fe45b712eb1ab21294
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345600#issuecomment-2386399238
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/zsh/oh-my-zsh/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> @JohnRTitor In the future, it would be nice to give the package maintainers even 24 hours to respond before you merge.
 
-diff --git a/pkgs/shells/zsh/oh-my-zsh/default.nix b/pkgs/shells/zsh/oh-my-zsh/default.nix
-index cf4337a98fe7..de025a584af3 100644
---- a/pkgs/shells/zsh/oh-my-zsh/default.nix
-+++ b/pkgs/shells/zsh/oh-my-zsh/default.nix
-@@ -5,14 +5,14 @@
- , git, nix, nixfmt-classic, jq, coreutils, gnused, curl, cacert, bash }:
- 
- stdenv.mkDerivation rec {
--  version = "2024-09-22";
-+  version = "2024-10-01";
-   pname = "oh-my-zsh";
- 
-   src = fetchFromGitHub {
-     owner = "ohmyzsh";
-     repo = "ohmyzsh";
--    rev = "f11cc8fea190eb9a1638dc67877436d0b8475ff5";
--    sha256 = "sha256-9rk9iyz7uK1JfNfBq3jxrB3qzdR7xo43899KIivS/Zo=";
-+    rev = "f4423ebd09fbc7670815c3c20cc86c81b7319e5f";
-+    sha256 = "sha256-JlYgWssS1DT1/Jlk6fOZqyEr6ta3ky6tlDqDZbJ1A9k=";
-   };
- 
-   strictDeps = true;
+Thanks I will keep that in my mind, changes looked good and I needed the fix to get merged for darwin, so I merged in haste. Will be more careful in future
+
+(so used to just keeping an eye for linux checks and not looking at darwin checks as they fail often)

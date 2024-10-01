@@ -1,73 +1,55 @@
-From: "dr56ekgbb" <dr56ekgbb@mozmail.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] marble-shell-theme: init at 46.2.3
-Date: Tue, 01 Oct 2024 11:35:03 +0000
-Message-ID: <345689.patch.edab40d27f5a@nixpkgs.nixlore.dev>
-In-Reply-To: <345689@nixpkgs.nixlore.dev>
-References: <345689@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] fluxcd: 2.3.0 -> 2.4.0
+Date: Tue, 01 Oct 2024 11:37:20 +0000
+Message-ID: <345690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345689/commits/edab40d27f5af3d8d48ad8f87343332563d71ea9
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345690
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../by-name/ma/marble-shell-theme/package.nix | 48 +++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/ma/marble-shell-theme/package.nix
+- Release: https://github.com/fluxcd/flux2/releases/tag/v2.4.0
 
-diff --git a/pkgs/by-name/ma/marble-shell-theme/package.nix b/pkgs/by-name/ma/marble-shell-theme/package.nix
-new file mode 100644
-index 000000000000..35374f8c1ee3
---- /dev/null
-+++ b/pkgs/by-name/ma/marble-shell-theme/package.nix
-@@ -0,0 +1,48 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  python3,
-+  colors ? [ "all" ], # Default to install all available colors
-+  additionalInstallationTweaks ? [ ], # Additional installation tweaks
-+}:
-+assert lib.assertMsg (colors != [ ]) "The `colors` list can not be empty";
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "marble-shell-theme";
-+  version = "46.2.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "imarkoff";
-+    repo = "Marble-shell-theme";
-+    rev = "5971b15d8115c60c3a16b1d219ecffd2cfcdb323";
-+    hash = "sha256-TX6BSS29EAi2PjL1fMvEKD12RjB9xrfqPSQsJJrUcJg=";
-+  };
-+
-+  nativeBuildInputs = [ python3 ];
-+
-+  patchPhase = ''
-+    runHook prePatch
-+    substituteInPlace scripts/config.py \
-+      --replace-fail "~/.themes" ".themes"
-+    runHook postPatch
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/share/themes
-+    python install.py ${
-+      lib.escapeShellArgs (map (color: "--${color}") colors)
-+    } ${lib.escapeShellArgs additionalInstallationTweaks}
-+    cp -r .themes/* $out/share/themes/
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Shell theme for GNOME DE";
-+    license = lib.licenses.gpl3Plus;
-+    platforms = lib.platforms.linux;
-+    homepage = "https://github.com/imarkoff/Marble-shell-theme";
-+    changelog = "https://github.com/imarkoff/Marble-shell-theme/releases/tag/${finalAttrs.version}";
-+    maintainers = with lib.maintainers; [ aucub ];
-+  };
-+})
+- Fixes update script
+
+To test update script, delete information:
+
+![image](https://github.com/user-attachments/assets/03dd31fe-bd08-48e9-9af4-692559598c8f)
+
+And execute: `pkgs/by-name/fl/fluxcd/update.sh`
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/345690
+base-commit: f2c1e0c8c6c550d40100469d4bf1c4feb070cba0

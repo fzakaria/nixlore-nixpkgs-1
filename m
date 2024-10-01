@@ -1,15 +1,23 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waveterm: init at 0.8.7
-Date: Tue, 01 Oct 2024 16:44:10 +0000
-Message-ID: <345714.c2386494032@nixpkgs.nixlore.dev>
-In-Reply-To: <345714@nixpkgs.nixlore.dev>
-References: <345714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] inochi-session: 0.8.4 -> 0.8.7, fix aarch64-linux; inochi-creator: 0.8.5 -> 0.8.6
+Date: Tue, 01 Oct 2024 16:44:20 +0000
+Message-ID: <345646.rc1783186261@nixpkgs.nixlore.dev>
+In-Reply-To: <345646.rc1783128465@nixpkgs.nixlore.dev>
+References: <345646@nixpkgs.nixlore.dev> <345646.rc1783128465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345714#issuecomment-2386494032
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345646#discussion_r1783186261
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, `aarch64`/`arm64` could be added as well?
+> diff --git a/pkgs/applications/misc/inochi2d/generic.nix b/pkgs/applications/misc/inochi2d/generic.nix
+> @@ -99,6 +100,7 @@ buildDubPackage (
+>        . gentl.sh
+>  
+>        # Use the fake git to generate version info
+> +      dub build --config=update-version
+>        dub build --skip-registry=all --compiler=ldc2 --build=release --config=meta
+
+Done

@@ -1,12 +1,12 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.botocore: 1.35.29 -> 1.35.30
-Date: Tue, 01 Oct 2024 07:22:21 +0000
-Message-ID: <345657.patch.8a4f00414d49@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.boto3: 1.35.29 -> 1.35.30
+Date: Tue, 01 Oct 2024 07:22:22 +0000
+Message-ID: <345657.patch.acecfb937c61@nixpkgs.nixlore.dev>
 In-Reply-To: <345657@nixpkgs.nixlore.dev>
 References: <345657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345657/commits/8a4f00414d494130fbf37022225bb451008f9a0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345657/commits/acecfb937c6150fd392898ec723e77f76ee9e85c
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,73 +14,80 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/boto/botocore/blob/1.35.30/CHANGELOG.rst
 ---
- .../python-modules/botocore/default.nix       | 31 ++++++++++---------
- 1 file changed, 16 insertions(+), 15 deletions(-)
+ .../python-modules/boto3/default.nix          | 27 ++++++++++---------
+ 1 file changed, 15 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/botocore/default.nix b/pkgs/development/python-modules/botocore/default.nix
-index 974846ebd287..34e6e1a7edc2 100644
---- a/pkgs/development/python-modules/botocore/default.nix
-+++ b/pkgs/development/python-modules/botocore/default.nix
-@@ -3,34 +3,35 @@
-   awscrt,
+diff --git a/pkgs/development/python-modules/boto3/default.nix b/pkgs/development/python-modules/boto3/default.nix
+index 98d8dc30c64f..08c3871a91ea 100644
+--- a/pkgs/development/python-modules/boto3/default.nix
++++ b/pkgs/development/python-modules/boto3/default.nix
+@@ -1,14 +1,19 @@
+ {
+   lib,
+-  botocore,
    buildPythonPackage,
-   fetchPypi,
+   fetchFromGitHub,
 +
 +  # build-system
 +  setuptools,
 +
 +  # dependencies
++  botocore,
    jmespath,
--  jsonschema,
--  pytestCheckHook,
-   python-dateutil,
--  pythonOlder,
--  setuptools,
-   urllib3,
++  s3transfer,
 +
 +  # tests
-+  jsonschema,
-+  pytestCheckHook,
+   pytest-xdist,
+   pytestCheckHook,
+-  pythonOlder,
+-  s3transfer,
+-  setuptools,
  }:
  
  buildPythonPackage rec {
-   pname = "botocore";
--  version = "1.35.29"; # N.B: if you change this, change boto3 and awscli to a matching version
-+  version = "1.35.30"; # N.B: if you change this, change boto3 and awscli to a matching version
+@@ -16,22 +21,20 @@ buildPythonPackage rec {
+   inherit (botocore) version; # N.B: botocore, boto3, awscli needs to be updated in lockstep, bump botocore version for updating these.
    pyproject = true;
  
 -  disabled = pythonOlder "3.8";
 -
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-TtKKsDZ1uwCKKQxFLF3deqpdTj+hkSqtvfkwV+6ENis=";
-+    hash = "sha256-q1NQ6KUOSNNx+i1RfWXCmkDEN4jLmhU4f5PqxaI98P0=";
+   src = fetchFromGitHub {
+     owner = "boto";
+     repo = "boto3";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-4WP5E8LuuxWZi8DK8yOpvyy6isSfB4eFcbctkTEd3As=";
++    hash = "sha256-b08tC8EA6iW0O/7rseD9pTkKh/cJ2fe3xJZkEqxS6VI=";
    };
  
--  pythonRelaxDeps = [ "urllib3" ];
--
 -  nativeBuildInputs = [
 +  build-system = [
      setuptools
    ];
  
+   pythonRelaxDeps = [ "s3transfer" ];
+ 
 -  propagatedBuildInputs = [
 +  dependencies = [
+     botocore
      jmespath
-     python-dateutil
-     urllib3
-@@ -55,11 +56,11 @@ buildPythonPackage rec {
-     crt = [ awscrt ];
+     s3transfer
+@@ -53,16 +56,16 @@ buildPythonPackage rec {
+     crt = [ botocore.optional-dependencies.crt ];
    };
  
 -  meta = with lib; {
 +  meta = {
-     description = "Low-level interface to a growing number of Amazon Web Services";
-     homepage = "https://github.com/boto/botocore";
-     changelog = "https://github.com/boto/botocore/blob/${version}/CHANGELOG.rst";
+     description = "AWS SDK for Python";
+     homepage = "https://github.com/boto/boto3";
+     changelog = "https://github.com/boto/boto3/blob/${version}/CHANGELOG.rst";
 -    license = licenses.asl20;
--    maintainers = with maintainers; [ anthonyroussel ];
 +    license = lib.licenses.asl20;
+     longDescription = ''
+       Boto3 is the Amazon Web Services (AWS) Software Development Kit (SDK) for
+       Python, which allows Python developers to write software that makes use of
+       services like Amazon S3 and Amazon EC2.
+     '';
+-    maintainers = with maintainers; [ anthonyroussel ];
 +    maintainers = with lib.maintainers; [ anthonyroussel ];
    };
  }

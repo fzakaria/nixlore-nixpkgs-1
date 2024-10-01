@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.albumentations: 1.4.16 -> 1.4.17
-Date: Tue, 01 Oct 2024 23:36:40 +0000
-Message-ID: <345801.patch.bc4e633f17fa@nixpkgs.nixlore.dev>
-In-Reply-To: <345801@nixpkgs.nixlore.dev>
-References: <345801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-desktop: 1.11.77 -> 1.11.79
+Date: Tue, 01 Oct 2024 23:37:36 +0000
+Message-ID: <345701.r2341627424@nixpkgs.nixlore.dev>
+In-Reply-To: <345701@nixpkgs.nixlore.dev>
+References: <345701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345801/commits/bc4e633f17fad0bc23c3e620810a3a351f291127
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345701#pullrequestreview-2341627424
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/albumentations/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/albumentations/default.nix b/pkgs/development/python-modules/albumentations/default.nix
-index 4c641ca0aab0..65a26d13baa0 100644
---- a/pkgs/development/python-modules/albumentations/default.nix
-+++ b/pkgs/development/python-modules/albumentations/default.nix
-@@ -30,7 +30,7 @@
- 
- buildPythonPackage rec {
-   pname = "albumentations";
--  version = "1.4.16";
-+  version = "1.4.17";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
-     owner = "albumentations-team";
-     repo = "albumentations";
-     rev = "refs/tags/${version}";
--    hash = "sha256-cfft5RovAJaCNTD9P9KsAJFmdwHwE0gYQ3yd6a3AAMU=";
-+    hash = "sha256-4JOqaSpBXSrAR3qrOeab+PvhXPcoEnblO0n9TSqW0bY=";
-   };
- 
-   pythonRemoveDeps = [ "opencv-python" ];
+Tested basic functionality of `element-web`, and `element-desktop` launches.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

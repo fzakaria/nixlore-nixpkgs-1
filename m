@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.clarifai-grpc: 10.8.6 -> 10.8.7
-Date: Tue, 01 Oct 2024 04:23:08 +0000
-Message-ID: <345641.patch.500510482cb4@nixpkgs.nixlore.dev>
-In-Reply-To: <345641@nixpkgs.nixlore.dev>
-References: <345641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polaris: 0.14.2 -> 0.14.3
+Date: Tue, 01 Oct 2024 04:30:05 +0000
+Message-ID: <345614.c2384762989@nixpkgs.nixlore.dev>
+In-Reply-To: <345614@nixpkgs.nixlore.dev>
+References: <345614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345641/commits/500510482cb4fff304741e1d5d34fbf7fdd33e41
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345614#issuecomment-2384762989
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/clarifai-grpc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 345614` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/clarifai-grpc/default.nix b/pkgs/development/python-modules/clarifai-grpc/default.nix
-index 57006c8d7938..e79aab479c3b 100644
---- a/pkgs/development/python-modules/clarifai-grpc/default.nix
-+++ b/pkgs/development/python-modules/clarifai-grpc/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "clarifai-grpc";
--  version = "10.8.6";
-+  version = "10.8.7";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "Clarifai";
-     repo = "clarifai-python-grpc";
-     rev = "refs/tags/${version}";
--    hash = "sha256-lCFjZcPp4ih2fKaRXQxyxBkgRRPSaTOawiMqeXg25cg=";
-+    hash = "sha256-En4zOSIOK+1JGmG6UhGieb4lM/q6akl7xF0s/64ocPg=";
-   };
- 
-   build-system = [ setuptools ];
+  1 package failed to build:
+
+- polaris

@@ -1,15 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] newsboat: migrate to pkgs/by-name, format using nixfmt-rfc-style, 2.36 -> 2.37
-Date: Tue, 01 Oct 2024 01:58:48 +0000
-Message-ID: <344003.c2384629218@nixpkgs.nixlore.dev>
-In-Reply-To: <344003@nixpkgs.nixlore.dev>
-References: <344003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] almo: init at 0.9.5-alpha
+Date: Tue, 01 Oct 2024 04:01:07 +0000
+Message-ID: <343864.rc1782079914@nixpkgs.nixlore.dev>
+In-Reply-To: <343864.rc1781727446@nixpkgs.nixlore.dev>
+References: <343864@nixpkgs.nixlore.dev> <343864.rc1781727446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344003#issuecomment-2384629218
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343864#discussion_r1782079914
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for merging, @h7x4, much appreciated 👍
+> diff --git a/1 b/1
+
+I have removed it.

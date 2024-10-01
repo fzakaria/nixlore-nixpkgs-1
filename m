@@ -1,27 +1,18 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ezminc: unstable-2019-03-12 -> unstable-2023-10-06; unbreak
-Date: Tue, 01 Oct 2024 01:03:10 +0000
-Message-ID: <342963.rc1781994292@nixpkgs.nixlore.dev>
-In-Reply-To: <342963.rc1781969206@nixpkgs.nixlore.dev>
-References: <342963@nixpkgs.nixlore.dev> <342963.rc1781969206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] libimobiledevice-drvs: update all with major rebuilds
+Date: Tue, 01 Oct 2024 03:57:39 +0000
+Message-ID: <342961.c2384734056@nixpkgs.nixlore.dev>
+In-Reply-To: <342961@nixpkgs.nixlore.dev>
+References: <342961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342963#discussion_r1781994292
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342961#issuecomment-2384734056
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/EZminc/default.nix b/pkgs/applications/science/biology/EZminc/default.nix
-> @@ -1,30 +1,60 @@
-> [...]
-> +  gsl,
-> +}:
->  
-> -stdenv.mkDerivation rec {
-> +stdenv.mkDerivation (finalAttrs: {
->    pname = "EZminc";
-> -  version = "unstable-2019-03-12";
-> +  version = "unstable-2023-10-06";
+`ayatana-indicator-datetime`: fails during testing phase with a file not found to a temp directory.
+`power-profiles-daemon`: fails during testing phase vanishing_hold timeout.
 
-Done.
+Both succeed when built independently, but fail when run as part of the larger `nixpkgs-review`.

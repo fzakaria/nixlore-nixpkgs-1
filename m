@@ -1,19 +1,27 @@
-From: "priegger" <priegger@users.noreply.github.com>
+From: "crumohr" <crumohr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] teamspeak_client: update pluginsdk
-Date: Tue, 01 Oct 2024 17:32:45 +0000
-Message-ID: <344608.c2386579816@nixpkgs.nixlore.dev>
-In-Reply-To: <344608@nixpkgs.nixlore.dev>
-References: <344608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rke2: refactor update-script and update rke2 channel versions
+Date: Tue, 01 Oct 2024 17:50:10 +0000
+Message-ID: <344692.rc1783262136@nixpkgs.nixlore.dev>
+In-Reply-To: <344692.rc1783214598@nixpkgs.nixlore.dev>
+References: <344692@nixpkgs.nixlore.dev> <344692.rc1783214598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344608#issuecomment-2386579816
-X-GitHub-Login: priegger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344692#discussion_r1783262136
+X-GitHub-Login: crumohr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: I only tested the build so far ad did not install/run the application yet.
+> diff --git a/pkgs/applications/networking/cluster/rke2/update-script.sh b/pkgs/applications/networking/cluster/rke2/update-script.sh
+> @@ -1,49 +1,41 @@
+> [...]
+> +KUBERNETES_EOL=$(curl -sS --fail https://endoflife.date/api/kubernetes/${KUBERNETES_CYCLES}.json | yq ".eol")
+> 
+>  FAKE_HASH="sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+> 
+>  cat << EOF > "${WORKDIR}/${CHANNEL_NAME}/versions.nix"
+>  {
+>    rke2Version = "${RKE2_VERSION}";
+> -  rke2RepoSha256 = "${RKE2_REPO_SHA256}";
 
-```
-NIXPKGS_ALLOW_UNFREE=1 nix build --impure .#pkgs.teamspeak_client
-```
+Yes, everything will fall apart without it. And especially OfBorg will be unhappy.

@@ -1,65 +1,20 @@
-From: "RatCornu" <balthazar.patiachvili@crans.org>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pingvin-share: 1.1.1 -> 1.1.3
-Date: Tue, 01 Oct 2024 17:29:10 +0000
-Message-ID: <345734.patch.4ae0139c7144@nixpkgs.nixlore.dev>
-In-Reply-To: <345734@nixpkgs.nixlore.dev>
-References: <345734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] libdigidocpp: update TSA_URL
+Date: Tue, 01 Oct 2024 17:31:28 +0000
+Message-ID: <345735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345734/commits/4ae0139c714464c1a37f0bfe98a3de00cd7c5199
-X-GitHub-Login: RatCornu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345735
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/pingvin-share/backend.nix  | 2 +-
- pkgs/servers/pingvin-share/default.nix  | 4 ++--
- pkgs/servers/pingvin-share/frontend.nix | 2 +-
- 3 files changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #345532.
 
-diff --git a/pkgs/servers/pingvin-share/backend.nix b/pkgs/servers/pingvin-share/backend.nix
-index 7e20ea7923e5..17046f1fd9f5 100644
---- a/pkgs/servers/pingvin-share/backend.nix
-+++ b/pkgs/servers/pingvin-share/backend.nix
-@@ -31,7 +31,7 @@ buildNpmPackage {
-     prisma
-   ];
- 
--  npmDepsHash = "sha256-Uw2mjg8H+7XTm6SjfYHYkP7MJl8kdJXDKBFcx6VffPs=";
-+  npmDepsHash = "sha256-F+pYEsaU4Rsiq1z3rwGeKznZqpITF+AoFgswhTFeXf8=";
-   makeCacheWritable = true;
-   npmFlags = [ "--legacy-peer-deps" ];
- 
-diff --git a/pkgs/servers/pingvin-share/default.nix b/pkgs/servers/pingvin-share/default.nix
-index 56e5753059fc..eaf7392ab4d2 100644
---- a/pkgs/servers/pingvin-share/default.nix
-+++ b/pkgs/servers/pingvin-share/default.nix
-@@ -5,12 +5,12 @@
- }:
- 
- let
--  version = "1.1.1";
-+  version = "1.1.3";
-   src = fetchFromGitHub {
-     owner = "stonith404";
-     repo = "pingvin-share";
-     rev = "v${version}";
--    hash = "sha256-nBNz4xEMEnOJGxVIbpukGzlAEgG+uGntvTJoc+GHmIw=";
-+    hash = "sha256-n3EwmS8uKrhEuNOh55eAkEtibAerAy6AduszW4leJuI=";
-   };
- in
- 
-diff --git a/pkgs/servers/pingvin-share/frontend.nix b/pkgs/servers/pingvin-share/frontend.nix
-index 12b1c3bd67f4..84092c174810 100644
---- a/pkgs/servers/pingvin-share/frontend.nix
-+++ b/pkgs/servers/pingvin-share/frontend.nix
-@@ -23,7 +23,7 @@ buildNpmPackage {
-   buildInputs = [ vips ];
-   nativeBuildInputs = [ pkg-config ];
- 
--  npmDepsHash = "sha256-iw7IoEjiLUiDuK9AKI7jXDaUVT6FklmZuZ+CKDig3tE=";
-+  npmDepsHash = "sha256-laVAVwx/A/6TunCmmZYQKAuYqv1xTG3e1DIonj2S9IU=";
-   makeCacheWritable = true;
-   npmFlags = [ "--legacy-peer-deps" ];
- 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/345735
+base-commit: 3d5d583ab403703be5b0aab368ba8d8ccc481000

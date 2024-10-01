@@ -1,42 +1,58 @@
-From: "Otavio Salvador" <otavio@ossystems.com.br>
+From: "donottellmetonottellyou" <donottellmetonottellyou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rio: Restrict test execution inside nixosTests for Linux devices
-Date: Tue, 01 Oct 2024 16:11:25 +0000
-Message-ID: <345722.patch.08f10a21e393@nixpkgs.nixlore.dev>
-In-Reply-To: <345722@nixpkgs.nixlore.dev>
-References: <345722@nixpkgs.nixlore.dev>
+Subject: Dolphin doesn't show all (WEBP) image previews
+Date: Tue, 01 Oct 2024 16:14:18 +0000
+Message-ID: <345723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345722/commits/08f10a21e393a779092dd19666eab7c8a01c6814
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345723
+X-GitHub-Login: donottellmetonottellyou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Restrict test execution inside nixosTests for Linux devices as ofborg
-'passthru.tests' nixosTests are failing on Darwin architectures.
+### Describe the bug
+Dolphin supports image previews, however it does not work with WEBP out-of-the-box.
 
-Ref: https://github.com/NixOS/nixpkgs/issues/345825
-Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. set `services.desktopManager.plasma6.enable = true`
+2. Open Dolphin with previews enabled and icon view
+3. Open a folder with WEBP images
+4. Images show a placeholder icon
+5. Can open in Gwenview as usual
+
+### Expected behavior
+I expect that all image formats supported by Gwenview would also be supported by Dolphin for previews.
+
+Gwenview has a dependency on `qtimageformats`, and is installed with plasma by default. Adding `qtimageformats` to my config fixes this issue. Perhaps `qtimageformats` could be added as an optional dependency of `plasma6`, since `kimageformats` is already a required dependency in this way.
+
+This is possibly also applicable to `plasma5`, since it doesn't use `qtimageformats` either.
+
+### Screenshots
+![image](https://github.com/user-attachments/assets/a50aca14-e02a-4534-9e2d-494a468f83ef)
+
+### Notify maintainers
+
+@SuperSandro2000 @K900 @omentic @oxalica @stuebinm @peterhoeg @Stzx @eclairevoyant @MinerSebas @fpletz @mjm 
+
+### Metadata
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.52, NixOS, 24.05 (Uakari), 24.05.5366.fbca5e745367`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.8`
+ - channels(root): `"home-manager-24.05.tar.gz, nixos-24.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- pkgs/applications/terminal-emulators/rio/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/terminal-emulators/rio/default.nix b/pkgs/applications/terminal-emulators/rio/default.nix
-index 6e74b42fcbb4..daea4128935c 100644
---- a/pkgs/applications/terminal-emulators/rio/default.nix
-+++ b/pkgs/applications/terminal-emulators/rio/default.nix
-@@ -112,8 +112,13 @@ rustPlatform.buildRustPackage rec {
-     };
- 
-     tests = {
--      test = nixosTests.terminal-emulators.rio;
-       version = testers.testVersion { package = rio; };
-+    } // lib.optionalAttrs stdenv.buildPlatform.isLinux {
-+      # FIXME: Restrict test execution inside nixosTests for Linux devices as ofborg
-+      # 'passthru.tests' nixosTests are failing on Darwin architectures.
-+      #
-+      # Ref: https://github.com/NixOS/nixpkgs/issues/345825
-+      test = nixosTests.terminal-emulators.rio;
-     };
-   };
- 
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/345723

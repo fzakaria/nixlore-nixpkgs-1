@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] smassh: 3.1.4 -> 3.1.6
-Date: Tue, 01 Oct 2024 03:15:50 +0000
-Message-ID: <345631.c2384697009@nixpkgs.nixlore.dev>
-In-Reply-To: <345631@nixpkgs.nixlore.dev>
-References: <345631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] microsoft-edge: 129.0.2792.52 -> 129.0.2792.65
+Date: Tue, 01 Oct 2024 03:17:02 +0000
+Message-ID: <345593.merged.1727752622@nixpkgs.nixlore.dev>
+In-Reply-To: <345593@nixpkgs.nixlore.dev>
+References: <345593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345631#issuecomment-2384697009
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345593
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It can be updated upstream to support a newer version of textual, but we just need to unbreak it with the current version of the package here, too.
+Merged into release-24.05 as aa700ed44e34cdd64d432d2efaede2b7d8534e33.

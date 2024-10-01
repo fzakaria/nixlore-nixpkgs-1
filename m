@@ -1,17 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "mgttlinger" <mgttlinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] build-support/ocaml: deprecate minimumOCamlVersion (pass 2)
-Date: Tue, 01 Oct 2024 14:01:14 +0000
-Message-ID: <345708.c2386059096@nixpkgs.nixlore.dev>
-In-Reply-To: <345708@nixpkgs.nixlore.dev>
-References: <345708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oink-solver: init at 1.0.0
+Date: Tue, 01 Oct 2024 14:04:47 +0000
+Message-ID: <345703.rc1782931987@nixpkgs.nixlore.dev>
+In-Reply-To: <345703.rc1782899604@nixpkgs.nixlore.dev>
+References: <345703@nixpkgs.nixlore.dev> <345703.rc1782899604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345708#issuecomment-2386059096
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345703#discussion_r1782931987
+X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don’t get the point of this change. You change an undocumented attribute to give it another undocumented name.
+> diff --git a/pkgs/by-name/oi/oink-solver/package.nix b/pkgs/by-name/oi/oink-solver/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +
+> +  postInstall = lib.optional build-extra-tools ''
+> +    install -m755 {nudge,dotty,verify,simple,rngame,stgame,counter_rr,counter_dp,counter_m,counter_core,counter_rob,counter_symsi,counter_ortl,counter_qpt,tc,tc+} $out/bin/
+> +  '';
+> +
+> +  cmakeFlags = [
+> +    ''-DOINK_BUILD_EXTRA_TOOLS=${if build-extra-tools then "ON" else "OFF"}''
+> +    ''-DOINK_BUILD_TESTS=${if doCheck then "ON" else "OFF"}''
 
-Note that this change may break existing code outside of `nixpkgs` and brings no benefit.
+Oh right. Fixed. Thanks!

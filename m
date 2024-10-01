@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bochs: use lib.* string functions
+Subject: Re: [PATCH 0/2] galculator: migrate to by-name
 Date: Tue, 01 Oct 2024 11:48:45 +0000
-Message-ID: <344527.c2385567225@nixpkgs.nixlore.dev>
-In-Reply-To: <344527@nixpkgs.nixlore.dev>
-References: <344527@nixpkgs.nixlore.dev>
+Message-ID: <344531.c2385567201@nixpkgs.nixlore.dev>
+In-Reply-To: <344531@nixpkgs.nixlore.dev>
+References: <344531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344527#issuecomment-2385567225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344531#issuecomment-2385567201
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

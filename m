@@ -1,15 +1,27 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] duckdb: 1.0.0 -> 1.1.1
-Date: Mon, 30 Sep 2024 16:06:15 +0000
-Message-ID: <341169.c2383610801@nixpkgs.nixlore.dev>
+Date: Tue, 01 Oct 2024 05:55:01 +0000
+Message-ID: <341169.c2384862843@nixpkgs.nixlore.dev>
 In-Reply-To: <341169@nixpkgs.nixlore.dev>
 References: <341169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341169#issuecomment-2383610801
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341169#issuecomment-2384862843
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@turboMaCk @natsukium I fixed the merge conflict.
+remaining failures
+
+```
+25 packages failed to build:
+harlequin harlequin.dist python311Packages.duckdb-engine python311Packages.duckdb-engine.dist python311Packages.graphrag python311Packages.graphrag.dist python311Packages.ibis-framework python311Packages.ibis-framework.dist python311Packages.jupysql python311Packages.jupysql.dist python311Packages.lancedb python311Packages.lancedb.dist python311Packages.pylance python311Packages.pylance.dist python312Packages.duckdb-engine python312Packages.duckdb-engine.dist python312Packages.graphrag python312Packages.graphrag.dist python312Packages.ibis-framework python312Packages.ibis-framework.dist python312Packages.lancedb python312Packages.lancedb.dist python312Packages.pylance python312Packages.pylance.dist sbclPackages.duckdb
+
+20 packages built:
+azure-cli-extensions.rdbms-connect azure-cli-extensions.rdbms-connect.dist duckdb duckdb.dev duckdb.lib mycli mycli.dist python311Packages.datafusion python311Packages.datafusion.dist python311Packages.duckdb python311Packages.duckdb.dist python311Packages.sqlglot python311Packages.sqlglot.dist python312Packages.datafusion python312Packages.datafusion.dist python312Packages.duckdb python312Packages.duckdb.dist python312Packages.sqlglot python312Packages.sqlglot.dist vimPlugins.nvim-dbee
+```
+
+Diff LGTM.
+
+Anyone objects the merge?

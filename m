@@ -1,15 +1,15 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inochi2d: add libGL to LD_LIBRARY_PATH
-Date: Tue, 01 Oct 2024 06:31:43 +0000
-Message-ID: <345579.merged.1727764303@nixpkgs.nixlore.dev>
-In-Reply-To: <345579@nixpkgs.nixlore.dev>
-References: <345579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php81Extensions.spx: 0.4.16 -> 0.4.17
+Date: Tue, 01 Oct 2024 06:34:43 +0000
+Message-ID: <345604.merged.1727764483@nixpkgs.nixlore.dev>
+In-Reply-To: <345604@nixpkgs.nixlore.dev>
+References: <345604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345579
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345604
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 350888a27c791baf72ed18ce791088e21ec2a089.
+Merged into master as d441b0aa9c6028904d37325487ec1841418cff26.

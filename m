@@ -1,39 +1,27 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux: allow building with ld.lld (for LTO)
-Date: Tue, 01 Oct 2024 10:41:42 +0000
-Message-ID: <344665.c2385440116@nixpkgs.nixlore.dev>
-In-Reply-To: <344665@nixpkgs.nixlore.dev>
-References: <344665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] go_1_21/buildGo121Module: remove
+Date: Tue, 01 Oct 2024 10:51:30 +0000
+Message-ID: <344622.rc1782554459@nixpkgs.nixlore.dev>
+In-Reply-To: <344622.rc1782433653@nixpkgs.nixlore.dev>
+References: <344622@nixpkgs.nixlore.dev> <344622.rc1782433653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344665#issuecomment-2385440116
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344622#discussion_r1782554459
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There should be a strip in bintools:
-> 
-> https://github.com/NixOS/nixpkgs/blob/d78d09350ac7dfe503cf48cbc59764aef4157b9a/pkgs/development/compilers/llvm/common/bintools.nix#L32
-> 
-> (I'm assuming llvm-objcopy must be multi-call or something for it to be the target of the link.)
+> diff --git a/pkgs/development/compilers/go/1.21.nix b/pkgs/development/compilers/go/1.21.nix
+> @@ -1,189 +0,0 @@
+> [...]
+> -    # prepend the nix path to the zoneinfo files but also leave the original value for static binaries
+> -    # that run outside a nix server
+> -    (substituteAll {
+> -      src = ./tzdata-1.19.patch;
+> -      inherit tzdata;
+> -    })
+> -    ./remove-tools-1.11.patch
+> -    ./go_no_vendor_checks-1.21.patch
 
-Only `stdenv.cc.bintools.bintools` has `strip`:
-
-```
-❯ nix-build -A pkgsLLVM.stdenv.cc.bintools 
-/nix/store/rqlaazha773dz6xidv8nl2qbrn2j3fjw-x86_64-unknown-linux-gnu-llvm-binutils-wrapper-18.1.8
-
-nixpkgs on  kernel-lld [$?] 
-❯ ls result/bin | grep strip
-
-❯ nix-build -A pkgsLLVM.stdenv.cc.bintools.bintools
-/nix/store/kamnb5s922xg1hj0mkyjvds0bbaygy6w-llvm-binutils-18.1.8
- 
-❯ ls result/bin | grep strip                       
-x86_64-unknown-linux-gnu-llvm-bitcode-strip
-x86_64-unknown-linux-gnu-llvm-strip
-x86_64-unknown-linux-gnu-strip
-```
-
-There is also a `llvm-strip` binary so the code in `bintools.nix` looks like a copy'n'paste issue that works by accident. :)
+Done. :)

@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gbenchmark: 1.8.5 -> 1.9.0, disable `-Werror`, tweaks
-Date: Tue, 01 Oct 2024 15:06:45 +0000
-Message-ID: <345705.merged.1727795205@nixpkgs.nixlore.dev>
-In-Reply-To: <345705@nixpkgs.nixlore.dev>
-References: <345705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doctl: 1.114.0 -> 1.115.0
+Date: Tue, 01 Oct 2024 15:07:27 +0000
+Message-ID: <345586.c2386267107@nixpkgs.nixlore.dev>
+In-Reply-To: <345586@nixpkgs.nixlore.dev>
+References: <345586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345705
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345586#issuecomment-2386267107
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 5c19646b81db43dd7f4b6954f17d71a523009706.
+Result of `nixpkgs-review pr 345586` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- doctl

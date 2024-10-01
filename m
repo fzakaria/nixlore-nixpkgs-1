@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.absl-py: refactor
-Date: Sun, 29 Sep 2024 22:12:34 +0000
-Message-ID: <313330.closed.1727647954@nixpkgs.nixlore.dev>
-In-Reply-To: <313330@nixpkgs.nixlore.dev>
-References: <313330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pass: add `extraExtensions` argument
+Date: Tue, 01 Oct 2024 19:20:29 +0000
+Message-ID: <313420.c2386777967@nixpkgs.nixlore.dev>
+In-Reply-To: <313420@nixpkgs.nixlore.dev>
+References: <313420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313330
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313420#issuecomment-2386777967
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing this PR, as, after @Ma27 comments, I see the almost the same may be achieved already as it was demonstrated here: https://github.com/NixOS/nixpkgs/pull/313420#issuecomment-2243818606.

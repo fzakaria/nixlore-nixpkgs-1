@@ -1,15 +1,17 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spl: 0.3.2 -> 0.4.0
-Date: Tue, 01 Oct 2024 00:24:53 +0000
-Message-ID: <345354.merged.1727742293@nixpkgs.nixlore.dev>
-In-Reply-To: <345354@nixpkgs.nixlore.dev>
-References: <345354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 0.41.1 -> 0.41.3
+Date: Tue, 01 Oct 2024 00:25:26 +0000
+Message-ID: <345366.rc1781977363@nixpkgs.nixlore.dev>
+In-Reply-To: <345366@nixpkgs.nixlore.dev>
+References: <345366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345366#discussion_r1781977363
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf51ad7d03c245c5479bdb9d02487fa0d5b9ab42.
+> diff --git a/.worktree/backport-343360-to-release-24.05 b/.worktree/backport-343360-to-release-24.05
+
+please don't add any submodules

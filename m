@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.dkjson: revert hash change
-Date: Tue, 01 Oct 2024 21:30:43 +0000
-Message-ID: <345767.merged.1727818243@nixpkgs.nixlore.dev>
-In-Reply-To: <345767@nixpkgs.nixlore.dev>
-References: <345767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rio: Restrict test execution inside nixosTests for Linux devices
+Date: Tue, 01 Oct 2024 21:31:12 +0000
+Message-ID: <345722.c2387112277@nixpkgs.nixlore.dev>
+In-Reply-To: <345722@nixpkgs.nixlore.dev>
+References: <345722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345767
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345722#issuecomment-2387112277
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a6764d5134c3ac3d0d14a75a279afffd308e147.
+The PR that introduced this problem: https://github.com/NixOS/nixpkgs/pull/303597

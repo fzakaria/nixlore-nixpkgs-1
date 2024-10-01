@@ -1,43 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.griffe: 1.3.1 -> 1.3.2
-Date: Tue, 01 Oct 2024 18:28:04 +0000
-Message-ID: <345750.patch.ab09a6c1f288@nixpkgs.nixlore.dev>
-In-Reply-To: <345750@nixpkgs.nixlore.dev>
-References: <345750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rio: Restrict test execution inside nixosTests for Linux devices
+Date: Tue, 01 Oct 2024 18:29:01 +0000
+Message-ID: <345722.rc1783317531@nixpkgs.nixlore.dev>
+In-Reply-To: <345722.patch.08f10a21e393@nixpkgs.nixlore.dev>
+References: <345722@nixpkgs.nixlore.dev> <345722.patch.08f10a21e393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345750/commits/ab09a6c1f288e6baf72b388ef3f6f3fb6877b624
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345722#discussion_r1783317531
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mkdocstrings/griffe/compare/refs/tags/1.3.1...1.3.2
+> diff --git a/pkgs/applications/terminal-emulators/rio/default.nix b/pkgs/applications/terminal-emulators/rio/default.nix
+> @@ -111,8 +111,9 @@ rustPlatform.buildRustPackage rec {
+>        extraArgs = [ "--version-regex" "v([0-9.]+)" ];
+>      };
+>  
+> -    tests = {
+> -      test = nixosTests.terminal-emulators.rio;
+> +    tests = lib.optionalAttrs stdenv.isLinux {
 
-Changelog: https://github.com/mkdocstrings/griffe/blob/1.3.2/CHANGELOG.md
----
- pkgs/development/python-modules/griffe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/griffe/default.nix b/pkgs/development/python-modules/griffe/default.nix
-index 79708b5673c0..6bc84c1e5677 100644
---- a/pkgs/development/python-modules/griffe/default.nix
-+++ b/pkgs/development/python-modules/griffe/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "griffe";
--  version = "1.3.1";
-+  version = "1.3.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "mkdocstrings";
-     repo = "griffe";
-     rev = "refs/tags/${version}";
--    hash = "sha256-aRztItjmCTAJuA/ZkQBJFx/uyH64Us2h5ad1kVsmKlY=";
-+    hash = "sha256-IDIacG1FM/JidHV76PGTaPnkIfulAli8+YLuiuPHdZ8=";
-   };
- 
-   build-system = [ pdm-backend ];
+```suggestion
+    tests = lib.optionalAttrs stdenv.buildPlatform.isLinux {
+```
+There was a (very recent) push to be more specific about what environment's platform is being checked with `isX` calls so cross compilation is at less of a deficit.

@@ -1,17 +1,21 @@
-From: "jlbribeiro" <jlbribeiro@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] headscale (module and package): 0.22.3 -> 0.23.0
-Date: Tue, 01 Oct 2024 12:49:00 +0000
-Message-ID: <340054.c2385693734@nixpkgs.nixlore.dev>
+Date: Tue, 01 Oct 2024 16:08:08 +0000
+Message-ID: <340054.c2386421417@nixpkgs.nixlore.dev>
 In-Reply-To: <340054@nixpkgs.nixlore.dev>
 References: <340054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340054#issuecomment-2385693734
-X-GitHub-Login: jlbribeiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340054#issuecomment-2386421417
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kradalby Given the popularity of `headscale` and the amount of options' changes (namely `database`-related ones), maybe it's worth adding an entry to the release notes (module + package)?
+> Any other things to sort before merging? Not sure who has the power to merge either.
 
-Thank you for your work on this!
+me for example or fpletz. Basically the reviews with green checkmarks.
+
+I've just updated the commit titles to confirm with the contributing guide.
+
+I can later try to figure out why the option renames do not work. That's the last item we need to fix.

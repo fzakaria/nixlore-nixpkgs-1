@@ -1,15 +1,27 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "vlaci" <vlaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.uunf:_15.1.0_=E2=86=92_16.0.0?=
-Date: Tue, 01 Oct 2024 11:00:24 +0000
-Message-ID: <345552.merged.1727780424@nixpkgs.nixlore.dev>
-In-Reply-To: <345552@nixpkgs.nixlore.dev>
-References: <345552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] unblob: init at 25.1.8
+Date: Tue, 01 Oct 2024 11:18:21 +0000
+Message-ID: <345554.rc1782587741@nixpkgs.nixlore.dev>
+In-Reply-To: <345554.rc1781509595@nixpkgs.nixlore.dev>
+References: <345554@nixpkgs.nixlore.dev> <345554.rc1781509595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345552
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345554#discussion_r1782587741
+X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 191d5052809c445661887f0492c5bbdea42fedfc.
+> diff --git a/pkgs/by-name/un/unblob/package.nix b/pkgs/by-name/un/unblob/package.nix
+> @@ -0,0 +1,126 @@
+> [...]
+> +
+> +    nativeBuildInputs = with rustPlatform; [
+> +      maturinBuildHook
+> +      cargoSetupHook
+> +    ];
+> +
+> +    buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
+> +    pythonImportsCheck = [ "unblob_native" ];
+
+Moved it to its own package, so unblob's `flake.nix` can override it.

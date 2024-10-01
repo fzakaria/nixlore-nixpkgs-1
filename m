@@ -1,33 +1,15 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "i-am-logger" <i-am-logger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] nix-serve.nix: Add
-Date: Tue, 01 Oct 2024 03:22:34 +0000
-Message-ID: <345635.patch.6c5f1148160b@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] [Backport release-24.05] #342778 (#342817)
+Date: Tue, 01 Oct 2024 03:22:35 +0000
+Message-ID: <345635.patch.3a458f7c763c@nixpkgs.nixlore.dev>
 In-Reply-To: <345635@nixpkgs.nixlore.dev>
 References: <345635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345635/commits/6c5f1148160ba32eeb8f4bd9d05355eee9428e76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345635/commits/3a458f7c763ca62c6bf454b8d828bd86b7250671
 X-GitHub-Login: i-am-logger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 504bb13273e32beff557bd948a20b605ed2093f4)
----
- pkgs/tools/package-management/nix-serve/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/tools/package-management/nix-serve/default.nix b/pkgs/tools/package-management/nix-serve/default.nix
-index a149b490f5aa..9e6e97642fac 100644
---- a/pkgs/tools/package-management/nix-serve/default.nix
-+++ b/pkgs/tools/package-management/nix-serve/default.nix
-@@ -35,6 +35,9 @@ stdenv.mkDerivation {
-                 --add-flags $out/libexec/nix-serve/nix-serve.psgi
-   '';
- 
-+  /** The nix package that nix-serve got its nix perl bindings from. */
-+  passthru.nix = nix;
-+
-   passthru.tests = {
-     nix-serve = nixosTests.nix-serve;
-     nix-serve-ssh = nixosTests.nix-serve-ssh;
+[nixlore: commit 3a458f7c763ca62c6bf454b8d828bd86b7250671 is a merge and has no patch of its own.]

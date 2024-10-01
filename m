@@ -1,15 +1,50 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nchat:_3.67_=E2=86=92_5.2.11,_move_to_by-name,_?= =?utf-8?q?add_luftmensch-luftmensch_to_maintainers?=
-Date: Tue, 01 Oct 2024 07:11:41 +0000
-Message-ID: <345606.c2384971298@nixpkgs.nixlore.dev>
-In-Reply-To: <345606@nixpkgs.nixlore.dev>
-References: <345606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] wireshark: 4.2.6 -> 4.2.7
+Date: Tue, 01 Oct 2024 07:13:26 +0000
+Message-ID: <345655.c2384974407@nixpkgs.nixlore.dev>
+In-Reply-To: <345655@nixpkgs.nixlore.dev>
+References: <345655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345606#issuecomment-2384971298
-X-GitHub-Login: Steinhagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345655#issuecomment-2384974407
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to fail because the tests on darwin are not working as expected. For now, I'll disable the tests to see if everything working as expected. If someone has a darwin machine to test if this PR is working it would be appreciated.
+Result of `nixpkgs-review pr 345655` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  32 packages built:
+
+- compactor
+- credslayer
+- credslayer.dist
+- dbmonster
+- haka
+- hfinger
+- hfinger.dist
+- ostinato
+- python311Packages.dissect
+- python311Packages.dissect-cobaltstrike
+- python311Packages.dissect-cobaltstrike.dist
+- python311Packages.dissect.dist
+- python311Packages.manuf
+- python311Packages.manuf.dist
+- python311Packages.pyshark
+- python311Packages.pyshark.dist
+- python312Packages.dissect
+- python312Packages.dissect-cobaltstrike
+- python312Packages.dissect-cobaltstrike.dist
+- python312Packages.dissect.dist
+- python312Packages.manuf
+- python312Packages.manuf.dist
+- python312Packages.pyshark
+- python312Packages.pyshark.dist
+- qtwirediff
+- termshark
+- tshark
+- tshark.dev
+- wifite2
+- wifite2.dist
+- wireshark
+- wireshark.dev

@@ -1,17 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] antora-lunr-extension: init at 1.0.0-alpha.8
-Date: Mon, 30 Sep 2024 15:02:45 +0000
-Message-ID: <332341.c2383462959@nixpkgs.nixlore.dev>
-In-Reply-To: <332341@nixpkgs.nixlore.dev>
-References: <332341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopass-jsonapi: 1.15.13 -> 1.15.14
+Date: Tue, 01 Oct 2024 07:49:52 +0000
+Message-ID: <332367.c2385040897@nixpkgs.nixlore.dev>
+In-Reply-To: <332367@nixpkgs.nixlore.dev>
+References: <332367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332341#issuecomment-2383462959
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332367#issuecomment-2385040897
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @philiptaron Should I submit a PR to update it to mention checking other package attributes too?
-
-I'm planning on doing a pass through all the errors that can come from `nixpkgs-vet` (https://github.com/NixOS/nixpkgs-vet/issues/99). I need reviews on https://github.com/NixOS/nixpkgs-vet/pull/109 to continue to make progress. Reviewing my slew of commits would enable making better errors here!
+It's peculiar that the repology information mentioned v1.15.14, as it was released only a few hours ago. I've been waiting upstream for months to release that, and I used GitHub's releases notifications. Anyway, here is the PR that fixes the src's hash: https://github.com/NixOS/nixpkgs/pull/345663 (From some reason the `goModules` hash was OK).

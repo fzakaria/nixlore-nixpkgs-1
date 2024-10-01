@@ -1,39 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] labwc-tweaks-gtk: 0-unstable-2024-05-22 -> 0-unstable-2024-09-30
-Date: Tue, 01 Oct 2024 02:45:52 +0000
-Message-ID: <345633.patch.0a9c49b0cabb@nixpkgs.nixlore.dev>
-In-Reply-To: <345633@nixpkgs.nixlore.dev>
-References: <345633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] smassh: 3.1.4 -> 3.1.6
+Date: Tue, 01 Oct 2024 02:47:58 +0000
+Message-ID: <345631.c2384673440@nixpkgs.nixlore.dev>
+In-Reply-To: <345631@nixpkgs.nixlore.dev>
+References: <345631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345633/commits/0a9c49b0cabb0272ab8de6d5b05a8cd8d376c771
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345631#issuecomment-2384673440
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/labwc-tweaks-gtk/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/la/labwc-tweaks-gtk/package.nix b/pkgs/by-name/la/labwc-tweaks-gtk/package.nix
-index a5ded72c8fb9..59e3da8c08d1 100644
---- a/pkgs/by-name/la/labwc-tweaks-gtk/package.nix
-+++ b/pkgs/by-name/la/labwc-tweaks-gtk/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "labwc-tweaks-gtk";
--  version = "0-unstable-2024-05-22";
-+  version = "0-unstable-2024-09-30";
- 
-   src = fetchFromGitHub {
-     owner = "labwc";
-     repo = "labwc-tweaks-gtk";
--    rev = "485961aaaaa3c0158b6b31efd6e504db3c58dc27";
--    hash = "sha256-+X/inkxVPN26AYMqtq3uvfGPlVVhxQpEtF1A9uYAmfY=";
-+    rev = "19ae222b6bab778d0f8a900d39c25ab020e33631";
-+    hash = "sha256-coA8gU2AKeHs6OENxBWholk5sEL/oketxNFLd8M1kTM=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 345631`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- smassh
+- smassh.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- smassh
+- smassh.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- smassh
+- smassh.dist

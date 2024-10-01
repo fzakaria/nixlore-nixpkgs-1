@@ -1,54 +1,40 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] adw-gtk3: 5.4 -> 5.3
-Date: Tue, 01 Oct 2024 03:49:49 +0000
-Message-ID: <345640@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] adw-gtk3: 5.4 -> 5.3
+Date: Tue, 01 Oct 2024 03:49:50 +0000
+Message-ID: <345640.patch.ebf20216c5b8@nixpkgs.nixlore.dev>
+In-Reply-To: <345640@nixpkgs.nixlore.dev>
+References: <345640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345640/commits/ebf20216c5b81db03a7ba37b8e826042b10d9df9
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts https://github.com/NixOS/nixpkgs/pull/343703
+This reverts commit af654ff043283d2c25dd308481be110fffd59625.
 Fixes https://github.com/NixOS/nixpkgs/issues/345084
-
-Per the [release notes](https://github.com/lassekongo83/adw-gtk3/releases/tag/v5.4) from upstream:
-
-> Update for GNOME 47 and GTK 4.16.
->
-> **Avoid this release if your GTK version is older than GTK 4.16!**
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/data/themes/adw-gtk3/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/345640
-base-commit: b2dd9cd1e1b7cafb7d380ed9357e005ae1773f6c
+diff --git a/pkgs/data/themes/adw-gtk3/default.nix b/pkgs/data/themes/adw-gtk3/default.nix
+index 65043d8a24b4..fd73f1cf4d4d 100644
+--- a/pkgs/data/themes/adw-gtk3/default.nix
++++ b/pkgs/data/themes/adw-gtk3/default.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "adw-gtk3";
+-  version = "5.4";
++  version = "5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "lassekongo83";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-FwODgA3BK5O1WoNNbn27H18Epuqwcsnoc3hZUB59+Wg=";
++    sha256 = "sha256-DpJLX9PJX1Q8dDOx7YOXQzgNECsKp5uGiCVTX6iSlbI=";
+   };
+ 
+   nativeBuildInputs = [

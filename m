@@ -1,44 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pcboy" <pcboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ockam: 0.132.0 -> 0.134.0
-Date: Tue, 01 Oct 2024 07:42:59 +0000
-Message-ID: <345660.patch.6b286a5bd9d9@nixpkgs.nixlore.dev>
-In-Reply-To: <345660@nixpkgs.nixlore.dev>
-References: <345660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] harlequin: remove unecessary tests.version
+Date: Tue, 01 Oct 2024 07:45:42 +0000
+Message-ID: <345661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345660/commits/6b286a5bd9d9e0c854835d5e92cc3e86a26810e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345661
+X-GitHub-Login: pcboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/ockam/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Simply removing the passthru.tests.version as the versionCheckHook is already checking the version.
 
-diff --git a/pkgs/tools/networking/ockam/default.nix b/pkgs/tools/networking/ockam/default.nix
-index aa983c12a411..30b774b8f72f 100644
---- a/pkgs/tools/networking/ockam/default.nix
-+++ b/pkgs/tools/networking/ockam/default.nix
-@@ -13,7 +13,7 @@
- 
- let
-   pname = "ockam";
--  version = "0.132.0";
-+  version = "0.134.0";
- in
- rustPlatform.buildRustPackage {
-   inherit pname version;
-@@ -22,10 +22,10 @@ rustPlatform.buildRustPackage {
-     owner = "build-trust";
-     repo = pname;
-     rev = "ockam_v${version}";
--    hash = "sha256-ynlXQoOTvfSWCL1BqvIjJYYUDGmjDa0HaN3L8I6p/7Q=";
-+    hash = "sha256-6HZI0Gsxn3GmklHl9zJ6yY73FlqcLiyMAqJg8BBmzqg=";
-   };
- 
--  cargoHash = "sha256-yOSCkOIprQoAGxPi1jsHPmQ9bVaudSNw13jL4jTNehY=";
-+  cargoHash = "sha256-VZt7tDewvz7eGpAKzD8pYOnH/3BtH6cULp6uX7CPxX8=";
-   nativeBuildInputs = [ git pkg-config ];
-   buildInputs = [ openssl dbus ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [ AppKit Security ];
+@GaetanLepage 
+
+## Things done
+
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/345661
+base-commit: 2c5fac3edf2d00d948253e392ec1604b29b38f14

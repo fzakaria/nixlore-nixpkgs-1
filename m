@@ -1,45 +1,53 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] gaphor: fix `desktopItems`
-Date: Tue, 01 Oct 2024 21:18:04 +0000
-Message-ID: <345778.patch.b6411eb1fe18@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] mqttmultimeter: fix `desktopItems`
+Date: Tue, 01 Oct 2024 21:18:05 +0000
+Message-ID: <345778.patch.94ceb855809d@nixpkgs.nixlore.dev>
 In-Reply-To: <345778@nixpkgs.nixlore.dev>
 References: <345778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345778/commits/b6411eb1fe18418e21fb107593e8635828919e35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345778/commits/94ceb855809d5d2d1f640ef876cde17520d46470
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/gaphor/default.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ .../networking/mqttmultimeter/default.nix     | 24 ++++++++++---------
+ 1 file changed, 13 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/tools/misc/gaphor/default.nix b/pkgs/tools/misc/gaphor/default.nix
-index 3079a620df45..5f173a945af3 100644
---- a/pkgs/tools/misc/gaphor/default.nix
-+++ b/pkgs/tools/misc/gaphor/default.nix
-@@ -51,13 +51,15 @@ buildPythonApplication rec {
-     tinycss2
+diff --git a/pkgs/tools/networking/mqttmultimeter/default.nix b/pkgs/tools/networking/mqttmultimeter/default.nix
+index 29990cbc83a8..1374dbc119dd 100644
+--- a/pkgs/tools/networking/mqttmultimeter/default.nix
++++ b/pkgs/tools/networking/mqttmultimeter/default.nix
+@@ -42,17 +42,19 @@ buildDotnetModule rec {
+     libglvnd
    ];
  
 -  desktopItems = makeDesktopItem {
--    name = pname;
--    exec = "gaphor";
--    icon = "gaphor";
+-    name = meta.mainProgram;
+-    exec = meta.mainProgram;
+-    icon = meta.mainProgram;
+-    desktopName = meta.mainProgram;
+-    genericName = meta.description;
 -    comment = meta.description;
--    desktopName = "Gaphor";
+-    type = "Application";
+-    categories = [ "Network" ];
+-    startupNotify = true;
 -  };
 +  desktopItems = [
 +    (makeDesktopItem {
-+      name = pname;
-+      exec = "gaphor";
-+      icon = "gaphor";
++      name = meta.mainProgram;
++      exec = meta.mainProgram;
++      icon = meta.mainProgram;
++      desktopName = meta.mainProgram;
++      genericName = meta.description;
 +      comment = meta.description;
-+      desktopName = "Gaphor";
++      type = "Application";
++      categories = [ "Network" ];
++      startupNotify = true;
 +    })
 +  ];
  
-   # Disable automatic wrapGAppsHook3 to prevent double wrapping
-   dontWrapGApps = true;
+   meta = with lib; {
+     mainProgram = builtins.head executables;

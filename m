@@ -1,15 +1,25 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-info: 0.7.6 -> 0.7.7
-Date: Tue, 01 Oct 2024 17:41:53 +0000
-Message-ID: <345578.merged.1727804513@nixpkgs.nixlore.dev>
-In-Reply-To: <345578@nixpkgs.nixlore.dev>
-References: <345578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] root: 6.32.04 -> 6.32.06
+Date: Tue, 01 Oct 2024 17:43:47 +0000
+Message-ID: <345692.c2386598302@nixpkgs.nixlore.dev>
+In-Reply-To: <345692@nixpkgs.nixlore.dev>
+References: <345692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345578
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345692#issuecomment-2386598302
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d0d078779cbd0d056dc382e7a1e3f415b0179d3.
+Result of `nixpkgs-review pr 345692` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built:
+
+- hepmc3
+- ns-3
+- python311Packages.hepmc3
+- python312Packages.hepmc3
+- root
+- xfitter
+- yoda-with-root

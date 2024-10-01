@@ -1,15 +1,15 @@
-From: "lzszt" <lzszt@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_vscode_extension_gitlab-workflow_5.6.0_?= =?utf-8?q?=E2=86=92_5.13.0?=
-Date: Tue, 01 Oct 2024 05:22:19 +0000
-Message-ID: <345455.closed.1727760139@nixpkgs.nixlore.dev>
-In-Reply-To: <345455@nixpkgs.nixlore.dev>
-References: <345455@nixpkgs.nixlore.dev>
+Subject: Re: Wireplumber audio profile changes when opening some apps such as Discord and Helldivers
+Date: Tue, 01 Oct 2024 05:35:53 +0000
+Message-ID: <345313.c2384841193@nixpkgs.nixlore.dev>
+In-Reply-To: <345313@nixpkgs.nixlore.dev>
+References: <345313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345455
-X-GitHub-Login: lzszt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345313#issuecomment-2384841193
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Please report this upstream.

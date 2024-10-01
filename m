@@ -1,15 +1,19 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smassh: fix version test
-Date: Tue, 01 Oct 2024 18:59:30 +0000
-Message-ID: <345718.merged.1727809170@nixpkgs.nixlore.dev>
-In-Reply-To: <345718@nixpkgs.nixlore.dev>
-References: <345718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waveterm: init at 0.8.7
+Date: Tue, 01 Oct 2024 19:00:56 +0000
+Message-ID: <345714.r2341165310@nixpkgs.nixlore.dev>
+In-Reply-To: <345714@nixpkgs.nixlore.dev>
+References: <345714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345718
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345714#pullrequestreview-2341165310
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c998d65c768cc65a006ecd1a1cb193b66fc88ad3.
+Overall looks good except for the few nits above. I'll try a build once those are fixed. 
+
+For darwin CC @DontEatOreo for checking if it builds but I am afraid to use the package on Darwin we might need to do https://github.com/NixOS/nixpkgs/pull/330918#issuecomment-2266051274
+
+Note: as of now all CI passes (darwin and linux)

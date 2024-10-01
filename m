@@ -1,24 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "snaakey" <snaakey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] brasero: rename brasero-original to brasero-unwrapped; rhythmbox: use brasero-unwrapped instead of brasero
-Date: Tue, 01 Oct 2024 12:13:51 +0000
-Message-ID: <345381.rc1782659193@nixpkgs.nixlore.dev>
-In-Reply-To: <345381.rc1782356815@nixpkgs.nixlore.dev>
-References: <345381@nixpkgs.nixlore.dev> <345381.rc1782356815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] librespeed-{go,rust},nixos/librespeed: init
+Date: Tue, 01 Oct 2024 13:21:34 +0000
+Message-ID: <345505.c2385822376@nixpkgs.nixlore.dev>
+In-Reply-To: <345505@nixpkgs.nixlore.dev>
+References: <345505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345381#discussion_r1782659193
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345505#issuecomment-2385822376
+X-GitHub-Login: snaakey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/cd-dvd/brasero/wrapper.nix b/pkgs/tools/cd-dvd/brasero/wrapper.nix
-> @@ -14,5 +14,8 @@ in symlinkJoin {
->        --prefix LD_PRELOAD : ${lib.makeLibraryPath [ libdvdcss ]}/libdvdcss.so
->    '';
->  
-> -  inherit (brasero-original) meta;
-> +  meta = brasero-unwrapped.meta // {
-> +    # - cdrtools is non-redistributable when mixed with GPL code
+So I did some testing on multiple hosts with essentially the same results as before.
 
-Yeah, in that case cdrtools should just be marked as non-redistributable, unfree or whatever, and it'd propagate into here. But as I said, if brasero works fine without cdrtools, we can just drop it from here.
+However, I noticed that when I use the frontend of one of your librespeed servers to test against the backend that is located on the same server, e.g. [a209.speedtest.wobcom.de](https://a209.speedtest.wobcom.de/librespeed/) with BER1 selected, I encounter the same issue where the reported speed is half of my actual link capacity. Testing against BER1 on [speedtest.wobcom.de](https://speedtest.wobcom.de/librespeed/) yields correct results.

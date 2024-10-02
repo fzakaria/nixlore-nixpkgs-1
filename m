@@ -1,28 +1,49 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/waybar: fix programs not found error in scripts
-Date: Wed, 02 Oct 2024 07:53:31 +0000
-Message-ID: <345841.c2387844776@nixpkgs.nixlore.dev>
-In-Reply-To: <345841@nixpkgs.nixlore.dev>
-References: <345841@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/i2pd: fix build
+Date: Wed, 02 Oct 2024 07:53:40 +0000
+Message-ID: <345879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345841#issuecomment-2387844776
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345879
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do we need to use `mkForce` here? Why can't we just add the necessary entries to the unit's path with the normal priority?
+This fixes an error caused by my earlier PR when tunnels are configured.
 
-It will just conflict if we don't assign a high priority like `lib.mkForce`
-```log
-┃        error: The option `systemd.user.services.waybar.environment.PATH' has conflicting definition values:
-┃        - In `/nix/store/r2hk87rfvc5fpfbl2bj64a3x7mcq9f6c-source/nixos/modules/system/boot/systemd/user.nix': "/nix/store/0kg70s…
-┃        - In `/nix/store/af6yhh8isjs196cxy3p6yxb8i1la1vwr-source/system/hyprland': "/run/wrappers/bin:/etc/profiles/per-user/%u/…
-┃        Use `lib.mkForce value` or `lib.mkDefault value` to change the priority on any of these definitions.
-```
+* #343476
 
-Though I believe we could assign a lower priority than mkForce but still higher than normal like 90 (99 is the limit).
+## Things done
 
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Or we could define the unit ourselves instead of relying on the package provided one (just like before).
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/345879
+base-commit: 59d64e3a24bb75607c767c9cdc98d9eb6625fd9c

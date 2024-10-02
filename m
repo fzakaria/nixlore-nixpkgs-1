@@ -1,26 +1,24 @@
-From: "MangoIV" <MangoIV@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.dkjson: fix hashes
-Date: Wed, 02 Oct 2024 12:51:34 +0000
-Message-ID: <333779.c2388570262@nixpkgs.nixlore.dev>
-In-Reply-To: <333779@nixpkgs.nixlore.dev>
-References: <333779@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_46_=E2=86=92_47?=
+Date: Wed, 02 Oct 2024 14:39:18 +0000
+Message-ID: <333911.rc1784656186@nixpkgs.nixlore.dev>
+In-Reply-To: <333911.patch.c0a9799ad117@nixpkgs.nixlore.dev>
+References: <333911@nixpkgs.nixlore.dev> <333911.patch.c0a9799ad117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333779#issuecomment-2388570262
-X-GitHub-Login: MangoIV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333911#discussion_r1784656186
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-how is it possible that I get this mismatch when I try to build 
+> diff --git a/pkgs/by-name/lo/localsearch/package.nix b/pkgs/by-name/lo/localsearch/package.nix
+> @@ -121,11 +121,6 @@ stdenv.mkDerivation (finalAttrs: {
+>    mesonFlags = [
+>      # TODO: tests do not like our sandbox
+>      "-Dfunctional_tests=false"
+> -
+> -    # libgrss is unmaintained and has no new releases since 2015, and an open
+> -    # security issue since then. Despite a patch now being availab, we're opting
 
-```nix
-nom build github:nixos/nixpkgs/nixpkgs-unstable#vimPlugins.neotest
-```
-have I missed something? This should very well be on `nixpkgs-unstable` by now and the nixpkgs PR tracker agrees but I still get this hash mismatch... 
-```
-error: hash mismatch in fixed-output derivation '/nix/store/fm1d0x9crjlln5d3drp9pvlyrs5i6n4h-dkjson-2.8.tar.gz.drv':
-        likely URL: http://dkolf.de/dkjson-lua/dkjson-2.8.tar.gz
-         specified: sha256-CfpgoEECteMiqwa51Zt6oPKcChnHVCFfikHzoWT5SUs=
-            got:    sha256-JOjNO+uRwchh63uz+8m9QYu/+a1KpdBHGBYlgjajFTI=
-```
+Typo here (should be available instead of availab)

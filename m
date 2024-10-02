@@ -1,55 +1,17 @@
-From: "lukts30" <llukas21307@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rhsrvany: init at 1.1
-Date: Wed, 02 Oct 2024 17:15:26 +0000
-Message-ID: <345977.patch.d6f81b77fd9a@nixpkgs.nixlore.dev>
-In-Reply-To: <345977@nixpkgs.nixlore.dev>
-References: <345977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce.xfce4-dict: 0.8.7 -> 0.8.8
+Date: Wed, 02 Oct 2024 17:16:57 +0000
+Message-ID: <345888.r2343589210@nixpkgs.nixlore.dev>
+In-Reply-To: <345888@nixpkgs.nixlore.dev>
+References: <345888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345977/commits/d6f81b77fd9a54d81e00079b1141d3714311e11a
-X-GitHub-Login: lukts30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345888#pullrequestreview-2343589210
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rh/rhsrvany/package.nix | 30 ++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
- create mode 100644 pkgs/by-name/rh/rhsrvany/package.nix
+Approved.
 
-diff --git a/pkgs/by-name/rh/rhsrvany/package.nix b/pkgs/by-name/rh/rhsrvany/package.nix
-new file mode 100644
-index 000000000000..a5f548481102
---- /dev/null
-+++ b/pkgs/by-name/rh/rhsrvany/package.nix
-@@ -0,0 +1,30 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  autoreconfHook,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "rhsrvany";
-+  version = "1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "rwmjones";
-+    repo = "rhsrvany";
-+    rev = "refs/tags/v${finalAttrs.version}";
-+    hash = "sha256-eeEiAdm7NO5fFYKtHQbeBq4RhP8Xwgw2p2Wkm+n0EWM=";
-+  };
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ autoreconfHook ];
-+
-+  meta = {
-+    description = "Free equivalent of Windows \"srvany\" program for turning any Windows program or script into a service";
-+    homepage = "https://github.com/rwmjones/rhsrvany";
-+    license = lib.licenses.gpl2Only;
-+    maintainers = with lib.maintainers; [ lukts30 ];
-+    platforms = lib.platforms.windows;
-+  };
-+})
+Reviewed-by: romildo <romildo@users.noreply.github.com>

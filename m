@@ -1,17 +1,23 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/waybar: fix programs not found error in scripts
-Date: Wed, 02 Oct 2024 07:35:48 +0000
-Message-ID: <345841.c2387814504@nixpkgs.nixlore.dev>
-In-Reply-To: <345841@nixpkgs.nixlore.dev>
-References: <345841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar: libcava 0.10.2 -> 0.10.3
+Date: Wed, 02 Oct 2024 07:36:28 +0000
+Message-ID: <345774.rc1783960513@nixpkgs.nixlore.dev>
+In-Reply-To: <345774.patch.f00a2b79fb46@nixpkgs.nixlore.dev>
+References: <345774@nixpkgs.nixlore.dev> <345774.patch.f00a2b79fb46@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345841#issuecomment-2387814504
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345774#discussion_r1783960513
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we need to use `mkForce` here? Why can't we just add the necessary entries to the unit's path with the normal priority?
+> diff --git a/pkgs/by-name/wa/waybar/package.nix b/pkgs/by-name/wa/waybar/package.nix
+> @@ -45,7 +45,6 @@
+>    wayland-scanner,
+>    wireplumber,
+>    wrapGAppsHook3,
+> -
+>    cavaSupport ? true,
 
-Using `mkForce` adds friction if people want to add additional things in their own config.
+I would keep this space as it improves separation between dependencies and "options".

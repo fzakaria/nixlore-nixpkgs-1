@@ -1,27 +1,21 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nf-test: ensure makeWrapper is restricted to nativeBuildInputs
-Date: Wed, 02 Oct 2024 09:32:08 +0000
-Message-ID: <341532.rc1784128490@nixpkgs.nixlore.dev>
-In-Reply-To: <341532.rc1758601565@nixpkgs.nixlore.dev>
-References: <341532@nixpkgs.nixlore.dev> <341532.rc1758601565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] lib.mkOptions: allow arbitrary option metadata
+Date: Wed, 02 Oct 2024 12:12:35 +0000
+Message-ID: <341199.c2388492160@nixpkgs.nixlore.dev>
+In-Reply-To: <341199@nixpkgs.nixlore.dev>
+References: <341199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341532#discussion_r1784128490
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341199#issuecomment-2388492160
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/nextflow/default.nix b/pkgs/development/interpreters/nextflow/default.nix
-> @@ -24,12 +24,6 @@ stdenv.mkDerivation rec {
-> [...]
->    nativeBuildInputs = [
->      makeWrapper
-> -    openjdk17
-> -    wget
-> -    which
-> -    gnused
-> -    gawk
-> -    coreutils
+> Perhaps we should typecheck these, and reject unknown/typo ones?
 
-Thanks for the reminder, I've rebased so this PR now again only affects `nf-test` itself.
+I think it makes more sense to allow any arbitrary meta values to be passed in, since `mkOption` should not need to know what a particular meta option is or why is was defined.
+
+> I thought of some freeform `meta`. The only `check` is the restriction of the arguments passed to mkOption.
+
+I think `meta` being freeform is the correct approach. At most, we could assert that (if present), it is an attrset.

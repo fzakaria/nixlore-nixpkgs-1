@@ -1,12 +1,12 @@
 From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] python3Packages.django-tenants: move out of authentik
-Date: Wed, 02 Oct 2024 14:38:49 +0000
-Message-ID: <345940.patch.6aa43f22f88e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] python3Packages.django-pgactivity: move out of authentik
+Date: Wed, 02 Oct 2024 14:38:50 +0000
+Message-ID: <345940.patch.36da7cfec47a@nixpkgs.nixlore.dev>
 In-Reply-To: <345940@nixpkgs.nixlore.dev>
 References: <345940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345940/commits/6aa43f22f88e0a56b251036abf97e257ec066b51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345940/commits/36da7cfec47abbfcf3e61f52125277d2b84e5b0a
 X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,98 +14,97 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: jopejoe1 <johannes@joens.email>
 ---
- pkgs/by-name/au/authentik/package.nix         | 13 +-----
- .../python-modules/django-tenants/default.nix | 40 +++++++++++++++++++
+ pkgs/by-name/au/authentik/package.nix         | 18 ---------
+ .../django-pgactivity/default.nix             | 40 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 44 insertions(+), 11 deletions(-)
- create mode 100644 pkgs/development/python-modules/django-tenants/default.nix
+ 3 files changed, 42 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/development/python-modules/django-pgactivity/default.nix
 
 diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
-index 6811c3bc2277..4530f39b0d35 100644
+index 4530f39b0d35..cf4fde7c24e9 100644
 --- a/pkgs/by-name/au/authentik/package.nix
 +++ b/pkgs/by-name/au/authentik/package.nix
-@@ -108,23 +108,14 @@ let
-   python = python312.override {
-     self = python;
-     packageOverrides = final: prev: {
--      django-tenants = prev.buildPythonPackage rec {
--        pname = "django-tenants";
-+      django-tenants = prev.django-tenants.overrideAttrs {
-         version = "unstable-2024-01-11";
-         src = fetchFromGitHub {
-           owner = "rissson";
--          repo = pname;
-+          repo = "django-tenants";
-           rev = "a7f37c53f62f355a00142473ff1e3451bb794eca";
-           hash = "sha256-YBT0kcCfETXZe0j7/f1YipNIuRrcppRVh1ecFS3cvNo=";
+@@ -118,24 +118,6 @@ let
          };
--        format = "setuptools";
--        doCheck = false; # Tests require postgres
--
--        propagatedBuildInputs = with final; [
--          django
--          psycopg
--          gunicorn
--        ];
        };
  
-       django-pgactivity = prev.buildPythonPackage rec {
-diff --git a/pkgs/development/python-modules/django-tenants/default.nix b/pkgs/development/python-modules/django-tenants/default.nix
+-      django-pgactivity = prev.buildPythonPackage rec {
+-        pname = "django-pgactivity";
+-        version = "1.4.1";
+-        src = fetchFromGitHub {
+-          owner = "Opus10";
+-          repo = pname;
+-          rev = version;
+-          hash = "sha256-VwH7fwLcoH2Z9D/OY9iieM0cRhyDKOpAzqQ+4YVE3vU=";
+-      };
+-        nativeBuildInputs = with prev; [
+-          poetry-core
+-        ];
+-        propagatedBuildInputs = with final; [
+-          django
+-        ];
+-        pyproject = true;
+-      };
+-
+       django-pglock = prev.buildPythonPackage rec {
+         pname = "django-pglock";
+         version = "1.6.0";
+diff --git a/pkgs/development/python-modules/django-pgactivity/default.nix b/pkgs/development/python-modules/django-pgactivity/default.nix
 new file mode 100644
-index 000000000000..7fa53e9670d6
+index 000000000000..1661fd0c2714
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-tenants/default.nix
++++ b/pkgs/development/python-modules/django-pgactivity/default.nix
 @@ -0,0 +1,40 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  setuptools,
++  poetry-core,
 +  django,
 +  psycopg,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "django-tenants";
-+  version = "3.7.0";
++  pname = "django-pgactivity";
++  version = "1.5.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "django-tenants";
-+    repo = "django-tenants";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-QdEONKVFW/DWBjXWRTG+ahvirw9BP8M6PztUMZGZ33Q=";
++    owner = "Opus10";
++    repo = "django-pgactivity";
++    rev = "refs/tags/${version}";
++    hash = "sha256-jOpm/vYy3Ubi+NfvARH19ozZMUgyGD/ZztqxKNvAoLQ=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [ poetry-core ];
 +
 +  dependencies = [
 +    django
 +    psycopg
 +  ];
 +
-+  doCheck = false; # Tests require postgres
++  doCheck = false; # Test require postgres
 +
-+  pythonImportsCheck = [ "django_tenants" ];
++  pythonImportsCheck = [ "pgactivity" ];
 +
 +  meta = {
-+    description = "Django tenants using PostgreSQL Schemas";
-+    homepage = "https://github.com/django-tenants/django-tenants";
-+    changelog = "https://github.com/django-tenants/django-tenants/releases/tag/v${version}";
-+    license = lib.licenses.mit;
++    description = "View, filter, and kill Postgres queries";
++    homepage = "https://github.com/Opus10/django-pgactivity";
++    changelog = "https://github.com/Opus10/django-pgactivity/blob/${version}/CHANGELOG.md";
++    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ jopejoe1 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index aa0c1542ee2f..6d82db2eac66 100644
+index 6d82db2eac66..d57808462d32 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3546,6 +3546,8 @@ self: super: with self; {
+@@ -3452,6 +3452,8 @@ self: super: with self; {
  
-   django-tastypie = callPackage ../development/python-modules/django-tastypie { };
+   django-payments = callPackage ../development/python-modules/django-payments { };
  
-+  django-tenants = callPackage ../development/python-modules/django-tenants { };
++  django-pgactivity = callPackage ../development/python-modules/django-pgactivity { };
 +
-   django-timezone-field = callPackage ../development/python-modules/django-timezone-field { };
+   django-pglocks = callPackage ../development/python-modules/django-pglocks { };
  
-   django-treebeard = callPackage ../development/python-modules/django-treebeard { };
+   django-phonenumber-field = callPackage ../development/python-modules/django-phonenumber-field { };

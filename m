@@ -1,15 +1,26 @@
-From: "expenses" <expenses@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shadps4: init at 0.3.0-unstable-2024-10-13
-Date: Wed, 02 Oct 2024 07:22:28 +0000
-Message-ID: <340215.c2387793492@nixpkgs.nixlore.dev>
-In-Reply-To: <340215@nixpkgs.nixlore.dev>
-References: <340215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] SDL2: 2.30.6 -> 2.30.9
+Date: Wed, 02 Oct 2024 13:54:20 +0000
+Message-ID: <340077.rc1784575484@nixpkgs.nixlore.dev>
+In-Reply-To: <340077.patch.a783e6addd80@nixpkgs.nixlore.dev>
+References: <340077@nixpkgs.nixlore.dev> <340077.patch.a783e6addd80@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340215#issuecomment-2387793492
-X-GitHub-Login: expenses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340077#discussion_r1784575484
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Things look good now :)
+> diff --git a/pkgs/by-name/sd/SDL2/package.nix b/pkgs/by-name/sd/SDL2/package.nix
+> @@ -166,7 +166,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      ++ lib.optional stdenv.hostPlatform.isWindows "--disable-video-opengles"
+>      ++ lib.optional stdenv.hostPlatform.isDarwin "--disable-sdltest";
+>  
+> -  dontDisableStatic = if withStatic then 1 else 0;
+> +  dontDisableStatic = withStatic;
+
+This seems to be unused now.
+
+```suggestion
+```

@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "pizzapim" <pizzapim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package `nodePackages.rollup` failed to execute, NixOS 23.11
-Date: Fri, 27 Sep 2024 16:37:33 +0000
-Message-ID: <294183.c2379669165@nixpkgs.nixlore.dev>
-In-Reply-To: <294183@nixpkgs.nixlore.dev>
-References: <294183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/gatus: init module
+Date: Wed, 02 Oct 2024 06:49:37 +0000
+Message-ID: <294469.c2387744209@nixpkgs.nixlore.dev>
+In-Reply-To: <294469@nixpkgs.nixlore.dev>
+References: <294469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294183#issuecomment-2379669165
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294469#issuecomment-2387744209
+X-GitHub-Login: pizzapim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like rollup comes with a [Rust binary](https://github.com/rollup/rollup/tree/master/rust) that needs to be [wired up](https://github.com/rollup/rollup/blob/master/native.js)
+@drupol could this be merged now? I read on [the forums](https://discourse.nixos.org/t/why-is-it-taking-so-long-to-handle-pr-adding-package/52734/5) that the Darwin tests are known to be flakey.

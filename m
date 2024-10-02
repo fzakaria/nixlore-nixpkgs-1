@@ -1,47 +1,31 @@
-From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: `python3Packages.jaraco-path` on darwin
-Date: Wed, 02 Oct 2024 19:29:45 +0000
-Message-ID: <346003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ooklaserver: init module
+Date: Wed, 02 Oct 2024 19:30:00 +0000
+Message-ID: <345917.rc1785124030@nixpkgs.nixlore.dev>
+In-Reply-To: <345917.patch.91ff788809f2@nixpkgs.nixlore.dev>
+References: <345917@nixpkgs.nixlore.dev> <345917.patch.91ff788809f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346003
-X-GitHub-Login: shivaraj-bh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345917#discussion_r1785124030
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+> diff --git a/nixos/modules/services/misc/ooklaserver.nix b/nixos/modules/services/misc/ooklaserver.nix
+> @@ -0,0 +1,201 @@
+> [...]
+> +            configFile
+> +          ];
+> +        };
+> +      in
+> +      {
+> +        description = "Ookla Speedtest server daemon";
+> +        wantedBy = [ "multi-user.target" ];
+> +        wants = [ "network-online.target" ];
 
-Steps to reproduce the behavior:
-1. build *python3Packages.jaraco-path*
+Unless the service strictly depends on Internet access – which I suspect it does not –, I would suggest to depend on `network.target` instead.
 
-### Build log
-```
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for jaraco.path-3.7.1-py3-none-any.whl
-  - pyobjc not installed
-```
-### Notify maintainers
-@dotlambda
+In addition, you should also add it to `after` to ensure service startup is delayed until the target has been started.
 
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-- system: `"aarch64-darwin"`
- - host os: `Darwin 23.6.0, macOS 14.6.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.18.2`
- - nixpkgs: `/nix/store/556di2dgvcsxf0n14hcf616r5ydvv2rj-source`
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/346003
+If external ACME is used for certificates, you might also consider depending on `acme-finished-${name}.target`.

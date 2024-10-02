@@ -1,41 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] python312Packages.apischema: 0.18.1 -> 0.18.3
-Date: Wed, 02 Oct 2024 14:48:35 +0000
-Message-ID: <345945.patch.fe35d56b5683@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] python312Packages.openai: 1.50.2 -> 1.51.0
+Date: Wed, 02 Oct 2024 14:48:36 +0000
+Message-ID: <345945.patch.de80a0c6a08e@nixpkgs.nixlore.dev>
 In-Reply-To: <345945@nixpkgs.nixlore.dev>
 References: <345945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345945/commits/fe35d56b5683b14f37d86473be22a5a3d877a83d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345945/commits/de80a0c6a08eebf7cb9208455b56a777cb04fc87
 X-GitHub-Login: jmatsushita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/wyfo/apischema/compare/refs/tags/v0.18.1...v0.18.3
+Diff: https://github.com/openai/openai-python/compare/refs/tags/v1.50.2...v1.51.0
+
+Changelog: https://github.com/openai/openai-python/releases/tag/v1.51.0
 ---
- pkgs/development/python-modules/apischema/default.nix | 4 ++--
+ pkgs/development/python-modules/openai/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/apischema/default.nix b/pkgs/development/python-modules/apischema/default.nix
-index 632489d7cce9..c750c20ab516 100644
---- a/pkgs/development/python-modules/apischema/default.nix
-+++ b/pkgs/development/python-modules/apischema/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/openai/default.nix b/pkgs/development/python-modules/openai/default.nix
+index 62d3f58f6951..3a58661778e8 100644
+--- a/pkgs/development/python-modules/openai/default.nix
++++ b/pkgs/development/python-modules/openai/default.nix
+@@ -35,7 +35,7 @@
  
  buildPythonPackage rec {
-   pname = "apischema";
--  version = "0.18.1";
-+  version = "0.18.3";
-   format = "setuptools";
+   pname = "openai";
+-  version = "1.50.2";
++  version = "1.51.0";
+   pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "wyfo";
-     repo = "apischema";
+   disabled = pythonOlder "3.7.1";
+@@ -44,7 +44,7 @@ buildPythonPackage rec {
+     owner = "openai";
+     repo = "openai-python";
      rev = "refs/tags/v${version}";
--    hash = "sha256-omw6znk09r2SigPfaVrtA6dd8KeSfjaPgGfK12ty23g=";
-+    hash = "sha256-YFJbNxCwDrJb603Bf8PDrvhVt4T53PNWOYs716c0f1I=";
+-    hash = "sha256-VsaGdchVdZFqqwWihuJqbUzwTTGL/AVP3bQJnQqNo9I=";
++    hash = "sha256-VwsW7wVNSVlZg+RJoQ3C9AuqHL5dFO+f9pyfUbRbrSM=";
    };
  
-   optional-dependencies = {
+   build-system = [

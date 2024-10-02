@@ -1,49 +1,63 @@
-From: "Addison Beck" <github@addisonbeck.com>
+From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] modrinth-app-unwrapped: Adjust `broken` tag to only apply to Linux on aarch64
-Date: Wed, 02 Oct 2024 10:33:24 +0000
-Message-ID: <345906.patch.3ebad8b9cd49@nixpkgs.nixlore.dev>
-In-Reply-To: <345906@nixpkgs.nixlore.dev>
-References: <345906@nixpkgs.nixlore.dev>
+Subject: File collision: $out/LICENSE.txt of graalvm-ce and visualvm
+Date: Wed, 02 Oct 2024 10:36:27 +0000
+Message-ID: <345907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345906/commits/3ebad8b9cd491f43607ad5e875867307b55ceb8a
-X-GitHub-Login: addisonbeck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345907
+X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
+### Describe the bug
 
-Co-authored-by: seth <getchoo@tuta.io>
+System configuration fails to build when both packages are being installed
 
-Update pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
+### Steps To Reproduce
 
-Co-authored-by: seth <getchoo@tuta.io>
+Steps to reproduce the behavior:
+
+1. Have `graalvm-ce` and `visualvm` installed
+2. Rebuild
+
+### Expected behavior
+
+No Errors
+
+### Screenshots
+
+n/a
+
+### Additional context
+```
+       last 1 log lines:
+       > error: collision between `/nix/store/jcgwhvzay6j52r8gy2jv7in0v8vcf1ms-graalvm-ce-23.0.0/LICENSE.txt' and `/nix/store/kx6qx8jj3z929gqwbplw1j3iw40lqyx9-visualvm-2.1.10/LICENSE.txt'
+       For full logs, run 'nix log /nix/store/zbnnzhh1jis34zv07j11p68vzn4jf5zg-home-manager-path.drv'.
+```
+### Notify maintainers
+
+GraalVM-CE: @bennyandresen @hlolli @glittershark @babariviere @ericdallo @thiagokokada
+
+VisualVM: @michalrus @moaxcp
+
+### Metadata
+```console
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.11.1-cachyos, NixOS, 24.11 (Vicuna), 24.11.20240929.06cf0e1`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.8`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/r2hk87rfvc5fpfbl2bj64a3x7mcq9f6c-source`
+```
 ---
- pkgs/by-name/mo/modrinth-app-unwrapped/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix b/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
-index 9df472684753..e93e99ea610f 100644
---- a/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
-+++ b/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
-@@ -74,6 +74,7 @@ rustPlatform.buildRustPackage rec {
- 
-   postInstall =
-     lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      mkdir -p "$out"/bin
-       mv "$out"/Applications/Modrinth\ App.app/Contents/MacOS/Modrinth\ App "$out"/bin/modrinth-app
-       ln -s "$out"/bin/modrinth-app "$out"/Applications/Modrinth\ App.app/Contents/MacOS/Modrinth\ App
-     ''
-@@ -101,7 +102,9 @@ rustPlatform.buildRustPackage rec {
-     maintainers = with lib.maintainers; [ getchoo ];
-     mainProgram = "modrinth-app";
-     platforms = with lib; platforms.linux ++ platforms.darwin;
--    # this builds on architectures like aarch64, but the launcher itself does not support them yet
--    broken = !stdenv.hostPlatform.isx86_64;
-+    # This builds on architectures like aarch64, but the launcher itself does not support them yet.
-+    # Darwin is the only exception
-+    # See https://github.com/modrinth/code/issues/776#issuecomment-1742495678
-+    broken = !stdenv.hostPlatform.isx86_64 && !stdenv.hostPlatform.isDarwin;
-   };
- }
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/345907

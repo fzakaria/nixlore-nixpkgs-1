@@ -1,33 +1,21 @@
-From: "Colin" <colin@uninsane.org>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] picocom: fix cross compilation
-Date: Wed, 02 Oct 2024 00:17:07 +0000
-Message-ID: <345811.patch.78b037d36f76@nixpkgs.nixlore.dev>
-In-Reply-To: <345811@nixpkgs.nixlore.dev>
-References: <345811@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nchat:_3.67_=E2=86=92_5.2.11,_move_to_by-name,_?= =?utf-8?q?add_luftmensch-luftmensch_to_maintainers?=
+Date: Wed, 02 Oct 2024 00:17:20 +0000
+Message-ID: <345606.c2387304408@nixpkgs.nixlore.dev>
+In-Reply-To: <345606@nixpkgs.nixlore.dev>
+References: <345606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345811/commits/78b037d36f76f65abeaaab6ed30702f4dd7d9f3c
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345606#issuecomment-2387304408
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/picocom/use-system-linenoise.patch | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/pi/picocom/use-system-linenoise.patch b/pkgs/by-name/pi/picocom/use-system-linenoise.patch
-index ee31a0d617cc..455c18010bfc 100644
---- a/pkgs/by-name/pi/picocom/use-system-linenoise.patch
-+++ b/pkgs/by-name/pi/picocom/use-system-linenoise.patch
-@@ -10,8 +10,8 @@ index 8fca24ee38..33b59b5b96 100644
- -OBJS += linenoise-1.0/linenoise.o
- -linenoise-1.0/linenoise.o : linenoise-1.0/linenoise.c linenoise-1.0/linenoise.h
- +	    -DLINENOISE \
--+	    $(shell pkg-config --cflags linenoise)
--+LDFLAGS += $(shell pkg-config --libs linenoise)
-++	    $(shell $(PKG_CONFIG) --cflags linenoise)
-++LDFLAGS += $(shell $(PKG_CONFIG) --libs linenoise)
-  
-  ## Comment this in to enable (force) custom baudrate support
-  ## even on systems not enabled by default.
+Doesn't work for me on darwin:
+```sh
+[nix-shell:~/.cache/nixpkgs-review/pr-345606]$ results/nchat/bin/nchat
+Failed to load /nix/store/f80r6rnllkdkfrw9sar1vhr13ml5lv08-nchat-5.2.11/bin/..//nix/store/f80r6rnllkdkfrw9sar1vhr13ml5lv08-nchat-5.2.11/lib/libtgchat.dylib, skipping profile.
+Protocol Telegram not supported
+No profiles setup, exiting.
+```

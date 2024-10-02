@@ -1,15 +1,27 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP]: screen-pipe: 0.1.48 -> 0.1.93; switch remote.
-Date: Wed, 02 Oct 2024 12:19:56 +0000
-Message-ID: <345912.c2388505630@nixpkgs.nixlore.dev>
-In-Reply-To: <345912@nixpkgs.nixlore.dev>
-References: <345912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jbigkit: add Archlinux patches, build shared object, set broken on Darwin
+Date: Wed, 02 Oct 2024 12:20:48 +0000
+Message-ID: <345659.rc1784412619@nixpkgs.nixlore.dev>
+In-Reply-To: <345659.rc1784392845@nixpkgs.nixlore.dev>
+References: <345659@nixpkgs.nixlore.dev> <345659.rc1784392845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345912#issuecomment-2388505630
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345659#discussion_r1784412619
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SomethingGeneric Your PR title should be `screen-pipe: 0.1.48 -> 0.1.93; switch remote.`
+> diff --git a/pkgs/development/libraries/jbigkit/default.nix b/pkgs/development/libraries/jbigkit/default.nix
+> @@ -1,17 +1,55 @@
+> [...]
+>    pname = "jbigkit";
+>    version = "2.1";
+>  
+>    src = fetchurl {
+> -    url = "https://www.cl.cam.ac.uk/~mgk25/jbigkit/download/${pname}-${version}.tar.gz";
+> -    sha256 = "0cnrcdr1dwp7h7m0a56qw09bv08krb37mpf7cml5sjdgpyv0cwfy";
+> +    url = "https://www.cl.cam.ac.uk/~mgk25/jbigkit/download/jbigkit-${finalAttrs.version}.tar.gz";
+> +    hash = "sha256-3nEGtr+vSV1oZcfdesbKE4G9EuDYFAXqgefyFnJj2TI=";
+
+Oh, duh, sorry, I missed that the hash was being converted…

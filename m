@@ -1,48 +1,218 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.torch-geometric: init at 2.6.1, python312Packages.compressai: 1.2.4 -> 1.2.6
-Date: Wed, 02 Oct 2024 14:18:51 +0000
-Message-ID: <345934@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.torch-geometric: init at 2.6.1
+Date: Wed, 02 Oct 2024 14:18:52 +0000
+Message-ID: <345934.patch.3ca2a8c214b0@nixpkgs.nixlore.dev>
+In-Reply-To: <345934@nixpkgs.nixlore.dev>
+References: <345934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345934/commits/3ca2a8c214b019e1cde566de384cc3cf257cf3ee
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **python312Packages.torch-geometric: init at 2.6.1** (new `compressai` dependency)
-- **python312Packages.compressai: 1.2.4 -> 1.2.6**
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../torch-geometric/default.nix               | 179 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 181 insertions(+)
+ create mode 100644 pkgs/development/python-modules/torch-geometric/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/345934
-base-commit: f20c12dd290c1a9b81f4243c68b82bb7756883d9
+diff --git a/pkgs/development/python-modules/torch-geometric/default.nix b/pkgs/development/python-modules/torch-geometric/default.nix
+new file mode 100644
+index 000000000000..ed3bbdc73569
+--- /dev/null
++++ b/pkgs/development/python-modules/torch-geometric/default.nix
+@@ -0,0 +1,179 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  flit-core,
++
++  # dependencies
++  aiohttp,
++  fsspec,
++  jinja2,
++  numpy,
++  psutil,
++  pyparsing,
++  requests,
++  torch,
++  tqdm,
++
++  # optional-dependencies
++  matplotlib,
++  networkx,
++  pandas,
++  protobuf,
++  wandb,
++  ipython,
++  matplotlib-inline,
++  pre-commit,
++  torch-geometric,
++  ase,
++  # captum,
++  graphviz,
++  h5py,
++  numba,
++  opt-einsum,
++  pgmpy,
++  pynndescent,
++  # pytorch-memlab,
++  rdflib,
++  rdkit,
++  scikit-image,
++  scikit-learn,
++  scipy,
++  statsmodels,
++  sympy,
++  tabulate,
++  torchmetrics,
++  trimesh,
++  pytorch-lightning,
++  yacs,
++  huggingface-hub,
++  onnx,
++  onnxruntime,
++  pytest,
++  pytest-cov,
++
++  # tests
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "torch-geometric";
++  version = "2.6.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "pyg-team";
++    repo = "pytorch_geometric";
++    rev = "refs/tags/${version}";
++    hash = "sha256-Zw9YqPQw2N0ZKn5i5Kl4Cjk9JDTmvZmyO/VvIVr6fTU=";
++  };
++
++  build-system = [
++    flit-core
++  ];
++
++  dependencies = [
++    aiohttp
++    fsspec
++    jinja2
++    numpy
++    psutil
++    pyparsing
++    requests
++    torch
++    tqdm
++  ];
++
++  optional-dependencies = {
++    benchmark = [
++      matplotlib
++      networkx
++      pandas
++      protobuf
++      wandb
++    ];
++    dev = [
++      ipython
++      matplotlib-inline
++      pre-commit
++      torch-geometric
++    ];
++    full = [
++      ase
++      # captum
++      graphviz
++      h5py
++      matplotlib
++      networkx
++      numba
++      opt-einsum
++      pandas
++      pgmpy
++      pynndescent
++      # pytorch-memlab
++      rdflib
++      rdkit
++      scikit-image
++      scikit-learn
++      scipy
++      statsmodels
++      sympy
++      tabulate
++      torch-geometric
++      torchmetrics
++      trimesh
++    ];
++    graphgym = [
++      protobuf
++      pytorch-lightning
++      yacs
++    ];
++    modelhub = [
++      huggingface-hub
++    ];
++    test = [
++      onnx
++      onnxruntime
++      pytest
++      pytest-cov
++    ];
++  };
++
++  pythonImportsCheck = [
++    "torch_geometric"
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
++
++  disabledTests = [
++    # TODO: try to re-enable when triton will have been updated to 3.0
++    # torch._dynamo.exc.BackendCompilerFailed: backend='inductor' raised:
++    # LoweringException: ImportError: cannot import name 'triton_key' from 'triton.compiler.compiler'
++    "test_compile_hetero_conv_graph_breaks"
++    "test_compile_multi_aggr_sage_conv"
++
++    # RuntimeError: addmm: computation on CPU is not implemented for SparseCsr + SparseCsr @ SparseCsr without MKL.
++    # PyTorch built with MKL has better support for addmm with sparse CPU tensors.
++    "test_asap"
++    "test_graph_unet"
++
++    # AttributeError: type object 'Any' has no attribute '_name'
++    "test_type_repr"
++  ];
++
++  meta = {
++    description = "Graph Neural Network Library for PyTorch";
++    homepage = "https://github.com/pyg-team/pytorch_geometric";
++    changelog = "https://github.com/pyg-team/pytorch_geometric/blob/${src.rev}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c1800dfbba93..eb62367cb06e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15692,6 +15692,8 @@ self: super: with self; {
+ 
+   torch-audiomentations = callPackage ../development/python-modules/torch-audiomentations { };
+ 
++  torch-geometric = callPackage ../development/python-modules/torch-geometric { };
++
+   torch-pitch-shift = callPackage ../development/python-modules/torch-pitch-shift { };
+ 
+   torch-bin = callPackage ../development/python-modules/torch/bin.nix {

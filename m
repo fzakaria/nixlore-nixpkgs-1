@@ -1,15 +1,27 @@
-From: "pathob" <pathob@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omada-software-controller: init at 6.3.0.45
-Date: Wed, 02 Oct 2024 13:50:34 +0000
-Message-ID: <345652.c2388699257@nixpkgs.nixlore.dev>
-In-Reply-To: <345652@nixpkgs.nixlore.dev>
-References: <345652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.keras: remove tf-keras dependency
+Date: Wed, 02 Oct 2024 13:52:18 +0000
+Message-ID: <345793.rc1784571928@nixpkgs.nixlore.dev>
+In-Reply-To: <345793.rc1784556241@nixpkgs.nixlore.dev>
+References: <345793@nixpkgs.nixlore.dev> <345793.rc1784556241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345652#issuecomment-2388699257
-X-GitHub-Login: pathob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345793#discussion_r1784571928
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @SuperSandro2000, thanks for reviewing. I will try to replace `sed` with `substituteInPlace`. Otherwise I didn't fully understand all your points, so I would appreciate a little bit more detailed explanations. Thank you!
+> diff --git a/pkgs/development/python-modules/keras/default.nix b/pkgs/development/python-modules/keras/default.nix
+> @@ -19,16 +18,15 @@
+> [...]
+>  
+>  buildPythonPackage rec {
+>    pname = "keras";
+>    version = "3.5.0";
+>    pyproject = true;
+>  
+> -  disabled = pythonOlder "3.9";
+> -
+
+We have removed it in the past for versions that are way out of range of what we support in tree.

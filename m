@@ -1,15 +1,27 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rke2: refactor update-script and update rke2 channel versions
-Date: Wed, 02 Oct 2024 07:24:43 +0000
-Message-ID: <344692.r2342054406@nixpkgs.nixlore.dev>
-In-Reply-To: <344692@nixpkgs.nixlore.dev>
-References: <344692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/postgresql: set up sandboxing
+Date: Wed, 02 Oct 2024 07:35:34 +0000
+Message-ID: <344925.rc1783959513@nixpkgs.nixlore.dev>
+In-Reply-To: <344925.rc1783682106@nixpkgs.nixlore.dev>
+References: <344925@nixpkgs.nixlore.dev> <344925.rc1783682106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344692#pullrequestreview-2342054406
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344925#discussion_r1783959513
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds good overall. One more round of review and it should be mergeable.
+> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+> @@ -623,7 +623,46 @@ in
+> [...]
+> +
+> +            # Hardening
+> +            CapabilityBoundingSet = [ "" ];
+> +            DevicePolicy = "closed";
+> +            PrivateTmp = true;
+> +            ProtectHome = true;
+> +            ProtectSystem = "strict";
+> +            MemoryDenyWriteExecute = lib.mkDefault (config.services.postgresql.settings.jit == "off");
+
+AFAIK systemd only accepts yes/no whereas this is `on`/`off`.

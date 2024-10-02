@@ -1,19 +1,30 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-web: Fix build failure
-Date: Wed, 02 Oct 2024 13:05:51 +0000
-Message-ID: <345812.c2388598424@nixpkgs.nixlore.dev>
-In-Reply-To: <345812@nixpkgs.nixlore.dev>
-References: <345812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.nbd: init at 1.20.2
+Date: Wed, 02 Oct 2024 13:07:38 +0000
+Message-ID: <345908.c2388601912@nixpkgs.nixlore.dev>
+In-Reply-To: <345908@nixpkgs.nixlore.dev>
+References: <345908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345812#issuecomment-2388598424
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345908#issuecomment-2388601912
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 345812 --checkout commit` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+The OCaml bindings require a “recent” version of the compiler. Wrong configurations can be detected at evaluation time, e.g. by adding the following assertion:
 
-  1 package built:
+~~~
+--- a/pkgs/by-name/li/libnbd/package.nix
++++ b/pkgs/by-name/li/libnbd/package.nix
+@@ -16,6 +16,9 @@
+   autoreconfHook,
+ }:
 
-- cargo-web
++lib.throwIf (buildOcamlBindings && !lib.versionAtLeast ocamlPackages.ocaml.version "4.05")
++  "OCaml binding are not available for OCaml < 4.05"
++
+ stdenv.mkDerivation rec {
+   pname = "libnbd";
+   version = "1.20.2";
+~~~

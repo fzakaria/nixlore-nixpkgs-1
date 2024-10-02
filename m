@@ -1,12 +1,12 @@
 From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/installer/cd-dvd: loadfont check before gfxterm, to prevent crash in entering iso installation
-Date: Wed, 02 Oct 2024 06:05:39 +0000
-Message-ID: <345848.rc1783877735@nixpkgs.nixlore.dev>
-In-Reply-To: <345848.patch.dc237412ca91@nixpkgs.nixlore.dev>
-References: <345848@nixpkgs.nixlore.dev> <345848.patch.dc237412ca91@nixpkgs.nixlore.dev>
+Date: Wed, 02 Oct 2024 06:09:18 +0000
+Message-ID: <345848.rc1783880122@nixpkgs.nixlore.dev>
+In-Reply-To: <345848.rc1783877735@nixpkgs.nixlore.dev>
+References: <345848@nixpkgs.nixlore.dev> <345848.rc1783877735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345848#discussion_r1783877735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345848#discussion_r1783880122
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -      terminal_output gfxterm
 > +      if loadfont (\$root)/EFI/BOOT/grub-theme/dejavu.pf2; then
 
-This doesn't seem right to me. Shouldn't the condition be in a logical-and with the `if` statement above it, rather than  in a nested `if` statement?
+You said on Discourse that you tried `unicode.pf2` and that would always pass. Do different fonts pass for different reasons? Why is *this font* the one that best illustrates that we should use `gfxterm`?

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nPrevail" <nPrevail@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/prometheus: add mqtt-exporter
-Date: Tue, 01 Oct 2024 13:56:16 +0000
-Message-ID: <289395.c2386035025@nixpkgs.nixlore.dev>
-In-Reply-To: <289395@nixpkgs.nixlore.dev>
-References: <289395@nixpkgs.nixlore.dev>
+Subject: Re: FreeFileSync Compare & also Sync Settings cause application freeze
+Date: Wed, 02 Oct 2024 14:59:30 +0000
+Message-ID: <289502.c2388884406@nixpkgs.nixlore.dev>
+In-Reply-To: <289502@nixpkgs.nixlore.dev>
+References: <289502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289395#issuecomment-2386035025
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289502#issuecomment-2388884406
+X-GitHub-Login: nPrevail
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4627
+In the mean time, I've been using `flatpak` to install freefilesync. It works as an alternate, until someone can fix it in the Nix repo.

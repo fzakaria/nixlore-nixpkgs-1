@@ -1,40 +1,41 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] linuxPackages_latest.nct6687d: 0-unstable-2024-02-23 -> 0-unstable-2024-09-02
-Date: Wed, 02 Oct 2024 14:12:32 +0000
-Message-ID: <345933.patch.f92d957a4103@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] discord-ptb: 0.0.103 -> 0.0.105
+Date: Wed, 02 Oct 2024 14:12:33 +0000
+Message-ID: <345933.patch.33e19693663c@nixpkgs.nixlore.dev>
 In-Reply-To: <345933@nixpkgs.nixlore.dev>
 References: <345933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345933/commits/f92d957a4103d1b160d2b79a0058bfbbcc36c5e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345933/commits/33e19693663cc26f3ec11623985f0616973ddb15
 X-GitHub-Login: BlankParticle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f8a752fa37f0d89a93bd527d44e9f3ed3667622a)
+(cherry picked from commit a597aac695658848ae043c8beb68651fc1089d05)
 ---
- pkgs/os-specific/linux/nct6687d/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/instant-messengers/discord/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/nct6687d/default.nix b/pkgs/os-specific/linux/nct6687d/default.nix
-index 35e77c7922df..7a3700d4c318 100644
---- a/pkgs/os-specific/linux/nct6687d/default.nix
-+++ b/pkgs/os-specific/linux/nct6687d/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nct6687d";
--  version = "0-unstable-2024-02-23";
-+  version = "0-unstable-2024-09-02";
- 
-   src = fetchFromGitHub {
-     owner = "Fred78290";
-     repo = "nct6687d";
--    rev = "0ee35ed9541bde22fe219305d1647b51ed010c5e";
--    hash = "sha256-g81U+ngnsOslBDCQP51uDDyHPpCv9T/j+KmFUAQfz/M=";
-+    rev = "f45b72a6ca335e20f8a2df5ee5d4e130916150d0";
-+    hash = "sha256-2sAL6aXUafmm2DKIhqEoTSPZVmzu/lnTkpPznJndX3o=";
-   };
- 
-   setSourceRoot = ''
+diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+index 891bc2423b98..b62be88b132c 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
+@@ -3,7 +3,7 @@ let
+   versions =
+     if stdenv.isLinux then {
+       stable = "0.0.67";
+-      ptb = "0.0.103";
++      ptb = "0.0.105";
+       canary = "0.0.483";
+       development = "0.0.28";
+     } else {
+@@ -21,7 +21,7 @@ let
+       };
+       ptb = fetchurl {
+         url = "https://dl-ptb.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
+-        hash = "sha256-BYzISVHSlKqVN0Egkw5su1wJnrGjQYbxYV840bDCakM=";
++        hash = "sha256-u/4wWssZxKlHrRW/Vd9pqUfqN2VQGYv1SDktpRsOayM=";
+       };
+       canary = fetchurl {
+         url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";

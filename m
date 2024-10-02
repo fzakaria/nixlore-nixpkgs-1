@@ -1,46 +1,47 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "codyps" <codyps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_easycrypt:_2024.01_=E2=86=92_2024.09?=
-Date: Wed, 02 Oct 2024 20:30:04 +0000
-Message-ID: <345928.c2389641541@nixpkgs.nixlore.dev>
-In-Reply-To: <345928@nixpkgs.nixlore.dev>
-References: <345928@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] natscli: set `main.version=${version}`
+Date: Wed, 02 Oct 2024 20:35:21 +0000
+Message-ID: <346008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345928#issuecomment-2389641541
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346008
+X-GitHub-Login: codyps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 345928` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Otherwise, `natscli --version` reports its version as "development" instead of the version number.
 
-  1 package failed to build:
+## Things done
 
-- easycrypt
-```
-error: builder for '/nix/store/ps2lx3kyf38g22vvfn34d22pv8v791a0-easycrypt-2024.09.drv' failed with exit code 2;
-       last 18 log lines:
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/6f00w85dwqv0394b4icry0brq7jk5gpk-source
-       > source root is source
-       > Running phase: patchPhase
-       > substituteStream() in derivation easycrypt-2024.09: WARNING: '--replace' is deprecated, use --replace-{fail,warn,quiet}. (file 'dune-project')
-       > Running phase: updateAutotoolsGnuConfigScriptsPhase
-       > Running phase: configurePhase
-       > no configure script, doing nothing
-       > Running phase: buildPhase
-       > build flags: SHELL=/nix/store/iafzjk7zbkqaszqfp6n006vvxjrpn4f6-bash-5.2p32/bin/bash
-       > rm -f src/ec.exe ec.native
-       > dune build
-       > File "src/dune", line 22, characters 7-9:
-       > 22 |  (name ec)
-       >             ^^
-       > Error: Program codesign not found in the tree or in PATH
-       > Hint: codesign should be part of the macOS installation
-       > make: *** [Makefile:32: build] Error 1
-       For full logs, run 'nix log /nix/store/ps2lx3kyf38g22vvfn34d22pv8v791a0-easycrypt-2024.09.drv'.
-error: 1 dependencies of derivation '/nix/store/fpcxkcj1x2kq3pdxvycik2whqvb7hhyk-review-shell.drv' failed to build
-```
-  1 package built:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- easycrypt-runtest
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/346008
+base-commit: f1f3b5ec6ecdb56b0cc9fcb3af0bc9e1a2a0079f

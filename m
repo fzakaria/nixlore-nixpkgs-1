@@ -1,35 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.gradio: 4.44.0 -> 4.44.1
-Date: Wed, 02 Oct 2024 07:51:10 +0000
-Message-ID: <345794.c2387840580@nixpkgs.nixlore.dev>
-In-Reply-To: <345794@nixpkgs.nixlore.dev>
-References: <345794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/waybar: fix programs not found error in scripts
+Date: Wed, 02 Oct 2024 07:53:31 +0000
+Message-ID: <345841.c2387844776@nixpkgs.nixlore.dev>
+In-Reply-To: <345841@nixpkgs.nixlore.dev>
+References: <345841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345794#issuecomment-2387840580
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345841#issuecomment-2387844776
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 345794` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Do we need to use `mkForce` here? Why can't we just add the necessary entries to the unit's path with the normal priority?
 
-  2 packages marked as broken and skipped:
+It will just conflict if we don't assign a high priority like `lib.mkForce`
+```log
+┃        error: The option `systemd.user.services.waybar.environment.PATH' has conflicting definition values:
+┃        - In `/nix/store/r2hk87rfvc5fpfbl2bj64a3x7mcq9f6c-source/nixos/modules/system/boot/systemd/user.nix': "/nix/store/0kg70s…
+┃        - In `/nix/store/af6yhh8isjs196cxy3p6yxb8i1la1vwr-source/system/hyprland': "/run/wrappers/bin:/etc/profiles/per-user/%u/…
+┃        Use `lib.mkForce value` or `lib.mkDefault value` to change the priority on any of these definitions.
+```
 
-- python311Packages.private-gpt
-- python311Packages.private-gpt.dist
+Though I believe we could assign a lower priority than mkForce but still higher than normal like 90 (99 is the limit).
 
-  12 packages built:
 
-- python311Packages.gradio
-- python311Packages.gradio-client
-- python311Packages.gradio-client.dist
-- python311Packages.gradio-pdf
-- python311Packages.gradio-pdf.dist
-- python311Packages.gradio.dist
-- python312Packages.gradio
-- python312Packages.gradio-client
-- python312Packages.gradio-client.dist
-- python312Packages.gradio-pdf
-- python312Packages.gradio-pdf.dist
-- python312Packages.gradio.dist
+Or we could define the unit ourselves instead of relying on the package provided one (just like before).

@@ -1,27 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bencodetools: fix build
-Date: Wed, 02 Oct 2024 10:28:29 +0000
-Message-ID: <345860.rc1784274091@nixpkgs.nixlore.dev>
-In-Reply-To: <345860.patch.1e5c59ca5a5f@nixpkgs.nixlore.dev>
-References: <345860@nixpkgs.nixlore.dev> <345860.patch.1e5c59ca5a5f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gg-jj: init at 0.20.0
+Date: Wed, 02 Oct 2024 10:31:10 +0000
+Message-ID: <345905.rc1784276705@nixpkgs.nixlore.dev>
+In-Reply-To: <345905.patch.5eb022fdb22e@nixpkgs.nixlore.dev>
+References: <345905@nixpkgs.nixlore.dev> <345905.patch.5eb022fdb22e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345860#discussion_r1784274091
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345905#discussion_r1784276705
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/bencodetools/default.nix b/pkgs/development/libraries/bencodetools/default.nix
-> @@ -1,10 +1,11 @@
+> diff --git a/pkgs/by-name/gg/gg-jj/package.nix b/pkgs/by-name/gg/gg-jj/package.nix
+> @@ -0,0 +1,80 @@
 > [...]
-> +  stdenv,
-> +  lib,
-> +  fetchFromGitLab,
-> +  python3,
->  }:
->  
-> -stdenv.mkDerivation rec {
-> +stdenv.mkDerivation {
+> +      --replace-fail '"beforeBuildCommand": "npm run build"' '"beforeBuildCommand": ""'
+> +  '';
+> +
+> +  meta = {
+> +    homepage = "https://github.com/gulbanana/gg";
+> +    changelog = "https://github.com/gulbanana/gg/releases/tag/v${version}";
+> +    description = "GUI for jj users";
+> +    platform = lib.platforms.unix;
 
-Could you put these kinds of style updates into a separate commit please?
+rust doesn't support all `lib.platforms.unix`

@@ -1,19 +1,28 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waybar: libcava 0.10.2 -> 0.10.3
-Date: Wed, 02 Oct 2024 17:49:53 +0000
-Message-ID: <345774.r2343659215@nixpkgs.nixlore.dev>
-In-Reply-To: <345774@nixpkgs.nixlore.dev>
-References: <345774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.torch-geometric: init at 2.6.1, python312Packages.compressai: 1.2.4 -> 1.2.6
+Date: Wed, 02 Oct 2024 17:52:15 +0000
+Message-ID: <345934.rc1784970689@nixpkgs.nixlore.dev>
+In-Reply-To: <345934.rc1784801798@nixpkgs.nixlore.dev>
+References: <345934@nixpkgs.nixlore.dev> <345934.rc1784801798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345774#pullrequestreview-2343659215
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345934#discussion_r1784970689
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/torch-geometric/default.nix b/pkgs/development/python-modules/torch-geometric/default.nix
+> @@ -0,0 +1,152 @@
+> [...]
+> +      protobuf
+> +      pytorch-lightning
+> +      yacs
+> +    ];
+> +    modelhub = [
+> +      huggingface-hub
+> +    ];
+> +    test = [
 
-Still looks fine to me, we haven't cut a new release upstream, yet. But, this can be updated independently.
-
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+Now yes.
+I didn't add `onnx` and `onnxruntime` to the `nativeCheckInputs` as it made no difference.

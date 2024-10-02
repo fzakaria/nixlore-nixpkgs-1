@@ -1,15 +1,17 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3: `ftplib` not reproducible
-Date: Wed, 02 Oct 2024 19:45:01 +0000
-Message-ID: <345329.c2389545826@nixpkgs.nixlore.dev>
-In-Reply-To: <345329@nixpkgs.nixlore.dev>
-References: <345329@nixpkgs.nixlore.dev>
+Subject: Re: Microsoft Edge Sidebar and copilot doesn't work
+Date: Wed, 02 Oct 2024 19:56:42 +0000
+Message-ID: <345125.c2389564890@nixpkgs.nixlore.dev>
+In-Reply-To: <345125@nixpkgs.nixlore.dev>
+References: <345125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345329#issuecomment-2389545826
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345125#issuecomment-2389564890
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also see the problem with version 3.12.6 (with #340252, currently on staging-next, https://nixpk.gs/pr-tracker.html?pr=340252).
+I cannot reproduce this. Perhaps there's a unique environment setup that's causing this issue, which I would still believe is more of an upstream issue.
+
+I use Sway and I do not have any trouble selecting either Copilot or any of the other side-bar buttons at all.

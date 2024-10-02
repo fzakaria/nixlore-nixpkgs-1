@@ -1,15 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dumbpipe: 0.17.0 -> 0.18.0
-Date: Wed, 02 Oct 2024 14:28:03 +0000
-Message-ID: <345832.c2388794948@nixpkgs.nixlore.dev>
-In-Reply-To: <345832@nixpkgs.nixlore.dev>
-References: <345832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go_1_23: 1.23.1 -> 1.23.2, go_1_22: 1.22.7 -> 1.22.8
+Date: Wed, 02 Oct 2024 14:31:27 +0000
+Message-ID: <345737.c2388803961@nixpkgs.nixlore.dev>
+In-Reply-To: <345737@nixpkgs.nixlore.dev>
+References: <345737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345832#issuecomment-2388794948
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345737#issuecomment-2388803961
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks everyone!
+@katexochen The backport probably failed due to 1.23 not being in 24.05. I can create a manual backport if one hasn't been already.

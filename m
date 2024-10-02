@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eigenlayer: 0.10.4 -> 0.10.6
-Date: Wed, 02 Oct 2024 09:53:47 +0000
-Message-ID: <345900.patch.0e82fac8be73@nixpkgs.nixlore.dev>
-In-Reply-To: <345900@nixpkgs.nixlore.dev>
-References: <345900@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nchat:_3.67_=E2=86=92_5.2.11,_move_to_by-name,_?= =?utf-8?q?add_luftmensch-luftmensch_to_maintainers?=
+Date: Wed, 02 Oct 2024 09:56:35 +0000
+Message-ID: <345606.rc1784205217@nixpkgs.nixlore.dev>
+In-Reply-To: <345606.rc1784106426@nixpkgs.nixlore.dev>
+References: <345606@nixpkgs.nixlore.dev> <345606.rc1784106426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345900/commits/0e82fac8be73bae60422937eb9a7d9479fe00f09
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345606#discussion_r1784205217
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ei/eigenlayer/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/nc/nchat/package.nix b/pkgs/by-name/nc/nchat/package.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +
+> +  postPatch = ''
+> +    substituteInPlace lib/tgchat/ext/td/CMakeLists.txt \
+> +      --replace "get_git_head_revision" "#get_git_head_revision"
+> +    substituteInPlace lib/tgchat/CMakeLists.txt \
+> +      --replace-fail "list(APPEND OPENSSL_ROOT_DIR" "#list(APPEND OPENSSL_ROOT_DIR"
+> +    substituteInPlace src/main.cpp \
+> +      --replace-fail 'FileUtil::DirName(FileUtil::GetSelfPath()) + "/../" ' ""
 
-diff --git a/pkgs/by-name/ei/eigenlayer/package.nix b/pkgs/by-name/ei/eigenlayer/package.nix
-index 008232210c86..7f7a2e1bada3 100644
---- a/pkgs/by-name/ei/eigenlayer/package.nix
-+++ b/pkgs/by-name/ei/eigenlayer/package.nix
-@@ -6,16 +6,16 @@
- }:
- buildGoModule rec {
-   pname = "eigenlayer";
--  version = "0.10.4";
-+  version = "0.10.6";
- 
-   src = fetchFromGitHub {
-     owner = "Layr-Labs";
-     repo = "eigenlayer-cli";
-     rev = "v${version}";
--    hash = "sha256-veq1x5fV4guj4ElpwxGdXPLrORdLGGrPT5Q8a8IR8LY=";
-+    hash = "sha256-FvmS9rWmf6bzY5QjVS3otylHYPyQ7KqXVJ0m28/zEi8=";
-   };
- 
--  vendorHash = "sha256-Pf0dEtHhbNCwOMgbeGRwZ5x2JS/U8PEI7/AnVwsXFzk=";
-+  vendorHash = "sha256-7KC99PqAPfGnm7yA4nfAlC7V4NhCEYDyPxY7CdOdwno=";
- 
-   ldflags = ["-s" "-w"];
-   subPackages = ["cmd/eigenlayer"];
+Looking at the code, it should work just fine. In fact, that way it's cleaner that trying to modify the source code.
+I'll give it a try to confirm and if it works as expected, I'll push the modifications.

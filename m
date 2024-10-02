@@ -1,104 +1,15 @@
-From: "lukts30" <llukas21307@gmail.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ocamlPackages.nbd: init at 1.20.2
-Date: Wed, 02 Oct 2024 10:36:50 +0000
-Message-ID: <345908.patch.917a11887a4d@nixpkgs.nixlore.dev>
-In-Reply-To: <345908@nixpkgs.nixlore.dev>
-References: <345908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-web: drop
+Date: Wed, 02 Oct 2024 10:37:33 +0000
+Message-ID: <345866.c2388325676@nixpkgs.nixlore.dev>
+In-Reply-To: <345866@nixpkgs.nixlore.dev>
+References: <345866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345908/commits/917a11887a4dc0544eceab527be9c31911b00b3a
-X-GitHub-Login: lukts30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345866#issuecomment-2388325676
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libnbd/package.nix | 33 ++++++++++++++++++++++++------
- pkgs/top-level/ocaml-packages.nix  |  5 +++++
- 2 files changed, 32 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/by-name/li/libnbd/package.nix b/pkgs/by-name/li/libnbd/package.nix
-index 8eff742e1c47..76e94bcf0475 100644
---- a/pkgs/by-name/li/libnbd/package.nix
-+++ b/pkgs/by-name/li/libnbd/package.nix
-@@ -6,13 +6,19 @@
-   pkg-config,
-   perl,
-   buildPythonBindings ? false,
-+  buildOcamlBindings ? false,
-+  ocamlPackages,
-   python3,
-   libxml2,
-   fuse,
-   fuse3,
-   gnutls,
-+  autoreconfHook,
- }:
- 
-+lib.throwIf (buildOcamlBindings && !lib.versionAtLeast ocamlPackages.ocaml.version "4.05")
-+  "OCaml binding are not available for OCaml < 4.05"
-+
- stdenv.mkDerivation rec {
-   pname = "libnbd";
-   version = "1.20.2";
-@@ -22,11 +28,21 @@ stdenv.mkDerivation rec {
-     hash = "sha256-7DgviwGPPLccTPvomyH+0CMknXmR2wENsxpXD97OP84=";
-   };
- 
--  nativeBuildInputs = [
--    bash-completion
--    pkg-config
--    perl
--  ] ++ lib.optionals buildPythonBindings [ python3 ];
-+  nativeBuildInputs =
-+    [
-+      bash-completion
-+      pkg-config
-+      perl
-+      autoreconfHook
-+    ]
-+    ++ lib.optionals buildPythonBindings [ python3 ]
-+    ++ lib.optionals buildOcamlBindings (
-+      with ocamlPackages;
-+      [
-+        findlib
-+        ocaml
-+      ]
-+    );
- 
-   buildInputs = [
-     fuse
-@@ -35,6 +51,11 @@ stdenv.mkDerivation rec {
-     libxml2
-   ];
- 
-+  postPatch = lib.optionalString buildOcamlBindings ''
-+    substituteInPlace ocaml/Makefile.am \
-+        --replace-fail '$(DESTDIR)$(OCAMLLIB)' '$(out)/lib/ocaml/${ocamlPackages.ocaml.version}/site-lib'
-+  '';
-+
-   configureFlags = lib.optionals buildPythonBindings [
-     "--with-python-installdir=${placeholder "out"}/${python3.sitePackages}"
-   ];
-@@ -75,4 +96,4 @@ stdenv.mkDerivation rec {
- }
- # TODO: package the 1.6-stable version too
- # TODO: git version needs ocaml
--# TODO: bindings for go and ocaml
-+# TODO: bindings for go
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 3cbb1dc8a4bc..deb958609d5c 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1225,6 +1225,11 @@ let
- 
-     ### N ###
- 
-+    nbd = pkgs.libnbd.override {
-+      ocamlPackages = self;
-+      buildOcamlBindings = true;
-+    };
-+
-     netchannel = callPackage ../development/ocaml-modules/netchannel { };
- 
-     ninja_utils = callPackage ../development/ocaml-modules/ninja_utils { };
+I have no personal objection and done use it any more (so at least should not be marked as a maintainer) however there is a PR to fix it open https://github.com/NixOS/nixpkgs/pull/345812. So if @myclevorname wants to adopt and fix the package I see no reason it needs to be removed. I am happy to help them get he PRs in.

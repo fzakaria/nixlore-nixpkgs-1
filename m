@@ -1,27 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Naxdy" <Naxdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.nbd: init at 1.20.2
-Date: Wed, 02 Oct 2024 12:06:50 +0000
-Message-ID: <345908.rc1784375834@nixpkgs.nixlore.dev>
-In-Reply-To: <345908.patch.917a11887a4d@nixpkgs.nixlore.dev>
-References: <345908@nixpkgs.nixlore.dev> <345908.patch.917a11887a4d@nixpkgs.nixlore.dev>
+Subject: Re: Ryujinx has been removed. Need to decide next steps.
+Date: Wed, 02 Oct 2024 12:08:33 +0000
+Message-ID: <345758.c2388482709@nixpkgs.nixlore.dev>
+In-Reply-To: <345758@nixpkgs.nixlore.dev>
+References: <345758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345908#discussion_r1784375834
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345758#issuecomment-2388482709
+X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-> @@ -976,6 +976,10 @@ let
->  
->      libc = callPackage ../development/ocaml-modules/libc { };
->  
-> +    libnbd = pkgs.libnbd.override {
-> +      buildOcamlBindings = true;
+As an update for everyone, I added an easy-to-use flake to keep Ryujinx in your configs to my repo of it. I don't plan on maintaining it at all however (not even updating dependencies), so it will essentially just be a snapshot of the last available version, until some other fork comes around.
 
-```suggestion
-    nbd = pkgs.libnbd.override {
-      ocamlPackages = self;
-      buildOcamlBindings = true;
-```
+GitHub: https://github.com/Naxdy/Ryujinx
+
+Forgejo: https://git.naxdy.org/NaxdyOrg/Ryujinx

@@ -1,15 +1,32 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.langchain-chroma: fix broken tests
-Date: Wed, 02 Oct 2024 00:12:52 +0000
-Message-ID: <345803.c2387299926@nixpkgs.nixlore.dev>
-In-Reply-To: <345803@nixpkgs.nixlore.dev>
-References: <345803@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: edgedb
+Date: Wed, 02 Oct 2024 00:12:56 +0000
+Message-ID: <345806.c2387299992@nixpkgs.nixlore.dev>
+In-Reply-To: <345806@nixpkgs.nixlore.dev>
+References: <345806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345803#issuecomment-2387299926
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345806#issuecomment-2387299992
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream fix: langchain-ai/langchain#27037
+@MisileLab greetings
+edgedb builds on master
+
+```
+nix build github:nixos/nixpkgs/8b832758af5773048aae830eb55cb11bb572266c#edgedb
+```
+
+```
+nix-info -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.10.12, NixOS, 24.11 (Vicuna), 24.11.20240930.5aa3097`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.8`
+ - nixpkgs: `/nix/store/f5qdxpiws5wkv3mirk6ii9rs48csc6nk-source`
+
+
+```

@@ -1,17 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_python312Packages.pymatgen:_2024.7.18_=E2=86=92?= =?utf-8?q?_2024.9.17.1?=
-Date: Wed, 02 Oct 2024 10:07:42 +0000
-Message-ID: <345897.c2388234581@nixpkgs.nixlore.dev>
-In-Reply-To: <345897@nixpkgs.nixlore.dev>
-References: <345897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] screego: 1.10.5 -> 1.11.0
+Date: Wed, 02 Oct 2024 10:08:44 +0000
+Message-ID: <345892.c2388237151@nixpkgs.nixlore.dev>
+In-Reply-To: <345892@nixpkgs.nixlore.dev>
+References: <345892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345897#issuecomment-2388234581
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345892#issuecomment-2388237151
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also there is similar update on https://github.com/NixOS/nixpkgs/pull/345326
+Result of `nixpkgs-review pr 345892` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-maybe target python-update branch ?
+  1 package built:
+
+- screego

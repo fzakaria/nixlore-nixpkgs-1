@@ -1,27 +1,15 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/authentik: init module, authentik: 2024.6.4 -> 2024.8.3
-Date: Wed, 02 Oct 2024 23:07:38 +0000
-Message-ID: <345940.rc1785370834@nixpkgs.nixlore.dev>
-In-Reply-To: <345940.rc1784921522@nixpkgs.nixlore.dev>
-References: <345940@nixpkgs.nixlore.dev> <345940.rc1784921522@nixpkgs.nixlore.dev>
+Subject: Re: nchat: WhatsApp functionality is being disabled in the build
+Date: Wed, 02 Oct 2024 23:07:40 +0000
+Message-ID: <345884.c2389933771@nixpkgs.nixlore.dev>
+In-Reply-To: <345884@nixpkgs.nixlore.dev>
+References: <345884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345940#discussion_r1785370834
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345884#issuecomment-2389933771
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/authentik.nix b/nixos/modules/services/security/authentik.nix
-> @@ -0,0 +1,207 @@
-> [...]
-> +      createDB = mkEnableOption "the automatic creation of the database for authentik." // {
-> +        default = true;
-> +      };
-> +      name = mkOption {
-> +        type = types.str;
-> +        default = "authentik";
-> +        description = "The name of the authentik database.";
-> +      };
-
-Why?
+Please ping the maintainer as this was obviously a deliberate decision. Would be nice to know why this was the case

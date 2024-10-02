@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rocmPackages.rocm-cmake: 6.0.2 -> 6.3.2
-Date: Thu, 26 Sep 2024 05:52:48 +0000
-Message-ID: <305415.c2375997289@nixpkgs.nixlore.dev>
+Date: Wed, 02 Oct 2024 11:38:59 +0000
+Message-ID: <305415.c2388432134@nixpkgs.nixlore.dev>
 In-Reply-To: <305415@nixpkgs.nixlore.dev>
 References: <305415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305415#issuecomment-2375997289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305415#issuecomment-2388432134
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,7 +24,7 @@ meta.homepage for rocmPackages.rocm-cmake is: https://github.com/ROCm/rocm-cmake
 
 ###### To inspect upstream changes
 
-- [Compare changes on GitHub](https://github.com/ROCm/rocm-cmake/compare/rocm-6.0.2...rocm-6.2.1)
+- [Compare changes on GitHub](https://github.com/ROCm/rocm-cmake/compare/rocm-6.0.2...rocm-6.2.2)
 
 ###### Impact
 
@@ -34,7 +34,7 @@ meta.homepage for rocmPackages.rocm-cmake is: https://github.com/ROCm/rocm-cmake
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 6.2.1 in filename of file in /nix/store/qn7fax5k685b9pcqvccfb3kgqlxisgwf-rocm-cmake-6.2.1
+- found 6.2.2 in filename of file in /nix/store/kxa2nghxqa814pj46g5y6h8qy3kykgaq-rocm-cmake-6.2.2
 
 ---
 
@@ -101,7 +101,7 @@ rocmPackages.rpp-cpu
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/qn7fax5k685b9pcqvccfb3kgqlxisgwf-rocm-cmake-6.2.1 \
+nix-store -r /nix/store/kxa2nghxqa814pj46g5y6h8qy3kykgaq-rocm-cmake-6.2.2 \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -113,16 +113,16 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A rocmPackages.rocm-cmake https://github.com/r-ryantm/nixpkgs/archive/58d93b771dfd4755efca771c15d5045b024f4f55.tar.gz
+nix-build -A rocmPackages.rocm-cmake https://github.com/r-ryantm/nixpkgs/archive/b69c37f8e77f89655d46fd2617c655af5c0c8d98.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/58d93b771dfd4755efca771c15d5045b024f4f55#rocmPackages.rocm-cmake
+nix build github:r-ryantm/nixpkgs/b69c37f8e77f89655d46fd2617c655af5c0c8d98#rocmPackages.rocm-cmake
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/qn7fax5k685b9pcqvccfb3kgqlxisgwf-rocm-cmake-6.2.1
-ls -la /nix/store/qn7fax5k685b9pcqvccfb3kgqlxisgwf-rocm-cmake-6.2.1/bin
+ls -la /nix/store/kxa2nghxqa814pj46g5y6h8qy3kykgaq-rocm-cmake-6.2.2
+ls -la /nix/store/kxa2nghxqa814pj46g5y6h8qy3kykgaq-rocm-cmake-6.2.2/bin
 ```
 ---
 

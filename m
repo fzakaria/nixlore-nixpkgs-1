@@ -1,56 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nartsisss" <nartsiss@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] pyright: 1.1.381 -> 1.1.382
-Date: Wed, 02 Oct 2024 14:48:42 +0000
-Message-ID: <345945.patch.e4b5baef7be6@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] maintainers: add nartsiss
+Date: Wed, 02 Oct 2024 14:48:43 +0000
+Message-ID: <345945.patch.c74d1a5ca31b@nixpkgs.nixlore.dev>
 In-Reply-To: <345945@nixpkgs.nixlore.dev>
 References: <345945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345945/commits/e4b5baef7be62d33f2c1ff060fcc2c2e95152c40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345945/commits/c74d1a5ca31b3805349c65af3ec2881335a5db9a
 X-GitHub-Login: jmatsushita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/py/pyright/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/py/pyright/package.nix b/pkgs/by-name/py/pyright/package.nix
-index c358234d6765..6a515a4d72ca 100644
---- a/pkgs/by-name/py/pyright/package.nix
-+++ b/pkgs/by-name/py/pyright/package.nix
-@@ -1,13 +1,13 @@
- { lib, buildNpmPackage, fetchFromGitHub, runCommand, jq }:
- 
- let
--  version = "1.1.381";
-+  version = "1.1.382";
- 
-   src = fetchFromGitHub {
-     owner = "Microsoft";
-     repo = "pyright";
-     rev = "${version}";
--    hash = "sha256-JMLQRTv0p38rZGnoxOjVF/qzscZCegFy92PCumEWETk=";
-+    hash = "sha256-/qmDCx1bkqCF/4T3jNz2xiUYwnVYw5IOguRW8DYVQZg=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1a22d7487a80..78c219ff823a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14694,6 +14694,12 @@
+     githubId = 6709831;
+     name = "Jake Hill";
    };
- 
-   patchedPackageJSON = runCommand "package.json" { } ''
-@@ -37,7 +37,7 @@ let
-     pname = "pyright-internal";
-     inherit version src;
-     sourceRoot = "${src.name}/packages/pyright-internal";
--    npmDepsHash = "sha256-UvsBNSCKznaxtuKyQ4NOQehvhhXd9omhwRygKsr9mQo=";
-+    npmDepsHash = "sha256-zITMHDiZTEbRy/1aqeCrnr9NaO1IUZ1enDw4LXjUjxs=";
-     dontNpmBuild = true;
-     installPhase = ''
-       runHook preInstall
-@@ -51,7 +51,7 @@ buildNpmPackage rec {
-   inherit version src;
- 
-   sourceRoot = "${src.name}/packages/pyright";
--  npmDepsHash = "sha256-N3O8KWYeYhmbSyHTJwqFUf2wqqrsmN7Wt1jS5wI6SCE=";
-+  npmDepsHash = "sha256-Ibeg9LgqUhxCgnNryk8ZYu4wNOmVbFHz8ZklNH6msoM=";
- 
-   postPatch = ''
-     chmod +w ../../
++  nartsiss = {
++    name = "Daniil Nartsissov";
++    email = "nartsiss@proton.me";
++    github = "nartsisss";
++    githubId = 54633007;
++  };
+   nasageek = {
+     github = "NasaGeek";
+     githubId = 474937;

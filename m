@@ -1,19 +1,20 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.furo: 2024.5.6 -> 2024.8.6
-Date: Wed, 02 Oct 2024 20:08:17 +0000
-Message-ID: <345878.c2389583813@nixpkgs.nixlore.dev>
-In-Reply-To: <345878@nixpkgs.nixlore.dev>
-References: <345878@nixpkgs.nixlore.dev>
+Subject: Re: Ryujinx has been removed. Need to decide next steps.
+Date: Wed, 02 Oct 2024 20:09:16 +0000
+Message-ID: <345758.c2389585458@nixpkgs.nixlore.dev>
+In-Reply-To: <345758@nixpkgs.nixlore.dev>
+References: <345758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345878#issuecomment-2389583813
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345758#issuecomment-2389585458
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes, this should target `staging`
+> I tend to be against removing software just because it's no longer maintained.
 
-`python-updates` is currently being worked on, and is being built https://shells.darmstadt.ccc.de/~hexa/460.html
+First, there is RFC 180 discussing that issue.
 
-`staging` is not build in hydra and it's not until next `staging-next` cycle that it will be looked at, i am pretty sure `python-updates` will be merged before that
+Second, let's be more accurate here.
+This is not a mere "no longer maintained" abandonware situation (as in, say, Jikes), but a takedown: the original, pristine source simply disappeared.

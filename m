@@ -1,36 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liferea: 1.15.7 -> 1.15.8
-Date: Wed, 02 Oct 2024 03:19:49 +0000
-Message-ID: <345824.patch.69c207235ac2@nixpkgs.nixlore.dev>
-In-Reply-To: <345824@nixpkgs.nixlore.dev>
-References: <345824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flare-signal: 0.15.0 -> 0.15.2
+Date: Wed, 02 Oct 2024 03:20:57 +0000
+Message-ID: <345815.c2387552599@nixpkgs.nixlore.dev>
+In-Reply-To: <345815@nixpkgs.nixlore.dev>
+References: <345815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345824/commits/69c207235ac2d5d9a25be12f8e9d32c75e007f7c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345815#issuecomment-2387552599
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/newsreaders/liferea/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 345815` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/newsreaders/liferea/default.nix b/pkgs/applications/networking/newsreaders/liferea/default.nix
-index 7e35c4b22fb5..9713389954a7 100644
---- a/pkgs/applications/networking/newsreaders/liferea/default.nix
-+++ b/pkgs/applications/networking/newsreaders/liferea/default.nix
-@@ -24,11 +24,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "liferea";
--  version = "1.15.7";
-+  version = "1.15.8";
- 
-   src = fetchurl {
-     url = "https://github.com/lwindolf/${pname}/releases/download/v${version}/${pname}-${version}.tar.bz2";
--    hash = "sha256-vv6hrvfD1T+eH/Bi1ID0yoxB4747Q+nMvklT49uaX38=";
-+    hash = "sha256-eBnysEppgYar2QEHq4P+5blmBgrW4H0jHPmYMXri8f8=";
-   };
- 
-   nativeBuildInputs = [
+  1 package built:
+
+- flare-signal

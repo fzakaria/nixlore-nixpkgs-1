@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yt-dlp: 2024.8.6 -> 2024.9.27
-Date: Wed, 02 Oct 2024 13:57:01 +0000
-Message-ID: <345013.c2388713979@nixpkgs.nixlore.dev>
+Date: Wed, 02 Oct 2024 13:57:39 +0000
+Message-ID: <345013.c2388715490@nixpkgs.nixlore.dev>
 In-Reply-To: <345013@nixpkgs.nixlore.dev>
 References: <345013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345013#issuecomment-2388713979
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345013#issuecomment-2388715490
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some treewide change probably broke the automatic backport. Can someone do it by hand, please?
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-345013-to-release-24.05 origin/release-24.05
+cd .worktree/backport-345013-to-release-24.05
+git switch --create backport-345013-to-release-24.05
+git cherry-pick -x 4be06021f3216e840a2452e94d65b2851c151832
+```

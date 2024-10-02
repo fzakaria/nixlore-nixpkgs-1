@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] granted: 0.34.0 -> 0.34.1
-Date: Wed, 02 Oct 2024 14:49:15 +0000
-Message-ID: <345945.patch.c9cb905ee651@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] dumbpipe: 0.17.0 -> 0.18.0
+Date: Wed, 02 Oct 2024 14:49:16 +0000
+Message-ID: <345945.patch.4605890976c3@nixpkgs.nixlore.dev>
 In-Reply-To: <345945@nixpkgs.nixlore.dev>
 References: <345945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345945/commits/c9cb905ee651c91fb70bee8555d22fc2e6bf7d4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345945/commits/4605890976c3e23afb53dc6fc7ec9d86dfaf5bb2
 X-GitHub-Login: jmatsushita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/granted/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/du/dumbpipe/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/admin/granted/default.nix b/pkgs/tools/admin/granted/default.nix
-index 89f1ad466b10..9c9454bf1779 100644
---- a/pkgs/tools/admin/granted/default.nix
-+++ b/pkgs/tools/admin/granted/default.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/by-name/du/dumbpipe/package.nix b/pkgs/by-name/du/dumbpipe/package.nix
+index 4e6bad9004c5..357559de846c 100644
+--- a/pkgs/by-name/du/dumbpipe/package.nix
++++ b/pkgs/by-name/du/dumbpipe/package.nix
+@@ -7,16 +7,16 @@
  
- buildGoModule rec {
-   pname = "granted";
--  version = "0.34.0";
-+  version = "0.34.1";
+ rustPlatform.buildRustPackage rec {
+   pname = "dumbpipe";
+-  version = "0.17.0";
++  version = "0.18.0";
  
    src = fetchFromGitHub {
-     owner = "common-fate";
+     owner = "n0-computer";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-BVliK88TRcpQEWnj2PVBJOtdehn4ZuYUWX9lr5MRbIM=";
-+    sha256 = "sha256-iNGagF4+Lz73Ctvh8Qs90E+xvuGi7LWHV/VbjjqMqRY=";
+-    hash = "sha256-7OHghotSibkGRrcsh7CqZBp94FY6RKZvcn8QW+dTH1I=";
++    hash = "sha256-FVS0+2BuM2/X+SEBk9DngzlFlpSL16vzn4oEsjelM6c=";
    };
  
-   vendorHash = "sha256-uKzs+plk1W2S7iPv2J1Mi1Ff88+82zrIXLy2eTzD/Hc=";
+-  cargoHash = "sha256-rlhfGw/b0HnV1Xl9VWIqEuyM9pq29O6bpaawk2hnG+o=";
++  cargoHash = "sha256-o+nUTqIPycUxz2VXwse7QN7q3j1Stjck1VUf6rHgS64=";
+ 
+   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin (
+     with darwin.apple_sdk.frameworks; [

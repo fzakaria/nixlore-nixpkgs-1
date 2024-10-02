@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.anthropic: 0.34.0 -> 0.34.2
-Date: Tue, 01 Oct 2024 21:50:12 +0000
-Message-ID: <337240.merged.1727819412@nixpkgs.nixlore.dev>
-In-Reply-To: <337240@nixpkgs.nixlore.dev>
-References: <337240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surreal-engine: init at 2024-11-08
+Date: Wed, 02 Oct 2024 10:11:41 +0000
+Message-ID: <337069.closed.1727863901@nixpkgs.nixlore.dev>
+In-Reply-To: <337069@nixpkgs.nixlore.dev>
+References: <337069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337240
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337069
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d67e9b5b51dec41e6fac74a087c409857bc5161.
+Closed without merging.

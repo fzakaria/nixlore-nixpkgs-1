@@ -1,15 +1,29 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3{11,12}Packages.imageio: format
-Date: Wed, 02 Oct 2024 13:26:28 +0000
-Message-ID: <345927.merged.1727875588@nixpkgs.nixlore.dev>
-In-Reply-To: <345927@nixpkgs.nixlore.dev>
-References: <345927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omada-software-controller: init at 6.3.0.45
+Date: Wed, 02 Oct 2024 13:26:47 +0000
+Message-ID: <345652.rc1784529378@nixpkgs.nixlore.dev>
+In-Reply-To: <345652@nixpkgs.nixlore.dev>
+References: <345652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345927
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345652#discussion_r1784529378
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 14d90b8f6d5c260ef40faa5b40b3e27d07b1ac5f.
+> diff --git a/pkgs/by-name/om/omada-sdn-controller/package.nix b/pkgs/by-name/om/omada-sdn-controller/package.nix
+> @@ -0,0 +1,149 @@
+> [...]
+> +    [ ! -d "${dataDir}/properties" ] && cp -r $out/properties.defaults ${dataDir}/properties \\
+> +    chmod +w -R ${dataDir}/properties \\
+> +    [ ! -d "${dataDir}/data" ] && cp -r $out/data.defaults ${dataDir}/data \\
+> +    chmod +w -R ${dataDir}/data \\
+> +    ln -sfn $out/lib ${dataDir}/lib" $out/bin/control.sh
+> +
+> +    # Install mongod binary in expected location
+> +    install -Dm 755 ${mongodb}/bin/mongod $out/bin/mongod
+
+```suggestion
+    ln -s ${mongodb}/bin/mongod $out/bin/mongod
+```

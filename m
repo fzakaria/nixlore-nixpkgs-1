@@ -1,41 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jdt-language-server: 1.39.0 -> 1.40.0
-Date: Wed, 02 Oct 2024 03:16:36 +0000
-Message-ID: <345823.patch.835199265d54@nixpkgs.nixlore.dev>
-In-Reply-To: <345823@nixpkgs.nixlore.dev>
-References: <345823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rio: Restrict test execution inside nixosTests for Linux devices
+Date: Wed, 02 Oct 2024 03:17:06 +0000
+Message-ID: <345722.c2387549827@nixpkgs.nixlore.dev>
+In-Reply-To: <345722@nixpkgs.nixlore.dev>
+References: <345722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345823/commits/835199265d54198bfc3cf3056848f986bf85d909
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345722#issuecomment-2387549827
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jd/jdt-language-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Sure, I can write up a ticket. I actually didn't realize this was related to only recently starting to run the nixos tests on darwin at all; thanks for the link Nick.
 
-diff --git a/pkgs/by-name/jd/jdt-language-server/package.nix b/pkgs/by-name/jd/jdt-language-server/package.nix
-index 268599a385ec..06e12f9b4948 100644
---- a/pkgs/by-name/jd/jdt-language-server/package.nix
-+++ b/pkgs/by-name/jd/jdt-language-server/package.nix
-@@ -6,15 +6,15 @@
- }:
- 
- let
--  timestamp = "202408291433";
-+  timestamp = "202409261450";
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "jdt-language-server";
--  version = "1.39.0";
-+  version = "1.40.0";
- 
-   src = fetchurl {
-     url = "https://download.eclipse.org/jdtls/milestones/${finalAttrs.version}/jdt-language-server-${finalAttrs.version}-${timestamp}.tar.gz";
--    hash = "sha256-8EbY8Il05udz8u1HQmbqsJiJxkWfJmNXn4t9SXvTRyk=";
-+    hash = "sha256-dBb8Yr76RQ4y8G7CtQPy7sXyLwscwS97juURK/ZxzxE=";
-   };
- 
-   sourceRoot = ".";
+[EDIT] as indicated in the GitHub feed for this PR as well, the ticket I opened can be found here: https://github.com/NixOS/nixpkgs/issues/345825

@@ -1,43 +1,43 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] amazon-ssm-agent: add the system's software to the path
-Date: Wed, 02 Oct 2024 14:12:44 +0000
-Message-ID: <345933.patch.e6fb8a4224ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] amazon-init: include the general system's software and wrappers in PATH
+Date: Wed, 02 Oct 2024 14:12:45 +0000
+Message-ID: <345933.patch.b1d27e132294@nixpkgs.nixlore.dev>
 In-Reply-To: <345933@nixpkgs.nixlore.dev>
 References: <345933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345933/commits/e6fb8a4224ecf6e44c96bc8e6a3b010cb7de2536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345933/commits/b1d27e13229408717e5c1d1511a7f0194d923bdf
 X-GitHub-Login: BlankParticle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow up to #342584.
+It is surprising that software which was installed by the user at AMI
+generation time isn't available to a script run over user data by
+default.
 
-Similarly to that PR, it is surprising that software which was installed by the user isn't available to a script run over ssm by default.
+When authoring user data to execute at startup, users will now have
+more predictable access to baked-in software instead of an extremely
+bare-minimum set currently there.
 
-When executing commands with ssm, users will now have more predictable access to baked-in software instead of an extremely bare-minimum set currently there.
-
-(cherry picked from commit 7547a1f5f862cc013fca1712dfbf300ed86c8161)
+(cherry picked from commit 76b614be3994c6c1fa054d1b4cc8b3ad72d79c3e)
 ---
- nixos/modules/services/misc/amazon-ssm-agent.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ nixos/modules/virtualisation/amazon-init.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/nixos/modules/services/misc/amazon-ssm-agent.nix b/nixos/modules/services/misc/amazon-ssm-agent.nix
-index 9ab4a7f96d08..2d22df8e9328 100644
---- a/nixos/modules/services/misc/amazon-ssm-agent.nix
-+++ b/nixos/modules/services/misc/amazon-ssm-agent.nix
-@@ -45,7 +45,12 @@ in {
-       after    = [ "network-online.target" ];
-       wantedBy = [ "multi-user.target" ];
+diff --git a/nixos/modules/virtualisation/amazon-init.nix b/nixos/modules/virtualisation/amazon-init.nix
+index 612f6c5bc765..1a65686af37c 100644
+--- a/nixos/modules/virtualisation/amazon-init.nix
++++ b/nixos/modules/virtualisation/amazon-init.nix
+@@ -75,6 +75,11 @@ in {
+       after = [ "multi-user.target" ];
+       requires = [ "network-online.target" ];
  
--      path = [ fake-lsb-release pkgs.coreutils ];
 +      path = [
-+        fake-lsb-release
-+        pkgs.coreutils
 +        "/run/wrappers"
 +        "/run/current-system/sw"
 +      ];
++
+       restartIfChanged = false;
+       unitConfig.X-StopOnRemoval = false;
  
-       serviceConfig = {
-         ExecStart = "${cfg.package}/bin/amazon-ssm-agent";

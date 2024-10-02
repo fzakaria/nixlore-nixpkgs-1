@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] burpsuite: 2024.7.6 -> 2024.8.2
-Date: Wed, 02 Oct 2024 16:04:41 +0000
-Message-ID: <345968.c2389052976@nixpkgs.nixlore.dev>
-In-Reply-To: <345968@nixpkgs.nixlore.dev>
-References: <345968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpqxx_6: remove
+Date: Wed, 02 Oct 2024 16:06:33 +0000
+Message-ID: <345931.merged.1727885193@nixpkgs.nixlore.dev>
+In-Reply-To: <345931@nixpkgs.nixlore.dev>
+References: <345931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345968#issuecomment-2389052976
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345931
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 345968` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- burpsuite
+Merged into master as ce76e7aa78ace4a8cc96582f6d9d2b12eb7606a1.

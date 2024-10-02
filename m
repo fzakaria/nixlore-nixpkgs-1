@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flitter: 1.1.0 -> 1.1.1
-Date: Wed, 02 Oct 2024 04:20:56 +0000
-Message-ID: <345836.patch.25be435164d5@nixpkgs.nixlore.dev>
-In-Reply-To: <345836@nixpkgs.nixlore.dev>
-References: <345836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dumbpipe: 0.17.0 -> 0.18.0
+Date: Wed, 02 Oct 2024 04:21:42 +0000
+Message-ID: <345832.c2387597991@nixpkgs.nixlore.dev>
+In-Reply-To: <345832@nixpkgs.nixlore.dev>
+References: <345832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345836/commits/25be435164d5b25ac9648df61ca80abddb814157
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345832#issuecomment-2387597991
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/flitter/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 345832` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/flitter/default.nix b/pkgs/tools/misc/flitter/default.nix
-index 01f231db4475..cf399ba9ebb9 100644
---- a/pkgs/tools/misc/flitter/default.nix
-+++ b/pkgs/tools/misc/flitter/default.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "flitter";
--  version = "1.1.0";
-+  version = "1.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "alexozer";
-     repo = "flitter";
-     rev = "v${version}";
--    sha256 = "sha256-CjWixIiQFBoS+m8hPLqz0UR/EbQWgx8eKf3Y9kkgQew=";
-+    sha256 = "sha256-8e13kSQEjzzf+j4uTrocVioZjJ6lAz+80dLfWwjPb9o=";
-   };
- 
--  cargoHash = "sha256-jkIdlvMYNopp8syZpIiAiekALUrRWWRKFFHYyMYRMg4=";
-+  cargoHash = "sha256-NpUSWoOUhSgbzeCkXEgn4P387bada6fv/M8aZYe8CoU=";
- 
-   nativeBuildInputs = [
-     pkg-config
+  1 package built:
+
+- dumbpipe

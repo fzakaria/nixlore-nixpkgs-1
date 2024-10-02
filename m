@@ -1,43 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] dendrite: 0.13.7 -> 0.13.8
-Date: Wed, 02 Oct 2024 14:12:43 +0000
-Message-ID: <345933.patch.3fbb64e5b624@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] amazon-ssm-agent: add the system's software to the path
+Date: Wed, 02 Oct 2024 14:12:44 +0000
+Message-ID: <345933.patch.e6fb8a4224ec@nixpkgs.nixlore.dev>
 In-Reply-To: <345933@nixpkgs.nixlore.dev>
 References: <345933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345933/commits/3fbb64e5b6242f5048919cedee0dbc71a455896e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345933/commits/e6fb8a4224ecf6e44c96bc8e6a3b010cb7de2536
 X-GitHub-Login: BlankParticle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1389dc968b663a1c10550e5f9955f8deb1d3cf3b)
----
- pkgs/servers/dendrite/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Follow up to #342584.
 
-diff --git a/pkgs/servers/dendrite/default.nix b/pkgs/servers/dendrite/default.nix
-index 1e40ab671511..dd3704ef2a9e 100644
---- a/pkgs/servers/dendrite/default.nix
-+++ b/pkgs/servers/dendrite/default.nix
-@@ -10,16 +10,16 @@
+Similarly to that PR, it is surprising that software which was installed by the user isn't available to a script run over ssm by default.
+
+When executing commands with ssm, users will now have more predictable access to baked-in software instead of an extremely bare-minimum set currently there.
+
+(cherry picked from commit 7547a1f5f862cc013fca1712dfbf300ed86c8161)
+---
+ nixos/modules/services/misc/amazon-ssm-agent.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/amazon-ssm-agent.nix b/nixos/modules/services/misc/amazon-ssm-agent.nix
+index 9ab4a7f96d08..2d22df8e9328 100644
+--- a/nixos/modules/services/misc/amazon-ssm-agent.nix
++++ b/nixos/modules/services/misc/amazon-ssm-agent.nix
+@@ -45,7 +45,12 @@ in {
+       after    = [ "network-online.target" ];
+       wantedBy = [ "multi-user.target" ];
  
- buildGoModule rec {
-   pname = "matrix-dendrite";
--  version = "0.13.7";
-+  version = "0.13.8";
+-      path = [ fake-lsb-release pkgs.coreutils ];
++      path = [
++        fake-lsb-release
++        pkgs.coreutils
++        "/run/wrappers"
++        "/run/current-system/sw"
++      ];
  
-   src = fetchFromGitHub {
-     owner = "matrix-org";
-     repo = "dendrite";
-     rev = "v${version}";
--    hash = "sha256-A6rQ8zqpV6SBpiALIPMF1nZtGvUtzoiTE2Rioh3T1WA=";
-+    hash = "sha256-zUpZdG2cdZ95L70qLG2HaUlD+G66XTi4f1V4+ZZAh30=";
-   };
- 
--  vendorHash = "sha256-ByRCI4MuU8/ilbeNNOXSsTlBVHL5MkxLHItEGeGC9MQ=";
-+  vendorHash = "sha256-rGOB1ikY3BgChvD1YZUF66g8P6gE29b/k9kxvHR0+WQ=";
- 
-   subPackages = [
-     # The server
+       serviceConfig = {
+         ExecStart = "${cfg.package}/bin/amazon-ssm-agent";

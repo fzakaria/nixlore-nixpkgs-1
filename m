@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jmatsushita" <jmatsushita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] python312Packages.reflex-chakra: 0.6.0 -> 0.6.1
-Date: Wed, 02 Oct 2024 14:49:23 +0000
-Message-ID: <345945.patch.0e2fb41955ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] viddy: migrate to pkgs/by-name (#345727)
+Date: Wed, 02 Oct 2024 14:49:24 +0000
+Message-ID: <345945.patch.f7e7761c6489@nixpkgs.nixlore.dev>
 In-Reply-To: <345945@nixpkgs.nixlore.dev>
 References: <345945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345945/commits/0e2fb41955cabe96dbb2cd10335170d1da05199f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345945/commits/f7e7761c6489e5ff4d809a8da24046f1d1cb45da
 X-GitHub-Login: jmatsushita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/reflex-chakra/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/reflex-chakra/default.nix b/pkgs/development/python-modules/reflex-chakra/default.nix
-index 9f25b9ae9b35..49b893a9b2bb 100644
---- a/pkgs/development/python-modules/reflex-chakra/default.nix
-+++ b/pkgs/development/python-modules/reflex-chakra/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "reflex-chakra";
--  version = "0.6.0";
-+  version = "0.6.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "reflex-dev";
-     repo = "reflex-chakra";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-5Lins7cbZWQTbJFBwR9qUdgTPHifPxD3BrvaawIKCJE=";
-+    hash = "sha256-nmZ41V/1TbslAQIkJQLgdLfWS2qSVrAnVqbv8sajL5c=";
-   };
- 
-   pythonRemoveDeps = [
+[nixlore: commit f7e7761c6489e5ff4d809a8da24046f1d1cb45da is a merge and has no patch of its own.]

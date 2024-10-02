@@ -1,17 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update request: python312 3.12.6 -> 3.12.7
-Date: Wed, 02 Oct 2024 13:02:46 +0000
-Message-ID: <345925.c2388592270@nixpkgs.nixlore.dev>
-In-Reply-To: <345925@nixpkgs.nixlore.dev>
-References: <345925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bencodetools: fix build
+Date: Wed, 02 Oct 2024 13:03:28 +0000
+Message-ID: <345860.r2342877498@nixpkgs.nixlore.dev>
+In-Reply-To: <345860@nixpkgs.nixlore.dev>
+References: <345860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345925#issuecomment-2388592270
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345860#pullrequestreview-2342877498
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already in python-updates.
+Approved.
 
-https://github.com/NixOS/nixpkgs/pull/345326
+Darwin falling away is unfortunate, but prolly out-of-scope for this PR.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>

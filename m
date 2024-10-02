@@ -1,27 +1,32 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "gallexme" <gallexme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] libimobiledevice-drvs: update all with major rebuilds
-Date: Wed, 02 Oct 2024 07:23:13 +0000
-Message-ID: <342961.c2387794576@nixpkgs.nixlore.dev>
-In-Reply-To: <342961@nixpkgs.nixlore.dev>
-References: <342961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wayland: add gtk portal to all applicable compositors
+Date: Wed, 02 Oct 2024 11:32:27 +0000
+Message-ID: <342646.c2388421583@nixpkgs.nixlore.dev>
+In-Reply-To: <342646@nixpkgs.nixlore.dev>
+References: <342646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342961#issuecomment-2387794576
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342646#issuecomment-2388421583
+X-GitHub-Login: gallexme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Full build log](https://privatebin.net/?25aea5fcc7104c21#2kdycmwvkmamCJzjAQEx4fSENyVa88dR1Rq85XhwWyj9)
-
-[Other logs](https://github.com/restoration578/342961)
-
-> Of course Nix plays a very large part in all of this.. for example the `ayatana-indicator-datetime` test failed because a directory it created via `mktemp` got wiped out of my `tmpfs /tmp` due to low memory..
-
-[You could try and set](https://serverfault.com/questions/606185/how-does-vm-overcommit-memory-work)
+having both gnome + hyprland enabled causes 
+```nix
+outputs.nixosConfigurations.moot-pc.config.xdg.portal.extraPortals
+[
+  «derivation /nix/store/v04z3wqji8na8vdb749glh944jwcw1s7-xdg-desktop-portal-gnome-46.2.drv»
+  «derivation /nix/store/jiv5f9bcv5qgchr8k3ykppwvlb9r10ix-xdg-desktop-portal-gtk-1.15.1.drv»
+  «derivation /nix/store/x5pbssd6a9dxn2yj3m8vf3nhgyfjn9z3-gnome-keyring-46.2.drv»
+  «derivation /nix/store/4kcmjgvs32lshmr57fgmrjkwy8yx1hin-xdg-desktop-portal-hyprland-1.3.6+date=2024-09-28_7e500e6.drv»
+  «derivation /nix/store/q3diw8lfynliqwh3ji68fkh05vkdf40r-xdg-desktop-portal-gtk-1.15.1.drv»
+]
 ```
-boot.kernel.sysctl = { "vm.overcommit_memory" = 2; };
+and thereby breaking current builds 
 ```
-for the kernel to not overcommit memory and then kill the process, resulting in the directory getting wiped, if I understood that correctly.
-
-Depending on what you value more, time or money, you could try a r8g.metal-24xl / r8g.metal-48xl for fast nixpkgs-review.
+error: builder for '/nix/store/0winblydr01ml98jiivsp6izbmvhi2ds-user-units.drv' failed with exit code 1;
+       last 1 log lines:
+       > ln: failed to create symbolic link '/nix/store/f7i38bxf8fwwc111sh3c129p8l1z53j4-user-units/xdg-desktop-portal-gtk.service': File exists
+```
+perhaps it should make sure that it won't add existing portals

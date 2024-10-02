@@ -1,35 +1,132 @@
 From: "Vladimir Timofeenko" <id@vtimofeenko.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add vtimofeenko to maintainer list
-Date: Wed, 02 Oct 2024 00:17:01 +0000
-Message-ID: <345810.patch.6c5287eb04e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] snowflake-cli: init at 3.1.0
+Date: Wed, 02 Oct 2024 00:17:02 +0000
+Message-ID: <345810.patch.483eb12ac9a3@nixpkgs.nixlore.dev>
 In-Reply-To: <345810@nixpkgs.nixlore.dev>
 References: <345810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345810/commits/6c5287eb04e3a7eeca944e75afd7d66c8086eeb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345810/commits/483eb12ac9a3b137c730c927a7a1929e152cc6fc
 X-GitHub-Login: VTimofeenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/sn/snowflake-cli/package.nix | 107 ++++++++++++++++++++++
+ 1 file changed, 107 insertions(+)
+ create mode 100644 pkgs/by-name/sn/snowflake-cli/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b14f78609e47..7dc609135bf2 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -23120,6 +23120,12 @@
-     githubId = 7677567;
-     name = "Victor SENE";
-   };
-+  vtimofeenko = {
-+    email = "nixpkgs.maintain@vtimofeenko.com";
-+    github = "VTimofeenko";
-+    githubId = 9886026;
-+    name = "Vladimir Timofeenko";
+diff --git a/pkgs/by-name/sn/snowflake-cli/package.nix b/pkgs/by-name/sn/snowflake-cli/package.nix
+new file mode 100644
+index 000000000000..370e535ecca6
+--- /dev/null
++++ b/pkgs/by-name/sn/snowflake-cli/package.nix
+@@ -0,0 +1,107 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  installShellFiles,
++  stdenv,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "snowflake-cli";
++  version = "3.1.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "snowflakedb";
++    repo = "snowflake-cli";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-/n11GbrgFwjiAuwpFNJ3T96VDhdOy2x+hesgh4oPVbo=";
 +  };
-   vtuan10 = {
-     email = "mail@tuan-vo.de";
-     github = "vtuan10";
++
++  build-system = with python3Packages; [
++    hatch-vcs
++    hatchling
++    pip
++  ];
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  dependencies = with python3Packages; [
++    jinja2
++    pluggy
++    pyyaml
++    rich
++    requests
++    requirements-parser
++    setuptools
++    tomlkit
++    typer
++    urllib3
++    gitpython
++    pydantic
++    snowflake-connector-python
++  ];
++
++  nativeCheckInputs = with python3Packages; [
++    pytestCheckHook
++    syrupy
++    coverage
++    pytest-randomly
++    pytest-factoryboy
++    pytest-xdist
++  ];
++
++  pytestFlagsArray = [
++    "-n"
++    "$NIX_BUILD_CORES"
++    "--snapshot-warn-unused" # Turn unused snapshots into a warning and not a failure
++  ];
++
++  disabledTests = [
++    "integration"
++    "spcs"
++    "loaded_modules"
++    "integration_experimental"
++    "test_snow_typer_help_sanitization" # Snapshot needs update?
++    "test_help_message" # Snapshot needs update?
++    "test_executing_command_sends_telemetry_usage_data" # Fails on mocked version
++  ];
++
++  pythonRelaxDeps = true;
++
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++
++    # Looks like the completion generation has some sort of a race
++    # Occasionally one of the completion generations would fail with
++    #
++    # An unexpected exception occurred. Use --debug option to see the traceback. Exception message:
++    # [Errno 17] File exists: '/build/tmp.W654FVhCPT/.config/snowflake/logs'
++    #
++    # This creates a fake config that prevents logging in the build sandbox.
++    export HOME=$(mktemp -d)
++    mkdir -p $HOME/.config/snowflake
++    cat <<EOF > $HOME/.config/snowflake/config.toml
++    [cli.logs]
++    save_logs = false
++    EOF
++    # snowcli checks the config permissions upon launch and exits with an error code if it's not 0600.
++    chmod 0600 $HOME/.config/snowflake/config.toml
++
++    # Typer tries to guess the current shell by default
++    export _TYPER_COMPLETE_TEST_DISABLE_SHELL_DETECTION=1
++
++    installShellCompletion --cmd snow \
++      --bash <($out/bin/snow --show-completion bash) \
++      --fish <($out/bin/snow --show-completion fish) \
++      --zsh <($out/bin/snow --show-completion zsh)
++  '';
++
++  meta = {
++    changelog = "https://github.com/snowflakedb/snowflake-cli/blob/main/RELEASE-NOTES.md";
++    homepage = "https://docs.snowflake.com/en/developer-guide/snowflake-cli-v2/index";
++    description = "Command-line tool explicitly designed for developer-centric workloads in addition to SQL operations";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ vtimofeenko ];
++    mainProgram = "snow";
++  };
++}

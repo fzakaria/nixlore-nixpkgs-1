@@ -1,15 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "selfuryon" <selfuryon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_python312Packages.pymatgen:_2024.7.18_=E2=86=92?= =?utf-8?q?_2024.9.17.1?=
-Date: Wed, 02 Oct 2024 11:39:25 +0000
-Message-ID: <345897.c2388432880@nixpkgs.nixlore.dev>
-In-Reply-To: <345897@nixpkgs.nixlore.dev>
-References: <345897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eigenlayer: 0.10.4 -> 0.10.6
+Date: Wed, 02 Oct 2024 11:41:08 +0000
+Message-ID: <345900.r2342681730@nixpkgs.nixlore.dev>
+In-Reply-To: <345900@nixpkgs.nixlore.dev>
+References: <345900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345897#issuecomment-2388432880
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345900#pullrequestreview-2342681730
+X-GitHub-Login: selfuryon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt ah never mind, i see you already did that
+Approved.
+
+LGTM
+
+Reviewed-by: selfuryon <selfuryon@users.noreply.github.com>

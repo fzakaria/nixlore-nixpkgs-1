@@ -1,48 +1,38 @@
-From: "matt c" <matt@xhec.dev>
+From: "Matt C" <matthew.compton@mymail.champlain.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] bump screen-pip version and fix remote
-Date: Wed, 02 Oct 2024 11:35:37 +0000
-Message-ID: <345912.patch.4555d7e8ea05@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Apply suggestions from code review (using lib)
+Date: Wed, 02 Oct 2024 11:35:38 +0000
+Message-ID: <345912.patch.23f5ea2e4afb@nixpkgs.nixlore.dev>
 In-Reply-To: <345912@nixpkgs.nixlore.dev>
 References: <345912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345912/commits/4555d7e8ea054ea56cf17b5f018456a31d41048a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345912/commits/23f5ea2e4afb5be8844c0a69f161da4d679b3839
 X-GitHub-Login: SomethingGeneric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Bot_wxt1221 <3264117476@qq.com>
 ---
- pkgs/by-name/sc/screen-pipe/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/sc/screen-pipe/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/sc/screen-pipe/package.nix b/pkgs/by-name/sc/screen-pipe/package.nix
-index 141eca8d82c7..deef369841cd 100644
+index deef369841cd..2582286d326e 100644
 --- a/pkgs/by-name/sc/screen-pipe/package.nix
 +++ b/pkgs/by-name/sc/screen-pipe/package.nix
-@@ -15,13 +15,13 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "screen-pipe";
--  version = "0.1.48";
-+  version = "0.1.93";
+@@ -78,11 +78,11 @@ rustPlatform.buildRustPackage rec {
  
-   src = fetchFromGitHub {
--    owner = "louis030195";
-+    owner = "mediar-ai";
-     repo = "screen-pipe";
-     rev = "v${version}";
--    hash = "sha256-rWKRCqWFuPO84C52mMrrS4euD6XdJU8kqZsAz28+vWE=";
-+    hash = "sha256-70cb41a6229a45fb150884baf9768febe41a629f3e40fb75a931150fd7341b1a=";
-   };
+   doCheck = false; # Tests fail to build
  
-   cargoLock = {
-@@ -80,7 +80,7 @@ rustPlatform.buildRustPackage rec {
- 
-   meta = with lib; {
+-  meta = with lib; {
++  meta = {
      description = "Personalized AI powered by what you've seen, said, or heard";
--    homepage = "https://github.com/louis030195/screen-pipe";
-+    homepage = "https://github.com/mediar-ai/screen-pipe";
-     license = licenses.mit;
-     maintainers = with maintainers; [ dit7ya ];
+     homepage = "https://github.com/mediar-ai/screen-pipe";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ dit7ya ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ dit7ya ];
      mainProgram = "screen-pipe";
+   };
+ }

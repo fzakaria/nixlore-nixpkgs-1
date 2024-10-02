@@ -1,40 +1,29 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.torchio: 0.19.6 -> 0.20.0
-Date: Wed, 02 Oct 2024 23:41:03 +0000
-Message-ID: <346031.patch.93c30427d920@nixpkgs.nixlore.dev>
-In-Reply-To: <346031@nixpkgs.nixlore.dev>
-References: <346031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] stdoutisatty: init at 1.0
+Date: Wed, 02 Oct 2024 23:41:27 +0000
+Message-ID: <345558.rc1785397230@nixpkgs.nixlore.dev>
+In-Reply-To: <345558.patch.577ab4198e26@nixpkgs.nixlore.dev>
+References: <345558@nixpkgs.nixlore.dev> <345558.patch.577ab4198e26@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346031/commits/93c30427d92025c7f3983bdfeb9add22198aed62
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345558#discussion_r1785397230
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/torchio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/st/stdoutisatty/package.nix b/pkgs/by-name/st/stdoutisatty/package.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +        set -x
+> +        mkdir somedir
+> +        ln -s somedir somelink
+> +
+> +        color_auto=$(ls -1 --color=auto)
+> +        color_always=$(ls -1 --color=always)
+> +
+> +        ${finalAttrs.finalPackage}/bin/${finalAttrs.meta.mainProgram} \
 
-diff --git a/pkgs/development/python-modules/torchio/default.nix b/pkgs/development/python-modules/torchio/default.nix
-index 3fbfe404febc..1be64b66d1d2 100644
---- a/pkgs/development/python-modules/torchio/default.nix
-+++ b/pkgs/development/python-modules/torchio/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage rec {
-   pname = "torchio";
--  version = "0.19.6";
-+  version = "0.20.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "fepegar";
-     repo = "torchio";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-FlsjDgthXDGVjj4L0Yw+8UzBROw9jiM4Z+qi67D5ygU=";
-+    hash = "sha256-Soew23+Skpc2IpVBMuOnC5LBW0vFL/9LszLijkJgQoQ=";
-   };
- 
-   propagatedBuildInputs = [
+```suggestion
+        ${lib.getExe finalAttrs.finalPackage} \
+```

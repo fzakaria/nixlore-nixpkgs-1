@@ -1,110 +1,126 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] xrootd: format
-Date: Wed, 02 Oct 2024 15:24:33 +0000
-Message-ID: <345954.patch.7c3a580f90ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] xrootd: 5.6.6 -> 5.7.1
+Date: Wed, 02 Oct 2024 15:24:34 +0000
+Message-ID: <345954.patch.93d374121eaa@nixpkgs.nixlore.dev>
 In-Reply-To: <345954@nixpkgs.nixlore.dev>
 References: <345954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345954/commits/7c3a580f90eae20f804c9164c5d81000c0f59af7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345954/commits/93d374121eaa640b5263459f0337952b46a0b91f
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/xrootd/xrootd/compare/v5.6.6...v5.7.1
+
+Changelog: https://github.com/xrootd/xrootd/releases/tag/v5.7.1
 ---
- pkgs/by-name/xr/xrootd/package.nix | 217 +++++++++++++++--------------
- 1 file changed, 116 insertions(+), 101 deletions(-)
+ pkgs/by-name/xr/xrootd/package.nix | 73 +++++++++++++++---------------
+ pkgs/top-level/all-packages.nix    |  5 --
+ 2 files changed, 37 insertions(+), 41 deletions(-)
 
 diff --git a/pkgs/by-name/xr/xrootd/package.nix b/pkgs/by-name/xr/xrootd/package.nix
-index 60da8d7e6e21..af98c5717ca9 100644
+index af98c5717ca9..d59dd6f6b32d 100644
 --- a/pkgs/by-name/xr/xrootd/package.nix
 +++ b/pkgs/by-name/xr/xrootd/package.nix
-@@ -1,31 +1,32 @@
--{ lib
--, stdenv
--, callPackage
--, fetchFromGitHub
--, davix
--, cmake
--, cppunit
--, gtest
--, makeWrapper
--, pkg-config
--, curl
--, fuse
--, libkrb5
--, libuuid
--, libxcrypt
--, libxml2
--, openssl
--, readline
--, scitokens-cpp
--, systemd
--, voms
--, zlib
-+{
-+  lib,
-+  stdenv,
-+  callPackage,
-+  fetchFromGitHub,
-+  davix,
-+  cmake,
-+  cppunit,
-+  gtest,
-+  makeWrapper,
-+  pkg-config,
-+  curl,
-+  fuse,
-+  libkrb5,
-+  libuuid,
-+  libxcrypt,
-+  libxml2,
-+  openssl,
-+  readline,
-+  scitokens-cpp,
-+  systemd,
-+  voms,
-+  zlib,
-   # Build bin/test-runner
--, enableTestRunner ? true
-+  enableTestRunner ? true,
-   # If not null, the builder will
-   # move "$out/etc" to "$out/etc.orig" and symlink "$out/etc" to externalEtc.
--, externalEtc ? "/etc"
--, removeReferencesTo
-+  externalEtc ? "/etc",
-+  removeReferencesTo,
- }:
+@@ -10,6 +10,7 @@
+   makeWrapper,
+   pkg-config,
+   curl,
++  isa-l,
+   fuse,
+   libkrb5,
+   libuuid,
+@@ -31,16 +32,26 @@
  
  stdenv.mkDerivation (finalAttrs: {
-@@ -40,24 +41,31 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-vSZKTsDMY5bhfniFOQ11VA30gjfb4Y8tCC7JNjNw8Y0=";
+   pname = "xrootd";
+-  version = "5.6.6";
++  version = "5.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "xrootd";
+     repo = "xrootd";
+-    rev = "v${finalAttrs.version}";
++    rev = "refs/tags/v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-vSZKTsDMY5bhfniFOQ11VA30gjfb4Y8tCC7JNjNw8Y0=";
++    hash = "sha256-ZU31nsQgs+Gz9mV8LVv4utJ7g8TXN5OxHjNDfQlt38M=";
    };
  
--  outputs = [ "bin" "out" "dev" "man" ]
--  ++ lib.optional (externalEtc != null) "etc";
-+  outputs = [
-+    "bin"
-+    "out"
-+    "dev"
-+    "man"
-+  ] ++ lib.optional (externalEtc != null) "etc";
++  postPatch =
++    ''
++      patchShebangs genversion.sh
++      substituteInPlace cmake/XRootDConfig.cmake.in \
++        --replace-fail "@PACKAGE_CMAKE_INSTALL_" "@CMAKE_INSTALL_FULL_"
++    ''
++    + lib.optionalString stdenv.hostPlatform.isDarwin ''
++      sed -i cmake/XRootDOSDefs.cmake -e '/set( MacOSX TRUE )/ainclude( GNUInstallDirs )'
++    '';
++
+   outputs = [
+     "bin"
+     "out"
+@@ -48,25 +59,6 @@ stdenv.mkDerivation (finalAttrs: {
+     "man"
+   ] ++ lib.optional (externalEtc != null) "etc";
  
-   passthru.fetchxrd = callPackage ./fetchxrd.nix { xrootd = finalAttrs.finalPackage; };
-   passthru.tests =
-     lib.optionalAttrs stdenv.hostPlatform.isLinux {
-       test-runner = callPackage ./test-runner.nix { xrootd = finalAttrs.finalPackage; };
--    } // {
--    test-xrdcp = finalAttrs.passthru.fetchxrd {
--      pname = "xrootd-test-xrdcp";
--      # Use the the bin output hash of xrootd as version to ensure that
--      # the test gets rebuild everytime xrootd gets rebuild
--      version = finalAttrs.version + "-" + builtins.substring (builtins.stringLength builtins.storeDir + 1) 32 "${finalAttrs.finalPackage}";
--      url = "root://eospublic.cern.ch//eos/opendata/alice/2010/LHC10h/000138275/ESD/0000/AliESDs.root";
--      hash = "sha256-tIcs2oi+8u/Qr+P7AAaPTbQT+DEt26gEdc4VNerlEHY=";
-+    }
-+    // {
+-  passthru.fetchxrd = callPackage ./fetchxrd.nix { xrootd = finalAttrs.finalPackage; };
+-  passthru.tests =
+-    lib.optionalAttrs stdenv.hostPlatform.isLinux {
+-      test-runner = callPackage ./test-runner.nix { xrootd = finalAttrs.finalPackage; };
+-    }
+-    // {
+-      test-xrdcp = finalAttrs.passthru.fetchxrd {
+-        pname = "xrootd-test-xrdcp";
+-        # Use the the bin output hash of xrootd as version to ensure that
+-        # the test gets rebuild everytime xrootd gets rebuild
+-        version =
+-          finalAttrs.version
+-          + "-"
+-          + builtins.substring (builtins.stringLength builtins.storeDir + 1) 32 "${finalAttrs.finalPackage}";
+-        url = "root://eospublic.cern.ch//eos/opendata/alice/2010/LHC10h/000138275/ESD/0000/AliESDs.root";
+-        hash = "sha256-tIcs2oi+8u/Qr+P7AAaPTbQT+DEt26gEdc4VNerlEHY=";
+-      };
+-    };
+-
+   nativeBuildInputs = [
+     cmake
+     makeWrapper
+@@ -78,6 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
+     [
+       davix
+       curl
++      isa-l
+       libkrb5
+       libuuid
+       libxcrypt
+@@ -100,16 +93,6 @@ stdenv.mkDerivation (finalAttrs: {
+       cppunit
+     ];
+ 
+-  preConfigure =
+-    ''
+-      patchShebangs genversion.sh
+-      substituteInPlace cmake/XRootDConfig.cmake.in \
+-        --replace-fail "@PACKAGE_CMAKE_INSTALL_" "@CMAKE_INSTALL_FULL_"
+-    ''
+-    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      sed -i cmake/XRootDOSDefs.cmake -e '/set( MacOSX TRUE )/ainclude( GNUInstallDirs )'
+-    '';
+-
+   # https://github.com/xrootd/xrootd/blob/master/packaging/rhel/xrootd.spec.in#L665-L675=
+   postInstall =
+     ''
+@@ -157,11 +140,29 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   dontPatchELF = true; # shrinking rpath will cause runtime failures in dlopen
+ 
+-  meta = with lib; {
++  passthru = {
++    fetchxrd = callPackage ./fetchxrd.nix { xrootd = finalAttrs.finalPackage; };
++    tests = {
 +      test-xrdcp = finalAttrs.passthru.fetchxrd {
 +        pname = "xrootd-test-xrdcp";
 +        # Use the the bin output hash of xrootd as version to ensure that
@@ -116,155 +132,34 @@ index 60da8d7e6e21..af98c5717ca9 100644
 +        url = "root://eospublic.cern.ch//eos/opendata/alice/2010/LHC10h/000138275/ESD/0000/AliESDs.root";
 +        hash = "sha256-tIcs2oi+8u/Qr+P7AAaPTbQT+DEt26gEdc4VNerlEHY=";
 +      };
-     };
--  }
--  ;
++    };
++  };
++
++  meta = {
+     description = "High performance, scalable fault tolerant data access";
+     homepage = "https://xrootd.slac.stanford.edu";
+-    license = licenses.lgpl3Plus;
+-    platforms = platforms.all;
+-    maintainers = with maintainers; [ ShamrockLee ];
++    changelog = "https://github.com/xrootd/xrootd/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.lgpl3Plus;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ ShamrockLee ];
+   };
+ })
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a7845ea4b64b..d622af066e0e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2038,11 +2038,6 @@ with pkgs;
  
-   nativeBuildInputs = [
-     cmake
-@@ -66,74 +74,81 @@ stdenv.mkDerivation (finalAttrs: {
-     removeReferencesTo
-   ];
+   xpaste = callPackage ../tools/text/xpaste { };
  
--  buildInputs = [
--    davix
--    curl
--    libkrb5
--    libuuid
--    libxcrypt
--    libxml2
--    openssl
--    readline
--    scitokens-cpp
--    zlib
--  ]
--  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
--    # https://github.com/xrootd/xrootd/blob/5b5a1f6957def2816b77ec773c7e1bfb3f1cfc5b/cmake/XRootDFindLibs.cmake#L58
--    fuse
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isLinux [
--    systemd
--    voms
--  ]
--  ++ lib.optionals enableTestRunner [
--    gtest
--    cppunit
--  ];
-+  buildInputs =
-+    [
-+      davix
-+      curl
-+      libkrb5
-+      libuuid
-+      libxcrypt
-+      libxml2
-+      openssl
-+      readline
-+      scitokens-cpp
-+      zlib
-+    ]
-+    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
-+      # https://github.com/xrootd/xrootd/blob/5b5a1f6957def2816b77ec773c7e1bfb3f1cfc5b/cmake/XRootDFindLibs.cmake#L58
-+      fuse
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isLinux [
-+      systemd
-+      voms
-+    ]
-+    ++ lib.optionals enableTestRunner [
-+      gtest
-+      cppunit
-+    ];
- 
--  preConfigure = ''
--    patchShebangs genversion.sh
--    substituteInPlace cmake/XRootDConfig.cmake.in \
--      --replace-fail "@PACKAGE_CMAKE_INSTALL_" "@CMAKE_INSTALL_FULL_"
--  '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
--    sed -i cmake/XRootDOSDefs.cmake -e '/set( MacOSX TRUE )/ainclude( GNUInstallDirs )'
--  '';
-+  preConfigure =
-+    ''
-+      patchShebangs genversion.sh
-+      substituteInPlace cmake/XRootDConfig.cmake.in \
-+        --replace-fail "@PACKAGE_CMAKE_INSTALL_" "@CMAKE_INSTALL_FULL_"
-+    ''
-+    + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      sed -i cmake/XRootDOSDefs.cmake -e '/set( MacOSX TRUE )/ainclude( GNUInstallDirs )'
-+    '';
- 
-   # https://github.com/xrootd/xrootd/blob/master/packaging/rhel/xrootd.spec.in#L665-L675=
--  postInstall = ''
--    mkdir -p "$out/lib/tmpfiles.d"
--    install -m 644 -T ../packaging/rhel/xrootd.tmpfiles "$out/lib/tmpfiles.d/xrootd.conf"
--    mkdir -p "$out/etc/xrootd"
--    install -m 644 -t "$out/etc/xrootd" ../packaging/common/*.cfg
--    install -m 644 -t "$out/etc/xrootd" ../packaging/common/client.conf
--    mkdir -p "$out/etc/xrootd/client.plugins.d"
--    install -m 644 -t "$out/etc/xrootd/client.plugins.d" ../packaging/common/client-plugin.conf.example
--    mkdir -p "$out/etc/logrotate.d"
--    install -m 644 -T ../packaging/common/xrootd.logrotate "$out/etc/logrotate.d/xrootd"
--  ''
--  # Leaving those in bin/ leads to a cyclic reference between $dev and $bin
--  # This happens since https://github.com/xrootd/xrootd/commit/fe268eb622e2192d54a4230cea54c41660bd5788
--  # So far, this xrootd-config script does not seem necessary in $bin
--  + ''
--    moveToOutput "bin/xrootd-config" "$dev"
--    moveToOutput "bin/.xrootd-config-wrapped" "$dev"
--  '' + lib.optionalString stdenv.hostPlatform.isLinux ''
--    mkdir -p "$out/lib/systemd/system"
--    install -m 644 -t "$out/lib/systemd/system" ../packaging/common/*.service ../packaging/common/*.socket
--  '';
-+  postInstall =
-+    ''
-+      mkdir -p "$out/lib/tmpfiles.d"
-+      install -m 644 -T ../packaging/rhel/xrootd.tmpfiles "$out/lib/tmpfiles.d/xrootd.conf"
-+      mkdir -p "$out/etc/xrootd"
-+      install -m 644 -t "$out/etc/xrootd" ../packaging/common/*.cfg
-+      install -m 644 -t "$out/etc/xrootd" ../packaging/common/client.conf
-+      mkdir -p "$out/etc/xrootd/client.plugins.d"
-+      install -m 644 -t "$out/etc/xrootd/client.plugins.d" ../packaging/common/client-plugin.conf.example
-+      mkdir -p "$out/etc/logrotate.d"
-+      install -m 644 -T ../packaging/common/xrootd.logrotate "$out/etc/logrotate.d/xrootd"
-+    ''
-+    # Leaving those in bin/ leads to a cyclic reference between $dev and $bin
-+    # This happens since https://github.com/xrootd/xrootd/commit/fe268eb622e2192d54a4230cea54c41660bd5788
-+    # So far, this xrootd-config script does not seem necessary in $bin
-+    + ''
-+      moveToOutput "bin/xrootd-config" "$dev"
-+      moveToOutput "bin/.xrootd-config-wrapped" "$dev"
-+    ''
-+    + lib.optionalString stdenv.hostPlatform.isLinux ''
-+      mkdir -p "$out/lib/systemd/system"
-+      install -m 644 -t "$out/lib/systemd/system" ../packaging/common/*.service ../packaging/common/*.socket
-+    '';
- 
--  cmakeFlags = [
--    "-DXRootD_VERSION_STRING=${finalAttrs.version}"
--  ] ++ lib.optionals enableTestRunner [
--    "-DFORCE_ENABLED=TRUE"
--    "-DENABLE_DAVIX=TRUE"
--    "-DENABLE_FUSE=${if (!stdenv.hostPlatform.isDarwin) then "TRUE" else "FALSE"}" # not supported
--    "-DENABLE_MACAROONS=OFF"
--    "-DENABLE_PYTHON=FALSE" # built separately
--    "-DENABLE_SCITOKENS=TRUE"
--    "-DENABLE_TESTS=TRUE"
--    "-DENABLE_VOMS=${if stdenv.hostPlatform.isLinux then "TRUE" else "FALSE"}"
--  ];
-+  cmakeFlags =
-+    [
-+      "-DXRootD_VERSION_STRING=${finalAttrs.version}"
-+    ]
-+    ++ lib.optionals enableTestRunner [
-+      "-DFORCE_ENABLED=TRUE"
-+      "-DENABLE_DAVIX=TRUE"
-+      "-DENABLE_FUSE=${if (!stdenv.hostPlatform.isDarwin) then "TRUE" else "FALSE"}" # not supported
-+      "-DENABLE_MACAROONS=OFF"
-+      "-DENABLE_PYTHON=FALSE" # built separately
-+      "-DENABLE_SCITOKENS=TRUE"
-+      "-DENABLE_TESTS=TRUE"
-+      "-DENABLE_VOMS=${if stdenv.hostPlatform.isLinux then "TRUE" else "FALSE"}"
-+    ];
- 
-   postFixup = lib.optionalString (externalEtc != null) ''
-     moveToOutput etc "$etc"
+-  xrootd = callPackage ../by-name/xr/xrootd/package.nix {
+-    # Workaround systemd static build breakage
+-    systemd = if systemd.meta.broken then null else systemd;
+-  };
+-
+   yabridge = callPackage ../tools/audio/yabridge {
+     wine = wineWowPackages.staging;
+   };

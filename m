@@ -1,29 +1,30 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "lukts30" <lukts30@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ooklaserver: init module
-Date: Wed, 02 Oct 2024 19:38:49 +0000
-Message-ID: <345917.rc1785132779@nixpkgs.nixlore.dev>
-In-Reply-To: <345917.patch.91ff788809f2@nixpkgs.nixlore.dev>
-References: <345917@nixpkgs.nixlore.dev> <345917.patch.91ff788809f2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libguestfs-with-appliance: use symlinkJoin & patch GUESTFS_DEFAULT_PATH
+Date: Wed, 02 Oct 2024 19:43:45 +0000
+Message-ID: <345999.c2389543931@nixpkgs.nixlore.dev>
+In-Reply-To: <345999@nixpkgs.nixlore.dev>
+References: <345999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345917#discussion_r1785132779
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345999#issuecomment-2389543931
+X-GitHub-Login: lukts30
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/ooklaserver.nix b/nixos/modules/services/misc/ooklaserver.nix
-> @@ -0,0 +1,201 @@
-> [...]
-> +          clientAuthToken.denyInvalid = mkDefault true;
-> +          websocket.frameSizeLimitBytes = mkDefault 5242880;
-> +          http.maxHeadersSize = mkDefault 65536;
-> +        };
-> +        openSSL.server = {
-> +          certificateFile = "/run/credentials/${config.systemd.services.ooklaserver.name}/cert.pem";
-> +          privateKeyFile = "/run/credentials/${config.systemd.services.ooklaserver.name}/key.pem";
-> +          minimumTLSProtocol = mkDefault "1.2";
+Result of `nixpkgs-review pr 345999` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I believe all major web browsers have supported TLS 1.3 for quite a while (since around 2019?), but I don’t know if there might be other kinds of client.
+  12 packages built:
 
-TLS 1.2 usually requires restriction of supported cipher suites for security, whereas TLS 1.3 is secure by default. Considering that no sensitive data is transferred during a speed test, this might however be irrelevant.
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- guestfs-tools
+- libguestfs
+- libguestfs-appliance
+- libguestfs-with-appliance
+- python311Packages.guestfs
+- python311Packages.guestfs.dist
+- python312Packages.guestfs
+- python312Packages.guestfs.dist
+- vagrant

@@ -1,15 +1,63 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_switch-to-configuration-ng:_update_rust-ini_to_?= =?utf-8?q?support_multi-line_INI=E2=80=A6?=
-Date: Wed, 02 Oct 2024 15:04:20 +0000
-Message-ID: <343145.merged.1727881460@nixpkgs.nixlore.dev>
-In-Reply-To: <343145@nixpkgs.nixlore.dev>
-References: <343145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm_9: 9.10.0 -> 9.12.0
+Date: Wed, 02 Oct 2024 17:56:15 +0000
+Message-ID: <343323.c2389279806@nixpkgs.nixlore.dev>
+In-Reply-To: <343323@nixpkgs.nixlore.dev>
+References: <343323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343145
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343323#issuecomment-2389279806
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7033ba833171ab0a080c98a83323ab19d811b19c.
+Updated to 9.12.0
+
+Result of `nixpkgs-review pr 343323` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  43 packages built:
+
+- armcord
+- authelia
+- autoprefixer
+- cdxgen
+- clash-verge-rev
+- en-croissant
+- follow
+- gitbutler
+- goofcord
+- heroic
+- heroic-unwrapped
+- homebox
+- lemmy-ui
+- metacubexd
+- misskey
+- n8n
+- overlayed
+- pgrok
+- pgrok.server
+- pnpm
+- postcss-cli
+- pot
+- renovate
+- rsshub
+- siyuan
+- sketchybar-app-font
+- stylelint-lsp
+- surrealist
+- syncyomi
+- taler-challenger
+- taler-merchant
+- taler-sync
+- taler-wallet-core
+- teleport (teleport_16)
+- teleport.client (teleport_16.client)
+- vencord
+- vencord-web-extension
+- vesktop
+- vikunja
+- webcord-vencord
+- wrangler
+- youtube-music
+- zenn-cli

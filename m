@@ -1,26 +1,47 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waybar: libcava 0.10.2 -> 0.10.3
-Date: Tue, 01 Oct 2024 23:59:04 +0000
-Message-ID: <345774.c2387285692@nixpkgs.nixlore.dev>
-In-Reply-To: <345774@nixpkgs.nixlore.dev>
-References: <345774@nixpkgs.nixlore.dev>
+Subject: Build failure: edgedb
+Date: Wed, 02 Oct 2024 00:07:27 +0000
+Message-ID: <345806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345774#issuecomment-2387285692
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345806
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Steps To Reproduce
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Steps to reproduce the behavior:
+1. build *edgedb*
 
-Command: `nixpkgs-review pr 345774`
+### Build log
+
+https://gist.github.com/MisileLab/04bbe45a91c7d41920166a0db614b113
+
+### Notify maintainers
+
+@ahirner @kirillrdy
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.11.0, NixOS, 24.11 (Vicuna), 24.11.20241001.b7e838f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.8`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/a5swrf63gy1l2pr0xdw2nds68j12bkdp-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- waybar
+GitHub: https://github.com/NixOS/nixpkgs/issues/345806

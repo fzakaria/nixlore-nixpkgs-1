@@ -1,15 +1,17 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_freecad:_0.21.2_=E2=86=92_1.0?=
-Date: Wed, 02 Oct 2024 14:54:17 +0000
-Message-ID: <342286.reopened.1727880857@nixpkgs.nixlore.dev>
-In-Reply-To: <342286@nixpkgs.nixlore.dev>
-References: <342286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powermode-indicator: init at unstable-2024-07-13
+Date: Wed, 02 Oct 2024 15:58:54 +0000
+Message-ID: <342080.r2343402264@nixpkgs.nixlore.dev>
+In-Reply-To: <342080@nixpkgs.nixlore.dev>
+References: <342080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342286
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342080#pullrequestreview-2343402264
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

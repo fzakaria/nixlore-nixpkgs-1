@@ -1,49 +1,97 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] auctex: remove
-Date: Wed, 02 Oct 2024 23:13:06 +0000
-Message-ID: <346026@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] [draft] auctex: remove
+Date: Wed, 02 Oct 2024 23:13:07 +0000
+Message-ID: <346026.patch.3c5dfbe409f1@nixpkgs.nixlore.dev>
+In-Reply-To: <346026@nixpkgs.nixlore.dev>
+References: <346026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346026/commits/3c5dfbe409f1cd37b680783e590c4a7eb97773a8
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 It is superfluous, given that it is provided by nix elisp framework.
-
-Closes https://github.com/NixOS/nixpkgs/issues/72438 - a five-digit one!
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../elisp-packages/elpa-common-overrides.nix  |  4 +-
+ pkgs/tools/typesetting/tex/auctex/default.nix | 41 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 3 insertions(+), 44 deletions(-)
+ delete mode 100644 pkgs/tools/typesetting/tex/auctex/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346026
-base-commit: bc1400c95a65022d7e1ccb39c495c50b521a0ef1
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-common-overrides.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-common-overrides.nix
+index fc77ac423b0e..a391b532ab17 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/elpa-common-overrides.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/elpa-common-overrides.nix
+@@ -68,7 +68,9 @@ in
+   # elisp error in old versions
+   ampc = ignoreCompilationErrorIfOlder super.ampc "0.2.0.20240220.181558";
+ 
+-  auctex = mkHome super.auctex;
++  auctex = (mkHome super.auctex).overrideAttrs (old: {
++    #
++  });
+ 
+   auctex-cont-latexmk = mkHome super.auctex-cont-latexmk;
+ 
+diff --git a/pkgs/tools/typesetting/tex/auctex/default.nix b/pkgs/tools/typesetting/tex/auctex/default.nix
+deleted file mode 100644
+index dc027b5c470e..000000000000
+--- a/pkgs/tools/typesetting/tex/auctex/default.nix
++++ /dev/null
+@@ -1,41 +0,0 @@
+-{ lib, stdenv, fetchurl, emacs, texliveBasic, ghostscript }:
+-
+-let auctex = stdenv.mkDerivation ( rec {
+-  # Make this a valid tex(live-new) package;
+-  # the pkgs attribute is provided with a hack below.
+-  pname = "auctex";
+-  version = "13.2";
+-  tlType = "run";
+-
+-  outputs = [ "out" "tex" ];
+-
+-  src = fetchurl {
+-    url = "mirror://gnu/${pname}/${pname}-${version}.tar.gz";
+-    hash = "sha256-Hn5AKrz4RmlOuncZklvwlcI+8zpeZgIgHHS2ymCUQDU=";
+-  };
+-
+-  buildInputs = [
+-    emacs
+-    ghostscript
+-    (texliveBasic.withPackages (ps: [ ps.etoolbox ps.hypdoc ]))
+-  ];
+-
+-  preConfigure = ''
+-    mkdir -p "$tex"
+-    export HOME=$(mktemp -d)
+-  '';
+-
+-  configureFlags = [
+-    "--with-lispdir=\${out}/share/emacs/site-lisp"
+-    "--with-texmf-dir=\${tex}"
+-  ];
+-
+-  meta = with lib; {
+-    homepage = "https://www.gnu.org/software/auctex";
+-    description = "Extensible package for writing and formatting TeX files in GNU Emacs and XEmacs";
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.unix;
+-  };
+-});
+-
+-in auctex // { pkgs = [ auctex.tex ]; }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b1f8067bb7ee..4bf081caff62 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4973,8 +4973,6 @@ with pkgs;
+     ocamlPackages = ocaml-ng.ocamlPackages_4_14;
+   };
+ 
+-  auctex = callPackage ../tools/typesetting/tex/auctex { };
+-
+   blahtexml = callPackage ../tools/typesetting/tex/blahtexml { };
+ 
+   catdvi = callPackage ../tools/typesetting/tex/catdvi { };

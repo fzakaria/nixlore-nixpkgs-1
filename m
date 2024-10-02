@@ -1,23 +1,17 @@
-From: "goffrie" <goffrie@users.noreply.github.com>
+From: "i-am-logger" <i-am-logger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dropbox: add libGL to the FHS environment
-Date: Wed, 02 Oct 2024 17:37:49 +0000
-Message-ID: <345885.rc1784954499@nixpkgs.nixlore.dev>
-In-Reply-To: <345885.rc1784615364@nixpkgs.nixlore.dev>
-References: <345885@nixpkgs.nixlore.dev> <345885.rc1784615364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar: libcava 0.10.2 -> 0.10.3
+Date: Wed, 02 Oct 2024 17:39:06 +0000
+Message-ID: <345774.c2389244053@nixpkgs.nixlore.dev>
+In-Reply-To: <345774@nixpkgs.nixlore.dev>
+References: <345774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345885#discussion_r1784954499
-X-GitHub-Login: goffrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345774#issuecomment-2389244053
+X-GitHub-Login: i-am-logger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/dropbox/default.nix b/pkgs/applications/networking/dropbox/default.nix
-> @@ -43,7 +43,7 @@ buildFHSEnv {
->  
->    targetPkgs = pkgs: with pkgs; with xorg; [
->      libICE libSM libX11 libXcomposite libXdamage libXext libXfixes libXrender
-> -    libXxf86vm libxcb xkeyboardconfig
-> +    libXxf86vm libglvnd libxcb xkeyboardconfig
+> Rename your commit to `waybar: 0.10.2 -> 0.10.3`. This follows more closely to contributing guidelines
 
-oh, sure
+thanks, added libcava as the commit update only this dependency

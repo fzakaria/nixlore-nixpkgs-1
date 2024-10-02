@@ -1,17 +1,19 @@
-From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davinci-resolve: 19.0.1 -> 19.0.2
-Date: Wed, 02 Oct 2024 15:53:26 +0000
-Message-ID: <345919.r2343390294@nixpkgs.nixlore.dev>
-In-Reply-To: <345919@nixpkgs.nixlore.dev>
-References: <345919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2024-08-29 -> 2024-10-02
+Date: Wed, 02 Oct 2024 15:54:29 +0000
+Message-ID: <345962.c2389031841@nixpkgs.nixlore.dev>
+In-Reply-To: <345962@nixpkgs.nixlore.dev>
+References: <345962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345919#pullrequestreview-2343390294
-X-GitHub-Login: jshcmpbll
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345962#issuecomment-2389031841
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 345962` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: jshcmpbll <jshcmpbll@users.noreply.github.com>
+  1 package built:
+
+- exploitdb

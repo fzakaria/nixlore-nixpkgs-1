@@ -1,50 +1,38 @@
-From: "RamReso" <RamReso@users.noreply.github.com>
+From: "Noah Markert" <RamReso@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mission-planner 1.3.80 -> 1.3.82
-Date: Wed, 02 Oct 2024 19:04:59 +0000
-Message-ID: <346000@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mission-planner: 1.3.80 -> 1.3.82
+Date: Wed, 02 Oct 2024 19:05:00 +0000
+Message-ID: <346000.patch.043b564f9108@nixpkgs.nixlore.dev>
+In-Reply-To: <346000@nixpkgs.nixlore.dev>
+References: <346000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346000/commits/043b564f9108e24700927a5362d8cd988eeb1dcd
 X-GitHub-Login: RamReso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Release Notes:
-- https://github.com/ArduPilot/MissionPlanner/releases/tag/MissionPlanner1.3.82
-- https://github.com/ArduPilot/MissionPlanner/releases/tag/MissionPlanner1.3.81
-
-## Things done
-- added update script
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../science/robotics/mission-planner/default.nix           | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346000
-base-commit: cbe7d716cf85ac1287cf4281f476618645dbfae7
+diff --git a/pkgs/applications/science/robotics/mission-planner/default.nix b/pkgs/applications/science/robotics/mission-planner/default.nix
+index 0e60cb1fc260..9386e1f8f5d2 100644
+--- a/pkgs/applications/science/robotics/mission-planner/default.nix
++++ b/pkgs/applications/science/robotics/mission-planner/default.nix
+@@ -12,11 +12,12 @@ let
+   };
+ in stdenv.mkDerivation rec {
+   inherit pname;
+-  version = "1.3.80";
++  version = "1.3.82";
+ 
+   src = fetchurl {
+-    url = "https://firmware.ardupilot.org/Tools/MissionPlanner/MissionPlanner-${version}.zip";
+-    sha256 = "sha256-iivlaQWtOMJHchmR92FoqTaosGJ9F1AgFtuFgDE/9qQ=";
++    url =
++      "https://firmware.ardupilot.org/Tools/MissionPlanner/MissionPlanner-${version}.zip";
++    sha256 = "sha256-554fFDxHMo4jV3yrPdGgDYQ6XeW+TWdVIIkGQIBdrCQ=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper mono unzip ];

@@ -1,47 +1,101 @@
-From: "lukts30" <lukts30@users.noreply.github.com>
+From: "lukts30" <llukas21307@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.augeas: init at 0.6
-Date: Wed, 02 Oct 2024 14:41:24 +0000
-Message-ID: <345943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.augeas: init at 0.6
+Date: Wed, 02 Oct 2024 14:41:25 +0000
+Message-ID: <345943.patch.964d4d949523@nixpkgs.nixlore.dev>
+In-Reply-To: <345943@nixpkgs.nixlore.dev>
+References: <345943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345943/commits/964d4d949523e45cadb04af41fd13769a3cccb79
 X-GitHub-Login: lukts30
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed for [guestfsd](https://libguestfs.org/guestfsd.8.html)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ocaml-modules/augeas/default.nix          | 60 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  4 ++
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/augeas/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/345943
-base-commit: d1d26a468c146a4e459d0fadbaf274f9b4844d63
+diff --git a/pkgs/development/ocaml-modules/augeas/default.nix b/pkgs/development/ocaml-modules/augeas/default.nix
+new file mode 100644
+index 000000000000..b06471a495d1
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/augeas/default.nix
+@@ -0,0 +1,60 @@
++{
++  stdenv,
++  fetchurl,
++  fetchDebianPatch,
++  autoreconfHook,
++  makeWrapper,
++  pkg-config,
++  ocaml,
++  findlib,
++  libxml2,
++  augeas,
++  lib,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "ocaml-augeas";
++  version = "0.6";
++
++  src = fetchurl {
++    url = "https://people.redhat.com/~rjones/augeas/files/ocaml-augeas-0.6.tar.gz";
++    sha256 = "04bn62hqdka0658fgz0p0fil2fyic61i78plxvmni1yhmkfrkfla";
++  };
++
++  patches = [
++    (fetchDebianPatch {
++      inherit pname version;
++      debianRevision = "1";
++      patch = "0001-Use-ocamlopt-g-option.patch";
++      hash = "sha256-EMd/EfWO2ni0AMonfS7G5FENpVVq0+q3gUPd4My+Upg=";
++    })
++    (fetchDebianPatch {
++      inherit pname version;
++      debianRevision = "1";
++      patch = "0002-caml_named_value-returns-const-value-pointer-in-OCam.patch";
++      hash = "sha256-Y53UHwrTVeV3hnsvABmWxlPi2Fanm0Iy1OR8Zql5Ub8=";
++    })
++  ];
++
++  nativeBuildInputs = [
++    autoreconfHook
++    makeWrapper
++    pkg-config
++  ];
++
++  buildInputs = [
++    ocaml
++    findlib
++    augeas
++    libxml2
++  ];
++
++  createFindlibDestdir = true;
++
++  meta = with lib; {
++    homepage = "https://people.redhat.com/~rjones/augeas/";
++    description = "OCaml bindings for Augeas";
++    license = with licenses; lgpl21Plus;
++    platforms = with platforms; linux;
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 3cbb1dc8a4bc..31a17e4c260a 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -56,6 +56,10 @@ let
+ 
+     atdgen-runtime = callPackage ../development/ocaml-modules/atdgen/runtime.nix { };
+ 
++    augeas = callPackage ../development/ocaml-modules/augeas {
++      inherit (pkgs) augeas;
++    };
++
+     awa = callPackage ../development/ocaml-modules/awa { };
+ 
+     awa-mirage = callPackage ../development/ocaml-modules/awa/mirage.nix { };

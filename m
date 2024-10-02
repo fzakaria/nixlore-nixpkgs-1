@@ -1,15 +1,27 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] easytier: init at 1.2.3
-Date: Wed, 02 Oct 2024 23:38:59 +0000
-Message-ID: <345958.c2389983305@nixpkgs.nixlore.dev>
-In-Reply-To: <345958@nixpkgs.nixlore.dev>
-References: <345958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] stdoutisatty: init at 1.0
+Date: Wed, 02 Oct 2024 23:39:09 +0000
+Message-ID: <345558.rc1785396005@nixpkgs.nixlore.dev>
+In-Reply-To: <345558.patch.577ab4198e26@nixpkgs.nixlore.dev>
+References: <345558@nixpkgs.nixlore.dev> <345558.patch.577ab4198e26@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345958#issuecomment-2389983305
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345558#discussion_r1785396005
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why backport it?
+> diff --git a/pkgs/by-name/st/stdoutisatty/package.nix b/pkgs/by-name/st/stdoutisatty/package.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "stdoutisatty";
+> +  version = "1.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "lilydjwg";
+> +    repo = finalAttrs.pname;
+
+This is discouraged: https://github.com/NixOS/nixpkgs/issues/310373

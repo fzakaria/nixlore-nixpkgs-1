@@ -1,43 +1,60 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] zigbee2mqtt: 1.40.1 -> 1.40.2
-Date: Wed, 02 Oct 2024 14:48:38 +0000
-Message-ID: <345945.patch.a63c9de3a800@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python312Packages.apischema: refactor
+Date: Wed, 02 Oct 2024 14:48:39 +0000
+Message-ID: <345945.patch.ebbbece626f1@nixpkgs.nixlore.dev>
 In-Reply-To: <345945@nixpkgs.nixlore.dev>
 References: <345945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345945/commits/a63c9de3a800f5c6d56cb25648b7807c011d87b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345945/commits/ebbbece626f1d0eca24a84a82e212f16c9b65190
 X-GitHub-Login: jmatsushita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Koenkk/zigbee2mqtt/releases/tag/1.40.2
 ---
- pkgs/servers/zigbee2mqtt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../development/python-modules/apischema/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/zigbee2mqtt/default.nix b/pkgs/servers/zigbee2mqtt/default.nix
-index 2329e65e5f1f..eb96dbd5f355 100644
---- a/pkgs/servers/zigbee2mqtt/default.nix
-+++ b/pkgs/servers/zigbee2mqtt/default.nix
-@@ -10,16 +10,16 @@
+diff --git a/pkgs/development/python-modules/apischema/default.nix b/pkgs/development/python-modules/apischema/default.nix
+index c750c20ab516..59ba920c1577 100644
+--- a/pkgs/development/python-modules/apischema/default.nix
++++ b/pkgs/development/python-modules/apischema/default.nix
+@@ -6,12 +6,13 @@
+   pytest-asyncio,
+   pytestCheckHook,
+   pythonOlder,
++  setuptools,
+ }:
  
- buildNpmPackage rec {
-   pname = "zigbee2mqtt";
--  version = "1.40.1";
-+  version = "1.40.2";
+ buildPythonPackage rec {
+   pname = "apischema";
+   version = "0.18.3";
+-  format = "setuptools";
++  pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "Koenkk";
-     repo = "zigbee2mqtt";
-     rev = version;
--    hash = "sha256-R2pRLprKJY4EgVBfoxMRuRImDGHgFzEQIlUly1fKxT4=";
-+    hash = "sha256-gm4MQabvm8NipV6Szml6l2Dy7q3O6YsurGGg9DzahHI=";
+   disabled = pythonOlder "3.7";
+ 
+@@ -22,6 +23,14 @@ buildPythonPackage rec {
+     hash = "sha256-YFJbNxCwDrJb603Bf8PDrvhVt4T53PNWOYs716c0f1I=";
    };
  
--  npmDepsHash = "sha256-S62EBkI0FBlRjG4LqN6oA5aA805nvPHhOJBvUirByKk=";
-+  npmDepsHash = "sha256-FF7RCV5SDzLUZ/dY8mnPEmYmBhJNjJScQ1R2yKDSawU=";
- 
-   buildInputs = lib.optionals withSystemd [
-     systemdMinimal
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "setuptools==75.1.0" "setuptools" \
++      --replace-fail "wheel~=0.44.0" "wheel"
++  '';
++
++  build-system = [ setuptools ];
++
+   optional-dependencies = {
+     graphql = [ graphql-core ];
+   };
+@@ -36,6 +45,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "JSON (de)serialization, GraphQL and JSON schema generation using typing";
+     homepage = "https://github.com/wyfo/apischema";
++    changelog = "https://github.com/wyfo/apischema/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };

@@ -1,47 +1,52 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ahydronous" <ahydronous@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubescape: 3.0.17 -> 3.0.18
-Date: Wed, 02 Oct 2024 15:37:36 +0000
-Message-ID: <345956.patch.242c94502f9f@nixpkgs.nixlore.dev>
-In-Reply-To: <345956@nixpkgs.nixlore.dev>
-References: <345956@nixpkgs.nixlore.dev>
+Subject: `localectl` can't find the `xkb` x11-keymap files
+Date: Wed, 02 Oct 2024 15:39:54 +0000
+Message-ID: <345957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345956/commits/242c94502f9fcb386207e310723a01bb844b4951
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345957
+X-GitHub-Login: ahydronous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/kubescape/kubescape/compare/refs/tags/v3.0.17...v3.0.18
+### Describe the bug
+`localectl` is unable to locate keymap files.
 
-Changelog: https://github.com/kubescape/kubescape/releases/tag/v3.0.18
+`localectl list-x11-keymap-`+`models`, `layouts`, `variants` all result in the error `Failed to open keyboard mapping list. No such file or directory`
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1.`localectl list-x11-keymap-layouts`
+
+### Expected behavior
+A list of the available keyboard layouts etc. should be printed.
+
+### Additional context
+This is probably a problem with an absolute path vs nixOS its folder structure
+
+### Notify maintainers
+@flokli
+@kloenk
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.11.0, NixOS, 24.11 (Vicuna), 24.11pre681973.99dc8785f6a0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(root): `"nixos, unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
 ---
- pkgs/tools/security/kubescape/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/security/kubescape/default.nix b/pkgs/tools/security/kubescape/default.nix
-index 25f004d99074..4cd86b660d73 100644
---- a/pkgs/tools/security/kubescape/default.nix
-+++ b/pkgs/tools/security/kubescape/default.nix
-@@ -10,18 +10,18 @@
- 
- buildGoModule rec {
-   pname = "kubescape";
--  version = "3.0.17";
-+  version = "3.0.18";
- 
-   src = fetchFromGitHub {
-     owner = "kubescape";
-     repo = "kubescape";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-xErgJPtf89Zmjn2lyRSuVmHT692xzupxWuBsu547+E0=";
-+    hash = "sha256-4HBKvykeFFYg+/86ophmpIWELX8zkbvYEYgmISD3bbY=";
-     fetchSubmodules = true;
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-i3KvZt7DpQ7kiWe+g4k2sHqI3ypxKiwrLhOe/sg3FMs=";
-+  vendorHash = "sha256-QcCCY7BdDhZeLSOIYNnAet7uvcGlju4qb/j/GYwu2vE=";
- 
-   subPackages = [ "." ];
- 
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/345957

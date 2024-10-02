@@ -1,24 +1,21 @@
-From: "mdietrich16" <mdietrich16@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SDDM astronaut theme does not work (not qt6 compatible?)
-Date: Wed, 02 Oct 2024 12:53:43 +0000
-Message-ID: <343702.c2388574733@nixpkgs.nixlore.dev>
-In-Reply-To: <343702@nixpkgs.nixlore.dev>
-References: <343702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c3-lsp: init at 0.3.2
+Date: Wed, 02 Oct 2024 14:40:40 +0000
+Message-ID: <343801.c2388828422@nixpkgs.nixlore.dev>
+In-Reply-To: <343801@nixpkgs.nixlore.dev>
+References: <343801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343702#issuecomment-2388574733
-X-GitHub-Login: mdietrich16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343801#issuecomment-2388828422
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried
-```nix
-  sddm-astronaut = pkgs.sddm-astronaut.override {
-    themeConfig = {
-      Background = ../../.config/pictures/wallhaven-pastel-island.png;
-    };
-  };
-```
-but I get the following error: `evaluation aborted with the following error message: 'generators.mkValueStringDefault: this value is not supported: "/nix/store/3r7b1hdr39nr6z09a431f91jqvz1d3rg-source/.config/pictures/wallhaven-pastel-island.png"'`
-I guess passing in a Nix store path is not valid.
+Result of `nixpkgs-review pr 343801` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- c3-lsp
+
+Built & launched executable.

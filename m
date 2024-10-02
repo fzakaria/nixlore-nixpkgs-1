@@ -1,24 +1,30 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_krita_5.2.3_=E2=86=92_5.2.6?=
-Date: Wed, 02 Oct 2024 10:25:56 +0000
-Message-ID: <345760.c2388306812@nixpkgs.nixlore.dev>
-In-Reply-To: <345760@nixpkgs.nixlore.dev>
-References: <345760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bencodetools: fix build
+Date: Wed, 02 Oct 2024 10:27:00 +0000
+Message-ID: <345860.rc1784272622@nixpkgs.nixlore.dev>
+In-Reply-To: <345860.patch.1e5c59ca5a5f@nixpkgs.nixlore.dev>
+References: <345860@nixpkgs.nixlore.dev> <345860.patch.1e5c59ca5a5f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345760#issuecomment-2388306812
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345860#discussion_r1784272622
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc the other maintainer @nek0 
+> diff --git a/pkgs/development/libraries/bencodetools/default.nix b/pkgs/development/libraries/bencodetools/default.nix
+> @@ -21,12 +22,14 @@ stdenv.mkDerivation rec {
+>        --replace 'python_install_option=""' 'python_install_option="--prefix=$out"'
+>    '';
+>  
+> -  enableParallelBuilding = true;
 
-I tried simply updating the version and removing the outdated patch file we have, but I hit a lot of error message like this
-```
-/build/krita-5.2.6/build/plugins/extensions/pykrita/sip/_tmp/krita/sipkritapart0.cpp: In member function 'virtual bool sipManagedColor::event(QEvent*)':
-/build/krita-5.2.6/build/plugins/extensions/pykrita/sip/_tmp/krita/sipkritapart0.cpp:4373:28: error: too few arguments to function
- 4373 |     sipMeth = sipIsPyMethod(&sipGILState, &sipPyMethods[0], SIP_NULLPTR, sipName_event);
-```
+This is not default-on in the base `stdenv.mkDerivation`. If you need to turn this off for some reason, please make it explicitly `enableParallelBuilding = false` and add a comment with an explanation. As is, this gets rid of parallelism:
 
-I won't have time/equipment to look into this in the next 1-2 weeks, can someone else take a look?
+```
+build flags: -j2 SHELL=/nix/store/m101dg80ngyjdb02g6jwy80sr7kzj26g-bash-5.2p26/bin/bash
+```
+->
+```
+build flags: SHELL=/nix/store/izpf49b74i15pcr9708s3xdwyqs4jxwl-bash-5.2p32/bin/bash
+```

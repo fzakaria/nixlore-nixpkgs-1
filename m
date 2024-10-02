@@ -1,51 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exo: init at
-Date: Wed, 02 Oct 2024 12:15:17 +0000
-Message-ID: <345352.c2388497470@nixpkgs.nixlore.dev>
-In-Reply-To: <345352@nixpkgs.nixlore.dev>
-References: <345352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wgpu: init at 22.1.0
+Date: Wed, 02 Oct 2024 12:17:35 +0000
+Message-ID: <345248.c2388501615@nixpkgs.nixlore.dev>
+In-Reply-To: <345248@nixpkgs.nixlore.dev>
+References: <345248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345352#issuecomment-2388497470
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345248#issuecomment-2388501615
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Result of `nixpkgs-review pr 345248` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+  1 package built:
 
-Command: `nixpkgs-review pr 345352`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- exo
-- exo.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- exo
-- exo.dist
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- exo
-- exo.dist
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- exo
-- exo.dist
+- wgpu

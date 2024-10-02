@@ -1,27 +1,19 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] webkitgtk: refactor top-level to deprecate default ABI version
-Date: Wed, 02 Oct 2024 21:05:45 +0000
-Message-ID: <345611.rc1785249839@nixpkgs.nixlore.dev>
-In-Reply-To: <345611.rc1781912289@nixpkgs.nixlore.dev>
-References: <345611@nixpkgs.nixlore.dev> <345611.rc1781912289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mission-planner 1.3.80 -> 1.3.82
+Date: Wed, 02 Oct 2024 21:06:40 +0000
+Message-ID: <346000.c2389697525@nixpkgs.nixlore.dev>
+In-Reply-To: <346000@nixpkgs.nixlore.dev>
+References: <346000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345611#discussion_r1785249839
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346000#issuecomment-2389697525
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -23698,21 +23698,23 @@ with pkgs;
-> [...]
->  
-> -  webkitgtk_6_0 = webkitgtk.override {
-> +  webkitgtk_6_0 = webkitgtk_4_0.override {
->      libsoup = libsoup_3;
->      gtk3 = gtk4;
->    };
->  
-> +  webkitgtk = webkitgtk_4_0;
+Hi! Congrats on your first PR! It's very nicely done. Couple of small nitpicks:
 
-Amending this
+1) Please reformat the commits to use the format `package-name: ...`. Essentially just add the colon, otherwise its fine
+
+2) While you're here, itd be awesome if you can run `nixfmt` on this source file. First enter the provided devshell using `nix-shell` or `nix develop`, then run `nixfmt <path/to/file.nix`

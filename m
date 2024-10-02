@@ -1,29 +1,53 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "0n-s" <0n-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_python312Packages.pymatgen:_2024.7.18_=E2=86=92?= =?utf-8?q?_2024.9.17.1?=
-Date: Wed, 02 Oct 2024 10:01:15 +0000
-Message-ID: <345897.rc1784218166@nixpkgs.nixlore.dev>
-In-Reply-To: <345897.patch.611a81b5f916@nixpkgs.nixlore.dev>
-References: <345897@nixpkgs.nixlore.dev> <345897.patch.611a81b5f916@nixpkgs.nixlore.dev>
+Subject: goldwarden: desktop file missing icon
+Date: Wed, 02 Oct 2024 10:02:13 +0000
+Message-ID: <345901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345897#discussion_r1784218166
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345901
+X-GitHub-Login: 0n-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pymatgen/default.nix b/pkgs/development/python-modules/pymatgen/default.nix
-> @@ -40,9 +40,14 @@ buildPythonPackage rec {
-> [...]
->      rev = "refs/tags/v${version}";
-> -    hash = "sha256-LL3cZO3LkmBuGGcO7dhO2Wtgqx9nxLureFpC8EqvS3M";
-> +    hash = "sha256-o76bGItldcLfgZ5KDw2uL0GJvyljQJEwISR0topVR44=";
->    };
->  
-> +  prePatch = ''
-> +    # Upstream switched to building against numpy2 but should still be compatible with numpy1
-> +    substituteInPlace pyproject.toml --replace "numpy>=2.1.0" "numpy>=1.26.0"
+### Describe the bug
+Goldwarden doesn't have an icon in XDG app launchers.
 
-```suggestion
-    substituteInPlace pyproject.toml --replace-fail "numpy>=2.1.0" "numpy>=1.26.0"
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install goldwarden
+2. Open an app launcher & find it
+
+### Expected behavior
+Goldwarden should have an icon.
+
+### Screenshots
+![Goldwarden in GNOME's app launcher, with a generic icon](https://github.com/user-attachments/assets/35e54848-de5c-4d3e-bf94-be65ce222fe4)
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+@arthsmn
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.11.0, NixOS, 24.11 (Vicuna), 24.11pre687049.06cf0e1da420`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.8`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 ```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/345901

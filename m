@@ -1,20 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nextcloud: add backup & restore scripts
-Date: Mon, 30 Sep 2024 16:32:03 +0000
-Message-ID: <278704.r2338041959@nixpkgs.nixlore.dev>
-In-Reply-To: <278704@nixpkgs.nixlore.dev>
-References: <278704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgroll: init at 0.4.4
+Date: Wed, 02 Oct 2024 16:56:15 +0000
+Message-ID: <278990.c2389159763@nixpkgs.nixlore.dev>
+In-Reply-To: <278990@nixpkgs.nixlore.dev>
+References: <278990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278704#pullrequestreview-2338041959
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278990#issuecomment-2389159763
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess I'll be upfront and say that I'd like to have this separated (see comment below) and I don't intend to help maintaining this.
-
-However, I do see a value in this and I think it's a good addition. Thank you for your work!
-
-I went through the entire change and everything looks reasonable so far.
-Just a few minor notes from my side.
+Superseded by https://github.com/NixOS/nixpkgs/pull/302822
+However that PR doesn't have these `meta` attributes and doesn't install shell completions, feel free to open another PR for adding those

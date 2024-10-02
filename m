@@ -1,15 +1,17 @@
-From: "apraga" <apraga@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rhsrvany: init at 1.1
-Date: Wed, 02 Oct 2024 22:03:32 +0000
-Message-ID: <345977.c2389769196@nixpkgs.nixlore.dev>
-In-Reply-To: <345977@nixpkgs.nixlore.dev>
-References: <345977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ladybird: update homepage link
+Date: Wed, 02 Oct 2024 22:03:40 +0000
+Message-ID: <346012.r2344176228@nixpkgs.nixlore.dev>
+In-Reply-To: <346012@nixpkgs.nixlore.dev>
+References: <346012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345977#issuecomment-2389769196
-X-GitHub-Login: apraga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346012#pullrequestreview-2344176228
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 345977` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>

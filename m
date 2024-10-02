@@ -1,47 +1,49 @@
-From: "codyps" <codyps@users.noreply.github.com>
+From: "Cody P Schafer" <dev@codyps.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] natscli: set `main.version=${version}`
-Date: Wed, 02 Oct 2024 20:35:21 +0000
-Message-ID: <346008@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] natscli: set `main.version=${version}`
+Date: Wed, 02 Oct 2024 20:35:22 +0000
+Message-ID: <346008.patch.6572a49f3c8b@nixpkgs.nixlore.dev>
+In-Reply-To: <346008@nixpkgs.nixlore.dev>
+References: <346008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346008/commits/6572a49f3c8ba5e1e3aba47c3e86a9c313fa8171
 X-GitHub-Login: codyps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise, `natscli --version` reports its version as "development" instead of the version number.
+Otherwise, `natscli --version` reports its version as "development"
+instead of the version number.
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Adds versionCheckHook to verify.
 ---
+ pkgs/tools/system/natscli/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346008
-base-commit: f1f3b5ec6ecdb56b0cc9fcb3af0bc9e1a2a0079f
+diff --git a/pkgs/tools/system/natscli/default.nix b/pkgs/tools/system/natscli/default.nix
+index 613976bcbd9e..68787caff7b2 100644
+--- a/pkgs/tools/system/natscli/default.nix
++++ b/pkgs/tools/system/natscli/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildGoModule
+ , fetchFromGitHub
++, versionCheckHook
+ }:
+ 
+ buildGoModule rec {
+@@ -16,6 +17,14 @@ buildGoModule rec {
+ 
+   vendorHash = "sha256-T6VcyklwfRS012ZRzqxkahn9YYrQGky/znTqLIkAoK0=";
+ 
++  ldflags = [
++    "-X main.version=${version}"
++  ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++  versionCheckProgram = "${placeholder "out"}/bin/nats";
++
+   meta = with lib; {
+     description = "NATS Command Line Interface";
+     homepage = "https://github.com/nats-io/natscli";

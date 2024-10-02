@@ -1,33 +1,55 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] luaformatter: fix x86 darwin
-Date: Wed, 02 Oct 2024 04:27:32 +0000
-Message-ID: <345839.patch.fa6220fce81a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] luaformatter: format
+Date: Wed, 02 Oct 2024 04:27:33 +0000
+Message-ID: <345839.patch.4c32f4a60bec@nixpkgs.nixlore.dev>
 In-Reply-To: <345839@nixpkgs.nixlore.dev>
 References: <345839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345839/commits/fa6220fce81ab136ce915877aff55fc503ea5edd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345839/commits/4c32f4a60bec5e8e9829dd54ba68a58842058619
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/luaformatter/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../tools/luaformatter/default.nix            | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/tools/luaformatter/default.nix b/pkgs/development/tools/luaformatter/default.nix
-index eb8b5a799ce1..164bfb403c7c 100644
+index 164bfb403c7c..963d00991bc5 100644
 --- a/pkgs/development/tools/luaformatter/default.nix
 +++ b/pkgs/development/tools/luaformatter/default.nix
-@@ -27,6 +27,10 @@ stdenv.mkDerivation rec {
+@@ -1,9 +1,17 @@
+-{ lib, stdenv, fetchFromGitHub, substituteAll, antlr4_9, libargs, catch2, cmake, yaml-cpp }:
+-
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  substituteAll,
++  antlr4_9,
++  libargs,
++  catch2,
++  cmake,
++  yaml-cpp,
++}:
+ let
+   antlr4 = antlr4_9;
+ in
+-
+ stdenv.mkDerivation rec {
+   pname = "luaformatter";
+   version = "1.3.6";
+@@ -25,7 +33,10 @@ stdenv.mkDerivation rec {
  
-   buildInputs = [ antlr4.runtime.cpp yaml-cpp ];
+   nativeBuildInputs = [ cmake ];
  
-+  env.NIX_CFLAGS_COMPILE = lib.optionalString (
-+    stdenv.isDarwin && stdenv.isx86_64
-+  ) "-D_LIBCPP_HAS_NO_LIBRARY_ALIGNED_ALLOCATION=1";
-+
-   meta = with lib; {
-     description = "Code formatter for Lua";
-     homepage = "https://github.com/Koihik/LuaFormatter";
+-  buildInputs = [ antlr4.runtime.cpp yaml-cpp ];
++  buildInputs = [
++    antlr4.runtime.cpp
++    yaml-cpp
++  ];
+ 
+   env.NIX_CFLAGS_COMPILE = lib.optionalString (
+     stdenv.isDarwin && stdenv.isx86_64

@@ -1,30 +1,26 @@
-From: "JacobCoffee" <JacobCoffee@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Litestar
-Date: Wed, 02 Oct 2024 02:14:17 +0000
-Message-ID: <345816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar: libcava 0.10.2 -> 0.10.3
+Date: Wed, 02 Oct 2024 02:17:31 +0000
+Message-ID: <345774.c2387502355@nixpkgs.nixlore.dev>
+In-Reply-To: <345774@nixpkgs.nixlore.dev>
+References: <345774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345816
-X-GitHub-Login: JacobCoffee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345774#issuecomment-2387502355
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+## `nixpkgs-review` result
 
-**Metadata**
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-* homepage URL: https://litestar.dev
-* source URL: https://github.com/litestar-org/litestar
-* license: MIT
-* platforms: unix, linux, darwin, windows
+Command: `nixpkgs-review pr 345774`
 
 ---
+### `x86_64-linux`
 
-Add a :+1: [reaction] to [issues you find important].
+  :white_check_mark: 1 package built:
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/345816
+- waybar

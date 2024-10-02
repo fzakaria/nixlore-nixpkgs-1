@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] extism-cli: 1.5.3 -> 1.5.4
-Date: Wed, 02 Oct 2024 14:49:27 +0000
-Message-ID: <345945.patch.0e9597eb8098@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] stripe-cli: 1.21.6 -> 1.21.7
+Date: Wed, 02 Oct 2024 14:49:28 +0000
+Message-ID: <345945.patch.1cbf5434c4bc@nixpkgs.nixlore.dev>
 In-Reply-To: <345945@nixpkgs.nixlore.dev>
 References: <345945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345945/commits/0e9597eb8098da3593df3442ce33eabb631423c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345945/commits/1cbf5434c4bc34e91f1ca202e3ad9697626a676c
 X-GitHub-Login: jmatsushita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/extism-cli/default.nix | 4 ++--
+ pkgs/tools/admin/stripe-cli/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/extism-cli/default.nix b/pkgs/development/tools/extism-cli/default.nix
-index 9148c79da228..5923c9d58dbb 100644
---- a/pkgs/development/tools/extism-cli/default.nix
-+++ b/pkgs/development/tools/extism-cli/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/tools/admin/stripe-cli/default.nix b/pkgs/tools/admin/stripe-cli/default.nix
+index 7345f54a99f3..18988edc8f64 100644
+--- a/pkgs/tools/admin/stripe-cli/default.nix
++++ b/pkgs/tools/admin/stripe-cli/default.nix
+@@ -2,13 +2,13 @@
  
  buildGoModule rec {
-   pname = "extism-cli";
--  version = "1.5.3";
-+  version = "1.5.4";
+   pname = "stripe-cli";
+-  version = "1.21.6";
++  version = "1.21.7";
  
    src = fetchFromGitHub {
-     owner = "extism";
-     repo = "cli";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-6EM+J5LLSt18/Sl7zUG3SDlawVA28IBUbb9tQgK6d3E=";
-+    hash = "sha256-zC03cvvotRIiW4IiVTwffgMYLDrCp72pgMJHoJk5L0Q=";
+     owner = "stripe";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-VDHsSMVxdkCnJlNXbuoR1PS0W5YUuj+Yh4VLWREVG1k=";
++    hash = "sha256-3UZD5zBSCFwq4lhiH8MAxFX4vtyGYh3h3Em+7w8id1k=";
    };
+   vendorHash = "sha256-TuxYJ3u4/5PJYRoRgom+M1au9XerZ+vj9X3jUWTPM58=";
  
-   vendorHash = "sha256-n4Ue2TSG0zbC2uqXiNakqWQjxhbOgXnC2Y7EKP2BM8Q=";

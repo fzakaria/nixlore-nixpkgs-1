@@ -1,119 +1,96 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] xrootd: remove test-runner
-Date: Wed, 02 Oct 2024 15:24:37 +0000
-Message-ID: <345954.patch.685c8307326e@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python312Packages.xrootd: 5.6.6 -> 5.7.1
+Date: Wed, 02 Oct 2024 15:24:38 +0000
+Message-ID: <345954.patch.31f260e2b7b4@nixpkgs.nixlore.dev>
 In-Reply-To: <345954@nixpkgs.nixlore.dev>
 References: <345954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345954/commits/685c8307326eccb5fc7ac61f1032871020791833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345954/commits/31f260e2b7b4b0027b75165464122ef2aacb1a45
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-XRootD 5.7.1 no longer provides bin/test-runner.
 ---
- pkgs/by-name/xr/xrootd/package.nix     | 36 +++++++++++---------------
- pkgs/by-name/xr/xrootd/test-runner.nix | 24 -----------------
- 2 files changed, 15 insertions(+), 45 deletions(-)
- delete mode 100644 pkgs/by-name/xr/xrootd/test-runner.nix
+ pkgs/by-name/xr/xrootd/package.nix                 | 13 +++++++------
+ pkgs/development/python-modules/xrootd/default.nix | 10 ++++------
+ 2 files changed, 11 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/by-name/xr/xrootd/package.nix b/pkgs/by-name/xr/xrootd/package.nix
-index 308a389eae47..18dd045d8d87 100644
+index 18dd045d8d87..2860c1198538 100644
 --- a/pkgs/by-name/xr/xrootd/package.nix
 +++ b/pkgs/by-name/xr/xrootd/package.nix
-@@ -5,7 +5,6 @@
-   fetchFromGitHub,
-   davix,
-   cmake,
--  cppunit,
-   gtest,
-   makeWrapper,
-   pkg-config,
-@@ -22,8 +21,6 @@
+@@ -21,8 +21,9 @@
    systemd,
    voms,
    zlib,
--  # Build bin/test-runner
--  enableTestRunner ? true,
-   # If not null, the builder will
-   # move "$out/etc" to "$out/etc.orig" and symlink "$out/etc" to externalEtc.
+-  # If not null, the builder will
+-  # move "$out/etc" to "$out/etc.orig" and symlink "$out/etc" to externalEtc.
++  # If not null, move the default configuration files to "$etc/etc" and look for the configuration
++  # directory at externalEtc.
++  # Otherwise, the program will look for the configuration files under $out/etc."
    externalEtc ? "/etc",
-@@ -87,10 +84,6 @@ stdenv.mkDerivation (finalAttrs: {
-     ++ lib.optionals stdenv.hostPlatform.isLinux [
-       systemd
-       voms
--    ]
--    ++ lib.optionals enableTestRunner [
--      gtest
--      cppunit
+   removeReferencesTo,
+ }:
+@@ -81,9 +82,9 @@ stdenv.mkDerivation (finalAttrs: {
+       # https://github.com/xrootd/xrootd/blob/5b5a1f6957def2816b77ec773c7e1bfb3f1cfc5b/cmake/XRootDFindLibs.cmake#L58
+       fuse
+     ]
+-    ++ lib.optionals stdenv.hostPlatform.isLinux [
+-      systemd
+-      voms
++    ++ lib.filter (lib.meta.availableOn stdenv.hostPlatform) [
++      systemd # only available on specific non-static Linux platforms
++      voms # only available on Linux due to gsoap failing to build on Darwin
      ];
  
    # https://github.com/xrootd/xrootd/blob/master/packaging/rhel/xrootd.spec.in#L665-L675=
-@@ -118,20 +111,21 @@ stdenv.mkDerivation (finalAttrs: {
-       install -m 644 -t "$out/lib/systemd/system" ../packaging/common/*.service ../packaging/common/*.socket
-     '';
+@@ -119,7 +120,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "ENABLE_MACAROONS" false)
+     (lib.cmakeBool "ENABLE_PYTHON" false) # built separately
+     (lib.cmakeBool "ENABLE_SCITOKENS" true)
+-    (lib.cmakeBool "ENABLE_TESTS" finalAttrs.doCheck)
++    (lib.cmakeBool "ENABLE_TESTS" finalAttrs.finalPackage.doCheck)
+     (lib.cmakeBool "ENABLE_VOMS" stdenv.hostPlatform.isLinux)
+   ];
  
--  cmakeFlags =
--    [
--      (lib.cmakeFeature "XRootD_VERSION_STRING" finalAttrs.version)
--      (lib.cmakeBool "FORCE_ENABLED" true)
--      (lib.cmakeBool "ENABLE_DAVIX" true)
--      (lib.cmakeBool "ENABLE_FUSE" (!stdenv.hostPlatform.isDarwin)) # XRootD doesn't support MacFUSE
--      (lib.cmakeBool "ENABLE_MACAROONS" false)
--      (lib.cmakeBool "ENABLE_PYTHON" false) # built separately
--      (lib.cmakeBool "ENABLE_SCITOKENS" true)
--      (lib.cmakeBool "ENABLE_VOMS" stdenv.hostPlatform.isLinux)
--    ]
--    ++ lib.optionals enableTestRunner [
--      (lib.cmakeBool "ENABLE_TESTS" true)
--    ];
-+  cmakeFlags = [
-+    (lib.cmakeFeature "XRootD_VERSION_STRING" finalAttrs.version)
-+    (lib.cmakeBool "FORCE_ENABLED" true)
-+    (lib.cmakeBool "ENABLE_DAVIX" true)
-+    (lib.cmakeBool "ENABLE_FUSE" (!stdenv.hostPlatform.isDarwin)) # XRootD doesn't support MacFUSE
-+    (lib.cmakeBool "ENABLE_MACAROONS" false)
-+    (lib.cmakeBool "ENABLE_PYTHON" false) # built separately
-+    (lib.cmakeBool "ENABLE_SCITOKENS" true)
-+    (lib.cmakeBool "ENABLE_TESTS" finalAttrs.doCheck)
-+    (lib.cmakeBool "ENABLE_VOMS" stdenv.hostPlatform.isLinux)
-+  ];
-+
-+  # TODO(@ShamrockLee): Enable the checks.
-+  doCheck = false;
-+  checkInputs = [ gtest ];
+diff --git a/pkgs/development/python-modules/xrootd/default.nix b/pkgs/development/python-modules/xrootd/default.nix
+index 33b42f9f0f35..65d874d73c2d 100644
+--- a/pkgs/development/python-modules/xrootd/default.nix
++++ b/pkgs/development/python-modules/xrootd/default.nix
+@@ -3,7 +3,6 @@
+   buildPythonPackage,
+   cmake,
+   setuptools,
+-  wheel,
+   xrootd,
+ }:
  
-   postFixup = lib.optionalString (externalEtc != null) ''
-     moveToOutput etc "$etc"
-diff --git a/pkgs/by-name/xr/xrootd/test-runner.nix b/pkgs/by-name/xr/xrootd/test-runner.nix
-deleted file mode 100644
-index b878febc7bff..000000000000
---- a/pkgs/by-name/xr/xrootd/test-runner.nix
-+++ /dev/null
-@@ -1,24 +0,0 @@
--{ runCommand, xrootd }:
--
--# These tests are specified in the test procedure of the upstream CD:
--# https://github.com/xrootd/xrootd/blob/master/.github/workflows/build.yml#L90-L98
--runCommand "${xrootd.pname}-run-tests-${xrootd.version}" {
--  testRunnerPath = "${xrootd}/bin/test-runner";
--  testLibraries = [ "XrdClTests" ];
--  XrdClTestsSuites = [ "UtilsTest" "SocketTest" "PollerTest" ];
--  pname = "${xrootd.pname}-run-tests";
--  inherit (xrootd) version;
--  meta.mainProgram = "test-runner";
--} ''
--  for testLibrary in $testLibraries; do
--    echo "Testing $testLibrary"
--    testLibraryPath="${xrootd.out}/lib/lib''${testLibrary}.so"
--    testsuiteVarname="''${testLibrary}Suites"
--    for testsuite in ''${!testsuiteVarname}; do
--      echo "Doing test $testsuite"
--      "$testRunnerPath" "$testLibraryPath" "All Tests/$testsuite/"
--    done
--  done
--  mkdir -p "$out/bin"
--  ln -s "$testRunnerPath" "$out/bin/test-runner"
--''
+@@ -15,10 +14,9 @@ buildPythonPackage rec {
+ 
+   sourceRoot = "${src.name}/bindings/python";
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     cmake
+     setuptools
+-    wheel
+   ];
+ 
+   buildInputs = [ xrootd ];
+@@ -30,11 +28,11 @@ buildPythonPackage rec {
+   # Tests are only compatible with Python 2
+   doCheck = false;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "XRootD central repository";
+     homepage = "https://github.com/xrootd/xrootd";
+     changelog = "https://github.com/xrootd/xrootd/releases/tag/v${version}";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ GaetanLepage ];
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
+   };
+ }

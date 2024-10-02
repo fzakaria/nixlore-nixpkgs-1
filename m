@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.reflex-chakra: 0.6.0 -> 0.6.1
-Date: Wed, 02 Oct 2024 04:22:48 +0000
-Message-ID: <345838.patch.0e2fb41955ca@nixpkgs.nixlore.dev>
-In-Reply-To: <345838@nixpkgs.nixlore.dev>
-References: <345838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dumbpipe: 0.17.0 -> 0.18.0
+Date: Wed, 02 Oct 2024 04:22:50 +0000
+Message-ID: <345832.c2387599017@nixpkgs.nixlore.dev>
+In-Reply-To: <345832@nixpkgs.nixlore.dev>
+References: <345832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345838/commits/0e2fb41955cabe96dbb2cd10335170d1da05199f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345832#issuecomment-2387599017
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/reflex-chakra/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 345832` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/reflex-chakra/default.nix b/pkgs/development/python-modules/reflex-chakra/default.nix
-index 9f25b9ae9b35..49b893a9b2bb 100644
---- a/pkgs/development/python-modules/reflex-chakra/default.nix
-+++ b/pkgs/development/python-modules/reflex-chakra/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "reflex-chakra";
--  version = "0.6.0";
-+  version = "0.6.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "reflex-dev";
-     repo = "reflex-chakra";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-5Lins7cbZWQTbJFBwR9qUdgTPHifPxD3BrvaawIKCJE=";
-+    hash = "sha256-nmZ41V/1TbslAQIkJQLgdLfWS2qSVrAnVqbv8sajL5c=";
-   };
- 
-   pythonRemoveDeps = [
+  1 package failed to build:
+
+- dumbpipe

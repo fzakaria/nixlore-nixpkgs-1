@@ -1,21 +1,15 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: edgedb
-Date: Wed, 02 Oct 2024 00:39:54 +0000
-Message-ID: <345806.c2387328461@nixpkgs.nixlore.dev>
-In-Reply-To: <345806@nixpkgs.nixlore.dev>
-References: <345806@nixpkgs.nixlore.dev>
+Subject: Re: Ryujinx has been removed. Need to decide next steps.
+Date: Wed, 02 Oct 2024 00:40:51 +0000
+Message-ID: <345758.c2387333126@nixpkgs.nixlore.dev>
+In-Reply-To: <345758@nixpkgs.nixlore.dev>
+References: <345758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345806#issuecomment-2387328461
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345758#issuecomment-2387333126
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> have you tried specifically this command ? `nix build github:nixos/nixpkgs/8b832758af5773048aae830eb55cb11bb572266c#edgedb`
-> 
-> also what do you mean, `strange and also edgedb's nix store is same`
-
-1. yes i did
-2. I mean nix should be same nixpkgs -> same output but we have different result
-3. That command(nix build) and my home-manager switch have same error, result and hash(`/nix/store/5b2z7d8x5iyzcv5kx5sdq8cq7qr7ymrs-edgedb-5.3.0.drv`)
+I tend to be against removing software just because it's no longer maintained. If there's a security vulnerability, mark it as such, but I don't see any reason to remove ryujinx before there's a suitable replacement

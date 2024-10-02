@@ -1,52 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jee-mj" <jee-mj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zoom-us: 6.2.0.1855 -> 6.2.3.2056
-Date: Wed, 02 Oct 2024 02:39:56 +0000
-Message-ID: <345819.patch.b51d5451e27c@nixpkgs.nixlore.dev>
-In-Reply-To: <345819@nixpkgs.nixlore.dev>
-References: <345819@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] canarytail-client: add package to nixpkgs
+Date: Wed, 02 Oct 2024 02:43:40 +0000
+Message-ID: <345820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345819/commits/b51d5451e27c07a65c5ab891a1f7c78cbf9c4dda
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345820
+X-GitHub-Login: jee-mj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zo/zoom-us/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Homepage: https://canarytail.org/
 
-diff --git a/pkgs/by-name/zo/zoom-us/package.nix b/pkgs/by-name/zo/zoom-us/package.nix
-index 901659b0e77b..fe03ac81760c 100644
---- a/pkgs/by-name/zo/zoom-us/package.nix
-+++ b/pkgs/by-name/zo/zoom-us/package.nix
-@@ -49,23 +49,23 @@ let
-   # and often with different versions.  We write them on three lines
-   # like this (rather than using {}) so that the updater script can
-   # find where to edit them.
--  versions.aarch64-darwin = "6.2.0.40111";
--  versions.x86_64-darwin = "6.2.0.40111";
--  versions.x86_64-linux = "6.2.0.1855";
-+  versions.aarch64-darwin = "6.2.3.40682";
-+  versions.x86_64-darwin = "6.2.3.40682";
-+  versions.x86_64-linux = "6.2.3.2056";
- 
-   srcs = {
-     aarch64-darwin = fetchurl {
-       url = "https://zoom.us/client/${versions.aarch64-darwin}/zoomusInstallerFull.pkg?archType=arm64";
-       name = "zoomusInstallerFull.pkg";
--      hash = "sha256-/oi10pi9Xykmfo0UA1cDPzlB4xUQxAr8rkEoUpp1fQM=";
-+      hash = "sha256-kpncl6ZVs/O2TXtBhZ/2049jJuUdYlIaxtLX3wIfpVE=";
-     };
-     x86_64-darwin = fetchurl {
-       url = "https://zoom.us/client/${versions.x86_64-darwin}/zoomusInstallerFull.pkg";
--      hash = "sha256-CZm0lrBYGHkPpdLu0sE/V+ADwglk/btSNvdzPRaeysI=";
-+      hash = "sha256-gB8pM3EYmA5jF2s/XobV5hk71q16x76nG6M20rWatzE=";
-     };
-     x86_64-linux = fetchurl {
-       url = "https://zoom.us/client/${versions.x86_64-linux}/zoom_x86_64.pkg.tar.xz";
--      hash = "sha256-Ej8BRySQso62VE7e4XjXFGsvlB9cEVceha/WVhTBG4E=";
-+      hash = "sha256-dEQdyYEGXMwABulPHK3fLgHo0ZMF5BT6RnqzD23Al38=";
-     };
-   };
- 
+Description: This is a proof-of-concept of a Warrant Canary. These help companies protect their end users by indirectly signaling the presence of government data requests or surveillance orders without violating gag orders, thereby maintaining some transparency and alerting users to potential privacy concerns.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/345820
+base-commit: 35d02934a17a4fdc53a8857826ed35f3694e5f1c

@@ -1,19 +1,17 @@
 From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wgpu: init at 22.1.0
-Date: Wed, 02 Oct 2024 12:22:02 +0000
-Message-ID: <345248.c2388509343@nixpkgs.nixlore.dev>
+Date: Wed, 02 Oct 2024 12:22:07 +0000
+Message-ID: <345248.r2342766291@nixpkgs.nixlore.dev>
 In-Reply-To: <345248@nixpkgs.nixlore.dev>
 References: <345248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345248#issuecomment-2388509343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345248#pullrequestreview-2342766291
 X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 345248` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- wgpu
+Reviewed-by: siriobalmelli <siriobalmelli@users.noreply.github.com>

@@ -1,75 +1,21 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] python312Packages.icalendar: 5.0.13 -> 6.0.0
-Date: Tue, 01 Oct 2024 20:38:41 +0000
-Message-ID: <328227.c2387029826@nixpkgs.nixlore.dev>
+Date: Wed, 02 Oct 2024 01:27:40 +0000
+Message-ID: <328227.c2387460029@nixpkgs.nixlore.dev>
 In-Reply-To: <328227@nixpkgs.nixlore.dev>
 References: <328227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328227#issuecomment-2387029826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328227#issuecomment-2387460029
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 328227` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Packages that need fixing
 
-  2 packages marked as broken and skipped:
-
-- syncall
-- syncall.dist
-
-  9 packages failed to build:
-
-- autosuspend
-- autosuspend.dist
-- home-assistant-custom-components.waste_collection_schedule
-- khal
-- khal.dist
-- python311Packages.icalevents
-- python311Packages.icalevents.dist
-- python312Packages.icalevents
-- python312Packages.icalevents.dist
-
-  40 packages built:
-
-- calendar-cli
-- calendar-cli.dist
-- confy
-- errands
-- gtg
-- home-assistant-component-tests.caldav
-- ical2orgpy
-- ical2orgpy.dist
-- mutt-ics
-- mutt-ics.dist
-- python311Packages.caldav
-- python311Packages.caldav.dist
-- python311Packages.django-scheduler
-- python311Packages.django-scheduler.dist
-- python311Packages.icalendar
-- python311Packages.icalendar.dist
-- python311Packages.recurring-ical-events
-- python311Packages.recurring-ical-events.dist
-- python311Packages.x-wr-timezone
-- python311Packages.x-wr-timezone.dist
-- python312Packages.caldav
-- python312Packages.caldav.dist
-- python312Packages.django-scheduler
-- python312Packages.django-scheduler.dist
-- python312Packages.icalendar
-- python312Packages.icalendar.dist
-- python312Packages.recurring-ical-events
-- python312Packages.recurring-ical-events.dist
-- python312Packages.x-wr-timezone
-- python312Packages.x-wr-timezone.dist
-- tandoor-recipes
-- timeline
-- todoman
-- todoman.dist
-- topydo
-- topydo.dist
-- xandikos
-- xandikos.dist
-- yokadi
-- yokadi.dist
+- [x] autosuspend (@bzizou @anthonyroussel) https://github.com/languitar/autosuspend/issues/570
+- [x] icalevents (@JamieMagee) https://github.com/jazzband/icalevents/pull/145
+- [x] khal (@gebner) https://github.com/pimutils/khal/issues/1361
+- [x] todoman (@leenaars @antonmosich) https://github.com/pimutils/todoman/pull/563
+- [x] xandikos (@0x4A6F) https://github.com/jelmer/xandikos/pull/352

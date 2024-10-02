@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Sleeping-Donut" <Sleeping-Donut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picocom: fix cross compilation
-Date: Wed, 02 Oct 2024 00:33:09 +0000
-Message-ID: <345811.c2387318729@nixpkgs.nixlore.dev>
-In-Reply-To: <345811@nixpkgs.nixlore.dev>
-References: <345811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Bazarr service update
+Date: Wed, 02 Oct 2024 00:33:20 +0000
+Message-ID: <345800.c2387318905@nixpkgs.nixlore.dev>
+In-Reply-To: <345800@nixpkgs.nixlore.dev>
+References: <345800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345811#issuecomment-2387318729
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345800#issuecomment-2387318905
+X-GitHub-Login: Sleeping-Donut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pkgsCross.aarch64-multiplatform.picocom
+Just realised I forgot to add a default value to dataDir

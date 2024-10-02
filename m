@@ -1,32 +1,51 @@
-From: "Sleeping-Donut" <21991990+Sleeping-Donut@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/ombi: replace explicit bin path with getExe function
-Date: Wed, 02 Oct 2024 01:22:06 +0000
-Message-ID: <345814.patch.5d0b78289d3f@nixpkgs.nixlore.dev>
-In-Reply-To: <345814@nixpkgs.nixlore.dev>
-References: <345814@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flare-signal: 0.15.0 -> 0.15.2
+Date: Wed, 02 Oct 2024 01:45:33 +0000
+Message-ID: <345815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345814/commits/5d0b78289d3f79300f88b5b4e4c951b79904bf76
-X-GitHub-Login: Sleeping-Donut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345815
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
----
- nixos/modules/services/misc/ombi.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Diff: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.15.0...0.15.2
 
-diff --git a/nixos/modules/services/misc/ombi.nix b/nixos/modules/services/misc/ombi.nix
-index fce22e4daf3a..89d8b5c53763 100644
---- a/nixos/modules/services/misc/ombi.nix
-+++ b/nixos/modules/services/misc/ombi.nix
-@@ -60,7 +60,7 @@ in {
-         Type = "simple";
-         User = cfg.user;
-         Group = cfg.group;
--        ExecStart = "${cfg.package}/bin/Ombi --storage '${cfg.dataDir}' --host 'http://*:${toString cfg.port}'";
-+        ExecStart = "${lib.getExe cfg.package} --storage '${cfg.dataDir}' --host 'http://*:${toString cfg.port}'";
-         Restart = "on-failure";
-       };
-     };
+Changelog: https://gitlab.com/schmiddi-on-mobile/flare/-/blob/0.15.2/CHANGELOG.md
+
+fixes https://github.com/NixOS/nixpkgs/issues/345807
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/345815
+base-commit: 8b832758af5773048aae830eb55cb11bb572266c

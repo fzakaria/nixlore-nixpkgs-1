@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] stripe-cli: 1.21.6 -> 1.21.7
-Date: Wed, 02 Oct 2024 14:49:28 +0000
-Message-ID: <345945.patch.1cbf5434c4bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] lurk: 0.3.7 -> 0.3.8
+Date: Wed, 02 Oct 2024 14:49:29 +0000
+Message-ID: <345945.patch.e8cb71fd6bd9@nixpkgs.nixlore.dev>
 In-Reply-To: <345945@nixpkgs.nixlore.dev>
 References: <345945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345945/commits/1cbf5434c4bc34e91f1ca202e3ad9697626a676c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345945/commits/e8cb71fd6bd9dfc6b1771a8906c4decbad5205ca
 X-GitHub-Login: jmatsushita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/stripe-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/lurk/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/admin/stripe-cli/default.nix b/pkgs/tools/admin/stripe-cli/default.nix
-index 7345f54a99f3..18988edc8f64 100644
---- a/pkgs/tools/admin/stripe-cli/default.nix
-+++ b/pkgs/tools/admin/stripe-cli/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/tools/lurk/default.nix b/pkgs/development/tools/lurk/default.nix
+index b9c8dcb36abc..0f6f109899c3 100644
+--- a/pkgs/development/tools/lurk/default.nix
++++ b/pkgs/development/tools/lurk/default.nix
+@@ -6,16 +6,16 @@
  
- buildGoModule rec {
-   pname = "stripe-cli";
--  version = "1.21.6";
-+  version = "1.21.7";
+ rustPlatform.buildRustPackage rec {
+   pname = "lurk";
+-  version = "0.3.7";
++  version = "0.3.8";
  
    src = fetchFromGitHub {
-     owner = "stripe";
+     owner = "jakwai01";
      repo = pname;
      rev = "v${version}";
--    hash = "sha256-VDHsSMVxdkCnJlNXbuoR1PS0W5YUuj+Yh4VLWREVG1k=";
-+    hash = "sha256-3UZD5zBSCFwq4lhiH8MAxFX4vtyGYh3h3Em+7w8id1k=";
+-    hash = "sha256-99WdRyE2avoH5Ea277Dx/HNcOdWxOamR41W7dQQadpo=";
++    hash = "sha256-JY5MSjHN8/n5iILgqjo6EOzuQRuTovAptMPh6oiJ7Zw=";
    };
-   vendorHash = "sha256-TuxYJ3u4/5PJYRoRgom+M1au9XerZ+vj9X3jUWTPM58=";
  
+-  cargoHash = "sha256-BUIMtJCzK//bZuvn9iptBd7lVMGyWFNJ/0oTfwPu0DE=";
++  cargoHash = "sha256-cVGN5LZwjWijvVoAnz8LUyTImfT6KvgTGEg5JODGXHk=";
+ 
+   postPatch = ''
+     substituteInPlace src/lib.rs \

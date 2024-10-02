@@ -1,17 +1,23 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Adding crab hole
-Date: Wed, 02 Oct 2024 19:56:30 +0000
-Message-ID: <341598.c2389564554@nixpkgs.nixlore.dev>
-In-Reply-To: <341598@nixpkgs.nixlore.dev>
-References: <341598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] realvnc-vnc-viewer: 7.12.0 -> 7.12.1
+Date: Wed, 02 Oct 2024 20:22:24 +0000
+Message-ID: <341766.c2389629334@nixpkgs.nixlore.dev>
+In-Reply-To: <341766@nixpkgs.nixlore.dev>
+References: <341766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341598#issuecomment-2389564554
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341766#issuecomment-2389629334
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should this be added as an extra commit or quashed into the service commit?
+Tested on aarch64-darwin.
 
-Squashing to the service commit should be ok judging from [commit history](https://github.com/NixOS/nixpkgs/commits/master/nixos/doc/manual/release-notes/rl-2411.section.md)
+---
+
+Result of `nixpkgs-review pr 341766` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- realvnc-vnc-viewer

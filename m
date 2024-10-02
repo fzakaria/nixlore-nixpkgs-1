@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.spdx-tools: 0.8.2 -> 0.8.3
-Date: Wed, 02 Oct 2024 14:17:15 +0000
-Message-ID: <345871.r2343091537@nixpkgs.nixlore.dev>
+Date: Wed, 02 Oct 2024 14:17:20 +0000
+Message-ID: <345871.merged.1727878640@nixpkgs.nixlore.dev>
 In-Reply-To: <345871@nixpkgs.nixlore.dev>
 References: <345871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345871#pullrequestreview-2343091537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345871
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as b1dd831aa186647d1539776a4680bd5eee19bf5c.

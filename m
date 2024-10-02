@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picocom: fix cross compilation
-Date: Wed, 02 Oct 2024 13:19:09 +0000
-Message-ID: <345811.c2388627194@nixpkgs.nixlore.dev>
-In-Reply-To: <345811@nixpkgs.nixlore.dev>
-References: <345811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: `\xc2\xa0` -> ` `
+Date: Wed, 02 Oct 2024 13:21:19 +0000
+Message-ID: <345898.c2388631856@nixpkgs.nixlore.dev>
+In-Reply-To: <345898@nixpkgs.nixlore.dev>
+References: <345898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345811#issuecomment-2388627194
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345898#issuecomment-2388631856
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry about that one! Thanks for the fix, will try to remember to do the cross‐correct thing in future.
+> I’m not a huge fan of stripping Unicode from comments and documentation where it is semantically correct, [...]
+
+AFAIU `pkgs/data/fonts/league-spartan/default.nix` and `nixos/modules/services/web-apps/pixelfed.nix` are the only cases? They both however already miss the non-breaking space in front of the (em) dash.

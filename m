@@ -1,63 +1,48 @@
-From: "ninelore" <ninelore@users.noreply.github.com>
+From: "lukts30" <lukts30@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: File collision: $out/LICENSE.txt of graalvm-ce and visualvm
-Date: Wed, 02 Oct 2024 10:36:27 +0000
-Message-ID: <345907@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocamlPackages.nbd: init at 1.20.2
+Date: Wed, 02 Oct 2024 10:36:48 +0000
+Message-ID: <345908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345907
-X-GitHub-Login: ninelore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345908
+X-GitHub-Login: lukts30
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Enable compilation of ocaml bindings in the main libnbd derivation, and expose them in ocamlPackages.
+Needed for virt-v2v.
 
-System configuration fails to build when both packages are being installed
+## Things done
 
-### Steps To Reproduce
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Steps to reproduce the behavior:
-
-1. Have `graalvm-ce` and `visualvm` installed
-2. Rebuild
-
-### Expected behavior
-
-No Errors
-
-### Screenshots
-
-n/a
-
-### Additional context
-```
-       last 1 log lines:
-       > error: collision between `/nix/store/jcgwhvzay6j52r8gy2jv7in0v8vcf1ms-graalvm-ce-23.0.0/LICENSE.txt' and `/nix/store/kx6qx8jj3z929gqwbplw1j3iw40lqyx9-visualvm-2.1.10/LICENSE.txt'
-       For full logs, run 'nix log /nix/store/zbnnzhh1jis34zv07j11p68vzn4jf5zg-home-manager-path.drv'.
-```
-### Notify maintainers
-
-GraalVM-CE: @bennyandresen @hlolli @glittershark @babariviere @ericdallo @thiagokokada
-
-VisualVM: @michalrus @moaxcp
-
-### Metadata
-```console
-❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.11.1-cachyos, NixOS, 24.11 (Vicuna), 24.11.20240929.06cf0e1`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.8`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/r2hk87rfvc5fpfbl2bj64a3x7mcq9f6c-source`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/345907
+GitHub: https://github.com/NixOS/nixpkgs/pull/345908
+base-commit: a3be4d4d8fa93fbf95b7968efaaa723bb6b84c1f

@@ -1,17 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] lib/types: add `record` (simplified submodule)
-Date: Wed, 02 Oct 2024 11:50:48 +0000
-Message-ID: <334680.c2388450798@nixpkgs.nixlore.dev>
-In-Reply-To: <334680@nixpkgs.nixlore.dev>
-References: <334680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/binfmt: Add option to use static emulators when available
+Date: Wed, 02 Oct 2024 13:51:23 +0000
+Message-ID: <334859.r2343025625@nixpkgs.nixlore.dev>
+In-Reply-To: <334859@nixpkgs.nixlore.dev>
+References: <334859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334680#issuecomment-2388450798
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334859#pullrequestreview-2343025625
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MattSturgeon any updates on this? i find myself less motivated to move forward in a few areas because the solution this PR offers to RFC42 provides a much better way than what currently exists
+Approved.
 
-@roberth and @infinisil - is it agreed that this PR is the proper way to address optional fields, or are either of you still not entirely convinced and reviewing other solutions?
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

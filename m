@@ -1,48 +1,69 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "ocfox" <i@ocfox.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-web: drop
-Date: Wed, 02 Oct 2024 06:33:42 +0000
-Message-ID: <345866@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-web: drop
+Date: Wed, 02 Oct 2024 06:33:43 +0000
+Message-ID: <345866.patch.618913aa2660@nixpkgs.nixlore.dev>
+In-Reply-To: <345866@nixpkgs.nixlore.dev>
+References: <345866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345866/commits/618913aa26604dc32f4254a79a05c6e501083740
 X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Remove cargo-web, broken from  2024-06-13 and the upstream is unmaintained for 5 years.
-
-cc @kevincox
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/rust/cargo-web/default.nix          | 28 -------------------
+ pkgs/top-level/all-packages.nix               |  4 ---
+ 2 files changed, 32 deletions(-)
+ delete mode 100644 pkgs/development/tools/rust/cargo-web/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/345866
-base-commit: 6444715fbf006581ada7b321cd800df703af8050
+diff --git a/pkgs/development/tools/rust/cargo-web/default.nix b/pkgs/development/tools/rust/cargo-web/default.nix
+deleted file mode 100644
+index 7bbc503fd128..000000000000
+--- a/pkgs/development/tools/rust/cargo-web/default.nix
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, openssl, perl, pkg-config, rustPlatform
+-, CoreServices, Security
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "cargo-web";
+-  version = "0.6.26";
+-
+-  src = fetchFromGitHub {
+-    owner = "koute";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "1dl5brj5fnmxmwl130v36lvy4j64igdpdvjwmxw3jgg2c6r6b7cd";
+-  };
+-
+-  cargoHash = "sha256-apPXSG8RV9hZ+jttn4XHhgmuLQ7344SQJna7Z/fu/mA=";
+-
+-  nativeBuildInputs = [ openssl perl pkg-config ];
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ CoreServices Security ];
+-
+-  meta = with lib; {
+-    description = "Cargo subcommand for the client-side Web";
+-    mainProgram = "cargo-web";
+-    homepage = "https://github.com/koute/cargo-web";
+-    license = with licenses; [ asl20 /* or */ mit ];
+-    maintainers = with maintainers; [ kevincox ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 12aace53e661..d27ec39fcb61 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15628,10 +15628,6 @@ with pkgs;
+   );
+   buildRustCrateHelpers = callPackage ../build-support/rust/build-rust-crate/helpers.nix { };
+ 
+-  cargo-web = callPackage ../development/tools/rust/cargo-web {
+-    inherit (darwin.apple_sdk.frameworks) CoreServices Security;
+-  };
+-
+   cargo-flamegraph = callPackage ../development/tools/rust/cargo-flamegraph {
+     inherit (darwin.apple_sdk.frameworks) Security;
+     inherit (linuxPackages) perf;

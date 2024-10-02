@@ -1,15 +1,15 @@
 From: "jmatsushita" <jmatsushita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] viddy: migrate to pkgs/by-name (#345727)
-Date: Wed, 02 Oct 2024 14:49:24 +0000
-Message-ID: <345945.patch.f7e7761c6489@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] oh-my-zsh: 2024-09-22 -> 2024-10-01 (#345721)
+Date: Wed, 02 Oct 2024 14:49:25 +0000
+Message-ID: <345945.patch.7f0cea82a9ce@nixpkgs.nixlore.dev>
 In-Reply-To: <345945@nixpkgs.nixlore.dev>
 References: <345945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345945/commits/f7e7761c6489e5ff4d809a8da24046f1d1cb45da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345945/commits/7f0cea82a9ced1110946a788eaa20ec324217e28
 X-GitHub-Login: jmatsushita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f7e7761c6489e5ff4d809a8da24046f1d1cb45da is a merge and has no patch of its own.]
+[nixlore: commit 7f0cea82a9ced1110946a788eaa20ec324217e28 is a merge and has no patch of its own.]

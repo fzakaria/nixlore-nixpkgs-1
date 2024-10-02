@@ -1,17 +1,25 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] luaformatter: fix x86_64 darwin
-Date: Wed, 02 Oct 2024 18:11:59 +0000
-Message-ID: <345839.r2343735438@nixpkgs.nixlore.dev>
-In-Reply-To: <345839@nixpkgs.nixlore.dev>
-References: <345839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/redmine: Allow specifying an IP address Redmine should bind to
+Date: Wed, 02 Oct 2024 18:14:53 +0000
+Message-ID: <345617.rc1785023828@nixpkgs.nixlore.dev>
+In-Reply-To: <345617.rc1784526845@nixpkgs.nixlore.dev>
+References: <345617@nixpkgs.nixlore.dev> <345617.rc1784526845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345839#pullrequestreview-2343735438
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345617#discussion_r1785023828
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/redmine.nix b/nixos/modules/services/misc/redmine.nix
+> @@ -74,6 +74,12 @@ in
+>          description = "Group under which Redmine is ran.";
+>        };
+>  
+> +      address = mkOption {
+> +        type = types.str;
+> +        default = "0.0.0.0";
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Ok I can't find that in the source, but I guess it is not worth looking further. 
+Thanks for your answers

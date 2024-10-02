@@ -1,19 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "CyberDruga" <CyberDruga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vento Treesitter grammar crashes Neovim
-Date: Wed, 02 Oct 2024 22:40:54 +0000
-Message-ID: <345923.c2389807446@nixpkgs.nixlore.dev>
-In-Reply-To: <345923@nixpkgs.nixlore.dev>
-References: <345923@nixpkgs.nixlore.dev>
+Subject: Re: chatterino2: no window decoration in Gnome on non NixOS
+Date: Wed, 02 Oct 2024 22:42:02 +0000
+Message-ID: <345644.c2389808561@nixpkgs.nixlore.dev>
+In-Reply-To: <345644@nixpkgs.nixlore.dev>
+References: <345644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345923#issuecomment-2389807446
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345644#issuecomment-2389808561
+X-GitHub-Login: CyberDruga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nowhere near information.what neovim/ what nixpkgs ? Does it crash with regex-based syntax or the grammar you install ? how ?  
+From what I could understand, with my rather small understanding of nix code, the newest version is adding the `qt6.qtwayland` package, while the version 2.4.6 does not include that.
 
-> This is also not reproducible when installing the grammar through nvim-treesitter 
-
-You can install those via nix too `pkgs.vimPlugins.nvim-treesitter-parsers.nix` for instance. They might get outdated in which case you can run the updater. Depends if you run neovim unstable or stable too. My personal take is that for this kind of trouble you are on your own. treesitter + neovim is not robust.
+And sure enough, the older version is running under xwayland, and because of that it works, while the newest version is running natively on wayland, and because Gnome doesn't do window decoration you'll see none in it.

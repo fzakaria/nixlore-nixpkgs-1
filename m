@@ -1,19 +1,39 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gbenchmark: actually fix build with LLVM
-Date: Wed, 02 Oct 2024 12:57:44 +0000
-Message-ID: <345924.r2342864890@nixpkgs.nixlore.dev>
-In-Reply-To: <345924@nixpkgs.nixlore.dev>
-References: <345924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oboete: 0.1.5 -> 0.1.6
+Date: Wed, 02 Oct 2024 12:58:37 +0000
+Message-ID: <345922.c2388583984@nixpkgs.nixlore.dev>
+In-Reply-To: <345922@nixpkgs.nixlore.dev>
+References: <345922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345924#pullrequestreview-2342864890
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345922#issuecomment-2388583984
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Builds for me on unsandboxed aarch64-darwin.  Looks OK.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+Command: `nixpkgs-review pr 345922`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oboete
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oboete
+
+---
+### `x86_64-darwin`
+
+---
+### `aarch64-darwin`

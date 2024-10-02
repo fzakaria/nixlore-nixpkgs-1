@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.apischema: 0.18.1 -> 0.18.3
-Date: Wed, 02 Oct 2024 06:27:42 +0000
-Message-ID: <345761.merged.1727850462@nixpkgs.nixlore.dev>
-In-Reply-To: <345761@nixpkgs.nixlore.dev>
-References: <345761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawio: 24.7.8 -> 24.7.17
+Date: Wed, 02 Oct 2024 06:31:35 +0000
+Message-ID: <345792.c2387722559@nixpkgs.nixlore.dev>
+In-Reply-To: <345792@nixpkgs.nixlore.dev>
+References: <345792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345761
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345792#issuecomment-2387722559
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6444715fbf006581ada7b321cd800df703af8050.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1999

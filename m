@@ -1,15 +1,30 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xen: use SeaBIOS' `passthru.firmware` attribute
-Date: Wed, 02 Oct 2024 20:59:35 +0000
-Message-ID: <345324.c2389686957@nixpkgs.nixlore.dev>
-In-Reply-To: <345324@nixpkgs.nixlore.dev>
-References: <345324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] librespeed-{go,rust},nixos/librespeed: init
+Date: Wed, 02 Oct 2024 21:01:33 +0000
+Message-ID: <345505.rc1785246263@nixpkgs.nixlore.dev>
+In-Reply-To: <345505.patch.6af67500fe5d@nixpkgs.nixlore.dev>
+References: <345505@nixpkgs.nixlore.dev> <345505.patch.6af67500fe5d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345324#issuecomment-2389686957
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345505#discussion_r1785246263
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should also probably change our SeaBIOS to `seabios-qemu`.
+> diff --git a/nixos/modules/services/web-apps/librespeed.nix b/nixos/modules/services/web-apps/librespeed.nix
+> @@ -0,0 +1,408 @@
+> [...]
+> +              Type = "simple";
+> +              Restart = "always";
+> +
+> +              DynamicUser = true;
+> +
+> +              LoadCredential = lib.mkIf (cfg.domain != null) [
+> +                "cert.pem:${config.security.acme.certs.${cfg.domain}.directory}/cert.pem"
+> +                "key.pem:${config.security.acme.certs.${cfg.domain}.directory}/key.pem"
+
+```suggestion
+                "cert.pem:${cfg.tlsCertificate}"
+                "key.pem:${cfg.tlsKey}"
+```

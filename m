@@ -1,17 +1,19 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "konst-aa" <konst-aa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vanguards: init at 0.3.1
-Date: Wed, 02 Oct 2024 21:01:17 +0000
-Message-ID: <345996.r2344095257@nixpkgs.nixlore.dev>
-In-Reply-To: <345996@nixpkgs.nixlore.dev>
-References: <345996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chickenPackages.chickenEggs.comparse: unbreak
+Date: Wed, 02 Oct 2024 21:02:49 +0000
+Message-ID: <346004.r2344102313@nixpkgs.nixlore.dev>
+In-Reply-To: <346004@nixpkgs.nixlore.dev>
+References: <346004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345996#pullrequestreview-2344095257
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346004#pullrequestreview-2344102313
+X-GitHub-Login: konst-aa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Please follow the CONTRIBUTING.md guide for how to make a PR to nixpkgs. I admire your first attempt, however as it is this cannot be merged.
+Weird, thanks for the fix!
+
+Reviewed-by: konst-aa <konst-aa@users.noreply.github.com>

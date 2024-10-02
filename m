@@ -1,18 +1,39 @@
-From: "21paradox" <21paradox@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installer/cd-dvd: loadfont check before gfxterm, to prevent crash in entering iso installation
+Subject: [PATCH 1/1] alacritty-theme: 0-unstable-2024-09-03 -> 0-unstable-2024-09-27
 Date: Wed, 02 Oct 2024 05:35:02 +0000
-Message-ID: <345848.c2387666955@nixpkgs.nixlore.dev>
-In-Reply-To: <345848@nixpkgs.nixlore.dev>
-References: <345848@nixpkgs.nixlore.dev>
+Message-ID: <345850.patch.e699b93fdd5f@nixpkgs.nixlore.dev>
+In-Reply-To: <345850@nixpkgs.nixlore.dev>
+References: <345850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345848#issuecomment-2387666955
-X-GitHub-Login: 21paradox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345850/commits/e699b93fdd5ffaaa9b638a3f53f00587a848f555
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![屏幕截图 2024-10-02 120031](https://github.com/user-attachments/assets/a02bbf46-f532-41be-87d4-6d6e40d76f14)
+---
+ pkgs/data/themes/alacritty-theme/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-
-this is the gui that for not using gfxterm
+diff --git a/pkgs/data/themes/alacritty-theme/default.nix b/pkgs/data/themes/alacritty-theme/default.nix
+index cf97f406ba06..8b557b504fac 100644
+--- a/pkgs/data/themes/alacritty-theme/default.nix
++++ b/pkgs/data/themes/alacritty-theme/default.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenvNoCC.mkDerivation (self: {
+   pname = "alacritty-theme";
+-  version = "0-unstable-2024-09-03";
++  version = "0-unstable-2024-09-27";
+ 
+   src = fetchFromGitHub {
+     owner = "alacritty";
+     repo = "alacritty-theme";
+-    rev = "e759dafb8e2e00abb428592979ce006da7fba4a7";
+-    hash = "sha256-cZ+ziE+VbQFpJ+iDS7X9Q2YC1Ziu+JITzDmX79BCcRY=";
++    rev = "90a8406beb095fdb1617135a98c38df1ef08859c";
++    hash = "sha256-Uav3hn2HxwtpOWdGt8WDCqTR0erxXWF6Wxkcltru1Yw=";
+   };
+ 
+   dontConfigure = true;

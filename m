@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: rewrite assert statements with debug info
-Date: Wed, 02 Oct 2024 15:33:04 +0000
-Message-ID: <345948.c2388985015@nixpkgs.nixlore.dev>
-In-Reply-To: <345948@nixpkgs.nixlore.dev>
-References: <345948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.keras: remove tf-keras dependency
+Date: Wed, 02 Oct 2024 15:34:30 +0000
+Message-ID: <345793.rc1784790233@nixpkgs.nixlore.dev>
+In-Reply-To: <345793.rc1784556241@nixpkgs.nixlore.dev>
+References: <345793@nixpkgs.nixlore.dev> <345793.rc1784556241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345948#issuecomment-2388985015
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345793#discussion_r1784790233
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pytest assertion rewriting isn't really designed to be reused outside of pytest.
+> diff --git a/pkgs/development/python-modules/keras/default.nix b/pkgs/development/python-modules/keras/default.nix
+> @@ -19,16 +18,15 @@
+> [...]
+>  
+>  buildPythonPackage rec {
+>    pname = "keras";
+>    version = "3.5.0";
+>    pyproject = true;
+>  
+> -  disabled = pythonOlder "3.9";
+> -
+
+Would a passthru.test that tests `disabled` against the built wheel METADATA be of interest? That would simplify the maintenance burden

@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vulkan-hdr-layer-kwin6: init at 0-unstable-2024-10-19
-Date: Wed, 02 Oct 2024 06:14:35 +0000
-Message-ID: <345805.c2387704684@nixpkgs.nixlore.dev>
-In-Reply-To: <345805@nixpkgs.nixlore.dev>
-References: <345805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installer/cd-dvd: loadfont check before gfxterm, to prevent crash in entering iso installation
+Date: Wed, 02 Oct 2024 06:14:40 +0000
+Message-ID: <345848.r2341952930@nixpkgs.nixlore.dev>
+In-Reply-To: <345848@nixpkgs.nixlore.dev>
+References: <345848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345805#issuecomment-2387704684
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345848#pullrequestreview-2341952930
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I'm still highly skeptical that `loadfont` is actually a good way to detect if we should `gfxterm`. You mentioned [on discourse](https://discourse.nixos.org/t/nix-iso-unable-to-boot-in-uefi-mode-but-other-distros-can/16473/38) that clonezilla is doing this but they're [using the `unicode` font](https://github.com/stevenshiau/clonezilla/blob/e74279b16b78013c087045ad5527e4159969e75e/sbin/ocs-live-boot-menu#L543). And they *also* don't explain the reasoning for this with a comment or anything, not even a commit message; the condition was just already there in the initial commit 12 years ago.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4632
+It's possible this is a good way to do it, but I'm not keen to add arcane copy-paste from 12 year old code that no one seems to actually understand. If this is actually an improvement, we need to understand *why* and express that in some comments. Without knowing, this is as likely to break odd systems as it is to fix other odd systems.

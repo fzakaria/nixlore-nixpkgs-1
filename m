@@ -1,27 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "21paradox" <21paradox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gg-jj: init at 0.20.0
-Date: Wed, 02 Oct 2024 10:31:10 +0000
-Message-ID: <345905.rc1784276705@nixpkgs.nixlore.dev>
-In-Reply-To: <345905.patch.5eb022fdb22e@nixpkgs.nixlore.dev>
-References: <345905@nixpkgs.nixlore.dev> <345905.patch.5eb022fdb22e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installer/cd-dvd: loadfont check before gfxterm, to prevent crash in entering iso installation
+Date: Wed, 02 Oct 2024 10:32:19 +0000
+Message-ID: <345848.c2388317178@nixpkgs.nixlore.dev>
+In-Reply-To: <345848@nixpkgs.nixlore.dev>
+References: <345848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345905#discussion_r1784276705
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345848#issuecomment-2388317178
+X-GitHub-Login: 21paradox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gg/gg-jj/package.nix b/pkgs/by-name/gg/gg-jj/package.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +      --replace-fail '"beforeBuildCommand": "npm run build"' '"beforeBuildCommand": ""'
-> +  '';
-> +
-> +  meta = {
-> +    homepage = "https://github.com/gulbanana/gg";
-> +    changelog = "https://github.com/gulbanana/gg/releases/tag/v${version}";
-> +    description = "GUI for jj users";
-> +    platform = lib.platforms.unix;
+> I'm still highly skeptical that `loadfont` is actually a good way to detect if we should `gfxterm`. You mentioned [on discourse](https://discourse.nixos.org/t/nix-iso-unable-to-boot-in-uefi-mode-but-other-distros-can/16473/38) that clonezilla is doing this but they're [using the `unicode` font](https://github.com/stevenshiau/clonezilla/blob/e74279b16b78013c087045ad5527e4159969e75e/sbin/ocs-live-boot-menu#L543). And they _also_ don't explain the reasoning for this with a comment or anything, not even a commit message; the condition was just already there in the initial commit 12 years ago.
+> 
+> It's possible this is a good way to do it, but I'm not keen to add arcane copy-paste from 12 year old code that no one seems to actually understand. If this is actually an improvement, we need to understand _why_ and express that in some comments. Without knowing, this is as likely to break odd systems as it is to fix other odd systems.
 
-rust doesn't support all `lib.platforms.unix`
+Indeed true, using font as feature detection is weird., And the font problem shoud not affect gfxterm or  textmode . i will close this make a new pr.

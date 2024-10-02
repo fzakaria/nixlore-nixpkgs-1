@@ -1,40 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.llama-index-vector-stores-postgres: 0.2.5 -> 0.2.6
-Date: Wed, 02 Oct 2024 06:24:20 +0000
-Message-ID: <345865.patch.76724de39dbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.llama-index-agent-openai: 0.3.1 -> 0.3.4
+Date: Wed, 02 Oct 2024 06:24:21 +0000
+Message-ID: <345865.patch.ed482f25cbf8@nixpkgs.nixlore.dev>
 In-Reply-To: <345865@nixpkgs.nixlore.dev>
 References: <345865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345865/commits/76724de39dbe3eb58365835ff62272682dcb0406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345865/commits/ed482f25cbf8b1247c63328a36decae170c12ae0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../llama-index-vector-stores-postgres/default.nix            | 4 ++--
+ .../python-modules/llama-index-agent-openai/default.nix       | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-vector-stores-postgres/default.nix b/pkgs/development/python-modules/llama-index-vector-stores-postgres/default.nix
-index 9a93709fb11c..dae67d644021 100644
---- a/pkgs/development/python-modules/llama-index-vector-stores-postgres/default.nix
-+++ b/pkgs/development/python-modules/llama-index-vector-stores-postgres/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/llama-index-agent-openai/default.nix b/pkgs/development/python-modules/llama-index-agent-openai/default.nix
+index 434d12ba8ff8..4835a3240510 100644
+--- a/pkgs/development/python-modules/llama-index-agent-openai/default.nix
++++ b/pkgs/development/python-modules/llama-index-agent-openai/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "llama-index-vector-stores-postgres";
--  version = "0.2.5";
-+  version = "0.2.6";
+   pname = "llama-index-agent-openai";
+-  version = "0.3.1";
++  version = "0.3.4";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "llama_index_vector_stores_postgres";
+     pname = "llama_index_agent_openai";
      inherit version;
--    hash = "sha256-JLJygIsklBM9B3mOeQP8fu6YuHo104rvJKNj83eAQc4=";
-+    hash = "sha256-x6KOZMZ5W8F8FATH3ZAwAeyrZ/rvjzrEooaFgQsSATQ=";
+-    hash = "sha256-QcmqW3zrxQQ63ds0QuMWfpeXFYlGbjZEjgTgp2f1uao=";
++    hash = "sha256-gONAjZcSG+vKP6P/0UtRKFhwwcPHPU7gTT0Yz+YEBGY=";
    };
  
-   pythonRemoveDeps = [ "psycopg2-binary" ];
+   pythonRelaxDeps = [ "llama-index-llms-openai" ];

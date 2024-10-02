@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_gnome.pomodoro_0.24.1_=E2=86=92_0.25.1?=
-Date: Mon, 30 Sep 2024 23:23:47 +0000
-Message-ID: <314999.closed.1727738627@nixpkgs.nixlore.dev>
-In-Reply-To: <314999@nixpkgs.nixlore.dev>
-References: <314999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.lua-resty-jwt: unbreak build
+Date: Wed, 02 Oct 2024 23:59:32 +0000
+Message-ID: <314863.c2390044078@nixpkgs.nixlore.dev>
+In-Reply-To: <314863@nixpkgs.nixlore.dev>
+References: <314863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314999
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314863#issuecomment-2390044078
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+this looks fixed on master

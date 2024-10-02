@@ -1,15 +1,15 @@
-From: "yakimant" <yakimant@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: bitwarden-cli
-Date: Mon, 30 Sep 2024 12:22:35 +0000
-Message-ID: <339576.c2383038420@nixpkgs.nixlore.dev>
-In-Reply-To: <339576@nixpkgs.nixlore.dev>
-References: <339576@nixpkgs.nixlore.dev>
+Subject: Re: Deprecate `pkgs/top-level/impure.nix`
+Date: Wed, 02 Oct 2024 10:35:35 +0000
+Message-ID: <339635.c2388322468@nixpkgs.nixlore.dev>
+In-Reply-To: <339635@nixpkgs.nixlore.dev>
+References: <339635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339576#issuecomment-2383038420
-X-GitHub-Login: yakimant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339635#issuecomment-2388322468
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`2024.7.2` is the last one ok
+@Ma27 we could have a different, arbitrarily cumbersome setup for development purposes, e.g. pointing the Nixpkgs development environment to `impure.nix`, and leave everyone else to have the simplest-looking thing to be the right thing.

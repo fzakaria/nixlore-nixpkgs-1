@@ -1,52 +1,75 @@
-From: "Jonas-Finkler" <Jonas-Finkler@users.noreply.github.com>
+From: "Jonas" <git@finkler.me>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_python312Packages.pymatgen:_2024.7.18_=E2=86=92_202?= =?utf-8?q?4.9.17.1?=
-Date: Wed, 02 Oct 2024 09:43:39 +0000
-Message-ID: <345897@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_python312Packages.pymatgen:_2024.7.18_=E2=86=92_202?= =?utf-8?q?4.9.17.1?=
+Date: Wed, 02 Oct 2024 09:43:40 +0000
+Message-ID: <345897.patch.3ccca87af8c0@nixpkgs.nixlore.dev>
+In-Reply-To: <345897@nixpkgs.nixlore.dev>
+References: <345897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345897/commits/3ccca87af8c0b7efc7f7900eecb26aab70a0fcec
 X-GitHub-Login: Jonas-Finkler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pymatgen/default.nix       | 24 ++++++-------------
+ 1 file changed, 7 insertions(+), 17 deletions(-)
 
-I updated pymatgen to the most recent version to fix the broken package.
-Upstream now builds with numpy2, but I added a fix to build with numpy1. All tests are passed.
-
-I am not sure, what the current approach to numpy2 is in nixpkgs. Input would be appreciated.
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/345897
-base-commit: 6fa05ce97b7a522d46cc260a94bd45c18da72979
+diff --git a/pkgs/development/python-modules/pymatgen/default.nix b/pkgs/development/python-modules/pymatgen/default.nix
+index 303d7680e8d3..3d20e18e8faf 100644
+--- a/pkgs/development/python-modules/pymatgen/default.nix
++++ b/pkgs/development/python-modules/pymatgen/default.nix
+@@ -31,7 +31,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pymatgen";
+-  version = "2024.7.18";
++  version = "2024.9.17.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -40,9 +40,14 @@ buildPythonPackage rec {
+     owner = "materialsproject";
+     repo = "pymatgen";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-LL3cZO3LkmBuGGcO7dhO2Wtgqx9nxLureFpC8EqvS3M";
++    hash = "sha256-o76bGItldcLfgZ5KDw2uL0GJvyljQJEwISR0topVR44=";
+   };
+ 
++  prePatch = ''
++    # Upstream switched to building against numpy2 but should still be compatible with numpy1
++    substituteInPlace pyproject.toml --replace "numpy>=2.1.0" "numpy>=1.26.0"
++  '';
++
+   build-system = [ setuptools ];
+ 
+   nativeBuildInputs = [
+@@ -87,20 +92,6 @@ buildPythonPackage rec {
+     export PATH=$out/bin:$PATH
+   '';
+ 
+-  disabledTests = [
+-    # presumably won't work with our dir layouts
+-    "test_egg_sources_txt_is_complete"
+-    # borderline precision failure
+-    "test_thermal_conductivity"
+-    # AssertionError
+-    "test_dict_functionality"
+-    "test_mean_field"
+-    "test_potcar_not_found"
+-    "test_read_write_lobsterin"
+-    "test_snl"
+-    "test_unconverged"
+-  ];
+-
+   pythonImportsCheck = [ "pymatgen" ];
+ 
+   meta = with lib; {
+@@ -109,6 +100,5 @@ buildPythonPackage rec {
+     changelog = "https://github.com/materialsproject/pymatgen/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ psyanticy ];
+-    broken = true; # tests segfault. that's bad.
+   };
+ }

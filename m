@@ -1,52 +1,23 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xkeyboard_config: 2.42 -> 2.43
-Date: Wed, 02 Oct 2024 06:05:17 +0000
-Message-ID: <345857.patch.12061e0e5be6@nixpkgs.nixlore.dev>
-In-Reply-To: <345857@nixpkgs.nixlore.dev>
-References: <345857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installer/cd-dvd: loadfont check before gfxterm, to prevent crash in entering iso installation
+Date: Wed, 02 Oct 2024 06:05:39 +0000
+Message-ID: <345848.rc1783877735@nixpkgs.nixlore.dev>
+In-Reply-To: <345848.patch.dc237412ca91@nixpkgs.nixlore.dev>
+References: <345848@nixpkgs.nixlore.dev> <345848.patch.dc237412ca91@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345857/commits/12061e0e5be689bc3231cf0dc89c3f716b9d7525
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345848#discussion_r1783877735
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/-/blob/xkeyboard-config-2.43/ChangeLog.md
----
- pkgs/servers/x11/xorg/default.nix   | 6 +++---
- pkgs/servers/x11/xorg/tarballs.list | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
+> @@ -197,7 +196,10 @@ let
+>      ]}
+>  
+>      if [ "\$textmode" == "false" ]; then
+> -      terminal_output gfxterm
+> +      if loadfont (\$root)/EFI/BOOT/grub-theme/dejavu.pf2; then
 
-diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index a7c5aa884d2f..6b118c72e2f6 100644
---- a/pkgs/servers/x11/xorg/default.nix
-+++ b/pkgs/servers/x11/xorg/default.nix
-@@ -3898,11 +3898,11 @@ self: with self; {
-   # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   xkeyboardconfig = callPackage ({ stdenv, pkg-config, fetchurl, testers }: stdenv.mkDerivation (finalAttrs: {
-     pname = "xkeyboard-config";
--    version = "2.42";
-+    version = "2.43";
-     builder = ./builder.sh;
-     src = fetchurl {
--      url = "mirror://xorg/individual/data/xkeyboard-config/xkeyboard-config-2.42.tar.xz";
--      sha256 = "01q8gs7lnx9d7iz29pal7a3whz7njmgjcpzhy82wa7zhq6znxc56";
-+      url = "mirror://xorg/individual/data/xkeyboard-config/xkeyboard-config-2.43.tar.xz";
-+      sha256 = "00bcs1yj57jbgw1zcilz6f4rgjaj2k6k87m8kpl4x0rar1ig6468";
-     };
-     hardeningDisable = [ "bindnow" "relro" ];
-     strictDeps = true;
-diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 2575b47dd271..878749ff298d 100644
---- a/pkgs/servers/x11/xorg/tarballs.list
-+++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -73,7 +73,7 @@ mirror://xorg/individual/app/xwininfo-1.1.6.tar.xz
- mirror://xorg/individual/app/xwud-1.0.6.tar.xz
- mirror://xorg/individual/data/xbitmaps-1.1.3.tar.xz
- mirror://xorg/individual/data/xcursor-themes-1.0.7.tar.xz
--mirror://xorg/individual/data/xkeyboard-config/xkeyboard-config-2.42.tar.xz
-+mirror://xorg/individual/data/xkeyboard-config/xkeyboard-config-2.43.tar.xz
- mirror://xorg/individual/doc/xorg-docs-1.7.3.tar.xz
- mirror://xorg/individual/doc/xorg-sgml-doctools-1.12.1.tar.xz
- mirror://xorg/individual/driver/xf86-input-evdev-2.10.6.tar.bz2
+This doesn't seem right to me. Shouldn't the condition be in a logical-and with the `if` statement above it, rather than  in a nested `if` statement?

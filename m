@@ -1,15 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages.mypy-boto3-*: updates
-Date: Wed, 02 Oct 2024 15:00:18 +0000
-Message-ID: <345867.merged.1727881218@nixpkgs.nixlore.dev>
-In-Reply-To: <345867@nixpkgs.nixlore.dev>
-References: <345867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plex-desktop: remove version number from name
+Date: Wed, 02 Oct 2024 15:01:09 +0000
+Message-ID: <345754.rc1784713542@nixpkgs.nixlore.dev>
+In-Reply-To: <345754.patch.4e3b69e11085@nixpkgs.nixlore.dev>
+References: <345754@nixpkgs.nixlore.dev> <345754.patch.4e3b69e11085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345867
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345754#discussion_r1784713542
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a4c099fa832b1b396fbb47786f037fb4d63a69b.
+> diff --git a/pkgs/by-name/pl/plex-desktop/package.nix b/pkgs/by-name/pl/plex-desktop/package.nix
+> @@ -121,7 +121,6 @@ let
+>    };
+>  in
+>  buildFHSEnv {
+> -  name = "${pname}-${version}";
+
+```suggestion
+  inherit pname version meta;
+```
+it will be easier to find here

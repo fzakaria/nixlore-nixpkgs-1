@@ -1,17 +1,29 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/waybar: fix programs not found error in scripts
-Date: Wed, 02 Oct 2024 19:33:46 +0000
-Message-ID: <345841.c2389529046@nixpkgs.nixlore.dev>
-In-Reply-To: <345841@nixpkgs.nixlore.dev>
-References: <345841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ooklaserver: init module
+Date: Wed, 02 Oct 2024 19:38:49 +0000
+Message-ID: <345917.rc1785132779@nixpkgs.nixlore.dev>
+In-Reply-To: <345917.patch.91ff788809f2@nixpkgs.nixlore.dev>
+References: <345917@nixpkgs.nixlore.dev> <345917.patch.91ff788809f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345841#issuecomment-2389529046
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345917#discussion_r1785132779
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I also feel that this isn't the right fix. I just checked and my compositor runs `systemctl --user import-environment` on startup to pull things into the user environment before launching its systemd service.
+> diff --git a/nixos/modules/services/misc/ooklaserver.nix b/nixos/modules/services/misc/ooklaserver.nix
+> @@ -0,0 +1,201 @@
+> [...]
+> +          clientAuthToken.denyInvalid = mkDefault true;
+> +          websocket.frameSizeLimitBytes = mkDefault 5242880;
+> +          http.maxHeadersSize = mkDefault 65536;
+> +        };
+> +        openSSL.server = {
+> +          certificateFile = "/run/credentials/${config.systemd.services.ooklaserver.name}/cert.pem";
+> +          privateKeyFile = "/run/credentials/${config.systemd.services.ooklaserver.name}/key.pem";
+> +          minimumTLSProtocol = mkDefault "1.2";
 
-Maybe there's an issue with how your compositor is being launched?
+I believe all major web browsers have supported TLS 1.3 for quite a while (since around 2019?), but I don’t know if there might be other kinds of client.
+
+TLS 1.2 usually requires restriction of supported cipher suites for security, whereas TLS 1.3 is secure by default. Considering that no sensitive data is transferred during a speed test, this might however be irrelevant.

@@ -1,15 +1,17 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: use gitMinimal instead of git, to avoid perl in runtime closure
-Date: Wed, 02 Oct 2024 11:11:39 +0000
-Message-ID: <345910.c2388384784@nixpkgs.nixlore.dev>
-In-Reply-To: <345910@nixpkgs.nixlore.dev>
-References: <345910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shellhub-agent: 0.16.2 -> 0.16.4
+Date: Wed, 02 Oct 2024 11:22:34 +0000
+Message-ID: <345849.r2342653037@nixpkgs.nixlore.dev>
+In-Reply-To: <345849@nixpkgs.nixlore.dev>
+References: <345849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345910#issuecomment-2388384784
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345849#pullrequestreview-2342653037
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test docker
+Approved.
+
+Reviewed-by: otavio <otavio@users.noreply.github.com>

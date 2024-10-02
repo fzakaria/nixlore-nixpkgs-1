@@ -1,30 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omada-software-controller: init at 6.3.0.45
-Date: Wed, 02 Oct 2024 13:24:50 +0000
-Message-ID: <345652.rc1784526338@nixpkgs.nixlore.dev>
-In-Reply-To: <345652@nixpkgs.nixlore.dev>
-References: <345652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/redmine: Allow specifying an IP address Redmine should bind to
+Date: Wed, 02 Oct 2024 13:25:10 +0000
+Message-ID: <345617.rc1784526845@nixpkgs.nixlore.dev>
+In-Reply-To: <345617.patch.5f14c876bdba@nixpkgs.nixlore.dev>
+References: <345617@nixpkgs.nixlore.dev> <345617.patch.5f14c876bdba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345652#discussion_r1784526338
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345617#discussion_r1784526845
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/om/omada-sdn-controller/package.nix b/pkgs/by-name/om/omada-sdn-controller/package.nix
-> @@ -0,0 +1,149 @@
-> [...]
-> +      NEW_VERSION=$(echo "$NEW_DOWNLOAD_URL" \
-> +        | sed -n 's/.*Controller_v\([^_]*\)_linux_x64\.tar\.gz/\1/p')
-> +      if [[ "${version}" = "$NEW_VERSION" ]]; then
-> +          echo "The new version is same as the old version."
-> +          exit 0
-> +      fi
-> +      NIX_HASH=$(nix hash to-sri sha256:$(nix-prefetch-url $NEW_DOWNLOAD_URL))
-> +      update-source-version "${pname}" "$NEW_VERSION" "$NIX_HASH" "$NEW_DOWNLOAD_URL"
+> diff --git a/nixos/modules/services/misc/redmine.nix b/nixos/modules/services/misc/redmine.nix
+> @@ -74,6 +74,12 @@ in
+>          description = "Group under which Redmine is ran.";
+>        };
+>  
+> +      address = mkOption {
+> +        type = types.str;
+> +        default = "0.0.0.0";
 
 ```suggestion
-      update-source-version "omada-sdn-controller" "$NEW_VERSION" "$NIX_HASH" "$NEW_DOWNLOAD_URL"
+        default = "localhost";
 ```
-the pname is not the attr necessarily
+
+To keep default according to https://guides.rubyonrails.org/command_line.html#bin-rails-server

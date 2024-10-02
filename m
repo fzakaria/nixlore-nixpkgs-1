@@ -1,17 +1,15 @@
-From: "crertel" <crertel@users.noreply.github.com>
+From: "Sleeping-Donut" <Sleeping-Donut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lmstudio: 0.3.2 -> 0.3.3
-Date: Wed, 02 Oct 2024 01:15:34 +0000
-Message-ID: <345771.r2341755946@nixpkgs.nixlore.dev>
-In-Reply-To: <345771@nixpkgs.nixlore.dev>
-References: <345771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Bazarr service update
+Date: Wed, 02 Oct 2024 01:18:32 +0000
+Message-ID: <345800.c2387452926@nixpkgs.nixlore.dev>
+In-Reply-To: <345800@nixpkgs.nixlore.dev>
+References: <345800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345771#pullrequestreview-2341755946
-X-GitHub-Login: crertel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345800#issuecomment-2387452926
+X-GitHub-Login: Sleeping-Donut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: crertel <crertel@users.noreply.github.com>
+Changed the package option to use `mkPackageOption` like some other packages do

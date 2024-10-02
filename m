@@ -1,34 +1,27 @@
-From: "Jun Matsushita" <jun@iilab.org>
+From: "tmarkov" <tmarkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update release-haskell.nix
-Date: Wed, 02 Oct 2024 14:57:27 +0000
-Message-ID: <345947.patch.5fd2fd5dbaa5@nixpkgs.nixlore.dev>
-In-Reply-To: <345947@nixpkgs.nixlore.dev>
-References: <345947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/authentik: init module, authentik: 2024.6.4 -> 2024.8.3
+Date: Wed, 02 Oct 2024 14:57:40 +0000
+Message-ID: <345940.rc1784706189@nixpkgs.nixlore.dev>
+In-Reply-To: <345940.patch.98cb289a8361@nixpkgs.nixlore.dev>
+References: <345940@nixpkgs.nixlore.dev> <345940.patch.98cb289a8361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345947/commits/5fd2fd5dbaa5915d49f2cad218f139f2a143ab30
-X-GitHub-Login: jmatsushita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345940#discussion_r1784706189
+X-GitHub-Login: tmarkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ghc9101 is fully supported since haskell-language-server-2.9.0.0 https://github.com/haskell/haskell-language-server/pull/4319/files#diff-79cf716c1820425aff19ccc293f5526d96964620e8686a6da542d9c416474b7b
+> diff --git a/nixos/modules/services/security/authentik.nix b/nixos/modules/services/security/authentik.nix
+> @@ -0,0 +1,207 @@
+> [...]
+> +      type = types.str;
+> +      default = "authentik";
+> +      description = "The user immich should run as.";
+> +    };
+> +    group = mkOption {
+> +      type = types.str;
+> +      default = "authentik";
+> +      description = "The group immich should run as.";
 
-Also ties loose end from https://github.com/NixOS/nixpkgs/pull/337720#issuecomment-2312726359
----
- pkgs/top-level/release-haskell.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index 88518f6b1d2e..79d9c35e62c4 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -575,8 +575,6 @@ let
-         compilerNames.ghc8107
-         # Support ceased as of 2.5.0.0
-         compilerNames.ghc902
--        # No support yet (2024-05-12)
--        compilerNames.ghc9101
-       ] released;
-       hoogle = lib.subtractLists [
-       ] released;
+s/immich/authentik

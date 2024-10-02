@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "philipp-baumann" <philipp-baumann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpd-notification: add systemd to buildInputs
-Date: Mon, 16 Sep 2024 22:45:03 +0000
-Message-ID: <293883.merged.1726526703@nixpkgs.nixlore.dev>
-In-Reply-To: <293883@nixpkgs.nixlore.dev>
-References: <293883@nixpkgs.nixlore.dev>
+Subject: Re: Segfault when loading a package in R on Mac M1
+Date: Wed, 02 Oct 2024 22:42:56 +0000
+Message-ID: <293777.c2389809389@nixpkgs.nixlore.dev>
+In-Reply-To: <293777@nixpkgs.nixlore.dev>
+References: <293777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293883
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293777#issuecomment-2389809389
+X-GitHub-Login: philipp-baumann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a07b65b3bba89693a8c649888e877a51bbcba9f.
+@jbedo Can we change to not inheriting `R_LIBS_USER`, which is the default on both macOS and linux for nix R builds, if it exists? It causes a lot of pain and runtime impurity by default, which should really be avoided. We use `R_LIBS_SITE` in nix. Shall i make a separate issue for it? @kaneplusplus we have `rix::rix_init()` that writes a custom `.Rprofile` that removes `R_LIBS_USER` from .libPaths() by default. It works, but i really would like that R packaged in nixpkgs has a better default.

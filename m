@@ -1,34 +1,35 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] linux_testing: enable Rust by default if available
-Date: Wed, 02 Oct 2024 17:23:27 +0000
-Message-ID: <345980@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] linux_testing: enable Rust by default for aarch64-linux
+Date: Wed, 02 Oct 2024 17:23:28 +0000
+Message-ID: <345980.patch.b56385706019@nixpkgs.nixlore.dev>
+In-Reply-To: <345980@nixpkgs.nixlore.dev>
+References: <345980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345980/commits/b563857060192f3ae71d963f4a8dc75ea5eb2c3f
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The first assumption[1] we had was that the `aarch64-unknown-none` target was missing from rustc and that this was the cause for the regression.
+The first assumption[1] we had was that the `aarch64-unknown-none`
+target was missing from rustc and that this was the cause for the
+regression.
 
-However, it turns out that the relevant code from `rustc` wasn't used anyways because the Makefile does `--sysroot /dev/null`[2] which prevents rustc from using its own libcore. So luckily we don't have to patch the Rust bootstrap to get aarch64-linux back working[3].
+However, it turns out that the relevant code from `rustc` wasn't used
+anyways because the Makefile does `--sysroot /dev/null`[2] which prevents
+rustc from using its own libcore. So luckily we don't have to patch the
+Rust bootstrap to get aarch64-linux back working[3].
 
-In fact, the Rust part seems broken for both 6.10 and 6.11[4], but I decided to not bother since none of those are longterm versions.
+In fact, the Rust part seems broken for both 6.10 and 6.11[4], but I
+decided to not bother since none of those are longterm versions.
 
-So what's left here?
+So all that's left here is to enable Rust for aarch64-linux because it
+clearly works[5].
 
-* Enabling Rust for aarch64-linux because it clearly works[5].
-
-* Turning off NFS_LOCALIO for aarch6y4-linux because breaks the build like this:
-
-      /nix/store/f3k0rdhcd2cx57phx755c2xixgifw5m5-binutils-2.42/bin/ld: Unexpected GOT/PLT entries detected!
-      /nix/store/f3k0rdhcd2cx57phx755c2xixgifw5m5-binutils-2.42/bin/ld: Unexpected run-time procedure linkages detected!
-      /nix/store/f3k0rdhcd2cx57phx755c2xixgifw5m5-binutils-2.42/bin/ld: fs/nfs/localio.o: in function `nfs_local_iocb_alloc':
-      /build/source/build/../fs/nfs/localio.c:290:(.text+0x324): undefined reference to `nfs_to'
-      [...]
-
-[1] https://github.com/NixOS/nixpkgs/pull/315121#issuecomment-2135805876 [2] https://lore.kernel.org/all/20231031201752.1189213-1-mmaurer@google.com/ [3] Of course I only realized this _after_ I spent some time hacking a rustc
+[1] https://github.com/NixOS/nixpkgs/pull/315121#issuecomment-2135805876
+[2] https://lore.kernel.org/all/20231031201752.1189213-1-mmaurer@google.com/
+[3] Of course I only realized this _after_ I spent some time hacking a rustc
     patch together 🙃
 [4] This broke with
 
@@ -48,37 +49,24 @@ So what's left here?
         [...]
 
     Reported as https://lore.kernel.org/all/D4LHHUNLG79Y.12PI0X6BEHRHW@mbosch.me/T/#u
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/kernel/common-config.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/345980
-base-commit: 4433a315bdc21fccedde90a30039626c64423cf2
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index e7c212cb6e6f..f3aa1a3f9405 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -33,10 +33,8 @@ let
+   kernelSupportsRust = lib.versionAtLeast version "6.7";
+ 
+   # Currently only enabling Rust by default on kernel 6.12+,
+-  # which actually has features that use Rust that we want,
+-  # and only on x86_64, because of a nixpkgs rustc issue:
+-  # https://github.com/NixOS/nixpkgs/pull/315121#issuecomment-2135805876
+-  defaultRust = lib.versionAtLeast version "6.12" && stdenv.hostPlatform.isx86_64;
++  # which actually has features that use Rust that we want.
++  defaultRust = lib.versionAtLeast version "6.12" && (stdenv.hostPlatform.isx86_64 || stdenv.hostPlatform.isAarch64);
+   withRust = (forceRust || defaultRust) && kernelSupportsRust;
+ 
+   options = {

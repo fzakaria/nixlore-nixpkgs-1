@@ -1,17 +1,16 @@
-From: "vlaci" <vlaci@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] pcsc-safenet: 10.8.28 -> 10.8.1050
-Date: Wed, 02 Oct 2024 15:21:25 +0000
-Message-ID: <341808.r2343309927@nixpkgs.nixlore.dev>
-In-Reply-To: <341808@nixpkgs.nixlore.dev>
-References: <341808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Adding crab hole
+Date: Wed, 02 Oct 2024 19:23:19 +0000
+Message-ID: <341598.c2389511410@nixpkgs.nixlore.dev>
+In-Reply-To: <341598@nixpkgs.nixlore.dev>
+References: <341598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341808#pullrequestreview-2343309927
-X-GitHub-Login: vlaci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341598#issuecomment-2389511410
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: vlaci <vlaci@users.noreply.github.com>
+Looks good! I'll test it out later on my machine.
+We also require [a release notes entry](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md#new-modules-sec-release-2411-new-modules) for new modules, totally forgot about it...

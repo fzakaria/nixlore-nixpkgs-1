@@ -1,12 +1,12 @@
 From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] python3Packages.django-pglock: move out of authentik
-Date: Wed, 02 Oct 2024 14:38:51 +0000
-Message-ID: <345940.patch.dde311043b2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] python3Packages.tenant-schemas-celery: move out of authentik
+Date: Wed, 02 Oct 2024 14:38:52 +0000
+Message-ID: <345940.patch.482a30b4527d@nixpkgs.nixlore.dev>
 In-Reply-To: <345940@nixpkgs.nixlore.dev>
 References: <345940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345940/commits/dde311043b2f0ec64a74e4156d1e7766ee15b609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345940/commits/482a30b4527d643a32439fc24b350d3776a031d6
 X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,98 +14,94 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: jopejoe1 <johannes@joens.email>
 ---
- pkgs/by-name/au/authentik/package.nix         | 19 ---------
- .../python-modules/django-pglock/default.nix  | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 42 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/django-pglock/default.nix
+ pkgs/by-name/au/authentik/package.nix         | 19 ----------
+ .../tenant-schemas-celery/default.nix         | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 3 files changed, 38 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/development/python-modules/tenant-schemas-celery/default.nix
 
 diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
-index cf4fde7c24e9..8a9621b6d077 100644
+index 8a9621b6d077..490956a5dadb 100644
 --- a/pkgs/by-name/au/authentik/package.nix
 +++ b/pkgs/by-name/au/authentik/package.nix
-@@ -118,25 +118,6 @@ let
-         };
+@@ -152,25 +152,6 @@ let
+         pythonImportsCheck = [ "rest_framework" ];
        };
  
--      django-pglock = prev.buildPythonPackage rec {
--        pname = "django-pglock";
--        version = "1.6.0";
+-      tenant-schemas-celery = prev.buildPythonPackage rec {
+-        pname = "tenant-schemas-celery";
+-        version = "3.0.0";
 -        src = fetchFromGitHub {
--          owner = "Opus10";
+-          owner = "maciej-gol";
 -          repo = pname;
 -          rev = version;
--          hash = "sha256-KCB00W3sUyEERgK/DfDPl051uFkc0IRdbOJusUVs5SA=";
+-          hash = "sha256-3ZUXSAOBMtj72sk/VwPV24ysQK+E4l1HdwKa78xrDtg=";
 -        };
--        nativeBuildInputs = with prev; [
--          poetry-core
--        ];
+-        format = "setuptools";
+-        doCheck = false;
+-
 -        propagatedBuildInputs = with final; [
--          django
--          django-pgactivity
+-          freezegun
+-          more-itertools
+-          psycopg2
 -        ];
--        pyproject = true;
 -      };
 -
-       # Use 3.14.0 until https://github.com/encode/django-rest-framework/issues/9358 is fixed.
-       # Otherwise applying blueprints/default/default-brand.yaml fails with:
-       #   authentik.flows.models.RelatedObjectDoesNotExist: FlowStageBinding has no target.
-diff --git a/pkgs/development/python-modules/django-pglock/default.nix b/pkgs/development/python-modules/django-pglock/default.nix
+       authentik-django = prev.buildPythonPackage {
+         pname = "authentik-django";
+         inherit version src meta;
+diff --git a/pkgs/development/python-modules/tenant-schemas-celery/default.nix b/pkgs/development/python-modules/tenant-schemas-celery/default.nix
 new file mode 100644
-index 000000000000..a6b8e11d0f76
+index 000000000000..e2eac8b76d25
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-pglock/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/tenant-schemas-celery/default.nix
+@@ -0,0 +1,36 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  poetry-core,
-+  django,
-+  django-pgactivity,
++  setuptools,
++  celery,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "django-pglock";
-+  version = "1.6.0";
++  pname = "tenant-schemas-celery";
++  version = "3.0.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "Opus10";
-+    repo = "django-pglock";
++    owner = "maciej-gol";
++    repo = "tenant-schemas-celery";
 +    rev = "refs/tags/${version}";
-+    hash = "sha256-KCB00W3sUyEERgK/DfDPl051uFkc0IRdbOJusUVs5SA=";
++    hash = "sha256-3ZUXSAOBMtj72sk/VwPV24ysQK+E4l1HdwKa78xrDtg=";
 +  };
 +
-+  build-system = [ poetry-core ];
++  build-system = [ setuptools ];
++
++  dependencies = [ celery ];
 +
 +  doCheck = false; # Tests require postgres
 +
-+  dependencies = [
-+    django
-+    django-pgactivity
-+  ];
-+
-+  pythonImportsCheck = [ "pglock" ];
++  pythonImportsCheck = [ "tenant_schemas_celery" ];
 +
 +  meta = {
-+    description = "Postgres advisory locks, table locks, and blocking lock management";
-+    homepage = "https://github.com/Opus10/django-pglock";
-+    changelog = "https://github.com/Opus10/django-pglock/blob/${version}/CHANGELOG.md";
-+    license = lib.licenses.bsd3;
++    description = "Celery application implementation that allows celery tasks to cooperate with multi-tenancy provided by django-tenant-schemas and django-tenants packages";
++    homepage = "https://github.com/maciej-gol/tenant-schemas-celery";
++    changelog = "https://github.com/maciej-gol/tenant-schemas-celery/releases/tag/${version}";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ jopejoe1 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d57808462d32..997d7d8cb9ea 100644
+index 997d7d8cb9ea..bdd0aaad4d80 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3454,6 +3454,8 @@ self: super: with self; {
+@@ -15310,6 +15310,8 @@ self: super: with self; {
  
-   django-pgactivity = callPackage ../development/python-modules/django-pgactivity { };
+   tenacity = callPackage ../development/python-modules/tenacity { };
  
-+  django-pglock = callPackage ../development/python-modules/django-pglock { };
++  tenant-schemas-celery = callPackage ../development/python-modules/tenant-schemas-celery { };
 +
-   django-pglocks = callPackage ../development/python-modules/django-pglocks { };
+   tencentcloud-sdk-python = callPackage ../development/python-modules/tencentcloud-sdk-python { };
  
-   django-phonenumber-field = callPackage ../development/python-modules/django-phonenumber-field { };
+   tendo = callPackage ../development/python-modules/tendo { };

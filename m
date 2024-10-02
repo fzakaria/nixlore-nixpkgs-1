@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crystal-dock: 2.3 -> 2.5
-Date: Wed, 02 Oct 2024 04:08:42 +0000
-Message-ID: <345834.patch.4736acfca358@nixpkgs.nixlore.dev>
-In-Reply-To: <345834@nixpkgs.nixlore.dev>
-References: <345834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sendme: 0.16.0 -> 0.17.0
+Date: Wed, 02 Oct 2024 04:10:54 +0000
+Message-ID: <345831.c2387589177@nixpkgs.nixlore.dev>
+In-Reply-To: <345831@nixpkgs.nixlore.dev>
+References: <345831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345834/commits/4736acfca35877beccb6e22dbae1e7c128585099
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345831#issuecomment-2387589177
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/crystal-dock/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 345831` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/cr/crystal-dock/package.nix b/pkgs/by-name/cr/crystal-dock/package.nix
-index 4b000a5f5a38..fe1f4eaf11c9 100644
---- a/pkgs/by-name/cr/crystal-dock/package.nix
-+++ b/pkgs/by-name/cr/crystal-dock/package.nix
-@@ -8,13 +8,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "crystal-dock";
--  version = "2.3";
-+  version = "2.5";
- 
-   src = fetchFromGitHub {
-     owner = "dangvd";
-     repo = "crystal-dock";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-lqj2C4WrpJd1WMtm8JvGTEWeEUh17DR6J5TqxKt5hWM=";
-+    hash = "sha256-y7Wt0o57z8NaAcYoaigWtI7twx8UAUgSIEWz86LcNKM=";
-   };
- 
-   nativeBuildInputs = [
+  1 package built:
+
+- sendme

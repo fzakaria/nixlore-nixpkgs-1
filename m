@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atlassian-plugin-sdk: init at 9.1.1
-Date: Wed, 02 Oct 2024 13:30:38 +0000
-Message-ID: <345085.r2342962156@nixpkgs.nixlore.dev>
-In-Reply-To: <345085@nixpkgs.nixlore.dev>
-References: <345085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exo: init at
+Date: Wed, 02 Oct 2024 13:32:14 +0000
+Message-ID: <345352.rc1784537971@nixpkgs.nixlore.dev>
+In-Reply-To: <345352.rc1784522824@nixpkgs.nixlore.dev>
+References: <345352@nixpkgs.nixlore.dev> <345352.rc1784522824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345085#pullrequestreview-2342962156
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345352#discussion_r1784537971
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Re-using pname is often not technically correct and the strings just match on coincidence.
+> diff --git a/pkgs/by-name/ex/exo/package.nix b/pkgs/by-name/ex/exo/package.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +  ];
+> +
+> +  disabledTestPaths = [
+> +    "test/test_tokenizers.py"
+> +  ];
+> +
+> +  # Tests require `mlx` which is not supported on linux.
+> +  doCheck = false;
+
+Done.

@@ -1,37 +1,34 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arc-browser: 1.61.0-53949 -> 1.61.2-54148
-Date: Wed, 02 Oct 2024 15:26:39 +0000
-Message-ID: <345955.patch.9c168f7c8d8b@nixpkgs.nixlore.dev>
-In-Reply-To: <345955@nixpkgs.nixlore.dev>
-References: <345955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.django-stubs: 5.0.4 -> 5.1.0
+Date: Wed, 02 Oct 2024 15:27:36 +0000
+Message-ID: <345795.c2388972391@nixpkgs.nixlore.dev>
+In-Reply-To: <345795@nixpkgs.nixlore.dev>
+References: <345795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345955/commits/9c168f7c8d8bd8628c82d0852b98e8cd66935a0c
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345795#issuecomment-2388972391
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://arc.net/e/3661425B-9A2A-4947-B64C-6599CF11FE53
----
- pkgs/by-name/ar/arc-browser/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 345795` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/ar/arc-browser/package.nix b/pkgs/by-name/ar/arc-browser/package.nix
-index ec1c9db783fb..2956a9ed021e 100644
---- a/pkgs/by-name/ar/arc-browser/package.nix
-+++ b/pkgs/by-name/ar/arc-browser/package.nix
-@@ -9,11 +9,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "arc-browser";
--  version = "1.61.0-53949";
-+  version = "1.61.2-54148";
- 
-   src = fetchurl {
-     url = "https://releases.arc.net/release/Arc-${finalAttrs.version}.dmg";
--    hash = "sha256-FuRWi4+vPt31bd3muMDEn3Fu20h9oWEd1XuPJU7W1OU=";
-+    hash = "sha256-y5oQFPdk6Y7AjzeTrA2U8MhGkPi6RJUcGqsvpjJ++UE=";
-   };
- 
-   nativeBuildInputs = [ undmg ];
+  16 packages built:
+
+- python311Packages.django-modeltranslation
+- python311Packages.django-modeltranslation.dist
+- python311Packages.django-stubs
+- python311Packages.django-stubs.dist
+- python311Packages.djangorestframework-stubs
+- python311Packages.djangorestframework-stubs.dist
+- python311Packages.pyngo
+- python311Packages.pyngo.dist
+- python312Packages.django-modeltranslation
+- python312Packages.django-modeltranslation.dist
+- python312Packages.django-stubs
+- python312Packages.django-stubs.dist
+- python312Packages.djangorestframework-stubs
+- python312Packages.djangorestframework-stubs.dist
+- python312Packages.pyngo
+- python312Packages.pyngo.dist

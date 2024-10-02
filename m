@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jaki161" <jaki161@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envision-unwrapped: 0-unstable-2024-09-21 -> 0-unstable-2024-09-28
-Date: Wed, 02 Oct 2024 05:41:31 +0000
-Message-ID: <345854.c2387672395@nixpkgs.nixlore.dev>
-In-Reply-To: <345854@nixpkgs.nixlore.dev>
-References: <345854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] invidious-router: 1.1 -> 1.2 and add an update script
+Date: Wed, 02 Oct 2024 05:45:23 +0000
+Message-ID: <345852.r2341934807@nixpkgs.nixlore.dev>
+In-Reply-To: <345852@nixpkgs.nixlore.dev>
+References: <345852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345854#issuecomment-2387672395
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345852#pullrequestreview-2341934807
+X-GitHub-Login: jaki161
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1998
+Reviewed-by: jaki161 <jaki161@users.noreply.github.com>

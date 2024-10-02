@@ -1,30 +1,31 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.nbd: init at 1.20.2
-Date: Wed, 02 Oct 2024 22:16:23 +0000
-Message-ID: <345908.rc1785304006@nixpkgs.nixlore.dev>
-In-Reply-To: <345908.patch.917a11887a4d@nixpkgs.nixlore.dev>
-References: <345908@nixpkgs.nixlore.dev> <345908.patch.917a11887a4d@nixpkgs.nixlore.dev>
+Subject: Discuss how many versions of Kernel flavors to keep
+Date: Wed, 02 Oct 2024 22:18:45 +0000
+Message-ID: <346018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345908#discussion_r1785304006
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346018
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libnbd/package.nix b/pkgs/by-name/li/libnbd/package.nix
-> @@ -1,16 +1,24 @@
-> [...]
-> +  fuse3,
-> +  gnutls,
-> +  autoreconfHook,
->  }:
-> 
-> +lib.throwIf (buildOcamlBindings && !lib.versionAtLeast ocamlPackages.ocaml.version "4.05")
-> +  "OCaml binding are not available for OCaml < 4.05"
-> +
+This was originally triggered by https://github.com/NixOS/nixpkgs/pull/343751#issuecomment-2368674323
 
-```suggestion
-assert lib.assertMsg (buildOcamlBindings -> lib.versionAtLeast ocamlPackages.ocaml.version "4.05") "OCaml bindings are not available for OCaml < 4.05";
-  
-```
+`linux_5_4_hardened` was broken and the question is basically whether we even need numerous Linux hardened versions. There aren't many users anyways (if any given that nobody complained when the update script was broken and there weren't updates for months).
+
+The idea is to drop all except latest and last longterm kernel.
+
+Upon writing this, I'm wondering if we want to do the same for other variants such as rt kernels.
+
+cc @alyssais @emilazy @fabianhjr @k900
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/346018

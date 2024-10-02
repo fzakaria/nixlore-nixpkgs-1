@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.pyarrow segmentation faults depening on import order
-Date: Tue, 01 Oct 2024 15:53:50 +0000
-Message-ID: <326230.c2386388816@nixpkgs.nixlore.dev>
-In-Reply-To: <326230@nixpkgs.nixlore.dev>
-References: <326230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mumps: init at 5.7.2.0
+Date: Wed, 02 Oct 2024 16:08:07 +0000
+Message-ID: <326257.c2389060743@nixpkgs.nixlore.dev>
+In-Reply-To: <326257@nixpkgs.nixlore.dev>
+References: <326257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326230#issuecomment-2386388816
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326257#issuecomment-2389060743
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would help to run under gdb and get a backtrace.
+Superseded by https://github.com/NixOS/nixpkgs/pull/331343 (https://github.com/NixOS/nixpkgs/pull/331343/commits/05fb9b070f5eede965f8b6e867a7ace0eef824ad)

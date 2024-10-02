@@ -1,19 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "VTimofeenko" <VTimofeenko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] almo: init at 0.9.5-alpha
-Date: Tue, 01 Oct 2024 22:23:19 +0000
-Message-ID: <343864.c2387190018@nixpkgs.nixlore.dev>
-In-Reply-To: <343864@nixpkgs.nixlore.dev>
-References: <343864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libedgetpu: init at 0-unstable-2024-03-14
+Date: Wed, 02 Oct 2024 00:34:48 +0000
+Message-ID: <343786.c2387320088@nixpkgs.nixlore.dev>
+In-Reply-To: <343786@nixpkgs.nixlore.dev>
+References: <343786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343864#issuecomment-2387190018
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343786#issuecomment-2387320088
+X-GitHub-Login: VTimofeenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 343864` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- almo
+Works perfectly with frigate from 24.05 and usb-c coral

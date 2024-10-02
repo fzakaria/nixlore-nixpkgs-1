@@ -1,12 +1,12 @@
 From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] python3Packages.django-pgactivity: move out of authentik
-Date: Wed, 02 Oct 2024 14:38:50 +0000
-Message-ID: <345940.patch.36da7cfec47a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] python3Packages.django-pglock: move out of authentik
+Date: Wed, 02 Oct 2024 14:38:51 +0000
+Message-ID: <345940.patch.dde311043b2f@nixpkgs.nixlore.dev>
 In-Reply-To: <345940@nixpkgs.nixlore.dev>
 References: <345940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345940/commits/36da7cfec47abbfcf3e61f52125277d2b84e5b0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345940/commits/dde311043b2f0ec64a74e4156d1e7766ee15b609
 X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,46 +14,47 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: jopejoe1 <johannes@joens.email>
 ---
- pkgs/by-name/au/authentik/package.nix         | 18 ---------
- .../django-pgactivity/default.nix             | 40 +++++++++++++++++++
+ pkgs/by-name/au/authentik/package.nix         | 19 ---------
+ .../python-modules/django-pglock/default.nix  | 40 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 42 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/development/python-modules/django-pgactivity/default.nix
+ 3 files changed, 42 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/development/python-modules/django-pglock/default.nix
 
 diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
-index 4530f39b0d35..cf4fde7c24e9 100644
+index cf4fde7c24e9..8a9621b6d077 100644
 --- a/pkgs/by-name/au/authentik/package.nix
 +++ b/pkgs/by-name/au/authentik/package.nix
-@@ -118,24 +118,6 @@ let
+@@ -118,25 +118,6 @@ let
          };
        };
  
--      django-pgactivity = prev.buildPythonPackage rec {
--        pname = "django-pgactivity";
--        version = "1.4.1";
+-      django-pglock = prev.buildPythonPackage rec {
+-        pname = "django-pglock";
+-        version = "1.6.0";
 -        src = fetchFromGitHub {
 -          owner = "Opus10";
 -          repo = pname;
 -          rev = version;
--          hash = "sha256-VwH7fwLcoH2Z9D/OY9iieM0cRhyDKOpAzqQ+4YVE3vU=";
--      };
+-          hash = "sha256-KCB00W3sUyEERgK/DfDPl051uFkc0IRdbOJusUVs5SA=";
+-        };
 -        nativeBuildInputs = with prev; [
 -          poetry-core
 -        ];
 -        propagatedBuildInputs = with final; [
 -          django
+-          django-pgactivity
 -        ];
 -        pyproject = true;
 -      };
 -
-       django-pglock = prev.buildPythonPackage rec {
-         pname = "django-pglock";
-         version = "1.6.0";
-diff --git a/pkgs/development/python-modules/django-pgactivity/default.nix b/pkgs/development/python-modules/django-pgactivity/default.nix
+       # Use 3.14.0 until https://github.com/encode/django-rest-framework/issues/9358 is fixed.
+       # Otherwise applying blueprints/default/default-brand.yaml fails with:
+       #   authentik.flows.models.RelatedObjectDoesNotExist: FlowStageBinding has no target.
+diff --git a/pkgs/development/python-modules/django-pglock/default.nix b/pkgs/development/python-modules/django-pglock/default.nix
 new file mode 100644
-index 000000000000..1661fd0c2714
+index 000000000000..a6b8e11d0f76
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-pgactivity/default.nix
++++ b/pkgs/development/python-modules/django-pglock/default.nix
 @@ -0,0 +1,40 @@
 +{
 +  lib,
@@ -61,49 +62,49 @@ index 000000000000..1661fd0c2714
 +  fetchFromGitHub,
 +  poetry-core,
 +  django,
-+  psycopg,
++  django-pgactivity,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "django-pgactivity";
-+  version = "1.5.0";
++  pname = "django-pglock";
++  version = "1.6.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "Opus10";
-+    repo = "django-pgactivity";
++    repo = "django-pglock";
 +    rev = "refs/tags/${version}";
-+    hash = "sha256-jOpm/vYy3Ubi+NfvARH19ozZMUgyGD/ZztqxKNvAoLQ=";
++    hash = "sha256-KCB00W3sUyEERgK/DfDPl051uFkc0IRdbOJusUVs5SA=";
 +  };
 +
 +  build-system = [ poetry-core ];
 +
++  doCheck = false; # Tests require postgres
++
 +  dependencies = [
 +    django
-+    psycopg
++    django-pgactivity
 +  ];
 +
-+  doCheck = false; # Test require postgres
-+
-+  pythonImportsCheck = [ "pgactivity" ];
++  pythonImportsCheck = [ "pglock" ];
 +
 +  meta = {
-+    description = "View, filter, and kill Postgres queries";
-+    homepage = "https://github.com/Opus10/django-pgactivity";
-+    changelog = "https://github.com/Opus10/django-pgactivity/blob/${version}/CHANGELOG.md";
++    description = "Postgres advisory locks, table locks, and blocking lock management";
++    homepage = "https://github.com/Opus10/django-pglock";
++    changelog = "https://github.com/Opus10/django-pglock/blob/${version}/CHANGELOG.md";
 +    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ jopejoe1 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6d82db2eac66..d57808462d32 100644
+index d57808462d32..997d7d8cb9ea 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3452,6 +3452,8 @@ self: super: with self; {
+@@ -3454,6 +3454,8 @@ self: super: with self; {
  
-   django-payments = callPackage ../development/python-modules/django-payments { };
+   django-pgactivity = callPackage ../development/python-modules/django-pgactivity { };
  
-+  django-pgactivity = callPackage ../development/python-modules/django-pgactivity { };
++  django-pglock = callPackage ../development/python-modules/django-pglock { };
 +
    django-pglocks = callPackage ../development/python-modules/django-pglocks { };
  

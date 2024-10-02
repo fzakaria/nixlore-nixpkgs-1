@@ -1,15 +1,16 @@
-From: "i-am-logger" <i-am-logger@users.noreply.github.com>
+From: "CyberDruga" <CyberDruga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waybar: libcava 0.10.2 -> 0.10.3
-Date: Wed, 02 Oct 2024 03:06:21 +0000
-Message-ID: <345774.c2387541697@nixpkgs.nixlore.dev>
-In-Reply-To: <345774@nixpkgs.nixlore.dev>
-References: <345774@nixpkgs.nixlore.dev>
+Subject: Re: chatterino2: no window decoration in Gnome on non NixOS
+Date: Wed, 02 Oct 2024 03:14:37 +0000
+Message-ID: <345644.c2387547864@nixpkgs.nixlore.dev>
+In-Reply-To: <345644@nixpkgs.nixlore.dev>
+References: <345644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345774#issuecomment-2387541697
-X-GitHub-Login: i-am-logger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345644#issuecomment-2387547864
+X-GitHub-Login: CyberDruga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 345774` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+I tried and it's still the same
+![image](https://github.com/user-attachments/assets/b0f8b2e2-2525-4b95-9c7a-b9cbe9b35088)

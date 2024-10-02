@@ -1,19 +1,20 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: `\xc2\xa0` -> ` `
-Date: Wed, 02 Oct 2024 10:56:56 +0000
-Message-ID: <345898.r2342613262@nixpkgs.nixlore.dev>
-In-Reply-To: <345898@nixpkgs.nixlore.dev>
-References: <345898@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] sqlitebrowser: 3.12.2 -> 3.13.0
+Date: Wed, 02 Oct 2024 10:58:03 +0000
+Message-ID: <345909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345898#pullrequestreview-2342613262
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345909
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.05`, triggered by a label in #329334.
 
-Some are maybe from copying from other webpages. Others I've no clue.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/345909
+base-commit: 24f1a65397b6c1c7c71733f2e68f3ad7b8e6c139

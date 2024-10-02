@@ -1,19 +1,15 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] screego: 1.10.5 -> 1.11.0
-Date: Wed, 02 Oct 2024 10:08:44 +0000
-Message-ID: <345892.c2388237151@nixpkgs.nixlore.dev>
-In-Reply-To: <345892@nixpkgs.nixlore.dev>
-References: <345892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mautrix-signal: 0.7.0 -> 0.7.1
+Date: Wed, 02 Oct 2024 10:09:38 +0000
+Message-ID: <345890.c2388243552@nixpkgs.nixlore.dev>
+In-Reply-To: <345890@nixpkgs.nixlore.dev>
+References: <345890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345892#issuecomment-2388237151
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345890#issuecomment-2388243552
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 345892` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- screego
+I works perfectly on my server without this update, so mayber I should update libsignal in another pr ?

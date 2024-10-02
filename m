@@ -1,27 +1,26 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jbigkit: add Archlinux patches, build shared object, set broken on Darwin
-Date: Wed, 02 Oct 2024 12:20:48 +0000
-Message-ID: <345659.rc1784412619@nixpkgs.nixlore.dev>
-In-Reply-To: <345659.rc1784392845@nixpkgs.nixlore.dev>
-References: <345659@nixpkgs.nixlore.dev> <345659.rc1784392845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP]: screen-pipe: 0.1.48 -> 0.1.93; switch remote.
+Date: Wed, 02 Oct 2024 12:21:07 +0000
+Message-ID: <345912.rc1784413028@nixpkgs.nixlore.dev>
+In-Reply-To: <345912.patch.15ea3fb9ad37@nixpkgs.nixlore.dev>
+References: <345912@nixpkgs.nixlore.dev> <345912.patch.15ea3fb9ad37@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345659#discussion_r1784412619
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345912#discussion_r1784413028
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/jbigkit/default.nix b/pkgs/development/libraries/jbigkit/default.nix
-> @@ -1,17 +1,55 @@
-> [...]
->    pname = "jbigkit";
->    version = "2.1";
+> diff --git a/pkgs/by-name/sc/screen-pipe/package.nix b/pkgs/by-name/sc/screen-pipe/package.nix
+> @@ -80,7 +80,7 @@ rustPlatform.buildRustPackage rec {
 >  
->    src = fetchurl {
-> -    url = "https://www.cl.cam.ac.uk/~mgk25/jbigkit/download/${pname}-${version}.tar.gz";
-> -    sha256 = "0cnrcdr1dwp7h7m0a56qw09bv08krb37mpf7cml5sjdgpyv0cwfy";
-> +    url = "https://www.cl.cam.ac.uk/~mgk25/jbigkit/download/jbigkit-${finalAttrs.version}.tar.gz";
-> +    hash = "sha256-3nEGtr+vSV1oZcfdesbKE4G9EuDYFAXqgefyFnJj2TI=";
+>    meta = with lib; {
+>      description = "Personalized AI powered by what you've seen, said, or heard";
 
-Oh, duh, sorry, I missed that the hash was being converted…
+```suggestion
+  meta = {
+    description = "Personalized AI powered by what you've seen, said, or heard";
+```
+
+Even though it was not from you. We should do it.

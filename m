@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] OSCAR: rename to oscar
-Date: Wed, 02 Oct 2024 13:13:58 +0000
-Message-ID: <320361.merged.1727874838@nixpkgs.nixlore.dev>
-In-Reply-To: <320361@nixpkgs.nixlore.dev>
-References: <320361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] disnix-web-service: rename from DisnixWebService
+Date: Wed, 02 Oct 2024 17:47:26 +0000
+Message-ID: <320264.c2389258238@nixpkgs.nixlore.dev>
+In-Reply-To: <320264@nixpkgs.nixlore.dev>
+References: <320264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320361
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320264#issuecomment-2389258238
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b04f9d16f252083f47faab9a53559d3e466d70b3.
+Result of `nixpkgs-review pr 320264` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  1 package failed to build:
+
+- disnix-web-service

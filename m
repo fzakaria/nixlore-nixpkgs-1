@@ -1,132 +1,49 @@
-From: "Vladimir Timofeenko" <id@vtimofeenko.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] snowflake-cli: init at 3.1.0
-Date: Wed, 02 Oct 2024 00:17:02 +0000
-Message-ID: <345810.patch.483eb12ac9a3@nixpkgs.nixlore.dev>
-In-Reply-To: <345810@nixpkgs.nixlore.dev>
-References: <345810@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] picocom: fix cross compilation
+Date: Wed, 02 Oct 2024 00:17:06 +0000
+Message-ID: <345811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345810/commits/483eb12ac9a3b137c730c927a7a1929e152cc6fc
-X-GitHub-Login: VTimofeenko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345811
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sn/snowflake-cli/package.nix | 107 ++++++++++++++++++++++
- 1 file changed, 107 insertions(+)
- create mode 100644 pkgs/by-name/sn/snowflake-cli/package.nix
+- `nix-build -A pkgsCross.aarch64-multiplatform.picocom` now succeeds
 
-diff --git a/pkgs/by-name/sn/snowflake-cli/package.nix b/pkgs/by-name/sn/snowflake-cli/package.nix
-new file mode 100644
-index 000000000000..370e535ecca6
---- /dev/null
-+++ b/pkgs/by-name/sn/snowflake-cli/package.nix
-@@ -0,0 +1,107 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  stdenv,
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "snowflake-cli";
-+  version = "3.1.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "snowflakedb";
-+    repo = "snowflake-cli";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-/n11GbrgFwjiAuwpFNJ3T96VDhdOy2x+hesgh4oPVbo=";
-+  };
-+
-+  build-system = with python3Packages; [
-+    hatch-vcs
-+    hatchling
-+    pip
-+  ];
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  dependencies = with python3Packages; [
-+    jinja2
-+    pluggy
-+    pyyaml
-+    rich
-+    requests
-+    requirements-parser
-+    setuptools
-+    tomlkit
-+    typer
-+    urllib3
-+    gitpython
-+    pydantic
-+    snowflake-connector-python
-+  ];
-+
-+  nativeCheckInputs = with python3Packages; [
-+    pytestCheckHook
-+    syrupy
-+    coverage
-+    pytest-randomly
-+    pytest-factoryboy
-+    pytest-xdist
-+  ];
-+
-+  pytestFlagsArray = [
-+    "-n"
-+    "$NIX_BUILD_CORES"
-+    "--snapshot-warn-unused" # Turn unused snapshots into a warning and not a failure
-+  ];
-+
-+  disabledTests = [
-+    "integration"
-+    "spcs"
-+    "loaded_modules"
-+    "integration_experimental"
-+    "test_snow_typer_help_sanitization" # Snapshot needs update?
-+    "test_help_message" # Snapshot needs update?
-+    "test_executing_command_sends_telemetry_usage_data" # Fails on mocked version
-+  ];
-+
-+  pythonRelaxDeps = true;
-+
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+
-+    # Looks like the completion generation has some sort of a race
-+    # Occasionally one of the completion generations would fail with
-+    #
-+    # An unexpected exception occurred. Use --debug option to see the traceback. Exception message:
-+    # [Errno 17] File exists: '/build/tmp.W654FVhCPT/.config/snowflake/logs'
-+    #
-+    # This creates a fake config that prevents logging in the build sandbox.
-+    export HOME=$(mktemp -d)
-+    mkdir -p $HOME/.config/snowflake
-+    cat <<EOF > $HOME/.config/snowflake/config.toml
-+    [cli.logs]
-+    save_logs = false
-+    EOF
-+    # snowcli checks the config permissions upon launch and exits with an error code if it's not 0600.
-+    chmod 0600 $HOME/.config/snowflake/config.toml
-+
-+    # Typer tries to guess the current shell by default
-+    export _TYPER_COMPLETE_TEST_DISABLE_SHELL_DETECTION=1
-+
-+    installShellCompletion --cmd snow \
-+      --bash <($out/bin/snow --show-completion bash) \
-+      --fish <($out/bin/snow --show-completion fish) \
-+      --zsh <($out/bin/snow --show-completion zsh)
-+  '';
-+
-+  meta = {
-+    changelog = "https://github.com/snowflakedb/snowflake-cli/blob/main/RELEASE-NOTES.md";
-+    homepage = "https://docs.snowflake.com/en/developer-guide/snowflake-cli-v2/index";
-+    description = "Command-line tool explicitly designed for developer-centric workloads in addition to SQL operations";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ vtimofeenko ];
-+    mainProgram = "snow";
-+  };
-+}
+cross compilation distinguishes between pkg-config to find build-time dependencies and pkg-config to find runtime dependencies, hence we have to reference it via the `$PKG_CONFIG` environment variable supplied by the stdenv.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/345811
+base-commit: 8b832758af5773048aae830eb55cb11bb572266c

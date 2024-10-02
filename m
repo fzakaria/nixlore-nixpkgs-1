@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "flurie" <flurie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cups vm tests: fix race condition, add more tests
-Date: Tue, 01 Oct 2024 19:17:21 +0000
-Message-ID: <338193.c2386772450@nixpkgs.nixlore.dev>
-In-Reply-To: <338193@nixpkgs.nixlore.dev>
-References: <338193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] bazel 7.1 -> 7.3
+Date: Wed, 02 Oct 2024 00:16:18 +0000
+Message-ID: <338264.c2387303350@nixpkgs.nixlore.dev>
+In-Reply-To: <338264@nixpkgs.nixlore.dev>
+References: <338264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338193#issuecomment-2386772450
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338264#issuecomment-2387303350
+X-GitHub-Login: flurie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4628
+@ofborg build bazel_7

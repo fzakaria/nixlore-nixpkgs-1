@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] pcsc-safenet: 10.8.28 -> 10.8.1050
-Date: Wed, 02 Oct 2024 10:40:20 +0000
-Message-ID: <341808.c2388330155@nixpkgs.nixlore.dev>
-In-Reply-To: <341808@nixpkgs.nixlore.dev>
-References: <341808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitstatus: add prompt scripts and share helper
+Date: Wed, 02 Oct 2024 12:22:59 +0000
+Message-ID: <342032.r2342767875@nixpkgs.nixlore.dev>
+In-Reply-To: <342032@nixpkgs.nixlore.dev>
+References: <342032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341808#issuecomment-2388330155
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342032#pullrequestreview-2342767875
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4633
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

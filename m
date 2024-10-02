@@ -1,24 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yt-dlp: 2024.8.6 -> 2024.9.27
-Date: Wed, 02 Oct 2024 13:57:39 +0000
-Message-ID: <345013.c2388715490@nixpkgs.nixlore.dev>
-In-Reply-To: <345013@nixpkgs.nixlore.dev>
-References: <345013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux: allow building with ld.lld (for LTO)
+Date: Wed, 02 Oct 2024 14:21:54 +0000
+Message-ID: <344665.c2388779180@nixpkgs.nixlore.dev>
+In-Reply-To: <344665@nixpkgs.nixlore.dev>
+References: <344665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345013#issuecomment-2388715490
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344665#issuecomment-2388779180
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+> > Also, we shouldn't use the unwrapped toolchain because if something does need it but needs dynamic libraries then that would cause build failures. The safe and proper solution is to have LLVM lld and/or ld wrapper have the GNU ld behavior regarding the dynamic linker flag.
+> 
+> Can you point to the specific part of the wrapper that you think is the problem?
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-345013-to-release-24.05 origin/release-24.05
-cd .worktree/backport-345013-to-release-24.05
-git switch --create backport-345013-to-release-24.05
-git cherry-pick -x 4be06021f3216e840a2452e94d65b2851c151832
-```
+https://github.com/NixOS/nixpkgs/blob/2c549528478664ab79c0819660bda95ade102826/pkgs/build-support/bintools-wrapper/ld-wrapper.sh#L116-L192

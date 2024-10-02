@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.django-stubs: 5.0.4 -> 5.1.0
-Date: Wed, 02 Oct 2024 15:28:25 +0000
-Message-ID: <345795.merged.1727882905@nixpkgs.nixlore.dev>
-In-Reply-To: <345795@nixpkgs.nixlore.dev>
-References: <345795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.keras: remove tf-keras dependency
+Date: Wed, 02 Oct 2024 15:31:29 +0000
+Message-ID: <345793.rc1784785159@nixpkgs.nixlore.dev>
+In-Reply-To: <345793.rc1784556241@nixpkgs.nixlore.dev>
+References: <345793@nixpkgs.nixlore.dev> <345793.rc1784556241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345795
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345793#discussion_r1784785159
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9e4aa26fa533db7a78d99a19aec872139203fde.
+> diff --git a/pkgs/development/python-modules/keras/default.nix b/pkgs/development/python-modules/keras/default.nix
+> @@ -19,16 +18,15 @@
+> [...]
+>  
+>  buildPythonPackage rec {
+>    pname = "keras";
+>    version = "3.5.0";
+>    pyproject = true;
+>  
+> -  disabled = pythonOlder "3.9";
+> -
+
+pypy is still on 3.9

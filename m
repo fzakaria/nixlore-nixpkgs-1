@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mihomo: fix option type and test
-Date: Wed, 02 Oct 2024 09:20:12 +0000
-Message-ID: <345891.c2388010424@nixpkgs.nixlore.dev>
-In-Reply-To: <345891@nixpkgs.nixlore.dev>
-References: <345891@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nchat:_3.67_=E2=86=92_5.2.11,_move_to_by-name,_?= =?utf-8?q?add_luftmensch-luftmensch_to_maintainers?=
+Date: Wed, 02 Oct 2024 09:20:16 +0000
+Message-ID: <345606.rc1784106426@nixpkgs.nixlore.dev>
+In-Reply-To: <345606.patch.a9ed1dc140ce@nixpkgs.nixlore.dev>
+References: <345606@nixpkgs.nixlore.dev> <345606.patch.a9ed1dc140ce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345891#issuecomment-2388010424
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345606#discussion_r1784106426
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test mihomo
+> diff --git a/pkgs/by-name/nc/nchat/package.nix b/pkgs/by-name/nc/nchat/package.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +
+> +  postPatch = ''
+> +    substituteInPlace lib/tgchat/ext/td/CMakeLists.txt \
+> +      --replace "get_git_head_revision" "#get_git_head_revision"
+> +    substituteInPlace lib/tgchat/CMakeLists.txt \
+> +      --replace-fail "list(APPEND OPENSSL_ROOT_DIR" "#list(APPEND OPENSSL_ROOT_DIR"
+> +    substituteInPlace src/main.cpp \
+> +      --replace-fail 'FileUtil::DirName(FileUtil::GetSelfPath()) + "/../" ' ""
+
+Does putting `"-DCMAKE_INSTALL_LIBDIR=lib"` in `cmakeFlags` work instead of this patch?

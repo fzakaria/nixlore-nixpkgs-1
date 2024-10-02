@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alacritty-theme: 0-unstable-2024-09-03 -> 0-unstable-2024-09-27
-Date: Wed, 02 Oct 2024 05:35:02 +0000
-Message-ID: <345850.patch.e699b93fdd5f@nixpkgs.nixlore.dev>
-In-Reply-To: <345850@nixpkgs.nixlore.dev>
-References: <345850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glfw3: don't depend on extra-cmake-modules
+Date: Wed, 02 Oct 2024 05:35:13 +0000
+Message-ID: <345791.merged.1727847313@nixpkgs.nixlore.dev>
+In-Reply-To: <345791@nixpkgs.nixlore.dev>
+References: <345791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345850/commits/e699b93fdd5ffaaa9b638a3f53f00587a848f555
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345791
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/alacritty-theme/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/data/themes/alacritty-theme/default.nix b/pkgs/data/themes/alacritty-theme/default.nix
-index cf97f406ba06..8b557b504fac 100644
---- a/pkgs/data/themes/alacritty-theme/default.nix
-+++ b/pkgs/data/themes/alacritty-theme/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenvNoCC.mkDerivation (self: {
-   pname = "alacritty-theme";
--  version = "0-unstable-2024-09-03";
-+  version = "0-unstable-2024-09-27";
- 
-   src = fetchFromGitHub {
-     owner = "alacritty";
-     repo = "alacritty-theme";
--    rev = "e759dafb8e2e00abb428592979ce006da7fba4a7";
--    hash = "sha256-cZ+ziE+VbQFpJ+iDS7X9Q2YC1Ziu+JITzDmX79BCcRY=";
-+    rev = "90a8406beb095fdb1617135a98c38df1ef08859c";
-+    hash = "sha256-Uav3hn2HxwtpOWdGt8WDCqTR0erxXWF6Wxkcltru1Yw=";
-   };
- 
-   dontConfigure = true;
+Merged into master as fbdb99df92d7c42e4cc12b307a4cf577241eed59.

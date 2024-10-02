@@ -1,27 +1,47 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.augeas: init at 0.6
-Date: Wed, 02 Oct 2024 19:26:30 +0000
-Message-ID: <345943.rc1785120512@nixpkgs.nixlore.dev>
-In-Reply-To: <345943.patch.964d4d949523@nixpkgs.nixlore.dev>
-References: <345943@nixpkgs.nixlore.dev> <345943.patch.964d4d949523@nixpkgs.nixlore.dev>
+Subject: Build failure: `python3Packages.jaraco-path` on darwin
+Date: Wed, 02 Oct 2024 19:29:45 +0000
+Message-ID: <346003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345943#discussion_r1785120512
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346003
+X-GitHub-Login: shivaraj-bh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/augeas/default.nix b/pkgs/development/ocaml-modules/augeas/default.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +  ocamlPackages,
-> +  libxml2,
-> +  pkgs,
-> +  lib,
-> +}:
-> +
-> +lib.throwIf (!lib.versionAtLeast ocamlPackages.ocaml.version "3.09")
-> +  "Not available for OCaml < 3.09"
+### Steps To Reproduce
 
-This test is redundant. FYI, OCaml 3.09 has been released 19 years ago.
+Steps to reproduce the behavior:
+1. build *python3Packages.jaraco-path*
+
+### Build log
+```
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for jaraco.path-3.7.1-py3-none-any.whl
+  - pyobjc not installed
+```
+### Notify maintainers
+@dotlambda
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+- system: `"aarch64-darwin"`
+ - host os: `Darwin 23.6.0, macOS 14.6.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.18.2`
+ - nixpkgs: `/nix/store/556di2dgvcsxf0n14hcf616r5ydvv2rj-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/346003

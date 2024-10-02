@@ -1,17 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shellhub-agent: 0.16.2 -> 0.16.4
-Date: Wed, 02 Oct 2024 11:22:34 +0000
-Message-ID: <345849.r2342653037@nixpkgs.nixlore.dev>
-In-Reply-To: <345849@nixpkgs.nixlore.dev>
-References: <345849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: `\xc2\xa0` -> ` `
+Date: Wed, 02 Oct 2024 11:27:39 +0000
+Message-ID: <345898.c2388414031@nixpkgs.nixlore.dev>
+In-Reply-To: <345898@nixpkgs.nixlore.dev>
+References: <345898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345849#pullrequestreview-2342653037
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345898#issuecomment-2388414031
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+A second friend notes that `alt-space` also does this on Linux. GNOME swallows that input for me, but other wms may not

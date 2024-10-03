@@ -1,27 +1,27 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] darwin: change the SDK pattern, update the SDKs, and update source releases
-Date: Thu, 03 Oct 2024 21:36:21 +0000
-Message-ID: <346043.rc1786870032@nixpkgs.nixlore.dev>
-In-Reply-To: <346043.rc1786155755@nixpkgs.nixlore.dev>
-References: <346043@nixpkgs.nixlore.dev> <346043.rc1786155755@nixpkgs.nixlore.dev>
+Date: Thu, 03 Oct 2024 21:37:44 +0000
+Message-ID: <346043.rc1786871259@nixpkgs.nixlore.dev>
+In-Reply-To: <346043.rc1786160629@nixpkgs.nixlore.dev>
+References: <346043@nixpkgs.nixlore.dev> <346043.rc1786160629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043#discussion_r1786870032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043#discussion_r1786871259
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apple-sdk/common/process-stubs.nix b/pkgs/by-name/ap/apple-sdk/common/process-stubs.nix
-> @@ -0,0 +1,44 @@
+> diff --git a/pkgs/by-name/ap/apple-sdk/common/propagate-inputs.nix b/pkgs/by-name/ap/apple-sdk/common/propagate-inputs.nix
+> @@ -0,0 +1,73 @@
 > [...]
-> +
-> +  buildPhase =
-> +    super.buildPhase or ""
-> +    + ''
-> +      # Packages should not be using corecrypto, which can’t be distributed.
-> +      echo "Removing the following dylibs from the libSystem reexported libraries list: ${lib.escapeShellArg (lib.concatStringsSep ", " removedDylibs)}"
-> +      for libSystem in libSystem.B.tbd libSystem.B_asan.tbd; do
-> +        test ! -e usr/lib/$libSystem && continue
+> +      inherit (cups.meta)
+> +        homepage
+> +        description
+> +        license
+> +        maintainers
+> +        platforms
+> +        ;
+> +    };
 
-It first showed up in 10.14. I’ll add a `TODO` to remove the check once the 11.0 SDK is the oldest available.
+Yes. `meta.position` refers to the original cups derivation not this one.

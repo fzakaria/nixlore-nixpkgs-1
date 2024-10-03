@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mathmod: 11.1-unstable-2024-01-26 -> 12.0, move to pkgs/by-name
-Date: Thu, 03 Oct 2024 17:54:10 +0000
-Message-ID: <345378.merged.1727978050@nixpkgs.nixlore.dev>
-In-Reply-To: <345378@nixpkgs.nixlore.dev>
-References: <345378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.equinusocio.vsc-material-theme: 34.3.1 -> 34.7.5
+Date: Thu, 03 Oct 2024 18:30:28 +0000
+Message-ID: <345369.merged.1727980228@nixpkgs.nixlore.dev>
+In-Reply-To: <345369@nixpkgs.nixlore.dev>
+References: <345369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345378
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345369
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9db553098dcc442b15c524c2c247df41842420b8.
+Merged into master as ce1d6f8a6cc02c85e05efc8853c487fa4f1cb572.

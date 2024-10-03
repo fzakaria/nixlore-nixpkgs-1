@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "vadim-su" <vadim-su@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.05] cups: apply patches for CVE-2024-47175
-Date: Thu, 03 Oct 2024 10:06:03 +0000
-Message-ID: <345101.merged.1727949963@nixpkgs.nixlore.dev>
-In-Reply-To: <345101@nixpkgs.nixlore.dev>
-References: <345101@nixpkgs.nixlore.dev>
+Subject: Re: Microsoft Edge Sidebar and copilot doesn't work
+Date: Thu, 03 Oct 2024 11:06:19 +0000
+Message-ID: <345125.c2391135639@nixpkgs.nixlore.dev>
+In-Reply-To: <345125@nixpkgs.nixlore.dev>
+References: <345125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345101
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345125#issuecomment-2391135639
+X-GitHub-Login: vadim-su
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-24.05 as a0cf8e2b3040feb7f83a77ccc4d1849653391b22.
+Arch linux, the same issue.

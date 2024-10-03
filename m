@@ -1,51 +1,35 @@
-From: "wxt" <3264117476@qq.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] bsc: remove axv2 when building on non x86 system
-Date: Thu, 03 Oct 2024 01:21:26 +0000
-Message-ID: <346040.patch.cba7f1410b2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] python311Packages.qutip: relax numpy build-time constraint, unbreak
+Date: Thu, 03 Oct 2024 01:21:27 +0000
+Message-ID: <346040.patch.dd5d00a6e508@nixpkgs.nixlore.dev>
 In-Reply-To: <346040@nixpkgs.nixlore.dev>
 References: <346040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/cba7f1410b2a00296f35c2908f853e5cde212921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/dd5d00a6e508748f054626fbe31ffaa5d0b66f63
 X-GitHub-Login: vandrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bs/bsc/package.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/qutip/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/bs/bsc/package.nix b/pkgs/by-name/bs/bsc/package.nix
-index 03bbb66e5550..4b0cea6f5472 100644
---- a/pkgs/by-name/bs/bsc/package.nix
-+++ b/pkgs/by-name/bs/bsc/package.nix
-@@ -20,17 +20,25 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/python-modules/qutip/default.nix b/pkgs/development/python-modules/qutip/default.nix
+index f9f5b3ff7f2b..4907fd550759 100644
+--- a/pkgs/development/python-modules/qutip/default.nix
++++ b/pkgs/development/python-modules/qutip/default.nix
+@@ -32,6 +32,12 @@ buildPythonPackage rec {
+     hash = "sha256-KT5Mk0w6EKTUZzGRnQ6XQPZfH5ZXVuiD+EwSflNqHNo=";
+   };
  
-   buildInputs = lib.optional stdenv.hostPlatform.isDarwin llvmPackages.openmp;
- 
-+  postPatch = lib.optional (!stdenv.hostPlatform.isx86) ''
-+    substituteInPlace makefile \
-+      --replace-fail "-mavx2" ""
-+
-+    substituteInPlace makefile.cuda \
-+      --replace-fail "-mavx2" ""
++  postPatch = ''
++    # build-time constriant, used to ensure forward and backward compat
++    substituteInPlace pyproject.toml setup.cfg \
++      --replace-fail "numpy>=2.0.0" "numpy"
 +  '';
 +
-   makeFlags = [
-     "CC=$(CXX)"
-     "PREFIX=${placeholder "out"}"
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "High performance block-sorting data compression library";
-     homepage = "http://libbsc.com/";
--    maintainers = with maintainers; [ sigmanificient ];
-+    maintainers = with lib.maintainers; [ sigmanificient ];
-     license = lib.licenses.asl20;
--    platforms = platforms.unix;
-+    platforms = lib.platforms.unix;
-     mainProgram = "bsc";
-   };
- })
+   nativeBuildInputs = [
+     cython_0
+     setuptools

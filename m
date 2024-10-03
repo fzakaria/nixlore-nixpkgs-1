@@ -1,58 +1,51 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/34] python312Packages.pypoint: 2.3.2 -> 3.0.0
-Date: Thu, 03 Oct 2024 02:49:29 +0000
-Message-ID: <346048.patch.c672d3c867d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/34] python312Packages.pysnmp: 6.2.5 -> 6.2.6
+Date: Thu, 03 Oct 2024 02:49:30 +0000
+Message-ID: <346048.patch.6afb096a46ef@nixpkgs.nixlore.dev>
 In-Reply-To: <346048@nixpkgs.nixlore.dev>
 References: <346048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346048/commits/c672d3c867d7f97bb5810e86cb4e2c9b85d34b05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346048/commits/6afb096a46ef7880347f165f9960995b8220bae4
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fredrike/pypoint/compare/v2.3.2...v3.0.0
----
- .../python-modules/pypoint/default.nix          | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+Diff: https://github.com/lextudio/pysnmp/compare/refs/tags/v6.2.5...6.2.6
 
-diff --git a/pkgs/development/python-modules/pypoint/default.nix b/pkgs/development/python-modules/pypoint/default.nix
-index e0e5aab54350..d7062da6c80b 100644
---- a/pkgs/development/python-modules/pypoint/default.nix
-+++ b/pkgs/development/python-modules/pypoint/default.nix
-@@ -2,26 +2,25 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  authlib,
--  httpx,
-+  setuptools,
-+  aiohttp,
- }:
+Changelog: https://github.com/lextudio/pysnmp/blob/refs/tags/v6.2.6/CHANGES.rst
+---
+ pkgs/development/python-modules/pysnmp/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pysnmp/default.nix b/pkgs/development/python-modules/pysnmp/default.nix
+index 3fa3a1dfe700..540d1fbff830 100644
+--- a/pkgs/development/python-modules/pysnmp/default.nix
++++ b/pkgs/development/python-modules/pysnmp/default.nix
+@@ -18,14 +18,14 @@
  
  buildPythonPackage rec {
-   pname = "pypoint";
--  version = "2.3.2";
--  format = "setuptools";
-+  version = "3.0.0";
-+  pyproject = true;
+   pname = "pysnmp";
+-  version = "6.2.5";
++  version = "6.2.6";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "fredrike";
-     repo = "pypoint";
-     rev = "v${version}";
--    hash = "sha256-tQ5rQs6ECn9O9dVXKWhmy9BBpOzgqSmwpmbIRbJn2CQ=";
-+    hash = "sha256-Ri+vf/vnjQQ+9eZ1Gzt+v68FAxVGt0IY9S3SpeVem3A=";
+     owner = "lextudio";
+     repo = "pysnmp";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-EGMUTUN95wykU756GJSiXwr8Hi3kyaLPfqhuDgvhbBE=";
++    hash = "sha256-+FfXvsfn8XzliaGUKZlzqbozoo6vDxUkgC87JOoVasY=";
    };
  
--  propagatedBuildInputs = [
--    authlib
--    httpx
--  ];
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ aiohttp ];
- 
-   # upstream has no tests
-   doCheck = false;
+   pythonRemoveDeps = [ "pytest-cov" ];
+@@ -67,7 +67,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python SNMP library";
+     homepage = "https://github.com/lextudio/pysnmp";
+-    changelog = "https://github.com/lextudio/pysnmp/blob/${src.rev}/CHANGES.txt";
++    changelog = "https://github.com/lextudio/pysnmp/blob/${src.rev}/CHANGES.rst";
+     license = licenses.bsd2;
+     maintainers = with maintainers; [ hexa ];
+   };

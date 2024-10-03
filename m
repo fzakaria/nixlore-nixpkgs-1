@@ -1,27 +1,17 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "jwillikers" <jwillikers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] local-ai: 2.20.1 -> 2.21.1
-Date: Thu, 03 Oct 2024 19:24:28 +0000
-Message-ID: <346080.rc1786743228@nixpkgs.nixlore.dev>
-In-Reply-To: <346080.rc1785832556@nixpkgs.nixlore.dev>
-References: <346080@nixpkgs.nixlore.dev> <346080.rc1785832556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wlink: init at 0.0.9
+Date: Thu, 03 Oct 2024 19:35:34 +0000
+Message-ID: <346178.c2392184122@nixpkgs.nixlore.dev>
+In-Reply-To: <346178@nixpkgs.nixlore.dev>
+References: <346178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346080#discussion_r1786743228
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346178#issuecomment-2392184122
+X-GitHub-Login: jwillikers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lo/local-ai/package.nix b/pkgs/by-name/lo/local-ai/package.nix
-> @@ -147,8 +147,8 @@ let
-> [...]
->            owner = "ggerganov";
->            repo = "llama.cpp";
-> -          rev = "fc54ef0d1c138133a01933296d50a36a1ab64735";
-> -          hash = "sha256-o87EhrA2Oa98pwyb6GSUgwERY0/GWJiX7kvlxDv4zb4=";
-> +          rev = "70392f1f81470607ba3afef04aa56c9f65587664";
-> +          hash = "sha256-PgdH3Q4lM45a7aLeN/19i0Ld4NuTfzh/caYOSdooFao=";
->            fetchSubmodules = true;
->          };
+> Could you squash the fixups into the commit that adds the package? Just be careful not to rebase past commits, it tends to cause a mass ping that will require creating a new PR. If you're unsure, it could be helpful to draft the PR first - it will mitigate a mass ping despite an erroneous rebase.
 
-The coupling between local-ai and llama.cpp is on C++ level. I think it is simpler to maintain the packe with the upstream used llama.cpp version.
+No problem, I thought that might be preferred.

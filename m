@@ -1,17 +1,15 @@
-From: "berquist" <berquist@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.array-api-compat: 1.8 -> 1.9
-Date: Thu, 03 Oct 2024 15:26:42 +0000
-Message-ID: <346188.r2345953341@nixpkgs.nixlore.dev>
-In-Reply-To: <346188@nixpkgs.nixlore.dev>
-References: <346188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wire-desktop: do not force wayland platform in gappsWrapperArgs
+Date: Thu, 03 Oct 2024 15:27:12 +0000
+Message-ID: <346189.c2391713389@nixpkgs.nixlore.dev>
+In-Reply-To: <346189@nixpkgs.nixlore.dev>
+References: <346189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346188#pullrequestreview-2345953341
-X-GitHub-Login: berquist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346189#issuecomment-2391713389
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: berquist <berquist@users.noreply.github.com>
+CC @jtojnar, as it could be a gapps issue (hopefully not)

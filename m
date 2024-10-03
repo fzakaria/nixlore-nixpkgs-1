@@ -1,17 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: hikounomizu @ 1.0.1 on Darwin
-Date: Thu, 03 Oct 2024 00:24:46 +0000
-Message-ID: <343325.c2390255141@nixpkgs.nixlore.dev>
-In-Reply-To: <343325@nixpkgs.nixlore.dev>
-References: <343325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onioncircuits: 0.7 -> 0.8.1
+Date: Thu, 03 Oct 2024 10:13:43 +0000
+Message-ID: <343478.r2345199654@nixpkgs.nixlore.dev>
+In-Reply-To: <343478@nixpkgs.nixlore.dev>
+References: <343478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343325#issuecomment-2390255141
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343478#pullrequestreview-2345199654
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out it won't build in Darwin in any case (at least not in the sandbox) due to calling `inkscape` for icon conversion at build time. I tried running the build using 1.1.
+Approved.
 
-It will likely work in a non-sandboxed Darwin setup.
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

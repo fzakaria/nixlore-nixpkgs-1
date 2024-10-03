@@ -1,27 +1,17 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextpnr: fix version display
-Date: Thu, 03 Oct 2024 16:36:04 +0000
-Message-ID: <346044.rc1786526393@nixpkgs.nixlore.dev>
-In-Reply-To: <346044.rc1786091676@nixpkgs.nixlore.dev>
-References: <346044@nixpkgs.nixlore.dev> <346044.rc1786091676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.nbd: init at 1.20.2
+Date: Thu, 03 Oct 2024 16:40:38 +0000
+Message-ID: <345908.c2391861743@nixpkgs.nixlore.dev>
+In-Reply-To: <345908@nixpkgs.nixlore.dev>
+References: <345908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346044#discussion_r1786526393
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345908#issuecomment-2391861743
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nextpnr/package.nix b/pkgs/by-name/ne/nextpnr/package.nix
-> @@ -47,8 +47,12 @@ stdenv.mkDerivation rec {
-> [...]
->      ++ (lib.optional stdenv.cc.isClang llvmPackages.openmp);
->  
-> -  cmakeFlags =
-> -    [ "-DCURRENT_GIT_VERSION=${lib.substring 0 7 (lib.elemAt srcs 0).rev}"
-> +  cmakeFlags = let
-> +    # the specified version must always start with "nextpnr-", so add it if
-> +    # missing (e.g. if the user overrides with a git hash)
-> +    rev = (lib.elemAt srcs 0).rev;
+There are a few instances of this pattern in the repo, e.g.: https://github.com/NixOS/nixpkgs/blob/5190ddc27dc6a083df998f50abb38557932d80b0/pkgs/games/dwarf-fortress/wrapper/default.nix#L144-L148
 
-This was an artifact from before that name existed. Smart idea to fix, thanks.
+The condition you wrote is exactly the negation of the other one.

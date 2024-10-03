@@ -1,56 +1,51 @@
 From: "ocfox" <i@ocfox.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] electron-cash: 4.3.1 -> 4.4.1
-Date: Thu, 03 Oct 2024 02:36:31 +0000
-Message-ID: <346047.patch.bf10831b0e0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] electron-cash: format
+Date: Thu, 03 Oct 2024 02:36:32 +0000
+Message-ID: <346047.patch.ba58eb9d0205@nixpkgs.nixlore.dev>
 In-Reply-To: <346047@nixpkgs.nixlore.dev>
 References: <346047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346047/commits/bf10831b0e0e9ac4e874cabb2b458deabc0bec7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346047/commits/ba58eb9d0205453ca7e95a2602966bf21de7c9f4
 X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+format with nixfmt-rfc-style
 ---
- pkgs/applications/misc/electron-cash/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ .../applications/misc/electron-cash/default.nix | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/misc/electron-cash/default.nix b/pkgs/applications/misc/electron-cash/default.nix
-index e9854ac3ef94..3d05b5b2b96e 100644
+index 3d05b5b2b96e..a16f6749e60b 100644
 --- a/pkgs/applications/misc/electron-cash/default.nix
 +++ b/pkgs/applications/misc/electron-cash/default.nix
-@@ -3,20 +3,20 @@
+@@ -1,5 +1,12 @@
+-{ lib, stdenv, fetchFromGitHub, python3Packages, wrapQtAppsHook
+-, secp256k1, qtwayland }:
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  python3Packages,
++  wrapQtAppsHook,
++  secp256k1,
++  qtwayland,
++}:
  
  python3Packages.buildPythonApplication rec {
    pname = "electron-cash";
--  version = "4.3.1";
-+  version = "4.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "Electron-Cash";
-     repo = "Electron-Cash";
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-xOyj5XerOwgfvI0qj7+7oshDvd18h5IeZvcJTis8nWo=";
-+    sha256 = "sha256-4cKlDJRFHt+FQ1ycO1Jz/stdhj9omiLu2G2vk7WmsIc=";
+@@ -91,7 +98,11 @@ python3Packages.buildPythonApplication rec {
+     '';
+     homepage = "https://www.electroncash.org/";
+     platforms = platforms.unix;
+-    maintainers = with maintainers; [ lassulus nyanloutre oxalica ];
++    maintainers = with maintainers; [
++      lassulus
++      nyanloutre
++      oxalica
++    ];
+     license = licenses.mit;
    };
- 
-   build-system = with python3Packages; [
-     cython
-   ];
- 
--  propagatedBuildInputs = with python3Packages; [
-+  dependencies = with python3Packages; [
-     # requirements
-     pyaes
-     ecdsa
-@@ -54,9 +54,6 @@ python3Packages.buildPythonApplication rec {
-   buildInputs = [ ] ++ lib.optional stdenv.hostPlatform.isLinux qtwayland;
- 
-   postPatch = ''
--    substituteInPlace contrib/requirements/requirements.txt \
--      --replace "qdarkstyle==2.6.8" "qdarkstyle<3"
--
-     substituteInPlace setup.py \
-       --replace "(share_dir" "(\"share\""
-   '';
+ }

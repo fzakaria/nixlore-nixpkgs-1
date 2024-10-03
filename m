@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] mesonlsp: 4.3.5 -> 4.3.7
-Date: Thu, 03 Oct 2024 01:21:22 +0000
-Message-ID: <346040.patch.398dedbca2c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] mesonlsp: fix aarch64-darwin build, mark as broken on x86_64-darwin
+Date: Thu, 03 Oct 2024 01:21:23 +0000
+Message-ID: <346040.patch.52272d551f3a@nixpkgs.nixlore.dev>
 In-Reply-To: <346040@nixpkgs.nixlore.dev>
 References: <346040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/398dedbca2c8b672e11a8066cd72a6c01fc3be1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/52272d551f3a61a4c9dff2e1af178b987398e555
 X-GitHub-Login: vandrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/me/mesonlsp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/me/mesonlsp/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/me/mesonlsp/package.nix b/pkgs/by-name/me/mesonlsp/package.nix
-index e1e0a3b771c1..494624b142f6 100644
+index 494624b142f6..bd8c30791060 100644
 --- a/pkgs/by-name/me/mesonlsp/package.nix
 +++ b/pkgs/by-name/me/mesonlsp/package.nix
-@@ -25,13 +25,13 @@
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   stdenv,
++  llvmPackages_19,
+   fetchFromGitHub,
  
- stdenv.mkDerivation (finalAttrs: {
+   gtest,
+@@ -23,7 +24,10 @@
+   testers,
+ }:
+ 
+-stdenv.mkDerivation (finalAttrs: {
++let
++  stdenv' = if stdenv.hostPlatform.isDarwin then llvmPackages_19.stdenv else stdenv;
++in
++stdenv'.mkDerivation (finalAttrs: {
    pname = "mesonlsp";
--  version = "4.3.5";
-+  version = "4.3.7";
+   version = "4.3.7";
  
-   src = fetchFromGitHub {
-     owner = "JCWasmx86";
-     repo = "mesonlsp";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-E2XKnvARq45AjAc0iBVyb2ssNyJOUye4MWOofZV2ahs=";
-+    hash = "sha256-QhZv4PTcf1jzSOcp1+bPZWf5COugCIMq1zkhc0PJjUQ=";
+@@ -163,5 +167,7 @@ stdenv.mkDerivation (finalAttrs: {
+     mainProgram = "mesonlsp";
+     maintainers = with maintainers; [ paveloom ];
+     platforms = platforms.unix;
++    # ../src/liblog/log.cpp:41:7: error: call to 'format' is ambiguous
++    broken = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64;
    };
- 
-   patches = [ ./disable-tests-that-require-network-access.patch ];
+ })

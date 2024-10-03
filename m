@@ -1,39 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] htcondor: 23.10.1 -> 24.1.1
-Date: Thu, 03 Oct 2024 01:21:38 +0000
-Message-ID: <346040.patch.e77749dd3088@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] lib/minver: bump to 2.3.17
+Date: Thu, 03 Oct 2024 01:21:39 +0000
+Message-ID: <346040.patch.885d66ea4280@nixpkgs.nixlore.dev>
 In-Reply-To: <346040@nixpkgs.nixlore.dev>
 References: <346040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/e77749dd308874896671c8059f89452636927b5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/885d66ea428037dedb8dd0b7629149eacbde277a
 X-GitHub-Login: vandrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ht/htcondor/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The first version that supports zstd compression, to create the option
+to eventually switch compression for the binary cache.
 
-diff --git a/pkgs/by-name/ht/htcondor/package.nix b/pkgs/by-name/ht/htcondor/package.nix
-index 9c1742ebc712..60382597b77d 100644
---- a/pkgs/by-name/ht/htcondor/package.nix
-+++ b/pkgs/by-name/ht/htcondor/package.nix
-@@ -20,14 +20,14 @@
+It was released one year ago on 2023-11-03 and first shipped in NixOS
+23.11.
+---
+ lib/minver.nix                                    | 2 +-
+ nixos/doc/manual/release-notes/rl-2411.section.md | 2 ++
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/lib/minver.nix b/lib/minver.nix
+index 507d45bba4dc..cb9c6ee3156f 100644
+--- a/lib/minver.nix
++++ b/lib/minver.nix
+@@ -1,2 +1,2 @@
+ # Expose the minimum required version for evaluating Nixpkgs
+-"2.3"
++"2.3.17"
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 5cf2a029076e..c2bf1e88ee5a 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -201,6 +201,8 @@
  
- stdenv.mkDerivation rec {
-   pname = "htcondor";
--  version = "23.10.1";
-+  version = "24.1.1";
+ ## Backward Incompatibilities {#sec-release-24.11-incompatibilities}
  
-   src = fetchFromGitHub {
-     owner = "htcondor";
-     repo = "htcondor";
++- Nixpkgs now requires Nix 2.3.17 or newer to allow for zstd compressed binary artifacts.
++
+ - The `sound` options have been removed or renamed, as they had a lot of unintended side effects. See [below](#sec-release-24.11-migration-sound) for details.
  
-     rev = "v${version}";
--    hash = "sha256-5gxylfqG87dUEQT3e3vNgtTqWk0QTgWXwAdEAiIuc/E=";
-+    hash = "sha256-k3GXaBSeRl6GJDm5+NRkV0E18RDUBYuoy2/u3ENsEyM=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+ - The nvidia driver no longer defaults to the proprietary driver starting with version 560. You will need to manually set `hardware.nvidia.open` to select the proprietary or open driver.

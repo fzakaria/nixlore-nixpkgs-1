@@ -1,48 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Atemu" <git@atemu.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] python312Packages.millheater: refactor
-Date: Thu, 03 Oct 2024 01:22:03 +0000
-Message-ID: <346040.patch.76d237076025@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] buildFHSEnv: use LOCALE_ARCHIVE from environment if present
+Date: Thu, 03 Oct 2024 01:22:04 +0000
+Message-ID: <346040.patch.ed2256152455@nixpkgs.nixlore.dev>
 In-Reply-To: <346040@nixpkgs.nixlore.dev>
 References: <346040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/76d237076025ad5e9270ca45635e0c457df73bca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/ed2256152455a5b2f82dc974733a4c05e31dc18f
 X-GitHub-Login: vandrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/millheater/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+If the environment provides the variable (as NixOS does when the i18n option is
+set), keep it rather than overriding unconditionally.
 
-diff --git a/pkgs/development/python-modules/millheater/default.nix b/pkgs/development/python-modules/millheater/default.nix
-index a63e3751996c..7aedc6cd2155 100644
---- a/pkgs/development/python-modules/millheater/default.nix
-+++ b/pkgs/development/python-modules/millheater/default.nix
-@@ -5,12 +5,13 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   pythonOlder,
-+  setuptools,
- }:
+Fixes https://github.com/NixOS/nixpkgs/issues/354887
+---
+ pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix b/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix
+index 291af512a411..dc8ee68e8783 100644
+--- a/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix
++++ b/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix
+@@ -87,7 +87,7 @@ let
+     destination = "/etc/profile";
+     text = ''
+       export PS1='${name}-fhsenv:\u@\h:\w\$ '
+-      export LOCALE_ARCHIVE='/usr/lib/locale/locale-archive'
++      export LOCALE_ARCHIVE="''${LOCALE_ARCHIVE:-/usr/lib/locale/locale-archive}"
+       export PATH="/run/wrappers/bin:/usr/bin:/usr/sbin:$PATH"
+       export TZDIR='/etc/zoneinfo'
  
- buildPythonPackage rec {
-   pname = "millheater";
-   version = "0.12.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.10";
- 
-@@ -21,7 +22,9 @@ buildPythonPackage rec {
-     hash = "sha256-8PrTypJuWNuFz1NZLuyqOpWFsN5OLshj7S10YgcGusQ=";
-   };
- 
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     aiohttp
-     async-timeout
-   ];

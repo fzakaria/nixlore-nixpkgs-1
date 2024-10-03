@@ -1,95 +1,63 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] libxo: init at 1.7.5
-Date: Thu, 03 Oct 2024 01:52:33 +0000
-Message-ID: <346043.patch.8a0d88440586@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] makeStaticDarwin: drop darwin-portable-libSystem-hook
+Date: Thu, 03 Oct 2024 01:52:34 +0000
+Message-ID: <346043.patch.66fcbb94e7af@nixpkgs.nixlore.dev>
 In-Reply-To: <346043@nixpkgs.nixlore.dev>
 References: <346043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043/commits/8a0d8844058659ee01071edb4ed231e6321b882f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043/commits/66fcbb94e7af111946c50e9778fe01ef423df87f
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+`${stdenv.cc.libc}/lib/libSystem.B.dylib` does not exist and not existed
+for as long as I have used nixpkgs. Since `/usr/lib/libSystem.B.dylib`
+is already linked via text-based stubs, continue relying on those.
 ---
- pkgs/by-name/li/libxo/package.nix | 70 +++++++++++++++++++++++++++++++
- 1 file changed, 70 insertions(+)
- create mode 100644 pkgs/by-name/li/libxo/package.nix
+ pkgs/stdenv/adapters.nix                 | 11 +----------
+ pkgs/stdenv/darwin/portable-libsystem.sh | 12 ------------
+ 2 files changed, 1 insertion(+), 22 deletions(-)
+ delete mode 100644 pkgs/stdenv/darwin/portable-libsystem.sh
 
-diff --git a/pkgs/by-name/li/libxo/package.nix b/pkgs/by-name/li/libxo/package.nix
-new file mode 100644
-index 000000000000..8e20b8edc7b1
---- /dev/null
-+++ b/pkgs/by-name/li/libxo/package.nix
-@@ -0,0 +1,70 @@
-+{
-+  lib,
-+  autoreconfHook,
-+  bash,
-+  libtool,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  perl,
-+  stdenv,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "libxo";
-+  version = "1.7.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "Juniper";
-+    repo = "libxo";
-+    rev = finalAttrs.version;
-+    hash = "sha256-ElSxegY2ejw7IuIMznfVpl29Wyvpx9k1BdXregzYsoQ=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace configure.ac \
-+      --replace-fail LIBTOOL=glibtool 'LIBTOOL=${lib.getExe libtool}'
-+
-+    # Remove impurities
-+    substituteInPlace libxo/Makefile.am \
-+      --replace-fail '-L/opt/local/lib' ""
-+  '';
-+
-+  outputs = [
-+    "bin"
-+    "out"
-+    "dev"
-+    "man"
-+  ];
-+
-+  configureFlags = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # libxo misdetects malloc and realloc when cross-compiling on Darwin
-+    "ac_cv_func_malloc_0_nonnull=yes"
-+    "ac_cv_func_realloc_0_nonnull=yes"
-+  ];
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ autoreconfHook ];
-+  buildInputs = [
-+    autoreconfHook
-+    # For patchShebangs in postInstall
-+    bash
-+    perl
-+  ];
-+
-+  postInstall = ''
-+    moveToOutput "bin/libxo-config" "$dev"
-+    patchShebangs --host "$out/bin"
-+  '';
-+
-+  __structuredAttrs = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Library to generate text, XML, JSON, and HTML";
-+    license = lib.licenses.bsd2;
-+    maintainers = [ lib.maintainers.reckenrode ];
-+    platforms = lib.platforms.unix;
-+  };
-+})
+diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+index 45d87a6d1f83..fab385c9a50c 100644
+--- a/pkgs/stdenv/adapters.nix
++++ b/pkgs/stdenv/adapters.nix
+@@ -141,16 +141,7 @@ rec {
+     (mkDerivationSuper args).overrideAttrs (prevAttrs: {
+       NIX_CFLAGS_LINK = toString (prevAttrs.NIX_CFLAGS_LINK or "")
+         + lib.optionalString (stdenv.cc.isGNU or false) " -static-libgcc";
+-      nativeBuildInputs = (prevAttrs.nativeBuildInputs or [])
+-        ++ lib.optionals stdenv.hasCC [
+-          (pkgs.buildPackages.makeSetupHook {
+-            name = "darwin-portable-libSystem-hook";
+-            substitutions = {
+-              libsystem = "${stdenv.cc.libc}/lib/libSystem.B.dylib";
+-              targetPrefix = stdenv.cc.bintools.targetPrefix;
+-            };
+-          } ./darwin/portable-libsystem.sh)
+-        ];
++      nativeBuildInputs = (prevAttrs.nativeBuildInputs or []);
+     }));
+   });
+ 
+diff --git a/pkgs/stdenv/darwin/portable-libsystem.sh b/pkgs/stdenv/darwin/portable-libsystem.sh
+deleted file mode 100644
+index 7608c0a0de26..000000000000
+--- a/pkgs/stdenv/darwin/portable-libsystem.sh
++++ /dev/null
+@@ -1,12 +0,0 @@
+-# Make /nix/store/...-libSystem “portable” for static built binaries.
+-# This just rewrites everything in $1/bin to use the
+-# /usr/lib/libSystem.B.dylib that is provided on every macOS system.
+-
+-fixupOutputHooks+=('fixLibsystemRefs $prefix')
+-
+-fixLibsystemRefs() {
+-  if [ -d "$1/bin" ]; then
+-      find "$1/bin" -type f -exec \
+-        @targetPrefix@install_name_tool -change @libsystem@ /usr/lib/libSystem.B.dylib {} \;
+-  fi
+-}

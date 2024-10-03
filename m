@@ -1,61 +1,58 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] python3: fix stdenv bootstrap on x86_64-darwin
-Date: Thu, 03 Oct 2024 01:52:39 +0000
-Message-ID: <346043.patch.092b50a92c5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] darwin.CF: remove and replace with stubs
+Date: Thu, 03 Oct 2024 01:52:40 +0000
+Message-ID: <346043.patch.7a8e3bf86ead@nixpkgs.nixlore.dev>
 In-Reply-To: <346043@nixpkgs.nixlore.dev>
 References: <346043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043/commits/092b50a92c5b63dde16b057a9da89c53729ee3c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043/commits/7a8e3bf86ead6bfd880cb3c24a49476aafa06d1c
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bootstrap tools linker sometimes crashes when trying to link the
-sqlite3 tests, which causes the bootstrap Python not to have the sqlite3
-module. This causes the freezegun module to fail to build later in the
-bootstrap. Using the 11.0 SDK fixes the problem.
-
-Upstream Python supports building with a newer SDK and back-deploying,
-so this change should not negatively affect users on pre-11.0 releases.
 ---
- pkgs/development/interpreters/python/cpython/default.nix | 4 ++++
- pkgs/stdenv/darwin/default.nix                           | 2 ++
- 2 files changed, 6 insertions(+)
+ pkgs/top-level/darwin-packages.nix | 22 +---------------------
+ 1 file changed, 1 insertion(+), 21 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index 89ffae4b3d18..b381243ff5bb 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -25,6 +25,7 @@
+diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
+index dc36e41c7673..d354d162f3cf 100644
+--- a/pkgs/top-level/darwin-packages.nix
++++ b/pkgs/top-level/darwin-packages.nix
+@@ -68,6 +68,7 @@ makeScopeWithSplicing' {
+   stubs = {
+     inherit apple_sdk apple_sdk_10_12 apple_sdk_11_0 apple_sdk_12_3;
+   } // lib.genAttrs [
++    "CF"
+   ] (mkStub apple_sdk.version);
+ in
  
- # platform-specific dependencies
- , bash
-+, apple-sdk_11
- , darwin
- , windows
+@@ -199,27 +200,6 @@ impure-cmds // appleSourcePackages // stubs // {
+     inherit (apple_sdk) darwin-stubs;
+   };
  
-@@ -177,6 +178,9 @@ let
-     bluez
-   ] ++ optionals enableFramework [
-     darwin.apple_sdk.frameworks.Cocoa
-+  ] ++ optionals stdenv.hostPlatform.isDarwin [
-+    # Work around for ld64 crashes on x86_64-darwin. Remove once 11.0 becomes the default.
-+    apple-sdk_11
-   ] ++ optionals stdenv.hostPlatform.isMinGW [
-     windows.dlfcn
-     windows.mingw_w64_pthreads
-diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-index 1ae60ab4d821..cee3f98e9031 100644
---- a/pkgs/stdenv/darwin/default.nix
-+++ b/pkgs/stdenv/darwin/default.nix
-@@ -648,6 +648,8 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
-           self = self.python3-bootstrap;
-           pythonAttr = "python3-bootstrap";
-           enableLTO = false;
-+          # Workaround for ld64 crashes on x86_64-darwin. Remove after 11.0 is made the default.
-+          inherit (prevStage) apple-sdk_11;
-         };
- 
-         scons = super.scons.override { python3Packages = self.python3.pkgs; };
+-  # TODO: Remove the CF hook if a solution to the crashes is not found.
+-  CF =
+-    # CF used to refer to the open source version of CoreFoundation from the Swift
+-    # project. As of macOS 14, the rpath-based approach allowing packages to choose
+-    # which version to use no longer seems to work reliably. Sometimes they works,
+-    # but sometimes they crash with the error (in the system crash logs):
+-    # CF objects must have a non-zero isa.
+-    # See https://developer.apple.com/forums/thread/739355 for more on that error.
+-    #
+-    # In this branch, we only have a single "CoreFoundation" to choose from.
+-    # To be compatible with the existing convention, we define
+-    # CoreFoundation with the setup hook, and CF as the same package but
+-    # with the setup hook removed.
+-    #
+-    # This may seem unimportant, but without it packages (e.g., bacula) will
+-    # fail with linker errors referring ___CFConstantStringClassReference.
+-    # It's not clear to me why some packages need this extra setup.
+-    lib.overrideDerivation apple_sdk.frameworks.CoreFoundation (drv: {
+-      setupHook = null;
+-    });
+-
+   xcodeProjectCheckHook = pkgs.makeSetupHook {
+     name = "xcode-project-check-hook";
+     propagatedBuildInputs = [ pkgs.pkgsBuildHost.openssl ];

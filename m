@@ -1,35 +1,19 @@
-From: "ninelore" <ninelore@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGraalvm: move files in $out to $out/share
-Date: Thu, 03 Oct 2024 15:05:15 +0000
-Message-ID: <346174.c2391661257@nixpkgs.nixlore.dev>
-In-Reply-To: <346174@nixpkgs.nixlore.dev>
-References: <346174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nzbhydra2: 7.6.0 -> 7.7.0
+Date: Thu, 03 Oct 2024 15:06:00 +0000
+Message-ID: <346173.r2345902530@nixpkgs.nixlore.dev>
+In-Reply-To: <346173@nixpkgs.nixlore.dev>
+References: <346173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346174#issuecomment-2391661257
-X-GitHub-Login: ninelore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346173#pullrequestreview-2345902530
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 346174` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  17 packages built:
+Tests succeed also
 
-- babashka
-- babashka-unwrapped
-- bbin
-- certificate-ripper
-- clj-kondo
-- cljfmt
-- clojure-lsp
-- cq
-- dapl-native
-- dbqn-native
-- graalvm-ce
-- jet
-- neil
-- scala-update
-- vscode-extensions.betterthantomorrow.calva
-- yamlscript
-- zprint
+Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>

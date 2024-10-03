@@ -1,8 +1,8 @@
 From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: cargo-tauri package can not be used to build appimages for tauri apps
-Date: Thu, 03 Oct 2024 18:29:17 +0000
-Message-ID: <295720.closed.1727980157@nixpkgs.nixlore.dev>
+Date: Thu, 03 Oct 2024 18:33:36 +0000
+Message-ID: <295720.reopened.1727980416@nixpkgs.nixlore.dev>
 In-Reply-To: <295720@nixpkgs.nixlore.dev>
 References: <295720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.

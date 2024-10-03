@@ -1,45 +1,60 @@
-From: "Lagoja" <Lagoja@users.noreply.github.com>
+From: "John Lago" <750845+Lagoja@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] devbox: 0.13.0 -> 0.13.3
-Date: Thu, 03 Oct 2024 21:59:58 +0000
-Message-ID: <346260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] devbox: 0.13.0 -> 0.13.3
+Date: Thu, 03 Oct 2024 21:59:59 +0000
+Message-ID: <346260.patch.a06f70b1f5f8@nixpkgs.nixlore.dev>
+In-Reply-To: <346260@nixpkgs.nixlore.dev>
+References: <346260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346260/commits/a06f70b1f5f83150691a2a184a228e81e9d3ebe3
 X-GitHub-Login: Lagoja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/devbox/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346260
-base-commit: 1da7ac610102b060ccc180259be2ca302f2748de
+diff --git a/pkgs/development/tools/devbox/default.nix b/pkgs/development/tools/devbox/default.nix
+index de3625a17b15..6615bcb71a50 100644
+--- a/pkgs/development/tools/devbox/default.nix
++++ b/pkgs/development/tools/devbox/default.nix
+@@ -2,16 +2,17 @@
+ , fetchFromGitHub
+ , installShellFiles
+ , lib
++, stdenv
+ }:
+ buildGoModule rec {
+   pname = "devbox";
+-  version = "0.13.0";
++  version = "0.13.3";
+ 
+   src = fetchFromGitHub {
+     owner = "jetpack-io";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-gTJotzg7ot9C7NVDiauVJHpkSXBwaK7arjtnwUGFqgE=";
++    hash = "sha256-A1dl5bQ7+Qe+MxzplQ2duGqWwgZYHd6M2MQUPPFlx14=";
+   };
+ 
+   ldflags = [
+@@ -20,6 +21,8 @@ buildGoModule rec {
+     "-X go.jetpack.io/devbox/internal/build.Version=${version}"
+   ];
+ 
++  subPackages = [ "cmd/devbox" ];
++
+   # integration tests want file system access
+   doCheck = false;
+ 
+@@ -27,7 +30,7 @@ buildGoModule rec {
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+-  postInstall = ''
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+     installShellCompletion --cmd devbox \
+       --bash <($out/bin/devbox completion bash) \
+       --fish <($out/bin/devbox completion fish) \

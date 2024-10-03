@@ -1,17 +1,27 @@
-From: "adminy" <adminy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ags (unstable): systemtray service not working (missing packages)
-Date: Thu, 03 Oct 2024 18:34:42 +0000
-Message-ID: <306446.c2392071521@nixpkgs.nixlore.dev>
-In-Reply-To: <306446@nixpkgs.nixlore.dev>
-References: <306446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tailscale-derper: init
+Date: Thu, 03 Oct 2024 20:03:19 +0000
+Message-ID: <306533.rc1786781921@nixpkgs.nixlore.dev>
+In-Reply-To: <306533.rc1784603462@nixpkgs.nixlore.dev>
+References: <306533@nixpkgs.nixlore.dev> <306533.rc1784603462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306446#issuecomment-2392071521
-X-GitHub-Login: adminy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306533#discussion_r1786781921
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-overlay overwriting works with flakes, that's what I used to use on my system of flakes.
+> diff --git a/nixos/modules/services/networking/tailscale-derper.nix b/nixos/modules/services/networking/tailscale-derper.nix
+> @@ -0,0 +1,130 @@
+> [...]
+> +  };
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    networking.firewall = lib.mkIf cfg.openFirewall {
+> +      allowedTCPPorts = [ 80 ];
+> +      allowedUDPPorts = [
+> +        443
+> +        cfg.port
 
-I'd say v2 is quite stable, I'd use that instead. the only catch is that there aren't going to be as many examples out there.
+actually port 443/udp is not required.

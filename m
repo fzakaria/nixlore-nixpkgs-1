@@ -1,17 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "vandrw" <vandrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jbigkit: add Archlinux patches, build shared object, set broken on Darwin
-Date: Thu, 03 Oct 2024 10:37:04 +0000
-Message-ID: <345659.c2391079629@nixpkgs.nixlore.dev>
-In-Reply-To: <345659@nixpkgs.nixlore.dev>
-References: <345659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] hexpatch: init at 1.9.3
+Date: Thu, 03 Oct 2024 10:38:21 +0000
+Message-ID: <346040.c2391081985@nixpkgs.nixlore.dev>
+In-Reply-To: <346040@nixpkgs.nixlore.dev>
+References: <346040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345659#issuecomment-2391079629
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040#issuecomment-2391081985
+X-GitHub-Login: vandrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don’t want to block security fixes, but I would be sad to see diffoscope break on Darwin as it is very useful. It should be possible to apply the other patches without the shared library one, right? I would much prefer that for now if you don’t feel like incorporating a couple‐line platform conditional for the shared library target.
+Hi @AndersonTorres. Thanks a lot for reviewing this! I've implemented your suggestions, and I made a new commit. Please let me know if anything else needs adjustment now.
 
-Anyway if this is merged I’ll probably just fix it myself later but I’m trying to focus on making sure the Darwin SDK rework makes the next `staging` cycle right now.
+Regarding hexpatch, it requires [MSVC](https://visualstudio.microsoft.com/visual-cpp-build-tools/) on Windows, and [Xcode Command Line Tools](https://developer.apple.com/) on macOS. I used LLVM in this case, but is there another way to call these specifically? I think it could potentially improve build time on these platforms, but I was not sure.

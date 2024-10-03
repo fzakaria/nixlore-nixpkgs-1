@@ -1,77 +1,20 @@
-From: "amesgen" <amesgen@amesgen.de>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustls-ffi: remove superseded non-by-name version
-Date: Thu, 03 Oct 2024 23:03:03 +0000
-Message-ID: <346271.patch.7c2ece28c87c@nixpkgs.nixlore.dev>
-In-Reply-To: <346271@nixpkgs.nixlore.dev>
-References: <346271@nixpkgs.nixlore.dev>
+Subject: use rfc42 for nginx virtualhosts
+Date: Thu, 03 Oct 2024 23:07:10 +0000
+Message-ID: <346272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346271/commits/7c2ece28c87c3f1c8ca2c8536a6ea53d49eb2f43
-X-GitHub-Login: amesgen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346272
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/rustls-ffi/default.nix          | 52 -------------------
- 1 file changed, 52 deletions(-)
- delete mode 100644 pkgs/development/libraries/rustls-ffi/default.nix
+## Issue description
 
-diff --git a/pkgs/development/libraries/rustls-ffi/default.nix b/pkgs/development/libraries/rustls-ffi/default.nix
-deleted file mode 100644
-index 92dffbc2682f..000000000000
---- a/pkgs/development/libraries/rustls-ffi/default.nix
-+++ /dev/null
-@@ -1,52 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  rustPlatform,
--  Security,
--  apacheHttpd,
--}:
--
--rustPlatform.buildRustPackage rec {
--  pname = "rustls-ffi";
--  version = "0.10.0";
--
--  src = fetchFromGitHub {
--    owner = "rustls";
--    repo = pname;
--    rev = "v${version}";
--    hash = "sha256-IDIWN5g1aaE6SDdXSm4WYK6n+BpuypPYQITuDj1WJEc=";
--  };
--
--  propagatedBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ Security ];
--
--  cargoLock.lockFile = ./Cargo.lock;
--  postPatch = ''
--    cp ${./Cargo.lock} Cargo.lock
--  '';
--
--  installPhase = ''
--    runHook preInstall
--
--    make install DESTDIR=${placeholder "out"}
--
--    runHook postInstall
--  '';
--
--  passthru.tests = {
--    apacheHttpd = apacheHttpd.override { modTlsSupport = true; };
--    # Currently broken notably because of https://github.com/curl/curl/issues/13248
--    # curl = curl.override { opensslSupport = false; rustlsSupport = true; };
--  };
--
--  meta = with lib; {
--    description = "C-to-rustls bindings";
--    homepage = "https://github.com/rustls/rustls-ffi/";
--    license = with lib.licenses; [
--      mit
--      asl20
--      isc
--    ];
--    maintainers = [ maintainers.lesuisse ];
--  };
--}
+I've had to get into nginx setup for a personal website, past the copy/paste nixos wiki thing. 
+1. A first comment  is that the nginx checks (apparently `nginx -t`) is run as part of a PreExec step of the systemd unit. I wonder if it oculd be made a checkInstallPhase ? (naive question maybe). Asking because I find issues after deploying my server and I would rather find them earlier during the build
+2. The submodule for virtualhost doesn't use rfc42 ("freeform" settings) so for instance `proxy_pass` becomes `proxyPass` in nixpkgs. I like the one-to-one mapping allowed by freeform settings so I wanted to propose that conversion. It makes nixpkgs less intimidating and you can grep `proxy_pass` in nixpkgs with less prior knowledge about it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/346272

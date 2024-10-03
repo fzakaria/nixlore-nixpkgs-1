@@ -1,58 +1,38 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] hickory-dns: 0.25.0-alpha.2 -> 0.25.0-alpha.3
-Date: Thu, 03 Oct 2024 01:21:21 +0000
-Message-ID: <346040.patch.5070c651ab1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] mesonlsp: 4.3.5 -> 4.3.7
+Date: Thu, 03 Oct 2024 01:21:22 +0000
+Message-ID: <346040.patch.398dedbca2c8@nixpkgs.nixlore.dev>
 In-Reply-To: <346040@nixpkgs.nixlore.dev>
 References: <346040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/5070c651ab1f1340a21bf16418598d10af6ac401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/398dedbca2c8b672e11a8066cd72a6c01fc3be1f
 X-GitHub-Login: vandrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/hickory-dns/hickory-dns/releases/tag/v0.25.0-alpha.3
 ---
- pkgs/by-name/hi/hickory-dns/package.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ pkgs/by-name/me/mesonlsp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/hi/hickory-dns/package.nix b/pkgs/by-name/hi/hickory-dns/package.nix
-index 3c53faa42521..34b93bd83798 100644
---- a/pkgs/by-name/hi/hickory-dns/package.nix
-+++ b/pkgs/by-name/hi/hickory-dns/package.nix
-@@ -9,16 +9,16 @@
+diff --git a/pkgs/by-name/me/mesonlsp/package.nix b/pkgs/by-name/me/mesonlsp/package.nix
+index e1e0a3b771c1..494624b142f6 100644
+--- a/pkgs/by-name/me/mesonlsp/package.nix
++++ b/pkgs/by-name/me/mesonlsp/package.nix
+@@ -25,13 +25,13 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "hickory-dns";
--  version = "0.25.0-alpha.2";
-+  version = "0.25.0-alpha.3";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mesonlsp";
+-  version = "4.3.5";
++  version = "4.3.7";
  
    src = fetchFromGitHub {
-     owner = "hickory-dns";
-     repo = "hickory-dns";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-bEVApMM6/I3nF1lyRhd+7YtZuSAwiozRkMorRLhLOBY=";
-+    hash = "sha256-P9H21X/lZ8U/yfCL/rCuP9A1wnL7UuTcX7GlCuwo5ZQ=";
+     owner = "JCWasmx86";
+     repo = "mesonlsp";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-E2XKnvARq45AjAc0iBVyb2ssNyJOUye4MWOofZV2ahs=";
++    hash = "sha256-QhZv4PTcf1jzSOcp1+bPZWf5COugCIMq1zkhc0PJjUQ=";
    };
  
--  cargoHash = "sha256-Rq4l1iV70nlhBaJ02hc+dmNZ/Q7qrHoF0Kp0MTmu22A=";
-+  cargoHash = "sha256-3hiMBwr6XT4M7J5KeH9bfGYMjZqOmYDda2Iml2emYMY=";
- 
-   buildInputs = [ openssl ];
-   nativeBuildInputs = [ pkg-config ];
-@@ -26,7 +26,13 @@ rustPlatform.buildRustPackage rec {
-   # tests expect internet connectivity to query real nameservers like 8.8.8.8
-   doCheck = false;
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru.updateScript = nix-update-script {
-+    # remove when 0.25.0 is released
-+    extraArgs = [
-+      "--version"
-+      "unstable"
-+    ];
-+  };
- 
-   meta = {
-     description = "Rust based DNS client, server, and resolver";
+   patches = [ ./disable-tests-that-require-network-access.patch ];

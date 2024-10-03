@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] python312Packages.mypy-boto3-batch: 1.35.53 -> 1.35.57
-Date: Thu, 03 Oct 2024 01:20:41 +0000
-Message-ID: <346040.patch.f3ba341fb816@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] python312Packages.mypy-boto3-chime-sdk-media-pipelines: 1.35.0 -> 1.35.57
+Date: Thu, 03 Oct 2024 01:20:42 +0000
+Message-ID: <346040.patch.26e23e2828cf@nixpkgs.nixlore.dev>
 In-Reply-To: <346040@nixpkgs.nixlore.dev>
 References: <346040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/f3ba341fb8168f93c17da55e6bb3bf294ee88558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/26e23e2828cf59bad47ae1711b6ee1c385f3f24b
 X-GitHub-Login: vandrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index d7444e68c458..c6fc93aed8a9 100644
+index c6fc93aed8a9..07cbf27d1650 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -166,8 +166,8 @@ rec {
-       "sha256-8IRkY4sMGkj2ZxZBM4n/7clzQHwuon8wmXIOAGa4nEI=";
+@@ -194,8 +194,8 @@ rec {
+       "sha256-BAHAhOT7WanSavOe4iNVeJ0I4+QW2Ymn6C915sTQbwU=";
  
-   mypy-boto3-batch =
--    buildMypyBoto3Package "batch" "1.35.53"
--      "sha256-1qJvWSYN94rV8xiIOoGO5FVKl2Q1hcLfooOfMYEp5M0=";
-+    buildMypyBoto3Package "batch" "1.35.57"
-+      "sha256-1tWJD780ioswhtdCB1ETlRwEVExCJbwjtLcDg1x/HG0=";
+   mypy-boto3-chime-sdk-media-pipelines =
+-    buildMypyBoto3Package "chime-sdk-media-pipelines" "1.35.0"
+-      "sha256-eXgK8DJugHC1r9qPVK5ajdr/ppDnfxBHxB0tSld0icw=";
++    buildMypyBoto3Package "chime-sdk-media-pipelines" "1.35.57"
++      "sha256-VmHywaRFz8GJW/wde6ULj6iDfMH8+qDcoH6FamN77Dg=";
  
-   mypy-boto3-billingconductor =
-     buildMypyBoto3Package "billingconductor" "1.35.0"
+   mypy-boto3-chime-sdk-meetings =
+     buildMypyBoto3Package "chime-sdk-meetings" "1.35.0"

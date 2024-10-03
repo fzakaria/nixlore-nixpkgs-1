@@ -1,12 +1,12 @@
 From: "ForgottenBeast" <ForgottenBeast@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vanguards: init at 0.3.1
-Date: Thu, 03 Oct 2024 09:10:58 +0000
-Message-ID: <345996.rc1785891899@nixpkgs.nixlore.dev>
-In-Reply-To: <345996.rc1785243095@nixpkgs.nixlore.dev>
-References: <345996@nixpkgs.nixlore.dev> <345996.rc1785243095@nixpkgs.nixlore.dev>
+Date: Thu, 03 Oct 2024 09:14:17 +0000
+Message-ID: <345996.rc1785896166@nixpkgs.nixlore.dev>
+In-Reply-To: <345996.rc1785244742@nixpkgs.nixlore.dev>
+References: <345996@nixpkgs.nixlore.dev> <345996.rc1785244742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345996#discussion_r1785891899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345996#discussion_r1785896166
 X-GitHub-Login: ForgottenBeast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,10 +14,16 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/va/vanguards/package.nix b/pkgs/by-name/va/vanguards/package.nix
 > @@ -0,0 +1,37 @@
-> +{ pkgs }:
-> +let
-> +  vgpkgs = import (pkgs.fetchFromGitHub {
+> [...]
+> +    maintainers = [ "ForgottenBeast" ];
+> +    mainProgram = "vanguards";
+> +    license = "MIT";
+> +    description = ''
+> +      Runs alongside tor and interacts with its control port
+> +      in order to protect and alert against guard node attacks on hidden services'';
+> +  };
+> +  doCheck = false;
 
-Issues with ipaddress that made me use an older nixpkgs version:
+Because the vanguards test suite tries connecting to the internet making the evaluation fail
 
-"ipadress has been removed because it is no longer required since python 2.7"
+WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.VerifiedHTTPSConnection object at 0x7ffff649add0>: Failed to establish a new connection: [Errno -2] Name or service not known',)': /simple/pytest/

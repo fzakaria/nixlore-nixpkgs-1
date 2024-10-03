@@ -1,43 +1,47 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] python312Packages.cyclopts: 2.9.9 -> 3.0.0
-Date: Thu, 03 Oct 2024 01:20:36 +0000
-Message-ID: <346040.patch.f7ea8a16a239@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] cnspec: 11.28.1 -> 11.29.0
+Date: Thu, 03 Oct 2024 01:20:37 +0000
+Message-ID: <346040.patch.05dd05c654de@nixpkgs.nixlore.dev>
 In-Reply-To: <346040@nixpkgs.nixlore.dev>
 References: <346040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/f7ea8a16a23969154dd12fcc65c7e4545e50f390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/05dd05c654de77e2e64960593dba0f81d1372c32
 X-GitHub-Login: vandrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/BrianPugh/cyclopts/compare/refs/tags/v2.9.9...v3.0.0
+Diff: https://github.com/mondoohq/cnspec/compare/refs/tags/v11.28.1...v11.29.0
 
-Changelog: https://github.com/BrianPugh/cyclopts/releases/tag/v3.0.0
+Changelog: https://github.com/mondoohq/cnspec/releases/tag/v11.29.0
 ---
- pkgs/development/python-modules/cyclopts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/cnspec/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cyclopts/default.nix b/pkgs/development/python-modules/cyclopts/default.nix
-index 5948f958438e..703a139ed7ff 100644
---- a/pkgs/development/python-modules/cyclopts/default.nix
-+++ b/pkgs/development/python-modules/cyclopts/default.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/tools/security/cnspec/default.nix b/pkgs/tools/security/cnspec/default.nix
+index 3e86fa2c185e..bc7a23f0cbe0 100644
+--- a/pkgs/tools/security/cnspec/default.nix
++++ b/pkgs/tools/security/cnspec/default.nix
+@@ -6,18 +6,18 @@
  
- buildPythonPackage rec {
-   pname = "cyclopts";
--  version = "2.9.9";
-+  version = "3.0.0";
-   pyproject = true;
+ buildGoModule rec {
+   pname = "cnspec";
+-  version = "11.28.1";
++  version = "11.29.0";
  
-   disabled = pythonOlder "3.8";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     owner = "BrianPugh";
-     repo = "cyclopts";
+   src = fetchFromGitHub {
+     owner = "mondoohq";
+     repo = "cnspec";
      rev = "refs/tags/v${version}";
--    hash = "sha256-gU/oqFrOzA6PQTwwGS9si19F+LIondO3MozNDwPDtgs=";
-+    hash = "sha256-aTFas+3+veky+pyz2T1SytMNGwxlF9dAc3E03PKqvrM=";
+-    hash = "sha256-XbufLkszKqddqBrYrUHzQLUT+kzLaRo60f0D1mRmwRA=";
++    hash = "sha256-a8ihlnJ8fggJpr54GGlNLgWwM6veW5xz4ah5WkFHHh0=";
    };
  
-   build-system = [
+   proxyVendor = true;
+ 
+-  vendorHash = "sha256-0XA3kDOY2PLczv9wlbeXzFe7UDNI5FQo4Q7bV1nsprA=";
++  vendorHash = "sha256-snnEqg41Vi82uoFzJzYg8/P45lp0Y4w1NQ0rG0CD+T0=";
+ 
+   subPackages = [ "apps/cnspec" ];
+ 

@@ -1,28 +1,27 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] darwin: change the SDK pattern, update the SDKs, and update source releases
-Date: Thu, 03 Oct 2024 22:41:12 +0000
-Message-ID: <346043.rc1786913713@nixpkgs.nixlore.dev>
-In-Reply-To: <346043.rc1786276679@nixpkgs.nixlore.dev>
-References: <346043@nixpkgs.nixlore.dev> <346043.rc1786276679@nixpkgs.nixlore.dev>
+Date: Thu, 03 Oct 2024 22:42:38 +0000
+Message-ID: <346043.rc1786914543@nixpkgs.nixlore.dev>
+In-Reply-To: <346043.patch.75bc428cf242@nixpkgs.nixlore.dev>
+References: <346043@nixpkgs.nixlore.dev> <346043.patch.75bc428cf242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043#discussion_r1786913713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043#discussion_r1786914543
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -13940,6 +13940,10 @@ with pkgs;
->      zig = buildPackages.zig_0_12;
->    };
->  
-> +  # A minimal xar is needed to break an infinite recursion between macfuse-stubs and xar.
-> +  # It is also needed to reduce the amount of unnecessary stuff in the Darwin bootstrap.
-> +  xarMinimal = callPackage ../by-name/xa/xar/package.nix { e2fsprogs = null; };
+> diff --git a/pkgs/by-name/xc/xcbuild/package.nix b/pkgs/by-name/xc/xcbuild/package.nix
+> @@ -0,0 +1,123 @@
+> [...]
+> +  };
+> +
+> +  linenoise = fetchFromGitHub {
+> +    owner = "antirez";
+> +    repo = "linenoise";
+> +    rev = "c894b9e59f02203dbe4e2be657572cf88c4230c3";
+> +    sha256 = "sha256-nKxwWuSqr89lvI9Y3QAW5Mo7/iFfMNj/OOQVeA/FWnE=";
+> +  };
 
-bzip2 and xz are already in the Darwin bootstrap. My goal is not to pull e2fsprogs and (eventually) macfuse-stubs into the Darwin bootstrap. I don’t want to risk ld64 doing something weird in the future if it doesn’t have bzip2 or xz support in its libxar.
-
-> By the way, the infinite recursion doesn’t currently exist, right? It might be best to avoid putting speculative explanation in here that will only be true when a reverted PR has been adapted and merged again.
-
-Will the comment be updated when that PR is merged again?
+No idea. I assumed there was a reason for using these specific versions. If someone wants to do that in another PR, that’s fine. I don’t want to spend time breaking things unnecessarily given that the next staging-next cycle is coming soon.

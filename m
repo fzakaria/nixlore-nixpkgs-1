@@ -1,72 +1,47 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "soulis-1256" <soulis-1256@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: 400 error when immich client interacts with immich server.
-Date: Thu, 03 Oct 2024 23:35:43 +0000
-Message-ID: <346275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] systemd-boot: Add support for the default option of loader.conf
+Date: Thu, 03 Oct 2024 23:38:54 +0000
+Message-ID: <346276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346275
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346276
+X-GitHub-Login: soulis-1256
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-This might be the wrong place to submit the report but before annoying upstream immich, I thought I would ask if I had missed some immich shenaningan.
+Addresses [this help request](https://discourse.nixos.org/t/dont-automatically-change-loader-conf-for-systemd-boot/27751). The concept is simple enough. I can't test this easily due to my slow internet connection, so I would appreciate it if someone else did.
 
-(First of all thanks to the people who made nixpkgs+immich possible. immich looks very polished and it might made possible for me to close the google photo account.).
+## Things done
 
-I am running nixos-unstable with  https://github.com/NixOS/nixpkgs/pull/345126 (not sure why, it seemed harmless to cherry-pick).
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I have installed immich behind a cname and an nginx with virtualhost immich.mydomain.com and https enabled.
-I've got    `machine-learning = { enable = false; };` sadly because it wont build with cuda enabled (for 1.115 at least).
-
-I can upload pictures via the UI just fine. But when I use the CLI I get:
-```
-$ immich --version
-2.2.22
-$ immich upload ~/Photos/toto.jpg
-Crawling for assets...
-Checking files | ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ | 0% | ETA: 0s | 0/1 assets
-Found 0 new files and 0 duplicates
-Failed to verify 1 file:
-- /home/teto/Photos/toto.jpg - Error: Error: 400
-All assets were already uploaded, nothing to do.
-```
-and on the server's journalctl:
-```
-`HttpException(400): {"message":["id must be a UUID"],"error":"Bad Request","statusCode":400}`
-```
-Sounds to me like mismatched CLI and server versions but both are the latest ? Could not find an answer in upstream tracker.
-`
-ExecStart=/nix/store/1v2r4l57p8qmsy8nk10gx558s6d2aj2p-immich-1.116.2/bin/server
-`
-(had the same error with 1.115).
-On the bottom left, I have this picture that is weird since I can upload from website and it seems to operate fine.
-![image](https://github.com/user-attachments/assets/2f6a1d45-ac91-47b2-b400-fc4237869dd8)
-
-I can report this upstream after insight from people more familiar with immich on nixpkgs.
-
-### Expected behavior
-
-1. I can upload pictures from CLI
-2. I have  "Server online" displayed instead of "server offline"
-
-### Notify maintainers
-
-@Scrumplex
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/346275
+GitHub: https://github.com/NixOS/nixpkgs/pull/346276
+base-commit: 9d0b145fc7a2b9a21f039aafff8d8923e50b9781

@@ -1,20 +1,36 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] python313: 3.13.0rc2 -> 3.13.0rc3
-Date: Thu, 03 Oct 2024 15:31:17 +0000
-Message-ID: <346191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313: 3.13.0rc2 -> 3.13.0rc3
+Date: Thu, 03 Oct 2024 15:31:18 +0000
+Message-ID: <346191.patch.a7fe2c46d9c4@nixpkgs.nixlore.dev>
+In-Reply-To: <346191@nixpkgs.nixlore.dev>
+References: <346191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346191/commits/a7fe2c46d9c4d744cc6f729cad820817090cfa27
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #345809.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+https://docs.python.org/3.13/whatsnew/changelog.html#python-3-13-0rc3
+(cherry picked from commit 62939616bcc4da119f15eed184b124a9383fcf56)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/346191
-base-commit: 36ac3afdab6742dfbb315eefda11154743c4cc0f
+ pkgs/development/interpreters/python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index 25814f3da3f7..d6b5ac464772 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -93,9 +93,9 @@ in {
+       major = "3";
+       minor = "13";
+       patch = "0";
+-      suffix = "rc2";
++      suffix = "rc3";
+     };
+-    hash = "sha256-1g6LfBDeT3HS3/r3x76O+lTcHlMv6THbuE5fYlcJ4jc=";
++    hash = "sha256-yLx5AYWvHLd7dcAcvBqmQt/c+Xo3DS0QCQvHuqcNpX4=";
+     inherit (darwin) configd;
+     inherit passthruFun;
+   };

@@ -1,43 +1,34 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] jbigkit: add patch to fix security issue CVE-2017-9937
-Date: Thu, 03 Oct 2024 12:13:47 +0000
-Message-ID: <346153.patch.820eb4f3a698@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] jbigkit: add Archlinux patch to fix heap overflow issue
+Date: Thu, 03 Oct 2024 12:13:48 +0000
+Message-ID: <346153.patch.0115bf0f8090@nixpkgs.nixlore.dev>
 In-Reply-To: <346153@nixpkgs.nixlore.dev>
 References: <346153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346153/commits/820eb4f3a698ae7477f1338bade0536de909a58c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346153/commits/0115bf0f8090f1a9d09fe0faa239b580e49a00d9
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/jbigkit/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/jbigkit/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/development/libraries/jbigkit/default.nix b/pkgs/development/libraries/jbigkit/default.nix
-index 8678cde4370a..6d4647fb583c 100644
+index 6d4647fb583c..00c284c8bc9e 100644
 --- a/pkgs/development/libraries/jbigkit/default.nix
 +++ b/pkgs/development/libraries/jbigkit/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl }:
-+{ lib, stdenv, fetchurl, fetchpatch }:
- 
- stdenv.mkDerivation rec {
-   pname = "jbigkit";
-@@ -9,6 +9,14 @@ stdenv.mkDerivation rec {
-     sha256 = "0cnrcdr1dwp7h7m0a56qw09bv08krb37mpf7cml5sjdgpyv0cwfy";
-   };
- 
-+  patches = [
-+    # Archlinux patch: this helps users to reduce denial-of-service risks, as in CVE-2017-9937
+@@ -15,6 +15,11 @@ stdenv.mkDerivation rec {
+       url = "https://gitlab.archlinux.org/archlinux/packaging/packages/jbigkit/-/raw/main/0013-new-jbig.c-limit-s-maxmem-maximum-decoded-image-size.patch";
+       hash = "sha256-Yq5qCTF7KZTrm4oeWbpctb+QLt3shJUGEReZvd0ey9k=";
+     })
++    # Archlinux patch: fix heap overflow
 +    (fetchpatch {
-+      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/jbigkit/-/raw/main/0013-new-jbig.c-limit-s-maxmem-maximum-decoded-image-size.patch";
-+      hash = "sha256-Yq5qCTF7KZTrm4oeWbpctb+QLt3shJUGEReZvd0ey9k=";
++      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/jbigkit/-/raw/main/0015-jbg_newlen-check-for-end-of-file-within-MARKER_NEWLE.patch";
++      hash = "sha256-F3qA/btR9D9NfzrNY76X4Z6vG6NrisI36SjCDjS+F5s=";
 +    })
-+  ];
-+
+   ];
+ 
    makeFlags = [
-     "CC=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc"
-     "AR=${lib.getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}ar"

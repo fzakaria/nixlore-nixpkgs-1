@@ -1,45 +1,50 @@
 From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] {tor,mullvad}-browser: get correct hash in update script
-Date: Thu, 03 Oct 2024 19:09:26 +0000
-Message-ID: <346226.patch.7945d5064b62@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] tor-browser: 13.5.5 -> 13.5.6
+Date: Thu, 03 Oct 2024 19:09:27 +0000
+Message-ID: <346226.patch.a5f4d4b9b553@nixpkgs.nixlore.dev>
 In-Reply-To: <346226@nixpkgs.nixlore.dev>
 References: <346226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346226/commits/7945d5064b6254c4a1228b213a9a00f35c2317e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346226/commits/a5f4d4b9b55320c8874aa148bbe63b10ac3a8492
 X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://blog.torproject.org/new-release-tor-browser-1356/
 ---
- pkgs/by-name/mu/mullvad-browser/update.nix | 2 +-
- pkgs/by-name/to/tor-browser/update.nix     | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/to/tor-browser/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/mu/mullvad-browser/update.nix b/pkgs/by-name/mu/mullvad-browser/update.nix
-index 04b69d8ce208..7faf4c31efbf 100644
---- a/pkgs/by-name/mu/mullvad-browser/update.nix
-+++ b/pkgs/by-name/mu/mullvad-browser/update.nix
-@@ -56,7 +56,7 @@ in writeShellScript "update-${pname}" ''
+diff --git a/pkgs/by-name/to/tor-browser/package.nix b/pkgs/by-name/to/tor-browser/package.nix
+index 48d2070a0fbd..43293874ddf6 100644
+--- a/pkgs/by-name/to/tor-browser/package.nix
++++ b/pkgs/by-name/to/tor-browser/package.nix
+@@ -101,7 +101,7 @@ lib.warnIf (useHardenedMalloc != null)
+       ++ lib.optionals mediaSupport [ ffmpeg ]
+   );
  
-   for platform in ${lib.escapeShellArgs meta.platforms}; do
-     arch="''${platforms[$platform]}"
--    sha256=$(grep "${name}-$arch-$version.tar.xz" "$HOME/shasums" | cut -d" " -f1)
-+    sha256=$(grep "${name}-$arch-$version.tar.xz" "$HOME/shasums" | head -1 | cut -d" " -f1)
-     hash=$(nix hash to-sri --type sha256 "$sha256")
+-  version = "13.5.5";
++  version = "13.5.6";
  
-     update-source-version "${pname}" "$version" "$hash" --ignore-same-version --source-key="sources.$platform"
-diff --git a/pkgs/by-name/to/tor-browser/update.nix b/pkgs/by-name/to/tor-browser/update.nix
-index 04b69d8ce208..7faf4c31efbf 100644
---- a/pkgs/by-name/to/tor-browser/update.nix
-+++ b/pkgs/by-name/to/tor-browser/update.nix
-@@ -56,7 +56,7 @@ in writeShellScript "update-${pname}" ''
+   sources = {
+     x86_64-linux = fetchurl {
+@@ -111,7 +111,7 @@ lib.warnIf (useHardenedMalloc != null)
+         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
+         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
+       ];
+-      hash = "sha256-5Gwr7gKI5HVyAymi04BjiKTAIrYSSLVmIBu882XZ7gw=";
++      hash = "sha256-dEairGoBMsXF4gtnnqa2KsA8PpW9VwF8woUrInVWuKM=";
+     };
  
-   for platform in ${lib.escapeShellArgs meta.platforms}; do
-     arch="''${platforms[$platform]}"
--    sha256=$(grep "${name}-$arch-$version.tar.xz" "$HOME/shasums" | cut -d" " -f1)
-+    sha256=$(grep "${name}-$arch-$version.tar.xz" "$HOME/shasums" | head -1 | cut -d" " -f1)
-     hash=$(nix hash to-sri --type sha256 "$sha256")
+     i686-linux = fetchurl {
+@@ -121,7 +121,7 @@ lib.warnIf (useHardenedMalloc != null)
+         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
+         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
+       ];
+-      hash = "sha256-kpRtPM7jTYm6wmYiFT89B4Ue7kbsWweUxqXzeNtLCdo=";
++      hash = "sha256-9WRN+iU7vvt9KvVudsS7qe0hoJwDP/J+yOTHW7nmrxs=";
+     };
+   };
  
-     update-source-version "${pname}" "$version" "$hash" --ignore-same-version --source-key="sources.$platform"

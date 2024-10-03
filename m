@@ -1,38 +1,29 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nginx: report actual vhosts name in assertions/warnings
-Date: Thu, 03 Oct 2024 12:22:33 +0000
-Message-ID: <345913.rc1786128070@nixpkgs.nixlore.dev>
-In-Reply-To: <345913.patch.a047c98140f3@nixpkgs.nixlore.dev>
-References: <345913@nixpkgs.nixlore.dev> <345913.patch.a047c98140f3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] darwin: change the SDK pattern, update the SDKs, and update source releases
+Date: Thu, 03 Oct 2024 12:26:05 +0000
+Message-ID: <346043.rc1786132562@nixpkgs.nixlore.dev>
+In-Reply-To: <346043.patch.556790248f75@nixpkgs.nixlore.dev>
+References: <346043@nixpkgs.nixlore.dev> <346043.patch.556790248f75@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345913#discussion_r1786128070
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043#discussion_r1786132562
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/radicle.nix b/nixos/modules/services/misc/radicle.nix
-> @@ -209,15 +209,14 @@ in
+> diff --git a/pkgs/by-name/ap/apple-sdk/common/add-core-symbolication.nix b/pkgs/by-name/ap/apple-sdk/common/add-core-symbolication.nix
+> @@ -0,0 +1,51 @@
 > [...]
-> -              options.serverName = {
-> -                default = "radicle-${config.networking.hostName}.${config.networking.domain}";
-> -                defaultText = "radicle-\${config.networking.hostName}.\${config.networking.domain}";
-> -              };
-> -            }
-> -          ));
-> +          type = lib.types.nullOr (lib.types.submodule
-> +            (import ../web-servers/nginx/vhost-options.nix { inherit config lib; }));
+> +      hash = "sha256-PzvLq94eNhP0+rLwGMKcMzxuD6MlrNI7iT/eV0obtSE=";
+> +    };
+> +
+> +    patches = [
+> +      # Add missing symbol definitions needed to build `zlog` in system_cmds.
+> +      # https://github.com/matthewbauer/CoreSymbolication/pull/2
+> +      ../patches/0001-Add-function-definitions-needed-to-build-zlog-in-sys.patch
+> +      ../patches/0002-Add-CF_EXPORT-To-const-symbols.patch
 
-A minor improvement for error messages would be:
+I find it a little confusing that these patches are CoreSymbolication‐specific, but are stored in a directory that makes it look like they’re general patches to the SDK.
 
-```suggestion
-            (lib.modules.importApply ../web-servers/nginx/vhost-options.nix { inherit config lib; }));
-```
-
-However, it seems that these modules are forwarding an arbitrary set of option values as config definitions, thereby losing dynamic behavior and potentially causing problems in `services.nginx` as priorities like `mkForce` are lost.
-The right solution here would be to use a type that represents these definitions etc, without computing the `config` fixpoint or any definition merging before its use in `services.nginx`.
-
-```nix
-  type = lib.types.nullOr lib.types.deferredModule;
-```
+Since we’re already sourcing this from a Nixpkgs contributor’s repo, if we have to keep doing that kind of thing, perhaps it’d be best to simply retarget to your fork, since I don’t think @matthewbauer has been active in Darwin stuff for a long time.

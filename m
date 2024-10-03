@@ -1,39 +1,39 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_063/100]_gnome-online-accounts:_3.52.0_=E2=86=92_3.52.1?=
-Date: Thu, 03 Oct 2024 01:21:37 +0000
-Message-ID: <346040.patch.4e57ea83ccce@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] htcondor: 23.10.1 -> 24.1.1
+Date: Thu, 03 Oct 2024 01:21:38 +0000
+Message-ID: <346040.patch.e77749dd3088@nixpkgs.nixlore.dev>
 In-Reply-To: <346040@nixpkgs.nixlore.dev>
 References: <346040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/4e57ea83ccce98de0b700df31546fde42cd0aabd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/e77749dd308874896671c8059f89452636927b5c
 X-GitHub-Login: vandrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-online-accounts/-/compare/3.52.0...3.52.1
 ---
- pkgs/development/libraries/gnome-online-accounts/default.nix | 4 ++--
+ pkgs/by-name/ht/htcondor/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gnome-online-accounts/default.nix b/pkgs/development/libraries/gnome-online-accounts/default.nix
-index 1f392e4443a7..bf622966ed99 100644
---- a/pkgs/development/libraries/gnome-online-accounts/default.nix
-+++ b/pkgs/development/libraries/gnome-online-accounts/default.nix
-@@ -31,13 +31,13 @@
+diff --git a/pkgs/by-name/ht/htcondor/package.nix b/pkgs/by-name/ht/htcondor/package.nix
+index 9c1742ebc712..60382597b77d 100644
+--- a/pkgs/by-name/ht/htcondor/package.nix
++++ b/pkgs/by-name/ht/htcondor/package.nix
+@@ -20,14 +20,14 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-online-accounts";
--  version = "3.52.0";
-+  version = "3.52.1";
+ stdenv.mkDerivation rec {
+   pname = "htcondor";
+-  version = "23.10.1";
++  version = "24.1.1";
  
-   outputs = [ "out" "dev" ] ++ lib.optionals enableBackend [ "man" "devdoc" ];
+   src = fetchFromGitHub {
+     owner = "htcondor";
+     repo = "htcondor";
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-online-accounts/${lib.versions.majorMinor finalAttrs.version}/gnome-online-accounts-${finalAttrs.version}.tar.xz";
--    hash = "sha256-YxlTqdnqCYsmigu+LfGMu+xngVicrGsEVSFGCe4Su9g=";
-+    hash = "sha256-N8dSL/lFT4NxtahyW7p27XQwyVsfnvx/66YmjwUtHrc=";
+     rev = "v${version}";
+-    hash = "sha256-5gxylfqG87dUEQT3e3vNgtTqWk0QTgWXwAdEAiIuc/E=";
++    hash = "sha256-k3GXaBSeRl6GJDm5+NRkV0E18RDUBYuoy2/u3ENsEyM=";
    };
  
-   mesonFlags = [
+   nativeBuildInputs = [ cmake ];

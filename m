@@ -1,43 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/34] python312Packages.py-synologydsm-api: 2.5.2 -> 2.5.3
-Date: Thu, 03 Oct 2024 02:49:27 +0000
-Message-ID: <346048.patch.4ece7a38cb64@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/34] python312Packages.pychromecast: 14.0.1 -> 14.0.2
+Date: Thu, 03 Oct 2024 02:49:28 +0000
+Message-ID: <346048.patch.cf375da8bf15@nixpkgs.nixlore.dev>
 In-Reply-To: <346048@nixpkgs.nixlore.dev>
 References: <346048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346048/commits/4ece7a38cb6499912526455e89dcf9f3cea1fd23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346048/commits/cf375da8bf15b53a9ea8f3d6ccbad9fd78e5392f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mib1185/py-synologydsm-api/compare/refs/tags/v2.5.2...v2.5.3
-
-Changelog: https://github.com/mib1185/py-synologydsm-api/releases/tag/v2.5.3
+Changelog: https://github.com/home-assistant-libs/pychromecast/releases/tag/14.0.2
 ---
- .../development/python-modules/py-synologydsm-api/default.nix | 4 ++--
+ pkgs/development/python-modules/pychromecast/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/py-synologydsm-api/default.nix b/pkgs/development/python-modules/py-synologydsm-api/default.nix
-index 7fe3f1f61f4d..8361171fc261 100644
---- a/pkgs/development/python-modules/py-synologydsm-api/default.nix
-+++ b/pkgs/development/python-modules/py-synologydsm-api/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/pychromecast/default.nix b/pkgs/development/python-modules/pychromecast/default.nix
+index f14248b781b0..df5007d93828 100644
+--- a/pkgs/development/python-modules/pychromecast/default.nix
++++ b/pkgs/development/python-modules/pychromecast/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "py-synologydsm-api";
--  version = "2.5.2";
-+  version = "2.5.3";
+   pname = "pychromecast";
+-  version = "14.0.1";
++  version = "14.0.2";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
+   disabled = pythonOlder "3.11";
 @@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "mib1185";
-     repo = "py-synologydsm-api";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-c1qNCOmGEiI+bHDGxJ7OtdmPFcdkev+5U9cuDC8O5iQ=";
-+    hash = "sha256-3DpgJqL8pSiAK/t/Qe2CxntQStTqDumkivhnPKHVlnE=";
+   src = fetchPypi {
+     pname = "PyChromecast";
+     inherit version;
+-    hash = "sha256-4W4Kf5SIMZGRuLT6IcoL60vxLu2lyb9kAkEYjyvqCj4=";
++    hash = "sha256-CSxl9CGZG8pWUzi8YaDBSGHEfg9cCmWRml6T8C39Bxo=";
    };
  
-   build-system = [ setuptools ];
+   postPatch = ''

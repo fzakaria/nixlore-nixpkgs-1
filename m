@@ -1,15 +1,17 @@
-From: "PhDyellow" <PhDyellow@users.noreply.github.com>
+From: "Melkor333" <Melkor333@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rPackages: compile r-torch from source
-Date: Thu, 03 Oct 2024 06:48:50 +0000
-Message-ID: <344593.c2390650567@nixpkgs.nixlore.dev>
-In-Reply-To: <344593@nixpkgs.nixlore.dev>
-References: <344593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansible-navigator: 24.7.0 -> 24.9.0
+Date: Thu, 03 Oct 2024 07:36:17 +0000
+Message-ID: <344799.r2344863200@nixpkgs.nixlore.dev>
+In-Reply-To: <344799@nixpkgs.nixlore.dev>
+References: <344799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344593#issuecomment-2390650567
-X-GitHub-Login: PhDyellow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344799#pullrequestreview-2344863200
+X-GitHub-Login: Melkor333
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding `#include <csdtint>` fixed the build, and now building breaks at another file for a similar reason. I'll keep patching, but if anyone can explain why `std` is not being handled correctly, I would appreciate the help.
+Approved.
+
+Reviewed-by: Melkor333 <Melkor333@users.noreply.github.com>

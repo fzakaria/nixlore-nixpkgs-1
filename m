@@ -1,23 +1,16 @@
-From: "chakibchemso" <chakibchemso@users.noreply.github.com>
+From: "hummeltech" <hummeltech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Unity Hub] Unity 6 process failing to start.
-Date: Thu, 03 Oct 2024 15:12:57 +0000
-Message-ID: <346038.c2391679514@nixpkgs.nixlore.dev>
-In-Reply-To: <346038@nixpkgs.nixlore.dev>
-References: <346038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpqxx: 7.7.5 -> 7.9.2
+Date: Thu, 03 Oct 2024 15:14:50 +0000
+Message-ID: <345941.c2391684157@nixpkgs.nixlore.dev>
+In-Reply-To: <345941@nixpkgs.nixlore.dev>
+References: <345941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346038#issuecomment-2391679514
-X-GitHub-Login: chakibchemso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345941#issuecomment-2391684157
+X-GitHub-Login: hummeltech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- yup this does it:
-```nix 
-(unityhub.override { extraLibs = { ... }: [ harfbuzz ]; })
-```
-- i was able to launch unity 6, create a new project, build and run it.
-
-(sorry i cant take screenshots, yet...)
-
-![e0061337af69dd40f5410c70a63c9f11e27c6cfac491fb282832f783](https://github.com/user-attachments/assets/e707cf90-2d48-41f3-b526-85235648cf3f)
+That error seems to be related to the SCons version:
+https://github.com/SCons/scons/commit/2d5e3a40a613225b329776ab9dbd9abcd2d24222

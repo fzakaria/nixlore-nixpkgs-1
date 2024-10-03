@@ -1,32 +1,23 @@
-From: "vandrw" <vandrw@users.noreply.github.com>
+From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: hexpatch
-Date: Thu, 03 Oct 2024 01:14:47 +0000
-Message-ID: <346039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/authentik: init module, authentik: 2024.6.4 -> 2024.8.3
+Date: Thu, 03 Oct 2024 01:14:56 +0000
+Message-ID: <345940.rc1785505375@nixpkgs.nixlore.dev>
+In-Reply-To: <345940.patch.697e7c67db6a@nixpkgs.nixlore.dev>
+References: <345940@nixpkgs.nixlore.dev> <345940.patch.697e7c67db6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346039
-X-GitHub-Login: vandrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345940#discussion_r1785505375
+X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**HexPatch: a binary patcher and editor written in Rust with terminal user interface (TUI)**
+> diff --git a/pkgs/by-name/au/authentik/outposts.nix b/pkgs/by-name/au/authentik/outposts.nix
+> @@ -1,4 +1,4 @@
+> -{ callPackage }: {
+> -  ldap = callPackage ./ldap.nix { };
+> -  radius = callPackage ./radius.nix { };
+> +{ callPackage, authentik }: {
+> +  ldap = callPackage ./ldap.nix { authentik = authentik; };
 
-HexPatch is a binary patcher and editor with terminal user interface, capable of disassembling instructions and assembling patches. It supports a variety of architectures and file formats, and can edit remote files via SSH.
-
-**Metadata**
-
-* homepage URL: https://etto48.github.io/HexPatch/
-* source URL: https://github.com/Etto48/HexPatch
-* license: mit
-* platforms: unix, linux, darwin
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/346039
+We probably should add the proxy outpost as well, should be simple enough.

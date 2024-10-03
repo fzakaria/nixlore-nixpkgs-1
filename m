@@ -1,50 +1,76 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Noa Aarts" <noa@voorwaarts.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] mesonlsp: fix aarch64-darwin build, mark as broken on x86_64-darwin
-Date: Thu, 03 Oct 2024 01:21:23 +0000
-Message-ID: <346040.patch.52272d551f3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] tulip: format using nixfmt
+Date: Thu, 03 Oct 2024 01:21:24 +0000
+Message-ID: <346040.patch.b2659e2c8ff5@nixpkgs.nixlore.dev>
 In-Reply-To: <346040@nixpkgs.nixlore.dev>
 References: <346040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/52272d551f3a61a4c9dff2e1af178b987398e555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/b2659e2c8ff5b4de5e9ceabe399ffc1cffd37983
 X-GitHub-Login: vandrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/me/mesonlsp/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ .../science/misc/tulip/default.nix            | 41 +++++++++++++++----
+ 1 file changed, 34 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/me/mesonlsp/package.nix b/pkgs/by-name/me/mesonlsp/package.nix
-index 494624b142f6..bd8c30791060 100644
---- a/pkgs/by-name/me/mesonlsp/package.nix
-+++ b/pkgs/by-name/me/mesonlsp/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   stdenv,
-+  llvmPackages_19,
-   fetchFromGitHub,
+diff --git a/pkgs/applications/science/misc/tulip/default.nix b/pkgs/applications/science/misc/tulip/default.nix
+index 713238cc3f85..471431aefb49 100644
+--- a/pkgs/applications/science/misc/tulip/default.nix
++++ b/pkgs/applications/science/misc/tulip/default.nix
+@@ -1,6 +1,20 @@
+-{ lib, stdenv, fetchurl, libxml2, freetype, libGLU, libGL, glew
+-, qtbase, wrapQtAppsHook, autoPatchelfHook, python3
+-, cmake, libjpeg, llvmPackages }:
++{
++  lib,
++  stdenv,
++  fetchurl,
++  libxml2,
++  freetype,
++  libGLU,
++  libGL,
++  glew,
++  qtbase,
++  wrapQtAppsHook,
++  autoPatchelfHook,
++  python3,
++  cmake,
++  libjpeg,
++  llvmPackages,
++}:
  
-   gtest,
-@@ -23,7 +24,10 @@
-   testers,
- }:
- 
--stdenv.mkDerivation (finalAttrs: {
-+let
-+  stdenv' = if stdenv.hostPlatform.isDarwin then llvmPackages_19.stdenv else stdenv;
-+in
-+stdenv'.mkDerivation (finalAttrs: {
-   pname = "mesonlsp";
-   version = "4.3.7";
- 
-@@ -163,5 +167,7 @@ stdenv.mkDerivation (finalAttrs: {
-     mainProgram = "mesonlsp";
-     maintainers = with maintainers; [ paveloom ];
-     platforms = platforms.unix;
-+    # ../src/liblog/log.cpp:41:7: error: call to 'format' is ambiguous
-+    broken = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64;
+ stdenv.mkDerivation rec {
+   pname = "tulip";
+@@ -11,12 +25,25 @@ stdenv.mkDerivation rec {
+     hash = "sha256-7z21WkPi1v2AGishDmXZPAedMjgXPRnpUiHTzEnc5LY=";
    };
- })
+ 
+-  nativeBuildInputs = [ cmake wrapQtAppsHook ]
+-    ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
++  nativeBuildInputs = [
++    cmake
++    wrapQtAppsHook
++  ] ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
+ 
+-  buildInputs = [ libxml2 freetype glew libjpeg qtbase python3 ]
++  buildInputs =
++    [
++      libxml2
++      freetype
++      glew
++      libjpeg
++      qtbase
++      python3
++    ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [ llvmPackages.openmp ]
+-    ++ lib.optionals stdenv.hostPlatform.isLinux [ libGLU libGL ];
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      libGLU
++      libGL
++    ];
+ 
+   qtWrapperArgs = [ ''--prefix PATH : ${lib.makeBinPath [ python3 ]}'' ];
+ 

@@ -1,47 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] cnspec: 11.28.1 -> 11.29.0
-Date: Thu, 03 Oct 2024 01:20:37 +0000
-Message-ID: <346040.patch.05dd05c654de@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] python312Packages.gehomesdk: 0.5.28 -> 0.5.29
+Date: Thu, 03 Oct 2024 01:20:38 +0000
+Message-ID: <346040.patch.3eac39ca5534@nixpkgs.nixlore.dev>
 In-Reply-To: <346040@nixpkgs.nixlore.dev>
 References: <346040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/05dd05c654de77e2e64960593dba0f81d1372c32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/3eac39ca55343a27b8bae80e53ea9df9e7cc8ca9
 X-GitHub-Login: vandrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mondoohq/cnspec/compare/refs/tags/v11.28.1...v11.29.0
-
-Changelog: https://github.com/mondoohq/cnspec/releases/tag/v11.29.0
+Changelog: https://github.com/simbaja/gehome/blob/master/CHANGELOG.md
 ---
- pkgs/tools/security/cnspec/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/gehomesdk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/cnspec/default.nix b/pkgs/tools/security/cnspec/default.nix
-index 3e86fa2c185e..bc7a23f0cbe0 100644
---- a/pkgs/tools/security/cnspec/default.nix
-+++ b/pkgs/tools/security/cnspec/default.nix
-@@ -6,18 +6,18 @@
+diff --git a/pkgs/development/python-modules/gehomesdk/default.nix b/pkgs/development/python-modules/gehomesdk/default.nix
+index 84e5eea81583..a6aad3f63261 100644
+--- a/pkgs/development/python-modules/gehomesdk/default.nix
++++ b/pkgs/development/python-modules/gehomesdk/default.nix
+@@ -15,14 +15,14 @@
  
- buildGoModule rec {
-   pname = "cnspec";
--  version = "11.28.1";
-+  version = "11.29.0";
+ buildPythonPackage rec {
+   pname = "gehomesdk";
+-  version = "0.5.28";
++  version = "0.5.29";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "mondoohq";
-     repo = "cnspec";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-XbufLkszKqddqBrYrUHzQLUT+kzLaRo60f0D1mRmwRA=";
-+    hash = "sha256-a8ihlnJ8fggJpr54GGlNLgWwM6veW5xz4ah5WkFHHh0=";
+   disabled = pythonOlder "3.9";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-TAPuP0VFhKuWDzko/+Upq6GDGZJO9y6GuuV6GsSqi2I=";
++    hash = "sha256-sV5V+D0K02qmP9Z0WqYSvNsKTeXkdrY9CsRtvYq1JcE=";
    };
  
-   proxyVendor = true;
- 
--  vendorHash = "sha256-0XA3kDOY2PLczv9wlbeXzFe7UDNI5FQo4Q7bV1nsprA=";
-+  vendorHash = "sha256-snnEqg41Vi82uoFzJzYg8/P45lp0Y4w1NQ0rG0CD+T0=";
- 
-   subPackages = [ "apps/cnspec" ];
- 
+   build-system = [ setuptools ];

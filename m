@@ -1,12 +1,12 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/fedimintd: init services
-Date: Thu, 03 Oct 2024 18:46:57 +0000
-Message-ID: <322815.rc1786700194@nixpkgs.nixlore.dev>
+Date: Thu, 03 Oct 2024 18:47:12 +0000
+Message-ID: <322815.rc1786700456@nixpkgs.nixlore.dev>
 In-Reply-To: <322815.patch.ba727987d4a8@nixpkgs.nixlore.dev>
 References: <322815@nixpkgs.nixlore.dev> <322815.patch.ba727987d4a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322815#discussion_r1786700194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322815#discussion_r1786700456
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/networking/fedimintd.nix b/nixos/modules/services/networking/fedimintd.nix
 > @@ -0,0 +1,316 @@
 > [...]
+> +        consensus.finalityDelay = mkOption {
+> +          type = types.ints.unsigned;
+> +          default = 10;
+> +          description = "Consensus peg-in finality delay.";
 > +        };
 > +
-> +        group = mkOption {
+> +        dataDir = mkOption {
 > +          type = types.str;
-> +          default = config.user;
-> +          description = "The group as which to run fedimintd.";
-> +        };
-> +
-
-I believe these aren't used anymore
 
 ```suggestion
+          type = types.path;
 ```

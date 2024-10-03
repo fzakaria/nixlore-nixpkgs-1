@@ -1,121 +1,157 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.sagemaker-core: init at 1.0.10
-Date: Thu, 03 Oct 2024 11:12:50 +0000
-Message-ID: <346142.patch.c807d72468af@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.sagemaker: 2.224.1 -> 2.232.1
+Date: Thu, 03 Oct 2024 11:12:51 +0000
+Message-ID: <346142.patch.a6ec07313174@nixpkgs.nixlore.dev>
 In-Reply-To: <346142@nixpkgs.nixlore.dev>
 References: <346142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346142/commits/c807d72468afc494d08ab459ed827f49f3a3a285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346142/commits/a6ec07313174d4152c0b428e862e00b7be8e5d2e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/sagemaker-core/default.nix | 82 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 84 insertions(+)
- create mode 100644 pkgs/development/python-modules/sagemaker-core/default.nix
+Diff: https://github.com/aws/sagemaker-python-sdk/compare/refs/tags/v2.224.1...v2.232.1
 
-diff --git a/pkgs/development/python-modules/sagemaker-core/default.nix b/pkgs/development/python-modules/sagemaker-core/default.nix
-new file mode 100644
-index 000000000000..2ae837fa6e40
---- /dev/null
-+++ b/pkgs/development/python-modules/sagemaker-core/default.nix
-@@ -0,0 +1,82 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
+Changelog: https://github.com/aws/sagemaker-python-sdk/blob/v2.232.1/CHANGELOG.md
+---
+ .../python-modules/sagemaker/default.nix      | 66 ++++++++++---------
+ 1 file changed, 36 insertions(+), 30 deletions(-)
+
+diff --git a/pkgs/development/python-modules/sagemaker/default.nix b/pkgs/development/python-modules/sagemaker/default.nix
+index 7dfe98f36a55..7c3b26cbb25c 100644
+--- a/pkgs/development/python-modules/sagemaker/default.nix
++++ b/pkgs/development/python-modules/sagemaker/default.nix
+@@ -1,47 +1,51 @@
+ {
+   lib,
+   buildPythonPackage,
+-  pythonOlder,
+   fetchFromGitHub,
+   fetchpatch,
+-  setuptools,
 +
 +  # build-system
-+  setuptools,
++  hatchling,
 +
 +  # dependencies
-+  boto3,
-+  importlib-metadata,
+   attrs,
+   boto3,
+   cloudpickle,
++  docker,
+   google-pasta,
+-  numpy,
+-  protobuf,
+-  smdebug-rulesconfig,
+   importlib-metadata,
 +  jsonschema,
-+  mock,
-+  platformdirs,
-+  pydantic,
++  numpy,
+   packaging,
+   pandas,
+   pathos,
+-  schema,
+-  pyyaml,
+-  jsonschema,
+   platformdirs,
+-  tblib,
+-  urllib3,
++  protobuf,
++  psutil,
 +  pyyaml,
-+  rich,
+   requests,
+-  docker,
++  sagemaker-core,
++  schema,
++  smdebug-rulesconfig,
++  tblib,
+   tqdm,
+-  psutil,
++  urllib3,
 +
 +  # optional-dependencies
-+  black,
-+  pandas,
-+  pylint,
-+  pytest,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "sagemaker-core";
-+  version = "1.0.10";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "aws";
-+    repo = "sagemaker-core";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-UloQJ5B10XXPbwsktVZzjcW7BLW8wCAw3wGmAkSl6wc=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "importlib-metadata"
-+    "mock"
-+  ];
-+
-+  dependencies = [
-+    boto3
-+    importlib-metadata
+   scipy,
+   accelerate,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "sagemaker";
+-  version = "2.224.1";
++  version = "2.232.1";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.8";
+-
+   src = fetchFromGitHub {
+     owner = "aws";
+     repo = "sagemaker-python-sdk";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-Kc66sygHGFqMvSY7rACb62wJEJesnN4KDmtYZLIOsqc=";
++    hash = "sha256-I+iZKx1CnZIGYgYuYhhs8BnY84KPyKOGw8M0He26DGU=";
+   };
+ 
+   patches = [
+@@ -58,10 +62,11 @@ buildPythonPackage rec {
+   ];
+ 
+   build-system = [
+-    setuptools
++    hatchling
+   ];
+ 
+   pythonRelaxDeps = [
++    "boto3"
+     "cloudpickle"
+     "importlib-metadata"
+   ];
+@@ -70,24 +75,25 @@ buildPythonPackage rec {
+     attrs
+     boto3
+     cloudpickle
++    docker
+     google-pasta
+-    numpy
+-    protobuf
+-    smdebug-rulesconfig
+     importlib-metadata
 +    jsonschema
-+    mock
-+    platformdirs
-+    pydantic
++    numpy
+     packaging
+     pandas
+     pathos
+-    schema
+-    pyyaml
+-    jsonschema
+     platformdirs
+-    tblib
+-    urllib3
++    protobuf
++    psutil
 +    pyyaml
-+    rich
-+  ];
-+
-+  optional-dependencies = {
-+    codegen = [
-+      black
-+      pandas
-+      pylint
-+      pytest
-+    ];
-+  };
-+
-+  pythonImportsCheck = [
-+    "sagemaker_core"
-+  ];
-+
-+  # Only a single test which fails with:
-+  # ValueError: Must setup local AWS configuration with a region supported by SageMaker.
-+  doCheck = false;
-+
+     requests
+-    docker
++    sagemaker-core
++    schema
++    smdebug-rulesconfig
++    tblib
+     tqdm
+-    psutil
++    urllib3
+   ];
+ 
+   doCheck = false; # many test dependencies are not available in nixpkgs
+@@ -108,11 +114,11 @@ buildPythonPackage rec {
+     # feature-processor = [ pyspark sagemaker-feature-store-pyspark ]; # not available in nixpkgs
+   };
+ 
+-  meta = with lib; {
 +  meta = {
-+    description = "Python SDK designed to provide an object-oriented interface for interacting with Amazon SageMaker resources";
-+    homepage = "https://github.com/aws/sagemaker-core";
-+    changelog = "https://github.com/aws/sagemaker-core/blob/${src.rev}/CHANGELOG.md";
+     description = "Library for training and deploying machine learning models on Amazon SageMaker";
+     homepage = "https://github.com/aws/sagemaker-python-sdk/";
+     changelog = "https://github.com/aws/sagemaker-python-sdk/blob/v${version}/CHANGELOG.md";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ nequissimus ];
 +    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c1800dfbba93..7d98e9096887 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13907,6 +13907,8 @@ self: super: with self; {
- 
-   sagemaker = callPackage ../development/python-modules/sagemaker { };
- 
-+  sagemaker-core = callPackage ../development/python-modules/sagemaker-core { };
-+
-   salib = callPackage ../development/python-modules/salib { };
- 
-   salmon-mail = callPackage ../development/python-modules/salmon-mail { };
++    maintainers = with lib.maintainers; [ nequissimus ];
+   };
+ }

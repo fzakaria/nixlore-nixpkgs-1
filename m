@@ -1,31 +1,49 @@
-From: "Nadia Holmquist Pedersen" <nadia@nhp.sh>
+From: "jwillikers" <jwillikers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] faudio: change platforms to unix
-Date: Thu, 03 Oct 2024 13:51:28 +0000
-Message-ID: <346177.patch.ac0a31d8320a@nixpkgs.nixlore.dev>
-In-Reply-To: <346177@nixpkgs.nixlore.dev>
-References: <346177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wlink: init at 0.0.9
+Date: Thu, 03 Oct 2024 13:57:13 +0000
+Message-ID: <346178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346177/commits/ac0a31d8320a577680d857b5b72b4acad80cb84d
-X-GitHub-Login: nadiaholmquist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346178
+X-GitHub-Login: jwillikers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/faudio/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Add [wlink](https://github.com/ch32-rs/wlink) package. wlink is an open source WCH-Link library/command line tool written in Rust. It's for connecting/flashing ch32v RISC-V microcontrollers.
 
-diff --git a/pkgs/development/libraries/faudio/default.nix b/pkgs/development/libraries/faudio/default.nix
-index db62a88d7868..1cd4a0a748f6 100644
---- a/pkgs/development/libraries/faudio/default.nix
-+++ b/pkgs/development/libraries/faudio/default.nix
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/FNA-XNA/FAudio";
-     changelog = "https://github.com/FNA-XNA/FAudio/releases/tag/${version}";
-     license = licenses.zlib;
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-     maintainers = [ maintainers.marius851000 ];
-   };
- }
+Fixes #346154.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/346178
+base-commit: 8d76a16d388e1ccba07b346c3678384606e08d5b

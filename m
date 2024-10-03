@@ -1,15 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pgvecto-rs: 0.2.1 -> 0.3.0
-Date: Tue, 24 Sep 2024 09:56:28 +0000
-Message-ID: <321617.merged.1727171788@nixpkgs.nixlore.dev>
-In-Reply-To: <321617@nixpkgs.nixlore.dev>
-References: <321617@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsLLVM.linux
+Date: Thu, 03 Oct 2024 12:15:36 +0000
+Message-ID: <321667.c2391270638@nixpkgs.nixlore.dev>
+In-Reply-To: <321667@nixpkgs.nixlore.dev>
+References: <321667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321617
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321667#issuecomment-2391270638
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2232cae40679f8f1c1694f800d5ddaed6fc15409.
+One possible option to fix this is also to add some `-static` to relevant places in the Linux kernel. The way the ld wrapper the dynamic linking magic is turned off when there is an explicit `-static` on the command line.
+
+E.g. here: https://github.com/torvalds/linux/blob/master/arch/x86/boot/Makefile#L91
+
+Other architectures in the Linux kernel actually do that. :thinking:

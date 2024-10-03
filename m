@@ -1,29 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] darwin: change the SDK pattern, update the SDKs, and update source releases
-Date: Thu, 03 Oct 2024 13:43:07 +0000
-Message-ID: <346043.rc1786251897@nixpkgs.nixlore.dev>
-In-Reply-To: <346043.patch.54d591b2b4a7@nixpkgs.nixlore.dev>
-References: <346043@nixpkgs.nixlore.dev> <346043.patch.54d591b2b4a7@nixpkgs.nixlore.dev>
+Subject: Re: Ryujinx has been removed. Need to decide next steps.
+Date: Thu, 03 Oct 2024 13:43:46 +0000
+Message-ID: <345758.c2391463099@nixpkgs.nixlore.dev>
+In-Reply-To: <345758@nixpkgs.nixlore.dev>
+References: <345758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043#discussion_r1786251897
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345758#issuecomment-2391463099
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cm/cmake/package.nix b/pkgs/by-name/cm/cmake/package.nix
-> @@ -181,6 +181,14 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->  
-> +  # Undo some of `fixCmakeFiles` for Darwin to make sure that checks libraries in the SDK find them
-> +  # (e.g., `find_library(MATH_LIBRARY m)` should find `$SDKROOT/usr/lib/libm.tbd`).
-> +  postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
-> +    substituteInPlace "$out/share/cmake-${lib.versions.majorMinor finalAttrs.version}/Modules/Platform/Darwin.cmake" \
-> +       --replace-fail '/var/empty/include' '/usr/include' \
-> +       --replace-fail '/var/empty/lib' '/usr/lib'
-> +  '';
+Doing what @MathiasSven suggests seems like the best option until something about the situation changes. Source unavailability, while certainly not a *major* issue, is a serious problem and using a mirror would be an immediate band-aid for that.
 
-Really feeling @K900’s desire to kill this filter off. I would be happier if we could avoid mangling this file in the first place, but… this is… fine, I guess. Maybe you should include the `}` in the string here to make it a bit more targeted in case upstream changes this in a way that starts picking up system paths in future?
+If the package were to break due to dependency changes in the future and the maintainers didn't want to vendor a fix, the package would then be marked as broken and could be removed (probably in accordance with RFC180 at that point). I don't expect that to happen any time soon though.
 
-Are we sure `hostPlatform` is the right thing here? I guess yes?
+If a new upstream appears, we can simply switch to that and make ryujinx an alias for it if it's under a different name.

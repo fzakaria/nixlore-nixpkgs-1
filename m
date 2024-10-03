@@ -1,15 +1,27 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_22: 1.22.6 -> 1.22.8
-Date: Thu, 03 Oct 2024 07:06:38 +0000
-Message-ID: <345953.merged.1727939198@nixpkgs.nixlore.dev>
-In-Reply-To: <345953@nixpkgs.nixlore.dev>
-References: <345953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.keras: remove tf-keras dependency
+Date: Thu, 03 Oct 2024 07:08:48 +0000
+Message-ID: <345793.rc1785733415@nixpkgs.nixlore.dev>
+In-Reply-To: <345793.rc1784556241@nixpkgs.nixlore.dev>
+References: <345793@nixpkgs.nixlore.dev> <345793.rc1784556241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345953
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345793#discussion_r1785733415
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-24.05 as 8b1dc138e4331ba2bf40af9fa194ba9159592167.
+> diff --git a/pkgs/development/python-modules/keras/default.nix b/pkgs/development/python-modules/keras/default.nix
+> @@ -19,16 +18,15 @@
+> [...]
+>  
+>  buildPythonPackage rec {
+>    pname = "keras";
+>    version = "3.5.0";
+>    pyproject = true;
+>  
+> -  disabled = pythonOlder "3.9";
+> -
+
+I have put it back.

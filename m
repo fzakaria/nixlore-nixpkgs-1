@@ -1,17 +1,18 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "idlip" <idlip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dra-cla: unstable-2024-02-07 -> 0-unstable-2024-06-07
-Date: Thu, 03 Oct 2024 12:42:06 +0000
-Message-ID: <327949.c2391322656@nixpkgs.nixlore.dev>
+Date: Thu, 03 Oct 2024 15:04:20 +0000
+Message-ID: <327949.c2391658527@nixpkgs.nixlore.dev>
 In-Reply-To: <327949@nixpkgs.nixlore.dev>
 References: <327949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327949#issuecomment-2391322656
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327949#issuecomment-2391658527
+X-GitHub-Login: idlip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I do not have the bandwidth to review this.  I have posted this PR in #review-requests:nixos.org Matrix room so that it has a better chance to be reviewed.
+Hi! No worries!
 
-BTW, I posted ofborg eval above because ofborg-eval was broken then and I fixed that.
+I did not know matrix also has review channel, thought only discourse was the place.
+I will make sure to join matrix channel too!

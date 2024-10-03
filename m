@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] python312Packages.mypy-boto3-autoscaling: 1.35.53 -> 1.35.56
-Date: Thu, 03 Oct 2024 01:20:40 +0000
-Message-ID: <346040.patch.4cae752e5fb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] python312Packages.mypy-boto3-batch: 1.35.53 -> 1.35.57
+Date: Thu, 03 Oct 2024 01:20:41 +0000
+Message-ID: <346040.patch.f3ba341fb816@nixpkgs.nixlore.dev>
 In-Reply-To: <346040@nixpkgs.nixlore.dev>
 References: <346040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/4cae752e5fb46295a8460917ee60b10086ce7898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/f3ba341fb8168f93c17da55e6bb3bf294ee88558
 X-GitHub-Login: vandrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 5535f18acad7..d7444e68c458 100644
+index d7444e68c458..c6fc93aed8a9 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -150,8 +150,8 @@ rec {
-       "sha256-nr00I/1oqR16ZIw3+iA2BrS0C0Wr7UlJ48VnuOFIcb0=";
+@@ -166,8 +166,8 @@ rec {
+       "sha256-8IRkY4sMGkj2ZxZBM4n/7clzQHwuon8wmXIOAGa4nEI=";
  
-   mypy-boto3-autoscaling =
--    buildMypyBoto3Package "autoscaling" "1.35.53"
--      "sha256-cknZ2hZ8hV7gnOqBD6XWxrJZS7j3B4TiP29y6QBGCoQ=";
-+    buildMypyBoto3Package "autoscaling" "1.35.56"
-+      "sha256-UmJt7Yp7Nf5M/PV6c077GMYVdKbFT9XGV/o6Y7HSbs0=";
+   mypy-boto3-batch =
+-    buildMypyBoto3Package "batch" "1.35.53"
+-      "sha256-1qJvWSYN94rV8xiIOoGO5FVKl2Q1hcLfooOfMYEp5M0=";
++    buildMypyBoto3Package "batch" "1.35.57"
++      "sha256-1tWJD780ioswhtdCB1ETlRwEVExCJbwjtLcDg1x/HG0=";
  
-   mypy-boto3-autoscaling-plans =
-     buildMypyBoto3Package "autoscaling-plans" "1.35.0"
+   mypy-boto3-billingconductor =
+     buildMypyBoto3Package "billingconductor" "1.35.0"

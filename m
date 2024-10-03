@@ -1,171 +1,91 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] fishPlugins.*: fix versions
-Date: Thu, 03 Oct 2024 01:22:05 +0000
-Message-ID: <346040.patch.0b1b3432a7f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] xar: fix Linux build on staging-next
+Date: Thu, 03 Oct 2024 01:22:06 +0000
+Message-ID: <346040.patch.2b2a8eaffab1@nixpkgs.nixlore.dev>
 In-Reply-To: <346040@nixpkgs.nixlore.dev>
 References: <346040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/0b1b3432a7f0877701731632c5d5acbbdebd4d7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/2b2a8eaffab10b01e200a5347ff45461e41f1fe1
 X-GitHub-Login: vandrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/fish/plugins/bass.nix                | 2 +-
- pkgs/shells/fish/plugins/bobthefish.nix          | 2 +-
- pkgs/shells/fish/plugins/bobthefisher.nix        | 2 +-
- pkgs/shells/fish/plugins/clownfish.nix           | 2 +-
- pkgs/shells/fish/plugins/colored-man-pages.nix   | 2 +-
- pkgs/shells/fish/plugins/foreign-env/default.nix | 2 +-
- pkgs/shells/fish/plugins/fzf.nix                 | 2 +-
- pkgs/shells/fish/plugins/grc.nix                 | 2 +-
- pkgs/shells/fish/plugins/humantime-fish.nix      | 2 +-
- pkgs/shells/fish/plugins/hydro.nix               | 2 +-
- pkgs/shells/fish/plugins/z.nix                   | 2 +-
- 11 files changed, 11 insertions(+), 11 deletions(-)
+ pkgs/by-name/xa/xar/package.nix               |  6 ++-
+ .../0020-Fall-back-to-readlink-on-Linux.patch | 48 +++++++++++++++++++
+ 2 files changed, 53 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/xa/xar/patches/0020-Fall-back-to-readlink-on-Linux.patch
 
-diff --git a/pkgs/shells/fish/plugins/bass.nix b/pkgs/shells/fish/plugins/bass.nix
-index 35b36e29d544..01fea3c8a0e5 100644
---- a/pkgs/shells/fish/plugins/bass.nix
-+++ b/pkgs/shells/fish/plugins/bass.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/by-name/xa/xar/package.nix b/pkgs/by-name/xa/xar/package.nix
+index 3b4aafa43b20..455576526dd5 100644
+--- a/pkgs/by-name/xa/xar/package.nix
++++ b/pkgs/by-name/xa/xar/package.nix
+@@ -48,7 +48,11 @@ stdenv.mkDerivation (finalAttrs: {
+   #   # …
+   #   rm -r ../pkgs/by-name/xa/xar/patches
+   #   git format-patch --zero-commit --output-directory ../pkgs/by-name/xa/xar/patches main
+-  patches = lib.filesystem.listFilesRecursive ./patches;
++  patches =
++    # Avoid Darwin rebuilds on staging-next
++    lib.filter (
++      p: stdenv.hostPlatform.isDarwin -> baseNameOf p != "0020-Fall-back-to-readlink-on-Linux.patch"
++    ) (lib.filesystem.listFilesRecursive ./patches);
  
- buildFishPlugin rec {
-   pname = "bass";
--  version = "unstable-2021-02-18";
-+  version = "1.0-unstable-2021-02-18";
- 
-   src = fetchFromGitHub {
-     owner = "edc";
-diff --git a/pkgs/shells/fish/plugins/bobthefish.nix b/pkgs/shells/fish/plugins/bobthefish.nix
-index ea57eb546655..e4b7ead97694 100644
---- a/pkgs/shells/fish/plugins/bobthefish.nix
-+++ b/pkgs/shells/fish/plugins/bobthefish.nix
-@@ -5,7 +5,7 @@
- }:
- buildFishPlugin {
-   pname = "bobthefish";
--  version = "unstable-2023-06-16";
-+  version = "0-unstable-2023-06-16";
- 
-   src = fetchFromGitHub {
-     owner = "oh-my-fish";
-diff --git a/pkgs/shells/fish/plugins/bobthefisher.nix b/pkgs/shells/fish/plugins/bobthefisher.nix
-index 20c79ffcdd5a..db114704c79c 100644
---- a/pkgs/shells/fish/plugins/bobthefisher.nix
-+++ b/pkgs/shells/fish/plugins/bobthefisher.nix
-@@ -5,7 +5,7 @@
- }:
- buildFishPlugin {
-   pname = "bobthefisher";
--  version = "unstable-2023-10-25";
-+  version = "0-unstable-2023-10-25";
- 
-   src = fetchFromGitHub {
-     owner = "Scrumplex";
-diff --git a/pkgs/shells/fish/plugins/clownfish.nix b/pkgs/shells/fish/plugins/clownfish.nix
-index cd5c997d3114..90b1f0b86c9c 100644
---- a/pkgs/shells/fish/plugins/clownfish.nix
-+++ b/pkgs/shells/fish/plugins/clownfish.nix
-@@ -2,7 +2,7 @@
- 
- buildFishPlugin {
-   pname = "clownfish";
--  version = "unstable-2021-01-17";
-+  version = "0-unstable-2021-01-17";
- 
-   src = fetchFromGitHub {
-     owner = "IlanCosman";
-diff --git a/pkgs/shells/fish/plugins/colored-man-pages.nix b/pkgs/shells/fish/plugins/colored-man-pages.nix
-index 435ce6e5c410..07222395b63b 100644
---- a/pkgs/shells/fish/plugins/colored-man-pages.nix
-+++ b/pkgs/shells/fish/plugins/colored-man-pages.nix
-@@ -2,7 +2,7 @@
- 
- buildFishPlugin rec {
-   pname = "colored-man-pages";
--  version = "unstable-2022-04-30";
-+  version = "0-unstable-2022-04-30";
- 
-   src = fetchFromGitHub {
-     owner = "patrickf1";
-diff --git a/pkgs/shells/fish/plugins/foreign-env/default.nix b/pkgs/shells/fish/plugins/foreign-env/default.nix
-index fd5c38682995..4b317571b299 100644
---- a/pkgs/shells/fish/plugins/foreign-env/default.nix
-+++ b/pkgs/shells/fish/plugins/foreign-env/default.nix
-@@ -2,7 +2,7 @@
- 
- buildFishPlugin {
-   pname = "foreign-env";
--  version = "unstable-2020-02-09";
-+  version = "0-unstable-2020-02-09";
- 
-   src = fetchFromGitHub {
-     owner = "oh-my-fish";
-diff --git a/pkgs/shells/fish/plugins/fzf.nix b/pkgs/shells/fish/plugins/fzf.nix
-index fa7e33da6a74..66e1c562ec5e 100644
---- a/pkgs/shells/fish/plugins/fzf.nix
-+++ b/pkgs/shells/fish/plugins/fzf.nix
-@@ -5,7 +5,7 @@
- }:
- buildFishPlugin rec {
-   pname = "fzf";
--  version = "unstable-2021-05-12";
-+  version = "0.16.6-unstable-2021-05-12";
- 
-   src = fetchFromGitHub {
-     owner = "jethrokuan";
-diff --git a/pkgs/shells/fish/plugins/grc.nix b/pkgs/shells/fish/plugins/grc.nix
-index 1149c082cac0..9e74ae44088f 100644
---- a/pkgs/shells/fish/plugins/grc.nix
-+++ b/pkgs/shells/fish/plugins/grc.nix
-@@ -2,7 +2,7 @@
- 
- buildFishPlugin {
-   pname = "grc";
--  version = "unstable-2022-05-24";
-+  version = "0-unstable-2022-05-24";
- 
-   src = fetchFromGitHub {
-     owner = "oh-my-fish";
-diff --git a/pkgs/shells/fish/plugins/humantime-fish.nix b/pkgs/shells/fish/plugins/humantime-fish.nix
-index 8e1c960e59e5..417967b72c5f 100644
---- a/pkgs/shells/fish/plugins/humantime-fish.nix
-+++ b/pkgs/shells/fish/plugins/humantime-fish.nix
-@@ -6,7 +6,7 @@
- }:
- buildFishPlugin rec {
-   pname = "humantime-fish";
--  version = "unstable-2022-04-08";
-+  version = "1.0.0-unstable-2022-04-08";
- 
-   src = fetchFromGitHub {
-     owner = "jorgebucaran";
-diff --git a/pkgs/shells/fish/plugins/hydro.nix b/pkgs/shells/fish/plugins/hydro.nix
-index 38e866ef8b33..7e3f86c347eb 100644
---- a/pkgs/shells/fish/plugins/hydro.nix
-+++ b/pkgs/shells/fish/plugins/hydro.nix
-@@ -2,7 +2,7 @@
- 
- buildFishPlugin rec {
-   pname = "hydro";
--  version = "unstable-2024-03-24";
-+  version = "0-unstable-2024-03-24";
- 
-   src = fetchFromGitHub {
-     owner = "jorgebucaran";
-diff --git a/pkgs/shells/fish/plugins/z.nix b/pkgs/shells/fish/plugins/z.nix
-index 207c68a43d76..722cafa90d02 100644
---- a/pkgs/shells/fish/plugins/z.nix
-+++ b/pkgs/shells/fish/plugins/z.nix
-@@ -5,7 +5,7 @@
- }:
- buildFishPlugin rec {
-   pname = "z";
--  version = "unstable-2022-04-08";
-+  version = "0-unstable-2022-04-08";
- 
-   src = fetchFromGitHub {
-     owner = "jethrokuan";
+   # We do not use or modify files outside of the xar subdirectory.
+   patchFlags = [ "-p2" ];
+diff --git a/pkgs/by-name/xa/xar/patches/0020-Fall-back-to-readlink-on-Linux.patch b/pkgs/by-name/xa/xar/patches/0020-Fall-back-to-readlink-on-Linux.patch
+new file mode 100644
+index 000000000000..02b96aee1be3
+--- /dev/null
++++ b/pkgs/by-name/xa/xar/patches/0020-Fall-back-to-readlink-on-Linux.patch
+@@ -0,0 +1,48 @@
++From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
++From: Randy Eckenrode <randy@largeandhighquality.com>
++Date: Wed, 30 Oct 2024 20:19:20 -0400
++Subject: [PATCH 20/20] Fall back to readlink on Linux
++
++---
++ xar/lib/archive.c | 21 +++++++++++++++++++++
++ 1 file changed, 21 insertions(+)
++
++diff --git a/xar/lib/archive.c b/xar/lib/archive.c
++index b7f9cbf..3a79c74 100644
++--- a/xar/lib/archive.c
+++++ b/xar/lib/archive.c
++@@ -507,10 +507,31 @@ xar_t xar_fdopen_digest_verify(int fd, int32_t flags, void *expected_toc_digest,
++ 	// If there are hardlinks, the path we pick is the most recently opened by
++ 	// the filesystem; which is effectively random.
++ 	char path_buff[PATH_MAX];
+++#if defined(__APPLE__)
++ 	if (fcntl(fd, F_GETPATH, path_buff) < 0) {
++ 		close(fd);
++ 		return NULL;
++ 	}
+++#elif defined(__linux__)
+++	// Linux has to get the path to the file via `/proc`.
+++	char proc_buff[PATH_MAX];
+++	if (snprintf(proc_buff, PATH_MAX, "/proc/self/fd/%i", fd) < 0) {
+++		close(fd);
+++		return NULL;
+++	}
+++	if (readlink(proc_buff, &path_buff, PATH_MAX) < 0) {
+++		close(fd);
+++		return NULL;
+++	}
+++	// The filename is the file’s when the fd was created. Check to make sure it still exists.
+++	struct stat stat_buff;
+++	if (stat(path_buff, &stat_buff) < 0) {
+++		close(fd);
+++		return NULL;
+++	}
+++#else
+++#error "Unknown platform. Please update with an implementation of `F_GETPATH`."
+++#endif
++ 	
++ 	// Don't trust the position of the descriptor we were given, reset it back to 0
++ 	if (lseek(fd, 0, SEEK_SET) != 0) {
++-- 
++2.47.0
++

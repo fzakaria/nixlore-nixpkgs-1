@@ -1,40 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] python312Packages.redis-om: 0.3.2 -> 0.3.3
-Date: Thu, 03 Oct 2024 01:21:20 +0000
-Message-ID: <346040.patch.d3d0cb8befb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] hickory-dns: 0.25.0-alpha.2 -> 0.25.0-alpha.3
+Date: Thu, 03 Oct 2024 01:21:21 +0000
+Message-ID: <346040.patch.5070c651ab1f@nixpkgs.nixlore.dev>
 In-Reply-To: <346040@nixpkgs.nixlore.dev>
 References: <346040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/d3d0cb8befb6cf6cb9ed5eac130b11bb139cd188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/5070c651ab1f1340a21bf16418598d10af6ac401
 X-GitHub-Login: vandrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/hickory-dns/hickory-dns/releases/tag/v0.25.0-alpha.3
 ---
- pkgs/development/python-modules/redis-om/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/hi/hickory-dns/package.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/redis-om/default.nix b/pkgs/development/python-modules/redis-om/default.nix
-index c3f6455c725d..089e3c72ec16 100644
---- a/pkgs/development/python-modules/redis-om/default.nix
-+++ b/pkgs/development/python-modules/redis-om/default.nix
-@@ -21,7 +21,7 @@
+diff --git a/pkgs/by-name/hi/hickory-dns/package.nix b/pkgs/by-name/hi/hickory-dns/package.nix
+index 3c53faa42521..34b93bd83798 100644
+--- a/pkgs/by-name/hi/hickory-dns/package.nix
++++ b/pkgs/by-name/hi/hickory-dns/package.nix
+@@ -9,16 +9,16 @@
  
- buildPythonPackage rec {
-   pname = "redis-om";
--  version = "0.3.2";
-+  version = "0.3.3";
-   pyproject = true;
+ rustPlatform.buildRustPackage rec {
+   pname = "hickory-dns";
+-  version = "0.25.0-alpha.2";
++  version = "0.25.0-alpha.3";
  
-   disabled = pythonOlder "3.8";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "redis";
-     repo = "redis-om-python";
+   src = fetchFromGitHub {
+     owner = "hickory-dns";
+     repo = "hickory-dns";
      rev = "refs/tags/v${version}";
--    hash = "sha256-FN39Db94Z7z3luCDKi8b4Ku7bFwxEOXtBT5aXbDGVtw=";
-+    hash = "sha256-Pp404HaFpYEPie9xknoabotFrqcI2ibDlPTM+MmnMbg=";
+-    hash = "sha256-bEVApMM6/I3nF1lyRhd+7YtZuSAwiozRkMorRLhLOBY=";
++    hash = "sha256-P9H21X/lZ8U/yfCL/rCuP9A1wnL7UuTcX7GlCuwo5ZQ=";
    };
  
-   build-system = [
+-  cargoHash = "sha256-Rq4l1iV70nlhBaJ02hc+dmNZ/Q7qrHoF0Kp0MTmu22A=";
++  cargoHash = "sha256-3hiMBwr6XT4M7J5KeH9bfGYMjZqOmYDda2Iml2emYMY=";
+ 
+   buildInputs = [ openssl ];
+   nativeBuildInputs = [ pkg-config ];
+@@ -26,7 +26,13 @@ rustPlatform.buildRustPackage rec {
+   # tests expect internet connectivity to query real nameservers like 8.8.8.8
+   doCheck = false;
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru.updateScript = nix-update-script {
++    # remove when 0.25.0 is released
++    extraArgs = [
++      "--version"
++      "unstable"
++    ];
++  };
+ 
+   meta = {
+     description = "Rust based DNS client, server, and resolver";

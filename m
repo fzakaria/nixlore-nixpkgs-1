@@ -1,88 +1,80 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/34] python312Packages.google-photos-library-api: init at 0.12.1
-Date: Thu, 03 Oct 2024 02:49:45 +0000
-Message-ID: <346048.patch.0c691d6cb70d@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/34] python312Packages.pyiskra: init at 0.1.14
+Date: Thu, 03 Oct 2024 02:49:46 +0000
+Message-ID: <346048.patch.f645888bb560@nixpkgs.nixlore.dev>
 In-Reply-To: <346048@nixpkgs.nixlore.dev>
 References: <346048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346048/commits/0c691d6cb70dda5e4f12e9d843df3c7e86f447b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346048/commits/f645888bb56091ec2a3946079ee2c0364e86f716
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../google-photos-library-api/default.nix     | 49 +++++++++++++++++++
+ .../python-modules/pyiskra/default.nix        | 41 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/google-photos-library-api/default.nix
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyiskra/default.nix
 
-diff --git a/pkgs/development/python-modules/google-photos-library-api/default.nix b/pkgs/development/python-modules/google-photos-library-api/default.nix
+diff --git a/pkgs/development/python-modules/pyiskra/default.nix b/pkgs/development/python-modules/pyiskra/default.nix
 new file mode 100644
-index 000000000000..49feac0a0be2
+index 000000000000..844299d01bc6
 --- /dev/null
-+++ b/pkgs/development/python-modules/google-photos-library-api/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/pyiskra/default.nix
+@@ -0,0 +1,41 @@
 +{
 +  aiohttp,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  google-api-python-client,
-+  google-auth,
 +  lib,
-+  mashumaro,
-+  pytest-aiohttp,
-+  pytestCheckHook,
++  pymodbus,
 +  setuptools,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "google-photos-library-api";
-+  version = "0.12.1";
++  pname = "pyiskra";
++  version = "0.1.14";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "allenporter";
-+    repo = "python-google-photos-library-api";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-xSwUzVwC7RPpmC9M1x/WYIaoiUlcF2h2fwiP6FYA6sw=";
++    owner = "Iskramis";
++    repo = "pyiskra";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-OLNUa11UULiW6E8nVy5rUyN7iAD7KdM+R76m2zaDOgc=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
 +  dependencies = [
 +    aiohttp
-+    google-api-python-client
-+    google-auth
-+    mashumaro
++    pymodbus
 +  ];
 +
-+  pythonImportsCheck = [ "google_photos_library_api" ];
++  pythonImportsCheck = [ "pyiskra" ];
 +
-+  nativeCheckInputs = [
-+    pytest-aiohttp
-+    pytestCheckHook
-+  ];
++  # upstream has no tests
++  doCheck = false;
 +
 +  meta = {
-+    changelog = "https://github.com/allenporter/python-google-photos-library-api/releases/tag/${version}";
-+    description = "Python client library for Google Photos Library API";
-+    homepage = "https://github.com/allenporter/python-google-photos-library-api";
-+    license = lib.licenses.asl20;
++    changelog = "https://github.com/Iskramis/pyiskra/releases/tag/v${version}";
++    description = "Python Iskra devices interface";
++    homepage = "https://github.com/Iskramis/pyiskra";
++    license = lib.licenses.gpl3Only;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index caeb6db46021..8f4eea5319ab 100644
+index 8f4eea5319ab..b5a9648c6a34 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5268,6 +5268,8 @@ self: super: with self; {
+@@ -10200,6 +10200,8 @@ self: super: with self; {
  
-   google-nest-sdm = callPackage ../development/python-modules/google-nest-sdm { };
+   pyisemail = callPackage ../development/python-modules/pyisemail { };
  
-+  google-photos-library-api = callPackage ../development/python-modules/google-photos-library-api { };
++  pyiskra = callPackage ../development/python-modules/pyiskra { };
 +
-   googlemaps = callPackage ../development/python-modules/googlemaps { };
+   pyisy = callPackage ../development/python-modules/pyisy { };
  
-   google-pasta = callPackage ../development/python-modules/google-pasta { };
+   pyixapi = callPackage ../development/python-modules/pyixapi { };

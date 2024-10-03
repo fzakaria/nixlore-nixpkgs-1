@@ -1,33 +1,32 @@
-From: "Shawn8901" <shawn8901@googlemail.com>
+From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] linux_xanmod_latest: 6.11.6 -> 6.11.7
-Date: Thu, 03 Oct 2024 01:21:51 +0000
-Message-ID: <346040.patch.6248f1152a30@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] newlib: enable parallel build
+Date: Thu, 03 Oct 2024 01:21:52 +0000
+Message-ID: <346040.patch.ba4cff624eb7@nixpkgs.nixlore.dev>
 In-Reply-To: <346040@nixpkgs.nixlore.dev>
 References: <346040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/6248f1152a30cd4930e0c76469148b94e7c30e45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/ba4cff624eb7fa907ea0383d6fef4bcbef8af6c4
 X-GitHub-Login: vandrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+... for massively decreasing the build time. On my laptop, this drops
+build times from 40s to 10s.
 ---
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/misc/newlib/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 485b78b21182..1a8366f652db 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -18,8 +18,8 @@ let
-       hash = "sha256-hbuMuLoXVaFb/HnkVlJm8BSwStxsWmz5e4y65kXBJto=";
-     };
-     main = {
--      version = "6.11.6";
--      hash = "sha256-t0kuKK2f8D1vxoX5dJnodTu3aBmzCc8F7tHwVAUHP1M=";
-+      version = "6.11.7";
-+      hash = "sha256-+gj6sR20v4+NHR4cqsVK5fVpqXs9zxcBh0kJUH5qpNE=";
-     };
-   };
+diff --git a/pkgs/development/misc/newlib/default.nix b/pkgs/development/misc/newlib/default.nix
+index f9490ac1d2bf..644017a886da 100644
+--- a/pkgs/development/misc/newlib/default.nix
++++ b/pkgs/development/misc/newlib/default.nix
+@@ -86,6 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "--enable-newlib-retargetable-locking"
+   ]);
  
++  enableParallelBuilding = true;
+   dontDisableStatic = true;
+ 
+   # apply necessary nano changes from https://developer.arm.com/-/media/Files/downloads/gnu/12.2.rel1/manifest/copy_nano_libraries.sh?rev=4c50be6ccb9c4205a5262a3925317073&hash=1375A7B0A1CD0DB9B9EB0D2B574ADF66

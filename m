@@ -1,58 +1,42 @@
-From: "uku" <hi@uku.moe>
+From: "sarahec" <sarahec@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] wine-discord-ipc-bridge: unstable-2023-08-09 -> 0.0.3 (#353900)
-Date: Thu, 03 Oct 2024 01:22:11 +0000
-Message-ID: <346040.patch.710d75b96e32@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] python312Packages.langgraph: Fix unit tests that were breaking Hydra
+Date: Thu, 03 Oct 2024 01:22:12 +0000
+Message-ID: <346040.patch.f7afee0d5d65@nixpkgs.nixlore.dev>
 In-Reply-To: <346040@nixpkgs.nixlore.dev>
 References: <346040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/710d75b96e32dc24acf6bebf70edc877abd82265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/f7afee0d5d65a163a9d725f9a98c3b67360806f7
 X-GitHub-Login: vandrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* wine-discord-ipc-bridge: unstable-2023-08-09 -> 0.0.3
-
-* Update pkgs/by-name/wi/wine-discord-ipc-bridge/package.nix
-
----------
-
-Co-authored-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- pkgs/by-name/wi/wine-discord-ipc-bridge/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/langgraph/default.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/wi/wine-discord-ipc-bridge/package.nix b/pkgs/by-name/wi/wine-discord-ipc-bridge/package.nix
-index bd873bd7ba33..1baf11642eb7 100644
---- a/pkgs/by-name/wi/wine-discord-ipc-bridge/package.nix
-+++ b/pkgs/by-name/wi/wine-discord-ipc-bridge/package.nix
-@@ -4,15 +4,15 @@
-   fetchFromGitHub,
- }:
+diff --git a/pkgs/development/python-modules/langgraph/default.nix b/pkgs/development/python-modules/langgraph/default.nix
+index 65f4e3aa23c7..3750ff262179 100644
+--- a/pkgs/development/python-modules/langgraph/default.nix
++++ b/pkgs/development/python-modules/langgraph/default.nix
+@@ -88,8 +88,6 @@ buildPythonPackage rec {
+     postgresqlTestHook
+   ];
  
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "wine-discord-ipc-bridge";
--  version = "unstable-2023-08-09";
-+  version = "0.0.3";
+-  pytestFlagsArray = [ "tests/unit_tests" ];
+-
+   disabledTests = [
+     # test is flaky due to pydantic error on the exception
+     "test_doesnt_warn_valid_schema"
+@@ -116,9 +114,7 @@ buildPythonPackage rec {
+     "tests/test_pregel.py"
+   ];
  
-   src = fetchFromGitHub {
-     owner = "0e4ef622";
-     repo = "wine-discord-ipc-bridge";
--    rev = "f8198c9d52e708143301017a296f7557c4387127";
--    hash = "sha256-tAknITFlG63+gI5cN9SfUIUZkbIq/MgOPoGIcvoNo4Q=";
-+    rev = "refs/tags/v${finalAttrs.version}";
-+    hash = "sha256-jzsbOKMakNQ6RNMlioX088fGzFBDxOP45Atlsfm2RKg=";
-   };
+-  passthru = {
+-    updateScript = langgraph-sdk.updateScript;
+-  };
++  passthru.updateScript = langgraph-sdk.updateScript;
  
-   postPatch = ''
-@@ -33,6 +33,6 @@ stdenv.mkDerivation {
-     license = licenses.mit;
-     maintainers = [ maintainers.uku3lig ];
-     mainProgram = "winediscordipcbridge";
--    platforms = [ "mingw32" ];
-+    platforms = [ "i686-windows" ];
-   };
--}
-+})
+   meta = {
+     description = "Build resilient language agents as graphs";

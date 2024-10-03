@@ -1,15 +1,26 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "sushi-shi" <sushi-shi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gmic{,-qt}: enable OpenCV, OpenMP (Clang) and X11
-Date: Thu, 03 Oct 2024 16:12:03 +0000
-Message-ID: <340855.merged.1727971923@nixpkgs.nixlore.dev>
-In-Reply-To: <340855@nixpkgs.nixlore.dev>
-References: <340855@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_haskellPackages.xmonad-contrib_0.18.0_?= =?utf-8?q?=E2=86=92_0.18.1?=
+Date: Thu, 03 Oct 2024 18:12:29 +0000
+Message-ID: <340712.c2392029377@nixpkgs.nixlore.dev>
+In-Reply-To: <340712@nixpkgs.nixlore.dev>
+References: <340712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340855
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340712#issuecomment-2392029377
+X-GitHub-Login: sushi-shi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a585ebfe1809a2847158952fcaa40c1b148f459.
+@u2x1 this did the trick for me:
+```
+       services.xserver.windowManager.xmonad.haskellPackages = pkgs.haskell.packages.ghc98.override {
+         overrides = self: super: {
+           xmonad-contrib = self.callHackageDirect {
+              pkg = "xmonad-contrib";
+              ver = "0.18.1";
+              sha256 = "sha256-3N85ThXu3dhjWNAKNXtJ8rV04n6R+/rGeq5C7fMOefY=";
+           } {};
+         };
+       };
+```

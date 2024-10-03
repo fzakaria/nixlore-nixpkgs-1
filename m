@@ -1,42 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] ov: 0.36.0 -> 0.37.0
-Date: Thu, 03 Oct 2024 01:22:01 +0000
-Message-ID: <346040.patch.66a5d34981eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] python312Packages.millheater: 0.11.8 -> 0.12.0
+Date: Thu, 03 Oct 2024 01:22:02 +0000
+Message-ID: <346040.patch.2152ed8198a1@nixpkgs.nixlore.dev>
 In-Reply-To: <346040@nixpkgs.nixlore.dev>
 References: <346040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/66a5d34981ebc9c64ff7448b8ae78d825b0f0791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/2152ed8198a19a963d49b8869839d12f88eb842b
 X-GitHub-Login: vandrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/ov/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/millheater/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/text/ov/default.nix b/pkgs/tools/text/ov/default.nix
-index 3d900ea7d996..aa0b24a4959b 100644
---- a/pkgs/tools/text/ov/default.nix
-+++ b/pkgs/tools/text/ov/default.nix
-@@ -11,16 +11,16 @@
+diff --git a/pkgs/development/python-modules/millheater/default.nix b/pkgs/development/python-modules/millheater/default.nix
+index 3f372790702a..a63e3751996c 100644
+--- a/pkgs/development/python-modules/millheater/default.nix
++++ b/pkgs/development/python-modules/millheater/default.nix
+@@ -9,7 +9,7 @@
  
- buildGoModule rec {
-   pname = "ov";
--  version = "0.36.0";
-+  version = "0.37.0";
+ buildPythonPackage rec {
+   pname = "millheater";
+-  version = "0.11.8";
++  version = "0.12.0";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "noborus";
-     repo = "ov";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-0dnaZZmciKnN+rVKitqAf3Bt2vtWP+/fB1tuCuMRvio=";
-+    hash = "sha256-PZYYr2763L/BOn05TSDr3tkjQQkg2Niic3rJrFSevu0=";
+   disabled = pythonOlder "3.10";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "Danielhiversen";
+     repo = "pymill";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-BSrnUhe6SFtalUGldC24eJTqJAF5FdUWo3rwWNT1uCw=";
++    hash = "sha256-8PrTypJuWNuFz1NZLuyqOpWFsN5OLshj7S10YgcGusQ=";
    };
  
--  vendorHash = "sha256-Ktusm7NldO5dTiLBIZ7fzsQ69kyTmKs9OJXZPP1oSws=";
-+  vendorHash = "sha256-Xntel9WXwCY5iqC9JvrE/iSIXff504fCUP5kYc6pf7Y=";
- 
-   ldflags = [
-     "-s"
+   propagatedBuildInputs = [

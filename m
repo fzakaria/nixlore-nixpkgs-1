@@ -1,19 +1,26 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Unity Hub] Unity 6 process failing to start.
-Date: Thu, 03 Oct 2024 04:50:30 +0000
-Message-ID: <346038.c2390512916@nixpkgs.nixlore.dev>
-In-Reply-To: <346038@nixpkgs.nixlore.dev>
-References: <346038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.augeas: init at 0.6
+Date: Thu, 03 Oct 2024 04:53:48 +0000
+Message-ID: <345943.rc1785628627@nixpkgs.nixlore.dev>
+In-Reply-To: <345943.patch.964d4d949523@nixpkgs.nixlore.dev>
+References: <345943@nixpkgs.nixlore.dev> <345943.patch.964d4d949523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346038#issuecomment-2390512916
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345943#discussion_r1785628627
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-haha yeah that is in fact my blog post 
+> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+> @@ -56,6 +56,8 @@ let
+>  
+>      atdgen-runtime = callPackage ../development/ocaml-modules/atdgen/runtime.nix { };
+>  
+> +    augeas = callPackage ../development/ocaml-modules/augeas { };
 
-ooh if it is only harfbuzz, I'm happy to add it to the library list. I didn't add it previously, even though I needed it for my own project, since it didn't seem like the editor needed it itself.
-
-does it work if you add harfbuzz to the extraLibs? are there any other libraries missing?
+```suggestion
+    augeas = callPackage ../development/ocaml-modules/augeas {
+      inherit (pkgs) augeas;
+    };
+```

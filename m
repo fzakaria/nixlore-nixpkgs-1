@@ -1,27 +1,27 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] darwin: change the SDK pattern, update the SDKs, and update source releases
-Date: Thu, 03 Oct 2024 22:37:22 +0000
-Message-ID: <346043.rc1786911441@nixpkgs.nixlore.dev>
-In-Reply-To: <346043.rc1786266984@nixpkgs.nixlore.dev>
-References: <346043@nixpkgs.nixlore.dev> <346043.rc1786266984@nixpkgs.nixlore.dev>
+Date: Thu, 03 Oct 2024 22:39:10 +0000
+Message-ID: <346043.rc1786912464@nixpkgs.nixlore.dev>
+In-Reply-To: <346043.rc1786271778@nixpkgs.nixlore.dev>
+References: <346043@nixpkgs.nixlore.dev> <346043.rc1786271778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043#discussion_r1786911441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043#discussion_r1786912464
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-> @@ -84,16 +84,21 @@ stdenv.mkDerivation ({
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -22326,7 +22326,14 @@ with pkgs;
 > [...]
-> +      # be able to #include <assert.h> in the first place; perhaps it's in the
-> +      # wrong, or perhaps there is a way to provide an assert.h.
-> +      "-Wno-error=implicit-function-declaration"
-> +    ]);
-> +  } // lib.optionalAttrs (stdenv.hostPlatform.isDarwin && stdenv.cc.targetPrefix != "") {
-> +    # Work around clang’s trying to invoke unprefixed-ld when `-target` is passed.
-> +    NIX_CFLAGS_LINK = "--ld-path=${stdenv.cc.bintools}/bin/${stdenv.cc.targetPrefix}ld";
-> +  };
+> +    else callPackage ../development/libraries/ncurses {
+> +      # ncurses is included in the SDK. Avoid an infinite recursion by using a bootstrap stdenv.
+> +      stdenv =
+> +        if stdenv.isDarwin then
+> +          darwin.bootstrapStdenv
+> +        else
+> +          stdenv;
+> +    };
 
-That might be a @RossComputerGuy question.
+No idea re: `useiOSPrebuilt`. That was there already. If I had to guess, it’s to use the ncurses in the iOS SDK.

@@ -1,27 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "SomethingGeneric" <SomethingGeneric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] darwin: change the SDK pattern, update the SDKs, and update source releases
-Date: Thu, 03 Oct 2024 21:05:23 +0000
-Message-ID: <346043.rc1786843936@nixpkgs.nixlore.dev>
-In-Reply-To: <346043.rc1786120955@nixpkgs.nixlore.dev>
-References: <346043@nixpkgs.nixlore.dev> <346043.rc1786120955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP]: screen-pipe: 0.1.48 -> 0.1.93; switch remote.
+Date: Thu, 03 Oct 2024 21:06:20 +0000
+Message-ID: <345912.c2392337825@nixpkgs.nixlore.dev>
+In-Reply-To: <345912@nixpkgs.nixlore.dev>
+References: <345912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043#discussion_r1786843936
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345912#issuecomment-2392337825
+X-GitHub-Login: SomethingGeneric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-source-releases/libsbuf/patches/0001-darwin-compatibility.patch b/pkgs/os-specific/darwin/apple-source-releases/libsbuf/patches/0001-darwin-compatibility.patch
-> @@ -0,0 +1,137 @@
-> [...]
-> + struct sbuf;
-> + typedef int (sbuf_drain_func)(void *, const char *, int);
-> +
-> +@@ -46,17 +90,17 @@
-> + 	int		 s_error;	/* current error code */
-> + 	ssize_t		 s_size;	/* size of storage buffer */
-> + 	ssize_t		 s_len;		/* current length of string */
-> +-#define	SBUF_FIXEDLEN	0x00000000	/* fixed length buffer (default) */
-
-I’m trying to match what Apple does in the SDK version of this header.
+@Bot-wxt1221 what do you need from me to get this going? :sweat:  Sorry if I'm missing something obvious

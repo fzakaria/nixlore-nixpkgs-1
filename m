@@ -1,46 +1,61 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "ocfox" <i@ocfox.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jen: 1.6.0 -> 1.7.0
-Date: Thu, 03 Oct 2024 03:09:48 +0000
-Message-ID: <346049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jen: 1.6.0 -> 1.7.0
+Date: Thu, 03 Oct 2024 03:09:49 +0000
+Message-ID: <346049.patch.f15573c4c3ea@nixpkgs.nixlore.dev>
+In-Reply-To: <346049@nixpkgs.nixlore.dev>
+References: <346049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346049/commits/f15573c4c3ea053ced4f68e7a731b3118cf44dfb
 X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Fix rust 1.80 build
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/text/jen/default.nix | 26 ++++++++++++++++++--------
+ 1 file changed, 18 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346049
-base-commit: c98ddb920493f24dd57ea34a18dafdbd16eeace0
+diff --git a/pkgs/tools/text/jen/default.nix b/pkgs/tools/text/jen/default.nix
+index a29b2e905803..decc88434dd8 100644
+--- a/pkgs/tools/text/jen/default.nix
++++ b/pkgs/tools/text/jen/default.nix
+@@ -1,20 +1,30 @@
+-{ lib
+-, rustPlatform
+-, fetchCrate
+-, stdenv
+-, darwin
++{
++  lib,
++  rustPlatform,
++  fetchCrate,
++  fetchpatch,
++  stdenv,
++  darwin,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "jen";
+-  version = "1.6.0";
++  version = "1.7.0";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    hash = "sha256-fpv/IzU23yAz1cumTbdQP6wHJX2U4acNxq8Zrx+YQVs=";
++    hash = "sha256-nouAHEo5JJtZ0pV8ig/iJ3eB8uPz3yMVIYP6RrNVlSA=";
+   };
+ 
+-  cargoHash = "sha256-LKiPG7k5UgaESP1ShsIWNMnm9resbRje746txOBo+Qs=";
++  cargoPatches = [
++    (fetchpatch {
++      name = "fix-rust-1.80-build.patch";
++      url = "https://github.com/whitfin/jen/commit/a6b5239593cecfd803a111ff317afa88c94c3640.patch";
++      hash = "sha256-ikfmEj6Xm0nT9dxpx6xdm/mQbw0b3gh2PT6Zo69Zg0E=";
++    })
++  ];
++
++  cargoHash = "sha256-Y81YqrzJSar0BxhQb7Vm/cZ9E6krlyZesXPY+j37IHA=";
+ 
+   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+     darwin.apple_sdk.frameworks.Security

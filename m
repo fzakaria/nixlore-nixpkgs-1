@@ -1,17 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.nbd: init at 1.20.2
-Date: Thu, 03 Oct 2024 11:34:27 +0000
-Message-ID: <345908.c2391194061@nixpkgs.nixlore.dev>
-In-Reply-To: <345908@nixpkgs.nixlore.dev>
-References: <345908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.05] Firefox: 130.0.1 -> 131.0; 128.2.0esr -> 128.3.0esr; 115.15.0esr -> 115.16.0esr
+Date: Thu, 03 Oct 2024 11:36:08 +0000
+Message-ID: <346022.c2391197284@nixpkgs.nixlore.dev>
+In-Reply-To: <346022@nixpkgs.nixlore.dev>
+References: <346022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345908#issuecomment-2391194061
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346022#issuecomment-2391197284
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The documentation for [`throw`](https://nix.dev/manual/nix/2.18/language/builtins.html#builtins-throw) highlights the difference with `assert`.
-
-However, in practice, I cannot spot any run-time difference between before and after the change you propose. So my question stay: why do you suggest this change?
+All four start up and display some pages (x86_64 NixOS).  I'm now using this build of `firefox` as the main browser.

@@ -1,23 +1,19 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "Thiago-Assis-T" <Thiago-Assis-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.codecompanion.nvim: init at 2024-10-09
-Date: Thu, 03 Oct 2024 08:32:16 +0000
-Message-ID: <334011.rc1785839395@nixpkgs.nixlore.dev>
-In-Reply-To: <334011.rc1762791533@nixpkgs.nixlore.dev>
-References: <334011@nixpkgs.nixlore.dev> <334011.rc1762791533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.dkjson: fix hashes
+Date: Thu, 03 Oct 2024 23:13:58 +0000
+Message-ID: <333779.c2392493247@nixpkgs.nixlore.dev>
+In-Reply-To: <333779@nixpkgs.nixlore.dev>
+References: <333779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334011#discussion_r1785839395
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333779#issuecomment-2392493247
+X-GitHub-Login: Thiago-Assis-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -341,6 +341,10 @@
->      src = "${nodePackages."@yaegassy/coc-nginx"}/lib/node_modules/@yaegassy/coc-nginx";
->    };
->  
-> +  codecompanion-nvim = super.codecompanion-nvim.overrideAttrs {
-> +    dependencies = with self; [ curl plenary-nvim nvim-treesitter ];
+> @MangoIV the update script of the Lua packages messed up the hashes again, which was fixed (again) in #345767
+> 
+> You can look at the [pr-tracker](https://nixpk.gs/pr-tracker.html?pr=345767) for the nixpkgs-unstable status.
 
-After a discussion in Matrix, we decided to create a new attribute for such dependencies. Though for now there is not even a PR, so please use patching instead of `dependencies = [ curl ]`
+why does it keep happening?

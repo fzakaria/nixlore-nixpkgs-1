@@ -1,40 +1,73 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jacktrip: 2.4.0 -> 2.4.1
-Date: Thu, 03 Oct 2024 10:47:43 +0000
-Message-ID: <346134.patch.a533075d7796@nixpkgs.nixlore.dev>
-In-Reply-To: <346134@nixpkgs.nixlore.dev>
-References: <346134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pytensor: 2.25.4 -> 2.25.6
+Date: Thu, 03 Oct 2024 10:49:31 +0000
+Message-ID: <346130.c2391104096@nixpkgs.nixlore.dev>
+In-Reply-To: <346130@nixpkgs.nixlore.dev>
+References: <346130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346134/commits/a533075d7796da61f2f6d273eaf47597b4395855
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346130#issuecomment-2391104096
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/jacktrip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/audio/jacktrip/default.nix b/pkgs/applications/audio/jacktrip/default.nix
-index 4d20e7a66b39..3c4279aa0301 100644
---- a/pkgs/applications/audio/jacktrip/default.nix
-+++ b/pkgs/applications/audio/jacktrip/default.nix
-@@ -11,7 +11,7 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "2.4.0";
-+  version = "2.4.1";
-   pname = "jacktrip";
- 
-   src = fetchFromGitHub {
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-     repo = "jacktrip";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-sTCzmQ/dq12ZmkbarVX1jpSODlBf9OuSB1XwKUnfV64=";
-+    hash = "sha256-KxpoY7g5oKN2j8rOcFcJf/29xTELxhBn5KBvKB5kL8M=";
-   };
- 
-   preConfigure = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 346130`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python311Packages.bambi
+- python311Packages.bambi.dist
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python311Packages.pytensor
+- python311Packages.pytensor.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python311Packages.bambi
+- python311Packages.bambi.dist
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python311Packages.pytensor
+- python311Packages.pytensor.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python311Packages.pytensor
+- python311Packages.pytensor.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python311Packages.pytensor
+- python311Packages.pytensor.dist

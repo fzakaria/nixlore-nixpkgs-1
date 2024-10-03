@@ -1,16 +1,17 @@
-From: "hummeltech" <hummeltech@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpqxx: 7.7.5 -> 7.9.2
-Date: Thu, 03 Oct 2024 15:14:50 +0000
-Message-ID: <345941.c2391684157@nixpkgs.nixlore.dev>
-In-Reply-To: <345941@nixpkgs.nixlore.dev>
-References: <345941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wstunnel: 10.1.1 -> 10.1.3
+Date: Thu, 03 Oct 2024 15:27:59 +0000
+Message-ID: <346011.r2345956428@nixpkgs.nixlore.dev>
+In-Reply-To: <346011@nixpkgs.nixlore.dev>
+References: <346011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345941#issuecomment-2391684157
-X-GitHub-Login: hummeltech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346011#pullrequestreview-2345956428
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That error seems to be related to the SCons version:
-https://github.com/SCons/scons/commit/2d5e3a40a613225b329776ab9dbd9abcd2d24222
+Approved.
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

@@ -1,28 +1,15 @@
-From: "lukts30" <lukts30@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libguestfs-with-appliance: use symlinkJoin & patch GUESTFS_DEFAULT_PATH
-Date: Thu, 03 Oct 2024 14:06:50 +0000
-Message-ID: <345999.c2391517341@nixpkgs.nixlore.dev>
-In-Reply-To: <345999@nixpkgs.nixlore.dev>
-References: <345999@nixpkgs.nixlore.dev>
+Subject: Re: Discuss how many versions of Kernel flavors to keep
+Date: Thu, 03 Oct 2024 14:07:46 +0000
+Message-ID: <346018.c2391519536@nixpkgs.nixlore.dev>
+In-Reply-To: <346018@nixpkgs.nixlore.dev>
+References: <346018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345999#issuecomment-2391517341
-X-GitHub-Login: lukts30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346018#issuecomment-2391519536
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 345999` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  10 packages built:
-
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- guestfs-tools
-- libguestfs
-- python311Packages.guestfs
-- python311Packages.guestfs.dist
-- python312Packages.guestfs
-- python312Packages.guestfs.dist
-- vagrant
+In theory it would be sufficient to just remove the stuff from `linux-kernels`, but it's kinda ugly to have an update-script generating commits for packages that don't exist.

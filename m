@@ -1,38 +1,31 @@
-From: "Plurpio" <148961679+plurpio@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] onedrive: 1.5.1 -> 1.5.2
-Date: Thu, 03 Oct 2024 06:42:36 +0000
-Message-ID: <346093.patch.6e8fc5515afc@nixpkgs.nixlore.dev>
-In-Reply-To: <346093@nixpkgs.nixlore.dev>
-References: <346093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] doc/release-notes: initial cleanup for 24.11
+Date: Thu, 03 Oct 2024 06:43:14 +0000
+Message-ID: <346059.rc1785707308@nixpkgs.nixlore.dev>
+In-Reply-To: <346059.patch.29f24780ac0b@nixpkgs.nixlore.dev>
+References: <346059@nixpkgs.nixlore.dev> <346059.patch.29f24780ac0b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346093/commits/6e8fc5515afc6c2e6ee8b5c5ccd4f163ac54bc32
-X-GitHub-Login: plurpio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346059#discussion_r1785707308
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/on/onedrive/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+> @@ -188,40 +182,39 @@
+> [...]
+> 
+> -- `systemd.enableUnifiedCgroupHierarchy` option has been removed.
+> -  In systemd 256 support for cgroup v1 ('legacy' and 'hybrid' hierarchies) is now considered obsolete and systemd by default will refuse to boot under it.
+> -  To forcibly reenable cgroup v1 support, you can `set boot.kernelParams = [ "systemd.unified_cgroup_hierachy=0" "SYSTEMD_CGROUP_ENABLE_LEGACY_FORCE=1" ]`.
+> -  NixOS does not officially support this configuration and might cause your system to be unbootable in future versions. You are on your own.
+> +- `systemd.enableUnifiedCgroupHierarchy` has been removed.
+> +  In systemd 256, support for cgroup v1 ('legacy' and 'hybrid' hierarchies) is now considered obsolete and systemd will refuse to boot under it by default.
+> +  To forcibly re-enable cgroup v1 support, you can `set boot.kernelParams = [ "systemd.unified_cgroup_hierarchy=0" "SYSTEMD_CGROUP_ENABLE_LEGACY_FORCE=1" ]`.
 
-diff --git a/pkgs/by-name/on/onedrive/package.nix b/pkgs/by-name/on/onedrive/package.nix
-index e4f51c53c818..ae59c1c10ac9 100644
---- a/pkgs/by-name/on/onedrive/package.nix
-+++ b/pkgs/by-name/on/onedrive/package.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "onedrive";
--  version = "2.5.1";
-+  version = "2.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "abraunegg";
-     repo = "onedrive";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-up7o1myrQutDOEX98rkMlxJZs+Wzaf9HkOYNsX/JC4s=";
-+    hash = "sha256-neJi5lIx45GsuwZPzzwwEm1bfrL2DFSysVkxa4fCBww";
-   };
- 
-   outputs = [
+The `set` should probly be before the formated string and not in it.
+
+```suggestion
+  To forcibly re-enable cgroup v1 support, you can set `boot.kernelParams = [ "systemd.unified_cgroup_hierarchy=0" "SYSTEMD_CGROUP_ENABLE_LEGACY_FORCE=1" ]`.
+```

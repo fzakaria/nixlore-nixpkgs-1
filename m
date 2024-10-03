@@ -1,17 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] percona: update packages, init 8.4
-Date: Thu, 03 Oct 2024 12:03:47 +0000
-Message-ID: <346027.r2345417412@nixpkgs.nixlore.dev>
-In-Reply-To: <346027@nixpkgs.nixlore.dev>
-References: <346027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] darwin: change the SDK pattern, update the SDKs, and update source releases
+Date: Thu, 03 Oct 2024 12:11:34 +0000
+Message-ID: <346043.rc1786112806@nixpkgs.nixlore.dev>
+In-Reply-To: <346043.patch.639108ea70bc@nixpkgs.nixlore.dev>
+References: <346043@nixpkgs.nixlore.dev> <346043.patch.639108ea70bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346027#pullrequestreview-2345417412
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043#discussion_r1786112806
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/darwin/apple-source-releases/libsbuf/package.nix b/pkgs/os-specific/darwin/apple-source-releases/libsbuf/package.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +
+> +  outputs = [
+> +    "out"
+> +    "dev"
+> +    "man"
+> +  ];
+> +
+> +  srcs = [
 
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+Having to update four `fetchurl` hashes is a bit painful for upgrades. Is there a tarball we could fetch instead, or maybe we could even just clone the FreeBSD `src` repository with `fetchgit`? Sure, it’s big, but most users will just be getting the binaries instead. It would be great if this could be something that would work with `nix-update-script`.

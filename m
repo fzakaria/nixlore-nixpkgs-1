@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "natsukagami" <natsukagami@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pytest-asyncio: 0.23.8 -> 0.24.0
-Date: Wed, 02 Oct 2024 23:11:21 +0000
-Message-ID: <336640.c2389946275@nixpkgs.nixlore.dev>
-In-Reply-To: <336640@nixpkgs.nixlore.dev>
-References: <336640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scala-next: Init at 3.5.1
+Date: Thu, 03 Oct 2024 14:34:25 +0000
+Message-ID: <336735.c2391584501@nixpkgs.nixlore.dev>
+In-Reply-To: <336735@nixpkgs.nixlore.dev>
+References: <336735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336640#issuecomment-2389946275
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336735#issuecomment-2391584501
+X-GitHub-Login: natsukagami
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks pook: https://github.com/pytest-dev/pytest-asyncio/issues/928
+@kubukoz would be glad to get a review/get it merged :)

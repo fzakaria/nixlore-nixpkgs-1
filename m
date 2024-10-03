@@ -1,44 +1,40 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] wttrbar: 0.10.6 -> 0.11.0
-Date: Thu, 03 Oct 2024 01:21:19 +0000
-Message-ID: <346040.patch.71d6ac057821@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] python312Packages.redis-om: 0.3.2 -> 0.3.3
+Date: Thu, 03 Oct 2024 01:21:20 +0000
+Message-ID: <346040.patch.d3d0cb8befb6@nixpkgs.nixlore.dev>
 In-Reply-To: <346040@nixpkgs.nixlore.dev>
 References: <346040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/71d6ac05782155971017184985e8af0ab1662845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/d3d0cb8befb6cf6cb9ed5eac130b11bb139cd188
 X-GitHub-Login: vandrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wt/wttrbar/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/redis-om/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/wt/wttrbar/package.nix b/pkgs/by-name/wt/wttrbar/package.nix
-index 0110caec8e50..752592da69c7 100644
---- a/pkgs/by-name/wt/wttrbar/package.nix
-+++ b/pkgs/by-name/wt/wttrbar/package.nix
-@@ -8,18 +8,18 @@
+diff --git a/pkgs/development/python-modules/redis-om/default.nix b/pkgs/development/python-modules/redis-om/default.nix
+index c3f6455c725d..089e3c72ec16 100644
+--- a/pkgs/development/python-modules/redis-om/default.nix
++++ b/pkgs/development/python-modules/redis-om/default.nix
+@@ -21,7 +21,7 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "wttrbar";
--  version = "0.10.6";
-+  version = "0.11.0";
+ buildPythonPackage rec {
+   pname = "redis-om";
+-  version = "0.3.2";
++  version = "0.3.3";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "bjesus";
-     repo = "wttrbar";
-     rev = version;
--    hash = "sha256-fuLKWooXn966RORH20D9wwbjNtyLEZOO8Y8RcjsFwqM=";
-+    hash = "sha256-EEc64pTAdVZZJtzHzACxZktUJMz10yuqdYG+N1CAD8k=";
+   disabled = pythonOlder "3.8";
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
+     owner = "redis";
+     repo = "redis-om-python";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-FN39Db94Z7z3luCDKi8b4Ku7bFwxEOXtBT5aXbDGVtw=";
++    hash = "sha256-Pp404HaFpYEPie9xknoabotFrqcI2ibDlPTM+MmnMbg=";
    };
  
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin (with darwin.apple_sdk_11_0.frameworks; [ Security SystemConfiguration ]);
- 
--  cargoHash = "sha256-Of1tHKIL2XbzA6YFxtvaP9sa+KMw8uJTFG0n84g2Eog=";
-+  cargoHash = "sha256-UXC7b0FDyKSRpYGJOLcG0mqZgKTLJA+eTqKMp1Zo1so=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+   build-system = [

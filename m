@@ -1,38 +1,72 @@
 From: "t4ccer" <t4ccer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pakcs: 3.6.0 -> 3.7.2
-Date: Thu, 03 Oct 2024 22:50:45 +0000
-Message-ID: <346268.patch.2850145ff766@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pakcs: build on ghc9
+Date: Thu, 03 Oct 2024 22:50:46 +0000
+Message-ID: <346268.patch.d949ebd0d096@nixpkgs.nixlore.dev>
 In-Reply-To: <346268@nixpkgs.nixlore.dev>
 References: <346268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346268/commits/2850145ff7669b03f3ba5c65f7049d9c236341ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346268/commits/d949ebd0d0969ca75999223a8732806b36f651a2
 X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/pakcs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/pakcs/default.nix | 21 +++++++++++++++-----
+ pkgs/top-level/all-packages.nix              |  6 +-----
+ 2 files changed, 17 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/development/compilers/pakcs/default.nix b/pkgs/development/compilers/pakcs/default.nix
-index 8241d8580e54..d6a33aa650ab 100644
+index d6a33aa650ab..625bab0cab31 100644
 --- a/pkgs/development/compilers/pakcs/default.nix
 +++ b/pkgs/development/compilers/pakcs/default.nix
-@@ -5,13 +5,13 @@
- 
- let
-   pname = "pakcs";
--  version = "3.6.0";
-+  version = "3.7.2";
- 
-   # Don't switch to "Current release" without a reason, because its
-   # source updates without version bump. Prefer last from "Older releases" instead.
-   src = fetchurl {
-     url = "https://www.informatik.uni-kiel.de/~pakcs/download/pakcs-${version}-src.tar.gz";
--    hash = "sha256-1r6jEY3eEGESKcAepiziVbxpIvQLtCS6l0trBU3SGGo=";
-+    hash = "sha256-ZfQUgFqmPPCeDx/T5G/JdvYDq/7XbvsgxPcEX4y9HZ4=";
-   };
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, makeWrapper
++{ lib, stdenv, fetchurl, fetchpatch2, makeWrapper
+ , haskellPackages, haskell
+ , which, swi-prolog, rlwrap, tk
+ , curl, git, unzip, gnutar, coreutils, sqlite }:
+@@ -16,10 +16,21 @@ let
  
    curry-frontend = (haskellPackages.override {
+     overrides = self: super: {
+-      curry-frontend = haskell.lib.compose.overrideCabal (drv: {
+-        inherit src;
+-        postUnpack = "sourceRoot+=/frontend";
+-      }) (super.callPackage ./curry-frontend.nix { });
++      curry-frontend = lib.pipe (super.callPackage ./curry-frontend.nix { })
++        [ haskell.lib.doJailbreak
++          (haskell.lib.compose.overrideCabal (drv: {
++            inherit src;
++            postUnpack = "sourceRoot+=/frontend";
++          }))
++          (haskell.lib.compose.appendPatch
++            # mtl 2.3 compatibility has been fixed upstream but it's not in
++            # the release yet
++            (fetchpatch2 {
++              name = "fix-mtl-2.3.patch";
++              url = "https://git.ps.informatik.uni-kiel.de/curry/curry-frontend/-/commit/3b26d2826141fee676da07939c2929a049279b70.diff";
++              hash = "sha256-R3XjoUzAwTvDoUEAIIjmrSh2r4RHMqe00RMIs+7jFPY=";
++            }))
++        ];
+     };
+   }).curry-frontend;
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ab19972dbaa7..bd01e8bfa6bc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11007,11 +11007,7 @@ with pkgs;
+ 
+   paho-mqtt-c = callPackage ../development/libraries/paho-mqtt-c { };
+ 
+-  pakcs = callPackage ../development/compilers/pakcs {
+-    # Doesn't compile with GHC 9.0 due to whitespace syntax changes
+-    # see also https://github.com/NixOS/nixpkgs/issues/166108
+-    haskellPackages = haskell.packages.ghc810;
+-  };
++  pakcs = callPackage ../development/compilers/pakcs { };
+ 
+   pal = callPackage ../tools/misc/pal { };
+ 

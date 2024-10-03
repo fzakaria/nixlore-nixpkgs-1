@@ -1,40 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/34] python312Packages.aioautomower: 2024.9.1 -> 2024.9.3
-Date: Thu, 03 Oct 2024 02:49:16 +0000
-Message-ID: <346048.patch.e31b18555536@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/34] python312Packages.aioesphomeapi: 25.3.2 -> 27.0.0
+Date: Thu, 03 Oct 2024 02:49:17 +0000
+Message-ID: <346048.patch.458dc5541225@nixpkgs.nixlore.dev>
 In-Reply-To: <346048@nixpkgs.nixlore.dev>
 References: <346048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346048/commits/e31b185555362f0ee450e689abe0284d0958725c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346048/commits/458dc55412254ca4a06975b9c194a465c9ff8789
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aioautomower/default.nix | 4 ++--
+ pkgs/development/python-modules/aioesphomeapi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioautomower/default.nix b/pkgs/development/python-modules/aioautomower/default.nix
-index c3a4ec04b50c..675657c7be25 100644
---- a/pkgs/development/python-modules/aioautomower/default.nix
-+++ b/pkgs/development/python-modules/aioautomower/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/aioesphomeapi/default.nix b/pkgs/development/python-modules/aioesphomeapi/default.nix
+index 8e13ca9d212b..4d6f597fb2a9 100644
+--- a/pkgs/development/python-modules/aioesphomeapi/default.nix
++++ b/pkgs/development/python-modules/aioesphomeapi/default.nix
+@@ -26,7 +26,7 @@
  
  buildPythonPackage rec {
-   pname = "aioautomower";
--  version = "2024.9.1";
-+  version = "2024.9.3";
+   pname = "aioesphomeapi";
+-  version = "25.3.2";
++  version = "27.0.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.11";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "Thomas55555";
-     repo = "aioautomower";
-     rev = "refs/tags/${version}";
--    hash = "sha256-MdsK+QP8YdMceTiNwhuf84KARIHCyn7/g6WKrDB6yCc=";
-+    hash = "sha256-2jPQcMD05SUYnBwAaWHbGKXy7Du2JKPVq3eui9YaqxI=";
+   disabled = pythonOlder "3.9";
+@@ -35,7 +35,7 @@ buildPythonPackage rec {
+     owner = "esphome";
+     repo = "aioesphomeapi";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-ITNXPwQTKOyH0TXYr8v/VI5rPNCvKGb/zIE1q+Ja8j0=";
++    hash = "sha256-2FA0QleMJG69vhyC85tO4ZAY0U8qPIdyJROHKxC35GM=";
    };
  
-   postPatch = ''
+   build-system = [

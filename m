@@ -1,27 +1,28 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "lukts30" <lukts30@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] darwin: change the SDK pattern, update the SDKs, and update source releases
-Date: Thu, 03 Oct 2024 14:02:15 +0000
-Message-ID: <346043.rc1786283895@nixpkgs.nixlore.dev>
-In-Reply-To: <346043.patch.75bc428cf242@nixpkgs.nixlore.dev>
-References: <346043@nixpkgs.nixlore.dev> <346043.patch.75bc428cf242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libguestfs-with-appliance: use symlinkJoin & patch GUESTFS_DEFAULT_PATH
+Date: Thu, 03 Oct 2024 14:06:50 +0000
+Message-ID: <345999.c2391517341@nixpkgs.nixlore.dev>
+In-Reply-To: <345999@nixpkgs.nixlore.dev>
+References: <345999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043#discussion_r1786283895
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345999#issuecomment-2391517341
+X-GitHub-Login: lukts30
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xc/xcbuild/package.nix b/pkgs/by-name/xc/xcbuild/package.nix
-> @@ -0,0 +1,123 @@
-> [...]
-> +  pname = "xcbuild";
-> +
-> +  outputs = [ "out" "xcrun" ];
-> +
-> +  # Once a version is released that includes
-> +  # https://github.com/facebook/xcbuild/commit/183c087a6484ceaae860c6f7300caf50aea0d710,
-> +  # we can stop doing this -pre thing.
-> +  version = "0.1.2-pre";
+Result of `nixpkgs-review pr 345999` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think I would prefer the update commit to come before the other ones. Though if this commit actually diffed properly I might feel differently.
+  10 packages built:
+
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- guestfs-tools
+- libguestfs
+- python311Packages.guestfs
+- python311Packages.guestfs.dist
+- python312Packages.guestfs
+- python312Packages.guestfs.dist
+- vagrant

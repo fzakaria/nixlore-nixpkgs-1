@@ -1,27 +1,23 @@
-From: "jwillikers" <jwillikers@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wlink: init at 0.0.9
-Date: Thu, 03 Oct 2024 17:20:48 +0000
-Message-ID: <346178.rc1786590939@nixpkgs.nixlore.dev>
-In-Reply-To: <346178.rc1786394904@nixpkgs.nixlore.dev>
-References: <346178@nixpkgs.nixlore.dev> <346178.rc1786394904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgis: 3.4.3 -> 3.5.0
+Date: Thu, 03 Oct 2024 17:31:42 +0000
+Message-ID: <346151.rc1786612133@nixpkgs.nixlore.dev>
+In-Reply-To: <346151.rc1786562092@nixpkgs.nixlore.dev>
+References: <346151@nixpkgs.nixlore.dev> <346151.rc1786562092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346178#discussion_r1786590939
-X-GitHub-Login: jwillikers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346151#discussion_r1786612133
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wl/wlink/package.nix b/pkgs/by-name/wl/wlink/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  meta = with lib; {
-> +    description = "WCH-Link flash tool for WCH's RISC-V MCUs(CH32V, CH56X, CH57X, CH58X, CH59X, CH32L103, CH32X035, CH641, CH643)";
-> +    homepage = "https://crates.io/crates/wlink";
-> +    license = with licenses; [
-> +      mit # or
-> +      asl20
-> +    ];
-> +    platforms = platforms.linux;
+> diff --git a/nixos/tests/postgis.nix b/nixos/tests/postgis.nix
+> @@ -26,5 +26,9 @@ import ./make-test-python.nix ({ pkgs, ...} : {
+>      master.succeed("sudo -u postgres psql -c 'CREATE EXTENSION postgis;'")
+>      master.succeed("sudo -u postgres psql -c 'CREATE EXTENSION postgis_raster;'")
+>      master.succeed("sudo -u postgres psql -c 'CREATE EXTENSION postgis_topology;'")
+> +    master.succeed("sudo -u postgres psql -c 'select postgis_version();'")
+> +    master.succeed("[ \"$(sudo -u postgres psql --no-psqlrc --tuples-only -c 'select postgis_version();')\" = \" 3.5 USE_GEOS=1 USE_PROJ=1 USE_STATS=1\" ]")
 
-Oh, surprised that wasn't there already. I used the ravedude package as a template. I've added that.
+Changed by using the package version directly.

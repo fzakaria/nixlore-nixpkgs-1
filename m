@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] piper: 0.7 -> 0.8
-Date: Thu, 03 Oct 2024 14:46:50 +0000
-Message-ID: <345131.c2391615531@nixpkgs.nixlore.dev>
-In-Reply-To: <345131@nixpkgs.nixlore.dev>
-References: <345131@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: php8.3
+Date: Thu, 03 Oct 2024 14:53:29 +0000
+Message-ID: <345331.c2391630593@nixpkgs.nixlore.dev>
+In-Reply-To: <345331@nixpkgs.nixlore.dev>
+References: <345331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345131#issuecomment-2391615531
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345331#issuecomment-2391630593
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drafting until that's merged. You could also look into combining the PRs as they're closely related; updating both packages in one.
+I tried to reproduce, but it works for me with latest nixpkgs 🤔

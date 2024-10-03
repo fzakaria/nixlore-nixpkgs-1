@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium,chromedriver: 129.0.6668.70 -> 129.0.6668.89
-Date: Thu, 03 Oct 2024 21:04:37 +0000
-Message-ID: <346212.c2392334842@nixpkgs.nixlore.dev>
-In-Reply-To: <346212@nixpkgs.nixlore.dev>
-References: <346212@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rl-notes/24.11: Add note about ZFS import being in `postResumeCommands`
+Date: Thu, 03 Oct 2024 21:07:04 +0000
+Message-ID: <346247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346212#issuecomment-2392334842
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346247
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #346246
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/346247
+base-commit: 4c3f560aa8f5493503f41d99ee64e9ff81a5460f

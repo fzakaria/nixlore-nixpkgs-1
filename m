@@ -1,47 +1,78 @@
-From: "soulis-1256" <soulis-1256@users.noreply.github.com>
+From: "Tasos" <118274635+soulis-1256@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] systemd-boot: Add support for the default option of loader.conf
-Date: Thu, 03 Oct 2024 23:38:54 +0000
-Message-ID: <346276@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] systemd-boot: Add support for the default option
+Date: Thu, 03 Oct 2024 23:38:55 +0000
+Message-ID: <346276.patch.1ac022e543b7@nixpkgs.nixlore.dev>
+In-Reply-To: <346276@nixpkgs.nixlore.dev>
+References: <346276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346276/commits/1ac022e543b76359420a27abe0580bda4835bd0f
 X-GitHub-Login: soulis-1256
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Addresses [this help request](https://discourse.nixos.org/t/dont-automatically-change-loader-conf-for-systemd-boot/27751). The concept is simple enough. I can't test this easily due to my slow internet connection, so I would appreciate it if someone else did.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../loader/systemd-boot/systemd-boot-builder.py |  6 +++++-
+ .../boot/loader/systemd-boot/systemd-boot.nix   | 17 +++++++++++++++++
+ 2 files changed, 22 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346276
-base-commit: 9d0b145fc7a2b9a21f039aafff8d8923e50b9781
+diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+index d2ba1e54e22e..19bebb571348 100644
+--- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
++++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+@@ -34,6 +34,7 @@ GRACEFUL = "@graceful@"
+ COPY_EXTRA_FILES = "@copyExtraFiles@"
+ CHECK_MOUNTPOINTS = "@checkMountpoints@"
+ STORE_DIR = "@storeDir@"
++DEFAULT_ENTRY = "@defaultEntry@"
+ 
+ @dataclass
+ class BootSpec:
+@@ -103,7 +104,10 @@ def generation_conf_filename(profile: str | None, generation: int, specialisatio
+ def write_loader_conf(profile: str | None, generation: int, specialisation: str | None) -> None:
+     with open(f"{LOADER_CONF}.tmp", 'w') as f:
+         f.write(f"timeout {TIMEOUT}\n")
+-        f.write("default %s\n" % generation_conf_filename(profile, generation, specialisation))
++        if DEFAULT_ENTRY:
++            f.write(f"default {DEFAULT_ENTRY}\n")
++        else:
++            f.write("default %s\n" % generation_conf_filename(profile, generation, specialisation))
+         if not EDITOR:
+             f.write("editor 0\n")
+         if REBOOT_FOR_BITLOCKER:
+diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
+index 6cab35820c88..c44e77a67c20 100644
+--- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
++++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
+@@ -42,6 +42,8 @@ let
+ 
+     timeout = if config.boot.loader.timeout == null then "menu-force" else config.boot.loader.timeout;
+ 
++    defaultEntry = if cfg.defaultEntry == null then "" else cfg.defaultEntry;
++
+     configurationLimit = if cfg.configurationLimit == null then 0 else cfg.configurationLimit;
+ 
+     inherit (cfg) consoleMode graceful editor rebootForBitlocker;
+@@ -351,6 +353,21 @@ in {
+     };
+   };
+ 
++    defaultEntry = mkOption {
++      default = null;
++
++      type = types.nullOr types.str;
++
++      description = ''
++        Default boot entry. Sets the "default" configuration option
++        of the loader.conf file.
++
++        If not set, the latest Nix generation will be used as the default entry.
++
++        See <https://www.freedesktop.org/software/systemd/man/latest/loader.conf.html#Options>.
++      '';
++    };
++
+   config = mkIf cfg.enable {
+     assertions = [
+       {

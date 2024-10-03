@@ -1,51 +1,62 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] google-chrome: 129.0.6668.58 -> 129.0.6668.89
-Date: Thu, 03 Oct 2024 17:35:39 +0000
-Message-ID: <346215.patch.1f52ea5b8da4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] google-chrome: replace bundled libvulkan.so.1 with vulkan-loader's
+Date: Thu, 03 Oct 2024 17:35:40 +0000
+Message-ID: <346215.patch.cd0a0dac6867@nixpkgs.nixlore.dev>
 In-Reply-To: <346215@nixpkgs.nixlore.dev>
 References: <346215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346215/commits/1f52ea5b8da4dcafbc7e02c0dc13cffc39b5367b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346215/commits/cd0a0dac6867f11b046f0195b13e5c57fa13cdcb
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+When Chrome run by `google-chrome-stable --use-vulkan --enable-features=Vulkan`
+without this, it fails to create vk instance giving the below log:
+
+[216457:216457:1003/211719.770352:ERROR:vulkan_instance.cc(112)] Failed to load 'libvulkan.so.1': libvulkan.so.1: cannot open shared object file: No such file or directory
+[216457:216457:1003/211719.770434:ERROR:gpu_init.cc(1209)] Failed to create and initialize Vulkan implementation.
+
+Closes https://github.com/NixOS/nixpkgs/issues/346197
+
+Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
 ---
- pkgs/by-name/go/google-chrome/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/go/google-chrome/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index 4698f9c9a416..5ed9085e9ffc 100644
+index 5ed9085e9ffc..81aaeecad36e 100644
 --- a/pkgs/by-name/go/google-chrome/package.nix
 +++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -164,11 +164,11 @@ let
+@@ -44,6 +44,7 @@
+   nss,
+   pango,
+   pipewire,
++  vulkan-loader,
+   wayland, # ozone/wayland
  
-   linux = stdenv.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "129.0.6668.58";
-+    version = "129.0.6668.89";
+   # Command line programs
+@@ -152,6 +153,7 @@ let
+       speechd-minimal
+       systemd
+       util-linux
++      vulkan-loader
+       wayland
+       wget
+     ]
+@@ -209,9 +211,12 @@ let
+       exe=$out/bin/google-chrome-$dist
  
-     src = fetchurl {
-       url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_amd64.deb";
--      hash = "sha256-lFYGwpdicvp+E4S+sw4+3uFQSwGKvhyFenBZMVgVnMo=";
-+      hash = "sha256-7siTsIW29x4XZ+Zut9b5BFSTtc5tuhxusxnkJPouG1w=";
-     };
+       mkdir -p $out/bin $out/share
++      cp -v -a opt/* $out/share
++      cp -v -a usr/share/* $out/share
  
-     # With strictDeps on, some shebangs were not being patched correctly
-@@ -258,11 +258,11 @@ let
+-      cp -a opt/* $out/share
+-      cp -a usr/share/* $out/share
++      # replace bundled vulkan-loader
++      rm -v $out/share/google/$appname/libvulkan.so.1
++      ln -v -s -t "$out/share/google/$appname" "${lib.getLib vulkan-loader}/lib/libvulkan.so.1"
  
-   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "129.0.6668.59";
-+    version = "129.0.6668.90";
- 
-     src = fetchurl {
--      url = "http://dl.google.com/release2/chrome/acinjqjzbtmzhvrebvzymzvzfaoq_129.0.6668.59/GoogleChrome-129.0.6668.59.dmg";
--      hash = "sha256-02J3TpcAsCvsB71C8/bfgIxiqcGIxjKiTWR32On66+g=";
-+      url = "http://dl.google.com/release2/chrome/n4gcpoygckhm4y53qwq7lkpnqu_129.0.6668.90/GoogleChrome-129.0.6668.90.dmg";
-+      hash = "sha256-viQSX8ogY5ywPqgVmMToHdZysxLuC8U78UJ9fIUrGCs=";
-     };
- 
-     dontPatch = true;
+       substituteInPlace $out/share/google/$appname/google-$appname \
+         --replace-fail 'CHROME_WRAPPER' 'WRAPPER'

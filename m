@@ -1,132 +1,26 @@
 From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] waydroid: move to by-name
-Date: Thu, 03 Oct 2024 23:00:17 +0000
-Message-ID: <346270.patch.e7d7dc0da11c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] waydroid: nixfmt
+Date: Thu, 03 Oct 2024 23:00:18 +0000
+Message-ID: <346270.patch.223081157ba7@nixpkgs.nixlore.dev>
 In-Reply-To: <346270@nixpkgs.nixlore.dev>
 References: <346270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346270/commits/e7d7dc0da11ce0dc4ea6886dc23eae655f418e53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346270/commits/223081157ba784fa2807c03759bb69976374f275
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wa/waydroid/package.nix        | 95 +++++++++++++++++++++
- pkgs/os-specific/linux/waydroid/default.nix | 95 ---------------------
- pkgs/top-level/all-packages.nix             |  2 -
- 3 files changed, 95 insertions(+), 97 deletions(-)
- create mode 100644 pkgs/by-name/wa/waydroid/package.nix
- delete mode 100644 pkgs/os-specific/linux/waydroid/default.nix
+ pkgs/by-name/wa/waydroid/package.nix | 68 +++++++++++++++++-----------
+ 1 file changed, 41 insertions(+), 27 deletions(-)
 
 diff --git a/pkgs/by-name/wa/waydroid/package.nix b/pkgs/by-name/wa/waydroid/package.nix
-new file mode 100644
-index 000000000000..5e29b911ca54
---- /dev/null
+index 5e29b911ca54..ad6ed0daa85e 100644
+--- a/pkgs/by-name/wa/waydroid/package.nix
 +++ b/pkgs/by-name/wa/waydroid/package.nix
-@@ -0,0 +1,95 @@
-+{ lib
-+, fetchFromGitHub
-+, fetchpatch
-+, python3Packages
-+, dnsmasq
-+, gawk
-+, getent
-+, gobject-introspection
-+, gtk3
-+, kmod
-+, lxc
-+, iproute2
-+, iptables
-+, util-linux
-+, wrapGAppsHook3
-+, wl-clipboard
-+, runtimeShell
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "waydroid";
-+  version = "1.4.2";
-+  format = "other";
-+
-+  src = fetchFromGitHub {
-+    owner = pname;
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-/dFvhiK3nCOOmAtrYkQEB8Ge8Rf1ea5cDO7puTwS5bI=";
-+  };
-+
-+  patches = [
-+    # https://github.com/waydroid/waydroid/pull/1218
-+    (fetchpatch {
-+      url = "https://github.com/waydroid/waydroid/commit/595e0e5b309a79fedaa07d90b9073ddcb156314c.patch";
-+      hash = "sha256-A+rUmJbFFhMZ5WpT+QBCTEcn82wJuvmi8Wbcsio41Nk=";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [
-+    gobject-introspection
-+    wrapGAppsHook3
-+  ];
-+
-+  buildInputs = [
-+    gtk3
-+  ];
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    dbus-python
-+    gbinder-python
-+    pyclip
-+    pygobject3
-+  ];
-+
-+  dontUseSetuptoolsBuild = true;
-+  dontUsePipInstall = true;
-+  dontUseSetuptoolsCheck = true;
-+  dontWrapPythonPrograms = true;
-+  dontWrapGApps = true;
-+
-+  installPhase = ''
-+    make install PREFIX=$out USE_SYSTEMD=0
-+  '';
-+
-+  preFixup = ''
-+    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+
-+    patchShebangs --host $out/lib/waydroid/data/scripts
-+    wrapProgram $out/lib/waydroid/data/scripts/waydroid-net.sh \
-+      --prefix PATH ":" ${lib.makeBinPath [ dnsmasq getent iproute2 iptables ]}
-+
-+    wrapPythonProgramsIn $out/lib/waydroid/ "${lib.concatStringsSep " " ([
-+      "$out"
-+    ] ++ propagatedBuildInputs ++ [
-+      gawk
-+      kmod
-+      lxc
-+      util-linux
-+      wl-clipboard
-+    ])}"
-+
-+    substituteInPlace $out/lib/waydroid/tools/helpers/*.py \
-+      --replace '"sh"' '"${runtimeShell}"'
-+  '';
-+
-+  meta = {
-+    description = "Waydroid is a container-based approach to boot a full Android system on a regular GNU/Linux system like Ubuntu";
-+    mainProgram = "waydroid";
-+    homepage = "https://github.com/waydroid/waydroid";
-+    license = lib.licenses.gpl3;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ mcaju ];
-+  };
-+}
-diff --git a/pkgs/os-specific/linux/waydroid/default.nix b/pkgs/os-specific/linux/waydroid/default.nix
-deleted file mode 100644
-index 5e29b911ca54..000000000000
---- a/pkgs/os-specific/linux/waydroid/default.nix
-+++ /dev/null
-@@ -1,95 +0,0 @@
+@@ -1,20 +1,21 @@
 -{ lib
 -, fetchFromGitHub
 -, fetchpatch
@@ -144,61 +38,41 @@ index 5e29b911ca54..000000000000
 -, wrapGAppsHook3
 -, wl-clipboard
 -, runtimeShell
--}:
--
--python3Packages.buildPythonApplication rec {
--  pname = "waydroid";
--  version = "1.4.2";
--  format = "other";
--
--  src = fetchFromGitHub {
--    owner = pname;
--    repo = pname;
--    rev = version;
--    sha256 = "sha256-/dFvhiK3nCOOmAtrYkQEB8Ge8Rf1ea5cDO7puTwS5bI=";
--  };
--
--  patches = [
--    # https://github.com/waydroid/waydroid/pull/1218
--    (fetchpatch {
--      url = "https://github.com/waydroid/waydroid/commit/595e0e5b309a79fedaa07d90b9073ddcb156314c.patch";
--      hash = "sha256-A+rUmJbFFhMZ5WpT+QBCTEcn82wJuvmi8Wbcsio41Nk=";
--    })
--  ];
--
--  nativeBuildInputs = [
--    gobject-introspection
--    wrapGAppsHook3
--  ];
--
--  buildInputs = [
--    gtk3
--  ];
--
--  propagatedBuildInputs = with python3Packages; [
--    dbus-python
--    gbinder-python
--    pyclip
--    pygobject3
--  ];
--
--  dontUseSetuptoolsBuild = true;
--  dontUsePipInstall = true;
--  dontUseSetuptoolsCheck = true;
--  dontWrapPythonPrograms = true;
--  dontWrapGApps = true;
--
--  installPhase = ''
--    make install PREFIX=$out USE_SYSTEMD=0
--  '';
--
--  preFixup = ''
--    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
--
--    patchShebangs --host $out/lib/waydroid/data/scripts
--    wrapProgram $out/lib/waydroid/data/scripts/waydroid-net.sh \
++{
++  lib,
++  fetchFromGitHub,
++  fetchpatch,
++  python3Packages,
++  dnsmasq,
++  gawk,
++  getent,
++  gobject-introspection,
++  gtk3,
++  kmod,
++  lxc,
++  iproute2,
++  iptables,
++  util-linux,
++  wrapGAppsHook3,
++  wl-clipboard,
++  runtimeShell,
+ }:
+ 
+ python3Packages.buildPythonApplication rec {
+@@ -68,17 +69,30 @@ python3Packages.buildPythonApplication rec {
+ 
+     patchShebangs --host $out/lib/waydroid/data/scripts
+     wrapProgram $out/lib/waydroid/data/scripts/waydroid-net.sh \
 -      --prefix PATH ":" ${lib.makeBinPath [ dnsmasq getent iproute2 iptables ]}
--
++      --prefix PATH ":" ${
++        lib.makeBinPath [
++          dnsmasq
++          getent
++          iproute2
++          iptables
++        ]
++      }
+ 
 -    wrapPythonProgramsIn $out/lib/waydroid/ "${lib.concatStringsSep " " ([
 -      "$out"
 -    ] ++ propagatedBuildInputs ++ [
@@ -208,30 +82,21 @@ index 5e29b911ca54..000000000000
 -      util-linux
 -      wl-clipboard
 -    ])}"
--
--    substituteInPlace $out/lib/waydroid/tools/helpers/*.py \
--      --replace '"sh"' '"${runtimeShell}"'
--  '';
--
--  meta = {
--    description = "Waydroid is a container-based approach to boot a full Android system on a regular GNU/Linux system like Ubuntu";
--    mainProgram = "waydroid";
--    homepage = "https://github.com/waydroid/waydroid";
--    license = lib.licenses.gpl3;
--    platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [ mcaju ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c77d940eb55a..078b4b3903d6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3840,8 +3840,6 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Carbon;
-   };
++    wrapPythonProgramsIn $out/lib/waydroid/ "${
++      lib.concatStringsSep " " (
++        [
++          "$out"
++        ]
++        ++ propagatedBuildInputs
++        ++ [
++          gawk
++          kmod
++          lxc
++          util-linux
++          wl-clipboard
++        ]
++      )
++    }"
  
--  waydroid = callPackage ../os-specific/linux/waydroid { };
--
-   wgo = callPackage ../development/tools/wgo { };
- 
-   wiiload = callPackage ../development/tools/wiiload { };
+     substituteInPlace $out/lib/waydroid/tools/helpers/*.py \
+       --replace '"sh"' '"${runtimeShell}"'

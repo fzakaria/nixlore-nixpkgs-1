@@ -1,17 +1,15 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] unityhub: add unity 6 editor dependencies
-Date: Thu, 03 Oct 2024 16:52:35 +0000
-Message-ID: <346184.r2346140568@nixpkgs.nixlore.dev>
+Date: Thu, 03 Oct 2024 16:54:59 +0000
+Message-ID: <346184.merged.1727974499@nixpkgs.nixlore.dev>
 In-Reply-To: <346184@nixpkgs.nixlore.dev>
 References: <346184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346184#pullrequestreview-2346140568
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346184
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: huantianad <huantianad@users.noreply.github.com>
+Merged into master as 0702a5fe222aa25a336ac21a9f5aa2a54d7c7a6f.

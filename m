@@ -1,15 +1,19 @@
-From: "MangoIV" <MangoIV@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wire-desktop: do not force wayland platform in gappsWrapperArgs
-Date: Thu, 03 Oct 2024 15:36:36 +0000
-Message-ID: <346189.c2391733485@nixpkgs.nixlore.dev>
-In-Reply-To: <346189@nixpkgs.nixlore.dev>
-References: <346189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arkade: 0.11.26 -> 0.11.27
+Date: Thu, 03 Oct 2024 15:37:11 +0000
+Message-ID: <346157.c2391734635@nixpkgs.nixlore.dev>
+In-Reply-To: <346157@nixpkgs.nixlore.dev>
+References: <346157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346189#issuecomment-2391733485
-X-GitHub-Login: MangoIV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346157#issuecomment-2391734635
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so from my personal testing I think this should work fine on both X and wayland.
+Result of `nixpkgs-review pr 346157` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- arkade

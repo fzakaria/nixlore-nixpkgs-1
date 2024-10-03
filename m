@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emergency mode needs to provide network access
-Date: Mon, 30 Sep 2024 22:37:35 +0000
-Message-ID: <295773.c2384299024@nixpkgs.nixlore.dev>
-In-Reply-To: <295773@nixpkgs.nixlore.dev>
-References: <295773@nixpkgs.nixlore.dev>
+Subject: Re: cargo-tauri package can not be used to build appimages for tauri apps
+Date: Thu, 03 Oct 2024 18:29:16 +0000
+Message-ID: <295720.c2392061211@nixpkgs.nixlore.dev>
+In-Reply-To: <295720@nixpkgs.nixlore.dev>
+References: <295720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295773#issuecomment-2384299024
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295720#issuecomment-2392061211
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, how hard would be to create an extra "emergency mode with network"?  `connman` should be small enough to provide such a thing.
+Fixed by the pr below, cargo-tauri doesn't require anymore glibc: https://github.com/NixOS/nixpkgs/pull/335751

@@ -1,17 +1,23 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.krb5: 0.6.0 -> 0.7.0
-Date: Thu, 03 Oct 2024 16:06:52 +0000
-Message-ID: <346192.r2346047407@nixpkgs.nixlore.dev>
-In-Reply-To: <346192@nixpkgs.nixlore.dev>
-References: <346192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wire-desktop: do not force wayland platform in gappsWrapperArgs
+Date: Thu, 03 Oct 2024 16:06:55 +0000
+Message-ID: <346189.c2391797898@nixpkgs.nixlore.dev>
+In-Reply-To: <346189@nixpkgs.nixlore.dev>
+References: <346189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346192#pullrequestreview-2346047407
-X-GitHub-Login: de11n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346189#issuecomment-2391797898
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
-Reviewed-by: de11n <de11n@users.noreply.github.com>
+> ```shell
+> DISPLAY=:0 NIXOS_OZONE_WL= WAYLAND_DISPLAY= nix run github:nixos/nixpkgs/refs/pull/346189/merge#wire-desktop
+> ```
+> so this works perfectly fine for me.
+
+Well this could be a me specific/Hyprland issue with XWayland.
+
+Could @1e-1xer or any X user confirm that it works so I can merge this?

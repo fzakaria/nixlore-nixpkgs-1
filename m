@@ -1,60 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/34] python312Packages.matrix-nio: 0.25.0 -> 0.25.1
-Date: Thu, 03 Oct 2024 02:49:25 +0000
-Message-ID: <346048.patch.6b42a94fc37a@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/34] python312Packages.prometheus-client: 0.20.0 -> 0.21.0
+Date: Thu, 03 Oct 2024 02:49:26 +0000
+Message-ID: <346048.patch.d47a12062b34@nixpkgs.nixlore.dev>
 In-Reply-To: <346048@nixpkgs.nixlore.dev>
 References: <346048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346048/commits/6b42a94fc37a4a3d3ad54449f74b9b6c7afc2674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346048/commits/d47a12062b34054fecf0b063506772eca158013d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/poljar/matrix-nio/compare/refs/tags/0.25.0...0.25.1
+Diff: https://github.com/prometheus/client_python/compare/refs/tags/v0.20.0...v0.21.0
 
-Changelog: https://github.com/poljar/matrix-nio/blob/0.25.1/CHANGELOG.md
+Changelog: https://github.com/prometheus/client_python/releases/tag/v0.21.0
 ---
- pkgs/development/python-modules/matrix-nio/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/prometheus-client/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/matrix-nio/default.nix b/pkgs/development/python-modules/matrix-nio/default.nix
-index 537a80408c66..eaed123ef903 100644
---- a/pkgs/development/python-modules/matrix-nio/default.nix
-+++ b/pkgs/development/python-modules/matrix-nio/default.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitHub,
- 
-   # build-system
--  poetry-core,
-+  setuptools,
- 
-   # dependencies
-   aiofiles,
-@@ -44,14 +44,14 @@
+diff --git a/pkgs/development/python-modules/prometheus-client/default.nix b/pkgs/development/python-modules/prometheus-client/default.nix
+index 9f0704d7a3d0..3c465a430a29 100644
+--- a/pkgs/development/python-modules/prometheus-client/default.nix
++++ b/pkgs/development/python-modules/prometheus-client/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "matrix-nio";
--  version = "0.25.0";
-+  version = "0.25.1";
+   pname = "prometheus-client";
+-  version = "0.20.0";
++  version = "0.21.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "poljar";
-     repo = "matrix-nio";
-     rev = "refs/tags/${version}";
--    hash = "sha256-wk1UjnazBdK4BCWXRG5Bn9Rasrk+yy3qqideS8tEAk8=";
-+    hash = "sha256-cfxM/k0AXP/47goWahAzY36dpZiR00gmNveyoxQWvjo=";
+   disabled = pythonOlder "3.8";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "prometheus";
+     repo = "client_python";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-IMw0mpOUzjXBy4bMTeSFMc5pdibI5lGxZHKiufjPLbM=";
++    hash = "sha256-LrCBCfIcpxNjy/yjwCG4J34eJO4AdUr21kp9FBwSeAY=";
    };
  
-   patches = [
-@@ -59,7 +59,7 @@ buildPythonPackage rec {
-     ./allow-tests-without-olm.patch
-   ];
- 
--  build-system = [ poetry-core ];
-+  build-system = [ setuptools ];
- 
-   dependencies = [
-     aiofiles
+   build-system = [ setuptools ];

@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fsnkty" <fsnkty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installer/cd-dvd: use `EFI/BOOT` and `EFI/BOOT/BOOT$ARCH.EFI` for paths
-Date: Tue, 01 Oct 2024 19:57:32 +0000
-Message-ID: <287798.c2386942473@nixpkgs.nixlore.dev>
-In-Reply-To: <287798@nixpkgs.nixlore.dev>
-References: <287798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qbittorrent: init
+Date: Thu, 03 Oct 2024 05:51:49 +0000
+Message-ID: <287923.c2390579622@nixpkgs.nixlore.dev>
+In-Reply-To: <287923@nixpkgs.nixlore.dev>
+References: <287923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287798#issuecomment-2386942473
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287923#issuecomment-2390579622
+X-GitHub-Login: fsnkty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> > unable to replicate please link to the code that encountered this.
+> 
+> This is my configuration which gives that warning: https://gist.github.com/poperigby/8e669dd14165320a81d714b673e84eae
+> 
+> > isn't not giving the option a default null already? it is nullOr port
+> 
+> I don't think so, because not specifying `torrentingPort` makes it fail to evaluate saying that it's `used but not defined`, meaning there's no default value.
 
-https://discourse.nixos.org/t/nix-iso-unable-to-boot-in-uefi-mode-but-other-distros-can/16473/34
+Yeah you need to use the package from this PR. e.g.. setting `config.services.qbittorrent.package = inputs.qbit.legacyPackages.${pkgs.system}.qbittorrent-nox`

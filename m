@@ -1,40 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/34] python312Packages.google-generativeai: 0.7.2 -> 0.8.2
-Date: Thu, 03 Oct 2024 02:49:23 +0000
-Message-ID: <346048.patch.e01bc4e7a22c@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/34] python312Packages.jaraco-abode: 5.2.1 -> 6.2.1
+Date: Thu, 03 Oct 2024 02:49:24 +0000
+Message-ID: <346048.patch.9e64517d0d02@nixpkgs.nixlore.dev>
 In-Reply-To: <346048@nixpkgs.nixlore.dev>
 References: <346048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346048/commits/e01bc4e7a22c5cc33ba2815568fb32da0a45b057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346048/commits/9e64517d0d02af2a1a37bc47ed934bb96d787088
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-generativeai/default.nix            | 4 ++--
+ pkgs/development/python-modules/jaraco-abode/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-generativeai/default.nix b/pkgs/development/python-modules/google-generativeai/default.nix
-index ae1bdc82ae7f..70d7da0936fe 100644
---- a/pkgs/development/python-modules/google-generativeai/default.nix
-+++ b/pkgs/development/python-modules/google-generativeai/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/jaraco-abode/default.nix b/pkgs/development/python-modules/jaraco-abode/default.nix
+index 666f527fce40..0b96700f267d 100644
+--- a/pkgs/development/python-modules/jaraco-abode/default.nix
++++ b/pkgs/development/python-modules/jaraco-abode/default.nix
+@@ -25,7 +25,7 @@
  
  buildPythonPackage rec {
-   pname = "google-generativeai";
--  version = "0.7.2";
-+  version = "0.8.2";
+   pname = "jaraco-abode";
+-  version = "5.2.1";
++  version = "6.2.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "google";
-     repo = "generative-ai-python";
+   disabled = pythonOlder "3.8";
+@@ -34,7 +34,7 @@ buildPythonPackage rec {
+     owner = "jaraco";
+     repo = "jaraco.abode";
      rev = "refs/tags/v${version}";
--    hash = "sha256-KVKoPCpMaaVMU6VqYXD7vHmhv1AS5slRobRVDDuaDHc=";
-+    hash = "sha256-7l7Tg4sCdRtYnDwrQBA4rUIz4gO2YGf+3qn7OQRMCDc=";
+-    hash = "sha256-1omRBbUNS2/U2laK7E1M0uZfejZVMdGezG5oIGILj70=";
++    hash = "sha256-t5AI2wpSM6xMzULEZYkUgGvcODM8PVxdd2Vy/PV0Ga4=";
    };
  
-   pythonRelaxDeps = [ "google-ai-generativelanguage" ];
+   nativeBuildInputs = [

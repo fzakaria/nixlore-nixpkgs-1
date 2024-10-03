@@ -1,43 +1,41 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] vscode-extensions.ms-vscode-remote.vscode-remote-extensionpack: init at 0.26.0
-Date: Thu, 03 Oct 2024 01:22:13 +0000
-Message-ID: <346040.patch.28e15dc4f27b@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] vscode-extensions.ms-windows-ai-studio.windows-ai-studio: init at 0.6.1
+Date: Thu, 03 Oct 2024 01:22:14 +0000
+Message-ID: <346040.patch.e2b4799a8a01@nixpkgs.nixlore.dev>
 In-Reply-To: <346040@nixpkgs.nixlore.dev>
 References: <346040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/28e15dc4f27b4049f828c6a547e36a099ff3ae9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/e2b4799a8a01cd6e17d49afbfaa1b98d174e797b
 X-GitHub-Login: vandrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/vscode/extensions/default.nix     |  4 ++++
+ .../editors/vscode/extensions/default.nix     |  2 ++
  .../default.nix                               | 20 +++++++++++++++++++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/applications/editors/vscode/extensions/ms-vscode-remote.vscode-remote-extensionpack/default.nix
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/applications/editors/vscode/extensions/ms-windows-ai-studio.windows-ai-studio/default.nix
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 0296d6d68b88..6cfb3d1dbc01 100644
+index 6cfb3d1dbc01..70d80aedc8ab 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3627,6 +3627,10 @@ let
-         };
-       };
+@@ -3633,6 +3633,8 @@ let
  
-+      ms-vscode-remote.vscode-remote-extensionpack =
-+        callPackage ./ms-vscode-remote.vscode-remote-extensionpack
-+          { };
-+
        ms-vsliveshare.vsliveshare = callPackage ./ms-vsliveshare.vsliveshare { };
  
++      ms-windows-ai-studio.windows-ai-studio = callPackage ./ms-windows-ai-studio.windows-ai-studio { };
++
        mshr-h.veriloghdl = buildVscodeMarketplaceExtension {
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-vscode-remote.vscode-remote-extensionpack/default.nix b/pkgs/applications/editors/vscode/extensions/ms-vscode-remote.vscode-remote-extensionpack/default.nix
+         mktplcRef = {
+           name = "veriloghdl";
+diff --git a/pkgs/applications/editors/vscode/extensions/ms-windows-ai-studio.windows-ai-studio/default.nix b/pkgs/applications/editors/vscode/extensions/ms-windows-ai-studio.windows-ai-studio/default.nix
 new file mode 100644
-index 000000000000..41222c7eeb5d
+index 000000000000..cdb13b4c6020
 --- /dev/null
-+++ b/pkgs/applications/editors/vscode/extensions/ms-vscode-remote.vscode-remote-extensionpack/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/ms-windows-ai-studio.windows-ai-studio/default.nix
 @@ -0,0 +1,20 @@
 +{
 +  lib,
@@ -46,15 +44,15 @@ index 000000000000..41222c7eeb5d
 +
 +vscode-utils.buildVscodeMarketplaceExtension {
 +  mktplcRef = {
-+    name = "vscode-remote-extensionpack";
-+    publisher = "ms-vscode-remote";
-+    version = "0.26.0";
-+    hash = "sha256-YUo0QbJILa9BzWub6Wi6cDD/Zsy/H8LZ8j+9H+5pVHY=";
++    name = "windows-ai-studio";
++    publisher = "ms-windows-ai-studio";
++    version = "0.6.1";
++    hash = "sha256-BAA7wSfyJ4y8how+NnaGdCf/BCU6aOmI8ew8qpcQCnY=";
 +  };
 +
 +  meta = {
-+    description = "A Visual Studio Code extension pack that lets you open any folder in a container, on a remote machine, or in WSL and take advantage of VS Code's full feature set";
-+    homepage = "https://github.com/Microsoft/vscode-remote-release";
++    description = "A Visual Studio Code an extension to help developers and AI engineers to easily build AI apps through developing and testing with generative AI models locally or in the cloud";
++    homepage = "https://github.com/Microsoft/windows-ai-studio";
 +    license = lib.licenses.unfree;
 +    maintainers = with lib.maintainers; [ drupol ];
 +  };

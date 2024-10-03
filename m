@@ -1,61 +1,49 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] python3Packages.mirakuru: fix build on darwin
-Date: Thu, 03 Oct 2024 01:21:14 +0000
-Message-ID: <346040.patch.9f3242a25bb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] python3Packages.mirakuru: fix build on darwin in sandbox
+Date: Thu, 03 Oct 2024 01:21:15 +0000
+Message-ID: <346040.patch.d39b4c5e4c40@nixpkgs.nixlore.dev>
 In-Reply-To: <346040@nixpkgs.nixlore.dev>
 References: <346040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/9f3242a25bb6395abfce3ad4fe88c18f3b4ac781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/d39b4c5e4c40e1eb53a8cbeba972ee3613749388
 X-GitHub-Login: vandrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mirakuru/default.nix       |  5 +++++
- .../python-modules/mirakuru/tmpdir.patch      | 19 +++++++++++++++++++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/python-modules/mirakuru/tmpdir.patch
+ .../python-modules/mirakuru/default.nix           | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/pkgs/development/python-modules/mirakuru/default.nix b/pkgs/development/python-modules/mirakuru/default.nix
-index 4a8633c925a7..3a7e969c9a1b 100644
+index 3a7e969c9a1b..58c74cd3cad1 100644
 --- a/pkgs/development/python-modules/mirakuru/default.nix
 +++ b/pkgs/development/python-modules/mirakuru/default.nix
-@@ -25,6 +25,11 @@ buildPythonPackage rec {
-     hash = "sha256-blk4Oclb3+Cj3RH7BhzacfoPFDBIP/zgv4Ct7fawGnQ=";
-   };
+@@ -1,4 +1,5 @@
+ {
++  stdenv,
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+@@ -42,6 +43,20 @@ buildPythonPackage rec {
+   ];
+   pythonImportsCheck = [ "mirakuru" ];
  
-+  patches = [
-+    # https://github.com/ClearcodeHQ/mirakuru/pull/810
-+    ./tmpdir.patch
++  # Necessary for the tests to pass on Darwin with sandbox enabled.
++  __darwinAllowLocalNetworking = true;
++
++  # Those are failing in the darwin sandbox with:
++  # > ps: %mem: requires entitlement
++  # > ps: vsz: requires entitlement
++  # > ps: rss: requires entitlement
++  # > ps: time: requires entitlement
++  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
++    "test_forgotten_stop"
++    "test_mirakuru_cleanup"
++    "test_daemons_killing"
 +  ];
 +
-   nativeBuildInputs = [ setuptools ];
- 
-   propagatedBuildInputs = [ psutil ];
-diff --git a/pkgs/development/python-modules/mirakuru/tmpdir.patch b/pkgs/development/python-modules/mirakuru/tmpdir.patch
-new file mode 100644
-index 000000000000..2fd6fcfd2741
---- /dev/null
-+++ b/pkgs/development/python-modules/mirakuru/tmpdir.patch
-@@ -0,0 +1,19 @@
-+--- a/tests/executors/test_unixsocket_executor.py
-++++ b/tests/executors/test_unixsocket_executor.py
-+@@ -4,6 +4,7 @@ Some of these tests run ``nc``: when running Debian, make sure the
-+ ``netcat-openbsd`` package is used, not ``netcat-traditional``.
-+ """
-+ 
-++import os
-+ import sys
-+ 
-+ import pytest
-+@@ -12,7 +13,7 @@ from mirakuru import TimeoutExpired
-+ from mirakuru.unixsocket import UnixSocketExecutor
-+ from tests import TEST_SOCKET_SERVER_PATH
-+ 
-+-SOCKET_PATH = "/tmp/mirakuru.sock"
-++SOCKET_PATH = os.path.join(os.getenv("TMPDIR", "/tmp"), "mirakuru.sock")
-+ 
-+ SOCKET_SERVER_CMD = f"{sys.executable} {TEST_SOCKET_SERVER_PATH} {SOCKET_PATH}"
-+ 
+   meta = with lib; {
+     homepage = "https://pypi.org/project/mirakuru";
+     description = "Process orchestration tool designed for functional and integration tests";

@@ -1,17 +1,15 @@
-From: "higebu" <higebu@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gobgp: 3.29.0 -> 3.30.0
-Date: Thu, 03 Oct 2024 06:09:09 +0000
-Message-ID: <346079.r2344721043@nixpkgs.nixlore.dev>
-In-Reply-To: <346079@nixpkgs.nixlore.dev>
-References: <346079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php84Extensions.opentelemetry: 1.1.0beta2 -> 1.1.0
+Date: Thu, 03 Oct 2024 06:14:03 +0000
+Message-ID: <346057.merged.1727936043@nixpkgs.nixlore.dev>
+In-Reply-To: <346057@nixpkgs.nixlore.dev>
+References: <346057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346079#pullrequestreview-2344721043
-X-GitHub-Login: higebu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346057
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: higebu <higebu@users.noreply.github.com>
+Merged into master as d4712e51acd86732efad52e37a587a8e8d4befbe.

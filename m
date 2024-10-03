@@ -1,27 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] darwin: change the SDK pattern, update the SDKs, and update source releases
-Date: Thu, 03 Oct 2024 23:26:38 +0000
-Message-ID: <346043.rc1786937551@nixpkgs.nixlore.dev>
-In-Reply-To: <346043.patch.092b50a92c5b@nixpkgs.nixlore.dev>
-References: <346043@nixpkgs.nixlore.dev> <346043.patch.092b50a92c5b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP]: screen-pipe: 0.1.48 -> 0.1.93; switch remote.
+Date: Thu, 03 Oct 2024 23:29:55 +0000
+Message-ID: <345912.c2392507559@nixpkgs.nixlore.dev>
+In-Reply-To: <345912@nixpkgs.nixlore.dev>
+References: <345912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043#discussion_r1786937551
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345912#issuecomment-2392507559
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-> @@ -542,119 +578,105 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
-> [...]
-> -        # Use libconvReal to break an infinite recursion. It will be dropped in the next stage.
-> -        libiconv = super.libiconvReal;
-> -
->          # Avoid pulling in a full python and its extra dependencies for the llvm/clang builds.
->          libxml2 = super.libxml2.override { pythonSupport = false; };
->  
-> +        # Avoid pulling in openldap just to run Meson’s tests.
-> +        meson = super.meson.overrideAttrs { doInstallCheck = false; };
-
-Meson isn’t propagated in the final overlay, so the first thing using Meson outside the bootstrap that gets built will build Meson and run its tests.
+@SomethingGeneric Fix ofborg first. Look at CI.

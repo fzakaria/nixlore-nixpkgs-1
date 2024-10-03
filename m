@@ -1,178 +1,55 @@
-From: =?utf-8?q?Th=C3=A9o_Bori?= <theo1.bori@epitech.eu>
+From: "hummeltech" <hummeltech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] taterclient-ddnet: init at 8.6.0
-Date: Thu, 03 Oct 2024 16:26:53 +0000
-Message-ID: <346206.patch.d455bca0cd83@nixpkgs.nixlore.dev>
-In-Reply-To: <346206@nixpkgs.nixlore.dev>
-References: <346206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] SCons: Add patch for aarch64-darwin
+Date: Thu, 03 Oct 2024 16:28:20 +0000
+Message-ID: <346207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346206/commits/d455bca0cd8321a619d0c3a3bb2b9ef3484d1921
-X-GitHub-Login: theobori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346207
+X-GitHub-Login: hummeltech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/taterclient-ddnet/package.nix | 136 ++++++++++++++++++
- pkgs/games/ddnet/default.nix                  |   5 +
- 2 files changed, 141 insertions(+)
- create mode 100644 pkgs/by-name/ta/taterclient-ddnet/package.nix
+`SCons` fails on `Darwin` (`aarch64` specifically) in a sandboxed environment.
 
-diff --git a/pkgs/by-name/ta/taterclient-ddnet/package.nix b/pkgs/by-name/ta/taterclient-ddnet/package.nix
-new file mode 100644
-index 000000000000..95799e7b64fb
---- /dev/null
-+++ b/pkgs/by-name/ta/taterclient-ddnet/package.nix
-@@ -0,0 +1,136 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cargo,
-+  cmake,
-+  ninja,
-+  pkg-config,
-+  rustPlatform,
-+  rustc,
-+  curl,
-+  freetype,
-+  libGLU,
-+  libnotify,
-+  libogg,
-+  libX11,
-+  opusfile,
-+  pcre,
-+  python3,
-+  SDL2,
-+  sqlite,
-+  wavpack,
-+  ffmpeg,
-+  x264,
-+  vulkan-headers,
-+  vulkan-loader,
-+  glslang,
-+  spirv-tools,
-+  gtest,
-+  darwin,
-+}:
-+let
-+  clientExecutable = "TaterClient-DDNet";
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "taterclient-ddnet";
-+  version = "8.6.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "sjrc6";
-+    repo = "taterclient-ddnet";
-+    rev = finalAttrs.version;
-+    hash = "sha256-IfTQRMC2wcEH+KhlADHVIhfavlTN4mfTtlN5+/KojA0=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoTarball {
-+    inherit (finalAttrs) pname src version;
-+    hash = "sha256-L6NsLC5hg4/MlTfnOITBNoPIoKxlDx5BwXWnV7W4uT0=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+    pkg-config
-+    rustc
-+    cargo
-+    rustPlatform.cargoSetupHook
-+  ];
-+
-+  nativeCheckInputs = [ gtest ];
-+
-+  buildInputs =
-+    [
-+      curl
-+      libnotify
-+      pcre
-+      python3
-+      sqlite
-+      freetype
-+      libGLU
-+      libogg
-+      opusfile
-+      SDL2
-+      wavpack
-+      ffmpeg
-+      x264
-+      vulkan-loader
-+      vulkan-headers
-+      glslang
-+      spirv-tools
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isLinux [ libX11 ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin (
-+      with darwin.apple_sdk.frameworks;
-+      [
-+        Carbon
-+        Cocoa
-+        OpenGL
-+        Security
-+      ]
-+    );
-+
-+  postPatch = ''
-+    substituteInPlace src/engine/shared/storage.cpp \
-+      --replace-fail /usr/ $out/
-+  '';
-+
-+  cmakeFlags = [
-+    "-DAUTOUPDATE=OFF"
-+    "-DCLIENT=ON"
-+    "-DSERVER=OFF"
-+    "-DTOOLS=OFF"
-+    "-DCLIENT_EXECUTABLE=${clientExecutable}"
-+  ];
-+
-+  # Tests loop forever on Darwin for some reason
-+  doCheck = !stdenv.hostPlatform.isDarwin;
-+  checkTarget = "run_tests";
-+
-+  preFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    # Upstream links against <prefix>/lib while it installs this library in <prefix>/lib/ddnet
-+    install_name_tool -change "$out/lib/libsteam_api.dylib" "$out/lib/ddnet/libsteam_api.dylib" "$out/bin/${clientExecutable}"
-+  '';
-+
-+  postInstall = ''
-+    # Desktop application conflicts with the ddnet package
-+    mv "$out/share/applications/ddnet.desktop" "$out/share/applications/taterclient-ddnet.desktop"
-+
-+    substituteInPlace $out/share/applications/taterclient-ddnet.desktop \
-+      --replace-fail "Exec=DDNet" "Exec=${clientExecutable}" \
-+      --replace-fail "Name=DDNet" "Name=TaterClient (DDNet)" \
-+      --replace-fail "Comment=Launch DDNet" "Comment=Launch ${clientExecutable}"
-+  '';
-+
-+  meta = {
-+    description = "Modification of DDNet teeworlds client";
-+    homepage = "https://github.com/sjrc6/taterclient-ddnet";
-+    changelog = "https://github.com/sjrc6/taterclient-ddnet/releases";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [
-+      melon
-+      theobori
-+    ];
-+    mainProgram = clientExecutable;
-+  };
-+})
-diff --git a/pkgs/games/ddnet/default.nix b/pkgs/games/ddnet/default.nix
-index baeabd63ebe4..6cd0c0c2f88b 100644
---- a/pkgs/games/ddnet/default.nix
-+++ b/pkgs/games/ddnet/default.nix
-@@ -122,6 +122,11 @@ stdenv.mkDerivation rec {
-     rm -rf $out/share/metainfo
-   '';
- 
-+  preFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    # Upstream links against <prefix>/lib while it installs this library in <prefix>/lib/ddnet
-+    install_name_tool -change "$out/lib/libsteam_api.dylib" "$out/lib/ddnet/libsteam_api.dylib" "$out/bin/DDNet"
-+  '';
-+
-   meta = with lib; {
-     description = "Teeworlds modification with a unique cooperative gameplay";
-     longDescription = ''
+https://github.com/SCons/scons/commit/2d5e3a40a613225b329776ab9dbd9abcd2d24222
+> On Darwin, Nix may invoke SCons in a sandbox which lacks access to
+> /etc/paths.d. Handle PermissionError while iterating through
+> /etc/paths.d to support sandboxed environments such as Nix.
+
+E.g. while building `mapnik` (more details [here](https://github.com/NixOS/nixpkgs/pull/345941#issuecomment-2390749473)):
+![image](https://github.com/user-attachments/assets/b4a1dcb3-bdbc-4039-a18d-be61f56539ef)
+## Things done
+Added upstream patch to fix `SCons` failures on `aarch64-darwin`
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/346207
+base-commit: ae87c79207d4a2aa50b91d6effca6be66cab20ca

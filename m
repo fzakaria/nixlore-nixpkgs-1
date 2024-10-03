@@ -1,80 +1,97 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/34] python312Packages.pyiskra: init at 0.1.14
-Date: Thu, 03 Oct 2024 02:49:46 +0000
-Message-ID: <346048.patch.f645888bb560@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/34] python312Packages.lektricowifi: init at 0.0.43
+Date: Thu, 03 Oct 2024 02:49:47 +0000
+Message-ID: <346048.patch.31bcaf75e8e9@nixpkgs.nixlore.dev>
 In-Reply-To: <346048@nixpkgs.nixlore.dev>
 References: <346048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346048/commits/f645888bb56091ec2a3946079ee2c0364e86f716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346048/commits/31bcaf75e8e9e098356660d545c8509787a45657
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyiskra/default.nix        | 41 +++++++++++++++++++
+ .../python-modules/lektricowifi/default.nix   | 58 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyiskra/default.nix
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/lektricowifi/default.nix
 
-diff --git a/pkgs/development/python-modules/pyiskra/default.nix b/pkgs/development/python-modules/pyiskra/default.nix
+diff --git a/pkgs/development/python-modules/lektricowifi/default.nix b/pkgs/development/python-modules/lektricowifi/default.nix
 new file mode 100644
-index 000000000000..844299d01bc6
+index 000000000000..b6b4a5142c3c
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyiskra/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/lektricowifi/default.nix
+@@ -0,0 +1,58 @@
 +{
-+  aiohttp,
++  async-timeout,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++  httpx,
 +  lib,
-+  pymodbus,
++  pydantic,
++  pytest-asyncio,
++  pytestCheckHook,
 +  setuptools,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyiskra";
-+  version = "0.1.14";
++  pname = "lektricowifi";
++  version = "0.0.43";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "Iskramis";
-+    repo = "pyiskra";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-OLNUa11UULiW6E8nVy5rUyN7iAD7KdM+R76m2zaDOgc=";
++    owner = "Lektrico";
++    repo = "lektricowifi";
++    rev = "refs/tags/v.${version}";
++    hash = "sha256-NwM1WpH6tS0iAVpG2gSFJpDPPn9nECHAzpOnWzeYPH4=";
 +  };
++
++  postPatch = ''
++    substituteInPlace tests/test_mocked_devices.py \
++      --replace-fail "from asyncmock import AsyncMock" "from unittest.mock import AsyncMock"
++  '';
 +
 +  build-system = [ setuptools ];
 +
-+  dependencies = [
-+    aiohttp
-+    pymodbus
++  pythonRelaxDeps = [
++    "pydantic"
 +  ];
 +
-+  pythonImportsCheck = [ "pyiskra" ];
++  dependencies = [
++    async-timeout
++    httpx
++    pydantic
++  ];
 +
-+  # upstream has no tests
++  pythonImportsCheck = [ "lektricowifi" ];
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  # AttributeError: type object 'InfoForCharger' has no attribute 'from_dict'
 +  doCheck = false;
 +
 +  meta = {
-+    changelog = "https://github.com/Iskramis/pyiskra/releases/tag/v${version}";
-+    description = "Python Iskra devices interface";
-+    homepage = "https://github.com/Iskramis/pyiskra";
-+    license = lib.licenses.gpl3Only;
++    description = "Communication with Lektrico's chargers";
++    homepage = "https://github.com/Lektrico/lektricowifi";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8f4eea5319ab..b5a9648c6a34 100644
+index b5a9648c6a34..9ae98146679c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10200,6 +10200,8 @@ self: super: with self; {
+@@ -6991,6 +6991,8 @@ self: super: with self; {
+     igraph-c = pkgs.igraph;
+   };
  
-   pyisemail = callPackage ../development/python-modules/pyisemail { };
- 
-+  pyiskra = callPackage ../development/python-modules/pyiskra { };
++  lektricowifi = callPackage ../development/python-modules/lektricowifi { };
 +
-   pyisy = callPackage ../development/python-modules/pyisy { };
+   leveldb = callPackage ../development/python-modules/leveldb { };
  
-   pyixapi = callPackage ../development/python-modules/pyixapi { };
+   levenshtein = callPackage ../development/python-modules/levenshtein { };

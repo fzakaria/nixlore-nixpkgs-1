@@ -1,88 +1,88 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/34] python312Packages.aiodukeenergy: init at 0.2.2
-Date: Thu, 03 Oct 2024 02:49:44 +0000
-Message-ID: <346048.patch.f5ec6712ddf6@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/34] python312Packages.google-photos-library-api: init at 0.12.1
+Date: Thu, 03 Oct 2024 02:49:45 +0000
+Message-ID: <346048.patch.0c691d6cb70d@nixpkgs.nixlore.dev>
 In-Reply-To: <346048@nixpkgs.nixlore.dev>
 References: <346048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346048/commits/f5ec6712ddf64d184d472bf2f6e7e44e5a2547dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346048/commits/0c691d6cb70dda5e4f12e9d843df3c7e86f447b3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aiodukeenergy/default.nix  | 49 +++++++++++++++++++
+ .../google-photos-library-api/default.nix     | 49 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/aiodukeenergy/default.nix
+ create mode 100644 pkgs/development/python-modules/google-photos-library-api/default.nix
 
-diff --git a/pkgs/development/python-modules/aiodukeenergy/default.nix b/pkgs/development/python-modules/aiodukeenergy/default.nix
+diff --git a/pkgs/development/python-modules/google-photos-library-api/default.nix b/pkgs/development/python-modules/google-photos-library-api/default.nix
 new file mode 100644
-index 000000000000..01e0fa7cae1a
+index 000000000000..49feac0a0be2
 --- /dev/null
-+++ b/pkgs/development/python-modules/aiodukeenergy/default.nix
++++ b/pkgs/development/python-modules/google-photos-library-api/default.nix
 @@ -0,0 +1,49 @@
 +{
 +  aiohttp,
-+  aioresponses,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++  google-api-python-client,
++  google-auth,
 +  lib,
-+  poetry-core,
-+  pytest-asyncio,
-+  pytest-cov-stub,
++  mashumaro,
++  pytest-aiohttp,
 +  pytestCheckHook,
-+  yarl,
++  setuptools,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "aiodukeenergy";
-+  version = "0.2.2";
++  pname = "google-photos-library-api";
++  version = "0.12.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "hunterjm";
-+    repo = "aiodukeenergy";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-aDBleEp3ZlY1IfFCbsUEU+wzYgjNaJeip8crHlh5qHE=";
++    owner = "allenporter";
++    repo = "python-google-photos-library-api";
++    rev = "refs/tags/${version}";
++    hash = "sha256-xSwUzVwC7RPpmC9M1x/WYIaoiUlcF2h2fwiP6FYA6sw=";
 +  };
 +
-+  build-system = [ poetry-core ];
++  build-system = [ setuptools ];
 +
 +  dependencies = [
 +    aiohttp
-+    yarl
++    google-api-python-client
++    google-auth
++    mashumaro
 +  ];
 +
-+  pythonImportsCheck = [ "aiodukeenergy" ];
++  pythonImportsCheck = [ "google_photos_library_api" ];
 +
 +  nativeCheckInputs = [
-+    aioresponses
-+    pytest-asyncio
-+    pytest-cov-stub
++    pytest-aiohttp
 +    pytestCheckHook
 +  ];
 +
 +  meta = {
-+    changelog = "https://github.com/hunterjm/aiodukeenergy/blob/${src.rev}/CHANGELOG.md";
-+    description = "Asyncio Duke Energy";
-+    homepage = "https://github.com/hunterjm/aiodukeenergy";
-+    license = lib.licenses.mit;
++    changelog = "https://github.com/allenporter/python-google-photos-library-api/releases/tag/${version}";
++    description = "Python client library for Google Photos Library API";
++    homepage = "https://github.com/allenporter/python-google-photos-library-api";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c1800dfbba93..caeb6db46021 100644
+index caeb6db46021..8f4eea5319ab 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -207,6 +207,8 @@ self: super: with self; {
+@@ -5268,6 +5268,8 @@ self: super: with self; {
  
-   aiodocker = callPackage ../development/python-modules/aiodocker { };
+   google-nest-sdm = callPackage ../development/python-modules/google-nest-sdm { };
  
-+  aiodukeenergy = callPackage ../development/python-modules/aiodukeenergy { };
++  google-photos-library-api = callPackage ../development/python-modules/google-photos-library-api { };
 +
-   aioeafm = callPackage ../development/python-modules/aioeafm { };
+   googlemaps = callPackage ../development/python-modules/googlemaps { };
  
-   aioeagle = callPackage ../development/python-modules/aioeagle { };
+   google-pasta = callPackage ../development/python-modules/google-pasta { };

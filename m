@@ -1,19 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ryujinx has been removed. Need to decide next steps.
-Date: Thu, 03 Oct 2024 13:43:46 +0000
-Message-ID: <345758.c2391463099@nixpkgs.nixlore.dev>
-In-Reply-To: <345758@nixpkgs.nixlore.dev>
-References: <345758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] darwin: change the SDK pattern, update the SDKs, and update source releases
+Date: Thu, 03 Oct 2024 13:44:25 +0000
+Message-ID: <346043.rc1786253855@nixpkgs.nixlore.dev>
+In-Reply-To: <346043.patch.6986cab64be7@nixpkgs.nixlore.dev>
+References: <346043@nixpkgs.nixlore.dev> <346043.patch.6986cab64be7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345758#issuecomment-2391463099
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043#discussion_r1786253855
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doing what @MathiasSven suggests seems like the best option until something about the situation changes. Source unavailability, while certainly not a *major* issue, is a serious problem and using a mirror would be an immediate band-aid for that.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -21595,7 +21595,16 @@ with pkgs;
+> [...]
+> +    stdenv =
+> +      # libpng is a dependency of xcbuild. Avoid an infinite recursion by using a bootstrap stdenv
+> +      # that does not propagate xcrun.
+> +      if stdenv.hostPlatform.isDarwin then
+> +        darwin.bootstrapStdenv
+> +      else
+> +        stdenv;
+> +  };
 
-If the package were to break due to dependency changes in the future and the maintainers didn't want to vendor a fix, the package would then be marked as broken and could be removed (probably in accordance with RFC180 at that point). I don't expect that to happen any time soon though.
-
-If a new upstream appears, we can simply switch to that and make ryujinx an alias for it if it's under a different name.
+Same as previous question about `atf`.

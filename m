@@ -1,27 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] darwin: change the SDK pattern, update the SDKs, and update source releases
-Date: Thu, 03 Oct 2024 11:51:21 +0000
-Message-ID: <346043.rc1786089382@nixpkgs.nixlore.dev>
-In-Reply-To: <346043.patch.8f8e240965a7@nixpkgs.nixlore.dev>
-References: <346043@nixpkgs.nixlore.dev> <346043.patch.8f8e240965a7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/authentik: init module, authentik: 2024.6.4 -> 2024.8.3
+Date: Thu, 03 Oct 2024 11:53:20 +0000
+Message-ID: <345940.rc1786091504@nixpkgs.nixlore.dev>
+In-Reply-To: <345940.rc1785500447@nixpkgs.nixlore.dev>
+References: <345940@nixpkgs.nixlore.dev> <345940.rc1785500447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043#discussion_r1786089382
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345940#discussion_r1786091504
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-source-releases/mkAppleDerivation.nix b/pkgs/os-specific/darwin/apple-source-releases/mkAppleDerivation.nix
-> @@ -0,0 +1,90 @@
+> diff --git a/nixos/modules/services/security/authentik.nix b/nixos/modules/services/security/authentik.nix
+> @@ -0,0 +1,207 @@
 > [...]
-> +      else if attrsFixed.noBootstrap or false then
-> +        stdenv
-> +      else
-> +        bootstrapStdenv;
-> +  in
-> +  stdenv'.mkDerivation (
-> +    lib.flip lib.extends attrs' (
-> +      self: super:
+> +      example = "/run/secrets/authentik";
+> +      description = ''
+> +        Path of a file with extra environment variables to be loaded from disk. This file is not added to the nix store, so it can be used to pass secrets to authentik. Refer to the [documentation](https://docs.goauthentik.io/docs/installation/configuration) for options.
+> +
+> +        Authentik requires at least a secret key:
+> +        ```
+> +        AUTHENTIK_SECRET_KEY=<random key>
+> +        ```
 
-I think `final`/`prev` is the preferred naming these days, right?
+Ooh, that's handy. I 👍 adding a mention about it in the module's documentation.

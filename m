@@ -1,91 +1,103 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "Caleb Maclennan" <caleb@alerque.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] xar: fix Linux build on staging-next
-Date: Thu, 03 Oct 2024 01:22:06 +0000
-Message-ID: <346040.patch.2b2a8eaffab1@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] git-warp-time: init at 0.8.4
+Date: Thu, 03 Oct 2024 01:22:07 +0000
+Message-ID: <346040.patch.d0c12853adc8@nixpkgs.nixlore.dev>
 In-Reply-To: <346040@nixpkgs.nixlore.dev>
 References: <346040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/2b2a8eaffab10b01e200a5347ff45461e41f1fe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/d0c12853adc8b7bfa1d54c414009d9eab8cd85f5
 X-GitHub-Login: vandrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xa/xar/package.nix               |  6 ++-
- .../0020-Fall-back-to-readlink-on-Linux.patch | 48 +++++++++++++++++++
- 2 files changed, 53 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/xa/xar/patches/0020-Fall-back-to-readlink-on-Linux.patch
+ pkgs/by-name/gi/git-warp-time/package.nix | 78 +++++++++++++++++++++++
+ 1 file changed, 78 insertions(+)
+ create mode 100644 pkgs/by-name/gi/git-warp-time/package.nix
 
-diff --git a/pkgs/by-name/xa/xar/package.nix b/pkgs/by-name/xa/xar/package.nix
-index 3b4aafa43b20..455576526dd5 100644
---- a/pkgs/by-name/xa/xar/package.nix
-+++ b/pkgs/by-name/xa/xar/package.nix
-@@ -48,7 +48,11 @@ stdenv.mkDerivation (finalAttrs: {
-   #   # …
-   #   rm -r ../pkgs/by-name/xa/xar/patches
-   #   git format-patch --zero-commit --output-directory ../pkgs/by-name/xa/xar/patches main
--  patches = lib.filesystem.listFilesRecursive ./patches;
-+  patches =
-+    # Avoid Darwin rebuilds on staging-next
-+    lib.filter (
-+      p: stdenv.hostPlatform.isDarwin -> baseNameOf p != "0020-Fall-back-to-readlink-on-Linux.patch"
-+    ) (lib.filesystem.listFilesRecursive ./patches);
- 
-   # We do not use or modify files outside of the xar subdirectory.
-   patchFlags = [ "-p2" ];
-diff --git a/pkgs/by-name/xa/xar/patches/0020-Fall-back-to-readlink-on-Linux.patch b/pkgs/by-name/xa/xar/patches/0020-Fall-back-to-readlink-on-Linux.patch
+diff --git a/pkgs/by-name/gi/git-warp-time/package.nix b/pkgs/by-name/gi/git-warp-time/package.nix
 new file mode 100644
-index 000000000000..02b96aee1be3
+index 000000000000..02b58f2cf703
 --- /dev/null
-+++ b/pkgs/by-name/xa/xar/patches/0020-Fall-back-to-readlink-on-Linux.patch
-@@ -0,0 +1,48 @@
-+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-+From: Randy Eckenrode <randy@largeandhighquality.com>
-+Date: Wed, 30 Oct 2024 20:19:20 -0400
-+Subject: [PATCH 20/20] Fall back to readlink on Linux
++++ b/pkgs/by-name/gi/git-warp-time/package.nix
+@@ -0,0 +1,78 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
 +
-+---
-+ xar/lib/archive.c | 21 +++++++++++++++++++++
-+ 1 file changed, 21 insertions(+)
++  # nativeBuildInputs
++  zstd,
++  pkg-config,
++  jq,
++  cargo,
++  rustc,
++  rustPlatform,
 +
-+diff --git a/xar/lib/archive.c b/xar/lib/archive.c
-+index b7f9cbf..3a79c74 100644
-+--- a/xar/lib/archive.c
-++++ b/xar/lib/archive.c
-+@@ -507,10 +507,31 @@ xar_t xar_fdopen_digest_verify(int fd, int32_t flags, void *expected_toc_digest,
-+ 	// If there are hardlinks, the path we pick is the most recently opened by
-+ 	// the filesystem; which is effectively random.
-+ 	char path_buff[PATH_MAX];
-++#if defined(__APPLE__)
-+ 	if (fcntl(fd, F_GETPATH, path_buff) < 0) {
-+ 		close(fd);
-+ 		return NULL;
-+ 	}
-++#elif defined(__linux__)
-++	// Linux has to get the path to the file via `/proc`.
-++	char proc_buff[PATH_MAX];
-++	if (snprintf(proc_buff, PATH_MAX, "/proc/self/fd/%i", fd) < 0) {
-++		close(fd);
-++		return NULL;
-++	}
-++	if (readlink(proc_buff, &path_buff, PATH_MAX) < 0) {
-++		close(fd);
-++		return NULL;
-++	}
-++	// The filename is the file’s when the fd was created. Check to make sure it still exists.
-++	struct stat stat_buff;
-++	if (stat(path_buff, &stat_buff) < 0) {
-++		close(fd);
-++		return NULL;
-++	}
-++#else
-++#error "Unknown platform. Please update with an implementation of `F_GETPATH`."
-++#endif
-+ 	
-+ 	// Don't trust the position of the descriptor we were given, reset it back to 0
-+ 	if (lseek(fd, 0, SEEK_SET) != 0) {
-+-- 
-+2.47.0
++  # buildInputs
++  libgit2,
++  typos,
++}:
 +
++stdenv.mkDerivation (finalAttrs: {
++  pname = "git-warp-time";
++  version = "0.8.4";
++
++  src = fetchurl {
++    url = "https://github.com/alerque/git-warp-time/releases/download/v${finalAttrs.version}/git-warp-time-${finalAttrs.version}.tar.zst";
++    sha256 = "sha256-Xh30nA77cJ7+UfKlIslnyD+93AtnQ+8P3sCFsG0DAUk=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit (finalAttrs) src;
++    nativeBuildInputs = [ zstd ];
++    dontConfigure = true;
++    hash = "sha256-ozy8Mfl5fTJL2Sr22tCSnK30SOKaC9cL+g4lX6ivi9Q=";
++  };
++
++  nativeBuildInputs = [
++    zstd
++    pkg-config
++    jq
++    cargo
++    rustc
++    rustPlatform.cargoSetupHook
++  ];
++
++  buildInputs = [
++    libgit2
++    typos
++  ];
++
++  env = {
++    LIBGIT2_NO_VENDOR = "1";
++  };
++
++  outputs = [
++    "out"
++    "doc"
++    "man"
++    "dev"
++  ];
++
++  enableParallelBuilding = true;
++
++  meta = {
++    description = "Utility to reset filesystem timestamps based on Git history";
++    longDescription = ''
++      A CLI utility that resets the timestamps of files in a Git repository
++      working directory to the exact timestamp of the last commit which
++      modified each file.
++    '';
++    homepage = "https://github.com/alerque/git-warp-time";
++    changelog = "https://github.com/alerque/git-warp-time/raw/v${finalAttrs.version}/CHANGELOG.md";
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [
++      alerque
++    ];
++    license = lib.licenses.gpl3Only;
++    mainProgram = "git-warp-time";
++  };
++})

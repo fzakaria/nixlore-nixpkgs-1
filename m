@@ -1,39 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] slweb: 0.9.0 -> 0.10.1
-Date: Thu, 03 Oct 2024 12:17:46 +0000
-Message-ID: <346125.c2391275250@nixpkgs.nixlore.dev>
-In-Reply-To: <346125@nixpkgs.nixlore.dev>
-References: <346125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.sagemaker-core: init at 1.0.10, python312Packages.sagemaker: 2.224.1 -> 2.232.1
+Date: Thu, 03 Oct 2024 12:18:26 +0000
+Message-ID: <346142.r2345448705@nixpkgs.nixlore.dev>
+In-Reply-To: <346142@nixpkgs.nixlore.dev>
+References: <346142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346125#issuecomment-2391275250
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346142#pullrequestreview-2345448705
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 346125`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- slweb
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- slweb
-
----
-### `x86_64-darwin`
-
----
-### `aarch64-darwin`
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

@@ -1,21 +1,16 @@
-From: "ForgottenBeast" <ForgottenBeast@users.noreply.github.com>
+From: "josvazg" <josvazg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vanguards: init at 0.3.1
-Date: Thu, 03 Oct 2024 06:44:17 +0000
-Message-ID: <345996.rc1785708341@nixpkgs.nixlore.dev>
-In-Reply-To: <345996.rc1785243095@nixpkgs.nixlore.dev>
-References: <345996@nixpkgs.nixlore.dev> <345996.rc1785243095@nixpkgs.nixlore.dev>
+Subject: Re: Lima not supporting vz in Mac - works when compiled manually
+Date: Thu, 03 Oct 2024 06:52:53 +0000
+Message-ID: <346006.c2390656390@nixpkgs.nixlore.dev>
+In-Reply-To: <346006@nixpkgs.nixlore.dev>
+References: <346006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345996#discussion_r1785708341
-X-GitHub-Login: ForgottenBeast
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346006#issuecomment-2390656390
+X-GitHub-Login: josvazg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/va/vanguards/package.nix b/pkgs/by-name/va/vanguards/package.nix
-> @@ -0,0 +1,37 @@
-> +{ pkgs }:
-> +let
-> +  vgpkgs = import (pkgs.fetchFromGitHub {
-
-Thank you, I didn't quite know how to approach this issue. I know the exact version of the dependencies (before the breaking API changes that made them unusuable for the original vanguards code), should I repackage them as separate, ancillary derivations?
+I am a nix newbie, I can't figure out why the `xcbuild` package choses an old version of Mac SDK libraries. The way it is written, the wrapper mentioned would work if if was compiled with a version 13 or later of the SDK. But I cannot figure out why it is using older libraries.
+There [original repo that package is based from is archived in GH](https://github.com/facebookarchive/xcbuild/tree/dbaee552d2f13640773eb1ad3c79c0d2aca7229c), which is problematic, but not sure is fatal.

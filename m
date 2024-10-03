@@ -1,52 +1,81 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tree-sitter: 0.23.0 -> 0.24.3
-Date: Thu, 03 Oct 2024 16:00:26 +0000
-Message-ID: <346198@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tree-sitter: 0.23.0 -> 0.24.3
+Date: Thu, 03 Oct 2024 16:00:27 +0000
+Message-ID: <346198.patch.04442b204a24@nixpkgs.nixlore.dev>
+In-Reply-To: <346198@nixpkgs.nixlore.dev>
+References: <346198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346198/commits/04442b204a248c6b788cde8ea2f1cc601998bbdc
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff:
+https://github.com/tree-sitter/tree-sitter/compare/refs/tags/v0.23.0...v0.24.3
 
-- **tree-sitter: 0.23.0 -> 0.24.3**
-- **tree-sitter: update grammars**
-
-Changelog: https://github.com/tree-sitter/tree-sitter/blob/v0.24.3/CHANGELOG.md
-
-cc @Profpatsch
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog:
+https://github.com/tree-sitter/tree-sitter/blob/v0.24.3/CHANGELOG.md
 ---
+ .../tools/parsing/tree-sitter/default.nix        | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346198
-base-commit: a445289eb9bae7534650b23a5796c6aa3565e678
+diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
+index add955177922..87915de31ec4 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/default.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/default.nix
+@@ -27,13 +27,13 @@ let
+   # 2) nix-build -A tree-sitter.updater.update-all-grammars
+   # 3) Set GITHUB_TOKEN env variable to avoid api rate limit (Use a Personal Access Token from https://github.com/settings/tokens It does not need any permissions)
+   # 4) run the ./result script that is output by that (it updates ./grammars)
+-  version = "0.23.0";
+-  hash = "sha256-QNi2u6/jtiMo1dLYoA8Ev1OvZfa8mXCMibSD70J4vVI=";
++  version = "0.24.3";
++  hash = "sha256-2Pg4D1Pf1Ex6ykXouAJvD1NVfg5CH4rCQcSTAJmYwd4=";
+ 
+   src = fetchFromGitHub {
+     owner = "tree-sitter";
+     repo = "tree-sitter";
+-    rev = "v${version}";
++    rev = "refs/tags/v${version}";
+     inherit hash;
+     fetchSubmodules = true;
+   };
+@@ -111,7 +111,7 @@ rustPlatform.buildRustPackage {
+   pname = "tree-sitter";
+   inherit src version;
+ 
+-  cargoHash = "sha256-H4baEmGsQx+W9EXblt8R1CTYfkgR+dQDAsIwPVsqR68=";
++  cargoHash = "sha256-0ZoXf0eV3kmHaRoHcWrVEgoWnYNBsY9GiFfy84H+0mc=";
+ 
+   buildInputs =
+     lib.optionals stdenv.hostPlatform.isDarwin [ Security CoreServices ];
+@@ -133,6 +133,8 @@ rustPlatform.buildRustPackage {
+     sed -e 's/playground,//' \
+         -e 's/playground::serve(&grammar_path.*$/println!("ERROR: web-ui is not available in this nixpkgs build; enable the webUISupport"); std::process::exit(1);/' \
+         -i cli/src/main.rs
++    sed -e 's/playground::serve(.*$/println!("ERROR: web-ui is not available in this nixpkgs build; enable the webUISupport"); std::process::exit(1);/' \
++        -i cli/src/main.rs
+   '';
+ 
+   # Compile web assembly with emscripten. The --debug flag prevents us from
+@@ -169,7 +171,7 @@ rustPlatform.buildRustPackage {
+     };
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/tree-sitter/tree-sitter";
+     description = "Parser generator tool and an incremental parsing library";
+     mainProgram = "tree-sitter";
+@@ -185,7 +187,7 @@ rustPlatform.buildRustPackage {
+       * Robust enough to provide useful results even in the presence of syntax errors
+       * Dependency-free so that the runtime library (which is written in pure C) can be embedded in any application
+     '';
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ Profpatsch ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ Profpatsch ];
+   };
+ }

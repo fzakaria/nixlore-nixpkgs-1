@@ -1,38 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mandelbulber: 2.32 -> 2.33-dev
+Subject: [PATCH 1/1] xmoji: 0.5.1 -> 0.8
 Date: Thu, 03 Oct 2024 08:39:17 +0000
-Message-ID: <346115.patch.b1f7d6f69566@nixpkgs.nixlore.dev>
-In-Reply-To: <346115@nixpkgs.nixlore.dev>
-References: <346115@nixpkgs.nixlore.dev>
+Message-ID: <346116.patch.e0b8468c5b17@nixpkgs.nixlore.dev>
+In-Reply-To: <346116@nixpkgs.nixlore.dev>
+References: <346116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346115/commits/b1f7d6f6956686b17e394c9d9e0f43894306eef6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346116/commits/e0b8468c5b175beaaad6ad670a1118edb206422a
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/Zirias/xmoji/releases/tag/v0.8
+Diff: https://github.com/Zirias/xmoji/compare/refs/tags/v0.5.1...v0.8
 ---
- pkgs/applications/graphics/mandelbulber/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/xm/xmoji/package.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/graphics/mandelbulber/default.nix b/pkgs/applications/graphics/mandelbulber/default.nix
-index 912e3b963175..d80134efb67e 100644
---- a/pkgs/applications/graphics/mandelbulber/default.nix
-+++ b/pkgs/applications/graphics/mandelbulber/default.nix
-@@ -20,13 +20,13 @@ assert withOpenCL -> ocl-icd != null;
+diff --git a/pkgs/by-name/xm/xmoji/package.nix b/pkgs/by-name/xm/xmoji/package.nix
+index de0b48feaf04..b19a711ae7eb 100644
+--- a/pkgs/by-name/xm/xmoji/package.nix
++++ b/pkgs/by-name/xm/xmoji/package.nix
+@@ -15,18 +15,13 @@
  
- mkDerivation rec {
-   pname = "mandelbulber";
--  version = "2.32";
-+  version = "2.33-dev";
+ stdenv.mkDerivation (finalAttrs: {
+   name = "xmoji";
+-  version = "0.5.1";
++  version = "0.8";
  
    src = fetchFromGitHub {
-     owner = "buddhi1980";
-     repo = "mandelbulber2";
-     rev = version;
--    sha256 = "sha256-amNNRuuk7qtcyXUVLEW71yEETExgKw48HeQQyxbi8BE=";
-+    sha256 = "sha256-i481+CcKcstlQUJu2xt7/Va8LneZzqohnhXPA9zEJw4=";
+     owner = "Zirias";
+     repo = "xmoji";
+-    rev =
+-      let
+-        inherit (lib.versions) majorMinor patch;
+-        inherit (finalAttrs) version;
+-      in
+-      "refs/tags/v${majorMinor version}-${patch version}";
+-    hash = "sha256-ZZ1jW97JUv003bAMZZfGWbAAPgeZlpBKREaedFi3R8M=";
++    rev = "refs/tags/v${finalAttrs.version}";
++    hash = "sha256-uYynbzexj1MDHcU8tryJLCGmqTfYOmY0vXrHZ3MlZa0=";
+     fetchSubmodules = true;
    };
  
-   nativeBuildInputs = [

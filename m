@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "i-am-logger" <i-am-logger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xz: 5.6.2 -> 5.6.3
-Date: Thu, 03 Oct 2024 14:52:43 +0000
-Message-ID: <345853.merged.1727967163@nixpkgs.nixlore.dev>
-In-Reply-To: <345853@nixpkgs.nixlore.dev>
-References: <345853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar: libcava 0.10.2 -> 0.10.3
+Date: Thu, 03 Oct 2024 15:01:29 +0000
+Message-ID: <345774.c2391651052@nixpkgs.nixlore.dev>
+In-Reply-To: <345774@nixpkgs.nixlore.dev>
+References: <345774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345853
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345774#issuecomment-2391651052
+X-GitHub-Login: i-am-logger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f73aedfdf0ab39c19c3ea80636eb8a6487038aaa.
+> Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions) when naming your commits.
+
+@SuperSandro2000 can you review again?

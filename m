@@ -1,27 +1,21 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/redis: add option services.redis.servers.*.group
-Date: Thu, 03 Oct 2024 14:42:50 +0000
-Message-ID: <345327.rc1786349045@nixpkgs.nixlore.dev>
-In-Reply-To: <345327.patch.cb31bd475548@nixpkgs.nixlore.dev>
-References: <345327@nixpkgs.nixlore.dev> <345327.patch.cb31bd475548@nixpkgs.nixlore.dev>
+Date: Thu, 03 Oct 2024 14:43:42 +0000
+Message-ID: <345327.r2345828065@nixpkgs.nixlore.dev>
+In-Reply-To: <345327@nixpkgs.nixlore.dev>
+References: <345327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345327#discussion_r1786349045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345327#pullrequestreview-2345828065
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/redis.nix b/nixos/modules/services/databases/redis.nix
-> @@ -72,7 +72,27 @@ in {
-> [...]
-> +                created on system activation, otherwise you are responsible for
-> +                ensuring the user exists before the redis service starts.
-> +              '';
-> +            };
-> +
-> +            group = mkOption {
-> +              type = types.str;
-> +              default = config.user;
+Approved.
 
-We probably also want a defaultText here.
+The diff LGTM.
+
+There doesn't appear to be a maintainer for the module, so I've pinged people who have done significant work on it in the past few years.
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

@@ -1,54 +1,70 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "Mutsuha Asada" <me@momee.mt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bundletool: moved to by-name and modernized derivation
-Date: Thu, 03 Oct 2024 12:39:59 +0000
-Message-ID: <346159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bundletool: modernized derivation and formatted via nixfmt-rfc-style
+Date: Thu, 03 Oct 2024 12:40:00 +0000
+Message-ID: <346159.patch.58e29b3bd32c@nixpkgs.nixlore.dev>
+In-Reply-To: <346159@nixpkgs.nixlore.dev>
+References: <346159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346159/commits/58e29b3bd32c8c25885197b9c3f03653e305d614
 X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
+- Removed rec
+- Removed with lib;
 - Formatted via nixfmt-rfc-style
-- Removed unnecessary `rec` (ref: https://nix.dev/guides/best-practices#recursive-attribute-set-rec)
-- Removed `with lib;`
-- Moved `pkgs/development/tools` to `pkgs/by-name`
+- Added @momeemt to maintainers
 
-I also add myself to the maintainer list of this package, as it was empty.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
 ---
+ pkgs/development/tools/bundletool/default.nix | 24 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346159
-base-commit: 94a118198fe911ac9fa335dffe0ac8e804b720a9
+diff --git a/pkgs/development/tools/bundletool/default.nix b/pkgs/development/tools/bundletool/default.nix
+index 0a7629958227..da40101e5523 100644
+--- a/pkgs/development/tools/bundletool/default.nix
++++ b/pkgs/development/tools/bundletool/default.nix
+@@ -1,11 +1,17 @@
+-{ lib, stdenvNoCC, fetchurl, makeBinaryWrapper, jre_headless }:
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++  makeBinaryWrapper,
++  jre_headless,
++}:
+ 
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "bundletool";
+   version = "1.17.1";
+ 
+   src = fetchurl {
+-    url = "https://github.com/google/bundletool/releases/download/${version}/bundletool-all-${version}.jar";
++    url = "https://github.com/google/bundletool/releases/download/${finalAttrs.version}/bundletool-all-${finalAttrs.version}.jar";
+     sha256 = "sha256-RYgerRM4iHLYLEJVsZVIi3/DPyysWpqXewr8XpI2dZI=";
+   };
+ 
+@@ -19,14 +25,14 @@ stdenvNoCC.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Command-line tool to manipulate Android App Bundles";
+     mainProgram = "bundletool";
+     homepage = "https://developer.android.com/studio/command-line/bundletool";
+-    changelog = "https://github.com/google/bundletool/releases/tag/${version}";
+-    sourceProvenance = with sourceTypes; [ binaryBytecode ];
+-    maintainers = [ ];
++    changelog = "https://github.com/google/bundletool/releases/tag/${finalAttrs.version}";
++    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
++    maintainers = with lib.maintainers; [ momeemt ];
+     platforms = jre_headless.meta.platforms;
+-    license = licenses.asl20;
++    license = lib.licenses.asl20;
+   };
+-}
++})

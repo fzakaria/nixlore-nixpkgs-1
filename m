@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pysigma-backend-insightidr: 0.2.3 -> 0.2.4
-Date: Thu, 03 Oct 2024 21:37:20 +0000
-Message-ID: <346227.merged.1727991440@nixpkgs.nixlore.dev>
-In-Reply-To: <346227@nixpkgs.nixlore.dev>
-References: <346227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tree-sitter: 0.23.0 -> 0.24.3
+Date: Thu, 03 Oct 2024 21:39:08 +0000
+Message-ID: <346198.c2392386212@nixpkgs.nixlore.dev>
+In-Reply-To: <346198@nixpkgs.nixlore.dev>
+References: <346198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346227
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346198#issuecomment-2392386212
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 184a7fd8ed76ed918109a7650062aa87cc83e7ba.
+> Due to the number of rebuilds this needs to target the staging branch.
+
+You are definitely right. It is my first time updating tree-sitter and I did not realize that the number of rebuilds was so huge.

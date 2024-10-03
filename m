@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopass-jsonapi: 1.15.13 -> 1.15.14
-Date: Tue, 01 Oct 2024 07:49:52 +0000
-Message-ID: <332367.c2385040897@nixpkgs.nixlore.dev>
-In-Reply-To: <332367@nixpkgs.nixlore.dev>
-References: <332367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpra: 5.0.9 -> 6.1.2
+Date: Thu, 03 Oct 2024 21:37:51 +0000
+Message-ID: <332295.r2346739305@nixpkgs.nixlore.dev>
+In-Reply-To: <332295@nixpkgs.nixlore.dev>
+References: <332295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332367#issuecomment-2385040897
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332295#pullrequestreview-2346739305
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's peculiar that the repology information mentioned v1.15.14, as it was released only a few hours ago. I've been waiting upstream for months to release that, and I used GitHub's releases notifications. Anyway, here is the PR that fixes the src's hash: https://github.com/NixOS/nixpkgs/pull/345663 (From some reason the `goModules` hash was OK).
+Approved.
+
+Sorry for how long this PR has languished. I was reminded of it when noticing that Xpra fails to build on `staging-next` due to the FFmpeg 7 upgrade, so I’m merging this now. There’s a 6.1.3 out now too which I promise to review faster if you do the bump :)
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

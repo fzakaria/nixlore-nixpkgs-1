@@ -1,17 +1,17 @@
-From: "ottoblep" <ottoblep@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csv-tui: 1.1 -> 1.2
-Date: Thu, 03 Oct 2024 10:12:15 +0000
-Message-ID: <346019.r2345196140@nixpkgs.nixlore.dev>
-In-Reply-To: <346019@nixpkgs.nixlore.dev>
-References: <346019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jbigkit: add Archlinux patches, build shared object, set broken on Darwin
+Date: Thu, 03 Oct 2024 10:37:04 +0000
+Message-ID: <345659.c2391079629@nixpkgs.nixlore.dev>
+In-Reply-To: <345659@nixpkgs.nixlore.dev>
+References: <345659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346019#pullrequestreview-2345196140
-X-GitHub-Login: ottoblep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345659#issuecomment-2391079629
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I don’t want to block security fixes, but I would be sad to see diffoscope break on Darwin as it is very useful. It should be possible to apply the other patches without the shared library one, right? I would much prefer that for now if you don’t feel like incorporating a couple‐line platform conditional for the shared library target.
 
-Reviewed-by: ottoblep <ottoblep@users.noreply.github.com>
+Anyway if this is merged I’ll probably just fix it myself later but I’m trying to focus on making sure the Darwin SDK rework makes the next `staging` cycle right now.

@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "L-Trump" <L-Trump@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fwup: 1.10.2 -> 1.11.0
-Date: Thu, 03 Oct 2024 04:28:41 +0000
-Message-ID: <346067.patch.e1819a7650f3@nixpkgs.nixlore.dev>
-In-Reply-To: <346067@nixpkgs.nixlore.dev>
-References: <346067@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_sof-firmware_2024.06_=E2=86=92_2024.09?=
+Date: Thu, 03 Oct 2024 04:33:03 +0000
+Message-ID: <346068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346067/commits/e1819a7650f30c465d84a0029b10b58cfcf0a69d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346068
+X-GitHub-Login: L-Trump
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fwup/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Package name: sof-firmware
+- Latest released version: 2024.09
 
-diff --git a/pkgs/tools/misc/fwup/default.nix b/pkgs/tools/misc/fwup/default.nix
-index c7226904af62..7740cbb32f56 100644
---- a/pkgs/tools/misc/fwup/default.nix
-+++ b/pkgs/tools/misc/fwup/default.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fwup";
--  version = "1.10.2";
-+  version = "1.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "fhunleth";
-     repo = "fwup";
-     rev = "v${version}";
--    sha256 = "sha256-SuagtYfLD8yXFpLHNl1J0m5/iapYU+Si6tJl0paStTY=";
-+    sha256 = "sha256-XdWEvIM+gNQVmNPwtcka+lZwmNIWpxAIMGBjY0b9QNM=";
-   };
- 
-   nativeBuildInputs = [
+- Current version on the unstable channel: 2024.06
+- Current version on the stable/release channel: 2024.03
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+See https://github.com/thesofproject/sof-bin/releases/tag/v2024.09
+
+**Notify maintainers**
+
+@hmenke @NotEvenANeko @K900
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/346068

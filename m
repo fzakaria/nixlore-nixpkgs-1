@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_easycrypt:_2024.01_=E2=86=92_2024.09?=
-Date: Thu, 03 Oct 2024 07:27:38 +0000
-Message-ID: <345928.merged.1727940458@nixpkgs.nixlore.dev>
-In-Reply-To: <345928@nixpkgs.nixlore.dev>
-References: <345928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alexandria: init at 0.12
+Date: Thu, 03 Oct 2024 07:37:12 +0000
+Message-ID: <345926.c2390727653@nixpkgs.nixlore.dev>
+In-Reply-To: <345926@nixpkgs.nixlore.dev>
+References: <345926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345928
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345926#issuecomment-2390727653
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1d26a468c146a4e459d0fadbaf274f9b4844d63.
+@honnip Done.

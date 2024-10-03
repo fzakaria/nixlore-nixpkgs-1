@@ -1,27 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] darwin: change the SDK pattern, update the SDKs, and update source releases
-Date: Thu, 03 Oct 2024 12:28:49 +0000
-Message-ID: <346043.rc1786135966@nixpkgs.nixlore.dev>
-In-Reply-To: <346043.patch.556790248f75@nixpkgs.nixlore.dev>
-References: <346043@nixpkgs.nixlore.dev> <346043.patch.556790248f75@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux_testing: enable Rust by default if available
+Date: Thu, 03 Oct 2024 12:34:34 +0000
+Message-ID: <345980.c2391307174@nixpkgs.nixlore.dev>
+In-Reply-To: <345980@nixpkgs.nixlore.dev>
+References: <345980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043#discussion_r1786135966
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345980#issuecomment-2391307174
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apple-sdk/common/fetch-sdk.nix b/pkgs/by-name/ap/apple-sdk/common/fetch-sdk.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    cpio
-> +    pbzx
-> +  ];
-> +
-> +  postFetch = ''
-> +    renamed=$(mktemp -d)/sdk.xar
-> +    mv "$downloadedFile" "$renamed"
-> +    pbzx "$renamed" | cpio -idm
+> Could we just enable it on aarch64 and x86_64? I'm not sure if it even supports other arches rn/if we can easily test other arches.
 
-Is this not a real `.xar`? Wondering if we could/should use `xarMinimal` here.
+Generally we don't limit functionality for other architectures just because we can't test it — I'm not aware of any other architecture-specific issues, so I think this should be enabled in all cases where we have a Rust compiler available, assuming we can cross compile kernels for a couple of other architectures.  (See gstreamer for an example of how to do this check.)  Otherwise, other architectures lag behind, and things fail on them for confusing and unnecessary reasons due to this sort of divergence.

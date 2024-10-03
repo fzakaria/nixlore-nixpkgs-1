@@ -1,15 +1,17 @@
-From: "soulis-1256" <soulis-1256@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] systemd-boot: Add support for the default option of loader.conf
-Date: Thu, 03 Oct 2024 23:56:23 +0000
-Message-ID: <346276.c2392528055@nixpkgs.nixlore.dev>
-In-Reply-To: <346276@nixpkgs.nixlore.dev>
-References: <346276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: bump emacs2nix to handle more versions with non-digit chars
+Date: Thu, 03 Oct 2024 23:56:45 +0000
+Message-ID: <346170.r2346856321@nixpkgs.nixlore.dev>
+In-Reply-To: <346170@nixpkgs.nixlore.dev>
+References: <346170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346276#issuecomment-2392528055
-X-GitHub-Login: soulis-1256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346170#pullrequestreview-2346856321
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see the build action gives an interface error. I would appreciate a review on this.
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

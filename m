@@ -1,27 +1,24 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] darwin: change the SDK pattern, update the SDKs, and update source releases
-Date: Thu, 03 Oct 2024 22:19:58 +0000
-Message-ID: <346043.rc1786900856@nixpkgs.nixlore.dev>
-In-Reply-To: <346043.rc1786243679@nixpkgs.nixlore.dev>
-References: <346043@nixpkgs.nixlore.dev> <346043.rc1786243679@nixpkgs.nixlore.dev>
+Date: Thu, 03 Oct 2024 22:22:52 +0000
+Message-ID: <346043.rc1786902657@nixpkgs.nixlore.dev>
+In-Reply-To: <346043.rc1786246409@nixpkgs.nixlore.dev>
+References: <346043@nixpkgs.nixlore.dev> <346043.rc1786246409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043#discussion_r1786900856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043#discussion_r1786902657
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/bintools-wrapper/add-darwin-ldflags-before.sh b/pkgs/build-support/bintools-wrapper/add-darwin-ldflags-before.sh
-> @@ -79,3 +79,13 @@ if [ ! "$havePlatformVersionFlag" ]; then
-> [...]
->      fi
->  fi
-> +
-> +mangleVarSingle DEVELOPER_DIR ${role_suffixes[@]+"${role_suffixes[@]}"}
-> +
-> +# Allow wrapped bintools to do something useful when no `DEVELOPER_DIR` is set, which can happen when
-> +# the compiler is run outside of a stdenv or intentionally in an environment with no environment variables set.
-> +DEVELOPER_DIR=${DEVELOPER_DIR_@suffixSalt@:-@fallback_sdk@}
+> diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
+> @@ -108,7 +108,8 @@ let
+>    coreutils_bin = optionalString (!nativeTools) (getBin coreutils);
+>  
+>    # See description in cc-wrapper.
+> -  suffixSalt = replaceStrings ["-" "."] ["_" "_"] targetPlatform.config;
+> +  suffixSalt = replaceStrings ["-" "."] ["_" "_"] targetPlatform.config
+> +    + lib.optionalString (targetPlatform.isDarwin && targetPlatform.isStatic) "_static";
 
-I’ll split this out into the other commit.
+It would affect other platforms if they had a special variable like `DEVELOPER_DIR` that could only resolve to one path, but only Darwin does that currently.

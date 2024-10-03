@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-mutants: 24.7.1 -> 24.9.0
-Date: Thu, 03 Oct 2024 19:57:15 +0000
-Message-ID: <346075.merged.1727985435@nixpkgs.nixlore.dev>
-In-Reply-To: <346075@nixpkgs.nixlore.dev>
-References: <346075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logiops: 0.3.4 -> 0.3.5
+Date: Thu, 03 Oct 2024 19:58:33 +0000
+Message-ID: <346065.r2346587791@nixpkgs.nixlore.dev>
+In-Reply-To: <346065@nixpkgs.nixlore.dev>
+References: <346065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346065#pullrequestreview-2346587791
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b907bc71ff7ff708a2020e08aaa33fa2039af91.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

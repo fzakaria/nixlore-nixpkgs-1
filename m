@@ -1,47 +1,55 @@
-From: "Yongun Seong" <nevivurn@nevi.dev>
+From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] kubelogin-oidc: 1.30.1 -> 1.31.0
-Date: Thu, 03 Oct 2024 01:21:40 +0000
-Message-ID: <346040.patch.e92dc79e0a40@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] python312Packages.magic-wormhole-transit-relay: 0.3.1 -> 0.4.0
+Date: Thu, 03 Oct 2024 01:21:41 +0000
+Message-ID: <346040.patch.e00ef27dc00c@nixpkgs.nixlore.dev>
 In-Reply-To: <346040@nixpkgs.nixlore.dev>
 References: <346040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/e92dc79e0a40a34d2cd9455083ac68267e3d08d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/e00ef27dc00c3c7755c16c17828852ad649efbd9
 X-GitHub-Login: vandrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/magic-wormhole/magic-wormhole-transit-relay/compare/refs/tags/0.3.1...refs/tags/0.4.0
+https://github.com/magic-wormhole/magic-wormhole-transit-relay/blob/0.4.0/NEWS.md
 ---
- pkgs/by-name/ku/kubelogin-oidc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/magic-wormhole-transit-relay/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ku/kubelogin-oidc/package.nix b/pkgs/by-name/ku/kubelogin-oidc/package.nix
-index efc658aae6a8..82fd6f72af7d 100644
---- a/pkgs/by-name/ku/kubelogin-oidc/package.nix
-+++ b/pkgs/by-name/ku/kubelogin-oidc/package.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/development/python-modules/magic-wormhole-transit-relay/default.nix b/pkgs/development/python-modules/magic-wormhole-transit-relay/default.nix
+index 89366bc43f1d..761e7deff0e9 100644
+--- a/pkgs/development/python-modules/magic-wormhole-transit-relay/default.nix
++++ b/pkgs/development/python-modules/magic-wormhole-transit-relay/default.nix
+@@ -4,7 +4,6 @@
+   fetchPypi,
+   setuptools,
+   autobahn,
+-  mock,
+   twisted,
+   python,
+   pytestCheckHook,
+@@ -12,12 +11,12 @@
  
- buildGo123Module rec {
-   pname = "kubelogin";
--  version = "1.30.1";
-+  version = "1.31.0";
+ buildPythonPackage rec {
+   pname = "magic-wormhole-transit-relay";
+-  version = "0.3.1";
++  version = "0.4.0";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "int128";
-     repo = "kubelogin";
-     rev = "v${version}";
--    hash = "sha256-aoLPT3lX+q426QlxAPsjeQyTZMnmqMGh85jJPU7lQVU=";
-+    hash = "sha256-IEKP5mHxJyGzlxNL4h0MR/Ge7g1kKidIjinYr+bL6as=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-LvLvvk008OYkhw+EIln9czuncVLtMQr0NJd0piiEkA4=";
++    hash = "sha256-kS2DXaIbESZsdxEdybXlgAJj/AuY8KF5liJn30GBnow=";
    };
  
-   subPackages = [ "." ];
-@@ -22,7 +22,7 @@ buildGo123Module rec {
-     "-X main.version=v${version}"
+   postPatch = ''
+@@ -39,7 +38,6 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+-    mock
+     twisted
    ];
  
--  vendorHash = "sha256-gr+SsC7MiLj/MZ8kca5Hcfge+7Pm4y963TfwyKHEhBY=";
-+  vendorHash = "sha256-3hNc16zpazm9YqDx2M/RafCBLev2S8TzJzClGRkKydg=";
- 
-   # test all packages
-   preCheck = ''

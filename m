@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.chromadb: 0.5.7 -> 0.5.11
-Date: Thu, 03 Oct 2024 15:08:37 +0000
-Message-ID: <345372.c2391669196@nixpkgs.nixlore.dev>
-In-Reply-To: <345372@nixpkgs.nixlore.dev>
-References: <345372@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: php8.3
+Date: Thu, 03 Oct 2024 15:35:44 +0000
+Message-ID: <345331.c2391731724@nixpkgs.nixlore.dev>
+In-Reply-To: <345331@nixpkgs.nixlore.dev>
+References: <345331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345372#issuecomment-2391669196
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345331#issuecomment-2391731724
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like you are good to merge. When you mark it ready to merge, I'll give the LGTM.
+This should indeed be fixed by https://github.com/NixOS/nixpkgs/pull/345893. If that reaches unstable I'll test a bunch of packages and php versions and close this issue. Should take a few days at maximum.

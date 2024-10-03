@@ -1,258 +1,56 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "Marc Jakobi" <marc.jakobi@tiko.energy>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] pyton312Packages.arelle: 18.3 -> 2.30.25, unbreak, refactor
-Date: Thu, 03 Oct 2024 01:21:08 +0000
-Message-ID: <346040.patch.042ebcd3e30b@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] luaPackages.toml-edit: 0.6.0 -> 0.6.1
+Date: Thu, 03 Oct 2024 01:21:09 +0000
+Message-ID: <346040.patch.5cc4ab715424@nixpkgs.nixlore.dev>
 In-Reply-To: <346040@nixpkgs.nixlore.dev>
 References: <346040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/042ebcd3e30b898756eb4eccc809d428362163f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/5cc4ab7154247936442033e7166f388e2298575e
 X-GitHub-Login: vandrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/arelle/default.nix         | 179 ++++++++++++------
- .../python-modules/arelle/tests.patch         |  14 --
- 2 files changed, 126 insertions(+), 67 deletions(-)
- delete mode 100644 pkgs/development/python-modules/arelle/tests.patch
+ pkgs/development/lua-modules/generated-packages.nix | 10 +++++-----
+ pkgs/development/lua-modules/overrides.nix          |  2 +-
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/arelle/default.nix b/pkgs/development/python-modules/arelle/default.nix
-index 7ecdc1bb8a93..0b5c3cbcf1e1 100644
---- a/pkgs/development/python-modules/arelle/default.nix
-+++ b/pkgs/development/python-modules/arelle/default.nix
-@@ -1,87 +1,160 @@
- {
--  gui ? true,
-+  lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  lib,
--  sphinx,
--  lxml,
-+
-+  setuptools,
-+  setuptools-scm,
-+
-+  certifi,
-+  filelock,
-   isodate,
-+  lxml,
-   numpy,
-   openpyxl,
--  tkinter ? null,
--  py3to2,
--  isPy3k,
--  python,
--  ...
-+  pyparsing,
-+  python-dateutil,
-+  regex,
-+
-+  gui ? true,
-+  tkinter,
-+
-+  pycryptodome,
-+  pg8000,
-+  pymysql,
-+  pyodbc,
-+  rdflib,
-+  holidays,
-+  pytz,
-+  tinycss2,
-+  graphviz,
-+  cheroot,
-+  cherrypy,
-+  tornado,
-+
-+  sphinxHook,
-+  sphinx-autodoc2,
-+  myst-parser,
-+  sphinx-copybutton,
-+  furo,
-+
-+  pytestCheckHook,
-+  boto3,
- }:
- 
- buildPythonPackage rec {
-   pname = "arelle${lib.optionalString (!gui) "-headless"}";
--  version = "18.3";
--  format = "setuptools";
--
--  disabled = !isPy3k;
-+  version = "2.30.25";
-+  pyproject = true;
- 
--  # Releases are published at http://arelle.org/download/ but sadly no
--  # tags are published on github.
-   src = fetchFromGitHub {
-     owner = "Arelle";
-     repo = "Arelle";
--    rev = "edgr${version}";
--    sha256 = "12a94ipdp6xalqyds7rcp6cjwps6fbj3byigzfy403hlqc9n1g33";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-xzTrFie97HDIqPZ4nzCh+0p/w0bTK12cS0FSsuIi7tY=";
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index b1f18061bd43..8074651f393c 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -3406,14 +3406,14 @@ buildLuarocksPackage {
+ toml-edit = callPackage({ buildLuarocksPackage, fetchurl, fetchzip, luaOlder, luarocks-build-rust-mlua }:
+ buildLuarocksPackage {
+   pname = "toml-edit";
+-  version = "0.6.0-1";
++  version = "0.6.1-1";
+   knownRockspec = (fetchurl {
+-    url    = "mirror://luarocks/toml-edit-0.6.0-1.rockspec";
+-    sha256 = "10mmxaw2nxg80zx7idfy3sjj4d4ma2g2bja14bnk1qx584dy7m4k";
++    url    = "mirror://luarocks/toml-edit-0.6.1-1.rockspec";
++    sha256 = "0crvmigffka3n7583r1a7fgcjfq5b0819a7d155q50m52b7afc4z";
+   }).outPath;
+   src = fetchzip {
+-    url    = "https://github.com/nvim-neorocks/toml-edit.lua/archive/v0.6.0.zip";
+-    sha256 = "1f574g0c5h40jr0l1gzniz3qzxn1pcnfyzrizqp311i1qnkz05ir";
++    url    = "https://github.com/nvim-neorocks/toml-edit.lua/archive/v0.6.1.zip";
++    sha256 = "03gxfj2km4j08cx8yv70wvzwynnlwai6cdprrxnbf76mwy877hpg";
    };
-+
-   outputs = [
-     "out"
-     "doc"
-   ];
--  patches = [ ./tests.patch ];
--  postPatch = "rm testParser2.py";
--  nativeBuildInputs = [
--    sphinx
--    py3to2
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml --replace-fail \
-+        'requires = ["setuptools~=73.0", "wheel~=0.44", "setuptools_scm[toml]~=8.1"]' \
-+        'requires = ["setuptools", "wheel", "setuptools_scm[toml]"]'
-+
-+    # Darwin currently doesn't have the native `_decimal` module
-+    # Instead, we'll use the wrapper `decimal` module that can fall back to python based implementation
-+    # These lines can be removed after https://github.com/NixOS/nixpkgs/pull/354125 hits master
-+    substituteInPlace arelle/Validate{DuplicateFacts,XbrlCalcs}.py tests/unit_tests/arelle/test_{xmlvalidate,validatexbrlcalcs}.py  \
-+        --replace-fail 'from _decimal import' 'from decimal import'
-+  '';
-+
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-   ];
--  propagatedBuildInputs = [
--    lxml
-+
-+  dependencies = [
-+    certifi
-+    filelock
-     isodate
-+    lxml
-     numpy
-     openpyxl
-+    pyparsing
-+    python-dateutil
-+    regex
-   ] ++ lib.optionals gui [ tkinter ];
  
--  # arelle-gui is useless without gui dependencies, so delete it when !gui.
--  postInstall =
--    lib.optionalString (!gui) ''
--      find $out/bin -name "*arelle-gui*" -delete
--    ''
--    +
--      # By default, not the entirety of the src dir is copied. This means we don't
--      # copy the `images` dir, which is needed for the gui version.
--      lib.optionalString (gui) ''
--        targetDir=$out/${python.sitePackages}
--        cp -vr $src/arelle $targetDir
--      '';
--
--  # Documentation
--  postBuild = ''
--    (cd apidocs && make html && cp -r _build $doc)
-+  optional-dependencies = {
-+    crypto = [ pycryptodome ];
-+    db = [
-+      pg8000
-+      pymysql
-+      pyodbc
-+      rdflib
-+    ];
-+    efm = [
-+      holidays
-+      pytz
-+    ];
-+    esef = [ tinycss2 ];
-+    objectmaker = [ graphviz ];
-+    webserver = [
-+      cheroot
-+      cherrypy
-+      tornado
-+    ];
-+  };
-+
-+  nativeBuildInputs = [
-+    # deps for docs
-+    sphinxHook
-+    sphinx-autodoc2
-+    myst-parser
-+    sphinx-copybutton
-+    furo
-+  ];
-+
-+  # the arelleGUI executable doesn't work when the gui option is false
-+  postInstall = lib.optionalString (!gui) ''
-+    find $out/bin -name "*arelleGUI*" -delete
-   '';
+   disabled = luaOlder "5.1";
+diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+index 8ad01a57b105..5e9adc307a2a 100644
+--- a/pkgs/development/lua-modules/overrides.nix
++++ b/pkgs/development/lua-modules/overrides.nix
+@@ -831,7 +831,7 @@ in
  
--  doCheck = false;
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    boto3
-+  ] ++ lib.flatten (lib.attrValues optional-dependencies);
+     cargoDeps = rustPlatform.fetchCargoTarball {
+       src = oa.src;
+-      hash = "sha256-+LiqX4ZUyr6qj0Q91TB1eu6SWgAx/kps9tOkDW18tMo=";
++      hash = "sha256-lguGj8fDqztrvqvEYVcJLmiuxPDaCpXU8aztInKjF+E=";
+     };
  
--  checkPhase = ''
--    py.test
-+  preCheck = ''
-+    export HOME=$(mktemp -d)
-   '';
- 
--  meta = with lib; {
--    description =
--      ''
--        An open source facility for XBRL, the eXtensible Business Reporting
--        Language supporting various standards, exposed through a Python or
--        REST API''
--      + lib.optionalString gui " and a graphical user interface";
-+  disabledTestPaths =
-+    [
-+      "tests/integration_tests"
-+    ]
-+    ++ lib.optionals (!gui) [
-+      # these tests import tkinter
-+      "tests/unit_tests/arelle/test_updater.py"
-+      "tests/unit_tests/arelle/test_import.py"
-+    ];
-+
-+  meta = {
-+    description = "Open source XBRL platform";
-+    longDescription = ''
-+      An open source facility for XBRL, the eXtensible Business Reporting
-+      Language supporting various standards, exposed through a Python or
-+      REST API ${lib.optionalString gui " and a graphical user interface"}.
-+    '';
-     mainProgram = "arelle";
-     homepage = "http://arelle.org/";
--    license = licenses.asl20;
--    platforms = platforms.all;
--    maintainers = with maintainers; [ roberth ];
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [
-+      tomasajt
-+      roberth
-+    ];
-   };
- }
-diff --git a/pkgs/development/python-modules/arelle/tests.patch b/pkgs/development/python-modules/arelle/tests.patch
-deleted file mode 100644
-index e34cda99b251..000000000000
---- a/pkgs/development/python-modules/arelle/tests.patch
-+++ /dev/null
-@@ -1,14 +0,0 @@
--diff --git c/arelle/CntlrProfiler.py i/arelle/CntlrProfiler.py
--index a64bb1b..dc0299d 100644
----- c/arelle/CntlrProfiler.py
--+++ i/arelle/CntlrProfiler.py
--@@ -1,5 +1,6 @@
--
---import Cntlr, ModelManager, FileSource, time
--+from arelle import Cntlr, ModelManager, FileSource
--+import time
-- from optparse import OptionParser
-- import cProfile
-- import gettext
--diff --git c/arelle/ValidateFilingText.py i/arelle/ValidateFilingText.py
--index 12dbbbb..c0e98c3 100644
+     NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin

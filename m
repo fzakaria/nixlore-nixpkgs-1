@@ -1,23 +1,22 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/containers: Fix shellcheck issues
-Date: Thu, 03 Oct 2024 10:35:31 +0000
-Message-ID: <346131.rc1786000516@nixpkgs.nixlore.dev>
-In-Reply-To: <346131.rc1785998309@nixpkgs.nixlore.dev>
-References: <346131@nixpkgs.nixlore.dev> <346131.rc1785998309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland, wayland-scanner: drop mainProgram
+Date: Thu, 03 Oct 2024 10:36:48 +0000
+Message-ID: <346084.rc1786001696@nixpkgs.nixlore.dev>
+In-Reply-To: <346084.rc1785921414@nixpkgs.nixlore.dev>
+References: <346084@nixpkgs.nixlore.dev> <346084.rc1785921414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346131#discussion_r1786000516
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346084#discussion_r1786001696
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
-> @@ -157,9 +159,11 @@ let
->        # Kill signal handling means systemd-nspawn will pass a system-halt signal
->        # to the container systemd when it receives SIGTERM for container shutdown;
->        # containerInit and stage2 have to handle this as well.
-> +      # TODO: fix shellcheck issue properly
-> +      # shellcheck disable=SC2086
+> diff --git a/pkgs/development/libraries/wayland/scanner.nix b/pkgs/development/libraries/wayland/scanner.nix
+> @@ -42,7 +42,6 @@ stdenv.mkDerivation {
+>  
+>    meta = with lib; {
+>      inherit (wayland.meta) homepage license maintainers;
+> -    mainProgram = "wayland-scanner";
 
-Yeah, I still want to fix it properly, but that will take more effort.
+sounds like that should be fixed in upstream `nix` then.

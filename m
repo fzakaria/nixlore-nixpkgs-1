@@ -1,17 +1,27 @@
-From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jbigkit: add Archlinux patches, build shared object, set broken on Darwin
-Date: Thu, 03 Oct 2024 12:47:06 +0000
-Message-ID: <345659.c2391333914@nixpkgs.nixlore.dev>
-In-Reply-To: <345659@nixpkgs.nixlore.dev>
-References: <345659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] darwin: change the SDK pattern, update the SDKs, and update source releases
+Date: Thu, 03 Oct 2024 12:47:21 +0000
+Message-ID: <346043.rc1786165080@nixpkgs.nixlore.dev>
+In-Reply-To: <346043.patch.556790248f75@nixpkgs.nixlore.dev>
+References: <346043@nixpkgs.nixlore.dev> <346043.patch.556790248f75@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345659#issuecomment-2391333914
-X-GitHub-Login: dylanmtaylor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043#discussion_r1786165080
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It only requires conditionalizing the filename and compiler flags for the shared library based on platform. I can do it at some point, but I’m just confused what the problem is with dropping the first two Arch packages that contain the build system changes that will break Darwin while keeping the rest for now, since landing the security updates should take priority.
+> diff --git a/pkgs/by-name/ap/apple-sdk/common/propagate-inputs.nix b/pkgs/by-name/ap/apple-sdk/common/propagate-inputs.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +        platforms
+> +        ;
+> +    };
+> +  };
+> +in
+> +self: super: {
+> +  # These packages are propagated only because other platforms include them in their libc (or otherwise by default).
+> +  # Reducing the number of special cases required to support Darwin makes supporting it easier for package authors.
 
-Those build patches are necessary for #344875, which is currently a work in progress, to be possible.
+I have mixed feelings about this, but the pragmatic trade‐off probably makes sense. I dislike the idea of Nixpkgs pretending that all the world is a Linux, and I believe that explicit `libiconv` dependencies might still be relevant for other platforms (though IIRC when we investigated it was only very marginal platforms that this applied to). But also it annoys the hell out of people to have to specify this, and I’m in favour of more things Just Working on Darwin, and they’re included in the actual macOS SDK, so yeah sure.

@@ -1,24 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logiops: 0.3.4 -> 0.3.5
-Date: Thu, 03 Oct 2024 19:59:39 +0000
-Message-ID: <346065.c2392224238@nixpkgs.nixlore.dev>
-In-Reply-To: <346065@nixpkgs.nixlore.dev>
-References: <346065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccls: 0.20240202 -> 0.20240505
+Date: Thu, 03 Oct 2024 20:01:20 +0000
+Message-ID: <346064.r2346592342@nixpkgs.nixlore.dev>
+In-Reply-To: <346064@nixpkgs.nixlore.dev>
+References: <346064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346065#issuecomment-2392224238
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346064#pullrequestreview-2346592342
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-346065-to-release-24.05 origin/release-24.05
-cd .worktree/backport-346065-to-release-24.05
-git switch --create backport-346065-to-release-24.05
-git cherry-pick -x cdce415f9908f92f48f6b500563d99aa4fe6aded
-```
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

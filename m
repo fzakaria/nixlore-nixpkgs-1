@@ -1,65 +1,37 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] mysql-shell-innovation: add libutil on darwin; refactor to new SDK pattern
-Date: Thu, 03 Oct 2024 01:21:30 +0000
-Message-ID: <346040.patch.34a263e314b1@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_057/100]_gnome-control-center:_47.0.1_=E2=86=92_47.1.1?=
+Date: Thu, 03 Oct 2024 01:21:31 +0000
+Message-ID: <346040.patch.e31d094bc3b7@nixpkgs.nixlore.dev>
 In-Reply-To: <346040@nixpkgs.nixlore.dev>
 References: <346040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/34a263e314b1c35505e2b9234ed0ef5a81e011fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/e31d094bc3b7c2af41d61e86f341843539b50d71
 X-GitHub-Login: vandrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://gitlab.gnome.org/GNOME/gnome-control-center/-/compare/47.0.1...47.1.1
 ---
- pkgs/development/tools/mysql-shell/innovation.nix | 7 +++----
- pkgs/top-level/all-packages.nix                   | 2 --
- 2 files changed, 3 insertions(+), 6 deletions(-)
+ pkgs/by-name/gn/gnome-control-center/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/mysql-shell/innovation.nix b/pkgs/development/tools/mysql-shell/innovation.nix
-index 411c867334d0..573245955006 100644
---- a/pkgs/development/tools/mysql-shell/innovation.nix
-+++ b/pkgs/development/tools/mysql-shell/innovation.nix
-@@ -5,9 +5,8 @@
- , fetchurl
- , git
- , cctools
--, DarwinTools
-+, darwin
- , makeWrapper
--, CoreServices
- , bison
- , openssl
- , protobuf
-@@ -73,7 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/gn/gnome-control-center/package.nix b/pkgs/by-name/gn/gnome-control-center/package.nix
+index 27d9259a1ced..6d10ce16a8db 100644
+--- a/pkgs/by-name/gn/gnome-control-center/package.nix
++++ b/pkgs/by-name/gn/gnome-control-center/package.nix
+@@ -74,11 +74,11 @@
  
-   nativeBuildInputs = [ pkg-config cmake git bison makeWrapper ]
-     ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ rpcsvc-proto ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [ cctools DarwinTools ];
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [ cctools darwin.DarwinTools ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gnome-control-center";
+-  version = "47.0.1";
++  version = "47.1.1";
  
-   buildInputs = [
-     curl
-@@ -96,7 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
-     antlr.runtime.cpp
-   ] ++ pythonDeps
-   ++ lib.optionals stdenv.hostPlatform.isLinux [ libtirpc ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [ CoreServices ];
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.libutil ];
+   src = fetchurl {
+     url = "mirror://gnome/sources/gnome-control-center/${lib.versions.major finalAttrs.version}/gnome-control-center-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-h+7fdDN7PGHfGaDcjCW1wpYp+1+Rm+w0y9CkscfbNWc=";
++    hash = "sha256-BR/UBXFX9LIzcBP778luPRKWVOP8lg1ISdNUJSQAvnc=";
+   };
  
-   preConfigure = ''
-     # Build MySQL
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6df1f9fdf5ee..9fa442d387dd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1017,8 +1017,6 @@ with pkgs;
-   ;
- 
-   mysql-shell-innovation = callPackage ../development/tools/mysql-shell/innovation.nix {
--    inherit (darwin) DarwinTools;
--    inherit (darwin.apple_sdk.frameworks) CoreServices;
-     antlr = antlr4_10;
-     icu =  icu73;
-     protobuf = protobuf_24;
+   patches = [

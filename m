@@ -1,40 +1,45 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] esphome: 2024.10.2 -> 2024.10.3
-Date: Thu, 03 Oct 2024 01:21:47 +0000
-Message-ID: <346040.patch.6993aac440f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python312Packages.playwrightcapture: 1.26.3 -> 1.27.0
+Date: Thu, 03 Oct 2024 01:21:48 +0000
+Message-ID: <346040.patch.0c194cc0e4ef@nixpkgs.nixlore.dev>
 In-Reply-To: <346040@nixpkgs.nixlore.dev>
 References: <346040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/6993aac440f0cbd0163891806bad9734f0223c68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/0c194cc0e4efcf3dfbb673df5abfb65b3edb99f2
 X-GitHub-Login: vandrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/esphome/esphome/releases/tag/2024.10.3
----
- pkgs/tools/misc/esphome/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: Lookyloo/PlaywrightCapture@refs/tags/v1.26.3...v1.27.0
 
-diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
-index 3a80e8e0d556..2eea4ec1314a 100644
---- a/pkgs/tools/misc/esphome/default.nix
-+++ b/pkgs/tools/misc/esphome/default.nix
-@@ -21,14 +21,14 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "esphome";
--  version = "2024.10.2";
-+  version = "2024.10.3";
+Changelog: https://github.com/Lookyloo/PlaywrightCapture/releases/tag/v1.27.0
+---
+ .../python-modules/playwrightcapture/default.nix            | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/playwrightcapture/default.nix b/pkgs/development/python-modules/playwrightcapture/default.nix
+index adcb9eec8d09..6b2be979b101 100644
+--- a/pkgs/development/python-modules/playwrightcapture/default.nix
++++ b/pkgs/development/python-modules/playwrightcapture/default.nix
+@@ -22,16 +22,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "playwrightcapture";
+-  version = "1.26.3";
++  version = "1.27.0";
    pyproject = true;
  
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
+ 
    src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-WEsFgmwH6OGkAn1c0h/HBhBJr2329YHSKMZzjEDTKNg=";
-+    hash = "sha256-13hNX9uaQbO/IKUkGaOITKh+REqUCHirbTPRgomzHBU=";
+     owner = "Lookyloo";
+     repo = "PlaywrightCapture";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-lZ0zteLZFKSeFBXWxUnPwlC9VVjUPulUCUocPGOUmuI=";
++    hash = "sha256-cfgNeUZh492SkgfSJZyaDDeqxC3vHopdIe5UcKHFVck=";
    };
  
-   build-systems = with python.pkgs; [
+   pythonRelaxDeps = [

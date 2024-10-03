@@ -1,15 +1,15 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update default.nix
-Date: Thu, 03 Oct 2024 22:04:19 +0000
-Message-ID: <346258.c2392419815@nixpkgs.nixlore.dev>
-In-Reply-To: <346258@nixpkgs.nixlore.dev>
-References: <346258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] slweb: 0.9.0 -> 0.10.1
+Date: Thu, 03 Oct 2024 22:04:53 +0000
+Message-ID: <346125.merged.1727993093@nixpkgs.nixlore.dev>
+In-Reply-To: <346125@nixpkgs.nixlore.dev>
+References: <346125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346258#issuecomment-2392419815
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346125
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, you've edited the GitHub PR description but not the underlying Git commit. I think you need to use the Git CLI for this; type `git commit --amend` and then push with `--force-with-lease`.
+Merged into master as ed0ddfe1743f5664ca621ecdfbab2ea6d5c7eca2.

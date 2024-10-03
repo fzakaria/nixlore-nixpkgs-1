@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkmanager: set up /etc/ipsec.secrets as required by the L2TP plugin
-Date: Wed, 02 Oct 2024 17:11:25 +0000
-Message-ID: <340325.c2389190168@nixpkgs.nixlore.dev>
-In-Reply-To: <340325@nixpkgs.nixlore.dev>
-References: <340325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.leetcode-nvim: init at 2024-06-27
+Date: Thu, 03 Oct 2024 09:28:33 +0000
+Message-ID: <340378.c2390943955@nixpkgs.nixlore.dev>
+In-Reply-To: <340378@nixpkgs.nixlore.dev>
+References: <340378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340325#issuecomment-2389190168
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340378#issuecomment-2390943955
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I just needed this haha.
+git cherry-pick b8581496dfb668d839e879c8e17393d44b726887 dc2ec23437620454af9f0beb4b96e5eb2a21d816 && nix-build -A vimPlugins.leetcode-nvim builds succesful, so... it is fixed by https://github.com/NixOS/nixpkgs/pull/342240

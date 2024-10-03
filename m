@@ -1,19 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tinygrad: patch clang directly in source file
-Date: Thu, 03 Oct 2024 13:37:29 +0000
-Message-ID: <346167.r2345650157@nixpkgs.nixlore.dev>
-In-Reply-To: <346167@nixpkgs.nixlore.dev>
-References: <346167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scarab: fix crash (#345038), don't bundle tests
+Date: Thu, 03 Oct 2024 13:38:01 +0000
+Message-ID: <346074.c2391447548@nixpkgs.nixlore.dev>
+In-Reply-To: <346074@nixpkgs.nixlore.dev>
+References: <346074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346167#pullrequestreview-2345650157
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346074#issuecomment-2391447548
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 346074` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  1 package built:
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+- scarab

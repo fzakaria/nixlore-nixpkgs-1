@@ -1,17 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jwillikers" <jwillikers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.sagemaker-core: init at 1.0.10, python312Packages.sagemaker: 2.224.1 -> 2.232.1
-Date: Thu, 03 Oct 2024 12:18:26 +0000
-Message-ID: <346142.r2345448705@nixpkgs.nixlore.dev>
-In-Reply-To: <346142@nixpkgs.nixlore.dev>
-References: <346142@nixpkgs.nixlore.dev>
+Subject: Package request: wlink
+Date: Thu, 03 Oct 2024 12:21:35 +0000
+Message-ID: <346154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346142#pullrequestreview-2345448705
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346154
+X-GitHub-Login: jwillikers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+An open source WCH-Link library/command line tool written in Rust. It's for connecting/flashing ch32v RISC-V microcontrollers.
+
+This is similar to the wch-isp package. @LeSuisse, as the maintainer of wch-isp, would you be interested in packaging this? Otherwise, I can take a stab at it.
+
+**Metadata**
+
+* homepage URL: https://github.com/ch32-rs/wlink
+* source URL: https://github.com/ch32-rs/wlink
+* license: Dual Apache 2.0 and  MIT
+* platforms: Unix, Darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/346154

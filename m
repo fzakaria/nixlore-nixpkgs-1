@@ -1,15 +1,17 @@
-From: "chakibchemso" <chakibchemso@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unityhub: add unity 6 editor dependencies
-Date: Thu, 03 Oct 2024 15:20:17 +0000
-Message-ID: <346184.c2391696837@nixpkgs.nixlore.dev>
-In-Reply-To: <346184@nixpkgs.nixlore.dev>
-References: <346184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wire-desktop: do not force wayland platform in gappsWrapperArgs
+Date: Thu, 03 Oct 2024 15:24:09 +0000
+Message-ID: <346189.c2391706085@nixpkgs.nixlore.dev>
+In-Reply-To: <346189@nixpkgs.nixlore.dev>
+References: <346189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346184#issuecomment-2391696837
-X-GitHub-Login: chakibchemso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346189#issuecomment-2391706085
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@huantianad this is my first contribution here, i hope i didn't mess anything up. its just a +3-0 change :')
+This unfortunately still does not work on X/XWayland.
+
+![image](https://github.com/user-attachments/assets/51b99c82-af81-4275-81af-47aba180ef34)

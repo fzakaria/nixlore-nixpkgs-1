@@ -1,12 +1,12 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] darwin: change the SDK pattern, update the SDKs, and update source releases
-Date: Thu, 03 Oct 2024 11:49:22 +0000
-Message-ID: <346043.rc1786087337@nixpkgs.nixlore.dev>
+Date: Thu, 03 Oct 2024 11:50:59 +0000
+Message-ID: <346043.rc1786089020@nixpkgs.nixlore.dev>
 In-Reply-To: <346043.patch.8f8e240965a7@nixpkgs.nixlore.dev>
 References: <346043@nixpkgs.nixlore.dev> <346043.patch.8f8e240965a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043#discussion_r1786087337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043#discussion_r1786089020
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/os-specific/darwin/apple-source-releases/mkAppleDerivation.nix b/pkgs/os-specific/darwin/apple-source-releases/mkAppleDerivation.nix
 > @@ -0,0 +1,90 @@
 > [...]
-> +        postUnpack =
-> +          super.postUnpack or ""
-> +          + lib.concatMapStrings (
-> +            file:
-> +            if baseNameOf file == "meson.build.in" then
-> +              "substitute ${lib.escapeShellArg "${file}"} \"$sourceRoot/meson.build\" --subst-var version\n"
-> +            else
-> +              "cp ${lib.escapeShellArg "${file}"} \"$sourceRoot/\"${lib.escapeShellArg (baseNameOf file)}\n"
+> +let
+> +  hasBasenamePrefix = prefix: file: lib.hasPrefix prefix (baseNameOf file);
+> +in
+> +lib.makeOverridable (
+> +  attrs:
+> +  let
+> +    attrs' = if lib.isFunction attrs then attrs else _: attrs;
+> +    attrsFixed = lib.fix attrs';
 
-Can we use `file` here instead of `"${file}"`?
+I’d like to better understand why we `lib.fix` to get a final attribute set before then overlaying more attributes ourselves in the standard `self`/`super` way. I’m not used to reading `mkDerivation` derivatives, so maybe this is normal.

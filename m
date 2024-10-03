@@ -1,33 +1,39 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "bpatel347" <bpatel347@gatech.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python3Packages.pgsanity: fix build
-Date: Thu, 03 Oct 2024 01:21:16 +0000
-Message-ID: <346040.patch.45f4ada9dffd@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] vimPlugins.neoconf-nvim: add dependencies
+Date: Thu, 03 Oct 2024 01:21:17 +0000
+Message-ID: <346040.patch.280a2fc05f2f@nixpkgs.nixlore.dev>
 In-Reply-To: <346040@nixpkgs.nixlore.dev>
 References: <346040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/45f4ada9dffd221e817c80ec61ec6ffd184b1c23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/280a2fc05f2fe5994b3c68481a466e34f710fb38
 X-GitHub-Login: vandrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests are located in test/, make unittest pick them up.
----
- pkgs/development/python-modules/pgsanity/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Add smoke test for neoconf-nvim
 
-diff --git a/pkgs/development/python-modules/pgsanity/default.nix b/pkgs/development/python-modules/pgsanity/default.nix
-index 7f1c482977a3..df957c92c686 100644
---- a/pkgs/development/python-modules/pgsanity/default.nix
-+++ b/pkgs/development/python-modules/pgsanity/default.nix
-@@ -20,6 +20,9 @@ buildPythonPackage rec {
-     unittestCheckHook
-     postgresql
-   ];
-+
-+  unittestFlagsArray = [ "test" ];
-+
-   propagatedBuildInputs = [ postgresql ];
+Co-authored-by: Perchun Pak <github@perchun.it>
+---
+ pkgs/applications/editors/vim/plugins/overrides.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index f57df09385ac..817103d35abe 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -1532,6 +1532,13 @@ in
+     dependencies = with self; [ ultisnips ];
+   };
  
-   meta = with lib; {
++  neoconf-nvim = super.neoconf-nvim.overrideAttrs {
++    dependencies = with self; [ nvim-lspconfig ];
++
++    doInstallCheck = true;
++    nvimRequireCheck = "neoconf";
++  };
++
+   neogit = super.neogit.overrideAttrs {
+     dependencies = with self; [ plenary-nvim ];
+     nvimRequireCheck = "neogit";

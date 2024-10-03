@@ -1,12 +1,12 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] darwin: change the SDK pattern, update the SDKs, and update source releases
-Date: Thu, 03 Oct 2024 21:35:46 +0000
-Message-ID: <346043.rc1786869465@nixpkgs.nixlore.dev>
-In-Reply-To: <346043.rc1786156963@nixpkgs.nixlore.dev>
-References: <346043@nixpkgs.nixlore.dev> <346043.rc1786156963@nixpkgs.nixlore.dev>
+Date: Thu, 03 Oct 2024 21:36:21 +0000
+Message-ID: <346043.rc1786870032@nixpkgs.nixlore.dev>
+In-Reply-To: <346043.rc1786155755@nixpkgs.nixlore.dev>
+References: <346043@nixpkgs.nixlore.dev> <346043.rc1786155755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043#discussion_r1786869465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043#discussion_r1786870032
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ap/apple-sdk/common/process-stubs.nix b/pkgs/by-name/ap/apple-sdk/common/process-stubs.nix
 > @@ -0,0 +1,44 @@
 > [...]
-> +          end
-> +          | .main_library.reexported_libraries[].names[] |= select([.] | inside($libs) | not)
-> +        ' usr/lib/$libSystem > usr/lib/$libSystem~
-> +        mv usr/lib/$libSystem~ usr/lib/$libSystem
-> +      done
 > +
-> +      # Rewrite the text-based stubs to v4 using `tapi`. This ensures a consistent format between SDK versions.
-> +      # tbd-v4 also drops certain elements that are no longer necessary (such as GUID lists).
+> +  buildPhase =
+> +    super.buildPhase or ""
+> +    + ''
+> +      # Packages should not be using corecrypto, which can’t be distributed.
+> +      echo "Removing the following dylibs from the libSystem reexported libraries list: ${lib.escapeShellArg (lib.concatStringsSep ", " removedDylibs)}"
+> +      for libSystem in libSystem.B.tbd libSystem.B_asan.tbd; do
+> +        test ! -e usr/lib/$libSystem && continue
 
-Not supported by LLD.
+It first showed up in 10.14. I’ll add a `TODO` to remove the check once the 11.0 SDK is the oldest available.

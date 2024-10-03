@@ -1,70 +1,71 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] doc/release-notes: cleanup notable changes section
-Date: Thu, 03 Oct 2024 03:45:04 +0000
-Message-ID: <346059.patch.4c803ffcd6e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] doc/release-notes: correctly place backwards incompatible changes
+Date: Thu, 03 Oct 2024 03:45:05 +0000
+Message-ID: <346059.patch.97e382e1bc94@nixpkgs.nixlore.dev>
 In-Reply-To: <346059@nixpkgs.nixlore.dev>
 References: <346059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346059/commits/4c803ffcd6e054ac8c4cc0a754feae6f3e539b34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346059/commits/97e382e1bc945b2f023784fbe687b03f09910a64
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The main goal is to make these points a bit more concise, fix errors,
-and (somewhat subjectively) improve word choice to avoid repetition and
-have a better flow
+These changes seemed to have been placed in the wrong section
 ---
- nixos/doc/manual/release-notes/rl-2411.section.md | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+ nixos/doc/manual/release-notes/rl-2411.section.md | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
 diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index 242ebdf56a1b..7cd81306beab 100644
+index 7cd81306beab..18a9904667cb 100644
 --- a/nixos/doc/manual/release-notes/rl-2411.section.md
 +++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -765,9 +765,9 @@
-   The derivation now installs "impl" headers selectively instead of by a wildcard.
-   Use `imgui.src` if you just want to access the unpacked sources.
+@@ -575,6 +575,8 @@
+   The `shout` top-level attribute was an alias to this package.
+   The associated `services.shout` module has also been removed.
  
--- The new `boot.loader.systemd-boot.windows` option makes setting up dual-booting with Windows on a different drive easier
-+- The new `boot.loader.systemd-boot.windows` option makes setting up dual-booting with Windows on a different drive easier.
++- `prometheus-openldap-exporter` was removed, as it was unmaintained both upstream and in nixpkgs.
++
+ - The `indi-full` package no longer contains non-free drivers.
+   To get the old collection of drivers use `indi-full-nonfree` or create your own collection of drivers by overriding indi-with-drivers.
+   E.g.: `pkgs.indi-with-drivers.override {extraDrivers = with pkgs.indi-3rdparty; [indi-gphoto];}`
+@@ -590,6 +592,8 @@
+   support, which is the intended default behavior by Tracy maintainers.
+   X11 users have to switch to the new package `tracy-x11`.
  
--- Linux 4.19 has been removed because it will reach its end of life within the lifespan of 24.11
-+- Linux 4.19 has been removed because it will reach its end of life within the lifespan of 24.11.
++- `gollum` has been upgraded to major version 6. Please review their [migration notes](https://github.com/gollum/gollum/wiki/6.0-Release-Notes).
++
+ - `services.prometheus.exporters.minio` option has been removed, as it's upstream implementation was broken and unmaintained.
+   Minio now has built-in [Prometheus metrics exposure](https://min.io/docs/minio/linux/operations/monitoring/collect-minio-metrics-using-prometheus.html), which can be used instead.
  
- - Unprivileged access to the kernel syslog via `dmesg` is now restricted by default. Users wanting to keep an
-   unrestricted access to it can set `boot.kernel.sysctl."kernel.dmesg_restrict" = false`.
-@@ -775,8 +775,7 @@
- - The `i18n.inputMethod` module introduces two new properties:
-   `enable` and `type`, for declaring whether to enable an alternative input method and defining which input method respectfully. The options available in `type` are the same as the existing `enabled` option. `enabled` is now deprecated, and will be removed in a future release.
+@@ -612,6 +616,8 @@
+ - The `rss-bridge` service drops the support to load a configuration file from `${config.services.rss-bridge.dataDir}/config.ini.php`.
+   Consider using the `services.rss-bridge.config` option instead.
  
--- `security.pam.u2f` now follows RFC42.
--  All module options are now settable through the freeform `.settings`.
-+- `security.pam.u2f` now follows RFC42; all module options are now configurable through `security.pam.u2f.settings`.
++- `mikutter` has been removed, as the package was broken and had no maintainers in nixpkgs.
++
+ - `xdg.portal.gtkUsePortal` has been removed, as it had been deprecated for over 2 years. Using the `GTK_USE_PORTAL` environment variable in this manner is not intended nor encouraged by the GTK developers, but can still be done manually via `environment.sessionVariables`.
  
- - Mikutter was removed because the package was broken and had no maintainers.
+ - Support for the legacy CUPS browsing and LDAP have been removed from `services.printing`. If `cups` or `ldap` are in the `BrowseRemoteProtocols` setting in `services.printing.browsedConf`, it needs to be removed.
+@@ -777,9 +783,9 @@
  
-@@ -791,18 +790,18 @@
+ - `security.pam.u2f` now follows RFC42; all module options are now configurable through `security.pam.u2f.settings`.
  
- - `services.timesyncd.fallbackServers` was added and defaults to `networking.timeServers`.
+-- Mikutter was removed because the package was broken and had no maintainers.
++- `mikutter` was removed as the package was broken and had no maintainers.
  
--- Cinnamon has been updated to 6.2, please check [upstream announcement](https://www.linuxmint.com/rel_wilma_whatsnew.php) for more details.
--  Following Mint 22 defaults, the Cinnamon module no longer ships geary and hexchat by default.
-+- Cinnamon has been updated to 6.2. Please check [upstream announcement](https://www.linuxmint.com/rel_wilma_whatsnew.php) for more details.
-+  Following Mint 22 defaults, the Cinnamon module no longer ships `geary` and `hexchat` by default.
+-- The new option `services.getty.autologinOnce` was added to limit the automatic login to once per boot and on the first tty only.
++- `services.getty.autologinOnce` was added to limit the automatic login to once per boot and on the first tty only.
+   When using full disk encryption, this option allows to unlock the system without retyping the passphrase while keeping the other ttys protected.
  
- - `zfs.latestCompatibleLinuxPackages` is deprecated and is now pointing at the default kernel. If using the stable LTS kernel (default `linuxPackages` is not possible then you must explicitly pin a specific kernel release. For example, `boot.kernelPackages = pkgs.linuxPackages_6_6`. Please be aware that non-LTS kernels are likely to go EOL before ZFS supports the latest supported non-LTS release, requiring manual intervention.
+ - Gollum was upgraded to major version 6. Read their [migration notes](https://github.com/gollum/gollum/wiki/6.0-Release-Notes).
+@@ -799,8 +805,6 @@
  
- - The `shadowstack` hardening flag has been added, though disabled by default.
+ - `xxd` is now provided by the `tinyxxd` package rather than `vim.xxd` to reduce closure size and vulnerability impact. Since it has the same options and semantics as Vim's `xxd` utility, there is no user impact. Vim's `xxd` remains available as the `vim.xxd` package.
  
--- `xxd` is now provided by the `tinyxxd` package, rather than `vim.xxd`, to reduce closure size and vulnerability impact. Since it has the same options and semantics as Vim's `xxd` utility, there is no user impact. Vim's `xxd` remains available as the `vim.xxd` package.
-+- `xxd` is now provided by the `tinyxxd` package rather than `vim.xxd` to reduce closure size and vulnerability impact. Since it has the same options and semantics as Vim's `xxd` utility, there is no user impact. Vim's `xxd` remains available as the `vim.xxd` package.
- 
- - `prometheus-openldap-exporter` was removed since it was unmaintained upstream and had no nixpkgs maintainers.
- 
--- `restic` module now has an option for inhibiting system sleep while backups are running, defaulting to off (not inhibiting sleep), available as [`services.restic.backups.<name>.inhibitsSleep`](#opt-services.restic.backups._name_.inhibitsSleep).
-+- `restic` module now has an option for inhibiting system sleep while backups are running, defaulting to off (not inhibiting sleep). Available as [`services.restic.backups.<name>.inhibitsSleep`](#opt-services.restic.backups._name_.inhibitsSleep).
+-- `prometheus-openldap-exporter` was removed since it was unmaintained upstream and had no nixpkgs maintainers.
+-
+ - `restic` module now has an option for inhibiting system sleep while backups are running, defaulting to off (not inhibiting sleep). Available as [`services.restic.backups.<name>.inhibitsSleep`](#opt-services.restic.backups._name_.inhibitsSleep).
  
  - The arguments from [](#opt-services.postgresql.initdbArgs) now get shell-escaped.
- 

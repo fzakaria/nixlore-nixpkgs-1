@@ -1,17 +1,27 @@
-From: "mjoerg" <mjoerg@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] OpenSSL-related fixes for staging-next (2024-10-02)
-Date: Thu, 03 Oct 2024 12:26:27 +0000
-Message-ID: <345998.r2345465550@nixpkgs.nixlore.dev>
-In-Reply-To: <345998@nixpkgs.nixlore.dev>
-References: <345998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] darwin: change the SDK pattern, update the SDKs, and update source releases
+Date: Thu, 03 Oct 2024 12:26:42 +0000
+Message-ID: <346043.rc1786133337@nixpkgs.nixlore.dev>
+In-Reply-To: <346043.patch.556790248f75@nixpkgs.nixlore.dev>
+References: <346043@nixpkgs.nixlore.dev> <346043.patch.556790248f75@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345998#pullrequestreview-2345465550
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043#discussion_r1786133337
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ap/apple-sdk/common/derivation-options.nix b/pkgs/by-name/ap/apple-sdk/common/derivation-options.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  preInstall =
+> +    super.preInstall or ""
+> +    + ''
+> +      platformPath=$out/Platforms/MacOSX.platform
+> +      sdkpath=$platformPath/Developer/SDKs
+> +    '';
+> +}
+> +// lib.optionalAttrs config.contentAddressedByDefault {
 
-Reviewed-by: mjoerg <mjoerg@users.noreply.github.com>
+Just curious: Has this been tested?

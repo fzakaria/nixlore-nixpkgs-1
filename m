@@ -1,17 +1,17 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton9-13 -> GE-Proton9-15
-Date: Thu, 03 Oct 2024 09:33:01 +0000
-Message-ID: <345677.c2390953333@nixpkgs.nixlore.dev>
-In-Reply-To: <345677@nixpkgs.nixlore.dev>
-References: <345677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] invidious-router: 1.1 -> 1.2 and add an update script
+Date: Thu, 03 Oct 2024 09:33:53 +0000
+Message-ID: <345852.c2390955091@nixpkgs.nixlore.dev>
+In-Reply-To: <345852@nixpkgs.nixlore.dev>
+References: <345852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345677#issuecomment-2390953333
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345852#issuecomment-2390955091
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested with my usual systems, everything works as intended (though there seems to be a severe performance regression in Elden Ring, but I cannot reproduce so I'll assume it's unrelated)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-@Shawn8901 you can do the honors if you still cannot review.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2004

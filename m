@@ -1,17 +1,26 @@
-From: "rsniezek" <rsniezek@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.copilot-lualine: init at 2024-09-03
-Date: Thu, 03 Oct 2024 09:40:42 +0000
-Message-ID: <344278.c2390969005@nixpkgs.nixlore.dev>
-In-Reply-To: <344278@nixpkgs.nixlore.dev>
-References: <344278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add package sm64coopdx
+Date: Thu, 03 Oct 2024 10:10:12 +0000
+Message-ID: <344305.rc1785969575@nixpkgs.nixlore.dev>
+In-Reply-To: <344305.patch.c78e67859b42@nixpkgs.nixlore.dev>
+References: <344305@nixpkgs.nixlore.dev> <344305.patch.c78e67859b42@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344278#issuecomment-2390969005
-X-GitHub-Login: rsniezek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344305#discussion_r1785969575
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I noticed this plugin relies on `copilot-lua` & `lualine-nvim`. Would it be possible to add them as dependencies, similar to [here](https://github.com/NixOS/nixpkgs/blob/bd4f00ac7fa6b641777b5a7fb08911c456b4ed01/pkgs/applications/editors/vim/plugins/overrides.nix#L197-L199)?
+> diff --git a/pkgs/by-name/sm/sm64baserom/package.nix b/pkgs/by-name/sm/sm64baserom/package.nix
+> @@ -0,0 +1,39 @@
+> +{
+> +  requireFile,
+> +  runCommand,
+> +
+> +  region ? "us",
+> +  showRegionMessage ? true,
+> +}:
+> +# nixpkgs assumes that a file derivation is a setup script and tries to load it, so we have to put this in a directory
 
-Should be done now, please recheck.
+for anyone else surprised by this, it seems to be [this](https://github.com/Mic92/nixpkgs-review/issues/407) issue. or even just `nix-shell -p sm64baserom`. this seems like a reasonable workaround.

@@ -1,15 +1,27 @@
-From: "SomethingGeneric" <SomethingGeneric@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP]: screen-pipe: 0.1.48 -> 0.1.93; switch remote.
-Date: Thu, 03 Oct 2024 21:06:20 +0000
-Message-ID: <345912.c2392337825@nixpkgs.nixlore.dev>
-In-Reply-To: <345912@nixpkgs.nixlore.dev>
-References: <345912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] darwin: change the SDK pattern, update the SDKs, and update source releases
+Date: Thu, 03 Oct 2024 21:06:55 +0000
+Message-ID: <346043.rc1786845259@nixpkgs.nixlore.dev>
+In-Reply-To: <346043.rc1786116112@nixpkgs.nixlore.dev>
+References: <346043@nixpkgs.nixlore.dev> <346043.rc1786116112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345912#issuecomment-2392337825
-X-GitHub-Login: SomethingGeneric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043#discussion_r1786845259
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Bot-wxt1221 what do you need from me to get this going? :sweat:  Sorry if I'm missing something obvious
+> diff --git a/pkgs/os-specific/darwin/apple-source-releases/libsbuf/patches/0001-darwin-compatibility.patch b/pkgs/os-specific/darwin/apple-source-releases/libsbuf/patches/0001-darwin-compatibility.patch
+> @@ -0,0 +1,137 @@
+> [...]
+> ++++ b/usbuf.h	2024-09-04 20:13:26.469610458 -0400
+> +@@ -33,6 +33,50 @@
+> +
+> + #include <sys/_types.h>
+> +
+> ++#include <stdarg.h>
+> ++
+> ++#define sbuf_new usbuf_new
+
+I could use symbol aliases, and did at first, but it’s pretty ugly and not how Apple defines the ABI on their version.

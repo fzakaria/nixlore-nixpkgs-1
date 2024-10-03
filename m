@@ -1,44 +1,27 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Espanso not working on Wayland with NVIDIA GPU
-Date: Thu, 03 Oct 2024 19:20:40 +0000
-Message-ID: <346221.c2392156482@nixpkgs.nixlore.dev>
-In-Reply-To: <346221@nixpkgs.nixlore.dev>
-References: <346221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] local-ai: 2.20.1 -> 2.21.1
+Date: Thu, 03 Oct 2024 19:24:28 +0000
+Message-ID: <346080.rc1786743228@nixpkgs.nixlore.dev>
+In-Reply-To: <346080.rc1785832556@nixpkgs.nixlore.dev>
+References: <346080@nixpkgs.nixlore.dev> <346080.rc1785832556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346221#issuecomment-2392156482
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346080#discussion_r1786743228
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> all the Wayland setups explicitly don't work well with nvidia
+> diff --git a/pkgs/by-name/lo/local-ai/package.nix b/pkgs/by-name/lo/local-ai/package.nix
+> @@ -147,8 +147,8 @@ let
+> [...]
+>            owner = "ggerganov";
+>            repo = "llama.cpp";
+> -          rev = "fc54ef0d1c138133a01933296d50a36a1ab64735";
+> -          hash = "sha256-o87EhrA2Oa98pwyb6GSUgwERY0/GWJiX7kvlxDv4zb4=";
+> +          rev = "70392f1f81470607ba3afef04aa56c9f65587664";
+> +          hash = "sha256-PgdH3Q4lM45a7aLeN/19i0Ld4NuTfzh/caYOSdooFao=";
+>            fetchSubmodules = true;
+>          };
 
-That's true. 😁 
-
-Config like [this](https://github.com/pbek/nixcfg/blob/2e46e5d08271330f2518f6312a6023c0c48ed98c/flake.nix#L111-L123). 
-
-```
-OS: NixOS 24.11.20240929.06cf0e1 (Vicuna) x86_64
-Host: B550M AORUS ELITE
-Kernel: Linux 6.6.52
-Uptime: 55 mins
-Packages: 2169 (nix-system), 484 (nix-user)
-Shell: fish 3.7.1
-Display (SONY TV  *30): 3840x2160 @ 60 Hz in 75″ [External] *
-Display (ASUS PB278): 2560x1440 @ 60 Hz in 27″ [External]
-DE: KDE Plasma
-WM: KWin (X11)
-WM Theme: plastik
-Theme: Breeze (Classic) [Qt], Breeze-Dark [GTK2/3]
-Icons: breeze [Qt], breeze [GTK2/3/4]
-Font: Noto Sans (10pt) [Qt], Noto Sans (10pt) [GTK2/3/4]
-Cursor: breeze (24px)
-Terminal: qc
-CPU: AMD Ryzen 5 5600X (12) @ 3.70 GHz
-GPU: NVIDIA GeForce RTX 2070 SUPER [Discrete]
-Memory: 14.19 GiB / 62.70 GiB (23%)
-Locale: en_US.UTF-8
-```
-
-The other system I tested was a Lenovo Thinkstation with an NVIDIA Quadro P400.
+The coupling between local-ai and llama.cpp is on C++ level. I think it is simpler to maintain the packe with the upstream used llama.cpp version.

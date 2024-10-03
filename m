@@ -1,15 +1,38 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] jbigkit: add patch to fix security issue CVE-2017-9937
-Date: Thu, 03 Oct 2024 13:24:35 +0000
-Message-ID: <346161.merged.1727961875@nixpkgs.nixlore.dev>
-In-Reply-To: <346161@nixpkgs.nixlore.dev>
-References: <346161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgis: 3.4.3 -> 3.5.0
+Date: Thu, 03 Oct 2024 13:24:37 +0000
+Message-ID: <346151.c2391415982@nixpkgs.nixlore.dev>
+In-Reply-To: <346151@nixpkgs.nixlore.dev>
+References: <346151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346161
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346151#issuecomment-2391415982
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 36ac3afdab6742dfbb315eefda11154743c4cc0f.
+Result of `nixpkgs-review pr 346151` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  20 packages built:
+
+- postgresql12JitPackages.postgis
+- postgresql12JitPackages.postgis.doc
+- postgresql12Packages.postgis
+- postgresql12Packages.postgis.doc
+- postgresql13JitPackages.postgis
+- postgresql13JitPackages.postgis.doc
+- postgresql13Packages.postgis
+- postgresql13Packages.postgis.doc
+- postgresql14JitPackages.postgis
+- postgresql14JitPackages.postgis.doc
+- postgresql14Packages.postgis
+- postgresql14Packages.postgis.doc
+- postgresql15JitPackages.postgis
+- postgresql15JitPackages.postgis.doc
+- postgresql15Packages.postgis
+- postgresql15Packages.postgis.doc
+- postgresql16JitPackages.postgis
+- postgresql16JitPackages.postgis.doc
+- postgresql16Packages.postgis
+- postgresql16Packages.postgis.doc

@@ -1,27 +1,19 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] darwin: change the SDK pattern, update the SDKs, and update source releases
-Date: Thu, 03 Oct 2024 22:14:34 +0000
-Message-ID: <346043.rc1786897586@nixpkgs.nixlore.dev>
-In-Reply-To: <346043.rc1786205223@nixpkgs.nixlore.dev>
-References: <346043@nixpkgs.nixlore.dev> <346043.rc1786205223@nixpkgs.nixlore.dev>
+Date: Thu, 03 Oct 2024 22:15:22 +0000
+Message-ID: <346043.rc1786898045@nixpkgs.nixlore.dev>
+In-Reply-To: <346043.rc1786226253@nixpkgs.nixlore.dev>
+References: <346043@nixpkgs.nixlore.dev> <346043.rc1786226253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043#discussion_r1786897586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043#discussion_r1786898045
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apple-sdk/scripts/regenerate-lockfile.sh b/pkgs/by-name/ap/apple-sdk/scripts/regenerate-lockfile.sh
-> @@ -0,0 +1,61 @@
-> [...]
-> +    mDNSResponder
-> +    objc4
-> +    ppp
-> +    removefile
-> +    xnu
-> +)
-> +
-> +for version in $versions; do
+> diff --git a/pkgs/by-name/ap/apple-sdk/setup-hooks/sdk-hook.sh b/pkgs/by-name/ap/apple-sdk/setup-hooks/sdk-hook.sh
+> @@ -0,0 +1,16 @@
+> +local role_post
 
-Isn’t that what `declare -a` does? This might just be a mistake.
+Same answer. It’s `source`’d into a function in the stdenv’s `setup.sh`. The pattern was copied from cc-wrapper.

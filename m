@@ -1,15 +1,27 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: `\xc2\xa0` -> ` `
-Date: Thu, 03 Oct 2024 16:24:00 +0000
-Message-ID: <345898.merged.1727972640@nixpkgs.nixlore.dev>
-In-Reply-To: <345898@nixpkgs.nixlore.dev>
-References: <345898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextpnr: fix version display
+Date: Thu, 03 Oct 2024 16:36:04 +0000
+Message-ID: <346044.rc1786526393@nixpkgs.nixlore.dev>
+In-Reply-To: <346044.rc1786091676@nixpkgs.nixlore.dev>
+References: <346044@nixpkgs.nixlore.dev> <346044.rc1786091676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345898
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346044#discussion_r1786526393
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5190ddc27dc6a083df998f50abb38557932d80b0.
+> diff --git a/pkgs/by-name/ne/nextpnr/package.nix b/pkgs/by-name/ne/nextpnr/package.nix
+> @@ -47,8 +47,12 @@ stdenv.mkDerivation rec {
+> [...]
+>      ++ (lib.optional stdenv.cc.isClang llvmPackages.openmp);
+>  
+> -  cmakeFlags =
+> -    [ "-DCURRENT_GIT_VERSION=${lib.substring 0 7 (lib.elemAt srcs 0).rev}"
+> +  cmakeFlags = let
+> +    # the specified version must always start with "nextpnr-", so add it if
+> +    # missing (e.g. if the user overrides with a git hash)
+> +    rev = (lib.elemAt srcs 0).rev;
+
+This was an artifact from before that name existed. Smart idea to fix, thanks.

@@ -1,27 +1,27 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] darwin: change the SDK pattern, update the SDKs, and update source releases
-Date: Thu, 03 Oct 2024 21:07:37 +0000
-Message-ID: <346043.rc1786845855@nixpkgs.nixlore.dev>
-In-Reply-To: <346043.rc1786115308@nixpkgs.nixlore.dev>
-References: <346043@nixpkgs.nixlore.dev> <346043.rc1786115308@nixpkgs.nixlore.dev>
+Date: Thu, 03 Oct 2024 21:09:08 +0000
+Message-ID: <346043.rc1786847218@nixpkgs.nixlore.dev>
+In-Reply-To: <346043.rc1786127628@nixpkgs.nixlore.dev>
+References: <346043@nixpkgs.nixlore.dev> <346043.rc1786127628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043#discussion_r1786845855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043#discussion_r1786847218
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-source-releases/libsbuf/patches/0001-darwin-compatibility.patch b/pkgs/os-specific/darwin/apple-source-releases/libsbuf/patches/0001-darwin-compatibility.patch
-> @@ -0,0 +1,137 @@
+> diff --git a/pkgs/by-name/ap/apple-sdk/common/add-core-symbolication.nix b/pkgs/by-name/ap/apple-sdk/common/add-core-symbolication.nix
+> @@ -0,0 +1,51 @@
 > [...]
-> +@@ -96,6 +96,18 @@
-> + #define	SBUF_MAXEXTENDINCR	4096
-> + #endif
+> +    version = "0-unstable-2018-06-17";
 > +
-> ++/* Per https://cgit.freebsd.org/src/commit/?id=8fa6abb6f4f64f4f23e2920e2aea7996566851a4 */
-> ++#define roundup2 __builtin_align_up
-> ++/* From https://cgit.freebsd.org/src/tree/sys/sys/cdefs.h?id=8fa6abb6f4f64f4f23e2920e2aea7996566851a4 */
-> ++#define __predict_false(exp) __builtin_expect((exp),0)
+> +    src = fetchFromGitHub {
+> +      repo = "CoreSymbolication";
+> +      owner = "matthewbauer";
+> +      rev = "24c87c23664b3ee05dc7a5a87d647ae476a680e4";
+> +      hash = "sha256-PzvLq94eNhP0+rLwGMKcMzxuD6MlrNI7iT/eV0obtSE=";
+> +    };
 
-I can see if I can remove the definitions from `meson.build`. That’s probably a leftover from earlier work on the port.
+As far as I know, it’s the most up-to-date fork of those headers. I could provide the definitions inline like I do for some of the other headers I reverse-engineered, but this work was already done.

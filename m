@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jwillikers" <jwillikers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pathos: 0.3.2 -> 0.3.3
-Date: Thu, 03 Oct 2024 17:14:32 +0000
-Message-ID: <346213.patch.486b1ed071c9@nixpkgs.nixlore.dev>
-In-Reply-To: <346213@nixpkgs.nixlore.dev>
-References: <346213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wlink: init at 0.0.9
+Date: Thu, 03 Oct 2024 17:14:51 +0000
+Message-ID: <346178.rc1786578914@nixpkgs.nixlore.dev>
+In-Reply-To: <346178.rc1786392948@nixpkgs.nixlore.dev>
+References: <346178@nixpkgs.nixlore.dev> <346178.rc1786392948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346213/commits/486b1ed071c9ca2af9eaf201b20417719e5528a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346178#discussion_r1786578914
+X-GitHub-Login: jwillikers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pathos/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/wl/wlink/package.nix b/pkgs/by-name/wl/wlink/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +      package = wlink;
+> +      version = "${version}";
+> +    };
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = "WCH-Link flash tool for WCH's RISC-V MCUs(CH32V, CH56X, CH57X, CH58X, CH59X, CH32L103, CH32X035, CH641, CH643)";
+> +    homepage = "https://crates.io/crates/wlink";
 
-diff --git a/pkgs/development/python-modules/pathos/default.nix b/pkgs/development/python-modules/pathos/default.nix
-index b548dd3c6f0b..b82f3319426c 100644
---- a/pkgs/development/python-modules/pathos/default.nix
-+++ b/pkgs/development/python-modules/pathos/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "pathos";
--  version = "0.3.2";
-+  version = "0.3.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "uqfoundation";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-b4HCiAvBGkFMxWh2PHC2kZ9G4PsQqVhKeIxLBKj09jU=";
-+    hash = "sha256-J3rwnsn/3DXmChydwNC5yvsdSk1mzvPSnSo21BwkhSE=";
-   };
- 
-   propagatedBuildInputs = [
+Yeah, that does seem like a better landing page.

@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] nixos/authentik: init module, authentik: 2024.6.4 -> 2024.8.3
-Date: Thu, 03 Oct 2024 15:54:40 +0000
-Message-ID: <345940.rc1786474536@nixpkgs.nixlore.dev>
-In-Reply-To: <345940.patch.482a30b4527d@nixpkgs.nixlore.dev>
-References: <345940@nixpkgs.nixlore.dev> <345940.patch.482a30b4527d@nixpkgs.nixlore.dev>
+Date: Thu, 03 Oct 2024 15:55:25 +0000
+Message-ID: <345940.rc1786475642@nixpkgs.nixlore.dev>
+In-Reply-To: <345940.patch.ca15b5599245@nixpkgs.nixlore.dev>
+References: <345940@nixpkgs.nixlore.dev> <345940.patch.ca15b5599245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345940#discussion_r1786474536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345940#discussion_r1786475642
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tenant-schemas-celery/default.nix b/pkgs/development/python-modules/tenant-schemas-celery/default.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/development/python-modules/django-cte/default.nix b/pkgs/development/python-modules/django-cte/default.nix
+> @@ -0,0 +1,63 @@
 > [...]
-> +    hash = "sha256-3ZUXSAOBMtj72sk/VwPV24ysQK+E4l1HdwKa78xrDtg=";
-> +  };
+> +buildPythonPackage rec {
+> +  pname = "django-cte";
+> +  version = "1.3.3";
+> +  pyproject = true;
 > +
-> +  build-system = [ setuptools ];
-> +
-> +  dependencies = [ celery ];
-> +
-> +  pythonImportsCheck = [ "tenant_schemas_celery" ];
+> +  src = fetchFromGitHub {
+> +    owner = "dimagi";
+> +    repo = pname;
 
-What's with tests?
+```suggestion
+    repo = "django-cte";
+```

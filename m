@@ -1,12 +1,12 @@
 From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] linux: allow building with ld.lld (for LTO)
-Date: Thu, 03 Oct 2024 13:32:08 +0000
-Message-ID: <344665.rc1786233659@nixpkgs.nixlore.dev>
+Date: Thu, 03 Oct 2024 13:33:51 +0000
+Message-ID: <344665.rc1786236297@nixpkgs.nixlore.dev>
 In-Reply-To: <344665.rc1786157005@nixpkgs.nixlore.dev>
 References: <344665@nixpkgs.nixlore.dev> <344665.rc1786157005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344665#discussion_r1786233659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344665#discussion_r1786236297
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +  # hardening.
 > +  hardeningDisable = [ "all" ];
 
-It's not necessary. I'll split it into another PR.
+Removed.

@@ -1,40 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/34] python312Packages.aiorussound: 3.1.5 -> 4.0.5
-Date: Thu, 03 Oct 2024 02:49:18 +0000
-Message-ID: <346048.patch.5999042463b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/34] python312Packages.ayla-iot-unofficial: 1.3.1 -> 1.4.1
+Date: Thu, 03 Oct 2024 02:49:19 +0000
+Message-ID: <346048.patch.c6dcb7e98a9e@nixpkgs.nixlore.dev>
 In-Reply-To: <346048@nixpkgs.nixlore.dev>
 References: <346048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346048/commits/5999042463b9437804404b80e32273c7a8be2efa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346048/commits/c6dcb7e98a9e619fe8ce650d4fac5ffff42aa1a3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/rewardone/ayla-iot-unofficial/compare/refs/tags/v1.3.1...v1.4.1
+
+Changelog: https://github.com/rewardone/ayla-iot-unofficial/releases/tag/v1.4.0
+           https://github.com/rewardone/ayla-iot-unofficial/releases/tag/v1.4.1
 ---
- pkgs/development/python-modules/aiorussound/default.nix | 4 ++--
+ .../python-modules/ayla-iot-unofficial/default.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiorussound/default.nix b/pkgs/development/python-modules/aiorussound/default.nix
-index 7c0f045c6222..6e702e7927cb 100644
---- a/pkgs/development/python-modules/aiorussound/default.nix
-+++ b/pkgs/development/python-modules/aiorussound/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/development/python-modules/ayla-iot-unofficial/default.nix b/pkgs/development/python-modules/ayla-iot-unofficial/default.nix
+index de43b8c642ac..3e2819fa0fea 100644
+--- a/pkgs/development/python-modules/ayla-iot-unofficial/default.nix
++++ b/pkgs/development/python-modules/ayla-iot-unofficial/default.nix
+@@ -12,14 +12,14 @@
  
  buildPythonPackage rec {
-   pname = "aiorussound";
--  version = "3.1.5";
-+  version = "4.0.5";
+   pname = "ayla-iot-unofficial";
+-  version = "1.3.1";
++  version = "1.4.1";
    pyproject = true;
  
-   # requires newer f-strings introduced in 3.12
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "noahhusby";
-     repo = "aiorussound";
-     rev = "refs/tags/${version}";
--    hash = "sha256-c9elemUdvX8Q8/Sr4DSXEx9SdRoLKibQFbY+WSDg/yM=";
-+    hash = "sha256-W0vhVK1SmnTsNuXpDn2e1BrBnsdBwgiNyXucC+ASg1M=";
+   src = fetchFromGitHub {
+     owner = "rewardone";
+     repo = "ayla-iot-unofficial";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-WfaDTKht+WEnozVFWGYwNvrC8Rr/IePxjNp5O7jz/9A=";
++    hash = "sha256-SAfDpABOWsic3kqsN0txlchEIRKJ0xtpJERZUH5CKR0=";
    };
  
-   build-system = [ poetry-core ];
+   build-system = [ setuptools ];

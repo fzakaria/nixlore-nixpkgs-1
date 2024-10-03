@@ -1,43 +1,21 @@
-From: "eamonno" <eamonno@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Elixir OTP varients
-Date: Thu, 03 Oct 2024 14:31:41 +0000
-Message-ID: <346181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] maintainers: Add Lee to the list of maintainers
+Date: Thu, 03 Oct 2024 14:38:39 +0000
+Message-ID: <346180.r2345814825@nixpkgs.nixlore.dev>
+In-Reply-To: <346180@nixpkgs.nixlore.dev>
+References: <346180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346181
-X-GitHub-Login: eamonno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346180#pullrequestreview-2345814825
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Changes requested.
 
-There already exist Elixir packages, however some use cases require Elixir versions compiled against specific OTP packages. A specific example is for building Nerves projects where the ssh functionality often requires the version of OTP on the host machine match that of the firmware on the target for connection. This request is that where for example you currently have:
+Hi, it's cool that you want to help out but, normally, you'd only add yourself to the maintainers list if you're actually going to be maintaining something.
 
-elixir_1_17
+If you have components that you want to help maintain, you can participate in reviews without maintainer status first and ask the maintainers of those components whether they would like you to help out with maintenance after a little while. If they agree, you'd then add yourself to the list as part of the PR adding yourself to the component's maintainers.
 
-You would instead have:
-
-elixir_1_17 (the current OTP 25 version)
-elixir_1_17_otp_25 (same as current version)
-elixir_1_17_otp_26 (compiled against OTP 26)
-elixir_1_17_otp_27 (compiled against OTP 27)
-
-Looking at the existing scripts for Elixir the OTP version is already passed as a parameter, if it's possible to emit multiple versions for each variant of Elixir that would be great. Probably it makes sense for each version to be built against whatever OTP varients are released during it's supported lifetime. For most releases this seems to be 3 versions of OTP.
-
-**Metadata**
-
-* homepage URL: elixir-lang.org
-* source URL: https://github.com/elixir-lang/elixir
-* license: apache2
-* platforms: linux, macos, windows and various smaller platforms
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/346181
+(On a technical note, please follow git commit hygiene as described in CONTRIBUTING.md: Squash your commits into sensible units and rebase upstream changes rather than merge.)

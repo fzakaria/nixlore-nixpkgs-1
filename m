@@ -1,16 +1,19 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] toxvpn: update bootstrap.json path
-Date: Thu, 03 Oct 2024 13:22:38 +0000
-Message-ID: <345190.c2391411517@nixpkgs.nixlore.dev>
-In-Reply-To: <345190@nixpkgs.nixlore.dev>
-References: <345190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib: let `getAttrs` ignore nonexistent keys
+Date: Thu, 03 Oct 2024 13:48:27 +0000
+Message-ID: <345535.c2391474729@nixpkgs.nixlore.dev>
+In-Reply-To: <345535@nixpkgs.nixlore.dev>
+References: <345535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345190#issuecomment-2391411517
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345535#issuecomment-2391474729
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not opposed to this change but what is the point?
-`install` generally seems to be the preferred tool for copying files in Nixpkgs expressions, should we switch to that while we're at it?
+> for the time being
+
+If you need it for other code, I recommend putting it locally in a let binding for the time being, with a comment pointing to this discussion.
+That way we keep `lib` simple by default.
+I'd like to hear @infinisil's thoughts, and I hope we can decide something soon.

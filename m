@@ -1,27 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/authentik: init module, authentik: 2024.6.4 -> 2024.8.3
-Date: Thu, 03 Oct 2024 11:47:32 +0000
-Message-ID: <345940.rc1786085308@nixpkgs.nixlore.dev>
-In-Reply-To: <345940.rc1784921522@nixpkgs.nixlore.dev>
-References: <345940@nixpkgs.nixlore.dev> <345940.rc1784921522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] yt-dlp: 2024.8.6 -> 2024.9.27
+Date: Thu, 03 Oct 2024 11:47:41 +0000
+Message-ID: <345950.merged.1727956061@nixpkgs.nixlore.dev>
+In-Reply-To: <345950@nixpkgs.nixlore.dev>
+References: <345950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345940#discussion_r1786085308
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345950
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/authentik.nix b/nixos/modules/services/security/authentik.nix
-> @@ -0,0 +1,207 @@
-> [...]
-> +      createDB = mkEnableOption "the automatic creation of the database for authentik." // {
-> +        default = true;
-> +      };
-> +      name = mkOption {
-> +        type = types.str;
-> +        default = "authentik";
-> +        description = "The name of the authentik database.";
-> +      };
-
-Because otherwise the Postgres module is going to complain about not having matching user and database names, so having the authentik module itself complain would make it more explicit to the user what the issue is.
+Merged into release-24.05 as df27247e6f3e636c119e2610bf12d38b5e98cc79.

@@ -1,26 +1,24 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] darwin: change the SDK pattern, update the SDKs, and update source releases
-Date: Thu, 03 Oct 2024 13:49:07 +0000
-Message-ID: <346043.rc1786262534@nixpkgs.nixlore.dev>
+Date: Thu, 03 Oct 2024 13:49:48 +0000
+Message-ID: <346043.rc1786263623@nixpkgs.nixlore.dev>
 In-Reply-To: <346043.patch.3e5acdacdd54@nixpkgs.nixlore.dev>
 References: <346043@nixpkgs.nixlore.dev> <346043.patch.3e5acdacdd54@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043#discussion_r1786262534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043#discussion_r1786263623
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-> @@ -81,7 +81,10 @@ stdenv.mkDerivation ({
->      ++ lib.optional stdenv.hostPlatform.isDarwin xcbuild.xcrun;
->    buildInputs =
->      lib.optional (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isRiscV) linuxHeaders
-> -    ++ lib.optional (stdenv.hostPlatform.isFreeBSD) freebsd.include;
-> +    ++ lib.optional (stdenv.hostPlatform.isFreeBSD) freebsd.include
-> +    # Adding the bootstrap SDK to `buildInputs` on static builds  propagates it, breaking `xcrun`.
-> +    # This can be removed once the minimum SDK >10.12 on x86_64-darwin.
-> +    ++ lib.optionals (stdenv.hostPlatform.isDarwin && !stdenv.hostPlatform.isStatic) [ apple-sdk' ];
+> @@ -139,7 +137,8 @@ stdenv.mkDerivation ({
+>    ] ++ lib.optionals (stdenv.hostPlatform.isDarwin) (lib.optionals (lib.versionAtLeast release_version "16") [
+>      "-DCMAKE_LIPO=${lib.getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}lipo"
+>    ] ++ [
+> -    "-DDARWIN_macosx_OVERRIDE_SDK_VERSION=ON"
+> +    "-DDARWIN_macosx_CACHED_SYSROOT=${apple-sdk'.sdkroot}"
+> +    "-DDARWIN_macosx_OVERRIDE_SDK_VERSION=${lib.versions.majorMinor (lib.getVersion apple-sdk)}"
 
-Another one for my hit list.
+Doesn’t need special handling for 10.*?

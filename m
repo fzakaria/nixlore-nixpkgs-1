@@ -1,19 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nginx: report actual vhosts name in assertions/warnings
-Date: Thu, 03 Oct 2024 12:43:00 +0000
-Message-ID: <345913.r2345457546@nixpkgs.nixlore.dev>
-In-Reply-To: <345913@nixpkgs.nixlore.dev>
-References: <345913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] darwin: change the SDK pattern, update the SDKs, and update source releases
+Date: Thu, 03 Oct 2024 12:43:43 +0000
+Message-ID: <346043.rc1786156963@nixpkgs.nixlore.dev>
+In-Reply-To: <346043.patch.556790248f75@nixpkgs.nixlore.dev>
+References: <346043@nixpkgs.nixlore.dev> <346043.patch.556790248f75@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345913#pullrequestreview-2345457546
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043#discussion_r1786156963
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ap/apple-sdk/common/process-stubs.nix b/pkgs/by-name/ap/apple-sdk/common/process-stubs.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +          end
+> +          | .main_library.reexported_libraries[].names[] |= select([.] | inside($libs) | not)
+> +        ' usr/lib/$libSystem > usr/lib/$libSystem~
+> +        mv usr/lib/$libSystem~ usr/lib/$libSystem
+> +      done
+> +
+> +      # Rewrite the text-based stubs to v4 using `tapi`. This ensures a consistent format between SDK versions.
+> +      # tbd-v4 also drops certain elements that are no longer necessary (such as GUID lists).
 
-Worth trying the following suggestions.
-
-Note that `deferredModule` adds the option name to its `_file` location for error messages, and `"${options.foo}"` gives you a fully qualified option path, including `attrsOf` names such as the vhost name.
+Why not `tbd-v5`?

@@ -1,22 +1,27 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayland, wayland-scanner: drop mainProgram
-Date: Thu, 03 Oct 2024 10:36:48 +0000
-Message-ID: <346084.rc1786001696@nixpkgs.nixlore.dev>
-In-Reply-To: <346084.rc1785921414@nixpkgs.nixlore.dev>
-References: <346084@nixpkgs.nixlore.dev> <346084.rc1785921414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/containers: Fix shellcheck issues
+Date: Thu, 03 Oct 2024 10:37:32 +0000
+Message-ID: <346131.rc1786002498@nixpkgs.nixlore.dev>
+In-Reply-To: <346131.rc1785997779@nixpkgs.nixlore.dev>
+References: <346131@nixpkgs.nixlore.dev> <346131.rc1785997779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346084#discussion_r1786001696
-X-GitHub-Login: zimward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346131#discussion_r1786002498
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/wayland/scanner.nix b/pkgs/development/libraries/wayland/scanner.nix
-> @@ -42,7 +42,6 @@ stdenv.mkDerivation {
+> diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
+> @@ -109,44 +109,46 @@ let
+> [...]
 >  
->    meta = with lib; {
->      inherit (wayland.meta) homepage license maintainers;
-> -    mainProgram = "wayland-scanner";
+>        if [ -n "$HOST_BRIDGE" ]; then
+> -        extraFlags+=" --network-bridge=$HOST_BRIDGE"
+> +        extraFlags+=("--network-bridge=$HOST_BRIDGE")
+>        fi
+>  
+> -      extraFlags+=" ${concatStringsSep " " (mapAttrsToList nspawnExtraVethArgs cfg.extraVeths)}"
+> +      ${concatStringsSep "\n" (mapAttrsToList (name: cfg: "extraFlags+=(${nspawnExtraVethArgs name cfg})") cfg.extraVeths)}
 
-sounds like that should be fixed in upstream `nix` then.
+Running the tests with that

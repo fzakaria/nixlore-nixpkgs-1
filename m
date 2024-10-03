@@ -1,27 +1,16 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "lukts30" <lukts30@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] darwin: change the SDK pattern, update the SDKs, and update source releases
-Date: Thu, 03 Oct 2024 13:01:36 +0000
-Message-ID: <346043.rc1786185970@nixpkgs.nixlore.dev>
-In-Reply-To: <346043.patch.556790248f75@nixpkgs.nixlore.dev>
-References: <346043@nixpkgs.nixlore.dev> <346043.patch.556790248f75@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libguestfs-with-appliance: use symlinkJoin & patch GUESTFS_DEFAULT_PATH
+Date: Thu, 03 Oct 2024 13:03:07 +0000
+Message-ID: <345999.c2391369424@nixpkgs.nixlore.dev>
+In-Reply-To: <345999@nixpkgs.nixlore.dev>
+References: <345999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043#discussion_r1786185970
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345999#issuecomment-2391369424
+X-GitHub-Login: lukts30
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apple-sdk/package.nix b/pkgs/by-name/ap/apple-sdk/package.nix
-> @@ -0,0 +1,116 @@
-> [...]
-> +    if lib.versionOlder stdenv.hostPlatform.darwinSdkVersion "11" then
-> +      lib.versions.majorMinor stdenv.hostPlatform.darwinSdkVersion
-> +    else
-> +      lib.versions.major stdenv.hostPlatform.darwinSdkVersion
-> +  ),
-> +  # Enabling bootstrap disables propagation. Defaults to `false` (meaning to propagate certain packages and `xcrun`)
-> +  # except in stage0 of the Darwin stdenv bootstrap.
-> +  enableBootstrap ? stdenv.name == "bootstrap-stage0-stdenv-darwin",
-
-How come we can use this here, but an earlier commit still had to manually override `enableBootstrap` based on the package name?
+I moved the `installCheckPhase` code to `passthru.tests` (since `installCheckPhase` does not work with `symlinkJoin`) but I am not sure what the full implications of this are. 
+Also I expected ofborg checks to show that it ran the `passthru.tests`, but I do not see any of that, huh?

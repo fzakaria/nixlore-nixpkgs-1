@@ -1,39 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "misilelaboratory" <misileminecord@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] python312Packages.stripe: 11.1.0 -> 11.2.0
-Date: Thu, 03 Oct 2024 01:21:54 +0000
-Message-ID: <346040.patch.858172f2d560@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] d2: 0.6.7 -> 0.6.8
+Date: Thu, 03 Oct 2024 01:21:55 +0000
+Message-ID: <346040.patch.01d3086d81b5@nixpkgs.nixlore.dev>
 In-Reply-To: <346040@nixpkgs.nixlore.dev>
 References: <346040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/858172f2d5604f9ef90748eaf28e4de0b0a5a7da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040/commits/01d3086d81b5396622a0493e43e987783cce47a5
 X-GitHub-Login: vandrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: misilelaboratory <misileminecord@gmail.com>
 ---
- pkgs/development/python-modules/stripe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/text/d2/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/stripe/default.nix b/pkgs/development/python-modules/stripe/default.nix
-index 9ba1a5c1b941..038794ea14e4 100644
---- a/pkgs/development/python-modules/stripe/default.nix
-+++ b/pkgs/development/python-modules/stripe/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/tools/text/d2/default.nix b/pkgs/tools/text/d2/default.nix
+index 4b36b32fe0a2..dcfac802de43 100644
+--- a/pkgs/tools/text/d2/default.nix
++++ b/pkgs/tools/text/d2/default.nix
+@@ -9,16 +9,16 @@
  
- buildPythonPackage rec {
-   pname = "stripe";
--  version = "11.1.0";
-+  version = "11.2.0";
-   pyproject = true;
+ buildGo123Module rec {
+   pname = "d2";
+-  version = "0.6.7";
++  version = "0.6.8";
  
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-H6xmDcwwFCaMr8lKRevqxm8adSNl9gAZ0iY+DB4Plls=";
-+    hash = "sha256-TFPWHXtZYHAyS/pdchWEMUX+VGbkiXPYKKq0GtIJtc4=";
+   src = fetchFromGitHub {
+     owner = "terrastruct";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-HD59q4GFrkjLvQQdYGA7ISwXJztweRxoV5AWbHinTx8=";
++    hash = "sha256-Sd4AkXKQVRJIgQTb7BbDNb8DbULyoWX8TuFtiu+Km5Y=";
    };
  
-   build-system = [ setuptools ];
+-  vendorHash = "sha256-HcWyhQFRI+dvOhUrVaL9U5PvL/CDBpaOYPXSkYzIYf4=";
++  vendorHash = "sha256-PMqN/6kzXR0d1y1PigBE0KJ8uP14n+qQziFqGai5zLE=";
+ 
+   excludedPackages = [ "./e2etests" ];
+ 

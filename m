@@ -1,102 +1,64 @@
 From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] waydroid: nixfmt
-Date: Thu, 03 Oct 2024 23:00:18 +0000
-Message-ID: <346270.patch.223081157ba7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] waydroid: modernise
+Date: Thu, 03 Oct 2024 23:00:19 +0000
+Message-ID: <346270.patch.bfc0c906d5f9@nixpkgs.nixlore.dev>
 In-Reply-To: <346270@nixpkgs.nixlore.dev>
 References: <346270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346270/commits/223081157ba784fa2807c03759bb69976374f275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346270/commits/bfc0c906d5f9207f6959183f28fe8e305f140be2
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wa/waydroid/package.nix | 68 +++++++++++++++++-----------
- 1 file changed, 41 insertions(+), 27 deletions(-)
+ pkgs/by-name/wa/waydroid/package.nix | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/by-name/wa/waydroid/package.nix b/pkgs/by-name/wa/waydroid/package.nix
-index 5e29b911ca54..ad6ed0daa85e 100644
+index ad6ed0daa85e..2de20c481850 100644
 --- a/pkgs/by-name/wa/waydroid/package.nix
 +++ b/pkgs/by-name/wa/waydroid/package.nix
-@@ -1,20 +1,21 @@
--{ lib
--, fetchFromGitHub
--, fetchpatch
--, python3Packages
--, dnsmasq
--, gawk
--, getent
--, gobject-introspection
--, gtk3
--, kmod
--, lxc
--, iproute2
--, iptables
--, util-linux
--, wrapGAppsHook3
--, wl-clipboard
--, runtimeShell
-+{
-+  lib,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  python3Packages,
-+  dnsmasq,
-+  gawk,
-+  getent,
-+  gobject-introspection,
-+  gtk3,
-+  kmod,
-+  lxc,
-+  iproute2,
-+  iptables,
-+  util-linux,
-+  wrapGAppsHook3,
-+  wl-clipboard,
-+  runtimeShell,
- }:
+@@ -24,10 +24,10 @@ python3Packages.buildPythonApplication rec {
+   format = "other";
  
- python3Packages.buildPythonApplication rec {
-@@ -68,17 +69,30 @@ python3Packages.buildPythonApplication rec {
+   src = fetchFromGitHub {
+-    owner = pname;
+-    repo = pname;
+-    rev = version;
+-    sha256 = "sha256-/dFvhiK3nCOOmAtrYkQEB8Ge8Rf1ea5cDO7puTwS5bI=";
++    owner = "waydroid";
++    repo = "waydroid";
++    rev = "refs/tags/${version}";
++    hash = "sha256-/dFvhiK3nCOOmAtrYkQEB8Ge8Rf1ea5cDO7puTwS5bI=";
+   };
  
-     patchShebangs --host $out/lib/waydroid/data/scripts
-     wrapProgram $out/lib/waydroid/data/scripts/waydroid-net.sh \
--      --prefix PATH ":" ${lib.makeBinPath [ dnsmasq getent iproute2 iptables ]}
-+      --prefix PATH ":" ${
-+        lib.makeBinPath [
-+          dnsmasq
-+          getent
-+          iproute2
-+          iptables
-+        ]
-+      }
+   patches = [
+@@ -60,9 +60,10 @@ python3Packages.buildPythonApplication rec {
+   dontWrapPythonPrograms = true;
+   dontWrapGApps = true;
  
--    wrapPythonProgramsIn $out/lib/waydroid/ "${lib.concatStringsSep " " ([
--      "$out"
--    ] ++ propagatedBuildInputs ++ [
--      gawk
--      kmod
--      lxc
--      util-linux
--      wl-clipboard
--    ])}"
-+    wrapPythonProgramsIn $out/lib/waydroid/ "${
-+      lib.concatStringsSep " " (
-+        [
-+          "$out"
-+        ]
-+        ++ propagatedBuildInputs
-+        ++ [
-+          gawk
-+          kmod
-+          lxc
-+          util-linux
-+          wl-clipboard
-+        ]
-+      )
-+    }"
+-  installPhase = ''
+-    make install PREFIX=$out USE_SYSTEMD=0
+-  '';
++  installFlags = [
++    "PREFIX=$(out)"
++    "USE_SYSTEMD=0"
++  ];
  
-     substituteInPlace $out/lib/waydroid/tools/helpers/*.py \
-       --replace '"sh"' '"${runtimeShell}"'
+   preFixup = ''
+     makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+@@ -99,10 +100,10 @@ python3Packages.buildPythonApplication rec {
+   '';
+ 
+   meta = {
+-    description = "Waydroid is a container-based approach to boot a full Android system on a regular GNU/Linux system like Ubuntu";
++    description = "Container-based approach to boot a full Android system on a regular GNU/Linux system";
+     mainProgram = "waydroid";
+     homepage = "https://github.com/waydroid/waydroid";
+-    license = lib.licenses.gpl3;
++    license = lib.licenses.gpl3Only;
+     platforms = lib.platforms.linux;
+     maintainers = with lib.maintainers; [ mcaju ];
+   };

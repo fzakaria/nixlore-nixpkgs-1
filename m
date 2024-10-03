@@ -1,41 +1,31 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "tamara-schmitz" <tamara-schmitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opentofu: 1.8.2 -> 1.8.3
-Date: Thu, 03 Oct 2024 19:54:22 +0000
-Message-ID: <346229.patch.4935084ce61f@nixpkgs.nixlore.dev>
-In-Reply-To: <346229@nixpkgs.nixlore.dev>
-References: <346229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ardour: add lv2 path env var
+Date: Thu, 03 Oct 2024 19:54:28 +0000
+Message-ID: <346137.c2392215414@nixpkgs.nixlore.dev>
+In-Reply-To: <346137@nixpkgs.nixlore.dev>
+References: <346137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346229/commits/4935084ce61f410dce4a15989ae26ae90d9d4368
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346137#issuecomment-2392215414
+X-GitHub-Login: tamara-schmitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/opentofu/opentofu/compare/v1.8.2...v1.8.3
+> #238268 (ardour: fix default plugin search paths) is kinda similar.
 
-Changelog: https://github.com/opentofu/opentofu/blob/v1.8.3/CHANGELOG.md
----
- pkgs/applications/networking/cluster/opentofu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Yeah, the patch in the PR modifies the search paths directly in the Ardour source code as they were hardcoded into there. Are you saying that one of the search paths is missing?
 
-diff --git a/pkgs/applications/networking/cluster/opentofu/default.nix b/pkgs/applications/networking/cluster/opentofu/default.nix
-index d37167b37c60..3619742d8a90 100644
---- a/pkgs/applications/networking/cluster/opentofu/default.nix
-+++ b/pkgs/applications/networking/cluster/opentofu/default.nix
-@@ -14,13 +14,13 @@
- let
-   package =  buildGoModule rec {
-     pname = "opentofu";
--    version = "1.8.2";
-+    version = "1.8.3";
- 
-     src = fetchFromGitHub {
-       owner = "opentofu";
-       repo = "opentofu";
-       rev = "v${version}";
--      hash = "sha256-kBI3Jgi4fDOx5bknTMlcI2K3LxKj6Q4dunbG9N33Ps0=";
-+      hash = "sha256-+1ctvUz1Prhon+w5fGO+IQCYl7uEMZwAYMfQut7fmO4=";
-     };
- 
-     vendorHash = "sha256-cM2DSP2ss3vleUhPBIdyxKeWJxtHpdjL5b5HVS/iC6o=";
+Does your change make plugins appear that were missing before?
+
+Seems like a library called Lilv is used to scan for LV2 plugins in Ardour:
+https://github.com/Ardour/ardour/blob/33806a273504888d513b44ec596904fbfd59e50b/libs/ardour/lv2_plugin.cc#L3793 
+
+
+I think it makes sense to take your PR further. You could keep the patch, but it would also be possible to port some of the changes to simple ENV overrides.
+
+For example LXVST_PATH is checked and some others too. You could see for which you could fix them by setting an ENV instead:
+
+https://github.com/Ardour/ardour/blob/33806a273504888d513b44ec596904fbfd59e50b/libs/ardour/plugin_manager.cc#L299
+
+If you would do this for all search paths that Ardour cares about, then the patch could be dropped. Most of the searching happens in https://github.com/Ardour/ardour/blob/master/libs/ardour/plugin_manager.cc except for LV2 plugins as I also just found out.

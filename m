@@ -1,49 +1,38 @@
-From: "t4ccer" <t4ccer@users.noreply.github.com>
+From: "t4ccer" <t4ccer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pakcs: 3.6.0 -> 3.7.2, build on ghc9
-Date: Thu, 03 Oct 2024 22:50:44 +0000
-Message-ID: <346268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pakcs: 3.6.0 -> 3.7.2
+Date: Thu, 03 Oct 2024 22:50:45 +0000
+Message-ID: <346268.patch.2850145ff766@nixpkgs.nixlore.dev>
+In-Reply-To: <346268@nixpkgs.nixlore.dev>
+References: <346268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346268/commits/2850145ff7669b03f3ba5c65f7049d9c236341ca
 X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-version bump and switch to ghc9
-
-cc #346214
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/pakcs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346268
-base-commit: a6c47dcae21b9cef19ece7e53f9a882c286d2d62
+diff --git a/pkgs/development/compilers/pakcs/default.nix b/pkgs/development/compilers/pakcs/default.nix
+index 8241d8580e54..d6a33aa650ab 100644
+--- a/pkgs/development/compilers/pakcs/default.nix
++++ b/pkgs/development/compilers/pakcs/default.nix
+@@ -5,13 +5,13 @@
+ 
+ let
+   pname = "pakcs";
+-  version = "3.6.0";
++  version = "3.7.2";
+ 
+   # Don't switch to "Current release" without a reason, because its
+   # source updates without version bump. Prefer last from "Older releases" instead.
+   src = fetchurl {
+     url = "https://www.informatik.uni-kiel.de/~pakcs/download/pakcs-${version}-src.tar.gz";
+-    hash = "sha256-1r6jEY3eEGESKcAepiziVbxpIvQLtCS6l0trBU3SGGo=";
++    hash = "sha256-ZfQUgFqmPPCeDx/T5G/JdvYDq/7XbvsgxPcEX4y9HZ4=";
+   };
+ 
+   curry-frontend = (haskellPackages.override {

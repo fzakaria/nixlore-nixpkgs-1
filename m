@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "PhDyellow" <PhDyellow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansible-navigator: 24.7.0 -> 24.9.0
-Date: Thu, 03 Oct 2024 07:38:30 +0000
-Message-ID: <344799.c2390729752@nixpkgs.nixlore.dev>
-In-Reply-To: <344799@nixpkgs.nixlore.dev>
-References: <344799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rPackages: compile r-torch from source
+Date: Thu, 03 Oct 2024 09:18:51 +0000
+Message-ID: <344593.c2390925601@nixpkgs.nixlore.dev>
+In-Reply-To: <344593@nixpkgs.nixlore.dev>
+References: <344593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344799#issuecomment-2390729752
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344593#issuecomment-2390925601
+X-GitHub-Login: PhDyellow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+I see it is a GCC13 change, where some `std` headers are now required to be included explicitly.

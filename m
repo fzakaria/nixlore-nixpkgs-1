@@ -1,51 +1,45 @@
-From: "giorgiga" <giorgiga@users.noreply.github.com>
+From: "Giorgio Gallo" <giorgio.gallo@bitnic.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gotemplate: 3.7.5 -> 3.9.1
-Date: Thu, 03 Oct 2024 08:32:32 +0000
-Message-ID: <346112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gotemplate: 3.7.5 -> 3.9.1
+Date: Thu, 03 Oct 2024 08:32:33 +0000
+Message-ID: <346112.patch.5b1d3e232c69@nixpkgs.nixlore.dev>
+In-Reply-To: <346112@nixpkgs.nixlore.dev>
+References: <346112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346112/commits/5b1d3e232c6928bda90d3108a70541e2b872accc
 X-GitHub-Login: giorgiga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This updates to 3.9.1 from upstream.
-
-Note that:
-- building now requires go 1.23
-- `gotemplate --version` will print the wrong version (see https://github.com/coveooss/gotemplate/issues/262)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/gotemplate/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346112
-base-commit: 77a6708205086119ee90e94981413494f71ac2a0
+diff --git a/pkgs/development/tools/gotemplate/default.nix b/pkgs/development/tools/gotemplate/default.nix
+index 57dbba5db01e..b950f5865ce6 100644
+--- a/pkgs/development/tools/gotemplate/default.nix
++++ b/pkgs/development/tools/gotemplate/default.nix
+@@ -1,17 +1,17 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{ lib, buildGo123Module, fetchFromGitHub }:
+ 
+-buildGoModule rec {
++buildGo123Module rec {
+   pname = "gotemplate";
+-  version = "3.7.5";
++  version = "3.9.1";
+ 
+   src = fetchFromGitHub {
+     owner = "coveooss";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-BMZyq7fa57WaE0cSkGjHWxtEnbC7vEy+kLaHDoI/KZU=";
++    hash = "sha256-sRCyOQmj4ti+1Qdap0Q5MLoJZLwjZtw1cYjZMGksvuA=";
+   };
+ 
+-  vendorHash = "sha256-uRB3atrJ+A1/xXvgmkyM/AKN+9VKSIDvsnPIdtsc3vc=";
++  vendorHash = "sha256-xtvexOmzTXjP3QsGp0aL3FdJe3mdBSCnTeM6hLq/tIo=";
+ 
+   meta = with lib; {
+     description = "CLI for go text/template";

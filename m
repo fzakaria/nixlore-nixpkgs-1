@@ -1,44 +1,52 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/30] guile-sjson: refactor
-Date: Fri, 04 Oct 2024 16:38:39 +0000
-Message-ID: <346464.patch.7b921c014e78@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/30] guile-ssh: refactor
+Date: Fri, 04 Oct 2024 16:38:40 +0000
+Message-ID: <346464.patch.d02faf7886d0@nixpkgs.nixlore.dev>
 In-Reply-To: <346464@nixpkgs.nixlore.dev>
 References: <346464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346464/commits/7b921c014e7853fdad3b0f29038449abd8fd6c59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346464/commits/d02faf7886d0178635c582b41580e5bee6cd340a
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gu/guile-sjson/package.nix | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ pkgs/by-name/gu/guile-ssh/package.nix | 34 +++++++++++++--------------
+ 1 file changed, 17 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/by-name/gu/guile-sjson/package.nix b/pkgs/by-name/gu/guile-sjson/package.nix
-index 8f9b49f95e06..d18f8b28811c 100644
---- a/pkgs/by-name/gu/guile-sjson/package.nix
-+++ b/pkgs/by-name/gu/guile-sjson/package.nix
-@@ -1,9 +1,10 @@
+diff --git a/pkgs/by-name/gu/guile-ssh/package.nix b/pkgs/by-name/gu/guile-ssh/package.nix
+index 5fca74a79462..57f37daa05b1 100644
+--- a/pkgs/by-name/gu/guile-ssh/package.nix
++++ b/pkgs/by-name/gu/guile-ssh/package.nix
+@@ -1,13 +1,14 @@
 -{ lib
 -, stdenv
--, fetchFromGitLab
--, autoreconfHook
+-, fetchFromGitHub
+-, fetchpatch
 -, guile
+-, libssh
+-, autoreconfHook
 -, pkg-config
+-, texinfo
+-, which
 +{
 +  lib,
 +  stdenv,
-+  fetchFromGitLab,
-+  autoreconfHook,
++  fetchFromGitHub,
++  fetchpatch,
 +  guile,
++  libssh,
++  autoreconfHook,
 +  pkg-config,
++  texinfo,
++  which,
  }:
  
  stdenv.mkDerivation (finalAttrs: {
-@@ -25,9 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
-     pkg-config
+@@ -39,13 +40,9 @@ stdenv.mkDerivation (finalAttrs: {
+     which
    ];
  
 -  buildInputs = [
@@ -46,5 +54,22 @@ index 8f9b49f95e06..d18f8b28811c 100644
 -  ];
 +  buildInputs = [ guile ];
  
-   meta = with lib; {
-     description = "S-expression based json reader/writer for Guile";
+-  propagatedBuildInputs = [
+-    libssh
+-  ];
++  propagatedBuildInputs = [ libssh ];
+ 
+   enableParallelBuilding = true;
+ 
+@@ -61,7 +58,10 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Bindings to Libssh for GNU Guile";
+     homepage = "https://github.com/artyom-poptsov/guile-ssh";
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ ethancedwards8 foo-dogsquared ];
++    maintainers = with maintainers; [
++      ethancedwards8
++      foo-dogsquared
++    ];
+     platforms = guile.meta.platforms;
+   };
+ })

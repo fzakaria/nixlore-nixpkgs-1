@@ -1,60 +1,49 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: grub segfault on x86-64 host when installing EFI for aarch64 target
-Date: Fri, 04 Oct 2024 18:19:34 +0000
-Message-ID: <346487@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] treewide: add meta.changelog
+Date: Fri, 04 Oct 2024 18:23:58 +0000
+Message-ID: <346488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346487
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346488
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Add a bunch of `meta.changelog` entries. Successor to #320368.
 
-This is a rehash of the issue I banged my head against last year: https://discourse.nixos.org/t/nixos-install-and-nixos-enter-chroot-failed-to-run-command-nix-var-nix-profiles-system-activate-no-such-file-or-directory/32071
+Verified that nixpkgs-review report came back empty.
 
-In short, grub2 from an x86_64 nixos host segfaults when trying to install an EFI bootloader to a aarch64-linux system.
+## Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I initially encountered when trying to `nixos-install` from an arch linux x86_64 host, but I thought the segfault might be due to a problem with binfmt_misc on Arch, so I tried with NixOS but ran into a similar crash. I think easiest to reproduce:
-```
-$ nix-shell -p 'let pkgs = import <nixpkgs> { system = "aarch64-linux"; }; in pkgs.grub2.override { zfsSupport = true; inherit (pkgs) zfs; }'
-[nix-shell]$ sudo grub-install --efi-directory /mnt/zfs-root/boot/efi --boot-directory /mnt/zfs-root/boot --target arm64-efi --recheck --removable
-Installing for arm64-efi platform.
-qemu: uncaught target signal 11 (Segmentation fault) - core dumped
-Segmentation fault
-```
-### Expected behavior
-
-Grub installation succeeds
-
-### Additional context
-
-[As linked above](https://discourse.nixos.org/t/nixos-install-and-nixos-enter-chroot-failed-to-run-command-nix-var-nix-profiles-system-activate-no-such-file-or-directory/32071), I've had a super painful time trying to fix bootloaders on arm64 systems from x86 nixos hosts.
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.52, NixOS, 24.11 (Vicuna), 24.11.20240929.6fcc384`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.8`
- - channels(root): `""`
- - nixpkgs: `/nix/store/x2qbrd60nz1y86ha15k7mkc2i1d7xb37-source`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/346487
+GitHub: https://github.com/NixOS/nixpkgs/pull/346488
+base-commit: 48f04c3fc99911befd9f080379da769813531b38

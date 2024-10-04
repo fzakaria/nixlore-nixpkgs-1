@@ -1,31 +1,47 @@
-From: "Phani Rithvij" <phanirithvij2000@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pagefind: use stdenv.buildPlatform.isDarwin
-Date: Fri, 04 Oct 2024 07:42:19 +0000
-Message-ID: <346364.patch.58934d417003@nixpkgs.nixlore.dev>
-In-Reply-To: <346364@nixpkgs.nixlore.dev>
-References: <346364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pylyzer: 0.0.63 -> 0.0.64
+Date: Fri, 04 Oct 2024 07:42:40 +0000
+Message-ID: <346359.c2393044973@nixpkgs.nixlore.dev>
+In-Reply-To: <346359@nixpkgs.nixlore.dev>
+References: <346359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346364/commits/58934d417003b7545eb85aa534c12c4cb52ecf0e
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346359#issuecomment-2393044973
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/pagefind/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/misc/pagefind/default.nix b/pkgs/applications/misc/pagefind/default.nix
-index 9b616010dc30..8caf7c0fbe17 100644
---- a/pkgs/applications/misc/pagefind/default.nix
-+++ b/pkgs/applications/misc/pagefind/default.nix
-@@ -123,7 +123,7 @@ rustPlatform.buildRustPackage rec {
-       wasm-pack
-       httplz
-     ]
--    ++ lib.optionals stdenv.isDarwin [
-+    ++ lib.optionals stdenv.buildPlatform.isDarwin [
-       python3
-     ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 346359`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pylyzer
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pylyzer
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- pylyzer
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- pylyzer

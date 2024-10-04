@@ -1,161 +1,51 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "jwillikers" <jwillikers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] qpaeq: migrate to by-name
-Date: Fri, 04 Oct 2024 02:18:16 +0000
-Message-ID: <346301.patch.ed3aab735aca@nixpkgs.nixlore.dev>
-In-Reply-To: <346301@nixpkgs.nixlore.dev>
-References: <346301@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wchisp: init at 0.3.0
+Date: Fri, 04 Oct 2024 02:25:52 +0000
+Message-ID: <346302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346301/commits/ed3aab735aca9c0feefcbf9bb7442e5f6068f1d0
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346302
+X-GitHub-Login: jwillikers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qp/qpaeq/package.nix | 57 +++++++++++++++++++++++++++++++
- pkgs/servers/pulseaudio/qpaeq.nix | 57 -------------------------------
- pkgs/top-level/all-packages.nix   |  2 --
- 3 files changed, 57 insertions(+), 59 deletions(-)
- create mode 100644 pkgs/by-name/qp/qpaeq/package.nix
- delete mode 100644 pkgs/servers/pulseaudio/qpaeq.nix
+[wchisp](https://ch32-rs.github.io/wchisp/) is command-line implementation of WCHISPTool, for flashing ch32 MCUs.
 
-diff --git a/pkgs/by-name/qp/qpaeq/package.nix b/pkgs/by-name/qp/qpaeq/package.nix
-new file mode 100644
-index 000000000000..d4dafbb858f3
---- /dev/null
-+++ b/pkgs/by-name/qp/qpaeq/package.nix
-@@ -0,0 +1,57 @@
-+{ stdenv
-+, makeDesktopItem
-+, python3
-+, lib
-+, pulseaudio
-+, qt5
-+}:
-+
-+let
-+  desktopItem = makeDesktopItem {
-+    name = "qpaeq";
-+    exec = "@out@/bin/qpaeq";
-+    icon = "audio-volume-high";
-+    desktopName = "qpaeq";
-+    genericName = "Audio equalizer";
-+    categories = [ "AudioVideo" "Audio" "Mixer" ];
-+    startupNotify = false;
-+  };
-+in
-+stdenv.mkDerivation rec {
-+  pname = "qpaeq";
-+  inherit (pulseaudio) version src;
-+
-+  nativeBuildInputs = [ qt5.wrapQtAppsHook ];
-+
-+  buildInputs = [
-+    ((python3.withPackages (ps: with ps; [
-+          pyqt5
-+          dbus-python
-+        ])))
-+  ];
-+
-+  dontBuild = true;
-+  dontConfigure = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -D ./src/utils/qpaeq $out/bin/qpaeq
-+    install -D ${desktopItem}/share/applications/qpaeq.desktop $out/share/applications/qpaeq.desktop
-+    runHook postInstall
-+  '';
-+
-+  preFixup = ''
-+    sed "s|,sip|,PyQt5.sip|g" -i $out/bin/qpaeq
-+    wrapQtApp $out/bin/qpaeq
-+    sed "s|@out@|$out|g" -i $out/share/applications/qpaeq.desktop
-+  '';
-+
-+  meta = {
-+    description = "Equalizer interface for pulseaudio's equalizer sinks";
-+    mainProgram = "qpaeq";
-+    homepage = "http://www.pulseaudio.org/";
-+    license = lib.licenses.lgpl2Plus;
-+    maintainers = with lib.maintainers; [ lovek323 ];
-+    platforms = lib.platforms.unix;
-+  };
-+}
-diff --git a/pkgs/servers/pulseaudio/qpaeq.nix b/pkgs/servers/pulseaudio/qpaeq.nix
-deleted file mode 100644
-index d4dafbb858f3..000000000000
---- a/pkgs/servers/pulseaudio/qpaeq.nix
-+++ /dev/null
-@@ -1,57 +0,0 @@
--{ stdenv
--, makeDesktopItem
--, python3
--, lib
--, pulseaudio
--, qt5
--}:
--
--let
--  desktopItem = makeDesktopItem {
--    name = "qpaeq";
--    exec = "@out@/bin/qpaeq";
--    icon = "audio-volume-high";
--    desktopName = "qpaeq";
--    genericName = "Audio equalizer";
--    categories = [ "AudioVideo" "Audio" "Mixer" ];
--    startupNotify = false;
--  };
--in
--stdenv.mkDerivation rec {
--  pname = "qpaeq";
--  inherit (pulseaudio) version src;
--
--  nativeBuildInputs = [ qt5.wrapQtAppsHook ];
--
--  buildInputs = [
--    ((python3.withPackages (ps: with ps; [
--          pyqt5
--          dbus-python
--        ])))
--  ];
--
--  dontBuild = true;
--  dontConfigure = true;
--
--  installPhase = ''
--    runHook preInstall
--    install -D ./src/utils/qpaeq $out/bin/qpaeq
--    install -D ${desktopItem}/share/applications/qpaeq.desktop $out/share/applications/qpaeq.desktop
--    runHook postInstall
--  '';
--
--  preFixup = ''
--    sed "s|,sip|,PyQt5.sip|g" -i $out/bin/qpaeq
--    wrapQtApp $out/bin/qpaeq
--    sed "s|@out@|$out|g" -i $out/share/applications/qpaeq.desktop
--  '';
--
--  meta = {
--    description = "Equalizer interface for pulseaudio's equalizer sinks";
--    mainProgram = "qpaeq";
--    homepage = "http://www.pulseaudio.org/";
--    license = lib.licenses.lgpl2Plus;
--    maintainers = with lib.maintainers; [ lovek323 ];
--    platforms = lib.platforms.unix;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6dcea1f74b46..8968960fd965 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24764,8 +24764,6 @@ with pkgs;
- 
-   # PulseAudio daemons
- 
--  qpaeq = callPackage ../servers/pulseaudio/qpaeq.nix { };
--
-   pulseaudioFull = pulseaudio.override {
-     x11Support = true;
-     jackaudioSupport = true;
+It's similar to `wlink` that I just packaged... but this is what I _actually_ need for my current project targeting a CH32.
+
+Fixes #346417
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/346302
+base-commit: 52cfd83eee767c5d02089efe79c4811ffc52a046

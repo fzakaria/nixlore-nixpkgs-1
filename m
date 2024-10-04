@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-fixup: format, add updateScript
-Date: Fri, 04 Oct 2024 21:14:15 +0000
-Message-ID: <345667.merged.1728076455@nixpkgs.nixlore.dev>
-In-Reply-To: <345667@nixpkgs.nixlore.dev>
-References: <345667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ktor-cli: init at 0.2.1
+Date: Fri, 04 Oct 2024 21:36:23 +0000
+Message-ID: <346007.c2394702897@nixpkgs.nixlore.dev>
+In-Reply-To: <346007@nixpkgs.nixlore.dev>
+References: <346007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345667
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346007#issuecomment-2394702897
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa8300f50e32b0a64fc1f9cc3fedd132efe6955b.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4642

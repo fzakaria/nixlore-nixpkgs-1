@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pgmq: init at 1.4.4
-Date: Fri, 04 Oct 2024 18:40:17 +0000
-Message-ID: <346486.c2394356796@nixpkgs.nixlore.dev>
-In-Reply-To: <346486@nixpkgs.nixlore.dev>
-References: <346486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resvg: 0.43.0 -> 0.44.0
+Date: Fri, 04 Oct 2024 18:40:54 +0000
+Message-ID: <346314.r2348869868@nixpkgs.nixlore.dev>
+In-Reply-To: <346314@nixpkgs.nixlore.dev>
+References: <346314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346486#issuecomment-2394356796
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346314#pullrequestreview-2348869868
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4641
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

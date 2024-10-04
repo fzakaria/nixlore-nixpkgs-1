@@ -1,43 +1,43 @@
-From: "aleksana" <me@aleksana.moe>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] colloid-gtk-theme: 2024-05-13 -> 2024-06-18
-Date: Fri, 04 Oct 2024 13:49:41 +0000
-Message-ID: <346433.patch.bffd4c48cae2@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] snipe-it: 6.4.2 -> 7.0.4
+Date: Fri, 04 Oct 2024 13:49:42 +0000
+Message-ID: <346433.patch.4ce3feb29940@nixpkgs.nixlore.dev>
 In-Reply-To: <346433@nixpkgs.nixlore.dev>
 References: <346433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346433/commits/bffd4c48cae2ba50081808ffe96fb3aa8f6950b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346433/commits/4ce3feb29940f37c07f3dd88de0885399b428153
 X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 03f1d515cdd614c9d83179dfd76d8eabb25cf5f8)
 ---
- pkgs/data/themes/colloid-gtk-theme/default.nix | 6 +++---
+ pkgs/by-name/sn/snipe-it/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/data/themes/colloid-gtk-theme/default.nix b/pkgs/data/themes/colloid-gtk-theme/default.nix
-index 60849a407d86..5f89085a888f 100644
---- a/pkgs/data/themes/colloid-gtk-theme/default.nix
-+++ b/pkgs/data/themes/colloid-gtk-theme/default.nix
-@@ -18,17 +18,17 @@ in
- lib.checkListOfEnum "${pname}: theme variants" [ "default" "purple" "pink" "red" "orange" "yellow" "green" "teal" "grey" "all" ] themeVariants
- lib.checkListOfEnum "${pname}: color variants" [ "standard" "light" "dark" ] colorVariants
- lib.checkListOfEnum "${pname}: size variants" [ "standard" "compact" ] sizeVariants
--lib.checkListOfEnum "${pname}: tweaks" [ "nord" "dracula" "gruvbox" "everforest" "all" "black" "rimless" "normal" "float" ] tweaks
-+lib.checkListOfEnum "${pname}: tweaks" [ "nord" "dracula" "gruvbox" "everforest" "catppuccin" "all" "black" "rimless" "normal" "float" ] tweaks
+diff --git a/pkgs/by-name/sn/snipe-it/package.nix b/pkgs/by-name/sn/snipe-it/package.nix
+index 16a091dad6a9..475b35f79302 100644
+--- a/pkgs/by-name/sn/snipe-it/package.nix
++++ b/pkgs/by-name/sn/snipe-it/package.nix
+@@ -8,16 +8,16 @@
  
- stdenvNoCC.mkDerivation rec {
-   inherit pname;
--  version = "2024-05-13";
-+  version = "2024-06-18";
+ php.buildComposerProject (finalAttrs: {
+   pname = "snipe-it";
+-  version = "6.4.2";
++  version = "7.0.4";
  
    src = fetchFromGitHub {
-     owner = "vinceliuice";
-     repo = pname;
-     rev = version;
--    hash = "sha256-24U1iMByy+cFQuLUWYPBSuvJwYzwS0rCr7L6OWyMUz0=";
-+    hash = "sha256-2saj/QfiYCxthGHauaSvRv9VVptlKbXoRTMYs3FWZsc=";
+     owner = "snipe";
+     repo = "snipe-it";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-wNHFFqi1WNTzI3xv1/aXTPpVXe7oxiTqWMEYhplNM9A=";
++    hash = "sha256-yu0f2NyHj+5UR1YKD+eZIksBWtykTN6/Pcam1pfyQTM=";
    };
  
-   nativeBuildInputs = [
+-  vendorHash = "sha256-KkFoc/fqYVgA5Vv6oEk+1/Rcj9VA52ZnH5O5qmLhmE4=";
++  vendorHash = "sha256-+h4jj8VBDQ76V3udrr4e54jhRwjsbxqgAtntILCAHy8=";
+ 
+   postInstall = ''
+     snipe_it_out="$out/share/php/snipe-it"

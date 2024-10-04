@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Alternate more flexible code owners mechanism, soon to avoid mass pings
-Date: Fri, 04 Oct 2024 22:37:34 +0000
-Message-ID: <336261.rc1788391603@nixpkgs.nixlore.dev>
+Date: Fri, 04 Oct 2024 22:41:11 +0000
+Message-ID: <336261.rc1788393175@nixpkgs.nixlore.dev>
 In-Reply-To: <336261.rc1788209303@nixpkgs.nixlore.dev>
 References: <336261@nixpkgs.nixlore.dev> <336261.rc1788209303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336261#discussion_r1788391603
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336261#discussion_r1788393175
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        exit 1
 > +    fi
 
-I did think of it briefly. It does introduce more side effects: Comments could end up being posted multiple times for subsequent pushes, as each triggers a CI run. While requesting reviews is also a side-effect, it's an idempotent one, so it doesn't matter if it's done many times.
+> Comments could end up being posted multiple times for subsequent pushes
 
-However thinking about this more deeply, I think the benefit of guiding newcomers in how to handle such scary situation smoothly outweighs the downside of an occasional double comment (if it even ever occurs), so let's do this :)
+We could do a GH API query for the comments and quickly grep for our (the app's) user ID, but now I'm trying to think if there'd be a situation where the message could be different per screw up down the line (e.g. user thinks they set to the right base branch, but then they screw up the rebase). Right now, this leads to the same comment, but what if we do some magic to get more intelligent remediation commands at some point? All's this to say that the double commenting may be a good thing, if my explanation makes sense.

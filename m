@@ -1,44 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aqxa1" <aqxa1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] storj-uplink: 1.113.4 -> 1.114.3
-Date: Fri, 04 Oct 2024 23:46:36 +0000
-Message-ID: <346545.patch.411239ca2316@nixpkgs.nixlore.dev>
-In-Reply-To: <346545@nixpkgs.nixlore.dev>
-References: <346545@nixpkgs.nixlore.dev>
+Subject: Envision - fails to build profile for WMR with missing dependencies message
+Date: Fri, 04 Oct 2024 23:51:00 +0000
+Message-ID: <346546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346545/commits/411239ca23169a076f04e95432ba2b3f64cad787
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346546
+X-GitHub-Login: aqxa1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/sync/storj-uplink/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+After installing and enabling the envision module, and launching the application, the WMR profile cannot be built with this error message:
+`Missing dependencies:
+bc, fmt, fmt-dev, git-lfs, gtest, libepoxy, lz4-dev, tbb
+`
 
-diff --git a/pkgs/applications/networking/sync/storj-uplink/default.nix b/pkgs/applications/networking/sync/storj-uplink/default.nix
-index 07548fbe6631..09e87c260e39 100644
---- a/pkgs/applications/networking/sync/storj-uplink/default.nix
-+++ b/pkgs/applications/networking/sync/storj-uplink/default.nix
-@@ -5,18 +5,18 @@
- 
- buildGoModule rec {
-   pname = "storj-uplink";
--  version = "1.113.4";
-+  version = "1.114.3";
- 
-   src = fetchFromGitHub {
-     owner = "storj";
-     repo = "storj";
-     rev = "v${version}";
--    hash = "sha256-nf2fNnkY6Z0T5dfSRUmqYpstV5yP+dJiZqB/AF3NR94=";
-+    hash = "sha256-V7Vl2sViRl6olhCdJF4xtR7iyJCqJCrm39/Aq1T9GFQ=";
-   };
- 
-   subPackages = [ "cmd/uplink" ];
- 
--  vendorHash = "sha256-NnFCs64xUoFFHFQs/3YtdJkUurd3TxNieZJ96VqnJaU=";
-+  vendorHash = "sha256-+eqT3VNqw3fOLwfCKPacIEcoXjuzPaY1EAZI95rgLDs=";
- 
-   ldflags = [ "-s" "-w" ];
- 
+and when run from console:
+```
+Warning (nosuid detection): could not get stat on path /home/clack/.local/share/envision/prefixes/wmr_default
+Warning (nosuid detection): could not get stat on path /home/clack/.local/share/envision/prefixes/wmr_default
+Warning (nosuid detection): could not get stat on path /home/clack/.local/share/envision/prefixes/lighthouse_default
+Warning (nosuid detection): could not get stat on path /home/clack/.local/share/envision/prefixes/wmr_default
+Failed to remove path /home/clack/.local/share/envision/basalt/build
+Failed to remove path /home/clack/.local/share/envision/monado/build
+Failed to remove path /home/clack/.local/share/envision/opencomposite/build
+
+```
+The last three lines occur after clicking "Build Profile".
+
+The other profiles seem to build properly, but I don't have the hardware to test those.
+
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install and enable envision module
+2. Launch `envision`
+3. Select "WMR - Envision Default" in drop down and click "Build Profile"
+
+### Expected behavior
+WMR profile builds successfully
+
+### Notify maintainers
+@Pandapip1
+
+### Metadata
+  ```
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.9.12, NixOS, 24.11 (Vicuna), 24.11.20241001.27e30d1`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.8`
+ - nixpkgs: `/nix/store/lryfc8mhk1czqsa421di2y5nzz5c3b8m-source`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/346546

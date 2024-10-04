@@ -1,15 +1,17 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "aarnphm" <aarnphm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amf-headers: 1.4.34 -> 1.4.35
-Date: Fri, 04 Oct 2024 12:09:08 +0000
-Message-ID: <346070.c2393559593@nixpkgs.nixlore.dev>
-In-Reply-To: <346070@nixpkgs.nixlore.dev>
-References: <346070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 2024-09-15 -> 2024-09-30
+Date: Fri, 04 Oct 2024 12:10:17 +0000
+Message-ID: <346404.r2347903975@nixpkgs.nixlore.dev>
+In-Reply-To: <346404@nixpkgs.nixlore.dev>
+References: <346404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346070#issuecomment-2393559593
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346404#pullrequestreview-2347903975
+X-GitHub-Login: aarnphm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jopejoe1 do we also need to update the full `amf` package at the same time?
+Approved.
+
+Reviewed-by: aarnphm <aarnphm@users.noreply.github.com>

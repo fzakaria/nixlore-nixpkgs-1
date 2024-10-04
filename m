@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatd: fix darwin build
-Date: Fri, 04 Oct 2024 11:21:04 +0000
-Message-ID: <345548.c2393475098@nixpkgs.nixlore.dev>
-In-Reply-To: <345548@nixpkgs.nixlore.dev>
-References: <345548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-secdump: mark as Linux-only
+Date: Fri, 04 Oct 2024 11:21:05 +0000
+Message-ID: <345349.c2393475115@nixpkgs.nixlore.dev>
+In-Reply-To: <345349@nixpkgs.nixlore.dev>
+References: <345349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345548#issuecomment-2393475098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345349#issuecomment-2393475115
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

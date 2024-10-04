@@ -1,17 +1,15 @@
-From: "ingfors" <ingfors@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hardware.nvidia.forceFullCompositionPipeline disables second monitor
-Date: Fri, 20 Sep 2024 22:37:22 +0000
-Message-ID: <261112.c2364716328@nixpkgs.nixlore.dev>
-In-Reply-To: <261112@nixpkgs.nixlore.dev>
-References: <261112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Krita 5.2.0
+Date: Fri, 04 Oct 2024 17:51:55 +0000
+Message-ID: <261146.c2394275380@nixpkgs.nixlore.dev>
+In-Reply-To: <261146@nixpkgs.nixlore.dev>
+References: <261146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261112#issuecomment-2364716328
-X-GitHub-Login: ingfors
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261146#issuecomment-2394275380
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My current workaround is to configure FullCompositionPipeline using the services.xserver.screenSection option. For my two monitor setup I configure ForceFullCompositionPipeline individually on each monitor.
-
-`services.xserver.screenSection = ''Option "metamodes" "nvidia-auto-select {ForceFullCompositionPipeline=On}, nvidia-auto-select {ForceFullCompositionPipeline=On}"'';`
+we already have krita 5.2.3 on master

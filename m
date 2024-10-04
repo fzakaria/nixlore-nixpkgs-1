@@ -1,65 +1,60 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/30] guile-goblins: refactor
-Date: Fri, 04 Oct 2024 16:38:25 +0000
-Message-ID: <346464.patch.105cfd78fd85@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/30] guile-hall: refactor
+Date: Fri, 04 Oct 2024 16:38:26 +0000
+Message-ID: <346464.patch.ee17e920bded@nixpkgs.nixlore.dev>
 In-Reply-To: <346464@nixpkgs.nixlore.dev>
 References: <346464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346464/commits/105cfd78fd8509b8d6f451fd225b6ffcce9dd0ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346464/commits/ee17e920bded8a7e6eda5461b6f529c39aedd524
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gu/guile-goblins/package.nix | 32 +++++++++++++++--------
- 1 file changed, 21 insertions(+), 11 deletions(-)
+ pkgs/by-name/gu/guile-hall/package.nix | 27 +++++++++++++++++++++-----
+ 1 file changed, 22 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/gu/guile-goblins/package.nix b/pkgs/by-name/gu/guile-goblins/package.nix
-index f34d5878f8ab..50168628b895 100644
---- a/pkgs/by-name/gu/guile-goblins/package.nix
-+++ b/pkgs/by-name/gu/guile-goblins/package.nix
-@@ -1,12 +1,13 @@
--{ lib
--, stdenv
--, fetchurl
--, guile
--, guile-fibers
--, guile-gcrypt
--, guile-gnutls
--, texinfo
--, pkg-config
+diff --git a/pkgs/by-name/gu/guile-hall/package.nix b/pkgs/by-name/gu/guile-hall/package.nix
+index 3c57fb4da8ce..4a7ae9bef5d6 100644
+--- a/pkgs/by-name/gu/guile-hall/package.nix
++++ b/pkgs/by-name/gu/guile-hall/package.nix
+@@ -1,5 +1,14 @@
+-{ lib, stdenv, fetchFromGitLab, autoreconfHook, pkg-config
+-, texinfo, makeWrapper, guile, guile-config }:
 +{
 +  lib,
 +  stdenv,
-+  fetchurl,
-+  guile,
-+  guile-fibers,
-+  guile-gcrypt,
-+  guile-gnutls,
-+  texinfo,
++  fetchFromGitLab,
++  autoreconfHook,
 +  pkg-config,
- }:
++  texinfo,
++  makeWrapper,
++  guile,
++  guile-config,
++}:
+ 
  stdenv.mkDerivation rec {
-   pname = "guile-goblins";
-@@ -18,8 +19,17 @@ stdenv.mkDerivation rec {
+   pname = "guile-hall";
+@@ -12,9 +21,17 @@ stdenv.mkDerivation rec {
+     hash = "sha256-TUCN8kW44X6iGbSJURurcz/Tc2eCH1xgmXH1sMOMOXs=";
    };
  
-   strictDeps = true;
--  nativeBuildInputs = [ guile pkg-config texinfo ];
--  buildInputs = [ guile guile-fibers guile-gcrypt guile-gnutls ];
+-  nativeBuildInputs = [ autoreconfHook pkg-config texinfo makeWrapper ];
+-
+-  buildInputs = [ guile guile-config ];
 +  nativeBuildInputs = [
-+    guile
++    autoreconfHook
 +    pkg-config
 +    texinfo
++    makeWrapper
 +  ];
++
 +  buildInputs = [
 +    guile
-+    guile-fibers
-+    guile-gcrypt
-+    guile-gnutls
++    guile-config
 +  ];
-   makeFlags = [ "GUILE_AUTO_COMPILE=0" ];
  
-   # tests hang on darwin, and fail randomly on aarch64-linux on ofborg
+   enableParallelBuilding = true;
+ 

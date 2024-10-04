@@ -1,21 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: acl2
-Date: Fri, 04 Oct 2024 16:27:10 +0000
-Message-ID: <346392.c2394062614@nixpkgs.nixlore.dev>
-In-Reply-To: <346392@nixpkgs.nixlore.dev>
-References: <346392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-update: 14.1.1 -> 15.0.0
+Date: Fri, 04 Oct 2024 16:30:37 +0000
+Message-ID: <346164.merged.1728059437@nixpkgs.nixlore.dev>
+In-Reply-To: <346164@nixpkgs.nixlore.dev>
+References: <346164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346392#issuecomment-2394062614
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346164
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> An individual user might use your process to work around an immediate problem for their non-critical problem, but should Intel use such a build to verify their FPU? No. 
-
-The issue really looks like a «completeness» not «correctness» issue (also after looking at the fix) so this is not a good argument.
-
->Do we want people to trust NixOS builds to be professional level builds suitable for use in a business? Yes.
-
-Actually, no. If upstream says «typical users generally want this», and that part works, packaging this is reasonable. Specific code needs of specific businesses are not our problem ever; specific needs of the business's employees might be, if those are contributing.
+Merged into master as abdf1cb16099d06124ae4c481b55cf7880447eed.

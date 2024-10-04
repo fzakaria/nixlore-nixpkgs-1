@@ -1,17 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Alternate more flexible code owners mechanism, soon to avoid mass pings
-Date: Fri, 04 Oct 2024 04:22:40 +0000
-Message-ID: <336261.c2392763270@nixpkgs.nixlore.dev>
-In-Reply-To: <336261@nixpkgs.nixlore.dev>
-References: <336261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] misskey: fix darwin build
+Date: Fri, 04 Oct 2024 11:21:05 +0000
+Message-ID: <336087.c2393475144@nixpkgs.nixlore.dev>
+In-Reply-To: <336087@nixpkgs.nixlore.dev>
+References: <336087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336261#issuecomment-2392763270
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336087#issuecomment-2393475144
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm going to preemptively mark this as a draft to avoid, er, *"overly-eager"* pushes of the big green button.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Great work on this! (This isn't an approval, I've only skimmed the code (for now).)
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4637

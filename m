@@ -1,15 +1,19 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Marble-shell-theme
-Date: Thu, 03 Oct 2024 15:47:19 +0000
-Message-ID: <338900.closed.1727970439@nixpkgs.nixlore.dev>
-In-Reply-To: <338900@nixpkgs.nixlore.dev>
-References: <338900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postmoogle: init at 0.9.21
+Date: Fri, 04 Oct 2024 07:42:48 +0000
+Message-ID: <338979.c2393045181@nixpkgs.nixlore.dev>
+In-Reply-To: <338979@nixpkgs.nixlore.dev>
+References: <338979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338900
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338979#issuecomment-2393045181
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 338979` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- postmoogle

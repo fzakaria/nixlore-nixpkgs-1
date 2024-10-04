@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Alternate more flexible code owners mechanism, soon to avoid mass pings
-Date: Fri, 04 Oct 2024 23:00:01 +0000
-Message-ID: <336261.rc1788400745@nixpkgs.nixlore.dev>
+Date: Fri, 04 Oct 2024 23:01:10 +0000
+Message-ID: <336261.rc1788401135@nixpkgs.nixlore.dev>
 In-Reply-To: <336261.rc1788209303@nixpkgs.nixlore.dev>
 References: <336261@nixpkgs.nixlore.dev> <336261.rc1788209303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336261#discussion_r1788400745
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336261#discussion_r1788401135
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        exit 1
 > +    fi
 
-There's actually some helpful reusable actions to help with this, and I've used this before [here](https://github.com/NixOS/nixfmt/blob/d0c0cda4fe6b7ae2b9aa37f3ee15e6412573eb01/.github/workflows/main.yml#L39-L94) ([in action](https://github.com/NixOS/nixfmt/pull/254#issuecomment-2356858761)).
-
-But yeah agreed, I think it's fine to just not worry about the double comment for now. We can revisit if it becomes a problem.
+Yup, sounds good.

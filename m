@@ -1,17 +1,31 @@
-From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
+From: "rollf" <rollf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wakapi: add database options; gate db creation behind database.createLocally
-Date: Thu, 03 Oct 2024 14:59:40 +0000
-Message-ID: <341176.c2391646828@nixpkgs.nixlore.dev>
-In-Reply-To: <341176@nixpkgs.nixlore.dev>
-References: <341176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nf-test: ensure makeWrapper is restricted to nativeBuildInputs
+Date: Fri, 04 Oct 2024 03:31:56 +0000
+Message-ID: <341532.rc1787075916@nixpkgs.nixlore.dev>
+In-Reply-To: <341532.rc1784795151@nixpkgs.nixlore.dev>
+References: <341532@nixpkgs.nixlore.dev> <341532.rc1784795151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341176#issuecomment-2391646828
-X-GitHub-Login: DeeUnderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341532#discussion_r1787075916
+X-GitHub-Login: rollf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As an aside, Wakapi *can* be configured to talk to Postgresql over a Unix domain socket with peer auth. There's a `db.DSN` config option that can be given something like `postgres://wakapi@/wakapi?host=/run/postgresql`. This is undocumented/underdocumented, but was put in explicitly to allow peer auth: https://github.com/muety/wakapi/issues/423
+> diff --git a/pkgs/by-name/nf/nf-test/package.nix b/pkgs/by-name/nf/nf-test/package.nix
+> @@ -18,14 +18,7 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> -  buildInputs = [
+> -    makeWrapper
+> -  ];
+> -
+> -  nativeBuildInputs = [
+> -    nextflow
+> -  ];
 
-The effect is that the host auth line that we're adding to the postgresql config via this module may be redundant.
+> The committer who allowed this to enter should be punished! (@nbraud who merged #308756 , not @rollf ).
+
+That sounds a bit too rude to me.
+
+Thanks for checking/fixing this @doronbehar @SFrijters.

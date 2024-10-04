@@ -1,15 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bashfulrobot" <bashfulrobot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.watchfiles: 0.22.0 -> 0.23.0
-Date: Sun, 29 Sep 2024 21:54:41 +0000
-Message-ID: <333277.closed.1727646881@nixpkgs.nixlore.dev>
-In-Reply-To: <333277@nixpkgs.nixlore.dev>
-References: <333277@nixpkgs.nixlore.dev>
+Subject: Re: Just Perfection Gnome Extension - locks up system on login
+Date: Fri, 04 Oct 2024 19:46:38 +0000
+Message-ID: <333079.c2394464304@nixpkgs.nixlore.dev>
+In-Reply-To: <333079@nixpkgs.nixlore.dev>
+References: <333079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333277
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333079#issuecomment-2394464304
+X-GitHub-Login: bashfulrobot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I just re-enabled it on a more recent version of gnome. I can no longer reproduce it.
+
+```
+$ gnome-shell --version                                                                                 ~ 
+GNOME Shell 46.4
+```
+
+@Henry-Hiles If you update to `46.4` does this resolve the issue for you?

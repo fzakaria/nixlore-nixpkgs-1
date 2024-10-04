@@ -1,16 +1,17 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "jakehamilton" <jakehamilton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] Allow redeploying to interactive tests
-Date: Tue, 01 Oct 2024 00:04:28 +0000
-Message-ID: <281331.c2384524577@nixpkgs.nixlore.dev>
-In-Reply-To: <281331@nixpkgs.nixlore.dev>
-References: <281331@nixpkgs.nixlore.dev>
+Subject: Re: Package request: plane
+Date: Fri, 04 Oct 2024 16:22:28 +0000
+Message-ID: <281475.c2394055621@nixpkgs.nixlore.dev>
+In-Reply-To: <281475@nixpkgs.nixlore.dev>
+References: <281475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281331#issuecomment-2384524577
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281475#issuecomment-2394055621
+X-GitHub-Login: jakehamilton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth Wow, thanks for that test! At some point I tried to work out how to automate testing for this feature and kind of gave up as "tests within tests are broken". Good to see that it is possible.
-I added my own stuff to the test for more edge-cases that I ran into. I think it should be good to go now. In theory JSON is better, but I think better to get this work in and do it as a follow-up if needed.
+I am still working on it, but I have managed to package all of the components and have a NixOS module to run it. No secrets support yet!
+
+https://github.com/jakehamilton/plane.nix

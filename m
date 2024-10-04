@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "YoshiRulz" <YoshiRulz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] winbox4: init at 4.0beta9
-Date: Thu, 03 Oct 2024 09:56:22 +0000
-Message-ID: <338351.merged.1727949382@nixpkgs.nixlore.dev>
-In-Reply-To: <338351@nixpkgs.nixlore.dev>
-References: <338351@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_input-leap_unstable-2023-12-27_=E2=86=92_v3?= =?utf-8?q?.0.1?=
+Date: Fri, 04 Oct 2024 01:53:06 +0000
+Message-ID: <338230.c2392638501@nixpkgs.nixlore.dev>
+In-Reply-To: <338230@nixpkgs.nixlore.dev>
+References: <338230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338351
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338230#issuecomment-2392638501
+X-GitHub-Login: YoshiRulz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3cc08a989e96dda9d8808288cce0acf726b10dbc.
+They released today. https://github.com/input-leap/input-leap/releases/tag/v3.0.0

@@ -1,46 +1,37 @@
-From: "h7x4" <h7x4@nani.wtf>
+From: "taciturnaxolotl" <taciturnaxolotl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.macholib: build on all platforms
-Date: Fri, 04 Oct 2024 15:53:08 +0000
-Message-ID: <346455.patch.01ad98521606@nixpkgs.nixlore.dev>
-In-Reply-To: <346455@nixpkgs.nixlore.dev>
-References: <346455@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_zed-editor_0.154.3_=E2=86=92_0.155.2?=
+Date: Fri, 04 Oct 2024 15:54:12 +0000
+Message-ID: <346456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346455/commits/01ad98521606536f153152f2ba42562f6fdff6ee
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346456
+X-GitHub-Login: taciturnaxolotl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/macholib/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+- Package name: zed-editor
+- Latest released version: 0.155.2
 
-diff --git a/pkgs/development/python-modules/macholib/default.nix b/pkgs/development/python-modules/macholib/default.nix
-index f58bcfe18057..6bf2ec3eeeb7 100644
---- a/pkgs/development/python-modules/macholib/default.nix
-+++ b/pkgs/development/python-modules/macholib/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-   pythonOlder,
-@@ -32,6 +33,8 @@ buildPythonPackage rec {
-       typing-extensions
-     ];
- 
-+  # Checks assume to find darwin specific libraries
-+  doCheck = stdenv.buildPlatform.isDarwin;
-   nativeCheckInputs = [
-     unittestCheckHook
-   ];
-@@ -49,7 +52,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/ronaldoussoren/macholib";
-     changelog = "https://github.com/ronaldoussoren/macholib/releases/tag/v${version}";
-     license = licenses.mit;
--    platforms = platforms.darwin;
-     maintainers = with maintainers; [ eveeifyeve ];
-   };
- }
+- Current version on the unstable channel: 0.154.3
+- Current version on the stable/release channel: not in stable yet
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@GaetanLepage @niklaskorz
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/346456

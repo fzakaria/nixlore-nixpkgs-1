@@ -1,47 +1,66 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "Lin Xianyi" <iynaix@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpvScripts.smartskip: init at 0-unstable-2023-11-25
-Date: Fri, 04 Oct 2024 01:51:26 +0000
-Message-ID: <346294@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpvScripts.smartskip: init at 0-unstable-2023-11-25
+Date: Fri, 04 Oct 2024 01:51:27 +0000
+Message-ID: <346294.patch.5dbb64eb043f@nixpkgs.nixlore.dev>
+In-Reply-To: <346294@nixpkgs.nixlore.dev>
+References: <346294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346294/commits/5dbb64eb043f845a5e55c517e2728dd12766d1cc
 X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Added [SmartSkip](https://github.com/Eisa01/mpv-scripts) that allows for skipping openings / endings using chapter markers or manually through silence detection.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../video/mpv/scripts/default.nix             |  1 +
+ .../video/mpv/scripts/smartskip.nix           | 28 +++++++++++++++++++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/applications/video/mpv/scripts/smartskip.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346294
-base-commit: 4aad3e8c772be76cbbc6fd2530204bf6ff993d1b
+diff --git a/pkgs/applications/video/mpv/scripts/default.nix b/pkgs/applications/video/mpv/scripts/default.nix
+index cfe4d9d150f6..4947bf7a4dd1 100644
+--- a/pkgs/applications/video/mpv/scripts/default.nix
++++ b/pkgs/applications/video/mpv/scripts/default.nix
+@@ -123,6 +123,7 @@ let
+       quality-menu = callPackage ./quality-menu.nix { };
+       reload = callPackage ./reload.nix { };
+       simple-mpv-webui = callPackage ./simple-mpv-webui.nix { };
++      smartskip = callPackage ./smartskip.nix { };
+       sponsorblock = callPackage ./sponsorblock.nix { };
+       sponsorblock-minimal = callPackage ./sponsorblock-minimal.nix { };
+       thumbfast = callPackage ./thumbfast.nix { };
+diff --git a/pkgs/applications/video/mpv/scripts/smartskip.nix b/pkgs/applications/video/mpv/scripts/smartskip.nix
+new file mode 100644
+index 000000000000..505269847f08
+--- /dev/null
++++ b/pkgs/applications/video/mpv/scripts/smartskip.nix
+@@ -0,0 +1,28 @@
++{
++  lib,
++  fetchFromGitHub,
++  unstableGitUpdater,
++  buildLua,
++}:
++
++buildLua {
++  pname = "smartskip";
++  version = "0-unstable-2023-11-25";
++
++  scriptPath = "scripts/SmartSkip.lua";
++  src = fetchFromGitHub {
++    owner = "Eisa01";
++    repo = "mpv-scripts";
++    rev = "48d68283cea47ff8e904decc9003b3abc3e2123e";
++    hash = "sha256-95CAKjBRELX2f7oWSHFWJnI0mikAoxhfUphe9k51Qf4=";
++  };
++
++  passthru.updateScript = unstableGitUpdater { };
++
++  meta = {
++    description = "Automatically or manually skip opening, intro, outro, and preview";
++    homepage = "https://github.com/Eisa01/mpv-scripts";
++    license = lib.licenses.bsd2;
++    maintainers = [ lib.maintainers.iynaix ];
++  };
++}

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.rotary-embedding-torch: 0.8.3 -> 0.8.4
-Date: Fri, 04 Oct 2024 18:44:19 +0000
-Message-ID: <346372.merged.1728067459@nixpkgs.nixlore.dev>
-In-Reply-To: <346372@nixpkgs.nixlore.dev>
-References: <346372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] [24.05] Kernel updates for 2024-10-04
+Date: Fri, 04 Oct 2024 18:44:36 +0000
+Message-ID: <346481.merged.1728067476@nixpkgs.nixlore.dev>
+In-Reply-To: <346481@nixpkgs.nixlore.dev>
+References: <346481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346372
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346481
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3bc70d71da3ba6b42086b877f07a2bcf8e64bf6f.
+Merged into release-24.05 as 6e6b3dd395c3b1eb9be9f2d096383a8d05add030.

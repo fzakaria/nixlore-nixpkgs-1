@@ -1,60 +1,41 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "nashamri" <nashamri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] nixos/keycloak: make initialAdminPassword optional
-Date: Fri, 04 Oct 2024 14:18:15 +0000
-Message-ID: <346439.patch.6069dde18170@nixpkgs.nixlore.dev>
-In-Reply-To: <346439@nixpkgs.nixlore.dev>
-References: <346439@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kupfer: 321 -> 327
+Date: Fri, 04 Oct 2024 14:19:32 +0000
+Message-ID: <346440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346439/commits/6069dde181706e90e811d718715b89e33aa5d3b1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346440
+X-GitHub-Login: nashamri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/keycloak.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+Updates kupfer from version 321 to version 327.
 
-diff --git a/nixos/modules/services/web-apps/keycloak.nix b/nixos/modules/services/web-apps/keycloak.nix
-index 2d8d0f8923f9..f7c7ea9ab1fb 100644
---- a/nixos/modules/services/web-apps/keycloak.nix
-+++ b/nixos/modules/services/web-apps/keycloak.nix
-@@ -249,12 +249,14 @@ in
-       package = mkPackageOption pkgs "keycloak" { };
- 
-       initialAdminPassword = mkOption {
--        type = str;
--        default = "changeme";
-+        type = nullOr str;
-+        default = null;
-         description = ''
--          Initial password set for the `admin`
--          user. The password is not stored safely and should be changed
-+          Initial password set for the temporary `admin` user.
-+          The password is not stored safely and should be changed
-           immediately in the admin panel.
-+
-+          See [Admin bootstrap and recovery](https://www.keycloak.org/server/bootstrap-admin-recovery) for details.
-         '';
-       };
- 
-@@ -620,6 +622,9 @@ in
-             environment = {
-               KC_HOME_DIR = "/run/keycloak";
-               KC_CONF_DIR = "/run/keycloak/conf";
-+            } // lib.optionalAttrs (cfg.initialAdminPassword != null) {
-+              KC_BOOTSTRAP_ADMIN_USERNAME = "admin";
-+              KC_BOOTSTRAP_ADMIN_PASSWORD = cfg.initialAdminPassword;
-             };
-             serviceConfig = {
-               LoadCredential =
-@@ -660,8 +665,6 @@ in
-               mkdir -p /run/keycloak/ssl
-               cp $CREDENTIALS_DIRECTORY/ssl_{cert,key} /run/keycloak/ssl/
-             '' + ''
--              export KC_BOOTSTRAP_ADMIN_USERNAME=admin
--              export KC_BOOTSTRAP_ADMIN_PASSWORD=${escapeShellArg cfg.initialAdminPassword}
-               kc.sh --verbose start --optimized
-             '';
-           };
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/346440
+base-commit: 6f26c88376a17aaaa37d16d360c974b9fe0049c5

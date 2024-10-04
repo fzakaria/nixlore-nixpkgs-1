@@ -1,20 +1,32 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "jskrzypek" <jskrzypek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sops: 3.9.0 -> 3.9.1
-Date: Fri, 04 Oct 2024 16:04:06 +0000
-Message-ID: <346457.c2394025025@nixpkgs.nixlore.dev>
-In-Reply-To: <346457@nixpkgs.nixlore.dev>
-References: <346457@nixpkgs.nixlore.dev>
+Subject: Package request: deskflow
+Date: Fri, 04 Oct 2024 16:04:50 +0000
+Message-ID: <346459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346457#issuecomment-2394025025
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346459
+X-GitHub-Login: jskrzypek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 346457` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  2 packages built:
+Deskflow is the pure GPL-2 OSS project that is now the upstream for the proprietary Synergy client.
 
-- kubernetes-helmPlugins.helm-secrets
-- sops
+**Metadata**
+
+* homepage URL: [deskflow.org](https://deskflow.org/)
+* source URL: https://github.com/deskflow/deskflow
+* license: gpl2
+* platforms: unix, linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/346459

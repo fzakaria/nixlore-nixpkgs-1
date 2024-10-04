@@ -1,27 +1,17 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] makemkv: 1.17.7 -> 1.17.8, add updateScript
-Date: Fri, 04 Oct 2024 14:51:28 +0000
-Message-ID: <346220.rc1787840185@nixpkgs.nixlore.dev>
-In-Reply-To: <346220.rc1786947694@nixpkgs.nixlore.dev>
-References: <346220@nixpkgs.nixlore.dev> <346220.rc1786947694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mmcv: fix build with CUDA support
+Date: Fri, 04 Oct 2024 14:54:32 +0000
+Message-ID: <346358.r2348280914@nixpkgs.nixlore.dev>
+In-Reply-To: <346358@nixpkgs.nixlore.dev>
+References: <346358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346220#discussion_r1787840185
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346358#pullrequestreview-2348280914
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/makemkv/default.nix b/pkgs/applications/video/makemkv/default.nix
-> @@ -83,6 +86,32 @@ mkDerivation {
-> [...]
-> +          # shellcheck disable=SC2016
-> +          curl --fail --silent 'https://forum.makemkv.com/forum/viewtopic.php?f=3&t=224' \
-> +            | nokogiri -e 'puts $_.css("head title").first.text.match(/\bMakeMKV (\d+\.\d+\.\d+) /)[1]'
-> +        }
-> +        oldVersion=${lib.escapeShellArg version}
-> +        newVersion=$(get_version)
-> +        update-source-version makemkv "$(get_version)" --source-key=passthru.srcs.src_bin
-> +        sed -i -e "s/""$newVersion""/""$oldVersion""/" "pkgs/applications/video/makemkv/default.nix" # reset version so we can run for the second hash
+Approved.
 
-Oh nice. That's probably even better, had no idea that was an option.
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>

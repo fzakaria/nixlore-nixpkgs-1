@@ -1,19 +1,17 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] modrinth-app: 0.7.1 -> 0.8.2
-Date: Fri, 04 Oct 2024 00:10:05 +0000
-Message-ID: <336494.c2392542400@nixpkgs.nixlore.dev>
-In-Reply-To: <336494@nixpkgs.nixlore.dev>
-References: <336494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gup: 0.9.1 -> 0.9.2
+Date: Fri, 04 Oct 2024 11:39:30 +0000
+Message-ID: <336413.c2393507245@nixpkgs.nixlore.dev>
+In-Reply-To: <336413@nixpkgs.nixlore.dev>
+References: <336413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336494#issuecomment-2392542400
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336413#issuecomment-2393507245
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There are new versions since this (we're up to 0.8.7 now)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-These will be available after https://github.com/NixOS/nixpkgs/pull/346277
-
-I'll also fix these merge conflicts when I get the chance
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4638

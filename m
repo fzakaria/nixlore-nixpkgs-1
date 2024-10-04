@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitlab-runner: let script options accept scripts as strings
-Date: Fri, 04 Oct 2024 14:10:53 +0000
-Message-ID: <344644.c2393806578@nixpkgs.nixlore.dev>
-In-Reply-To: <344644@nixpkgs.nixlore.dev>
-References: <344644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux: allow building with ld.lld (for LTO)
+Date: Fri, 04 Oct 2024 14:17:42 +0000
+Message-ID: <344665.c2393823640@nixpkgs.nixlore.dev>
+In-Reply-To: <344665@nixpkgs.nixlore.dev>
+References: <344665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344644#issuecomment-2393806578
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344665#issuecomment-2393823640
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Before this PR, we did not explicitly set LD when invoking `make config` from `generate-config.pl`. In this case, LD defaults to `ld`. And `ld` is:
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4640
+```
+/nix/store/zznja5f8v3jafffyah1rk46vpfcn38dv-gcc-wrapper-13.3.0/bin/ld
+GNU ld (GNU Binutils) 2.42
+```
+
+This comes from from `pkgsLLVM.buildPackages.stdenv.cc`.

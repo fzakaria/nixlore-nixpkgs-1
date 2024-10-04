@@ -1,151 +1,19 @@
-From: "romner-set" <admin@cynosure.red>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vpp: init at 24.06
-Date: Fri, 04 Oct 2024 00:22:13 +0000
-Message-ID: <346281.patch.54c14e4e858f@nixpkgs.nixlore.dev>
-In-Reply-To: <346281@nixpkgs.nixlore.dev>
-References: <346281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devbox: 0.13.0 -> 0.13.3
+Date: Fri, 04 Oct 2024 00:22:42 +0000
+Message-ID: <346260.r2346874230@nixpkgs.nixlore.dev>
+In-Reply-To: <346260@nixpkgs.nixlore.dev>
+References: <346260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346281/commits/54c14e4e858fa94503ba6a6a0225414ffcb07854
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346260#pullrequestreview-2346874230
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vp/vpp/package.nix | 126 ++++++++++++++++++++++++++++++++
- 1 file changed, 126 insertions(+)
- create mode 100644 pkgs/by-name/vp/vpp/package.nix
+Approved.
 
-diff --git a/pkgs/by-name/vp/vpp/package.nix b/pkgs/by-name/vp/vpp/package.nix
-new file mode 100644
-index 000000000000..fafcb1784bc9
---- /dev/null
-+++ b/pkgs/by-name/vp/vpp/package.nix
-@@ -0,0 +1,126 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  cmake,
-+  pkg-config,
-+  check,
-+  openssl,
-+  python3,
-+  subunit,
-+  mbedtls_2,
-+  libpcap,
-+  libnl,
-+  libmnl,
-+  libelf,
-+  dpdk,
-+  jansson,
-+  zlib,
-+  rdma-core,
-+  libbpf,
-+  xdp-tools,
-+  enableDpdk ? true,
-+  enableRdma ? true,
-+  # FIXME: broken: af_xdp plugins - no working libbpf found - af_xdp plugin disabled
-+  enableAfXdp ? false,
-+}:
-+
-+let
-+  dpdk' = dpdk.overrideAttrs (old: {
-+    mesonFlags = old.mesonFlags ++ [ "-Denable_driver_sdk=true" ];
-+  });
-+
-+  rdma-core' = rdma-core.overrideAttrs (old: {
-+    cmakeFlags = old.cmakeFlags ++ [
-+      "-DENABLE_STATIC=1"
-+      "-DBUILD_SHARED_LIBS:BOOL=false"
-+    ];
-+  });
-+
-+  xdp-tools' = xdp-tools.overrideAttrs (old: {
-+    postInstall = "";
-+    dontDisableStatic = true;
-+  });
-+in
-+stdenv.mkDerivation rec {
-+  pname = "vpp";
-+  version = "24.06";
-+
-+  src = fetchFromGitHub {
-+    owner = "FDio";
-+    repo = "vpp";
-+    rev = "v${version}";
-+    hash = "sha256-AbdtH3ha/Bzj9tAkp4OhjRcUZilUEt+At0LukWN2LJU=";
-+  };
-+
-+  postPatch = ''
-+    patchShebangs scripts/
-+    substituteInPlace CMakeLists.txt \
-+      --replace "plugins tools/vppapigen tools/g2 tools/perftool cmake pkg" \
-+      "plugins tools/vppapigen tools/g2 tools/perftool cmake"
-+  '';
-+
-+  preConfigure = ''
-+    echo "${version}-nixos" > scripts/.version
-+    scripts/version
-+  '';
-+
-+  postConfigure = ''
-+    patchShebangs ../tools/
-+    patchShebangs ../vpp-api/
-+  '';
-+
-+  sourceRoot = "source/src";
-+
-+  enableParallelBuilding = true;
-+  env.NIX_CFLAGS_COMPILE = "-Wno-error -Wno-array-bounds -Wno-maybe-uninitialized";
-+
-+  cmakeFlags = [
-+    "-DVPP_PLATFORM=default"
-+    "-DVPP_LIBRARY_DIR=lib"
-+  ] ++ lib.optional enableDpdk "-DVPP_USE_SYSTEM_DPDK=ON";
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ] ++ lib.optional enableDpdk dpdk' ++ lib.optional enableRdma rdma-core'.dev;
-+
-+  buildInputs =
-+    [
-+      check
-+      openssl
-+      (python3.withPackages (ps: [ ps.ply ]))
-+
-+      subunit # vapi tests
-+      mbedtls_2 # tlsmbed plugin
-+      libpcap # bpf_trace_filter plugin
-+
-+      # linux-cp plugin
-+      libnl
-+      libmnl
-+    ]
-+    ++ lib.optionals enableDpdk [
-+      # dpdk plugin
-+      libelf
-+      jansson
-+      zlib
-+    ]
-+    ++ lib.optionals enableAfXdp [
-+      # af_xdp plugin
-+      libelf
-+      libbpf
-+      xdp-tools'
-+    ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Fast, scalable layer 2-4 multi-platform network stack running in user space";
-+    homepage = "https://s3-docs.fd.io/vpp/${version}/";
-+    license = [ lib.licenses.asl20 ];
-+    maintainers = with lib.maintainers; [ romner-set ];
-+    mainProgram = "vpp";
-+    platforms = lib.platforms.linux;
-+  };
-+}
+LGTM :)
+
+Reviewed-by: momeemt <momeemt@users.noreply.github.com>

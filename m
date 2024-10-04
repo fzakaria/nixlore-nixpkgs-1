@@ -1,54 +1,61 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_[Backport_release-24.05]_mozillavpn:_2.24.0_?= =?utf-8?q?=E2=86=92_2.24.1,_add_updateScript?=
-Date: Fri, 04 Oct 2024 20:34:52 +0000
-Message-ID: <346510@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mozillavpn: extract netfilter derivation for updateScript
+Date: Fri, 04 Oct 2024 20:34:53 +0000
+Message-ID: <346510.patch.b245c98430f8@nixpkgs.nixlore.dev>
+In-Reply-To: <346510@nixpkgs.nixlore.dev>
+References: <346510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346510/commits/b245c98430f87c80dde19b9c340af9a53767ee2c
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport to `release-24.05`:
-
-- #345790
-
-Update the Mozilla VPN client from 2.24.0 to 2.24.1. Also add an `updateScript` to automate future updates.
-
-https://github.com/mozilla-mobile/mozilla-vpn-client/releases/tag/v2.24.1
-https://github.com/mozilla-mobile/mozilla-vpn-client/compare/v2.24.0...v2.24.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
+(cherry picked from commit 2b59e8e4a33a309e7789e67dbb55ba0785a580b2)
 ---
+ pkgs/by-name/mo/mozillavpn/package.nix | 23 +++++++++++------------
+ 1 file changed, 11 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346510
-base-commit: c8257f4524ee5863ee3421508e8b9ed500decf48
+diff --git a/pkgs/by-name/mo/mozillavpn/package.nix b/pkgs/by-name/mo/mozillavpn/package.nix
+index 1394123696f3..6cf84daed8f0 100644
+--- a/pkgs/by-name/mo/mozillavpn/package.nix
++++ b/pkgs/by-name/mo/mozillavpn/package.nix
+@@ -31,17 +31,16 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+   patches = [ ];
+ 
+-  netfilterGoModules =
+-    (buildGoModule {
+-      inherit (finalAttrs)
+-        pname
+-        version
+-        src
+-        patches
+-        ;
+-      modRoot = "linux/netfilter";
+-      vendorHash = "sha256-Cmo0wnl0z5r1paaEf1MhCPbInWeoMhGjnxCxGh0cyO8=";
+-    }).goModules;
++  netfilter = buildGoModule {
++    pname = "${finalAttrs.pname}-netfilter";
++    inherit (finalAttrs)
++      version
++      src
++      patches
++      ;
++    modRoot = "linux/netfilter";
++    vendorHash = "sha256-Cmo0wnl0z5r1paaEf1MhCPbInWeoMhGjnxCxGh0cyO8=";
++  };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit (finalAttrs) src patches;
+@@ -84,7 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
+     substituteInPlace extension/CMakeLists.txt \
+       --replace '/etc' "$out/etc"
+ 
+-    ln -s '${finalAttrs.netfilterGoModules}' linux/netfilter/vendor
++    ln -s '${finalAttrs.netfilter.goModules}' linux/netfilter/vendor
+   '';
+ 
+   cmakeFlags = [

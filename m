@@ -1,30 +1,30 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] adwaita-icon-theme: add meta.changelog
-Date: Fri, 04 Oct 2024 18:24:47 +0000
-Message-ID: <346488.patch.e0c5147b0320@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] gnome-applets: add meta.changelog
+Date: Fri, 04 Oct 2024 18:24:48 +0000
+Message-ID: <346488.patch.e4314581d0c3@nixpkgs.nixlore.dev>
 In-Reply-To: <346488@nixpkgs.nixlore.dev>
 References: <346488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346488/commits/e0c5147b032092eeca8cfe77dd3e5ef418f1708b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346488/commits/e4314581d0c3ab7040b360a2469389f97aceb028
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ad/adwaita-icon-theme/package.nix | 1 +
+ pkgs/by-name/gn/gnome-applets/package.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/ad/adwaita-icon-theme/package.nix b/pkgs/by-name/ad/adwaita-icon-theme/package.nix
-index 1ea493890bf9..14d6b869e75d 100644
---- a/pkgs/by-name/ad/adwaita-icon-theme/package.nix
-+++ b/pkgs/by-name/ad/adwaita-icon-theme/package.nix
-@@ -47,6 +47,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     homepage = "https://gitlab.gnome.org/GNOME/adwaita-icon-theme";
-+    changelog = "https://gitlab.gnome.org/GNOME/adwaita-icon-theme/-/blob/${version}/NEWS?ref_type=tags";
-     platforms = with platforms; linux ++ darwin;
+diff --git a/pkgs/by-name/gn/gnome-applets/package.nix b/pkgs/by-name/gn/gnome-applets/package.nix
+index 65edba55cb08..739475b78082 100644
+--- a/pkgs/by-name/gn/gnome-applets/package.nix
++++ b/pkgs/by-name/gn/gnome-applets/package.nix
+@@ -75,6 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Applets for use with the GNOME panel";
+     mainProgram = "cpufreq-selector";
+     homepage = "https://gitlab.gnome.org/GNOME/gnome-applets";
++    changelog = "https://gitlab.gnome.org/GNOME/gnome-applets/-/blob/${finalAttrs.version}/NEWS?ref_type=tags";
+     license = licenses.gpl2Plus;
      maintainers = teams.gnome.members;
-     license = licenses.cc-by-sa-30;
+     platforms = platforms.linux;

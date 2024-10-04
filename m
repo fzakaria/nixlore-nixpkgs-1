@@ -1,29 +1,32 @@
 From: "Oliver Schmidt" <os@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] .git-blame-ignore-revs: add percona reformatting
-Date: Fri, 04 Oct 2024 13:57:18 +0000
-Message-ID: <346437.patch.260613643d5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] tests/mysql: properly specify percona packages
+Date: Fri, 04 Oct 2024 13:57:19 +0000
+Message-ID: <346437.patch.746bbd84c72a@nixpkgs.nixlore.dev>
 In-Reply-To: <346437@nixpkgs.nixlore.dev>
 References: <346437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346437/commits/260613643d5fec6da52b5871bc4e56c1851d5e6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346437/commits/746bbd84c72aa4d47f3e8e2620f04b2158f7ea97
 X-GitHub-Login: osnyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit db92bb514af90fb03a17342c1dbe1407fa365053)
 ---
- .git-blame-ignore-revs | 3 +++
- 1 file changed, 3 insertions(+)
+ nixos/tests/mysql/common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/.git-blame-ignore-revs b/.git-blame-ignore-revs
-index 3ce4c34c30f3..7c6e2f2059be 100644
---- a/.git-blame-ignore-revs
-+++ b/.git-blame-ignore-revs
-@@ -117,3 +117,6 @@ fb0e5be84331188a69b3edd31679ca6576edb75a
- 
- # python3Packages: format with nixfmt
- 59b1aef59071cae6e87859dc65de973d2cc595c0
-+
-+# percona: apply nixfmt
-+369350afcba8e6a231dd25b6a010c4e9dec713b9
+diff --git a/nixos/tests/mysql/common.nix b/nixos/tests/mysql/common.nix
+index ad54b0e00c1b..079eff163b1c 100644
+--- a/nixos/tests/mysql/common.nix
++++ b/nixos/tests/mysql/common.nix
+@@ -4,7 +4,7 @@
+     inherit (pkgs) mysql80;
+   };
+   perconaPackages = {
+-    inherit (pkgs) percona-server_lts percona-server_innovation;
++    inherit (pkgs) percona-server_8_0 percona-server_8_4;
+   };
+   mkTestName = pkg: "mariadb_${builtins.replaceStrings ["."] [""] (lib.versions.majorMinor pkg.version)}";
+ }

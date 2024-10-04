@@ -1,17 +1,29 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Multiple `python2Packages` fail the evaluation due to `dependencies` in the environment.
-Date: Thu, 03 Oct 2024 20:02:40 +0000
-Message-ID: <340183.c2392229680@nixpkgs.nixlore.dev>
-In-Reply-To: <340183@nixpkgs.nixlore.dev>
-References: <340183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maputnik: init at 2.1.1
+Date: Fri, 04 Oct 2024 07:45:05 +0000
+Message-ID: <340160.rc1787302053@nixpkgs.nixlore.dev>
+In-Reply-To: <340160.patch.0ca6d9a6f4bb@nixpkgs.nixlore.dev>
+References: <340160@nixpkgs.nixlore.dev> <340160.patch.0ca6d9a6f4bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340183#issuecomment-2392229680
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340160#discussion_r1787302053
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A few more fresh eval regressions with the same cause:
-- `$ nix-instantiate -A pypy27Packages`
-- `$ nix-instantiate -A pypy27Packages.pytest_7`
+> diff --git a/pkgs/by-name/ma/maputnik/package.nix b/pkgs/by-name/ma/maputnik/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +}:
+> +
+> +buildGoModule rec {
+> +  pname = "maputnik";
+> +  version = "2.1.1";
+> +  maputnikSrc = fetchFromGitHub {
+> +    owner = "maplibre";
+> +    repo = pname;
+
+```suggestion
+    repo = "maputnik";
+```

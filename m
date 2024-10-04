@@ -1,15 +1,15 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writers: disable broken test (fsharp)
-Date: Fri, 04 Oct 2024 15:59:53 +0000
-Message-ID: <343507.c2394018122@nixpkgs.nixlore.dev>
-In-Reply-To: <343507@nixpkgs.nixlore.dev>
-References: <343507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ell: 0.68 -> 0.69, iwd: 2.20 -> 2.22
+Date: Fri, 04 Oct 2024 17:36:46 +0000
+Message-ID: <343542.c2394234749@nixpkgs.nixlore.dev>
+In-Reply-To: <343542@nixpkgs.nixlore.dev>
+References: <343542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343507#issuecomment-2394018122
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343542#issuecomment-2394234749
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Lassulus Is there anything I can do to move this PR, and hopefully #343510 as well, forward?
+Unfortunately `iwd` almost always bumps `ell` requirement before the release: https://git.kernel.org/pub/scm/network/wireless/iwd.git/commit/?id=4f2bf0b0a64cada7c602235bb4b127b56cc0861f

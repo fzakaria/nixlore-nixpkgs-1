@@ -1,19 +1,19 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] libimobiledevice-drvs: update all with major rebuilds
-Date: Fri, 04 Oct 2024 04:50:19 +0000
-Message-ID: <342961.c2392816676@nixpkgs.nixlore.dev>
-In-Reply-To: <342961@nixpkgs.nixlore.dev>
-References: <342961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 17.2.5 -> 17.2.7
+Date: Fri, 04 Oct 2024 05:58:41 +0000
+Message-ID: <342765.c2392882139@nixpkgs.nixlore.dev>
+In-Reply-To: <342765@nixpkgs.nixlore.dev>
+References: <342765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342961#issuecomment-2392816676
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342765#issuecomment-2392882139
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm currently running `nixpkgs-review pr 342961` (without --checkout commit), so it runs with the current latest master rebased on-top. This way we can further guarantee absolutely no problems with a merge.
+@yayayayaka Can you reproduce that failure reliably on this (or any other) commit? I've only managed once, I believe -- usually the tests appear to pass with just a few (1-2) mentions of the weakmap error before everything _appears_ to start correctly, which leads me to believe it might not even be a new failure from this MR.
 
-On a side note, I will not be bumping the revisions again in this PR as I cannot commit to performing another massive round of rebuilds through `nixpkgs-review` again. At least know we can be 100% certain that this PR wasn't directly the cause of the evaluation failures.
+I've also opened https://github.com/NixOS/nixpkgs/pull/346343 where I have yet to (locally) reproduce the failure, going on 10 runs, though that feels much the same as what I get here.
 
-paging @RossComputerGuy and @restoration578. Would my results be sufficient to merge this PR?
+I'll do a real deploy of that soon to figure out if the test is just missing something more dire.

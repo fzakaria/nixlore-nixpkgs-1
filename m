@@ -1,99 +1,51 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nodePackages.npm: drop
-Date: Fri, 04 Oct 2024 22:33:57 +0000
-Message-ID: <346536.patch.506df4e38e24@nixpkgs.nixlore.dev>
-In-Reply-To: <346536@nixpkgs.nixlore.dev>
-References: <346536@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] octodns: 1.4.0 -> 1.9.1
+Date: Fri, 04 Oct 2024 22:37:07 +0000
+Message-ID: <346537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346536/commits/506df4e38e242bfad65be880a8b76443bf1d0399
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346537
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/node-red.nix   |  2 +-
- pkgs/development/node-packages/aliases.nix     |  1 +
- .../node-packages/node-packages.json           |  1 -
- .../node-packages/node-packages.nix            | 18 ------------------
- pkgs/servers/authelia/update.sh                |  2 +-
- 5 files changed, 3 insertions(+), 21 deletions(-)
+* Upgrade Octodns to 1.9.1: https://github.com/octodns/octodns/compare/v1.4.0...v1.9.1
+* ~~Migrate Octodns packages to pkgs/development/python-modules~~
+  * ~~octodns-bind, octodns-gandi, octodns-powerdns does not contain any binaries, and contains only Python libraries~~
+  * See https://github.com/NixOS/nixpkgs/pull/261266
+* Upgrade python312Packages.octodns-powerdns to 0.0.7
 
-diff --git a/nixos/modules/services/web-apps/node-red.nix b/nixos/modules/services/web-apps/node-red.nix
-index 4c095ea79bbd..9d64e519a92b 100644
---- a/nixos/modules/services/web-apps/node-red.nix
-+++ b/nixos/modules/services/web-apps/node-red.nix
-@@ -118,7 +118,7 @@ in
-       environment = {
-         HOME = cfg.userDir;
-       };
--      path = lib.optionals cfg.withNpmAndGcc [ pkgs.nodePackages.npm pkgs.gcc ];
-+      path = lib.optionals cfg.withNpmAndGcc [ pkgs.nodejs pkgs.gcc ];
-       serviceConfig = mkMerge [
-         {
-           User = cfg.user;
-diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
-index 792156d5bde0..f56dbe0b0ea9 100644
---- a/pkgs/development/node-packages/aliases.nix
-+++ b/pkgs/development/node-packages/aliases.nix
-@@ -135,6 +135,7 @@ mapAliases {
-   inherit (pkgs) node-gyp; # added 2024-08-13
-   inherit (pkgs) node-pre-gyp; # added 2024-08-05
-   inherit (pkgs) nodemon; # added 2024-06-28
-+  npm = pkgs.nodejs.overrideAttrs (old: { meta = old.meta // { mainProgram = "npm"; }; }); # added 2024-10-04
-   inherit (pkgs) npm-check-updates; # added 2023-08-22
-   ocaml-language-server = throw "ocaml-language-server was removed because it was abandoned upstream"; # added 2023-09-04
-   parcel-bundler = self.parcel; # added 2023-09-04
-diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-index 3364d6f72f39..6ca0b2d3e71a 100644
---- a/pkgs/development/node-packages/node-packages.json
-+++ b/pkgs/development/node-packages/node-packages.json
-@@ -148,7 +148,6 @@
- , "node-red"
- , "node2nix"
- , "np"
--, "npm"
- , "npm-merge-driver"
- , "nrm"
- , "orval"
-diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-index 8bf89bc8b213..e09169ebe64a 100644
---- a/pkgs/development/node-packages/node-packages.nix
-+++ b/pkgs/development/node-packages/node-packages.nix
-@@ -76695,24 +76695,6 @@ in
-     bypassCache = true;
-     reconstructLock = true;
-   };
--  npm = nodeEnv.buildNodePackage {
--    name = "npm";
--    packageName = "npm";
--    version = "10.8.3";
--    src = fetchurl {
--      url = "https://registry.npmjs.org/npm/-/npm-10.8.3.tgz";
--      sha512 = "0IQlyAYvVtQ7uOhDFYZCGK8kkut2nh8cpAdA9E6FvRSJaTgtZRZgNjlC5ZCct//L73ygrpY93CxXpRJDtNqPVg==";
--    };
--    buildInputs = globalBuildInputs;
--    meta = {
--      description = "a package manager for JavaScript";
--      homepage = "https://docs.npmjs.com/";
--      license = "Artistic-2.0";
--    };
--    production = true;
--    bypassCache = true;
--    reconstructLock = true;
--  };
-   npm-merge-driver = nodeEnv.buildNodePackage {
-     name = "npm-merge-driver";
-     packageName = "npm-merge-driver";
-diff --git a/pkgs/servers/authelia/update.sh b/pkgs/servers/authelia/update.sh
-index 21776af2a033..a7f56fc6c571 100755
---- a/pkgs/servers/authelia/update.sh
-+++ b/pkgs/servers/authelia/update.sh
-@@ -1,5 +1,5 @@
- #! /usr/bin/env nix-shell
--#! nix-shell -I nixpkgs=./. -i bash -p coreutils gnused curl nix jq nodePackages.npm
-+#! nix-shell -I nixpkgs=./. -i bash -p coreutils gnused curl nix jq nodejs
- set -euo pipefail
- 
- DRV_DIR="$(dirname "${BASH_SOURCE[0]}")"
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/346537
+base-commit: f0ce0e71c3a931131409c6d10943394da22cc88f

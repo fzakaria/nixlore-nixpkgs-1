@@ -1,137 +1,139 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] guile-hall: migrate to by-name
-Date: Fri, 04 Oct 2024 12:36:14 +0000
-Message-ID: <346423.patch.962d90bf45c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] guile-xcb: migrate to by-name
+Date: Fri, 04 Oct 2024 12:36:15 +0000
+Message-ID: <346423.patch.43c282915c02@nixpkgs.nixlore.dev>
 In-Reply-To: <346423@nixpkgs.nixlore.dev>
 References: <346423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346423/commits/962d90bf45c13ab35ad5d146808cf252c341a06c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346423/commits/43c282915c02656f70b6eb397682d917458a1aa6
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gu/guile-hall/package.nix        | 45 +++++++++++++++++++
- .../tools/guile/guile-hall/default.nix        | 45 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 45 insertions(+), 47 deletions(-)
- create mode 100644 pkgs/by-name/gu/guile-hall/package.nix
- delete mode 100644 pkgs/development/tools/guile/guile-hall/default.nix
+ pkgs/by-name/gu/guile-xcb/package.nix         | 46 +++++++++++++++++++
+ .../guile-modules/guile-xcb/default.nix       | 46 -------------------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 3 files changed, 47 insertions(+), 47 deletions(-)
+ create mode 100644 pkgs/by-name/gu/guile-xcb/package.nix
+ delete mode 100644 pkgs/development/guile-modules/guile-xcb/default.nix
 
-diff --git a/pkgs/by-name/gu/guile-hall/package.nix b/pkgs/by-name/gu/guile-hall/package.nix
+diff --git a/pkgs/by-name/gu/guile-xcb/package.nix b/pkgs/by-name/gu/guile-xcb/package.nix
 new file mode 100644
-index 000000000000..3c57fb4da8ce
+index 000000000000..2102e395d0b3
 --- /dev/null
-+++ b/pkgs/by-name/gu/guile-hall/package.nix
-@@ -0,0 +1,45 @@
-+{ lib, stdenv, fetchFromGitLab, autoreconfHook, pkg-config
-+, texinfo, makeWrapper, guile, guile-config }:
++++ b/pkgs/by-name/gu/guile-xcb/package.nix
+@@ -0,0 +1,46 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, autoreconfHook
++, guile
++, pkg-config
++, texinfo
++}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "guile-hall";
-+  version = "0.4.1";
++  pname = "guile-xcb";
++  version = "unstable-2017-05-29";
 +
-+  src = fetchFromGitLab {
-+    owner = "a-sassmannshausen";
-+    repo = "guile-hall";
-+    rev = version;
-+    hash = "sha256-TUCN8kW44X6iGbSJURurcz/Tc2eCH1xgmXH1sMOMOXs=";
++  src = fetchFromGitHub {
++    owner = "mwitmer";
++    repo = pname;
++    rev = "db7d5a393cc37a56f66541b3f33938b40c6f35b3";
++    hash = "sha256-zbIsEIPwNJ1YXMZTDw2DfzufC+IZWfcWgZHbuv7bhJs=";
 +  };
 +
-+  nativeBuildInputs = [ autoreconfHook pkg-config texinfo makeWrapper ];
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++  ];
++  buildInputs = [
++    guile
++    texinfo
++  ];
 +
-+  buildInputs = [ guile guile-config ];
++  configureFlags = [
++    "--with-guile-site-dir=$(out)/${guile.siteDir}"
++    "--with-guile-site-ccache-dir=$(out)/${guile.siteCcacheDir}"
++  ];
 +
-+  enableParallelBuilding = true;
-+
-+  doCheck = true;
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/hall \
-+      --prefix GUILE_LOAD_PATH : "$out/${guile.siteDir}:$GUILE_LOAD_PATH" \
-+      --prefix GUILE_LOAD_COMPILED_PATH : "$out/${guile.siteCcacheDir}:$GUILE_LOAD_COMPILED_PATH"
-+  '';
-+
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+    export HOME=$TMPDIR
-+    $out/bin/hall --version | grep ${version} > /dev/null
-+    runHook postInstallCheck
-+  '';
++  makeFlags = [
++    "GUILE_AUTO_COMPILE=0"
++  ];
 +
 +  meta = with lib; {
-+    description = "Project manager and build tool for GNU guile";
-+    mainProgram = "hall";
-+    homepage = "https://gitlab.com/a-sassmannshausen/guile-hall";
++    homepage = "https://github.com/mwitmer/guile-xcb";
++    description = "XCB bindings for Guile";
 +    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ sikmir ];
++    maintainers = with maintainers; [ vyp ];
 +    platforms = guile.meta.platforms;
 +  };
 +}
-diff --git a/pkgs/development/tools/guile/guile-hall/default.nix b/pkgs/development/tools/guile/guile-hall/default.nix
+diff --git a/pkgs/development/guile-modules/guile-xcb/default.nix b/pkgs/development/guile-modules/guile-xcb/default.nix
 deleted file mode 100644
-index 3c57fb4da8ce..000000000000
---- a/pkgs/development/tools/guile/guile-hall/default.nix
+index 2102e395d0b3..000000000000
+--- a/pkgs/development/guile-modules/guile-xcb/default.nix
 +++ /dev/null
-@@ -1,45 +0,0 @@
--{ lib, stdenv, fetchFromGitLab, autoreconfHook, pkg-config
--, texinfo, makeWrapper, guile, guile-config }:
+@@ -1,46 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, autoreconfHook
+-, guile
+-, pkg-config
+-, texinfo
+-}:
 -
 -stdenv.mkDerivation rec {
--  pname = "guile-hall";
--  version = "0.4.1";
+-  pname = "guile-xcb";
+-  version = "unstable-2017-05-29";
 -
--  src = fetchFromGitLab {
--    owner = "a-sassmannshausen";
--    repo = "guile-hall";
--    rev = version;
--    hash = "sha256-TUCN8kW44X6iGbSJURurcz/Tc2eCH1xgmXH1sMOMOXs=";
+-  src = fetchFromGitHub {
+-    owner = "mwitmer";
+-    repo = pname;
+-    rev = "db7d5a393cc37a56f66541b3f33938b40c6f35b3";
+-    hash = "sha256-zbIsEIPwNJ1YXMZTDw2DfzufC+IZWfcWgZHbuv7bhJs=";
 -  };
 -
--  nativeBuildInputs = [ autoreconfHook pkg-config texinfo makeWrapper ];
+-  nativeBuildInputs = [
+-    autoreconfHook
+-    pkg-config
+-  ];
+-  buildInputs = [
+-    guile
+-    texinfo
+-  ];
 -
--  buildInputs = [ guile guile-config ];
+-  configureFlags = [
+-    "--with-guile-site-dir=$(out)/${guile.siteDir}"
+-    "--with-guile-site-ccache-dir=$(out)/${guile.siteCcacheDir}"
+-  ];
 -
--  enableParallelBuilding = true;
--
--  doCheck = true;
--
--  postInstall = ''
--    wrapProgram $out/bin/hall \
--      --prefix GUILE_LOAD_PATH : "$out/${guile.siteDir}:$GUILE_LOAD_PATH" \
--      --prefix GUILE_LOAD_COMPILED_PATH : "$out/${guile.siteCcacheDir}:$GUILE_LOAD_COMPILED_PATH"
--  '';
--
--  doInstallCheck = true;
--  installCheckPhase = ''
--    runHook preInstallCheck
--    export HOME=$TMPDIR
--    $out/bin/hall --version | grep ${version} > /dev/null
--    runHook postInstallCheck
--  '';
+-  makeFlags = [
+-    "GUILE_AUTO_COMPILE=0"
+-  ];
 -
 -  meta = with lib; {
--    description = "Project manager and build tool for GNU guile";
--    mainProgram = "hall";
--    homepage = "https://gitlab.com/a-sassmannshausen/guile-hall";
+-    homepage = "https://github.com/mwitmer/guile-xcb";
+-    description = "XCB bindings for Guile";
 -    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ sikmir ];
+-    maintainers = with maintainers; [ vyp ];
 -    platforms = guile.meta.platforms;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fb21c8757ac0..76ac3989e23a 100644
+index 76ac3989e23a..1baa48fb72c3 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -17851,8 +17851,6 @@ with pkgs;
+@@ -16805,7 +16805,7 @@ with pkgs;
  
-   guff = callPackage ../tools/graphics/guff { };
+   guile-ssh = callPackage ../development/guile-modules/guile-ssh { };
  
--  guile-hall = callPackage ../development/tools/guile/guile-hall { };
--
-   gwrap = g-wrap;
-   g-wrap = callPackage ../by-name/g-/g-wrap/package.nix {
+-  guile-xcb = callPackage ../development/guile-modules/guile-xcb {
++  guile-xcb = callPackage ../by-name/gu/guile-xcb/package.nix {
      guile = guile_2_2;
+   };
+ 

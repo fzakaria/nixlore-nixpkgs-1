@@ -1,32 +1,39 @@
-From: "slendidev" <slendidev@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: glslcc
-Date: Fri, 04 Oct 2024 15:02:12 +0000
-Message-ID: <346444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bundletool: moved to by-name and modernized derivation
+Date: Fri, 04 Oct 2024 15:02:44 +0000
+Message-ID: <346159.rc1787855465@nixpkgs.nixlore.dev>
+In-Reply-To: <346159.patch.1eec2d3b0c42@nixpkgs.nixlore.dev>
+References: <346159@nixpkgs.nixlore.dev> <346159.patch.1eec2d3b0c42@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346444
-X-GitHub-Login: slendidev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346159#discussion_r1787855465
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/by-name/bu/bundletool/package.nix b/pkgs/by-name/bu/bundletool/package.nix
+> @@ -1,8 +1,17 @@
+> [...]
+> +}:
+>  
+> -stdenvNoCC.mkDerivation rec {
+> -  pname = "bundletool";
+> +let
+>    version = "1.17.1";
+> +in
+> +stdenvNoCC.mkDerivation {
 
-It allows you to cross-compile GLSL shaders into GLSL, HLSL and MSL. Super useful for graphics programming.
+```suggestion
+stdenvNoCC.mkDerivation (finalAttrs: {
+```
+We could use `finalAttrs` pattern here.
+With fixed point, other attributes are updated recursively when you override the package.
 
-**Metadata**
-
-* homepage URL: https://github.com/septag/glslcc
-* source URL: https://github.com/septag/glslcc
-* license: bsd
-* platforms: *nix
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/346444
+```nix
+nix-repl> version = 1
+nix-repl> ((stdenv.mkDerivation { pname = "test"; inherit version; passthru.version = version; }).overrideAttrs (_: { version = 2; })).version
+1
+nix-repl> ((stdenv.mkDerivation (finalAttrs: { pname = "test"; version = 1; passthru.version = finalAttrs.version; })).overrideAttrs (_: { version = 2; })).version   
+2
+```

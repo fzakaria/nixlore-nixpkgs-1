@@ -1,63 +1,78 @@
 From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] craft-grammar: 1.2.0 -> 2.0.1
-Date: Fri, 04 Oct 2024 10:33:01 +0000
-Message-ID: <346400.patch.d8971e4915e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] craft-store: 2.6.1 -> 3.0.2
+Date: Fri, 04 Oct 2024 10:33:02 +0000
+Message-ID: <346400.patch.b5ffce12e8e8@nixpkgs.nixlore.dev>
 In-Reply-To: <346400@nixpkgs.nixlore.dev>
 References: <346400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346400/commits/d8971e4915e0810bd6b379934c3fbb7920daa11f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346400/commits/b5ffce12e8e8d8ff2c4e0b9b94ee04bc4bfb6b45
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/craft-grammar/default.nix       | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ .../python-modules/craft-store/default.nix      | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/craft-grammar/default.nix b/pkgs/development/python-modules/craft-grammar/default.nix
-index 6b920aaa7a4a..1aeb3c32e10e 100644
---- a/pkgs/development/python-modules/craft-grammar/default.nix
-+++ b/pkgs/development/python-modules/craft-grammar/default.nix
-@@ -4,15 +4,15 @@
-   fetchFromGitHub,
-   nix-update-script,
-   overrides,
--  setuptools,
-+  setuptools-scm,
-   pytestCheckHook,
+diff --git a/pkgs/development/python-modules/craft-store/default.nix b/pkgs/development/python-modules/craft-store/default.nix
+index 4011b01d60d0..f9f8f73e8eb0 100644
+--- a/pkgs/development/python-modules/craft-store/default.nix
++++ b/pkgs/development/python-modules/craft-store/default.nix
+@@ -7,7 +7,7 @@
+   setuptools-scm,
+   pytest-check,
+   pytest-mock,
 -  pydantic_1,
 +  pydantic,
    pyyaml,
- }:
+   pytestCheckHook,
+   keyring_24,
+@@ -20,7 +20,7 @@
  
  buildPythonPackage rec {
-   pname = "craft-grammar";
--  version = "1.2.0";
-+  version = "2.0.1";
+   pname = "craft-store";
+-  version = "2.6.2";
++  version = "3.0.2";
  
    pyproject = true;
  
-@@ -20,17 +20,17 @@ buildPythonPackage rec {
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
      owner = "canonical";
-     repo = "craft-grammar";
+     repo = "craft-store";
      rev = "refs/tags/${version}";
--    hash = "sha256-YQpxgdmUxYLkhAXDLlkLAK6VpjIEycLFY3nsE/M4o2g=";
-+    hash = "sha256-xex+7rCXqRegnws470VtVltM49fx7fSHzWDZawRmOdM=";
+-    hash = "sha256-QKfXOgAWMV1mVm32ZP3HQTJmWKm82dEDmy3fo5d67TU=";
++    hash = "sha256-l8WnuaMJN4/nZRkWoU6omgbd4hKR2m7YC+YVcvAqzcA=";
    };
  
--  nativeBuildInputs = [ setuptools ];
+   postPatch = ''
+@@ -36,16 +36,13 @@ buildPythonPackage rec {
+       --replace-fail "setuptools==" "setuptools>="
+   '';
+ 
+-  nativeBuildInputs = [
+-    setuptools
+-    setuptools-scm
+-  ];
 +  build-system = [ setuptools-scm ];
  
--  propagatedBuildInputs = [ overrides ];
-+  dependencies = [ overrides ];
- 
-   pythonImportsCheck = [ "craft_grammar" ];
+-  propagatedBuildInputs = [
++  dependencies = [
+     keyring_24
+     macaroonbakery
+     overrides
+-    pydantic_1
++    pydantic
+     pyxdg
+     requests
+     requests-toolbelt
+@@ -56,7 +53,7 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "craft_store" ];
  
    nativeCheckInputs = [
 -    pydantic_1
 +    pydantic
+     pytest-check
+     pytest-mock
      pytestCheckHook
-     pyyaml
-   ];

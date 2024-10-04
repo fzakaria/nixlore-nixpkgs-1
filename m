@@ -1,69 +1,69 @@
 From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] craft-platforms: 0.2.0 -> 0.3.1
-Date: Fri, 04 Oct 2024 10:33:04 +0000
-Message-ID: <346400.patch.90973b13d74f@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] craft-archives: 1.2.0 -> 2.0.0
+Date: Fri, 04 Oct 2024 10:33:05 +0000
+Message-ID: <346400.patch.464b65e0b354@nixpkgs.nixlore.dev>
 In-Reply-To: <346400@nixpkgs.nixlore.dev>
 References: <346400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346400/commits/90973b13d74f25a5b9f6ef1e70bc3e75a9e0fb49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346400/commits/464b65e0b3541abe33b9c682c41011202437c14d
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/craft-platforms/default.nix       | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ .../python-modules/craft-archives/default.nix     | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/craft-platforms/default.nix b/pkgs/development/python-modules/craft-platforms/default.nix
-index f183449961d3..6a1a4936092a 100644
---- a/pkgs/development/python-modules/craft-platforms/default.nix
-+++ b/pkgs/development/python-modules/craft-platforms/default.nix
-@@ -5,16 +5,16 @@
-   distro,
-   fetchFromGitHub,
-   nix-update-script,
-+  hypothesis,
-   pytest-check,
-   pytestCheckHook,
-   pythonOlder,
--  setuptools,
+diff --git a/pkgs/development/python-modules/craft-archives/default.nix b/pkgs/development/python-modules/craft-archives/default.nix
+index 6369acc78208..f401b5fb5294 100644
+--- a/pkgs/development/python-modules/craft-archives/default.nix
++++ b/pkgs/development/python-modules/craft-archives/default.nix
+@@ -6,7 +6,7 @@
+   launchpadlib,
+   lazr-restfulclient,
+   overrides,
+-  pydantic_1,
++  pydantic,
+   setuptools,
    setuptools-scm,
- }:
+   tabulate,
+@@ -17,7 +17,7 @@
  
  buildPythonPackage rec {
-   pname = "craft-platforms";
--  version = "0.2.0";
-+  version = "0.3.1";
+   pname = "craft-archives";
+-  version = "1.2.0";
++  version = "2.0.0";
+ 
    pyproject = true;
  
-   disabled = pythonOlder "3.10";
-@@ -23,17 +23,14 @@ buildPythonPackage rec {
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
      owner = "canonical";
-     repo = "craft-platforms";
+     repo = "craft-archives";
      rev = "refs/tags/${version}";
--    hash = "sha256-chCPuncy+//Y5iohTh0d8qRNaEno6Sqze2Zoas3uwPQ=";
-+    hash = "sha256-VDSwvBWoGHcjGCEA4RDVwRzQGNVaphwZu/iaktAweb0=";
+-    hash = "sha256-4BYRwuBDKFbVvK805e+L4ZR8wtS8GHHYteexH4YZmSE=";
++    hash = "sha256-BrKyOdfbwt9qU5Bt/kX/+GgxH7LCFmmFg4mevBWVp2I=";
    };
  
    postPatch = ''
-     substituteInPlace craft_platforms/__init__.py --replace-fail "dev" "${version}"
+@@ -36,16 +36,13 @@ buildPythonPackage rec {
+       --replace-fail "setuptools==67.7.2" "setuptools"
    '';
  
--  build-system = [
+-  nativeBuildInputs = [
 -    setuptools
 -    setuptools-scm
 -  ];
 +  build-system = [ setuptools-scm ];
  
-   dependencies = [
-     annotated-types
-@@ -41,6 +38,7 @@ buildPythonPackage rec {
+-  propagatedBuildInputs = [
++  dependencies = [
+     launchpadlib
+     lazr-restfulclient
+     overrides
+-    pydantic_1
++    pydantic
+     tabulate
    ];
  
-   nativeCheckInputs = [
-+    hypothesis
-     pytestCheckHook
-     pytest-check
-   ];

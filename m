@@ -1,123 +1,137 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] g-wrap: migrate to by-name
-Date: Fri, 04 Oct 2024 12:36:13 +0000
-Message-ID: <346423.patch.3a76aa988a53@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] guile-hall: migrate to by-name
+Date: Fri, 04 Oct 2024 12:36:14 +0000
+Message-ID: <346423.patch.962d90bf45c1@nixpkgs.nixlore.dev>
 In-Reply-To: <346423@nixpkgs.nixlore.dev>
 References: <346423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346423/commits/3a76aa988a53bd50647ed8412b37b57b0ef3ea8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346423/commits/962d90bf45c13ab35ad5d146808cf252c341a06c
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And green-alias it to gwrap.
 ---
- pkgs/by-name/g-/g-wrap/package.nix            | 37 +++++++++++++++++++
- .../tools/guile/g-wrap/default.nix            | 37 -------------------
- pkgs/top-level/all-packages.nix               |  3 +-
- 3 files changed, 39 insertions(+), 38 deletions(-)
- create mode 100644 pkgs/by-name/g-/g-wrap/package.nix
- delete mode 100644 pkgs/development/tools/guile/g-wrap/default.nix
+ pkgs/by-name/gu/guile-hall/package.nix        | 45 +++++++++++++++++++
+ .../tools/guile/guile-hall/default.nix        | 45 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 45 insertions(+), 47 deletions(-)
+ create mode 100644 pkgs/by-name/gu/guile-hall/package.nix
+ delete mode 100644 pkgs/development/tools/guile/guile-hall/default.nix
 
-diff --git a/pkgs/by-name/g-/g-wrap/package.nix b/pkgs/by-name/g-/g-wrap/package.nix
+diff --git a/pkgs/by-name/gu/guile-hall/package.nix b/pkgs/by-name/gu/guile-hall/package.nix
 new file mode 100644
-index 000000000000..83028d8fb2e2
+index 000000000000..3c57fb4da8ce
 --- /dev/null
-+++ b/pkgs/by-name/g-/g-wrap/package.nix
-@@ -0,0 +1,37 @@
-+{ fetchurl, lib, stdenv, guile, guile-lib, libffi, pkg-config, glib }:
++++ b/pkgs/by-name/gu/guile-hall/package.nix
+@@ -0,0 +1,45 @@
++{ lib, stdenv, fetchFromGitLab, autoreconfHook, pkg-config
++, texinfo, makeWrapper, guile, guile-config }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "g-wrap";
-+  version = "1.9.15";
++  pname = "guile-hall";
++  version = "0.4.1";
 +
-+  src = fetchurl {
-+    url = "mirror://savannah/${pname}/${pname}-${version}.tar.gz";
-+    sha256 = "0ak0bha37dfpj9kmyw1r8fj8nva639aw5xr66wr5gd3l1rqf5xhg";
++  src = fetchFromGitLab {
++    owner = "a-sassmannshausen";
++    repo = "guile-hall";
++    rev = version;
++    hash = "sha256-TUCN8kW44X6iGbSJURurcz/Tc2eCH1xgmXH1sMOMOXs=";
 +  };
 +
-+  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [ autoreconfHook pkg-config texinfo makeWrapper ];
 +
-+  # Note: Glib support is optional, but it's quite useful (e.g., it's used by
-+  # Guile-GNOME).
-+  buildInputs = [ guile glib guile-lib ];
++  buildInputs = [ guile guile-config ];
 +
-+  propagatedBuildInputs = [ libffi ];
-+
-+  env.NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
++  enableParallelBuilding = true;
 +
 +  doCheck = true;
 +
++  postInstall = ''
++    wrapProgram $out/bin/hall \
++      --prefix GUILE_LOAD_PATH : "$out/${guile.siteDir}:$GUILE_LOAD_PATH" \
++      --prefix GUILE_LOAD_COMPILED_PATH : "$out/${guile.siteCcacheDir}:$GUILE_LOAD_COMPILED_PATH"
++  '';
++
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++    export HOME=$TMPDIR
++    $out/bin/hall --version | grep ${version} > /dev/null
++    runHook postInstallCheck
++  '';
++
 +  meta = with lib; {
-+    description = "Wrapper generator for Guile";
-+    mainProgram = "g-wrap-config";
-+    longDescription = ''
-+      G-Wrap is a tool (and Guile library) for generating function wrappers for
-+      inter-language calls.  It currently only supports generating Guile
-+      wrappers for C functions.
-+    '';
-+    homepage = "https://www.nongnu.org/g-wrap/";
-+    license = licenses.lgpl2Plus;
-+    maintainers = with maintainers; [ vyp ];
-+    platforms = platforms.linux;
++    description = "Project manager and build tool for GNU guile";
++    mainProgram = "hall";
++    homepage = "https://gitlab.com/a-sassmannshausen/guile-hall";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ sikmir ];
++    platforms = guile.meta.platforms;
 +  };
 +}
-diff --git a/pkgs/development/tools/guile/g-wrap/default.nix b/pkgs/development/tools/guile/g-wrap/default.nix
+diff --git a/pkgs/development/tools/guile/guile-hall/default.nix b/pkgs/development/tools/guile/guile-hall/default.nix
 deleted file mode 100644
-index 83028d8fb2e2..000000000000
---- a/pkgs/development/tools/guile/g-wrap/default.nix
+index 3c57fb4da8ce..000000000000
+--- a/pkgs/development/tools/guile/guile-hall/default.nix
 +++ /dev/null
-@@ -1,37 +0,0 @@
--{ fetchurl, lib, stdenv, guile, guile-lib, libffi, pkg-config, glib }:
+@@ -1,45 +0,0 @@
+-{ lib, stdenv, fetchFromGitLab, autoreconfHook, pkg-config
+-, texinfo, makeWrapper, guile, guile-config }:
 -
 -stdenv.mkDerivation rec {
--  pname = "g-wrap";
--  version = "1.9.15";
+-  pname = "guile-hall";
+-  version = "0.4.1";
 -
--  src = fetchurl {
--    url = "mirror://savannah/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "0ak0bha37dfpj9kmyw1r8fj8nva639aw5xr66wr5gd3l1rqf5xhg";
+-  src = fetchFromGitLab {
+-    owner = "a-sassmannshausen";
+-    repo = "guile-hall";
+-    rev = version;
+-    hash = "sha256-TUCN8kW44X6iGbSJURurcz/Tc2eCH1xgmXH1sMOMOXs=";
 -  };
 -
--  nativeBuildInputs = [ pkg-config ];
+-  nativeBuildInputs = [ autoreconfHook pkg-config texinfo makeWrapper ];
 -
--  # Note: Glib support is optional, but it's quite useful (e.g., it's used by
--  # Guile-GNOME).
--  buildInputs = [ guile glib guile-lib ];
+-  buildInputs = [ guile guile-config ];
 -
--  propagatedBuildInputs = [ libffi ];
--
--  env.NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
+-  enableParallelBuilding = true;
 -
 -  doCheck = true;
 -
+-  postInstall = ''
+-    wrapProgram $out/bin/hall \
+-      --prefix GUILE_LOAD_PATH : "$out/${guile.siteDir}:$GUILE_LOAD_PATH" \
+-      --prefix GUILE_LOAD_COMPILED_PATH : "$out/${guile.siteCcacheDir}:$GUILE_LOAD_COMPILED_PATH"
+-  '';
+-
+-  doInstallCheck = true;
+-  installCheckPhase = ''
+-    runHook preInstallCheck
+-    export HOME=$TMPDIR
+-    $out/bin/hall --version | grep ${version} > /dev/null
+-    runHook postInstallCheck
+-  '';
+-
 -  meta = with lib; {
--    description = "Wrapper generator for Guile";
--    mainProgram = "g-wrap-config";
--    longDescription = ''
--      G-Wrap is a tool (and Guile library) for generating function wrappers for
--      inter-language calls.  It currently only supports generating Guile
--      wrappers for C functions.
--    '';
--    homepage = "https://www.nongnu.org/g-wrap/";
--    license = licenses.lgpl2Plus;
--    maintainers = with maintainers; [ vyp ];
--    platforms = platforms.linux;
+-    description = "Project manager and build tool for GNU guile";
+-    mainProgram = "hall";
+-    homepage = "https://gitlab.com/a-sassmannshausen/guile-hall";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ sikmir ];
+-    platforms = guile.meta.platforms;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4077bd7c430c..fb21c8757ac0 100644
+index fb21c8757ac0..76ac3989e23a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -17853,7 +17853,8 @@ with pkgs;
+@@ -17851,8 +17851,6 @@ with pkgs;
  
-   guile-hall = callPackage ../development/tools/guile/guile-hall { };
+   guff = callPackage ../tools/graphics/guff { };
  
--  gwrap = callPackage ../development/tools/guile/g-wrap {
-+  gwrap = g-wrap;
-+  g-wrap = callPackage ../by-name/g-/g-wrap/package.nix {
+-  guile-hall = callPackage ../development/tools/guile/guile-hall { };
+-
+   gwrap = g-wrap;
+   g-wrap = callPackage ../by-name/g-/g-wrap/package.nix {
      guile = guile_2_2;
-   };
- 

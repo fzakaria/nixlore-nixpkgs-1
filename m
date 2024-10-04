@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] easytier: init at 1.2.3
-Date: Fri, 04 Oct 2024 20:10:34 +0000
-Message-ID: <345958.c2394497480@nixpkgs.nixlore.dev>
-In-Reply-To: <345958@nixpkgs.nixlore.dev>
-References: <345958@nixpkgs.nixlore.dev>
+Subject: Re: homepage-dashboard: cache dir is not cleared upon version upgrade
+Date: Fri, 04 Oct 2024 20:47:56 +0000
+Message-ID: <346016.c2394548453@nixpkgs.nixlore.dev>
+In-Reply-To: <346016@nixpkgs.nixlore.dev>
+References: <346016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345958#issuecomment-2394497480
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346016#issuecomment-2394548453
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see any problem with backporting a new package. It's not a breaking change
+Is the cache expensive to populate? Why not wipe it every time the service is about to start, with ExecStartPre=?

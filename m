@@ -1,19 +1,16 @@
-From: "hughobrien" <hughobrien@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dosbox-x: 2024.07.01 -> 2024.10.01
-Date: Fri, 04 Oct 2024 04:06:41 +0000
-Message-ID: <346073.c2392749313@nixpkgs.nixlore.dev>
-In-Reply-To: <346073@nixpkgs.nixlore.dev>
-References: <346073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] cargo-tauri: 1.7.1-unstable-2024-08-16 -> 2.1.0
+Date: Fri, 04 Oct 2024 04:06:56 +0000
+Message-ID: <346277.c2392749524@nixpkgs.nixlore.dev>
+In-Reply-To: <346277@nixpkgs.nixlore.dev>
+References: <346277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346073#issuecomment-2392749313
-X-GitHub-Login: hughobrien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346277#issuecomment-2392749524
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 346073` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- dosbox-x
+It seems like @ofborg is failing since it missing maintainers at hook.
+`/ofborg/checkout/1/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-0/pkgs/by-name/ca/cargo-tauri/hook.nix:51:11`

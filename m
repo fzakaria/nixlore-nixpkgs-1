@@ -1,17 +1,17 @@
-From: "aarnphm" <aarnphm@users.noreply.github.com>
+From: "tani" <tani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 2024-09-15 -> 2024-09-30
-Date: Fri, 04 Oct 2024 12:10:17 +0000
-Message-ID: <346404.r2347903975@nixpkgs.nixlore.dev>
-In-Reply-To: <346404@nixpkgs.nixlore.dev>
-References: <346404@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: acl2
+Date: Fri, 04 Oct 2024 12:10:42 +0000
+Message-ID: <346392.c2393562526@nixpkgs.nixlore.dev>
+In-Reply-To: <346392@nixpkgs.nixlore.dev>
+References: <346392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346404#pullrequestreview-2347903975
-X-GitHub-Login: aarnphm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346392#issuecomment-2393562526
+X-GitHub-Login: tani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+From the perspective of testing, if I may say so, a file that is certified is marked as correct in ACL2. Therefore, when building with the 'basic' option, the libraries built with 'basic' are guaranteed to be correct, and files that were not built with 'basic' cannot be loaded. In other words, regarding your concern about professional use, rest assured that the 'basic' option will still guarantee correct operation.
 
-Reviewed-by: aarnphm <aarnphm@users.noreply.github.com>
+Have you used ACL2 before, and are your comments based on that experience?

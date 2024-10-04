@@ -1,49 +1,20 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/resilio: add package option
-Date: Fri, 04 Oct 2024 13:12:18 +0000
-Message-ID: <346427.patch.f0ad87bdd7ad@nixpkgs.nixlore.dev>
-In-Reply-To: <346427@nixpkgs.nixlore.dev>
-References: <346427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] brave: 1.70.119 -> 1.70.123
+Date: Fri, 04 Oct 2024 13:12:33 +0000
+Message-ID: <346428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346427/commits/f0ad87bdd7adeccb8a73ebfb310d5a566ef07a8c
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346428
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/resilio.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #346015.
 
-diff --git a/nixos/modules/services/networking/resilio.nix b/nixos/modules/services/networking/resilio.nix
-index 02773d78b132..f9c682f168b7 100644
---- a/nixos/modules/services/networking/resilio.nix
-+++ b/nixos/modules/services/networking/resilio.nix
-@@ -5,8 +5,6 @@ with lib;
- let
-   cfg = config.services.resilio;
- 
--  resilioSync = pkgs.resilio-sync;
--
-   sharedFoldersRecord = map (entry: {
-     dir = entry.directory;
- 
-@@ -83,6 +81,8 @@ in
-         '';
-       };
- 
-+      package = mkPackageOption pkgs "resilio-sync" { };
-+
-       deviceName = mkOption {
-         type = types.str;
-         example = "Voltron";
-@@ -285,7 +285,7 @@ in
-         RuntimeDirectory = "rslsync";
-         ExecStartPre = "${createConfig}/bin/create-resilio-config";
-         ExecStart = ''
--          ${resilioSync}/bin/rslsync --nodaemon --config ${runConfigPath}
-+          ${lib.getExe cfg.package} --nodaemon --config ${runConfigPath}
-         '';
-       };
-     };
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/346428
+base-commit: 6d324db0b1f97f6845870438b2f1080e21102be1

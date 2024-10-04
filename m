@@ -1,15 +1,15 @@
-From: "Sail0rd" <Sail0rd@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kconf: refactor
-Date: Fri, 04 Oct 2024 16:43:28 +0000
-Message-ID: <345495.c2394094153@nixpkgs.nixlore.dev>
-In-Reply-To: <345495@nixpkgs.nixlore.dev>
-References: <345495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-authentication-service: fix darwin build
+Date: Fri, 04 Oct 2024 17:02:23 +0000
+Message-ID: <345549.c2394148641@nixpkgs.nixlore.dev>
+In-Reply-To: <345549@nixpkgs.nixlore.dev>
+References: <345549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345495#issuecomment-2394094153
-X-GitHub-Login: Sail0rd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345549#issuecomment-2394148641
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-turns out I had to format it using `nixfmt-rfc-style` not `nixfmt` :/
+@khaneliman formatting is now split into its own commit

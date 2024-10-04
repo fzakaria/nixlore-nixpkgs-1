@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.finvizfinance: 1.0.1 -> 1.1.0
-Date: Fri, 04 Oct 2024 18:39:30 +0000
-Message-ID: <346319.merged.1728067170@nixpkgs.nixlore.dev>
-In-Reply-To: <346319@nixpkgs.nixlore.dev>
-References: <346319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pgmq: init at 1.4.4
+Date: Fri, 04 Oct 2024 18:40:17 +0000
+Message-ID: <346486.c2394356796@nixpkgs.nixlore.dev>
+In-Reply-To: <346486@nixpkgs.nixlore.dev>
+References: <346486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346319
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346486#issuecomment-2394356796
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8cecdeb409a96352420991c0c9410978cdc0177d.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4641

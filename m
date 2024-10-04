@@ -1,50 +1,82 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mpich: 4.2.2 -> 4.2.3
-Date: Fri, 04 Oct 2024 09:39:50 +0000
-Message-ID: <346381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mpich: 4.2.2 -> 4.2.3
+Date: Fri, 04 Oct 2024 09:39:51 +0000
+Message-ID: <346381.patch.7262ee311858@nixpkgs.nixlore.dev>
+In-Reply-To: <346381@nixpkgs.nixlore.dev>
+References: <346381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346381/commits/7262ee3118584d8ab1ec57c9f5821df4591f20eb
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/pmodels/mpich/blob/4.2.x/CHANGES
-
-## Things done
-* update
-* apply nixfmt
-* remove "with lib" from meta
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/mpich/default.nix     | 16 ++++++++++++----
+ .../libraries/mpich/disable-romio-tests.patch    | 13 +++++++++++++
+ 2 files changed, 25 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/development/libraries/mpich/disable-romio-tests.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346381
-base-commit: f207b543e2c3b0c14a461dd3ea50f6af55781db1
+diff --git a/pkgs/development/libraries/mpich/default.nix b/pkgs/development/libraries/mpich/default.nix
+index 4af559b50758..1e162cb325ea 100644
+--- a/pkgs/development/libraries/mpich/default.nix
++++ b/pkgs/development/libraries/mpich/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, perl, gfortran
++{ stdenv, lib, fetchurl, perl, gfortran, automake, autoconf
+ , openssh, hwloc, python3
+ , darwin
+ # either libfabric or ucx work for ch4backend on linux. On darwin, neither of
+@@ -21,13 +21,21 @@ assert (ch4backend.pname == "ucx" || ch4backend.pname == "libfabric");
+ 
+ stdenv.mkDerivation  rec {
+   pname = "mpich";
+-  version = "4.2.2";
++  version = "4.2.3";
+ 
+   src = fetchurl {
+     url = "https://www.mpich.org/static/downloads/${version}/mpich-${version}.tar.gz";
+-    sha256 = "sha256-iD9bs66r9ifLhJLKAqA7GR0Jg2u+D1mdhQg1EXl4HUE=";
++    hash = "sha256-egGRgMUdFzitnF2NRSMU3mXoKO4kC8stH4DemmW+iKg=";
+   };
+ 
++  patches = [
++    # Disables ROMIO test which was enabled in
++    # https://github.com/pmodels/mpich/commit/09686f45d77b7739f7aef4c2c6ef4c3060946595
++    # The test searches for mpicc in $out/bin, which is not yet present in the checkPhase
++    # Moreover it fails one test.
++    ./disable-romio-tests.patch
++  ];
++
+   outputs = [ "out" "doc" "man" ];
+ 
+   configureFlags = [
+@@ -42,7 +50,7 @@ stdenv.mkDerivation  rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  nativeBuildInputs = [ gfortran python3 ];
++  nativeBuildInputs = [ gfortran python3 autoconf automake ];
+   buildInputs = [ perl openssh hwloc ]
+     ++ lib.optional (!stdenv.hostPlatform.isDarwin) ch4backend
+     ++ lib.optional pmixSupport pmix
+diff --git a/pkgs/development/libraries/mpich/disable-romio-tests.patch b/pkgs/development/libraries/mpich/disable-romio-tests.patch
+new file mode 100644
+index 000000000000..2a4cd96aee69
+--- /dev/null
++++ b/pkgs/development/libraries/mpich/disable-romio-tests.patch
+@@ -0,0 +1,13 @@
++diff --git a/src/mpi/romio/Makefile.am b/src/mpi/romio/Makefile.am
++index a6429766f..658f1c563 100644
++--- a/src/mpi/romio/Makefile.am
+++++ b/src/mpi/romio/Makefile.am
++@@ -56,7 +56,7 @@ nodist_include_HEADERS += include/mpio.h include/mpiof.h
++ 
++ # ------------------------------------------------------------------------
++ 
++-SUBDIRS = $(external_subdirs) . test
+++SUBDIRS = $(external_subdirs)
++ DIST_SUBDIRS = test test-internal $(external_dist_subdirs)
++ 
++ # for the sake of parallel make and avoiding an excessive number of convenience

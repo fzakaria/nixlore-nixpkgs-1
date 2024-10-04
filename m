@@ -1,22 +1,17 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux: allow building with ld.lld (for LTO)
-Date: Fri, 04 Oct 2024 14:17:42 +0000
-Message-ID: <344665.c2393823640@nixpkgs.nixlore.dev>
-In-Reply-To: <344665@nixpkgs.nixlore.dev>
-References: <344665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.vulkan_beta: 550.40.71 -> 550.40.75
+Date: Fri, 04 Oct 2024 15:39:32 +0000
+Message-ID: <344749.r2348374164@nixpkgs.nixlore.dev>
+In-Reply-To: <344749@nixpkgs.nixlore.dev>
+References: <344749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344665#issuecomment-2393823640
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344749#pullrequestreview-2348374164
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before this PR, we did not explicitly set LD when invoking `make config` from `generate-config.pl`. In this case, LD defaults to `ld`. And `ld` is:
+Approved.
 
-```
-/nix/store/zznja5f8v3jafffyah1rk46vpfcn38dv-gcc-wrapper-13.3.0/bin/ld
-GNU ld (GNU Binutils) 2.42
-```
-
-This comes from from `pkgsLLVM.buildPackages.stdenv.cc`.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

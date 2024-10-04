@@ -1,51 +1,56 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "Alex Martens" <alex@thinglab.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tealdeer: rustls -> native-tls
-Date: Fri, 04 Oct 2024 19:36:38 +0000
-Message-ID: <346497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tealdeer: rustls -> native-tls
+Date: Fri, 04 Oct 2024 19:36:39 +0000
+Message-ID: <346497.patch.8b7199f00be6@nixpkgs.nixlore.dev>
+In-Reply-To: <346497@nixpkgs.nixlore.dev>
+References: <346497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346497/commits/8b7199f00be6189f81b9dfecb3b88a42697b54f4
 X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-The recent tealdeer v1.7.0 release added support for the `native-tls` crate which dynamically links libssl on Linux instead of the `rustls` crate.
-
-This change reduces the `tldr` binary size:
-* x86_64-linux: 2097k -> 1433k (assuming libssl already exists for other purposes)
-* aarch64-darwin: 3620k -> 2620k
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/tealdeer/default.nix | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346497
-base-commit: c8a17040be4a20b29589cb4043a9e0c36af1930e
+diff --git a/pkgs/tools/misc/tealdeer/default.nix b/pkgs/tools/misc/tealdeer/default.nix
+index 428c235e394d..1b6ab3b7c30d 100644
+--- a/pkgs/tools/misc/tealdeer/default.nix
++++ b/pkgs/tools/misc/tealdeer/default.nix
+@@ -3,6 +3,8 @@
+ , rustPlatform
+ , fetchFromGitHub
+ , installShellFiles
++, pkg-config
++, openssl
+ , Security
+ }:
+ 
+@@ -19,9 +21,22 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoHash = "sha256-WCbpwvCXm54/Cv+TscaqseWzTUd8V1DxmS30fUZZTwI=";
+ 
+-  buildInputs = lib.optional stdenv.hostPlatform.isDarwin Security;
++  # use OpenSSL for the TLS backend instead of the default rustls
++  buildNoDefaultFeatures = true;
++  buildFeatures = [ "native-tls" ];
+ 
+-  nativeBuildInputs = [ installShellFiles ];
++  nativeBuildInputs = [
++    installShellFiles
++    pkg-config
++  ];
++
++  buildInputs = lib.optionals (!stdenv.hostPlatform.isDarwin) [
++    openssl
++  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    Security
++  ];
++
++  env.OPENSSL_NO_VENDOR = true;
+ 
+   postInstall = ''
+     installShellCompletion --cmd tldr \

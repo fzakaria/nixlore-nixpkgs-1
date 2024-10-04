@@ -1,17 +1,15 @@
-From: "Conni2461" <Conni2461@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manticoresearch: 6.2.12 -> 6.3.6
-Date: Fri, 04 Oct 2024 18:30:28 +0000
-Message-ID: <345904.r2348854423@nixpkgs.nixlore.dev>
-In-Reply-To: <345904@nixpkgs.nixlore.dev>
-References: <345904@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_krita_5.2.3_=E2=86=92_5.2.6?=
+Date: Fri, 04 Oct 2024 19:31:11 +0000
+Message-ID: <345760.closed.1728070271@nixpkgs.nixlore.dev>
+In-Reply-To: <345760@nixpkgs.nixlore.dev>
+References: <345760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345904#pullrequestreview-2348854423
-X-GitHub-Login: Conni2461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345760
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Conni2461 <Conni2461@users.noreply.github.com>
+Closed.

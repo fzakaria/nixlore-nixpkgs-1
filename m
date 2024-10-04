@@ -1,15 +1,28 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_[Backport_release-24.05]_mozillavpn:_2.23.1_?= =?utf-8?q?=E2=86=92_2.24.0?=
-Date: Fri, 04 Oct 2024 20:07:21 +0000
-Message-ID: <345105.merged.1728072441@nixpkgs.nixlore.dev>
-In-Reply-To: <345105@nixpkgs.nixlore.dev>
-References: <345105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exo: init at
+Date: Fri, 04 Oct 2024 21:06:29 +0000
+Message-ID: <345352.rc1788326500@nixpkgs.nixlore.dev>
+In-Reply-To: <345352.rc1788089607@nixpkgs.nixlore.dev>
+References: <345352@nixpkgs.nixlore.dev> <345352.rc1788089607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345105
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345352#discussion_r1788326500
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as c8257f4524ee5863ee3421508e8b9ed500decf48.
+> diff --git a/pkgs/by-name/ex/exo/package.nix b/pkgs/by-name/ex/exo/package.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +    repo = "exo";
+> +    rev = "2654f290c3179aa143960e336e8985a8b6f6b72b";
+> +    hash = "sha256-jaIeK3sn6Swi20DNnvDtSAIt3DXIN0OQDiozNUHqtjs=";
+> +  };
+> +
+> +  build-system = with python3Packages; [ setuptools ];
+> +
+> +  pythonRelaxDeps = [
+
+Thanks for the tip !
+Addressed in #346514

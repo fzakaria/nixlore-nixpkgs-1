@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmoji: 0.5.1 -> 0.8
-Date: Fri, 04 Oct 2024 15:58:47 +0000
-Message-ID: <346116.merged.1728057527@nixpkgs.nixlore.dev>
-In-Reply-To: <346116@nixpkgs.nixlore.dev>
-References: <346116@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_zed-editor_0.154.3_=E2=86=92_0.155.2?=
+Date: Fri, 04 Oct 2024 15:58:50 +0000
+Message-ID: <346456.c2394016339@nixpkgs.nixlore.dev>
+In-Reply-To: <346456@nixpkgs.nixlore.dev>
+References: <346456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346116
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346456#issuecomment-2394016339
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7d2c8036eae9921ee38db32a4f7b5f46ee60508.
+The package was already updated, please look for merged PRs next time: https://github.com/NixOS/nixpkgs/pull/345995

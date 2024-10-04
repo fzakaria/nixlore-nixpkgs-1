@@ -1,56 +1,184 @@
-From: "lukts30" <lukts30@users.noreply.github.com>
+From: "lukts30" <llukas21307@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] styluslabs-write: init at 2024-10-12
-Date: Fri, 04 Oct 2024 16:32:21 +0000
-Message-ID: <346463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] write_stylus: rename to styluslabs-write-bin
+Date: Fri, 04 Oct 2024 16:32:22 +0000
+Message-ID: <346463.patch.2187cf9bab2d@nixpkgs.nixlore.dev>
+In-Reply-To: <346463@nixpkgs.nixlore.dev>
+References: <346463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346463/commits/2187cf9bab2dde492e055f4c134aa650972951bd
 X-GitHub-Login: lukts30
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Cross-platform (Windows, Mac, Linux, iOS, Android) application for handwritten notes.
-- https://www.styluslabs.com/
-- https://github.com/styluslabs/Write
-
-Was (binary release still are?) under a nonfree license but source code that is now available is licensed under the AGPL.
-This PR adds the AGPL version and does not replace the existing [write_stylus](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/graphics/write_stylus/default.nix) which still uses binaries from 2020 (see https://github.com/NixOS/nixpkgs/issues/281368).
-
-cc @oyren
-
-This build deviates from the upstream SRC in that SDL2 is dynamically linked instead statically linking to the vendored version.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../graphics/write_stylus/default.nix         | 62 -------------------
+ .../st/styluslabs-write-bin/package.nix       | 62 +++++++++++++++++++
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 -
+ 4 files changed, 63 insertions(+), 64 deletions(-)
+ delete mode 100644 pkgs/applications/graphics/write_stylus/default.nix
+ create mode 100644 pkgs/by-name/st/styluslabs-write-bin/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346463
-base-commit: e544a67ebac014e7932840e277363b0b46bac751
+diff --git a/pkgs/applications/graphics/write_stylus/default.nix b/pkgs/applications/graphics/write_stylus/default.nix
+deleted file mode 100644
+index be20635c5001..000000000000
+--- a/pkgs/applications/graphics/write_stylus/default.nix
++++ /dev/null
+@@ -1,62 +0,0 @@
+-{ mkDerivation, stdenv, lib, qtbase, qtsvg, libglvnd, libX11, libXi, fetchurl, makeDesktopItem }:
+-let
+-  desktopItem = makeDesktopItem {
+-    name = "Write";
+-    exec = "Write";
+-    comment = "A word processor for handwriting";
+-    icon = "write_stylus";
+-    desktopName = "Write";
+-    genericName = "Write";
+-    categories = [ "Office" "Graphics" ];
+-  };
+-in
+-mkDerivation rec {
+-  pname = "write_stylus";
+-  version = "300";
+-
+-  src = fetchurl {
+-    url = "http://www.styluslabs.com/write/write${version}.tar.gz";
+-    sha256 = "0h1wf3af7jzp3f3l8mlnshi83d7a4v4y8nfqfai4lmskyicqlz7c";
+-  };
+-
+-  sourceRoot = ".";
+-
+-  dontBuild = true;
+-
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    cp -R Write $out/
+-    # symlink the binary to bin/
+-    ln -s $out/Write/Write $out/bin/Write
+-
+-    # Create desktop item
+-    mkdir -p $out/share/applications
+-    ln -s ${desktopItem}/share/applications/* $out/share/applications/
+-    mkdir -p $out/share/icons
+-    ln -s $out/Write/Write144x144.png $out/share/icons/write_stylus.png
+-  '';
+-  preFixup = let
+-    libPath = lib.makeLibraryPath [
+-      qtbase            # libQt5PrintSupport.so.5
+-      qtsvg             # libQt5Svg.so.5
+-      stdenv.cc.cc.lib  # libstdc++.so.6
+-      libglvnd          # libGL.so.1
+-      libX11            # libX11.so.6
+-      libXi             # libXi.so.6
+-    ];
+-  in ''
+-    patchelf \
+-      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+-      --set-rpath "${libPath}" \
+-      $out/Write/Write
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "http://www.styluslabs.com/";
+-    description = "Write is a word processor for handwriting";
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    platforms = platforms.linux;
+-    license = lib.licenses.unfree;
+-    maintainers = with maintainers; [ oyren ];
+-  };
+-}
+diff --git a/pkgs/by-name/st/styluslabs-write-bin/package.nix b/pkgs/by-name/st/styluslabs-write-bin/package.nix
+new file mode 100644
+index 000000000000..4e5ca2af4942
+--- /dev/null
++++ b/pkgs/by-name/st/styluslabs-write-bin/package.nix
+@@ -0,0 +1,62 @@
++{ stdenv, lib, libsForQt5, libglvnd, libX11, libXi, fetchurl, makeDesktopItem }:
++let
++  desktopItem = makeDesktopItem {
++    name = "Write";
++    exec = "Write";
++    comment = "A word processor for handwriting";
++    icon = "write_stylus";
++    desktopName = "Write";
++    genericName = "Write";
++    categories = [ "Office" "Graphics" ];
++  };
++in
++stdenv.mkDerivation rec {
++  pname = "styluslabs-write-bin";
++  version = "300";
++
++  src = fetchurl {
++    url = "http://www.styluslabs.com/write/write${version}.tar.gz";
++    sha256 = "0h1wf3af7jzp3f3l8mlnshi83d7a4v4y8nfqfai4lmskyicqlz7c";
++  };
++
++  sourceRoot = ".";
++
++  dontBuild = true;
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp -R Write $out/
++    # symlink the binary to bin/
++    ln -s $out/Write/Write $out/bin/Write
++
++    # Create desktop item
++    mkdir -p $out/share/applications
++    ln -s ${desktopItem}/share/applications/* $out/share/applications/
++    mkdir -p $out/share/icons
++    ln -s $out/Write/Write144x144.png $out/share/icons/write_stylus.png
++  '';
++  preFixup = let
++    libPath = lib.makeLibraryPath [
++      libsForQt5.qtbase # libQt5PrintSupport.so.5
++      libsForQt5.qtsvg  # libQt5Svg.so.5
++      stdenv.cc.cc.lib  # libstdc++.so.6
++      libglvnd          # libGL.so.1
++      libX11            # libX11.so.6
++      libXi             # libXi.so.6
++    ];
++  in ''
++    patchelf \
++      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
++      --set-rpath "${libPath}" \
++      $out/Write/Write
++  '';
++
++  meta = with lib; {
++    homepage = "http://www.styluslabs.com/";
++    description = "Write is a word processor for handwriting";
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    platforms = platforms.linux;
++    license = lib.licenses.unfree;
++    maintainers = with maintainers; [ oyren lukts30 atemu ];
++  };
++}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 88b828c32cbe..761c445f9841 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1699,6 +1699,7 @@ mapAliases {
+   wrapLisp_old = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
+   wmii_hg = wmii;
+   wrapGAppsHook = wrapGAppsHook3; # Added 2024-03-26
++  write_stylus = styluslabs-write-bin; # Added 2024-10-09
+   wxGTK30 = throw "wxGTK30 has been removed from nixpkgs as it has reached end of life"; # Added 2023-03-22
+   wxGTK30-gtk2 = wxGTK30; # Added 2022-12-03
+   wxGTK30-gtk3 = wxGTK30; # Added 2022-12-03
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 787f20384e3c..72c1e28d02f9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33635,8 +33635,6 @@ with pkgs;
+ 
+   wings = callPackage ../applications/graphics/wings { };
+ 
+-  write_stylus = libsForQt5.callPackage ../applications/graphics/write_stylus { };
+-
+   wlc = callPackage  ../tools/misc/wlc { };
+ 
+   wlclock = callPackage ../applications/misc/wlclock { };

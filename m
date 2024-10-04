@@ -1,26 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ghidra: 11.1.2 -> 11.2
-Date: Fri, 04 Oct 2024 16:33:41 +0000
-Message-ID: <344917.c2394073240@nixpkgs.nixlore.dev>
+Date: Fri, 04 Oct 2024 16:34:11 +0000
+Message-ID: <344917.merged.1728059651@nixpkgs.nixlore.dev>
 In-Reply-To: <344917@nixpkgs.nixlore.dev>
 References: <344917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344917#issuecomment-2394073240
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344917
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 344917` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages built:
-
-- ghidra
-- ghidra-extensions.ghidra-delinker-extension
-- ghidra-extensions.ghidraninja-ghidra-scripts
-- ghidra-extensions.gnudisassembler
-- ghidra-extensions.lightkeeper
-- ghidra-extensions.machinelearning
-- ghidra-extensions.ret-sync
-- ghidra-extensions.sleighdevtools
+Merged into master as 144934d410ad72cfa935e4e86d3e961cbcd72d05.

@@ -1,47 +1,62 @@
-From: "gabyx" <gabyx@users.noreply.github.com>
+From: =?utf-8?q?Gabriel_N=C3=BCtzi?= <gnuetzi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] i3-back: init at 0.3.2
-Date: Fri, 04 Oct 2024 18:01:31 +0000
-Message-ID: <346484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] i3-back: init at 0.3.2
+Date: Fri, 04 Oct 2024 18:01:32 +0000
+Message-ID: <346484.patch.89a545239524@nixpkgs.nixlore.dev>
+In-Reply-To: <346484@nixpkgs.nixlore.dev>
+References: <346484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346484/commits/89a545239524257f832e709a7932e2204b2497a6
 X-GitHub-Login: gabyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add i3-back, a i3/Sway utility to go back to the last focused window. Link: https://github.com/Cretezy/i3-back
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Add i3-back, a i3/Sway utility to go back to the last focused window.
+Link: https://github.com/Cretezy/i3-back
 ---
+ pkgs/by-name/i3/i3-back/package.nix | 35 +++++++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/by-name/i3/i3-back/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346484
-base-commit: ffba574cd89a655a10b09f5277027dd682a6634e
+diff --git a/pkgs/by-name/i3/i3-back/package.nix b/pkgs/by-name/i3/i3-back/package.nix
+new file mode 100644
+index 000000000000..fac060fe0b44
+--- /dev/null
++++ b/pkgs/by-name/i3/i3-back/package.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  testers,
++  i3-back,
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "i3-back";
++  version = "0.3.2";
++
++  src = fetchFromGitHub {
++    owner = "Cretezy";
++    repo = "i3-back";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-xGfX7ttWrcIVhy+MkR5RZr2DCAwIKwGu7zkafHcrjaE=";
++  };
++
++  # The tool needs a nightly compiler.
++  RUSTC_BOOTSTRAP = 1;
++
++  cargoHash = "sha256-Ot8f/58bAlpDSB11l14paCx2yjVoAYaHVIXaOzT1z/c=";
++
++  passthru.tests.version = testers.testVersion { package = i3-back; };
++
++  meta = {
++    description = "An i3/Sway utility to switch focus to your last focused window.";
++    homepage = "https://github.com/Cretezy/i3-back";
++    changelog = "https://github.com/Cretezy/i3-back/blob/main/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ gabyx ];
++    platforms = lib.platforms.linux;
++    mainProgram = "i3-back";
++  };
++}

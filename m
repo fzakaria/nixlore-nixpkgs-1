@@ -1,49 +1,59 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: remove `refs/tags/` from github release `meta.changelog` urls
-Date: Fri, 04 Oct 2024 17:36:03 +0000
-Message-ID: <346480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide: remove `refs/tags/` from github release `meta.changelog` urls
+Date: Fri, 04 Oct 2024 17:36:04 +0000
+Message-ID: <346480.patch.779f1a98deff@nixpkgs.nixlore.dev>
+In-Reply-To: <346480@nixpkgs.nixlore.dev>
+References: <346480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346480/commits/779f1a98deff2dd86b3d4336c4579d85176bb9d2
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-repeat of https://github.com/NixOS/nixpkgs/pull/338301, part of https://github.com/NixOS/nixpkgs/issues/346453, should be 0 rebuilds
-
-no changes to the script, produced diff: https://gist.github.com/pbsds/76ddef8d9a120a69a398b250078dbe04
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/iptsd/default.nix                 | 2 +-
+ pkgs/development/python-modules/e3-testsuite/default.nix | 2 +-
+ pkgs/development/python-modules/reflex/default.nix       | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346480
-base-commit: 9282052a856ff1ba134ee8eab3a717bdc5877109
+diff --git a/pkgs/applications/misc/iptsd/default.nix b/pkgs/applications/misc/iptsd/default.nix
+index d4294a985a70..98c901da1265 100644
+--- a/pkgs/applications/misc/iptsd/default.nix
++++ b/pkgs/applications/misc/iptsd/default.nix
+@@ -63,7 +63,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   meta = with lib; {
+-    changelog = "https://github.com/linux-surface/iptsd/releases/tag/${src.rev}";
++    changelog = "https://github.com/linux-surface/iptsd/releases/tag/${lib.removePrefix "refs/tags/" src.rev}";
+     description = "Userspace daemon for Intel Precise Touch & Stylus";
+     homepage = "https://github.com/linux-surface/iptsd";
+     license = licenses.gpl2Plus;
+diff --git a/pkgs/development/python-modules/e3-testsuite/default.nix b/pkgs/development/python-modules/e3-testsuite/default.nix
+index 9ec1dc51addf..d1b61186195e 100644
+--- a/pkgs/development/python-modules/e3-testsuite/default.nix
++++ b/pkgs/development/python-modules/e3-testsuite/default.nix
+@@ -29,7 +29,7 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "Generic testsuite framework in Python";
+-    changelog = "https://github.com/AdaCore/e3-testsuite/releases/tag/${src.rev}";
++    changelog = "https://github.com/AdaCore/e3-testsuite/releases/tag/${lib.removePrefix "refs/tags/" src.rev}";
+     homepage = "https://github.com/AdaCore/e3-testsuite/";
+     license = licenses.gpl3Only;
+     maintainers = with maintainers; [ heijligen ];
+diff --git a/pkgs/development/python-modules/reflex/default.nix b/pkgs/development/python-modules/reflex/default.nix
+index cb02a16bc390..572a4417ccad 100644
+--- a/pkgs/development/python-modules/reflex/default.nix
++++ b/pkgs/development/python-modules/reflex/default.nix
+@@ -145,7 +145,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Web apps in pure Python";
+     homepage = "https://github.com/reflex-dev/reflex";
+-    changelog = "https://github.com/reflex-dev/reflex/releases/tag/${src.rev}";
++    changelog = "https://github.com/reflex-dev/reflex/releases/tag/${lib.removePrefix "refs/tags/" src.rev}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ pbsds ];
+     mainProgram = "reflex";

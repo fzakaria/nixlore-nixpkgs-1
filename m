@@ -1,17 +1,17 @@
-From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gamemode: use listsAsDuplicateKeys for settings
-Date: Fri, 04 Oct 2024 02:16:43 +0000
-Message-ID: <345121.c2392658656@nixpkgs.nixlore.dev>
-In-Reply-To: <345121@nixpkgs.nixlore.dev>
-References: <345121@nixpkgs.nixlore.dev>
+Subject: Re: mimalloc.dev: fails to include mimalloc subdirectory
+Date: Fri, 04 Oct 2024 02:53:39 +0000
+Message-ID: <345498.c2392697787@nixpkgs.nixlore.dev>
+In-Reply-To: <345498@nixpkgs.nixlore.dev>
+References: <345498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345121#issuecomment-2392658656
-X-GitHub-Login: MithicSpirit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345498#issuecomment-2392697787
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I still think the simplest thing for gamemode would be to keep the current changes, but open up a new PR to fix the unexpected merge behaviour of `listsAsDuplicateKeys` for non-list options.
+multiple-outputs.sh moves files already in the output, the issue here is that upstream doesn't even install those files
 
-PR #346299 has been created, but I'll hold off on marking this as ready for review until it's settled whether the new ("correct") behavior is going to be opt-in or opt-out.
+Check files https://archlinux.org/packages/extra/x86_64/mimalloc/

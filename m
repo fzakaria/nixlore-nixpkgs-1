@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pakcs: 3.6.0 -> 3.7.2, build on ghc9
-Date: Fri, 04 Oct 2024 12:22:50 +0000
-Message-ID: <346268.c2393585803@nixpkgs.nixlore.dev>
-In-Reply-To: <346268@nixpkgs.nixlore.dev>
-References: <346268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] treewide: update craft-* build tools
+Date: Fri, 04 Oct 2024 12:26:38 +0000
+Message-ID: <346400.merged.1728044798@nixpkgs.nixlore.dev>
+In-Reply-To: <346400@nixpkgs.nixlore.dev>
+References: <346400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346268#issuecomment-2393585803
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346400
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’d prefer not vendoring the patch but fetching it with fetchpatch from a PR against upstream, but its your decision.
+Merged into master as c2b844cc18e7fd756c98fe26378ced05677f59bc.

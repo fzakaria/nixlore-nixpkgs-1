@@ -1,91 +1,65 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "tani" <tani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.azure-functions-devops-build: remove
-Date: Fri, 04 Oct 2024 10:01:00 +0000
-Message-ID: <346391.patch.8a7605d779a2@nixpkgs.nixlore.dev>
-In-Reply-To: <346391@nixpkgs.nixlore.dev>
-References: <346391@nixpkgs.nixlore.dev>
+Subject: Build failure: acl2
+Date: Fri, 04 Oct 2024 10:02:18 +0000
+Message-ID: <346392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346391/commits/8a7605d779a2012dc73f32a5e2aa90ca1e543077
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346392
+X-GitHub-Login: tani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-azure-functions-devops-build has been removed, because it is abandoned
----
- .../azure-functions-devops-build/default.nix  | 38 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 40 deletions(-)
- delete mode 100644 pkgs/development/python-modules/azure-functions-devops-build/default.nix
+### Steps To Reproduce
+```
+$ nix run nixpkgs#acl2
+```
+I have a suggestion regarding the build options for ACL2.
+Currently, the build option for ACL2 is set to `all`, which tries to build all the recipes for ACL2.
+This leads to the following issues:
 
-diff --git a/pkgs/development/python-modules/azure-functions-devops-build/default.nix b/pkgs/development/python-modules/azure-functions-devops-build/default.nix
-deleted file mode 100644
-index a07ca228b92e..000000000000
---- a/pkgs/development/python-modules/azure-functions-devops-build/default.nix
-+++ /dev/null
-@@ -1,38 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchFromGitHub,
--  jinja2,
--  msrest,
--  vsts,
--}:
--
--buildPythonPackage rec {
--  version = "0.0.22";
--  format = "setuptools";
--  pname = "azure-functions-devops-build";
--
--  src = fetchFromGitHub {
--    owner = "Azure";
--    repo = "azure-functions-devops-build";
--    # rev picked based on pypi release date
--    rev = "c8249670acc77333e3de8b21dec60faf7ecf0951";
--    sha256 = "1slc7jd92v9q1qg1yacnrpi2a7hi7iw61wzbzfd6wx9q63pw9yqi";
--  };
--
--  propagatedBuildInputs = [
--    jinja2
--    msrest
--    vsts
--  ];
--
--  # circular dependency with azure-cli-core
--  doCheck = false;
--
--  meta = with lib; {
--    description = "Integrate Azure Functions with Azure DevOps. Specifically made for the Azure CLI";
--    homepage = "https://github.com/Azure/azure-functions-devops-build";
--    license = licenses.mit;
--    maintainers = [ ];
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 9ee37c81127a..f1e9c3c77225 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -62,6 +62,7 @@ mapAliases ({
-   atsim_potentials = atsim-potentials; # added 2023-10-08
-   inherit (super.pkgs) autotrash; # added 2024-09-23
-   awkward0 = throw "awkward0 has been removed, use awkward instead"; # added 2022-12-13
-+  azure-functions-devops-build = throw "azure-functions-devops-build has been removed, because it is abandoned"; # added 2024-10-04
-   Babel = babel; # added 2022-05-06
-   backports_csv = throw "backports_csv has been removed, since we no longer need to backport to python2"; # added 2023-07-28
-   backports_functools_lru_cache = throw "backports_functools_lru_cache has been removed, since we no longer need to backport to python3.2"; # added 2023-07-28
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e26247c259f2..23a4b1316068 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1149,8 +1149,6 @@ self: super: with self; {
- 
-   azure-eventhub = callPackage ../development/python-modules/azure-eventhub { };
- 
--  azure-functions-devops-build = callPackage ../development/python-modules/azure-functions-devops-build { };
--
-   azure-graphrbac = callPackage ../development/python-modules/azure-graphrbac { };
- 
-   azure-identity = callPackage ../development/python-modules/azure-identity { };
+- The build fails on both NixOS and nix on Ubuntu.
+- The cause is that it tries to build Quicklisp.
+- In the first place, `all` is an alias for `regression-everything`, and is a non-standard option as described below:
+  > A very full build, including very slow books. Most users will not want to use this target. It is useful for, e.g., regression testing before releases. Note that EXCLUDED_PREFIXES may not work with the `regression-everything` target.
+
+- Therefore, I suggest building with the `basic` target, which is the standard build option.
+  > The default. This is a lightweight selection of books for reasoning about arithmetic, lists, sets, strings, I/O, etc., and other miscellaneous tools and macros. Many users may find "basic" to be a convenient starting place.
+
+### Build log
+
+https://gist.github.com/tani/1895f5fbe5e490ba27c0b14649a247e7
+
+### Additional context
+
+I would like to ask you the followings:
+
+- Could you still install acl2 with your nix?
+- Should I separate the package, something like `acl2-basic`?
+
+### Notify maintainers
+
+@kini @raskin
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.153.1-microsoft-standard-WSL2, NixOS, 24.11 (Vicuna), 24.11.20240926.1925c60`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.7`
+ - channels(root): `"nixos-24.05, nixos-wsl"`
+ - nixpkgs: `/nix/store/fpivx4sjcp2vk4rp9nhliln5cwcp3kc6-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/346392

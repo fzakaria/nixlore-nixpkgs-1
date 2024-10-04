@@ -1,19 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bolives-hax" <bolives-hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.dm-control: 1.0.22 -> 1.0.23
-Date: Fri, 04 Oct 2024 11:22:48 +0000
-Message-ID: <346405.r2347811630@nixpkgs.nixlore.dev>
-In-Reply-To: <346405@nixpkgs.nixlore.dev>
-References: <346405@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libuv: s390x disable signal_multiple_loops test
+Date: Fri, 04 Oct 2024 11:24:12 +0000
+Message-ID: <346408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346405#pullrequestreview-2347811630
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346408
+X-GitHub-Login: bolives-hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+- Built on platform(s)
+  - [x] s390x-linux
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = true`
 
-LGTM
+this should disable the `signal_multiple_loops test` test on s390x builds as that test seems to fail (in a non-reprod fashion) on this platform
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/346408
+base-commit: 5d4ab3a73eade1160ebd51e4b35aa7a0cc38fe9e

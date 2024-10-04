@@ -1,29 +1,19 @@
-From: "honnip" <honnip@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alexandria: init at 0.12
-Date: Fri, 04 Oct 2024 04:34:45 +0000
-Message-ID: <345926.rc1787141974@nixpkgs.nixlore.dev>
-In-Reply-To: <345926.patch.975bf7a1f504@nixpkgs.nixlore.dev>
-References: <345926@nixpkgs.nixlore.dev> <345926.patch.975bf7a1f504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar: libcava 0.10.2 -> 0.10.3
+Date: Fri, 04 Oct 2024 04:44:09 +0000
+Message-ID: <345774.r2347127926@nixpkgs.nixlore.dev>
+In-Reply-To: <345774@nixpkgs.nixlore.dev>
+References: <345774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345926#discussion_r1787141974
-X-GitHub-Login: honnip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345774#pullrequestreview-2347127926
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/alexandria/package.nix b/pkgs/by-name/al/alexandria/package.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +  };
-> +
-> +  prePatch = ''
-> +    chmod +w .. # make sure that /build/source is writeable
-> +  '';
-> +
-> +  npmDeps = fetchNpmDeps {
-> +    inherit pname version src;
+Approved.
 
-```suggestion
-    inherit src;
-```
+approved! also apologies about the patch comment i completely misread the derivation. i see that the patches are for waybar, not libcava 😅
+
+Reviewed-by: Frontear <Frontear@users.noreply.github.com>

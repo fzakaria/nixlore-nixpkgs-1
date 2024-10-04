@@ -1,17 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.hkdf: drop
-Date: Fri, 04 Oct 2024 00:57:34 +0000
-Message-ID: <330769.c2392583355@nixpkgs.nixlore.dev>
+Date: Fri, 04 Oct 2024 17:18:52 +0000
+Message-ID: <330769.c2394187373@nixpkgs.nixlore.dev>
 In-Reply-To: <330769@nixpkgs.nixlore.dev>
 References: <330769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330769#issuecomment-2392583355
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330769#issuecomment-2394187373
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There’s new releases of `spake2` and `magic-wormhole` 🎉
+Working on doing those bumps and dropping the package now.
 
-Did you want to handle the bumps and dropping `hkdf` in this PR, or would you prefer I do it? The `xbr` optional dependencies of `autobahn` should definitely be able to go.
+Edit: seems like the bumps have already been done, just dropped the `xbr` deps of autobahn and ensuring nothing else breaks when dropping hkdf.

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resvg: 0.43.0 -> 0.44.0
-Date: Fri, 04 Oct 2024 18:41:03 +0000
-Message-ID: <346314.merged.1728067263@nixpkgs.nixlore.dev>
-In-Reply-To: <346314@nixpkgs.nixlore.dev>
-References: <346314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.python-arango: 8.1.1 -> 8.1.2
+Date: Fri, 04 Oct 2024 18:42:57 +0000
+Message-ID: <346382.r2348872844@nixpkgs.nixlore.dev>
+In-Reply-To: <346382@nixpkgs.nixlore.dev>
+References: <346382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346382#pullrequestreview-2348872844
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e9beea6cb5704c87b5a04f15a622263c3eceb9c.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

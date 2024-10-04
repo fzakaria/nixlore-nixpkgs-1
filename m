@@ -1,40 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "elisesouche" <elisesouche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/17] linux/hardened/patches/6.6: v6.6.51-hardened1 -> v6.6.53-hardened1
-Date: Fri, 04 Oct 2024 17:46:00 +0000
-Message-ID: <346481.patch.7f8eb7de10da@nixpkgs.nixlore.dev>
-In-Reply-To: <346481@nixpkgs.nixlore.dev>
-References: <346481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mininet: fix dependencies, go back to a buildable state
+Date: Fri, 04 Oct 2024 17:50:41 +0000
+Message-ID: <346470.c2394273696@nixpkgs.nixlore.dev>
+In-Reply-To: <346470@nixpkgs.nixlore.dev>
+References: <346470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346481/commits/7f8eb7de10da840c7217b98aa0489273dc11304a
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346470#issuecomment-2394273696
+X-GitHub-Login: elisesouche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit debb6d9df4e6a874a61da81e5f24ea87734945c7)
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 40a2243535cc..c159ead188fc 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -62,11 +62,11 @@
-     "6.6": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-v6.6.51-hardened1.patch",
--            "sha256": "03m82lylflnk466ixz3dywnj7scp6ynif4qhbx67ak3f0n44f738",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/v6.6.51-hardened1/linux-hardened-v6.6.51-hardened1.patch"
-+            "name": "linux-hardened-v6.6.53-hardened1.patch",
-+            "sha256": "09i25qrn18psyrzr8srav4zcbyqmn2z8ycfk9fix2pdfxsaxl8h9",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/v6.6.53-hardened1/linux-hardened-v6.6.53-hardened1.patch"
-         },
--        "sha256": "1cq8l3n12gnk6kgms5c7v71l199ip8lc9fpx7s8w8y88cla9l30w",
--        "version": "6.6.51"
-+        "sha256": "0yfpyiz57wz9rkwif6n3k2n87waw46ad0h7h0pwhnar53cfihp98",
-+        "version": "6.6.53"
-     }
- }
+The NixOS service does seem to work!

@@ -1,285 +1,47 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] github-runner: nixfmt-rfc-style
-Date: Fri, 04 Oct 2024 05:58:49 +0000
-Message-ID: <346347.patch.bf1088cf5adc@nixpkgs.nixlore.dev>
-In-Reply-To: <346347@nixpkgs.nixlore.dev>
-References: <346347@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hwdata: 0.387 -> 0.388
+Date: Fri, 04 Oct 2024 05:58:58 +0000
+Message-ID: <346348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346347/commits/bf1088cf5adc6bfeafbeec96960cfa61a93d3c4b
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346348
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/github-runner/package.nix | 218 ++++++++++++----------
- 1 file changed, 123 insertions(+), 95 deletions(-)
+Changes: https://github.com/vcrhonek/hwdata/compare/v0.387...v0.388
 
-diff --git a/pkgs/by-name/gi/github-runner/package.nix b/pkgs/by-name/gi/github-runner/package.nix
-index bd891de4f12d..93997cb01d62 100644
---- a/pkgs/by-name/gi/github-runner/package.nix
-+++ b/pkgs/by-name/gi/github-runner/package.nix
-@@ -1,20 +1,21 @@
--{ buildDotnetModule
--, darwin
--, dotnetCorePackages
--, fetchFromGitHub
--, fetchpatch
--, git
--, glibc
--, glibcLocales
--, lib
--, nixosTests
--, stdenv
--, which
--, buildPackages
--, runtimeShell
-+{
-+  buildDotnetModule,
-+  darwin,
-+  dotnetCorePackages,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  git,
-+  glibc,
-+  glibcLocales,
-+  lib,
-+  nixosTests,
-+  stdenv,
-+  which,
-+  buildPackages,
-+  runtimeShell,
-   # List of Node.js runtimes the package should support
--, nodeRuntimes ? [ "node20" ]
--, nodejs_20
-+  nodeRuntimes ? [ "node20" ],
-+  nodejs_20,
- }:
- 
- # Node.js runtimes supported by upstream
-@@ -81,18 +82,22 @@ buildDotnetModule rec {
-     })
-   ];
- 
--  postPatch = ''
--    # Ignore changes to src/Runner.Sdk/BuildConstants.cs
--    substituteInPlace src/dir.proj \
--      --replace 'git update-index --assume-unchanged ./Runner.Sdk/BuildConstants.cs' \
--                'true'
--  '' + lib.optionalString (nodeRuntimes == [ "node20" ]) ''
-+  postPatch =
-+    ''
-+      # Ignore changes to src/Runner.Sdk/BuildConstants.cs
-+      substituteInPlace src/dir.proj \
-+        --replace 'git update-index --assume-unchanged ./Runner.Sdk/BuildConstants.cs' \
-+                  'true'
-+    ''
-+    + lib.optionalString (nodeRuntimes == [ "node20" ]) ''
-       substituteInPlace src/Runner.Common/Util/NodeUtil.cs \
-         --replace-fail '_defaultNodeVersion = "node16"' '_defaultNodeVersion = "node20"'
-     '';
- 
-   DOTNET_SYSTEM_GLOBALIZATION_INVARIANT = isNull glibcLocales;
--  LOCALE_ARCHIVE = lib.optionalString (!DOTNET_SYSTEM_GLOBALIZATION_INVARIANT) "${glibcLocales}/lib/locale/locale-archive";
-+  LOCALE_ARCHIVE = lib.optionalString (
-+    !DOTNET_SYSTEM_GLOBALIZATION_INVARIANT
-+  ) "${glibcLocales}/lib/locale/locale-archive";
- 
-   postConfigure = ''
-     # Generate src/Runner.Sdk/BuildConstants.cs
-@@ -105,19 +110,23 @@ buildDotnetModule rec {
-       src/dir.proj
-   '';
- 
--  nativeBuildInputs = [
--    which
--    git
--  ] ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
--    darwin.autoSignDarwinBinariesHook
--  ];
-+  nativeBuildInputs =
-+    [
-+      which
-+      git
-+    ]
-+    ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
-+      darwin.autoSignDarwinBinariesHook
-+    ];
- 
-   buildInputs = [ stdenv.cc.cc.lib ];
- 
-   dotnet-sdk = dotnetCorePackages.sdk_6_0;
-   dotnet-runtime = dotnetCorePackages.runtime_6_0;
- 
--  dotnetFlags = [ "-p:PackageRuntime=${dotnetCorePackages.systemToDotnetRid stdenv.hostPlatform.system}" ];
-+  dotnetFlags = [
-+    "-p:PackageRuntime=${dotnetCorePackages.systemToDotnetRid stdenv.hostPlatform.system}"
-+  ];
- 
-   # As given here: https://github.com/actions/runner/blob/0befa62/src/dir.proj#L33-L41
-   projectFile = [
-@@ -204,70 +213,79 @@ buildDotnetModule rec {
- 
-   testProjectFile = [ "src/Test/Test.csproj" ];
- 
--  preCheck = ''
--    mkdir -p _layout/externals
--  '' + lib.optionalString (lib.elem "node20" nodeRuntimes) ''
--    ln -s ${nodejs_20} _layout/externals/node20
--  '';
-+  preCheck =
-+    ''
-+      mkdir -p _layout/externals
-+    ''
-+    + lib.optionalString (lib.elem "node20" nodeRuntimes) ''
-+      ln -s ${nodejs_20} _layout/externals/node20
-+    '';
- 
--  postInstall = ''
--    mkdir -p $out/bin
--
--    install -m755 src/Misc/layoutbin/runsvc.sh                 $out/lib/github-runner
--    install -m755 src/Misc/layoutbin/RunnerService.js          $out/lib/github-runner
--    install -m755 src/Misc/layoutroot/run.sh                   $out/lib/github-runner
--    install -m755 src/Misc/layoutroot/run-helper.sh.template   $out/lib/github-runner/run-helper.sh
--    install -m755 src/Misc/layoutroot/config.sh                $out/lib/github-runner
--    install -m755 src/Misc/layoutroot/env.sh                   $out/lib/github-runner
--
--    # env.sh is patched to not require any wrapping
--    ln -sr "$out/lib/github-runner/env.sh" "$out/bin/"
--
--    substituteInPlace $out/lib/github-runner/config.sh \
--      --replace './bin/Runner.Listener' "$out/bin/Runner.Listener"
--  '' + lib.optionalString stdenv.hostPlatform.isLinux ''
--    substituteInPlace $out/lib/github-runner/config.sh \
--      --replace 'command -v ldd' 'command -v ${glibc.bin}/bin/ldd' \
--      --replace 'ldd ./bin' '${glibc.bin}/bin/ldd ${dotnet-runtime}/shared/Microsoft.NETCore.App/${dotnet-runtime.version}/' \
--      --replace '/sbin/ldconfig' '${glibc.bin}/bin/ldconfig'
--  '' + ''
--    # Remove uneeded copy for run-helper template
--    substituteInPlace $out/lib/github-runner/run.sh --replace 'cp -f "$DIR"/run-helper.sh.template "$DIR"/run-helper.sh' ' '
--    substituteInPlace $out/lib/github-runner/run-helper.sh --replace '"$DIR"/bin/' '"$DIR"/'
--
--    # Make paths absolute
--    substituteInPlace $out/lib/github-runner/runsvc.sh \
--      --replace './externals' "$out/lib/externals" \
--      --replace './bin/RunnerService.js' "$out/lib/github-runner/RunnerService.js"
--
--    # The upstream package includes Node and expects it at the path
--    # externals/node$version. As opposed to the official releases, we don't
--    # link the Alpine Node flavors.
--    mkdir -p $out/lib/externals
--  '' + lib.optionalString (lib.elem "node20" nodeRuntimes) ''
--    ln -s ${nodejs_20} $out/lib/externals/node20
--  '' + ''
--    # Install Nodejs scripts called from workflows
--    install -D src/Misc/layoutbin/hashFiles/index.js $out/lib/github-runner/hashFiles/index.js
--    mkdir -p $out/lib/github-runner/checkScripts
--    install src/Misc/layoutbin/checkScripts/* $out/lib/github-runner/checkScripts/
--  '' + lib.optionalString stdenv.hostPlatform.isLinux ''
--    # Wrap explicitly to, e.g., prevent extra entries for LD_LIBRARY_PATH
--    makeWrapperArgs=()
--
--    # We don't wrap with libicu
--    substituteInPlace $out/lib/github-runner/config.sh \
--      --replace '$LDCONFIG_COMMAND -NXv ''${libpath//:/ }' 'echo libicu'
--  '' + ''
--    # XXX: Using the corresponding Nix argument does not work as expected:
--    #      https://github.com/NixOS/nixpkgs/issues/218449
--    # Common wrapper args for `executables`
--    makeWrapperArgs+=(
--      --run 'export RUNNER_ROOT="''${RUNNER_ROOT:-"$HOME/.github-runner"}"'
--      --run 'mkdir -p "$RUNNER_ROOT"'
--      --chdir "$out"
--    )
--  '';
-+  postInstall =
-+    ''
-+      mkdir -p $out/bin
-+
-+      install -m755 src/Misc/layoutbin/runsvc.sh                 $out/lib/github-runner
-+      install -m755 src/Misc/layoutbin/RunnerService.js          $out/lib/github-runner
-+      install -m755 src/Misc/layoutroot/run.sh                   $out/lib/github-runner
-+      install -m755 src/Misc/layoutroot/run-helper.sh.template   $out/lib/github-runner/run-helper.sh
-+      install -m755 src/Misc/layoutroot/config.sh                $out/lib/github-runner
-+      install -m755 src/Misc/layoutroot/env.sh                   $out/lib/github-runner
-+
-+      # env.sh is patched to not require any wrapping
-+      ln -sr "$out/lib/github-runner/env.sh" "$out/bin/"
-+
-+      substituteInPlace $out/lib/github-runner/config.sh \
-+        --replace './bin/Runner.Listener' "$out/bin/Runner.Listener"
-+    ''
-+    + lib.optionalString stdenv.hostPlatform.isLinux ''
-+      substituteInPlace $out/lib/github-runner/config.sh \
-+        --replace 'command -v ldd' 'command -v ${glibc.bin}/bin/ldd' \
-+        --replace 'ldd ./bin' '${glibc.bin}/bin/ldd ${dotnet-runtime}/shared/Microsoft.NETCore.App/${dotnet-runtime.version}/' \
-+        --replace '/sbin/ldconfig' '${glibc.bin}/bin/ldconfig'
-+    ''
-+    + ''
-+      # Remove uneeded copy for run-helper template
-+      substituteInPlace $out/lib/github-runner/run.sh --replace 'cp -f "$DIR"/run-helper.sh.template "$DIR"/run-helper.sh' ' '
-+      substituteInPlace $out/lib/github-runner/run-helper.sh --replace '"$DIR"/bin/' '"$DIR"/'
-+
-+      # Make paths absolute
-+      substituteInPlace $out/lib/github-runner/runsvc.sh \
-+        --replace './externals' "$out/lib/externals" \
-+        --replace './bin/RunnerService.js' "$out/lib/github-runner/RunnerService.js"
-+
-+      # The upstream package includes Node and expects it at the path
-+      # externals/node$version. As opposed to the official releases, we don't
-+      # link the Alpine Node flavors.
-+      mkdir -p $out/lib/externals
-+    ''
-+    + lib.optionalString (lib.elem "node20" nodeRuntimes) ''
-+      ln -s ${nodejs_20} $out/lib/externals/node20
-+    ''
-+    + ''
-+      # Install Nodejs scripts called from workflows
-+      install -D src/Misc/layoutbin/hashFiles/index.js $out/lib/github-runner/hashFiles/index.js
-+      mkdir -p $out/lib/github-runner/checkScripts
-+      install src/Misc/layoutbin/checkScripts/* $out/lib/github-runner/checkScripts/
-+    ''
-+    + lib.optionalString stdenv.hostPlatform.isLinux ''
-+      # Wrap explicitly to, e.g., prevent extra entries for LD_LIBRARY_PATH
-+      makeWrapperArgs=()
-+
-+      # We don't wrap with libicu
-+      substituteInPlace $out/lib/github-runner/config.sh \
-+        --replace '$LDCONFIG_COMMAND -NXv ''${libpath//:/ }' 'echo libicu'
-+    ''
-+    + ''
-+      # XXX: Using the corresponding Nix argument does not work as expected:
-+      #      https://github.com/NixOS/nixpkgs/issues/218449
-+      # Common wrapper args for `executables`
-+      makeWrapperArgs+=(
-+        --run 'export RUNNER_ROOT="''${RUNNER_ROOT:-"$HOME/.github-runner"}"'
-+        --run 'mkdir -p "$RUNNER_ROOT"'
-+        --chdir "$out"
-+      )
-+    '';
- 
-   # List of files to wrap
-   executables = [
-@@ -313,8 +331,18 @@ buildDotnetModule rec {
-     description = "Self-hosted runner for GitHub Actions";
-     homepage = "https://github.com/actions/runner";
-     license = licenses.mit;
--    maintainers = with maintainers; [ veehaitch kfollesdal aanderse zimbatm ];
--    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
-+    maintainers = with maintainers; [
-+      veehaitch
-+      kfollesdal
-+      aanderse
-+      zimbatm
-+    ];
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+      "x86_64-darwin"
-+      "aarch64-darwin"
-+    ];
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-   };
- }
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/346348
+base-commit: b0ddc9e32dc0ebed4e3cb0dfe22fd7587d07b804

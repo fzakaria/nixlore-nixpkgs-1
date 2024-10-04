@@ -1,65 +1,27 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantheon.elementary-photos: 8.0.0 -> 8.0.1
-Date: Fri, 04 Oct 2024 15:40:01 +0000
-Message-ID: <346454.patch.cc27cb939897@nixpkgs.nixlore.dev>
-In-Reply-To: <346454@nixpkgs.nixlore.dev>
-References: <346454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bundletool: moved to by-name and modernized derivation
+Date: Fri, 04 Oct 2024 15:44:14 +0000
+Message-ID: <346159.rc1787907115@nixpkgs.nixlore.dev>
+In-Reply-To: <346159.rc1787855465@nixpkgs.nixlore.dev>
+References: <346159@nixpkgs.nixlore.dev> <346159.rc1787855465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346454/commits/cc27cb939897bc168810bfce79e3ace88bddb18d
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346159#discussion_r1787907115
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/photos/compare/8.0.0...8.0.1
----
- .../pantheon/apps/elementary-photos/default.nix       | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+> diff --git a/pkgs/by-name/bu/bundletool/package.nix b/pkgs/by-name/bu/bundletool/package.nix
+> @@ -1,8 +1,17 @@
+> [...]
+> +}:
+>  
+> -stdenvNoCC.mkDerivation rec {
+> -  pname = "bundletool";
+> +let
+>    version = "1.17.1";
+> +in
+> +stdenvNoCC.mkDerivation {
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-photos/default.nix b/pkgs/desktops/pantheon/apps/elementary-photos/default.nix
-index 8d7a4afb69de..7e3794083f34 100644
---- a/pkgs/desktops/pantheon/apps/elementary-photos/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-photos/default.nix
-@@ -19,27 +19,25 @@
- , libgudev
- , libraw
- , sqlite
--, python3
- , libwebp
- , wrapGAppsHook3
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "elementary-photos";
--  version = "8.0.0";
-+  version = "8.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = "photos";
-     rev = version;
--    sha256 = "sha256-EULNLtoZ8M68cp1DT11G6O2TONH/0DXWNX0k4AUqa/w=";
-+    sha256 = "sha256-+aqBeGRisngbH/EALROTr0IZvyrWIlQvFFEgJNfv95Y=";
-   };
- 
-   nativeBuildInputs = [
-     meson
-     ninja
-     pkg-config
--    python3
-     vala
-     wrapGAppsHook3
-   ];
-@@ -66,11 +64,6 @@ stdenv.mkDerivation rec {
-     gstreamer
-   ]);
- 
--  postPatch = ''
--    chmod +x meson/post_install.py
--    patchShebangs meson/post_install.py
--  '';
--
-   passthru = {
-     updateScript = nix-update-script { };
-   };
+Thanks for teaching me. I'll use the `finalAttrs` pattern when I can.

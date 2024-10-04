@@ -1,27 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal: Fix `installedTests`
-Date: Fri, 04 Oct 2024 19:08:48 +0000
-Message-ID: <344743.rc1788170285@nixpkgs.nixlore.dev>
-In-Reply-To: <344743.rc1777789389@nixpkgs.nixlore.dev>
-References: <344743@nixpkgs.nixlore.dev> <344743.rc1777789389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux: allow building with ld.lld (for LTO)
+Date: Fri, 04 Oct 2024 20:10:52 +0000
+Message-ID: <344665.c2394497912@nixpkgs.nixlore.dev>
+In-Reply-To: <344665@nixpkgs.nixlore.dev>
+References: <344665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344743#discussion_r1788170285
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344665#issuecomment-2394497912
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/xdg-desktop-portal/default.nix b/pkgs/development/libraries/xdg-desktop-portal/default.nix
-> @@ -142,6 +144,22 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    documentFuse = "${placeholder "installedTests"}/libexec/installed-tests/xdg-desktop-portal/test-document-fuse.py";
-> +    testPortals = "${placeholder "installedTests"}/libexec/installed-tests/xdg-desktop-portal/test-portals";
-> +
-> +  in ''
-> +    if [ -x '${documentFuse}' ] ; then
-> +      wrapGApp '${documentFuse}'
-> +      wrapGApp '${testPortals}'
-> +      cp -r tests/share/applications $installedTests/share
-
-It's been merged, can't fetchpatch it because of conflicts.
+That would be super useful but it's orthogonal to this PR. Even when we do that we need to fix passing the right LD to the Perl script so `make config` probes the right toolchain.

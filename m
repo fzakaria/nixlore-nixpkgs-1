@@ -1,30 +1,30 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] btcpayserver: add meta.changelog
-Date: Fri, 04 Oct 2024 18:25:23 +0000
-Message-ID: <346488.patch.998f6b9a7a75@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] 86box: add meta.changelog
+Date: Fri, 04 Oct 2024 18:25:24 +0000
+Message-ID: <346488.patch.1a3782b6bb00@nixpkgs.nixlore.dev>
 In-Reply-To: <346488@nixpkgs.nixlore.dev>
 References: <346488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346488/commits/998f6b9a7a75697f2b0f08625b7f2c7cecdf4a02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346488/commits/1a3782b6bb00b0740270d16a60c1603055d57562
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/blockchains/btcpayserver/default.nix | 1 +
+ pkgs/applications/emulators/86box/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/blockchains/btcpayserver/default.nix b/pkgs/applications/blockchains/btcpayserver/default.nix
-index 3d97da4895cb..b8cf51b73feb 100644
---- a/pkgs/applications/blockchains/btcpayserver/default.nix
-+++ b/pkgs/applications/blockchains/btcpayserver/default.nix
-@@ -31,6 +31,7 @@ buildDotnetModule rec {
-   meta = with lib; {
-     description = "Self-hosted, open-source cryptocurrency payment processor";
-     homepage = "https://btcpayserver.org";
-+    changelog = "https://github.com/btcpayserver/btcpayserver/blob/v${version}/Changelog.md";
-     maintainers = with maintainers; [ kcalvinalvin erikarvstedt ];
-     license = licenses.mit;
-     platforms = platforms.linux ++ platforms.darwin;
+diff --git a/pkgs/applications/emulators/86box/default.nix b/pkgs/applications/emulators/86box/default.nix
+index ac306cf5cdec..efdc4ff0d860 100644
+--- a/pkgs/applications/emulators/86box/default.nix
++++ b/pkgs/applications/emulators/86box/default.nix
+@@ -139,6 +139,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Emulator of x86-based machines based on PCem";
+     mainProgram = "86Box";
+     homepage = "https://86box.net/";
++    changelog = "https://github.com/86Box/86Box/releases/tag/v${finalAttrs.version}";
+     license =
+       with lib.licenses;
+       [ gpl2Only ] ++ lib.optional (unfreeEnableDiscord || unfreeEnableRoms) unfree;

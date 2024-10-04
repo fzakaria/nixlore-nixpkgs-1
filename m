@@ -1,15 +1,15 @@
-From: "PhDyellow" <PhDyellow@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rPackages: compile r-torch from source
-Date: Fri, 04 Oct 2024 05:52:35 +0000
-Message-ID: <344593.c2392875683@nixpkgs.nixlore.dev>
-In-Reply-To: <344593@nixpkgs.nixlore.dev>
-References: <344593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] go_1_21/buildGo121Module: remove
+Date: Fri, 04 Oct 2024 06:29:16 +0000
+Message-ID: <344622.merged.1728023356@nixpkgs.nixlore.dev>
+In-Reply-To: <344622@nixpkgs.nixlore.dev>
+References: <344622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344593#issuecomment-2392875683
-X-GitHub-Login: PhDyellow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344622
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`torch` for R builds now! Have not tested if it actually runs yet.
+Merged into master as 3e9b0cdf3552fa153b338f485e1bb16218245dae.

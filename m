@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] termscp: 0.14.0 -> 0.15.0
-Date: Fri, 04 Oct 2024 04:15:51 +0000
-Message-ID: <346321.patch.bc21d950cc72@nixpkgs.nixlore.dev>
-In-Reply-To: <346321@nixpkgs.nixlore.dev>
-References: <346321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] cargo-tauri: 1.7.1-unstable-2024-08-16 -> 2.1.0
+Date: Fri, 04 Oct 2024 04:15:57 +0000
+Message-ID: <346277.rc1787095758@nixpkgs.nixlore.dev>
+In-Reply-To: <346277.patch.8bcce2b374cb@nixpkgs.nixlore.dev>
+References: <346277@nixpkgs.nixlore.dev> <346277.patch.8bcce2b374cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346321/commits/bc21d950cc722c24385dd3f8c754af6257c82546
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346277#discussion_r1787095758
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/termscp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ca/cargo-tauri/package.nix b/pkgs/by-name/ca/cargo-tauri/package.nix
+> @@ -4,39 +4,41 @@
+> [...]
+> -
+> -  cargoHash = "sha256-VXg/dAhwPTSrLwJm8HNzAi/sVF9RqgpHIF3PZe1LjSA=";
+> +  cargoLock = {
+> +    lockFile = ./Cargo.lock;
+> +    outputHashes = {
+> +      "schemars_derive-0.8.21" = "sha256-AmxBKZXm2Eb+w8/hLQWTol5f22uP8UqaIh+LVLbS20g=";
+> +    };
+> +  };
 
-diff --git a/pkgs/tools/networking/termscp/default.nix b/pkgs/tools/networking/termscp/default.nix
-index 1d5fbf4c341c..fedef1f3c691 100644
---- a/pkgs/tools/networking/termscp/default.nix
-+++ b/pkgs/tools/networking/termscp/default.nix
-@@ -14,16 +14,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "termscp";
--  version = "0.14.0";
-+  version = "0.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "veeso";
-     repo = "termscp";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-XK0bH5ru248tSlD3Sdxb07O6i335dfTFvxDzKdc/3GQ=";
-+    hash = "sha256-/WYhwt/GAULX/UY1GyqzauaMRlVuvAwwS0DNfYB7aD4=";
-   };
- 
--  cargoHash = "sha256-DzKxVqE0GMmpkxLH3raASgha9qGGs4kaUdSaviUwvdM=";
-+  cargoHash = "sha256-OqrJpVb9EF22OGP5SOIfEUg66+T96qcN3GH+fs72+7A=";
- 
-   nativeBuildInputs = [
-     pkg-config
+```suggestion
+cargoHash = "hash"
+```
+
+as this is not really needed as [`buildRustPackage` uses cargoLock to provide a hash](https://github.com/NixOS/nixpkgs/blob/5966581aa04be7eff830b9e1457d56dc70a0b798/pkgs/build-support/rust/build-rust-package/default.nix#L62-L79) instead to make it easier for your self use `cargohash`.

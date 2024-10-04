@@ -1,15 +1,37 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.dm-control: 1.0.22 -> 1.0.23
-Date: Fri, 04 Oct 2024 12:26:51 +0000
-Message-ID: <346405.merged.1728044811@nixpkgs.nixlore.dev>
-In-Reply-To: <346405@nixpkgs.nixlore.dev>
-References: <346405@nixpkgs.nixlore.dev>
+Subject: Update request: astro-language-server 2.14.2 -> 2.15.0
+Date: Fri, 04 Oct 2024 12:27:47 +0000
+Message-ID: <346420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346405
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346420
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 066ee14086ae885ae29d28f77f0382fd7fbef0f9.
+- Package name: astro-language-server
+- Latest released version: 2.15.0
+
+- Current version on the unstable channel: 2.14.2
+- Current version on the stable/release channel: N/A
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+@pyrox0
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/346420

@@ -1,48 +1,85 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.django-axes: init at 7.0.0
-Date: Fri, 04 Oct 2024 21:26:35 +0000
-Message-ID: <346522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.django-axes: init at 7.0.0
+Date: Fri, 04 Oct 2024 21:26:36 +0000
+Message-ID: <346522.patch.3927efcb1f7c@nixpkgs.nixlore.dev>
+In-Reply-To: <346522@nixpkgs.nixlore.dev>
+References: <346522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346522/commits/3927efcb1f7c956d4af076b7f3002881ed488b35
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jazzband/django-axes
-
-> Axes is a Django plugin for keeping track of suspicious login attempts for your Django based website and implementing simple brute-force attack blocking.
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/django-axes/default.nix    | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-axes/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346522
-base-commit: f0ce0e71c3a931131409c6d10943394da22cc88f
+diff --git a/pkgs/development/python-modules/django-axes/default.nix b/pkgs/development/python-modules/django-axes/default.nix
+new file mode 100644
+index 000000000000..b3c2f8cd6ac0
+--- /dev/null
++++ b/pkgs/development/python-modules/django-axes/default.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildPythonPackage,
++  setuptools-scm,
++  django,
++  django-ipware,
++  pytestCheckHook,
++  pytest-cov-stub,
++  pytest-django,
++}:
++
++buildPythonPackage rec {
++  pname = "django-axes";
++  version = "7.0.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "jazzband";
++    repo = "django-axes";
++    rev = version;
++    hash = "sha256-xcA5PN8gznY6BQwHXT42WcOLnIlUACRh33zOlsCpRHE=";
++  };
++
++  build-system = [ setuptools-scm ];
++
++  dependencies = [ django ];
++
++  nativeCheckInputs = [
++    django-ipware
++    pytestCheckHook
++    pytest-cov-stub
++    pytest-django
++  ];
++
++  env.DJANGO_SETTINGS_MODULE = "tests.settings";
++
++  pythonImportsCheck = [ "axes" ];
++
++  meta = {
++    description = "Keep track of failed login attempts in Django-powered sites";
++    homepage = "https://github.com/jazzband/django-axes";
++    maintainers = with lib.maintainers; [ sikmir ];
++    license = lib.licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9dcd98777484..f5ac469b9537 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3304,6 +3304,8 @@ self: super: with self; {
+ 
+   django-autocomplete-light = callPackage ../development/python-modules/django-autocomplete-light { };
+ 
++  django-axes = callPackage ../development/python-modules/django-axes { };
++
+   django-bootstrap3 = callPackage ../development/python-modules/django-bootstrap3 { };
+ 
+   django-bootstrap4 = callPackage ../development/python-modules/django-bootstrap4 { };

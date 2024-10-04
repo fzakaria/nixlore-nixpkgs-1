@@ -1,15 +1,16 @@
-From: "data-djinn" <data-djinn@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.fasthtml: 0.2.1; python312Packages.fastlite: 0.0.7; python312Packages.sqlite-minutils: init 3.36.0.post4-unstable-2024-07-22
-Date: Thu, 03 Oct 2024 01:52:28 +0000
-Message-ID: <331387.c2390340561@nixpkgs.nixlore.dev>
-In-Reply-To: <331387@nixpkgs.nixlore.dev>
-References: <331387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rss-bridge: Remove pkg patch, adapt nixos service
+Date: Fri, 04 Oct 2024 13:05:18 +0000
+Message-ID: <331295.c2393665210@nixpkgs.nixlore.dev>
+In-Reply-To: <331295@nixpkgs.nixlore.dev>
+References: <331295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331387#issuecomment-2390340561
-X-GitHub-Login: data-djinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331295#issuecomment-2393665210
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For anyone waiting on this package to be merged, please like the dependent [uvicorn PR ](https://github.com/NixOS/nixpkgs/pull/317304) so that it gets prioritized
+I've now adapted the module to explicitly expose FileCache.path as an option, and still allow about anything else in the config file. One compromise: No other config option except enabled_bridges (which is explicitly handled) allows to use lists (the ini format type restricts this). But that should be fine for now.
+It was tested with vastly varying config options with the help of nixos-shell, all seems fine.

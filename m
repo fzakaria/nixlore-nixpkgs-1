@@ -1,23 +1,20 @@
-From: "justanotherariel" <justanotherariel@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goldwarden: 0.3.3 -> 0.3.4
-Date: Fri, 04 Oct 2024 15:24:38 +0000
-Message-ID: <346378.rc1787883300@nixpkgs.nixlore.dev>
-In-Reply-To: <346378.rc1787877854@nixpkgs.nixlore.dev>
-References: <346378@nixpkgs.nixlore.dev> <346378.rc1787877854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-cli: 0.13.6 -> 0.13.7
+Date: Fri, 04 Oct 2024 15:25:07 +0000
+Message-ID: <346361.c2393956226@nixpkgs.nixlore.dev>
+In-Reply-To: <346361@nixpkgs.nixlore.dev>
+References: <346361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346378#discussion_r1787883300
-X-GitHub-Login: justanotherariel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346361#issuecomment-2393956226
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/goldwarden/package.nix b/pkgs/by-name/go/goldwarden/package.nix
-> @@ -92,7 +92,7 @@ buildGoModule rec {
->      description = "Feature-packed Bitwarden compatible desktop integration";
->      homepage = "https://github.com/quexten/goldwarden";
->      license = licenses.mit;
-> -    maintainers = with maintainers; [ arthsmn ];
-> +    maintainers = with maintainers; [ arthsmn justanotherariel];
+Result of `nixpkgs-review pr 346361` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Sorry, fixed!
+  2 packages built:
+
+- scli
+- signal-cli

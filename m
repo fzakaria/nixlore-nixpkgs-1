@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "PhDyellow" <PhDyellow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] go_1_21/buildGo121Module: remove
-Date: Fri, 04 Oct 2024 06:29:16 +0000
-Message-ID: <344622.merged.1728023356@nixpkgs.nixlore.dev>
-In-Reply-To: <344622@nixpkgs.nixlore.dev>
-References: <344622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rPackages: compile r-torch from source
+Date: Fri, 04 Oct 2024 06:41:58 +0000
+Message-ID: <344593.c2392938528@nixpkgs.nixlore.dev>
+In-Reply-To: <344593@nixpkgs.nixlore.dev>
+References: <344593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344622
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344593#issuecomment-2392938528
+X-GitHub-Login: PhDyellow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e9b0cdf3552fa153b338f485e1bb16218245dae.
+It does not run correctly, `r-torch` asks to download the binaries. I suspect `liblantern` is not being copied to the nix store, and maybe an environmental variable needs to be set to point to the compiled binaries.

@@ -1,15 +1,15 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.70.119 -> 1.70.123
-Date: Fri, 04 Oct 2024 02:13:43 +0000
-Message-ID: <346015.c2392656428@nixpkgs.nixlore.dev>
-In-Reply-To: <346015@nixpkgs.nixlore.dev>
-References: <346015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alexandria: init at 0.12
+Date: Fri, 04 Oct 2024 02:16:44 +0000
+Message-ID: <345926.c2392658663@nixpkgs.nixlore.dev>
+In-Reply-To: <345926@nixpkgs.nixlore.dev>
+References: <345926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346015#issuecomment-2392656428
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345926#issuecomment-2392658663
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM. No issues so far browsing with it.
+@ofborg build alexandria

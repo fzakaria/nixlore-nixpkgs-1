@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsForQt5.qcoro: 0.10.0 -> 0.11.0
-Date: Fri, 04 Oct 2024 16:06:09 +0000
-Message-ID: <346461.patch.7153c0975acb@nixpkgs.nixlore.dev>
-In-Reply-To: <346461@nixpkgs.nixlore.dev>
-References: <346461@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: monado
+Date: Fri, 04 Oct 2024 16:07:29 +0000
+Message-ID: <346273.c2394030887@nixpkgs.nixlore.dev>
+In-Reply-To: <346273@nixpkgs.nixlore.dev>
+References: <346273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346461/commits/7153c0975acb31ba2d01f2b660259a498aeb2bc4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346273#issuecomment-2394030887
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qcoro/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/qcoro/default.nix b/pkgs/development/libraries/qcoro/default.nix
-index e178dd5240d6..877292493dba 100644
---- a/pkgs/development/libraries/qcoro/default.nix
-+++ b/pkgs/development/libraries/qcoro/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "qcoro";
--  version = "0.10.0";
-+  version = "0.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "danvratil";
-     repo = "qcoro";
-     rev = "v${version}";
--    sha256 = "sha256-C4k5ClsMwzxURAQBGV5WBwlRr5N0SvUMJobZ+ROT0EY=";
-+    sha256 = "sha256-teRuWtNR8r/MHZhqphazr7Jmn43qsHGv9eXOGrhSND0=";
-   };
- 
-   outputs = [ "out" "dev" ];
+I can't seem to reproduce this on nixos-unstable (27e30d177e57d912d614c88c622dcfdb2e6e6515) or master (b7d2c8036eae9921ee38db32a4f7b5f46ee60508). Did you configure any overlays on your system?

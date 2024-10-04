@@ -1,47 +1,48 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/30] guile-avahi: refactor
-Date: Fri, 04 Oct 2024 16:38:16 +0000
-Message-ID: <346464.patch.2f3727491362@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/30] guile-cairo: refactor
+Date: Fri, 04 Oct 2024 16:38:17 +0000
+Message-ID: <346464.patch.cb6dec17df5e@nixpkgs.nixlore.dev>
 In-Reply-To: <346464@nixpkgs.nixlore.dev>
 References: <346464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346464/commits/2f372749136202999446fc4fadab370aa8ba144d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346464/commits/cb6dec17df5e8e969f064e193a4c31b9238d6b36
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- finalAttrs
-- hammer
+- nixfmt-rfc-style
 - fetchFromSavannah
+- finalAttrs
+- strictDeps
+  - plus fixups - guile at nativeBuildInputs
+- get rid of nested with at meta
 ---
- pkgs/by-name/gu/guile-avahi/package.nix | 64 +++++++++++++++----------
- 1 file changed, 39 insertions(+), 25 deletions(-)
+ pkgs/by-name/gu/guile-cairo/package.nix | 49 +++++++++++++++----------
+ 1 file changed, 30 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/by-name/gu/guile-avahi/package.nix b/pkgs/by-name/gu/guile-avahi/package.nix
-index 3a8c9be42998..77faa6c80580 100644
---- a/pkgs/by-name/gu/guile-avahi/package.nix
-+++ b/pkgs/by-name/gu/guile-avahi/package.nix
-@@ -1,41 +1,55 @@
--{ stdenv
--, lib
--, fetchgit
--, avahi
--, gmp
--, buildPackages
--, autoreconfHook
--, pkg-config
--, texinfo
+diff --git a/pkgs/by-name/gu/guile-cairo/package.nix b/pkgs/by-name/gu/guile-cairo/package.nix
+index 3ed308de46b1..181a984906a8 100644
+--- a/pkgs/by-name/gu/guile-cairo/package.nix
++++ b/pkgs/by-name/gu/guile-cairo/package.nix
+@@ -1,37 +1,48 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, cairo
+-, expat
 -, guile
+-, guile-lib
+-, pkg-config
 +{
 +  lib,
 +  autoreconfHook,
-+  avahi,
-+  buildPackages,
++  cairo,
++  expat,
 +  fetchFromSavannah,
-+  gmp,
 +  guile,
++  guile-lib,
 +  pkg-config,
 +  stdenv,
 +  texinfo,
@@ -49,58 +50,56 @@ index 3a8c9be42998..77faa6c80580 100644
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "guile-avahi";
-   version = "0.4.1";
+   pname = "guile-cairo";
+   version = "1.11.2";
  
--  src = fetchgit {
--    url = "git://git.sv.gnu.org/guile-avahi.git";
--    rev = "v${version}";
+-  src = fetchurl {
+-    url = "mirror://savannah/${pname}/${pname}-${version}.tar.gz";
+-    hash = "sha256-YjLU3Cxb2dMxE5s7AfQ0PD4fucp4mDYaaZIGcwlBoHs=";
 +  src = fetchFromSavannah {
-+    repo = "guile-avahi";
++    repo = "guile-cairo";
 +    rev = "v${finalAttrs.version}";
-     hash = "sha256-Yr+OiqaGv6DgsjxSoc4sAjy4OO/D+Q50vdSTPEeIrV8=";
++    hash = "sha256-fPK5sMHnqmj/2BcY16uy7IUO/aSsWVwnSplZowCEdZA=";
    };
  
--  strictDeps = true;
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
--  nativeBuildInputs = [ autoreconfHook guile pkg-config texinfo ];
-+
-+  nativeBuildInputs = [
+   nativeBuildInputs = [
 +    autoreconfHook
 +    guile
-+    pkg-config
+     pkg-config
 +    texinfo
-+  ];
+   ];
 +
-   buildInputs = [ guile ];
--  propagatedBuildInputs = [ avahi gmp ];
+   buildInputs = [
+     cairo
+     expat
+     guile
+   ];
  
--  doCheck = true;
-+  propagatedBuildInputs = [
-+    avahi
-+    gmp
-+  ];
++  nativeCheckInputs = [ guile-lib ];
 +
-   makeFlags = [ "GUILE_AUTO_COMPILE=0" ];
++  doCheck = true; # Cannot find unit-test module from guile-lib
 +
-   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-Wno-unused-function";
+   enableParallelBuilding = true;
+ 
+-  doCheck = false; # Cannot find unit-test module from guile-lib
+-  nativeCheckInputs = [ guile-lib ];
++  strictDeps = true;
  
 -  meta = with lib; {
--    description = "Bindings to Avahi for GNU Guile";
-+  strictDeps = true;
-+
-+  doCheck = true;
-+
 +  meta = {
-     homepage = "https://www.nongnu.org/guile-avahi/";
--    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ foo-dogsquared ];
+     homepage = "https://www.nongnu.org/guile-cairo/";
+     description = "Cairo bindings for GNU Guile";
+     longDescription = ''
+@@ -43,8 +54,8 @@ stdenv.mkDerivation rec {
+       maintained graphics library with all of the benefits of Scheme: memory
+       management, exceptions, macros, and a dynamic programming environment.
+     '';
+-    license = licenses.lgpl3Plus;
+-    maintainers = with maintainers; [ vyp ];
 -    platforms = guile.meta.platforms;
-+    description = "Bindings to Avahi for GNU Guile";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ foo-dogsquared ];
++    license = lib.licenses.lgpl3Plus;
++    maintainers = with lib.maintainers; [ vyp ];
 +    inherit (guile.meta) platforms;
    };
 -}
--
 +})

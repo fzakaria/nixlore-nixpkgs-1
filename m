@@ -1,15 +1,39 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] latexminted: 0.1.0 -> 0.2.0
-Date: Fri, 04 Oct 2024 13:44:50 +0000
-Message-ID: <346199.merged.1728049490@nixpkgs.nixlore.dev>
-In-Reply-To: <346199@nixpkgs.nixlore.dev>
-References: <346199@nixpkgs.nixlore.dev>
+Subject: Build failure: squeekboard (with cross compilation)
+Date: Fri, 04 Oct 2024 13:47:36 +0000
+Message-ID: <346432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346199
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346432
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e3a93cb00e9eaec381c2291e4b7b498afc1891f.
+### Steps To Reproduce
+
+Steps to reproduce the behavior:
+1. build `pkgsCross.armv7l-hf-multiplatform.squeekboard`
+2. see an error
+
+### Build log
+
+https://gist.github.com/chayleaf/f4e679a225130c3241ccedca6576235a
+
+### Additional context
+
+Not building squeekboard-test-layout when cross compiling may be enough?
+
+### Notify maintainers
+
+@Artturin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/346432

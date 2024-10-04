@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python312Packages.boto{core,3}: 1.34.131 -> 1.35.30, awscli: 1.33.13 -> 1.34.30
-Date: Fri, 04 Oct 2024 22:01:02 +0000
-Message-ID: <345657.rc1788374241@nixpkgs.nixlore.dev>
-In-Reply-To: <345657.patch.8a4f00414d49@nixpkgs.nixlore.dev>
-References: <345657@nixpkgs.nixlore.dev> <345657.patch.8a4f00414d49@nixpkgs.nixlore.dev>
+Date: Fri, 04 Oct 2024 22:15:48 +0000
+Message-ID: <345657.rc1788381522@nixpkgs.nixlore.dev>
+In-Reply-To: <345657.rc1788374241@nixpkgs.nixlore.dev>
+References: <345657@nixpkgs.nixlore.dev> <345657.rc1788374241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345657#discussion_r1788374241
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345657#discussion_r1788381522
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > -  pythonRelaxDeps = [ "urllib3" ];
 > +  # pythonRelaxDeps = [ "urllib3" ];
 
-What's up with this line?
+It works without it. I forgot to remove it.
+Now it's done.

@@ -1,27 +1,19 @@
-From: "Sail0rd" <Sail0rd@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kconf: refactor
-Date: Fri, 04 Oct 2024 15:33:19 +0000
-Message-ID: <345495.rc1787894152@nixpkgs.nixlore.dev>
-In-Reply-To: <345495.rc1786563895@nixpkgs.nixlore.dev>
-References: <345495@nixpkgs.nixlore.dev> <345495.rc1786563895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.chromadb: 0.5.7 -> 0.5.11
+Date: Fri, 04 Oct 2024 15:59:15 +0000
+Message-ID: <345372.r2348412453@nixpkgs.nixlore.dev>
+In-Reply-To: <345372@nixpkgs.nixlore.dev>
+References: <345372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345495#discussion_r1787894152
-X-GitHub-Login: Sail0rd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345372#pullrequestreview-2348412453
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kc/kconf/package.nix b/pkgs/by-name/kc/kconf/package.nix
-> @@ -14,14 +17,25 @@ buildGoModule rec {
-> [...]
-> +    "-s"
-> +    "-w"
-> +    "-X github.com/particledecay/kconf/build.Version=${version}"
->    ];
->  
-> +  nativeBuildInputs = [ installShellFiles ];
-> +
-> +  postInstall = ''
+Approved.
 
-nevermind I read the doc 😄 thanks for the tip !
+LGTM
+
+Reviewed-by: sarahec <sarahec@users.noreply.github.com>

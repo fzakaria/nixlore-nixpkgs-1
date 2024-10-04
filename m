@@ -1,29 +1,29 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Alternate more flexible code owners mechanism, soon to avoid mass pings
-Date: Fri, 04 Oct 2024 22:57:28 +0000
-Message-ID: <336261.rc1788399917@nixpkgs.nixlore.dev>
-In-Reply-To: <336261.rc1788393659@nixpkgs.nixlore.dev>
-References: <336261@nixpkgs.nixlore.dev> <336261.rc1788393659@nixpkgs.nixlore.dev>
+Date: Fri, 04 Oct 2024 23:00:01 +0000
+Message-ID: <336261.rc1788400745@nixpkgs.nixlore.dev>
+In-Reply-To: <336261.rc1788209303@nixpkgs.nixlore.dev>
+References: <336261@nixpkgs.nixlore.dev> <336261.rc1788209303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336261#discussion_r1788399917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336261#discussion_r1788400745
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/request-reviews/request-reviews.sh b/ci/request-reviews/request-reviews.sh
-> @@ -0,0 +1,76 @@
+> diff --git a/ci/request-reviews/verify-base-branch.sh b/ci/request-reviews/verify-base-branch.sh
+> @@ -0,0 +1,96 @@
 > [...]
-> +baseRepo=$1
-> +prNumber=$2
-> +ownersFile=$3
-> +
-> +log "Fetching PR info"
-> +prInfo=$(gh api \
-> +  -H "Accept: application/vnd.github+json" \
-> +  -H "X-GitHub-Api-Version: 2022-11-28" \
+> +        log "Make sure you know the right base branch for your changes: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions, then:"
+> +        log "- If the changes should go to the $testBranch branch instead, change the base branch accordingly:"
+> +        log "  https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request"
+> +        log "- If the changes should go to the $baseBranch branch, rebase your PR onto merge base with the $testBranch branch:"
+> +        log "  git rebase --onto $prMergeBase $testMergeBase && git push --force-with-lease"
+> +        log -en "\e[0m"
+> +        exit 1
+> +    fi
 
-This is how the API calls are shown in the docs (e.g. [here](https://docs.github.com/en/rest/pulls/pulls?apiVersion=2022-11-28#get-a-pull-request)). I guess this might be intentional, because if a new version is introduced, keeping the version for each call allows you to use the new version without having to update all of them at once.
+There's actually some helpful reusable actions to help with this, and I've used this before [here](https://github.com/NixOS/nixfmt/blob/d0c0cda4fe6b7ae2b9aa37f3ee15e6412573eb01/.github/workflows/main.yml#L39-L94) ([in action](https://github.com/NixOS/nixfmt/pull/254#issuecomment-2356858761)).
 
-I don't think it's worth abstracting this either way though, since there's [less than three](https://en.wikipedia.org/wiki/Rule_of_three_(computer_programming)).
+But yeah agreed, I think it's fine to just not worry about the double comment for now. We can revisit if it becomes a problem.

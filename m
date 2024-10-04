@@ -1,49 +1,15 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] awsebcli: nixfmt-rfc-style
-Date: Fri, 04 Oct 2024 21:20:32 +0000
-Message-ID: <346521.patch.017f0a4ddbc1@nixpkgs.nixlore.dev>
-In-Reply-To: <346521@nixpkgs.nixlore.dev>
-References: <346521@nixpkgs.nixlore.dev>
+Subject: Re: chawan: `mancha -k` doesn't find results
+Date: Fri, 04 Oct 2024 21:20:40 +0000
+Message-ID: <346082.c2394687213@nixpkgs.nixlore.dev>
+In-Reply-To: <346082@nixpkgs.nixlore.dev>
+References: <346082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346521/commits/017f0a4ddbc141dc4fc8f00471d445635f9a029d
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346082#issuecomment-2394687213
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aw/awsebcli/package.nix | 21 ++++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/by-name/aw/awsebcli/package.nix b/pkgs/by-name/aw/awsebcli/package.nix
-index d4b1bb1b7727..21a20ad7dd16 100644
---- a/pkgs/by-name/aw/awsebcli/package.nix
-+++ b/pkgs/by-name/aw/awsebcli/package.nix
-@@ -1,12 +1,19 @@
--{ lib, python3, fetchFromGitHub, git }:
-+{
-+  lib,
-+  python3,
-+  fetchFromGitHub,
-+  git,
-+}:
- 
- let
--  changeVersion = overrideFunc: version: hash: overrideFunc (oldAttrs: rec {
--    inherit version;
--    src = oldAttrs.src.override {
--      inherit version hash;
--    };
--  });
-+  changeVersion =
-+    overrideFunc: version: hash:
-+    overrideFunc (oldAttrs: rec {
-+      inherit version;
-+      src = oldAttrs.src.override {
-+        inherit version hash;
-+      };
-+    });
- 
-   localPython = python3.override {
-     self = localPython;
+If I recall correctly it's patched to use mandoc because of a particular flag mancha requires.

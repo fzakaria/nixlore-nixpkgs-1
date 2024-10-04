@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Sail0rd" <Sail0rd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: migrate packages maintained by ivankovnatsky to by-name
-Date: Fri, 04 Oct 2024 16:36:01 +0000
-Message-ID: <345512.r2348484265@nixpkgs.nixlore.dev>
-In-Reply-To: <345512@nixpkgs.nixlore.dev>
-References: <345512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kconf: refactor
+Date: Fri, 04 Oct 2024 16:43:28 +0000
+Message-ID: <345495.c2394094153@nixpkgs.nixlore.dev>
+In-Reply-To: <345495@nixpkgs.nixlore.dev>
+References: <345495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345512#pullrequestreview-2348484265
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345495#issuecomment-2394094153
+X-GitHub-Login: Sail0rd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+turns out I had to format it using `nixfmt-rfc-style` not `nixfmt` :/

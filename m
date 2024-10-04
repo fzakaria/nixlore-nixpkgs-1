@@ -1,42 +1,321 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShaddyDC" <ShaddyDC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] auth0-cli: 1.5.0 -> 1.5.1
-Date: Fri, 04 Oct 2024 13:30:17 +0000
-Message-ID: <346431.patch.bfda1f989942@nixpkgs.nixlore.dev>
-In-Reply-To: <346431@nixpkgs.nixlore.dev>
-References: <346431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.alembic: 1.13.1 -> 1.13.3
+Date: Fri, 04 Oct 2024 13:31:53 +0000
+Message-ID: <346409.c2393717868@nixpkgs.nixlore.dev>
+In-Reply-To: <346409@nixpkgs.nixlore.dev>
+References: <346409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346431/commits/bfda1f989942346a9dd7bb6f70768e314b5a04c2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346409#issuecomment-2393717868
+X-GitHub-Login: ShaddyDC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/auth0-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 346409` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/admin/auth0-cli/default.nix b/pkgs/tools/admin/auth0-cli/default.nix
-index 978f37abf699..5d867b598596 100644
---- a/pkgs/tools/admin/auth0-cli/default.nix
-+++ b/pkgs/tools/admin/auth0-cli/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "auth0-cli";
--  version = "1.5.0";
-+  version = "1.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "auth0";
-     repo = "auth0-cli";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-x53mS/nLRuxwDzYSwTtS+35OoDkO9ULTrdV7N43IQ/I=";
-+    hash = "sha256-Wesnn52euV2z6nx6wSDho4R6Hu0dMKwGNvNT3MVxIg4=";
-   };
- 
--  vendorHash = "sha256-p739VSwemwEh5siP9qChNQY76NHp7MsG3xAiBPZSvcs=";
-+  vendorHash = "sha256-v8bBxyLysuiZ0ZheDt5juxaUGzL0PYLGTF5EymHzTOI=";
- 
-   ldflags = [
-     "-s"
+  21 packages marked as broken and skipped:
+
+- apache-airflow
+- apache-airflow.dist
+- fabs
+- fabs.dist
+- fabs.man
+- python311Packages.dataset
+- python311Packages.dataset.dist
+- python311Packages.llama-index
+- python311Packages.llama-index-readers-file
+- python311Packages.llama-index-readers-file.dist
+- python311Packages.llama-index-readers-s3
+- python311Packages.llama-index-readers-s3.dist
+- python311Packages.llama-index.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+- python311Packages.subunit2sql
+- python311Packages.subunit2sql.dist
+- python312Packages.dataset
+- python312Packages.dataset.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+
+  1 package failed to build:
+
+- powerdns-admin
+
+  275 packages built:
+
+- aider-chat
+- aider-chat.dist
+- buildbot (buildbotPackages.buildbot)
+- buildbot-full (buildbotPackages.buildbot-full)
+- buildbot-ui (buildbotPackages.buildbot-ui)
+- buildbot.dist (buildbotPackages.buildbot.dist)
+- cum
+- cum.dist
+- databricks-sql-cli
+- databricks-sql-cli.dist
+- dbx
+- dbx.dist
+- fittrackee
+- fittrackee.dist
+- irrd
+- irrd.dist
+- mailman
+- mailman-hyperkitty
+- mailman-hyperkitty.dist
+- mailman.dist
+- mealie
+- mealie.dist
+- mlflow-server
+- mlflow-server.dist
+- open-webui
+- open-webui.dist
+- pgadmin4
+- pgadmin4-desktopmode
+- pgadmin4-desktopmode.dist
+- pgadmin4.dist
+- python311Packages.alembic
+- python311Packages.alembic.dist
+- python311Packages.automx2
+- python311Packages.automx2.dist
+- python311Packages.batchspawner
+- python311Packages.batchspawner.dist
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+- python311Packages.cltk
+- python311Packages.cltk.dist
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.databricks-sql-connector
+- python311Packages.databricks-sql-connector.dist
+- python311Packages.dockerspawner
+- python311Packages.dockerspawner.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.flask-admin
+- python311Packages.flask-admin.dist
+- python311Packages.flask-dramatiq
+- python311Packages.flask-dramatiq.dist
+- python311Packages.flask-migrate
+- python311Packages.flask-migrate.dist
+- python311Packages.folium
+- python311Packages.folium.dist
+- python311Packages.geoalchemy2
+- python311Packages.geoalchemy2.dist
+- python311Packages.geodatasets
+- python311Packages.geodatasets.dist
+- python311Packages.geopandas
+- python311Packages.geopandas.dist
+- python311Packages.geoparquet
+- python311Packages.geoparquet.dist
+- python311Packages.inequality
+- python311Packages.inequality.dist
+- python311Packages.jupyterhub
+- python311Packages.jupyterhub-ldapauthenticator
+- python311Packages.jupyterhub-ldapauthenticator.dist
+- python311Packages.jupyterhub-systemdspawner
+- python311Packages.jupyterhub-systemdspawner.dist
+- python311Packages.jupyterhub-tmpauthenticator
+- python311Packages.jupyterhub-tmpauthenticator.dist
+- python311Packages.jupyterhub.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.libpysal
+- python311Packages.libpysal.dist
+- python311Packages.llama-index-agent-openai
+- python311Packages.llama-index-agent-openai.dist
+- python311Packages.llama-index-cli
+- python311Packages.llama-index-cli.dist
+- python311Packages.llama-index-core
+- python311Packages.llama-index-core.dist
+- python311Packages.llama-index-embeddings-gemini
+- python311Packages.llama-index-embeddings-gemini.dist
+- python311Packages.llama-index-embeddings-google
+- python311Packages.llama-index-embeddings-google.dist
+- python311Packages.llama-index-embeddings-huggingface
+- python311Packages.llama-index-embeddings-huggingface.dist
+- python311Packages.llama-index-embeddings-ollama
+- python311Packages.llama-index-embeddings-ollama.dist
+- python311Packages.llama-index-embeddings-openai
+- python311Packages.llama-index-embeddings-openai.dist
+- python311Packages.llama-index-graph-stores-nebula
+- python311Packages.llama-index-graph-stores-nebula.dist
+- python311Packages.llama-index-graph-stores-neo4j
+- python311Packages.llama-index-graph-stores-neo4j.dist
+- python311Packages.llama-index-graph-stores-neptune
+- python311Packages.llama-index-graph-stores-neptune.dist
+- python311Packages.llama-index-indices-managed-llama-cloud
+- python311Packages.llama-index-indices-managed-llama-cloud.dist
+- python311Packages.llama-index-legacy
+- python311Packages.llama-index-legacy.dist
+- python311Packages.llama-index-llms-ollama
+- python311Packages.llama-index-llms-ollama.dist
+- python311Packages.llama-index-llms-openai
+- python311Packages.llama-index-llms-openai-like
+- python311Packages.llama-index-llms-openai-like.dist
+- python311Packages.llama-index-llms-openai.dist
+- python311Packages.llama-index-multi-modal-llms-openai
+- python311Packages.llama-index-multi-modal-llms-openai.dist
+- python311Packages.llama-index-program-openai
+- python311Packages.llama-index-program-openai.dist
+- python311Packages.llama-index-question-gen-openai
+- python311Packages.llama-index-question-gen-openai.dist
+- python311Packages.llama-index-readers-database
+- python311Packages.llama-index-readers-database.dist
+- python311Packages.llama-index-readers-json
+- python311Packages.llama-index-readers-json.dist
+- python311Packages.llama-index-readers-llama-parse
+- python311Packages.llama-index-readers-llama-parse.dist
+- python311Packages.llama-index-readers-twitter
+- python311Packages.llama-index-readers-twitter.dist
+- python311Packages.llama-index-readers-txtai
+- python311Packages.llama-index-readers-txtai.dist
+- python311Packages.llama-index-readers-weather
+- python311Packages.llama-index-readers-weather.dist
+- python311Packages.llama-index-vector-stores-chroma
+- python311Packages.llama-index-vector-stores-chroma.dist
+- python311Packages.llama-index-vector-stores-google
+- python311Packages.llama-index-vector-stores-google.dist
+- python311Packages.llama-index-vector-stores-postgres
+- python311Packages.llama-index-vector-stores-postgres.dist
+- python311Packages.llama-index-vector-stores-qdrant
+- python311Packages.llama-index-vector-stores-qdrant.dist
+- python311Packages.llama-parse
+- python311Packages.llama-parse.dist
+- python311Packages.mapclassify
+- python311Packages.mapclassify.dist
+- python311Packages.mlflow
+- python311Packages.mlflow.dist
+- python311Packages.mmcv
+- python311Packages.mmcv.dist
+- python311Packages.mmengine
+- python311Packages.mmengine.dist
+- python311Packages.momepy
+- python311Packages.momepy.dist
+- python311Packages.oauthenticator
+- python311Packages.oauthenticator.dist
+- python311Packages.optuna
+- python311Packages.optuna.dist
+- python311Packages.oslo-db
+- python311Packages.oslo-db.dist
+- python311Packages.osmnx
+- python311Packages.osmnx.dist
+- python311Packages.plotnine
+- python311Packages.plotnine.dist
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+- python311Packages.pyannote-pipeline
+- python311Packages.pyannote-pipeline.dist
+- python311Packages.reflex
+- python311Packages.reflex.dist
+- python311Packages.shimmy
+- python311Packages.shimmy.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python311Packages.spacy
+- python311Packages.spacy-loggers
+- python311Packages.spacy-loggers.dist
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- python311Packages.wandb
+- python311Packages.wandb.dist
+- python311Packages.wktutils
+- python311Packages.wktutils.dist
+- python312Packages.alembic
+- python312Packages.alembic.dist
+- python312Packages.automx2
+- python312Packages.automx2.dist
+- python312Packages.batchspawner
+- python312Packages.batchspawner.dist
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.databricks-sql-connector
+- python312Packages.databricks-sql-connector.dist
+- python312Packages.dockerspawner
+- python312Packages.dockerspawner.dist
+- python312Packages.flask-admin
+- python312Packages.flask-admin.dist
+- python312Packages.flask-dramatiq
+- python312Packages.flask-dramatiq.dist
+- python312Packages.flask-migrate
+- python312Packages.flask-migrate.dist
+- python312Packages.folium
+- python312Packages.folium.dist
+- python312Packages.geoalchemy2
+- python312Packages.geoalchemy2.dist
+- python312Packages.geodatasets
+- python312Packages.geodatasets.dist
+- python312Packages.geopandas
+- python312Packages.geopandas.dist
+- python312Packages.geoparquet
+- python312Packages.geoparquet.dist
+- python312Packages.inequality
+- python312Packages.inequality.dist
+- python312Packages.jupyterhub
+- python312Packages.jupyterhub-ldapauthenticator
+- python312Packages.jupyterhub-ldapauthenticator.dist
+- python312Packages.jupyterhub-systemdspawner
+- python312Packages.jupyterhub-systemdspawner.dist
+- python312Packages.jupyterhub-tmpauthenticator
+- python312Packages.jupyterhub-tmpauthenticator.dist
+- python312Packages.jupyterhub.dist
+- python312Packages.libpysal
+- python312Packages.libpysal.dist
+- python312Packages.mapclassify
+- python312Packages.mapclassify.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.momepy
+- python312Packages.momepy.dist
+- python312Packages.oauthenticator
+- python312Packages.oauthenticator.dist
+- python312Packages.optuna
+- python312Packages.optuna.dist
+- python312Packages.osmnx
+- python312Packages.osmnx.dist
+- python312Packages.plotnine
+- python312Packages.plotnine.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.pyannote-pipeline
+- python312Packages.pyannote-pipeline.dist
+- python312Packages.reflex
+- python312Packages.reflex.dist
+- python312Packages.wktutils
+- python312Packages.wktutils.dist
+- sourcehut.buildsrht
+- sourcehut.buildsrht.dist
+- sourcehut.coresrht
+- sourcehut.coresrht.dist
+- sourcehut.gitsrht
+- sourcehut.gitsrht.dist
+- sourcehut.hgsrht
+- sourcehut.hgsrht.dist
+- sourcehut.hubsrht
+- sourcehut.hubsrht.dist
+- sourcehut.listssrht
+- sourcehut.listssrht.dist
+- sourcehut.mansrht
+- sourcehut.mansrht.dist
+- sourcehut.metasrht
+- sourcehut.metasrht.dist
+- sourcehut.pastesrht
+- sourcehut.pastesrht.dist
+- sourcehut.todosrht
+- sourcehut.todosrht.dist
+- vimPlugins.aider-nvim
+- vwsfriend
+- vwsfriend.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist

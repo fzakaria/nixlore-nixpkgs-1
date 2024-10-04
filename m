@@ -1,19 +1,22 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "siddharth-narayan" <siddharth-narayan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Overlays have incorrect `stdenv.hostPlatform` starting in NixOS 24.05
-Date: Thu, 03 Oct 2024 21:41:42 +0000
-Message-ID: <325318.c2392390013@nixpkgs.nixlore.dev>
+Date: Fri, 04 Oct 2024 01:46:28 +0000
+Message-ID: <325318.c2392633607@nixpkgs.nixlore.dev>
 In-Reply-To: <325318@nixpkgs.nixlore.dev>
 References: <325318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325318#issuecomment-2392390013
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325318#issuecomment-2392633607
+X-GitHub-Login: siddharth-narayan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-stub-ld on an x86_64 system builds a stub loader for i686 as well. That means it depends on the i686 versions of stdenv, as well as unixtools.xxd. If you use an overlay that alters those in such a way that they don't work on i686, then failure is expected.
-
-Rather than packages being built for the "wrong" system, they're being built for multiple systems, and the i686 case is failing, I believe.
-
-To verify, you can try setting `environment.ldso32 = null;`. That will lose you the 32bit stub, but also avoid building any i686 versions of packages as a result of stub-ld. Take note, however, that stub-ld isn't the only thing in nixos that will depend on i686 packages. Steam, other FHS packages, and wine, I think, do so as well.
+In my case the package that's being built as i686 is ibm-sw-tpm2 (alongside many other packages). To me it seems like that isn't a package that should be built because of stub-ld, unless it rebuilds _almost every_ package? On my current system, ibm-sw-tpm2 is indeed using x86_64 (and doesn't have any i686 derivations), and I'm on unstable. The only meaningful thing that changed was adding 
+```nix
+  nixpkgs.config.packageOverrides = pkgs: rec {
+	# This openssl only has x86_64? It shouldn't matter, right?
+    openssl = inputs.openssl-quantum.packages.x86_64-linux.default;
+  };
+```
+I used git bisect with the reproduction steps above, instead of attempting to build my own system and every package in it, because that would take forever, so it's possible my issue is different from this one. Also, ```environment.ldso32 = null;``` is set by default

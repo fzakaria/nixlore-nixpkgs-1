@@ -1,19 +1,23 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maputnik: init at 2.1.1
-Date: Fri, 04 Oct 2024 07:52:24 +0000
-Message-ID: <340160.c2393064922@nixpkgs.nixlore.dev>
-In-Reply-To: <340160@nixpkgs.nixlore.dev>
-References: <340160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] SDL2: 2.30.6 -> 2.30.9
+Date: Fri, 04 Oct 2024 11:33:47 +0000
+Message-ID: <340077.rc1787582697@nixpkgs.nixlore.dev>
+In-Reply-To: <340077.rc1784575484@nixpkgs.nixlore.dev>
+References: <340077@nixpkgs.nixlore.dev> <340077.rc1784575484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340160#issuecomment-2393064922
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340077#discussion_r1787582697
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 340160` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/sd/SDL2/package.nix b/pkgs/by-name/sd/SDL2/package.nix
+> @@ -166,7 +166,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      ++ lib.optional stdenv.hostPlatform.isWindows "--disable-video-opengles"
+>      ++ lib.optional stdenv.hostPlatform.isDarwin "--disable-sdltest";
+>  
+> -  dontDisableStatic = if withStatic then 1 else 0;
+> +  dontDisableStatic = withStatic;
 
-  1 package built:
-
-- maputnik
+This parameter defines which files will be removed  in `postInstall`.

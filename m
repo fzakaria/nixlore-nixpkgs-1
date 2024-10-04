@@ -1,15 +1,32 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "jwillikers" <jwillikers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chezmoi: 2.52.2 -> 2.52.3
-Date: Fri, 04 Oct 2024 12:01:47 +0000
-Message-ID: <346124.c2393546026@nixpkgs.nixlore.dev>
-In-Reply-To: <346124@nixpkgs.nixlore.dev>
-References: <346124@nixpkgs.nixlore.dev>
+Subject: Package request: wchisp
+Date: Fri, 04 Oct 2024 12:04:03 +0000
+Message-ID: <346417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346124#issuecomment-2393546026
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346417
+X-GitHub-Login: jwillikers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+**Project description**
+
+[wchisp](https://ch32-rs.github.io/wchisp/) is command-line implementation of WCHISPTool, for flashing ch32 MCUs.
+
+**Metadata**
+
+* homepage URL: https://ch32-rs.github.io/wchisp/
+* source URL: https://github.com/ch32-rs/wchisp
+* license: gpl2Only
+* platforms: unix, linux, darwin, windows
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/346417

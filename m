@@ -1,46 +1,103 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/30] Rework guile packages
-Date: Fri, 04 Oct 2024 16:38:13 +0000
-Message-ID: <346464@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/30] g-wrap: rework
+Date: Fri, 04 Oct 2024 16:38:14 +0000
+Message-ID: <346464.patch.d3a421aceec0@nixpkgs.nixlore.dev>
+In-Reply-To: <346464@nixpkgs.nixlore.dev>
+References: <346464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346464/commits/d3a421aceec0da593f39e7b24943a99617f034c3
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- finalAttrs
+- glibSupport
+- strictDeps
+  - and consequent fixups
 ---
+ pkgs/by-name/g-/g-wrap/package.nix | 56 +++++++++++++++++++++---------
+ 1 file changed, 39 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346464
-base-commit: b0d941edb4ceb521b310a08645de08b4c95142f0
+diff --git a/pkgs/by-name/g-/g-wrap/package.nix b/pkgs/by-name/g-/g-wrap/package.nix
+index 83028d8fb2e2..a14c4bb45b45 100644
+--- a/pkgs/by-name/g-/g-wrap/package.nix
++++ b/pkgs/by-name/g-/g-wrap/package.nix
+@@ -1,19 +1,39 @@
+-{ fetchurl, lib, stdenv, guile, guile-lib, libffi, pkg-config, glib }:
+-
+-stdenv.mkDerivation rec {
++{
++  lib,
++  fetchurl,
++  glib,
++  guile,
++  guile-lib,
++  libffi,
++  pkg-config,
++  stdenv,
++  # Boolean flags
++  glibSupport ? lib.meta.availableOn stdenv.hostPlatform glib,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
+   pname = "g-wrap";
+   version = "1.9.15";
+ 
+   src = fetchurl {
+-    url = "mirror://savannah/${pname}/${pname}-${version}.tar.gz";
+-    sha256 = "0ak0bha37dfpj9kmyw1r8fj8nva639aw5xr66wr5gd3l1rqf5xhg";
++    url = "mirror://savannah/g-wrap/g-wrap-${finalAttrs.version}.tar.gz";
++    hash = "sha256-D/bicA50tFcyNyb3wlUaRm2LpEM5cF9nkte1MxRcYCo=";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config ];
+-
+-  # Note: Glib support is optional, but it's quite useful (e.g., it's used by
+-  # Guile-GNOME).
+-  buildInputs = [ guile glib guile-lib ];
++  nativeBuildInputs =
++    [
++      guile
++      pkg-config
++    ];
++
++  buildInputs =
++    [
++      guile
++      guile-lib
++    ]
++    # Note: Glib support is optional, but it's quite useful (e.g., it's used by
++    # Guile-GNOME).
++    ++ lib.optionals glibSupport [ glib ];
+ 
+   propagatedBuildInputs = [ libffi ];
+ 
+@@ -21,17 +41,19 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = true;
+ 
+-  meta = with lib; {
++  strictDeps = true;
++
++  meta = {
++    homepage = "https://www.nongnu.org/g-wrap/";
+     description = "Wrapper generator for Guile";
+-    mainProgram = "g-wrap-config";
+     longDescription = ''
+       G-Wrap is a tool (and Guile library) for generating function wrappers for
+       inter-language calls.  It currently only supports generating Guile
+       wrappers for C functions.
+     '';
+-    homepage = "https://www.nongnu.org/g-wrap/";
+-    license = licenses.lgpl2Plus;
+-    maintainers = with maintainers; [ vyp ];
+-    platforms = platforms.linux;
++    license = lib.licenses.lgpl2Plus;
++    mainProgram = "g-wrap-config";
++    maintainers = with lib.maintainers; [ vyp ];
++    platforms = lib.platforms.linux;
+   };
+-}
++})

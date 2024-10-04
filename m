@@ -1,27 +1,29 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Alternate more flexible code owners mechanism, soon to avoid mass pings
-Date: Fri, 04 Oct 2024 19:24:06 +0000
-Message-ID: <336261.rc1788214088@nixpkgs.nixlore.dev>
-In-Reply-To: <336261.patch.369cfa02da5b@nixpkgs.nixlore.dev>
-References: <336261@nixpkgs.nixlore.dev> <336261.patch.369cfa02da5b@nixpkgs.nixlore.dev>
+Date: Fri, 04 Oct 2024 19:27:29 +0000
+Message-ID: <336261.rc1788222291@nixpkgs.nixlore.dev>
+In-Reply-To: <336261.patch.5695bf6cfe40@nixpkgs.nixlore.dev>
+References: <336261@nixpkgs.nixlore.dev> <336261.patch.5695bf6cfe40@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336261#discussion_r1788214088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336261#discussion_r1788222291
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/request-reviews/request-reviews.sh b/ci/request-reviews/request-reviews.sh
-> @@ -0,0 +1,76 @@
+> diff --git a/ci/codeowners-validator/default.nix b/ci/codeowners-validator/default.nix
+> @@ -0,0 +1,31 @@
 > [...]
-> +
-> +log "Checking correctness of the base branch"
-> +"$SCRIPT_DIR"/verify-base-branch.sh "$tmp/nixpkgs.git" "$headRef" "$baseRepo" "$baseBranch" "$prRepo" "$prBranch"
-> +
-> +log "Getting code owners to request reviews from"
-> +"$SCRIPT_DIR"/get-reviewers.sh "$tmp/nixpkgs.git" "$baseBranch" "$headRef" "$ownersFile" "$prAuthor" > "$tmp/reviewers.json"
-> +
-> +log "Requesting reviews from: $(<"$tmp/reviewers.json")"
+> +    })
+> +    # Undoes part of the above PR: We don't want to require write access
+> +    # to the repository, that's only needed for GitHub's native CODEOWNERS.
+> +    # Furthermore, it removes an unneccessary check from the code
+> +    # that breaks tokens generated for GitHub Apps.
+> +    ./permissions.patch
+> +    # Allows setting a custom CODEOWNERS path using the OWNERS_FILE env var
+> +    ./owners-file-name.patch
 
-Do we know if there a limit on how many reviewers can be added to a single PR, similar to description/comment ping limits?
+Is there a reason you didn't merge at least the permissions patch (e.g. behind a flag) in your original PR?
+
+Likewise for a PR upstream to the file path thing, though it is less of a concern given there's no overlap between your open PR and that specific functionality.

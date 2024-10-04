@@ -1,45 +1,100 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/xfce: Fix ambiguous `with`
-Date: Fri, 04 Oct 2024 21:58:15 +0000
-Message-ID: <346528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/xfce: Fix ambiguous `with`
+Date: Fri, 04 Oct 2024 21:58:16 +0000
+Message-ID: <346528.patch.9b996f7396ea@nixpkgs.nixlore.dev>
+In-Reply-To: <346528@nixpkgs.nixlore.dev>
+References: <346528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346528/commits/9b996f7396eac15575cc132a1c9139ed7d73572e
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Pull request 345352 introduces `pkgs.exo`, don't pick up that package.
 ---
+ .../services/x11/desktop-managers/xfce.nix    | 46 +++++++++----------
+ 1 file changed, 23 insertions(+), 23 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346528
-base-commit: 40f838f67803cc19d52f2bc2b1ec10257b404419
+diff --git a/nixos/modules/services/x11/desktop-managers/xfce.nix b/nixos/modules/services/x11/desktop-managers/xfce.nix
+index 98d3555ccbc5..8810b5f8c8b0 100644
+--- a/nixos/modules/services/x11/desktop-managers/xfce.nix
++++ b/nixos/modules/services/x11/desktop-managers/xfce.nix
+@@ -80,7 +80,7 @@ in
+   };
+ 
+   config = mkIf cfg.enable {
+-    environment.systemPackages = utils.removePackagesByName (with pkgs.xfce // pkgs; [
++    environment.systemPackages = utils.removePackagesByName (with pkgs; [
+       glib # for gsettings
+       gtk3.out # gtk-update-icon-cache
+ 
+@@ -88,7 +88,7 @@ in
+       adwaita-icon-theme
+       hicolor-icon-theme
+       tango-icon-theme
+-      xfce4-icon-theme
++      xfce.xfce4-icon-theme
+ 
+       desktop-file-utils
+       shared-mime-info # for update-mime-database
+@@ -99,37 +99,37 @@ in
+       # Needed by Xfce's xinitrc script
+       xdg-user-dirs # Update user dirs as described in https://freedesktop.org/wiki/Software/xdg-user-dirs/
+ 
+-      exo
+-      garcon
+-      libxfce4ui
+-
+-      mousepad
+-      parole
+-      ristretto
+-      xfce4-appfinder
+-      xfce4-notifyd
+-      xfce4-screenshooter
+-      xfce4-session
+-      xfce4-settings
+-      xfce4-taskmanager
+-      xfce4-terminal
++      xfce.exo
++      xfce.garcon
++      xfce.libxfce4ui
++
++      xfce.mousepad
++      xfce.parole
++      xfce.ristretto
++      xfce.xfce4-appfinder
++      xfce.xfce4-notifyd
++      xfce.xfce4-screenshooter
++      xfce.xfce4-session
++      xfce.xfce4-settings
++      xfce.xfce4-taskmanager
++      xfce.xfce4-terminal
+     ] # TODO: NetworkManager doesn't belong here
+       ++ optional config.networking.networkmanager.enable networkmanagerapplet
+-      ++ optional config.powerManagement.enable xfce4-power-manager
++      ++ optional config.powerManagement.enable xfce.xfce4-power-manager
+       ++ optionals (config.hardware.pulseaudio.enable || config.services.pipewire.pulse.enable) [
+         pavucontrol
+         # volume up/down keys support:
+         # xfce4-pulseaudio-plugin includes all the functionalities of xfce4-volumed-pulse
+         # but can only be used with xfce4-panel, so for no-desktop usage we still include
+         # xfce4-volumed-pulse
+-        (if cfg.noDesktop then xfce4-volumed-pulse else xfce4-pulseaudio-plugin)
++        (if cfg.noDesktop then xfce.xfce4-volumed-pulse else xfce.xfce4-pulseaudio-plugin)
+       ] ++ optionals cfg.enableXfwm [
+-        xfwm4
+-        xfwm4-themes
++        xfce.xfwm4
++        xfce.xfwm4-themes
+       ] ++ optionals (!cfg.noDesktop) [
+-        xfce4-panel
+-        xfdesktop
+-      ] ++ optional cfg.enableScreensaver xfce4-screensaver) excludePackages;
++        xfce.xfce4-panel
++        xfce.xfdesktop
++      ] ++ optional cfg.enableScreensaver xfce.xfce4-screensaver) excludePackages;
+ 
+     programs.gnupg.agent.pinentryPackage = mkDefault pkgs.pinentry-gtk2;
+     programs.xfconf.enable = true;

@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tautulli: 2.14.4 -> 2.14.5
-Date: Fri, 04 Oct 2024 09:21:25 +0000
-Message-ID: <345402.merged.1728033685@nixpkgs.nixlore.dev>
-In-Reply-To: <345402@nixpkgs.nixlore.dev>
-References: <345402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] backrest: fix darwin build
+Date: Fri, 04 Oct 2024 11:19:47 +0000
+Message-ID: <345546.c2393472860@nixpkgs.nixlore.dev>
+In-Reply-To: <345546@nixpkgs.nixlore.dev>
+References: <345546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345402
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345546#issuecomment-2393472860
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3ce5802654acea42ca3a35d5cf4aef077a1cd7e.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2008

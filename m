@@ -1,49 +1,199 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gpu-viewer: 3.04 -> 3.06
-Date: Fri, 04 Oct 2024 22:05:51 +0000
-Message-ID: <346529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gpu-viewer: move to pkgs/by-name
+Date: Fri, 04 Oct 2024 22:05:52 +0000
+Message-ID: <346529.patch.54d65fc8c1c1@nixpkgs.nixlore.dev>
+In-Reply-To: <346529@nixpkgs.nixlore.dev>
+References: <346529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346529/commits/54d65fc8c1c1d6b559a6511eaf9cc03582be266d
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **gpu-viewer: move to pkgs/by-name**
-- **gpu-viewer: format**
-- **gpu-viewer: 3.04 -> 3.06**
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/gpu-viewer/default.nix | 76 -------------------
+ pkgs/by-name/gp/gpu-viewer/package.nix        | 76 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 76 insertions(+), 78 deletions(-)
+ delete mode 100644 pkgs/applications/misc/gpu-viewer/default.nix
+ create mode 100644 pkgs/by-name/gp/gpu-viewer/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346529
-base-commit: 65b1e28f5572756b098a4117894cfa8a518df872
+diff --git a/pkgs/applications/misc/gpu-viewer/default.nix b/pkgs/applications/misc/gpu-viewer/default.nix
+deleted file mode 100644
+index 24255bccde19..000000000000
+--- a/pkgs/applications/misc/gpu-viewer/default.nix
++++ /dev/null
+@@ -1,76 +0,0 @@
+-{ lib
+-, fetchFromGitHub
+-, pkg-config
+-, meson
+-, ninja
+-, gtk4
+-, libadwaita
+-, python3Packages
+-, gobject-introspection
+-, vulkan-tools
+-, python3
+-, wrapGAppsHook4
+-, gdk-pixbuf
+-, lsb-release
+-, mesa-demos
+-, vdpauinfo
+-, clinfo
+-}:
+-
+-python3.pkgs.buildPythonApplication rec {
+-  pname = "gpu-viewer";
+-  version = "3.04";
+-
+-  format = "other";
+-
+-  src = fetchFromGitHub {
+-    owner = "arunsivaramanneo";
+-    repo = pname;
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-+FDBHSVBTUHnhu2n7i9W1zIZe2wjY+OuFwQOJZojuzs=";
+-  };
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-    meson
+-    ninja
+-    gobject-introspection
+-    wrapGAppsHook4
+-  ];
+-
+-  buildInputs = [
+-    gtk4
+-    libadwaita
+-    vulkan-tools
+-    gdk-pixbuf
+-  ];
+-
+-  pythonPath = with python3Packages; [
+-    pygobject3
+-    click
+-  ];
+-
+-  # Prevent double wrapping
+-  dontWrapGApps = true;
+-
+-  postFixup = ''
+-    makeWrapper ${python3.interpreter} $out/bin/gpu-viewer \
+-      --prefix PATH : "${lib.makeBinPath [ clinfo lsb-release mesa-demos vdpauinfo vulkan-tools ]}" \
+-      --add-flags "$out/share/gpu-viewer/Files/GPUViewer.py" \
+-      --prefix PYTHONPATH : "$PYTHONPATH" \
+-      --chdir "$out/share/gpu-viewer/Files" \
+-      ''${makeWrapperArgs[@]} \
+-      ''${gappsWrapperArgs[@]}
+-  '';
+-
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/arunsivaramanneo/GPU-Viewer";
+-    description = "Front-end to glxinfo, vulkaninfo, clinfo and es2_info";
+-    changelog = "https://github.com/arunsivaramanneo/GPU-Viewer/releases/tag/v${version}";
+-    maintainers = with maintainers; [ GaetanLepage ];
+-    license = licenses.gpl3;
+-    platforms = platforms.linux;
+-    mainProgram = "gpu-viewer";
+-  };
+-}
+diff --git a/pkgs/by-name/gp/gpu-viewer/package.nix b/pkgs/by-name/gp/gpu-viewer/package.nix
+new file mode 100644
+index 000000000000..24255bccde19
+--- /dev/null
++++ b/pkgs/by-name/gp/gpu-viewer/package.nix
+@@ -0,0 +1,76 @@
++{ lib
++, fetchFromGitHub
++, pkg-config
++, meson
++, ninja
++, gtk4
++, libadwaita
++, python3Packages
++, gobject-introspection
++, vulkan-tools
++, python3
++, wrapGAppsHook4
++, gdk-pixbuf
++, lsb-release
++, mesa-demos
++, vdpauinfo
++, clinfo
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "gpu-viewer";
++  version = "3.04";
++
++  format = "other";
++
++  src = fetchFromGitHub {
++    owner = "arunsivaramanneo";
++    repo = pname;
++    rev = "refs/tags/v${version}";
++    hash = "sha256-+FDBHSVBTUHnhu2n7i9W1zIZe2wjY+OuFwQOJZojuzs=";
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++    meson
++    ninja
++    gobject-introspection
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    gtk4
++    libadwaita
++    vulkan-tools
++    gdk-pixbuf
++  ];
++
++  pythonPath = with python3Packages; [
++    pygobject3
++    click
++  ];
++
++  # Prevent double wrapping
++  dontWrapGApps = true;
++
++  postFixup = ''
++    makeWrapper ${python3.interpreter} $out/bin/gpu-viewer \
++      --prefix PATH : "${lib.makeBinPath [ clinfo lsb-release mesa-demos vdpauinfo vulkan-tools ]}" \
++      --add-flags "$out/share/gpu-viewer/Files/GPUViewer.py" \
++      --prefix PYTHONPATH : "$PYTHONPATH" \
++      --chdir "$out/share/gpu-viewer/Files" \
++      ''${makeWrapperArgs[@]} \
++      ''${gappsWrapperArgs[@]}
++  '';
++
++
++  meta = with lib; {
++    homepage = "https://github.com/arunsivaramanneo/GPU-Viewer";
++    description = "Front-end to glxinfo, vulkaninfo, clinfo and es2_info";
++    changelog = "https://github.com/arunsivaramanneo/GPU-Viewer/releases/tag/v${version}";
++    maintainers = with maintainers; [ GaetanLepage ];
++    license = licenses.gpl3;
++    platforms = platforms.linux;
++    mainProgram = "gpu-viewer";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index eef9ab339bd0..a9510d347bcb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5170,8 +5170,6 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+ 
+-  gpu-viewer = callPackage ../applications/misc/gpu-viewer { };
+-
+   greg = callPackage ../applications/audio/greg {
+     pythonPackages = python3Packages;
+   };

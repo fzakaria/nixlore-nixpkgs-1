@@ -1,19 +1,27 @@
 From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.macholib: build on all platforms
-Date: Fri, 04 Oct 2024 17:14:52 +0000
-Message-ID: <346455.r2348631975@nixpkgs.nixlore.dev>
-In-Reply-To: <346455@nixpkgs.nixlore.dev>
-References: <346455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] cargo-tauri: 1.7.1-unstable-2024-08-16 -> 2.1.0
+Date: Fri, 04 Oct 2024 17:18:11 +0000
+Message-ID: <346277.rc1788036508@nixpkgs.nixlore.dev>
+In-Reply-To: <346277.rc1787095758@nixpkgs.nixlore.dev>
+References: <346277@nixpkgs.nixlore.dev> <346277.rc1787095758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346455#pullrequestreview-2348631975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346277#discussion_r1788036508
 X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ca/cargo-tauri/package.nix b/pkgs/by-name/ca/cargo-tauri/package.nix
+> @@ -4,39 +4,41 @@
+> [...]
+> -
+> -  cargoHash = "sha256-VXg/dAhwPTSrLwJm8HNzAi/sVF9RqgpHIF3PZe1LjSA=";
+> +  cargoLock = {
+> +    lockFile = ./Cargo.lock;
+> +    outputHashes = {
+> +      "schemars_derive-0.8.21" = "sha256-AmxBKZXm2Eb+w8/hLQWTol5f22uP8UqaIh+LVLbS20g=";
+> +    };
+> +  };
 
-LGTM
-
-Reviewed-by: eveeifyeve <eveeifyeve@users.noreply.github.com>
+I guess it makes sense as nix is ment to be reproducible.

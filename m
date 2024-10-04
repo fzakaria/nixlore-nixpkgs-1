@@ -1,17 +1,17 @@
-From: "lukts30" <lukts30@users.noreply.github.com>
+From: "krupkat" <krupkat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] styluslabs-write: init at 2024-10-12
-Date: Fri, 04 Oct 2024 16:45:43 +0000
-Message-ID: <346463.c2394097365@nixpkgs.nixlore.dev>
-In-Reply-To: <346463@nixpkgs.nixlore.dev>
-References: <346463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpano: 0.19.0 -> 0.19.2
+Date: Fri, 04 Oct 2024 16:47:40 +0000
+Message-ID: <346291.r2348516121@nixpkgs.nixlore.dev>
+In-Reply-To: <346291@nixpkgs.nixlore.dev>
+References: <346291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346463#issuecomment-2394097365
-X-GitHub-Login: lukts30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346291#pullrequestreview-2348516121
+X-GitHub-Login: krupkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix run github:nixos/nixpkgs/pull/346463/head#styluslabs-write -L`
+Approved.
 
-![image](https://github.com/user-attachments/assets/70ac2bc7-2fa9-4ee8-8f70-f4f736e0738e)
+Reviewed-by: krupkat <krupkat@users.noreply.github.com>

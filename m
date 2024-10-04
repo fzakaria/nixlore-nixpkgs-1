@@ -1,37 +1,39 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] google-chrome: 128.0.6613.137 -> 129.0.6668.58
-Date: Fri, 04 Oct 2024 13:49:18 +0000
-Message-ID: <346433.patch.0e9509eda0a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] vencord: 1.10.1 -> 1.10.2
+Date: Fri, 04 Oct 2024 13:49:19 +0000
+Message-ID: <346433.patch.1217584b501c@nixpkgs.nixlore.dev>
 In-Reply-To: <346433@nixpkgs.nixlore.dev>
 References: <346433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346433/commits/0e9509eda0a4fdf9ec9ed16a40b1d93c30e6651c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346433/commits/1217584b501c89c840e0d9a139b9fd25a978469c
 X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0c6b57f796581fcefd64ade5a688de77ffb12d47)
+(cherry picked from commit 7be9dd1366370a0939aad6bb3a7d882ddad86a0f)
 ---
- pkgs/by-name/go/google-chrome/package.nix | 4 ++--
+ pkgs/by-name/ve/vencord/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index cc6ab2bf9b8f..569ed529c9f3 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -164,11 +164,11 @@ let
+diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
+index 902d067f5ac5..1f5d35a365d9 100644
+--- a/pkgs/by-name/ve/vencord/package.nix
++++ b/pkgs/by-name/ve/vencord/package.nix
+@@ -14,13 +14,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vencord";
+-  version = "1.10.1";
++  version = "1.10.2";
  
-   linux = stdenv.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "128.0.6613.137";
-+    version = "129.0.6668.58";
+   src = fetchFromGitHub {
+     owner = "Vendicated";
+     repo = "Vencord";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-fYLTaxNeixaHP19dS+BPVJwv/xXEV5hmmE2ob7jzS/A=";
++    hash = "sha256-rLdUEdAvYy8SDgKWUanZgmMnJ6Dg2dO5tTpGTwlQCrU=";
+   };
  
-     src = fetchurl {
-       url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_amd64.deb";
--      hash = "sha256-Ggah8tabckPemWtKehx8So1Y55J0UdhAFf5rPRSwV6Q=";
-+      hash = "sha256-lFYGwpdicvp+E4S+sw4+3uFQSwGKvhyFenBZMVgVnMo=";
-     };
- 
-     # With strictDeps on, some shebangs were not being patched correctly
+   pnpmDeps = pnpm.fetchDeps {

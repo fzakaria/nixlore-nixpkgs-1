@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: azure-cli-extensions: refactor update script of auto-generated extensions
-Date: Fri, 04 Oct 2024 10:23:37 +0000
-Message-ID: <342214.c2393371458@nixpkgs.nixlore.dev>
-In-Reply-To: <342214@nixpkgs.nixlore.dev>
-References: <342214@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_corretto{11,17,21}:_{11.0.23.9.1,17.0.11.9.1,21?= =?utf-8?q?.0.3.9.1}_->_{11.0.24.=E2=80=A6?=
+Date: Fri, 04 Oct 2024 11:00:23 +0000
+Message-ID: <342262.c2393436114@nixpkgs.nixlore.dev>
+In-Reply-To: <342262@nixpkgs.nixlore.dev>
+References: <342262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342214#issuecomment-2393371458
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342262#issuecomment-2393436114
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nbraud are you still planning to write a draft for this? Otherwise I'll try to find the time to do so.
+Sorry for forgetting about this! LGTM.

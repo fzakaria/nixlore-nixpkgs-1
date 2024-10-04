@@ -1,54 +1,47 @@
-From: "Philipp Schuster" <philipp.schuster@cyberus-technology.de>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] teamviewer: introduce services.teamviewer.package option
-Date: Fri, 04 Oct 2024 07:43:27 +0000
-Message-ID: <346365.patch.04dbbd436515@nixpkgs.nixlore.dev>
-In-Reply-To: <346365@nixpkgs.nixlore.dev>
-References: <346365@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nscncd: 1.4.1-unstable-2024-04-10 -> 1.4.1-unstable-2024-10-03
+Date: Fri, 04 Oct 2024 07:46:47 +0000
+Message-ID: <346366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346365/commits/04dbbd4365155613fbacd3c9f1ef79230c7e721a
-X-GitHub-Login: phip1611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346366
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Teamviewer only works with its daemon. Therefore, having programs.teamviewer.enable
-is not the design currently chosen to add teamviewer. Instead, the
-servies.teamviewer.enable option enables both the daemon and the system package.
----
- nixos/modules/services/monitoring/teamviewer.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+Compilation has been fixed upstream for rustc 2.80, removing the patch.
 
-diff --git a/nixos/modules/services/monitoring/teamviewer.nix b/nixos/modules/services/monitoring/teamviewer.nix
-index 05212f2c0c66..45bb45a53c1b 100644
---- a/nixos/modules/services/monitoring/teamviewer.nix
-+++ b/nixos/modules/services/monitoring/teamviewer.nix
-@@ -5,13 +5,16 @@ let
- in
- {
-   options = {
--    services.teamviewer.enable = lib.mkEnableOption "TeamViewer daemon";
-+    services.teamviewer = {
-+      enable = lib.mkEnableOption "TeamViewer daemon & system package";
-+      package = lib.mkPackageOption pkgs "teamviewer" { };
-+    };
-   };
- 
-   config = lib.mkIf (cfg.enable) {
--    environment.systemPackages = [ pkgs.teamviewer ];
-+    environment.systemPackages = [ cfg.package ];
- 
--    services.dbus.packages = [ pkgs.teamviewer ];
-+    services.dbus.packages = [ cfg.package ];
- 
-     systemd.services.teamviewerd = {
-       description = "TeamViewer remote control daemon";
-@@ -30,7 +33,7 @@ in
-       startLimitBurst = 10;
-       serviceConfig = {
-         Type = "simple";
--        ExecStart = "${pkgs.teamviewer}/bin/teamviewerd -f";
-+        ExecStart = "${cfg.package}/bin/teamviewerd -f";
-         PIDFile = "/run/teamviewerd.pid";
-         ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
-         Restart = "on-abort";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/346366
+base-commit: 16ab9ff5f512c76d9a2579ae22d5719ec7d86007

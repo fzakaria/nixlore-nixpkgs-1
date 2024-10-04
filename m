@@ -1,184 +1,133 @@
 From: "lukts30" <llukas21307@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] write_stylus: rename to styluslabs-write-bin
-Date: Fri, 04 Oct 2024 16:32:22 +0000
-Message-ID: <346463.patch.2187cf9bab2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] styluslabs-write: init at 2024-10-12
+Date: Fri, 04 Oct 2024 16:32:23 +0000
+Message-ID: <346463.patch.2089b0d9617d@nixpkgs.nixlore.dev>
 In-Reply-To: <346463@nixpkgs.nixlore.dev>
 References: <346463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346463/commits/2187cf9bab2dde492e055f4c134aa650972951bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346463/commits/2089b0d9617d6966fd5b62f8b8dab5dfedbc7613
 X-GitHub-Login: lukts30
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../graphics/write_stylus/default.nix         | 62 -------------------
- .../st/styluslabs-write-bin/package.nix       | 62 +++++++++++++++++++
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 -
- 4 files changed, 63 insertions(+), 64 deletions(-)
- delete mode 100644 pkgs/applications/graphics/write_stylus/default.nix
- create mode 100644 pkgs/by-name/st/styluslabs-write-bin/package.nix
+ pkgs/by-name/st/styluslabs-write/package.nix | 108 +++++++++++++++++++
+ 1 file changed, 108 insertions(+)
+ create mode 100644 pkgs/by-name/st/styluslabs-write/package.nix
 
-diff --git a/pkgs/applications/graphics/write_stylus/default.nix b/pkgs/applications/graphics/write_stylus/default.nix
-deleted file mode 100644
-index be20635c5001..000000000000
---- a/pkgs/applications/graphics/write_stylus/default.nix
-+++ /dev/null
-@@ -1,62 +0,0 @@
--{ mkDerivation, stdenv, lib, qtbase, qtsvg, libglvnd, libX11, libXi, fetchurl, makeDesktopItem }:
--let
--  desktopItem = makeDesktopItem {
--    name = "Write";
--    exec = "Write";
--    comment = "A word processor for handwriting";
--    icon = "write_stylus";
--    desktopName = "Write";
--    genericName = "Write";
--    categories = [ "Office" "Graphics" ];
--  };
--in
--mkDerivation rec {
--  pname = "write_stylus";
--  version = "300";
--
--  src = fetchurl {
--    url = "http://www.styluslabs.com/write/write${version}.tar.gz";
--    sha256 = "0h1wf3af7jzp3f3l8mlnshi83d7a4v4y8nfqfai4lmskyicqlz7c";
--  };
--
--  sourceRoot = ".";
--
--  dontBuild = true;
--
--  installPhase = ''
--    mkdir -p $out/bin
--    cp -R Write $out/
--    # symlink the binary to bin/
--    ln -s $out/Write/Write $out/bin/Write
--
--    # Create desktop item
--    mkdir -p $out/share/applications
--    ln -s ${desktopItem}/share/applications/* $out/share/applications/
--    mkdir -p $out/share/icons
--    ln -s $out/Write/Write144x144.png $out/share/icons/write_stylus.png
--  '';
--  preFixup = let
--    libPath = lib.makeLibraryPath [
--      qtbase            # libQt5PrintSupport.so.5
--      qtsvg             # libQt5Svg.so.5
--      stdenv.cc.cc.lib  # libstdc++.so.6
--      libglvnd          # libGL.so.1
--      libX11            # libX11.so.6
--      libXi             # libXi.so.6
--    ];
--  in ''
--    patchelf \
--      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
--      --set-rpath "${libPath}" \
--      $out/Write/Write
--  '';
--
--  meta = with lib; {
--    homepage = "http://www.styluslabs.com/";
--    description = "Write is a word processor for handwriting";
--    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
--    platforms = platforms.linux;
--    license = lib.licenses.unfree;
--    maintainers = with maintainers; [ oyren ];
--  };
--}
-diff --git a/pkgs/by-name/st/styluslabs-write-bin/package.nix b/pkgs/by-name/st/styluslabs-write-bin/package.nix
+diff --git a/pkgs/by-name/st/styluslabs-write/package.nix b/pkgs/by-name/st/styluslabs-write/package.nix
 new file mode 100644
-index 000000000000..4e5ca2af4942
+index 000000000000..6efc8c246513
 --- /dev/null
-+++ b/pkgs/by-name/st/styluslabs-write-bin/package.nix
-@@ -0,0 +1,62 @@
-+{ stdenv, lib, libsForQt5, libglvnd, libX11, libXi, fetchurl, makeDesktopItem }:
-+let
-+  desktopItem = makeDesktopItem {
-+    name = "Write";
-+    exec = "Write";
-+    comment = "A word processor for handwriting";
-+    icon = "write_stylus";
-+    desktopName = "Write";
-+    genericName = "Write";
-+    categories = [ "Office" "Graphics" ];
++++ b/pkgs/by-name/st/styluslabs-write/package.nix
+@@ -0,0 +1,108 @@
++{
++  lib,
++  fetchFromGitHub,
++  stdenv,
++  pkg-config,
++  SDL2,
++  xorg,
++  libGL,
++  roboto,
++  imagemagick,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "styluslabs-write";
++  version = "2024-10-12";
++
++  src = fetchFromGitHub {
++    owner = "styluslabs";
++    repo = "Write";
++    rev = "b13572e2dd6a87af35cd3edde92c9144a6dd8a2b";
++    hash = "sha256-cL6jU54LTkYu0mLNOgSDgChkDdg7eQaM00hTMas6cTg=";
++    fetchSubmodules = true;
++    leaveDotGit = true;
++    # Delete .git folder for better reproducibility
++    # TODO: fix GITCOUNT is always 1 but is not used in Linux Build anyway
++    postFetch = ''
++      cd $out
++      git rev-parse --short HEAD > $out/GITREV
++      git rev-list --count HEAD > $out/GITCOUNT
++      rm -rf $out/.git
++    '';
 +  };
-+in
-+stdenv.mkDerivation rec {
-+  pname = "styluslabs-write-bin";
-+  version = "300";
 +
-+  src = fetchurl {
-+    url = "http://www.styluslabs.com/write/write${version}.tar.gz";
-+    sha256 = "0h1wf3af7jzp3f3l8mlnshi83d7a4v4y8nfqfai4lmskyicqlz7c";
-+  };
++  hardeningDisable = [ "format" ];
++  makeFlags = [
++    "DEBUG=0"
++    "USE_SYSTEM_SDL=1"
++  ];
++  preBuild = ''
++    makeFlagsArray+=(
++      "GITREV=$(cat ./GITREV)"
++      "GITCOUNT=$(cat ./GITCOUNT)"
++    )
++    pushd syncscribble
++  '';
 +
-+  sourceRoot = ".";
++  postBuild = ''
++    popd
++  '';
 +
-+  dontBuild = true;
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    imagemagick # magick
++    pkg-config
++  ];
++
++  buildInputs = [
++    SDL2
++    xorg.libX11
++    xorg.libXi
++    xorg.libXcursor
++    libGL
++  ];
 +
 +  installPhase = ''
-+    mkdir -p $out/bin
-+    cp -R Write $out/
-+    # symlink the binary to bin/
-+    ln -s $out/Write/Write $out/bin/Write
++    runHook preInstall
++    mkdir -p $out/{bin,opt}
++    install -m555 -D syncscribble/Release/Write $out/opt/
++    install -m444 -D scribbleres/Intro.svg $out/opt/
++    install -m444 -D scribbleres/fonts/DroidSansFallback.ttf $out/opt/
++    ln -s ${roboto}/share/fonts/truetype/Roboto-Regular.ttf $out/opt/Roboto-Regular.ttf
 +
-+    # Create desktop item
-+    mkdir -p $out/share/applications
-+    ln -s ${desktopItem}/share/applications/* $out/share/applications/
-+    mkdir -p $out/share/icons
-+    ln -s $out/Write/Write144x144.png $out/share/icons/write_stylus.png
++    ln -s ../opt/Write $out/bin/Write
++
++    for i in 16 24 48 64 96 128 256 512; do
++      mkdir -p $out/share/icons/hicolor/''${i}x''${i}/apps
++      magick scribbleres/write_512.png -resize ''${i}x''${i} $out/share/icons/hicolor/''${i}x''${i}/apps/${finalAttrs.pname}.png
++    done
++
++    install -Dm444 scribbleres/linux/Write.desktop -t $out/share/applications
++    substituteInPlace $out/share/applications/Write.desktop \
++        --replace-fail 'Exec=/opt/Write/Write' 'Exec=Write' \
++        --replace-fail 'Icon=Write144x144' 'Icon=${finalAttrs.pname}'
 +  '';
-+  preFixup = let
-+    libPath = lib.makeLibraryPath [
-+      libsForQt5.qtbase # libQt5PrintSupport.so.5
-+      libsForQt5.qtsvg  # libQt5Svg.so.5
-+      stdenv.cc.cc.lib  # libstdc++.so.6
-+      libglvnd          # libGL.so.1
-+      libX11            # libX11.so.6
-+      libXi             # libXi.so.6
++
++  enableParallelBuilding = true;
++
++  meta = {
++    homepage = "https://styluslabs.com/";
++    description = "Cross-platform (Windows, Mac, Linux, iOS, Android) application for handwritten notes";
++    license = with lib.licenses; [
++      # miniz, pugixml, stb, ugui, ulib, usvg
++      mit
++      # nanovgXC
++      zlib
++      # styluslabs-write itself
++      agpl3Only
 +    ];
-+  in ''
-+    patchelf \
-+      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-+      --set-rpath "${libPath}" \
-+      $out/Write/Write
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "http://www.styluslabs.com/";
-+    description = "Write is a word processor for handwriting";
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+    platforms = platforms.linux;
-+    license = lib.licenses.unfree;
-+    maintainers = with maintainers; [ oyren lukts30 atemu ];
++    maintainers = with lib.maintainers; [
++      lukts30
++      atemu
++    ];
++    platforms = with lib.platforms; linux ++ darwin ++ windows;
++    broken = !stdenv.isLinux;
++    mainProgram = "Write";
 +  };
-+}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 88b828c32cbe..761c445f9841 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1699,6 +1699,7 @@ mapAliases {
-   wrapLisp_old = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
-   wmii_hg = wmii;
-   wrapGAppsHook = wrapGAppsHook3; # Added 2024-03-26
-+  write_stylus = styluslabs-write-bin; # Added 2024-10-09
-   wxGTK30 = throw "wxGTK30 has been removed from nixpkgs as it has reached end of life"; # Added 2023-03-22
-   wxGTK30-gtk2 = wxGTK30; # Added 2022-12-03
-   wxGTK30-gtk3 = wxGTK30; # Added 2022-12-03
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 787f20384e3c..72c1e28d02f9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33635,8 +33635,6 @@ with pkgs;
- 
-   wings = callPackage ../applications/graphics/wings { };
- 
--  write_stylus = libsForQt5.callPackage ../applications/graphics/write_stylus { };
--
-   wlc = callPackage  ../tools/misc/wlc { };
- 
-   wlclock = callPackage ../applications/misc/wlclock { };
++})

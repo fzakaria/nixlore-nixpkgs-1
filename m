@@ -1,52 +1,67 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/30] guile-xcb: refactor
-Date: Fri, 04 Oct 2024 16:38:41 +0000
-Message-ID: <346464.patch.3404f86f1d2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/30] guile-zlib: refactor
+Date: Fri, 04 Oct 2024 16:38:42 +0000
+Message-ID: <346464.patch.b96514f48a87@nixpkgs.nixlore.dev>
 In-Reply-To: <346464@nixpkgs.nixlore.dev>
 References: <346464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346464/commits/3404f86f1d2db2d1e0534eaa9c0df03383a4912c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346464/commits/b96514f48a87109db3e113a473977e2b6cbda381
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gu/guile-xcb/package.nix | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+ pkgs/by-name/gu/guile-zlib/package.nix | 27 +++++++++++++++-----------
+ 1 file changed, 16 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/gu/guile-xcb/package.nix b/pkgs/by-name/gu/guile-xcb/package.nix
-index 2102e395d0b3..0f6e162b97dc 100644
---- a/pkgs/by-name/gu/guile-xcb/package.nix
-+++ b/pkgs/by-name/gu/guile-xcb/package.nix
-@@ -1,10 +1,11 @@
--{ lib
--, stdenv
--, fetchFromGitHub
+diff --git a/pkgs/by-name/gu/guile-zlib/package.nix b/pkgs/by-name/gu/guile-zlib/package.nix
+index a7559ebfbba5..852e7b0df566 100644
+--- a/pkgs/by-name/gu/guile-zlib/package.nix
++++ b/pkgs/by-name/gu/guile-zlib/package.nix
+@@ -1,11 +1,12 @@
+-{ stdenv
+-, lib
+-, fetchFromGitea
 -, autoreconfHook
--, guile
 -, pkg-config
+-, guile
 -, texinfo
+-, zlib
 +{
-+  lib,
 +  stdenv,
-+  fetchFromGitHub,
++  lib,
++  fetchFromGitea,
 +  autoreconfHook,
-+  guile,
 +  pkg-config,
++  guile,
 +  texinfo,
++  zlib,
  }:
  
  stdenv.mkDerivation rec {
-@@ -32,9 +33,7 @@ stdenv.mkDerivation rec {
-     "--with-guile-site-ccache-dir=$(out)/${guile.siteCcacheDir}"
-   ];
+@@ -21,7 +22,12 @@ stdenv.mkDerivation rec {
+   };
  
--  makeFlags = [
--    "GUILE_AUTO_COMPILE=0"
--  ];
-+  makeFlags = [ "GUILE_AUTO_COMPILE=0" ];
+   strictDeps = true;
+-  nativeBuildInputs = [ autoreconfHook guile pkg-config texinfo ];
++  nativeBuildInputs = [
++    autoreconfHook
++    guile
++    pkg-config
++    texinfo
++  ];
+   buildInputs = [ guile ];
+   propagatedBuildInputs = [ zlib ];
+   makeFlags = [ "GUILE_AUTO_COMPILE=0" ];
+@@ -29,8 +35,7 @@ stdenv.mkDerivation rec {
+   doCheck = true;
  
    meta = with lib; {
-     homepage = "https://github.com/mwitmer/guile-xcb";
+-    description =
+-      "Guile-zlib is a GNU Guile library providing bindings to zlib";
++    description = "Guile-zlib is a GNU Guile library providing bindings to zlib";
+     homepage = "https://notabug.org/guile-zlib/guile-zlib";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ foo-dogsquared ];

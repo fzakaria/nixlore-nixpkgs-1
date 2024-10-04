@@ -1,49 +1,100 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.keyutils: drop
-Date: Fri, 04 Oct 2024 21:19:24 +0000
-Message-ID: <346520@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.keyutils: drop
+Date: Fri, 04 Oct 2024 21:19:25 +0000
+Message-ID: <346520.patch.b6e041cb9411@nixpkgs.nixlore.dev>
+In-Reply-To: <346520@nixpkgs.nixlore.dev>
+References: <346520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346520/commits/b6e041cb94115f4c4e04e6c8b15890d36fb5eeb9
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The upstream repository has been archived.
-
-part of https://github.com/NixOS/nixpkgs/issues/346385
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/keyutils/default.nix       | 45 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  4 --
+ 3 files changed, 1 insertion(+), 49 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/keyutils/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346520
-base-commit: fa8300f50e32b0a64fc1f9cc3fedd132efe6955b
+diff --git a/pkgs/development/python-modules/keyutils/default.nix b/pkgs/development/python-modules/keyutils/default.nix
+deleted file mode 100644
+index e9b09ba1e0ec..000000000000
+--- a/pkgs/development/python-modules/keyutils/default.nix
++++ /dev/null
+@@ -1,45 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  cython,
+-  fetchFromGitHub,
+-  keyutils,
+-  pytestCheckHook,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "keyutils";
+-  version = "0.6";
+-  format = "setuptools";
+-
+-  # github version comes bundled with tests
+-  src = fetchFromGitHub {
+-    owner = "sassoftware";
+-    repo = "python-keyutils";
+-    rev = version;
+-    sha256 = "0pfqfr5xqgsqkxzrmj8xl2glyl4nbq0irs0k6ik7iy3gd3mxf5g1";
+-  };
+-
+-  postPatch = ''
+-    substituteInPlace setup.py --replace '"pytest-runner"' ""
+-  '';
+-
+-  preBuild = ''
+-    cython keyutils/_keyutils.pyx
+-  '';
+-
+-  preCheck = ''
+-    rm -rf keyutils
+-  '';
+-
+-  buildInputs = [ keyutils ];
+-  nativeBuildInputs = [ cython ];
+-  nativeCheckInputs = [ pytestCheckHook ];
+-
+-  meta = {
+-    description = "Set of python bindings for keyutils";
+-    homepage = "https://github.com/sassoftware/python-keyutils";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ primeos ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 9ee37c81127a..554c0523feb1 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -292,6 +292,7 @@ mapAliases ({
+   Kajiki = kajiki; # added 2023-02-19
+   keepkey_agent = keepkey-agent; # added 2024-01-06
+   Keras = keras; # added 2021-11-25
++  keyutils = throw "keyutils has been removed because the upstream repository was archived in 2022"; # added 2024-10-04
+   ldap = python-ldap; # added 2022-09-16
+   lammps-cython = throw "lammps-cython no longer builds and is unmaintained"; # added 2021-07-04
+   langchainplus-sdk = langsmith; # added 2023-08-01
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c1800dfbba93..3c94689ce57c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6745,10 +6745,6 @@ self: super: with self; {
+ 
+   keystoneauth1 = callPackage ../development/python-modules/keystoneauth1 { };
+ 
+-  keyutils = callPackage ../development/python-modules/keyutils {
+-    inherit (pkgs) keyutils;
+-  };
+-
+   khanaa = callPackage ../development/python-modules/khanaa {};
+ 
+   kicad = toPythonModule (pkgs.kicad.override {

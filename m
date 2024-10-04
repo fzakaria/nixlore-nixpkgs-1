@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linkchecker: disable failing tests
-Date: Fri, 04 Oct 2024 11:21:04 +0000
-Message-ID: <345567.c2393475088@nixpkgs.nixlore.dev>
-In-Reply-To: <345567@nixpkgs.nixlore.dev>
-References: <345567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xz: 5.6.2 -> 5.6.3
+Date: Fri, 04 Oct 2024 11:24:22 +0000
+Message-ID: <345853.c2393480901@nixpkgs.nixlore.dev>
+In-Reply-To: <345853@nixpkgs.nixlore.dev>
+References: <345853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345567#issuecomment-2393475088
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345853#issuecomment-2393480901
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4637
+The security fix is windows only, so doesn't affect us.

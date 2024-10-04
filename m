@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdePackages.qcoro: 0.10.0 -> 0.11.0
+Subject: [PATCH 1/1] libsForQt5.qcoro: 0.10.0 -> 0.11.0
 Date: Fri, 04 Oct 2024 16:06:09 +0000
-Message-ID: <346460.patch.4e62526b4150@nixpkgs.nixlore.dev>
-In-Reply-To: <346460@nixpkgs.nixlore.dev>
-References: <346460@nixpkgs.nixlore.dev>
+Message-ID: <346461.patch.7153c0975acb@nixpkgs.nixlore.dev>
+In-Reply-To: <346461@nixpkgs.nixlore.dev>
+References: <346461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346460/commits/4e62526b415087d59769c80d7206f20432b16492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346461/commits/7153c0975acb31ba2d01f2b660259a498aeb2bc4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

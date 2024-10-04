@@ -1,15 +1,19 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/containers: Fix shellcheck issues
-Date: Fri, 04 Oct 2024 16:19:19 +0000
-Message-ID: <346131.merged.1728058759@nixpkgs.nixlore.dev>
-In-Reply-To: <346131@nixpkgs.nixlore.dev>
-References: <346131@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: repeatable treewides
+Date: Fri, 04 Oct 2024 16:24:18 +0000
+Message-ID: <346453.c2394058427@nixpkgs.nixlore.dev>
+In-Reply-To: <346453@nixpkgs.nixlore.dev>
+References: <346453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346131
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346453#issuecomment-2394058427
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d809488f7c8fdedcb9d5590ae1ee50d1fe4086c.
+Thank you for this list, and the clear and kind guidelines that accompany it Peder (@pbsds)!
+
+In the absolute fullness of time, I hope that each of these ends up being in [`nixpkgs-vet`](https://github.com/NixOS/nixpkgs-vet/) with an autofix mode.
+
+CC @infinisil @willbush.

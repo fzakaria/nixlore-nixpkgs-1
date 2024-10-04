@@ -1,82 +1,50 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildGoModule: refactor stripping
-Date: Fri, 04 Oct 2024 09:34:15 +0000
-Message-ID: <346380@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] mpich: 4.2.2 -> 4.2.3
+Date: Fri, 04 Oct 2024 09:39:50 +0000
+Message-ID: <346381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346380
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346381
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Current situation
+Changelog: https://github.com/pmodels/mpich/blob/4.2.x/CHANGES
 
-- Many Go packages in nixpkgs set `ldflags = [ "-s" "-w" ];`
-- [nix-init](https://github.com/nix-community/nix-init) sets `ldflags = [ "-s" "-w" ];` for Go packages
-- stdenv has it's own stripping mechanism, which is turned on by default and can be disabled with `dontStrip = true;`
-- For debugging, people want to override individual packages with `dontStrip = true;` and get the expected debug symbols, which isn't currently working for many packages that set `-s -w` on a package level (see https://github.com/NixOS/nixpkgs/pull/277609)
-- At the same time, the stripping done by stdenv isn't removing all symbols, so binaries aren't as small as they could be (see https://github.com/NixOS/nixpkgs/issues/177698 and table below)
-- There have been repeated discussions in PR review about whether these flags should be added or not
+## Things done
+* update
+* apply nixfmt
+* remove "with lib" from meta
 
-## History
-
-- https://github.com/NixOS/nixpkgs/issues/177698 long running issue on adding -s -w by default
-- https://github.com/NixOS/nixpkgs/pull/182743 previous draft implementation, stating we should fix the stdenv stripping instead
-
-## About `-w`
-
-From the [Go v1.22 release notes](https://tip.golang.org/doc/go1.22#linker):
-
-> The -w flag suppresses DWARF debug information generation. The -s flag suppresses symbol table generation. The -s flag also implies the -w flag
-
-Setting `-w` in combination with `-s` has no effect.
-
-**Suggested action items:**
-
-- [ ] Update nix-init to not set `-w` flag
-- [ ] Remove all occurrences of `-w` in nixpkgs
-
-## About `-s`
-
-Go's native stripping works far better than the stripping done by stdenv (see table below for comparison), binaries are smaller and recognized by `file` as stripped.
-
-In my opinion, we should use Go's native stripping mechanism by default in `buildGoModule`. This would mean that we:
-
-1. Add `-s` to the `ldflags` inside of buildGoModule
-2. Don't add `-s` to the `ldflags` in case `dontStrip` is set
-3. Throw a warning in case `-s` is set in ldflags
-
-We can discuss whether we want to always set `dontStrip` on the underlying derivation (maybe to fasten up build time) or if we keep it active to prevent confusion and for mixed language derivations (I'd opt for keeping it for now).
-
-**Suggested action items:**
-
-- [ ] Update nix-init to not set `-s` flag
-- [ ] Update `buildGoModule` to strip with `-s` flag by default, to drop `-s` when `dontStrip = true`, throw warning if flag is parsed from outside
-- [ ] Remove all occurrences of `-s` in nixpkgs
-
-### Example: stripping statistics for [uplosi](https://github.com/NixOS/nixpkgs/blob/nixos-24.05/pkgs/by-name/up/uplosi/package.nix#L32) on x86_64-linux
-
-| CGO_ENABLED | dontStrip | ldflags | size | file |
-| --- | --- | --- | --- | --- |
-| **1** | **false** |  | **73871744 (71MiB)** |  **dynamically linked, not stripped,** |
-| 1 | true |  | 89904674 (86MiB) |  dynamically linked, with debug_info, not stripped, |
-| 1 | false | -w | 73871744 (71MiB) |  dynamically linked, not stripped, |
-| 1 | true | -w | 73880107 (71MiB) |  dynamically linked, not stripped, |
-| 1 | false | -s | 64374008 (62MiB) |  dynamically linked, stripped, |
-| **1** | **true** | **-s** | **64372979 (62MiB)** |  **dynamically linked, stripped,** |
-| 1 | false | -s -w | 64374008 (62MiB) |  dynamically linked, stripped, |
-| 1 | true | -s -w | 64372979 (62MiB) |  dynamically linked, stripped, |
-| 0 | false |  | 73753128 (71MiB) |  statically linked, not stripped, |
-| 0 | true |  | 89767921 (86MiB) |  statically linked, with debug_info, not stripped, |
-| 0 | false | -w | 73753128 (71MiB) |  statically linked, not stripped, |
-| 0 | true | -w | 73762114 (71MiB) |  statically linked, not stripped, |
-| 0 | false | -s | 64269808 (62MiB) |  statically linked, stripped, |
-| 0 | true | -s | 64270471 (62MiB) |  statically linked, stripped, |
-| 0 | false | -s -w | 64269808 (62MiB) |  statically linked, stripped, |
-| 0 | true | -s -w | 64270471 (62MiB) |  statically linked, stripped, |
-
-Created with https://github.com/katexochen/nixpkgs/commit/169e31b0baad86c8f9bbd820a7919ffe80c68145, which can be used to check results for other packages.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/346380
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/346381
+base-commit: f207b543e2c3b0c14a461dd3ea50f6af55781db1

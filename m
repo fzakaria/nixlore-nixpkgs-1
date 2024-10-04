@@ -1,60 +1,33 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] garage: 1.0.0 -> 1.0.1
-Date: Fri, 04 Oct 2024 13:49:34 +0000
-Message-ID: <346433.patch.b796bf9d3f93@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] signal-desktop: 7.24.1 -> 7.25.0
+Date: Fri, 04 Oct 2024 13:49:35 +0000
+Message-ID: <346433.patch.643f7c5aa24a@nixpkgs.nixlore.dev>
 In-Reply-To: <346433@nixpkgs.nixlore.dev>
 References: <346433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346433/commits/b796bf9d3f936573e43c91bd4353e9440436f421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346433/commits/643f7c5aa24a3d4c4cddb9811feeda2a1d81a912
 X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://git.deuxfleurs.fr/Deuxfleurs/garage/releases/tag/v1.0.1
-(cherry picked from commit 061d9eb2d936b76e8ff680e194445fcee9ac7778)
+(cherry picked from commit e644b0d350c53a4633b7d1f596bc1641a4ba7ae6)
 ---
- pkgs/tools/filesystems/garage/default.nix | 10 +++++-----
- pkgs/top-level/all-packages.nix           |  2 +-
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ .../instant-messengers/signal-desktop/signal-desktop.nix      | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/garage/default.nix b/pkgs/tools/filesystems/garage/default.nix
-index 1072134e31a9..6db103018f23 100644
---- a/pkgs/tools/filesystems/garage/default.nix
-+++ b/pkgs/tools/filesystems/garage/default.nix
-@@ -111,16 +111,16 @@ rec {
-     broken = stdenv.isDarwin;
-   };
- 
--  garage_1_0_0 = generic {
--    version = "1.0.0";
--    sha256 = "sha256-5W5cXylFCrDup+HOOUVPWBJUSphOp8szgtpvRIv82b8=";
--    cargoSha256 = "sha256-tXO+Vk6bYpayNWi/y4sMtkn2EQ9wiwSAfn79Zbt28q0=";
-+  garage_1_0_1 = generic {
-+    version = "1.0.1";
-+    sha256 = "sha256-f6N2asycN04I6U5XQ5LEAqYu/v5jYZiFCxZ8YQ32XyM=";
-+    cargoHash = "sha256-jpc/vaygC5WNSkVA3P01mCRk9Nx/CUumE893tHWoe34=";
-     broken = stdenv.isDarwin;
-   };
- 
-   garage_0_9 = garage_0_9_4;
- 
--  garage_1_x = garage_1_0_0;
-+  garage_1_x = garage_1_0_1;
- 
-   garage = garage_1_x;
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
+index 1277c5752787..40666c4eca30 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
+@@ -2,7 +2,7 @@
+ callPackage ./generic.nix { } rec {
+   pname = "signal-desktop";
+   dir = "Signal";
+-  version = "7.24.1";
++  version = "7.25.0";
+   url = "https://updates.signal.org/desktop/apt/pool/s/signal-desktop/signal-desktop_${version}_amd64.deb";
+-  hash = "sha256-wT8pbUcdDYVEVAOroHeORl4+rwzfWJvZNxC1pnNsnjQ=";
++  hash = "sha256-KcVCQkDSpI+eq2/wvPZxq6ILLQk3xe+wrKfbnJnTQTo=";
  }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 512c0534e0f8..68cf4f1dda6e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8195,7 +8195,7 @@ with pkgs;
-     garage
-       garage_0_8 garage_0_9
-       garage_0_8_7 garage_0_9_4
--      garage_1_0_0 garage_1_x;
-+      garage_1_0_1 garage_1_x;
- 
-   garmintools = callPackage ../development/libraries/garmintools { };
- 

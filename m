@@ -1,27 +1,21 @@
-From: "soulis-1256" <soulis-1256@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] systemd-boot: Add support for the default option of loader.conf
-Date: Fri, 04 Oct 2024 01:13:11 +0000
-Message-ID: <346276.rc1786987478@nixpkgs.nixlore.dev>
-In-Reply-To: <346276.rc1786980989@nixpkgs.nixlore.dev>
-References: <346276@nixpkgs.nixlore.dev> <346276.rc1786980989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamlink: 6.10.0 -> 6.11.0
+Date: Fri, 04 Oct 2024 01:14:02 +0000
+Message-ID: <346236.c2392595917@nixpkgs.nixlore.dev>
+In-Reply-To: <346236@nixpkgs.nixlore.dev>
+References: <346236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346276#discussion_r1786987478
-X-GitHub-Login: soulis-1256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346236#issuecomment-2392595917
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-> @@ -351,6 +353,21 @@ in {
-> [...]
-> +        Default boot entry. Sets the "default" configuration option
-> +        of the loader.conf file.
-> +
-> +        If not set, the latest Nix generation will be used as the default entry.
-> +
-> +        See <https://www.freedesktop.org/software/systemd/man/latest/loader.conf.html#Options>.
-> +      '';
-> +    };
+Result of `nixpkgs-review pr 346236` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I see it. Thanks.
+  3 packages built:
+
+- streamlink
+- streamlink.dist
+- wtwitch

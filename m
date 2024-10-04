@@ -1,15 +1,19 @@
-From: "gvolpe" <gvolpe@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zoom-us: fix web view and add pulseaudio dependency
-Date: Fri, 04 Oct 2024 18:12:22 +0000
-Message-ID: <344377.c2394313458@nixpkgs.nixlore.dev>
-In-Reply-To: <344377@nixpkgs.nixlore.dev>
-References: <344377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mapserver: add a passthru.updateScript and update to 8.2.2
+Date: Fri, 04 Oct 2024 18:14:01 +0000
+Message-ID: <344208.c2394316276@nixpkgs.nixlore.dev>
+In-Reply-To: <344208@nixpkgs.nixlore.dev>
+References: <344208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344377#issuecomment-2394313458
-X-GitHub-Login: gvolpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344208#issuecomment-2394316276
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@liff do you know what's the minimum version in which this patch works? I'm thinking of submitting a follow-up PR to add a version check before adding the `ZoomWebviewHost` fixups, as this breaks with version `6.0.2.4680`, and I'm unfortunately stuck on this version until Zoom makes this app usable again (affected by https://github.com/NixOS/nixpkgs/issues/322970).
+Result of `nixpkgs-review pr 344208` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- mapserver

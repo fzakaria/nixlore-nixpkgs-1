@@ -1,15 +1,17 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "alexbakker" <alexbakker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mmcv: fix build with CUDA support
-Date: Fri, 04 Oct 2024 14:54:53 +0000
-Message-ID: <346358.merged.1728053693@nixpkgs.nixlore.dev>
-In-Reply-To: <346358@nixpkgs.nixlore.dev>
-References: <346358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcotp: 3.0.0 -> 3.1.0
+Date: Fri, 04 Oct 2024 14:56:09 +0000
+Message-ID: <346441.r2348284475@nixpkgs.nixlore.dev>
+In-Reply-To: <346441@nixpkgs.nixlore.dev>
+References: <346441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346358
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346441#pullrequestreview-2348284475
+X-GitHub-Login: alexbakker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99db8c915cff8c0452e82431dabcb95d4b2ef301.
+Approved.
+
+Reviewed-by: alexbakker <alexbakker@users.noreply.github.com>

@@ -1,59 +1,107 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: quartus-prime-lite segfault on startup
-Date: Fri, 04 Oct 2024 21:16:11 +0000
-Message-ID: <346368.c2394682335@nixpkgs.nixlore.dev>
-In-Reply-To: <346368@nixpkgs.nixlore.dev>
-References: <346368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pycrdt: 0.9.15 -> 0.9.16
+Date: Fri, 04 Oct 2024 21:19:10 +0000
+Message-ID: <346500.c2394685674@nixpkgs.nixlore.dev>
+In-Reply-To: <346500@nixpkgs.nixlore.dev>
+References: <346500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346368#issuecomment-2394682335
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346500#issuecomment-2394685674
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> it seems to be a wrapper shell script that runs quartus under bwrap, not sure what its doing.
+## `nixpkgs-review` result
 
-It sets up the FHS env that allows running Quartus (which is built for FHS distros) on NixOS, which is a non-FHS distro. 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Here's a minimal repro that shows it _working_:
+Command: `nixpkgs-review pr 346500`
 
-```nix
-# file: test.nix
-let
-  nixpkgs = builtins.fetchTarball {
-    url = "https://github.com/NixOS/nixpkgs/archive/eeeb90a1dd3c9bea3afdbc76fd34d0fb2a727c7a.tar.gz"; # nixpkgs-unstable @ 2024-10-04
-    sha256 = "01c17c4y7jmjwp82djrap8hp7w2a46vy4sg8f62f5cpynngscyr5";
-  };
-  pkgs = import nixpkgs { config = { allowUnfree = true; }; overlays = []; };
-  nixosFunc = import (pkgs.path + "/nixos");
-  machine = nixosFunc {
-    configuration = {
-      boot.loader.grub.devices = [ "/dev/sda" ];
-      fileSystems = {
-        "/" = { device = "/dev/sda"; };
-      };
-      environment.systemPackages = with pkgs; [
-        quartus-prime-lite
-      ];
-      imports = [
-        # /path/to/an/existing/nixos/module.nix
-      ];
-      services.xserver = {
-        enable = true;
-        displayManager.gdm.enable = true;
-        desktopManager.gnome.enable = true;
-      };
-      users.users.test = {
-        isNormalUser = true;
-        initialPassword = "test";
-      };
-    };
-  };
-in
-  machine.vm
-```
+---
+### `x86_64-linux`
 
-Then run `nix-build ./test.nix && ./result/bin/run-nixos-vm`, login with test/test and run Quartus.
+  :white_check_mark: 16 packages built:
 
-You can use this to play around with your config. Perhaps you find what GNOME pulls in that can be added to your minimal WM setup?
+- python311Packages.jupyter-collaboration
+- python311Packages.jupyter-collaboration.dist
+- python311Packages.jupyter-ydoc
+- python311Packages.jupyter-ydoc.dist
+- python311Packages.pycrdt
+- python311Packages.pycrdt-websocket
+- python311Packages.pycrdt-websocket.dist
+- python311Packages.pycrdt.dist
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-collaboration.dist
+- python312Packages.jupyter-ydoc
+- python312Packages.jupyter-ydoc.dist
+- python312Packages.pycrdt
+- python312Packages.pycrdt-websocket
+- python312Packages.pycrdt-websocket.dist
+- python312Packages.pycrdt.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- python311Packages.jupyter-collaboration
+- python311Packages.jupyter-collaboration.dist
+- python311Packages.jupyter-ydoc
+- python311Packages.jupyter-ydoc.dist
+- python311Packages.pycrdt
+- python311Packages.pycrdt-websocket
+- python311Packages.pycrdt-websocket.dist
+- python311Packages.pycrdt.dist
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-collaboration.dist
+- python312Packages.jupyter-ydoc
+- python312Packages.jupyter-ydoc.dist
+- python312Packages.pycrdt
+- python312Packages.pycrdt-websocket
+- python312Packages.pycrdt-websocket.dist
+- python312Packages.pycrdt.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 16 packages built:
+
+- python311Packages.jupyter-collaboration
+- python311Packages.jupyter-collaboration.dist
+- python311Packages.jupyter-ydoc
+- python311Packages.jupyter-ydoc.dist
+- python311Packages.pycrdt
+- python311Packages.pycrdt-websocket
+- python311Packages.pycrdt-websocket.dist
+- python311Packages.pycrdt.dist
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-collaboration.dist
+- python312Packages.jupyter-ydoc
+- python312Packages.jupyter-ydoc.dist
+- python312Packages.pycrdt
+- python312Packages.pycrdt-websocket
+- python312Packages.pycrdt-websocket.dist
+- python312Packages.pycrdt.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 16 packages built:
+
+- python311Packages.jupyter-collaboration
+- python311Packages.jupyter-collaboration.dist
+- python311Packages.jupyter-ydoc
+- python311Packages.jupyter-ydoc.dist
+- python311Packages.pycrdt
+- python311Packages.pycrdt-websocket
+- python311Packages.pycrdt-websocket.dist
+- python311Packages.pycrdt.dist
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-collaboration.dist
+- python312Packages.jupyter-ydoc
+- python312Packages.jupyter-ydoc.dist
+- python312Packages.pycrdt
+- python312Packages.pycrdt-websocket
+- python312Packages.pycrdt-websocket.dist
+- python312Packages.pycrdt.dist

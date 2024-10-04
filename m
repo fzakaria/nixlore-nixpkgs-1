@@ -1,83 +1,55 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_josm:_19207_=E2=86=92_19230?=
-Date: Fri, 04 Oct 2024 20:42:44 +0000
-Message-ID: <346511.patch.68c4dc4359ee@nixpkgs.nixlore.dev>
-In-Reply-To: <346511@nixpkgs.nixlore.dev>
-References: <346511@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] process-compose: 1.27.0 -> 1.34.0
+Date: Fri, 04 Oct 2024 20:43:14 +0000
+Message-ID: <346512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346511/commits/68c4dc4359ee1fe238e5da735f6a9f935b2846f2
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346512
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jo/josm/package.nix | 29 +++++++++++++++--------------
- 1 file changed, 15 insertions(+), 14 deletions(-)
+## Things done
+```
+[ryantm@replit1:~/p/nixpkgs]$ ./result/bin/process-compose version
+Process Compose
+Version:        v1.34.0
+Commit:         bc0a228
+Date (UTC):     2024-10-04T15:17:09Z
+License:        Apache-2.0
+Discord:        https://discord.gg/S4xgmRSHdC
 
-diff --git a/pkgs/by-name/jo/josm/package.nix b/pkgs/by-name/jo/josm/package.nix
-index 920b294562d1..35f395b69d31 100644
---- a/pkgs/by-name/jo/josm/package.nix
-+++ b/pkgs/by-name/jo/josm/package.nix
-@@ -1,22 +1,23 @@
--{ lib, stdenv, fetchurl, fetchsvn, makeWrapper, unzip, jre, libXxf86vm
-+{ lib, stdenv, fetchurl, fetchFromGitHub, makeWrapper, unzip, jre, libXxf86vm
- , extraJavaOpts ? "-Djosm.restart=true -Djava.net.useSystemProxies=true"
- }:
- let
-   pname = "josm";
--  version = "19207";
-+  version = "19230";
-   srcs = {
-     jar = fetchurl {
-       url = "https://josm.openstreetmap.de/download/josm-snapshot-${version}.jar";
--      hash = "sha256-dYDJmGXIKd2GhjyKBpQjoIfz9giBsgFdC0TaKplxiPY=";
-+      hash = "sha256-d2KyTPIw7N+ZveNUa5W3yiV6pCouigTq+GICSEkTiis=";
-     };
-     macosx = fetchurl {
-       url = "https://josm.openstreetmap.de/download/macosx/josm-macos-${version}-java21.zip";
--      hash = "sha256-A34nd+RBipON5zOKBD57L1l2KACYEUHNjxs0N6xqoXc=";
-+      hash = "sha256-IrFtRlNdXZI6ucfZC6yEancV4E5lEP7+VNhaZ6p9t4I=";
-     };
--    pkg = fetchsvn {
--      url = "https://josm.openstreetmap.de/svn/trunk/native/linux/tested";
--      rev = version;
--      hash = "sha256-L7P6FtqKLB4e+ezPzXePM33qj5esNoRlTFXi0/GhdsA=";
-+    pkg = fetchFromGitHub {
-+      owner = "JOSM";
-+      repo = "josm";
-+      rev = "refs/tags/${version}-tested";
-+      hash = "sha256-s6vc09qdQbJb2b0j4t7CVPmbfWpjc5Pl3JBCPgGVZMY=";
-     };
-   };
- 
-@@ -41,7 +42,7 @@ stdenv.mkDerivation rec {
-       ${unzip}/bin/unzip ${srcs.macosx} 'JOSM.app/*' -d $out/Applications
-     '' else ''
-       install -Dm644 ${srcs.jar} $out/share/josm/josm.jar
--      cp -R ${srcs.pkg}/usr/share $out
-+      cp -R ${srcs.pkg}/native/linux/tested/usr/share $out
- 
-       # Add libXxf86vm to path because it is needed by at least Kendzi3D plugin
-       makeWrapper ${jre}/bin/java $out/bin/josm \
-@@ -49,14 +50,14 @@ stdenv.mkDerivation rec {
-         --prefix LD_LIBRARY_PATH ":" '${libXxf86vm}/lib'
-     '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Extensible editor for OpenStreetMap";
-     homepage = "https://josm.openstreetmap.de/";
-     changelog = "https://josm.openstreetmap.de/wiki/Changelog";
--    sourceProvenance = with sourceTypes; [ binaryBytecode ];
--    license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ rycee sikmir ];
--    platforms = platforms.all;
-+    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ rycee sikmir ];
-+    platforms = lib.platforms.all;
-     mainProgram = "josm";
-   };
- }
+Written by Eugene Berger
+```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/346512
+base-commit: a17698e80388fdffdb7c37e564c5dfb94e8bd2a8

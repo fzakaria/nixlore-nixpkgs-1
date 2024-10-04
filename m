@@ -1,25 +1,25 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/30] guile-zlib: refactor
-Date: Fri, 04 Oct 2024 16:38:42 +0000
-Message-ID: <346464.patch.b96514f48a87@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/30] guile-zstd: refactor
+Date: Fri, 04 Oct 2024 16:38:43 +0000
+Message-ID: <346464.patch.267ca60e26f7@nixpkgs.nixlore.dev>
 In-Reply-To: <346464@nixpkgs.nixlore.dev>
 References: <346464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346464/commits/b96514f48a87109db3e113a473977e2b6cbda381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346464/commits/267ca60e26f782191aedba24c3d18dc953ffa890
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gu/guile-zlib/package.nix | 27 +++++++++++++++-----------
- 1 file changed, 16 insertions(+), 11 deletions(-)
+ pkgs/by-name/gu/guile-zstd/package.nix | 24 +++++++++++++++---------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/gu/guile-zlib/package.nix b/pkgs/by-name/gu/guile-zlib/package.nix
-index a7559ebfbba5..852e7b0df566 100644
---- a/pkgs/by-name/gu/guile-zlib/package.nix
-+++ b/pkgs/by-name/gu/guile-zlib/package.nix
+diff --git a/pkgs/by-name/gu/guile-zstd/package.nix b/pkgs/by-name/gu/guile-zstd/package.nix
+index 2c0f9b8d0425..4b3509283763 100644
+--- a/pkgs/by-name/gu/guile-zstd/package.nix
++++ b/pkgs/by-name/gu/guile-zstd/package.nix
 @@ -1,11 +1,12 @@
 -{ stdenv
 -, lib
@@ -28,7 +28,7 @@ index a7559ebfbba5..852e7b0df566 100644
 -, pkg-config
 -, guile
 -, texinfo
--, zlib
+-, zstd
 +{
 +  stdenv,
 +  lib,
@@ -37,7 +37,7 @@ index a7559ebfbba5..852e7b0df566 100644
 +  pkg-config,
 +  guile,
 +  texinfo,
-+  zlib,
++  zstd,
  }:
  
  stdenv.mkDerivation rec {
@@ -53,15 +53,5 @@ index a7559ebfbba5..852e7b0df566 100644
 +    texinfo
 +  ];
    buildInputs = [ guile ];
-   propagatedBuildInputs = [ zlib ];
+   propagatedBuildInputs = [ zstd ];
    makeFlags = [ "GUILE_AUTO_COMPILE=0" ];
-@@ -29,8 +35,7 @@ stdenv.mkDerivation rec {
-   doCheck = true;
- 
-   meta = with lib; {
--    description =
--      "Guile-zlib is a GNU Guile library providing bindings to zlib";
-+    description = "Guile-zlib is a GNU Guile library providing bindings to zlib";
-     homepage = "https://notabug.org/guile-zlib/guile-zlib";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ foo-dogsquared ];

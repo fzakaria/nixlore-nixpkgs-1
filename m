@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jen: 1.6.0 -> 1.7.0
-Date: Fri, 04 Oct 2024 21:00:24 +0000
-Message-ID: <346049.merged.1728075624@nixpkgs.nixlore.dev>
-In-Reply-To: <346049@nixpkgs.nixlore.dev>
-References: <346049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evil-winrm: fix build, updated all dependencies, fixes StringIO issue
+Date: Fri, 04 Oct 2024 21:00:50 +0000
+Message-ID: <345974.r2349170318@nixpkgs.nixlore.dev>
+In-Reply-To: <345974@nixpkgs.nixlore.dev>
+References: <345974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346049
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345974#pullrequestreview-2349170318
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea581df6ee29b0d7fc914264bc561dbef769ac42.
+Approved.
+
+Reviewed-by: D3vil0p3r <D3vil0p3r@users.noreply.github.com>

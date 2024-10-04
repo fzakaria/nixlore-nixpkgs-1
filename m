@@ -1,78 +1,69 @@
 From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] craft-providers: 1.24.2 -> 2.0.3
-Date: Fri, 04 Oct 2024 10:33:03 +0000
-Message-ID: <346400.patch.fbf7bd8e768b@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] craft-platforms: 0.2.0 -> 0.3.1
+Date: Fri, 04 Oct 2024 10:33:04 +0000
+Message-ID: <346400.patch.90973b13d74f@nixpkgs.nixlore.dev>
 In-Reply-To: <346400@nixpkgs.nixlore.dev>
 References: <346400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346400/commits/fbf7bd8e768b2befb29cdcddb86eab9dde1af3ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346400/commits/90973b13d74f25a5b9f6ef1e70bc3e75a9e0fb49
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/craft-providers/default.nix | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
+ .../python-modules/craft-platforms/default.nix       | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/craft-providers/default.nix b/pkgs/development/python-modules/craft-providers/default.nix
-index 8b91b0005ed5..7dcf2fff8b52 100644
---- a/pkgs/development/python-modules/craft-providers/default.nix
-+++ b/pkgs/development/python-modules/craft-providers/default.nix
-@@ -5,10 +5,9 @@
+diff --git a/pkgs/development/python-modules/craft-platforms/default.nix b/pkgs/development/python-modules/craft-platforms/default.nix
+index f183449961d3..6a1a4936092a 100644
+--- a/pkgs/development/python-modules/craft-platforms/default.nix
++++ b/pkgs/development/python-modules/craft-platforms/default.nix
+@@ -5,16 +5,16 @@
+   distro,
+   fetchFromGitHub,
    nix-update-script,
-   packaging,
-   platformdirs,
--  pydantic_1,
-+  pydantic,
-   pyyaml,
-   requests-unixsocket,
++  hypothesis,
+   pytest-check,
+   pytestCheckHook,
+   pythonOlder,
 -  setuptools,
    setuptools-scm,
-   urllib3,
-   pytest-check,
-@@ -22,7 +21,7 @@
+ }:
  
  buildPythonPackage rec {
-   pname = "craft-providers";
--  version = "1.24.2";
-+  version = "2.0.3";
- 
+   pname = "craft-platforms";
+-  version = "0.2.0";
++  version = "0.3.1";
    pyproject = true;
  
-@@ -30,7 +29,7 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.10";
+@@ -23,17 +23,14 @@ buildPythonPackage rec {
      owner = "canonical";
-     repo = "craft-providers";
+     repo = "craft-platforms";
      rev = "refs/tags/${version}";
--    hash = "sha256-2629Xk2KB1WX3JzAupBWmKg+Ztp5FFJ0x9Xa/w+8tns=";
-+    hash = "sha256-DTUXT5vFIDI06oxka3diWJ5E5oqiX6GXB4ivq6+VrDk=";
+-    hash = "sha256-chCPuncy+//Y5iohTh0d8qRNaEno6Sqze2Zoas3uwPQ=";
++    hash = "sha256-VDSwvBWoGHcjGCEA4RDVwRzQGNVaphwZu/iaktAweb0=";
    };
  
-   patches = [
-@@ -52,21 +51,18 @@ buildPythonPackage rec {
-     # The urllib3 incompat: https://github.com/msabramo/requests-unixsocket/pull/69
-     # This is already patched in nixpkgs.
-     substituteInPlace pyproject.toml \
--      --replace-fail "setuptools==" "setuptools>=" \
-+      --replace-fail "setuptools==73.0.1" "setuptools" \
-       --replace-fail "urllib3<2" "urllib3"
+   postPatch = ''
+     substituteInPlace craft_platforms/__init__.py --replace-fail "dev" "${version}"
    '';
  
-   pythonRelaxDeps = [ "requests" ];
- 
--  nativeBuildInputs = [
+-  build-system = [
 -    setuptools
 -    setuptools-scm
 -  ];
 +  build-system = [ setuptools-scm ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     packaging
-     platformdirs
--    pydantic_1
-+    pydantic
-     pyyaml
-     requests-unixsocket
-     urllib3
+   dependencies = [
+     annotated-types
+@@ -41,6 +38,7 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeCheckInputs = [
++    hypothesis
+     pytestCheckHook
+     pytest-check
+   ];

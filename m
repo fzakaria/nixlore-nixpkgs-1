@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gaugePlugins.java: 0.11.0 -> 0.11.1
-Date: Fri, 04 Oct 2024 08:58:13 +0000
-Message-ID: <345732.merged.1728032293@nixpkgs.nixlore.dev>
-In-Reply-To: <345732@nixpkgs.nixlore.dev>
-References: <345732@nixpkgs.nixlore.dev>
+Subject: Re: Lima not supporting vz in Mac - works when compiled manually
+Date: Fri, 04 Oct 2024 09:08:41 +0000
+Message-ID: <346006.c2393231412@nixpkgs.nixlore.dev>
+In-Reply-To: <346006@nixpkgs.nixlore.dev>
+References: <346006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345732
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346006#issuecomment-2393231412
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 932057f628fee92e2a1a8a2d51aa3d66ac43bcdc.
+Let's recheck after #346043 lands...

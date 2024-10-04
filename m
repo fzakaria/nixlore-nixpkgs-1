@@ -1,15 +1,27 @@
-From: "guttermonk" <guttermonk@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update default.nix
-Date: Fri, 04 Oct 2024 01:38:56 +0000
-Message-ID: <346258.closed.1728005936@nixpkgs.nixlore.dev>
-In-Reply-To: <346258@nixpkgs.nixlore.dev>
-References: <346258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] makemkv: 1.17.7 -> 1.17.8, add updateScript
+Date: Fri, 04 Oct 2024 01:43:49 +0000
+Message-ID: <346220.rc1787013773@nixpkgs.nixlore.dev>
+In-Reply-To: <346220.rc1786947694@nixpkgs.nixlore.dev>
+References: <346220@nixpkgs.nixlore.dev> <346220.rc1786947694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346258
-X-GitHub-Login: guttermonk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346220#discussion_r1787013773
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/video/makemkv/default.nix b/pkgs/applications/video/makemkv/default.nix
+> @@ -83,6 +86,32 @@ mkDerivation {
+> [...]
+> +          # shellcheck disable=SC2016
+> +          curl --fail --silent 'https://forum.makemkv.com/forum/viewtopic.php?f=3&t=224' \
+> +            | nokogiri -e 'puts $_.css("head title").first.text.match(/\bMakeMKV (\d+\.\d+\.\d+) /)[1]'
+> +        }
+> +        oldVersion=${lib.escapeShellArg version}
+> +        newVersion=$(get_version)
+> +        update-source-version makemkv "$(get_version)" --source-key=passthru.srcs.src_bin
+> +        sed -i -e "s/""$newVersion""/""$oldVersion""/" "pkgs/applications/video/makemkv/default.nix" # reset version so we can run for the second hash
+
+Ah yes that seems better. I’ll make the changes in the next day.

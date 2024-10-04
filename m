@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] odoo15: update and enable tests
-Date: Fri, 04 Oct 2024 10:31:48 +0000
-Message-ID: <346397.patch.34e7279caeef@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] odoo: update script for all versions
+Date: Fri, 04 Oct 2024 10:31:49 +0000
+Message-ID: <346397.patch.d48355b29c3b@nixpkgs.nixlore.dev>
 In-Reply-To: <346397@nixpkgs.nixlore.dev>
 References: <346397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346397/commits/34e7279caeefc2815fdb155658b97b6524a89cd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346397/commits/d48355b29c3b64836a85d79a0b851a2b18751f0a
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,92 +14,195 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- pkgs/by-name/od/odoo15/package.nix | 44 ++++++++++++------------------
- 1 file changed, 17 insertions(+), 27 deletions(-)
+ pkgs/by-name/od/odoo/update.sh     | 19 +++++++++++-------
+ pkgs/by-name/od/odoo15/package.nix |  1 +
+ pkgs/by-name/od/odoo15/update.sh   | 32 ++++++++++++++++++++++++++++++
+ pkgs/by-name/od/odoo16/package.nix |  1 +
+ pkgs/by-name/od/odoo16/update.sh   | 32 ++++++++++++++++++++++++++++++
+ pkgs/by-name/od/odoo17/update.sh   | 32 ++++++++++++++++++++++++++++++
+ 6 files changed, 110 insertions(+), 7 deletions(-)
+ create mode 100755 pkgs/by-name/od/odoo15/update.sh
+ create mode 100755 pkgs/by-name/od/odoo16/update.sh
+ create mode 100755 pkgs/by-name/od/odoo17/update.sh
 
+diff --git a/pkgs/by-name/od/odoo/update.sh b/pkgs/by-name/od/odoo/update.sh
+index e8348e470c29..2265f9048c0e 100755
+--- a/pkgs/by-name/od/odoo/update.sh
++++ b/pkgs/by-name/od/odoo/update.sh
+@@ -1,10 +1,15 @@
+ #!/usr/bin/env nix-shell
+ #!nix-shell -i bash -p curl gnused nix coreutils nix-prefetch
++# shellcheck shell=bash
+ 
+ set -euo pipefail
+ 
+-VERSION="${1:-18.0}" # must be incremented manually
+-echo $VERSION
++SCRIPT_DIR="$(dirname "${BASH_SOURCE[0]}")"
++PKG=$(basename "$SCRIPT_DIR")
++
++LATEST="18" # increment manually
++VERSION="${PKG/#odoo}"
++VERSION="${VERSION:-$LATEST}.0"
+ 
+ RELEASE="$(
+     curl "https://nightly.odoo.com/$VERSION/nightly/src/" |
+@@ -13,15 +18,15 @@ RELEASE="$(
+ )"
+ 
+ latestVersion="$VERSION.$RELEASE"
+-currentVersion=$(nix-instantiate --eval -E "with import ./. {}; odoo.version or (lib.getVersion odoo)" | tr -d '"')
++currentVersion=$(nix-instantiate --eval -E "with import ./. {}; $PKG.version or (lib.getVersion $PKG)" | tr -d '"')
+ 
+ if [[ "$currentVersion" == "$latestVersion" ]]; then
+-    echo "odoo is up-to-date: $currentVersion"
++    echo "$PKG is up-to-date: $currentVersion"
+     exit 0
+ fi
+ 
+-cd "$(dirname "${BASH_SOURCE[0]}")"
++cd "$SCRIPT_DIR"
+ 
+ sed -ri "s| hash.+ # odoo| hash = \"$(nix-prefetch -q fetchzip --option extra-experimental-features flakes --url "https://nightly.odoo.com/${VERSION}/nightly/src/odoo_${latestVersion}.zip")\"; # odoo|g" package.nix
+-sed -ri "s|odoo_version = .+;|odoo_version = \"$VERSION\"|" package.nix
+-sed -ri "s|odoo_release = .+;|odoo_release = \"$RELEASE\"|" package.nix
++sed -ri "s|odoo_version = .+|odoo_version = \"$VERSION\";|" package.nix
++sed -ri "s|odoo_release = .+|odoo_release = \"$RELEASE\";|" package.nix
 diff --git a/pkgs/by-name/od/odoo15/package.nix b/pkgs/by-name/od/odoo15/package.nix
-index ca2a1444a02c..60d1d89b6385 100644
+index 60d1d89b6385..be0f9a690660 100644
 --- a/pkgs/by-name/od/odoo15/package.nix
 +++ b/pkgs/by-name/od/odoo15/package.nix
-@@ -1,13 +1,20 @@
--{ lib, fetchFromGitHub, fetchzip, python310, rtlcss, wkhtmltopdf
--, nixosTests }:
-+{ lib
-+, fetchFromGitHub
-+, fetchzip
-+, python310
-+, rtlcss
-+, wkhtmltopdf
-+, nixosTests
-+}:
+@@ -98,6 +98,7 @@ in python.pkgs.buildPythonApplication rec {
+   dontStrip = true;
  
- let
-+  odoo_version = "15.0";
-+  odoo_release = "20241010";
-   python = python310.override {
-     self = python;
-     packageOverrides = self: super: {
-       pypdf2 = super.pypdf2.overridePythonAttrs (old: rec {
-         version = "1.28.6";
--        format = "setuptools";
+   passthru = {
++    updateScript = ./update.sh;
+     tests = { inherit (nixosTests) odoo15; };
+   };
  
-         src = fetchFromGitHub {
-           owner = "py-pdf";
-@@ -17,43 +24,25 @@ let
-           hash = "sha256-WnRbsy/PJcotZqY9mJPLadrYqkXykOVifLIbDyNf4s4=";
-         };
- 
-+        dependencies = [ self.setuptools ];
+diff --git a/pkgs/by-name/od/odoo15/update.sh b/pkgs/by-name/od/odoo15/update.sh
+new file mode 100755
+index 000000000000..2265f9048c0e
+--- /dev/null
++++ b/pkgs/by-name/od/odoo15/update.sh
+@@ -0,0 +1,32 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl gnused nix coreutils nix-prefetch
++# shellcheck shell=bash
 +
-         nativeCheckInputs = with self; [ pytestCheckHook pillow ];
-       });
--      flask = super.flask.overridePythonAttrs (old: rec {
--        version = "2.1.3";
--        src = old.src.override {
--          inherit version;
--          hash = "sha256-FZcuUBffBXXD1sCQuhaLbbkCWeYgrI1+qBOjlrrVtss=";
--        };
--      });
--      werkzeug = super.werkzeug.overridePythonAttrs (old: rec {
--        version = "2.1.2";
--        src = old.src.override {
--          inherit version;
--          hash = "sha256-HOCOgJPtZ9Y41jh5/Rujc1gX96gN42dNKT9ZhPJftuY=";
--        };
--      });
++set -euo pipefail
++
++SCRIPT_DIR="$(dirname "${BASH_SOURCE[0]}")"
++PKG=$(basename "$SCRIPT_DIR")
++
++LATEST="18" # increment manually
++VERSION="${PKG/#odoo}"
++VERSION="${VERSION:-$LATEST}.0"
++
++RELEASE="$(
++    curl "https://nightly.odoo.com/$VERSION/nightly/src/" |
++        sed -nE 's/.*odoo_'"$VERSION"'.(20[0-9]{6}).tar.gz.*/\1/p' |
++        tail -n 1
++)"
++
++latestVersion="$VERSION.$RELEASE"
++currentVersion=$(nix-instantiate --eval -E "with import ./. {}; $PKG.version or (lib.getVersion $PKG)" | tr -d '"')
++
++if [[ "$currentVersion" == "$latestVersion" ]]; then
++    echo "$PKG is up-to-date: $currentVersion"
++    exit 0
++fi
++
++cd "$SCRIPT_DIR"
++
++sed -ri "s| hash.+ # odoo| hash = \"$(nix-prefetch -q fetchzip --option extra-experimental-features flakes --url "https://nightly.odoo.com/${VERSION}/nightly/src/odoo_${latestVersion}.zip")\"; # odoo|g" package.nix
++sed -ri "s|odoo_version = .+|odoo_version = \"$VERSION\";|" package.nix
++sed -ri "s|odoo_release = .+|odoo_release = \"$RELEASE\";|" package.nix
+diff --git a/pkgs/by-name/od/odoo16/package.nix b/pkgs/by-name/od/odoo16/package.nix
+index 4f5c16616fae..b2acd426cf60 100644
+--- a/pkgs/by-name/od/odoo16/package.nix
++++ b/pkgs/by-name/od/odoo16/package.nix
+@@ -80,6 +80,7 @@ in python.pkgs.buildPythonApplication rec {
+   dontStrip = true;
+ 
+   passthru = {
++    updateScript = ./update.sh;
+     tests = {
+       inherit (nixosTests) odoo;
      };
-   };
--
--  odoo_version = "15.0";
--  odoo_release = "20230816";
- in python.pkgs.buildPythonApplication rec {
--  pname = "odoo15";
-+  pname = "odoo";
-   version = "${odoo_version}.${odoo_release}";
- 
-   format = "setuptools";
- 
--  # latest release is at https://github.com/odoo/docker/blob/master/15.0/Dockerfile
-+  # latest release is at https://github.com/odoo/docker/blob/5fb6a842747c296099d9384587cd89640eb7a615/15.0/Dockerfile#L58
-   src = fetchzip {
-     url = "https://nightly.odoo.com/${odoo_version}/nightly/src/odoo_${version}.zip";
--    name = "${pname}-${version}";
--    hash = "sha256-h81JA0o44DVtl/bZ52rGQfg54TigwQcNpcMjQbi0zIQ="; # odoo
-+    name = "odoo-${version}";
-+    hash = "sha256-Hkre6mghEiLrDwfB1BxGbqEm/zruHLwaS+eIFQKjl1o="; # odoo
-   };
- 
--  # needs some investigation
--  doCheck = false;
--
-   makeWrapperArgs = [
-     "--prefix"
-     "PATH"
-@@ -74,6 +63,7 @@ in python.pkgs.buildPythonApplication rec {
-     jinja2
-     libsass
-     lxml
-+    lxml-html-clean
-     markupsafe
-     mock
-     num2words
+diff --git a/pkgs/by-name/od/odoo16/update.sh b/pkgs/by-name/od/odoo16/update.sh
+new file mode 100755
+index 000000000000..2265f9048c0e
+--- /dev/null
++++ b/pkgs/by-name/od/odoo16/update.sh
+@@ -0,0 +1,32 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl gnused nix coreutils nix-prefetch
++# shellcheck shell=bash
++
++set -euo pipefail
++
++SCRIPT_DIR="$(dirname "${BASH_SOURCE[0]}")"
++PKG=$(basename "$SCRIPT_DIR")
++
++LATEST="18" # increment manually
++VERSION="${PKG/#odoo}"
++VERSION="${VERSION:-$LATEST}.0"
++
++RELEASE="$(
++    curl "https://nightly.odoo.com/$VERSION/nightly/src/" |
++        sed -nE 's/.*odoo_'"$VERSION"'.(20[0-9]{6}).tar.gz.*/\1/p' |
++        tail -n 1
++)"
++
++latestVersion="$VERSION.$RELEASE"
++currentVersion=$(nix-instantiate --eval -E "with import ./. {}; $PKG.version or (lib.getVersion $PKG)" | tr -d '"')
++
++if [[ "$currentVersion" == "$latestVersion" ]]; then
++    echo "$PKG is up-to-date: $currentVersion"
++    exit 0
++fi
++
++cd "$SCRIPT_DIR"
++
++sed -ri "s| hash.+ # odoo| hash = \"$(nix-prefetch -q fetchzip --option extra-experimental-features flakes --url "https://nightly.odoo.com/${VERSION}/nightly/src/odoo_${latestVersion}.zip")\"; # odoo|g" package.nix
++sed -ri "s|odoo_version = .+|odoo_version = \"$VERSION\";|" package.nix
++sed -ri "s|odoo_release = .+|odoo_release = \"$RELEASE\";|" package.nix
+diff --git a/pkgs/by-name/od/odoo17/update.sh b/pkgs/by-name/od/odoo17/update.sh
+new file mode 100755
+index 000000000000..2265f9048c0e
+--- /dev/null
++++ b/pkgs/by-name/od/odoo17/update.sh
+@@ -0,0 +1,32 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl gnused nix coreutils nix-prefetch
++# shellcheck shell=bash
++
++set -euo pipefail
++
++SCRIPT_DIR="$(dirname "${BASH_SOURCE[0]}")"
++PKG=$(basename "$SCRIPT_DIR")
++
++LATEST="18" # increment manually
++VERSION="${PKG/#odoo}"
++VERSION="${VERSION:-$LATEST}.0"
++
++RELEASE="$(
++    curl "https://nightly.odoo.com/$VERSION/nightly/src/" |
++        sed -nE 's/.*odoo_'"$VERSION"'.(20[0-9]{6}).tar.gz.*/\1/p' |
++        tail -n 1
++)"
++
++latestVersion="$VERSION.$RELEASE"
++currentVersion=$(nix-instantiate --eval -E "with import ./. {}; $PKG.version or (lib.getVersion $PKG)" | tr -d '"')
++
++if [[ "$currentVersion" == "$latestVersion" ]]; then
++    echo "$PKG is up-to-date: $currentVersion"
++    exit 0
++fi
++
++cd "$SCRIPT_DIR"
++
++sed -ri "s| hash.+ # odoo| hash = \"$(nix-prefetch -q fetchzip --option extra-experimental-features flakes --url "https://nightly.odoo.com/${VERSION}/nightly/src/odoo_${latestVersion}.zip")\"; # odoo|g" package.nix
++sed -ri "s|odoo_version = .+|odoo_version = \"$VERSION\";|" package.nix
++sed -ri "s|odoo_release = .+|odoo_release = \"$RELEASE\";|" package.nix

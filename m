@@ -1,375 +1,58 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.instructor: 1.3.7 -> 1.5.0
-Date: Fri, 04 Oct 2024 15:36:40 +0000
-Message-ID: <346451.c2393976880@nixpkgs.nixlore.dev>
-In-Reply-To: <346451@nixpkgs.nixlore.dev>
-References: <346451@nixpkgs.nixlore.dev>
+Subject: Tracking: repeatable treewides
+Date: Fri, 04 Oct 2024 15:38:38 +0000
+Message-ID: <346453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346451#issuecomment-2393976880
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346453
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This is a overview/tracking issue for various easy-to-grep and possibly scriptable janitor treewides, that address mostly benign issues that are prone to slip through review and pile up. Please do link other treewides that fit the bill.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Please don't bog down this issue with by-name migrations, `meta.mainProgram` additions and `with lib` removal spam :+1:  _(unless their creation and testing is fully scripted, enabling full tree coverage and near zero toil)_
 
-Command: `nixpkgs-review pr 346451`
+A major goal of mine with these treewides is to reduce the "need" for reviewers to block PRs with nits, and instead feel safe that such minor issues will be addressed later with automation.
 
----
-### `x86_64-linux`
+* https://github.com/NixOS/nixpkgs/pull/384334
+* https://github.com/NixOS/nixpkgs/pull/377184
+* https://github.com/NixOS/nixpkgs/pull/368177
+* https://github.com/NixOS/nixpkgs/pull/365186
+* https://github.com/NixOS/nixpkgs/pull/350195
+* https://github.com/NixOS/nixpkgs/pull/347678
+* https://github.com/NixOS/nixpkgs/pull/345778
+* https://github.com/NixOS/nixpkgs/pull/345232
+* https://github.com/NixOS/nixpkgs/pull/341924
+* https://github.com/NixOS/nixpkgs/pull/341423
+* https://github.com/NixOS/nixpkgs/pull/341407
+* ~~https://github.com/NixOS/nixpkgs/pull/338301~~
+* https://github.com/NixOS/nixpkgs/pull/336743
+* https://github.com/NixOS/nixpkgs/pull/336172
+* https://github.com/NixOS/nixpkgs/pull/335636
+* https://github.com/NixOS/nixpkgs/pull/331855
+* https://github.com/NixOS/nixpkgs/pull/331770
+* https://github.com/NixOS/nixpkgs/pull/314635
+* https://github.com/NixOS/nixpkgs/pull/310169
+* https://github.com/NixOS/nixpkgs/pull/305642
+* https://github.com/NixOS/nixpkgs/pull/272614
+* https://github.com/NixOS/nixpkgs/pull/271362
+* https://github.com/NixOS/nixpkgs/pull/271241
+* https://github.com/NixOS/nixpkgs/pull/262351
+* https://github.com/NixOS/nixpkgs/pull/222766
+* https://github.com/NixOS/nixpkgs/pull/212422
+* https://github.com/NixOS/nixpkgs/pull/212002
+* https://github.com/NixOS/nixpkgs/pull/176278
+* https://github.com/NixOS/nixpkgs/pull/144825 **- with script [here](https://github.com/NixOS/nixpkgs/pull/347454)**
+* https://github.com/NixOS/nixpkgs/pull/105101
+* https://github.com/NixOS/nixpkgs/pull/69479
 
-  :fast_forward: 2 packages marked as broken and skipped:
+Other chores:
 
-- khoj
-- khoj.dist
+* https://github.com/NixOS/nixpkgs/pull/363585
 
-  :white_check_mark: 78 packages built:
-
-- open-webui
-- open-webui.dist
-- pentestgpt
-- pentestgpt.dist
-- python311Packages.instructor
-- python311Packages.instructor.dist
-- python311Packages.langchain
-- python311Packages.langchain-aws
-- python311Packages.langchain-aws.dist
-- python311Packages.langchain-azure-dynamic-sessions
-- python311Packages.langchain-azure-dynamic-sessions.dist
-- python311Packages.langchain-chroma
-- python311Packages.langchain-chroma.dist
-- python311Packages.langchain-community
-- python311Packages.langchain-community.dist
-- python311Packages.langchain-core
-- python311Packages.langchain-core.dist
-- python311Packages.langchain-huggingface
-- python311Packages.langchain-huggingface.dist
-- python311Packages.langchain-mongodb
-- python311Packages.langchain-mongodb.dist
-- python311Packages.langchain-ollama
-- python311Packages.langchain-ollama.dist
-- python311Packages.langchain-openai
-- python311Packages.langchain-openai.dist
-- python311Packages.langchain-standard-tests
-- python311Packages.langchain-standard-tests.dist
-- python311Packages.langchain-text-splitters
-- python311Packages.langchain-text-splitters.dist
-- python311Packages.langchain.dist
-- python311Packages.langgraph
-- python311Packages.langgraph-checkpoint
-- python311Packages.langgraph-checkpoint-postgres
-- python311Packages.langgraph-checkpoint-postgres.dist
-- python311Packages.langgraph-checkpoint-sqlite
-- python311Packages.langgraph-checkpoint-sqlite.dist
-- python311Packages.langgraph-checkpoint.dist
-- python311Packages.langgraph.dist
-- python311Packages.langsmith
-- python311Packages.langsmith.dist
-- python312Packages.instructor
-- python312Packages.instructor.dist
-- python312Packages.langchain
-- python312Packages.langchain-aws
-- python312Packages.langchain-aws.dist
-- python312Packages.langchain-azure-dynamic-sessions
-- python312Packages.langchain-azure-dynamic-sessions.dist
-- python312Packages.langchain-chroma
-- python312Packages.langchain-chroma.dist
-- python312Packages.langchain-community
-- python312Packages.langchain-community.dist
-- python312Packages.langchain-core
-- python312Packages.langchain-core.dist
-- python312Packages.langchain-huggingface
-- python312Packages.langchain-huggingface.dist
-- python312Packages.langchain-mongodb
-- python312Packages.langchain-mongodb.dist
-- python312Packages.langchain-ollama
-- python312Packages.langchain-ollama.dist
-- python312Packages.langchain-openai
-- python312Packages.langchain-openai.dist
-- python312Packages.langchain-standard-tests
-- python312Packages.langchain-standard-tests.dist
-- python312Packages.langchain-text-splitters
-- python312Packages.langchain-text-splitters.dist
-- python312Packages.langchain.dist
-- python312Packages.langgraph
-- python312Packages.langgraph-checkpoint
-- python312Packages.langgraph-checkpoint-postgres
-- python312Packages.langgraph-checkpoint-postgres.dist
-- python312Packages.langgraph-checkpoint-sqlite
-- python312Packages.langgraph-checkpoint-sqlite.dist
-- python312Packages.langgraph-checkpoint.dist
-- python312Packages.langgraph.dist
-- python312Packages.langsmith
-- python312Packages.langsmith.dist
-- shell-gpt
-- shell-gpt.dist
+Feel free to ping me for review :)
 
 ---
-### `aarch64-linux`
-
-  :fast_forward: 8 packages marked as broken and skipped:
-
-- khoj
-- khoj.dist
-- open-webui
-- open-webui.dist
-- python311Packages.langchain-chroma
-- python311Packages.langchain-chroma.dist
-- python312Packages.langchain-chroma
-- python312Packages.langchain-chroma.dist
-
-  :white_check_mark: 72 packages built:
-
-- pentestgpt
-- pentestgpt.dist
-- python311Packages.instructor
-- python311Packages.instructor.dist
-- python311Packages.langchain
-- python311Packages.langchain-aws
-- python311Packages.langchain-aws.dist
-- python311Packages.langchain-azure-dynamic-sessions
-- python311Packages.langchain-azure-dynamic-sessions.dist
-- python311Packages.langchain-community
-- python311Packages.langchain-community.dist
-- python311Packages.langchain-core
-- python311Packages.langchain-core.dist
-- python311Packages.langchain-huggingface
-- python311Packages.langchain-huggingface.dist
-- python311Packages.langchain-mongodb
-- python311Packages.langchain-mongodb.dist
-- python311Packages.langchain-ollama
-- python311Packages.langchain-ollama.dist
-- python311Packages.langchain-openai
-- python311Packages.langchain-openai.dist
-- python311Packages.langchain-standard-tests
-- python311Packages.langchain-standard-tests.dist
-- python311Packages.langchain-text-splitters
-- python311Packages.langchain-text-splitters.dist
-- python311Packages.langchain.dist
-- python311Packages.langgraph
-- python311Packages.langgraph-checkpoint
-- python311Packages.langgraph-checkpoint-postgres
-- python311Packages.langgraph-checkpoint-postgres.dist
-- python311Packages.langgraph-checkpoint-sqlite
-- python311Packages.langgraph-checkpoint-sqlite.dist
-- python311Packages.langgraph-checkpoint.dist
-- python311Packages.langgraph.dist
-- python311Packages.langsmith
-- python311Packages.langsmith.dist
-- python312Packages.instructor
-- python312Packages.instructor.dist
-- python312Packages.langchain
-- python312Packages.langchain-aws
-- python312Packages.langchain-aws.dist
-- python312Packages.langchain-azure-dynamic-sessions
-- python312Packages.langchain-azure-dynamic-sessions.dist
-- python312Packages.langchain-community
-- python312Packages.langchain-community.dist
-- python312Packages.langchain-core
-- python312Packages.langchain-core.dist
-- python312Packages.langchain-huggingface
-- python312Packages.langchain-huggingface.dist
-- python312Packages.langchain-mongodb
-- python312Packages.langchain-mongodb.dist
-- python312Packages.langchain-ollama
-- python312Packages.langchain-ollama.dist
-- python312Packages.langchain-openai
-- python312Packages.langchain-openai.dist
-- python312Packages.langchain-standard-tests
-- python312Packages.langchain-standard-tests.dist
-- python312Packages.langchain-text-splitters
-- python312Packages.langchain-text-splitters.dist
-- python312Packages.langchain.dist
-- python312Packages.langgraph
-- python312Packages.langgraph-checkpoint
-- python312Packages.langgraph-checkpoint-postgres
-- python312Packages.langgraph-checkpoint-postgres.dist
-- python312Packages.langgraph-checkpoint-sqlite
-- python312Packages.langgraph-checkpoint-sqlite.dist
-- python312Packages.langgraph-checkpoint.dist
-- python312Packages.langgraph.dist
-- python312Packages.langsmith
-- python312Packages.langsmith.dist
-- shell-gpt
-- shell-gpt.dist
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 8 packages marked as broken and skipped:
-
-- khoj
-- khoj.dist
-- open-webui
-- open-webui.dist
-- python311Packages.langchain-huggingface
-- python311Packages.langchain-huggingface.dist
-- python312Packages.langchain-huggingface
-- python312Packages.langchain-huggingface.dist
-
-  :white_check_mark: 72 packages built:
-
-- pentestgpt
-- pentestgpt.dist
-- python311Packages.instructor
-- python311Packages.instructor.dist
-- python311Packages.langchain
-- python311Packages.langchain-aws
-- python311Packages.langchain-aws.dist
-- python311Packages.langchain-azure-dynamic-sessions
-- python311Packages.langchain-azure-dynamic-sessions.dist
-- python311Packages.langchain-chroma
-- python311Packages.langchain-chroma.dist
-- python311Packages.langchain-community
-- python311Packages.langchain-community.dist
-- python311Packages.langchain-core
-- python311Packages.langchain-core.dist
-- python311Packages.langchain-mongodb
-- python311Packages.langchain-mongodb.dist
-- python311Packages.langchain-ollama
-- python311Packages.langchain-ollama.dist
-- python311Packages.langchain-openai
-- python311Packages.langchain-openai.dist
-- python311Packages.langchain-standard-tests
-- python311Packages.langchain-standard-tests.dist
-- python311Packages.langchain-text-splitters
-- python311Packages.langchain-text-splitters.dist
-- python311Packages.langchain.dist
-- python311Packages.langgraph
-- python311Packages.langgraph-checkpoint
-- python311Packages.langgraph-checkpoint-postgres
-- python311Packages.langgraph-checkpoint-postgres.dist
-- python311Packages.langgraph-checkpoint-sqlite
-- python311Packages.langgraph-checkpoint-sqlite.dist
-- python311Packages.langgraph-checkpoint.dist
-- python311Packages.langgraph.dist
-- python311Packages.langsmith
-- python311Packages.langsmith.dist
-- python312Packages.instructor
-- python312Packages.instructor.dist
-- python312Packages.langchain
-- python312Packages.langchain-aws
-- python312Packages.langchain-aws.dist
-- python312Packages.langchain-azure-dynamic-sessions
-- python312Packages.langchain-azure-dynamic-sessions.dist
-- python312Packages.langchain-chroma
-- python312Packages.langchain-chroma.dist
-- python312Packages.langchain-community
-- python312Packages.langchain-community.dist
-- python312Packages.langchain-core
-- python312Packages.langchain-core.dist
-- python312Packages.langchain-mongodb
-- python312Packages.langchain-mongodb.dist
-- python312Packages.langchain-ollama
-- python312Packages.langchain-ollama.dist
-- python312Packages.langchain-openai
-- python312Packages.langchain-openai.dist
-- python312Packages.langchain-standard-tests
-- python312Packages.langchain-standard-tests.dist
-- python312Packages.langchain-text-splitters
-- python312Packages.langchain-text-splitters.dist
-- python312Packages.langchain.dist
-- python312Packages.langgraph
-- python312Packages.langgraph-checkpoint
-- python312Packages.langgraph-checkpoint-postgres
-- python312Packages.langgraph-checkpoint-postgres.dist
-- python312Packages.langgraph-checkpoint-sqlite
-- python312Packages.langgraph-checkpoint-sqlite.dist
-- python312Packages.langgraph-checkpoint.dist
-- python312Packages.langgraph.dist
-- python312Packages.langsmith
-- python312Packages.langsmith.dist
-- shell-gpt
-- shell-gpt.dist
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- khoj
-- khoj.dist
-- open-webui
-- open-webui.dist
-
-  :white_check_mark: 76 packages built:
-
-- pentestgpt
-- pentestgpt.dist
-- python311Packages.instructor
-- python311Packages.instructor.dist
-- python311Packages.langchain
-- python311Packages.langchain-aws
-- python311Packages.langchain-aws.dist
-- python311Packages.langchain-azure-dynamic-sessions
-- python311Packages.langchain-azure-dynamic-sessions.dist
-- python311Packages.langchain-chroma
-- python311Packages.langchain-chroma.dist
-- python311Packages.langchain-community
-- python311Packages.langchain-community.dist
-- python311Packages.langchain-core
-- python311Packages.langchain-core.dist
-- python311Packages.langchain-huggingface
-- python311Packages.langchain-huggingface.dist
-- python311Packages.langchain-mongodb
-- python311Packages.langchain-mongodb.dist
-- python311Packages.langchain-ollama
-- python311Packages.langchain-ollama.dist
-- python311Packages.langchain-openai
-- python311Packages.langchain-openai.dist
-- python311Packages.langchain-standard-tests
-- python311Packages.langchain-standard-tests.dist
-- python311Packages.langchain-text-splitters
-- python311Packages.langchain-text-splitters.dist
-- python311Packages.langchain.dist
-- python311Packages.langgraph
-- python311Packages.langgraph-checkpoint
-- python311Packages.langgraph-checkpoint-postgres
-- python311Packages.langgraph-checkpoint-postgres.dist
-- python311Packages.langgraph-checkpoint-sqlite
-- python311Packages.langgraph-checkpoint-sqlite.dist
-- python311Packages.langgraph-checkpoint.dist
-- python311Packages.langgraph.dist
-- python311Packages.langsmith
-- python311Packages.langsmith.dist
-- python312Packages.instructor
-- python312Packages.instructor.dist
-- python312Packages.langchain
-- python312Packages.langchain-aws
-- python312Packages.langchain-aws.dist
-- python312Packages.langchain-azure-dynamic-sessions
-- python312Packages.langchain-azure-dynamic-sessions.dist
-- python312Packages.langchain-chroma
-- python312Packages.langchain-chroma.dist
-- python312Packages.langchain-community
-- python312Packages.langchain-community.dist
-- python312Packages.langchain-core
-- python312Packages.langchain-core.dist
-- python312Packages.langchain-huggingface
-- python312Packages.langchain-huggingface.dist
-- python312Packages.langchain-mongodb
-- python312Packages.langchain-mongodb.dist
-- python312Packages.langchain-ollama
-- python312Packages.langchain-ollama.dist
-- python312Packages.langchain-openai
-- python312Packages.langchain-openai.dist
-- python312Packages.langchain-standard-tests
-- python312Packages.langchain-standard-tests.dist
-- python312Packages.langchain-text-splitters
-- python312Packages.langchain-text-splitters.dist
-- python312Packages.langchain.dist
-- python312Packages.langgraph
-- python312Packages.langgraph-checkpoint
-- python312Packages.langgraph-checkpoint-postgres
-- python312Packages.langgraph-checkpoint-postgres.dist
-- python312Packages.langgraph-checkpoint-sqlite
-- python312Packages.langgraph-checkpoint-sqlite.dist
-- python312Packages.langgraph-checkpoint.dist
-- python312Packages.langgraph.dist
-- python312Packages.langsmith
-- python312Packages.langsmith.dist
-- shell-gpt
-- shell-gpt.dist
+GitHub: https://github.com/NixOS/nixpkgs/issues/346453

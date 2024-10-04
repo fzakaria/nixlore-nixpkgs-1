@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.snakemake-interface-report-plugins: 1.0.0 -> 1.1.0
-Date: Fri, 04 Oct 2024 20:58:17 +0000
-Message-ID: <346489.merged.1728075497@nixpkgs.nixlore.dev>
-In-Reply-To: <346489@nixpkgs.nixlore.dev>
-References: <346489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/networking: fix macvlan service description
+Date: Fri, 04 Oct 2024 20:58:51 +0000
+Message-ID: <346507.r2349159103@nixpkgs.nixlore.dev>
+In-Reply-To: <346507@nixpkgs.nixlore.dev>
+References: <346507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346489
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346507#pullrequestreview-2349159103
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74cec4a52a67ddfa0ef370b2fc9cf39b8746233d.
+Approved.
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

@@ -1,17 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove unreferenced patch files
-Date: Fri, 04 Oct 2024 21:40:37 +0000
-Message-ID: <346477.r2349300170@nixpkgs.nixlore.dev>
-In-Reply-To: <346477@nixpkgs.nixlore.dev>
-References: <346477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pycrdt: 0.9.15 -> 0.9.16
+Date: Fri, 04 Oct 2024 21:42:23 +0000
+Message-ID: <346500.merged.1728078143@nixpkgs.nixlore.dev>
+In-Reply-To: <346500@nixpkgs.nixlore.dev>
+References: <346500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346477#pullrequestreview-2349300170
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346500
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+Merged into master as c70c6cb98e8ffe57b1ae3a66873df2c22c5c209d.

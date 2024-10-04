@@ -1,18 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Try to rewrite emacs packages updater.
-Date: Wed, 02 Oct 2024 23:20:05 +0000
-Message-ID: <330595.c2389967893@nixpkgs.nixlore.dev>
-In-Reply-To: <330595@nixpkgs.nixlore.dev>
-References: <330595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.hkdf: drop
+Date: Fri, 04 Oct 2024 00:57:34 +0000
+Message-ID: <330769.c2392583355@nixpkgs.nixlore.dev>
+In-Reply-To: <330769@nixpkgs.nixlore.dev>
+References: <330769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330595#issuecomment-2389967893
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330769#issuecomment-2392583355
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Data venia, it looks like a "ignoring all problems, there is no problem" argument.
+There’s new releases of `spake2` and `magic-wormhole` 🎉
 
-Anyway, there is a bigger problem pointed by @\jian-lin.
-Unfortunately it is now a mere anecdotal evidence, but I remember when I updated Elisp packages when `auctex` failed to  build due to "upstream no longer available".
+Did you want to handle the bumps and dropping `hkdf` in this PR, or would you prefer I do it? The `xbr` optional dependencies of `autobahn` should definitely be able to go.

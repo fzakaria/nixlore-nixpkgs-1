@@ -1,65 +1,56 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/30] guile-git: refactor
-Date: Fri, 04 Oct 2024 16:38:23 +0000
-Message-ID: <346464.patch.a3cbc7eebf48@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/30] guile-gnutls: refactor
+Date: Fri, 04 Oct 2024 16:38:24 +0000
+Message-ID: <346464.patch.5d3e7d83f166@nixpkgs.nixlore.dev>
 In-Reply-To: <346464@nixpkgs.nixlore.dev>
 References: <346464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346464/commits/a3cbc7eebf48be027897b795aecdaaf17b0d19ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346464/commits/5d3e7d83f166ebd362b6bd0a24049dacef8b2b3d
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gu/guile-git/package.nix | 29 +++++++++++++++------------
- 1 file changed, 16 insertions(+), 13 deletions(-)
+ pkgs/by-name/gu/guile-gnutls/package.nix | 23 +++++++++++------------
+ 1 file changed, 11 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/by-name/gu/guile-git/package.nix b/pkgs/by-name/gu/guile-git/package.nix
-index f092238929bf..27f066ea13a3 100644
---- a/pkgs/by-name/gu/guile-git/package.nix
-+++ b/pkgs/by-name/gu/guile-git/package.nix
+diff --git a/pkgs/by-name/gu/guile-gnutls/package.nix b/pkgs/by-name/gu/guile-gnutls/package.nix
+index 952d2558d050..12598655e574 100644
+--- a/pkgs/by-name/gu/guile-gnutls/package.nix
++++ b/pkgs/by-name/gu/guile-gnutls/package.nix
 @@ -1,12 +1,13 @@
 -{ lib
 -, stdenv
--, fetchFromGitLab
+-, fetchurl
+-, buildPackages
+-, gnutls
 -, guile
--, libgit2
--, scheme-bytestructures
--, autoreconfHook
+-, libtool
 -, pkg-config
 -, texinfo
 +{
 +  lib,
 +  stdenv,
-+  fetchFromGitLab,
++  fetchurl,
++  buildPackages,
++  gnutls,
 +  guile,
-+  libgit2,
-+  scheme-bytestructures,
-+  autoreconfHook,
++  libtool,
 +  pkg-config,
 +  texinfo,
  }:
  
  stdenv.mkDerivation rec {
-@@ -22,13 +23,15 @@ stdenv.mkDerivation rec {
+@@ -20,9 +21,7 @@ stdenv.mkDerivation rec {
  
    strictDeps = true;
-   nativeBuildInputs = [
--    autoreconfHook guile pkg-config texinfo
+ 
+-  depsBuildBuild = [
+-    buildPackages.stdenv.cc
 -  ];
--  buildInputs = [
-+    autoreconfHook
-     guile
-+    pkg-config
-+    texinfo
-   ];
-+  buildInputs = [ guile ];
-   propagatedBuildInputs = [
--    libgit2 scheme-bytestructures
-+    libgit2
-+    scheme-bytestructures
-   ];
-   doCheck = !stdenv.hostPlatform.isDarwin;
-   makeFlags = [ "GUILE_AUTO_COMPILE=0" ];
++  depsBuildBuild = [ buildPackages.stdenv.cc ];
+ 
+   nativeBuildInputs = [
+     gnutls

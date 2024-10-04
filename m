@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.leetcode-nvim: init at 2024-06-27
-Date: Fri, 04 Oct 2024 17:13:14 +0000
-Message-ID: <340378.c2394178808@nixpkgs.nixlore.dev>
-In-Reply-To: <340378@nixpkgs.nixlore.dev>
-References: <340378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ec2: shellcheck fixes
+Date: Fri, 04 Oct 2024 21:07:16 +0000
+Message-ID: <340489.c2394622103@nixpkgs.nixlore.dev>
+In-Reply-To: <340489@nixpkgs.nixlore.dev>
+References: <340489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340378#issuecomment-2394178808
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340489#issuecomment-2394622103
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No, because [b858149](https://github.com/NixOS/nixpkgs/commit/b8581496dfb668d839e879c8e17393d44b726887) is #342240, which is currently in staging-next and not in master (https://nixpk.gs/pr-tracker.html?pr=342240)
-
-Oh right, I got tricked by the "merged" status.
+This test also fails on master for me when building it locally, I couldn't get it to work.

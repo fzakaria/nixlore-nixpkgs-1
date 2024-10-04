@@ -1,63 +1,50 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/30] guile-semver: refactor
-Date: Fri, 04 Oct 2024 16:38:38 +0000
-Message-ID: <346464.patch.cebe997feecc@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/30] guile-sjson: refactor
+Date: Fri, 04 Oct 2024 16:38:39 +0000
+Message-ID: <346464.patch.7b921c014e78@nixpkgs.nixlore.dev>
 In-Reply-To: <346464@nixpkgs.nixlore.dev>
 References: <346464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346464/commits/cebe997feecc7afdac719e74ddafeb99886165ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346464/commits/7b921c014e7853fdad3b0f29038449abd8fd6c59
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gu/guile-semver/package.nix | 25 ++++++++++++++----------
- 1 file changed, 15 insertions(+), 10 deletions(-)
+ pkgs/by-name/gu/guile-sjson/package.nix | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/gu/guile-semver/package.nix b/pkgs/by-name/gu/guile-semver/package.nix
-index 3d4713f70966..aad799d81798 100644
---- a/pkgs/by-name/gu/guile-semver/package.nix
-+++ b/pkgs/by-name/gu/guile-semver/package.nix
-@@ -1,10 +1,11 @@
+diff --git a/pkgs/by-name/gu/guile-sjson/package.nix b/pkgs/by-name/gu/guile-sjson/package.nix
+index 8f9b49f95e06..d18f8b28811c 100644
+--- a/pkgs/by-name/gu/guile-sjson/package.nix
++++ b/pkgs/by-name/gu/guile-sjson/package.nix
+@@ -1,9 +1,10 @@
 -{ lib
 -, stdenv
--, fetchurl
+-, fetchFromGitLab
 -, autoreconfHook
--, pkg-config
--, texinfo
 -, guile
+-, pkg-config
 +{
 +  lib,
 +  stdenv,
-+  fetchurl,
++  fetchFromGitLab,
 +  autoreconfHook,
-+  pkg-config,
-+  texinfo,
 +  guile,
++  pkg-config,
  }:
  
- stdenv.mkDerivation rec {
-@@ -17,14 +18,18 @@ stdenv.mkDerivation rec {
-   };
+ stdenv.mkDerivation (finalAttrs: {
+@@ -25,9 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
+   ];
  
-   strictDeps = true;
--  nativeBuildInputs = [ autoreconfHook guile pkg-config texinfo ];
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    guile
-+    pkg-config
-+    texinfo
-+  ];
-   buildInputs = [ guile ];
- 
-   doCheck = true;
+-  buildInputs = [
+-    guile
+-  ];
++  buildInputs = [ guile ];
  
    meta = with lib; {
--    description =
--      "A GNU Guile library implementing Semantic Versioning 2.0.0";
-+    description = "A GNU Guile library implementing Semantic Versioning 2.0.0";
-     homepage = "https://ngyro.com/software/guile-semver.html";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ foo-dogsquared ];
+     description = "S-expression based json reader/writer for Guile";

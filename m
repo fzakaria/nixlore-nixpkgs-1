@@ -1,53 +1,66 @@
-From: "davidkna" <davidkna@users.noreply.github.com>
+From: "David Knaack" <davidkna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustic: 0.8.1 -> 0.9.1
-Date: Fri, 04 Oct 2024 20:14:22 +0000
-Message-ID: <346508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustic: 0.8.1 -> 0.9.1
+Date: Fri, 04 Oct 2024 20:14:23 +0000
+Message-ID: <346508.patch.81f3c68b9259@nixpkgs.nixlore.dev>
+In-Reply-To: <346508@nixpkgs.nixlore.dev>
+References: <346508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346508/commits/81f3c68b9259540e2f8feae044ad28fbffde4ab7
 X-GitHub-Login: davidkna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[changelog v0.9.1](https://github.com/rustic-rs/rustic/releases/tag/v0.9.1)
-
-[changelog v0.9.0](https://github.com/rustic-rs/rustic/releases/tag/v0.9.0)
-
-I removed the `buildFeatures` definition because `self-update` is no longer in the `default` feauture-set.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-I compiled the updated package on x86_64-linux and did a single backup run.
-
 ---
+ .../doc/manual/release-notes/rl-2411.section.md  |  2 ++
+ pkgs/by-name/ru/rustic/package.nix               | 16 +++-------------
+ 2 files changed, 5 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346508
-base-commit: 17fd7e3eea125b9cef316e0f6dfd3db64b80561b
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 13f02e6b26c8..af926f1cfc14 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -520,6 +520,8 @@
+ 
+ - Compatible string matching for `hardware.deviceTree.overlays` has been changed to a more correct behavior. See [below](#sec-release-24.11-migration-dto-compatible) for details.
+ 
++- The `rustic` package was upgrade to `0.9.0`, which contains [breaking changes to the config file format](https://github.com/rustic-rs/rustic/releases/tag/v0.9.0).
++
+ ## Other Notable Changes {#sec-release-24.11-notable-changes}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+diff --git a/pkgs/by-name/ru/rustic/package.nix b/pkgs/by-name/ru/rustic/package.nix
+index 14f1c30ace13..07d8ddd6da76 100644
+--- a/pkgs/by-name/ru/rustic/package.nix
++++ b/pkgs/by-name/ru/rustic/package.nix
+@@ -11,26 +11,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "rustic";
+-  version = "0.8.1";
++  version = "0.9.1";
+ 
+   src = fetchFromGitHub {
+     owner = "rustic-rs";
+     repo = "rustic";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-SOXuQIdebzMHyO/r+0bvhZvdc09pNPiCXgYfzMoZUZo=";
++    hash = "sha256-hkkylXJOhPOC4p+MOuYCzfcmCoHmm+/8afsaPFwD1/s=";
+   };
+ 
+-  cargoHash = "sha256-5tXaq/FPC3T+f1p4RtihQGgwAptcO58mOKQhiOpjacc=";
+-
+-  # At the time of writing, upstream defaults to "self-update", "tui", and "webdav".
+-  # "self-update" is a self-updater, which we don't want in nixpkgs.
+-  # With each update we should therefore ensure that we mimic the default features
+-  # as closely as possible.
+-  buildNoDefaultFeatures = true;
+-  buildFeatures = [
+-    "tui"
+-    "webdav"
+-  ];
++  cargoHash = "sha256-Rh96vPLAxz8KCIk9y9TFB2fP0JngnM9LSsClWfgYUG0=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 

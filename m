@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Conni2461" <Conni2461@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nchat:_3.67_=E2=86=92_5.2.11,_move_to_by-name,_?= =?utf-8?q?add_luftmensch-luftmensch_to_maintainers?=
-Date: Fri, 04 Oct 2024 18:05:30 +0000
-Message-ID: <345606.merged.1728065130@nixpkgs.nixlore.dev>
-In-Reply-To: <345606@nixpkgs.nixlore.dev>
-References: <345606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] manticoresearch: 6.2.12 -> 6.3.6
+Date: Fri, 04 Oct 2024 18:30:28 +0000
+Message-ID: <345904.r2348854423@nixpkgs.nixlore.dev>
+In-Reply-To: <345904@nixpkgs.nixlore.dev>
+References: <345904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345606
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345904#pullrequestreview-2348854423
+X-GitHub-Login: Conni2461
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44d822877cd78248f8eb3159062dbcba8dd03c5c.
+Approved.
+
+Reviewed-by: Conni2461 <Conni2461@users.noreply.github.com>

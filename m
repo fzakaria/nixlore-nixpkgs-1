@@ -1,26 +1,17 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Alternate more flexible code owners mechanism, soon to avoid mass pings
-Date: Fri, 04 Oct 2024 03:34:01 +0000
-Message-ID: <336261.rc1787076813@nixpkgs.nixlore.dev>
-In-Reply-To: <336261.rc1787069261@nixpkgs.nixlore.dev>
-References: <336261@nixpkgs.nixlore.dev> <336261.rc1787069261@nixpkgs.nixlore.dev>
+Date: Fri, 04 Oct 2024 04:22:40 +0000
+Message-ID: <336261.c2392763270@nixpkgs.nixlore.dev>
+In-Reply-To: <336261@nixpkgs.nixlore.dev>
+References: <336261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336261#discussion_r1787076813
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336261#issuecomment-2392763270
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-> @@ -15,6 +15,8 @@
->  /.github/workflows @NixOS/Security @Mic92 @zowoq
->  /.github/workflows/check-nix-format.yml @infinisil
->  /.github/workflows/nixpkgs-vet.yml @infinisil @philiptaron
-> +/.github/workflows/codeowners.yml @infinisil
-> +/.github/OWNERS @infinisil
->  /ci @infinisil @philiptaron @NixOS/Security
+I'm going to preemptively mark this as a draft to avoid, er, *"overly-eager"* pushes of the big green button.
 
-Also, for what it's worth, validate codeowners could probably be contorted slightly to support failing on certain files we specify, and then have a CI step that could be required with a GitHub branch rule to block merge, but that would then need to be overridden either by someone with correct permissions or some more complicated mechanism.
-
-(but that's not something to do for this PR ofc!)
+Great work on this! (This isn't an approval, I've only skimmed the code (for now).)

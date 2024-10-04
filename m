@@ -1,15 +1,27 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghidra: add findcrypt extension
-Date: Fri, 04 Oct 2024 21:56:51 +0000
-Message-ID: <343256.merged.1728079011@nixpkgs.nixlore.dev>
-In-Reply-To: <343256@nixpkgs.nixlore.dev>
-References: <343256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] angular-language-server: init at 18.2.0
+Date: Fri, 04 Oct 2024 22:22:25 +0000
+Message-ID: <343326.rc1788384664@nixpkgs.nixlore.dev>
+In-Reply-To: <343326.patch.c8f25c60d8f5@nixpkgs.nixlore.dev>
+References: <343326@nixpkgs.nixlore.dev> <343326.patch.c8f25c60d8f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343256
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343326#discussion_r1788384664
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f4aff3f50132288773c3240a9b36a8b3c76f6ed.
+> diff --git a/pkgs/by-name/an/angular-language-server/package.nix b/pkgs/by-name/an/angular-language-server/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +
+> +    tsc -b && yarn bazel build :npm
+> +
+> +    runHook postBuild
+> +  '';
+> +
+> +  meta = {
+> +    description = "lsp for angular completions, AOT diagnostic, quick info and go to definitions";
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes

@@ -1,47 +1,106 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mmcv: fix build with CUDA support
-Date: Fri, 04 Oct 2024 07:10:50 +0000
-Message-ID: <346358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mmcv: fix build with CUDA support
+Date: Fri, 04 Oct 2024 07:10:51 +0000
+Message-ID: <346358.patch.a639b8462d5c@nixpkgs.nixlore.dev>
+In-Reply-To: <346358@nixpkgs.nixlore.dev>
+References: <346358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346358/commits/a639b8462d5cbe2e8612f486603633f170a61cbd
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-on master build fails when CUDA support is enabled
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/mmcv/default.nix           | 50 ++++++++-----------
+ 1 file changed, 20 insertions(+), 30 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346358
-base-commit: a33f10c7145ccd6e5375d601107f485126245dae
+diff --git a/pkgs/development/python-modules/mmcv/default.nix b/pkgs/development/python-modules/mmcv/default.nix
+index d552736a6920..ba3a72976f58 100644
+--- a/pkgs/development/python-modules/mmcv/default.nix
++++ b/pkgs/development/python-modules/mmcv/default.nix
+@@ -21,35 +21,12 @@
+   tifffile,
+   lmdb,
+   mmengine,
+-  symlinkJoin,
+ }:
+ 
+ let
+   inherit (torch) cudaCapabilities cudaPackages cudaSupport;
+-  inherit (cudaPackages) backendStdenv cudaVersion;
++  inherit (cudaPackages) backendStdenv;
+ 
+-  cuda-common-redist = with cudaPackages; [
+-    cuda_cccl # <thrust/*>
+-    libcublas # cublas_v2.h
+-    libcusolver # cusolverDn.h
+-    libcusparse # cusparse.h
+-  ];
+-
+-  cuda-native-redist = symlinkJoin {
+-    name = "cuda-native-redist-${cudaVersion}";
+-    paths =
+-      with cudaPackages;
+-      [
+-        cuda_cudart # cuda_runtime.h
+-        cuda_nvcc
+-      ]
+-      ++ cuda-common-redist;
+-  };
+-
+-  cuda-redist = symlinkJoin {
+-    name = "cuda-redist-${cudaVersion}";
+-    paths = cuda-common-redist;
+-  };
+ in
+ buildPythonPackage rec {
+   pname = "mmcv";
+@@ -65,6 +42,8 @@ buildPythonPackage rec {
+     hash = "sha256-NNF9sLJWV1q6uBE73LUW4UWwYm4TBMTBJjJkFArBmsc=";
+   };
+ 
++  env.CUDA_HOME = lib.optionalString cudaSupport (lib.getDev cudaPackages.cuda_nvcc);
++
+   preConfigure =
+     ''
+       export MMCV_WITH_OPS=1
+@@ -77,7 +56,7 @@ buildPythonPackage rec {
+     '';
+ 
+   postPatch = ''
+-    substituteInPlace setup.py --replace "cpu_use = 4" "cpu_use = $NIX_BUILD_CORES"
++    substituteInPlace setup.py --replace-fail "cpu_use = 4" "cpu_use = $NIX_BUILD_CORES"
+   '';
+ 
+   preCheck = ''
+@@ -102,12 +81,23 @@ buildPythonPackage rec {
+   nativeBuildInputs = [
+     ninja
+     which
+-  ] ++ lib.optionals cudaSupport [ cuda-native-redist ];
++  ];
+ 
+-  buildInputs = [
+-    pybind11
+-    torch
+-  ] ++ lib.optionals cudaSupport [ cuda-redist ];
++  buildInputs =
++    [
++      pybind11
++      torch
++    ]
++    ++ lib.optionals cudaSupport (
++      with cudaPackages;
++      [
++        cuda_cudart # cuda_runtime.h
++        cuda_cccl # <thrust/*>
++        libcublas # cublas_v2.h
++        libcusolver # cusolverDn.h
++        libcusparse # cusparse.h
++      ]
++    );
+ 
+   nativeCheckInputs = [
+     pytestCheckHook

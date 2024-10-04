@@ -1,73 +1,100 @@
 From: "Christoph Honal" <christoph.honal@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] pythonPackages.qtm: init at 2.1.2
-Date: Fri, 04 Oct 2024 11:50:53 +0000
-Message-ID: <346413.patch.5b25d8caa55f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] pythonPackages.cflib: init at 0.1.23
+Date: Fri, 04 Oct 2024 11:50:54 +0000
+Message-ID: <346413.patch.6dbd1009093f@nixpkgs.nixlore.dev>
 In-Reply-To: <346413@nixpkgs.nixlore.dev>
 References: <346413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346413/commits/5b25d8caa55f0879b164677f9ce2453446e500ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346413/commits/6dbd1009093fc5a8d934e57b6060d14c18395efa
 X-GitHub-Login: vBruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/qtm/default.nix            | 51 +++++++++++++++++++
+ .../python-modules/cflib/default.nix          | 78 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/qtm/default.nix
+ 2 files changed, 80 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cflib/default.nix
 
-diff --git a/pkgs/development/python-modules/qtm/default.nix b/pkgs/development/python-modules/qtm/default.nix
+diff --git a/pkgs/development/python-modules/cflib/default.nix b/pkgs/development/python-modules/cflib/default.nix
 new file mode 100644
-index 000000000000..d586e933a0c5
+index 000000000000..6c21dcdbdcb4
 --- /dev/null
-+++ b/pkgs/development/python-modules/qtm/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/cflib/default.nix
+@@ -0,0 +1,78 @@
 +{
++  stdenv,
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  pythonOlder,
-+  pythonAtLeast,
++  libusb-package,
++  pyusb,
++  scipy,
++  numpy,
 +  pytestCheckHook,
-+  pytest-asyncio,
-+  pytest-mock,
++  pyyaml,
++  pythonOlder,
++  bitcraze-udev-rules,
++  pythonRelaxDepsHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "qtm";
-+  version = "2.1.2";
++  pname = "cflib";
++  version = "0.1.23";
 +  format = "setuptools";
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "qualisys";
-+    repo = "qualisys_python_sdk";
-+    rev = "v${version}";
-+    hash = "sha256-cfQV4s0hXq7kxP5AJAskdR+JJzlpCObTDZ4qLOZt0/o=";
++    owner = "bitcraze";
++    repo = "crazyflie-lib-python";
++    rev = version;
++    hash = "sha256-OZQAisA9b3YIf3zEC5RlrW70h4tgCBC19/KEvle+kLY=";
 +  };
++
++  propagatedBuildInputs =
++    [
++      pyusb
++      scipy
++      numpy
++      libusb-package
++    ]
++    ++ lib.optionals stdenv.isLinux [
++      bitcraze-udev-rules
++    ];
++
++  nativeBuildInputs = [
++    pythonRelaxDepsHook
++  ];
++
++  pythonRelaxDeps = true;
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +  ];
 +
 +  checkInputs = [
-+    pytest-asyncio
-+    pytest-mock
++    pyyaml
 +  ];
 +
-+  disabledTestPaths = lib.optionals (pythonAtLeast "3.11") [
-+    # This test fails with Python 3.11+, but the library is still compatible
-+    "test/qtmprotocol_test.py"
++  disabledTestPaths = [
++    # Disable tests which require a physical device connection
++    "sys_test/single_cf_grounded/test_bootloader.py"
++    "sys_test/single_cf_grounded/test_link.py"
++    "sys_test/single_cf_grounded/test_power_switch.py"
++    "sys_test/swarm_test_rig/test_connection.py"
++    "sys_test/swarm_test_rig/test_logging.py"
++    "sys_test/swarm_test_rig/test_memory_map.py"
++    "sys_test/swarm_test_rig/test_response_time.py"
 +  ];
 +
-+  pythonImportsCheck = [ "qtm" ];
++  pythonImportsCheck = [ "cflib" ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/qualisys/qualisys_python_sdk";
-+    description = "Python implementation of the real-time protocol for Qualisys Track Manager (legacy version)";
-+    license = licenses.mit;
++    homepage = "https://github.com/bitcraze/crazyflie-lib-python";
++    description = "Python library to communicate with Crazyflie";
++    license = licenses.gpl2;
 +    platforms = platforms.linux;
 +    maintainers = with maintainers; [
 +      vbruegge
@@ -76,15 +103,15 @@ index 000000000000..d586e933a0c5
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ec91175a2b11..67f8a4191b2f 100644
+index 67f8a4191b2f..1658605f91e4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13464,6 +13464,8 @@ self: super: with self; {
-   };
-   qtile-extras = callPackage ../development/python-modules/qtile-extras { };
+@@ -2172,6 +2172,8 @@ self: super: with self; {
  
-+  qtm = callPackage ../development/python-modules/qtm { };
+   cfn-lint = callPackage ../development/python-modules/cfn-lint { };
+ 
++  cflib = callPackage ../development/python-modules/cflib { };
 +
-   qtpy = callPackage ../development/python-modules/qtpy { };
+   cfscrape = callPackage ../development/python-modules/cfscrape { };
  
-   quadprog = callPackage ../development/python-modules/quadprog { };
+   cftime = callPackage ../development/python-modules/cftime { };

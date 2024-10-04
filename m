@@ -1,15 +1,33 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "OliverOffing" <OliverOffing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.macholib: build on all platforms
-Date: Fri, 04 Oct 2024 17:11:50 +0000
-Message-ID: <346455.c2394176628@nixpkgs.nixlore.dev>
-In-Reply-To: <346455@nixpkgs.nixlore.dev>
-References: <346455@nixpkgs.nixlore.dev>
+Subject: Package request: darkirc
+Date: Fri, 04 Oct 2024 17:12:58 +0000
+Message-ID: <346471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346455#issuecomment-2394176628
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346471
+X-GitHub-Login: OliverOffing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess this is okay but I think it just a specific macOS package.
+**Project description**
+
+> [DarkIRC: Strong Anonymity P2P Chat](https://darkrenaissance.github.io/darkfi/misc/darkirc/darkirc.html#darkirc-strong-anonymity-p2p-chat)
+> In DarkFi, we organize our communication using resilient and censorship-resistant infrastructure. For chatting, darkirc is a peer-to-peer implementation of an IRC server in which any user can participate anonymously using any IRC frontend and by running the IRC daemon. darkirc uses the DarkFi P2P engine to synchronize chats between hosts.
+
+**Metadata**
+
+* homepage URL: https://darkrenaissance.github.io/darkfi/misc/darkirc/darkirc.html#darkirc-strong-anonymity-p2p-chat
+* source URL: https://codeberg.org/darkrenaissance/darkfi
+* license: AGPL-3
+* platforms: unix, linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/346471

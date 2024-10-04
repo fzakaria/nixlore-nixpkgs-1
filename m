@@ -1,43 +1,57 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.jupysql-plugin: 0.4.4 -> 0.4.5
-Date: Fri, 04 Oct 2024 20:28:03 +0000
-Message-ID: <346509.patch.6a8726184096@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.jupysql: 0.10.13 -> 0.10.14
+Date: Fri, 04 Oct 2024 20:28:04 +0000
+Message-ID: <346509.patch.08739d209dd0@nixpkgs.nixlore.dev>
 In-Reply-To: <346509@nixpkgs.nixlore.dev>
 References: <346509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346509/commits/6a87261840965b5be18e9b1e0736a11dea3f6dff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346509/commits/08739d209dd02203c66e3e8cbcb56a42abff4908
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ploomber/jupysql-plugin/blob/0.4.5/CHANGELOG.md
----
- pkgs/development/python-modules/jupysql-plugin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/ploomber/jupysql/compare/refs/tags/0.10.13...0.10.14
 
-diff --git a/pkgs/development/python-modules/jupysql-plugin/default.nix b/pkgs/development/python-modules/jupysql-plugin/default.nix
-index 40ddfaab803f..c541ef4b3570 100644
---- a/pkgs/development/python-modules/jupysql-plugin/default.nix
-+++ b/pkgs/development/python-modules/jupysql-plugin/default.nix
-@@ -12,16 +12,16 @@
+Changelog: https://github.com/ploomber/jupysql/blob/0.10.14/CHANGELOG.md
+---
+ pkgs/development/python-modules/jupysql/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/jupysql/default.nix b/pkgs/development/python-modules/jupysql/default.nix
+index ec9f51237679..6e5c9a8c1492 100644
+--- a/pkgs/development/python-modules/jupysql/default.nix
++++ b/pkgs/development/python-modules/jupysql/default.nix
+@@ -37,7 +37,7 @@
  
  buildPythonPackage rec {
-   pname = "jupysql-plugin";
--  version = "0.4.4";
-+  version = "0.4.5";
+   pname = "jupysql";
+-  version = "0.10.13";
++  version = "0.10.14";
  
    pyproject = true;
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
  
-   # using pypi archive which includes pre-built assets
-   src = fetchPypi {
-     pname = "jupysql_plugin";
-     inherit version;
--    hash = "sha256-kuaKknbc00nLGwCUsULgUFT52yoptUH2mnUyGYbYYKk=";
-+    hash = "sha256-cIXheImO4BL00zn101ZDIzKl2qkIDsTNswZOCs54lNY=";
+@@ -45,11 +45,9 @@ buildPythonPackage rec {
+     owner = "ploomber";
+     repo = "jupysql";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-vNuMGHFkatJS5KjxaOBwZ7JolIDAdYqGq3JNKSV2fKE=";
++    hash = "sha256-UqbAFrpFHYaEvPRoFfxZwWucgUhls8EB0o3vDjnGG7s=";
    };
  
-   build-system = [
+-  pythonRelaxDeps = [ "sqlalchemy" ];
+-
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+@@ -92,9 +90,6 @@ buildPythonPackage rec {
+     # require docker
+     "src/tests/integration"
+ 
+-    # require network access
+-    "src/tests/test_telemetry.py"
+-
+     # want to download test data from the network
+     "src/tests/test_parse.py"
+     "src/tests/test_ggplot.py"

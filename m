@@ -1,15 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ell: 0.68 -> 0.69, iwd: 2.20 -> 2.22
-Date: Fri, 04 Oct 2024 17:36:46 +0000
-Message-ID: <343542.c2394234749@nixpkgs.nixlore.dev>
-In-Reply-To: <343542@nixpkgs.nixlore.dev>
-References: <343542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] saga: 9.3.2 -> 9.5.1
+Date: Fri, 04 Oct 2024 17:53:23 +0000
+Message-ID: <343504.c2394277514@nixpkgs.nixlore.dev>
+In-Reply-To: <343504@nixpkgs.nixlore.dev>
+References: <343504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343542#issuecomment-2394234749
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343504#issuecomment-2394277514
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately `iwd` almost always bumps `ell` requirement before the release: https://git.kernel.org/pub/scm/network/wireless/iwd.git/commit/?id=4f2bf0b0a64cada7c602235bb4b127b56cc0861f
+Result of `nixpkgs-review pr 343504` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- saga

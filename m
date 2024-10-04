@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ryanccn" <ryanccn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] htcondor: 23.9.6 -> 23.10.1
-Date: Fri, 04 Oct 2024 02:56:01 +0000
-Message-ID: <346305.patch.19cdd19f38ed@nixpkgs.nixlore.dev>
-In-Reply-To: <346305@nixpkgs.nixlore.dev>
-References: <346305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lxgw-wenkai: move to `pkgs/by-name`, 1.330 -> 1.500, add ryanccn as maintainer
+Date: Fri, 04 Oct 2024 02:56:04 +0000
+Message-ID: <346303.c2392699460@nixpkgs.nixlore.dev>
+In-Reply-To: <346303@nixpkgs.nixlore.dev>
+References: <346303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346305/commits/19cdd19f38edf1aabd797be71ed451349c0741e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346303#issuecomment-2392699460
+X-GitHub-Login: ryanccn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ht/htcondor/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 346303` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/ht/htcondor/package.nix b/pkgs/by-name/ht/htcondor/package.nix
-index 3cb4665f5e48..9c1742ebc712 100644
---- a/pkgs/by-name/ht/htcondor/package.nix
-+++ b/pkgs/by-name/ht/htcondor/package.nix
-@@ -20,14 +20,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "htcondor";
--  version = "23.9.6";
-+  version = "23.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "htcondor";
-     repo = "htcondor";
- 
-     rev = "v${version}";
--    hash = "sha256-Xm1K3KESOVStOi6iyCGA8qbQ2IcyS//sF5pvnnMZAlA=";
-+    hash = "sha256-5gxylfqG87dUEQT3e3vNgtTqWk0QTgWXwAdEAiIuc/E=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+  1 package built:
+
+- lxgw-wenkai

@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "mcdviii" <mcdviii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/auto-upgrade: correct typo in assertion message
-Date: Wed, 25 Sep 2024 17:41:02 +0000
-Message-ID: <295125.merged.1727286062@nixpkgs.nixlore.dev>
-In-Reply-To: <295125@nixpkgs.nixlore.dev>
-References: <295125@nixpkgs.nixlore.dev>
+Subject: Re: Package request: uvtools
+Date: Fri, 04 Oct 2024 02:15:18 +0000
+Message-ID: <295517.c2392657561@nixpkgs.nixlore.dev>
+In-Reply-To: <295517@nixpkgs.nixlore.dev>
+References: <295517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295125
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295517#issuecomment-2392657561
+X-GitHub-Login: mcdviii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ecd4ea0ab279badbd66473515bfdedf76bd62b7c.
+I would like to reinforce this requst.

@@ -1,15 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: `playwright-driver`: package Firefox and Webkit
-Date: Wed, 02 Oct 2024 22:41:40 +0000
-Message-ID: <288826.closed.1727908900@nixpkgs.nixlore.dev>
-In-Reply-To: <288826@nixpkgs.nixlore.dev>
-References: <288826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] grafanaPlugins: fix update script/add some interesting data source plugins
+Date: Fri, 04 Oct 2024 18:36:55 +0000
+Message-ID: <288642.rc1788140145@nixpkgs.nixlore.dev>
+In-Reply-To: <288642.rc1781300392@nixpkgs.nixlore.dev>
+References: <288642@nixpkgs.nixlore.dev> <288642.rc1781300392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288826
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288642#discussion_r1788140145
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/servers/monitoring/grafana/plugins/update-grafana-plugin.sh b/pkgs/servers/monitoring/grafana/plugins/update-grafana-plugin.sh
+> @@ -1,8 +1,37 @@
+> [...]
+> +    fi
+> +    hash=$(nix --extra-experimental-features nix-command hash to-sri --type sha256 "$hash")
+> +    # Set version number to a random number first to force update to happen
+> +    update-source-version $system "grafanaPlugins.${plugin_name}" $RANDOM "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+> +    update-source-version $system "grafanaPlugins.${plugin_name}" "$latest_version" "$hash"
+> +}
+> +
+> +if echo "$api_response" | jq -e .packages.any; then
+
+I have chosen to drop the `-x` entirely for now.

@@ -1,23 +1,26 @@
 From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Alternate more flexible code owners mechanism, soon to avoid mass pings
-Date: Fri, 04 Oct 2024 03:23:24 +0000
-Message-ID: <336261.r2347009758@nixpkgs.nixlore.dev>
-In-Reply-To: <336261@nixpkgs.nixlore.dev>
-References: <336261@nixpkgs.nixlore.dev>
+Date: Fri, 04 Oct 2024 03:34:01 +0000
+Message-ID: <336261.rc1787076813@nixpkgs.nixlore.dev>
+In-Reply-To: <336261.rc1787069261@nixpkgs.nixlore.dev>
+References: <336261@nixpkgs.nixlore.dev> <336261.rc1787069261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336261#pullrequestreview-2347009758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336261#discussion_r1787076813
 X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+> @@ -15,6 +15,8 @@
+>  /.github/workflows @NixOS/Security @Mic92 @zowoq
+>  /.github/workflows/check-nix-format.yml @infinisil
+>  /.github/workflows/nixpkgs-vet.yml @infinisil @philiptaron
+> +/.github/workflows/codeowners.yml @infinisil
+> +/.github/OWNERS @infinisil
+>  /ci @infinisil @philiptaron @NixOS/Security
 
-This looks good to me, thanks for working on this. I think that aside from just avoiding the ping spam it's gonna be very useful for making maintainers aware of changes to their packages that can often slip past them. I can't wait to try this on some of the many k8s related paths in nixpkgs :p
+Also, for what it's worth, validate codeowners could probably be contorted slightly to support failing on certain files we specify, and then have a CI step that could be required with a GitHub branch rule to block merge, but that would then need to be overridden either by someone with correct permissions or some more complicated mechanism.
 
----
-
-Maybe this should be put into draft status until https://github.com/NixOS/org/issues/31 has been solved? It's probably the easiest way to avoid an accidental merge.
-
-Reviewed-by: cafkafk <cafkafk@users.noreply.github.com>
+(but that's not something to do for this PR ofc!)

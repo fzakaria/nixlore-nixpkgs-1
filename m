@@ -1,17 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "mgttlinger" <mgttlinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: add all aliases to all-packages
-Date: Fri, 04 Oct 2024 11:53:49 +0000
-Message-ID: <346020.c2393532218@nixpkgs.nixlore.dev>
-In-Reply-To: <346020@nixpkgs.nixlore.dev>
-References: <346020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oink-solver: init at 1.0.0
+Date: Fri, 04 Oct 2024 12:06:03 +0000
+Message-ID: <345703.rc1787616497@nixpkgs.nixlore.dev>
+In-Reply-To: <345703.rc1787597311@nixpkgs.nixlore.dev>
+References: <345703@nixpkgs.nixlore.dev> <345703.rc1787597311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346020#issuecomment-2393532218
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345703#discussion_r1787616497
+X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> - every kernel gets a `passthru.pkgs = packagesFor self`
+> diff --git a/pkgs/by-name/oi/oink-solver/package.nix b/pkgs/by-name/oi/oink-solver/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  stdenv,
+> +  lib,
+> +  fetchFromGitHub,
+> +  cmake,
+> +  lace,
+> +  boost,
+> +  build-extra-tools ? false,
+> +  doCheck ? false,
 
-Make sure this splices properly if you do it — we don't want a new python3.pkgs.
+The extra tools are false by default, mirroring the upstream repo's default. I disabled the checks by default as they use a lot of memory (my 16GiB machine instantly ran out of memory).

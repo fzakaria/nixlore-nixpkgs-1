@@ -1,24 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valkey: 7.2.6 -> 7.2.7
-Date: Fri, 04 Oct 2024 04:54:20 +0000
-Message-ID: <346200.c2392819861@nixpkgs.nixlore.dev>
-In-Reply-To: <346200@nixpkgs.nixlore.dev>
-References: <346200@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: grub2
+Date: Fri, 04 Oct 2024 04:55:46 +0000
+Message-ID: <346264.c2392821041@nixpkgs.nixlore.dev>
+In-Reply-To: <346264@nixpkgs.nixlore.dev>
+References: <346264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346200#issuecomment-2392819861
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346264#issuecomment-2392821041
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+CC @Mic92 @RossComputerGuy 
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-346200-to-release-24.05 origin/release-24.05
-cd .worktree/backport-346200-to-release-24.05
-git switch --create backport-346200-to-release-24.05
-git cherry-pick -x 85ab36bb84152ff154f5d9a0b05a8bc8b3d6c2f9
-```
+(I have no idea who to ping)
+
+This will likely cause a lot of build failures without cache.

@@ -1,30 +1,39 @@
-From: "h7x4" <h7x4@nani.wtf>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] libgedit-amtk: add meta.changelog
+Subject: [PATCH 1/1] python312Packages.snakemake-interface-report-plugins: 1.0.0 -> 1.1.0
 Date: Fri, 04 Oct 2024 18:24:21 +0000
-Message-ID: <346488.patch.65e71db501d2@nixpkgs.nixlore.dev>
-In-Reply-To: <346488@nixpkgs.nixlore.dev>
-References: <346488@nixpkgs.nixlore.dev>
+Message-ID: <346489.patch.5444ebf27a09@nixpkgs.nixlore.dev>
+In-Reply-To: <346489@nixpkgs.nixlore.dev>
+References: <346489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346488/commits/65e71db501d2576b9df5d26160457b4acc2a3879
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346489/commits/5444ebf27a0984050b65fe4effa7532d59c76b0a
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libgedit-amtk/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../snakemake-interface-report-plugins/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libgedit-amtk/package.nix b/pkgs/by-name/li/libgedit-amtk/package.nix
-index 631e6e623b9e..00891ba921a5 100644
---- a/pkgs/by-name/li/libgedit-amtk/package.nix
-+++ b/pkgs/by-name/li/libgedit-amtk/package.nix
-@@ -68,6 +68,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/python-modules/snakemake-interface-report-plugins/default.nix b/pkgs/development/python-modules/snakemake-interface-report-plugins/default.nix
+index c20a0ad12246..5d5518de96db 100644
+--- a/pkgs/development/python-modules/snakemake-interface-report-plugins/default.nix
++++ b/pkgs/development/python-modules/snakemake-interface-report-plugins/default.nix
+@@ -8,14 +8,14 @@
  
-   meta = with lib; {
-     homepage = "https://gitlab.gnome.org/World/gedit/libgedit-amtk";
-+    changelog = "https://gitlab.gnome.org/World/gedit/libgedit-amtk/-/blob/${version}/NEWS?ref_type=tags";
-     description = "Actions, Menus and Toolbars Kit for GTK applications";
-     maintainers = with maintainers; [ manveru bobby285271 ];
-     license = licenses.lgpl21Plus;
+ buildPythonPackage rec {
+   pname = "snakemake-interface-report-plugins";
+-  version = "1.0.0";
++  version = "1.1.0";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "snakemake";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-30x4avA3FrqZ4GoTl6Js5h3VG5LW7BNHOcNWxznXoT0=";
++    hash = "sha256-yk2fYlueaobXJgF7ob6jTccEz8r0geq1HFVsa+ZO30Q=";
+   };
+ 
+   nativeBuildInputs = [ poetry-core ];

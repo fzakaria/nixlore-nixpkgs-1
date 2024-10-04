@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chiaki-ng: 1.8.1 -> 1.9.0
-Date: Fri, 04 Oct 2024 08:00:31 +0000
-Message-ID: <343258.merged.1728028831@nixpkgs.nixlore.dev>
-In-Reply-To: <343258@nixpkgs.nixlore.dev>
-References: <343258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.blake3: init at 0.4.1
+Date: Fri, 04 Oct 2024 12:45:22 +0000
+Message-ID: <343277.r2347974064@nixpkgs.nixlore.dev>
+In-Reply-To: <343277@nixpkgs.nixlore.dev>
+References: <343277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343258
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343277#pullrequestreview-2347974064
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23fb9a88a3d5052d139ee4b1ccda675d8d0c2e35.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

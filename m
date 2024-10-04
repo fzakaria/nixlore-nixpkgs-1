@@ -1,46 +1,38 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] brave: 1.69.168 -> 1.70.117
-Date: Fri, 04 Oct 2024 13:49:10 +0000
-Message-ID: <346433.patch.4efa2759e539@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] arc-browser: 1.58.1-53264 -> 1.61.0-53949
+Date: Fri, 04 Oct 2024 13:49:11 +0000
+Message-ID: <346433.patch.279e3a24e6ba@nixpkgs.nixlore.dev>
 In-Reply-To: <346433@nixpkgs.nixlore.dev>
 References: <346433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346433/commits/4efa2759e539733681d96051a5997a9c159a4725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346433/commits/279e3a24e6ba903aa310c3238b45a7e84be5b4da
 X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://community.brave.com/t/release-channel-1-70-117/569641
-(cherry picked from commit c85d4998d19a1e4bfbe55330b1b2166c2f90475f)
+Changelog: https://arc.net/e/2ADFA60D-66AF-42A2-9775-DA1E8152D050
+(cherry picked from commit 8acb91888a909cf41d13932c25e3e52c2a6d16b3)
 ---
- pkgs/applications/networking/browsers/brave/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/ar/arc-browser/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index a78454196e39..1dddb46519fc 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -6,17 +6,17 @@ callPackage ./make-brave.nix (removeAttrs args [ "callPackage" ])
-     if stdenv.isAarch64 then
-       rec {
-         pname = "brave";
--        version = "1.69.168";
-+        version = "1.70.117";
-         url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_arm64.deb";
--        hash = "sha256-ZSFhbj/Tw+jOaFP2HHnn74DO2w4l37upS+rxLcF5P9I=";
-+        hash = "sha256-FUomXWnIbuW8H0/r+fKEmMG8qO0vBAKUS9kijCbH5Mc=";
-         platform = "aarch64-linux";
-       }
-     else if stdenv.isx86_64 then
-       rec {
-         pname = "brave";
--        version = "1.69.168";
-+        version = "1.70.117";
-         url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--        hash = "sha256-smLyA4eZAw62BfbPPFKjKaZd8FJ1FMSV1SUWXCFCzD4=";
-+        hash = "sha256-54puHFpg3zqgORoqale9ZNgokn7q8fbI+240azFqrlQ=";
-         platform = "x86_64-linux";
-       }
-     else
+diff --git a/pkgs/by-name/ar/arc-browser/package.nix b/pkgs/by-name/ar/arc-browser/package.nix
+index 017cac0157b6..ec1c9db783fb 100644
+--- a/pkgs/by-name/ar/arc-browser/package.nix
++++ b/pkgs/by-name/ar/arc-browser/package.nix
+@@ -9,11 +9,11 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "arc-browser";
+-  version = "1.58.1-53264";
++  version = "1.61.0-53949";
+ 
+   src = fetchurl {
+     url = "https://releases.arc.net/release/Arc-${finalAttrs.version}.dmg";
+-    hash = "sha256-xX2Wn0bhPeTn/flz5GiDJ8pnQj3HREc8wqJDlsjI+hs=";
++    hash = "sha256-FuRWi4+vPt31bd3muMDEn3Fu20h9oWEd1XuPJU7W1OU=";
+   };
+ 
+   nativeBuildInputs = [ undmg ];

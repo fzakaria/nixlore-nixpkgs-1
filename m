@@ -1,15 +1,33 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.awslambdaric: 2.1.0 -> 2.2.1
-Date: Fri, 04 Oct 2024 13:08:58 +0000
-Message-ID: <344998.merged.1728047338@nixpkgs.nixlore.dev>
-In-Reply-To: <344998@nixpkgs.nixlore.dev>
-References: <344998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux: allow building with ld.lld (for LTO)
+Date: Fri, 04 Oct 2024 14:05:40 +0000
+Message-ID: <344665.c2393795921@nixpkgs.nixlore.dev>
+In-Reply-To: <344665@nixpkgs.nixlore.dev>
+References: <344665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344998
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344665#issuecomment-2393795921
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a8a13a27e2f9abba88064af913d83ad647256f4.
+> > Even when building with a stdenv where ld is ld.lld and not binutils
+> > ld, the build somehow picks up binutils ld for linking. This prevents
+> > features from working that require ld.lld.
+> 
+> This sounds very strange — where does binutils ld even come from in an lld stdenv?
+
+That's an excellent question. But you can check yourself:
+
+```console
+# Before this PR:
+❯ cat $(nix-build -A pkgsLLVM.linux_latest.configfile) | grep LD_IS_
+CONFIG_LD_IS_BFD=y
+```
+
+```console
+# After this PR:
+❯ cat $(nix-build -A pkgsLLVM.linux_latest.configfile) | grep LD_IS_
+CONFIG_LD_IS_LLD=y
+```

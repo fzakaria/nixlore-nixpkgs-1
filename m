@@ -1,17 +1,15 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rPackages.{sf, terra, vapour}: fix builds on darwin
-Date: Fri, 04 Oct 2024 12:54:52 +0000
-Message-ID: <344498.c2393645334@nixpkgs.nixlore.dev>
-In-Reply-To: <344498@nixpkgs.nixlore.dev>
-References: <344498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubo-migrator: add migration from 15 to 16
+Date: Fri, 04 Oct 2024 16:10:49 +0000
+Message-ID: <344265.c2394036901@nixpkgs.nixlore.dev>
+In-Reply-To: <344265@nixpkgs.nixlore.dev>
+References: <344265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344498#issuecomment-2393645334
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344265#issuecomment-2394036901
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened an issue https://github.com/NixOS/nixpkgs/issues/346425
-
-to see if we can get help with this.
+I decided to now also fetch the source of each migration from their respective git tag, as upstream intended.

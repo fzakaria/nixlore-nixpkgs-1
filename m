@@ -1,48 +1,69 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.nix-upgrade: fix failing test
-Date: Sat, 05 Oct 2024 16:54:47 +0000
-Message-ID: <346702@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.nix-upgrade: fix failing test
+Date: Sat, 05 Oct 2024 16:54:48 +0000
+Message-ID: <346702.patch.c2621cb78a2c@nixpkgs.nixlore.dev>
+In-Reply-To: <346702@nixpkgs.nixlore.dev>
+References: <346702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346702/commits/c2621cb78a2cb347961bba8a7a4be8872138797b
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-The test currently fails because we attempt to switch to a NixOS configuration that is _very_ different from the one we are switching from (e.g. the new configuration has an entirely empty /etc/fstab, causing switch-to-configuration to want to start unmounting all filesystems defined in the old configuration).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The test currently fails because we attempt to switch to a NixOS
+configuration that is _very_ different from the one we are switching
+from (e.g. the new configuration has an entirely empty /etc/fstab,
+causing switch-to-configuration to want to start unmounting all
+filesystems defined in the old configuration).
 ---
+ nixos/tests/nix/upgrade.nix | 20 +++++++-------------
+ 1 file changed, 7 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346702
-base-commit: a6c47dcae21b9cef19ece7e53f9a882c286d2d62
+diff --git a/nixos/tests/nix/upgrade.nix b/nixos/tests/nix/upgrade.nix
+index c55441586b32..e4cd0cb09b8f 100644
+--- a/nixos/tests/nix/upgrade.nix
++++ b/nixos/tests/nix/upgrade.nix
+@@ -7,17 +7,6 @@ let
+       ${pkgs.system} = "${nixVersions.latest}";
+     }'';
+ 
+-  inputDrv = import ../.. {
+-    configuration = {
+-      imports = [ nixos-module ];
+-      nix.package = nixVersions.latest;
+-      boot.isContainer = true;
+-
+-      users.users.alice.isNormalUser = true;
+-    };
+-    system = pkgs.system;
+-  };
+-
+   nixos-module = builtins.toFile "nixos-module.nix" ''
+     { lib, pkgs, modulesPath, ... }:
+     {
+@@ -53,8 +42,13 @@ pkgs.testers.nixosTest {
+     nix.package = nixVersions.stable;
+     system.extraDependencies = [
+       fallback-paths-external
+-      inputDrv.system
+     ];
++
++    specialisation.newer-nix.configuration = {
++      nix.package = lib.mkForce nixVersions.latest;
++
++      users.users.alice.isNormalUser = true;
++    };
+   };
+ 
+   testScript = ''
+@@ -91,7 +85,7 @@ pkgs.testers.nixosTest {
+ 
+     with subtest("upgrade-via-switch-to-configuration"):
+         # not using nixos-rebuild due to nix-instantiate being called and forcing all drv's to be rebuilt
+-        print(machine.succeed("${inputDrv.system.outPath}/bin/switch-to-configuration switch"))
++        print(machine.succeed("/run/current-system/specialisation/newer-nix/bin/switch-to-configuration switch"))
+         result = machine.succeed("nix --version")
+         print(result)
+ 

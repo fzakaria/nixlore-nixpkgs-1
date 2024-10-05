@@ -1,19 +1,15 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tslib: init at 1.23
-Date: Sat, 05 Oct 2024 13:05:37 +0000
-Message-ID: <345302.r2349574538@nixpkgs.nixlore.dev>
-In-Reply-To: <345302@nixpkgs.nixlore.dev>
-References: <345302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gpredict: patches and cleanups
+Date: Sat, 05 Oct 2024 13:20:47 +0000
+Message-ID: <345081.merged.1728134447@nixpkgs.nixlore.dev>
+In-Reply-To: <345081@nixpkgs.nixlore.dev>
+References: <345081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345302#pullrequestreview-2349574538
-X-GitHub-Login: zimward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345081
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM so far, though i am still not sure about the `finalAttrs` thing but that should not be a blocker as there is no consensus about those patterns.
-
-Reviewed-by: zimward <zimward@users.noreply.github.com>
+Merged into master as 4d970eb37d4619c2e1fecf11fa66644f24c66d54.

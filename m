@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.nvidia-ml-py: 12.555.43 -> 12.560.30
-Date: Sat, 05 Oct 2024 21:55:42 +0000
-Message-ID: <346660.c2395207595@nixpkgs.nixlore.dev>
-In-Reply-To: <346660@nixpkgs.nixlore.dev>
-References: <346660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] telegram-desktop: 5.5.5 -> 5.6.0
+Date: Sat, 05 Oct 2024 21:56:59 +0000
+Message-ID: <346716.c2395207851@nixpkgs.nixlore.dev>
+In-Reply-To: <346716@nixpkgs.nixlore.dev>
+References: <346716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346660#issuecomment-2395207595
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346716#issuecomment-2395207851
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Result of `nixpkgs-review pr 346660` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-Weird, when running `nixpkgs-review` on my side, it tries to build `python3Packages.circus` and fails (hangs forever + failing tests).
+@ofborg build telegram-desktop

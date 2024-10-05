@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "datMaffin" <datMaffin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liquibase: Add `sourceRoot`
-Date: Sat, 05 Oct 2024 18:03:17 +0000
-Message-ID: <346148.merged.1728151397@nixpkgs.nixlore.dev>
-In-Reply-To: <346148@nixpkgs.nixlore.dev>
-References: <346148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ardour: add lv2 path env var
+Date: Sat, 05 Oct 2024 18:38:50 +0000
+Message-ID: <346137.c2395153267@nixpkgs.nixlore.dev>
+In-Reply-To: <346137@nixpkgs.nixlore.dev>
+References: <346137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346148
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346137#issuecomment-2395153267
+X-GitHub-Login: datMaffin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b618b95449223ef6e3fcf38df8b98b28236fc5c5.
+There is now: https://github.com/NixOS/nixpkgs/pull/346713

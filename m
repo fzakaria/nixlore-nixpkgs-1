@@ -1,15 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "amiryal" <amiryal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add high-level gsettings module
-Date: Wed, 02 Oct 2024 13:50:42 +0000
-Message-ID: <321438.c2388699548@nixpkgs.nixlore.dev>
-In-Reply-To: <321438@nixpkgs.nixlore.dev>
-References: <321438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rubyPackages.nokogiri: mark as broken for old libxml2
+Date: Sat, 05 Oct 2024 15:14:42 +0000
+Message-ID: <321431.r2349628900@nixpkgs.nixlore.dev>
+In-Reply-To: <321431@nixpkgs.nixlore.dev>
+References: <321431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321438#issuecomment-2388699548
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321431#pullrequestreview-2349628900
+X-GitHub-Login: amiryal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is not really GNOME specific. And GSettings overrides are a specific thing (which we plan to actually remove) once this issue is resolved, so using that name would make it confusing.
+Approved.
+
+LGTM
+
+Reviewed-by: amiryal <amiryal@users.noreply.github.com>

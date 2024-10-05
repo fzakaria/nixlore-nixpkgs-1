@@ -1,15 +1,15 @@
-From: "0-a-9-5-6" <0-a-9-5-6@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] balatro: init at 1.0.1n, lovely-injector: init at 0.6.0
-Date: Fri, 04 Oct 2024 13:15:51 +0000
-Message-ID: <338610.c2393685596@nixpkgs.nixlore.dev>
-In-Reply-To: <338610@nixpkgs.nixlore.dev>
-References: <338610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writers: add writeNim and writeNimBin
+Date: Sat, 05 Oct 2024 19:35:06 +0000
+Message-ID: <338857.c2395168140@nixpkgs.nixlore.dev>
+In-Reply-To: <338857@nixpkgs.nixlore.dev>
+References: <338857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338610#issuecomment-2393685596
-X-GitHub-Login: 0-a-9-5-6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338857#issuecomment-2395168140
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oddly enough even the mod menu fixed itself and works fine now; this seems good to go.
+Rebased to fix merge conflict (due to doc comment format change).

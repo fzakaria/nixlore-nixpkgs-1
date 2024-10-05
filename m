@@ -1,17 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "kini" <kini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking Issue: Removing GHC 8.10
-Date: Sat, 05 Oct 2024 11:58:17 +0000
-Message-ID: <346214.c2395032272@nixpkgs.nixlore.dev>
-In-Reply-To: <346214@nixpkgs.nixlore.dev>
-References: <346214@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: acl2
+Date: Sat, 05 Oct 2024 12:15:31 +0000
+Message-ID: <346392.c2395037469@nixpkgs.nixlore.dev>
+In-Reply-To: <346392@nixpkgs.nixlore.dev>
+References: <346392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346214#issuecomment-2395032272
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346392#issuecomment-2395037469
+X-GitHub-Login: kini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A more low hanging fruit in terms of GHC removals is probably GHC 9.0.2. I'm confident we could immediately remove it and we probably should do so immediately after the 24.11 release.
-
-Edit: #381265
+Thanks for the update, @tani. Before I respond to your entire message, I'll quickly mention that I've also been testing the same patch on my own machine (8 threads, 64 GB RAM) and it seems to work, though I found another issue with the Nix expression which I've also fixed. I'll push the branch in a minute and then we can work on getting it merged to fix the immediate failure.

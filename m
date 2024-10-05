@@ -1,31 +1,19 @@
-From: "Alex Winter" <git@alexwinter.net>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/sdrplay: disable telemetry
-Date: Sat, 05 Oct 2024 17:32:31 +0000
-Message-ID: <346704.patch.69f15c816816@nixpkgs.nixlore.dev>
-In-Reply-To: <346704@nixpkgs.nixlore.dev>
-References: <346704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ryujinx: archive.org tarball mirror
+Date: Sat, 05 Oct 2024 17:37:05 +0000
+Message-ID: <346694.r2349880133@nixpkgs.nixlore.dev>
+In-Reply-To: <346694@nixpkgs.nixlore.dev>
+References: <346694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346704/commits/69f15c816816bbb3f4cb09cdc736e1ac5b561e6f
-X-GitHub-Login: lxwntr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346694#pullrequestreview-2349880133
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/sdrplay.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/modules/services/misc/sdrplay.nix b/nixos/modules/services/misc/sdrplay.nix
-index d56b1e4124d6..d3e15c5e5e5c 100644
---- a/nixos/modules/services/misc/sdrplay.nix
-+++ b/nixos/modules/services/misc/sdrplay.nix
-@@ -30,6 +30,7 @@ with lib;
-       };
-     };
-     services.udev.packages = [ pkgs.sdrplay ];
--
-+    # Disable telemetry
-+    networking.hosts = { "0.0.0.0" = [ "api.sdrplay.com" ]; };
-   };
- }
+I have confirmed that the hash matches. This seems like an improvement on the status quo even if we later decide on removal. If you could do a similar commit for 24.05 that would be great, although it’s not urgent.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

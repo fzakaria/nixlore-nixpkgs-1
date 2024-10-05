@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/uinput: set a static GID for the uinput group
-Date: Sat, 05 Oct 2024 18:59:17 +0000
-Message-ID: <333762.merged.1728154757@nixpkgs.nixlore.dev>
-In-Reply-To: <333762@nixpkgs.nixlore.dev>
-References: <333762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mongodb-ce: init at 7.0.12
+Date: Sat, 05 Oct 2024 19:57:15 +0000
+Message-ID: <333623.c2395173368@nixpkgs.nixlore.dev>
+In-Reply-To: <333623@nixpkgs.nixlore.dev>
+References: <333623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333762
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333623#issuecomment-2395173368
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc76cf58f8537ab9e54d69b24656d14f90d55edf.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/arch-user-trying-nixos/53937/14

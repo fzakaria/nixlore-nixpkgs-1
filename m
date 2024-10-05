@@ -1,92 +1,27 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pynitrokey: 0.4.50 -> 0.6.0
-Date: Sat, 05 Oct 2024 18:14:20 +0000
-Message-ID: <346709.patch.f4534b691ad4@nixpkgs.nixlore.dev>
-In-Reply-To: <346709@nixpkgs.nixlore.dev>
-References: <346709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] fcitx5-mozc: 2.26.4220.102 -> 2.30.5544.102
+Date: Sat, 05 Oct 2024 18:14:27 +0000
+Message-ID: <346680.rc1788656340@nixpkgs.nixlore.dev>
+In-Reply-To: <346680.patch.936e9a7d5455@nixpkgs.nixlore.dev>
+References: <346680@nixpkgs.nixlore.dev> <346680.patch.936e9a7d5455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346709/commits/f4534b691ad464c06ac31893c51a51338b9bef64
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346680#discussion_r1788656340
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Nitrokey/pynitrokey/releases/tag/v0.5.0
-https://github.com/Nitrokey/pynitrokey/releases/tag/v0.6.0
----
- .../python-modules/pynitrokey/default.nix     | 27 +++++++++----------
- 1 file changed, 13 insertions(+), 14 deletions(-)
+> diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix
+> @@ -1,129 +1,145 @@
+> [...]
+> -    maintainers = with maintainers; [ berberman govanify ];
+> +    license = with licenses; [
+> +      asl20 # abseil-cpp
+> +      bsd3 # mozc, breakpad, gtest, gyp, japanese-usage-dictionary, protobuf
+> +      mit # wil
+> +      naist-2003 # IPAdic
+> +      publicDomain # src/data/test/stress_test, Okinawa dictionary
+> +      unicode-30 # src/data/unicode, breakpad
 
-diff --git a/pkgs/development/python-modules/pynitrokey/default.nix b/pkgs/development/python-modules/pynitrokey/default.nix
-index a144da100369..5334ff2bbfdc 100644
---- a/pkgs/development/python-modules/pynitrokey/default.nix
-+++ b/pkgs/development/python-modules/pynitrokey/default.nix
-@@ -16,21 +16,21 @@
-   python-dateutil,
-   pyusb,
-   requests,
--  spsdk,
-   tqdm,
-   tlv8,
-   typing-extensions,
--  pyserial,
--  protobuf,
-   click-aliases,
-   semver,
-   nethsm,
-   importlib-metadata,
-+  nitrokey,
-+  pyscard,
-+  asn1crypto,
- }:
- 
- let
-   pname = "pynitrokey";
--  version = "0.4.50";
-+  version = "0.6.0";
-   mainProgram = "nitropy";
- in
- 
-@@ -40,10 +40,14 @@ buildPythonPackage {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-BIBwIYxoUcK7E69REcu/qmrpNlyYwnA7Im3iRSsWlnA=";
-+    hash = "sha256-pY6ATORZDPGRnkN6dse1s/DzQRpplDbPAGUHU4E7U9M=";
-   };
- 
--  propagatedBuildInputs = [
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  build-system = [ flit-core ];
-+
-+  dependencies = [
-     certifi
-     cffi
-     click
-@@ -55,21 +59,16 @@ buildPythonPackage {
-     python-dateutil
-     pyusb
-     requests
--    spsdk
-     tqdm
-     tlv8
-     typing-extensions
--    pyserial
--    protobuf
-     click-aliases
-     semver
-     nethsm
-     importlib-metadata
--  ];
--
--  nativeBuildInputs = [
--    flit-core
--    installShellFiles
-+    nitrokey
-+    pyscard
-+    asn1crypto
-   ];
- 
-   pythonRelaxDeps = true;
+Because of bazel we cannot unvendor things, right?

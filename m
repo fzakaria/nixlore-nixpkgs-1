@@ -1,15 +1,15 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "Herschenglime" <Herschenglime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avdump3: init at 8293_stable
-Date: Wed, 02 Oct 2024 16:28:23 +0000
-Message-ID: <324183.r2343471595@nixpkgs.nixlore.dev>
-In-Reply-To: <324183@nixpkgs.nixlore.dev>
-References: <324183@nixpkgs.nixlore.dev>
+Subject: Re: stdenv improper escaped -rpath in NIX_LDFLAGS causes linking failure in flake devShell
+Date: Sat, 05 Oct 2024 02:01:36 +0000
+Message-ID: <324108.c2394860716@nixpkgs.nixlore.dev>
+In-Reply-To: <324108@nixpkgs.nixlore.dev>
+References: <324108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324183#pullrequestreview-2343471595
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324108#issuecomment-2394860716
+X-GitHub-Login: Herschenglime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Were you ever able to come up with a workaround? I'm trying to use a devshell in a remotely mounted directory that has commas in the name (based on how GNOME mounts the files).

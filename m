@@ -1,215 +1,31 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] xrootd: 5.6.6 -> 5.7.1
-Date: Sat, 05 Oct 2024 10:32:10 +0000
-Message-ID: <345954.c2395011823@nixpkgs.nixlore.dev>
-In-Reply-To: <345954@nixpkgs.nixlore.dev>
-References: <345954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evil-winrm: fix build, updated all dependencies, fixes StringIO issue
+Date: Sat, 05 Oct 2024 10:48:05 +0000
+Message-ID: <345974.c2395015976@nixpkgs.nixlore.dev>
+In-Reply-To: <345974@nixpkgs.nixlore.dev>
+References: <345974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345954#issuecomment-2395011823
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345974#issuecomment-2395015976
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@SanderShark darwin build fails due to ffi compilation issue ( as per https://github.com/NixOS/nixpkgs/pull/345974/checks?check_run_id=31112179751 )
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+updating ffi fixes the issue,
 
-Command: `nixpkgs-review pr 345954`
+using something like this https://github.com/NixOS/nixpkgs/commit/345f39cf2bba61369ee43480f169a4e4dc77758c
 
----
-### `x86_64-linux`
+```
+ uname -a
+Darwin admins-iMac-Pro.local 22.6.0 Darwin Kernel Version 22.6.0: Wed Jul 31 21:42:48 PDT 2024; root:xnu-8796.141.3.707.4~1/RELEASE_X86_64 x86_64
+admin@admins-iMac-Pro nixpkgs % ./result/bin/evil-winrm 
+                                        
+Evil-WinRM shell v3.5
+                                        
+Error: missing argument: ip, user
 
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python312Packages.gfal2-python
-- python312Packages.gfal2-python.dist
-- python312Packages.gfal2-util
-- python312Packages.gfal2-util.dist
-
-  :fast_forward: 1 package blacklisted:
-
-- nixos-install-tools
-
-  :white_check_mark: 34 packages built:
-
-- gfal2
-- gfal2-util (python311Packages.gfal2-util)
-- gfal2-util.dist (python311Packages.gfal2-util.dist)
-- hepmc3
-- ns-3
-- python311Packages.coffea
-- python311Packages.coffea.dist
-- python311Packages.fsspec-xrootd
-- python311Packages.fsspec-xrootd.dist
-- python311Packages.gfal2-python
-- python311Packages.gfal2-python.dist
-- python311Packages.hepmc3
-- python311Packages.snakemake-storage-plugin-xrootd
-- python311Packages.snakemake-storage-plugin-xrootd.dist
-- python311Packages.xrootd
-- python311Packages.xrootd.dist
-- python312Packages.coffea
-- python312Packages.coffea.dist
-- python312Packages.fsspec-xrootd
-- python312Packages.fsspec-xrootd.dist
-- python312Packages.hepmc3
-- python312Packages.snakemake-storage-plugin-xrootd
-- python312Packages.snakemake-storage-plugin-xrootd.dist
-- python312Packages.xrootd
-- python312Packages.xrootd.dist
-- root
-- root.debug
-- xfitter
-- xrootd
-- xrootd.bin
-- xrootd.dev
-- xrootd.etc
-- xrootd.man
-- yoda-with-root
-
----
-### `aarch64-linux`
-
-  :fast_forward: 5 packages marked as broken and skipped:
-
-- ns-3
-- python312Packages.gfal2-python
-- python312Packages.gfal2-python.dist
-- python312Packages.gfal2-util
-- python312Packages.gfal2-util.dist
-
-  :fast_forward: 1 package blacklisted:
-
-- nixos-install-tools
-
-  :white_check_mark: 33 packages built:
-
-- gfal2
-- gfal2-util (python311Packages.gfal2-util)
-- gfal2-util.dist (python311Packages.gfal2-util.dist)
-- hepmc3
-- python311Packages.coffea
-- python311Packages.coffea.dist
-- python311Packages.fsspec-xrootd
-- python311Packages.fsspec-xrootd.dist
-- python311Packages.gfal2-python
-- python311Packages.gfal2-python.dist
-- python311Packages.hepmc3
-- python311Packages.snakemake-storage-plugin-xrootd
-- python311Packages.snakemake-storage-plugin-xrootd.dist
-- python311Packages.xrootd
-- python311Packages.xrootd.dist
-- python312Packages.coffea
-- python312Packages.coffea.dist
-- python312Packages.fsspec-xrootd
-- python312Packages.fsspec-xrootd.dist
-- python312Packages.hepmc3
-- python312Packages.snakemake-storage-plugin-xrootd
-- python312Packages.snakemake-storage-plugin-xrootd.dist
-- python312Packages.xrootd
-- python312Packages.xrootd.dist
-- root
-- root.debug
-- xfitter
-- xrootd
-- xrootd.bin
-- xrootd.dev
-- xrootd.etc
-- xrootd.man
-- yoda-with-root
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python312Packages.gfal2-python
-- python312Packages.gfal2-python.dist
-- python312Packages.gfal2-util
-- python312Packages.gfal2-util.dist
-
-  :x: 4 packages failed to build:
-
-- python311Packages.snakemake-storage-plugin-xrootd
-- python311Packages.snakemake-storage-plugin-xrootd.dist
-- python312Packages.snakemake-storage-plugin-xrootd
-- python312Packages.snakemake-storage-plugin-xrootd.dist
-
-  :white_check_mark: 29 packages built:
-
-- gfal2
-- gfal2-util (python311Packages.gfal2-util)
-- gfal2-util.dist (python311Packages.gfal2-util.dist)
-- hepmc3
-- ns-3
-- python311Packages.coffea
-- python311Packages.coffea.dist
-- python311Packages.fsspec-xrootd
-- python311Packages.fsspec-xrootd.dist
-- python311Packages.gfal2-python
-- python311Packages.gfal2-python.dist
-- python311Packages.hepmc3
-- python311Packages.xrootd
-- python311Packages.xrootd.dist
-- python312Packages.coffea
-- python312Packages.coffea.dist
-- python312Packages.fsspec-xrootd
-- python312Packages.fsspec-xrootd.dist
-- python312Packages.hepmc3
-- python312Packages.xrootd
-- python312Packages.xrootd.dist
-- root
-- xfitter
-- xrootd
-- xrootd.bin
-- xrootd.dev
-- xrootd.etc
-- xrootd.man
-- yoda-with-root
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 39 packages marked as broken and skipped:
-
-- gfal2
-- gfal2-util
-- gfal2-util.dist
-- hepmc3
-- ns-3
-- python311Packages.coffea
-- python311Packages.coffea.dist
-- python311Packages.fsspec-xrootd
-- python311Packages.fsspec-xrootd.dist
-- python311Packages.gfal2-python
-- python311Packages.gfal2-python.dist
-- python311Packages.gfal2-util
-- python311Packages.gfal2-util.dist
-- python311Packages.hepmc3
-- python311Packages.snakemake-storage-plugin-xrootd
-- python311Packages.snakemake-storage-plugin-xrootd.dist
-- python311Packages.xrootd
-- python311Packages.xrootd.dist
-- python312Packages.coffea
-- python312Packages.coffea.dist
-- python312Packages.fsspec-xrootd
-- python312Packages.fsspec-xrootd.dist
-- python312Packages.gfal2-python
-- python312Packages.gfal2-python.dist
-- python312Packages.gfal2-util
-- python312Packages.gfal2-util.dist
-- python312Packages.hepmc3
-- python312Packages.snakemake-storage-plugin-xrootd
-- python312Packages.snakemake-storage-plugin-xrootd.dist
-- python312Packages.xrootd
-- python312Packages.xrootd.dist
-- root
-- xfitter
-- xrootd
-- xrootd.bin
-- xrootd.dev
-- xrootd.etc
-- xrootd.man
-- yoda-with-root
+Usage: evil-winrm -i IP -u USER [-s SCRIPTS_PATH] [-e EXES_PATH] [-P PORT] [-p PASS] [-H HASH] [-U URL] [-S] [-c PUBLIC_KEY_PATH ] [-k PRIVATE_KEY_PATH ] [-r REALM] [--spn SPN_PREFIX] 
+```

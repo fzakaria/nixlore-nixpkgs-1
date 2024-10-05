@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.awscrt: 0.21.5 -> 0.22.0
-Date: Sat, 05 Oct 2024 21:39:51 +0000
-Message-ID: <346744.patch.cf15cf1eefe0@nixpkgs.nixlore.dev>
-In-Reply-To: <346744@nixpkgs.nixlore.dev>
-References: <346744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-cli: install completions for all shells
+Date: Sat, 05 Oct 2024 21:44:13 +0000
+Message-ID: <346715.c2395205336@nixpkgs.nixlore.dev>
+In-Reply-To: <346715@nixpkgs.nixlore.dev>
+References: <346715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346744/commits/cf15cf1eefe05e7338d97e79005e0ed538348bfd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346715#issuecomment-2395205336
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/awscrt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/awscrt/default.nix b/pkgs/development/python-modules/awscrt/default.nix
-index 08c902f13832..02cc8115386f 100644
---- a/pkgs/development/python-modules/awscrt/default.nix
-+++ b/pkgs/development/python-modules/awscrt/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "awscrt";
--  version = "0.21.5";
-+  version = "0.22.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-fsKmevMPvzhklN8Au9+Zb3AkAA32sBqxYAFK/vK5EAU=";
-+    hash = "sha256-TKKwtJMo8D9aPd4tVlEy34rXTLonNSYS7Nn+JQXh13A=";
-   };
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+For me this breaks cross compilation `nix build .#pkgsCross.aarch64-multiplatform.azure-cli -L` in new and interesting ways: generating the autocompletions recursively spawns `default-builder.sh` processes until OOM. This is after applying a workaround described in https://github.com/NixOS/nixpkgs/issues/338231 to even get to that point so I'm not sure if this is important at the moment. Maybe consider guarding the completions behind `lib.optionalString (stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform)` or similar.

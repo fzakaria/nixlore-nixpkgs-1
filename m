@@ -1,43 +1,45 @@
 From: "Dennis Gosnell" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/81] haskellPackages.cloudy: add myself as maintainer
-Date: Sat, 05 Oct 2024 19:49:52 +0000
-Message-ID: <346720.patch.4bd389541ef5@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/81] haskellPackages.cloudy: generate optparse-applicative completions
+Date: Sat, 05 Oct 2024 19:49:53 +0000
+Message-ID: <346720.patch.81a10eaf1b90@nixpkgs.nixlore.dev>
 In-Reply-To: <346720@nixpkgs.nixlore.dev>
 References: <346720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346720/commits/4bd389541ef50a26a7ae54d137e3a99b5f33c101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346720/commits/81a10eaf1b90a7f3eb60412b72252e2a553f2c56
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-hackage2nix/main.yaml          | 1 +
- pkgs/development/haskell-modules/hackage-packages.nix            | 1 +
- 2 files changed, 2 insertions(+)
+ .../haskell-modules/configuration-nix.nix        | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 15bb0c421782..e2747bd701fc 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -207,6 +207,7 @@ package-maintainers:
-   bdesham:
-     - pinboard-notes-backup
-   cdepillabout:
-+    - cloudy
-     - password
-     - password-instances
-     - pretty-simple
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 9dfd9f18197a..671688ca80da 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -68350,6 +68350,7 @@ self: {
-        description = "CLI tool to easily spin up and control compute instances in various cloud environments";
-        license = lib.licenses.bsd3;
-        mainProgram = "cloudy";
-+       maintainers = [ lib.maintainers.cdepillabout ];
-      }) {};
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 6400e5246aea..8c9af3380c08 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -1117,6 +1117,22 @@ self: super: builtins.intersectAttrs super {
+     (dontCheckIf (!pkgs.postgresql.doCheck))
+   ];
  
-   "cloudyfs" = callPackage
++  cloudy =
++    pkgs.lib.pipe
++      super.cloudy
++      [
++        # The code-path that generates the optparse-applicative completions uses
++        # the HOME directory, so that must be set in order to generate completions.
++        # https://github.com/cdepillabout/cloudy/issues/10
++        ( overrideCabal (oldAttrs: {
++            postInstall = ''
++                export HOME=$TMPDIR
++              '' + (oldAttrs.postInstall or "");
++          })
++        )
++        (self.generateOptparseApplicativeCompletions ["cloudy"])
++      ];
++
+   # Wants running postgresql database accessible over ip, so postgresqlTestHook
+   # won't work (or would need to patch test suite).
+   domaindriven-core = dontCheck super.domaindriven-core;

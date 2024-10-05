@@ -1,25 +1,17 @@
-From: "AbleTheAbove" <AbleTheAbove@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: WORLDFORGE
-Date: Sat, 05 Oct 2024 19:42:22 +0000
-Message-ID: <346718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinny-desktop: fix darwin build
+Date: Sat, 05 Oct 2024 19:44:43 +0000
+Message-ID: <346640.r2350126739@nixpkgs.nixlore.dev>
+In-Reply-To: <346640@nixpkgs.nixlore.dev>
+References: <346640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346718
-X-GitHub-Login: AbleTheAbove
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346640#pullrequestreview-2350126739
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-World Forge is a mmorpg engine with server and clients.
-
-**Metadata**
-
-* homepage URL: https://www.worldforge.org/
-* source URL: https://github.com/worldforge/worldforge
-* license: GPL v3+
-* platforms: linux, windows
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/346718
+Reviewed-by: ryand56 <ryand56@users.noreply.github.com>

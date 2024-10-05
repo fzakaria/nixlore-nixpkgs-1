@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neomutt: 20240425 -> 20241002
-Date: Sat, 05 Oct 2024 06:32:13 +0000
-Message-ID: <345991.c2394950014@nixpkgs.nixlore.dev>
-In-Reply-To: <345991@nixpkgs.nixlore.dev>
-References: <345991@nixpkgs.nixlore.dev>
+Subject: Re: homepage-dashboard: cache dir is not cleared upon version upgrade
+Date: Sat, 05 Oct 2024 06:39:58 +0000
+Message-ID: <346016.c2394951830@nixpkgs.nixlore.dev>
+In-Reply-To: <346016@nixpkgs.nixlore.dev>
+References: <346016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345991#issuecomment-2394950014
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346016#issuecomment-2394951830
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4643
+@atimofeev would you be happy to try overlaying the version from nixos-unstable? There have been a few fixes in recent weeks - one specially about cache generation.

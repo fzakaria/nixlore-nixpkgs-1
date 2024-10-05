@@ -1,45 +1,107 @@
-From: "naillizard" <naillizard@users.noreply.github.com>
+From: "naillizard" <1164234+naillizard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] aws-nuke: from rebuy-de/aws-nuke to ekristen/aws-nuke
-Date: Sat, 05 Oct 2024 04:34:23 +0000
-Message-ID: <346590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] aws-nuke: from rebuy-de/aws-nuke to ekristen/aws-nuke
+Date: Sat, 05 Oct 2024 04:34:24 +0000
+Message-ID: <346590.patch.b3c365726728@nixpkgs.nixlore.dev>
+In-Reply-To: <346590@nixpkgs.nixlore.dev>
+References: <346590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346590/commits/b3c365726728fab02cbfe44b0da08441d6b9523c
 X-GitHub-Login: naillizard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../manual/release-notes/rl-2411.section.md   |  6 +++-
+ pkgs/tools/admin/aws-nuke/default.nix         | 30 +++++++++----------
+ 2 files changed, 20 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346590
-base-commit: da466ad6602f7eff6c4ecfa78b3a1e5fb89886e9
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index a992008a4e1b..435541abcaf8 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -173,6 +173,10 @@
+ 
+ - [Fedimint](https://github.com/fedimint/fedimint), a module based system for building federated applications (Federated E-Cash Mint). Available as [services.fedimintd](#opt-services.fedimintd).
+ 
++## Module updates {#sec-release-24.11-module-updates}
++
++- [rebuy-de/aws-nuke](https://github.com/rebuy-de/aws-nuke) is no longer maintained, updated to [ekristen/aws-nuke](https://github.com/ekristen/aws-nuke) as per recommendation from `rebuy-de/aws-nuke` maintainers.
++
+ ## Backward Incompatibilities {#sec-release-24.11-incompatibilities}
+ 
+ - The `sound` options have been removed or renamed, as they had a lot of unintended side effects. See [below](#sec-release-24.11-migration-sound) for details.
+@@ -693,7 +697,7 @@ and only if, _any_ of the compatible strings in the overlay match _any_ of the c
+ To provide some examples:
+ 
+ | Overlay `compatible` | DT `compatible` | Pre-24.11 behavior | Correct behavior | Notes                                      |
+-|----------------------|-----------------|--------------------|------------------|--------------------------------------------|
++| -------------------- | --------------- | ------------------ | ---------------- | ------------------------------------------ |
+ | `"foo"`              | `"foo", "bar"`  | match              | match            | Most common use case does not change       |
+ | `"foo"`              | `"foobar"`      | match              | no match         | Substrings should not be matched           |
+ | `"foo bar"`          | `"foo", "bar"`  | match              | no match         | Separators should not be matched to spaces |
+diff --git a/pkgs/tools/admin/aws-nuke/default.nix b/pkgs/tools/admin/aws-nuke/default.nix
+index af8acd946fb1..dcd5ecfa939c 100644
+--- a/pkgs/tools/admin/aws-nuke/default.nix
++++ b/pkgs/tools/admin/aws-nuke/default.nix
+@@ -1,23 +1,23 @@
+-{ lib
+-, buildGoModule
+-, fetchFromGitHub
+-, installShellFiles
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  installShellFiles,
+ }:
+-
+ buildGoModule rec {
+   pname = "aws-nuke";
+-  version = "2.25.0";
++  version = "3.26.0";
+ 
+   src = fetchFromGitHub {
+-    owner = "rebuy-de";
++    owner = "ekristen";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-Yc9GXdcSKPvwddh+QU2/pBC0XIqA53wpd0VNKOqppbU=";
++    hash = "sha256-MwXFJYKSg6kjTuffOgsl2DIJKW8RMsfwApiYIKA+HWU=";
+   };
+ 
+-  vendorHash = "sha256-FZ92JoyPYysYhl7iQZ8X32BDyNKL1UbOgq7EhHyqb5A=";
++  vendorHash = "sha256-foBVhvNH5Wh07eF1w3/dWmzXg1Dpm9IDm5PfBl1BGWQ=";
+ 
+-  nativeBuildInputs = [ installShellFiles ];
++  nativeBuildInputs = [installShellFiles];
+ 
+   overrideModAttrs = _: {
+     preBuild = ''
+@@ -27,9 +27,9 @@ buildGoModule rec {
+ 
+   doCheck = false;
+ 
+-  subPackages = [ "." ];
++  subPackages = ["."];
+ 
+-  ldflags = [ "-s" "-w" ];
++  ldflags = ["-s" "-w" "-extldflags=\"-static\""];
+ 
+   postInstall = ''
+     installShellCompletion --cmd aws-nuke \
+@@ -40,10 +40,10 @@ buildGoModule rec {
+ 
+   meta = with lib; {
+     description = "Nuke a whole AWS account and delete all its resources";
+-    homepage = "https://github.com/rebuy-de/aws-nuke";
+-    changelog = "https://github.com/rebuy-de/aws-nuke/releases/tag/v${version}";
++    homepage = "https://github.com/ekristen/aws-nuke";
++    changelog = "https://github.com/ekristen/aws-nuke/releases/tag/v${version}";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ grahamc ];
++    maintainers = with maintainers; [grahamc];
+     mainProgram = "aws-nuke";
+   };
+ }

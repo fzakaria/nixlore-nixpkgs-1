@@ -1,17 +1,32 @@
-From: "Saturn745" <Saturn745@users.noreply.github.com>
+From: "developomp" <developomp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird-ui: 0.29.4 -> 0.30.0
-Date: Sat, 05 Oct 2024 06:24:20 +0000
-Message-ID: <346589.r2349497853@nixpkgs.nixlore.dev>
-In-Reply-To: <346589@nixpkgs.nixlore.dev>
-References: <346589@nixpkgs.nixlore.dev>
+Subject: Package request: hashes
+Date: Sat, 05 Oct 2024 06:26:51 +0000
+Message-ID: <346613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346589#pullrequestreview-2349497853
-X-GitHub-Login: Saturn745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346613
+X-GitHub-Login: developomp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Reviewed-by: Saturn745 <Saturn745@users.noreply.github.com>
+Simple hash algorithm identification GUI.
+
+**Metadata**
+
+* homepage URL:
+* source URL: https://github.com/zefr0x/hashes
+* license: GNU GPL v3
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/346613

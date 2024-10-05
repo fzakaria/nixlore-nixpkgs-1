@@ -1,52 +1,53 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "Shawn8901" <shawn8901@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] stalwart-mail,stalwart-mail.webadmin: 2024-10-06
-Date: Sat, 05 Oct 2024 21:09:24 +0000
-Message-ID: <346737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] stalwart-mail: 0.10.2 -> 0.10.3
+Date: Sat, 05 Oct 2024 21:09:25 +0000
+Message-ID: <346737.patch.171b6c26f9e8@nixpkgs.nixlore.dev>
+In-Reply-To: <346737@nixpkgs.nixlore.dev>
+References: <346737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346737/commits/171b6c26f9e817a716b72f8532ce99efdda0dd5d
 X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump for newest version of binary and webinterface.
-
-https://github.com/stalwartlabs/mail-server/releases/tag/v0.10.3
-
-https://github.com/stalwartlabs/webadmin/releases/tag/v0.1.16
-https://github.com/stalwartlabs/webadmin/releases/tag/v0.1.17
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/st/stalwart-mail/package.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346737
-base-commit: c8a17040be4a20b29589cb4043a9e0c36af1930e
+diff --git a/pkgs/by-name/st/stalwart-mail/package.nix b/pkgs/by-name/st/stalwart-mail/package.nix
+index e77b69093b94..5c7fec29e037 100644
+--- a/pkgs/by-name/st/stalwart-mail/package.nix
++++ b/pkgs/by-name/st/stalwart-mail/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
+-  fetchpatch,
+   pkg-config,
+   protobuf,
+   bzip2,
+@@ -26,7 +25,7 @@ let
+   # See upstream issue for rocksdb 9.X support
+   # https://github.com/stalwartlabs/mail-server/issues/407
+   rocksdb = rocksdb_8_11;
+-  version = "0.10.2";
++  version = "0.10.3";
+ in
+ rustPlatform.buildRustPackage {
+   pname = "stalwart-mail";
+@@ -36,11 +35,11 @@ rustPlatform.buildRustPackage {
+     owner = "stalwartlabs";
+     repo = "mail-server";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-wH26uwaYzfqiamiJ/oosVEiTfCOItwVGbHdRh6Ykpgk=";
++    hash = "sha256-xpNSMZWWiFU6OOooAD7ENzOggqYHdU88baPsXnovpXU=";
+     fetchSubmodules = true;
+   };
+ 
+-  cargoHash = "sha256-1AFDyZpkcvFzWBczMAPfajmhBmVl4ou4JdKnrK2KlQI=";
++  cargoHash = "sha256-qiKfHrxQ4TSSomDLlPJ2+GOEri/ZuMCvUNdxRVoplgg=";
+ 
+   nativeBuildInputs = [
+     pkg-config

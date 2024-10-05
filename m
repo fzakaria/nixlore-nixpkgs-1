@@ -1,39 +1,36 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] terraform-providers.libvirt: 0.7.6 -> 0.8.0
-Date: Sat, 05 Oct 2024 20:11:20 +0000
-Message-ID: <346723.patch.2ebd99a8c4b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] terraform-providers.kubernetes: 2.32.0 -> 2.33.0
+Date: Sat, 05 Oct 2024 20:11:21 +0000
+Message-ID: <346723.patch.1e9015a58c35@nixpkgs.nixlore.dev>
 In-Reply-To: <346723@nixpkgs.nixlore.dev>
 References: <346723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346723/commits/2ebd99a8c4b9a97efbba45cc66eb732b3c7e5ddb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346723/commits/1e9015a58c35b557e042bdeb1bd7677561c98252
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 1c573fd94f26..d20d314d124d 100644
+index d20d314d124d..6d6342ddbce0 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -714,13 +714,13 @@
-     "vendorHash": "sha256-v9N7lj7bEgR5HZm1SO0+DSCmQFVnsRvHPMycYMfpYwo="
+@@ -696,11 +696,11 @@
+     "vendorHash": "sha256-lXQHo66b9X0jZhoF+5Ix5qewQGyI82VPJ7gGzc2CHao="
    },
-   "libvirt": {
--    "hash": "sha256-yGlNBbixrQxjh7zgZoK3YXpUmr1vrLiLZhKpXvQULYg=",
-+    "hash": "sha256-341yVJIRXSISVKfdRqv2HiI90TmgR+2uyNQhONdhjHk=",
-     "homepage": "https://registry.terraform.io/providers/dmacvicar/libvirt",
-     "owner": "dmacvicar",
-     "repo": "terraform-provider-libvirt",
--    "rev": "v0.7.6",
-+    "rev": "v0.8.0",
-     "spdx": "Apache-2.0",
--    "vendorHash": "sha256-K/PH8DAi6Wj+isPx9xefQcLPKnrimfItZFSPfktTias="
-+    "vendorHash": "sha256-MzRiAVzZXf9B1XwVz7RIJcXuyBtG7LIqp3OfP0AFl2Q="
+   "kubernetes": {
+-    "hash": "sha256-SXHi6iW946P7EjNOtci2b0ioftxMHtqTIZmTBnHvmU4=",
++    "hash": "sha256-xznolig6OYs6igpz3CoB5Vu3UHlfDi4zmfbTHWFJacI=",
+     "homepage": "https://registry.terraform.io/providers/hashicorp/kubernetes",
+     "owner": "hashicorp",
+     "repo": "terraform-provider-kubernetes",
+-    "rev": "v2.32.0",
++    "rev": "v2.33.0",
+     "spdx": "MPL-2.0",
+     "vendorHash": "sha256-MfXuVZC7aroO83CJTNCh5YfbmMlUG1CiPeGgxhUFjN0="
    },
-   "linode": {
-     "hash": "sha256-4uRKers66pbuft7lWKzBbsE3fFWTfyozWvGjmDke210=",

@@ -1,12 +1,12 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] qt6.qtdeclarative: re-enable qml caching
-Date: Sat, 05 Oct 2024 07:45:51 +0000
-Message-ID: <339706.rc1788533318@nixpkgs.nixlore.dev>
-In-Reply-To: <339706@nixpkgs.nixlore.dev>
-References: <339706@nixpkgs.nixlore.dev>
+Date: Sat, 05 Oct 2024 07:47:08 +0000
+Message-ID: <339706.rc1788533523@nixpkgs.nixlore.dev>
+In-Reply-To: <339706.rc1788533318@nixpkgs.nixlore.dev>
+References: <339706@nixpkgs.nixlore.dev> <339706.rc1788533318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339706#discussion_r1788533318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339706#discussion_r1788533523
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > ++bool nix__isNixApplication() {
 > ++  static const bool value = QCoreApplication::applicationFilePath().startsWith(QStringLiteral("/nix/store/"));
 
-Nit: this isn't entirely correct because the store path can be overridden, but meh, it's hardcoded in a bunch more places anyway.
+Also: oof magic statics, I hate C++.

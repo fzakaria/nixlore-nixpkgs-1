@@ -1,30 +1,37 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "atimofeev" <atimofeev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] xrootd: 5.6.6 -> 5.7.1
-Date: Sat, 05 Oct 2024 08:07:15 +0000
-Message-ID: <345954.c2394974380@nixpkgs.nixlore.dev>
-In-Reply-To: <345954@nixpkgs.nixlore.dev>
-References: <345954@nixpkgs.nixlore.dev>
+Subject: Re: homepage-dashboard: cache dir is not cleared upon version upgrade
+Date: Sat, 05 Oct 2024 08:32:26 +0000
+Message-ID: <346016.c2394980937@nixpkgs.nixlore.dev>
+In-Reply-To: <346016@nixpkgs.nixlore.dev>
+References: <346016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345954#issuecomment-2394974380
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346016#issuecomment-2394980937
+X-GitHub-Login: atimofeev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Unfortunately, `xrootd.tests.test-runner` got broken by [this commit](https://github.com/xrootd/xrootd/commit/2ee9c9dc477b2a7bbe077e1f39ed38f931967e71):
-> 
-> ```
-> otd-run-tests-5.7.1.drv^*'
-> Testing XrdClTests
-> Doing test UtilsTest
-> /build/.attr-0l2nkwhif96f51f4amnlf414lhl4rv9vh8iffyp431v6s28gsr90: line 7: /nix/store/x73w3rs3n9lalgbrx3ar3kfs78rqc61x-xrootd-5.7.1-bin/bin/test-runner: No such file or directory
-> ```
-> 
-> The `$out` folder does not have the `test-runner` binary.
+My starting point was to overlay the package of homepage-dashboard from nixos-unstable with a single purpose of fixing cache generation issues, which were present earlier. nixos-unstable was pinned somewhere around fixes done by @jnsgruk. homepage-dashboard was `v0.9.6` at this point.
 
-I made some commits that removed the test-runner-related Nix expressions. You can cherry-pick them into this pull request.
+A little bit later, I've updated the nixos-unstable input to include fixes for other apps, which also updated homepage-dashboard to `v0.9.10.` This is when I've encountered the issue mentioned in this thread.
 
-https://github.com/GaetanLepage/nixpkgs/compare/xrootd...ShamrockLee:xrootd-remove-test-runner
+My OS is on 24.05 channel and this is how I implemented fixes for homepage-dashboard from unstable:
 
-The `doCheck = false` setting reflects the status quo. Enabling it would be good, but the work might not be trivial.
+```nix
+  services.homepage-dashboard = {
+    enable = true;
+    package = pkgs.unstable.homepage-dashboard;
+    ...
+  };
+
+  systemd.services.homepage-dashboard = {
+    environment = {
+      HOMEPAGE_CACHE_DIR = "/var/cache/homepage-dashboard";
+      # LOG_LEVEL = "debug";
+    };
+    serviceConfig = { CacheDirectory = "homepage-dashboard"; };
+  };
+```
+
+Thank you all for replies, I'll try to reproduce this on non-nixos system and fill an issue to upstream when I have spare time to do so.

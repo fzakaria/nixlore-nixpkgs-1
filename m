@@ -1,15 +1,15 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "maxbrunet" <maxbrunet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gokey: 0.1.2-unstable-2023-11-16 -> 0.1.3
-Date: Sat, 05 Oct 2024 22:43:48 +0000
-Message-ID: <346749.c2395217241@nixpkgs.nixlore.dev>
-In-Reply-To: <346749@nixpkgs.nixlore.dev>
-References: <346749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-cli: install completions for all shells
+Date: Sat, 05 Oct 2024 22:45:36 +0000
+Message-ID: <346715.c2395217552@nixpkgs.nixlore.dev>
+In-Reply-To: <346715@nixpkgs.nixlore.dev>
+References: <346715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346749#issuecomment-2395217241
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346715#issuecomment-2395217552
+X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cloudflare/gokey/issues/75
+Thank you @SFrijters for giving this a try, I have added the `canExecute` condition

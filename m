@@ -1,17 +1,24 @@
-From: "kolaente" <kolaente@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: dsnote
-Date: Sun, 29 Sep 2024 08:30:10 +0000
-Message-ID: <306838.c2381261532@nixpkgs.nixlore.dev>
-In-Reply-To: <306838@nixpkgs.nixlore.dev>
-References: <306838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hunspellDicts.el_GR: init at 6.3.0.4
+Date: Sat, 05 Oct 2024 12:07:17 +0000
+Message-ID: <306576.c2395035046@nixpkgs.nixlore.dev>
+In-Reply-To: <306576@nixpkgs.nixlore.dev>
+References: <306576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306838#issuecomment-2381261532
-X-GitHub-Login: kolaente
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306576#issuecomment-2395035046
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Had a stab at this: https://github.com/kolaente/nixpkgs/blob/init-speechnote/pkgs/by-name/ds/dsnote/package.nix
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
 
-It doesn't work so far, not sure why. The biggest difficulty seems to be building all required libraries.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-306576-to-release-24.05 origin/release-24.05
+cd .worktree/backport-306576-to-release-24.05
+git switch --create backport-306576-to-release-24.05
+git cherry-pick -x 02a5f6fc603f60ad28b3c140f9f54cf161e7572c
+```

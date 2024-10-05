@@ -1,68 +1,66 @@
 From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] flutter313: remove
-Date: Sat, 05 Oct 2024 20:42:02 +0000
-Message-ID: <346732.patch.f3d53d2f5a97@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] flutter316: remove
+Date: Sat, 05 Oct 2024 20:42:03 +0000
+Message-ID: <346732.patch.426a41f3f090@nixpkgs.nixlore.dev>
 In-Reply-To: <346732@nixpkgs.nixlore.dev>
 References: <346732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346732/commits/f3d53d2f5a97ca5780faa8f96bd4c582748b06e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346732/commits/426a41f3f0907da5d2c41cf9253a736efc82c644
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/flutter/versions/3_13/data.json | 922 ------------------
- .../3_13/engine/patches/flutter-45098.patch   |  27 -
+ .../compilers/flutter/versions/3_16/data.json | 972 ------------------
  ...deregister-pub-dependencies-artifact.patch |  19 -
  .../patches/disable-auto-update-shared.patch  |  13 -
- .../3_13/patches/disable-auto-update.patch    |  37 -
+ .../3_16/patches/disable-auto-update.patch    |  37 -
  pkgs/top-level/aliases.nix                    |   1 +
  pkgs/top-level/all-packages.nix               |   1 -
- 7 files changed, 1 insertion(+), 1019 deletions(-)
- delete mode 100644 pkgs/development/compilers/flutter/versions/3_13/data.json
- delete mode 100644 pkgs/development/compilers/flutter/versions/3_13/engine/patches/flutter-45098.patch
- delete mode 100644 pkgs/development/compilers/flutter/versions/3_13/patches/deregister-pub-dependencies-artifact.patch
- delete mode 100644 pkgs/development/compilers/flutter/versions/3_13/patches/disable-auto-update-shared.patch
- delete mode 100644 pkgs/development/compilers/flutter/versions/3_13/patches/disable-auto-update.patch
+ 6 files changed, 1 insertion(+), 1042 deletions(-)
+ delete mode 100644 pkgs/development/compilers/flutter/versions/3_16/data.json
+ delete mode 100644 pkgs/development/compilers/flutter/versions/3_16/patches/deregister-pub-dependencies-artifact.patch
+ delete mode 100644 pkgs/development/compilers/flutter/versions/3_16/patches/disable-auto-update-shared.patch
+ delete mode 100644 pkgs/development/compilers/flutter/versions/3_16/patches/disable-auto-update.patch
 
-diff --git a/pkgs/development/compilers/flutter/versions/3_13/data.json b/pkgs/development/compilers/flutter/versions/3_13/data.json
+diff --git a/pkgs/development/compilers/flutter/versions/3_16/data.json b/pkgs/development/compilers/flutter/versions/3_16/data.json
 deleted file mode 100644
-index e2df3de88528..000000000000
---- a/pkgs/development/compilers/flutter/versions/3_13/data.json
+index a7724ad99952..000000000000
+--- a/pkgs/development/compilers/flutter/versions/3_16/data.json
 +++ /dev/null
-@@ -1,922 +0,0 @@
+@@ -1,972 +0,0 @@
 -{
--  "version": "3.13.8",
--  "engineVersion": "767d8c75e898091b925519803830fc2721658d07",
+-  "version": "3.16.7",
+-  "engineVersion": "4a585b79294e830fa89c24924d58a27cc8fbf406",
 -  "engineSwiftShaderHash": "sha256-qKf5gXIpI4+05bs7d3W6JlMNTn3vHFQL+i3JpFdyPao=",
 -  "engineSwiftShaderRev": "5f9ed9b16931c7155171d31f75004f73f0a3abc8",
 -  "channel": "stable",
 -  "engineHashes": {
 -    "aarch64-linux": {
--      "aarch64-linux": "sha256-neB6HtnVeDFycfDNxoYvh1i8QwgtHx9zeEdVGXsm0cM=",
--      "x86_64-linux": "sha256-neB6HtnVeDFycfDNxoYvh1i8QwgtHx9zeEdVGXsm0cM="
+-      "aarch64-linux": "sha256-yjoHWnuZCH6+khbO9DQ9ofn0ve9MQLe5d45itVENNSI=",
+-      "x86_64-linux": "sha256-yjoHWnuZCH6+khbO9DQ9ofn0ve9MQLe5d45itVENNSI="
 -    },
 -    "x86_64-linux": {
--      "aarch64-linux": "sha256-yMjdFSF8NoPnG7wHi6K14DobYjYDk9BCUWwWaWspLIA=",
--      "x86_64-linux": "sha256-yMjdFSF8NoPnG7wHi6K14DobYjYDk9BCUWwWaWspLIA="
+-      "aarch64-linux": "sha256-4hGQ+SB+51b41Jq8wNXNORpRayFR2/IS7kPPgwv5HbU=",
+-      "x86_64-linux": "sha256-4hGQ+SB+51b41Jq8wNXNORpRayFR2/IS7kPPgwv5HbU="
 -    }
 -  },
--  "dartVersion": "3.1.4",
+-  "dartVersion": "3.2.4",
 -  "dartHash": {
--    "x86_64-linux": "sha256-42wrqzjRcFDWw2aEY6+/faX+QE9PA8FmRWP4M/NkgBE=",
--    "aarch64-linux": "sha256-/tWWWwTOgXHbwzotc7ZDDZa8+cbX6NODGYrjLK9gPPg=",
--    "x86_64-darwin": "sha256-BchKowKd6BscVuk/dXibcQzdFkW9//GDfll77mHEI4M=",
--    "aarch64-darwin": "sha256-9yrx09vYrOTmdqkfJI7mfh7DI1/rg67tPlf82m5+iKI="
+-    "x86_64-linux": "sha256-qslf+wgmNz9r+e45o3Bg9/vDj75GkM9gQE2tb5rbIvw=",
+-    "aarch64-linux": "sha256-Wsm8GKi7PR5iGx/lNtp2qBK+lMk2NIHf/RvO5G94QnQ=",
+-    "x86_64-darwin": "sha256-8DXMj0yhKpxHdqS0vr5C/RwhQGxvUmvxJA6mOgqBXU8=",
+-    "aarch64-darwin": "sha256-ic6txmbhsv4CarUwG+4xqXsaQrMN4AQrWwg8DxsZGps="
 -  },
--  "flutterHash": "sha256-00G030FvZZTsdf9ruFs9jdIHcC5h+xpp4NlmL64qVZA=",
+-  "flutterHash": "sha256-j+tc8hMgZMBhju89n4e9tKRrq+CFBGOyeE0y+Z4FtHE=",
 -  "artifactHashes": {
 -    "android": {
--      "aarch64-darwin": "sha256-v/6/GTj7732fEOIgSaoM00yaw2qNwOMuvbuoCvii7vQ=",
--      "aarch64-linux": "sha256-Uc36aBq8wQo2aEvjAPOoixZElWOE/GNRm2GUfhbwT3Y=",
--      "x86_64-darwin": "sha256-v/6/GTj7732fEOIgSaoM00yaw2qNwOMuvbuoCvii7vQ=",
--      "x86_64-linux": "sha256-Uc36aBq8wQo2aEvjAPOoixZElWOE/GNRm2GUfhbwT3Y="
+-      "aarch64-darwin": "sha256-0FBI0CGMcxyttkzrdyjJlkGAjFd/yMuAQS3pDrNXZZw=",
+-      "aarch64-linux": "sha256-j8jstEE1RsTVHJbq6f6We0An+CyJz9JH/YClyNA4mwg=",
+-      "x86_64-darwin": "sha256-0FBI0CGMcxyttkzrdyjJlkGAjFd/yMuAQS3pDrNXZZw=",
+-      "x86_64-linux": "sha256-j8jstEE1RsTVHJbq6f6We0An+CyJz9JH/YClyNA4mwg="
 -    },
 -    "fuchsia": {
 -      "aarch64-darwin": "sha256-eu0BERdz53CkSexbpu3KA7O6Q4g0s9SGD3t1Snsk3Fk=",
@@ -71,40 +69,40 @@ index e2df3de88528..000000000000
 -      "x86_64-linux": "sha256-eu0BERdz53CkSexbpu3KA7O6Q4g0s9SGD3t1Snsk3Fk="
 -    },
 -    "ios": {
--      "aarch64-darwin": "sha256-QwkeGnutTVsm682CqxRtEd9rKUvN7zlAJcqkvAQYwao=",
--      "aarch64-linux": "sha256-QwkeGnutTVsm682CqxRtEd9rKUvN7zlAJcqkvAQYwao=",
--      "x86_64-darwin": "sha256-QwkeGnutTVsm682CqxRtEd9rKUvN7zlAJcqkvAQYwao=",
--      "x86_64-linux": "sha256-QwkeGnutTVsm682CqxRtEd9rKUvN7zlAJcqkvAQYwao="
+-      "aarch64-darwin": "sha256-V3VXRX8hn45J+NhzKli+NAc3TGiSoeVQRlJte8DDbZw=",
+-      "aarch64-linux": "sha256-V3VXRX8hn45J+NhzKli+NAc3TGiSoeVQRlJte8DDbZw=",
+-      "x86_64-darwin": "sha256-V3VXRX8hn45J+NhzKli+NAc3TGiSoeVQRlJte8DDbZw=",
+-      "x86_64-linux": "sha256-V3VXRX8hn45J+NhzKli+NAc3TGiSoeVQRlJte8DDbZw="
 -    },
 -    "linux": {
--      "aarch64-darwin": "sha256-drGHsuJoOCLqrhVrXczqJRCOtpeWVlqdWW0OSMS/l5M=",
--      "aarch64-linux": "sha256-drGHsuJoOCLqrhVrXczqJRCOtpeWVlqdWW0OSMS/l5M=",
--      "x86_64-darwin": "sha256-0gIOwux3YBdmcXgwICr8dpftj1CauaBUX8Rt5GG0WSs=",
--      "x86_64-linux": "sha256-0gIOwux3YBdmcXgwICr8dpftj1CauaBUX8Rt5GG0WSs="
+-      "aarch64-darwin": "sha256-LWpou3L7bAWGn8i4nDT/BZez2Uhf/LbqC2C4Z98hCHQ=",
+-      "aarch64-linux": "sha256-LWpou3L7bAWGn8i4nDT/BZez2Uhf/LbqC2C4Z98hCHQ=",
+-      "x86_64-darwin": "sha256-BzjmO4F8B9GagYPbdvoT55r+YgZcP4BUaKgJPGZDXOU=",
+-      "x86_64-linux": "sha256-BzjmO4F8B9GagYPbdvoT55r+YgZcP4BUaKgJPGZDXOU="
 -    },
 -    "macos": {
--      "aarch64-darwin": "sha256-9WqCJQ37mcGc5tzfqQoY5CqHWHGTizjXf9p73bdnNWc=",
--      "aarch64-linux": "sha256-9WqCJQ37mcGc5tzfqQoY5CqHWHGTizjXf9p73bdnNWc=",
--      "x86_64-darwin": "sha256-9WqCJQ37mcGc5tzfqQoY5CqHWHGTizjXf9p73bdnNWc=",
--      "x86_64-linux": "sha256-9WqCJQ37mcGc5tzfqQoY5CqHWHGTizjXf9p73bdnNWc="
+-      "aarch64-darwin": "sha256-BMFqhhy1O1hK33Pj2cxnCAzK9wwHkwT4gNbJ1GaLrnk=",
+-      "aarch64-linux": "sha256-BMFqhhy1O1hK33Pj2cxnCAzK9wwHkwT4gNbJ1GaLrnk=",
+-      "x86_64-darwin": "sha256-BMFqhhy1O1hK33Pj2cxnCAzK9wwHkwT4gNbJ1GaLrnk=",
+-      "x86_64-linux": "sha256-BMFqhhy1O1hK33Pj2cxnCAzK9wwHkwT4gNbJ1GaLrnk="
 -    },
 -    "universal": {
--      "aarch64-darwin": "sha256-mSpAPKyP9v0dbkXqYkzGOnD5OEjRZigiRElXXcHZ5TE=",
--      "aarch64-linux": "sha256-Z9bszNaIpCccG7OfvE5WFsw36dITiyCQAZ6p29+Yq68=",
--      "x86_64-darwin": "sha256-qN5bAXRfQ78TWF3FLBIxWzUB5y5OrZVQTEilY5J/+2k=",
--      "x86_64-linux": "sha256-wATt1UPjo/fh7RFO1vvcUAdo0dMAaaOUIuzYodsM0v0="
+-      "aarch64-darwin": "sha256-Emus5J3mqPv47PD6xqNUD1KpXhVkX4JpURWuYG6KC14=",
+-      "aarch64-linux": "sha256-uB2YZRjioP/koMbPvaBHsezjPO0w5a+BpxZaDuiINIY=",
+-      "x86_64-darwin": "sha256-Qwf12gMqrW5nDC9Is08oxWTbKMptRQRAIb58JETq3xA=",
+-      "x86_64-linux": "sha256-quSFKx7TZRJpK+4YDt5f9jwr7rZsSsaXMxhJ8vIcczQ="
 -    },
 -    "web": {
--      "aarch64-darwin": "sha256-DVXJOOFxv7tKt3d0NaYMexkphEcr7+gDFV67I6iAYa0=",
--      "aarch64-linux": "sha256-DVXJOOFxv7tKt3d0NaYMexkphEcr7+gDFV67I6iAYa0=",
--      "x86_64-darwin": "sha256-DVXJOOFxv7tKt3d0NaYMexkphEcr7+gDFV67I6iAYa0=",
--      "x86_64-linux": "sha256-DVXJOOFxv7tKt3d0NaYMexkphEcr7+gDFV67I6iAYa0="
+-      "aarch64-darwin": "sha256-rQphVm+T4k5B4OYYw0sJwYBOsNvUOC9fu8IuvXN7hVw=",
+-      "aarch64-linux": "sha256-rQphVm+T4k5B4OYYw0sJwYBOsNvUOC9fu8IuvXN7hVw=",
+-      "x86_64-darwin": "sha256-rQphVm+T4k5B4OYYw0sJwYBOsNvUOC9fu8IuvXN7hVw=",
+-      "x86_64-linux": "sha256-rQphVm+T4k5B4OYYw0sJwYBOsNvUOC9fu8IuvXN7hVw="
 -    },
 -    "windows": {
--      "aarch64-darwin": "sha256-s8fJtwQkuZaGXr6vrPiKfpwP/NfewbETwyp9ERGqHYI=",
--      "aarch64-linux": "sha256-s8fJtwQkuZaGXr6vrPiKfpwP/NfewbETwyp9ERGqHYI=",
--      "x86_64-darwin": "sha256-s8fJtwQkuZaGXr6vrPiKfpwP/NfewbETwyp9ERGqHYI=",
--      "x86_64-linux": "sha256-s8fJtwQkuZaGXr6vrPiKfpwP/NfewbETwyp9ERGqHYI="
+-      "aarch64-darwin": "sha256-HL3QLwzze9aO+T/2/xbHqhKV1/ba++MuRnk206hfJdU=",
+-      "aarch64-linux": "sha256-HL3QLwzze9aO+T/2/xbHqhKV1/ba++MuRnk206hfJdU=",
+-      "x86_64-darwin": "sha256-HL3QLwzze9aO+T/2/xbHqhKV1/ba++MuRnk206hfJdU=",
+-      "x86_64-linux": "sha256-HL3QLwzze9aO+T/2/xbHqhKV1/ba++MuRnk206hfJdU="
 -    }
 -  },
 -  "pubspecLock": {
@@ -113,21 +111,21 @@ index e2df3de88528..000000000000
 -        "dependency": "direct main",
 -        "description": {
 -          "name": "_fe_analyzer_shared",
--          "sha256": "ae92f5d747aee634b87f89d9946000c2de774be1d6ac3e58268224348cd0101a",
+-          "sha256": "eb376e9acf6938204f90eb3b1f00b578640d3188b4c8a8ec054f9f479af8d051",
 -          "url": "https://pub.dev"
 -        },
 -        "source": "hosted",
--        "version": "61.0.0"
+-        "version": "64.0.0"
 -      },
 -      "analyzer": {
 -        "dependency": "direct main",
 -        "description": {
 -          "name": "analyzer",
--          "sha256": "ea3d8652bda62982addfd92fdc2d0214e5f82e43325104990d4f4c4a2a313562",
+-          "sha256": "69f54f967773f6c26c7dcb13e93d7ccee8b17a641689da39e878d5cf13b06893",
 -          "url": "https://pub.dev"
 -        },
 -        "source": "hosted",
--        "version": "5.13.0"
+-        "version": "6.2.0"
 -      },
 -      "archive": {
 -        "dependency": "direct main",
@@ -193,11 +191,11 @@ index e2df3de88528..000000000000
 -        "dependency": "direct main",
 -        "description": {
 -          "name": "built_value",
--          "sha256": "598a2a682e2a7a90f08ba39c0aaa9374c5112340f0a2e275f61b59389543d166",
+-          "sha256": "a8de5955205b4d1dbbbc267daddf2178bd737e4bab8987c04a500478c9651e74",
 -          "url": "https://pub.dev"
 -        },
 -        "source": "hosted",
--        "version": "8.6.1"
+-        "version": "8.6.3"
 -      },
 -      "checked_yaml": {
 -        "dependency": "direct dev",
@@ -208,6 +206,16 @@ index e2df3de88528..000000000000
 -        },
 -        "source": "hosted",
 -        "version": "2.0.3"
+-      },
+-      "cli_config": {
+-        "dependency": "direct main",
+-        "description": {
+-          "name": "cli_config",
+-          "sha256": "76910209e4aee158f5e26721509c98d7cbb97085da637f62b7c461298033752d",
+-          "url": "https://pub.dev"
+-        },
+-        "source": "hosted",
+-        "version": "0.1.1"
 -      },
 -      "clock": {
 -        "dependency": "direct main",
@@ -223,11 +231,11 @@ index e2df3de88528..000000000000
 -        "dependency": "direct dev",
 -        "description": {
 -          "name": "collection",
--          "sha256": "f092b211a4319e98e5ff58223576de6c2803db36221657b46c82574721240687",
+-          "sha256": "ee67cb0715911d28db6bf4af1026078bd6f0128b07a5f66fb2ed94ec6783c09a",
 -          "url": "https://pub.dev"
 -        },
 -        "source": "hosted",
--        "version": "1.17.2"
+-        "version": "1.18.0"
 -      },
 -      "completion": {
 -        "dependency": "direct main",
@@ -283,51 +291,51 @@ index e2df3de88528..000000000000
 -        "dependency": "direct main",
 -        "description": {
 -          "name": "dap",
--          "sha256": "2120d4a8cbad45e5dbd518b713e8f064274e0a4c0e3edcaef1f4cf9ccbc90cd9",
+-          "sha256": "1dc9a11bc60836b151672d3edb6a56a18383ecf122e56eaf5837b32c81641aeb",
 -          "url": "https://pub.dev"
 -        },
 -        "source": "hosted",
--        "version": "1.0.0"
+-        "version": "1.1.0"
 -      },
 -      "dds": {
 -        "dependency": "direct main",
 -        "description": {
 -          "name": "dds",
--          "sha256": "397c3c80919ee187b2efc28205af3c0378b6b757ea6d059083dece145a2e31e9",
+-          "sha256": "b7c2e57d24edda6b1d37fbd0748aefc1d75d9257a7dd0328d31398754144eac4",
 -          "url": "https://pub.dev"
 -        },
 -        "source": "hosted",
--        "version": "2.9.0+hotfix"
+-        "version": "2.9.5"
 -      },
 -      "dds_service_extensions": {
 -        "dependency": "direct main",
 -        "description": {
 -          "name": "dds_service_extensions",
--          "sha256": "9ac669bef49a4c13ed62073685089be121200fb213800ec59c202e90d569ea44",
+-          "sha256": "609d0a5d928502f7d160e4466f644474352721f4880c840ec9e8d208fff16d95",
 -          "url": "https://pub.dev"
 -        },
 -        "source": "hosted",
--        "version": "1.5.0"
+-        "version": "1.6.0"
 -      },
 -      "devtools_shared": {
 -        "dependency": "direct main",
 -        "description": {
 -          "name": "devtools_shared",
--          "sha256": "ad58ac3a5df41adf08d0d6f0a4d73349533edcc383ee93a30ac3d0fd0bb6df49",
+-          "sha256": "2fc4a90ba419b5cb59c6c7a060e94e9c4fdd993d96ef598910c572cb107f1f42",
 -          "url": "https://pub.dev"
 -        },
 -        "source": "hosted",
--        "version": "2.24.0"
+-        "version": "2.26.1"
 -      },
 -      "dwds": {
 -        "dependency": "direct main",
 -        "description": {
 -          "name": "dwds",
--          "sha256": "b6dad73ae56f00bff7647f531b9db018005f713328e816e7a277b544184e9170",
+-          "sha256": "44778de6f92203fad32c550ca0d7a9bd1377e6926272ff7eda7c7a1bdde0cf2b",
 -          "url": "https://pub.dev"
 -        },
 -        "source": "hosted",
--        "version": "19.0.1+1"
+-        "version": "21.0.0+1"
 -      },
 -      "fake_async": {
 -        "dependency": "direct main",
@@ -398,6 +406,16 @@ index e2df3de88528..000000000000
 -        },
 -        "source": "hosted",
 -        "version": "2.1.2"
+-      },
+-      "graphs": {
+-        "dependency": "direct main",
+-        "description": {
+-          "name": "graphs",
+-          "sha256": "aedc5a15e78fc65a6e23bcd927f24c64dd995062bcd1ca6eda65a3cff92a4d19",
+-          "url": "https://pub.dev"
+-        },
+-        "source": "hosted",
+-        "version": "2.3.1"
 -      },
 -      "html": {
 -        "dependency": "direct main",
@@ -513,11 +531,11 @@ index e2df3de88528..000000000000
 -        "dependency": "direct main",
 -        "description": {
 -          "name": "meta",
--          "sha256": "3c74dbf8763d36539f114c799d8a2d87343b5067e9d796ca22b5eb8437090ee3",
+-          "sha256": "a6e590c838b18133bb482a2745ad77c5bb7715fb0451209e1a7567d416678b8e",
 -          "url": "https://pub.dev"
 -        },
 -        "source": "hosted",
--        "version": "1.9.1"
+-        "version": "1.10.0"
 -      },
 -      "mime": {
 -        "dependency": "direct main",
@@ -533,11 +551,11 @@ index e2df3de88528..000000000000
 -        "dependency": "direct main",
 -        "description": {
 -          "name": "multicast_dns",
--          "sha256": "80e54aba906a7cc68fdc6a201e76b135af27155e2f8e958181d85e2b73786591",
+-          "sha256": "f4fd1c3365171fac5160afcb1a283001d3413dee5fd41c61d80888952d609379",
 -          "url": "https://pub.dev"
 -        },
 -        "source": "hosted",
--        "version": "0.3.2+3"
+-        "version": "0.3.2+4"
 -      },
 -      "mustache_template": {
 -        "dependency": "direct main",
@@ -548,6 +566,26 @@ index e2df3de88528..000000000000
 -        },
 -        "source": "hosted",
 -        "version": "2.0.0"
+-      },
+-      "native_assets_builder": {
+-        "dependency": "direct main",
+-        "description": {
+-          "name": "native_assets_builder",
+-          "sha256": "83e92c0f4917cfea0af594aac9ab5ee7d396fbcee1c19839ff33b8e1666cd84e",
+-          "url": "https://pub.dev"
+-        },
+-        "source": "hosted",
+-        "version": "0.2.3"
+-      },
+-      "native_assets_cli": {
+-        "dependency": "direct main",
+-        "description": {
+-          "name": "native_assets_cli",
+-          "sha256": "51d1af3ebc2437f5883ed749f1877cb82d6a569b0712dad02c8370e6e4f2b5e3",
+-          "url": "https://pub.dev"
+-        },
+-        "source": "hosted",
+-        "version": "0.2.0"
 -      },
 -      "native_stack_traces": {
 -        "dependency": "direct main",
@@ -593,21 +631,21 @@ index e2df3de88528..000000000000
 -        "dependency": "direct main",
 -        "description": {
 -          "name": "petitparser",
--          "sha256": "cb3798bef7fc021ac45b308f4b51208a152792445cce0448c9a4ba5879dd8750",
+-          "sha256": "eeb2d1428ee7f4170e2bd498827296a18d4e7fc462b71727d111c0ac7707cfa6",
 -          "url": "https://pub.dev"
 -        },
 -        "source": "hosted",
--        "version": "5.4.0"
+-        "version": "6.0.1"
 -      },
 -      "platform": {
 -        "dependency": "direct main",
 -        "description": {
 -          "name": "platform",
--          "sha256": "4a451831508d7d6ca779f7ac6e212b4023dd5a7d08a27a63da33756410e32b76",
+-          "sha256": "ae68c7bfcd7383af3629daafb32fb4e8681c7154428da4febcff06200585f102",
 -          "url": "https://pub.dev"
 -        },
 -        "source": "hosted",
--        "version": "3.1.0"
+-        "version": "3.1.2"
 -      },
 -      "pool": {
 -        "dependency": "direct main",
@@ -743,31 +781,31 @@ index e2df3de88528..000000000000
 -        "dependency": "direct main",
 -        "description": {
 -          "name": "stack_trace",
--          "sha256": "c3c7d8edb15bee7f0f74debd4b9c5f3c2ea86766fe4178eb2a18eb30a0bdaed5",
+-          "sha256": "73713990125a6d93122541237550ee3352a2d84baad52d375a4cad2eb9b7ce0b",
 -          "url": "https://pub.dev"
 -        },
 -        "source": "hosted",
--        "version": "1.11.0"
+-        "version": "1.11.1"
 -      },
 -      "standard_message_codec": {
 -        "dependency": "direct main",
 -        "description": {
 -          "name": "standard_message_codec",
--          "sha256": "906e66549f0ea90d87c5320e0b0f04738c5d14bc7fb121a15da31b60e84f5b15",
+-          "sha256": "fc7dd712d191b7e33196a0ecf354c4573492bb95995e7166cb6f73b047f9cae0",
 -          "url": "https://pub.dev"
 -        },
 -        "source": "hosted",
--        "version": "0.0.1+3"
+-        "version": "0.0.1+4"
 -      },
 -      "stream_channel": {
 -        "dependency": "direct main",
 -        "description": {
 -          "name": "stream_channel",
--          "sha256": "83615bee9045c1d322bbbd1ba209b7a749c2cbcdcb3fdd1df8eb488b3279c1c8",
+-          "sha256": "ba2aa5d8cc609d96bbb2899c28934f9e1af5cddbd60a827822ea467161eb54e7",
 -          "url": "https://pub.dev"
 -        },
 -        "source": "hosted",
--        "version": "2.1.1"
+-        "version": "2.1.2"
 -      },
 -      "string_scanner": {
 -        "dependency": "direct main",
@@ -803,31 +841,31 @@ index e2df3de88528..000000000000
 -        "dependency": "direct dev",
 -        "description": {
 -          "name": "test",
--          "sha256": "13b41f318e2a5751c3169137103b60c584297353d4b1761b66029bae6411fe46",
+-          "sha256": "9b0dd8e36af4a5b1569029949d50a52cb2a2a2fdaa20cebb96e6603b9ae241f9",
 -          "url": "https://pub.dev"
 -        },
 -        "source": "hosted",
--        "version": "1.24.3"
+-        "version": "1.24.6"
 -      },
 -      "test_api": {
 -        "dependency": "direct main",
 -        "description": {
 -          "name": "test_api",
--          "sha256": "75760ffd7786fffdfb9597c35c5b27eaeec82be8edfb6d71d32651128ed7aab8",
+-          "sha256": "5c2f730018264d276c20e4f1503fd1308dfbbae39ec8ee63c5236311ac06954b",
 -          "url": "https://pub.dev"
 -        },
 -        "source": "hosted",
--        "version": "0.6.0"
+-        "version": "0.6.1"
 -      },
 -      "test_core": {
 -        "dependency": "direct main",
 -        "description": {
 -          "name": "test_core",
--          "sha256": "99806e9e6d95c7b059b7a0fc08f07fc53fabe54a829497f0d9676299f1e8637e",
+-          "sha256": "4bef837e56375537055fdbbbf6dd458b1859881f4c7e6da936158f77d61ab265",
 -          "url": "https://pub.dev"
 -        },
 -        "source": "hosted",
--        "version": "0.5.3"
+-        "version": "0.5.6"
 -      },
 -      "typed_data": {
 -        "dependency": "direct main",
@@ -843,11 +881,11 @@ index e2df3de88528..000000000000
 -        "dependency": "direct main",
 -        "description": {
 -          "name": "unified_analytics",
--          "sha256": "4f9f29e5fd357d68fce270e37c7ad9bb489ee20098529199d6bc786b2b624298",
+-          "sha256": "fbcb0ad896a15c1ddea7ec45e8bfc92a894490e5792e07b74b2e6e992f4c77f8",
 -          "url": "https://pub.dev"
 -        },
 -        "source": "hosted",
--        "version": "2.0.0"
+-        "version": "5.8.0"
 -      },
 -      "usage": {
 -        "dependency": "direct main",
@@ -873,11 +911,11 @@ index e2df3de88528..000000000000
 -        "dependency": "direct main",
 -        "description": {
 -          "name": "vm_service",
--          "sha256": "c620a6f783fa22436da68e42db7ebbf18b8c44b9a46ab911f666ff09ffd9153f",
+-          "sha256": "c538be99af830f478718b51630ec1b6bee5e74e52c8a802d328d9e71d35d2583",
 -          "url": "https://pub.dev"
 -        },
 -        "source": "hosted",
--        "version": "11.7.1"
+-        "version": "11.10.0"
 -      },
 -      "vm_snapshot_analysis": {
 -        "dependency": "direct main",
@@ -923,21 +961,21 @@ index e2df3de88528..000000000000
 -        "dependency": "direct main",
 -        "description": {
 -          "name": "webkit_inspection_protocol",
--          "sha256": "67d3a8b6c79e1987d19d848b0892e582dbb0c66c57cc1fef58a177dd2aa2823d",
+-          "sha256": "87d3f2333bb240704cd3f1c6b5b7acd8a10e7f0bc28c28dcf14e782014f4a572",
 -          "url": "https://pub.dev"
 -        },
 -        "source": "hosted",
--        "version": "1.2.0"
+-        "version": "1.2.1"
 -      },
 -      "xml": {
 -        "dependency": "direct main",
 -        "description": {
 -          "name": "xml",
--          "sha256": "5bc72e1e45e941d825fd7468b9b4cc3b9327942649aeb6fc5cdbf135f0a86e84",
+-          "sha256": "af5e77e9b83f2f4adc5d3f0a4ece1c7f45a2467b695c2540381bac793e34e556",
 -          "url": "https://pub.dev"
 -        },
 -        "source": "hosted",
--        "version": "6.3.0"
+-        "version": "6.4.2"
 -      },
 -      "yaml": {
 -        "dependency": "direct main",
@@ -948,50 +986,27 @@ index e2df3de88528..000000000000
 -        },
 -        "source": "hosted",
 -        "version": "3.1.2"
+-      },
+-      "yaml_edit": {
+-        "dependency": "direct main",
+-        "description": {
+-          "name": "yaml_edit",
+-          "sha256": "1579d4a0340a83cf9e4d580ea51a16329c916973bffd5bd4b45e911b25d46bfd",
+-          "url": "https://pub.dev"
+-        },
+-        "source": "hosted",
+-        "version": "2.1.1"
 -      }
 -    },
 -    "sdks": {
--      "dart": ">=3.0.0 <4.0.0"
+-      "dart": ">=3.2.0-36.0.dev <4.0.0"
 -    }
 -  }
 -}
-diff --git a/pkgs/development/compilers/flutter/versions/3_13/engine/patches/flutter-45098.patch b/pkgs/development/compilers/flutter/versions/3_13/engine/patches/flutter-45098.patch
-deleted file mode 100644
-index 9f1b4f76f4d6..000000000000
---- a/pkgs/development/compilers/flutter/versions/3_13/engine/patches/flutter-45098.patch
-+++ /dev/null
-@@ -1,27 +0,0 @@
--From 41bb032ef3e8332115ed9ebdaeed5d47b9c56098 Mon Sep 17 00:00:00 2001
--From: Robert Ancell <robert.ancell@canonical.com>
--Date: Fri, 25 Aug 2023 16:46:52 +1200
--Subject: [PATCH] Fix building on Pango 1.49.4
--
--This version added the autoptr macros which we no longer need to define.
--
--https://github.com/flutter/flutter/issues/132881
-----
-- shell/platform/linux/fl_accessible_text_field.cc | 4 ++++
-- 1 file changed, 4 insertions(+)
--
--diff --git a/shell/platform/linux/fl_accessible_text_field.cc b/shell/platform/linux/fl_accessible_text_field.cc
--index 9a6052d4777ec..9dcc7f64fb820 100644
----- a/shell/platform/linux/fl_accessible_text_field.cc
--+++ b/shell/platform/linux/fl_accessible_text_field.cc
--@@ -7,7 +7,11 @@
-- #include "flutter/shell/platform/linux/public/flutter_linux/fl_value.h"
-- 
-- G_DEFINE_AUTOPTR_CLEANUP_FUNC(PangoContext, g_object_unref)
--+// PangoLayout g_autoptr macro weren't added until 1.49.4. Add them manually.
--+// https://gitlab.gnome.org/GNOME/pango/-/commit/0b84e14
--+#if !PANGO_VERSION_CHECK(1, 49, 4)
-- G_DEFINE_AUTOPTR_CLEANUP_FUNC(PangoLayout, g_object_unref)
--+#endif
-- 
-- typedef bool (*FlTextBoundaryCallback)(const PangoLogAttr* attr);
-diff --git a/pkgs/development/compilers/flutter/versions/3_13/patches/deregister-pub-dependencies-artifact.patch b/pkgs/development/compilers/flutter/versions/3_13/patches/deregister-pub-dependencies-artifact.patch
+diff --git a/pkgs/development/compilers/flutter/versions/3_16/patches/deregister-pub-dependencies-artifact.patch b/pkgs/development/compilers/flutter/versions/3_16/patches/deregister-pub-dependencies-artifact.patch
 deleted file mode 100644
 index 01e34c6d292c..000000000000
---- a/pkgs/development/compilers/flutter/versions/3_13/patches/deregister-pub-dependencies-artifact.patch
+--- a/pkgs/development/compilers/flutter/versions/3_16/patches/deregister-pub-dependencies-artifact.patch
 +++ /dev/null
 @@ -1,19 +0,0 @@
 -diff --git a/packages/flutter_tools/lib/src/flutter_cache.dart b/packages/flutter_tools/lib/src/flutter_cache.dart
@@ -1014,29 +1029,29 @@ index 01e34c6d292c..000000000000
 - }
 - 
 \ No newline at end of file
-diff --git a/pkgs/development/compilers/flutter/versions/3_13/patches/disable-auto-update-shared.patch b/pkgs/development/compilers/flutter/versions/3_13/patches/disable-auto-update-shared.patch
+diff --git a/pkgs/development/compilers/flutter/versions/3_16/patches/disable-auto-update-shared.patch b/pkgs/development/compilers/flutter/versions/3_16/patches/disable-auto-update-shared.patch
 deleted file mode 100644
-index be08c419fe1b..000000000000
---- a/pkgs/development/compilers/flutter/versions/3_13/patches/disable-auto-update-shared.patch
+index 961b41f7327c..000000000000
+--- a/pkgs/development/compilers/flutter/versions/3_16/patches/disable-auto-update-shared.patch
 +++ /dev/null
 @@ -1,13 +0,0 @@
 -diff --git a/bin/internal/shared.sh b/bin/internal/shared.sh
--index 3532c23114..25dfcae4c7 100644
+-index 75d9d3013e..657ad3cb78 100644
 ---- a/bin/internal/shared.sh
 -+++ b/bin/internal/shared.sh
--@@ -229,8 +229,6 @@ function shared::execute() {
--     exit 1
--   fi
+-@@ -245,7 +245,7 @@ function shared::execute() {
+-   # and will corrupt each others' downloads.
+-   #
+-   # SHARED_NAME itself is prepared by the caller script.
+--  upgrade_flutter 7< "$SHARED_NAME"
+-+  # upgrade_flutter 7< "$SHARED_NAME"
 - 
---  upgrade_flutter 7< "$PROG_NAME"
---
 -   BIN_NAME="$(basename "$PROG_NAME")"
 -   case "$BIN_NAME" in
--     flutter*)
-diff --git a/pkgs/development/compilers/flutter/versions/3_13/patches/disable-auto-update.patch b/pkgs/development/compilers/flutter/versions/3_13/patches/disable-auto-update.patch
+diff --git a/pkgs/development/compilers/flutter/versions/3_16/patches/disable-auto-update.patch b/pkgs/development/compilers/flutter/versions/3_16/patches/disable-auto-update.patch
 deleted file mode 100644
 index 05960c01b737..000000000000
---- a/pkgs/development/compilers/flutter/versions/3_13/patches/disable-auto-update.patch
+--- a/pkgs/development/compilers/flutter/versions/3_16/patches/disable-auto-update.patch
 +++ /dev/null
 @@ -1,37 +0,0 @@
 -diff --git a/packages/flutter_tools/lib/src/runner/flutter_command.dart b/packages/flutter_tools/lib/src/runner/flutter_command.dart
@@ -1077,26 +1092,26 @@ index 05960c01b737..000000000000
 -         final String? specifiedDeviceId = topLevelResults[FlutterGlobalOptions.kDeviceIdOption] as String?;
 -         if (specifiedDeviceId != null) {
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 9884796a343e..a06b2689ebbf 100644
+index a06b2689ebbf..cd97602dbfde 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -485,6 +485,7 @@ mapAliases {
-   flintqs = throw "FlintQS has been removed due to lack of maintenance and security issues; use SageMath or FLINT instead"; # Added 2024-03-21
+@@ -486,6 +486,7 @@ mapAliases {
    flutter2 = throw "flutter2 has been removed because it isn't updated anymore, and no packages in nixpkgs use it. If you still need it, use flutter.mkFlutter to get a custom version"; # Added 2023-07-03
    flutter37 = throw "flutter37 has been removed because it isn't updated anymore, and no packages in nixpkgs use it. If you still need it, use flutter.mkFlutter to get a custom version"; # Added 2023-07-03
-+  flutter313 = throw "flutter313 has been removed because it isn't updated anymore, and no packages in nixpkgs use it. If you still need it, use flutter.mkFlutter to get a custom version"; # Added 2024-10-05
+   flutter313 = throw "flutter313 has been removed because it isn't updated anymore, and no packages in nixpkgs use it. If you still need it, use flutter.mkFlutter to get a custom version"; # Added 2024-10-05
++  flutter316 = throw "flutter316 has been removed because it isn't updated anymore, and no packages in nixpkgs use it. If you still need it, use flutter.mkFlutter to get a custom version"; # Added 2024-10-05
    foldingathome = fahclient; # Added 2020-09-03
    forgejo-actions-runner = forgejo-runner; # Added 2024-04-04
  
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f8cd809caae6..e5b32795dd8d 100644
+index e5b32795dd8d..27e8764fc8cc 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14589,7 +14589,6 @@ with pkgs;
+@@ -14588,7 +14588,6 @@ with pkgs;
+   flutter323 = flutterPackages.v3_23;
    flutter322 = flutterPackages.v3_22;
    flutter319 = flutterPackages.v3_19;
-   flutter316 = flutterPackages.v3_16;
--  flutter313 = flutterPackages.v3_13;
+-  flutter316 = flutterPackages.v3_16;
  
    fnm = callPackage ../development/tools/fnm {
      inherit (darwin.apple_sdk.frameworks) DiskArbitration Foundation Security;

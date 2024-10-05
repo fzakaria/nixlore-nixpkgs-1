@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nghttp3: 1.5.0 -> 1.6.0
-Date: Sat, 05 Oct 2024 13:44:10 +0000
-Message-ID: <346671.patch.c51750ba8652@nixpkgs.nixlore.dev>
-In-Reply-To: <346671@nixpkgs.nixlore.dev>
-References: <346671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buckets: init at 0.75.0
+Date: Sat, 05 Oct 2024 13:44:14 +0000
+Message-ID: <346573.rc1788598980@nixpkgs.nixlore.dev>
+In-Reply-To: <346573.patch.5d6219c83ced@nixpkgs.nixlore.dev>
+References: <346573@nixpkgs.nixlore.dev> <346573.patch.5d6219c83ced@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346671/commits/c51750ba86521a22565e3062e3f6e5dd5de2346a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346573#discussion_r1788598980
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/nghttp3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/bu/buckets/package.nix b/pkgs/by-name/bu/buckets/package.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +      x86_64-linux = "sha256-Gj/VDsV+ks8bhsFwU47+oBmsYOa0lQMHZeqQ3/IHm9E=";
+> +      aarch64-linux = "sha256-9pIT7iiarHBtHRdX5lqdfmJLJLMkugqZdprBZm5g1A8=";
+> +    }
+> +    .${system} or throwSystem;
+> +
+> +  pname = "buckets";
+> +  version = "0.75.0";
+> +  nameExecutable = pname;
 
-diff --git a/pkgs/development/libraries/nghttp3/default.nix b/pkgs/development/libraries/nghttp3/default.nix
-index a32538560177..d6fa71d590ea 100644
---- a/pkgs/development/libraries/nghttp3/default.nix
-+++ b/pkgs/development/libraries/nghttp3/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nghttp3";
--  version = "1.5.0";
-+  version = "1.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "ngtcp2";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-sVEMFTe3+r11yz4gzV+0VC8ngaanoj27DLW5hakyc4Y=";
-+    hash = "sha256-5QsJLN79SkbrCfIGfeJ91AUEf9/V6BWkNE60wOkxdow=";
-     fetchSubmodules = true;
-   };
- 
+`nameExecuteable` is not used.

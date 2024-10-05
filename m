@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] searxng: 0-unstable-2024-06-19 -> 0-unstable-2024-10-05
-Date: Sat, 05 Oct 2024 19:32:40 +0000
-Message-ID: <346687.merged.1728156760@nixpkgs.nixlore.dev>
-In-Reply-To: <346687@nixpkgs.nixlore.dev>
-References: <346687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.78 -> 0.9.79
+Date: Sat, 05 Oct 2024 19:33:31 +0000
+Message-ID: <346695.merged.1728156811@nixpkgs.nixlore.dev>
+In-Reply-To: <346695@nixpkgs.nixlore.dev>
+References: <346695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346687
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346695
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a90e00f1efee78f215d9167c3a3f4a57ea4b6f06.
+Merged into master as 9b798cf15d4d1fd8d27c5da9338cd2157356e5f5.

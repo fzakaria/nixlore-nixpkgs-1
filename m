@@ -1,38 +1,67 @@
-From: "techknowlogick" <techknowlogick@gitea.com>
+From: "Ashish SHUKLA" <ashish.is@lostca.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] go_1_23: 1.23.0 -> 1.23.1
-Date: Sat, 05 Oct 2024 20:12:27 +0000
-Message-ID: <346724.patch.01365ae2b93c@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] tailscale: 1.72.1 -> 1.74.0
+Date: Sat, 05 Oct 2024 20:12:28 +0000
+Message-ID: <346724.patch.39525747c7a7@nixpkgs.nixlore.dev>
 In-Reply-To: <346724@nixpkgs.nixlore.dev>
 References: <346724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346724/commits/01365ae2b93c786edcb0be9ca065556152445ec0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346724/commits/39525747c7a72526c1ff6201fe64b24e10c0d86f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://go.dev/doc/devel/release#go1.23
-(cherry picked from commit 0e0665d1e0a05ade073ff23e54b6e389c928af20)
----
- pkgs/development/compilers/go/1.23.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- switch to go 1.23.0
 
-diff --git a/pkgs/development/compilers/go/1.23.nix b/pkgs/development/compilers/go/1.23.nix
-index ec0a15b61b45..f5560778e27f 100644
---- a/pkgs/development/compilers/go/1.23.nix
-+++ b/pkgs/development/compilers/go/1.23.nix
-@@ -48,11 +48,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "go";
--  version = "1.23.0";
-+  version = "1.23.1";
+Changes: https://tailscale.com/changelog#2024-09-12
+(cherry picked from commit 40a20e6af106bcbe586175945e803605a3a9269e)
+---
+ pkgs/servers/tailscale/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix    | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
+index 91740df4ba55..1932235cc1ea 100644
+--- a/pkgs/servers/tailscale/default.nix
++++ b/pkgs/servers/tailscale/default.nix
+@@ -14,7 +14,7 @@
+ }:
  
-   src = fetchurl {
-     url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
--    hash = "sha256-Qreo6A2AXaoDAi7T/eQyHUw78smQoUQWXQHu7Nb2mcY=";
-+    hash = "sha256-buROKYN50Ual5aprHFtdX10KM2XqvdcHQebiE0DsOw0=";
+ let
+-  version = "1.72.1";
++  version = "1.74.0";
+ in
+ buildGoModule {
+   pname = "tailscale";
+@@ -24,7 +24,7 @@ buildGoModule {
+     owner = "tailscale";
+     repo = "tailscale";
+     rev = "v${version}";
+-    hash = "sha256-b1o3UHotVs5/+cpMx9q8bvt6BSM2QamLDUNyBNfb58A=";
++    hash = "sha256-KTg1rxyCgvZAwkGxhFXLff5UggKlqa6VLMItK81JV2k=";
    };
  
-   strictDeps = true;
+   patches = [
+@@ -36,7 +36,7 @@ buildGoModule {
+     })
+   ];
+ 
+-  vendorHash = "sha256-M5e5dE1gGW3ly94r3SxCsBmVwbBmhVtaVDW691vxG/8=";
++  vendorHash = "sha256-HJEgBs2GOzXvRa95LdwySQmG4/+QwupFDBGrQT6Y2vE=";
+ 
+   nativeBuildInputs = lib.optionals stdenv.isLinux [ makeWrapper ] ++ [ installShellFiles ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index deb1c327a214..943ad02c2658 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26586,7 +26586,7 @@ with pkgs;
+   systemd-journal2gelf = callPackage ../tools/system/systemd-journal2gelf { };
+ 
+   tailscale = callPackage ../servers/tailscale {
+-    buildGoModule = buildGo122Module;
++    buildGoModule = buildGo123Module;
+   };
+ 
+   tailscale-systray = callPackage ../applications/misc/tailscale-systray { };

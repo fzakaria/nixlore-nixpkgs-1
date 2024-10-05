@@ -1,46 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.jupysql: 0.10.13 -> 0.10.14
-Date: Sat, 05 Oct 2024 22:13:41 +0000
-Message-ID: <346509.c2395211595@nixpkgs.nixlore.dev>
-In-Reply-To: <346509@nixpkgs.nixlore.dev>
-References: <346509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rewind-ai: 1.5284-15284.1-dcd0176-20240504 -> 1.5310-15310.1-5f6bcc5-20240930
+Date: Sat, 05 Oct 2024 22:13:44 +0000
+Message-ID: <346426.r2350400162@nixpkgs.nixlore.dev>
+In-Reply-To: <346426@nixpkgs.nixlore.dev>
+References: <346426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346509#issuecomment-2395211595
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346426#pullrequestreview-2350400162
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-=========================== short test summary info ============================
-FAILED src/tests/test_resultset.py::test_calling_legacy_plotting_functions_displays_warning[pie-.pie() is deprecated and will be removed in a future version. Use %sqlplot pie instea>
-FAILED src/tests/test_resultset.py::test_calling_legacy_plotting_functions_displays_warning[bar-.bar() is deprecated and will be removed in a future version. Use %sqlplot bar instea>
-FAILED src/tests/test_resultset.py::test_calling_legacy_plotting_functions_displays_warning[plot-.plot() is deprecated and will be removed in a future version. For more help, find u>
-ERROR src/tests/test_resultset.py::test_resultset_getitem - sqlalchemy.exc.ProgrammingError: (duckdb.duckdb.CatalogException) Catalog E...
-ERROR src/tests/test_resultset.py::test_resultset_dict - sqlalchemy.exc.ProgrammingError: (duckdb.duckdb.CatalogException) Catalog E...
-ERROR src/tests/test_resultset.py::test_resultset_len - sqlalchemy.exc.ProgrammingError: (duckdb.duckdb.CatalogException) Catalog E...
-ERROR src/tests/test_resultset.py::test_resultset_dicts - sqlalchemy.exc.ProgrammingError: (duckdb.duckdb.CatalogException) Catalog E...
-ERROR src/tests/test_resultset.py::test_resultset_dataframe - sqlalchemy.exc.ProgrammingError: (duckdb.duckdb.CatalogException) Catalog E...
-ERROR src/tests/test_resultset.py::test_resultset_csv - sqlalchemy.exc.ProgrammingError: (duckdb.duckdb.CatalogException) Catalog E...
-ERROR src/tests/test_resultset.py::test_resultset_str - sqlalchemy.exc.ProgrammingError: (duckdb.duckdb.CatalogException) Catalog E...
-ERROR src/tests/test_resultset.py::test_resultset_repr_html_when_feedback_is_2 - sqlalchemy.exc.ProgrammingError: (duckdb.duckdb.CatalogException) Catalog E...
-ERROR src/tests/test_resultset.py::test_resultset_repr_html_with_reduced_feedback[0] - sqlalchemy.exc.ProgrammingError: (duckdb.duckdb.CatalogException) Catalog E...
-ERROR src/tests/test_resultset.py::test_resultset_repr_html_with_reduced_feedback[1] - sqlalchemy.exc.ProgrammingError: (duckdb.duckdb.CatalogException) Catalog E...
-ERROR src/tests/test_resultset.py::test_invalid_operation_error[head--1] - sqlalchemy.exc.ProgrammingError: (duckdb.duckdb.CatalogException) Catalog E...
-ERROR src/tests/test_resultset.py::test_invalid_operation_error[tail-None] - sqlalchemy.exc.ProgrammingError: (duckdb.duckdb.CatalogException) Catalog E...
-ERROR src/tests/test_resultset.py::test_invalid_operation_error[value_counts-None] - sqlalchemy.exc.ProgrammingError: (duckdb.duckdb.CatalogException) Catalog E...
-ERROR src/tests/test_resultset.py::test_invalid_operation_error[not_df_function-None] - sqlalchemy.exc.ProgrammingError: (duckdb.duckdb.CatalogException) Catalog E...
-ERROR src/tests/test_resultset.py::test_resultset_config_autolimit_dict - sqlalchemy.exc.ProgrammingError: (duckdb.duckdb.CatalogException) Catalog E...
-= 3 failed, 640 passed, 1 deselected, 4 xfailed, 1 xpassed, 4 warnings, 15 errors in 19.55s =
-```
+Approved.
 
-```
->               self.__c.execute(statement, parameters)
-E               sqlalchemy.exc.ProgrammingError: (duckdb.duckdb.CatalogException) Catalog Error: Table with name df does not exist!
-E               Did you mean "pg_depend"?
-E               LINE 1: select * from df
-E                                     ^
-E               [SQL: select * from df]
-E               (Background on this error at: https://sqlalche.me/e/20/f405)
-```
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

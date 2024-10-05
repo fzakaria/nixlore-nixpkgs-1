@@ -1,47 +1,96 @@
-From: "cterence" <cterence@users.noreply.github.com>
+From: =?utf-8?q?T=C3=A9rence_Chateign=C3=A9?= <terence.chateigne@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] google-chat-linux: init at 5.29.23-1
-Date: Sat, 05 Oct 2024 20:28:39 +0000
-Message-ID: <346729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] google-chat-linux: init at 5.29.23-1
+Date: Sat, 05 Oct 2024 20:28:40 +0000
+Message-ID: <346729.patch.7d7994a7cbd1@nixpkgs.nixlore.dev>
+In-Reply-To: <346729@nixpkgs.nixlore.dev>
+References: <346729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346729/commits/7d7994a7cbd127c4808e694495bb79cac12e8964
 X-GitHub-Login: cterence
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add google-chat-linux, an electron-base client for Google Hangouts Chat. Link: https://github.com/squalou/google-chat-linux
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/go/google-chat-linux/package.nix | 71 +++++++++++++++++++
+ 1 file changed, 71 insertions(+)
+ create mode 100644 pkgs/by-name/go/google-chat-linux/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346729
-base-commit: fe21dd5ab593b2cd974161e462b2e2b0c8e24bae
+diff --git a/pkgs/by-name/go/google-chat-linux/package.nix b/pkgs/by-name/go/google-chat-linux/package.nix
+new file mode 100644
+index 000000000000..3df1deb2dca3
+--- /dev/null
++++ b/pkgs/by-name/go/google-chat-linux/package.nix
+@@ -0,0 +1,71 @@
++{
++  buildNpmPackage,
++  copyDesktopItems,
++  electron,
++  fetchFromGitHub,
++  lib,
++  makeDesktopItem,
++}:
++
++buildNpmPackage rec {
++  pname = "google-chat-linux";
++  version = "5.29.23-1";
++
++  src = fetchFromGitHub {
++    owner = "squalou";
++    repo = "google-chat-linux";
++    rev = "refs/tags/${version}";
++    hash = "sha256-JBjxZUs0HUgAkJJBYhNv2SHjpBtAcP09Ah4ATPwpZsQ=";
++  };
++
++  npmDepsHash = "sha256-7lKWbXyDpYh1sP9LAV/oA7rfpckSbIucwKT21vBrJ3Y=";
++  dontNpmBuild = true;
++
++  nativeBuildInputs = [
++    copyDesktopItems
++  ];
++
++  # npm install will error when electron tries to download its binary
++  # we don't need it anyways since we wrap the program with our nixpkgs electron
++  env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
++
++  postPatch = ''
++    # https://github.com/electron/electron/issues/31121
++    substituteInPlace src/paths.js \
++      --replace-fail "process.resourcesPath" "'$out/lib/node_modules/${pname}/assets'"
++  '';
++
++  postInstall = ''
++    mkdir -p $out/share/icons
++    ln -s $out/lib/node_modules/${pname}/build/icons/icon.png $out/share/icons/${pname}.png
++    makeWrapper ${electron}/bin/electron $out/bin/${pname} \
++      --add-flags $out/lib/node_modules/${pname}/
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "google-chat-linux";
++      exec = "google-chat-linux";
++      icon = "google-chat-linux";
++      desktopName = "Google Chat";
++      comment = meta.description;
++      categories = [
++        "Network"
++        "InstantMessaging"
++      ];
++    })
++  ];
++
++  meta = {
++    description = "Electron-base client for Google Hangouts Chat";
++    homepage = "https://github.com/squalou/google-chat-linux";
++    downloadPage = "https://github.com/squalou/google-chat-linux/releases";
++    changelog = "https://github.com/squalou/google-chat-linux/releases/tag/${version}";
++    license = lib.licenses.wtfpl;
++    mainProgram = "google-chat-linux";
++    maintainers = with lib.maintainers; [
++      cterence
++    ];
++    platforms = lib.platforms.linux;
++  };
++}

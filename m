@@ -1,125 +1,89 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xeve: 0.5.0 -> 0.5.1
-Date: Sat, 05 Oct 2024 00:33:34 +0000
-Message-ID: <346552.patch.e62481829335@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ffmpeg_7: 7.0.2 -> 7.1
+Date: Sat, 05 Oct 2024 00:33:35 +0000
+Message-ID: <346552.patch.7ad7e69aa8d2@nixpkgs.nixlore.dev>
 In-Reply-To: <346552@nixpkgs.nixlore.dev>
 References: <346552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346552/commits/e62481829335973537e3527c66af98c7adaa7e30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346552/commits/7ad7e69aa8d26e2abaa7c4d4317dea956bf704f8
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes: #322990
 ---
- pkgs/by-name/xe/xeve/package.nix | 78 +++++++++++++++-----------------
- 1 file changed, 36 insertions(+), 42 deletions(-)
+ nixos/doc/manual/release-notes/rl-2411.section.md     |  2 +-
+ pkgs/development/libraries/ffmpeg/default.nix         |  4 ++--
+ .../ffmpeg/fix-fate-ffmpeg-spec-disposition-7.1.patch | 10 ++++++++++
+ pkgs/development/libraries/ffmpeg/generic.nix         | 11 ++---------
+ 4 files changed, 15 insertions(+), 12 deletions(-)
+ create mode 100644 pkgs/development/libraries/ffmpeg/fix-fate-ffmpeg-spec-disposition-7.1.patch
 
-diff --git a/pkgs/by-name/xe/xeve/package.nix b/pkgs/by-name/xe/xeve/package.nix
-index 2f9f2b029d21..f7513d9c1298 100644
---- a/pkgs/by-name/xe/xeve/package.nix
-+++ b/pkgs/by-name/xe/xeve/package.nix
-@@ -9,41 +9,38 @@
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 53dea9792ef7..5e2d184b9ed1 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -506,7 +506,7 @@
+ - Minimal installer ISOs are no longer built on the small channel.
+   Please obtain installer images from the full release channels.
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xeve";
--  version = "0.5.0";
-+  version = "0.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "mpeg5";
-     repo = "xeve";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-8jXntm/yFme9ZPImdW54jAr11hEsU1K+N5/7RLmITPs=";
-+    hash = "sha256-/DcYv2fInr8MN1wpOgJHcFWEvW//7SIXccheRfeaTHM=";
+-- The default FFmpeg version is now 7, and FFmpeg 5 has been removed.
++- The default FFmpeg version is now 7.1, and FFmpeg 5 has been removed.
+   Please prefer using the package variants without a version suffix,
+   or pin FFmpeg 6 or 4 if necessary for compatibility.
+   Note that we keep old versions around only as required
+diff --git a/pkgs/development/libraries/ffmpeg/default.nix b/pkgs/development/libraries/ffmpeg/default.nix
+index c88566d2e7ac..eac16d659dac 100644
+--- a/pkgs/development/libraries/ffmpeg/default.nix
++++ b/pkgs/development/libraries/ffmpeg/default.nix
+@@ -34,8 +34,8 @@ let
    };
  
-   patches =
--    lib.optionals (!lib.versionOlder "0.5.0" finalAttrs.version) (
--      builtins.map fetchpatch2 [
--        {
--          url = "https://github.com/mpeg5/xeve/commit/954ed6e0494cd2438fd15c717c0146e88e582b33.patch?full_index=1";
--          hash = "sha256-//NtOUm1fqPFvOM955N6gF+QgmOdmuVunwx/3s/G/J8=";
--        }
--        {
--          url = "https://github.com/mpeg5/xeve/commit/07a6f2a6d13dfaa0f73c3752f8cd802c251d8252.patch?full_index=1";
--          hash = "sha256-P9J7Y9O/lb/MSa5oCfft7z764AbLBLZnMmrmPEZPcws=";
--        }
--        {
--          url = "https://github.com/mpeg5/xeve/commit/0a0f3bd397161253b606bdbeaa518fbe019d24e1.patch?full_index=1";
--          hash = "sha256-PoZpE64gWkTUS4Q+SK+DH1I1Ac0UEzwwnlvpYN16hsI=";
--        }
--        {
--          url = "https://github.com/mpeg5/xeve/commit/e029f1619ecedbda152b8680641fa10eea9eeace.patch?full_index=1";
--          hash = "sha256-ooIBzNtGSjDgYvTzA8T0KB+QzsUiy14mPpoRqrHF3Pg=";
--        }
--      ]
--      ++ [
--        # Backport to 0.5.0 of upstream patch c564ac77c103dbba472df3e13f4733691fd499ed
--        ./0001-CMakeLists.txt-Disable-static-linking-on-Darwin.patch
--      ]
--    )
-+    builtins.map fetchpatch2 [
-+      {
-+        url = "https://github.com/mpeg5/xeve/commit/954ed6e0494cd2438fd15c717c0146e88e582b33.patch?full_index=1";
-+        hash = "sha256-//NtOUm1fqPFvOM955N6gF+QgmOdmuVunwx/3s/G/J8=";
-+      }
-+      {
-+        url = "https://github.com/mpeg5/xeve/commit/07a6f2a6d13dfaa0f73c3752f8cd802c251d8252.patch?full_index=1";
-+        hash = "sha256-P9J7Y9O/lb/MSa5oCfft7z764AbLBLZnMmrmPEZPcws=";
-+      }
-+      {
-+        url = "https://github.com/mpeg5/xeve/commit/0a0f3bd397161253b606bdbeaa518fbe019d24e1.patch?full_index=1";
-+        hash = "sha256-PoZpE64gWkTUS4Q+SK+DH1I1Ac0UEzwwnlvpYN16hsI=";
-+      }
-+      {
-+        url = "https://github.com/mpeg5/xeve/commit/e029f1619ecedbda152b8680641fa10eea9eeace.patch?full_index=1";
-+        hash = "sha256-ooIBzNtGSjDgYvTzA8T0KB+QzsUiy14mPpoRqrHF3Pg=";
-+      }
-+    ]
-     ++ [
-+      # Backport to 0.5.0 of upstream patch c564ac77c103dbba472df3e13f4733691fd499ed
-+      ./0001-CMakeLists.txt-Disable-static-linking-on-Darwin.patch
-+
-       # Rejected upstream, can be dropped when a fix for
-       # https://github.com/mpeg5/xeve/pull/123 is in a version bump.
-       ./0002-sse2neon-Cast-to-variable-type.patch
-@@ -64,23 +61,20 @@ stdenv.mkDerivation (finalAttrs: {
-     ++ optional isDarwin (cmakeFeature "CMAKE_SYSTEM_NAME" "Darwin");
+   v7 = {
+-    version = "7.0.2";
+-    hash = "sha256-6bcTxMt0rH/Nso3X7zhrFNkkmWYtxsbUqVQKh25R1Fs=";
++    version = "7.1";
++    hash = "sha256-erTkv156VskhYEJWjpWFvHjmcr2hr6qgUi28Ho8NFYk=";
+   };
+ in
  
-   env.NIX_CFLAGS_COMPILE = builtins.toString (
--    builtins.map (w: "-Wno-" + w) (
--      [
--        # Patch addressing an if without a body was rejected upstream, third
--        # line-based comment in this thread, https://github.com/mpeg5/xeve/pull/122#pullrequestreview-2187744305
--        # Evaluate on version bump whether still necessary.
--        "empty-body"
-+    builtins.map (w: "-Wno-" + w) [
-+      # Patch addressing an if without a body was rejected upstream, third
-+      # line-based comment in this thread, https://github.com/mpeg5/xeve/pull/122#pullrequestreview-2187744305
-+      # Evaluate on version bump whether still necessary.
-+      "empty-body"
-+
-+      # Evaluate on version bump whether still necessary.
-+      "parentheses-equality"
-+      "unknown-warning-option"
+diff --git a/pkgs/development/libraries/ffmpeg/fix-fate-ffmpeg-spec-disposition-7.1.patch b/pkgs/development/libraries/ffmpeg/fix-fate-ffmpeg-spec-disposition-7.1.patch
+new file mode 100644
+index 000000000000..998c4d97f617
+--- /dev/null
++++ b/pkgs/development/libraries/ffmpeg/fix-fate-ffmpeg-spec-disposition-7.1.patch
+@@ -0,0 +1,10 @@
++diff --git a/tests/fate/ffmpeg.mak b/tests/fate/ffmpeg.mak
++index 869376dd18..d9348ee837 100644
++--- a/tests/fate/ffmpeg.mak
+++++ b/tests/fate/ffmpeg.mak
++@@ -266,4 +266,4 @@
++ 
++ # test matching by stream disposition
++ fate-ffmpeg-spec-disposition: CMD = framecrc -i $(TARGET_SAMPLES)/mpegts/pmtchange.ts -map '0:disp:visual_impaired+descriptions:1' -c copy
++-FATE_FFMPEG-$(call FRAMECRC, MPEGTS,,) += fate-ffmpeg-spec-disposition
+++FATE_SAMPLES_FFMPEG-$(call FRAMECRC, MPEGTS,,) += fate-ffmpeg-spec-disposition
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index b0ccaeeb45fb..e6863e849324 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -457,16 +457,9 @@ stdenv.mkDerivation (finalAttrs: {
+         hash = "sha256-sqUUSOPTPLwu2h8GbAw4SfEf+0oWioz52BcpW1n4v3Y=";
+       })
+     ]
+-    ++ optionals (lib.versionAtLeast version "7.0" && lib.versionOlder version "7.0.1") [
+-      (fetchpatch2 {
+-        # Will likely be obsolete in >7.0
+-        name = "fate_avoid_dependency_on_samples";
+-        url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/7b7b7819bd21cc92ac07f6696b0e7f26fa8f9834";
+-        hash = "sha256-TKI289XqtG86Sj9s7mVYvmkjAuRXeK+2cYYEDkg6u6I=";
+-      })
+-    ]
+-    ++ optionals (lib.versionAtLeast version "7.0") [
++    ++ optionals (lib.versionAtLeast version "7.1") [
+       ./0001-avfoundation.m-macOS-SDK-10.12-compatibility.patch
++      ./fix-fate-ffmpeg-spec-disposition-7.1.patch
  
--        # Evaluate on version bump whether still necessary.
--        "parentheses-equality"
--        "unknown-warning-option"
--      ]
--      ++ (
--        # Fixed upstream in 325fd9f94f3fdf0231fa931a31ebb72e63dc3498 but might
--        # change behavior, therefore opted to leave it out for now.
--        lib.optional (!lib.versionOlder "0.5.0" finalAttrs.version) "for-loop-analysis"
--      )
--    )
-+      # Fixed upstream in 325fd9f94f3fdf0231fa931a31ebb72e63dc3498 but might
-+      # change behavior, therefore opted to leave it out for now.
-+      "for-loop-analysis"
-+    ]
-   );
- 
-   postInstall = ''
+       # Expose a private API for Chromium / Qt WebEngine.
+       (fetchpatch2 {

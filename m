@@ -1,42 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Viorel-C=C4=83t=C4=83lin_R=C4=83pi=C8=9Beanu?= <rapiteanu.catalin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] eask-cli: 0.10.0 -> 0.10.1
-Date: Sat, 05 Oct 2024 20:10:32 +0000
-Message-ID: <346723.patch.6d841ab29e2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] lutris: fix libjansson and cursor issues
+Date: Sat, 05 Oct 2024 20:10:33 +0000
+Message-ID: <346723.patch.8931ed76ab2d@nixpkgs.nixlore.dev>
 In-Reply-To: <346723@nixpkgs.nixlore.dev>
 References: <346723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346723/commits/6d841ab29e2d90604005cf0794e6af4216878058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346723/commits/8931ed76ab2df36af598295d071b8a9db2c3a7f4
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ea/eask-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This fixes the following warning:
+ntlm_auth: /home/reloner/.local/share/lutris/runtime/Ubuntu-18.04-x86_64/libjansson.so.4: no version information available (required by /nix/store/4gcggjvzrbywi92r66p6l15hckxng2q0-samba-4.20.1/lib/samba/libcommon-auth-private-samba.so)
+The reason why this issue is happening is because the Lutris FHS that you are running doesn't install jansson as a dependency. By default the WoW entry tries to prioritize the System's libraries and if it doesn't find something, it will fallback to the Lutris runtime. Since the runtime version is really old, you'll see that error.
 
-diff --git a/pkgs/by-name/ea/eask-cli/package.nix b/pkgs/by-name/ea/eask-cli/package.nix
-index 745830c0d5a9..d6f2567c007f 100644
---- a/pkgs/by-name/ea/eask-cli/package.nix
-+++ b/pkgs/by-name/ea/eask-cli/package.nix
-@@ -6,16 +6,16 @@
+This commit also fixes cursor issues caused by xorg in WoW.
+---
+ pkgs/applications/misc/lutris/fhsenv.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/misc/lutris/fhsenv.nix b/pkgs/applications/misc/lutris/fhsenv.nix
+index 51a7b72223cd..4d894c6eb52c 100644
+--- a/pkgs/applications/misc/lutris/fhsenv.nix
++++ b/pkgs/applications/misc/lutris/fhsenv.nix
+@@ -11,6 +11,7 @@ let
+   xorgDeps = pkgs: with pkgs.xorg; [
+     libX11 libXrender libXrandr libxcb libXmu libpthreadstubs libXext libXdmcp
+     libXxf86vm libXinerama libSM libXv libXaw libXi libXcursor libXcomposite
++    libXfixes libXtst libXScrnSaver libICE libXt
+   ];
+   gstreamerDeps = pkgs: with pkgs.gst_all_1; [
+     gstreamer
+@@ -35,6 +36,9 @@ in buildFHSEnv {
+     # Adventure Game Studio
+     allegro dumb
  
- buildNpmPackage rec {
-   pname = "eask-cli";
--  version = "0.10.0";
-+  version = "0.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "emacs-eask";
-     repo = "cli";
-     rev = version;
--    hash = "sha256-bTig1g9G/2NYlvlo6TBMIQjmCqaC8AOwvTiPDbLv//Q=";
-+    hash = "sha256-FgmeAsqbnlw7yOMslAJnZWuG3nDDjcXlS2pI3X9x1PA=";
-   };
- 
--  npmDepsHash = "sha256-JEk+dbLndXn8Bfz9HZWzY9Blk2ZyEf5AH6M4+X1uwaM=";
-+  npmDepsHash = "sha256-IgL58W4j3xbtVpGz316DpnYPyZD5dmDvg7Z1Irr3jig=";
- 
-   dontBuild = true;
++    # Battle.net
++    jansson
++
+     # Curl
+     libnghttp2
  

@@ -1,36 +1,39 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] terraform-providers.minio: 2.5.0 -> 2.5.1
-Date: Sat, 05 Oct 2024 20:11:25 +0000
-Message-ID: <346723.patch.0bb2dd573007@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] terraform-providers.lxd: 2.3.0 -> 2.4.0
+Date: Sat, 05 Oct 2024 20:11:26 +0000
+Message-ID: <346723.patch.7bd0ef8af117@nixpkgs.nixlore.dev>
 In-Reply-To: <346723@nixpkgs.nixlore.dev>
 References: <346723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346723/commits/0bb2dd5730078aa7d3dd59754937450f6df9e03e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346723/commits/7bd0ef8af117311b4957e74117ceda79efc83478
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 03c093dcf8a9..62350829193c 100644
+index 62350829193c..c8caef6399fa 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -795,11 +795,11 @@
-     "vendorHash": "sha256-3pPRgmoC0eYFyu/kNpJty45MfIjBMN5uV8l7iQErAns="
+@@ -750,13 +750,13 @@
+     "vendorHash": "sha256-t5kQxSjd90mglgMvlMnhWBQlz1r+ZI5BKBD3dqty5lk="
    },
-   "minio": {
--    "hash": "sha256-1f6T5sfrBPgwxKKZMknd3JJd7mv90zuGtXInDPKAg0M=",
-+    "hash": "sha256-h2zGfU4Ud5sZ2zjcsWGnaVpGRPTpWVJYTIUvWMrF7AQ=",
-     "homepage": "https://registry.terraform.io/providers/aminueza/minio",
-     "owner": "aminueza",
-     "repo": "terraform-provider-minio",
--    "rev": "v2.5.0",
-+    "rev": "v2.5.1",
-     "spdx": "AGPL-3.0",
-     "vendorHash": "sha256-Gn4P4NIksv8S4DmnuYArxdSQDQsyCeayJJAIkmm/I6A="
+   "lxd": {
+-    "hash": "sha256-LGho9iCjKn0OR8sbnkduZtLIxcnVwpedvVinA78791c=",
++    "hash": "sha256-PTpvB+FO94k/wnYQuex+zlpqcwwJSYl3OYRSA1gI7VM=",
+     "homepage": "https://registry.terraform.io/providers/terraform-lxd/lxd",
+     "owner": "terraform-lxd",
+     "repo": "terraform-provider-lxd",
+-    "rev": "v2.3.0",
++    "rev": "v2.4.0",
+     "spdx": "MPL-2.0",
+-    "vendorHash": "sha256-J1KWnU0IspjoosI5wIAc8ygOImXlc3tFkhV3yDXoDl4="
++    "vendorHash": "sha256-JIFYDh3EzsCNwY8Hg8aVnUIuhP+MJpygbmwTyRryM0w="
    },
+   "mailgun": {
+     "hash": "sha256-Sj6iejtaSdAPg2tI5f0b88Lni431cervHxlQWwGl8Bo=",

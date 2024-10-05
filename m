@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_asusctl_6.0.9_=E2=86=92_6.0.12?=
-Date: Sat, 05 Oct 2024 06:44:34 +0000
-Message-ID: <343635.closed.1728110674@nixpkgs.nixlore.dev>
-In-Reply-To: <343635@nixpkgs.nixlore.dev>
-References: <343635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strawberry-qt6: 1.1.3 -> 1.2.1
+Date: Sat, 05 Oct 2024 12:07:38 +0000
+Message-ID: <343933.c2395035197@nixpkgs.nixlore.dev>
+In-Reply-To: <343933@nixpkgs.nixlore.dev>
+References: <343933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343635
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343933#issuecomment-2395035197
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This doesn't seem to be actually released? The tag exists, but the release does not. Changelog is noted as "unreleased"

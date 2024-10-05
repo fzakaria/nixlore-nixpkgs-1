@@ -1,15 +1,27 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: dkjson
-Date: Sat, 05 Oct 2024 14:10:06 +0000
-Message-ID: <345965.c2395071215@nixpkgs.nixlore.dev>
-In-Reply-To: <345965@nixpkgs.nixlore.dev>
-References: <345965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ktor-cli: init at 0.2.1
+Date: Sat, 05 Oct 2024 14:15:07 +0000
+Message-ID: <346007.rc1788608890@nixpkgs.nixlore.dev>
+In-Reply-To: <346007.rc1788554236@nixpkgs.nixlore.dev>
+References: <346007@nixpkgs.nixlore.dev> <346007.rc1788554236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345965#issuecomment-2395071215
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346007#discussion_r1788608890
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not 100% sure why yet, but I traced the problem to the output of `luarocks nix`: https://github.com/nix-community/luarocks-nix @teto
+> diff --git a/pkgs/by-name/kt/ktor-cli/package.nix b/pkgs/by-name/kt/ktor-cli/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    hash = "sha256-rIXyLqXEfbw0YR8+0N5XyntsB8H0D5DvJTneatuC48s=";
+> +  };
+> +
+> +  subPackages = "cmd/ktor";
+> +
+> +  vendorHash = "sha256-gu/tuQPScSN0qsNd3fz/tz1ck6OGj/lupnNd/xLJxmk=";
+> +
+> +  ldflags = [ "-X main.Version=${version}" ];
+
+Thanks!

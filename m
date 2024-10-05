@@ -1,47 +1,70 @@
-From: "kini" <kini@users.noreply.github.com>
+From: "Keshav Kini" <keshav.kini@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] acl2: backport fix for fastnumio on recent sbcl versions
-Date: Sat, 05 Oct 2024 12:17:33 +0000
-Message-ID: <346656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] acl2: backport fix for fastnumio on recent sbcl versions
+Date: Sat, 05 Oct 2024 12:17:34 +0000
+Message-ID: <346656.patch.ed9ef0cfe3dd@nixpkgs.nixlore.dev>
+In-Reply-To: <346656@nixpkgs.nixlore.dev>
+References: <346656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346656/commits/ed9ef0cfe3dde72de9c4979416216ffddd14054d
 X-GitHub-Login: kini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes #346392.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/interpreters/acl2/default.nix | 29 ++++++++++++++-----
+ 1 file changed, 21 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346656
-base-commit: 413aa25de23316c6350fb4136934292c72f4a617
+diff --git a/pkgs/development/interpreters/acl2/default.nix b/pkgs/development/interpreters/acl2/default.nix
+index 12fc8f228b7f..20a34aef75d4 100644
+--- a/pkgs/development/interpreters/acl2/default.nix
++++ b/pkgs/development/interpreters/acl2/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, callPackage, fetchFromGitHub, runCommandLocal, makeWrapper, substituteAll
++{ lib, stdenv, callPackage, fetchFromGitHub, fetchpatch, runCommandLocal, makeWrapper, substituteAll
+ , sbcl, bash, which, perl, hostname
+ , openssl, glucose, minisat, abc-verifier, z3, python3
+ , certifyBooks ? true
+@@ -33,12 +33,25 @@ in stdenv.mkDerivation rec {
+   # $IPASIR_SHARED_LIBRARY environment variable.
+   libipasir = callPackage ./libipasirglucose4 { };
+ 
+-  patches = [(substituteAll {
+-    src = ./0001-Fix-some-paths-for-Nix-build.patch;
+-    libipasir = "${libipasir}/lib/${libipasir.libname}";
+-    libssl = "${lib.getLib openssl}/lib/libssl${stdenv.hostPlatform.extensions.sharedLibrary}";
+-    libcrypto = "${lib.getLib openssl}/lib/libcrypto${stdenv.hostPlatform.extensions.sharedLibrary}";
+-  })];
++  patches = [
++    (substituteAll {
++      src = ./0001-Fix-some-paths-for-Nix-build.patch;
++      libipasir = "${libipasir}/lib/${libipasir.libname}";
++      libssl = "${lib.getLib openssl}/lib/libssl${stdenv.hostPlatform.extensions.sharedLibrary}";
++      libcrypto = "${lib.getLib openssl}/lib/libcrypto${stdenv.hostPlatform.extensions.sharedLibrary}";
++    })
++    (fetchpatch {
++      name = "fix-fastnumio-on-newer-sbcl.patch";
++      url = "https://github.com/acl2-devel/acl2-devel/commit/84f5a6cd4a1aaf204e8bae3eab4c21e8c061f469.patch";
++      hash = "sha256-VA9giXZMb/Ob8ablxfbBAaZ2+2PGcv7WtooXwKDgT08=";
++    })
++  ];
++
++  # We need the timestamps on the source tree to be stable for certification to
++  # work properly, so reset them here as necessary after patching
++  postPatch = ''
++    find . -type f -newer "$src" -execdir touch -r "$src" {} +
++  '';
+ 
+   nativeBuildInputs = lib.optional certifyBooks makeWrapper;
+ 
+@@ -112,7 +125,7 @@ in stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
+-    description = "Interpreter and a prover for a Lisp dialect";
++    description = "Interpreter and prover for a Lisp dialect";
+     mainProgram = "acl2";
+     longDescription = ''
+       ACL2 is a logic and programming language in which you can model computer

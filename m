@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "elikoga" <elikoga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-rebuild.sh: pass flags to nix-copy-closure whenever possible
-Date: Sat, 05 Oct 2024 15:10:32 +0000
-Message-ID: <341402.rc1788628362@nixpkgs.nixlore.dev>
+Date: Sat, 05 Oct 2024 15:42:38 +0000
+Message-ID: <341402.rc1788635827@nixpkgs.nixlore.dev>
 In-Reply-To: <341402.rc1788628217@nixpkgs.nixlore.dev>
 References: <341402@nixpkgs.nixlore.dev> <341402.rc1788628217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341402#discussion_r1788628362
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341402#discussion_r1788635827
+X-GitHub-Login: elikoga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        ;;
 > +      --keep-going|-k|--keep-failed|-K|--fallback|--repair)
 
-Or is this just passing all flags as supported by the command?
+All supported flags which are the ones mentioned in the manpage and are tested by it not failing

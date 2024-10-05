@@ -1,15 +1,27 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waveterm: init at 0.8.7
-Date: Sat, 05 Oct 2024 22:19:57 +0000
-Message-ID: <345714.c2395212891@nixpkgs.nixlore.dev>
-In-Reply-To: <345714@nixpkgs.nixlore.dev>
-References: <345714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] mongodb: mongodb-5_0 -> mongodb-7_0; mongodb-5_0: drop; unifi: unifi7 -> unifi8; unifi{7,-video}: drop
+Date: Sat, 05 Oct 2024 23:03:04 +0000
+Message-ID: <345625.rc1788738894@nixpkgs.nixlore.dev>
+In-Reply-To: <345625.rc1788675138@nixpkgs.nixlore.dev>
+References: <345625@nixpkgs.nixlore.dev> <345625.rc1788675138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345714#issuecomment-2395212891
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345625#discussion_r1788738894
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the late reply, but I have same question as I did in https://github.com/NixOS/nixpkgs/pull/330918#issuecomment-2266052612
+> diff --git a/nixos/modules/services/networking/unifi.nix b/nixos/modules/services/networking/unifi.nix
+> @@ -27,24 +27,19 @@ in
+> [...]
+>      services.unifi.mongodbPackage = lib.mkPackageOption pkgs "mongodb" {
+> -      default = "mongodb-5_0";
+> -      extraDescription = ''
+> -        ::: {.note}
+> -        unifi7 officially only supports mongodb up until 4.4 but works with 5.0.
+> -        :::
+> -      '';
+> +      default = "mongodb-7_0";
+
+Looks good to me. Thanks.

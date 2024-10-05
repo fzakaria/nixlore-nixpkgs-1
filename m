@@ -1,29 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] angular-language-server: init at 18.2.0
-Date: Fri, 04 Oct 2024 22:22:39 +0000
-Message-ID: <343326.rc1788384746@nixpkgs.nixlore.dev>
-In-Reply-To: <343326.patch.c8f25c60d8f5@nixpkgs.nixlore.dev>
-References: <343326@nixpkgs.nixlore.dev> <343326.patch.c8f25c60d8f5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.unite: 79 -> 80
+Date: Sat, 05 Oct 2024 09:48:02 +0000
+Message-ID: <343494.merged.1728121682@nixpkgs.nixlore.dev>
+In-Reply-To: <343494@nixpkgs.nixlore.dev>
+References: <343494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343326#discussion_r1788384746
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343494
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/angular-language-server/package.nix b/pkgs/by-name/an/angular-language-server/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +
-> +    runHook postBuild
-> +  '';
-> +
-> +  meta = {
-> +    description = "lsp for angular completions, AOT diagnostic, quick info and go to definitions";
-> +    homepage = "https://github.com/angular/vscode-ng-language-service";
-> +    changelog = "https://github.com/angular/vscode-ng-language-service/blob/v${version}/CHANGELOG.md";
-
-```suggestion
-    changelog = "https://github.com/angular/vscode-ng-language-service/blob/${src.rev}/CHANGELOG.md";
-```
+Merged into master as 1e32703b7437fec330a4197c45591899801aa48c.

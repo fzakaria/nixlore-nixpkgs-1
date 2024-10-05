@@ -1,13 +1,13 @@
-From: "outfoxxed" <outfoxxed@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] qt6.qtdeclarative: re-enable qml caching
-Date: Sat, 05 Oct 2024 08:05:21 +0000
-Message-ID: <339706.rc1788536156@nixpkgs.nixlore.dev>
-In-Reply-To: <339706.rc1788534591@nixpkgs.nixlore.dev>
-References: <339706@nixpkgs.nixlore.dev> <339706.rc1788534591@nixpkgs.nixlore.dev>
+Date: Sat, 05 Oct 2024 12:20:44 +0000
+Message-ID: <339706.rc1788577574@nixpkgs.nixlore.dev>
+In-Reply-To: <339706.rc1788533318@nixpkgs.nixlore.dev>
+References: <339706@nixpkgs.nixlore.dev> <339706.rc1788533318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339706#discussion_r1788536156
-X-GitHub-Login: outfoxxed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339706#discussion_r1788577574
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/libraries/qt-6/patches/qtdeclarative-invalidate-caches-from-mismatched-store-paths.patch b/pkgs/development/libraries/qt-6/patches/qtdeclarative-invalidate-caches-from-mismatched-store-paths.patch
 > @@ -0,0 +1,112 @@
 > [...]
-> ++        applicationHash.addData(QByteArrayView(qml_compile_hash, QML_COMPILE_HASH_LENGTH));
+> + #if defined(QML_COMPILE_HASH) && defined(QML_COMPILE_HASH_LENGTH) && QML_COMPILE_HASH_LENGTH > 0
+> +@@ -44,6 +46,36 @@ __attribute__((section(".qml_compile_hash")))
+> + const char qml_compile_hash[QV4::CompiledData::QmlCompileHashSpace] = QML_COMPILE_HASH;
+> + static_assert(sizeof(QV4::CompiledData::Unit::libraryVersionHash) > QML_COMPILE_HASH_LENGTH,
+> +               "Compile hash length exceeds reserved size in data structure. Please adjust and bump the format version");
 > ++
-> ++        // We only care about the package, not the specific file path.
-> ++        auto view = QCoreApplication::applicationFilePath().sliced(11); // len("/nix/store/")
-> ++        auto pkgEndIdx = view.indexOf(QStringLiteral("/"));
-> ++        if (pkgEndIdx != -1) view = view.sliced(0, pkgEndIdx);
-> ++
-> ++        QCryptographicHash::hashLength(QCryptographicHash::Sha1);
+> ++bool nix__isNixApplication() {
+> ++  static const bool value = QCoreApplication::applicationFilePath().startsWith(QStringLiteral("/nix/store/"));
 
-yeah, was going to use that instead of hardcoding 20 but it wasn't constexpr and I forgot to remove it
+`replaceVars` + `builtins.storeDir` would be the thing to do here.

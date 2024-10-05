@@ -1,15 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird-ui: 0.29.4 -> 0.30.0
-Date: Sat, 05 Oct 2024 09:37:23 +0000
-Message-ID: <346589.merged.1728121043@nixpkgs.nixlore.dev>
-In-Reply-To: <346589@nixpkgs.nixlore.dev>
-References: <346589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skypeforlinux: 8.129.0.201 -> 8.129.0.202
+Date: Sat, 05 Oct 2024 09:37:56 +0000
+Message-ID: <346625.r2349521168@nixpkgs.nixlore.dev>
+In-Reply-To: <346625@nixpkgs.nixlore.dev>
+References: <346625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346589
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346625#pullrequestreview-2349521168
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e23d9187b320a38ac0fd995758a94904b45a616.
+Approved.
+
+Result of `nixpkgs-review pr 346625` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- skypeforlinux
+
+Reviewed-by: mjoerg <mjoerg@users.noreply.github.com>

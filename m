@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SanderShark" <SanderShark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arc-browser: 1.61.0-53949 -> 1.61.2-54148
-Date: Sat, 05 Oct 2024 01:53:54 +0000
-Message-ID: <345955.c2394857263@nixpkgs.nixlore.dev>
-In-Reply-To: <345955@nixpkgs.nixlore.dev>
-References: <345955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evil-winrm: fix build, updated all dependencies, fixes StringIO issue
+Date: Sat, 05 Oct 2024 02:32:17 +0000
+Message-ID: <345974.c2394869220@nixpkgs.nixlore.dev>
+In-Reply-To: <345974@nixpkgs.nixlore.dev>
+References: <345974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345955#issuecomment-2394857263
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345974#issuecomment-2394869220
+X-GitHub-Login: SanderShark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.05 with exitcode 1
+@kirillrdy should be all set now. Will make sure i use the formatting moving forwards

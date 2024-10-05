@@ -1,68 +1,133 @@
-From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
+From: "lukts30" <llukas21307@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] audacity: remove `with lib` from meta and `rec`
-Date: Sat, 05 Oct 2024 20:10:37 +0000
-Message-ID: <346723.patch.0c8d09f2746c@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] styluslabs-write: init at 2024-10-12
+Date: Sat, 05 Oct 2024 20:10:38 +0000
+Message-ID: <346723.patch.2089b0d9617d@nixpkgs.nixlore.dev>
 In-Reply-To: <346723@nixpkgs.nixlore.dev>
 References: <346723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346723/commits/0c8d09f2746cb8d4b5f6ce2a2f15ad5927ecd29c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346723/commits/2089b0d9617d6966fd5b62f8b8dab5dfedbc7613
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/au/audacity/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/by-name/st/styluslabs-write/package.nix | 108 +++++++++++++++++++
+ 1 file changed, 108 insertions(+)
+ create mode 100644 pkgs/by-name/st/styluslabs-write/package.nix
 
-diff --git a/pkgs/by-name/au/audacity/package.nix b/pkgs/by-name/au/audacity/package.nix
-index 69570bfd7bf2..cbd16b123405 100644
---- a/pkgs/by-name/au/audacity/package.nix
-+++ b/pkgs/by-name/au/audacity/package.nix
-@@ -60,14 +60,14 @@
- # TODO
- # 1. detach sbsms
- 
--stdenv.mkDerivation rec {
+diff --git a/pkgs/by-name/st/styluslabs-write/package.nix b/pkgs/by-name/st/styluslabs-write/package.nix
+new file mode 100644
+index 000000000000..6efc8c246513
+--- /dev/null
++++ b/pkgs/by-name/st/styluslabs-write/package.nix
+@@ -0,0 +1,108 @@
++{
++  lib,
++  fetchFromGitHub,
++  stdenv,
++  pkg-config,
++  SDL2,
++  xorg,
++  libGL,
++  roboto,
++  imagemagick,
++}:
++
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "audacity";
-   version = "3.6.4";
- 
-   src = fetchFromGitHub {
-     owner = "audacity";
-     repo = "audacity";
--    rev = "Audacity-${version}";
-+    rev = "Audacity-${finalAttrs.version}";
-     hash = "sha256-72k79UFxhk8JUCnMzbU9lZ0Ua3Ui41EkhPGSnGkf9mE=";
-   };
- 
-@@ -201,12 +201,12 @@ stdenv.mkDerivation rec {
-       makeWrapper $out/Applications/Audacity.app/Contents/MacOS/Audacity $out/bin/audacity
-     '';
- 
--  meta = with lib; {
++  pname = "styluslabs-write";
++  version = "2024-10-12";
++
++  src = fetchFromGitHub {
++    owner = "styluslabs";
++    repo = "Write";
++    rev = "b13572e2dd6a87af35cd3edde92c9144a6dd8a2b";
++    hash = "sha256-cL6jU54LTkYu0mLNOgSDgChkDdg7eQaM00hTMas6cTg=";
++    fetchSubmodules = true;
++    leaveDotGit = true;
++    # Delete .git folder for better reproducibility
++    # TODO: fix GITCOUNT is always 1 but is not used in Linux Build anyway
++    postFetch = ''
++      cd $out
++      git rev-parse --short HEAD > $out/GITREV
++      git rev-list --count HEAD > $out/GITCOUNT
++      rm -rf $out/.git
++    '';
++  };
++
++  hardeningDisable = [ "format" ];
++  makeFlags = [
++    "DEBUG=0"
++    "USE_SYSTEM_SDL=1"
++  ];
++  preBuild = ''
++    makeFlagsArray+=(
++      "GITREV=$(cat ./GITREV)"
++      "GITCOUNT=$(cat ./GITCOUNT)"
++    )
++    pushd syncscribble
++  '';
++
++  postBuild = ''
++    popd
++  '';
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    imagemagick # magick
++    pkg-config
++  ];
++
++  buildInputs = [
++    SDL2
++    xorg.libX11
++    xorg.libXi
++    xorg.libXcursor
++    libGL
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/{bin,opt}
++    install -m555 -D syncscribble/Release/Write $out/opt/
++    install -m444 -D scribbleres/Intro.svg $out/opt/
++    install -m444 -D scribbleres/fonts/DroidSansFallback.ttf $out/opt/
++    ln -s ${roboto}/share/fonts/truetype/Roboto-Regular.ttf $out/opt/Roboto-Regular.ttf
++
++    ln -s ../opt/Write $out/bin/Write
++
++    for i in 16 24 48 64 96 128 256 512; do
++      mkdir -p $out/share/icons/hicolor/''${i}x''${i}/apps
++      magick scribbleres/write_512.png -resize ''${i}x''${i} $out/share/icons/hicolor/''${i}x''${i}/apps/${finalAttrs.pname}.png
++    done
++
++    install -Dm444 scribbleres/linux/Write.desktop -t $out/share/applications
++    substituteInPlace $out/share/applications/Write.desktop \
++        --replace-fail 'Exec=/opt/Write/Write' 'Exec=Write' \
++        --replace-fail 'Icon=Write144x144' 'Icon=${finalAttrs.pname}'
++  '';
++
++  enableParallelBuilding = true;
++
 +  meta = {
-     description = "Sound editor with graphical UI";
-     mainProgram = "audacity";
-     homepage = "https://www.audacityteam.org";
-     changelog = "https://github.com/audacity/audacity/releases";
--    license = with licenses; [
++    homepage = "https://styluslabs.com/";
++    description = "Cross-platform (Windows, Mac, Linux, iOS, Android) application for handwritten notes";
 +    license = with lib.licenses; [
-       gpl2Plus
-       # Must be GPL3 when building with "technologies that require it,
-       # such as the VST3 audio plugin interface".
-@@ -215,10 +215,10 @@ stdenv.mkDerivation rec {
-       # Documentation.
-       cc-by-30
-     ];
--    maintainers = with maintainers; [
++      # miniz, pugixml, stb, ugui, ulib, usvg
++      mit
++      # nanovgXC
++      zlib
++      # styluslabs-write itself
++      agpl3Only
++    ];
 +    maintainers = with lib.maintainers; [
-       veprbl
-       wegank
-     ];
--    platforms = platforms.unix;
-+    platforms = lib.platforms.unix;
-   };
--}
++      lukts30
++      atemu
++    ];
++    platforms = with lib.platforms; linux ++ darwin ++ windows;
++    broken = !stdenv.isLinux;
++    mainProgram = "Write";
++  };
 +})

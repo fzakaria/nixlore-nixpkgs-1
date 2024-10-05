@@ -1,24 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SpidFightFR" <SpidFightFR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tinygrad: fix libnvrtc patching
-Date: Sat, 05 Oct 2024 15:09:48 +0000
-Message-ID: <346642.rc1788628189@nixpkgs.nixlore.dev>
-In-Reply-To: <346642.patch.53996944a9f2@nixpkgs.nixlore.dev>
-References: <346642@nixpkgs.nixlore.dev> <346642.patch.53996944a9f2@nixpkgs.nixlore.dev>
+Subject: hash mismatch jaxlib (built with bazel and cuda support)
+Date: Sat, 05 Oct 2024 15:10:28 +0000
+Message-ID: <346686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346642#discussion_r1788628189
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346686
+X-GitHub-Login: SpidFightFR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tinygrad/fix-dlopen-cuda.patch b/pkgs/development/python-modules/tinygrad/fix-dlopen-cuda.patch
-> @@ -3,8 +3,8 @@ index a30c8f53..e2078ff6 100644
->  --- a/tinygrad/runtime/autogen/cuda.py
->  +++ b/tinygrad/runtime/autogen/cuda.py
->  @@ -145,7 +145,19 @@ def char_pointer_cast(string, encoding='utf-8'):
-> -
+https://github.com/NixOS/nixpkgs/blob/6e6b3dd395c3b1eb9be9f2d096383a8d05add030/pkgs/development/python-modules/jaxlib/default.nix#L377
 
-Did you strip the final space here? I think that is important.
+I get the following error (with cuda enabled):
+```
+error: hash mismatch in fixed-output derivation '/nix/store/wf16dhdpavb09vqssd0lvx622wy7n616-bazel-build-jaxlib-0.4.28-deps.tar.gz.drv':
+         specified: sha256-VGNMf5/DgXbgsu1w5J1Pmrukw+7UO31BNU+crKVsX5k=
+            got:    sha256-IjsUIfCLcZiAdwNAmM1ul0dxT6XAHpQCDNFnjIPp1gc=
+```
 
-You can ignore whitespace removal with git in attributes for patch and diff files.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/346686

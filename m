@@ -1,12 +1,12 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] terraform-providers.snowflake: 0.95.0 -> 0.97.0
-Date: Sat, 05 Oct 2024 20:11:47 +0000
-Message-ID: <346723.patch.d3b2afa4ea43@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] terraform-providers.tailscale: 0.16.2 -> 0.17.2
+Date: Sat, 05 Oct 2024 20:11:48 +0000
+Message-ID: <346723.patch.b6c51b7f3b11@nixpkgs.nixlore.dev>
 In-Reply-To: <346723@nixpkgs.nixlore.dev>
 References: <346723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346723/commits/d3b2afa4ea434d375987a0349cc44ce1cd36c44c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346723/commits/b6c51b7f3b11b6c0d69a2f5eb7d52ecb61a9832b
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index e10ca78178d6..2cbba4d250fd 100644
+index 2cbba4d250fd..3036e17ddd01 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1138,13 +1138,13 @@
-     "vendorHash": "sha256-F1AuO/dkldEDRvkwrbq2EjByxjg3K2rohZAM4DzKPUw="
+@@ -1210,13 +1210,13 @@
+     "vendorHash": "sha256-YdWs2orKhbwAZSQYC73t4e/vvVxk8LrBPG9ZC38VcZE="
    },
-   "snowflake": {
--    "hash": "sha256-jIzLT2tQViOdNOQ462fM1SFt0E22QZbUdh33OjmUf+k=",
-+    "hash": "sha256-F1mZ1OPoOuB8Fh5y2MHUssGvAKMHY6GpyTJPAAAPtNo=",
-     "homepage": "https://registry.terraform.io/providers/Snowflake-Labs/snowflake",
-     "owner": "Snowflake-Labs",
-     "repo": "terraform-provider-snowflake",
--    "rev": "v0.95.0",
-+    "rev": "v0.97.0",
+   "tailscale": {
+-    "hash": "sha256-GflanQbIPpS0mxmw7LXeTfPly+CmgpsoLHBIMe6f7xM=",
++    "hash": "sha256-b2ZzXvlzlE+zv3Ufu4M5mcuLhyDkBbMznyM7NbiXAQs=",
+     "homepage": "https://registry.terraform.io/providers/tailscale/tailscale",
+     "owner": "tailscale",
+     "repo": "terraform-provider-tailscale",
+-    "rev": "v0.16.2",
++    "rev": "v0.17.2",
      "spdx": "MIT",
--    "vendorHash": "sha256-FPIqTXbGLui6QW1bFhwV4rGgo8IUw3XkmryqmjpM5Sw="
-+    "vendorHash": "sha256-ZHwHYUk2JntdWWH4sqU63Ud/Zb86YNLTrPmJrwcuWDQ="
+-    "vendorHash": "sha256-RAmAN57hIHvQvZ2pjbLbanixUk8Cart6a3PQPXhnx9U="
++    "vendorHash": "sha256-Q/fFd3ahIY1L2s8vE8KY/DtahS948qnoaFLQBQfyNH4="
    },
-   "sops": {
-     "hash": "sha256-MdsWKV98kWpZpTK5qC7x6vN6cODxeeiVVc+gtlh1s88=",
+   "talos": {
+     "hash": "sha256-HsblGVHCrOdNDGfNGyGjZxC1LmzZHxjOzknYmY2/BU0=",

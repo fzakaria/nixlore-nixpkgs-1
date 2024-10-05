@@ -1,18 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "honnip" <honnip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: add all aliases to all-packages
-Date: Sat, 05 Oct 2024 11:44:23 +0000
-Message-ID: <346020.c2395029249@nixpkgs.nixlore.dev>
-In-Reply-To: <346020@nixpkgs.nixlore.dev>
-References: <346020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alexandria: init at 0.12
+Date: Sat, 05 Oct 2024 12:24:57 +0000
+Message-ID: <345926.r2349553826@nixpkgs.nixlore.dev>
+In-Reply-To: <345926@nixpkgs.nixlore.dev>
+References: <345926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346020#issuecomment-2395029249
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345926#pullrequestreview-2349553826
+X-GitHub-Login: honnip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we get the splicing in this set right as pointed out by @alyssais, I'd be fine with your proposal.
+Approved.
 
-Do you want to file a new patch for that?
-If so, I'd close this PR.
+Reviewed-by: honnip <honnip@users.noreply.github.com>

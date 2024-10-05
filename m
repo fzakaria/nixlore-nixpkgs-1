@@ -1,15 +1,30 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ifcopenshell: 240611 -> 0.7.10, fix build and activate most tests
-Date: Mon, 30 Sep 2024 12:32:06 +0000
-Message-ID: <312381.c2383059230@nixpkgs.nixlore.dev>
-In-Reply-To: <312381@nixpkgs.nixlore.dev>
-References: <312381@nixpkgs.nixlore.dev>
+Date: Sat, 05 Oct 2024 18:01:09 +0000
+Message-ID: <312381.rc1788654576@nixpkgs.nixlore.dev>
+In-Reply-To: <312381.patch.7e80e03551c8@nixpkgs.nixlore.dev>
+References: <312381@nixpkgs.nixlore.dev> <312381.patch.7e80e03551c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312381#issuecomment-2383059230
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312381#discussion_r1788654576
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 this is ready again. Because for python release, ifcopenshell doesn't use the default tag scheme, I have added an updateScript. Please review again 😃
+> diff --git a/pkgs/development/python-modules/ifcopenshell/default.nix b/pkgs/development/python-modules/ifcopenshell/default.nix
+> @@ -1,67 +1,196 @@
+> [...]
+>      "-DOPENCOLLADA_INCLUDE_DIR=${opencollada}/include/opencollada"
+>      "-DOPENCOLLADA_LIBRARY_DIR=${opencollada}/lib/opencollada"
+>      "-DSWIG_EXECUTABLE=${swig}/bin/swig"
+>      "-DLIBXML2_INCLUDE_DIR=${libxml2.dev}/include/libxml2"
+> -    "-DLIBXML2_LIBRARIES=${libxml2.out}/lib/libxml2${stdenv.hostPlatform.extensions.sharedLibrary}"
+> +    "-DLIBXML2_LIBRARIES=${lib.getLib libxml2}/lib/libxml2${stdenv.hostPlatform.extensions.sharedLibrary}"
+> +    "-DGMP_LIBRARY_DIR=${gmp.out}/lib/"
+> +    "-DMPFR_LIBRARY_DIR=${mpfr.out}/lib/"
+
+```suggestion
+    "-DGMP_LIBRARY_DIR=${lib.getLib out}/lib/"
+    "-DMPFR_LIBRARY_DIR=${lib.getLib mpfr}/lib/"
+```

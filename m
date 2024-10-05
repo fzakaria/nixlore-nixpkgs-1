@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] neomutt: 20240425 -> 20241002
-Date: Sat, 05 Oct 2024 16:12:48 +0000
-Message-ID: <345991.rc1788640013@nixpkgs.nixlore.dev>
-In-Reply-To: <345991.patch.c86a47bb5a4d@nixpkgs.nixlore.dev>
-References: <345991@nixpkgs.nixlore.dev> <345991.patch.c86a47bb5a4d@nixpkgs.nixlore.dev>
+Date: Sat, 05 Oct 2024 16:20:18 +0000
+Message-ID: <345991.rc1788640989@nixpkgs.nixlore.dev>
+In-Reply-To: <345991.rc1788640013@nixpkgs.nixlore.dev>
+References: <345991@nixpkgs.nixlore.dev> <345991.rc1788640013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345991#discussion_r1788640013
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345991#discussion_r1788640989
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +) "Support for mixmaster has been removed from neomutt since the 20241002 release" true;
 > +
 
-Why not just drop the option entirely?
+I think it would be helpful to display a message to folks that use the `enableMixaster`, so they become aware of the change. After a few more releases the option could and probaly should be removed.

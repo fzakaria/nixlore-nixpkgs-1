@@ -1,48 +1,39 @@
-From: "K900" <me@0upti.me>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.ghc-settings-edit: avoid the use of filesets
-Date: Sat, 05 Oct 2024 20:46:35 +0000
-Message-ID: <346733.patch.98063255ff94@nixpkgs.nixlore.dev>
-In-Reply-To: <346733@nixpkgs.nixlore.dev>
-References: <346733@nixpkgs.nixlore.dev>
+Subject: Package request: mdx_analyzer
+Date: Sat, 05 Oct 2024 20:52:10 +0000
+Message-ID: <346734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346733/commits/98063255ff948d4596685f8ba5adb80af2339e6c
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346734
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be 0 rebuilds, except it fixes the installer tests, as
-lib.filesets is somehow broken when combining chroot stores with
-channel references (???).
+**Project description**
 
-Running nixosTests.installer.simple with this reverted will reproduce
-the issue consistently.
+It's the default lsp for mdx aka `@mdx-js/language-service`. 
+Read more about mdx_analyzer at source url.
 
-CC @infinisil
+**Issues** 
+It has a `vscode` extension already `vscode-extensions.unifiedjs.vscode-mdx`, but the issue is for Neovim and other editors that make lsp’s it doesn't provide a native server to use. 
+
+It also helps: https://github.com/nix-community/nixvim/issues/2335
+
+**I've also checked nixpkgs prs & search**
+
+**Metadata**
+
+* homepage URL: https://mdxjs.com/
+* source URL: https://github.com/mdx-js/mdx-analyzer
+* license: mit
+* platforms: supported on all, platforms is not required.
 ---
- .../tools/haskell/ghc-settings-edit/default.nix       | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/tools/haskell/ghc-settings-edit/default.nix b/pkgs/development/tools/haskell/ghc-settings-edit/default.nix
-index fa5146a128bb..4cd19aebcdd7 100644
---- a/pkgs/development/tools/haskell/ghc-settings-edit/default.nix
-+++ b/pkgs/development/tools/haskell/ghc-settings-edit/default.nix
-@@ -8,13 +8,10 @@
- mkDerivation {
-   pname = "ghc-settings-edit";
-   version = "0.1.0";
--  src = lib.fileset.toSource {
--    root = ./.;
--    fileset = lib.fileset.unions [
--      ./Setup.hs
--      ./ghc-settings-edit.lhs
--      ./ghc-settings-edit.cabal
--    ];
-+  src = builtins.path {
-+    path = ./.;
-+    name = "source";
-+    filter = path: _: (builtins.baseNameOf path) != "default.nix";
-   };
-   isLibrary = false;
-   isExecutable = true;
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/346734

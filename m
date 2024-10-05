@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Saturn745" <Saturn745@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.hishel: 0.0.32 -> 0.0.33
-Date: Sat, 05 Oct 2024 08:56:55 +0000
-Message-ID: <346588.r2349516412@nixpkgs.nixlore.dev>
-In-Reply-To: <346588@nixpkgs.nixlore.dev>
-References: <346588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird-ui: 0.29.4 -> 0.30.0
+Date: Sat, 05 Oct 2024 08:56:57 +0000
+Message-ID: <346589.c2394987065@nixpkgs.nixlore.dev>
+In-Reply-To: <346589@nixpkgs.nixlore.dev>
+References: <346589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346588#pullrequestreview-2349516412
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346589#issuecomment-2394987065
+X-GitHub-Login: Saturn745
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

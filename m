@@ -1,38 +1,44 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] cliphist: 0.6.0 -> 0.6.1
-Date: Sat, 05 Oct 2024 20:10:46 +0000
-Message-ID: <346723.patch.49473d408363@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] vrc-get: 1.8.1 -> 1.8.2
+Date: Sat, 05 Oct 2024 20:10:47 +0000
+Message-ID: <346723.patch.cbdb8ee3e0f8@nixpkgs.nixlore.dev>
 In-Reply-To: <346723@nixpkgs.nixlore.dev>
 References: <346723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346723/commits/49473d40836337a5a849c5c33bf421c894398263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346723/commits/cbdb8ee3e0f838f8f0a2b63c24f69b4a4848103e
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cl/cliphist/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/vrc-get/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/cl/cliphist/package.nix b/pkgs/by-name/cl/cliphist/package.nix
-index 145af856fdfe..7c8e6c73a140 100644
---- a/pkgs/by-name/cl/cliphist/package.nix
-+++ b/pkgs/by-name/cl/cliphist/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/tools/misc/vrc-get/default.nix b/pkgs/tools/misc/vrc-get/default.nix
+index a458e6c30953..f0d72de83d04 100644
+--- a/pkgs/tools/misc/vrc-get/default.nix
++++ b/pkgs/tools/misc/vrc-get/default.nix
+@@ -2,18 +2,18 @@
  
- buildGoModule rec {
-   pname = "cliphist";
--  version = "0.6.0";
-+  version = "0.6.1";
+ rustPlatform.buildRustPackage rec {
+   pname = "vrc-get";
+-  version = "1.8.1";
++  version = "1.8.2";
  
-   src = fetchFromGitHub {
-     owner = "sentriz";
-     repo = "cliphist";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-AWLcHUwFphfUt6gCal+/OqfRmXs7I1m2Xcshe7kPFxQ=";
-+    hash = "sha256-tImRbWjYCdIY8wVMibc5g5/qYZGwgT9pl4pWvY7BDlI=";
+   src = fetchCrate {
+     inherit pname version;
+-    hash = "sha256-j8B7g/w1Qtiuj099RlRLmrYTFiE7d2vVg/nTbaa8pRU=";
++    hash = "sha256-4ZiN9sl4VImb3ufF6L9k5t45tmV1RUSvm3NL52waj0o=";
    };
  
-   vendorHash = "sha256-gG8v3JFncadfCEUa7iR6Sw8nifFNTciDaeBszOlGntU=";
+   nativeBuildInputs = [ installShellFiles pkg-config ];
+ 
+   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ Security SystemConfiguration ];
+ 
+-  cargoHash = "sha256-WFGY5osZIEYeHQchvuE3ddeqh2wzfZNV+SGqW08zYDI=";
++  cargoHash = "sha256-uPx9sujuvBp6wJzzqVlS8Rq1S9Cb2su9/gp4pnNJ9zQ=";
+ 
+   # Execute the resulting binary to generate shell completions, using emulation if necessary when cross-compiling.
+   # If no emulator is available, then give up on generating shell completions

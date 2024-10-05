@@ -1,15 +1,28 @@
-From: "ormandj" <ormandj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcamera: 0.3.1 -> 0.3.2
-Date: Sat, 05 Oct 2024 18:19:32 +0000
-Message-ID: <344736.c2395139985@nixpkgs.nixlore.dev>
-In-Reply-To: <344736@nixpkgs.nixlore.dev>
-References: <344736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keyguard: init at 1.6.0
+Date: Sat, 05 Oct 2024 18:22:17 +0000
+Message-ID: <345032.rc1788657285@nixpkgs.nixlore.dev>
+In-Reply-To: <345032.patch.b1153d37e246@nixpkgs.nixlore.dev>
+References: <345032@nixpkgs.nixlore.dev> <345032.patch.b1153d37e246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344736#issuecomment-2395139985
-X-GitHub-Login: ormandj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345032#discussion_r1788657285
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes a fairly important bug that can significantly impact battery life on some laptops: https://gitlab.freedesktop.org/pipewire/pipewire/-/issues/2669 . Thank you for the pull request!
+> diff --git a/pkgs/by-name/ke/keyguard/package.nix b/pkgs/by-name/ke/keyguard/package.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +}:
+> +let
+> +  gradleBuildTask = ":desktopApp:packageDeb";
+> +  gradleUpdateTask = gradleBuildTask;
+> +in
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "keyguard";
+> +
+
+```suggestion
+```

@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups: 2.4.10 -> 2.4.11
-Date: Sat, 05 Oct 2024 06:04:53 +0000
-Message-ID: <345553.c2394943346@nixpkgs.nixlore.dev>
-In-Reply-To: <345553@nixpkgs.nixlore.dev>
-References: <345553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.matplotlib: 3.9.1 -> 3.9.2
+Date: Sat, 05 Oct 2024 07:32:57 +0000
+Message-ID: <345336.c2394965507@nixpkgs.nixlore.dev>
+In-Reply-To: <345336@nixpkgs.nixlore.dev>
+References: <345336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345553#issuecomment-2394943346
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345336#issuecomment-2394965507
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Well, this is strange: some packages failing to build are actually building fine with `nix-build` :-(
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2013
+@veprbl @lovek323 what do you think? Should I investigate more or should this be merged into staging now?

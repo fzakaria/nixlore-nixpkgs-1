@@ -1,12 +1,12 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] terraform-providers.aiven: 4.24.0 -> 4.27.0
-Date: Sat, 05 Oct 2024 20:10:49 +0000
-Message-ID: <346723.patch.364420f361f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] terraform-providers.akamai: 6.4.0 -> 6.5.0
+Date: Sat, 05 Oct 2024 20:10:50 +0000
+Message-ID: <346723.patch.74aa708325a5@nixpkgs.nixlore.dev>
 In-Reply-To: <346723@nixpkgs.nixlore.dev>
 References: <346723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346723/commits/364420f361f1b17618aa7673aef3c534ce60eec2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346723/commits/74aa708325a5e4b824aa05543e491b81d29046e2
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 801d71935ced..dbbbb0c0cbe9 100644
+index dbbbb0c0cbe9..0909aad40c56 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -27,13 +27,13 @@
-     "vendorHash": "sha256-jK7JuARpoxq7hvq5+vTtUwcYot0YqlOZdtDwq4IqKvk="
-   },
-   "aiven": {
--    "hash": "sha256-cNcF8pyqRR1YEc2RuKhOtcpFDkdFU8OFCYHRhefdHHk=",
-+    "hash": "sha256-J/ZdlrYRo7Npr9zYZxvs0LWwqZN/r+IcgfOGMYaIqo4=",
-     "homepage": "https://registry.terraform.io/providers/aiven/aiven",
-     "owner": "aiven",
-     "repo": "terraform-provider-aiven",
--    "rev": "v4.24.0",
-+    "rev": "v4.27.0",
-     "spdx": "MIT",
--    "vendorHash": "sha256-ENH/TfC/Yv+jjn4giiThfj9SatFxkfwR/Xj3W+FT/Lg="
-+    "vendorHash": "sha256-vlL4RLe89MZ3z5xyC3r3kI4RqWXwbqWNQZlOxxpsGZo="
+@@ -36,13 +36,13 @@
+     "vendorHash": "sha256-vlL4RLe89MZ3z5xyC3r3kI4RqWXwbqWNQZlOxxpsGZo="
    },
    "akamai": {
-     "hash": "sha256-d4unurf1WYmVx5z698kAeqKslkVH+tM8G4hrCofDtUs=",
+-    "hash": "sha256-d4unurf1WYmVx5z698kAeqKslkVH+tM8G4hrCofDtUs=",
++    "hash": "sha256-KnX+PAhT7TPp9SRkGwYPvxgk/ExaJPr7vKj9hTbJGhg=",
+     "homepage": "https://registry.terraform.io/providers/akamai/akamai",
+     "owner": "akamai",
+     "repo": "terraform-provider-akamai",
+-    "rev": "v6.4.0",
++    "rev": "v6.5.0",
+     "spdx": "MPL-2.0",
+-    "vendorHash": "sha256-qnKpQpK/AoFOxPiGHkUMqcF5loc0hVbqOuPaDLzj1Es="
++    "vendorHash": "sha256-qLJnhwMz9Lz47Iih7tvFORng8j3IKjBkksLeK9o6TQE="
+   },
+   "alicloud": {
+     "hash": "sha256-lVQAkdwrnZrSZlBqNj2BBpQwzI0d5c+NGaKJxVpgQPg=",

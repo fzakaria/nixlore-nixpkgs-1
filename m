@@ -1,15 +1,27 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.keyutils: drop
-Date: Sat, 05 Oct 2024 01:58:09 +0000
-Message-ID: <346520.c2394858635@nixpkgs.nixlore.dev>
-In-Reply-To: <346520@nixpkgs.nixlore.dev>
-References: <346520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] doc/release-notes: initial cleanup for 24.11
+Date: Sat, 05 Oct 2024 02:09:18 +0000
+Message-ID: <346059.rc1788463774@nixpkgs.nixlore.dev>
+In-Reply-To: <346059.rc1788453161@nixpkgs.nixlore.dev>
+References: <346059@nixpkgs.nixlore.dev> <346059.rc1788453161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346520#issuecomment-2394858635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346059#discussion_r1788463774
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is still used in [udiskie](https://github.com/NixOS/nixpkgs/blob/e2f08f4d8b3ecb5cf5c9fd9cb2d53bb3c71807da/pkgs/by-name/ud/udiskie/package.nix#L61)
+> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+> @@ -572,41 +580,34 @@
+> [...]
+> -- `prometheus-openldap-exporter` was removed since it was unmaintained upstream and had no nixpkgs maintainers.
+> +- `xxd` is now provided by the `tinyxxd` package rather than `vim.xxd` to reduce closure size and vulnerability impact. Since it has the same options and semantics as Vim's `xxd` utility, there is no user impact. Vim's `xxd` remains available as the `vim.xxd` package.
+> 
+> -- `restic` module now has an option for inhibiting system sleep while backups are running, defaulting to off (not inhibiting sleep), available as [`services.restic.backups.<name>.inhibitsSleep`](#opt-services.restic.backups._name_.inhibitsSleep).
+> +- `restic` module now has an option for inhibiting system sleep while backups are running, defaulting to off (not inhibiting sleep). Available as [`services.restic.backups.<name>.inhibitsSleep`](#opt-services.restic.backups._name_.inhibitsSleep).
+> 
+> -- The arguments from [](#opt-services.postgresql.initdbArgs) now get shell-escaped.
+> +- The arguments from [services.postgresql.initdbArgs](#opt-services.postgresql.initdbArgs) now get shell-escaped.
+
+It does! TIL

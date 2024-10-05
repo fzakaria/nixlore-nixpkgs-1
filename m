@@ -1,36 +1,22 @@
-From: "Syed Ahkam" <smahkam57@gmail.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bombsquad: update hashes
-Date: Sat, 05 Oct 2024 16:10:56 +0000
-Message-ID: <346693.patch.474662e873b7@nixpkgs.nixlore.dev>
-In-Reply-To: <346693@nixpkgs.nixlore.dev>
-References: <346693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-plugin-pijul.tests: fix the eval
+Date: Sat, 05 Oct 2024 16:11:45 +0000
+Message-ID: <346689.rc1788639871@nixpkgs.nixlore.dev>
+In-Reply-To: <346689.patch.5968299b9502@nixpkgs.nixlore.dev>
+References: <346689@nixpkgs.nixlore.dev> <346689.patch.5968299b9502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346693/commits/474662e873b78eef257e196a7d23028b53562f4e
-X-GitHub-Login: sedbytes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346689#discussion_r1788639871
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/bombsquad/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ni/nix-plugin-pijul/package.nix b/pkgs/by-name/ni/nix-plugin-pijul/package.nix
+> @@ -11,6 +11,7 @@
+>    runCommand,
+>    pijul,
+>    nixVersions,
+> +  nixVersion ? "nix_2_18",
 
-diff --git a/pkgs/by-name/bo/bombsquad/package.nix b/pkgs/by-name/bo/bombsquad/package.nix
-index ff125b3e2411..08b80d8b37b8 100644
---- a/pkgs/by-name/bo/bombsquad/package.nix
-+++ b/pkgs/by-name/bo/bombsquad/package.nix
-@@ -23,11 +23,11 @@ let
-     {
-       x86_64-linux = {
-         name = "BombSquad_Linux_x86_64";
--        hash = "sha256-ICjaNZSCUbslB5pELbI4e+1zXWrZzkCkv69jLRx4dr0=";
-+        hash = "sha256-jrExsqaM6uhnKMGPkJJTsKt2Imek+YDI2soSP/kfPj0=";
-       };
-       aarch-64-linux = {
-         name = "BombSquad_Linux_Arm64";
--        hash = "sha256-w42qhioZ9JRm004WEKzsJ3G1u09tLuPvTy8qV3DuglI=";
-+        hash = "sha256-o1Yg0C5k07NZzc9jQrHXR+kkQl8HZ55U9/fqcpe3Iyw=";
-       };
-     }
-     .${targetPlatform.system} or (throw "${targetPlatform.system} is unsupported.");
+How about `nixOverride ? null` and then `nix = if nixOverride == null then nixVersions.nix_2_18 else nixOverride`, instead of the strings. That way it is much more straight forward to override the Nix version again (e.g. with config.nix.package).

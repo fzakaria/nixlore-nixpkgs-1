@@ -1,12 +1,12 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] terraform-providers.fortios: 1.20.0 -> 1.21.0
-Date: Sat, 05 Oct 2024 20:11:13 +0000
-Message-ID: <346723.patch.b71238a07414@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] terraform-providers.google: 6.2.0 -> 6.7.0
+Date: Sat, 05 Oct 2024 20:11:14 +0000
+Message-ID: <346723.patch.471d42dbf2cc@nixpkgs.nixlore.dev>
 In-Reply-To: <346723@nixpkgs.nixlore.dev>
 References: <346723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346723/commits/b71238a07414d72cef565f3f3efe0cc82f0a2fc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346723/commits/471d42dbf2cc503f9e9618e7659431374a660c41
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 60ca863fadc7..9cddc8ea54e0 100644
+index 9cddc8ea54e0..c408686f1419 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -444,13 +444,13 @@
-     "vendorHash": "sha256-ZbU2z7qUHPR7vDSflesSjgK7x3LYXVe/gnVsy19q6Bs="
+@@ -480,13 +480,13 @@
+     "vendorHash": "sha256-lwqlWLk0sOtfsh3wf6zjCBH4mIj5ZVIU8D7rae3mNhA="
    },
-   "fortios": {
--    "hash": "sha256-/4+FpytrKGDpl6ZZoZ6BpsiiqlxTcxRs+Ag4wVJ9NLw=",
-+    "hash": "sha256-hfL1os1jCEIcpeGiqftASRN1RV2sKDhxyBVWkY3KOHA=",
-     "homepage": "https://registry.terraform.io/providers/fortinetdev/fortios",
-     "owner": "fortinetdev",
-     "repo": "terraform-provider-fortios",
--    "rev": "1.20.0",
-+    "rev": "1.21.0",
+   "google": {
+-    "hash": "sha256-RIBSJc5wmBXvd+NWaz3oCOClAOqXEOpSXIR8+wYKfk0=",
++    "hash": "sha256-u6p937GYGWFZZD0s1BnnESny7fHMHZ+Fctp67ElUYUU=",
+     "homepage": "https://registry.terraform.io/providers/hashicorp/google",
+     "owner": "hashicorp",
+     "repo": "terraform-provider-google",
+-    "rev": "v6.2.0",
++    "rev": "v6.7.0",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-eFPOY0oGjTw9JIHNJks5Dgv2vJyS/eaEi+bPQkdBFlc="
-+    "vendorHash": "sha256-Tgjrt90MSsHjX5UrgXLDTTxSos8OljLX+UgforwXIh0="
+-    "vendorHash": "sha256-iRN3qqJHmpLuuAbmaFCj9wFXAHTXK+farkFlkWt1hyU="
++    "vendorHash": "sha256-iJSo5zrJWRpm7kPHxEBBovsn1ICQCNe1fjsp4CdJgBU="
    },
-   "gandi": {
-     "hash": "sha256-fsCtmwyxkXfOtiZG27VEb010jglK35yr4EynnUWlFog=",
+   "google-beta": {
+     "hash": "sha256-CxoWwoR4CVW5sVSOpOmfnn5xECKmbSuSpBWVAhW24D0=",

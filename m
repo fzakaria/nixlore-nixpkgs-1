@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-plugin-pijul.tests: fix the eval
-Date: Sat, 05 Oct 2024 15:33:13 +0000
-Message-ID: <346689@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-plugin-pijul.tests: fix the eval
+Date: Sat, 05 Oct 2024 15:33:14 +0000
+Message-ID: <346689.patch.5968299b9502@nixpkgs.nixlore.dev>
+In-Reply-To: <346689@nixpkgs.nixlore.dev>
+References: <346689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346689/commits/5968299b950220a1493e29040ed3862d6a1d6b51
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -39,37 +41,49 @@ Without the change the eval fails as:
              | ^
             2|   lib,
        Did you mean lib?
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ni/nix-plugin-pijul/package.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346689
-base-commit: 8861008db8474e9dc87dee3caaa259f28a19364a
+diff --git a/pkgs/by-name/ni/nix-plugin-pijul/package.nix b/pkgs/by-name/ni/nix-plugin-pijul/package.nix
+index 52538d48878c..b9b7f62f01ba 100644
+--- a/pkgs/by-name/ni/nix-plugin-pijul/package.nix
++++ b/pkgs/by-name/ni/nix-plugin-pijul/package.nix
+@@ -11,9 +11,11 @@
+   runCommand,
+   pijul,
+   nixVersions,
++  nixOverride ? null,
+   nix-plugin-pijul,
+ }:
+-stdenv.mkDerivation (finalAttrs: {
++let nix = if nixOverride != null then nixOverride else nixVersions.nix_2_18;
++in stdenv.mkDerivation (finalAttrs: {
+   pname = "nix-plugin-pijul";
+   version = "0.1.4";
+ 
+@@ -30,12 +32,12 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     boost
+     howard-hinnant-date
+-    nixVersions.nix_2_18
++    nix
+   ];
+ 
+   passthru.tests = let
+-    localRepoCheck = nix:
+-      runCommand "localRepoCheck-${nix.name}"
++    localRepoCheck = nixOverride:
++      runCommand "localRepoCheck-${nixOverride.name}"
+       {
+         nativeBuildInputs = [
+           pijul
+@@ -56,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+         output=$(
+           nix \
+-            --option plugin-files ${nix-plugin-pijul.override {inherit nix;}}/lib/nix/plugins/pijul.so \
++            --option plugin-files ${nix-plugin-pijul.override {inherit nixOverride;}}/lib/nix/plugins/pijul.so \
+             --extra-experimental-features 'nix-command flakes' \
+             eval --impure --raw --expr "builtins.readFile ((builtins.fetchTree \"pijul+file://$PWD\") + \"/foo\")"
+         )

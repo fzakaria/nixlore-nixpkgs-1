@@ -1,17 +1,17 @@
-From: "eval-exec" <eval-exec@users.noreply.github.com>
+From: "fmarl" <fmarl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.78 -> 0.9.79
-Date: Sat, 05 Oct 2024 16:38:32 +0000
-Message-ID: <346695.r2349776500@nixpkgs.nixlore.dev>
-In-Reply-To: <346695@nixpkgs.nixlore.dev>
-References: <346695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.lsp-bridge: 0-unstable-2024-09-27 -> 0-unstable-2024-10-04
+Date: Sat, 05 Oct 2024 16:43:05 +0000
+Message-ID: <346700.r2349784877@nixpkgs.nixlore.dev>
+In-Reply-To: <346700@nixpkgs.nixlore.dev>
+References: <346700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346695#pullrequestreview-2349776500
-X-GitHub-Login: eval-exec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346700#pullrequestreview-2349784877
+X-GitHub-Login: fmarl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: eval-exec <eval-exec@users.noreply.github.com>
+Reviewed-by: fmarl <fmarl@users.noreply.github.com>

@@ -1,86 +1,98 @@
 From: "Mikut" <mikut@mikut.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python312Packages.requests-unixsocket2: init at 0.4.2
-Date: Sat, 05 Oct 2024 23:11:48 +0000
-Message-ID: <346752.patch.dc2ce3b6522a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python312Packages.azure-iot-device: init at 2.14.0
+Date: Sat, 05 Oct 2024 23:11:49 +0000
+Message-ID: <346752.patch.a4fbdf4c4d03@nixpkgs.nixlore.dev>
 In-Reply-To: <346752@nixpkgs.nixlore.dev>
 References: <346752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346752/commits/dc2ce3b6522ab8944c3295d5e7c87efa046c5c59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346752/commits/a4fbdf4c4d034ff2f742754ac5d914ad98bdcac2
 X-GitHub-Login: Mikutut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-requests-unixsocket2 is a dependency of azure-iot-device Python package
+azure-iot-device is a dependency of azure-iot extension for Azure CLI
 ---
- .../requests-unixsocket2/default.nix          | 46 +++++++++++++++++++
+ .../azure-iot-device/default.nix              | 58 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/requests-unixsocket2/default.nix
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/azure-iot-device/default.nix
 
-diff --git a/pkgs/development/python-modules/requests-unixsocket2/default.nix b/pkgs/development/python-modules/requests-unixsocket2/default.nix
+diff --git a/pkgs/development/python-modules/azure-iot-device/default.nix b/pkgs/development/python-modules/azure-iot-device/default.nix
 new file mode 100644
-index 000000000000..83de0579a020
+index 000000000000..cae7ceb73efc
 --- /dev/null
-+++ b/pkgs/development/python-modules/requests-unixsocket2/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/python-modules/azure-iot-device/default.nix
+@@ -0,0 +1,58 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchPypi,
++  pythonOlder,
 +
-+  pbr,
++  setuptools,
 +
++  urllib3,
++  deprecation,
++  paho-mqtt,
 +  requests,
-+  poetry-core,
-+
-+  pytestCheckHook,
-+  waitress,
++  requests-unixsocket2,
++  janus,
++  pysocks,
++  typing-extensions,
 +}:
-+
 +buildPythonPackage rec {
-+  pname = "requests-unixsocket2";
-+  version = "0.4.2";
++  pname = "azure-iot-device";
++  version = "2.14.0";
 +  pyproject = true;
++
++  disabled = pythonOlder "3.8";
 +
 +  src = fetchPypi {
 +    inherit version;
-+    pname = "requests_unixsocket2";
-+    hash = "sha256-kpxY7MWYHz0SdmHOueyMduDwjTHFLkSrFGKsDc1VtfU=";
++    pname = "azure_iot_device";
++    hash = "sha256-ttSNSTLCQAJXNqzlRMTnG8SaFXasmY6h3neK+CSW/84=";
 +  };
 +
-+  nativeBuildInputs = [ pbr ];
++  nativeBuildInputs = [ setuptools ];
 +
 +  propagatedBuildInputs = [
++    urllib3
++    deprecation
++    paho-mqtt
 +    requests
-+    poetry-core
++    requests-unixsocket2
++    janus
++    pysocks
++    typing-extensions
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    waitress
-+  ];
++  # Module has no tests
++  doCheck = false;
 +
-+  pythonImportsCheck = [ "requests_unixsocket" ];
++  pythonImportsCheck = [
++    "azure.iot.device"
++    "azure.iot.device.aio"
++  ];
 +
 +  meta = with lib; {
-+    description = "Use requests to talk HTTP via a UNIX domain socket";
-+    homepage = "https://gitlab.com/thelabnyc/requests-unixsocket2";
-+    license = licenses.bsd0;
++    description = "Microsoft Azure IoT Device Library for Python";
++    homepage = "https://github.com/Azure/azure-iot-sdk-python";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ mikut ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a99978b2eec4..d64ca82105b8 100644
+index d64ca82105b8..5e7f0b9b5222 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13587,6 +13587,8 @@ self: super: with self; {
+@@ -1157,6 +1157,8 @@ self: super: with self; {
  
-   requests-unixsocket = callPackage ../development/python-modules/requests-unixsocket { };
+   azure-identity = callPackage ../development/python-modules/azure-identity { };
  
-+  requests-unixsocket2 = callPackage ../development/python-modules/requests-unixsocket2 { };
++  azure-iot-device = callPackage ../development/python-modules/azure-iot-device { };
 +
-   requests-wsgi-adapter = callPackage ../development/python-modules/requests-wsgi-adapter { };
+   azure-keyvault = callPackage ../development/python-modules/azure-keyvault { };
  
-   requirements-detector = callPackage ../development/python-modules/requirements-detector { };
+   azure-keyvault-administration = callPackage ../development/python-modules/azure-keyvault-administration { };

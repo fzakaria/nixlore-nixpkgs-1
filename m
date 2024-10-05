@@ -1,15 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildFHSEnvBubblewrap: extraPreBwrapCmds after variable initialisation
-Date: Sat, 05 Oct 2024 01:25:49 +0000
-Message-ID: <344404.merged.1728091549@nixpkgs.nixlore.dev>
-In-Reply-To: <344404@nixpkgs.nixlore.dev>
-References: <344404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim: make the derivation more composable
+Date: Sat, 05 Oct 2024 03:44:44 +0000
+Message-ID: <344541.rc1788502235@nixpkgs.nixlore.dev>
+In-Reply-To: <344541.patch.2b42c16efb3f@nixpkgs.nixlore.dev>
+References: <344541@nixpkgs.nixlore.dev> <344541.patch.2b42c16efb3f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344404
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344541#discussion_r1788502235
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05fef7752c71a8582ce2352e10e8b6e1e1c47182.
+> diff --git a/pkgs/applications/editors/neovim/utils.nix b/pkgs/applications/editors/neovim/utils.nix
+> @@ -13,46 +13,11 @@
+> [...]
+> -  makeNeovimConfig =
+> -    { withPython3 ? true
+> -    /* the function you would have passed to python3.withPackages */
+> -    , extraPython3Packages ? (_: [ ])
+> -    , withNodeJs ? false
+> -    , withRuby ? true
+> -    /* the function you would have passed to lua.withPackages */
+> -    , extraLuaPackages ? (_: [ ])
+
+What's the new expected way of handling adding extraLuaPackages to a config? I didn't see this argument moved to the wrapper like extraPython3Packages was.

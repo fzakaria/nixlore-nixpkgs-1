@@ -1,15 +1,15 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: cmake Error as BuildInputs
-Date: Sat, 05 Oct 2024 13:22:35 +0000
-Message-ID: <344336.closed.1728134555@nixpkgs.nixlore.dev>
-In-Reply-To: <344336@nixpkgs.nixlore.dev>
-References: <344336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.manifold3d: init at 2.5.1
+Date: Sat, 05 Oct 2024 18:21:57 +0000
+Message-ID: <344375.merged.1728152517@nixpkgs.nixlore.dev>
+In-Reply-To: <344375@nixpkgs.nixlore.dev>
+References: <344375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344336
-X-GitHub-Login: zimward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344375
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 57d7c72fcc98af7ef3bbc548ea3524e73b4cc7b8.

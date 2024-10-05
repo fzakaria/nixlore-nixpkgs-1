@@ -1,53 +1,47 @@
 From: "Shawn8901" <shawn8901@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] stalwart-mail: 0.10.2 -> 0.10.3
-Date: Sat, 05 Oct 2024 21:09:25 +0000
-Message-ID: <346737.patch.171b6c26f9e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] stalwart-mail.webadmin: 0.1.15 -> 0.1.17
+Date: Sat, 05 Oct 2024 21:09:26 +0000
+Message-ID: <346737.patch.8fda6add4802@nixpkgs.nixlore.dev>
 In-Reply-To: <346737@nixpkgs.nixlore.dev>
 References: <346737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346737/commits/171b6c26f9e817a716b72f8532ce99efdda0dd5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346737/commits/8fda6add4802da7d8223d23454d1435287159dde
 X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/st/stalwart-mail/package.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/by-name/st/stalwart-mail/webadmin.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/st/stalwart-mail/package.nix b/pkgs/by-name/st/stalwart-mail/package.nix
-index e77b69093b94..5c7fec29e037 100644
---- a/pkgs/by-name/st/stalwart-mail/package.nix
-+++ b/pkgs/by-name/st/stalwart-mail/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
--  fetchpatch,
-   pkg-config,
-   protobuf,
-   bzip2,
-@@ -26,7 +25,7 @@ let
-   # See upstream issue for rocksdb 9.X support
-   # https://github.com/stalwartlabs/mail-server/issues/407
-   rocksdb = rocksdb_8_11;
--  version = "0.10.2";
-+  version = "0.10.3";
- in
- rustPlatform.buildRustPackage {
-   pname = "stalwart-mail";
-@@ -36,11 +35,11 @@ rustPlatform.buildRustPackage {
+diff --git a/pkgs/by-name/st/stalwart-mail/webadmin.nix b/pkgs/by-name/st/stalwart-mail/webadmin.nix
+index 645af460f681..0dfa42cf5561 100644
+--- a/pkgs/by-name/st/stalwart-mail/webadmin.nix
++++ b/pkgs/by-name/st/stalwart-mail/webadmin.nix
+@@ -15,13 +15,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "webadmin";
+-  version = "0.1.15";
++  version = "0.1.17";
+ 
+   src = fetchFromGitHub {
      owner = "stalwartlabs";
-     repo = "mail-server";
+     repo = "webadmin";
      rev = "refs/tags/v${version}";
--    hash = "sha256-wH26uwaYzfqiamiJ/oosVEiTfCOItwVGbHdRh6Ykpgk=";
-+    hash = "sha256-xpNSMZWWiFU6OOooAD7ENzOggqYHdU88baPsXnovpXU=";
-     fetchSubmodules = true;
+-    hash = "sha256-YglpdxZT5CyFLla6uXTKPtq9EbA9SEQacyR9KNToYT0=";
++    hash = "sha256-kMfdCb2dwoVd9G1uZw2wcfaAAPt6obFfWQbbXG/MDB4=";
    };
  
--  cargoHash = "sha256-1AFDyZpkcvFzWBczMAPfajmhBmVl4ou4JdKnrK2KlQI=";
-+  cargoHash = "sha256-qiKfHrxQ4TSSomDLlPJ2+GOEri/ZuMCvUNdxRVoplgg=";
+   npmDeps = fetchNpmDeps {
+@@ -30,7 +30,7 @@ rustPlatform.buildRustPackage rec {
+     hash = "sha256-na1HEueX8w7kuDp8LEtJ0nD1Yv39cyk6sEMpS1zix2s=";
+   };
  
-   nativeBuildInputs = [
-     pkg-config
+-  cargoHash = "sha256-piZ+oLL8FqS8Ishi7byYfdedkszreGuxI56pTLcYXn4=";
++  cargoHash = "sha256-0Urr0MsmenFqg25lZAzg7LgJ/NkZHINoOWtPad7G6GE=";
+ 
+   postPatch = ''
+     # Using local tailwindcss for compilation

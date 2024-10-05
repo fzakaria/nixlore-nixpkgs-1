@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] angular-language-server: init at 18.2.0
-Date: Sat, 05 Oct 2024 15:56:11 +0000
-Message-ID: <343326.rc1788637667@nixpkgs.nixlore.dev>
-In-Reply-To: <343326.rc1788384664@nixpkgs.nixlore.dev>
-References: <343326@nixpkgs.nixlore.dev> <343326.rc1788384664@nixpkgs.nixlore.dev>
+Date: Sat, 05 Oct 2024 17:41:03 +0000
+Message-ID: <343326.rc1788651988@nixpkgs.nixlore.dev>
+In-Reply-To: <343326.patch.c8f25c60d8f5@nixpkgs.nixlore.dev>
+References: <343326@nixpkgs.nixlore.dev> <343326.patch.c8f25c60d8f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343326#discussion_r1788637667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343326#discussion_r1788651988
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,6 +22,8 @@ Content-Transfer-Encoding: 8bit
 > +  '';
 > +
 > +  meta = {
-> +    description = "lsp for angular completions, AOT diagnostic, quick info and go to definitions";
+> +    description = "Lsp for angular completions, AOT diagnostic, quick info and go to definitions";
 
-Yes
+```suggestion
+    description = "LSP for angular completions, AOT diagnostic, quick info and go to definitions";
+```

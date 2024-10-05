@@ -1,39 +1,45 @@
-From: "SharzyL" <me@sharzy.in>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mathematica: fix incorrect matchesDoc with #343491
-Date: Sat, 05 Oct 2024 16:18:47 +0000
-Message-ID: <346696.patch.931d7f929d70@nixpkgs.nixlore.dev>
-In-Reply-To: <346696@nixpkgs.nixlore.dev>
-References: <346696@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-cliff: Add man page and shell completion
+Date: Sat, 05 Oct 2024 16:23:26 +0000
+Message-ID: <346697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346696/commits/931d7f929d700819e4f9e61a2931355768eefdc7
-X-GitHub-Login: SharzyL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346697
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With mathematica 14 came into nixpkgs with #343491, there are two types
-of file names of local-doc installer, "Wolfram_*_LIN_Bndl.sh" and
-"Mathematica_*_BNDL_LINUX.sh". However, the modified matchesDoc
-implementation failed to match the later type, causing evaluation
-errors.
----
- pkgs/applications/science/math/mathematica/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+## Things done
 
-diff --git a/pkgs/applications/science/math/mathematica/default.nix b/pkgs/applications/science/math/mathematica/default.nix
-index 9d0a308f4435..617fd46b050e 100644
---- a/pkgs/applications/science/math/mathematica/default.nix
-+++ b/pkgs/applications/science/math/mathematica/default.nix
-@@ -51,10 +51,7 @@ let versions = callPackage ./versions.nix { };
-           sublist = l: lib.sublist 0 n l;
-       in lib.compareLists lib.compare (sublist as) (sublist bs) == 0;
- 
--    matchesDoc = v:
--      builtins.match (if webdoc
--                      then ".*[0-9]_LIN(UX)?.sh"
--                      else ".*_B[Nn][Dd][Ll].sh") v.src.name != null;
-+    matchesDoc = v: (builtins.match ".*[0-9]_LIN(UX)?.sh" v.src.name != null) == webdoc;
- 
- in
- 
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/346697
+base-commit: 4b616a8ecce7aaceea5360f9724065c182dc016f

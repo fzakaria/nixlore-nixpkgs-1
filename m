@@ -1,17 +1,19 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanata: add missing darwin dependencies
-Date: Fri, 04 Oct 2024 23:59:22 +0000
-Message-ID: <334243.c2394800973@nixpkgs.nixlore.dev>
-In-Reply-To: <334243@nixpkgs.nixlore.dev>
-References: <334243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fprintd: disable flaky test
+Date: Sat, 05 Oct 2024 18:09:01 +0000
+Message-ID: <334172.r2349935569@nixpkgs.nixlore.dev>
+In-Reply-To: <334172@nixpkgs.nixlore.dev>
+References: <334172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334243#issuecomment-2394800973
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334172#pullrequestreview-2349935569
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am running into some issues with the complete rebuild with #346043 that I need to diagnose.
+Approved.
 
-If they look related to the change, I’d be interest in knowing about them, so I can fix them. I tried to build quite a number of different packages and language ecosystems, but there’s a practical limit to how much I can build and test on my laptop.
+The fprintd package broke again on Hydra due to this test. Let's just disable it for now.
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

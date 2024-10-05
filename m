@@ -1,47 +1,31 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/81] haskellPackages.gi-gdk_4: 4.0.8 -> 4.0.9
-Date: Sat, 05 Oct 2024 19:50:08 +0000
-Message-ID: <346720.patch.15ef6b0b306d@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/81] haskell.packages.ghc910.extensions: 0.1.0.2 -> 0.1.0.3
+Date: Sat, 05 Oct 2024 19:50:09 +0000
+Message-ID: <346720.patch.c3322f4af0e5@nixpkgs.nixlore.dev>
 In-Reply-To: <346720@nixpkgs.nixlore.dev>
 References: <346720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346720/commits/15ef6b0b306de8095452159a409573295d5cbd0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346720/commits/c3322f4af0e5e6a37acd8a0c70d18c7f5db6164a
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++--
- pkgs/development/haskell-modules/configuration-nix.nix    | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index ac803a879211..5631892f2d9f 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2248,8 +2248,8 @@ self: super: {
-   gi-gtk_4_0_9 = doDistribute (super.gi-gtk_4_0_9.override {
-     gi-gdk = self.gi-gdk_4;
-   });
--  gi-gdk_4 = self.gi-gdk_4_0_8;
--  gi-gdk_4_0_8 = doDistribute super.gi-gdk_4_0_8;
-+  gi-gdk_4 = self.gi-gdk_4_0_9;
-+  gi-gdk_4_0_9 = doDistribute super.gi-gdk_4_0_9;
-   # GSK is only used for GTK 4.
-   gi-gsk = super.gi-gsk.override {
-     gi-gdk = self.gi-gdk_4;
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 56e82bc5c8ea..c9ac05baa9ef 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -1384,7 +1384,7 @@ self: super: builtins.intersectAttrs super {
-       gi-javascriptcore
-       gi-webkit2webextension
-       gi-gtk_4_0_9
--      gi-gdk_4_0_8
-+      gi-gdk_4_0_9
-       gi-gsk
-       gi-adwaita
-       sdl2-ttf
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
+index 972cbc4c7e03..f9e003723e9d 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
+@@ -64,7 +64,7 @@ self: super: {
+   apply-refact = doDistribute self.apply-refact_0_14_0_0;
+   attoparsec-aeson = doDistribute self.attoparsec-aeson_2_2_2_0;
+   auto-update = super.auto-update_0_2_1;
+-  extensions = doDistribute self.extensions_0_1_0_2;
++  extensions = doDistribute self.extensions_0_1_0_3;
+   fourmolu = doDistribute self.fourmolu_0_16_2_0;
+   hashable = doDistribute self.hashable_1_4_7_0;
+   integer-conversion = doDistribute self.integer-conversion_0_1_1;

@@ -1,15 +1,15 @@
-From: "aksiksi" <aksiksi@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] compose2nix: 0.2.3 -> 0.3.0
-Date: Sat, 05 Oct 2024 04:11:53 +0000
-Message-ID: <346559.c2394916331@nixpkgs.nixlore.dev>
+Date: Sat, 05 Oct 2024 04:12:02 +0000
+Message-ID: <346559.c2394916385@nixpkgs.nixlore.dev>
 In-Reply-To: <346559@nixpkgs.nixlore.dev>
 References: <346559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346559#issuecomment-2394916331
-X-GitHub-Login: aksiksi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346559#issuecomment-2394916385
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@aksiksi merge not permitted:

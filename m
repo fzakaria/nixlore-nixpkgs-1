@@ -1,19 +1,16 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] {staruml, figma-linux, infracost, obsidian, scaleway-cli, netbeans}: migrate to by-name
-Date: Sat, 05 Oct 2024 04:24:00 +0000
-Message-ID: <332171.r2349484124@nixpkgs.nixlore.dev>
-In-Reply-To: <332171@nixpkgs.nixlore.dev>
-References: <332171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcsclite: 2.2.3 -> 2.3.0
+Date: Sat, 05 Oct 2024 19:28:20 +0000
+Message-ID: <332452.c2395166327@nixpkgs.nixlore.dev>
+In-Reply-To: <332452@nixpkgs.nixlore.dev>
+References: <332452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332171#pullrequestreview-2349484124
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332452#issuecomment-2395166327
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Lgtm, with a minor note that is probably out-of-scope here.
-
-Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>
+* Rebased pcsclite against staging branch (CI checks were failing)
+* Build and test pcsclite OK (tested with branch rebased against master locally, because my computer is not powerful enough to rebuild 500+ packages) on x86_64-linux and aarch64-darwin

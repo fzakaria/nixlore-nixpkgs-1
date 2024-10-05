@@ -1,49 +1,97 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.google-reauth: drop
-Date: Sat, 05 Oct 2024 01:21:06 +0000
-Message-ID: <346557@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.google-reauth: drop
+Date: Sat, 05 Oct 2024 01:21:07 +0000
+Message-ID: <346557.patch.a6aabfd8073e@nixpkgs.nixlore.dev>
+In-Reply-To: <346557@nixpkgs.nixlore.dev>
+References: <346557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346557/commits/a6aabfd8073ec60d8c6a76e2aa7919f31f88c17f
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The [upstream repository](https://github.com/Google/google-reauth-python) has been archived for more than a year
-
-Part of #346385
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/google-reauth/default.nix  | 45 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 47 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/google-reauth/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346557
-base-commit: e385a8531ab3b2ba8047dfffbf307a463c65545b
+diff --git a/pkgs/development/python-modules/google-reauth/default.nix b/pkgs/development/python-modules/google-reauth/default.nix
+deleted file mode 100644
+index 854fee050697..000000000000
+--- a/pkgs/development/python-modules/google-reauth/default.nix
++++ /dev/null
+@@ -1,45 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  mock,
+-  oauth2client,
+-  pytestCheckHook,
+-  pythonOlder,
+-  pyu2f,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "google-reauth";
+-  version = "0.1.1";
+-  format = "setuptools";
+-
+-  disabled = pythonOlder "3.7";
+-
+-  src = fetchFromGitHub {
+-    owner = "Google";
+-    repo = "google-reauth-python";
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-J7GVh+iY+69rFzf4hN/KLFZMZ1/S3CL5TZ7SsP5Oy3g=";
+-  };
+-
+-  propagatedBuildInputs = [
+-    oauth2client
+-    pyu2f
+-  ];
+-
+-  nativeCheckInputs = [
+-    mock
+-    pytestCheckHook
+-  ];
+-
+-  pythonImportsCheck = [ "google_reauth" ];
+-
+-  meta = with lib; {
+-    description = "Auth plugin allowing use the use of OAuth 2.0 credentials for Google Cloud Storage";
+-    homepage = "https://github.com/Google/google-reauth-python";
+-    changelog = "https://github.com/google/google-reauth-python/releases/tag/${version}";
+-    license = with licenses; [ asl20 ];
+-    maintainers = with maintainers; [ fab ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 9ee37c81127a..69454f74151d 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -232,6 +232,7 @@ mapAliases ({
+   glances = throw "glances has moved to pkgs.glances"; # added 2020-20-28
+   glasgow = throw "glasgow has been promoted to a top-level attribute name: `pkgs.glasgow`"; # added 2023-02-05
+   globre = throw "globre was removed, because it was disabled on all python version since 3.7 and last updated in 2020."; # added 2024-05-13
++  google-reauth = throw "google-reauth has been removed because the upstream repository was archived in 2023"; # Added 2024-10-04
+   google_api_python_client = google-api-python-client; # added 2021-03-19
+   googleapis_common_protos = googleapis-common-protos; # added 2021-03-19
+   google-apitools = throw "google-apitools was removed because it is deprecated and unsupported by upstream"; # added 2023-02-25
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 78749813f9fe..9630a526a506 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5278,8 +5278,6 @@ self: super: with self; {
+ 
+   google-re2 = callPackage ../development/python-modules/google-re2 { };
+ 
+-  google-reauth = callPackage ../development/python-modules/google-reauth { };
+-
+   google-resumable-media = callPackage ../development/python-modules/google-resumable-media { };
+ 
+   google-search-results = callPackage ../development/python-modules/google-search-results { };

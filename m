@@ -1,12 +1,12 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Alternate more flexible code owners mechanism, soon to avoid mass pings
-Date: Fri, 04 Oct 2024 23:04:59 +0000
-Message-ID: <336261.rc1788402528@nixpkgs.nixlore.dev>
+Date: Sat, 05 Oct 2024 00:13:23 +0000
+Message-ID: <336261.rc1788423549@nixpkgs.nixlore.dev>
 In-Reply-To: <336261.rc1788209303@nixpkgs.nixlore.dev>
 References: <336261@nixpkgs.nixlore.dev> <336261.rc1788209303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336261#discussion_r1788402528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336261#discussion_r1788423549
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        exit 1
 > +    fi
 
-(leaving this unresolved until I implement this)
+Done and tested! https://github.com/Infinisil-s-Test-Organization/nixpkgs/pull/21

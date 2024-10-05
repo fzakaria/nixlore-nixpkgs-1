@@ -1,17 +1,17 @@
-From: "Comamoca" <Comamoca@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: nak
-Date: Sat, 05 Oct 2024 13:32:42 +0000
-Message-ID: <346668.c2395060136@nixpkgs.nixlore.dev>
-In-Reply-To: <346668@nixpkgs.nixlore.dev>
-References: <346668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nu_scripts: 0-unstable-2024-09-26 -> 0-unstable-2024-10-03
+Date: Sat, 05 Oct 2024 13:32:50 +0000
+Message-ID: <346644.r2349583319@nixpkgs.nixlore.dev>
+In-Reply-To: <346644@nixpkgs.nixlore.dev>
+References: <346644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346668#issuecomment-2395060136
-X-GitHub-Login: Comamoca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346644#pullrequestreview-2349583319
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The flake I wrote is here.
+Approved.
 
-https://github.com/comamoca/flake-nak
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

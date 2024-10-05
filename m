@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "elohmeier" <elohmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_draft:_make_pdm_build_on_mac_by_adding_the_pyth?= =?utf-8?q?on_package_'first'_as_a_build=E2=80=A6?=
-Date: Mon, 30 Sep 2024 13:52:28 +0000
-Message-ID: <268692.closed.1727704348@nixpkgs.nixlore.dev>
-In-Reply-To: <268692@nixpkgs.nixlore.dev>
-References: <268692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.llama-cpp-python: init at 0.2.18
+Date: Sat, 05 Oct 2024 10:38:22 +0000
+Message-ID: <268712.c2395013433@nixpkgs.nixlore.dev>
+In-Reply-To: <268712@nixpkgs.nixlore.dev>
+References: <268712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268692
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268712#issuecomment-2395013433
+X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Unfortunately I have no use for that package right now. Maybe someone else can pick this up.

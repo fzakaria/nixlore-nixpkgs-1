@@ -1,42 +1,40 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "stephen-huan" <stephen-huan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] telegram-desktop: 5.6.0 -> 5.6.1
-Date: Sat, 05 Oct 2024 19:07:21 +0000
-Message-ID: <346716.patch.11a3269c6a74@nixpkgs.nixlore.dev>
-In-Reply-To: <346716@nixpkgs.nixlore.dev>
-References: <346716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] fcitx5-mozc: 2.26.4220.102 -> 2.30.5544.102
+Date: Sat, 05 Oct 2024 19:08:07 +0000
+Message-ID: <346680.r2350062755@nixpkgs.nixlore.dev>
+In-Reply-To: <346680@nixpkgs.nixlore.dev>
+References: <346680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346716/commits/11a3269c6a74a59fa15ec8a2095b96f78174678c
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346680#pullrequestreview-2350062755
+X-GitHub-Login: stephen-huan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/telegramdesktop/tdesktop/compare/v5.6.0...v5.6.1
+Thanks for your work on this PR over more than a year (!)! I don't know bazel and fcitx that much so I'll just comment on the ibus integration. The integration here is tight and exactly what I imagined when I made my comments.
 
-Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v5.6.1
----
- .../instant-messengers/telegram/telegram-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The old PR https://github.com/NixOS/nixpkgs/pull/251706 packaged google/mozc with the [`bazelTargets`](https://github.com/NixOS/nixpkgs/pull/251706/files#diff-9ea6da0925d58341e683a6b87b31ec82026b4aba5f1224112276577c09bda327R147-R150)
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-index b5fc1558802b..88bd1f97cbb1 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-@@ -63,14 +63,14 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "telegram-desktop";
--  version = "5.6.0";
-+  version = "5.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "telegramdesktop";
-     repo = "tdesktop";
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-whhVe8n3CM2Z6xIDo5SEM2rEP9TTYrco2SizJeKEXGs=";
-+    hash = "sha256-MMXaNJ9uadThBghOObt4KNP73Wd2rCnJJXSHkwEKFxw=";
-   };
- 
-   patches = [
+```nix
+bazelTargets = [
+  "server:mozc_server"
+  "gui/tool:mozc_tool"
+];
+``` 
+
+I proposed in https://github.com/NixOS/nixpkgs/pull/251706#issuecomment-2089956126 to remove this in favor of re-using `ibus-engines.mozc`.
+
+> It seems possible to expose one `mozc` derivation packaging google/mozc and use this for both `ibus-engines.mozc` and `fcitx5-mozc` to prevent redundancy and simplify maintenance.
+
+but was shot down by @mikunimaru in https://github.com/NixOS/nixpkgs/pull/251706#issuecomment-2089583952 and https://github.com/NixOS/nixpkgs/pull/251706#issuecomment-2090195680.
+
+Also you mentioned in https://github.com/NixOS/nixpkgs/pull/251706#issuecomment-2119155279
+
+> As for the ibus stuff, I'm not really sure since I never used it. But theoretically it should be possible to share the mozc package between it, by making the right overrides to the `bazelTargets`.
+
+That seems to have happened in this PR, now that mozc is no longer being re-packaged (the first two commits rename ibus-mozc to mozc and expose mozc-ut at the top level). But the `bazelTargets` of current mozc is different than the mozc packaged in the old PR.
+
+https://github.com/NixOS/nixpkgs/blob/bc947f541ae55e999ffdb4013441347d83b00feb/pkgs/by-name/mo/mozc/package.nix#L63
+
+What changed in the derivation to not require overriding `bazelTargets`? And what do you think about @mikunimaru's comments about the re-use?

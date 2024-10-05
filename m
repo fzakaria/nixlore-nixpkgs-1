@@ -1,29 +1,17 @@
 From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mongodb: mongodb-5_0 -> mongodb-7_0; mongodb-5_0: drop; unifi: unifi7 -> unifi8; unifi{7,-video}: drop
-Date: Sat, 05 Oct 2024 19:33:20 +0000
-Message-ID: <345625.rc1788681905@nixpkgs.nixlore.dev>
-In-Reply-To: <345625.rc1788675138@nixpkgs.nixlore.dev>
-References: <345625@nixpkgs.nixlore.dev> <345625.rc1788675138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: 2.17.56 -> 2.17.64
+Date: Sat, 05 Oct 2024 19:43:15 +0000
+Message-ID: <346014.r2350124117@nixpkgs.nixlore.dev>
+In-Reply-To: <346014@nixpkgs.nixlore.dev>
+References: <346014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345625#discussion_r1788681905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346014#pullrequestreview-2350124117
 X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/unifi.nix b/nixos/modules/services/networking/unifi.nix
-> @@ -27,24 +27,19 @@ in
-> [...]
->      services.unifi.mongodbPackage = lib.mkPackageOption pkgs "mongodb" {
-> -      default = "mongodb-5_0";
-> -      extraDescription = ''
-> -        ::: {.note}
-> -        unifi7 officially only supports mongodb up until 4.4 but works with 5.0.
-> -        :::
-> -      '';
-> +      default = "mongodb-7_0";
+Approved.
 
-UniFi upgrades are generally fairly smooth in my experience for what it's worth; from 7 -> 8 was just change `unifiPackage` and switch. 
-
-For MongoDB, it might be worth including the MongoDB upgrade path link and a note that stepping through intermediate versions may be required as part of the error message?
+Reviewed-by: devusb <devusb@users.noreply.github.com>

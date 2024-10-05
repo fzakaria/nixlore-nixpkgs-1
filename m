@@ -1,33 +1,91 @@
-From: "Steven Keuchel" <steven.keuchel@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] alsa-firmware: fix riscv64-linux build
-Date: Sat, 05 Oct 2024 20:10:40 +0000
-Message-ID: <346723.patch.9d12f6d9896e@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] python312Packages.onnx: clean up dependencies
+Date: Sat, 05 Oct 2024 20:10:41 +0000
+Message-ID: <346723.patch.8adf1b68318a@nixpkgs.nixlore.dev>
 In-Reply-To: <346723@nixpkgs.nixlore.dev>
 References: <346723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346723/commits/9d12f6d9896ec07a3084188f68cb68b7d79f2985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346723/commits/8adf1b68318a8a8bf24116a83b8a93eaba009814
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/al/alsa-firmware/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../python-modules/onnx/default.nix           | 24 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/al/alsa-firmware/package.nix b/pkgs/by-name/al/alsa-firmware/package.nix
-index 8f6316667928..2bf35a11a63c 100644
---- a/pkgs/by-name/al/alsa-firmware/package.nix
-+++ b/pkgs/by-name/al/alsa-firmware/package.nix
-@@ -29,7 +29,9 @@ stdenv.mkDerivation rec {
-   configureFlags = [ "--with-hotplug-dir=$(out)/lib/firmware" ];
+diff --git a/pkgs/development/python-modules/onnx/default.nix b/pkgs/development/python-modules/onnx/default.nix
+index f8bdd75368a1..a79342af3428 100644
+--- a/pkgs/development/python-modules/onnx/default.nix
++++ b/pkgs/development/python-modules/onnx/default.nix
+@@ -18,6 +18,7 @@
+   google-re2,
+   pillow,
+   protobuf,
++  setuptools,
+ }:
  
-   depsBuildBuild = lib.optional (
--    stdenv.buildPlatform != stdenv.hostPlatform || stdenv.hostPlatform.isAarch64
-+    stdenv.buildPlatform != stdenv.hostPlatform
-+    || stdenv.hostPlatform.isAarch64
-+    || stdenv.hostPlatform.isRiscV64
-   ) buildPackages.stdenv.cc;
+ let
+@@ -26,45 +27,52 @@ in
+ buildPythonPackage rec {
+   pname = "onnx";
+   version = "1.16.2";
+-  format = "setuptools";
++  pyproject = true;
  
-   dontStrip = true;
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+-    owner = pname;
+-    repo = pname;
++    owner = "onnx";
++    repo = "onnx";
+     rev = "refs/tags/v${version}";
+     hash = "sha256-JmxnsHRrzj2QzPz3Yndw0MmgZJ8MDYxHjuQ7PQkQsDg=";
+   };
+ 
+   build-system = [
+     cmake
+-    pybind11
++    protobuf
++    setuptools
++  ];
++
++  nativeBuildInputs = [
++    protobuf_21 # for protoc
+   ];
+ 
+   buildInputs = [
+     abseil-cpp
+-    protobuf
+-    google-re2
++    protobuf_21
+     gtestStatic
+-    pillow
++    pybind11
+   ];
+ 
+   dependencies = [
+-    protobuf_21
+     protobuf
+     numpy
+     typing-extensions
+   ];
+ 
+   nativeCheckInputs = [
++    google-re2
+     nbval
+     parameterized
++    pillow
+     pytestCheckHook
+     tabulate
+   ];
+ 
+   postPatch = ''
++    rm -r third_party
++
+     chmod +x tools/protoc-gen-mypy.sh.in
+     patchShebangs tools/protoc-gen-mypy.sh.in
+ 

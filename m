@@ -1,61 +1,49 @@
-From: "Josh Heinrichs" <josh.heinrichs@shopify.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git: move credential helpers to exec path
-Date: Sat, 05 Oct 2024 01:06:38 +0000
-Message-ID: <346556.patch.2a203c08f1bb@nixpkgs.nixlore.dev>
-In-Reply-To: <346556@nixpkgs.nixlore.dev>
-References: <346556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.google-reauth: drop
+Date: Sat, 05 Oct 2024 01:21:06 +0000
+Message-ID: <346557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346556/commits/2a203c08f1bb40629d8abf2253958aea45b6eeb3
-X-GitHub-Login: joshheinrichs-shopify
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346557
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If git-credential-osxkeychain isn't on your PATH, git will fail to find
-it. Moving it to git's exec path[1] allows it to be located more
-reliably. In other distributions such as Fedora[2] and Homebrew[3],
-credential helpers are not added to the user's PATH unless they are
-supplied by another package (e.g. git-credential-gcloud).
+The [upstream repository](https://github.com/Google/google-reauth-python) has been archived for more than a year
 
-If there are concerns that people may be relying on referencing these
-binaries directly we can add symlinks in bin for backwards
-compatibility, but that's unlikely and easy to address.
+Part of #346385
 
-[1]: https://git-scm.com/docs/git/2.46.0#Documentation/git.txt---exec-pathltpathgt
-[2]: https://src.fedoraproject.org/rpms/git/blob/rawhide/f/git.spec#_651
-[3]: https://github.com/Homebrew/homebrew-core/blob/12120ff79ce009489b958d8271af686d74403859/Formula/g/git.rb#L112
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/version-management/git/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/version-management/git/default.nix b/pkgs/applications/version-management/git/default.nix
-index 3c87a6d8e5df..d7da5907c786 100644
---- a/pkgs/applications/version-management/git/default.nix
-+++ b/pkgs/applications/version-management/git/default.nix
-@@ -157,12 +157,12 @@ stdenv.mkDerivation (finalAttrs: {
-   installFlags = [ "NO_INSTALL_HARDLINKS=1" ];
- 
-   preInstall = (lib.optionalString osxkeychainSupport ''
--    mkdir -p $out/bin
--    ln -s $out/share/git/contrib/credential/osxkeychain/git-credential-osxkeychain $out/bin/
-+    mkdir -p $out/libexec/git-core
-+    ln -s $out/share/git/contrib/credential/osxkeychain/git-credential-osxkeychain $out/libexec/git-core/
-     rm -f $PWD/contrib/credential/osxkeychain/git-credential-osxkeychain.o
-   '') + (lib.optionalString withLibsecret ''
--    mkdir -p $out/bin
--    ln -s $out/share/git/contrib/credential/libsecret/git-credential-libsecret $out/bin/
-+    mkdir -p $out/libexec/git-core
-+    ln -s $out/share/git/contrib/credential/libsecret/git-credential-libsecret $out/libexec/git-core/
-     rm -f $PWD/contrib/credential/libsecret/git-credential-libsecret.o
-   '');
- 
-@@ -221,7 +221,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ln -s $out/share/git/contrib/git-jump/git-jump $out/bin/git-jump
-     '' + lib.optionalString perlSupport ''
-       # wrap perl commands
--      makeWrapper "$out/share/git/contrib/credential/netrc/git-credential-netrc.perl" $out/bin/git-credential-netrc \
-+      makeWrapper "$out/share/git/contrib/credential/netrc/git-credential-netrc.perl" $out/libexec/git-core/git-credential-netrc \
-                   --set PERL5LIB   "$out/${perlPackages.perl.libPrefix}:${perlPackages.makePerlPath perlLibs}"
-       wrapProgram $out/libexec/git-core/git-cvsimport \
-                   --set GITPERLLIB "$out/${perlPackages.perl.libPrefix}:${perlPackages.makePerlPath perlLibs}"
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/346557
+base-commit: e385a8531ab3b2ba8047dfffbf307a463c65545b

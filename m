@@ -1,67 +1,40 @@
-From: "Bryan Richter" <b@chreekat.net>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] nixos/github-runners: make enable functional
-Date: Sat, 05 Oct 2024 20:10:25 +0000
-Message-ID: <346723.patch.588b1f8df600@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] gnome-graphs: 1.8.1 -> 1.8.2
+Date: Sat, 05 Oct 2024 20:10:26 +0000
+Message-ID: <346723.patch.0e6dfaf02482@nixpkgs.nixlore.dev>
 In-Reply-To: <346723@nixpkgs.nixlore.dev>
 References: <346723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346723/commits/588b1f8df600318b425200e3adf93c4d4fc15215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346723/commits/0e6dfaf02482c9c2a4a9ecff31c3fa7c5bbdc606
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #305304
 ---
- .../continuous-integration/github-runner/service.nix      | 6 ++++--
- nixos/tests/github-runner.nix                             | 8 ++++++++
- 2 files changed, 12 insertions(+), 2 deletions(-)
+ pkgs/by-name/gn/gnome-graphs/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/continuous-integration/github-runner/service.nix b/nixos/modules/services/continuous-integration/github-runner/service.nix
-index 4b1fc230c2d3..ab2ebb7a498d 100644
---- a/nixos/modules/services/continuous-integration/github-runner/service.nix
-+++ b/nixos/modules/services/continuous-integration/github-runner/service.nix
-@@ -19,7 +19,9 @@ with lib;
-     ])
-   );
+diff --git a/pkgs/by-name/gn/gnome-graphs/package.nix b/pkgs/by-name/gn/gnome-graphs/package.nix
+index 46f9de8f34ca..3a635d515d79 100644
+--- a/pkgs/by-name/gn/gnome-graphs/package.nix
++++ b/pkgs/by-name/gn/gnome-graphs/package.nix
+@@ -17,7 +17,7 @@
  
--  config.systemd.services = flip mapAttrs' config.services.github-runners (name: cfg:
-+  config.systemd.services =
-+  let enabledRunners = filterAttrs (_: cfg: cfg.enable) config.services.github-runners;
-+  in (flip mapAttrs' enabledRunners (name: cfg:
-     let
-       svcName = "github-runner-${name}";
-       systemdDir = "github-runner/${name}";
-@@ -296,5 +298,5 @@ with lib;
-         cfg.serviceOverrides
-       ];
-     }
--  );
-+  ));
- }
-diff --git a/nixos/tests/github-runner.nix b/nixos/tests/github-runner.nix
-index 033365d6925c..f3e4b70fa5d3 100644
---- a/nixos/tests/github-runner.nix
-+++ b/nixos/tests/github-runner.nix
-@@ -11,6 +11,12 @@ import ./make-test-python.nix ({ pkgs, ... }:
-       tokenFile = builtins.toFile "github-runner.token" "not-so-secret";
-     };
+ python3Packages.buildPythonApplication rec {
+   pname = "gnome-graphs";
+-  version = "1.8.1";
++  version = "1.8.2";
+   pyproject = false;
  
-+    services.github-runners.test-disabled = {
-+      enable = false;
-+      url = "https://github.com/yaxitech";
-+      tokenFile = builtins.toFile "github-runner.token" "not-so-secret";
-+    };
-+
-     systemd.services.dummy-github-com = {
-       wantedBy = [ "multi-user.target" ];
-       before = [ "github-runner-test.service" ];
-@@ -33,5 +39,7 @@ import ./make-test-python.nix ({ pkgs, ... }:
-     assert "Self-hosted runner registration" in out, "did not read runner registration header"
+   src = fetchFromGitLab {
+@@ -25,7 +25,7 @@ python3Packages.buildPythonApplication rec {
+     owner = "World";
+     repo = "Graphs";
+     rev = "v${version}";
+-    hash = "sha256-ae6lyyr3vvENyn1kKc8Va4I++7B0rdURwjEpA9klLGg=";
++    hash = "sha256-juKo4pFAjowGaykHkByfA9kEJ68z1ttGhA0OsfHt/XM=";
+   };
  
-     machine.wait_until_succeeds("test -f /tmp/registration-connect")
-+
-+    machine.fail("systemctl list-unit-files | grep test-disabled")
-   '';
- })
+   nativeBuildInputs = [

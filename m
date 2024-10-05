@@ -1,17 +1,15 @@
-From: "qussaif10" <qussaif10@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bluetooth not working on latest nixos-unstable commit
-Date: Sat, 05 Oct 2024 04:45:19 +0000
-Message-ID: <346443.c2394924397@nixpkgs.nixlore.dev>
-In-Reply-To: <346443@nixpkgs.nixlore.dev>
-References: <346443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wit-bindgen: 0.32.0 -> 0.33.0
+Date: Sat, 05 Oct 2024 04:51:08 +0000
+Message-ID: <346550.c2394925795@nixpkgs.nixlore.dev>
+In-Reply-To: <346550@nixpkgs.nixlore.dev>
+References: <346550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346443#issuecomment-2394924397
-X-GitHub-Login: qussaif10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346550#issuecomment-2394925795
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh sorry for my ignorance, i assumed it's a NixOS bug because when i switched from unstable to 24.05 it was fixed, though looking back i did not do a lot of debugging except for successfully replicating the issue.
-
-I will do some more research, should i close the issue?
+@NixOS/nixpkgs-merge-bot merge

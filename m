@@ -1,40 +1,38 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "0n-s" <0n-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open62541: 1.4.4 -> 1.4.6
-Date: Sat, 05 Oct 2024 15:38:05 +0000
-Message-ID: <346691.patch.7bd2b8375390@nixpkgs.nixlore.dev>
-In-Reply-To: <346691@nixpkgs.nixlore.dev>
-References: <346691@nixpkgs.nixlore.dev>
+Subject: Package request: fxa
+Date: Sat, 05 Oct 2024 15:50:15 +0000
+Message-ID: <346692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346691/commits/7bd2b837539061f6445137bdd16e9f9f576e1c8c
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346692
+X-GitHub-Login: 0n-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/open62541/open62541/releases/tag/v1.4.5
-https://github.com/open62541/open62541/releases/tag/v1.4.6
----
- pkgs/by-name/op/open62541/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/by-name/op/open62541/package.nix b/pkgs/by-name/op/open62541/package.nix
-index dd32cfbe844c..62afb6eef95c 100644
---- a/pkgs/by-name/op/open62541/package.nix
-+++ b/pkgs/by-name/op/open62541/package.nix
-@@ -30,13 +30,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "open62541";
--  version = "1.4.4";
-+  version = "1.4.6";
- 
-   src = fetchFromGitHub {
-     owner = "open62541";
-     repo = "open62541";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-S0hMxP+jIosI6siw0vt2KO84AQuL7JIPLPTBBXZPwpQ=";
-+    hash = "sha256-9fbTOJWnjiOy7Ge5n9jfwHDzUicTAXN8VqelPr8mMDI=";
-     fetchSubmodules = true;
-   };
- 
+Mozilla Accounts Server.
+
+**Metadata**
+
+* homepage URL: https://mozilla.github.io/ecosystem-platform
+* source URL: https://github.com/mozilla/fxa
+* license: MPL 2.0
+* platforms: macOS, Linux, Windows
+
+Probably needs a module as well, owing to how complicated it looks. But even just packaging it looks terribly daunting. Here's a Docker image that seems to have fully done it: https://github.com/jackyzy823/fxa-selfhosting
+
+NB: this is **not** the Firefox Sync server. The account server & sync server are two different things. AFAIK you need both to fully selfhost Firefox Sync.
+
+Also, steps to get Firefox to use your own server (probably could make an automated test with this): https://moz-services-docs.readthedocs.io/en/latest/howtos/run-fxa.html
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/346692

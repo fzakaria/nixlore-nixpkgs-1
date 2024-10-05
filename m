@@ -1,104 +1,49 @@
-From: "seth" <getchoo@tuta.io>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.mapbox: drop
-Date: Sat, 05 Oct 2024 01:38:47 +0000
-Message-ID: <346567.patch.57a5a4303f53@nixpkgs.nixlore.dev>
-In-Reply-To: <346567@nixpkgs.nixlore.dev>
-References: <346567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.pdfx: drop
+Date: Sat, 05 Oct 2024 01:40:53 +0000
+Message-ID: <346568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346567/commits/57a5a4303f53562a14747e7b1870a6f0b967cdab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346568
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/mapbox/default.nix         | 52 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 54 deletions(-)
- delete mode 100644 pkgs/development/python-modules/mapbox/default.nix
+The [upstream repository](https://github.com/metachris/pdfx) has been archived
 
-diff --git a/pkgs/development/python-modules/mapbox/default.nix b/pkgs/development/python-modules/mapbox/default.nix
-deleted file mode 100644
-index 80555ea8c008..000000000000
---- a/pkgs/development/python-modules/mapbox/default.nix
-+++ /dev/null
-@@ -1,52 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  boto3,
--  cachecontrol,
--  fetchFromGitHub,
--  iso3166,
--  python-dateutil,
--  requests,
--  responses,
--  polyline,
--  pytestCheckHook,
--  uritemplate,
--}:
--
--buildPythonPackage rec {
--  pname = "mapbox";
--  version = "0.18.0";
--  format = "setuptools";
--
--  src = fetchFromGitHub {
--    owner = "mapbox";
--    repo = "mapbox-sdk-py";
--    rev = "0.18.0";
--    sha256 = "123wsa4j11ps5pkjgylbmw4gnzh2vi22swgmvy50w26glkszh075";
--  };
--
--  propagatedBuildInputs = [
--    boto3
--    cachecontrol
--    iso3166
--    python-dateutil
--    requests
--    polyline
--    uritemplate
--  ];
--  nativeCheckInputs = [
--    pytestCheckHook
--    responses
--  ];
--
--  meta = with lib; {
--    homepage = "https://github.com/mapbox/mapbox-sdk-py";
--    license = licenses.mit;
--    description = "Mapbox SDK for Python";
--    longDescription = "Low-level client API for Mapbox web services.";
--    maintainers = with maintainers; [ ersin ];
--    # ImportError: cannot import name 'Mapping' from 'collections'
--    # and archived upstreamed
--    broken = true;
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 9ee37c81127a..1d977c4bd520 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -324,6 +324,7 @@ mapAliases ({
-   mailman-hyperkitty = throw "Please use pkgs.mailmanPackages.mailman-hyperkitty"; # added 2022-04-29
-   mailman-web = throw "Please use pkgs.mailman-web"; # added 2022-04-29
-   manticore = throw "manticore has been removed because its dependency wasm no longer builds and is unmaintained"; # added 2023-05-20
-+  mapbox = throw "mapbox has been removed because the upstream repository was archived in 2022"; # Added 2024-10-04
-   marshmallow-enum = throw "marshmallow-enum has been removed because it was archived in 2022 and had no maintainer"; # added 2024-05-10
-   markerlib = throw "markerlib has been removed because it's abandoned since 2013"; # added 2023-05-19
-   memory_profiler = memory-profiler; # added 2023-10-09
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 78749813f9fe..796b68fc8a0f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7619,8 +7619,6 @@ self: super: with self; {
- 
-   manuf = callPackage ../development/python-modules/manuf { };
- 
--  mapbox = callPackage ../development/python-modules/mapbox { };
--
-   mapbox-earcut = callPackage ../development/python-modules/mapbox-earcut { };
- 
-   mapclassify = callPackage ../development/python-modules/mapclassify { };
+Part of #346385
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/346568
+base-commit: 92248b23e5925b7a69108488e1f6d4577eea9f76

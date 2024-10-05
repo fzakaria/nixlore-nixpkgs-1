@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renode-unstable: 1.15.3+20240927gitbb819bb49 -> 1.15.3+20241004git4b8a8f170
-Date: Sat, 05 Oct 2024 22:07:11 +0000
-Message-ID: <346705.c2395210248@nixpkgs.nixlore.dev>
-In-Reply-To: <346705@nixpkgs.nixlore.dev>
-References: <346705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.nvidia-ml-py: 12.555.43 -> 12.560.30
+Date: Sat, 05 Oct 2024 22:14:36 +0000
+Message-ID: <346660.c2395211768@nixpkgs.nixlore.dev>
+In-Reply-To: <346660@nixpkgs.nixlore.dev>
+References: <346660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346705#issuecomment-2395210248
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346660#issuecomment-2395211768
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> Weird, when running `nixpkgs-review` on my side, it tries to build `python3Packages.circus` and fails (hangs forever + failing tests).
+
+Weird. python312Packages.circus @0.18.0 downloads from Hydra. Also works for 3.11. I don't see any dependencies that would trigger a rebuild based on your PR.
+
+(I'm a little annoyed that the circus derivation built from PyPi instead of source.)

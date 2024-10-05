@@ -1,61 +1,75 @@
-From: "nartsisss" <nartsiss@proton.me>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nak: init at 0.7.6
-Date: Sat, 05 Oct 2024 15:23:21 +0000
-Message-ID: <346688.patch.827c26ef73e8@nixpkgs.nixlore.dev>
-In-Reply-To: <346688@nixpkgs.nixlore.dev>
-References: <346688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-plugin-pijul.tests: fix the eval
+Date: Sat, 05 Oct 2024 15:33:13 +0000
+Message-ID: <346689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346688/commits/827c26ef73e886f926f6b8d98d58c7f0bb3958f1
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346689
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/nak/package.nix | 36 +++++++++++++++++++++++++++++++++
- 1 file changed, 36 insertions(+)
- create mode 100644 pkgs/by-name/na/nak/package.nix
+Without the change the eval fails as:
 
-diff --git a/pkgs/by-name/na/nak/package.nix b/pkgs/by-name/na/nak/package.nix
-new file mode 100644
-index 000000000000..829f7f403b9b
---- /dev/null
-+++ b/pkgs/by-name/na/nak/package.nix
-@@ -0,0 +1,36 @@
-+{
-+  lib,
-+  buildGo123Module,
-+  fetchFromGitHub,
-+}:
-+buildGo123Module rec {
-+  pname = "nak";
-+  version = "0.7.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "fiatjaf";
-+    repo = "nak";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-VUSBCvDW53Z+mdAx0bUQIgcsiEwxOnm/FnnMcSC0iks=";
-+  };
-+
-+  vendorHash = "sha256-alex1YEkviR5O0KLGZlOsf1i7s6m1C4LxHdJCogDCng=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.version=${version}"
-+  ];
-+
-+  # Integration tests fail (requires connection to relays)
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Command-line tool for Nostr things";
-+    homepage = "https://github.com/fiatjaf/nak";
-+    changelog = "https://github.com/fiatjaf/nak/releases/tag/${version}";
-+    license = lib.licenses.unlicense;
-+    maintainers = with lib.maintainers; [ nartsiss ];
-+    mainProgram = "nak";
-+  };
-+}
+    $ nix build --no-link -f. nix-plugin-pijul.tests
+    error:
+       … while calling the 'derivationStrict' builtin
+         at <nix/derivation-internal.nix>:34:12:
+           33|
+           34|   strict = derivationStrict drvAttrs;
+             |            ^
+           35|
+
+       … while evaluating derivation 'localRepoCheck-nix-2.25.0pre20240920_ca3fc169'
+         whose name attribute is located at pkgs/stdenv/generic/make-derivation.nix:336:7
+
+       … while evaluating attribute 'buildCommand' of derivation 'localRepoCheck-nix-2.25.0pre20240920_ca3fc169'
+         at pkgs/build-support/trivial-builders/default.nix:59:17:
+           58|         enableParallelBuilding = true;
+           59|         inherit buildCommand name;
+             |                 ^
+           60|         passAsFile = [ "buildCommand" ]
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: function 'anonymous lambda' called with unexpected argument 'nix'
+       at pkgs/by-name/ni/nix-plugin-pijul/package.nix:1:1:
+            1| {
+             | ^
+            2|   lib,
+       Did you mean lib?
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/346689
+base-commit: 8861008db8474e9dc87dee3caaa259f28a19364a

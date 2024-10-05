@@ -1,17 +1,22 @@
-From: "PhilTaken" <PhilTaken@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] headscale (module and package): 0.22.3 -> 0.23.0
-Date: Fri, 04 Oct 2024 07:43:58 +0000
-Message-ID: <340054.c2393047423@nixpkgs.nixlore.dev>
-In-Reply-To: <340054@nixpkgs.nixlore.dev>
-References: <340054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] {nixos/gpu-screen-recorder,gpu-screen-recorder{-,gtk}}: update to 4.1.11, remove `cap_sys_nice`
+Date: Sat, 05 Oct 2024 18:04:20 +0000
+Message-ID: <339874.rc1788655040@nixpkgs.nixlore.dev>
+In-Reply-To: <339874.patch.7b69d089ca4c@nixpkgs.nixlore.dev>
+References: <339874@nixpkgs.nixlore.dev> <339874.patch.7b69d089ca4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340054#issuecomment-2393047423
-X-GitHub-Login: PhilTaken
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339874#discussion_r1788655040
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> is there any scope to support declarative tailnet configuration (a namespace with a list of users + nodekeys, or similar)
+> diff --git a/nixos/modules/programs/gpu-screen-recorder.nix b/nixos/modules/programs/gpu-screen-recorder.nix
+> @@ -34,6 +40,36 @@ in {
+>        capabilities = "cap_sys_nice+ep";
+>        source = "${package}/bin/gpu-screen-recorder";
+>      };
+> +    systemd.services.gpu-screen-recorder = {
 
-I highly doubt it, ime tail-(scale|net) does not lend itself to declarative client configuration. if you want a declarative mesh vpn check out nebula
+Could you add an option to enable/disable the service?

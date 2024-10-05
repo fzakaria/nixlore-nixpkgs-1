@@ -1,39 +1,36 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] terraform-providers.local: 2.5.1 -> 2.5.2
-Date: Sat, 05 Oct 2024 20:11:24 +0000
-Message-ID: <346723.patch.03f23f730a45@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] terraform-providers.minio: 2.5.0 -> 2.5.1
+Date: Sat, 05 Oct 2024 20:11:25 +0000
+Message-ID: <346723.patch.0bb2dd573007@nixpkgs.nixlore.dev>
 In-Reply-To: <346723@nixpkgs.nixlore.dev>
 References: <346723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346723/commits/03f23f730a4591b573236d14a11671dddf75150e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346723/commits/0bb2dd5730078aa7d3dd59754937450f6df9e03e
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 36c2e7c7150d..03c093dcf8a9 100644
+index 03c093dcf8a9..62350829193c 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -741,13 +741,13 @@
-     "vendorHash": "sha256-Jlg3a91pOhMC5SALzL9onajZUZ2H9mXfU5CKvotbCbw="
+@@ -795,11 +795,11 @@
+     "vendorHash": "sha256-3pPRgmoC0eYFyu/kNpJty45MfIjBMN5uV8l7iQErAns="
    },
-   "local": {
--    "hash": "sha256-va8CFAHPZvc541Bml0VPN6A5qyUiKBXRfH/3AwxgXTo=",
-+    "hash": "sha256-BwbKkChQFtNHr/UwMNWGD/KU82vxlcXNaRWrsyzYrRg=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/local",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-local",
--    "rev": "v2.5.1",
-+    "rev": "v2.5.2",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-PpLqFek6FnD+xWF8QMS2PFUP7sXXVWWWosq6fpLRzxg="
-+    "vendorHash": "sha256-t5kQxSjd90mglgMvlMnhWBQlz1r+ZI5BKBD3dqty5lk="
+   "minio": {
+-    "hash": "sha256-1f6T5sfrBPgwxKKZMknd3JJd7mv90zuGtXInDPKAg0M=",
++    "hash": "sha256-h2zGfU4Ud5sZ2zjcsWGnaVpGRPTpWVJYTIUvWMrF7AQ=",
+     "homepage": "https://registry.terraform.io/providers/aminueza/minio",
+     "owner": "aminueza",
+     "repo": "terraform-provider-minio",
+-    "rev": "v2.5.0",
++    "rev": "v2.5.1",
+     "spdx": "AGPL-3.0",
+     "vendorHash": "sha256-Gn4P4NIksv8S4DmnuYArxdSQDQsyCeayJJAIkmm/I6A="
    },
-   "lxd": {
-     "hash": "sha256-LGho9iCjKn0OR8sbnkduZtLIxcnVwpedvVinA78791c=",

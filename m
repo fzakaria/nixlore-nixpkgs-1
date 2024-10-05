@@ -1,15 +1,47 @@
-From: "maxbrunet" <maxbrunet@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-cli: install completions for all shells
-Date: Sat, 05 Oct 2024 22:45:36 +0000
-Message-ID: <346715.c2395217552@nixpkgs.nixlore.dev>
-In-Reply-To: <346715@nixpkgs.nixlore.dev>
-References: <346715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishPlugins.plugin-git: 0.2 -> 0.3
+Date: Sat, 05 Oct 2024 22:47:21 +0000
+Message-ID: <346751.c2395217926@nixpkgs.nixlore.dev>
+In-Reply-To: <346751@nixpkgs.nixlore.dev>
+References: <346751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346715#issuecomment-2395217552
-X-GitHub-Login: maxbrunet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346751#issuecomment-2395217926
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @SFrijters for giving this a try, I have added the `canExecute` condition
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 346751`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fishPlugins.plugin-git
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fishPlugins.plugin-git
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- fishPlugins.plugin-git
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- fishPlugins.plugin-git

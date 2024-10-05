@@ -1,47 +1,46 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.chess: switch to pypa builder
-Date: Sat, 05 Oct 2024 03:50:11 +0000
-Message-ID: <346580.patch.81de557e0798@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.chess: use pytestCheckHook
+Date: Sat, 05 Oct 2024 03:50:12 +0000
+Message-ID: <346580.patch.c0cd92888839@nixpkgs.nixlore.dev>
 In-Reply-To: <346580@nixpkgs.nixlore.dev>
 References: <346580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346580/commits/81de557e0798c693a975965770ce2844f7483b21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346580/commits/c0cd9288883941db7d924d93b976436c8ee7afe5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/chess/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/chess/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/chess/default.nix b/pkgs/development/python-modules/chess/default.nix
-index f76a17eebec2..0162097baa15 100644
+index 0162097baa15..81f990fe75bb 100644
 --- a/pkgs/development/python-modules/chess/default.nix
 +++ b/pkgs/development/python-modules/chess/default.nix
-@@ -3,13 +3,14 @@
+@@ -2,9 +2,9 @@
+   lib,
    buildPythonPackage,
    fetchFromGitHub,
-   python,
-+  setuptools,
+-  python,
+   setuptools,
    pythonOlder,
++  pytestCheckHook,
  }:
  
  buildPythonPackage rec {
-   pname = "chess";
-   version = "1.11.0";
--  format = "setuptools";
-+  pyproject = true;
+@@ -25,9 +25,9 @@ buildPythonPackage rec {
  
-   disabled = pythonOlder "3.7";
- 
-@@ -20,6 +21,8 @@ buildPythonPackage rec {
-     hash = "sha256-+YNEm1QppXeeIjOKfCSQoQmuSzBsW4ws0ej/whjTAPg=";
-   };
- 
-+  build-system = [ setuptools ];
-+
    pythonImportsCheck = [ "chess" ];
  
-   checkPhase = ''
+-  checkPhase = ''
+-    ${python.interpreter} ./test.py -v
+-  '';
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pytestFlagsArray = [ "test.py" ];
+ 
+   meta = with lib; {
+     description = "Chess library with move generation, move validation, and support for common formats";

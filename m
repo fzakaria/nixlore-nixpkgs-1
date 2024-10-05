@@ -1,17 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "elohmeier" <elohmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gitlab does not start
-Date: Fri, 04 Oct 2024 07:11:18 +0000
-Message-ID: <323011.c2392982772@nixpkgs.nixlore.dev>
-In-Reply-To: <323011@nixpkgs.nixlore.dev>
-References: <323011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sops: add bash/zsh completion
+Date: Sat, 05 Oct 2024 10:30:13 +0000
+Message-ID: <322572.c2395011295@nixpkgs.nixlore.dev>
+In-Reply-To: <322572@nixpkgs.nixlore.dev>
+References: <322572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323011#issuecomment-2392982772
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322572#issuecomment-2395011295
+X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This or a similar bug is already present in nixpkgs, but appears very intermittently in the tests, as far as I can see.
-
-https://github.com/NixOS/nixpkgs/pull/342765#issuecomment-2392981614
+Thanks, updated the PR and rebased onto master.

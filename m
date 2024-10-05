@@ -1,15 +1,15 @@
-From: "guttermonk" <guttermonk@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libinput-gestures: 2.76 -> 2.77
-Date: Sat, 05 Oct 2024 01:39:56 +0000
-Message-ID: <346289.c2394853429@nixpkgs.nixlore.dev>
-In-Reply-To: <346289@nixpkgs.nixlore.dev>
-References: <346289@nixpkgs.nixlore.dev>
+Subject: Re: Envision - fails to build profile for WMR with missing dependencies message
+Date: Sat, 05 Oct 2024 01:44:25 +0000
+Message-ID: <346546.c2394854725@nixpkgs.nixlore.dev>
+In-Reply-To: <346546@nixpkgs.nixlore.dev>
+References: <346546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346289#issuecomment-2394853429
-X-GitHub-Login: guttermonk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346546#issuecomment-2394854725
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possible to add "backport release-24.05" label?
+Oddly enough, I'm now having issues with envision saying that it's missing `boost`, despite building Monado WMR just fine. As such, envision will be wrapped to run with the `-d` option permanently set.

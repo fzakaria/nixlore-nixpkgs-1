@@ -1,17 +1,38 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: switch-to-configuration-ng: Tries to stop transient mount units
-Date: Sat, 05 Oct 2024 16:56:02 +0000
-Message-ID: <343975.c2395116776@nixpkgs.nixlore.dev>
-In-Reply-To: <343975@nixpkgs.nixlore.dev>
-References: <343975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Only setup nix-related tmpfiles if nix is enabled
+Date: Sat, 05 Oct 2024 18:09:52 +0000
+Message-ID: <343784.rc1788655767@nixpkgs.nixlore.dev>
+In-Reply-To: <343784.patch.3d6e7d7b560e@nixpkgs.nixlore.dev>
+References: <343784@nixpkgs.nixlore.dev> <343784.patch.3d6e7d7b560e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343975#issuecomment-2395116776
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343784#discussion_r1788655767
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the nix-upgrade test in particular, I created this PR to address the failing test: https://github.com/NixOS/nixpkgs/pull/346702. The issue was that the config we were switching to had an entirely empty `/etc/fstab`, whereas the configuration being switched from did indeed have the `/nix/store` mount defined in `/etc/fstab` (as well as many other mounts). 
+> diff --git a/nixos/modules/system/boot/systemd/tmpfiles.nix b/nixos/modules/system/boot/systemd/tmpfiles.nix
+> @@ -281,15 +281,19 @@ in
+> [...]
+> +    ++ [
+>        "R! /etc/group.lock                    -    -    -    - -"
+>        "R! /etc/passwd.lock                   -    -    -    - -"
+>        "R! /etc/shadow.lock                   -    -    -    - -"
+> +    ] ++ lib.optionals config.nix.enable [
+>        "R! /nix/var/nix/gcroots/tmp           -    -    -    - -"
+>        "R! /nix/var/nix/temproots             -    -    -    - -"
+>      ];
 
-@ElvishJerricco on my machine, all the mounts I have defined in `/etc/fstab` and their corresponding mount units have the same values for their `IgnoreOnIsolate` and `Transient` properties (all `IgnoreOnIsolate=yes` and `Transient=no`).
+```suggestion
+    # Boot-time cleanup
+      "R! /etc/group.lock                    -    -    -    - -"
+      "R! /etc/passwd.lock                   -    -    -    - -"
+      "R! /etc/shadow.lock                   -    -    -    - -"
+    ] ++ lib.optionals config.nix.enable [
+      "d  /nix/var                           0755 root root - -"
+      "L+ /nix/var/nix/gcroots/booted-system 0755 root root - /run/booted-system"
+      "R! /nix/var/nix/gcroots/tmp           -    -    -    - -"
+      "R! /nix/var/nix/temproots             -    -    -    - -"
+    ];
+```

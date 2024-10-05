@@ -1,27 +1,15 @@
-From: "t4ccer" <t4ccer@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pakcs: 3.6.0 -> 3.7.2, build on ghc9
-Date: Sat, 05 Oct 2024 16:53:21 +0000
-Message-ID: <346268.rc1788645300@nixpkgs.nixlore.dev>
-In-Reply-To: <346268.rc1788544994@nixpkgs.nixlore.dev>
-References: <346268@nixpkgs.nixlore.dev> <346268.rc1788544994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stalwart-mail: 0.10.0 -> 0.10.2 and some improvements
+Date: Sat, 05 Oct 2024 17:13:39 +0000
+Message-ID: <346555.merged.1728148419@nixpkgs.nixlore.dev>
+In-Reply-To: <346555@nixpkgs.nixlore.dev>
+References: <346555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346268#discussion_r1788645300
-X-GitHub-Login: t4ccer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346555
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/pakcs/default.nix b/pkgs/development/compilers/pakcs/default.nix
-> @@ -1,25 +1,39 @@
-> [...]
-> -      }) (super.callPackage ./curry-frontend.nix { });
-> +      curry-frontend = lib.pipe (super.callPackage ./curry-frontend.nix { })
-> +        [ haskell.lib.doJailbreak
-> +          (haskell.lib.compose.overrideCabal (drv: {
-> +            inherit src;
-> +            postUnpack = "sourceRoot+=/frontend";
-> +
-> +            # NOTE: We cannot use `appendPatches` because it conflicts with `overrideCabal`
-
-I've pushed this change, doesn't even trigger a rebuild
+Merged into master as 0979610e356b068e0175d2d0680c5881bff4d4c7.

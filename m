@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mgttlinger" <mgttlinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] marimo: 0.8.22 -> 0.9.1
-Date: Sat, 05 Oct 2024 06:27:32 +0000
-Message-ID: <346615.patch.4a91cef3b62c@nixpkgs.nixlore.dev>
-In-Reply-To: <346615@nixpkgs.nixlore.dev>
-References: <346615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typos: 1.24.6 -> 1.25.0
+Date: Sat, 05 Oct 2024 06:32:54 +0000
+Message-ID: <346605.r2349498812@nixpkgs.nixlore.dev>
+In-Reply-To: <346605@nixpkgs.nixlore.dev>
+References: <346605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346615/commits/4a91cef3b62cc500e44491455fd927600ad1a22f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346605#pullrequestreview-2349498812
+X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/marimo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/marimo/default.nix b/pkgs/development/python-modules/marimo/default.nix
-index 1a7405994e44..07bf6ae8c078 100644
---- a/pkgs/development/python-modules/marimo/default.nix
-+++ b/pkgs/development/python-modules/marimo/default.nix
-@@ -24,14 +24,14 @@
- 
- buildPythonPackage rec {
-   pname = "marimo";
--  version = "0.8.22";
-+  version = "0.9.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-JSWsL0GIO+6DZAWnGej6LL3aApIjlIEyyEl0WEOh9Io=";
-+    hash = "sha256-7sG6i1WusNuCpuaojFXhSfPWCA2/nzHXvMF29ApGTDg=";
-   };
- 
-   build-system = [ setuptools ];
+Changes look good and executable works.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: mgttlinger <mgttlinger@users.noreply.github.com>

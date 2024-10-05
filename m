@@ -1,23 +1,17 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Only setup nix-related tmpfiles if nix is enabled
-Date: Sat, 05 Oct 2024 16:03:41 +0000
-Message-ID: <343784.rc1788638667@nixpkgs.nixlore.dev>
-In-Reply-To: <343784.rc1788584603@nixpkgs.nixlore.dev>
-References: <343784@nixpkgs.nixlore.dev> <343784.rc1788584603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] httplib: 0.17.3 -> 0.18.0
+Date: Sat, 05 Oct 2024 16:17:55 +0000
+Message-ID: <343963.c2395106561@nixpkgs.nixlore.dev>
+In-Reply-To: <343963@nixpkgs.nixlore.dev>
+References: <343963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343784#discussion_r1788638667
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343963#issuecomment-2395106561
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/activation/activation-script.nix b/nixos/modules/system/activation/activation-script.nix
-> @@ -233,10 +233,11 @@ in
->      system.activationScripts.stdio = ""; # obsolete
->      system.activationScripts.var = ""; # obsolete
->  
-> -    systemd.tmpfiles.rules = [
-> +    systemd.tmpfiles.rules = lib.optionals config.nix.enable [
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I reordered them to have these last
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2015

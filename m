@@ -1,38 +1,17 @@
-From: "CyberDruga" <CyberDruga@users.noreply.github.com>
+From: "SanderShark" <SanderShark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chatterino2: no window decoration in Gnome on non NixOS
-Date: Sat, 05 Oct 2024 19:26:12 +0000
-Message-ID: <345644.c2395165810@nixpkgs.nixlore.dev>
-In-Reply-To: <345644@nixpkgs.nixlore.dev>
-References: <345644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evil-winrm: fix build, updated all dependencies, fixes StringIO issue
+Date: Sat, 05 Oct 2024 19:28:59 +0000
+Message-ID: <345974.c2395166467@nixpkgs.nixlore.dev>
+In-Reply-To: <345974@nixpkgs.nixlore.dev>
+References: <345974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345644#issuecomment-2395165810
-X-GitHub-Login: CyberDruga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345974#issuecomment-2395166467
+X-GitHub-Login: SanderShark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to make the latest chatterino work as expected by overriding it's attributes to use `qt5.qtbase`:
-```nix
-  nixpkgs.overlays = [
-    (final: prev: {
-      chatterino2 = prev.chatterino2.overrideAttrs (oldAttrs: {
-          buildInputs = with pkgs;[
-            boost
-            openssl
-            libsecret
-            pkg-config
+@D3vil0p3r All set on that, pushed that and walked away earlier today, hoped that closing my laptop would make it work and turns out it did. 
 
-            qt5.qtbase
-
-            qt6.full
-            qt5.full
-            qt5.qtwayland
-          ];
-          cmakeFlags = [];
-      });
-    })
-  ];
-```
-and most likely this works because it's running on xWayland.
-![image](https://github.com/user-attachments/assets/265239b8-67e9-420d-94f3-bc2e5425916d)
+@kirillrdy I just added all those dep version updates to this as well, I had originally done that but when I went to do the test build locally I ended up just changing the one in error. Hopefully this was the better way to go

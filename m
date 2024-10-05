@@ -1,27 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/minidlna: refactor
-Date: Sat, 05 Oct 2024 01:33:00 +0000
-Message-ID: <344018.rc1788458814@nixpkgs.nixlore.dev>
-In-Reply-To: <344018.patch.cf63529fc55b@nixpkgs.nixlore.dev>
-References: <344018@nixpkgs.nixlore.dev> <344018.patch.cf63529fc55b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asusctl: 6.0.9 -> 6.0.12
+Date: Sat, 05 Oct 2024 06:44:30 +0000
+Message-ID: <343646.c2394952828@nixpkgs.nixlore.dev>
+In-Reply-To: <343646@nixpkgs.nixlore.dev>
+References: <343646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344018#discussion_r1788458814
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343646#issuecomment-2394952828
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/minidlna.nix b/nixos/modules/services/networking/minidlna.nix
-> @@ -1,41 +1,19 @@
-> [...]
-> -    default = false;
-> -    description = ''
-> -      Whether to open both HTTP (TCP) and SSDP (UDP) ports in the firewall.
-> -    '';
-> -  };
-> +in {
-> +  options.services.minidlna.enable = lib.mkEnableOption "MiniDLNA, a simple DLNA server. Consider adding `openFirewall = true` into your config";
-> +  options.services.minidlna.openFirewall = lib.mkEnableOption "opening of both HTTP (TCP) and SSDP (UDP) ports in the firewall";
-
-i don't think the grammar checks out like you think it does here... 🤔
+I guess we're not getting a response from upstream on a reasonable timeline, and it self-corrects after a few restarts.

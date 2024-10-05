@@ -1,28 +1,24 @@
-From: "felipelalli" <felipelalli@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] electrum: 4.5.3 -> 4.5.4
-Date: Sat, 28 Sep 2024 08:53:19 +0000
-Message-ID: <296487.c2380571884@nixpkgs.nixlore.dev>
-In-Reply-To: <296487@nixpkgs.nixlore.dev>
-References: <296487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-doc: allow building without plugin
+Date: Sat, 05 Oct 2024 18:38:41 +0000
+Message-ID: <296523.c2395153227@nixpkgs.nixlore.dev>
+In-Reply-To: <296523@nixpkgs.nixlore.dev>
+References: <296523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296487#issuecomment-2380571884
-X-GitHub-Login: felipelalli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296523#issuecomment-2395153227
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As long as SafeT is a dependency for Electrum to work with hard wallets, I think it makes sense to add it. When it's no longer a dependency, then we can remove it.
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
 
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-296523-to-release-24.05 origin/release-24.05
+cd .worktree/backport-296523-to-release-24.05
+git switch --create backport-296523-to-release-24.05
+git cherry-pick -x ea4eb0d5743edddb8d92171a8505fb6209340772
 ```
-No hardware device detected.
-
-On Linux, you might have to add a new permission to your udev rules.
-
-
-Debug message
-  safe_t: (error getting device infos)
-    Missing libraries for safe_t.
-        ModuleNotFoundError("No module named 'safetlib'")
-    Make sure you install it with python3
- ```

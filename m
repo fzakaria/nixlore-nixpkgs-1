@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.proto-plus: 1.23.0 -> 1.24.0
-Date: Sat, 05 Oct 2024 09:54:20 +0000
-Message-ID: <343303.merged.1728122060@nixpkgs.nixlore.dev>
-In-Reply-To: <343303@nixpkgs.nixlore.dev>
-References: <343303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.earcut: init at 1.1.5
+Date: Sat, 05 Oct 2024 11:45:38 +0000
+Message-ID: <343101.c2395029541@nixpkgs.nixlore.dev>
+In-Reply-To: <343101@nixpkgs.nixlore.dev>
+References: <343101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343303
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343101#issuecomment-2395029541
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3aac2dab711cc6ff2c019db89293ead6dd0f7fe3.
+Putting that to "In progress" again: the motivation for this PR is to package py3dtiles, but we are actually questioning this dependency (because it is a fork of mapbox/earcut, which is more active today). It might make more sense to package this latter package if it is satisfactory for py3dtiles.

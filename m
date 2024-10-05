@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: migrate packages maintained by ivankovnatsky to by-name
-Date: Fri, 04 Oct 2024 23:08:54 +0000
-Message-ID: <345512.merged.1728083334@nixpkgs.nixlore.dev>
-In-Reply-To: <345512@nixpkgs.nixlore.dev>
-References: <345512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups: 2.4.10 -> 2.4.11
+Date: Sat, 05 Oct 2024 06:04:53 +0000
+Message-ID: <345553.c2394943346@nixpkgs.nixlore.dev>
+In-Reply-To: <345553@nixpkgs.nixlore.dev>
+References: <345553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345512
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345553#issuecomment-2394943346
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40085bbbd184d29c27e776147a9f2c78cfd1af6f.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2013

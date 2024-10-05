@@ -1,16 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird-ui: 0.29.4 -> 0.30.0
-Date: Sat, 05 Oct 2024 08:57:00 +0000
-Message-ID: <346589.c2394987075@nixpkgs.nixlore.dev>
-In-Reply-To: <346589@nixpkgs.nixlore.dev>
-References: <346589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.hishel: 0.0.32 -> 0.0.33
+Date: Sat, 05 Oct 2024 08:57:04 +0000
+Message-ID: <346588.merged.1728118624@nixpkgs.nixlore.dev>
+In-Reply-To: <346588@nixpkgs.nixlore.dev>
+References: <346588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346589#issuecomment-2394987075
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346588
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Saturn745 merge not permitted (#305350): 
-pkgs/tools/networking/netbird/default.nix is not in pkgs/by-name/
+Merged into master as 924d4ef4029165f4dbf29282e96666aba91a42e0.

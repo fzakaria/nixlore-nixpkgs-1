@@ -1,30 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] forbidden: clean-up inputs
-Date: Sat, 05 Oct 2024 11:03:39 +0000
-Message-ID: <346643.patch.477b46533ecf@nixpkgs.nixlore.dev>
-In-Reply-To: <346643@nixpkgs.nixlore.dev>
-References: <346643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tinygrad: fix libnvrtc patching
+Date: Sat, 05 Oct 2024 11:06:57 +0000
+Message-ID: <346642.rc1788560800@nixpkgs.nixlore.dev>
+In-Reply-To: <346642.patch.53996944a9f2@nixpkgs.nixlore.dev>
+References: <346642@nixpkgs.nixlore.dev> <346642.patch.53996944a9f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346643/commits/477b46533ecf720de871456281a19988ada4cf09
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346642#discussion_r1788560800
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/forbidden/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/tinygrad/default.nix b/pkgs/development/python-modules/tinygrad/default.nix
+> @@ -175,6 +183,10 @@ buildPythonPackage rec {
+>      "extra/"
+>    ];
+>  
+> +  passthru.tests = {
+> +    withCuda = tinygrad.override { cudaSupport = true; };
 
-diff --git a/pkgs/by-name/fo/forbidden/package.nix b/pkgs/by-name/fo/forbidden/package.nix
-index d65541d2c452..691b38291da4 100644
---- a/pkgs/by-name/fo/forbidden/package.nix
-+++ b/pkgs/by-name/fo/forbidden/package.nix
-@@ -22,7 +22,6 @@ python3.pkgs.buildPythonApplication rec {
-   dependencies = with python3.pkgs; [
-     alive-progress
-     colorama
--    datetime
-     pycurl
-     pyjwt
-     regex
+how is this used in nixpkgs, given ofborg will never run this ? ( due to licensing )

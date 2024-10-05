@@ -1,48 +1,99 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snoop: init at 0.4
-Date: Sat, 05 Oct 2024 07:35:39 +0000
-Message-ID: <346624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snoop: init at 0.4
+Date: Sat, 05 Oct 2024 07:35:40 +0000
+Message-ID: <346624.patch.45039a6730fc@nixpkgs.nixlore.dev>
+In-Reply-To: <346624@nixpkgs.nixlore.dev>
+References: <346624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346624/commits/45039a6730fc7101363c2f3050dcdb87bf839ac8
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-Fix https://github.com/NixOS/nixpkgs/issues/346610
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sn/snoop/package.nix | 74 +++++++++++++++++++++++++++++++
+ 1 file changed, 74 insertions(+)
+ create mode 100644 pkgs/by-name/sn/snoop/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346624
-base-commit: 2f3fcce724a3136bc201da615bf446275cf5855e
+diff --git a/pkgs/by-name/sn/snoop/package.nix b/pkgs/by-name/sn/snoop/package.nix
+new file mode 100644
+index 000000000000..3736427ef953
+--- /dev/null
++++ b/pkgs/by-name/sn/snoop/package.nix
+@@ -0,0 +1,74 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitLab,
++  python3,
++  meson,
++  ninja,
++  cmake,
++  vala,
++  gettext,
++  desktop-file-utils,
++  appstream-glib,
++  glib,
++  pkg-config,
++  libadwaita,
++  nix-update-script,
++  gtksourceview5,
++  wrapGAppsHook4,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "snoop";
++  version = "0.4";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    owner = "philippun1";
++    repo = "snoop";
++    rev = "refs/tags/${finalAttrs.version}";
++    hash = "sha256-JrSUGxhlr4wCGoh589AkPRhNmfsi7msv9EO2k1pHlKY=";
++  };
++
++  patchPhase = ''
++    runHook prePatch
++
++    substituteInPlace build-aux/meson/postinstall.py \
++      --replace-fail "/usr/bin/env python3" "${lib.getExe python3}"
++
++    sed -i '/gtk-update-icon-cache/d' build-aux/meson/postinstall.py
++    sed -i '/update-desktop-database/d' build-aux/meson/postinstall.py
++
++    runHook postPatch
++  '';
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    cmake
++    gettext
++    vala
++    desktop-file-utils
++    appstream-glib
++    pkg-config
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    glib
++    libadwaita
++    gtksourceview5
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    homepage = "https://gitlab.gnome.org/philippun1/snoop";
++    changelog = "https://gitlab.gnome.org/philippun1/snoop/-/releases/${finalAttrs.version}";
++    description = "Search through file contents in a given folder";
++    maintainers = with lib.maintainers; [ bot-wxt1221 ];
++    license = lib.licenses.gpl3Plus;
++    mainProgram = "snoop";
++    platforms = lib.platforms.unix;
++  };
++})

@@ -1,45 +1,59 @@
-From: =?utf-8?q?Viorel-C=C4=83t=C4=83lin_R=C4=83pi=C8=9Beanu?= <rapiteanu.catalin@gmail.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] lutris: fix libjansson and cursor issues
-Date: Sat, 05 Oct 2024 20:10:33 +0000
-Message-ID: <346723.patch.8931ed76ab2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] nixos/tests/gerrit: Drop dead hook to LFS plugin
+Date: Sat, 05 Oct 2024 20:10:34 +0000
+Message-ID: <346723.patch.501b85f3d5e2@nixpkgs.nixlore.dev>
 In-Reply-To: <346723@nixpkgs.nixlore.dev>
 References: <346723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346723/commits/8931ed76ab2df36af598295d071b8a9db2c3a7f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346723/commits/501b85f3d5e271c6fbfd2770f65804749729ac12
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the following warning:
-ntlm_auth: /home/reloner/.local/share/lutris/runtime/Ubuntu-18.04-x86_64/libjansson.so.4: no version information available (required by /nix/store/4gcggjvzrbywi92r66p6l15hckxng2q0-samba-4.20.1/lib/samba/libcommon-auth-private-samba.so)
-The reason why this issue is happening is because the Lutris FHS that you are running doesn't install jansson as a dependency. By default the WoW entry tries to prioritize the System's libraries and if it doesn't find something, it will fallback to the Lutris runtime. Since the runtime version is really old, you'll see that error.
+The URL scheme for downloading plugins has changed a long time ago and
+the used URL is dead. Gerrit only throws an error since it can't load
+the plugin but it continues to boot. However, instead of maintaining
+URLs to 3rdparty plugins, which end up dead anyway, just drop it. The
+test should cover Gerrit and not 3rd party plugins.
 
-This commit also fixes cursor issues caused by xorg in WoW.
+Also, while on it, drop the setting `plugins.allowRemoteAdmin = true`
+since it's not needed.
+
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
- pkgs/applications/misc/lutris/fhsenv.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ nixos/tests/gerrit.nix | 11 +----------
+ 1 file changed, 1 insertion(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/misc/lutris/fhsenv.nix b/pkgs/applications/misc/lutris/fhsenv.nix
-index 51a7b72223cd..4d894c6eb52c 100644
---- a/pkgs/applications/misc/lutris/fhsenv.nix
-+++ b/pkgs/applications/misc/lutris/fhsenv.nix
-@@ -11,6 +11,7 @@ let
-   xorgDeps = pkgs: with pkgs.xorg; [
-     libX11 libXrender libXrandr libxcb libXmu libpthreadstubs libXext libXdmcp
-     libXxf86vm libXinerama libSM libXv libXaw libXi libXcursor libXcomposite
-+    libXfixes libXtst libXScrnSaver libICE libXt
-   ];
-   gstreamerDeps = pkgs: with pkgs.gst_all_1; [
-     gstreamer
-@@ -35,6 +36,9 @@ in buildFHSEnv {
-     # Adventure Game Studio
-     allegro dumb
+diff --git a/nixos/tests/gerrit.nix b/nixos/tests/gerrit.nix
+index 8ae9e89cf6b0..4630f9412948 100644
+--- a/nixos/tests/gerrit.nix
++++ b/nixos/tests/gerrit.nix
+@@ -1,12 +1,6 @@
+ import ./make-test-python.nix ({ pkgs, ... }:
  
-+    # Battle.net
-+    jansson
-+
-     # Curl
-     libnghttp2
+-let
+-  lfs = pkgs.fetchurl {
+-    url = "https://gerrit-ci.gerritforge.com/job/plugin-lfs-bazel-master/90/artifact/bazel-bin/plugins/lfs/lfs.jar";
+-    sha256 = "023b0kd8djm3cn1lf1xl67yv3j12yl8bxccn42lkfmwxjwjfqw6h";
+-  };
+-
+-in {
++{
+   name = "gerrit";
  
+   meta = with pkgs.lib.maintainers; {
+@@ -25,12 +19,9 @@ in {
+           listenAddress = "[::]:80";
+           jvmHeapLimit = "1g";
+ 
+-          plugins = [ lfs ];
+           builtinPlugins = [ "hooks" "webhooks" ];
+           settings = {
+             gerrit.canonicalWebUrl = "http://server";
+-            lfs.plugin = "lfs";
+-            plugins.allowRemoteAdmin = true;
+             sshd.listenAddress = "[::]:2222";
+             sshd.advertisedAddress = "[::]:2222";
+           };

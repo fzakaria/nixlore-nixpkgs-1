@@ -1,32 +1,27 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: dkjson
-Date: Sat, 05 Oct 2024 15:43:40 +0000
-Message-ID: <345965.c2395097159@nixpkgs.nixlore.dev>
-In-Reply-To: <345965@nixpkgs.nixlore.dev>
-References: <345965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ktor-cli: init at 0.2.1
+Date: Sat, 05 Oct 2024 15:52:32 +0000
+Message-ID: <346007.rc1788637102@nixpkgs.nixlore.dev>
+In-Reply-To: <346007.rc1785301817@nixpkgs.nixlore.dev>
+References: <346007@nixpkgs.nixlore.dev> <346007.rc1785301817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345965#issuecomment-2395097159
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346007#discussion_r1788637102
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, weird... the difference seems to be between using `pkgs.fetchurl` and `builtins.fetchurl`:
+> diff --git a/pkgs/by-name/kt/ktor-cli/package.nix b/pkgs/by-name/kt/ktor-cli/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +buildGoModule rec {
+> +  pname = "ktor-cli";
+> +  version = "0.2.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ktorio";
+> +    repo = "ktor-cli";
+> +    rev = "refs/tags/${version}";
 
-```nix
-pkgs.fetchurl {
-  url = "http://dkolf.de/dkjson-lua/dkjson-2.8.tar.gz";
-  # hash = "sha256-JOjNO+uRwchh63uz+8m9QYu/+a1KpdBHGBYlgjajFTI=";
-  sha256 = "0chmlcv8498n313x19aampwvz2s1pp4zpcvvxdhwihcixcxwvs14";
-}
-
-builtins.fetchurl {
-  url = "http://dkolf.de/dkjson-lua/dkjson-2.8.tar.gz";
-  sha256 = "0js9z5ja3ws1i9gj2m673459rwm0gadxbf86mcif7d8286h61yh9";
-}
-```
-
-The updater generates a hash for `builtins.fetchurl`, but we're using `pkgs.fetchurl`. It looks the `builtins.fetchurl` one gives a tarball without gzip compression.
-
-I wonder if dkolf.de is generating the tarball on request and deciding whether to add compression based on the headers passed? If it is, we probably should be using `fetchzip` instead.
+No, using refs/tags/ is actually more correct.

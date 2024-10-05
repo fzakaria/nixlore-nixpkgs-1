@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-rebuild.sh: pass flags to nix-copy-closure whenever possible
-Date: Sat, 05 Oct 2024 15:09:53 +0000
-Message-ID: <341402.rc1788628217@nixpkgs.nixlore.dev>
-In-Reply-To: <341402.patch.617a1a6e5778@nixpkgs.nixlore.dev>
-References: <341402@nixpkgs.nixlore.dev> <341402.patch.617a1a6e5778@nixpkgs.nixlore.dev>
+Date: Sat, 05 Oct 2024 15:10:32 +0000
+Message-ID: <341402.rc1788628362@nixpkgs.nixlore.dev>
+In-Reply-To: <341402.rc1788628217@nixpkgs.nixlore.dev>
+References: <341402@nixpkgs.nixlore.dev> <341402.rc1788628217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341402#discussion_r1788628217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341402#discussion_r1788628362
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        ;;
 > +      --keep-going|-k|--keep-failed|-K|--fallback|--repair)
 
-I don't quite understand the criteria, when things are added to copyFlags. i.e. when a machine is already build, what does --keep-going change?
+Or is this just passing all flags as supported by the command?

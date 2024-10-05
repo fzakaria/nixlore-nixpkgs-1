@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "elohmeier" <elohmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] keycloak: 25.0.6 -> 26.0.0
-Date: Sat, 05 Oct 2024 09:30:52 +0000
-Message-ID: <346439.r2349520220@nixpkgs.nixlore.dev>
-In-Reply-To: <346439@nixpkgs.nixlore.dev>
-References: <346439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 2024-09-15 -> 2024-09-30
+Date: Sat, 05 Oct 2024 10:00:11 +0000
+Message-ID: <346404.c2395003190@nixpkgs.nixlore.dev>
+In-Reply-To: <346404@nixpkgs.nixlore.dev>
+References: <346404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346439#pullrequestreview-2349520220
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346404#issuecomment-2395003190
+X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise tested and works now, thank you very much :)
+Thanks, updated the PR.

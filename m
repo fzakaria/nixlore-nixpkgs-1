@@ -1,22 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-plugin-pijul.tests: fix the eval
-Date: Sat, 05 Oct 2024 17:06:19 +0000
-Message-ID: <346689.rc1788646999@nixpkgs.nixlore.dev>
-In-Reply-To: <346689.rc1788639871@nixpkgs.nixlore.dev>
-References: <346689@nixpkgs.nixlore.dev> <346689.rc1788639871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] searxng: 0-unstable-2024-06-19 -> 0-unstable-2024-10-05
+Date: Sat, 05 Oct 2024 17:08:35 +0000
+Message-ID: <346687.c2395120344@nixpkgs.nixlore.dev>
+In-Reply-To: <346687@nixpkgs.nixlore.dev>
+References: <346687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346689#discussion_r1788646999
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346687#issuecomment-2395120344
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nix-plugin-pijul/package.nix b/pkgs/by-name/ni/nix-plugin-pijul/package.nix
-> @@ -11,6 +11,7 @@
->    runCommand,
->    pijul,
->    nixVersions,
-> +  nixVersion ? "nix_2_18",
+Sure,
 
-Oh, I’m sorry, I see that we test it against multiple Nix versions. However will that even work if it doesn’t build against 2.24?
+First read the contributing guide at https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+
+Then come back at me if you still have some questions.

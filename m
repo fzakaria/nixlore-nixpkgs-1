@@ -1,94 +1,49 @@
-From: "seth" <getchoo@tuta.io>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pdfx: drop
-Date: Sat, 05 Oct 2024 01:40:54 +0000
-Message-ID: <346568.patch.243f4c9a89a6@nixpkgs.nixlore.dev>
-In-Reply-To: <346568@nixpkgs.nixlore.dev>
-References: <346568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.acoustics: drop
+Date: Sat, 05 Oct 2024 01:43:20 +0000
+Message-ID: <346569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346568/commits/243f4c9a89a672ac785b0334a6b1421fae2c8291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346569
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pdfx/default.nix           | 42 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 44 deletions(-)
- delete mode 100644 pkgs/development/python-modules/pdfx/default.nix
+The [upstream repository](https://github.com/python-acoustics/python-acoustics) was archived in 2024
 
-diff --git a/pkgs/development/python-modules/pdfx/default.nix b/pkgs/development/python-modules/pdfx/default.nix
-deleted file mode 100644
-index c8759c4601fe..000000000000
---- a/pkgs/development/python-modules/pdfx/default.nix
-+++ /dev/null
-@@ -1,42 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchFromGitHub,
--  pdfminer-six,
--  chardet,
--  pytestCheckHook,
--}:
--
--buildPythonPackage rec {
--  pname = "pdfx";
--  version = "1.4.1";
--  format = "setuptools";
--
--  src = fetchFromGitHub {
--    owner = "metachris";
--    repo = "pdfx";
--    rev = "v${version}";
--    hash = "sha256-POpP6XwcqwvImrtIiDjpnHoNE0MKapuPjxojo+ocBK0=";
--  };
--
--  postPatch = ''
--    substituteInPlace requirements.txt \
--      --replace "chardet==4.0.0" "chardet" \
--      --replace "pdfminer.six==20201018" "pdfminer.six"
--  '';
--
--  propagatedBuildInputs = [
--    pdfminer-six
--    chardet
--  ];
--
--  nativeCheckInputs = [ pytestCheckHook ];
--
--  meta = with lib; {
--    inherit (src.meta) homepage;
--    description = "Extract references (pdf, url, doi, arxiv) and metadata from a PDF";
--    mainProgram = "pdfx";
--    license = licenses.asl20;
--    maintainers = [ ];
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 9ee37c81127a..b5a64c09dd63 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -385,6 +385,7 @@ mapAliases ({
-   pcbnew-transition = pcbnewtransition; # added 2024-03-21
-   pdfposter = throw "pdfposter was promoted to a top-level attribute"; # Added 2023-06-29
-   pdfminer = pdfminer-six; # added 2022-05-25
-+  pdfx = throw "pdfx has been removed because the upstream repository was archived in 2023"; # Added 2024-10-04
-   pep257 = pydocstyle; # added 2022-04-12
-   pixelmatch = "pixelmatch has been removed as it was unmaintained"; # Added 2024-08-18
-   pkutils = throw "pkutils was removed as it was unused and is not applicable to modern Python build tools"; # added 2024-07-28
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 78749813f9fe..f287f8585b27 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9778,8 +9778,6 @@ self: super: with self; {
- 
-   pdftotext = callPackage ../development/python-modules/pdftotext { };
- 
--  pdfx = callPackage ../development/python-modules/pdfx { };
--
-   pdm-backend = callPackage ../development/python-modules/pdm-backend { };
- 
-   pdm-build-locked = callPackage ../development/python-modules/pdm-build-locked { };
+Part of #346385
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/346569
+base-commit: 92248b23e5925b7a69108488e1f6d4577eea9f76

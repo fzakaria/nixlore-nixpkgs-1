@@ -1,19 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] searxng: 0-unstable-2024-06-19 -> 0-unstable-2024-10-05
-Date: Sat, 05 Oct 2024 19:32:05 +0000
-Message-ID: <346687.r2350104333@nixpkgs.nixlore.dev>
-In-Reply-To: <346687@nixpkgs.nixlore.dev>
-References: <346687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] vaultwarden: 1.32.0 -> 1.32.1
+Date: Sat, 05 Oct 2024 19:32:08 +0000
+Message-ID: <346717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346687#pullrequestreview-2350104333
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346717
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.05`, triggered by a label in #346328.
 
-deployed to my instance and works like a charm
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/346717
+base-commit: 17ae88b569bb15590549ff478bab6494dde4a907

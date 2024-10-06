@@ -1,51 +1,70 @@
-From: "gvolpe" <gvolpe@users.noreply.github.com>
+From: "Gabriel Volpe" <volpegabriel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zoom-us: add conditional webview fix
-Date: Sun, 06 Oct 2024 13:53:16 +0000
-Message-ID: <346878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zoom-us: add conditional webview fix
+Date: Sun, 06 Oct 2024 13:53:17 +0000
+Message-ID: <346878.patch.2f36cbcdda1c@nixpkgs.nixlore.dev>
+In-Reply-To: <346878@nixpkgs.nixlore.dev>
+References: <346878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346878/commits/2f36cbcdda1c49a599ce0a1d25f3c1d32a395b05
 X-GitHub-Login: gvolpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Webview fix introduced in https://github.com/NixOS/nixpkgs/pull/344377 breaks with older versions, and most folks affected by https://github.com/NixOS/nixpkgs/issues/322970 need to be on version `6.0.2.4680` or older to get past it.
-
-## Things done
-
-~~To fix that, I've introduced a version check (min version == `6.1.11`, as that was the version when the aforementioned change was introduced, but perhaps it can be further relaxed) on the `fixup` phase.~~
-
-To fix that, a file conditional check was introduced on the `fixup` phase.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/zo/zoom-us/package.nix | 20 ++++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346878
-base-commit: 29188e17874637e4053446e972df13b65ad9af23
+diff --git a/pkgs/by-name/zo/zoom-us/package.nix b/pkgs/by-name/zo/zoom-us/package.nix
+index 14d853e30b7c..23f909a274e6 100644
+--- a/pkgs/by-name/zo/zoom-us/package.nix
++++ b/pkgs/by-name/zo/zoom-us/package.nix
+@@ -115,7 +115,7 @@ let
+ 
+   binPath = lib.makeBinPath ([ coreutils glib.dev pciutils procps util-linux ] ++ lib.optional pulseaudioSupport pulseaudio);
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "zoom";
+   version = versions.${system} or throwSystem;
+ 
+@@ -153,7 +153,7 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
+-  postFixup =  lib.optionalString stdenv.hostPlatform.isDarwin ''
++  postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     makeWrapper $out/Applications/zoom.us.app/Contents/MacOS/zoom.us $out/bin/zoom
+   '' + lib.optionalString stdenv.hostPlatform.isLinux ''
+     # Desktop File
+@@ -161,7 +161,9 @@ stdenv.mkDerivation rec {
+         --replace-fail "Exec=/usr/bin/zoom" "Exec=$out/bin/zoom"
+ 
+     for i in aomhost zopen zoom ZoomLauncher ZoomWebviewHost; do
+-      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $out/opt/zoom/$i
++      if [ -f $out/opt/zoom/$i ]; then
++        patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $out/opt/zoom/$i
++      fi
+     done
+ 
+     # ZoomLauncher sets LD_LIBRARY_PATH before execing zoom
+@@ -183,11 +185,13 @@ stdenv.mkDerivation rec {
+       --prefix PATH : ${binPath} \
+       --prefix LD_LIBRARY_PATH ":" ${libs}
+ 
+-    wrapProgram $out/opt/zoom/ZoomWebviewHost \
+-      --unset QML2_IMPORT_PATH \
+-      --unset QT_PLUGIN_PATH \
+-      --unset QT_SCREEN_SCALE_FACTORS \
+-      --prefix LD_LIBRARY_PATH ":" ${libs}
++    if [ -f $out/opt/zoom/ZoomWebviewHost ]; then
++      wrapProgram $out/opt/zoom/ZoomWebviewHost \
++        --unset QML2_IMPORT_PATH \
++        --unset QT_PLUGIN_PATH \
++        --unset QT_SCREEN_SCALE_FACTORS \
++        --prefix LD_LIBRARY_PATH ":" ${libs}
++    fi
+ 
+     # Backwards compatibility: we used to call it zoom-us
+     ln -s $out/bin/{zoom,zoom-us}

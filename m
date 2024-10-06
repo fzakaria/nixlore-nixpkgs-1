@@ -1,15 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] feishin: 0.9.0 -> 0.10.1
-Date: Sun, 06 Oct 2024 08:27:49 +0000
-Message-ID: <344865.merged.1728203269@nixpkgs.nixlore.dev>
-In-Reply-To: <344865@nixpkgs.nixlore.dev>
-References: <344865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nwg-hello: 0.2.2 -> 0.2.4
+Date: Sun, 06 Oct 2024 08:32:22 +0000
+Message-ID: <344620.c2395348428@nixpkgs.nixlore.dev>
+In-Reply-To: <344620@nixpkgs.nixlore.dev>
+References: <344620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344865
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344620#issuecomment-2395348428
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c566a36839dc8ef9897f1b6e318a2bed11d4714a.
+Result of `nixpkgs-review pr 344620` at 9e37620c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  :white_check_mark: 1 package built:
+
+- nwg-hello

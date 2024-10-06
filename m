@@ -1,15 +1,20 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arduino-ide: 2.3.2 -> 2.3.3
-Date: Sun, 06 Oct 2024 08:31:13 +0000
-Message-ID: <344426.merged.1728203473@nixpkgs.nixlore.dev>
-In-Reply-To: <344426@nixpkgs.nixlore.dev>
-References: <344426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmtime: 25.0.0 -> 25.0.1
+Date: Sun, 06 Oct 2024 10:15:17 +0000
+Message-ID: <344395.c2395380321@nixpkgs.nixlore.dev>
+In-Reply-To: <344395@nixpkgs.nixlore.dev>
+References: <344395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344426
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344395#issuecomment-2395380321
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1eb9b5739da39aecc9bbb928866420c8fc136fc8.
+Result of `nixpkgs-review pr 344395` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- wasmtime
+- wasmtime.dev

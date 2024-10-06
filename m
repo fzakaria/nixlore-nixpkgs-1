@@ -1,42 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "EwuUwe" <EwuUwe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zarf: 0.40.1 -> 0.41.0
-Date: Sun, 06 Oct 2024 09:36:40 +0000
-Message-ID: <346834.patch.c41d13bbc8ca@nixpkgs.nixlore.dev>
-In-Reply-To: <346834@nixpkgs.nixlore.dev>
-References: <346834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnuradio3_8: fix build
+Date: Sun, 06 Oct 2024 09:50:32 +0000
+Message-ID: <346835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346834/commits/c41d13bbc8caab00e9a748c5758340f531448861
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346835
+X-GitHub-Login: EwuUwe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/zarf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The gnuradio3_8 package currently fails to build because of an incompatible qwt Version:
+```
+QWT Version: 6.3.0
+QWT Version must be >= 5.2 and <= 6.2.0, Found 6.3.0
+CMake Error at cmake/Modules/GrComponent.cmake:75 (message):
+  user force-enabled gr-qtgui but configuration checked failed
+Call Stack (most recent call first):
+  gr-qtgui/CMakeLists.txt:46 (GR_REGISTER_COMPONENT)
+```
+Using qwt6_1 fixes the build issue
 
-diff --git a/pkgs/applications/networking/cluster/zarf/default.nix b/pkgs/applications/networking/cluster/zarf/default.nix
-index ffc69b514713..c030a86e0a93 100644
---- a/pkgs/applications/networking/cluster/zarf/default.nix
-+++ b/pkgs/applications/networking/cluster/zarf/default.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "zarf";
--  version = "0.40.1";
-+  version = "0.41.0";
- 
-   src = fetchFromGitHub {
-     owner = "defenseunicorns";
-     repo = "zarf";
-     rev = "v${version}";
--    hash = "sha256-tSMaDb8lflkedDa5ICXthqMpWBkHg+UQ20aTrF4+hUQ=";
-+    hash = "sha256-rY9xWqJ+2Yfs6VRHTF89LmuEruAavDI7MgBm4UFEuBs=";
-   };
- 
--  vendorHash = "sha256-7G+gROPw8Ab6iGMr7vnmC7jAm7jLPd5pbLOkKqDKIDc=";
-+  vendorHash = "sha256-Cz+w0tOEamCxf61hvQ03X/kXPY+qrmdBN8s26lr/wZ8=";
-   proxyVendor = true;
- 
-   nativeBuildInputs = [ installShellFiles ];
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/346835
+base-commit: 7632ac7cac7a5a8daf869e62861dcd0c9da57dc6

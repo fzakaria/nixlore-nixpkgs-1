@@ -1,17 +1,19 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: move packages maintained by aaronjheng to by-name
-Date: Sun, 06 Oct 2024 08:59:57 +0000
-Message-ID: <346765.r2350486445@nixpkgs.nixlore.dev>
-In-Reply-To: <346765@nixpkgs.nixlore.dev>
-References: <346765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: 0.0.67 -> 0.0.70
+Date: Sun, 06 Oct 2024 09:00:34 +0000
+Message-ID: <346822.c2395356438@nixpkgs.nixlore.dev>
+In-Reply-To: <346822@nixpkgs.nixlore.dev>
+References: <346822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346765#pullrequestreview-2350486445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346822#issuecomment-2395356438
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 346822` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+  1 package built:
+
+- discord

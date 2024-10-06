@@ -1,47 +1,47 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] heimdal: remove absolute path to pwd, replace patchPhase with postPatch to not break patches
-Date: Sun, 06 Oct 2024 23:47:46 +0000
-Message-ID: <346965.patch.7d0cb4024480@nixpkgs.nixlore.dev>
-In-Reply-To: <346965@nixpkgs.nixlore.dev>
-References: <346965@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] whois: link libiconv on Darwin
+Date: Sun, 06 Oct 2024 23:49:33 +0000
+Message-ID: <346966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346965/commits/7d0cb4024480f8299d470b6f16763193a5b8c5ed
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346966
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b0231c99816388bf8838114040abe05e1db616fa)
----
- pkgs/development/libraries/kerberos/heimdal.nix | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+Once https://github.com/NixOS/nixpkgs/pull/346043 lands, libiconv will be part of the SDK. It will no longer have the hook that automatically links libiconv because that would link libiconv against everything whether it wants it or not.
 
-diff --git a/pkgs/development/libraries/kerberos/heimdal.nix b/pkgs/development/libraries/kerberos/heimdal.nix
-index 2d6ce2f47687..833654c217e5 100644
---- a/pkgs/development/libraries/kerberos/heimdal.nix
-+++ b/pkgs/development/libraries/kerberos/heimdal.nix
-@@ -125,17 +125,15 @@ stdenv.mkDerivation {
-   # (check-ldap) the bdb backend got deprecated in favour of mdb in openldap 2.5.0,
-   #              but the heimdal tests still seem to expect bdb as the openldap backend.
-   #              This might be fixed upstream in a future update.
--  patchPhase = ''
--    runHook prePatch
--
-+  postPatch = ''
-     substituteInPlace tests/ldap/slapd-init.in \
--      --replace 'SCHEMA_PATHS="' 'SCHEMA_PATHS="${openldap}/etc/schema '
-+      --replace-fail 'SCHEMA_PATHS="' 'SCHEMA_PATHS="${openldap}/etc/schema '
-     substituteInPlace tests/ldap/check-ldap.in \
--      --replace 'PATH=' 'PATH=${openldap}/libexec:${openldap}/bin:'
-+      --replace-fail 'PATH=' 'PATH=${openldap}/libexec:${openldap}/bin:'
-     substituteInPlace tests/ldap/slapd.conf \
--      --replace 'database	bdb' 'database mdb'
--
--    runHook postPatch
-+      --replace-fail 'database	bdb' 'database mdb'
-+    substituteInPlace tests/kdc/check-iprop.in \
-+      --replace-fail '/bin/pwd' 'pwd'
-   '';
- 
-   # (test_cc) heimdal uses librokens implementation of `secure_getenv` on darwin,
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/346966
+base-commit: dc1979b1faf9ee6450c999087d200e6b7d5d7f8b

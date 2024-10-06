@@ -1,15 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "name-snrl" <name-snrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] overcommit: 0.60.0 -> 0.64.0
-Date: Fri, 04 Oct 2024 20:42:29 +0000
-Message-ID: <342605.merged.1728074549@nixpkgs.nixlore.dev>
-In-Reply-To: <342605@nixpkgs.nixlore.dev>
-References: <342605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos-rebuild: fix for NIX_SSHOPTS
+Date: Sun, 06 Oct 2024 09:18:11 +0000
+Message-ID: <342596.c2395362910@nixpkgs.nixlore.dev>
+In-Reply-To: <342596@nixpkgs.nixlore.dev>
+References: <342596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342605
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342596#issuecomment-2395362910
+X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a17698e80388fdffdb7c37e564c5dfb94e8bd2a8.
+@roberth @K900 maybe you'll have time to look. Rebased and ready to merge.

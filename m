@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minio-client: 2024-09-16T17-43-14Z -> 2024-10-02T08-27-28Z
-Date: Sun, 06 Oct 2024 08:00:16 +0000
-Message-ID: <346565.merged.1728201616@nixpkgs.nixlore.dev>
-In-Reply-To: <346565@nixpkgs.nixlore.dev>
-References: <346565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests: fixup tests/common/resolver to work with a local resolver
+Date: Sun, 06 Oct 2024 08:09:15 +0000
+Message-ID: <346793.c2395341487@nixpkgs.nixlore.dev>
+In-Reply-To: <346793@nixpkgs.nixlore.dev>
+References: <346793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346565
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346793#issuecomment-2395341487
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c146dbb08a16033fd2f6b519907ed2cee8727cca.
+Can you give an example of a test that is broken, which this fixes? Just so that I can test it locally as well :)

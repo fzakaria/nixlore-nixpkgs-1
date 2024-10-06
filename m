@@ -1,19 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Nabile-Rahmani" <Nabile-Rahmani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Ryujinx has been removed. Need to decide next steps.
-Date: Sun, 06 Oct 2024 00:59:20 +0000
-Message-ID: <345758.c2395245701@nixpkgs.nixlore.dev>
+Date: Sun, 06 Oct 2024 01:04:54 +0000
+Message-ID: <345758.c2395246775@nixpkgs.nixlore.dev>
 In-Reply-To: <345758@nixpkgs.nixlore.dev>
 References: <345758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345758#issuecomment-2395245701
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345758#issuecomment-2395246775
+X-GitHub-Login: Nabile-Rahmani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Has the software industry at large conditioned people to think that if you look away for a mere second, software will inevitably bit rot ?
+@AndersonTorres Could you provide any rationale on why this package should suddenly be downgraded and break all users' installation when nothing happened to the source code and maintainers are there to support it ?
 
-Nixpkgs maintenance has conditioned me to think that :/
+As for Rust, one unforseen issue should not discredit the stellar stability guarantees they've upheld for such a long time. It certainly doesn't compare to some other software ecosystems.
 
-A modern emulator like Ryujinx especially has quite a lot of moving parts. Hopefully someone will pick up maintenance, although it seems like there aren’t many qualified maintainers to continue with these kinds of projects after the original teams call it quits. I wouldn’t be surprised if an FFmpeg update or similar breaks it otherwise.
+But yeah, this strongly makes me question why I still have it in me to swim against the current in seeking real software engineering. I'll see what I can do to keep this one alive though.

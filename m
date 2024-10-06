@@ -1,79 +1,39 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.prosemirror: init at 0.5.0
-Date: Sun, 06 Oct 2024 18:57:23 +0000
-Message-ID: <346923.patch.0023b4dcab63@nixpkgs.nixlore.dev>
-In-Reply-To: <346923@nixpkgs.nixlore.dev>
-References: <346923@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_ardour_8.6_=E2=86=92_8.8?=
+Date: Sun, 06 Oct 2024 19:00:43 +0000
+Message-ID: <346924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346923/commits/0023b4dcab63acd11813c6a732361cd5d3314f6c
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346924
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/prosemirror/default.nix    | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/prosemirror/default.nix
+- Package name: ardour
+- Latest released version: 8.8
+- Current version on the unstable channel: 8.6
+- Current version on the stable/release channel: 8.6
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-diff --git a/pkgs/development/python-modules/prosemirror/default.nix b/pkgs/development/python-modules/prosemirror/default.nix
-new file mode 100644
-index 000000000000..2457d8b60cf2
---- /dev/null
-+++ b/pkgs/development/python-modules/prosemirror/default.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  setuptools-scm,
-+  pytestCheckHook,
-+  fetchPypi,
-+  lxml,
-+  cssselect,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "prosemirror";
-+  version = "0.5.0";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-AwhPJHPDuuQW7NlUs7KL0SLTAH9F+E8RzRbsRnHraiI=";
-+  };
-+
-+  build-system = [ setuptools-scm ];
-+
-+  dependencies = [
-+    lxml
-+    cssselect
-+  ];
-+
-+  pythonImportsCheck = [ "prosemirror" ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  meta = {
-+    description = "Python implementation of core ProseMirror modules for collaborative editing";
-+    homepage = "https://pypi.org/project/prosemirror";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ onny ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7b7ed5e1154f..92d8635aa922 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10110,6 +10110,8 @@ self: super: with self; {
- 
-   propka = callPackage ../development/python-modules/propka { };
- 
-+  prosemirror = callPackage ../development/python-modules/prosemirror { };
-+
-   proxsuite = toPythonModule (pkgs.proxsuite.override { pythonSupport = true; python3Packages = self; });
- 
-   proxsuite-nlp = toPythonModule (pkgs.proxsuite-nlp.override { pythonSupport = true; python3Packages = self; });
+**Notify maintainers**
+
+@cillianderoiste  
+@magnetophon  
+@mitchmindtree
+
+https://ardour.org/whatsnew.html
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/346924

@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zxtune: 5072 -> 5075
-Date: Sun, 06 Oct 2024 00:45:00 +0000
-Message-ID: <346760.patch.79698c98e690@nixpkgs.nixlore.dev>
-In-Reply-To: <346760@nixpkgs.nixlore.dev>
-References: <346760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freecad: work around https://github.com/FreeCAD/FreeCAD/issues/10514
+Date: Sun, 06 Oct 2024 00:46:22 +0000
+Message-ID: <346740.rc1788781442@nixpkgs.nixlore.dev>
+In-Reply-To: <346740.patch.dd53928de81c@nixpkgs.nixlore.dev>
+References: <346740@nixpkgs.nixlore.dev> <346740.patch.dd53928de81c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346760/commits/79698c98e6907c89eeddc85b15bfb6bc5729ecd7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346740#discussion_r1788781442
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zx/zxtune/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/fr/freecad/package.nix b/pkgs/by-name/fr/freecad/package.nix
+> @@ -131,6 +131,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    patches = [
+>      ./0001-NIXOS-don-t-ignore-PYTHONPATH.patch
+>      ./0002-FreeCad-OndselSolver-pkgconfig.patch
+> +    ./freecad-font-issue10514.patch
 
-diff --git a/pkgs/by-name/zx/zxtune/package.nix b/pkgs/by-name/zx/zxtune/package.nix
-index 2b6675459d97..56b62844af84 100644
---- a/pkgs/by-name/zx/zxtune/package.nix
-+++ b/pkgs/by-name/zx/zxtune/package.nix
-@@ -43,7 +43,7 @@ let
-     ++ lib.optional withQt (if (supportWayland) then qt5.qtwayland else qt5.qtbase);
- in stdenv.mkDerivation rec {
-   pname = "zxtune";
--  version = "5072";
-+  version = "5075";
- 
-   outputs = [ "out" ];
- 
-@@ -51,7 +51,7 @@ in stdenv.mkDerivation rec {
-     owner = "zxtune";
-     repo = "zxtune";
-     rev = "r${version}";
--    hash = "sha256-cbSz5fi2HYE7ScYFhopXcp9Ct4dMFughF2TKkY1K4uQ=";
-+    hash = "sha256-EhzkNrUU/GEYyLZE5TUIMVaALfqZ3n/0khoZV47GV88=";
-   };
- 
-   passthru.updateScript = nix-update-script {
+```suggestion
+    ./0003-freecad-font-issue-10514.patch
+```

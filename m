@@ -1,19 +1,19 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos.mautrix-meta: Update config to 0.4 format
-Date: Sun, 06 Oct 2024 15:38:54 +0000
-Message-ID: <343606.r2350556404@nixpkgs.nixlore.dev>
-In-Reply-To: <343606@nixpkgs.nixlore.dev>
-References: <343606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shopify-cli: 3.63.2 -> 3.67.1
+Date: Sun, 06 Oct 2024 16:08:51 +0000
+Message-ID: <343980.c2395492308@nixpkgs.nixlore.dev>
+In-Reply-To: <343980@nixpkgs.nixlore.dev>
+References: <343980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343606#pullrequestreview-2350556404
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343980#issuecomment-2395492308
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 343980` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM, applied patch to my own server (however on 23.05, not unstable), and was able to use the bridge as normal.
+  1 package built:
 
-Reviewed-by: eyJhb <eyJhb@users.noreply.github.com>
+- shopify-cli

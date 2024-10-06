@@ -1,47 +1,79 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.prosemirror: init at 0.5.0
-Date: Sun, 06 Oct 2024 18:57:22 +0000
-Message-ID: <346923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.prosemirror: init at 0.5.0
+Date: Sun, 06 Oct 2024 18:57:23 +0000
+Message-ID: <346923.patch.0023b4dcab63@nixpkgs.nixlore.dev>
+In-Reply-To: <346923@nixpkgs.nixlore.dev>
+References: <346923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346923/commits/0023b4dcab63acd11813c6a732361cd5d3314f6c
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add [prosemirror](https://pypi.org/project/prosemirror/) package, "Python implementation of core ProseMirror modules for collaborative editing"
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/prosemirror/default.nix    | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/prosemirror/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346923
-base-commit: d20f08c6c66a1980627ec363ee25444b8d8bc58b
+diff --git a/pkgs/development/python-modules/prosemirror/default.nix b/pkgs/development/python-modules/prosemirror/default.nix
+new file mode 100644
+index 000000000000..2457d8b60cf2
+--- /dev/null
++++ b/pkgs/development/python-modules/prosemirror/default.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  buildPythonPackage,
++  setuptools-scm,
++  pytestCheckHook,
++  fetchPypi,
++  lxml,
++  cssselect,
++}:
++
++buildPythonPackage rec {
++  pname = "prosemirror";
++  version = "0.5.0";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-AwhPJHPDuuQW7NlUs7KL0SLTAH9F+E8RzRbsRnHraiI=";
++  };
++
++  build-system = [ setuptools-scm ];
++
++  dependencies = [
++    lxml
++    cssselect
++  ];
++
++  pythonImportsCheck = [ "prosemirror" ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  meta = {
++    description = "Python implementation of core ProseMirror modules for collaborative editing";
++    homepage = "https://pypi.org/project/prosemirror";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ onny ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7b7ed5e1154f..92d8635aa922 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10110,6 +10110,8 @@ self: super: with self; {
+ 
+   propka = callPackage ../development/python-modules/propka { };
+ 
++  prosemirror = callPackage ../development/python-modules/prosemirror { };
++
+   proxsuite = toPythonModule (pkgs.proxsuite.override { pythonSupport = true; python3Packages = self; });
+ 
+   proxsuite-nlp = toPythonModule (pkgs.proxsuite-nlp.override { pythonSupport = true; python3Packages = self; });

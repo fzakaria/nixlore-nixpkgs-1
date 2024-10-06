@@ -1,15 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "PowerUser64" <PowerUser64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runme: 3.0.2 -> 3.7.1
-Date: Sun, 06 Oct 2024 05:14:10 +0000
-Message-ID: <342152.c2395297828@nixpkgs.nixlore.dev>
-In-Reply-To: <342152@nixpkgs.nixlore.dev>
-References: <342152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.resession-nvim: init at 2024-08-16
+Date: Sun, 06 Oct 2024 06:03:46 +0000
+Message-ID: <342170.c2395307418@nixpkgs.nixlore.dev>
+In-Reply-To: <342170@nixpkgs.nixlore.dev>
+References: <342170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342152#issuecomment-2395297828
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342170#issuecomment-2395307418
+X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-3.8.3 https://github.com/NixOS/nixpkgs/pull/346800
+Sweet, looks like merge conflicts have been resolved. Thanks @PerchunPak!

@@ -1,39 +1,88 @@
 From: "Mihai Fufezan" <mihai@fufexan.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] hyprland: 0.43.0 -> 0.44.0
-Date: Sun, 06 Oct 2024 16:56:15 +0000
-Message-ID: <346906.patch.51b85c5d1806@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] hyprpicker: format
+Date: Sun, 06 Oct 2024 16:56:16 +0000
+Message-ID: <346906.patch.50c0415679cf@nixpkgs.nixlore.dev>
 In-Reply-To: <346906@nixpkgs.nixlore.dev>
 References: <346906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346906/commits/51b85c5d18065941b05be44852034017279e28ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346906/commits/50c0415679cf230cdd3d65be4a5fec9417e8feff
 X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hy/hyprland/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../hyprwm/hyprpicker/default.nix             | 53 ++++++++++---------
+ 1 file changed, 27 insertions(+), 26 deletions(-)
 
-diff --git a/pkgs/by-name/hy/hyprland/package.nix b/pkgs/by-name/hy/hyprland/package.nix
-index e3ae1a176b52..a3a7d061dc1f 100644
---- a/pkgs/by-name/hy/hyprland/package.nix
-+++ b/pkgs/by-name/hy/hyprland/package.nix
-@@ -82,14 +82,14 @@ assert assertMsg (!hidpiXWayland)
+diff --git a/pkgs/applications/window-managers/hyprwm/hyprpicker/default.nix b/pkgs/applications/window-managers/hyprwm/hyprpicker/default.nix
+index 0ee4884f5b6f..f7e2e5329ef1 100644
+--- a/pkgs/applications/window-managers/hyprwm/hyprpicker/default.nix
++++ b/pkgs/applications/window-managers/hyprwm/hyprpicker/default.nix
+@@ -1,26 +1,27 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, pkg-config
+-, cmake
+-, ninja
+-, cairo
+-, fribidi
+-, libGL
+-, libdatrie
+-, libjpeg
+-, libselinux
+-, libsepol
+-, libthai
+-, libxkbcommon
+-, pango
+-, pcre
+-, util-linux
+-, wayland
+-, wayland-protocols
+-, wayland-scanner
+-, libXdmcp
+-, debug ? false
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  pkg-config,
++  cmake,
++  ninja,
++  cairo,
++  fribidi,
++  libGL,
++  libdatrie,
++  libjpeg,
++  libselinux,
++  libsepol,
++  libthai,
++  libxkbcommon,
++  pango,
++  pcre,
++  util-linux,
++  wayland,
++  wayland-protocols,
++  wayland-scanner,
++  libXdmcp,
++  debug ? false,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "hyprpicker" + lib.optionalString debug "-debug";
+@@ -65,11 +66,11 @@ stdenv.mkDerivation (finalAttrs: {
+     install -Dm644 $src/LICENSE -t $out/share/licenses/hyprpicker
+   '';
  
- customStdenv.mkDerivation (finalAttrs: {
-   pname = "hyprland" + optionalString debug "-debug";
--  version = "0.43.0";
-+  version = "0.44.0";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "hyprland";
-     fetchSubmodules = true;
-     rev = "refs/tags/v${finalAttrs.version}";
--    hash = "sha256-+wE97utoDfhQP6AMdZHUmBeL8grbce/Jv2i5M+6AbaE=";
-+    hash = "sha256-XgDhPx+tKs+2lyWM/ZqIHnMArd/c0LGmwAwu0EG1uJM=";
+-  meta = with lib; {
++  meta = {
+     description = "Wlroots-compatible Wayland color picker that does not suck";
+     homepage = "https://github.com/hyprwm/hyprpicker";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ fufexan ];
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ fufexan ];
+     platforms = wayland.meta.platforms;
+     mainProgram = "hyprpicker";
    };
- 
-   postPatch = ''

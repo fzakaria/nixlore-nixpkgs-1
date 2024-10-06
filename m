@@ -1,46 +1,56 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] hdfview: mark as broken
-Date: Sun, 06 Oct 2024 19:37:12 +0000
-Message-ID: <346931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] hdfview: use finalAttrs: {} pattern
+Date: Sun, 06 Oct 2024 19:37:13 +0000
+Message-ID: <346931.patch.aeb5f9a803fa@nixpkgs.nixlore.dev>
+In-Reply-To: <346931@nixpkgs.nixlore.dev>
+References: <346931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346931/commits/aeb5f9a803fac201f75381eadbd55d97884ac0ca
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/hdfview/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346931
-base-commit: c31898adf5a8ed202ce5bea9f347b1c6871f32d1
+diff --git a/pkgs/tools/misc/hdfview/default.nix b/pkgs/tools/misc/hdfview/default.nix
+index 83597d45004e..490a59ec141e 100644
+--- a/pkgs/tools/misc/hdfview/default.nix
++++ b/pkgs/tools/misc/hdfview/default.nix
+@@ -1,11 +1,11 @@
+ { lib, stdenv, fetchurl, ant, jdk, hdf4, hdf5, makeDesktopItem, copyDesktopItems, strip-nondeterminism, stripJavaArchivesHook }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "hdfview";
+   version = "3.3.1";
+ 
+   src = fetchurl {
+-    url = "https://support.hdfgroup.org/ftp/HDF5/releases/HDF-JAVA/hdfview-${version}/src/hdfview-${version}.tar.gz";
++    url = "https://support.hdfgroup.org/ftp/HDF5/releases/HDF-JAVA/hdfview-${finalAttrs.version}/src/hdfview-${finalAttrs.version}.tar.gz";
+     sha256 = "sha256-WcGYceMOB8gCycJSW4KdApy2gIBgTnE/d0PxGZClUqg=";
+   };
+ 
+@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
+     desktopName = name;
+     exec = name;
+     icon = name;
+-    comment = meta.description;
++    comment = finalAttrs.finalPackage.meta.description;
+     categories = [ "Science" "DataVisualization" ];
+   };
+ 
+@@ -77,8 +77,8 @@ stdenv.mkDerivation rec {
+     description = "A visual tool for browsing and editing HDF4 and HDF5 files";
+     license = lib.licenses.free; # BSD-like
+     homepage = "https://www.hdfgroup.org/downloads/hdfview";
+-    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [ jiegec ];
+     mainProgram = "HDFView";
+   };
+-}
++})

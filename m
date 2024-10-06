@@ -1,27 +1,19 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/image/amazon: introduce
-Date: Sun, 06 Oct 2024 22:23:14 +0000
-Message-ID: <346940.rc1789276390@nixpkgs.nixlore.dev>
-In-Reply-To: <346940.rc1789238791@nixpkgs.nixlore.dev>
-References: <346940@nixpkgs.nixlore.dev> <346940.rc1789238791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edgedb: 5.3.0 -> 5.4.1
+Date: Sun, 06 Oct 2024 22:30:30 +0000
+Message-ID: <346876.c2395609366@nixpkgs.nixlore.dev>
+In-Reply-To: <346876@nixpkgs.nixlore.dev>
+References: <346876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346940#discussion_r1789276390
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346876#issuecomment-2395609366
+X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/image/amazon.nix b/nixos/modules/image/amazon.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +        mount $rootDisk $mountPoint
-> +        mkdir -p $mountPoint/boot
-> +        mount /dev/vda1 $mountPoint/boot
-> +
-> +        export HOME=$TMPDIR
-> +
-> +        # make profile. Wish this was done outside of the VM
-> +        mkdir -p $mountPoint/nix/var/nix/profiles
+> hashes don't match https://github.com/NixOS/nixpkgs/pull/346876/checks?check_run_id=31139219366
 
-Could also happen on first boot I guess. Just not here. Due to the hackery of calling the install bootloader script
+it seems like the hash mismatch happens when building on `aarch64-linux`
+
+what's the course of action here

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temporal-cli,tctl: pack as two seperated packages
-Date: Sun, 06 Oct 2024 00:56:26 +0000
-Message-ID: <342695.c2395245203@nixpkgs.nixlore.dev>
-In-Reply-To: <342695@nixpkgs.nixlore.dev>
-References: <342695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: move to by-name & format with nixfmt
+Date: Sun, 06 Oct 2024 01:17:10 +0000
+Message-ID: <342694.c2395249276@nixpkgs.nixlore.dev>
+In-Reply-To: <342694@nixpkgs.nixlore.dev>
+References: <342694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342695#issuecomment-2395245203
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342694#issuecomment-2395249276
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4646
+Closing in favor of #346765

@@ -1,27 +1,26 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/image/amazon: introduce
-Date: Sun, 06 Oct 2024 20:27:38 +0000
-Message-ID: <346940.rc1789238953@nixpkgs.nixlore.dev>
-In-Reply-To: <346940.patch.d4289688b16f@nixpkgs.nixlore.dev>
-References: <346940@nixpkgs.nixlore.dev> <346940.patch.d4289688b16f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.materialx: enable MSL support on x86_64-darwin
+Date: Sun, 06 Oct 2024 20:28:18 +0000
+Message-ID: <346930.rc1789239197@nixpkgs.nixlore.dev>
+In-Reply-To: <346930.rc1789227116@nixpkgs.nixlore.dev>
+References: <346930@nixpkgs.nixlore.dev> <346930.rc1789227116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346940#discussion_r1789238953
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346930#discussion_r1789239197
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/image/amazon.nix b/nixos/modules/image/amazon.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +
-> +        # make profile. Wish this was done outside of the VM
-> +        mkdir -p $mountPoint/nix/var/nix/profiles
-> +        ln -s ${config.system.build.toplevel} $mountPoint/nix/var/nix/profiles/system-1-link 
-> +        ln -s /nix/var/nix/profiles/system-1-link $mountPoint/nix/var/nix/profiles/system 
-> +        ls -l $mountPoint/nix/var/nix/profiles
-> +
-> +        NIXOS_INSTALL_BOOTLOADER=1 nixos-enter --root $mountPoint -- ${config.system.build.toplevel}/bin/switch-to-configuration boot
+> diff --git a/pkgs/development/python-modules/materialx/default.nix b/pkgs/development/python-modules/materialx/default.nix
+> @@ -53,10 +51,7 @@ buildPythonPackage rec {
+>    cmakeFlags = [
+>      (lib.cmakeBool "MATERIALX_BUILD_OIIO" true)
+>      (lib.cmakeBool "MATERIALX_BUILD_PYTHON" true)
+> -    # don't build MSL shader back-end on x86_x64-darwin, as it requires a newer SDK with metal support
+> -    (lib.cmakeBool "MATERIALX_BUILD_GEN_MSL" (
+> -      stdenv.hostPlatform.isLinux || (stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isDarwin)
+> -    ))
+> +    (lib.cmakeBool "MATERIALX_BUILD_GEN_MSL" stdenv.hostPlatform.isLinux)
 
-Trying to call grub outside of the VM is probably hopeless.   `mkosi` does some crimes that I don't think we can commit in the nix sandbox by using bind mounts and mount namespacing.
+Should be fixed now.

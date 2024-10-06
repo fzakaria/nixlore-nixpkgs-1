@@ -1,15 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos.mautrix-meta: Update config to 0.4 format
-Date: Sun, 06 Oct 2024 18:44:42 +0000
-Message-ID: <343606.merged.1728240282@nixpkgs.nixlore.dev>
-In-Reply-To: <343606@nixpkgs.nixlore.dev>
-References: <343606@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_lagrange:_1.17.6_=E2=86=92_1.18.1,_the-foundati?= =?utf-8?q?on:_1.8.1_=E2=86=92_1.9.0?=
+Date: Sun, 06 Oct 2024 18:55:03 +0000
+Message-ID: <343568.merged.1728240903@nixpkgs.nixlore.dev>
+In-Reply-To: <343568@nixpkgs.nixlore.dev>
+References: <343568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343606
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343568
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8fc5855fb78e6046c939e57fab326684af1075b.
+Merged into master as f9627e41debd5e9914ad120e0ec60b3471d2b484.

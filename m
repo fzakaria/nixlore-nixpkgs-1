@@ -1,15 +1,32 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "0xdbe" <0xdbe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.pcsx-rearmed: unstable-2024-09-03 -> unstable-2024-10-06
-Date: Sun, 06 Oct 2024 15:26:22 +0000
-Message-ID: <346808.merged.1728228382@nixpkgs.nixlore.dev>
-In-Reply-To: <346808@nixpkgs.nixlore.dev>
-References: <346808@nixpkgs.nixlore.dev>
+Subject: Package request: Mariana Trench
+Date: Sun, 06 Oct 2024 15:27:19 +0000
+Message-ID: <346899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346808
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346899
+X-GitHub-Login: 0xdbe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36a33eed91ef0fa5e56730a4f3da62e6cdd8068f.
+**Project description**
+
+Mariana Trench is a security focused static analysis platform targeting Android.
+
+**Metadata**
+
+* homepage URL: https://mariana-tren.ch/
+* source URL: https://github.com/facebook/mariana-trench
+* license: mit
+* platforms: linux and darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/346899

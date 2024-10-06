@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "errnoh" <errnoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mumps: init at 5.7.2.0
-Date: Wed, 02 Oct 2024 16:08:07 +0000
-Message-ID: <326257.closed.1727885287@nixpkgs.nixlore.dev>
-In-Reply-To: <326257@nixpkgs.nixlore.dev>
-References: <326257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dut: init at 0-unstable-2024-07-31
+Date: Sun, 06 Oct 2024 12:32:05 +0000
+Message-ID: <326282.c2395423375@nixpkgs.nixlore.dev>
+In-Reply-To: <326282@nixpkgs.nixlore.dev>
+References: <326282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326257
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326282#issuecomment-2395423375
+X-GitHub-Login: errnoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+updated PR to latest commit

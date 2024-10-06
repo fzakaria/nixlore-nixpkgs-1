@@ -1,16 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "fabian-mv" <fabian-mv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.sshfs: 2024.4.1 -> 2024.6.0
-Date: Sat, 05 Oct 2024 22:03:32 +0000
-Message-ID: <339316.c2395209319@nixpkgs.nixlore.dev>
-In-Reply-To: <339316@nixpkgs.nixlore.dev>
-References: <339316@nixpkgs.nixlore.dev>
+Subject: Re: Package request: TriliumNext-server and TriliumNext-desktop
+Date: Sun, 06 Oct 2024 01:21:48 +0000
+Message-ID: <339237.c2395250133@nixpkgs.nixlore.dev>
+In-Reply-To: <339237@nixpkgs.nixlore.dev>
+References: <339237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339316#issuecomment-2395209319
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339237#issuecomment-2395250133
+X-GitHub-Login: fabian-mv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Noticed a minor `error: attribute 'python-pkcs11' missing` eval failure. Proposed the fix as:
-- https://github.com/NixOS/nixpkgs/pull/346746
+Any updates on this? i think a user called @eliandoran was going to upload the package. I can take care of it if necessary tho.

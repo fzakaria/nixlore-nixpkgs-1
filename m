@@ -1,15 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edgedb: 5.3.0 -> 5.4.1
-Date: Sun, 06 Oct 2024 19:31:11 +0000
-Message-ID: <346876.c2395555368@nixpkgs.nixlore.dev>
-In-Reply-To: <346876@nixpkgs.nixlore.dev>
-References: <346876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remnote: 1.16.116 -> 1.16.127
+Date: Sun, 06 Oct 2024 19:32:13 +0000
+Message-ID: <346920.r2350589597@nixpkgs.nixlore.dev>
+In-Reply-To: <346920@nixpkgs.nixlore.dev>
+References: <346920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346876#issuecomment-2395555368
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346920#pullrequestreview-2350589597
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hashes don't match https://github.com/NixOS/nixpkgs/pull/346876/checks?check_run_id=31139219366
+Approved.
+
+LGTM
+
+Reviewed-by: chewblacka <chewblacka@users.noreply.github.com>

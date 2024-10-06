@@ -1,37 +1,81 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_man-db:_fix_test_failure_when_using_Darwin=E2=80=99?= =?utf-8?q?s_libiconv?=
-Date: Sun, 06 Oct 2024 22:00:32 +0000
-Message-ID: <346955.patch.ba7af302dc9a@nixpkgs.nixlore.dev>
-In-Reply-To: <346955@nixpkgs.nixlore.dev>
-References: <346955@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: fooyin
+Date: Sun, 06 Oct 2024 22:02:42 +0000
+Message-ID: <346953.c2395600967@nixpkgs.nixlore.dev>
+In-Reply-To: <346953@nixpkgs.nixlore.dev>
+References: <346953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346955/commits/ba7af302dc9a9f27f56178de10efbf0d75df8c4a
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346953#issuecomment-2395600967
+X-GitHub-Login: jackwilsdon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-man-db makes assumptions about libiconv that are not true for all
-libiconv implementations, which causes the test to go into an infinite
-loop because it never makes the progress it expects to make.
----
- pkgs/tools/misc/man-db/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+If you don't mind losing WonderSwan support (which is what has the unfree license), you can do this:
+```nix
+pkgs.fooyin.override {
+  libvgm = pkgs.libvgm.override {
+    # All emulators except WSWAN_ALL.
+    emulators = [
+      "32X_PWM_ALL"
+      "AY8910_ALL"
+      "C140_ALL"
+      "C219_ALL"
+      "C352_ALL"
+      "C6280_ALL"
+      "ES5503_ALL"
+      "ES5506_ALL"
+      "GA20_ALL"
+      "GAMEBOY_ALL"
+      "K051649_ALL"
+      "K053260_ALL"
+      "K054539_ALL"
+      "MIKEY_ALL"
+      "NESAPU_ALL"
+      "OKIM6258_ALL"
+      "OKIM6295_ALL"
+      "POKEY_ALL"
+      "QSOUND_ALL"
+      "RF5C68_ALL"
+      "SAA1099_ALL"
+      "SCSP_ALL"
+      "SEGAPCM_ALL"
+      "SN76496_ALL"
+      "UPD7759_ALL"
+      "VBOY_VSU_ALL"
+      "X1_010_ALL"
+      "Y8950_ALL"
+      "YM2151_ALL"
+      "YM2203_ALL"
+      "YM2413_ALL"
+      "YM2608_ALL"
+      "YM2610_ALL"
+      "YM2612_ALL"
+      "YM3526_ALL"
+      "YM3812_ALL"
+      "YMF262_ALL"
+      "YMF271_ALL"
+      "YMF278B_ALL"
+      "YMW258_ALL"
+      "YMZ280B_ALL"
+    ];
+    withAllEmulators = false;
+  };
+}
+```
 
-diff --git a/pkgs/tools/misc/man-db/default.nix b/pkgs/tools/misc/man-db/default.nix
-index e88a189854f6..268d24df00fe 100644
---- a/pkgs/tools/misc/man-db/default.nix
-+++ b/pkgs/tools/misc/man-db/default.nix
-@@ -47,6 +47,11 @@ stdenv.mkDerivation rec {
- 
-     # Add mandb locations for the above
-     echo "MANDB_MAP	/nix/var/nix/profiles/default/share/man	/var/cache/man/nixpkgs" >> src/man_db.conf.in
-+  '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    # This test fails on Darwin. man-db expects libiconv to skip over the invalid character in the source data, but
-+    # Darwin’s libiconv returns EILSEQ without skipping it. This causes the `manconv` to go into an infinite loop
-+    # because it keeps trying to convert the invalid character.
-+    sed -i '/manconv-odd-combinations/d' src/tests/Makefile.am
-   '';
- 
-   configureFlags = [
+Having to list all of the emulators isn't ideal (list is from https://github.com/ValleyBell/libvgm/blob/34c368cde98f33c42455fbbfbec07073ba79bf5c/emu/CMakeLists.txt#L98-L142), but it seems to be the only way to exclude an emulator.
+
+If you're not using any emulated formats at all, you can just disable emulation entirely:
+
+```nix
+pkgs.fooyin.override {
+  libvgm = pkgs.libvgm.override {
+    enableEmulation = false;
+    enableLibplayer = false; # Depends on emulation.
+  };
+}
+```
+
+This seems to cause `fooyin` to not find `libvgm` at all (the Flatpak version doesn't seem to have `libvgm` anyway).

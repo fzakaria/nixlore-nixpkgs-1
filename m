@@ -1,18 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildGoModule: refactor stripping
-Date: Sun, 06 Oct 2024 11:38:52 +0000
-Message-ID: <346380.c2395405658@nixpkgs.nixlore.dev>
-In-Reply-To: <346380@nixpkgs.nixlore.dev>
-References: <346380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] github-runner: 2.319.1 -> 2.320.0
+Date: Sun, 06 Oct 2024 11:52:06 +0000
+Message-ID: <346347.r2350515448@nixpkgs.nixlore.dev>
+In-Reply-To: <346347@nixpkgs.nixlore.dev>
+References: <346347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346380#issuecomment-2395405658
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346347#pullrequestreview-2350515448
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've updated the issue description with the additional pointers to the previous work. For me, there are two points from the previous discussion we should note:
+Approved.
 
-- Ideally, we could integrate the stripping of all symbols (as opposed to debug symbols only) into the builder by setting some additional flags for the stdenv stripping. However, there [seem to be problems with doing so on Darwin](https://github.com/NixOS/nixpkgs/issues/177698#issuecomment-1253131708).
-- [Previous experiments seemed to have unveiled breakage of some packages](https://github.com/NixOS/nixpkgs/issues/177698#issuecomment-1155882085) in case the Go strip flags are set, but there weren't any concrete examples for such package breakages. We should document that, if needed, the Go stripping can be disabled by adding `-s=0 `to the ldflags. We must ensure to add the default ldflags first.
+Reviewed-by: patka-123 <patka-123@users.noreply.github.com>

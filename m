@@ -1,17 +1,17 @@
-From: "ceedubs" <ceedubs@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] unison-ucm: 0.5.26 -> 0.5.27
-Date: Sun, 06 Oct 2024 15:05:30 +0000
-Message-ID: <346880.r2350550921@nixpkgs.nixlore.dev>
-In-Reply-To: <346880@nixpkgs.nixlore.dev>
-References: <346880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: remove shortand from defaultText
+Date: Sun, 06 Oct 2024 15:13:41 +0000
+Message-ID: <346767.r2350552254@nixpkgs.nixlore.dev>
+In-Reply-To: <346767@nixpkgs.nixlore.dev>
+References: <346767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346880#pullrequestreview-2350550921
-X-GitHub-Login: ceedubs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346767#pullrequestreview-2350552254
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ceedubs <ceedubs@users.noreply.github.com>
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

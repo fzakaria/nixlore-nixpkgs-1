@@ -1,15 +1,15 @@
-From: "Kitt3120" <Kitt3120@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] inputmodule: init inputmodule-control (pkg), init inputmodule (module)
-Date: Thu, 19 Sep 2024 13:33:17 +0000
-Message-ID: <307293.c2361002836@nixpkgs.nixlore.dev>
-In-Reply-To: <307293@nixpkgs.nixlore.dev>
-References: <307293@nixpkgs.nixlore.dev>
+Subject: Re: protonvpn-gui: timeout
+Date: Sun, 06 Oct 2024 18:09:32 +0000
+Message-ID: <307462.c2395530426@nixpkgs.nixlore.dev>
+In-Reply-To: <307462@nixpkgs.nixlore.dev>
+References: <307462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307293#issuecomment-2361002836
-X-GitHub-Login: Kitt3120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307462#issuecomment-2395530426
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review! I included your suggestions.
+@Andreas02-dev Is this issue still reproducing with the latest ProtonVPN version?

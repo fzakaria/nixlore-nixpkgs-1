@@ -1,15 +1,24 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sshfs.optional-dependencies.pkcs11: fix the eval
-Date: Sun, 06 Oct 2024 13:34:30 +0000
-Message-ID: <346746.merged.1728221670@nixpkgs.nixlore.dev>
-In-Reply-To: <346746@nixpkgs.nixlore.dev>
-References: <346746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gokey: 0.1.2-unstable-2023-11-16 -> 0.1.3
+Date: Sun, 06 Oct 2024 13:35:46 +0000
+Message-ID: <346749.rc1789090336@nixpkgs.nixlore.dev>
+In-Reply-To: <346749.patch.d64df4f67e37@nixpkgs.nixlore.dev>
+References: <346749@nixpkgs.nixlore.dev> <346749.patch.d64df4f67e37@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346749#discussion_r1789090336
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 774f8e20089f8f705e02ac218cbbeb4bcd8e21c9.
+> diff --git a/pkgs/by-name/go/gokey/package.nix b/pkgs/by-name/go/gokey/package.nix
+> @@ -1,16 +1,18 @@
+>  { lib, buildGoModule, fetchFromGitHub }:
+>  buildGoModule {
+
+```suggestion
+buildGoModule rec {
+```
+
+Missing a rec here, and please squash the commits.

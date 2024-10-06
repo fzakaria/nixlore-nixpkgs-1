@@ -1,62 +1,47 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neovim-unwrapped: update build inputs for new Darwin SDK
-Date: Sun, 06 Oct 2024 20:50:54 +0000
-Message-ID: <346946.patch.bed551533cef@nixpkgs.nixlore.dev>
-In-Reply-To: <346946@nixpkgs.nixlore.dev>
-References: <346946@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] swift: fix build with the new SDK pattern
+Date: Sun, 06 Oct 2024 20:55:22 +0000
+Message-ID: <346947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346946/commits/bed551533cef8e811bf40858fad45597e8f1c685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346947
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Darwin SDK in nixpkgs no longer provides libutil by default due to
-possible confusion when packages (such as Python) detect `libutil.h` and
-assume a different platform. Neovim requires it, so include it
-explicitly on Darwin.
----
- pkgs/by-name/ne/neovim-unwrapped/package.nix | 5 ++---
- pkgs/top-level/all-packages.nix              | 1 -
- 2 files changed, 2 insertions(+), 4 deletions(-)
+Swift depends on how the old SDK pattern was implemented (e.g., that only the requested framework dependencies would be available). This PR updates Swift to build in a way that’s compatible with the new pattern, uses the same SDK that Swift 5.8 expects to use, and propagates it to make sure packages using Swift have at least the right SDK version.
 
-diff --git a/pkgs/by-name/ne/neovim-unwrapped/package.nix b/pkgs/by-name/ne/neovim-unwrapped/package.nix
-index 886444b9442f..cec84b5d60f7 100644
---- a/pkgs/by-name/ne/neovim-unwrapped/package.nix
-+++ b/pkgs/by-name/ne/neovim-unwrapped/package.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, removeReferencesTo, cmake, gettext, msgpack-c, libiconv
-+{ lib, stdenv, fetchFromGitHub, removeReferencesTo, cmake, gettext, msgpack-c, darwin
- , libuv, lua, pkg-config
- , unibilium
- , libvterm-neovim
-@@ -6,7 +6,6 @@
- , fetchurl
- , buildPackages
- , treesitter-parsers ? import ./treesitter-parsers.nix { inherit fetchurl; }
--, CoreServices
- , fixDarwinDylibNames
- , glibcLocales ? null, procps ? null
- 
-@@ -104,7 +103,7 @@ in {
-       neovimLuaEnv
-       tree-sitter
-       unibilium
--    ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv CoreServices ]
-+    ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.libutil ]
-       ++ lib.optionals finalAttrs.finalPackage.doCheck [ glibcLocales procps ]
-     ;
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b6744b93ea24..54c78257eda2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33263,7 +33263,6 @@ with pkgs;
-   wrapNeovimUnstable = callPackage ../applications/editors/neovim/wrapper.nix { };
-   wrapNeovim = neovim-unwrapped: lib.makeOverridable (neovimUtils.legacyWrapper neovim-unwrapped);
-   neovim-unwrapped = callPackage ../by-name/ne/neovim-unwrapped/package.nix {
--    CoreServices =  darwin.apple_sdk.frameworks.CoreServices;
-     lua = if lib.meta.availableOn stdenv.hostPlatform luajit then luajit else lua5_1;
-   };
- 
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/346947
+base-commit: 72b50cc3dd36d532af76437b25c527d2ba0d2af7

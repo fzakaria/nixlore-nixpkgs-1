@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dovecot_fts_xapian: 1.7.14 -> 1.7.15
-Date: Sun, 06 Oct 2024 12:41:08 +0000
-Message-ID: <346867.patch.a562dd0d5ac1@nixpkgs.nixlore.dev>
-In-Reply-To: <346867@nixpkgs.nixlore.dev>
-References: <346867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ryujinx: mark as known vulnerable
+Date: Sun, 06 Oct 2024 12:47:08 +0000
+Message-ID: <346797.c2395428042@nixpkgs.nixlore.dev>
+In-Reply-To: <346797@nixpkgs.nixlore.dev>
+References: <346797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346867/commits/a562dd0d5ac153bef4ea0e636704981f58571d0d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346797#issuecomment-2395428042
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mail/dovecot/plugins/fts_xapian/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Honestly my experience is that users generally *do* expect anything that looks like an emulator or VM to be a security boundary. I think the WINE case is slightly different because providing unfettered access to the system is part of its goal, but even there people are surprised that it’s not safe to run untrusted code in WINE. A console emulator is closer to an isolated, hermetic experience in theory, so I expect the user expectations to be stronger there. We can’t do this solely based on vibes though, but since `knownVulnerabilities` is intended as a warning to users we should consider their expectations when making decisions like this.
 
-diff --git a/pkgs/servers/mail/dovecot/plugins/fts_xapian/default.nix b/pkgs/servers/mail/dovecot/plugins/fts_xapian/default.nix
-index 78bb5b1e1cc4..2cbb98d6f972 100644
---- a/pkgs/servers/mail/dovecot/plugins/fts_xapian/default.nix
-+++ b/pkgs/servers/mail/dovecot/plugins/fts_xapian/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dovecot-fts-xapian";
--  version = "1.7.14";
-+  version = "1.7.15";
- 
-   src = fetchFromGitHub {
-     owner = "grosjo";
-     repo = "fts-xapian";
-     rev = version;
--    hash = "sha256-cLOkXA4kQ15M5TheXy9qZq2je05iY9jwf3tHw20l1Pw=";
-+    hash = "sha256-AnuSfTsunNbmvDwTK63FRy6hIxXDwmXugf52yh/qb4s=";
-   };
- 
-   buildInputs = [ xapian icu sqlite ];
+Using the problems infrastructure to designate packages that are abandoned upstream would be a great solution for things like this, were it possible. The problem is that `knownVulnerabilities` is a big hammer and so we need to carefully consider if the trade‐offs are worth it.

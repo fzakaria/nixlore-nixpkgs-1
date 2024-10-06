@@ -1,56 +1,31 @@
-From: "Arthur Gautier" <baloo@superbaloo.net>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests: fixup tests/common/resolver to work with a local resolver
-Date: Sun, 06 Oct 2024 03:47:23 +0000
-Message-ID: <346793.patch.a32dbada1820@nixpkgs.nixlore.dev>
-In-Reply-To: <346793@nixpkgs.nixlore.dev>
-References: <346793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fastfetch: 2.26.1 -> 2.27.1
+Date: Sun, 06 Oct 2024 03:47:49 +0000
+Message-ID: <346791.r2350447442@nixpkgs.nixlore.dev>
+In-Reply-To: <346791@nixpkgs.nixlore.dev>
+References: <346791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346793/commits/a32dbada18203d90ab94707c364bcde328a64bda
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346791#pullrequestreview-2350447442
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When 757a455ddeea43e24bbf3a8258fe5994b4fde10b refactored the zones to go
-from a list to a map, this broke the tests/common/resolver helper.
+Approved.
 
-reproduction:
-```
-let
-  pkgs = import <nixpkgs> {};
+## `nixpkgs-review` result
 
-  testConfig = {
-    name = "resolver-repro";
-    nodes = {
-      acme = { nodes, ... }: {
-        imports = [ (pkgs.path + /nixos/tests/common/acme/server) ];
-      };
-    };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-    testScript = ''
-    '';
-  };
-in pkgs.nixosTest testConfig
-```
+Command: `nixpkgs-review pr 346791`
+
 ---
- nixos/tests/common/resolver.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/nixos/tests/common/resolver.nix b/nixos/tests/common/resolver.nix
-index 4c3789d0abfa..4d1b96a3a497 100644
---- a/nixos/tests/common/resolver.nix
-+++ b/nixos/tests/common/resolver.nix
-@@ -31,10 +31,11 @@
-     services.bind.forwarders = lib.mkForce [];
-     services.bind.zones = lib.singleton {
-       name = ".";
-+      master = true;
-       file = let
-         addDot = zone: zone + lib.optionalString (!lib.hasSuffix "." zone) ".";
-         mkNsdZoneNames = zones: map addDot (lib.attrNames zones);
--        mkBindZoneNames = zones: map (zone: addDot zone.name) zones;
-+        mkBindZoneNames = zones: map addDot (lib.attrNames zones);
-         getZones = cfg: mkNsdZoneNames cfg.services.nsd.zones
-                      ++ mkBindZoneNames cfg.services.bind.zones;
- 
+  :white_check_mark: 2 packages built:
+
+- fastfetch
+- fastfetch.man
+
+Reviewed-by: ryand56 <ryand56@users.noreply.github.com>

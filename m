@@ -1,37 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "satler-git" <satler-git@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.flycast: unstable-2024-09-27 -> unstable-2024-10-05
-Date: Sun, 06 Oct 2024 09:22:49 +0000
-Message-ID: <346831.patch.e3e566119d87@nixpkgs.nixlore.dev>
-In-Reply-To: <346831@nixpkgs.nixlore.dev>
-References: <346831@nixpkgs.nixlore.dev>
+Subject: Package request: XPPen Deco Fun Driver
+Date: Sun, 06 Oct 2024 09:24:29 +0000
+Message-ID: <346832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346831/commits/e3e566119d876bc5858152b08ea94bca0d7fd2fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346832
+X-GitHub-Login: satler-git
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/hashes.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Project description**
 
-diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index 7bddba7537e8..a82265034a30 100644
---- a/pkgs/applications/emulators/retroarch/hashes.json
-+++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -307,11 +307,11 @@
-         "src": {
-             "owner": "flyinghead",
-             "repo": "flycast",
--            "rev": "343021a8c507f4723b3f56a3bb817206912fcb36",
--            "hash": "sha256-DMbhCHW2VHEle0oihaz1GEPOGDCXxfdZoL8MdPZT4d0=",
-+            "rev": "d689c50e21bf956913ac607933cd4082eaedc06b",
-+            "hash": "sha256-XIe1JrKVY4ba5WnKrVofWNpJU5pcwUyDd14ZzaGcf+k=",
-             "fetchSubmodules": true
-         },
--        "version": "unstable-2024-09-27"
-+        "version": "unstable-2024-10-05"
-     },
-     "fmsx": {
-         "fetcher": "fetchFromGitHub",
+XPPen Deco Fun is a pen tablet.
+And nixpkgs already has [libsForQt5.xp-pen-deco-01-v2-driver](https://search.nixos.org/packages?channel=24.05&show=libsForQt5.xp-pen-deco-01-v2-driver&from=0&size=50&sort=relevance&type=packages&query=xp-pen) and [libsForQt5.xp-pen-g430-driver](https://search.nixos.org/packages?channel=24.05&show=libsForQt5.xp-pen-g430-driver&from=0&size=50&sort=relevance&type=packages&query=xp-pen).
+
+**Metadata**
+
+* homepage URL: https://www.xp-pen.com/product/deco-fun-xs-s-l.html
+* source URL: https://www.xp-pen.com/download/deco-fun.html
+* license: Unfree
+* platforms: linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/346832

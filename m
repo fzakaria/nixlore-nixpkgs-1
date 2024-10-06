@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishPlugins.plugin-git: 0.2 -> 0.3
-Date: Sun, 06 Oct 2024 08:52:49 +0000
-Message-ID: <346751.merged.1728204769@nixpkgs.nixlore.dev>
-In-Reply-To: <346751@nixpkgs.nixlore.dev>
-References: <346751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: 0.0.67 -> 0.0.70
+Date: Sun, 06 Oct 2024 08:53:32 +0000
+Message-ID: <346822.c2395354516@nixpkgs.nixlore.dev>
+In-Reply-To: <346822@nixpkgs.nixlore.dev>
+References: <346822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346751
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346822#issuecomment-2395354516
+X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d3e45928bd2ea8ee4787522c68efed59334073b.
+Result of `nixpkgs-review pr 346822` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- discord

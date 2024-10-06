@@ -1,45 +1,53 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] exo: 0-unstable-2024-10-03 -> 0-unstable-2024-10-06
-Date: Sun, 06 Oct 2024 08:19:54 +0000
-Message-ID: <346818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] exo: 0-unstable-2024-10-03 -> 0-unstable-2024-10-06
+Date: Sun, 06 Oct 2024 08:19:55 +0000
+Message-ID: <346818.patch.a61e21f5e964@nixpkgs.nixlore.dev>
+In-Reply-To: <346818@nixpkgs.nixlore.dev>
+References: <346818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346818/commits/a61e21f5e964851a9b9b7005be749aaa916d991e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ex/exo/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346818
-base-commit: 6466e0d69cd3544baef1481c812f94cd7015f94a
+diff --git a/pkgs/by-name/ex/exo/package.nix b/pkgs/by-name/ex/exo/package.nix
+index a58e248c2d76..1880b3386ea2 100644
+--- a/pkgs/by-name/ex/exo/package.nix
++++ b/pkgs/by-name/ex/exo/package.nix
+@@ -6,14 +6,14 @@
+ }:
+ python3Packages.buildPythonApplication {
+   pname = "exo";
+-  version = "0-unstable-2024-10-03";
++  version = "0-unstable-2024-10-06";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "exo-explore";
+     repo = "exo";
+-    rev = "2b9dec20eb25f8708455e13eabc744d653b7a286";
+-    hash = "sha256-Iz65bs/ntTrxcifrPemAlK8zVjbwQfXsnUlcE1r4E/A=";
++    rev = "7b2a523fd1e5f1281d89bc1f664a29dc2003b787";
++    hash = "sha256-o4tNbU9oa7WsAQ6eiTHqQVhliXbG/Y8d7PeH2TTWgGk=";
+   };
+ 
+   build-system = with python3Packages; [ setuptools ];
+@@ -34,11 +34,11 @@ python3Packages.buildPythonApplication {
+     jinja2
+     netifaces
+     numpy
++    nvidia-ml-py
+     pillow
+     prometheus-client
+     protobuf
+     psutil
+-    pynvml
+     requests
+     rich
+     safetensors

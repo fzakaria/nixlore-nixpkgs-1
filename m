@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] finamp: 0.9.9-beta -> 0.9.11-beta
-Date: Sun, 06 Oct 2024 13:13:41 +0000
-Message-ID: <342972.merged.1728220421@nixpkgs.nixlore.dev>
-In-Reply-To: <342972@nixpkgs.nixlore.dev>
-References: <342972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zotero: 7.0.3 -> 7.0.7
+Date: Sun, 06 Oct 2024 13:49:57 +0000
+Message-ID: <343045.c2395447852@nixpkgs.nixlore.dev>
+In-Reply-To: <343045@nixpkgs.nixlore.dev>
+References: <343045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342972
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343045#issuecomment-2395447852
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 175d498bb0ad1b8566df51c24cf3b5705448a04f.
+Result of `nixpkgs-review pr 343045` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- zotero

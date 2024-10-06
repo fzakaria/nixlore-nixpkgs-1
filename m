@@ -1,149 +1,79 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python312Packages.plotly: 5.23.0 -> 5.24.0 and some TLC
-Date: Sun, 06 Oct 2024 01:26:48 +0000
-Message-ID: <341141.c2395251150@nixpkgs.nixlore.dev>
+Date: Sun, 06 Oct 2024 02:16:54 +0000
+Message-ID: <341141.c2395262910@nixpkgs.nixlore.dev>
 In-Reply-To: <341141@nixpkgs.nixlore.dev>
 References: <341141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341141#issuecomment-2395251150
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341141#issuecomment-2395262910
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341141` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+If you want to enable the checkPhase, please make sure it actually runs the tests. I enabled pytest and ran through a couple of the errors, but there are lots more to figure out :)
 
-  10 packages marked as broken and skipped:
+```patch
+diff --git a/pkgs/development/python-modules/plotly/default.nix b/pkgs/development/python-modules/plotly/default.nix
+index 0ca2cc6c08a0..e94ce037258c 100644
+--- a/pkgs/development/python-modules/plotly/default.nix
++++ b/pkgs/development/python-modules/plotly/default.nix
+@@ -6,6 +6,20 @@
+   packaging,
+   tenacity,
+   kaleido,
++  pytestCheckHook,
++  pandas,
++  requests,
++  matplotlib,
++  xarray,
++  pillow,
++  scipy,
++  psutil,
++  statsmodels,
++  ipython,
++  which,
++  orca,
++  nbformat,
++  scikit-image,
+ }:
 
-- picosnitch
-- picosnitch.dist
-- python311Packages.pymatgen
-- python311Packages.pymatgen.dist
-- python311Packages.sumo
-- python311Packages.sumo.dist
-- python312Packages.pymatgen
-- python312Packages.pymatgen.dist
-- python312Packages.sumo
-- python312Packages.sumo.dist
+ buildPythonPackage rec {
+@@ -20,9 +34,9 @@ buildPythonPackage rec {
+     hash = "sha256-frSUybQxst4wG8g8U43Nay9dYCUXuR3dBealwPVyFdI=";
+   };
 
-  118 packages built:
+-  postPatch = ''
+-    cd packages/python/plotly
++  sourceRoot = "${src.name}/packages/python/plotly";
 
-- apkleaks
-- apkleaks.dist
-- checkov
-- checkov.dist
-- cve-bin-tool
-- cve-bin-tool.dist
-- das
-- das.dist
-- deeptools
-- deeptools.dist
-- hp2p
-- jadx
-- python311Packages.ax-platform
-- python311Packages.ax-platform.dist
-- python311Packages.catboost
-- python311Packages.catboost.dist
-- python311Packages.chart-studio
-- python311Packages.chart-studio.dist
-- python311Packages.compressai
-- python311Packages.compressai.dist
-- python311Packages.cufflinks
-- python311Packages.cufflinks.dist
-- python311Packages.dash
-- python311Packages.dash-bootstrap-components
-- python311Packages.dash-bootstrap-components.dist
-- python311Packages.dash.dist
-- python311Packages.experiment-utilities
-- python311Packages.experiment-utilities.dist
-- python311Packages.explorerscript
-- python311Packages.explorerscript.dist
-- python311Packages.igraph
-- python311Packages.igraph.dist
-- python311Packages.kmapper
-- python311Packages.kmapper.dist
-- python311Packages.leidenalg
-- python311Packages.leidenalg.dist
-- python311Packages.meshtastic
-- python311Packages.meshtastic.dist
-- python311Packages.optuna
-- python311Packages.optuna.dist
-- python311Packages.orange3
-- python311Packages.orange3.dist
-- python311Packages.plotly
-- python311Packages.plotly.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.pyannote-pipeline
-- python311Packages.pyannote-pipeline.dist
-- python311Packages.reflex
-- python311Packages.reflex.dist
-- python311Packages.scikit-tda
-- python311Packages.scikit-tda.dist
-- python311Packages.skytemple-dtef
-- python311Packages.skytemple-dtef.dist
-- python311Packages.skytemple-files
-- python311Packages.skytemple-files.dist
-- python311Packages.skytemple-ssb-debugger
-- python311Packages.skytemple-ssb-debugger.dist
-- python311Packages.synergy
-- python311Packages.synergy.dist
-- python311Packages.textnets
-- python311Packages.textnets.dist
-- python312Packages.ax-platform
-- python312Packages.ax-platform.dist
-- python312Packages.catboost
-- python312Packages.catboost.dist
-- python312Packages.chart-studio
-- python312Packages.chart-studio.dist
-- python312Packages.compressai
-- python312Packages.compressai.dist
-- python312Packages.cufflinks
-- python312Packages.cufflinks.dist
-- python312Packages.dash
-- python312Packages.dash-bootstrap-components
-- python312Packages.dash-bootstrap-components.dist
-- python312Packages.dash.dist
-- python312Packages.experiment-utilities
-- python312Packages.experiment-utilities.dist
-- python312Packages.explorerscript
-- python312Packages.explorerscript.dist
-- python312Packages.igraph
-- python312Packages.igraph.dist
-- python312Packages.kmapper
-- python312Packages.kmapper.dist
-- python312Packages.leidenalg
-- python312Packages.leidenalg.dist
-- python312Packages.meshtastic
-- python312Packages.meshtastic.dist
-- python312Packages.optuna
-- python312Packages.optuna.dist
-- python312Packages.orange3
-- python312Packages.orange3.dist
-- python312Packages.plotly
-- python312Packages.plotly.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.pyannote-pipeline
-- python312Packages.pyannote-pipeline.dist
-- python312Packages.reflex
-- python312Packages.reflex.dist
-- python312Packages.scikit-tda
-- python312Packages.scikit-tda.dist
-- python312Packages.skytemple-dtef
-- python312Packages.skytemple-dtef.dist
-- python312Packages.skytemple-files
-- python312Packages.skytemple-files.dist
-- python312Packages.skytemple-ssb-debugger
-- python312Packages.skytemple-ssb-debugger.dist
-- python312Packages.synergy
-- python312Packages.synergy.dist
-- quark-engine
-- quark-engine.dist
-- skytemple
-- skytemple.dist
-- theharvester
-- theharvester.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
++  postPatch = ''
+     substituteInPlace pyproject.toml \
+       --replace-fail "\"jupyterlab~=3.0;python_version>='3.6'\"," ""
+   '';
+@@ -37,6 +51,23 @@ buildPythonPackage rec {
+     kaleido
+   ];
+
++  nativeCheckInputs = [
++    pytestCheckHook
++    pandas
++    requests
++    matplotlib
++    xarray
++    pillow
++    scipy
++    psutil
++    statsmodels
++    ipython
++    which
++    orca
++    nbformat
++    scikit-image
++  ];
++
+   pythonImportsCheck = [ "plotly" ];
+
+   meta = {
+```

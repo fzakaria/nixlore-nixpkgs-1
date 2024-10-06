@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: fix double slash in example
-Date: Sun, 06 Oct 2024 11:58:54 +0000
-Message-ID: <346774.merged.1728215934@nixpkgs.nixlore.dev>
-In-Reply-To: <346774@nixpkgs.nixlore.dev>
-References: <346774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ryujinx: mark as known vulnerable
+Date: Sun, 06 Oct 2024 12:00:40 +0000
+Message-ID: <346797.c2395412227@nixpkgs.nixlore.dev>
+In-Reply-To: <346797@nixpkgs.nixlore.dev>
+References: <346797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346774
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346797#issuecomment-2395412227
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00461d0fcba8f39e75c4c6a3966dbe02a8a56444.
+Another possibility is to use the yet-to-be-merged Problem Infrastructure:
+
+- https://github.com/NixOS/rfcs/pull/127
+- https://github.com/NixOS/nixpkgs/pull/177272
+- https://github.com/NixOS/nixpkgs/pull/338267

@@ -1,50 +1,102 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <git@atemu.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] steamtinkerlaunch: add steamcompattool output
-Date: Sun, 06 Oct 2024 22:04:53 +0000
-Message-ID: <346956@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] steamtinkerlaunch: don't wrap in order to preserve $0
+Date: Sun, 06 Oct 2024 22:04:54 +0000
+Message-ID: <346956.patch.309fcf6eeb7e@nixpkgs.nixlore.dev>
+In-Reply-To: <346956@nixpkgs.nixlore.dev>
+References: <346956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346956/commits/309fcf6eeb7ee4cb703956418bf73aa8d69731c5
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes it possible to integrate this into our steam derivation's
-extraCompatPackages
-
-While I was at it, I've also made it so we don't wrap in order to preserve $0 which fixes https://github.com/NixOS/nixpkgs/issues/295902. If you'd prefer that in a separate PR, I could do that.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes https://github.com/NixOS/nixpkgs/issues/295902
 ---
+ .../tools/games/steamtinkerlaunch/default.nix | 56 +++++++++++--------
+ 1 file changed, 32 insertions(+), 24 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346956
-base-commit: ee656eb822f5c338ab7f5bed23e3c151e5a0dcd0
+diff --git a/pkgs/tools/games/steamtinkerlaunch/default.nix b/pkgs/tools/games/steamtinkerlaunch/default.nix
+index 42935ad6e393..bf414fb2b34b 100644
+--- a/pkgs/tools/games/steamtinkerlaunch/default.nix
++++ b/pkgs/tools/games/steamtinkerlaunch/default.nix
+@@ -3,7 +3,6 @@
+ , gawk
+ , git
+ , lib
+-, makeWrapper
+ , procps
+ , stdenvNoCC
+ , unixtools
+@@ -12,6 +11,7 @@
+ , xdotool
+ , xorg
+ , yad
++, writeShellApplication
+ }:
+ 
+ stdenvNoCC.mkDerivation {
+@@ -25,31 +25,39 @@ stdenvNoCC.mkDerivation {
+     hash = "sha256-CGtSGAm+52t2zFsPJEsm76w+FEHhbOd9NYuerGa31tc=";
+   };
+ 
+-  # hardcode PROGCMD because #150841
+-  postPatch = ''
+-    substituteInPlace steamtinkerlaunch --replace 'PROGCMD="''${0##*/}"' 'PROGCMD="steamtinkerlaunch"'
+-  '';
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-
+   installFlags = [ "PREFIX=\${out}" ];
+ 
+-  postInstall = ''
+-    wrapProgram $out/bin/steamtinkerlaunch --prefix PATH : ${lib.makeBinPath [
+-      bash
+-      gawk
+-      git
+-      procps
+-      unixtools.xxd
+-      unzip
+-      wget
+-      xdotool
+-      xorg.xprop
+-      xorg.xrandr
+-      xorg.xwininfo
+-      yad
+-    ]}
+-  '';
++  postInstall =
++    let
++      # We (ab)use writeShellApplication to produce a header for a shell script
++      # here in order to add the runtimePath to the original script. We cannot
++      # wrap here as that always corrupts $0 in bash scripts which STL uses to
++      # install its compat tool.
++      header = writeShellApplication {
++        runtimeInputs = [
++          bash
++          gawk
++          git
++          procps
++          unixtools.xxd
++          unzip
++          wget
++          xdotool
++          xorg.xprop
++          xorg.xrandr
++          xorg.xwininfo
++          yad
++        ];
++        name = "stl-head";
++        text = "";
++        bashOptions = [ ];
++      };
++    in
++    ''
++      cp $out/bin/steamtinkerlaunch $TMPDIR/steamtinkerlaunch
++      install ${lib.getExe header} -T $out/bin/steamtinkerlaunch
++      tail -n +2 $TMPDIR/steamtinkerlaunch >> $out/bin/steamtinkerlaunch
++    '';
+ 
+   meta = with lib; {
+     description = "Linux wrapper tool for use with the Steam client for custom launch options and 3rd party programs";

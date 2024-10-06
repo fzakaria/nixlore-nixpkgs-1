@@ -1,30 +1,22 @@
-From: "Kommynct" <Kommynct@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Graphite
-Date: Sun, 06 Oct 2024 00:51:18 +0000
-Message-ID: <346762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freecad: work around https://github.com/FreeCAD/FreeCAD/issues/10514
+Date: Sun, 06 Oct 2024 00:52:28 +0000
+Message-ID: <346740.rc1788783927@nixpkgs.nixlore.dev>
+In-Reply-To: <346740.rc1788781442@nixpkgs.nixlore.dev>
+References: <346740@nixpkgs.nixlore.dev> <346740.rc1788781442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346762
-X-GitHub-Login: Kommynct
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346740#discussion_r1788783927
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Graphite is an in-development raster and vector graphics package that's free and open source. It is powered by a node graph compositing engine that fuses layers with nodes, providing a fully nondestructive editing experience.
+> diff --git a/pkgs/by-name/fr/freecad/package.nix b/pkgs/by-name/fr/freecad/package.nix
+> @@ -131,6 +131,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    patches = [
+>      ./0001-NIXOS-don-t-ignore-PYTHONPATH.patch
+>      ./0002-FreeCad-OndselSolver-pkgconfig.patch
+> +    ./freecad-font-issue10514.patch
 
-**Metadata**
-
-* homepage URL: https://github.com/GraphiteEditor/Graphite
-* source URL:
-* license: Apache 2.0
-* platforms: linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/346762
+Done.

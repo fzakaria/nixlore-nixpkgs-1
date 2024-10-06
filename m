@@ -1,27 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbvisualizer: init at 24.2.4
-Date: Sat, 05 Oct 2024 23:19:49 +0000
-Message-ID: <344225.rc1788745569@nixpkgs.nixlore.dev>
-In-Reply-To: <344225.patch.2bd8a88ea5b7@nixpkgs.nixlore.dev>
-References: <344225@nixpkgs.nixlore.dev> <344225.patch.2bd8a88ea5b7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cosmic-workspaces-epoch: 1.0.0-alpha.1 -> 1.0.0-alpha.2
+Date: Sun, 06 Oct 2024 01:04:46 +0000
+Message-ID: <344521.merged.1728176686@nixpkgs.nixlore.dev>
+In-Reply-To: <344521@nixpkgs.nixlore.dev>
+References: <344521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344225#discussion_r1788745569
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344521
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/db/dbvisualizer/package.nix b/pkgs/by-name/db/dbvisualizer/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +      underscoreVersion = lib.concatStringsSep "_" (lib.splitString "." finalAttrs.version);
-> +    in
-> +    fetchTarball {
-> +      url = "https://www.dbvis.com/product_download/dbvis-${finalAttrs.version}/media/dbvis_linux_${underscoreVersion}.tar.gz";
-> +      sha256 = "sha256:17kbf444n21jawr55w4lr0l216rdjf4w3cykj04i1h2hqbjswvp8";
-> +    };
-> +
-> +  buildInputs = [ makeWrapper ];
-
-This should be nativeBuildInputs
+Merged into master as 04f6fa8ad27a474804411d28862829d507db6e1e.

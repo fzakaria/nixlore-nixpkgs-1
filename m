@@ -1,19 +1,15 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pass-git-helper: 2.0.0 -> 3.0.0
-Date: Sun, 06 Oct 2024 08:07:33 +0000
-Message-ID: <345072.c2395340697@nixpkgs.nixlore.dev>
-In-Reply-To: <345072@nixpkgs.nixlore.dev>
-References: <345072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledfx: 2.0.100 -> 2.0.104
+Date: Sun, 06 Oct 2024 08:07:35 +0000
+Message-ID: <345061.merged.1728202055@nixpkgs.nixlore.dev>
+In-Reply-To: <345061@nixpkgs.nixlore.dev>
+References: <345061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345072#issuecomment-2395340697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345061
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 345072` at 77581438 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  :white_check_mark: 1 package built:
-
-- pass-git-helper
+Merged into master as 9b9637d6422cb7a33ceda38f84792eab2f5403d0.

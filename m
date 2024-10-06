@@ -1,15 +1,27 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib/licenses.nix: misc fixes
-Date: Sun, 06 Oct 2024 20:42:30 +0000
-Message-ID: <345813.merged.1728247350@nixpkgs.nixlore.dev>
-In-Reply-To: <345813@nixpkgs.nixlore.dev>
-References: <345813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] mongodb: mongodb-5_0 -> mongodb-7_0; mongodb-5_0: drop; unifi: unifi7 -> unifi8; unifi{7,-video}: drop
+Date: Sun, 06 Oct 2024 22:05:37 +0000
+Message-ID: <345625.rc1789271084@nixpkgs.nixlore.dev>
+In-Reply-To: <345625.rc1789218741@nixpkgs.nixlore.dev>
+References: <345625@nixpkgs.nixlore.dev> <345625.rc1789218741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345813
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345625#discussion_r1789271084
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc6eb553aaee7fe6adebe7f25dd4e974ac8c4723.
+> diff --git a/nixos/modules/services/networking/unifi.nix b/nixos/modules/services/networking/unifi.nix
+> @@ -92,6 +87,29 @@ in
+> [...]
+> +        );
+> +        message = ''
+> +          Support for UniFi < 8 has been dropped; please explicitly set
+> +          `services.unifi.unifiPackage` and `services.unifi.mongoDbPackage`.
+> +
+> +          Note that the previous default MongoDB version was 5.0 and MongoDB
+> +          only supports migrating one major version at a time; therefore, you
+> +          may wish to set `services.unifi.mongoDbPackage = pkgs.mongodb-6_0;`
+
+Fixed; thank you for catching these!

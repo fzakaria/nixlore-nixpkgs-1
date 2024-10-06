@@ -1,17 +1,15 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sparrow: 1.9.1 -> 2.0.0
-Date: Sun, 06 Oct 2024 13:53:23 +0000
-Message-ID: <343413.c2395449056@nixpkgs.nixlore.dev>
+Date: Sun, 06 Oct 2024 14:11:56 +0000
+Message-ID: <343413.c2395455571@nixpkgs.nixlore.dev>
 In-Reply-To: <343413@nixpkgs.nixlore.dev>
 References: <343413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343413#issuecomment-2395449056
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343413#issuecomment-2395455571
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Sparrow Nix package doesn't build Sparrow from source. Instead, it removes the bundled JDK and replaces it with an equivalent JDK from Nixpkgs; The Sparrow binary distrubution is built with Eclipse Temurin 22.
-
-Because of this, a successful build of the Sparrow Nix package is no indication that the application itself will work.
+Alright. Hopefully they can put out a build that uses a version of OpenJDK that gets security updates soon, but I’ve pushed the OpenJDK 23 changes and a pin of `sparrow` to JDK 23 to my fork for testing. I’m checking the build now, but can you try `nix build github:emilazy/nixpkgs/push-uwxvkporsurk#sparrow` and see if it works at runtime?

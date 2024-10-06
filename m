@@ -1,39 +1,27 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdeflate: 1.21 -> 1.22
-Date: Sun, 06 Oct 2024 06:32:10 +0000
-Message-ID: <346802.patch.d0882a7937c9@nixpkgs.nixlore.dev>
-In-Reply-To: <346802@nixpkgs.nixlore.dev>
-References: <346802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.chess: 1.10.0 -> 1.11.0
+Date: Sun, 06 Oct 2024 06:43:01 +0000
+Message-ID: <346580.c2395317192@nixpkgs.nixlore.dev>
+In-Reply-To: <346580@nixpkgs.nixlore.dev>
+References: <346580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346802/commits/d0882a7937c97067b788bef3b6e9e32c29635485
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346580#issuecomment-2395317192
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/ebiggers/libdeflate/compare/v1.21...v1.22
----
- pkgs/development/libraries/libdeflate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 346580` at c0cd9288 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/libdeflate/default.nix b/pkgs/development/libraries/libdeflate/default.nix
-index 5f62f8b70647..56589f8cf8df 100644
---- a/pkgs/development/libraries/libdeflate/default.nix
-+++ b/pkgs/development/libraries/libdeflate/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libdeflate";
--  version = "1.21";
-+  version = "1.22";
- 
-   src = fetchFromGitHub {
-     owner = "ebiggers";
-     repo = "libdeflate";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-JsPvftpl9drmhlNdqorr92q7dnYzXpIIO8prMPPGHFk=";
-+    hash = "sha256-KpKY0A1cRV9XR1WrE15Eewf2fDWwIFGjQm/fFCnBDrg=";
-   };
- 
-   cmakeFlags = lib.optionals stdenv.hostPlatform.isStatic [ "-DLIBDEFLATE_BUILD_SHARED_LIB=OFF" ];
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python312Packages.pettingzoo
+- python312Packages.shimmy
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.chess
+- python311Packages.pettingzoo
+- python311Packages.shimmy
+- python312Packages.chess

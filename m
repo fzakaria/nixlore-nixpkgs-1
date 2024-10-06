@@ -1,13 +1,13 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/22] grafanaPlugins: fix update script/add some interesting data source plugins
-Date: Fri, 04 Oct 2024 18:59:16 +0000
-Message-ID: <288642.rc1788161720@nixpkgs.nixlore.dev>
-In-Reply-To: <288642.rc1781291494@nixpkgs.nixlore.dev>
-References: <288642@nixpkgs.nixlore.dev> <288642.rc1781291494@nixpkgs.nixlore.dev>
+Date: Sun, 06 Oct 2024 15:17:17 +0000
+Message-ID: <288642.rc1789130196@nixpkgs.nixlore.dev>
+In-Reply-To: <288642.rc1781300392@nixpkgs.nixlore.dev>
+References: <288642@nixpkgs.nixlore.dev> <288642.rc1781300392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288642#discussion_r1788161720
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288642#discussion_r1789130196
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/servers/monitoring/grafana/plugins/update-grafana-plugin.sh b/pkgs/servers/monitoring/grafana/plugins/update-grafana-plugin.sh
 > @@ -1,8 +1,37 @@
 > [...]
-> +    else
-> +        # Some packages only have an md5 hash. Download the file for hash computation.
-> +        local urlPath="$(echo "$pkg" | jq -er .downloadUrl)"
-> +        local hash="$(nix-prefetch-url --type sha256 --name "$plugin_name" "https://grafana.com$urlPath")"
 > +    fi
 > +    hash=$(nix --extra-experimental-features nix-command hash to-sri --type sha256 "$hash")
 > +    # Set version number to a random number first to force update to happen
 > +    update-source-version $system "grafanaPlugins.${plugin_name}" $RANDOM "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+> +    update-source-version $system "grafanaPlugins.${plugin_name}" "$latest_version" "$hash"
+> +}
+> +
+> +if echo "$api_response" | jq -e .packages.any; then
 
-Wrote a comment in the source code.
+I don't mind the `-x`, but the `| jq` produces output, doesn't it? That's what I'd like to see suppressed.

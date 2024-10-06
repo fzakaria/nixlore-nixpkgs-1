@@ -1,47 +1,86 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rpm: fix build on Darwin
-Date: Sun, 06 Oct 2024 23:55:28 +0000
-Message-ID: <346967@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rpm: fix build on Darwin
+Date: Sun, 06 Oct 2024 23:55:29 +0000
+Message-ID: <346967.patch.718741995339@nixpkgs.nixlore.dev>
+In-Reply-To: <346967@nixpkgs.nixlore.dev>
+References: <346967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346967/commits/718741995339d9814255734e134156ff8e2a66de
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 RPM needs a 13.x SDK or newer.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/package-management/rpm/default.nix | 30 +++++++++++++++----
+ 1 file changed, 25 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346967
-base-commit: 277145b6b39ddff8aa94e144a8b57f08356d349b
+diff --git a/pkgs/tools/package-management/rpm/default.nix b/pkgs/tools/package-management/rpm/default.nix
+index ae4352ca0109..c42bcca20c90 100644
+--- a/pkgs/tools/package-management/rpm/default.nix
++++ b/pkgs/tools/package-management/rpm/default.nix
+@@ -3,6 +3,7 @@
+ , pkg-config
+ , autoreconfHook
+ , pandoc
++, fetchpatch2
+ , fetchurl
+ , cpio
+ , zlib
+@@ -23,6 +24,8 @@
+ , sqlite
+ , zstd
+ , libcap
++, apple-sdk_13
++, darwinMinVersionHook
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -34,13 +37,33 @@ stdenv.mkDerivation rec {
+     hash = "sha256-N/O0LAlmlB4q0/EP3jY5gkplkdBxl7qP0IacoHeeH1Y=";
+   };
+ 
++  patches = [
++    # Resolves `error: expected expression` on clang
++    # See: https://github.com/rpm-software-management/rpm/issues/2435.
++    (fetchpatch2 {
++      url = "https://github.com/rpm-software-management/rpm/commit/b960c0b43a080287a7c13533eeb2d9f288db1414.diff?full_index=1";
++      hash = "sha256-0f7YOL2xR07xgAEN32oRbOjPsAsVmKFVtTLXUOeFAa8=";
++    })
++    # Fix missing includes required to build on Darwin.
++    # See: https://github.com/rpm-software-management/rpm/pull/2571.
++    (fetchpatch2 {
++      url = "https://github.com/rpm-software-management/rpm/commit/f07875392a09228b1a25c1763a50bbbd0f6798c2.diff?full_index=1";
++      hash = "sha256-DLpzMApRCgI9zqheglFtqL8E1vq9X/aQa0HMnIAQgk8=";
++    })
++    (fetchpatch2 {
++      url = "https://github.com/rpm-software-management/rpm/commit/b2e67642fd8cb64d8cb1cca9e759396c1c10807d.diff?full_index=1";
++      hash = "sha256-q3fIBfiUJVmw6Vi2/Bo/zX6/cqTM7aFnskKfMVK3DlU=";
++    })
++  ];
++
+   outputs = [ "out" "dev" "man" ];
+   separateDebugInfo = true;
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config pandoc ];
+   buildInputs = [ cpio zlib zstd bzip2 file libarchive libgcrypt nspr nss db xz python lua sqlite ]
+     ++ lib.optional stdenv.cc.isClang llvmPackages.openmp
+-    ++ lib.optional stdenv.hostPlatform.isLinux libcap;
++    ++ lib.optional stdenv.hostPlatform.isLinux libcap
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_13 (darwinMinVersionHook "13.0") ];
+ 
+   # rpm/rpmlib.h includes popt.h, and then the pkg-config file mentions these as linkage requirements
+   propagatedBuildInputs = [ popt nss db bzip2 libarchive libbfd ]
+@@ -92,9 +115,6 @@ stdenv.mkDerivation rec {
+     license = with licenses; [ gpl2Plus lgpl21Plus ];
+     description = "RPM Package Manager";
+     maintainers = with maintainers; [ copumpkin ];
+-    platforms = platforms.linux;
+-    # Support for darwin was removed in https://github.com/NixOS/nixpkgs/pull/196350.
+-    # This can be re-enables for apple_sdk.version >= 13.0.
+-    badPlatforms = platforms.darwin;
++    platforms = platforms.linux ++ platforms.darwin;
+   };
+ }

@@ -1,38 +1,50 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "sh01" <sh01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fastfetch: 2.27.0 -> 2.27.1
-Date: Sun, 06 Oct 2024 03:31:49 +0000
-Message-ID: <346791.patch.78c6a45d8643@nixpkgs.nixlore.dev>
-In-Reply-To: <346791@nixpkgs.nixlore.dev>
-References: <346791@nixpkgs.nixlore.dev>
+Subject: Build failure: cpufrequtils
+Date: Sun, 06 Oct 2024 03:35:25 +0000
+Message-ID: <346792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346791/commits/78c6a45d8643b683fe04240e85562001aae1b77e
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346792
+X-GitHub-Login: sh01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fastfetch/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/by-name/fa/fastfetch/package.nix b/pkgs/by-name/fa/fastfetch/package.nix
-index 952a864a3d35..5d1f54b8261e 100644
---- a/pkgs/by-name/fa/fastfetch/package.nix
-+++ b/pkgs/by-name/fa/fastfetch/package.nix
-@@ -47,13 +47,13 @@ let
- in
- stdenv'.mkDerivation (finalAttrs: {
-   pname = "fastfetch";
--  version = "2.27.0";
-+  version = "2.27.1";
- 
-   src = fetchFromGitHub {
-     owner = "fastfetch-cli";
-     repo = "fastfetch";
-     rev = finalAttrs.version;
--    hash = "sha256-ceR4esIKsSrvuJSL+Stt8kGP2QFSg0uSRcfSCxJWCyo=";
-+    hash = "sha256-N/C6vGNebOFQ5RRpHD2hTqvHbX5mwICqIeFsdSCjaR4=";
-   };
- 
-   outputs = [
+Steps to reproduce the behavior:
+1. build cpufrequtils
+
+### Build log
+```console
+# nix build --impure --expr "(import <nixpkgs> {}).cpufrequtils" --rebuild 
+error: hash mismatch in fixed-output derivation '/nix/store/6vw0yhx4i6z1lidcjml5srhdw19n825j-cpufrequtils-008.tar.gz.drv':
+         specified: sha256-AFOgcYPQaUg70GJhS8YcuAgMV32mHN9+ExsGThoa8Yg=
+            got:    sha256-Tp2c1etXPVtMgryyios2+cqOeAQ2vHix+QxASIhEWnY=
+```
+### Additional context
+I ran into this on 24.05, but it looks like master will have the same problem.
+
+Looks like the debian mirror sneakily changed the content of their file :/
+I have no idea if the changed content is trustworthy.
+
+### Notify maintainers
+
+### Metadata
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.60, NixOS, 24.05 (Uakari), 24.05pre-git`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - nixpkgs: `/nix/store/vypacpm490yp6k937abj9qfz63w39r3a-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/346792

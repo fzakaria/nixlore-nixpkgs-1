@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "rasanderson" <rasanderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] darcs: 2015-06-04 -> 0-unstable-2024-02-20
-Date: Sun, 06 Oct 2024 13:47:09 +0000
-Message-ID: <345092.merged.1728222429@nixpkgs.nixlore.dev>
-In-Reply-To: <345092@nixpkgs.nixlore.dev>
-References: <345092@nixpkgs.nixlore.dev>
+Subject: Re: Microsoft Edge Sidebar and copilot doesn't work
+Date: Sun, 06 Oct 2024 14:13:27 +0000
+Message-ID: <345125.c2395456076@nixpkgs.nixlore.dev>
+In-Reply-To: <345125@nixpkgs.nixlore.dev>
+References: <345125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345092
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345125#issuecomment-2395456076
+X-GitHub-Login: rasanderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f54ce7e10e365b269d9d9f9b9d767c3de89ef622.
+I'm having problems with both the SideBar, and even going to chat.bing.com - the latter simply displays a blank window saying "To use CoPilot, please go to Microsoft 365 App". This is in Microsoft Edge for Linux (on both Ubuntu 20.04 and 22.04). Problem started on 1st October 2024. Think there was an update to CoPilot at the end of September 2024 which may be causing the problems.

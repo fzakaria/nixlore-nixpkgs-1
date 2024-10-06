@@ -1,443 +1,88 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] moltenvk: move to pkgs/by-name
-Date: Sun, 06 Oct 2024 23:29:52 +0000
-Message-ID: <346962.patch.f9e5f1290d88@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] treewide: switch to moltenvk from darwin.moltenvk
+Date: Sun, 06 Oct 2024 23:29:53 +0000
+Message-ID: <346962.patch.d8906e4851d8@nixpkgs.nixlore.dev>
 In-Reply-To: <346962@nixpkgs.nixlore.dev>
 References: <346962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346962/commits/f9e5f1290d88e94c4004e1d49d418f4f7983c734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346962/commits/d8906e4851d8a307726a2a10f12b2962dd545a24
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mo/moltenvk/package.nix         | 205 +++++++++++++++++++
- pkgs/os-specific/darwin/moltenvk/default.nix | 205 -------------------
- 2 files changed, 205 insertions(+), 205 deletions(-)
- create mode 100644 pkgs/by-name/mo/moltenvk/package.nix
- delete mode 100644 pkgs/os-specific/darwin/moltenvk/default.nix
+ pkgs/applications/emulators/wine/default.nix | 2 +-
+ pkgs/by-name/fa/fastfetch/package.nix        | 3 ++-
+ pkgs/top-level/all-packages.nix              | 8 ++------
+ 3 files changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/mo/moltenvk/package.nix b/pkgs/by-name/mo/moltenvk/package.nix
-new file mode 100644
-index 000000000000..af16cc07adf3
---- /dev/null
-+++ b/pkgs/by-name/mo/moltenvk/package.nix
-@@ -0,0 +1,205 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  gitUpdater,
-+  apple-sdk_14,
-+  darwinMinVersionHook,
-+  cereal,
-+  libcxx,
-+  glslang,
-+  spirv-cross,
-+  spirv-headers,
-+  spirv-tools,
-+  vulkan-headers,
-+  xcbuildHook,
-+  enableStatic ? stdenv.hostPlatform.isStatic,
-+  # MoltenVK supports using private APIs to implement some Vulkan functionality.
-+  # Applications that use private APIs can’t be distributed on the App Store,
-+  # but that’s not really a concern for nixpkgs, so use them by default.
-+  # See: https://github.com/KhronosGroup/MoltenVK/blob/main/README.md#metal_private_api
-+  enablePrivateAPIUsage ? true,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "MoltenVK";
-+  version = "1.2.10";
-+
-+  strictDeps = true;
-+
-+  buildInputs = [
-+    apple-sdk_14
-+    cereal
-+    (darwinMinVersionHook "10.15")
-+    glslang
-+    spirv-cross
-+    spirv-headers
-+    spirv-tools
-+    vulkan-headers
-+  ];
-+
-+  nativeBuildInputs = [ xcbuildHook ];
-+
-+  outputs = [
-+    "out"
-+    "bin"
-+    "dev"
-+  ];
-+
-+  src = fetchFromGitHub {
-+    owner = "KhronosGroup";
-+    repo = "MoltenVK";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-5hc+bnsyc8Am9My2kzsU7fv+1CePCHgxL82Mxz/zJRo=";
-+  };
-+
-+  postPatch = ''
-+    # Move `mvkGitRevDerived.h` to a stable location
-+    substituteInPlace Scripts/gen_moltenvk_rev_hdr.sh \
-+      --replace-fail '$'''{BUILT_PRODUCTS_DIR}' "$NIX_BUILD_TOP/$sourceRoot/build/include" \
-+      --replace-fail '$(git rev-parse HEAD)' ${finalAttrs.src.rev}
-+
-+    # Modify MoltenVK Xcode projects to build with xcbuild and dependencies from nixpkgs.
-+    for proj in MoltenVK MoltenVKShaderConverter; do
-+      # Remove xcframework dependencies from the Xcode projects. The basic format is:
-+      #     (children|files) = (
-+      #         DCFD7F822A45BDA0007BBBF7 /* SPIRVCross.xcframework in Frameworks */,
-+      #         etc
-+      #     )
-+      # This regex will only remove lines matching `xcframework` that are in these blocks
-+      # to avoid accidentally corrupting the project.
-+      sed -E -e '/(children|files) = /,/;/{/xcframework/d}' \
-+        -i "$proj/$proj.xcodeproj/project.pbxproj"
-+      # Ensure the namespace used is consistent with the spirv-cross package in nixpkgs.
-+      substituteInPlace "$proj/$proj.xcodeproj/project.pbxproj" \
-+        --replace-fail SPIRV_CROSS_NAMESPACE_OVERRIDE=MVK_spirv_cross SPIRV_CROSS_NAMESPACE_OVERRIDE=spirv_cross
-+    done
-+    substituteInPlace MoltenVKShaderConverter/MoltenVKShaderConverter.xcodeproj/project.pbxproj \
-+      --replace-fail MetalGLShaderConverterTool MoltenVKShaderConverter \
-+      --replace-fail MetalGLShaderConverter-macOS MoltenVKShaderConverter
-+
-+    # Don’t try to build `xcframework`s because `xcbuild` can’t build them.
-+    sed -e '/xcframework/d' -i Scripts/package_all.sh
-+
-+    # Remove vendored dependency links.
-+    find . -lname '*/External/*' -delete
-+
-+    # The library will be linked in the install phase regardless of version,
-+    # so truncate it if it exists to avoid link failures.
-+    test -f Scripts/create_dylib.sh && truncate --size 0 Scripts/create_dylib.sh
-+
-+    # Link glslang source because MoltenVK needs non-public headers to build.
-+    mkdir -p build/include
-+    ln -s "${glslang.src}" "build/include/glslang"
-+
-+    # MoltenVK should be using SPIRV_CROSS_NAMESPACE instead of hardcoding the namespace.
-+    substituteInPlace MoltenVK/MoltenVK/GPUObjects/MVKDescriptorSet.mm \
-+      --replace-fail MVK_spirv_cross SPIRV_CROSS_NAMESPACE
-+  '';
-+
-+  env.NIX_CFLAGS_COMPILE = toString (
-+    [
-+      "-isystem ${lib.getDev libcxx}/include/c++/v1"
-+      "-I${lib.getDev spirv-cross}/include/spirv_cross"
-+      "-I${lib.getDev spirv-headers}/include/spirv/unified1"
-+    ]
-+    ++ lib.optional enablePrivateAPIUsage "-DMVK_USE_METAL_PRIVATE_API=1"
-+  );
-+
-+  env.NIX_LDFLAGS = toString [
-+    "-lglslang"
-+    "-lSPIRV"
-+    "-lSPIRV-Tools"
-+    "-lSPIRV-Tools-opt"
-+    "-lspirv-cross-msl"
-+    "-lspirv-cross-core"
-+    "-lspirv-cross-glsl"
-+    "-lspirv-cross-reflect"
-+  ];
-+
-+  preBuild = ''
-+    NIX_CFLAGS_COMPILE+=" \
-+      -I$NIX_BUILD_TOP/$sourceRoot/build/include \
-+      -I$NIX_BUILD_TOP/$sourceRoot/Common"
-+  '';
-+
-+  xcbuildFlags = [
-+    "-configuration"
-+    "Release"
-+    "-project"
-+    "MoltenVKPackaging.xcodeproj"
-+    "-scheme"
-+    "MoltenVK Package (macOS only)"
-+    "-destination"
-+    "generic/platform=macOS"
-+    "-arch"
-+    stdenv.hostPlatform.darwinArch
-+  ];
-+
-+  postBuild =
-+    if enableStatic then
-+      ''
-+        mkdir -p Package/Release/MoltenVK/static
-+        cp Products/Release/libMoltenVK.a Package/Release/MoltenVK/static
-+      ''
-+    else
-+      ''
-+        # MoltenVK’s Xcode project builds the dylib, but it doesn’t seem to work with
-+        # xcbuild. This is based on the script versions prior to 1.2.8 used.
-+        mkdir -p Package/Release/MoltenVK/dynamic/dylib
-+        clang++ -Wl,-all_load -Wl,-w \
-+          -dynamiclib \
-+          -compatibility_version 1.0.0 -current_version 1.0.0 \
-+          -LProducts/Release \
-+          -framework AppKit \
-+          -framework CoreGraphics \
-+          -framework Foundation \
-+          -framework IOKit \
-+          -framework IOSurface \
-+          -framework Metal \
-+          -framework QuartzCore \
-+          -lobjc \
-+          -lMoltenVKShaderConverter \
-+          -lspirv-cross-reflect \
-+          -install_name "$out/lib/libMoltenVK.dylib" \
-+          -o Package/Release/MoltenVK/dynamic/dylib/libMoltenVK.dylib \
-+          -force_load Products/Release/libMoltenVK.a
-+      '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    libraryExtension=${if enableStatic then ".a" else ".dylib"}
-+    packagePath=${if enableStatic then "static" else "dynamic/dylib"}
-+
-+    mkdir -p "$out/lib" "$out/share/vulkan/icd.d" "$bin/bin" "$dev"
-+
-+    cp Package/Release/MoltenVKShaderConverter/Tools/MoltenVKShaderConverter "$bin/bin"
-+    cp -r Package/Release/MoltenVK/include "$dev"
-+    cp Package/Release/MoltenVK/$packagePath/libMoltenVK$libraryExtension "$out/lib"
-+
-+    # Install ICD definition for use with vulkan-loader.
-+    install -m644 MoltenVK/icd/MoltenVK_icd.json \
-+      "$out/share/vulkan/icd.d/MoltenVK_icd.json"
-+    substituteInPlace "$out/share/vulkan/icd.d/MoltenVK_icd.json" \
-+      --replace-fail ./libMoltenVK.dylib "$out/lib/libMoltenVK.dylib"
-+
-+    runHook postInstall
-+  '';
-+
-+  __structuredAttrs = true;
-+
-+  passthru.updateScript = gitUpdater {
-+    rev-prefix = "v";
-+    ignoredVersions = ".*-(beta|rc).*";
-+  };
-+
-+  meta = {
-+    description = "Vulkan Portability implementation built on top of Apple’s Metal API";
-+    homepage = "https://github.com/KhronosGroup/MoltenVK";
-+    changelog = "https://github.com/KhronosGroup/MoltenVK/releases";
-+    maintainers = [ lib.maintainers.reckenrode ];
-+    license = lib.licenses.asl20;
-+    platforms = lib.platforms.darwin;
-+  };
-+})
-diff --git a/pkgs/os-specific/darwin/moltenvk/default.nix b/pkgs/os-specific/darwin/moltenvk/default.nix
-deleted file mode 100644
-index af16cc07adf3..000000000000
---- a/pkgs/os-specific/darwin/moltenvk/default.nix
-+++ /dev/null
-@@ -1,205 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  gitUpdater,
--  apple-sdk_14,
--  darwinMinVersionHook,
--  cereal,
--  libcxx,
--  glslang,
--  spirv-cross,
--  spirv-headers,
--  spirv-tools,
--  vulkan-headers,
--  xcbuildHook,
--  enableStatic ? stdenv.hostPlatform.isStatic,
--  # MoltenVK supports using private APIs to implement some Vulkan functionality.
--  # Applications that use private APIs can’t be distributed on the App Store,
--  # but that’s not really a concern for nixpkgs, so use them by default.
--  # See: https://github.com/KhronosGroup/MoltenVK/blob/main/README.md#metal_private_api
--  enablePrivateAPIUsage ? true,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "MoltenVK";
--  version = "1.2.10";
--
--  strictDeps = true;
--
--  buildInputs = [
--    apple-sdk_14
--    cereal
--    (darwinMinVersionHook "10.15")
--    glslang
--    spirv-cross
--    spirv-headers
--    spirv-tools
--    vulkan-headers
--  ];
--
--  nativeBuildInputs = [ xcbuildHook ];
--
--  outputs = [
--    "out"
--    "bin"
--    "dev"
--  ];
--
--  src = fetchFromGitHub {
--    owner = "KhronosGroup";
--    repo = "MoltenVK";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-5hc+bnsyc8Am9My2kzsU7fv+1CePCHgxL82Mxz/zJRo=";
+diff --git a/pkgs/applications/emulators/wine/default.nix b/pkgs/applications/emulators/wine/default.nix
+index 8c8ebdea5878..8f579c35184f 100644
+--- a/pkgs/applications/emulators/wine/default.nix
++++ b/pkgs/applications/emulators/wine/default.nix
+@@ -39,7 +39,7 @@
+   waylandSupport ? false,
+   x11Support ? false,
+   embedInstallers ? false, # The Mono and Gecko MSI installers
+-  moltenvk ? darwin.moltenvk # Allow users to override MoltenVK easily
++  moltenvk # Allow users to override MoltenVK easily
+ }:
+ 
+ let wine-build = build: release:
+diff --git a/pkgs/by-name/fa/fastfetch/package.nix b/pkgs/by-name/fa/fastfetch/package.nix
+index 5d1f54b8261e..bed0d66596a7 100644
+--- a/pkgs/by-name/fa/fastfetch/package.nix
++++ b/pkgs/by-name/fa/fastfetch/package.nix
+@@ -19,6 +19,7 @@
+   libsepol,
+   libxcb,
+   makeBinaryWrapper,
++  moltenvk,
+   nix-update-script,
+   ocl-icd,
+   opencl-headers,
+@@ -119,7 +120,7 @@ stdenv'.mkDerivation (finalAttrs: {
+         MediaRemote
+         OpenCL
+         SystemConfiguration
+-        darwin.moltenvk
++        moltenvk
+       ]
+     );
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b6744b93ea24..09cdaa1ece2f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2672,7 +2672,6 @@ with pkgs;
+   dolphin-emu = qt6Packages.callPackage ../applications/emulators/dolphin-emu {
+     stdenv = if stdenv.hostPlatform.isDarwin then overrideSDK stdenv "11.0" else stdenv;
+     inherit (darwin.apple_sdk_11_0.frameworks) CoreBluetooth ForceFeedback IOBluetooth IOKit OpenGL VideoToolbox;
+-    inherit (darwin) moltenvk;
+   };
+ 
+   dolphin-emu-primehack = qt5.callPackage ../applications/emulators/dolphin-emu/primehack.nix {
+@@ -23479,9 +23478,8 @@ with pkgs;
+ 
+   vulkan-extension-layer = callPackage ../tools/graphics/vulkan-extension-layer { };
+   vulkan-headers = callPackage ../development/libraries/vulkan-headers { };
+-  vulkan-loader = callPackage ../development/libraries/vulkan-loader { inherit (darwin) moltenvk; };
++  vulkan-loader = callPackage ../development/libraries/vulkan-loader { };
+   vulkan-tools = callPackage ../tools/graphics/vulkan-tools {
+-    inherit (darwin) moltenvk;
+     inherit (darwin.apple_sdk.frameworks) AppKit Cocoa;
+   };
+   vulkan-tools-lunarg = callPackage ../tools/graphics/vulkan-tools-lunarg { };
+@@ -35148,9 +35146,7 @@ with pkgs;
+   quakespasm = callPackage ../games/quakespasm {
+     inherit (darwin.apple_sdk.frameworks) Cocoa CoreAudio CoreFoundation IOKit OpenGL;
+   };
+-  vkquake = callPackage ../games/quakespasm/vulkan.nix {
+-    inherit (darwin) moltenvk;
 -  };
--
--  postPatch = ''
--    # Move `mvkGitRevDerived.h` to a stable location
--    substituteInPlace Scripts/gen_moltenvk_rev_hdr.sh \
--      --replace-fail '$'''{BUILT_PRODUCTS_DIR}' "$NIX_BUILD_TOP/$sourceRoot/build/include" \
--      --replace-fail '$(git rev-parse HEAD)' ${finalAttrs.src.rev}
--
--    # Modify MoltenVK Xcode projects to build with xcbuild and dependencies from nixpkgs.
--    for proj in MoltenVK MoltenVKShaderConverter; do
--      # Remove xcframework dependencies from the Xcode projects. The basic format is:
--      #     (children|files) = (
--      #         DCFD7F822A45BDA0007BBBF7 /* SPIRVCross.xcframework in Frameworks */,
--      #         etc
--      #     )
--      # This regex will only remove lines matching `xcframework` that are in these blocks
--      # to avoid accidentally corrupting the project.
--      sed -E -e '/(children|files) = /,/;/{/xcframework/d}' \
--        -i "$proj/$proj.xcodeproj/project.pbxproj"
--      # Ensure the namespace used is consistent with the spirv-cross package in nixpkgs.
--      substituteInPlace "$proj/$proj.xcodeproj/project.pbxproj" \
--        --replace-fail SPIRV_CROSS_NAMESPACE_OVERRIDE=MVK_spirv_cross SPIRV_CROSS_NAMESPACE_OVERRIDE=spirv_cross
--    done
--    substituteInPlace MoltenVKShaderConverter/MoltenVKShaderConverter.xcodeproj/project.pbxproj \
--      --replace-fail MetalGLShaderConverterTool MoltenVKShaderConverter \
--      --replace-fail MetalGLShaderConverter-macOS MoltenVKShaderConverter
--
--    # Don’t try to build `xcframework`s because `xcbuild` can’t build them.
--    sed -e '/xcframework/d' -i Scripts/package_all.sh
--
--    # Remove vendored dependency links.
--    find . -lname '*/External/*' -delete
--
--    # The library will be linked in the install phase regardless of version,
--    # so truncate it if it exists to avoid link failures.
--    test -f Scripts/create_dylib.sh && truncate --size 0 Scripts/create_dylib.sh
--
--    # Link glslang source because MoltenVK needs non-public headers to build.
--    mkdir -p build/include
--    ln -s "${glslang.src}" "build/include/glslang"
--
--    # MoltenVK should be using SPIRV_CROSS_NAMESPACE instead of hardcoding the namespace.
--    substituteInPlace MoltenVK/MoltenVK/GPUObjects/MVKDescriptorSet.mm \
--      --replace-fail MVK_spirv_cross SPIRV_CROSS_NAMESPACE
--  '';
--
--  env.NIX_CFLAGS_COMPILE = toString (
--    [
--      "-isystem ${lib.getDev libcxx}/include/c++/v1"
--      "-I${lib.getDev spirv-cross}/include/spirv_cross"
--      "-I${lib.getDev spirv-headers}/include/spirv/unified1"
--    ]
--    ++ lib.optional enablePrivateAPIUsage "-DMVK_USE_METAL_PRIVATE_API=1"
--  );
--
--  env.NIX_LDFLAGS = toString [
--    "-lglslang"
--    "-lSPIRV"
--    "-lSPIRV-Tools"
--    "-lSPIRV-Tools-opt"
--    "-lspirv-cross-msl"
--    "-lspirv-cross-core"
--    "-lspirv-cross-glsl"
--    "-lspirv-cross-reflect"
--  ];
--
--  preBuild = ''
--    NIX_CFLAGS_COMPILE+=" \
--      -I$NIX_BUILD_TOP/$sourceRoot/build/include \
--      -I$NIX_BUILD_TOP/$sourceRoot/Common"
--  '';
--
--  xcbuildFlags = [
--    "-configuration"
--    "Release"
--    "-project"
--    "MoltenVKPackaging.xcodeproj"
--    "-scheme"
--    "MoltenVK Package (macOS only)"
--    "-destination"
--    "generic/platform=macOS"
--    "-arch"
--    stdenv.hostPlatform.darwinArch
--  ];
--
--  postBuild =
--    if enableStatic then
--      ''
--        mkdir -p Package/Release/MoltenVK/static
--        cp Products/Release/libMoltenVK.a Package/Release/MoltenVK/static
--      ''
--    else
--      ''
--        # MoltenVK’s Xcode project builds the dylib, but it doesn’t seem to work with
--        # xcbuild. This is based on the script versions prior to 1.2.8 used.
--        mkdir -p Package/Release/MoltenVK/dynamic/dylib
--        clang++ -Wl,-all_load -Wl,-w \
--          -dynamiclib \
--          -compatibility_version 1.0.0 -current_version 1.0.0 \
--          -LProducts/Release \
--          -framework AppKit \
--          -framework CoreGraphics \
--          -framework Foundation \
--          -framework IOKit \
--          -framework IOSurface \
--          -framework Metal \
--          -framework QuartzCore \
--          -lobjc \
--          -lMoltenVKShaderConverter \
--          -lspirv-cross-reflect \
--          -install_name "$out/lib/libMoltenVK.dylib" \
--          -o Package/Release/MoltenVK/dynamic/dylib/libMoltenVK.dylib \
--          -force_load Products/Release/libMoltenVK.a
--      '';
--
--  installPhase = ''
--    runHook preInstall
--
--    libraryExtension=${if enableStatic then ".a" else ".dylib"}
--    packagePath=${if enableStatic then "static" else "dynamic/dylib"}
--
--    mkdir -p "$out/lib" "$out/share/vulkan/icd.d" "$bin/bin" "$dev"
--
--    cp Package/Release/MoltenVKShaderConverter/Tools/MoltenVKShaderConverter "$bin/bin"
--    cp -r Package/Release/MoltenVK/include "$dev"
--    cp Package/Release/MoltenVK/$packagePath/libMoltenVK$libraryExtension "$out/lib"
--
--    # Install ICD definition for use with vulkan-loader.
--    install -m644 MoltenVK/icd/MoltenVK_icd.json \
--      "$out/share/vulkan/icd.d/MoltenVK_icd.json"
--    substituteInPlace "$out/share/vulkan/icd.d/MoltenVK_icd.json" \
--      --replace-fail ./libMoltenVK.dylib "$out/lib/libMoltenVK.dylib"
--
--    runHook postInstall
--  '';
--
--  __structuredAttrs = true;
--
--  passthru.updateScript = gitUpdater {
--    rev-prefix = "v";
--    ignoredVersions = ".*-(beta|rc).*";
--  };
--
--  meta = {
--    description = "Vulkan Portability implementation built on top of Apple’s Metal API";
--    homepage = "https://github.com/KhronosGroup/MoltenVK";
--    changelog = "https://github.com/KhronosGroup/MoltenVK/releases";
--    maintainers = [ lib.maintainers.reckenrode ];
--    license = lib.licenses.asl20;
--    platforms = lib.platforms.darwin;
--  };
--})
++  vkquake = callPackage ../games/quakespasm/vulkan.nix { };
+ 
+   ioquake3 = callPackage ../games/quake3/ioquake { };
+   quake3e = callPackage ../games/quake3/quake3e { };

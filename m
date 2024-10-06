@@ -1,81 +1,50 @@
-From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: fooyin
-Date: Sun, 06 Oct 2024 22:02:42 +0000
-Message-ID: <346953.c2395600967@nixpkgs.nixlore.dev>
-In-Reply-To: <346953@nixpkgs.nixlore.dev>
-References: <346953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] steamtinkerlaunch: add steamcompattool output
+Date: Sun, 06 Oct 2024 22:04:53 +0000
+Message-ID: <346956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346953#issuecomment-2395600967
-X-GitHub-Login: jackwilsdon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346956
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you don't mind losing WonderSwan support (which is what has the unfree license), you can do this:
-```nix
-pkgs.fooyin.override {
-  libvgm = pkgs.libvgm.override {
-    # All emulators except WSWAN_ALL.
-    emulators = [
-      "32X_PWM_ALL"
-      "AY8910_ALL"
-      "C140_ALL"
-      "C219_ALL"
-      "C352_ALL"
-      "C6280_ALL"
-      "ES5503_ALL"
-      "ES5506_ALL"
-      "GA20_ALL"
-      "GAMEBOY_ALL"
-      "K051649_ALL"
-      "K053260_ALL"
-      "K054539_ALL"
-      "MIKEY_ALL"
-      "NESAPU_ALL"
-      "OKIM6258_ALL"
-      "OKIM6295_ALL"
-      "POKEY_ALL"
-      "QSOUND_ALL"
-      "RF5C68_ALL"
-      "SAA1099_ALL"
-      "SCSP_ALL"
-      "SEGAPCM_ALL"
-      "SN76496_ALL"
-      "UPD7759_ALL"
-      "VBOY_VSU_ALL"
-      "X1_010_ALL"
-      "Y8950_ALL"
-      "YM2151_ALL"
-      "YM2203_ALL"
-      "YM2413_ALL"
-      "YM2608_ALL"
-      "YM2610_ALL"
-      "YM2612_ALL"
-      "YM3526_ALL"
-      "YM3812_ALL"
-      "YMF262_ALL"
-      "YMF271_ALL"
-      "YMF278B_ALL"
-      "YMW258_ALL"
-      "YMZ280B_ALL"
-    ];
-    withAllEmulators = false;
-  };
-}
-```
+This makes it possible to integrate this into our steam derivation's
+extraCompatPackages
 
-Having to list all of the emulators isn't ideal (list is from https://github.com/ValleyBell/libvgm/blob/34c368cde98f33c42455fbbfbec07073ba79bf5c/emu/CMakeLists.txt#L98-L142), but it seems to be the only way to exclude an emulator.
+While I was at it, I've also made it so we don't wrap in order to preserve $0 which fixes https://github.com/NixOS/nixpkgs/issues/295902. If you'd prefer that in a separate PR, I could do that.
 
-If you're not using any emulated formats at all, you can just disable emulation entirely:
+## Things done
 
-```nix
-pkgs.fooyin.override {
-  libvgm = pkgs.libvgm.override {
-    enableEmulation = false;
-    enableLibplayer = false; # Depends on emulation.
-  };
-}
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-This seems to cause `fooyin` to not find `libvgm` at all (the Flatpak version doesn't seem to have `libvgm` anyway).
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/346956
+base-commit: ee656eb822f5c338ab7f5bed23e3c151e5a0dcd0

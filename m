@@ -1,15 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazyjj: fix build
-Date: Sun, 06 Oct 2024 17:11:42 +0000
-Message-ID: <346801.c2395512408@nixpkgs.nixlore.dev>
-In-Reply-To: <346801@nixpkgs.nixlore.dev>
-References: <346801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/dnsdist: fix dnscrypt test
+Date: Sun, 06 Oct 2024 17:12:07 +0000
+Message-ID: <346843.merged.1728234727@nixpkgs.nixlore.dev>
+In-Reply-To: <346843@nixpkgs.nixlore.dev>
+References: <346843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346801#issuecomment-2395512408
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346843
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Merged into master as 463f8b8ed434490a428648ed57f22cce56990860.

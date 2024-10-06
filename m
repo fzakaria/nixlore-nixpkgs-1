@@ -1,17 +1,15 @@
 From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.netbox-bgp: init at 0.14.0
-Date: Sun, 06 Oct 2024 11:12:38 +0000
-Message-ID: <312861.rc1789035010@nixpkgs.nixlore.dev>
-In-Reply-To: <312861.rc1788773991@nixpkgs.nixlore.dev>
-References: <312861@nixpkgs.nixlore.dev> <312861.rc1788773991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.netbox-documents: init at 0.7.0; python311Packages.drf-extra-fields: init at 3.7.0
+Date: Sun, 06 Oct 2024 14:24:43 +0000
+Message-ID: <312866.c2395459604@nixpkgs.nixlore.dev>
+In-Reply-To: <312866@nixpkgs.nixlore.dev>
+References: <312866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312861#discussion_r1789035010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312866#issuecomment-2395459604
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-
-Ok, removed.
+As SuperSandro2000 suggested in https://github.com/NixOS/nixpkgs/pull/312861 I removed the release notes entry for this package too.

@@ -1,52 +1,57 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] chrpath: 0.16 -> 0.17
-Date: Sun, 06 Oct 2024 18:50:19 +0000
-Message-ID: <346921@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] chrpath: 0.16 -> 0.17
+Date: Sun, 06 Oct 2024 18:50:20 +0000
+Message-ID: <346921.patch.0d02f0bb4db6@nixpkgs.nixlore.dev>
+In-Reply-To: <346921@nixpkgs.nixlore.dev>
+References: <346921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346921/commits/0d02f0bb4db6c3b5a54a9ef9ba1b4c7049ee8936
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-Update to latest release.
-
 https://codeberg.org/pere/chrpath/releases/tag/release-0.17
 
 The project moved to Codeberg since Alioth shut down.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/misc/chrpath/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346921
-base-commit: fb9b5c806b61068d7d369cbeeaae25b8f80d1093
+diff --git a/pkgs/development/tools/misc/chrpath/default.nix b/pkgs/development/tools/misc/chrpath/default.nix
+index 32cb4864a357..3b8bba72578e 100644
+--- a/pkgs/development/tools/misc/chrpath/default.nix
++++ b/pkgs/development/tools/misc/chrpath/default.nix
+@@ -1,14 +1,18 @@
+-{ lib, stdenv, fetchurl }:
++{ lib, stdenv, fetchurl, autoreconfHook }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "chrpath";
+-  version = "0.16";
++  version = "0.17";
+ 
+   src = fetchurl {
+-    url = "https://alioth-archive.debian.org/releases/${pname}/${pname}/${version}/${pname}-${version}.tar.gz";
+-    sha256 = "0yvfq891mcdkf8g18gjjkn2m5rvs8z4z4cl1vwdhx6f2p9a4q3dv";
++    url = "https://codeberg.org/pere/chrpath/archive/release-${version}.tar.gz";
++    hash = "sha256-Sh2syR9OrxyMP3Z/2IHrH+OlCaINBii/l2DZCsEkvQw=";
+   };
+ 
++  nativeBuildInputs = [
++    autoreconfHook
++  ];
++
+   meta = with lib; {
+     description = "Command line tool to adjust the RPATH or RUNPATH of ELF binaries";
+     mainProgram = "chrpath";
+@@ -17,7 +21,7 @@ stdenv.mkDerivation rec {
+       binary. The rpath, or runpath if it is present, is where the runtime
+       linker should look for the libraries needed for a program.
+     '';
+-    homepage = "https://tracker.debian.org/pkg/chrpath";
++    homepage = "https://codeberg.org/pere/chrpath";
+     license = licenses.gpl2;
+     platforms = platforms.linux;
+     maintainers = [ maintainers.bjornfor ];

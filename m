@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-undervolt: init at 1.7
-Date: Sat, 05 Oct 2024 21:17:58 +0000
-Message-ID: <343348.merged.1728163078@nixpkgs.nixlore.dev>
-In-Reply-To: <343348@nixpkgs.nixlore.dev>
-References: <343348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sparrow: 1.9.1 -> 2.0.0
+Date: Sun, 06 Oct 2024 04:38:14 +0000
+Message-ID: <343413.c2395290984@nixpkgs.nixlore.dev>
+In-Reply-To: <343413@nixpkgs.nixlore.dev>
+References: <343413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343348
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343413#issuecomment-2395290984
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed3a6c9bec783368bae3df7cc09685d4ed1a1662.
+This broke `staging` because OpenJDK 22 is  being removed as it is end-of-life. The 21 pin should remain if possible, or otherwise be replaced with a 23 pin on `staging`.

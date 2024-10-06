@@ -1,35 +1,18 @@
-From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_persepolis_4.0.1_=E2=86=92_5.0.1?=
-Date: Sun, 06 Oct 2024 21:18:51 +0000
-Message-ID: <346951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/userborn: fix username typo
+Date: Sun, 06 Oct 2024 21:22:26 +0000
+Message-ID: <346773.c2395590152@nixpkgs.nixlore.dev>
+In-Reply-To: <346773@nixpkgs.nixlore.dev>
+References: <346773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346951
-X-GitHub-Login: Lord-Valen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346773#issuecomment-2395590152
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: `persepolis`
-- Latest released version: 5.0.1
-- Current version on the unstable channel: 4.0.1
-- Current version on the stable/release channel: 4.0.1
+thanks for confirming @nikstur!
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-@iFreilicht
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/346951
+and i will mention i started using this on a little side project i am working on for fun... it is awesome! every bit as fantastic as i hoped it would be when you announced it
+keep up the great work you have been doing ❤️

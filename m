@@ -1,38 +1,19 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stats: 2.11.11 -> 2.11.14
-Date: Sun, 06 Oct 2024 16:11:50 +0000
-Message-ID: <346902.patch.328698975cc1@nixpkgs.nixlore.dev>
-In-Reply-To: <346902@nixpkgs.nixlore.dev>
-References: <346902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinymist: 0.11.22 -> 0.11.28
+Date: Sun, 06 Oct 2024 16:14:03 +0000
+Message-ID: <346629.c2395493875@nixpkgs.nixlore.dev>
+In-Reply-To: <346629@nixpkgs.nixlore.dev>
+References: <346629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346902/commits/328698975cc1379964c326729e3c0a0ed56deed7
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346629#issuecomment-2395493875
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/exelban/stats/releases/tag/v2.11.14
-Diff: https://github.com/exelban/stats/compare/v2.11.11...v2.11.14
----
- pkgs/by-name/st/stats/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> My bad..
+> 
+> https://github.com/Myriad-Dreamin/tinymist/blob/485adc77613d57160b63e298172f9f81a8770706/editors/vscode/package.json#L3
 
-diff --git a/pkgs/by-name/st/stats/package.nix b/pkgs/by-name/st/stats/package.nix
-index f37e4dfdb73b..32310803a694 100644
---- a/pkgs/by-name/st/stats/package.nix
-+++ b/pkgs/by-name/st/stats/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "stats";
--  version = "2.11.11";
-+  version = "2.11.14";
- 
-   src = fetchurl {
-     url = "https://github.com/exelban/stats/releases/download/v${finalAttrs.version}/Stats.dmg";
--    hash = "sha256-6USopfRy+ffxXYNAp14RcO/uKZa1yfnz2S3RP8HmCWw=";
-+    hash = "sha256-JljFHlMcc8kfjGTdGAOP4ot+FqVy0yAJ1kxVO0TawHU=";
-   };
- 
-   sourceRoot = ".";
+All good now, thanks :)

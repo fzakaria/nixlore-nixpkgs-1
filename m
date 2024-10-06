@@ -1,15 +1,21 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] webkitgtk: refactor top-level to deprecate default ABI version
-Date: Sun, 06 Oct 2024 22:17:54 +0000
-Message-ID: <345611.c2395605882@nixpkgs.nixlore.dev>
-In-Reply-To: <345611@nixpkgs.nixlore.dev>
-References: <345611@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_webkitgtk:_2.46.0_=E2=86=92_2.46.1?=
+Date: Sun, 06 Oct 2024 22:27:30 +0000
+Message-ID: <345887.r2350613884@nixpkgs.nixlore.dev>
+In-Reply-To: <345887@nixpkgs.nixlore.dev>
+References: <345887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345611#issuecomment-2395605882
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345887#pullrequestreview-2350613884
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There was a merge conflict, rebased
+Approved.
+
+Changes look okay.
+
+Also, reading https://webkitgtk.org/2024/10/04/webkitgtk-2.46.html, it appears we should have switched to clang but it is unrelated to this PR.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>

@@ -1,32 +1,23 @@
-From: "0xdbe" <0xdbe@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Mariana Trench
-Date: Sun, 06 Oct 2024 15:27:19 +0000
-Message-ID: <346899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: add locations."name".uwsgiPass option and use it
+Date: Sun, 06 Oct 2024 15:29:17 +0000
+Message-ID: <346776.rc1789134905@nixpkgs.nixlore.dev>
+In-Reply-To: <346776.patch.2ad694fff9ed@nixpkgs.nixlore.dev>
+References: <346776@nixpkgs.nixlore.dev> <346776.patch.2ad694fff9ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346899
-X-GitHub-Login: 0xdbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346776#discussion_r1789134905
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -442,6 +444,9 @@ let
+>          proxy_set_header Upgrade $http_upgrade;
+>          proxy_set_header Connection $connection_upgrade;
+>        ''}
+> +      ${optionalString (config.uwsgiPass != null)
+> +        "uwsgi_pass ${config.uwsgiPass};"
 
-Mariana Trench is a security focused static analysis platform targeting Android.
-
-**Metadata**
-
-* homepage URL: https://mariana-tren.ch/
-* source URL: https://github.com/facebook/mariana-trench
-* license: mit
-* platforms: linux and darwin
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/346899
+Do we also need the `proxyResolveWhileRunning` workaround for uwsgi?

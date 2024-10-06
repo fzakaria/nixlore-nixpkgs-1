@@ -1,59 +1,54 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] swift: use cctools.libtool directly
-Date: Sun, 06 Oct 2024 20:55:29 +0000
-Message-ID: <346947.patch.15331b1c32b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] swift: update comments
+Date: Sun, 06 Oct 2024 20:55:30 +0000
+Message-ID: <346947.patch.38402a036ba9@nixpkgs.nixlore.dev>
 In-Reply-To: <346947@nixpkgs.nixlore.dev>
 References: <346947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346947/commits/15331b1c32b7cab75031df0c4325d845c0bdb9f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346947/commits/38402a036ba9648b1e9528abf9c2b6bef20bde50
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/swift/compiler/default.nix         | 16 +---------------
- 1 file changed, 1 insertion(+), 15 deletions(-)
+ pkgs/development/compilers/swift/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/swift/compiler/default.nix b/pkgs/development/compilers/swift/compiler/default.nix
-index cea5a60bb778..651c6faa566c 100644
---- a/pkgs/development/compilers/swift/compiler/default.nix
-+++ b/pkgs/development/compilers/swift/compiler/default.nix
-@@ -30,7 +30,6 @@
- # Darwin-specific
- , substituteAll
- , fixDarwinDylibNames
--, runCommandLocal
- , xcbuild
- , cctools # libtool
- , sigtool
-@@ -54,19 +53,6 @@ let
+diff --git a/pkgs/development/compilers/swift/default.nix b/pkgs/development/compilers/swift/default.nix
+index 0330df6b3841..d8e04029e4e0 100644
+--- a/pkgs/development/compilers/swift/default.nix
++++ b/pkgs/development/compilers/swift/default.nix
+@@ -15,7 +15,11 @@ let
+     callPackage = newScope self;
  
-   sources = callPackage ../sources.nix { };
+     # Current versions of Swift on Darwin require macOS SDK 10.15 at least.
+-    # Re-export this so we can rely on the minimum Swift SDK elsewhere.
++    # The Swift compiler propagates the 13.3 SDK and a 10.15 deployment target.
++    # Packages that need a newer version can add it to their build inputs
++    # to use it (as normal).
++
++    # This SDK is included for compatibility with existing packages.
+     apple_sdk = pkgs.darwin.apple_sdk_11_0;
  
--  # Tools invoked by swift at run-time.
--  runtimeDeps = lib.optionals stdenv.hostPlatform.isDarwin [
--    # libtool is used for static linking. This is part of cctools, but adding
--    # that as a build input puts an unwrapped linker in PATH, and breaks
--    # builds. This small derivation exposes just libtool.
--    # NOTE: The same applies to swift-driver, but that is currently always
--    # invoked via the old `swift` / `swiftc`. May change in the future.
--    (runCommandLocal "libtool" { } ''
--      mkdir -p $out/bin
--      ln -s ${cctools}/bin/libtool $out/bin/libtool
--    '')
--  ];
--
-   # There are apparently multiple naming conventions on Darwin. Swift uses the
-   # xcrun naming convention. See `configure_sdk_darwin` calls in CMake files.
-   swiftOs = if targetPlatform.isDarwin
-@@ -717,7 +703,7 @@ in stdenv.mkDerivation {
-     done
+     # Swift builds its own Clang for internal use. We wrap that clang with a
+@@ -40,8 +44,7 @@ let
+         swiftLlvmPackages.clang;
  
-     wrapProgram $out/bin/swift-frontend \
--      --prefix PATH : ${lib.makeBinPath runtimeDeps}
-+      --prefix PATH : ${lib.makeBinPath [ cctools.libtool ]}
+     # Overrides that create a useful environment for swift packages, allowing
+-    # packaging with `swiftPackages.callPackage`. These are similar to
+-    # `apple_sdk_11_0.callPackage`, with our clang on top.
++    # packaging with `swiftPackages.callPackage`.
+     inherit (clang) bintools;
+     stdenv = overrideCC pkgs.stdenv clang;
+     darwin = pkgs.darwin.overrideScope (_: prev: {
+@@ -67,7 +70,7 @@ let
+     };
  
-     # Needs to be propagated by the compiler not by its dev output.
-     moveToOutput nix-support/propagated-target-target-deps "$out"
+     Dispatch = if stdenv.hostPlatform.isDarwin
+-      then null # part of libsystem
++      then null # part of apple-sdk
+       else callPackage ./libdispatch { swift = swiftNoSwiftDriver; };
+ 
+     Foundation = if stdenv.hostPlatform.isDarwin

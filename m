@@ -1,39 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mission-center: 0.6.0 -> 0.6.1
-Date: Sun, 06 Oct 2024 16:30:54 +0000
-Message-ID: <346901.c2395499385@nixpkgs.nixlore.dev>
-In-Reply-To: <346901@nixpkgs.nixlore.dev>
-References: <346901@nixpkgs.nixlore.dev>
+Subject: Re: Mediathekview does not start correctly
+Date: Sun, 06 Oct 2024 16:33:08 +0000
+Message-ID: <346892.c2395500115@nixpkgs.nixlore.dev>
+In-Reply-To: <346892@nixpkgs.nixlore.dev>
+References: <346892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346901#issuecomment-2395499385
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346892#issuecomment-2395500115
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I think the reason is that the JRE needs to be include Java FX.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Something like
 
-Command: `nixpkgs-review pr 346901`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mission-center
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mission-center
-
----
-### `x86_64-darwin`
-
----
-### `aarch64-darwin`
+```nix
+callPackage /path/to/mediathekview {
+    jre = (pkgs.jre.override { enableJavaFX = true; });
+  };
+```

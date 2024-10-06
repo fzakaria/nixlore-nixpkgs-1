@@ -1,15 +1,15 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos.mautrix-meta: Update config to 0.4 format
-Date: Sun, 06 Oct 2024 14:30:25 +0000
-Message-ID: <343606.c2395461297@nixpkgs.nixlore.dev>
-In-Reply-To: <343606@nixpkgs.nixlore.dev>
-References: <343606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: add withCdio option
+Date: Sun, 06 Oct 2024 15:20:04 +0000
+Message-ID: <344016.merged.1728228004@nixpkgs.nixlore.dev>
+In-Reply-To: <344016@nixpkgs.nixlore.dev>
+References: <344016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343606#issuecomment-2395461297
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344016
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I should be able to test it out this week :)
+Merged into staging as 0ad0760cf391e23ba314513e52715d63d070a898.

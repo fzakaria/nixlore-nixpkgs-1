@@ -1,37 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.hepunits: 2.3.4 -> 2.3.5
-Date: Sun, 06 Oct 2024 14:22:40 +0000
-Message-ID: <346883.patch.0fa2e08155f0@nixpkgs.nixlore.dev>
-In-Reply-To: <346883@nixpkgs.nixlore.dev>
-References: <346883@nixpkgs.nixlore.dev>
+Subject: Update request: topgrade 15.0.0 -> 16.0.0
+Date: Sun, 06 Oct 2024 14:25:03 +0000
+Message-ID: <346884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346883/commits/0fa2e08155f016355524fbcbe5ebc3cc60b3c142
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346884
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hepunits/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Package name: topgrade
+- Latest released version: 16.0.0
 
-diff --git a/pkgs/development/python-modules/hepunits/default.nix b/pkgs/development/python-modules/hepunits/default.nix
-index 8664d4b23665..abd89713aa05 100644
---- a/pkgs/development/python-modules/hepunits/default.nix
-+++ b/pkgs/development/python-modules/hepunits/default.nix
-@@ -9,12 +9,12 @@
- 
- buildPythonPackage rec {
-   pname = "hepunits";
--  version = "2.3.4";
-+  version = "2.3.5";
-   format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-qEK4hqZ7oFY6NHFVJ3z9yPtnAggjNmG8urnyip34zWA=";
-+    hash = "sha256-lDTNLWpyLJSenp4ivQtZWH9pAlvTc1blxwY18bNwNtg=";
-   };
- 
-   nativeBuildInputs = [
+- Current version on the unstable channel: 14.0.1
+- Current version on the stable/release channel: 15.0.0
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+@SuperSandro2000 @XYenon
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/346884

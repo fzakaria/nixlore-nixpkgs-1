@@ -1,75 +1,98 @@
 From: "Mihai Fufezan" <mihai@fufexan.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] hyprland: use moldLinker via stdenvAdapters
-Date: Sun, 06 Oct 2024 16:56:13 +0000
-Message-ID: <346906.patch.43bf94409f98@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] hyprland: use meson for building
+Date: Sun, 06 Oct 2024 16:56:14 +0000
+Message-ID: <346906.patch.359a25b1fa47@nixpkgs.nixlore.dev>
 In-Reply-To: <346906@nixpkgs.nixlore.dev>
 References: <346906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346906/commits/43bf94409f98b6a5cdb34bb1c461c80fbe6425f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346906/commits/359a25b1fa47cd89826bfae268440be007a7b866
 X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Leave open the possibility of adding multiple adapters in the future.
+Follow upstream.
 ---
- pkgs/by-name/hy/hyprland/package.nix | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ pkgs/by-name/hy/hyprland/package.nix | 34 ++++++++++++++++------------
+ 1 file changed, 20 insertions(+), 14 deletions(-)
 
 diff --git a/pkgs/by-name/hy/hyprland/package.nix b/pkgs/by-name/hy/hyprland/package.nix
-index 0beb44f8aebe..e08f6da130cb 100644
+index e08f6da130cb..e3ae1a176b52 100644
 --- a/pkgs/by-name/hy/hyprland/package.nix
 +++ b/pkgs/by-name/hy/hyprland/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   stdenv,
-+  stdenvAdapters,
-   fetchFromGitHub,
+@@ -6,6 +6,7 @@
    pkg-config,
    makeWrapper,
-@@ -44,6 +45,9 @@
-   enableNvidiaPatches ? false,
- }:
- let
-+  inherit (builtins)
-+    foldl'
-+    ;
-   inherit (lib.asserts) assertMsg;
-   inherit (lib.attrsets) mapAttrsToList;
-   inherit (lib.lists)
-@@ -60,13 +64,21 @@ let
+   cmake,
++  meson,
+   ninja,
+   aquamarine,
+   binutils,
+@@ -57,7 +58,8 @@ let
+   inherit (lib.strings)
+     makeBinPath
+     optionalString
+-    cmakeBool
++    mesonBool
++    mesonEnable
      ;
+   inherit (lib.trivial)
+     importJSON
+@@ -90,11 +92,6 @@ customStdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-+wE97utoDfhQP6AMdZHUmBeL8grbce/Jv2i5M+6AbaE=";
+   };
  
-   info = importJSON ./info.json;
-+
-+  # possibility to add more adapters in the future, such as keepDebugInfo,
-+  # which would be controlled by the `debug` flag
-+  adapters = [
-+    stdenvAdapters.useMoldLinker
+-  patches = [
+-    # forces GCC to use -std=c++26 on CMake < 3.30
+-    "${finalAttrs.src}/nix/stdcxx.patch"
+-  ];
+-
+   postPatch = ''
+     # Fix hardcoded paths to /usr installation
+     sed -i "s#/usr#$out#" src/render/OpenGL.cpp
+@@ -120,11 +117,13 @@ customStdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     hyprwayland-scanner
+     makeWrapper
+-    cmake
++    meson
+     ninja
+     pkg-config
+-    python3 # for udis86
+     wayland-scanner
++    # for udis86
++    cmake
++    python3
+   ];
+ 
+   outputs = [
+@@ -166,15 +165,22 @@ customStdenv.mkDerivation (finalAttrs: {
+     (optionals withSystemd [ systemd ])
+   ];
+ 
+-  cmakeBuildType = if debug then "Debug" else "RelWithDebInfo";
++  mesonBuildType = if debug then "debugoptimized" else "release";
+ 
+   dontStrip = debug;
+ 
+-  cmakeFlags = mapAttrsToList cmakeBool {
+-    "NO_XWAYLAND" = !enableXWayland;
+-    "LEGACY_RENDERER" = legacyRenderer;
+-    "NO_SYSTEMD" = !withSystemd;
+-  };
++  mesonFlags = concatLists [
++    (mapAttrsToList mesonEnable {
++      "xwayland" = enableXWayland;
++      "legacy_renderer" = legacyRenderer;
++      "systemd" = withSystemd;
++    })
++    (mapAttrsToList mesonBool {
++      # PCH provides no benefits when building with Nix
++      "b_pch" = false;
++      "tracy_enable" = false;
++    })
 +  ];
-+
-+  customStdenv = foldl' (acc: adapter: adapter acc) stdenv adapters;
- in
- assert assertMsg (!nvidiaPatches) "The option `nvidiaPatches` has been removed.";
- assert assertMsg (!enableNvidiaPatches) "The option `enableNvidiaPatches` has been removed.";
- assert assertMsg (!hidpiXWayland)
-   "The option `hidpiXWayland` has been removed. Please refer https://wiki.hyprland.org/Configuring/XWayland";
  
--stdenv.mkDerivation (finalAttrs: {
-+customStdenv.mkDerivation (finalAttrs: {
-   pname = "hyprland" + optionalString debug "-debug";
-   version = "0.43.0";
- 
-@@ -142,8 +154,8 @@ stdenv.mkDerivation (finalAttrs: {
-       wayland-protocols
-       xorg.libXcursor
-     ]
--    (optionals stdenv.hostPlatform.isBSD [ epoll-shim ])
--    (optionals stdenv.hostPlatform.isMusl [ libexecinfo ])
-+    (optionals customStdenv.hostPlatform.isBSD [ epoll-shim ])
-+    (optionals customStdenv.hostPlatform.isMusl [ libexecinfo ])
-     (optionals enableXWayland [
-       xorg.libxcb
-       xorg.libXdmcp
+   postInstall = ''
+     ${optionalString wrapRuntimeDeps ''

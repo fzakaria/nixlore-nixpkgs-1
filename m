@@ -1,18 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Graphite
-Date: Sun, 06 Oct 2024 15:50:10 +0000
-Message-ID: <346762.c2395486090@nixpkgs.nixlore.dev>
-In-Reply-To: <346762@nixpkgs.nixlore.dev>
-References: <346762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] chrony: 4.5 -> 4.6.1; move to by-name
+Date: Sun, 06 Oct 2024 15:55:33 +0000
+Message-ID: <346858.r2350558906@nixpkgs.nixlore.dev>
+In-Reply-To: <346858@nixpkgs.nixlore.dev>
+References: <346858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346762#issuecomment-2395486090
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346858#pullrequestreview-2350558906
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AFAICT the `wasm32-unknown-unknown` target is not yet supported by nixpkgs's rust tooling.
-Upstream has a `shell.nix` that uses an external overlay for wasm support. You might be able to use that to build the package yourself (not as a derivation).
-
-If there's more interest I can try to create an out-of-tree package definition, using that overlay.
+Code changes look good but Darwin fails on ofborg.

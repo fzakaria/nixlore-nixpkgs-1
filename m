@@ -1,15 +1,17 @@
-From: "DSeeLP" <DSeeLP@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Drop old Flutter versions
-Date: Sun, 06 Oct 2024 12:31:11 +0000
-Message-ID: <346732.r2350523197@nixpkgs.nixlore.dev>
-In-Reply-To: <346732@nixpkgs.nixlore.dev>
-References: <346732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] google-chat-linux: init at 5.29.23-1
+Date: Sun, 06 Oct 2024 12:31:55 +0000
+Message-ID: <346729.c2395423320@nixpkgs.nixlore.dev>
+In-Reply-To: <346729@nixpkgs.nixlore.dev>
+References: <346729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346732#pullrequestreview-2350523197
-X-GitHub-Login: DSeeLP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346729#issuecomment-2395423320
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey! I just wanted to let you know that I opened a PR to update finamp to 0.9.11-beta 2 weeks ago (#342972). It also updates the Flutter version to 3.24.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4649

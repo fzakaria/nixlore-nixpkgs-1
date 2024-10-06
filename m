@@ -1,15 +1,29 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.llama-cpp-python: init at 0.2.18
-Date: Sat, 05 Oct 2024 10:51:56 +0000
-Message-ID: <268712.c2395017049@nixpkgs.nixlore.dev>
-In-Reply-To: <268712@nixpkgs.nixlore.dev>
-References: <268712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] darwin.linux-builder: Disable evaluation
+Date: Sun, 06 Oct 2024 08:24:42 +0000
+Message-ID: <268574.rc1788966194@nixpkgs.nixlore.dev>
+In-Reply-To: <268574.patch.f3e9d7f84bfc@nixpkgs.nixlore.dev>
+References: <268574@nixpkgs.nixlore.dev> <268574.patch.f3e9d7f84bfc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268712#issuecomment-2395017049
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268574#discussion_r1788966194
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i have a working version for latest llama-cpp-python, with CUDA support, but using vendored llama, if people are interested can create PR
+> diff --git a/nixos/modules/profiles/macos-builder.nix b/nixos/modules/profiles/macos-builder.nix
+> @@ -103,6 +103,19 @@ in
+> [...]
+> +    nix.channel.enable = false;
+> +    # remote builder uses `nix-daemon` (ssh-ng:) or `nix-store --serve` (ssh:)
+> +    # --force: do not complain when missing
+> +    # TODO: install a store-only nix
+> +    #       https://github.com/NixOS/rfcs/blob/master/rfcs/0134-nix-store-layer.md#detailed-design
+> +    environment.extraSetup = ''
+> +      rm --force $out/bin/{nix-instantiate,nix-build,nix-shell,nix-prefetch*,nix}
+> +    '';
+
+My `linux-builder` has gotten into a bad state and removing these commands makes it very hard to debug the situation
+
+@roberth I wonder if it's better to revert this section

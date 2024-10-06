@@ -1,31 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/juicity: init
-Date: Tue, 01 Oct 2024 15:37:44 +0000
-Message-ID: <296972.rc1783095472@nixpkgs.nixlore.dev>
-In-Reply-To: <296972.patch.ff155b35af48@nixpkgs.nixlore.dev>
-References: <296972@nixpkgs.nixlore.dev> <296972.patch.ff155b35af48@nixpkgs.nixlore.dev>
+Subject: Re: NetworkManager-wait-online.service times out
+Date: Sun, 06 Oct 2024 11:11:51 +0000
+Message-ID: <296953.c2395397492@nixpkgs.nixlore.dev>
+In-Reply-To: <296953@nixpkgs.nixlore.dev>
+References: <296953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296972#discussion_r1783095472
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296953#issuecomment-2395397492
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/juicity.nix b/nixos/modules/services/networking/juicity.nix
-> @@ -0,0 +1,108 @@
-> [...]
-> +    );
-> +
-> +    # only allow udp port since juicity based on udp
-> +    networking.firewall.allowedUDPPorts = lib.unique (
-> +      lib.foldr (
-> +        s: acc: acc ++ (lib.optional (s.enable && (s.openFirewall != null)) s.openFirewall)
-> +      ) [ ] (builtins.attrValues cfg.instances)
-> +    );
+This is most likely a duplicate of https://github.com/NixOS/nixpkgs/issues/180175 which recently got fixed for Tailscale users with https://github.com/NixOS/nixpkgs/pull/344678
 
-```suggestion
-    networking.firewall.allowedUDPPorts = 
-        lib.concatMap (s: lib.optional (s.enable && (s.openFirewall != null)) s.openFirewall) (builtins.attrValues cfg.instances);
-    );
-```
+The fix has been backported to 24.05 in https://github.com/NixOS/nixpkgs/pull/344678 but is not available on the `nixos-24.05` channel yet

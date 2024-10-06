@@ -1,45 +1,208 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] runme: move to pkgs/by-name, 3.8.3
-Date: Sun, 06 Oct 2024 05:13:40 +0000
-Message-ID: <346800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] runme: move to pkgs/by-name
+Date: Sun, 06 Oct 2024 05:13:41 +0000
+Message-ID: <346800.patch.8440e7f3437c@nixpkgs.nixlore.dev>
+In-Reply-To: <346800@nixpkgs.nixlore.dev>
+References: <346800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346800/commits/8440e7f3437ca28c3ecccb23779b03c93edde5b9
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
+ pkgs/by-name/ru/runme/package.nix             | 80 +++++++++++++++++++
+ pkgs/development/tools/misc/runme/default.nix | 80 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 80 insertions(+), 82 deletions(-)
+ create mode 100644 pkgs/by-name/ru/runme/package.nix
+ delete mode 100644 pkgs/development/tools/misc/runme/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/346800
-base-commit: 402a74f19ad0d46bb559e3139bbc1f61f7a5774c
+diff --git a/pkgs/by-name/ru/runme/package.nix b/pkgs/by-name/ru/runme/package.nix
+new file mode 100644
+index 000000000000..467e5dced1b9
+--- /dev/null
++++ b/pkgs/by-name/ru/runme/package.nix
+@@ -0,0 +1,80 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, installShellFiles
++, nodejs
++, python3
++, runtimeShell
++, stdenv
++, testers
++, runme
++}:
++
++buildGoModule rec {
++  pname = "runme";
++  version = "3.7.1";
++
++  src = fetchFromGitHub {
++    owner = "stateful";
++    repo = "runme";
++    rev = "v${version}";
++    hash = "sha256-b1HP5JCtQFA0+GIkMswb8o3k9zbD5sLrLR7yz8UivLk=";
++  };
++
++  vendorHash = "sha256-qOM66jiSjAU5e6eGrM8kgJxWJzxwgHpLadx5pTjNFOs=";
++
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++
++  nativeCheckInputs = [
++    nodejs
++    python3
++  ];
++
++  subPackages = [
++    "."
++  ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=github.com/stateful/runme/v3/internal/version.BuildDate=1970-01-01T00:00:00Z"
++    "-X=github.com/stateful/runme/v3/internal/version.BuildVersion=${version}"
++    "-X=github.com/stateful/runme/v3/internal/version.Commit=${src.rev}"
++  ];
++
++  # checkFlags = [
++  #   "-ldflags=-X=github.com/stateful/runme/v3/internal/version.BuildVersion=${version}"
++  # ];
++
++  # tests fail to access /etc/bashrc on darwin
++  doCheck = !stdenv.hostPlatform.isDarwin;
++
++  postPatch = ''
++    substituteInPlace testdata/{categories/basic,runall/basic,script/basic}.txtar \
++      --replace-fail /bin/bash "${runtimeShell}"
++  '';
++
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd runme \
++      --bash <($out/bin/runme completion bash) \
++      --fish <($out/bin/runme completion fish) \
++      --zsh <($out/bin/runme completion zsh)
++  '';
++
++  passthru.tests = {
++    version = testers.testVersion {
++      package = runme;
++    };
++  };
++
++  meta = with lib; {
++    description = "Execute commands inside your runbooks, docs, and READMEs";
++    mainProgram = "runme";
++    homepage = "https://runme.dev";
++    changelog = "https://github.com/stateful/runme/releases/tag/v${version}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/development/tools/misc/runme/default.nix b/pkgs/development/tools/misc/runme/default.nix
+deleted file mode 100644
+index 467e5dced1b9..000000000000
+--- a/pkgs/development/tools/misc/runme/default.nix
++++ /dev/null
+@@ -1,80 +0,0 @@
+-{ lib
+-, buildGoModule
+-, fetchFromGitHub
+-, installShellFiles
+-, nodejs
+-, python3
+-, runtimeShell
+-, stdenv
+-, testers
+-, runme
+-}:
+-
+-buildGoModule rec {
+-  pname = "runme";
+-  version = "3.7.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "stateful";
+-    repo = "runme";
+-    rev = "v${version}";
+-    hash = "sha256-b1HP5JCtQFA0+GIkMswb8o3k9zbD5sLrLR7yz8UivLk=";
+-  };
+-
+-  vendorHash = "sha256-qOM66jiSjAU5e6eGrM8kgJxWJzxwgHpLadx5pTjNFOs=";
+-
+-  nativeBuildInputs = [
+-    installShellFiles
+-  ];
+-
+-  nativeCheckInputs = [
+-    nodejs
+-    python3
+-  ];
+-
+-  subPackages = [
+-    "."
+-  ];
+-
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X=github.com/stateful/runme/v3/internal/version.BuildDate=1970-01-01T00:00:00Z"
+-    "-X=github.com/stateful/runme/v3/internal/version.BuildVersion=${version}"
+-    "-X=github.com/stateful/runme/v3/internal/version.Commit=${src.rev}"
+-  ];
+-
+-  # checkFlags = [
+-  #   "-ldflags=-X=github.com/stateful/runme/v3/internal/version.BuildVersion=${version}"
+-  # ];
+-
+-  # tests fail to access /etc/bashrc on darwin
+-  doCheck = !stdenv.hostPlatform.isDarwin;
+-
+-  postPatch = ''
+-    substituteInPlace testdata/{categories/basic,runall/basic,script/basic}.txtar \
+-      --replace-fail /bin/bash "${runtimeShell}"
+-  '';
+-
+-  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+-    installShellCompletion --cmd runme \
+-      --bash <($out/bin/runme completion bash) \
+-      --fish <($out/bin/runme completion fish) \
+-      --zsh <($out/bin/runme completion zsh)
+-  '';
+-
+-  passthru.tests = {
+-    version = testers.testVersion {
+-      package = runme;
+-    };
+-  };
+-
+-  meta = with lib; {
+-    description = "Execute commands inside your runbooks, docs, and READMEs";
+-    mainProgram = "runme";
+-    homepage = "https://runme.dev";
+-    changelog = "https://github.com/stateful/runme/releases/tag/v${version}";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ figsoda ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 29470d404dc0..6e1208ce5817 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11978,8 +11978,6 @@ with pkgs;
+ 
+   rund = callPackage ../development/tools/rund { };
+ 
+-  runme = callPackage ../development/tools/misc/runme { };
+-
+   runzip = callPackage ../tools/archivers/runzip { };
+ 
+   ruplacer = callPackage ../tools/text/ruplacer {

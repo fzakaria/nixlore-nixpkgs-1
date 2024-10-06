@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tradingview: 2.8.1 -> 2.9.2
-Date: Sun, 06 Oct 2024 00:50:45 +0000
-Message-ID: <345433.merged.1728175845@nixpkgs.nixlore.dev>
-In-Reply-To: <345433@nixpkgs.nixlore.dev>
-References: <345433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zammad: 6.2.0 -> 6.3.1
+Date: Sun, 06 Oct 2024 01:00:34 +0000
+Message-ID: <345456.c2395245948@nixpkgs.nixlore.dev>
+In-Reply-To: <345456@nixpkgs.nixlore.dev>
+References: <345456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345433
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345456#issuecomment-2395245948
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eca282a7d60592df6e57251df872f7a77e240917.
+Result of `nixpkgs-review pr 345456` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- zammad

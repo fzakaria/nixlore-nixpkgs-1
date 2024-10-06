@@ -1,100 +1,83 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] moltenvk: use xcbuildHook
-Date: Sun, 06 Oct 2024 23:29:49 +0000
-Message-ID: <346962.patch.b0e2c787ba58@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] moltenvk: build with the 14.4 SDK
+Date: Sun, 06 Oct 2024 23:29:50 +0000
+Message-ID: <346962.patch.0cabb33e1d57@nixpkgs.nixlore.dev>
 In-Reply-To: <346962@nixpkgs.nixlore.dev>
 References: <346962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346962/commits/b0e2c787ba58b6a1f1955b772040e312aeca4139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346962/commits/0cabb33e1d57069bfd3b16857d57fb24b09ce4a4
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When using structured attrs, xcbuildHook supports schemes with spaces in
-their names.
+MoltenVK can take advantage of newer Metal features when built with the
+latest Darwin SDK.
 ---
- pkgs/os-specific/darwin/moltenvk/default.nix | 36 +++++++++++---------
- 1 file changed, 20 insertions(+), 16 deletions(-)
+ pkgs/os-specific/darwin/moltenvk/default.nix | 14 ++++----------
+ pkgs/top-level/darwin-packages.nix           |  9 +--------
+ 2 files changed, 5 insertions(+), 18 deletions(-)
 
 diff --git a/pkgs/os-specific/darwin/moltenvk/default.nix b/pkgs/os-specific/darwin/moltenvk/default.nix
-index 43ede5f950c5..486a6a9b1f2d 100644
+index 486a6a9b1f2d..808b1b281b69 100644
 --- a/pkgs/os-specific/darwin/moltenvk/default.nix
 +++ b/pkgs/os-specific/darwin/moltenvk/default.nix
-@@ -11,7 +11,7 @@
+@@ -3,19 +3,16 @@
+   stdenv,
+   fetchFromGitHub,
+   gitUpdater,
++  apple-sdk_14,
++  darwinMinVersionHook,
+   cereal,
+   libcxx,
+   glslang,
+-  simd,
+   spirv-cross,
    spirv-headers,
    spirv-tools,
    vulkan-headers,
--  xcbuild,
-+  xcbuildHook,
-   AppKit,
-   Foundation,
-   Metal,
-@@ -28,6 +28,8 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "MoltenVK";
-   version = "1.2.9";
+   xcbuildHook,
+-  AppKit,
+-  Foundation,
+-  Metal,
+-  QuartzCore,
+   enableStatic ? stdenv.hostPlatform.isStatic,
+   # MoltenVK supports using private APIs to implement some Vulkan functionality.
+   # Applications that use private APIs can’t be distributed on the App Store,
+@@ -31,13 +28,10 @@ stdenv.mkDerivation (finalAttrs: {
+   strictDeps = true;
  
-+  strictDeps = true;
-+
    buildInputs = [
-     AppKit
-     Foundation
-@@ -42,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
-     vulkan-headers
-   ];
+-    AppKit
+-    Foundation
+-    Metal
+-    QuartzCore
++    apple-sdk_14
+     cereal
++    (darwinMinVersionHook "10.15")
+     glslang
+-    simd
+     spirv-cross
+     spirv-headers
+     spirv-tools
+diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
+index f0bdad863e90..eb25ad6a7b53 100644
+--- a/pkgs/top-level/darwin-packages.nix
++++ b/pkgs/top-level/darwin-packages.nix
+@@ -172,14 +172,7 @@ impure-cmds // appleSourcePackages // chooseLibs // {
  
--  nativeBuildInputs = [ xcbuild ];
-+  nativeBuildInputs = [ xcbuildHook ];
+   lsusb = callPackage ../os-specific/darwin/lsusb { };
  
-   outputs = [
-     "out"
-@@ -117,25 +119,25 @@ stdenv.mkDerivation (finalAttrs: {
-     "-lspirv-cross-reflect"
-   ];
+-  moltenvk = callPackage ../os-specific/darwin/moltenvk {
+-    stdenv = pkgs.overrideSDK stdenv {
+-      darwinMinVersion = "10.15";
+-      darwinSdkVersion = "12.3";
+-    };
+-    inherit (apple_sdk.frameworks) AppKit Foundation Metal QuartzCore;
+-    inherit (apple_sdk.libs) simd;
+-  };
++  moltenvk = callPackage ../os-specific/darwin/moltenvk { };
  
--  buildPhase = ''
--    runHook preBuild
--
-+  preBuild = ''
-     NIX_CFLAGS_COMPILE+=" \
-       -I$NIX_BUILD_TOP/$sourceRoot/build/include \
-       -I$NIX_BUILD_TOP/$sourceRoot/Common"
--
--    xcodebuild build \
--      SYMROOT=$PWD/Products OBJROOT=$PWD/Intermedates \
--      -jobs $NIX_BUILD_CORES \
--      -configuration Release \
--      -project MoltenVKPackaging.xcodeproj \
--      -scheme 'MoltenVK Package (macOS only)' \
--      -destination generic/platform=macOS \
--      -arch ${stdenv.hostPlatform.darwinArch}
--
--    runHook postBuild
-   '';
+   openwith = callPackage ../os-specific/darwin/openwith { };
  
-+  xcbuildFlags = [
-+    "-configuration"
-+    "Release"
-+    "-project"
-+    "MoltenVKPackaging.xcodeproj"
-+    "-scheme"
-+    "MoltenVK Package (macOS only)"
-+    "-destination"
-+    "generic/platform=macOS"
-+    "-arch"
-+    stdenv.hostPlatform.darwinArch
-+  ];
-+
-   postBuild =
-     if enableStatic then
-       ''
-@@ -187,6 +189,8 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
-+  __structuredAttrs = true;
-+
-   passthru.updateScript = gitUpdater {
-     rev-prefix = "v";
-     ignoredVersions = ".*-(beta|rc).*";

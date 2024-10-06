@@ -1,43 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "m1dugh" <m1dugh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] libimobiledevice-drvs: update all with major rebuilds
-Date: Sun, 06 Oct 2024 17:41:32 +0000
-Message-ID: <342961.c2395521358@nixpkgs.nixlore.dev>
-In-Reply-To: <342961@nixpkgs.nixlore.dev>
-References: <342961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] msi-ec-kmods: init at 0-unstable-2024-09-19
+Date: Sun, 06 Oct 2024 17:45:33 +0000
+Message-ID: <343038.c2395522551@nixpkgs.nixlore.dev>
+In-Reply-To: <343038@nixpkgs.nixlore.dev>
+References: <343038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342961#issuecomment-2395521358
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343038#issuecomment-2395522551
+X-GitHub-Login: m1dugh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-39/68 Tests.test_daemon_restart                                          FAIL            5.66s   exit status 1
-```
-
-Seems the test daemon failed to restart in `upower`
-
-```
-======================================================================
-FAIL: test_daemon_restart (__main__.Tests.test_daemon_restart)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/build/source/build/../src/linux/integration-test.py", line 2558, in test_daemon_restart
-    self.stop_daemon()
-  File "/build/source/build/../src/linux/integration-test.py", line 239, in stop_daemon
-    self.assertEqual(self.daemon.wait(timeout=5.0), 0)
-AssertionError: -15 != 0
-
-======================================================================
-FAIL: test_daemon_restart (__main__.Tests.test_daemon_restart)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/build/source/build/../src/linux/integration-test.py", line 173, in tearDown
-    self.stop_daemon()
-  File "/build/source/build/../src/linux/integration-test.py", line 239, in stop_daemon
-    self.assertEqual(self.daemon.wait(timeout=5.0), 0)
-AssertionError: -15 != 0
-
-----------------------------------------------------------------------
-```
+@tomodachi94 The requested changes cannot be resolved due to force-push, if it is good for you can you accept the changes ? :sweat_smile:

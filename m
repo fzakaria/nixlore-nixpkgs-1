@@ -1,15 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tealdeer: rustls -> native-tls
-Date: Sun, 06 Oct 2024 21:40:13 +0000
-Message-ID: <346497.c2395594879@nixpkgs.nixlore.dev>
-In-Reply-To: <346497@nixpkgs.nixlore.dev>
-References: <346497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syslogng: 4.8.0 -> 4.8.1
+Date: Sun, 06 Oct 2024 21:48:58 +0000
+Message-ID: <346290.r2350608380@nixpkgs.nixlore.dev>
+In-Reply-To: <346290@nixpkgs.nixlore.dev>
+References: <346290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346497#issuecomment-2395594879
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346290#pullrequestreview-2350608380
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, it’s memory safe in the sense that all Rust is: the bulk of the code involving gnarly and vulnerability‐prone stuff like X.509 parsing etc. is written in a memory‐safe dialect, but at the bottom there are of course primitives that need to be trusted. Cryptography primitives are usually not especially high‐risk for memory safety, since they tend to operate on fixed blocks with known bounds. I don’t think that shaving off a megabyte is worth the sacrifice here without another reason to diverge from upstream to use something less safe.
+Approved.
+
+LGTM
+
+Reviewed-by: vifino <vifino@users.noreply.github.com>

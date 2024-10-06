@@ -1,26 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux_testing: enable Rust by default if available
-Date: Sun, 06 Oct 2024 16:14:39 +0000
-Message-ID: <345980.rc1789151921@nixpkgs.nixlore.dev>
-In-Reply-To: <345980.rc1786143964@nixpkgs.nixlore.dev>
-References: <345980@nixpkgs.nixlore.dev> <345980.rc1786143964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnucash: 5.8 -> 5.9
+Date: Sun, 06 Oct 2024 16:29:42 +0000
+Message-ID: <345575.c2395498998@nixpkgs.nixlore.dev>
+In-Reply-To: <345575@nixpkgs.nixlore.dev>
+References: <345575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345980#discussion_r1789151921
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345575#issuecomment-2395498998
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-> @@ -641,7 +639,10 @@ let
->        NFS_V4_1              = yes;  # NFSv4.1 client support
->        NFS_V4_2              = yes;
->        NFS_V4_SECURITY_LABEL = yes;
-> -      NFS_LOCALIO           = whenAtLeast "6.12" yes;
-> +
-> +      # Fails with
-> +      # `fs/nfs/localio.o: relocation R_AARCH64_ADR_PREL_PG_HI21 against symbol `nfs_to' which may bind externally can not be used when making a shared object; recompile with -fPIC`
-> +      NFS_LOCALIO           = lib.mkIf (!stdenv.hostPlatform.isAarch64) (whenAtLeast "6.12" yes);
+Result of `nixpkgs-review pr 345575` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Done as https://lore.kernel.org/all/D4OUJRP8YWRM.ATQ7KASTYX5H@mbosch.me/T/#u.
+  1 package built:
+
+- gnucash

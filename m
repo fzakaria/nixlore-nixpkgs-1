@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazyjj: fix build
-Date: Sun, 06 Oct 2024 06:27:06 +0000
-Message-ID: <346801.r2350461761@nixpkgs.nixlore.dev>
-In-Reply-To: <346801@nixpkgs.nixlore.dev>
-References: <346801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.textual: 0.81.0 -> 0.82.0
+Date: Sun, 06 Oct 2024 06:27:31 +0000
+Message-ID: <346623.r2350461808@nixpkgs.nixlore.dev>
+In-Reply-To: <346623@nixpkgs.nixlore.dev>
+References: <346623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346801#pullrequestreview-2350461761
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346623#pullrequestreview-2350461808
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

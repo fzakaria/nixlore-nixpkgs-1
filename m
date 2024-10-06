@@ -1,15 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_lagrange:_1.17.6_=E2=86=92_1.18.1,_the-foundati?= =?utf-8?q?on:_1.8.1_=E2=86=92_1.9.0?=
-Date: Sun, 06 Oct 2024 18:55:03 +0000
-Message-ID: <343568.merged.1728240903@nixpkgs.nixlore.dev>
-In-Reply-To: <343568@nixpkgs.nixlore.dev>
-References: <343568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Only setup nix-related tmpfiles if nix is enabled
+Date: Sun, 06 Oct 2024 23:49:20 +0000
+Message-ID: <343784.rc1789306368@nixpkgs.nixlore.dev>
+In-Reply-To: <343784.rc1788655767@nixpkgs.nixlore.dev>
+References: <343784@nixpkgs.nixlore.dev> <343784.rc1788655767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343568
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343784#discussion_r1789306368
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9627e41debd5e9914ad120e0ec60b3471d2b484.
+> diff --git a/nixos/modules/system/boot/systemd/tmpfiles.nix b/nixos/modules/system/boot/systemd/tmpfiles.nix
+> @@ -281,15 +281,19 @@ in
+> [...]
+> +    ++ [
+>        "R! /etc/group.lock                    -    -    -    - -"
+>        "R! /etc/passwd.lock                   -    -    -    - -"
+>        "R! /etc/shadow.lock                   -    -    -    - -"
+> +    ] ++ lib.optionals config.nix.enable [
+>        "R! /nix/var/nix/gcroots/tmp           -    -    -    - -"
+>        "R! /nix/var/nix/temproots             -    -    -    - -"
+>      ];
+
+Yea, I agree. Such reordering is unnecessary and inappropriate. It's fine as is.

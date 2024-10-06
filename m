@@ -1,202 +1,25 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thin-provisioning-tools: 1.0.12 -> 1.1.0
-Date: Sun, 06 Oct 2024 12:11:10 +0000
-Message-ID: <345986.c2395416619@nixpkgs.nixlore.dev>
-In-Reply-To: <345986@nixpkgs.nixlore.dev>
-References: <345986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] icu76: init at 76.1rc
+Date: Sun, 06 Oct 2024 13:59:05 +0000
+Message-ID: <345784.rc1789099526@nixpkgs.nixlore.dev>
+In-Reply-To: <345784.rc1788639045@nixpkgs.nixlore.dev>
+References: <345784@nixpkgs.nixlore.dev> <345784.rc1788639045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345986#issuecomment-2395416619
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345784#discussion_r1789099526
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 345986` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/icu/make-icu.nix b/pkgs/development/libraries/icu/make-icu.nix
+> @@ -8,9 +8,13 @@ let
+>  
+>    pname = "icu4c";
+>  
+> +  release = if lib.hasSuffix "rc" version
+> +            then "${lib.replaceStrings [ "1" ] [ "" ] (lib.replaceStrings [ "." ] [ "-" ] version)}"
+> +            else "${lib.replaceStrings [ "." ] [ "-" ] version}";
 
-  5 packages marked as broken and skipped:
-
-- chatty
-- deepin.deepin-album
-- mailnagWithPlugins
-- mailnagWithPlugins.dist
-- xmonad_log_applet
-
-  8 packages failed to build:
-
-- ayatana-indicator-datetime
-- eos-installer
-- gitg
-- lomiri.lomiri
-- lomiri.lomiri-session
-- lomiri.lomiri-system-settings
-- lomiri.lomiri-system-settings-unwrapped
-- lomiri.lomiri-system-settings-unwrapped.dev
-
-  165 packages built:
-
-- CuboCore.coreaction
-- CuboCore.corearchiver
-- CuboCore.corefm
-- CuboCore.coregarage
-- CuboCore.corehunt
-- CuboCore.coreimage
-- CuboCore.coreinfo
-- CuboCore.corekeyboard
-- CuboCore.corepad
-- CuboCore.corepaint
-- CuboCore.corepdf
-- CuboCore.corepins
-- CuboCore.corerenamer
-- CuboCore.coreshot
-- CuboCore.corestats
-- CuboCore.corestuff
-- CuboCore.coreterminal
-- CuboCore.coretime
-- CuboCore.coretoppings
-- CuboCore.coreuniverse
-- CuboCore.libcsys
-- adapta-gtk-theme
-- almanah
-- bubblemail
-- bubblemail.dist
-- budgie-control-center
-- budgie-control-center.debug
-- calls
-- calls.devdoc
-- cantata
-- cheese
-- cheese.devdoc
-- cheese.man
-- cinnamon-common
-- cinnamon-gsettings-overrides
-- cinnamon-screensaver
-- clementine
-- deepin.dde-device-formatter
-- deepin.dde-file-manager
-- deepin.dde-gsettings-schemas
-- deepin.deepin-anything
-- deepin.deepin-compressor
-- deepin.udisks2-qt5
-- deepin.util-dfm
-- endeavour
-- enlightenment.enlightenment
-- evolution
-- evolution-data-server
-- evolution-data-server-gtk4
-- evolution-data-server-gtk4.dev
-- evolution-data-server.dev
-- evolution-ews
-- evolutionWithPlugins
-- exaile
-- folks
-- folks.dev
-- folks.devdoc
-- geary
-- gfbgraph
-- gfbgraph.dev
-- gfbgraph.devdoc
-- gnome-applets
-- gnome-browser-connector
-- gnome-calendar
-- gnome-contacts
-- gnome-control-center
-- gnome-control-center.debug
-- gnome-disk-utility
-- gnome-flashback
-- gnome-multi-writer
-- gnome-music
-- gnome-notes
-- gnome-online-accounts
-- gnome-online-accounts-gtk
-- gnome-online-accounts.debug
-- gnome-online-accounts.dev
-- gnome-online-accounts.devdoc
-- gnome-online-accounts.man
-- gnome-panel
-- gnome-panel-with-modules
-- gnome-panel.dev
-- gnome-panel.man
-- gnome-photos
-- gnome-photos.installedTests
-- gnome-recipes
-- gnome-session
-- gnome-session.debug
-- gnome-session.sessions
-- gnome-shell
-- gnome-shell.debug
-- gnome-shell.devdoc
-- gnome-tweaks
-- gnome.gvfs
-- gnome.gvfs.debug
-- gnome.nixos-gsettings-overrides
-- gnomeExtensions.easyScreenCast
-- gnomeExtensions.gsconnect
-- gnomeExtensions.gsconnect.installedTests
-- grilo-plugins
-- gvfs
-- gvfs.debug
-- libblockdev
-- libblockdev.dev
-- libblockdev.devdoc
-- libgdata
-- libgdata.dev
-- libgdata.installedTests
-- libmsgraph
-- libmsgraph.dev
-- libmsgraph.devdoc
-- libzapojit
-- libzapojit.dev
-- lomiri.mediascanner2
-- lomiri.mediascanner2.dev
-- lxd-lts
-- mate.mate-control-center
-- mate.mate-panel-with-applets
-- mate.mate-settings-daemon-wrapped
-- mate.mate-utils
-- matrix-gtk-theme
-- mediawriter
-- mojave-gtk-theme
-- monitor
-- nemo
-- nemo-fileroller
-- nemo-python
-- nemo-with-extensions
-- nemo.dev
-- ns-usbloader
-- pantheon.elementary-calendar
-- pantheon.elementary-greeter
-- pantheon.elementary-mail
-- pantheon.elementary-session-settings
-- pantheon.elementary-tasks
-- pantheon.switchboard-plug-about
-- pantheon.switchboard-plug-onlineaccounts
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-indicator-datetime
-- pantheon.wingpanel-with-indicators
-- phosh
-- phosh-mobile-settings
-- planify
-- plasticity
-- rapid-photo-downloader
-- rapid-photo-downloader.dist
-- spaceFM
-- stratisd
-- stratisd.initrd
-- swaynotificationcenter
-- thin-provisioning-tools
-- tokyonight-gtk-theme
-- totem
-- udiskie
-- udiskie.dist
-- udisks (udisks2)
-- udisks.dev (udisks2.dev)
-- udisks.devdoc (udisks2.devdoc)
-- udisks.man (udisks2.man)
-- usbimager
-- usermount
-- valent
-- vifm-full
-- vimix-gtk-themes
-- whitesur-gtk-theme
+Thanks, @SuperSandro2000, my intent was to keep this PR open until the final release is published and then remove the commit that allows to build rc, unless of course this seems useful for nixpkgs.
+What are your thoughts on this?

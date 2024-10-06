@@ -1,15 +1,17 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "gvolpe" <gvolpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove the revCount attribute from the generated flake registry
-Date: Fri, 04 Oct 2024 22:25:55 +0000
-Message-ID: <316225.merged.1728080755@nixpkgs.nixlore.dev>
-In-Reply-To: <316225@nixpkgs.nixlore.dev>
-References: <316225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] globalprotect-openconnect: add core logic and packages for 2.x releases
+Date: Sun, 06 Oct 2024 15:32:58 +0000
+Message-ID: <316526.c2395480587@nixpkgs.nixlore.dev>
+In-Reply-To: <316526@nixpkgs.nixlore.dev>
+References: <316526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316225
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316526#issuecomment-2395480587
+X-GitHub-Login: gvolpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0ce0e71c3a931131409c6d10943394da22cc88f.
+Anyone in here relying on this other package? https://github.com/yuezk/GlobalProtect-openconnect
+
+I had to bring back the deleted module and package to keep it working. I wish I didn't need all this software, but it's $work... 🤷🏽

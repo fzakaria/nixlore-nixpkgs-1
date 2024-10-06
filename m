@@ -1,71 +1,52 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] swift: fix build with the new Darwin SDK
-Date: Sun, 06 Oct 2024 20:55:24 +0000
-Message-ID: <346947.patch.cf0003e56fcf@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] swift: clean up ncurses and libedit references
+Date: Sun, 06 Oct 2024 20:55:25 +0000
+Message-ID: <346947.patch.1ad3206aeaa5@nixpkgs.nixlore.dev>
 In-Reply-To: <346947@nixpkgs.nixlore.dev>
 References: <346947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346947/commits/cf0003e56fcf182ad36bacd2bcbe2763969d0be7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346947/commits/1ad3206aeaa53bf5bcf1d076a797cee16738a03a
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Swift’s build makes a few assumptions about how the SDK is set up that
-are not true anymore with the new SDK. Fix it to find the SDK at
-`$SDKROOT` and copy additional stubs it needs to bootstrap.
 ---
- .../compilers/swift/compiler/default.nix      | 23 +++++++++++--------
- 1 file changed, 14 insertions(+), 9 deletions(-)
+ .../compilers/swift/compiler/default.nix         | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/development/compilers/swift/compiler/default.nix b/pkgs/development/compilers/swift/compiler/default.nix
-index c74ee850f4a5..1bdbb2d1221d 100644
+index 1bdbb2d1221d..6e90f10cdca1 100644
 --- a/pkgs/development/compilers/swift/compiler/default.nix
 +++ b/pkgs/development/compilers/swift/compiler/default.nix
-@@ -158,7 +158,9 @@ let
-     # NOTE: @prog@ needs to be filled elsewhere.
-   };
-   swiftWrapper = runCommand "swift-wrapper.sh" wrapperParams ''
--    substituteAll '${../wrapper/wrapper.sh}' "$out"
-+    # Make empty to avoid adding the SDK’s modules in the bootstrap wrapper. Otherwise, the SDK conflicts with the
-+    # shims the wrapper tries to build.
-+    darwinMinVersion="" substituteAll '${../wrapper/wrapper.sh}' "$out"
-   '';
-   makeSwiftcWrapper = writeShellScriptBin "nix-swift-make-swift-wrapper" ''
-     set -euo pipefail
-@@ -182,8 +184,15 @@ let
-     installPhase = ''
-       mkdir -p $out/lib/swift
-       cp -r \
--        "${MacOSX-SDK}/usr/lib/swift/Swift.swiftmodule" \
--        "${MacOSX-SDK}/usr/lib/swift/libswiftCore.tbd" \
-+        "$SDKROOT/usr/lib/swift/Swift.swiftmodule" \
-+        "$SDKROOT/usr/lib/swift/CoreFoundation.swiftmodule" \
-+        "$SDKROOT/usr/lib/swift/Dispatch.swiftmodule" \
-+        "$SDKROOT/usr/lib/swift/ObjectiveC.swiftmodule" \
-+        "$SDKROOT/usr/lib/swift/libswiftCore.tbd" \
-+        "$SDKROOT/usr/lib/swift/libswiftCoreFoundation.tbd" \
-+        "$SDKROOT/usr/lib/swift/libswiftDispatch.tbd" \
-+        "$SDKROOT/usr/lib/swift/libswiftFoundation.tbd" \
-+        "$SDKROOT/usr/lib/swift/libswiftObjectiveC.tbd" \
-         $out/lib/swift/
-     '';
-   };
-@@ -452,14 +461,10 @@ in stdenv.mkDerivation {
-     buildProject llvm llvm-project/llvm
- 
-     '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
--    # Add appleSwiftCore to the search paths. We can't simply add it to
--    # buildInputs, because it is potentially an older stdlib than the one we're
--    # building. We have to remove it again after the main Swift build, or later
--    # build steps may fail. (Specific case: Concurrency backdeploy uses the
--    # Sendable protocol, which appears to not be present in the macOS 11 SDK.)
-+    # Add appleSwiftCore to the search paths. Adding the whole SDK results in build failures.
-     OLD_NIX_SWIFTFLAGS_COMPILE="$NIX_SWIFTFLAGS_COMPILE"
-     OLD_NIX_LDFLAGS="$NIX_LDFLAGS"
--    export NIX_SWIFTFLAGS_COMPILE+=" -I ${appleSwiftCore}/lib/swift"
-+    export NIX_SWIFTFLAGS_COMPILE=" -I ${appleSwiftCore}/lib/swift"
-     export NIX_LDFLAGS+=" -L ${appleSwiftCore}/lib/swift"
-     '' + ''
+@@ -511,12 +511,6 @@ in stdenv.mkDerivation {
+     # which requires a special signature.
+     #
+     # CMAKE_BUILD_WITH_INSTALL_NAME_DIR ensures we don't use rpath on Darwin.
+-    #
+-    # NOTE: On Darwin, we only want ncurses in the linker search path, because
+-    # headers are part of libsystem. Adding its headers to the search path
+-    # causes strange mixing and errors. Note that libedit propagates ncurses,
+-    # so we add both manually here, instead of relying on setup hooks.
+-    # TODO: Find a better way to prevent this conflict.
+     cmakeFlags="
+       -GNinja
+       -DLLDB_SWIFTC=$SWIFT_BUILD_ROOT/swift/bin/swiftc
+@@ -534,11 +528,11 @@ in stdenv.mkDerivation {
+       ${lib.optionalString stdenv.hostPlatform.isDarwin ''
+       -DLLDB_USE_SYSTEM_DEBUGSERVER=ON
+       ''}
+-      -DLibEdit_INCLUDE_DIRS=${libedit.dev}/include
+-      -DLibEdit_LIBRARIES=${libedit}/lib/libedit${stdenv.hostPlatform.extensions.sharedLibrary}
+-      -DCURSES_INCLUDE_DIRS=${if stdenv.hostPlatform.isDarwin then "/var/empty" else ncurses.dev}/include
+-      -DCURSES_LIBRARIES=${ncurses}/lib/libncurses${stdenv.hostPlatform.extensions.sharedLibrary}
+-      -DPANEL_LIBRARIES=${ncurses}/lib/libpanel${stdenv.hostPlatform.extensions.sharedLibrary}
++      -DLibEdit_INCLUDE_DIRS=${lib.getInclude libedit}/include
++      -DLibEdit_LIBRARIES=${lib.getLib libedit}/lib/libedit${stdenv.hostPlatform.extensions.sharedLibrary}
++      -DCURSES_INCLUDE_DIRS=${lib.getInclude ncurses}/include
++      -DCURSES_LIBRARIES=${lib.getLib ncurses}/lib/libncurses${stdenv.hostPlatform.extensions.sharedLibrary}
++      -DPANEL_LIBRARIES=${lib.getLib ncurses}/lib/libpanel${stdenv.hostPlatform.extensions.sharedLibrary}
+     ";
+     buildProject lldb llvm-project/lldb
  

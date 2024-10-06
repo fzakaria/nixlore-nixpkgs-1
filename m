@@ -1,15 +1,16 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Kaki7964" <Kaki7964@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: Re-enable some tests
-Date: Sun, 06 Oct 2024 07:38:05 +0000
-Message-ID: <338070.merged.1728200285@nixpkgs.nixlore.dev>
-In-Reply-To: <338070@nixpkgs.nixlore.dev>
-References: <338070@nixpkgs.nixlore.dev>
+Subject: Re: Opening Firefox opens Librewolf (if installed)
+Date: Sun, 06 Oct 2024 12:10:36 +0000
+Message-ID: <338537.c2395416391@nixpkgs.nixlore.dev>
+In-Reply-To: <338537@nixpkgs.nixlore.dev>
+References: <338537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338070
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338537#issuecomment-2395416391
+X-GitHub-Login: Kaki7964
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ff48958a2ecea05f8214350a85d1a56bc1152ef.
+Can reproduce that it launches another window of whatever is open, but not that launching Firefox is impossible like the author of the issue described.
+Running on unstable, last updated a few days ago.

@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/hooks/desktop-file-utils: document hook
-Date: Sun, 06 Oct 2024 14:05:55 +0000
-Message-ID: <341280.c2395453360@nixpkgs.nixlore.dev>
-In-Reply-To: <341280@nixpkgs.nixlore.dev>
-References: <341280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qubes-vmm-xen: init at 4.19.0-5, qubes-seabios: init at 4.0.2
+Date: Sun, 06 Oct 2024 15:31:41 +0000
+Message-ID: <341429.c2395480191@nixpkgs.nixlore.dev>
+In-Reply-To: <341429@nixpkgs.nixlore.dev>
+References: <341429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341280#issuecomment-2395453360
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341429#issuecomment-2395480191
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #346879
+This never happened :)

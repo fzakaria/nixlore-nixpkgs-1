@@ -1,93 +1,47 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] espanso: fix build on Darwin
-Date: Mon, 07 Oct 2024 04:05:02 +0000
-Message-ID: <347008.patch.80fdf7d31f47@nixpkgs.nixlore.dev>
-In-Reply-To: <347008@nixpkgs.nixlore.dev>
-References: <347008@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] icoutils: defining missing target conditions on Darwin
+Date: Mon, 07 Oct 2024 04:08:26 +0000
+Message-ID: <347009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347008/commits/80fdf7d31f47bfdd212c4531272e42e9f0378dbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347009
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use the 11.0 SDK with a 10.13 deployment target.
----
- pkgs/applications/office/espanso/default.nix | 33 +++-----------------
- pkgs/top-level/all-packages.nix              |  4 +--
- 2 files changed, 5 insertions(+), 32 deletions(-)
+icoutils will start failing on another target condition after https://github.com/NixOS/nixpkgs/pull/346043 is merged.
 
-diff --git a/pkgs/applications/office/espanso/default.nix b/pkgs/applications/office/espanso/default.nix
-index 5679c44ca2dc..4e4e27f749fc 100644
---- a/pkgs/applications/office/espanso/default.nix
-+++ b/pkgs/applications/office/espanso/default.nix
-@@ -18,17 +18,8 @@
- , wxGTK32
- , makeWrapper
- , stdenv
--, AppKit
--, Cocoa
--, Foundation
--, IOKit
--, Kernel
--, AVFoundation
--, Carbon
--, QTKit
--, AVKit
--, WebKit
--, System
-+, apple-sdk_11
-+, darwinMinVersionHook
- , waylandSupport ? false
- , x11Support ? stdenv.hostPlatform.isLinux
- , testers
-@@ -83,17 +74,8 @@ rustPlatform.buildRustPackage rec {
-     libnotify
-     libxkbcommon
-   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    AppKit
--    Cocoa
--    Foundation
--    IOKit
--    Kernel
--    AVFoundation
--    Carbon
--    QTKit
--    AVKit
--    WebKit
--    System
-+    apple-sdk_11
-+    (darwinMinVersionHook "10.13")
-   ] ++ lib.optionals waylandSupport [
-     wl-clipboard
-   ] ++ lib.optionals x11Support [
-@@ -148,13 +130,6 @@ rustPlatform.buildRustPackage rec {
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ kimat pyrox0 n8henrie ];
-     platforms = platforms.unix;
--    # With apple_sdk_10_12,
--    # kCFURLVolumeAvailableCapacityForImportantUsageKey
--    # is undefined.
--    # With apple_sdk_11_0, there is an issue with
--    # kColorSyncGenericGrayProfile.
--    broken = stdenv.hostPlatform.system == "x86_64-darwin";
--
- 
-     longDescription = ''
-       Espanso detects when you type a keyword and replaces it while you're typing.
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b6744b93ea24..60199ae6a8ce 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4855,9 +4855,7 @@ with pkgs;
- 
-   eschalot = callPackage ../tools/security/eschalot { };
- 
--  espanso = callPackage ../applications/office/espanso {
--    inherit (darwin.apple_sdk_11_0.frameworks) AppKit Cocoa Foundation IOKit Kernel AVFoundation Carbon QTKit AVKit WebKit System;
--  };
-+  espanso = callPackage ../applications/office/espanso { };
-   espanso-wayland = espanso.override {
-     x11Support = false;
-     waylandSupport = true;
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347009
+base-commit: af30319f2adeaa3cd09a748fc1cd08a6fb96088a

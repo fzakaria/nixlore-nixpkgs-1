@@ -1,13 +1,13 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: sozi
-Date: Sat, 05 Oct 2024 17:43:48 +0000
-Message-ID: <292536.closed.1728150228@nixpkgs.nixlore.dev>
-In-Reply-To: <292536@nixpkgs.nixlore.dev>
-References: <292536@nixpkgs.nixlore.dev>
+Subject: Re: `python311Packages.opencv4` does not install type stubs
+Date: Mon, 07 Oct 2024 23:08:00 +0000
+Message-ID: <292395.closed.1728342480@nixpkgs.nixlore.dev>
+In-Reply-To: <292395@nixpkgs.nixlore.dev>
+References: <292395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292536
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292395
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

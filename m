@@ -1,46 +1,128 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dr56ekgbb" <dr56ekgbb@mozmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] keyguard: 1.6.1 -> 1.6.2
-Date: Mon, 07 Oct 2024 09:22:30 +0000
-Message-ID: <347050@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keyguard: 1.6.1 -> 1.6.2
+Date: Mon, 07 Oct 2024 09:22:31 +0000
+Message-ID: <347050.patch.50631a06cf6d@nixpkgs.nixlore.dev>
+In-Reply-To: <347050@nixpkgs.nixlore.dev>
+References: <347050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347050/commits/50631a06cf6d0b9e36fbbb9efb21ed5a445204ce
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/AChep/keyguard-app/releases/tag/r20241007
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ke/keyguard/deps.json   | 14 ++++++------
+ pkgs/by-name/ke/keyguard/package.nix | 32 ++++++++++++++++------------
+ 2 files changed, 25 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347050
-base-commit: cd5bb9cfb4ef51013243446b612bd934805c8a3e
+diff --git a/pkgs/by-name/ke/keyguard/deps.json b/pkgs/by-name/ke/keyguard/deps.json
+index 3017ea8f5d9b..e4537313413f 100644
+--- a/pkgs/by-name/ke/keyguard/deps.json
++++ b/pkgs/by-name/ke/keyguard/deps.json
+@@ -562,9 +562,9 @@
+    "module": "sha256-+zlsWwe1d5qQ0kC9H2hm+B+ANhnjgTku0ZxxzeWjtw4=",
+    "pom": "sha256-pLWsZsp+eXmLWodQv0wst1w49OU561YWT8m5wxPb354="
+   },
+-  "androidx/profileinstaller#profileinstaller/1.4.0": {
+-   "module": "sha256-Ob+ZeijY7tLLMZgZ9vNSobo6eLnJeQBPvgXia499Fgs=",
+-   "pom": "sha256-1f45mBo7S3w5WFEw2gv8k4NQVMg0pDjT5j4GXl94vlU="
++  "androidx/profileinstaller#profileinstaller/1.4.1": {
++   "module": "sha256-bxHPZeS/hESZXMc+WqP4GwgtZucgwFkrxfyA0/c4UPc=",
++   "pom": "sha256-bd5DgntAU15AU9HFLUsiekEVVsKJ5lQAyaHMYeK0HOM="
+   },
+   "androidx/room#room-common/2.6.1": {
+    "module": "sha256-DqB+9xQ6tSYswOSOgvO63WrfFks3AasqwPbwmej2PTs=",
+@@ -641,11 +641,11 @@
+   "com/android/application#com.android.application.gradle.plugin/8.7.0": {
+    "pom": "sha256-7h5ZwC4JeVS67atxKbxn0cANSSfoAFPMLT2TB1hiPQU="
+   },
+-  "com/android/billingclient#billing-ktx/7.1.0": {
+-   "pom": "sha256-j0sHmA2e27XbWm6gZ01a8znZkylNFaleKlHzr6pKKdE="
++  "com/android/billingclient#billing-ktx/7.1.1": {
++   "pom": "sha256-PMPwTqj+PMOAi75eG0Y/3jQzM1RDOqeRERHQzK6Dt9g="
+   },
+-  "com/android/billingclient#billing/7.1.0": {
+-   "pom": "sha256-OxlqMhxa5qAsnRjnu6t87dmLNrnxkEDk2LwIo52jh1I="
++  "com/android/billingclient#billing/7.1.1": {
++   "pom": "sha256-S+5D2uFUS1LoqOUCefEyBPcrve1/ECdDCbG4ekhLdgU="
+   },
+   "com/android/databinding#baseLibrary/8.7.0": {
+    "jar": "sha256-eUETcJ2rIbBsJis3lec8twj7rK5hcV80Nh4a9iN6GHA=",
+diff --git a/pkgs/by-name/ke/keyguard/package.nix b/pkgs/by-name/ke/keyguard/package.nix
+index 513d55f1763c..75e7e438343c 100644
+--- a/pkgs/by-name/ke/keyguard/package.nix
++++ b/pkgs/by-name/ke/keyguard/package.nix
+@@ -4,7 +4,6 @@
+   fetchFromGitHub,
+   gradle,
+   binutils,
+-  dpkg,
+   fakeroot,
+   jdk17,
+   fontconfig,
+@@ -17,31 +16,42 @@
+   cups,
+   lcms2,
+   alsa-lib,
++  makeDesktopItem,
++  copyDesktopItems,
+ }:
+ let
+-  gradleBuildTask = ":desktopApp:packageDeb";
++  gradleBuildTask = ":desktopApp:createDistributable";
+   gradleUpdateTask = gradleBuildTask;
++  desktopItems = [
++    (makeDesktopItem {
++      name = "Keyguard";
++      exec = "Keyguard";
++      icon = "Keyguard";
++      comment = "Keyguard";
++      desktopName = "Keyguard";
++    })
++  ];
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "keyguard";
+-  version = "1.6.1";
++  version = "1.6.2";
+ 
+   src = fetchFromGitHub {
+     owner = "AChep";
+     repo = "keyguard-app";
+-    rev = "25b505f7679e40bd42f5ff59218deb0f2aac2083";
+-    hash = "sha256-+WXeHcILukCheUzD59ffP+eMLXF8T5qm3NWNUugWIqg=";
++    rev = "eb36b853a7ac67a0f72d5684e6751d41969b07dd";
++    hash = "sha256-tMNc8OlYsiYmVtac2jngvrFZjgI7eNFVIxXUfIJUdK4=";
+   };
+ 
+-  inherit gradleBuildTask gradleUpdateTask;
++  inherit gradleBuildTask gradleUpdateTask desktopItems;
+ 
+   nativeBuildInputs = [
+     gradle
+     binutils
+-    dpkg
+     fakeroot
+     jdk17
+     autoPatchelfHook
++    copyDesktopItems
+   ];
+ 
+   mitmCache = gradle.fetchDeps {
+@@ -75,13 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook preInstall
+ 
+     mkdir -p $out/
+-    dpkg -x ./desktopApp/build/compose/binaries/main/deb/*.deb $out
+-    mv $out/opt/keyguard/* -t $out/
+-    rm -r $out/opt
+-    install -Dm0644 $out/lib/*-Keyguard.desktop $out/share/applications/Keyguard.desktop
+-    substituteInPlace $out/share/applications/Keyguard.desktop \
+-      --replace-fail 'Exec=/opt/keyguard/bin/Keyguard' 'Exec=Keyguard' \
+-      --replace-fail 'Icon=/opt/keyguard/lib/Keyguard.png' 'Icon=Keyguard'
++    cp -a ./desktopApp/build/compose/binaries/main/app/*/* $out/
+     install -Dm0644 $out/lib/Keyguard.png $out/share/pixmaps/Keyguard.png
+ 
+     runHook postInstall

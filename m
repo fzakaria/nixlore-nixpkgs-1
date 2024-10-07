@@ -1,111 +1,139 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] bisoncpp: 6.04.00 -> 6.09.00
-Date: Mon, 07 Oct 2024 15:16:56 +0000
-Message-ID: <347109.patch.8b29c72ae2a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] icmake: migrate to by-name
+Date: Mon, 07 Oct 2024 15:16:57 +0000
+Message-ID: <347109.patch.7b129f28c2d8@nixpkgs.nixlore.dev>
 In-Reply-To: <347109@nixpkgs.nixlore.dev>
 References: <347109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347109/commits/8b29c72ae2a6d6dde06a55d67a3124e509aa074a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347109/commits/7b129f28c2d8c20965208d2f44d929a4d6038696
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../0000-parameterize-license-file.patch      | 15 +++++++++
- pkgs/by-name/bi/bisoncpp/package.nix          | 31 +++++++++++++------
- 2 files changed, 37 insertions(+), 9 deletions(-)
- create mode 100644 pkgs/by-name/bi/bisoncpp/0000-parameterize-license-file.patch
+ pkgs/by-name/ic/icmake/package.nix            | 46 +++++++++++++++++++
+ .../tools/build-managers/icmake/default.nix   | 46 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 46 insertions(+), 48 deletions(-)
+ create mode 100644 pkgs/by-name/ic/icmake/package.nix
+ delete mode 100644 pkgs/development/tools/build-managers/icmake/default.nix
 
-diff --git a/pkgs/by-name/bi/bisoncpp/0000-parameterize-license-file.patch b/pkgs/by-name/bi/bisoncpp/0000-parameterize-license-file.patch
+diff --git a/pkgs/by-name/ic/icmake/package.nix b/pkgs/by-name/ic/icmake/package.nix
 new file mode 100644
-index 000000000000..0739b4b12cd5
+index 000000000000..039d4ee6970c
 --- /dev/null
-+++ b/pkgs/by-name/bi/bisoncpp/0000-parameterize-license-file.patch
-@@ -0,0 +1,15 @@
-+diff -Naur bisoncpp-sources-6.09.00-old/bisonc++/documentation/manual/conditions/gpl.yo bisoncpp-sources-6.09.00-new/bisonc++/documentation/manual/conditions/gpl.yo
-+--- bisoncpp-sources-6.09.00-old/bisonc++/documentation/manual/conditions/gpl.yo	1969-12-31 21:00:01.000000000 -0300
-++++ bisoncpp-sources-6.09.00-new/bisonc++/documentation/manual/conditions/gpl.yo	2024-10-07 17:19:52.344796158 -0300
-+@@ -1,9 +1,9 @@
-+ The text of the em(GNU General Public License) (GPL) is frequently found in
-+ files named tt(COPYING). On em(Debian) systems the GPL may be found in the
-+-file tt(/usr/share/common-licenses/GPL). Alternatively, visit 
-++file tt(@license_file@). Alternatively, visit 
-+ lurl(https://www.gnu.org/licenses/gpl-3.0.en.html).
-+ 
-+ The GPL is shown below:
-+ 
-+-verbinclude(../../../LICENSE)
-++verbinclude(@license_file@)
-+ 
-diff --git a/pkgs/by-name/bi/bisoncpp/package.nix b/pkgs/by-name/bi/bisoncpp/package.nix
-index 9ec7a35fb373..0ccaafa14d48 100644
---- a/pkgs/by-name/bi/bisoncpp/package.nix
-+++ b/pkgs/by-name/bi/bisoncpp/package.nix
-@@ -10,14 +10,14 @@
- }:
- 
- let
--  gpl = fetchurl {
--    url = "https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt";
--    hash = "sha256-7a72Msu2Q+TnoiFxemxEGkwafJGObk1W3rw9hzmyM/Y=";
-+  gpl3PlusText = fetchurl {
-+    url = "https://www.gnu.org/licenses/gpl-3.0.txt";
-+    hash = "sha256-OXLcl0T2SZ8Pmy2/dmlvKuetivmyPd5m1q+Gyd+zaYY=";
-   };
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bisoncpp";
--  version = "6.04.00";
-+  version = "6.09.00";
- 
-   src = fetchFromGitLab {
-     name = "bisoncpp-sources-${finalAttrs.version}";
-@@ -25,9 +25,20 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "fbb-git";
-     repo = "bisoncpp";
-     rev = finalAttrs.version;
--    hash = "sha256-lIsghqkj2Sg1MUFIY13KGPo9QHwrP2amphGBR2RcSSk=";
-+    hash = "sha256-N3MiS4li1wQFDFr01fpXs3yH/Njjtd/OUHQsekiNjks=";
-   };
- 
-+  patches = [
-+    # Self-explaining, I think
-+    ./0000-parameterize-license-file.patch
-+  ];
++++ b/pkgs/by-name/ic/icmake/package.nix
+@@ -0,0 +1,46 @@
++{ lib, stdenv, fetchFromGitLab, makeWrapper, gcc, ncurses }:
 +
-+  patchFlags = [
-+    # Because I changed the sourceRoot and the patch was written for the
-+    # original root
-+    "-p2"
-+  ];
++stdenv.mkDerivation rec {
++  pname = "icmake";
++  version = "9.03.01";
 +
-   buildInputs = [ bobcat ];
++  src = fetchFromGitLab {
++    sha256 = "05r0a69w0hv2qhjpb2bxd0lmp2vv5r2d4iggg6ly4miam0i318jy";
++    rev = version;
++    repo = "icmake";
++    owner = "fbb-git";
++  };
++
++
++  setSourceRoot = ''
++    sourceRoot=$(echo */icmake)
++  '';
++
++  nativeBuildInputs = [ makeWrapper ];
++  buildInputs = [ gcc ];
++
++  preConfigure = ''
++    patchShebangs ./
++    substituteInPlace INSTALL.im --replace "usr/" ""
++  '';
++
++  buildPhase = ''
++    ./icm_prepare $out
++    ./icm_bootstrap x
++  '';
++
++  installPhase = ''
++    ./icm_install all /
++
++    wrapProgram $out/bin/icmbuild \
++     --prefix PATH : ${ncurses}/bin
++  '';
++
++  meta = with lib; {
++    description = "Program maintenance (make) utility using a C-like grammar";
++    homepage = "https://fbb-git.gitlab.io/icmake/";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ pSub ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/development/tools/build-managers/icmake/default.nix b/pkgs/development/tools/build-managers/icmake/default.nix
+deleted file mode 100644
+index 039d4ee6970c..000000000000
+--- a/pkgs/development/tools/build-managers/icmake/default.nix
++++ /dev/null
+@@ -1,46 +0,0 @@
+-{ lib, stdenv, fetchFromGitLab, makeWrapper, gcc, ncurses }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "icmake";
+-  version = "9.03.01";
+-
+-  src = fetchFromGitLab {
+-    sha256 = "05r0a69w0hv2qhjpb2bxd0lmp2vv5r2d4iggg6ly4miam0i318jy";
+-    rev = version;
+-    repo = "icmake";
+-    owner = "fbb-git";
+-  };
+-
+-
+-  setSourceRoot = ''
+-    sourceRoot=$(echo */icmake)
+-  '';
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-  buildInputs = [ gcc ];
+-
+-  preConfigure = ''
+-    patchShebangs ./
+-    substituteInPlace INSTALL.im --replace "usr/" ""
+-  '';
+-
+-  buildPhase = ''
+-    ./icm_prepare $out
+-    ./icm_bootstrap x
+-  '';
+-
+-  installPhase = ''
+-    ./icm_install all /
+-
+-    wrapProgram $out/bin/icmbuild \
+-     --prefix PATH : ${ncurses}/bin
+-  '';
+-
+-  meta = with lib; {
+-    description = "Program maintenance (make) utility using a C-like grammar";
+-    homepage = "https://fbb-git.gitlab.io/icmake/";
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [ pSub ];
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dde197ffc78c..db89c03220f2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17786,8 +17786,6 @@ with pkgs;
  
-   nativeBuildInputs = [
-@@ -43,8 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
-   postPatch = ''
-     substituteInPlace INSTALL.im --replace-fail /usr $out
-     patchShebangs .
--    substituteInPlace documentation/manual/conditions/gpl.yo \
--      --replace /usr/share/common-licenses/GPL ${gpl}    
-+    license_file=${gpl3PlusText} substituteAllInPlace documentation/manual/conditions/gpl.yo
-     for file in $(find documentation -type f); do
-       substituteInPlace "$file" --replace-warn /usr $out
-     done
-@@ -71,9 +81,12 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     homepage = "https://fbb-git.gitlab.io/bisoncpp/";
-     description = "Parser generator like bison, but it generates C++ code";
--    license = lib.licenses.gpl2Plus;
-+    license = lib.licenses.gpl3Plus;
-     mainProgram = "bisonc++";
--    maintainers = with lib.maintainers; [ raskin AndersonTorres ];
-+    maintainers = with lib.maintainers; [
-+      raskin
-+      AndersonTorres
-+    ];
-     platforms = lib.platforms.all;
-   };
- })
+   icestorm = callPackage ../development/embedded/fpga/icestorm { };
+ 
+-  icmake = callPackage ../development/tools/build-managers/icmake { };
+-
+   iconnamingutils = callPackage ../development/tools/misc/icon-naming-utils { };
+ 
+   ikos = callPackage ../development/tools/analysis/ikos {

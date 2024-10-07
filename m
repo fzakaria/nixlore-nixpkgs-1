@@ -1,15 +1,17 @@
-From: "techie2000" <techie2000@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cnping: unstable-2021-04-04 -> unstable-2024-02-29
-Date: Mon, 07 Oct 2024 10:19:07 +0000
-Message-ID: <345969.closed.1728296347@nixpkgs.nixlore.dev>
-In-Reply-To: <345969@nixpkgs.nixlore.dev>
-References: <345969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renovate: 38.93.1 -> 38.105.2
+Date: Mon, 07 Oct 2024 10:49:51 +0000
+Message-ID: <345642.r2351583745@nixpkgs.nixlore.dev>
+In-Reply-To: <345642@nixpkgs.nixlore.dev>
+References: <345642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345969
-X-GitHub-Login: techie2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345642#pullrequestreview-2351583745
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>

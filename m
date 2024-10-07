@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.h5netcdf: 1.3.0 -> 1.4.0
-Date: Mon, 07 Oct 2024 17:39:24 +0000
-Message-ID: <347137.patch.4949d0bc84ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.h5netcdf: drop support for Python 3.6-3.8
+Date: Mon, 07 Oct 2024 17:39:25 +0000
+Message-ID: <347137.patch.4244afa4f632@nixpkgs.nixlore.dev>
 In-Reply-To: <347137@nixpkgs.nixlore.dev>
 References: <347137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347137/commits/4949d0bc84ca86a031de99246bda1c4af45d0a21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347137/commits/4244afa4f632b8f9572e3dfb17d6da9f9442426b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Nick Cao <nickcao@nichi.co>
 ---
- pkgs/development/python-modules/h5netcdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/h5netcdf/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/h5netcdf/default.nix b/pkgs/development/python-modules/h5netcdf/default.nix
-index cc43f6d6dff2..522dd4fb1cd2 100644
+index 522dd4fb1cd2..1af2e93f7bc6 100644
 --- a/pkgs/development/python-modules/h5netcdf/default.nix
 +++ b/pkgs/development/python-modules/h5netcdf/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "h5netcdf";
--  version = "1.3.0";
-+  version = "1.4.0";
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+   version = "1.4.0";
    format = "pyproject";
  
-   disabled = pythonOlder "3.6";
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.9";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-oXHAJ9rrNLJMJKO2MEGVuOq7tvEMdIJW7Tz+GYBjg88=";
-+    hash = "sha256-6VnDtb08p5Zc5fQ4Ok4Dj/y1UDTGPXkYKb0zpaw4qWI=";
-   };
- 
-   nativeBuildInputs = [

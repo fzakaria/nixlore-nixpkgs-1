@@ -1,15 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: fastcompmgr
-Date: Fri, 04 Oct 2024 23:18:37 +0000
-Message-ID: <336772.closed.1728083917@nixpkgs.nixlore.dev>
-In-Reply-To: <336772@nixpkgs.nixlore.dev>
-References: <336772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: add pam_rssh support
+Date: Mon, 07 Oct 2024 17:09:45 +0000
+Message-ID: <336609.r2352515481@nixpkgs.nixlore.dev>
+In-Reply-To: <336609@nixpkgs.nixlore.dev>
+References: <336609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336772
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336609#pullrequestreview-2352515481
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: Majiir <Majiir@users.noreply.github.com>

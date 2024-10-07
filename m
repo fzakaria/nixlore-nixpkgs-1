@@ -1,37 +1,47 @@
 From: "Steven Keuchel" <steven.keuchel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] mtdutils: 2.2.0 -> 2.2.1
-Date: Mon, 07 Oct 2024 03:37:02 +0000
-Message-ID: <347005.patch.e459735ee0db@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] mtdutils: replace hardcoded /bin/mount in mount.ubifs
+Date: Mon, 07 Oct 2024 03:37:03 +0000
+Message-ID: <347005.patch.ca009870032d@nixpkgs.nixlore.dev>
 In-Reply-To: <347005@nixpkgs.nixlore.dev>
 References: <347005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347005/commits/e459735ee0db34bb428f40b002b0a980c79a1eca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347005/commits/ca009870032d9d93a2753c9e698f9a95d5062966
 X-GitHub-Login: skeuchel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mt/mtdutils/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/mt/mtdutils/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/by-name/mt/mtdutils/package.nix b/pkgs/by-name/mt/mtdutils/package.nix
-index c2ceaf80b911..1b399d3c4135 100644
+index 1b399d3c4135..15359970cfca 100644
 --- a/pkgs/by-name/mt/mtdutils/package.nix
 +++ b/pkgs/by-name/mt/mtdutils/package.nix
-@@ -14,12 +14,12 @@
+@@ -8,6 +8,7 @@
+   acl,
+   libuuid,
+   lzo,
++  util-linux,
+   zlib,
+   zstd,
+ }:
+@@ -30,10 +31,16 @@ stdenv.mkDerivation rec {
+     acl
+     libuuid
+     lzo
++    util-linux
+     zlib
+     zstd
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "mtd-utils";
--  version = "2.2.0";
-+  version = "2.2.1";
++  postPatch = ''
++    substituteInPlace ubifs-utils/mount.ubifs \
++      --replace-fail "/bin/mount" "${util-linux}/bin/mount"
++  '';
++
+   enableParallelBuilding = true;
  
-   src = fetchgit {
-     url = "git://git.infradead.org/mtd-utils.git";
-     rev = "v${version}";
--    hash = "sha256-uYXzZnVL5PkyDAntH8YsocwmQ8tf1f0Vl78SdE2B+Oc=";
-+    hash = "sha256-vGgBOKu+ClmyRZHQkAS8r/YJtZihr/oD/yj8V7DeAQ8=";
-   };
- 
-   nativeBuildInputs = [
+   configureFlags = [

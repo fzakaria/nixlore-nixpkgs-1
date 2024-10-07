@@ -1,17 +1,20 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: set meta.position to respective version file
-Date: Mon, 07 Oct 2024 13:40:46 +0000
-Message-ID: <347074.r2351990218@nixpkgs.nixlore.dev>
-In-Reply-To: <347074@nixpkgs.nixlore.dev>
-References: <347074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.vsure: 2.6.7 -> 2.6.8
+Date: Mon, 07 Oct 2024 13:43:25 +0000
+Message-ID: <347068.c2396976277@nixpkgs.nixlore.dev>
+In-Reply-To: <347068@nixpkgs.nixlore.dev>
+References: <347068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347074#pullrequestreview-2351990218
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347068#issuecomment-2396976277
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 347068` at 7c230f32 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+  :white_check_mark: 2 packages built:
+
+- python311Packages.vsure
+- python312Packages.vsure

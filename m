@@ -1,15 +1,17 @@
-From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] python3Packages.mtcnn: init at 0.1.1; python3Packages.retinaface: init at 0.0.17; python3Packages.deepface: init at 0.0.92; python3Packages.tf-keras: fix dependencies
-Date: Mon, 07 Oct 2024 09:34:41 +0000
-Message-ID: <331179.closed.1728293681@nixpkgs.nixlore.dev>
-In-Reply-To: <331179@nixpkgs.nixlore.dev>
-References: <331179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rss-bridge: Remove pkg patch, adapt nixos service
+Date: Mon, 07 Oct 2024 16:56:57 +0000
+Message-ID: <331295.r2352491304@nixpkgs.nixlore.dev>
+In-Reply-To: <331295@nixpkgs.nixlore.dev>
+References: <331295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331179
-X-GitHub-Login: DerDennisOP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331295#pullrequestreview-2352491304
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

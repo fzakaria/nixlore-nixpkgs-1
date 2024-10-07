@@ -1,50 +1,59 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "codgician" <15964984+codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/libvirtd: add startDelay and shutdownTimeout option
-Date: Mon, 07 Oct 2024 06:46:07 +0000
-Message-ID: <347023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/libvirtd: add startDelay and shutdownTimeout option
+Date: Mon, 07 Oct 2024 06:46:08 +0000
+Message-ID: <347023.patch.2a848b3732eb@nixpkgs.nixlore.dev>
+In-Reply-To: <347023@nixpkgs.nixlore.dev>
+References: <347023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347023/commits/2a848b3732ebc96ce143d4e52628a6524f2a7f48
 X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add `startDelay` and `shutdownTimeout` option for libvirt following official doc of libvirt-guests: https://www.libvirt.org/manpages/libvirt-guests.html
-
-* `startDelay` defines number of seconds to wait between each guest start.
-* `shutdownTimeout` defines number of seconds we're willing to wait for a guest to shut down.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/virtualisation/libvirtd.nix | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347023
-base-commit: 2977943aebf4955c27c156df4d84d2e7758f7c01
+diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
+index 72c2a2ef5551..195c5259a324 100644
+--- a/nixos/modules/virtualisation/libvirtd.nix
++++ b/nixos/modules/virtualisation/libvirtd.nix
+@@ -301,6 +301,27 @@ in
+       '';
+     };
+ 
++    shutdownTimeout = mkOption {
++      type = types.ints.unsigned;
++      default = 300;
++      description = ''
++        Number of seconds we're willing to wait for a guest to shut down.
++        If parallel shutdown is enabled, this timeout applies as a timeout
++        for shutting down all guests on a single URI defined in the variable URIS.
++        If this is 0, then there is no time out (use with caution, as guests might not
++        respond to a shutdown request).
++      '';
++    };
++
++    startDelay = mkOption {
++      type = types.ints.unsigned;
++      default = 0;
++      description = ''
++        Number of seconds to wait between each guest start.
++        If set to 0, all guests will start up in parallel.
++      '';
++    };
++
+     allowedBridges = mkOption {
+       type = types.listOf types.str;
+       default = [ "virbr0" ];
+@@ -495,6 +516,8 @@ in
+       environment.ON_BOOT = "${cfg.onBoot}";
+       environment.ON_SHUTDOWN = "${cfg.onShutdown}";
+       environment.PARALLEL_SHUTDOWN = "${toString cfg.parallelShutdown}";
++      environment.SHUTDOWN_TIMEOUT = "${toString cfg.shutdownTimeout}";
++      environment.START_DELAY = "${toString cfg.startDelay}";
+     };
+ 
+     systemd.sockets.virtlogd = {

@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite-cli: 1.4.5 -> 1.4.6
-Date: Mon, 07 Oct 2024 17:29:03 +0000
-Message-ID: <346798.c2397501263@nixpkgs.nixlore.dev>
-In-Reply-To: <346798@nixpkgs.nixlore.dev>
-References: <346798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] survex: 1.4.3 -> 1.4.11
+Date: Mon, 07 Oct 2024 17:31:05 +0000
+Message-ID: <347017.c2397505133@nixpkgs.nixlore.dev>
+In-Reply-To: <347017@nixpkgs.nixlore.dev>
+References: <347017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346798#issuecomment-2397501263
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347017#issuecomment-2397505133
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+@MatthewCroughan Did you manage to test this?

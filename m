@@ -1,32 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 7.26.0 -> 7.27.0
-Date: Mon, 07 Oct 2024 10:30:35 +0000
-Message-ID: <347058.patch.06a98b940817@nixpkgs.nixlore.dev>
-In-Reply-To: <347058@nixpkgs.nixlore.dev>
-References: <347058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audible-cli: 0.3.1 -> 0.3.2b3
+Date: Mon, 07 Oct 2024 10:37:50 +0000
+Message-ID: <347057.closed.1728297470@nixpkgs.nixlore.dev>
+In-Reply-To: <347057@nixpkgs.nixlore.dev>
+References: <347057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347058/commits/06a98b940817bc7c8d0543a7348ca2f7efe457d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347057
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/signal-desktop/signal-desktop.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
-index 91b35e95441d..0cc920d5f43f 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
-@@ -2,7 +2,7 @@
- callPackage ./generic.nix { } rec {
-   pname = "signal-desktop";
-   dir = "Signal";
--  version = "7.26.0";
-+  version = "7.27.0";
-   url = "https://updates.signal.org/desktop/apt/pool/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--  hash = "sha256-A9gTphQ7FQm1iCutrDxAD2wazihn+4ZafJrqdZ8Nahk=";
-+  hash = "sha256-Ff/hRoanAVlaAu5ofZ6oy4ULifk3O0HiQK0Z8Wd1H1g=";
- }
+Closed without merging.

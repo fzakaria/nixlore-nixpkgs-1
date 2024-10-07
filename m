@@ -1,29 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rPackages.terra likely due to pkg-config on Darwin
-Date: Mon, 07 Oct 2024 00:30:02 +0000
-Message-ID: <346425.c2395679841@nixpkgs.nixlore.dev>
-In-Reply-To: <346425@nixpkgs.nixlore.dev>
-References: <346425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ffmpeg_7: 7.0.2 -> 7.1; xeve: 0.5.0 -> 0.5.1
+Date: Mon, 07 Oct 2024 00:46:01 +0000
+Message-ID: <346552.c2395690585@nixpkgs.nixlore.dev>
+In-Reply-To: <346552@nixpkgs.nixlore.dev>
+References: <346552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346425#issuecomment-2395679841
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346552#issuecomment-2395690585
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```patch
---- a/pkgs/development/libraries/proj/default.nix
-+++ b/pkgs/development/libraries/proj/default.nix
-@@ -49,6 +49,12 @@ stdenv.mkDerivation (finalAttrs: {
-     "-include cstdint"
-   ];
-
-+  postPatch = ''
-+    # These should be proper Requires, using the header needs their headers
-+    substituteInPlace proj.pc.in \
-+      --replace 'Requires.private' 'Requires'
-+  '';
-+
-```
-Might help.
+Patch sent upstream as https://patchwork.ffmpeg.org/project/ffmpeg/patch/20241006230501.51183-1-ffmpeg@emily.moe/.

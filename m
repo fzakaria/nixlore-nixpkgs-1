@@ -1,13 +1,13 @@
-From: "trueNAHO" <trueNAHO@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] antora-lunr-extension: init at 1.0.0-alpha.8
-Date: Mon, 07 Oct 2024 18:09:38 +0000
-Message-ID: <332341.rc1790668821@nixpkgs.nixlore.dev>
+Date: Mon, 07 Oct 2024 18:24:54 +0000
+Message-ID: <332341.rc1790687673@nixpkgs.nixlore.dev>
 In-Reply-To: <332341.rc1790626276@nixpkgs.nixlore.dev>
 References: <332341@nixpkgs.nixlore.dev> <332341.rc1790626276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332341#discussion_r1790668821
-X-GitHub-Login: trueNAHO
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332341#discussion_r1790687673
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,38 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +  #
 > +  # [3]: https://gitlab.com/trueNAHO/antora-ui-default/-/commit/83bf9bf5f22a6dee397f8b089eb0315c14a278b5
 
-> This wants to be landed on top of the repo property
+I'm fine with either, though I did mean the first example **and** I misspoke about the exact field, intending `owner` not `repo` 😳 
 
-What exactly do you mean by "landed on top of the repo property"?
+I meant this since the rest of the fields (hash, repo, rev) follow as a natural consequence of picking the owner.
 
-Do you mean that the comment should be placed as follows:
-
-```nix
-src = fetchFromGitLab {
-  hash = null;
-  owner = null;
-
-  # > The UI bundle is fetched from lib.maintainers.naho's antora-ui-default
-  # > fork for the following reasons:
-  # >
-  # > [...]
-  repo = null;
-
-  rev = null;
-};
-```
-
-Would it not be better to place the comment like this:
-
-```nix
-# > The UI bundle is fetched from lib.maintainers.naho's antora-ui-default fork
-# > for the following reasons:
-# >
-# > [...]
-src = fetchFromGitLab {
-  hash = null;
-  owner = null;
-  repo = null;
-  rev = null;
-};
-```
+But landing it on top of the src is fine with me.

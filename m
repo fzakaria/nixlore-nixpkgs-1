@@ -1,30 +1,27 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pgmq: init at 1.4.4
-Date: Mon, 07 Oct 2024 23:31:25 +0000
-Message-ID: <346486.rc1791001396@nixpkgs.nixlore.dev>
-In-Reply-To: <346486.patch.7985f2737e61@nixpkgs.nixlore.dev>
-References: <346486@nixpkgs.nixlore.dev> <346486.patch.7985f2737e61@nixpkgs.nixlore.dev>
+Date: Mon, 07 Oct 2024 23:31:31 +0000
+Message-ID: <346486.rc1791001424@nixpkgs.nixlore.dev>
+In-Reply-To: <346486.patch.87f7f9870c5a@nixpkgs.nixlore.dev>
+References: <346486@nixpkgs.nixlore.dev> <346486.patch.87f7f9870c5a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346486#discussion_r1791001396
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346486#discussion_r1791001424
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/pgmq.nix b/pkgs/servers/sql/postgresql/ext/pgmq.nix
-> @@ -0,0 +1,37 @@
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -20711,6 +20711,12 @@
 > [...]
-> +  installPhase = ''
-> +    install -D -t $out/share/postgresql/extension sql/*.sql
-> +    install -D -t $out/share/postgresql/extension *.control
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Lightweight message queue like AWS SQS and RSMQ but on Postgres";
-> +    homepage = "https://tembo.io/pgmq";
+>      name = "Yuki Takagi";
+>    };
+> +  takeda = {
+> +    name = "Derek Kuliński";
+> +    email = "d@kulinski.us";
+> +    github = "takeda";
+> +    githubId = 411978;
+> +  };
 
-```suggestion
-    homepage = "https://tembo.io/pgmq";
-    changelog = "https://github.com/tembo-io/pgmq/releases/tag/v${version}";
-```
+This should be a seperate commit: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions

@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oath-toolkit: 2.6.11 -> 2.6.12, migrate to by-name
-Date: Mon, 07 Oct 2024 18:59:14 +0000
-Message-ID: <346617.c2397663715@nixpkgs.nixlore.dev>
-In-Reply-To: <346617@nixpkgs.nixlore.dev>
-References: <346617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edgedb: 5.3.0 -> 5.4.1
+Date: Mon, 07 Oct 2024 19:06:28 +0000
+Message-ID: <346876.c2397677465@nixpkgs.nixlore.dev>
+In-Reply-To: <346876@nixpkgs.nixlore.dev>
+References: <346876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346617#issuecomment-2397663715
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346876#issuecomment-2397677465
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #347151
+when no change log available link to diff is usually added something like 648806da1f2eb4e70e9d1d88847c0377722643f0

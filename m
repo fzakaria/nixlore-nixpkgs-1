@@ -1,42 +1,26 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] setup-envtest: 0.18.2 -> 0.19.0
-Date: Mon, 07 Oct 2024 15:19:00 +0000
-Message-ID: <347111.patch.14bddce7b04b@nixpkgs.nixlore.dev>
-In-Reply-To: <347111@nixpkgs.nixlore.dev>
-References: <347111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.deltalake: 0.19.1 -> 0.20.1
+Date: Mon, 07 Oct 2024 15:25:02 +0000
+Message-ID: <347062.r2352286862@nixpkgs.nixlore.dev>
+In-Reply-To: <347062@nixpkgs.nixlore.dev>
+References: <347062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347111/commits/14bddce7b04b8fc89258f379ce86a30ad8b09e56
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347062#pullrequestreview-2352286862
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/setup-envtest/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/se/setup-envtest/package.nix b/pkgs/by-name/se/setup-envtest/package.nix
-index 2fe80013d8ef..a43b97b6a400 100644
---- a/pkgs/by-name/se/setup-envtest/package.nix
-+++ b/pkgs/by-name/se/setup-envtest/package.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "setup-envtest";
--  version = "0.18.2";
-+  version = "0.19.0";
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes-sigs";
-     repo = "controller-runtime";
-     rev = "v${version}";
--    hash = "sha256-fQgWwndxzBIi3zsNMYvFDXjetnaQF0NNK+qW8j4Wn/M=";
-+    hash = "sha256-9AqZMiA+OIJD+inmeUc/lq57kV7L85jk1I4ywiSKirg=";
-   } + "/tools/setup-envtest";
- 
--  vendorHash = "sha256-Xr5b/CRz/DMmoc4bvrEyAZcNufLIZOY5OGQ6yw4/W9k=";
-+  vendorHash = "sha256-sn3HiKTpQzjrFTOVOGFJwoNpxU+XWgkWD2EOcPilePY=";
- 
-   ldflags = [ "-s" "-w" ];
- 
+Went through changelogs and skimmed through https://github.com/delta-io/delta-rs/compare/rust-v0.19.1...rust-v0.20.1.
+
+- https://github.com/delta-io/delta-rs/releases/tag/rust-v0.20.1
+- https://github.com/delta-io/delta-rs/releases/tag/python-v0.20.1
+- https://github.com/delta-io/delta-rs/releases/tag/python-v0.20.0
+- https://github.com/delta-io/delta-rs/releases/tag/python-v0.19.2
+
+Can't see any breaking changes that would invite changes to packaging, seems okay :+1:
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

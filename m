@@ -1,15 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "redyf" <redyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim: 9.1.0707 -> 9.1.0765
-Date: Mon, 07 Oct 2024 23:10:53 +0000
-Message-ID: <347158.c2398104226@nixpkgs.nixlore.dev>
-In-Reply-To: <347158@nixpkgs.nixlore.dev>
-References: <347158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: 1.30.1 -> 1.32.1
+Date: Mon, 07 Oct 2024 23:16:13 +0000
+Message-ID: <347184.c2398117816@nixpkgs.nixlore.dev>
+In-Reply-To: <347184@nixpkgs.nixlore.dev>
+References: <347184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347158#issuecomment-2398104226
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347184#issuecomment-2398117816
+X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As @vcunat often says, Hydra’s bottlenecks are not what you expect: it’s not building large derivations that is necessarily the problem, but rather the job count, because of stuff around scheduling and compressing and uploading outputs that I don’t fully understand myself. I don’t know whether or not this would pass the threshold for being too much.
+Result of `nixpkgs-review pr 347184` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- bruno

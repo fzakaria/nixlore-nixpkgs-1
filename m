@@ -1,55 +1,55 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] openjfx11: drop
-Date: Mon, 07 Oct 2024 18:53:35 +0000
-Message-ID: <347149@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] bisq-desktop: mark as broken
+Date: Mon, 07 Oct 2024 18:53:36 +0000
+Message-ID: <347149.patch.9d3560b6eb2a@nixpkgs.nixlore.dev>
+In-Reply-To: <347149@nixpkgs.nixlore.dev>
+References: <347149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347149/commits/9d3560b6eb2a8e23b78f80460d5f58d5f7b4f4a4
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OpenJFX 11 reached end‐of‐life in 2023.
-
-cc @emmanuelrosa – sorry about the casualty here, but we can’t ship an unsupported multimedia framework that vendors a year+ old copy of a browser engine, especially in security‐critical contexts :) Maybe you’d be interested in reviving https://github.com/NixOS/nixpkgs/pull/318594 now that the error message for the formatting check has been improved?
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- bisq-desktop
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+OpenJFX 11 has been EOL for over a year; upstream
+uses OpenJFX 15 which is also EOL. According
+to <https://github.com/bisq-network/bisq/pull/6758>, the
+application does not function with later versions, and has a
+limited remaining lifespan as there is a new major version that
+uses more modern versions. It looks like that version officially
+supports OpenJDK 22, which is also EOL, but hopefully it will
+work with 21 or 23. Some work was done already to package it here:
+<https://github.com/NixOS/nixpkgs/pull/318594>.
 ---
+ pkgs/applications/blockchains/bisq-desktop/default.nix | 2 ++
+ pkgs/top-level/all-packages.nix                        | 4 +---
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347149
-base-commit: a37db1b3101f5a1555b75085bbe1f98dfbb88237
+diff --git a/pkgs/applications/blockchains/bisq-desktop/default.nix b/pkgs/applications/blockchains/bisq-desktop/default.nix
+index e7e5f0f5a2c4..3f3bbfe80ff8 100644
+--- a/pkgs/applications/blockchains/bisq-desktop/default.nix
++++ b/pkgs/applications/blockchains/bisq-desktop/default.nix
+@@ -122,5 +122,7 @@ stdenv.mkDerivation rec {
+     license = licenses.mit;
+     maintainers = with maintainers; [ juaningan emmanuelrosa ];
+     platforms = [ "x86_64-linux" ];
++    # Requires OpenJFX 11 or 16, which are both EOL.
++    broken = true;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5542da6fbc4f..cf678f3778d3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3305,9 +3305,7 @@ with pkgs;
+ 
+   bazarr = callPackage ../servers/bazarr { };
+ 
+-  bisq-desktop = callPackage ../applications/blockchains/bisq-desktop {
+-    openjdk11 = openjdk11.override { enableJavaFX = true; };
+-  };
++  bisq-desktop = callPackage ../applications/blockchains/bisq-desktop { };
+ 
+   bic = callPackage ../development/interpreters/bic { };
+ 

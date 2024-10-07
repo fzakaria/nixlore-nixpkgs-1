@@ -1,22 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] azure-cli-extensions.azure-iot: init at 0.25.0
-Date: Mon, 07 Oct 2024 10:43:49 +0000
-Message-ID: <346752.rc1789975557@nixpkgs.nixlore.dev>
-In-Reply-To: <346752.patch.e445306c08d4@nixpkgs.nixlore.dev>
-References: <346752@nixpkgs.nixlore.dev> <346752.patch.e445306c08d4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] vaultwarden: 1.32.0 -> 1.32.1
+Date: Mon, 07 Oct 2024 11:01:07 +0000
+Message-ID: <346717.c2396601734@nixpkgs.nixlore.dev>
+In-Reply-To: <346717@nixpkgs.nixlore.dev>
+References: <346717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346752#discussion_r1789975557
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346717#issuecomment-2396601734
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/az/azure-cli/extensions-manual.nix b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-> @@ -84,6 +84,32 @@
->      meta.maintainers = with lib.maintainers; [ katexochen ];
->    };
->  
-> +  azure-iot = mkAzExtension rec {
+seems to be flaky and I don't really want to backport the entire test rework
 
-Please try to keep alphabetical order.
+@ofborg build vaultwarden

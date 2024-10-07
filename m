@@ -1,15 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: move packages maintained by aaronjheng to by-name
-Date: Mon, 07 Oct 2024 06:38:59 +0000
-Message-ID: <346765.merged.1728283139@nixpkgs.nixlore.dev>
-In-Reply-To: <346765@nixpkgs.nixlore.dev>
-References: <346765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edgedb: 5.3.0 -> 5.4.1
+Date: Mon, 07 Oct 2024 06:44:50 +0000
+Message-ID: <346876.c2396037308@nixpkgs.nixlore.dev>
+In-Reply-To: <346876@nixpkgs.nixlore.dev>
+References: <346876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346765
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346876#issuecomment-2396037308
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2977943aebf4955c27c156df4d84d2e7758f7c01.
+@jfvillablanca sorry forgot formalities
+
+PR description and commit message should acompany link to release notes and or diff
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions

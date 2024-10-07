@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mopidy-spotify: 5.0.0a2 -> 5.0.0a3
-Date: Mon, 07 Oct 2024 22:48:02 +0000
-Message-ID: <347187.patch.f02b89fe831a@nixpkgs.nixlore.dev>
-In-Reply-To: <347187@nixpkgs.nixlore.dev>
-References: <347187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim: 9.1.0707 -> 9.1.0765
+Date: Mon, 07 Oct 2024 23:06:56 +0000
+Message-ID: <347158.c2398094851@nixpkgs.nixlore.dev>
+In-Reply-To: <347158@nixpkgs.nixlore.dev>
+References: <347158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347187/commits/f02b89fe831afba14318ef1576192099c7d1f92b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347158#issuecomment-2398094851
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/mopidy/spotify.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+... it's full of vimPlugins. 
 
-diff --git a/pkgs/applications/audio/mopidy/spotify.nix b/pkgs/applications/audio/mopidy/spotify.nix
-index d719a03c7cff..876f6c2d67c7 100644
---- a/pkgs/applications/audio/mopidy/spotify.nix
-+++ b/pkgs/applications/audio/mopidy/spotify.nix
-@@ -8,14 +8,14 @@
- 
- pythonPackages.buildPythonApplication rec {
-   pname = "mopidy-spotify";
--  version = "5.0.0a2";
-+  version = "5.0.0a3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mopidy";
-     repo = "mopidy-spotify";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-QeABG9rQKJ8sIoK38R74N0s5rRG+zws7AZR0xPysdcY=";
-+    hash = "sha256-pM+kqeWYiPXv9DZDBTgwiEwC6Sbqv6uz5vJ5odcixOw=";
-   };
- 
-   build-system = [ pythonPackages.setuptools ];
+https://gist.github.com/GrahamcOfBorg/905b1d3e525c759363eaeb4b026df9e6

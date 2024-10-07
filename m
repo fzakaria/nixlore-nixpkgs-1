@@ -1,17 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] [nixos-24.05] tailscale: 1.66.4 -> 1.74.1
-Date: Mon, 07 Oct 2024 12:14:20 +0000
-Message-ID: <346724.r2351774753@nixpkgs.nixlore.dev>
-In-Reply-To: <346724@nixpkgs.nixlore.dev>
-References: <346724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcaca: fix build on Darwin
+Date: Mon, 07 Oct 2024 12:14:22 +0000
+Message-ID: <347014.r2351774834@nixpkgs.nixlore.dev>
+In-Reply-To: <347014@nixpkgs.nixlore.dev>
+References: <347014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346724#pullrequestreview-2351774753
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347014#pullrequestreview-2351774834
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

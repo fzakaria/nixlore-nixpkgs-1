@@ -1,15 +1,19 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "JorisE" <JorisE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: fluidx3d
-Date: Mon, 07 Oct 2024 07:07:47 +0000
-Message-ID: <346985.c2396088290@nixpkgs.nixlore.dev>
-In-Reply-To: <346985@nixpkgs.nixlore.dev>
-References: <346985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Build sngrep with SSL support
+Date: Mon, 07 Oct 2024 07:22:00 +0000
+Message-ID: <346973.r2351115009@nixpkgs.nixlore.dev>
+In-Reply-To: <346973@nixpkgs.nixlore.dev>
+References: <346973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346985#issuecomment-2396088290
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346973#pullrequestreview-2351115009
+X-GitHub-Login: JorisE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This does not make much sense to package since all configuration and scene setup happens by editing the source code and recompiling the application.
+Approved.
+
+LGTM. Thanks @DrPyser!
+
+Reviewed-by: JorisE <JorisE@users.noreply.github.com>

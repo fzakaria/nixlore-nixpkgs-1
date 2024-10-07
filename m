@@ -1,47 +1,48 @@
-From: "rennsax" <rennsax@users.noreply.github.com>
+From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_flexcpp_2.05.00_=E2=86=92_2.16.00?=
-Date: Mon, 07 Oct 2024 09:23:51 +0000
-Message-ID: <347051@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python3Packages.mtcnn: init at 0.1.1; python3Packages.retinaface: init at 0.0.17; python3Packages.deepface: init at 0.0.92
+Date: Mon, 07 Oct 2024 09:30:11 +0000
+Message-ID: <347052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347051
-X-GitHub-Login: rennsax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347052
+X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: flexcpp
-- Latest released version: 2.16.00
+## Things done
 
-- Current version on the unstable channel: 2.05.00
-- Current version on the stable/release channel: 2.05.00
+New PR for #331179
+This PR will work as soon the tensorflow package is fixed. #314235
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Other Information**
-
-- This package has no maintainers now.
-- Since 2.07.00, the source of flexcpp has been moved to gitlab.
-- Flexcpp is the dependency of [bisoncpp](https://github.com/NixOS/nixpkgs/blob/nixos-24.05/pkgs/development/tools/parsing/bisonc++/default.nix#L49), because the author fbb-git has introduced breaking changed when updating the minor version, simply updating the package may break bisoncpp. I recommend to update these two packages together (they are not dependencies of any other packages).
-
-**Notify maintainers**
-
-@nckx added this package and updated this to 2.05.00 but he was not a Nixpkgs maintainer since 2018.
-
-@pSub the maintainer of icmake and yodl, the dependencies of flexcpp (and most of fbb-git's projects).
-
-I also volunteer to become a maintainer of this package (and bisoncpp).
-
------
-
-Note for maintainers: Please tag this issue in your PR.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/347051
+GitHub: https://github.com/NixOS/nixpkgs/pull/347052
+base-commit: 79dcfec807cc81344ee6823be59731cb94a6d7ff

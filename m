@@ -1,35 +1,171 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_git: 20.0.0-git-2024-09-29 -> 20.0.0-git-2024-10-07
-Date: Mon, 07 Oct 2024 16:44:26 +0000
-Message-ID: <347127.patch.ee04df014d94@nixpkgs.nixlore.dev>
-In-Reply-To: <347127@nixpkgs.nixlore.dev>
-References: <347127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.awkward: 2.6.8 -> 2.6.9
+Date: Mon, 07 Oct 2024 16:44:29 +0000
+Message-ID: <347119.c2397417763@nixpkgs.nixlore.dev>
+In-Reply-To: <347119@nixpkgs.nixlore.dev>
+References: <347119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347127/commits/ee04df014d94dc2f0db65e4724725eed6ee40ee0
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347119#issuecomment-2397417763
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
-index 4439b58ca4e5..4d52e48d8775 100644
---- a/pkgs/development/compilers/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/default.nix
-@@ -30,9 +30,9 @@ let
-     "18.1.8".officialRelease.sha256 = "sha256-iiZKMRo/WxJaBXct9GdAcAT3cz9d9pnAcO1mmR6oPNE=";
-     "19.1.1".officialRelease.sha256 = "sha256-xTo44+vH1Bz49fEl4bIpU3eIgQtFuBTGbgU7mzeY33s=";
-     "20.0.0-git".gitRelease = {
--      rev = "64f2bff12b8ac40c79004ffacf46a5294600d219";
--      rev-version = "20.0.0-unstable-2024-09-29";
--      sha256 = "sha256-BUlnks9rFjvKRIy7lWhOJQKKNVTewBiCFDbgyRBvuEw=";
-+      rev = "0e8555d4dbfdfeddc01dc2ecf9a9b6e804f7b645";
-+      rev-version = "20.0.0-unstable-2024-10-07";
-+      sha256 = "sha256-Rn8TkTUJKGFZ7uM1RiFOHIDTfpwEhLDpDh1zxVtTYG8=";
-     };
-   } // llvmVersions;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 347119`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 32 packages built:
+
+- python311Packages.awkward
+- python311Packages.awkward-cpp
+- python311Packages.awkward-cpp.dist
+- python311Packages.awkward.dist
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python311Packages.correctionlib
+- python311Packages.correctionlib.dist
+- python311Packages.dask-awkward
+- python311Packages.dask-awkward.dist
+- python311Packages.mplhep
+- python311Packages.mplhep.dist
+- python311Packages.uproot
+- python311Packages.uproot.dist
+- python311Packages.vector
+- python311Packages.vector.dist
+- python312Packages.awkward
+- python312Packages.awkward-cpp
+- python312Packages.awkward-cpp.dist
+- python312Packages.awkward.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.correctionlib
+- python312Packages.correctionlib.dist
+- python312Packages.dask-awkward
+- python312Packages.dask-awkward.dist
+- python312Packages.mplhep
+- python312Packages.mplhep.dist
+- python312Packages.uproot
+- python312Packages.uproot.dist
+- python312Packages.vector
+- python312Packages.vector.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 32 packages built:
+
+- python311Packages.awkward
+- python311Packages.awkward-cpp
+- python311Packages.awkward-cpp.dist
+- python311Packages.awkward.dist
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python311Packages.correctionlib
+- python311Packages.correctionlib.dist
+- python311Packages.dask-awkward
+- python311Packages.dask-awkward.dist
+- python311Packages.mplhep
+- python311Packages.mplhep.dist
+- python311Packages.uproot
+- python311Packages.uproot.dist
+- python311Packages.vector
+- python311Packages.vector.dist
+- python312Packages.awkward
+- python312Packages.awkward-cpp
+- python312Packages.awkward-cpp.dist
+- python312Packages.awkward.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.correctionlib
+- python312Packages.correctionlib.dist
+- python312Packages.dask-awkward
+- python312Packages.dask-awkward.dist
+- python312Packages.mplhep
+- python312Packages.mplhep.dist
+- python312Packages.uproot
+- python312Packages.uproot.dist
+- python312Packages.vector
+- python312Packages.vector.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 32 packages built:
+
+- python311Packages.awkward
+- python311Packages.awkward-cpp
+- python311Packages.awkward-cpp.dist
+- python311Packages.awkward.dist
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python311Packages.correctionlib
+- python311Packages.correctionlib.dist
+- python311Packages.dask-awkward
+- python311Packages.dask-awkward.dist
+- python311Packages.mplhep
+- python311Packages.mplhep.dist
+- python311Packages.uproot
+- python311Packages.uproot.dist
+- python311Packages.vector
+- python311Packages.vector.dist
+- python312Packages.awkward
+- python312Packages.awkward-cpp
+- python312Packages.awkward-cpp.dist
+- python312Packages.awkward.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.correctionlib
+- python312Packages.correctionlib.dist
+- python312Packages.dask-awkward
+- python312Packages.dask-awkward.dist
+- python312Packages.mplhep
+- python312Packages.mplhep.dist
+- python312Packages.uproot
+- python312Packages.uproot.dist
+- python312Packages.vector
+- python312Packages.vector.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 32 packages built:
+
+- python311Packages.awkward
+- python311Packages.awkward-cpp
+- python311Packages.awkward-cpp.dist
+- python311Packages.awkward.dist
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python311Packages.correctionlib
+- python311Packages.correctionlib.dist
+- python311Packages.dask-awkward
+- python311Packages.dask-awkward.dist
+- python311Packages.mplhep
+- python311Packages.mplhep.dist
+- python311Packages.uproot
+- python311Packages.uproot.dist
+- python311Packages.vector
+- python311Packages.vector.dist
+- python312Packages.awkward
+- python312Packages.awkward-cpp
+- python312Packages.awkward-cpp.dist
+- python312Packages.awkward.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.correctionlib
+- python312Packages.correctionlib.dist
+- python312Packages.dask-awkward
+- python312Packages.dask-awkward.dist
+- python312Packages.mplhep
+- python312Packages.mplhep.dist
+- python312Packages.uproot
+- python312Packages.uproot.dist
+- python312Packages.vector
+- python312Packages.vector.dist

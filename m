@@ -1,47 +1,58 @@
-From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
+From: "jfvillablanca" <31008330+jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] octosuite: 3.1.0 -> 3.1.1
-Date: Mon, 07 Oct 2024 12:52:34 +0000
-Message-ID: <347083@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] octosuite: 3.1.0 -> 3.1.1
+Date: Mon, 07 Oct 2024 12:52:35 +0000
+Message-ID: <347083.patch.673974179183@nixpkgs.nixlore.dev>
+In-Reply-To: <347083@nixpkgs.nixlore.dev>
+References: <347083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347083/commits/67397417918306cff47b7e2e73330578e66cde0f
 X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Closes #340588
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/bellingcat/octosuite/compare/3.1.0...3.1.1
 ---
+ pkgs/tools/security/octosuite/default.nix | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347083
-base-commit: 7054aa15d109b14cc93bd173966b194cce1aed20
+diff --git a/pkgs/tools/security/octosuite/default.nix b/pkgs/tools/security/octosuite/default.nix
+index af4dd9c39740..46a4d44027f4 100644
+--- a/pkgs/tools/security/octosuite/default.nix
++++ b/pkgs/tools/security/octosuite/default.nix
+@@ -5,23 +5,28 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "octosuite";
+-  version = "3.1.0";
+-  format = "setuptools";
++  version = "3.1.1";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "bellingcat";
+     repo = "octosuite";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-C73txVtyWTcIrJSApBy4uIKDcuUq0HZrGM6dqDVLkKY=";
++    hash = "sha256-bgTAGIJbxOa8q8lMsWa8dHwNZ/jXiWGQOp921sd2Vdo=";
+   };
+ 
+   postPatch = ''
+     # pyreadline3 is Windows-only
+-    substituteInPlace setup.py \
+-      --replace ', "pyreadline3"' ""
++    substituteInPlace pyproject.toml \
++      --replace-fail '"pyreadline3",' ""
+   '';
+ 
+-  propagatedBuildInputs = with python3.pkgs; [
++  build-system = with python3.pkgs; [
++    setuptools
++    setuptools-scm
++  ];
++
++  dependencies = with python3.pkgs; [
+     psutil
+     requests
+     rich

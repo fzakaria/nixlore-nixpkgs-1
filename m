@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "LuNeder" <LuNeder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] alvr: build from source
-Date: Mon, 07 Oct 2024 16:47:32 +0000
-Message-ID: <308097.c2397423620@nixpkgs.nixlore.dev>
+Date: Mon, 07 Oct 2024 17:47:59 +0000
+Message-ID: <308097.r2352584984@nixpkgs.nixlore.dev>
 In-Reply-To: <308097@nixpkgs.nixlore.dev>
 References: <308097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308097#issuecomment-2397423620
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308097#pullrequestreview-2352584984
+X-GitHub-Login: LuNeder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2018
+Reviewed-by: LuNeder <LuNeder@users.noreply.github.com>

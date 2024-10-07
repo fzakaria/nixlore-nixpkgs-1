@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Erethon" <Erethon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] galer: 0.0.2 -> 0.1.0
-Date: Mon, 07 Oct 2024 08:35:19 +0000
-Message-ID: <346872.c2396273909@nixpkgs.nixlore.dev>
-In-Reply-To: <346872@nixpkgs.nixlore.dev>
-References: <346872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.rns: 0.8.1 -> 0.8.2, python312Packages.nomadnet: 0.5.3 -> 0.5.4
+Date: Mon, 07 Oct 2024 08:38:56 +0000
+Message-ID: <347040.r2351288039@nixpkgs.nixlore.dev>
+In-Reply-To: <347040@nixpkgs.nixlore.dev>
+References: <347040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346872#issuecomment-2396273909
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347040#pullrequestreview-2351288039
+X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 346872` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Tested on NixOS and works as expected, thnx!
 
-- galer
+Reviewed-by: Erethon <Erethon@users.noreply.github.com>

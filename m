@@ -1,17 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_Tomato.C_2023-8-21_=E2=86=92_2024-4-19?=
-Date: Mon, 07 Oct 2024 00:06:13 +0000
-Message-ID: <346890.c2395662840@nixpkgs.nixlore.dev>
-In-Reply-To: <346890@nixpkgs.nixlore.dev>
-References: <346890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpm: fix build on Darwin
+Date: Mon, 07 Oct 2024 00:06:48 +0000
+Message-ID: <346967.c2395663227@nixpkgs.nixlore.dev>
+In-Reply-To: <346967@nixpkgs.nixlore.dev>
+References: <346967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346890#issuecomment-2395662840
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346967#issuecomment-2395663227
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please follow the issue template next time.
-
-cc @AndersonTorres
+Finally, macOS Nix users can have a decent package manager.

@@ -1,19 +1,15 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lowdown: add flag to disable the Darwin sandbox
-Date: Mon, 07 Oct 2024 07:06:29 +0000
-Message-ID: <346945.r2351070728@nixpkgs.nixlore.dev>
-In-Reply-To: <346945@nixpkgs.nixlore.dev>
-References: <346945@nixpkgs.nixlore.dev>
+Subject: Re: Package request: fluidx3d
+Date: Mon, 07 Oct 2024 07:07:47 +0000
+Message-ID: <346985.c2396088290@nixpkgs.nixlore.dev>
+In-Reply-To: <346985@nixpkgs.nixlore.dev>
+References: <346985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346945#pullrequestreview-2351070728
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346985#issuecomment-2396088290
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Makes sense to me to make it explicit
-
-Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>
+This does not make much sense to package since all configuration and scene setup happens by editing the source code and recompiling the application.

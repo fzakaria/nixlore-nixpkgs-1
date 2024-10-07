@@ -1,36 +1,42 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "DrPyser" <DrPyser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quakespasm: fix build on Darwin
-Date: Mon, 07 Oct 2024 00:20:59 +0000
-Message-ID: <346972.patch.34a95389bb76@nixpkgs.nixlore.dev>
-In-Reply-To: <346972@nixpkgs.nixlore.dev>
-References: <346972@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Build sngrep with SSL support
+Date: Mon, 07 Oct 2024 00:24:29 +0000
+Message-ID: <346973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346972/commits/34a95389bb764935f87a9cf8ebad81dbeae8b565
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346973
+X-GitHub-Login: DrPyser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-QuakeSpasm tries to use a 10.6 deployment target on Darwin, which is too
-old for SDL2. Use the default to fix the build.
----
- pkgs/games/quakespasm/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Add configure argument to build sngrep against openssl for SSL connection sniffing support
 
-diff --git a/pkgs/games/quakespasm/default.nix b/pkgs/games/quakespasm/default.nix
-index 5b124cb464d1..28c925b5249e 100644
---- a/pkgs/games/quakespasm/default.nix
-+++ b/pkgs/games/quakespasm/default.nix
-@@ -20,6 +20,11 @@ stdenv.mkDerivation rec {
-     ./quakespasm-darwin-makefile-improvements.patch
-   ];
- 
-+  # Quakespasm tries to set a 10.6 deployment target, but that’s too low for SDL2.
-+  postPatch = ''
-+    sed -i Makefile.darwin -e '/-mmacosx-version-min/d'
-+  '';
-+
-   nativeBuildInputs = [
-     copyDesktopItems
-     pkg-config
+See issue https://github.com/NixOS/nixpkgs/issues/346971.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/346973
+base-commit: d0deb158588c54cfb101b8ddd5f0ff5e6d381309

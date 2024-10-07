@@ -1,50 +1,44 @@
-From: "jlbribeiro" <jlbribeiro@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Ribeiro?= <work@jlbribeiro.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zx: 8.1.8 -> 8.1.9
-Date: Mon, 07 Oct 2024 14:30:20 +0000
-Message-ID: <347097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zx: 8.1.8 -> 8.1.9
+Date: Mon, 07 Oct 2024 14:30:21 +0000
+Message-ID: <347097.patch.fe728cc0db5b@nixpkgs.nixlore.dev>
+In-Reply-To: <347097@nixpkgs.nixlore.dev>
+References: <347097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347097/commits/fe728cc0db5b1664be148dda6d4906423de1604e
 X-GitHub-Login: jlbribeiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Diff:** https://github.com/google/zx/compare/8.1.8...8.1.9
-**Changelog:** https://github.com/google/zx/releases/tag/8.1.9
-
-**Maintainers**: @jlbribeiro (me)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/google/zx/compare/8.1.8...8.1.9
+Changelog: https://github.com/google/zx/releases/tag/8.1.9
 ---
+ pkgs/tools/system/zx/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347097
-base-commit: 021c740e29555c5e607ab4cba3d5f0d780cfd9a5
+diff --git a/pkgs/tools/system/zx/default.nix b/pkgs/tools/system/zx/default.nix
+index 152fef3acc97..0ceafe655e6b 100644
+--- a/pkgs/tools/system/zx/default.nix
++++ b/pkgs/tools/system/zx/default.nix
+@@ -8,16 +8,16 @@
+ 
+ buildNpmPackage rec {
+   pname = "zx";
+-  version = "8.1.8";
++  version = "8.1.9";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "zx";
+     rev = version;
+-    hash = "sha256-d/U37QWC6e41P9GuohpWjP0MNZCzHbxFMBBASpIKpQk=";
++    hash = "sha256-vy53g6nG/krK1PsfIKEdok67ghf9Jm2xNMmZpU2N+A0=";
+   };
+ 
+-  npmDepsHash = "sha256-2v8pGIB5W2jgjsJPKBjymAv2rzq9judVdYZexohAclo=";
++  npmDepsHash = "sha256-bKckzwvJNWDYkF1ZBwB9RpzJAVTIoAjoKK8D3V8RHmQ=";
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;

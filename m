@@ -1,49 +1,105 @@
-From: "mibmo" <mibmo@users.noreply.github.com>
+From: "mib" <mib@kanp.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] android-unpinner: init at 2bc31d9
-Date: Mon, 07 Oct 2024 18:11:04 +0000
-Message-ID: <347145@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] android-unpinner: init at 2bc31d9
+Date: Mon, 07 Oct 2024 18:11:05 +0000
+Message-ID: <347145.patch.16eb3f992285@nixpkgs.nixlore.dev>
+In-Reply-To: <347145@nixpkgs.nixlore.dev>
+References: <347145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347145/commits/16eb3f9922853d97bc4240bdf190d53976ce2617
 X-GitHub-Login: mibmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tool to remove certificate pinning from android apps.
-
-## Things done
-
-Patched to use nixpkgs' adb, not the vendored, but that's it (not sure if done optimally though, but hey, it works ;)
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/an/android-unpinner/package.nix | 66 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/by-name/an/android-unpinner/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347145
-base-commit: 5edc9a24b0aec0e002f143202a74fddff1c9b42e
+diff --git a/pkgs/by-name/an/android-unpinner/package.nix b/pkgs/by-name/an/android-unpinner/package.nix
+new file mode 100644
+index 000000000000..51491656f397
+--- /dev/null
++++ b/pkgs/by-name/an/android-unpinner/package.nix
+@@ -0,0 +1,66 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, rich
++, rich-click
++, android-tools
++, aapt
++, apksigner
++, androidenv
++}:
++let
++  buildToolsVersion = "33.0.2";
++  build-tools = androidenv.composeAndroidPackages {
++    buildToolsVersions = [ buildToolsVersion ];
++  };
++  zipalign = "${build-tools.androidsdk}/libexec/android-sdk/build-tools/${buildToolsVersion}/zipalign";
++in
++buildPythonPackage rec {
++  pname = "android-unpinner";
++  version = "2bc31d94c3fe296457e2d7bf2120220de16ca839";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "mitmproxy";
++    repo = "android-unpinner";
++    rev = version;
++    hash = "sha256-6EHd0CkJ1zlnjWUjDvYaehv3IfqlryKzOsxglPoZiog=";
++  };
++
++  propagatedBuildInputs = [ rich rich-click ];
++
++  patchPhase = ''
++    runHook prePatch
++
++    # use nixpkgs adb as opposed to vendored platform_tools adb
++    substituteInPlace android_unpinner/vendor/platform_tools/__init__.py \
++      --replace "{adb_binary}" ${lib.getExe' android-tools "adb"}
++
++    # replace build_tools too
++    substituteInPlace android_unpinner/vendor/build_tools/__init__.py \
++      --replace "aapt2_binary," "'${lib.getExe aapt}'," \
++      --replace "apksigner_binary," "'${lib.getExe apksigner}'," \
++      --replace "zipalign_binary," "'${zipalign}'," \
++      --replace 'here / "android-unpinner.jks"' "'${src}/android_unpinner/vendor/build_tools/android-unpinner.jks'"
++
++    # vendored gadgets
++    substituteInPlace android_unpinner/vendor/__init__.py \
++      --replace "Path(__file__).absolute().parent" "Path('${src}/android_unpinner/vendor')"
++
++    # vendored scripts
++    substituteInPlace android_unpinner/__main__.py \
++      --replace "Path(__file__).absolute().parent" "Path('${src}/android_unpinner')"
++
++    runHook postPatch
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/mitmproxy/android-unpinner";
++    description = "Android Certificate Pinning Unpinner";
++    longDescription = ''
++      Tool that removes certificate pinning from APKs without requiring root.
++    '';
++    license = with licenses; mit;
++    maintainers = with maintainers; [ mib ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 91d88c0f9dea..84bb40fd011e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1625,6 +1625,8 @@ with pkgs;
+ 
+   amidst = callPackage ../tools/games/minecraft/amidst { };
+ 
++  android-unpinner = pkgs.python3Packages.callPackage ../by-name/an/android-unpinner/package.nix { };
++
+   asar = callPackage ../tools/compression/asar { };
+ 
+   askalono = callPackage ../tools/misc/askalono { };

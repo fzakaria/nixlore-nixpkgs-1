@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] python312Packages.mypy-boto3-ec2: 1.35.27 -> 1.35.34
-Date: Mon, 07 Oct 2024 08:49:50 +0000
-Message-ID: <347045.patch.cc9735350773@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] python312Packages.mypy-boto3-iot: 1.35.20 -> 1.35.33
+Date: Mon, 07 Oct 2024 08:49:51 +0000
+Message-ID: <347045.patch.2a85b6aa1b7f@nixpkgs.nixlore.dev>
 In-Reply-To: <347045@nixpkgs.nixlore.dev>
 References: <347045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347045/commits/cc9735350773e8059dbf5798291f83de270bdd1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347045/commits/2a85b6aa1b7f149df8414bd18e6269b83454225f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 579d2a9fb42b..ff437ddeff61 100644
+index ff437ddeff61..474c27b9bbc5 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -446,8 +446,8 @@ rec {
-       "sha256-wBJ7PnAlsi88AZIRPoNgbzOhPwUAJBegtwk+tw1lOwU=";
+@@ -634,8 +634,8 @@ rec {
+       "sha256-BWNccaLrGmm5liiAOHCeFqSlkDk8wnj+/ipExaVZVis=";
  
-   mypy-boto3-ec2 =
--    buildMypyBoto3Package "ec2" "1.35.27"
--      "sha256-fop723a6ylbitijRkYLBWw0ijtYyi/oNP53ZNZZYxpI=";
-+    buildMypyBoto3Package "ec2" "1.35.34"
-+      "sha256-gi80wl0sVQmaeYdAiPIeeL2Uc8dwQuGDTFKRvbGh6Co=";
+   mypy-boto3-iot =
+-    buildMypyBoto3Package "iot" "1.35.20"
+-      "sha256-3D1VjhsSVOedLhn7W6Huch4aowjlJgCuotUyln71n6k=";
++    buildMypyBoto3Package "iot" "1.35.33"
++      "sha256-4+EVog8UUrl70ixcAviqrLUJVMqmXjyX80fzAn80hso=";
  
-   mypy-boto3-ec2-instance-connect =
-     buildMypyBoto3Package "ec2-instance-connect" "1.35.0"
+   mypy-boto3-iot-data =
+     buildMypyBoto3Package "iot-data" "1.35.0"

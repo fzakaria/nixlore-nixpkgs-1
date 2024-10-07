@@ -1,47 +1,54 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aaaaxy: 1.5.202 -> 1.5.208
-Date: Mon, 07 Oct 2024 19:09:18 +0000
-Message-ID: <347152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aaaaxy: 1.5.202 -> 1.5.208
+Date: Mon, 07 Oct 2024 19:09:19 +0000
+Message-ID: <347152.patch.a9e8b838c813@nixpkgs.nixlore.dev>
+In-Reply-To: <347152@nixpkgs.nixlore.dev>
+References: <347152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347152/commits/a9e8b838c81380c06616ffe2ff2d2b2cc5b7fb61
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/divVerent/aaaaxy/releases/tag/v1.5.208
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/aa/aaaaxy/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347152
-base-commit: a37db1b3101f5a1555b75085bbe1f98dfbb88237
+diff --git a/pkgs/by-name/aa/aaaaxy/package.nix b/pkgs/by-name/aa/aaaaxy/package.nix
+index 4f832429ff6f..67f8ef1a71de 100644
+--- a/pkgs/by-name/aa/aaaaxy/package.nix
++++ b/pkgs/by-name/aa/aaaaxy/package.nix
+@@ -20,17 +20,17 @@
+ 
+ buildGoModule rec {
+   pname = "aaaaxy";
+-  version = "1.5.202";
++  version = "1.5.208";
+ 
+   src = fetchFromGitHub {
+     owner = "divVerent";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-UR6rcdNXrDotakDhUW7EFYKpGEqGVmAPUUwrEG9Fiqs=";
++    hash = "sha256-VfF8bQP7pFaTezOJpda4N9KbCHr5ST/wCvdNRiojio0=";
+     fetchSubmodules = true;
+   };
+ 
+-  vendorHash = "sha256-rNCzCSVENwoVTWOEcXBCWgVAwiBZtGsbyz3QBT+WUGw=";
++  vendorHash = "sha256-PBwI3S8ZvmVD57/ICALe+HvgtbPQpJKNPfkWo+uUeSo=";
+ 
+   buildInputs = [
+     alsa-lib
+@@ -71,6 +71,9 @@ buildGoModule rec {
+     # To work around this, use environment variables.
+     postBuild = ''
+       substituteInPlace 'vendor/github.com/hajimehoshi/ebiten/v2/internal/graphicsdriver/opengl/gl/procaddr_linbsd.go' \
++        --replace-fail \
++        'import (' \
++        'import ("os"' \
+         --replace-fail \
+         '{"libGL.so", "libGL.so.2", "libGL.so.1", "libGL.so.0"}' \
+         '{os.Getenv("EBITENGINE_LIBGL")}' \

@@ -1,25 +1,32 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "phicyclist" <phicyclist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quakespasm: fix build on Darwin
-Date: Mon, 07 Oct 2024 00:42:27 +0000
-Message-ID: <346972.rc1789328073@nixpkgs.nixlore.dev>
-In-Reply-To: <346972.patch.34a95389bb76@nixpkgs.nixlore.dev>
-References: <346972@nixpkgs.nixlore.dev> <346972.patch.34a95389bb76@nixpkgs.nixlore.dev>
+Subject: Package request: openfoam
+Date: Mon, 07 Oct 2024 00:43:11 +0000
+Message-ID: <346976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346972#discussion_r1789328073
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346976
+X-GitHub-Login: phicyclist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/quakespasm/default.nix b/pkgs/games/quakespasm/default.nix
-> @@ -20,6 +20,12 @@ stdenv.mkDerivation rec {
->      ./quakespasm-darwin-makefile-improvements.patch
->    ];
->  
-> +  # Quakespasm tries to set a 10.6 deployment target, but that’s too low for SDL2.
-> +  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-> +    substituteInPlace Makefile.darwin \
-> +      --replace-fail '-mmacosx-version-min=10.6' "-mmacosx-version-min=$MACOSX_DEPLOYMENT_TARGET"
+OpenFOAM is the free, open source CFD software developed primarily by OpenCFD Ltd since 2004.
 
-We could simply remove this to avoid the dependency on the deployment target variable, right? And in that case it could be unconditional, as it only affects Darwin compilation anyway and keeping patches unconditional is good hygiene.
+OpenFOAM has a large user base across most areas of engineering and science, from both commercial and academic organisations. OpenFOAM has an extensive range of features to solve anything from complex fluid flows involving chemical reactions, turbulence and heat transfer, to acoustics, solid mechanics and electromagnetics.
+
+**Metadata**
+
+* homepage URL: https://www.openfoam.com/
+* source URL: https://develop.openfoam.com/Development/openfoam
+* license: gpl3
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/346976

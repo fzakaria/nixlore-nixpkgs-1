@@ -1,27 +1,17 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] {nixos/gpu-screen-recorder,gpu-screen-recorder{-,gtk}}: update to 4.1.11, remove `cap_sys_nice`
-Date: Mon, 07 Oct 2024 10:45:48 +0000
-Message-ID: <339874.rc1789978226@nixpkgs.nixlore.dev>
-In-Reply-To: <339874.rc1789080326@nixpkgs.nixlore.dev>
-References: <339874@nixpkgs.nixlore.dev> <339874.rc1789080326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] man-db: 2.12.1 -> 2.13.0
+Date: Mon, 07 Oct 2024 21:14:16 +0000
+Message-ID: <340022.c2397909156@nixpkgs.nixlore.dev>
+In-Reply-To: <340022@nixpkgs.nixlore.dev>
+References: <340022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339874#discussion_r1789978226
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340022#issuecomment-2397909156
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/gpu-screen-recorder/gpu-screen-recorder-gtk.nix b/pkgs/applications/video/gpu-screen-recorder/gpu-screen-recorder-gtk.nix
-> @@ -50,23 +51,30 @@ stdenv.mkDerivation {
-> [...]
-> +      gpu-screen-recorder-wrapped = gpu-screen-recorder.override {
-> +        inherit wrapperDir;
-> +      };
-> +    in
-> +    ''
-> +      gappsWrapperArgs+=(--prefix PATH : ${wrapperDir})
-> +      gappsWrapperArgs+=(--suffix PATH : ${lib.makeBinPath [ gpu-screen-recorder-wrapped ]})
-> +      gappsWrapperArgs+=(--prefix LD_LIBRARY_PATH : ${
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I'm not exactly sure how that would be implemented..
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4656

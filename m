@@ -1,15 +1,17 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP]: screen-pipe: 0.1.48 -> 0.1.93; switch remote.
-Date: Mon, 07 Oct 2024 11:24:52 +0000
-Message-ID: <345912.c2396654947@nixpkgs.nixlore.dev>
-In-Reply-To: <345912@nixpkgs.nixlore.dev>
-References: <345912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hdf5: 1.14.4.3 -> 1.14.5
+Date: Mon, 07 Oct 2024 12:22:42 +0000
+Message-ID: <345946.c2396780400@nixpkgs.nixlore.dev>
+In-Reply-To: <345946@nixpkgs.nixlore.dev>
+References: <345946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345912#issuecomment-2396654947
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345946#issuecomment-2396780400
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SomethingGeneric build it with `nix-build /path/to/nixpkgs -A pkgs-name` or `nix build /path/to/nixpkgs#pkgs-name` locally.
+> we'll simply have to deal with the `paperless-ngx` failure,
+
+I tried cherry-picking the commit on top of master and nothing broke. This is probably related to something else on staging and I frankly do not have the time and compute to debug staging.

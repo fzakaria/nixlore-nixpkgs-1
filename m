@@ -1,77 +1,89 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cups-filters: remove support for legacy CUPS browsing and for LDAP
-Date: Mon, 07 Oct 2024 20:30:27 +0000
-Message-ID: <347168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cups-filters: remove support for legacy CUPS browsing and for LDAP
+Date: Mon, 07 Oct 2024 20:30:28 +0000
+Message-ID: <347168.patch.16caf1231bf8@nixpkgs.nixlore.dev>
+In-Reply-To: <347168@nixpkgs.nixlore.dev>
+References: <347168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347168/commits/16caf1231bf847016eabe7c701af04cf09732212
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2024-47176 / https://github.com/OpenPrinting/cups-browsed/security/advisories/GHSA-rj88-6mr5-rcw8 and CVE-2024-47850 / https://github.com/OpenPrinting/cups-filters/security/advisories/GHSA-rq86-c7g6-r2h8.
+Fixes CVE-2024-47176 and CVE-2024-47850. NixOS is not affected by these security issues by
+default because we do not ship the default configuration file so it fallbacks to `BrowseRemoteProtocols dnssd`.
 
-NixOS is not affected by these security issues by default because we do not ship the default configuration file so it fallbacks to `BrowseRemoteProtocols dnssd`.
-
-631/udp is removed from the open firewall ports, it was by the CUPS browsing protocol.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review pr 347168` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package blacklisted:
-
-- nixos-install-tools
-
-  1 package failed to build:
-
-- rcu
-
-  13 packages built:
-
-- cups-filters
-- foomatic-db
-- foomatic-db-ppds
-- foomatic-db-ppds-withNonfreeDb
-- ocsinventory-agent
-- ocsinventory-agent.devdoc
-- perl536Packages.NetCUPS
-- perl536Packages.NetCUPS.devdoc
-- perl538Packages.NetCUPS
-- perl538Packages.NetCUPS.devdoc
-- ptouch-driver
-- splix
-- system-config-printer
-
+631/udp is removed from the open firewall ports, it was by the CUPS
+browsing protocol.
 ---
+ nixos/doc/manual/release-notes/rl-2411.section.md | 2 ++
+ nixos/modules/services/printing/cupsd.nix         | 5 ++---
+ pkgs/misc/cups/filters.nix                        | 8 +++++++-
+ 3 files changed, 11 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347168
-base-commit: 7cedc7ecbc9308d54abcc4a6e146dcf1f0f3eb05
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 7c1cb9801a3c..b3b2af8d0778 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -494,6 +494,8 @@
+ 
+ - The `xdg.portal.gtkUsePortal` option has been removed, as it had been deprecated for over 2 years. Using the `GTK_USE_PORTAL` environment variable in this manner is not intended nor encouraged by the GTK developers, but can still be done manually via `environment.sessionVariables`.
+ 
++- Support for the legacy CUPS browsing and LDAP have been removed from `services.printing`. If `cups` or `ldap` are in the `BrowseRemoteProtocols` setting in `services.printing.browsedConf`, it needs to be removed.
++
+ - The `services.trust-dns` module has been renamed to `services.hickory-dns`.
+ 
+ - The option `services.prometheus.exporters.pgbouncer.connectionStringFile` has been removed since
+diff --git a/nixos/modules/services/printing/cupsd.nix b/nixos/modules/services/printing/cupsd.nix
+index ef80ffe0ad41..a1fb0b3951e4 100644
+--- a/nixos/modules/services/printing/cupsd.nix
++++ b/nixos/modules/services/printing/cupsd.nix
+@@ -184,8 +184,8 @@ in
+         type = types.bool;
+         default = false;
+         description = ''
+-          Whether to open the firewall for TCP/UDP ports specified in
+-          listenAdrresses option.
++          Whether to open the firewall for TCP ports specified in
++          listenAddresses option.
+         '';
+       };
+ 
+@@ -493,7 +493,6 @@ in
+       listenPorts = parsePorts cfg.listenAddresses;
+     in mkIf cfg.openFirewall {
+       allowedTCPPorts = listenPorts;
+-      allowedUDPPorts = listenPorts;
+     };
+ 
+   };
+diff --git a/pkgs/misc/cups/filters.nix b/pkgs/misc/cups/filters.nix
+index b4a7b66c02e3..d5688d3bc351 100644
+--- a/pkgs/misc/cups/filters.nix
++++ b/pkgs/misc/cups/filters.nix
+@@ -18,6 +18,7 @@
+ , liblouis
+ , libpng
+ , makeWrapper
++, autoreconfHook
+ , mupdf
+ , perl
+ , pkg-config
+@@ -53,9 +54,14 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/OpenPrinting/libcupsfilters/commit/95576ec3d20c109332d14672a807353cdc551018.patch";
+       hash = "sha256-MXWllrdWt8n7zqvumQNg34dBgWMwMTwf9lrD+ZZP8Wk=";
+     })
++    (fetchpatch {
++      name = "remove-cups-ldap-browse-protocols_CVE-2024-47176_CVE-2024-47850.patch";
++      url = "https://github.com/OpenPrinting/cups-filters/commit/6fd2bdfbdce76149af531ce9fca9062304238451.patch";
++      hash = "sha256-XS1ODy7i7ilgEjsKuEvOUiRN9pqsj+bOktKoshKcg8Q=";
++    })
+   ];
+ 
+-  nativeBuildInputs = [ pkg-config makeWrapper ];
++  nativeBuildInputs = [ pkg-config makeWrapper autoreconfHook ];
+ 
+   buildInputs = [
+     cups

@@ -1,15 +1,17 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] darwin: change the SDK pattern, update the SDKs, and update source releases
-Date: Mon, 07 Oct 2024 02:16:40 +0000
-Message-ID: <346043.c2395758064@nixpkgs.nixlore.dev>
-In-Reply-To: <346043@nixpkgs.nixlore.dev>
-References: <346043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-24.05] slskd: 0.21.3 -> 0.21.4
+Date: Mon, 07 Oct 2024 02:17:56 +0000
+Message-ID: <345785.r2350713266@nixpkgs.nixlore.dev>
+In-Reply-To: <345785@nixpkgs.nixlore.dev>
+References: <345785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043#issuecomment-2395758064
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345785#pullrequestreview-2350713266
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That last line also means mpv can be moved to `pkgs/by-name` since it no longer requires a custom `callPackage`.
+Approved.
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

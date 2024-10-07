@@ -1,75 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kfollesdal" <kfollesdal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.vector: 1.5.1 -> 1.5.2
-Date: Mon, 07 Oct 2024 13:05:22 +0000
-Message-ID: <347072.c2396877490@nixpkgs.nixlore.dev>
-In-Reply-To: <347072@nixpkgs.nixlore.dev>
-References: <347072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.deltalake: 0.19.1 -> 0.20.1
+Date: Mon, 07 Oct 2024 13:07:38 +0000
+Message-ID: <347062.c2396883047@nixpkgs.nixlore.dev>
+In-Reply-To: <347062@nixpkgs.nixlore.dev>
+References: <347062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347072#issuecomment-2396877490
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347062#issuecomment-2396883047
+X-GitHub-Login: kfollesdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I believe the version in the commit message doesn't match with the version in the code
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 347072`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python311Packages.coffea
-- python311Packages.coffea.dist
-- python311Packages.vector
-- python311Packages.vector.dist
-- python312Packages.coffea
-- python312Packages.coffea.dist
-- python312Packages.vector
-- python312Packages.vector.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python311Packages.coffea
-- python311Packages.coffea.dist
-- python311Packages.vector
-- python311Packages.vector.dist
-- python312Packages.coffea
-- python312Packages.coffea.dist
-- python312Packages.vector
-- python312Packages.vector.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python311Packages.coffea
-- python311Packages.coffea.dist
-- python311Packages.vector
-- python311Packages.vector.dist
-- python312Packages.coffea
-- python312Packages.coffea.dist
-- python312Packages.vector
-- python312Packages.vector.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python311Packages.coffea
-- python311Packages.coffea.dist
-- python311Packages.vector
-- python311Packages.vector.dist
-- python312Packages.coffea
-- python312Packages.coffea.dist
-- python312Packages.vector
-- python312Packages.vector.dist
+Thank you @h7x4 , right version in code. Wrong version in commit and PR title. Updated commit message and PR title now.

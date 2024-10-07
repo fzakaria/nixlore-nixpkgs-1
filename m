@@ -1,31 +1,22 @@
 From: "zimeg" <zimeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kamp: init at 0.2.1
-Date: Mon, 07 Oct 2024 15:02:16 +0000
-Message-ID: <347089.rc1790399068@nixpkgs.nixlore.dev>
+Date: Mon, 07 Oct 2024 15:02:37 +0000
+Message-ID: <347089.rc1790399672@nixpkgs.nixlore.dev>
 In-Reply-To: <347089.r2352214229@nixpkgs.nixlore.dev>
 References: <347089@nixpkgs.nixlore.dev> <347089.r2352214229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347089#discussion_r1790399068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347089#discussion_r1790399672
 X-GitHub-Login: zimeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/kamp/package.nix b/pkgs/tools/misc/kamp/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +      unlicense
-> +    ];
-> +
-> +    maintainers = with lib.maintainers; [ erikeah ];
-> +
-> +    mainProgram = "kamp";
-> +  };
-> +}
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -8990,6 +8990,8 @@ with pkgs;
+>  
+>    kakoune-cr = callPackage ../tools/misc/kakoune-cr { crystal = crystal_1_2; };
+>  
+> +  kamp = callPackage ../tools/misc/kamp/package.nix { };
 
-```suggestion
-})
-```
-
-Closes the suggested `finalAttrs`
+Move this package to `pkgs/by-name` - new packages should be created here! [Reference](https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name#readme)

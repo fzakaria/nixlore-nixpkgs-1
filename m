@@ -1,47 +1,49 @@
-From: "Henner Zeller" <h.zeller@acm.org>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openscad-unstable: 2024-09-22 -> 2024-10-06
-Date: Mon, 07 Oct 2024 16:59:55 +0000
-Message-ID: <347129.patch.082981147c8e@nixpkgs.nixlore.dev>
-In-Reply-To: <347129@nixpkgs.nixlore.dev>
-References: <347129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mkPythonPackage, mkPythonApplication: handle `passthru` with `stdenv.mkDerivation` instead of `lib.extendDerivation`
+Date: Mon, 07 Oct 2024 17:02:56 +0000
+Message-ID: <347130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347129/commits/082981147c8e429b9fdfd541fc2c687b5c553b94
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347130
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openscad-unstable/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+The `passthru` specification of `buildPythonPackage` and `buildPythonApplication` was initially implemented via `lib.extendDerivation` instead of passing to `stdenv.mkDerivation`. In b9138b7c072f55dcfd7b8c0747c3c4291bd0b28e (as part of #271597), `passthru` is also passed down to `mkDerivation`, but the effect of `lib.extendDerivation` still shadows the `passthru` attributes from the result derivation returned by `mkDerivation`.
 
-diff --git a/pkgs/by-name/op/openscad-unstable/package.nix b/pkgs/by-name/op/openscad-unstable/package.nix
-index 8a96876d65dd..4d584318c64a 100644
---- a/pkgs/by-name/op/openscad-unstable/package.nix
-+++ b/pkgs/by-name/op/openscad-unstable/package.nix
-@@ -43,12 +43,12 @@
- # clang consume much less RAM than GCC
- clangStdenv.mkDerivation rec {
-   pname = "openscad-unstable";
--  version = "2024-09-22";
-+  version = "2024-10-06";
-   src = fetchFromGitHub {
-     owner = "openscad";
-     repo = "openscad";
--    rev = "1cf4e97ed488d606c823f107dcc361f218aa84ca";
--    hash = "sha256-5WzLAQnjH+4JjJhh9pCgY3j8+lyNPrtY9a104tzkglo=";
-+    rev = "4e4543d85dfb19630ffe499b75828d48d246bd22";
-+    hash = "sha256-k1RjXwjigQAVKUHeAJAyJxfCr8qNkCDFq9p78sudjgs=";
-     fetchSubmodules = true;  # Only really need sanitizers-cmake and MCAD
-   };
- 
-@@ -109,7 +109,7 @@ clangStdenv.mkDerivation rec {
-     "-DUSE_BUILTIN_OPENCSG=OFF"
-     "-DUSE_BUILTIN_MANIFOLD=OFF"
-     "-DOPENSCAD_VERSION=\"${builtins.replaceStrings ["-"] ["."] version}\""
--    "-DCMAKE_UNITY_BUILD=ON" # faster build
-+    "-DCMAKE_UNITY_BUILD=OFF" # broken compile with unity
-     # IPO
-     "-DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=lld"
-     "-DCMAKE_INTERPROCEDURAL_OPTIMIZATION=ON"
+This PR simplifies the implementation and only passes `passthru` to `mkDerivation` but not to `lib.extendDerivation`. This change keeps the evaluation result unchanged but simplifies the code a bit.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux (no rebuild)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347130
+base-commit: 36dd24b460b6c4c7a64cf44bdfbe2f57ed6437ef

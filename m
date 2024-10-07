@@ -1,47 +1,151 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] {flexcpp, bisoncpp}: adopt and update
-Date: Mon, 07 Oct 2024 15:16:48 +0000
-Message-ID: <347109@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] yodl: migrate to by-name
+Date: Mon, 07 Oct 2024 15:16:49 +0000
+Message-ID: <347109.patch.e5958ccd0658@nixpkgs.nixlore.dev>
+In-Reply-To: <347109@nixpkgs.nixlore.dev>
+References: <347109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347109/commits/e5958ccd06586e1884f1146c1efd25e8190c9812
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/issues/347051
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/yo/yodl/package.nix             | 52 ++++++++++++++++++++
+ pkgs/development/tools/misc/yodl/default.nix | 52 --------------------
+ pkgs/top-level/all-packages.nix              |  2 -
+ 3 files changed, 52 insertions(+), 54 deletions(-)
+ create mode 100644 pkgs/by-name/yo/yodl/package.nix
+ delete mode 100644 pkgs/development/tools/misc/yodl/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347109
-base-commit: 6422c786dd51f95f66bb2f2ba91798faf08b02ae
+diff --git a/pkgs/by-name/yo/yodl/package.nix b/pkgs/by-name/yo/yodl/package.nix
+new file mode 100644
+index 000000000000..d8e5bd26b39d
+--- /dev/null
++++ b/pkgs/by-name/yo/yodl/package.nix
+@@ -0,0 +1,52 @@
++{ lib, stdenv, fetchFromGitLab, perl, icmake, util-linux }:
++
++stdenv.mkDerivation rec {
++  pname = "yodl";
++  version = "4.03.03";
++
++  nativeBuildInputs = [ icmake ];
++
++  buildInputs = [ perl ];
++
++  src = fetchFromGitLab {
++    hash = "sha256-MeD/jjhwoiWTb/G8pHrnEEX22h+entPr9MhJ6WHO3DM=";
++    rev = version;
++    repo = "yodl";
++    owner = "fbb-git";
++  };
++
++  setSourceRoot = ''
++    sourceRoot=$(echo */yodl)
++  '';
++
++  preConfigure = ''
++    patchShebangs ./build
++    patchShebangs scripts/
++    substituteInPlace INSTALL.im --replace /usr $out
++    substituteInPlace macros/rawmacros/startdoc.pl --replace /usr/bin/perl ${perl}/bin/perl
++    substituteInPlace scripts/yodl2whatever.in --replace getopt ${util-linux}/bin/getopt
++  '';
++
++  # Set TERM because icmbuild calls tput.
++  TERM = "xterm";
++
++  buildPhase = ''
++    ./build programs
++    ./build macros
++    ./build man
++  '';
++
++  installPhase = ''
++    ./build install programs
++    ./build install macros
++    ./build install man
++  '';
++
++  meta = with lib; {
++    description = "Package that implements a pre-document language and tools to process it";
++    homepage = "https://fbb-git.gitlab.io/yodl/";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ pSub ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/development/tools/misc/yodl/default.nix b/pkgs/development/tools/misc/yodl/default.nix
+deleted file mode 100644
+index d8e5bd26b39d..000000000000
+--- a/pkgs/development/tools/misc/yodl/default.nix
++++ /dev/null
+@@ -1,52 +0,0 @@
+-{ lib, stdenv, fetchFromGitLab, perl, icmake, util-linux }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "yodl";
+-  version = "4.03.03";
+-
+-  nativeBuildInputs = [ icmake ];
+-
+-  buildInputs = [ perl ];
+-
+-  src = fetchFromGitLab {
+-    hash = "sha256-MeD/jjhwoiWTb/G8pHrnEEX22h+entPr9MhJ6WHO3DM=";
+-    rev = version;
+-    repo = "yodl";
+-    owner = "fbb-git";
+-  };
+-
+-  setSourceRoot = ''
+-    sourceRoot=$(echo */yodl)
+-  '';
+-
+-  preConfigure = ''
+-    patchShebangs ./build
+-    patchShebangs scripts/
+-    substituteInPlace INSTALL.im --replace /usr $out
+-    substituteInPlace macros/rawmacros/startdoc.pl --replace /usr/bin/perl ${perl}/bin/perl
+-    substituteInPlace scripts/yodl2whatever.in --replace getopt ${util-linux}/bin/getopt
+-  '';
+-
+-  # Set TERM because icmbuild calls tput.
+-  TERM = "xterm";
+-
+-  buildPhase = ''
+-    ./build programs
+-    ./build macros
+-    ./build man
+-  '';
+-
+-  installPhase = ''
+-    ./build install programs
+-    ./build install macros
+-    ./build install man
+-  '';
+-
+-  meta = with lib; {
+-    description = "Package that implements a pre-document language and tools to process it";
+-    homepage = "https://fbb-git.gitlab.io/yodl/";
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [ pSub ];
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ac40c890cd23..77f98434ac77 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18757,8 +18757,6 @@ with pkgs;
+ 
+   yo = callPackage ../development/tools/yo { };
+ 
+-  yodl = callPackage ../development/tools/misc/yodl { };
+-
+   yourkit-java = callPackage ../by-name/yo/yourkit-java/package.nix {
+     jre = jdk17;
+   };

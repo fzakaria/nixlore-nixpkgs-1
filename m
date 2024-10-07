@@ -1,19 +1,25 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-ethereum: 1.14.9 -> 1.14.11
-Date: Mon, 07 Oct 2024 10:01:04 +0000
-Message-ID: <346969.r2351481507@nixpkgs.nixlore.dev>
-In-Reply-To: <346969@nixpkgs.nixlore.dev>
-References: <346969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mission-center: 0.6.0 -> 0.6.1
+Date: Mon, 07 Oct 2024 10:01:12 +0000
+Message-ID: <346901.rc1789913516@nixpkgs.nixlore.dev>
+In-Reply-To: <346901.rc1789294275@nixpkgs.nixlore.dev>
+References: <346901@nixpkgs.nixlore.dev> <346901.rc1789294275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346969#pullrequestreview-2351481507
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346901#discussion_r1789913516
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/mi/mission-center/package.nix b/pkgs/by-name/mi/mission-center/package.nix
+> @@ -133,6 +145,12 @@ stdenv.mkDerivation rec {
+>      patchShebangs data/hwdb/generate_hwdb.py
+>    '';
+>  
+> +  nativeInstallCheckInputs = [
+> +    versionCheckHook
+> +  ];
+> +  versionCheckProgram = "${builtins.placeholder "out"}/bin/${meta.mainProgram}";
 
-Good PR number
-
-Reviewed-by: RaghavSood <RaghavSood@users.noreply.github.com>
+Oh I see, good to know :)

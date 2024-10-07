@@ -1,15 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zed Editor package can't use language servers
-Date: Sat, 14 Sep 2024 17:00:18 +0000
-Message-ID: <309662.c2351061779@nixpkgs.nixlore.dev>
-In-Reply-To: <309662@nixpkgs.nixlore.dev>
-References: <309662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tetrio-desktop: run with --in-process-gpu flag
+Date: Mon, 07 Oct 2024 17:37:00 +0000
+Message-ID: <309975.c2397515614@nixpkgs.nixlore.dev>
+In-Reply-To: <309975@nixpkgs.nixlore.dev>
+References: <309975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309662#issuecomment-2351061779
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309975#issuecomment-2397515614
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yatesco just read the thread. I've posted a config that worked both before and after that PR if you have a flake.nix for your project that provides rust-analyzer. (essentially by running `nix develop` as part of the r-a command)
+Is this still required for the more recent versions of electron? I think probably worth merging if still is.

@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] OpenSSL-related fixes for staging-next (2024-10-02)
-Date: Mon, 07 Oct 2024 13:16:51 +0000
-Message-ID: <345998.c2396908956@nixpkgs.nixlore.dev>
-In-Reply-To: <345998@nixpkgs.nixlore.dev>
-References: <345998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hdf5: 1.14.4.3 -> 1.14.5
+Date: Mon, 07 Oct 2024 13:41:21 +0000
+Message-ID: <345946.c2396971043@nixpkgs.nixlore.dev>
+In-Reply-To: <345946@nixpkgs.nixlore.dev>
+References: <345946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345998#issuecomment-2396908956
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345946#issuecomment-2396971043
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/123456 → https://github.com/NixOS/nixpkgs/commit/f525eb302922e09ee40d99239c94bcc5ab568624 is 404, sadly.
+@doronbehar Let's leave the patch for the version detection in pdi in, but rewrite it to accept 3 and 4 digit version.

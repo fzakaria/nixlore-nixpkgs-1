@@ -1,58 +1,38 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "DrPyser" <DrPyser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xdg-user-dirs: make sure libiconv is linked
-Date: Mon, 07 Oct 2024 00:17:18 +0000
-Message-ID: <346970.patch.ff25858fa013@nixpkgs.nixlore.dev>
-In-Reply-To: <346970@nixpkgs.nixlore.dev>
-References: <346970@nixpkgs.nixlore.dev>
+Subject: sngrep package is missing SSL support despite including openssl dependency
+Date: Mon, 07 Oct 2024 00:19:09 +0000
+Message-ID: <346971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346970/commits/ff25858fa013538520a332d8b322931756e7abe5
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346971
+X-GitHub-Login: DrPyser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because the Darwin SDK automatically propagates libiconv, it is no
-longer linked automatically (because that would link libiconv to
-everything whether it wanted it or not).
+### Describe the bug
 
-xdg-user-dirs is failing to link not because it assumes libiconv comes
-with libc but because of a bug in its build system. The `configure`
-script detects how to link libiconv, but `Makefile.am` does not make use
-of that to link libiconv when it is needed.
+Despite including openssl dependencies in its expression, the sngrep package does not include the build flags required to include support for SSL connections sniffing.
+
+https://github.com/NixOS/nixpkgs/blob/c1bdc0da2357412ec8531271263fe3d86a723384/pkgs/applications/networking/sniffers/sngrep/default.nix#L28-L41
+
+The sngrep repo specifies to use the option `--with-openssl` when wanting to support SSL and building against openssl.
+https://github.com/irontec/sngrep/blob/6ee2c9ca551508d620d9bf1d02bcff231da00455/README#L43
+
+### Steps To Reproduce
+
+1. Build/install the nix package: `nix profile install nixpkgs#sngrep`
+2. try and use SSL support, e.g. `sudo sngrep -k /tmp/ssl.key`
+3. See error message from sngrep:
+```
+sngrep is not compiled with SSL support.
+```
+### Expected behavior
+sngrep package is built with SSL support by default(or an alternative version with SSL support is available).
+
+### Notify maintainers
+
+@JorisE
+
 ---
- pkgs/by-name/xd/xdg-user-dirs/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/xd/xdg-user-dirs/package.nix b/pkgs/by-name/xd/xdg-user-dirs/package.nix
-index 98d95290ca1e..f86da5735896 100644
---- a/pkgs/by-name/xd/xdg-user-dirs/package.nix
-+++ b/pkgs/by-name/xd/xdg-user-dirs/package.nix
-@@ -1,11 +1,11 @@
- {
-   lib,
-   stdenv,
-+  autoreconfHook,
-   fetchurl,
-   libxslt,
-   docbook_xsl,
-   gettext,
--  libiconv,
-   makeWrapper,
- }:
- 
-@@ -18,9 +18,13 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-7G8G10lc26N6cyA5+bXhV4vLKWV2/eDaQO2y9SIg3zw=";
-   };
- 
--  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
-+  postPatch = ''
-+    substituteInPlace Makefile.am \
-+      --replace-fail 'libraries = $(LIBINTL)' 'libraries = $(LIBICONV) $(LIBINTL)'
-+  '';
- 
-   nativeBuildInputs = [
-+    autoreconfHook
-     makeWrapper
-     libxslt
-     docbook_xsl
+GitHub: https://github.com/NixOS/nixpkgs/issues/346971

@@ -1,21 +1,15 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-ethereum: 1.14.9 -> 1.14.11
-Date: Mon, 07 Oct 2024 09:52:13 +0000
-Message-ID: <346969.c2396452400@nixpkgs.nixlore.dev>
-In-Reply-To: <346969@nixpkgs.nixlore.dev>
-References: <346969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: 0.3.30 -> 0.3.32
+Date: Mon, 07 Oct 2024 09:59:43 +0000
+Message-ID: <347030.c2396469303@nixpkgs.nixlore.dev>
+In-Reply-To: <347030@nixpkgs.nixlore.dev>
+References: <347030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346969#issuecomment-2396452400
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347030#issuecomment-2396469303
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 346969` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- go-ethereum
-- go-ethereum.clef
-- go-ethereum.geth
+@ofborg build open-webui

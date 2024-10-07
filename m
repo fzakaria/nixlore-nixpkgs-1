@@ -1,17 +1,15 @@
-From: "melvyn2" <melvyn2@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] slskd: disable flaky test
-Date: Mon, 07 Oct 2024 12:34:23 +0000
-Message-ID: <347000.r2351820061@nixpkgs.nixlore.dev>
-In-Reply-To: <347000@nixpkgs.nixlore.dev>
-References: <347000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.rns: 0.8.1 -> 0.8.2, python312Packages.nomadnet: 0.5.3 -> 0.5.4
+Date: Mon, 07 Oct 2024 12:40:03 +0000
+Message-ID: <347040.merged.1728304803@nixpkgs.nixlore.dev>
+In-Reply-To: <347040@nixpkgs.nixlore.dev>
+References: <347040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347000#pullrequestreview-2351820061
-X-GitHub-Login: melvyn2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347040
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: melvyn2 <melvyn2@users.noreply.github.com>
+Merged into master as 64d2440cb3c90657d16ad2945810822c1f7ba770.

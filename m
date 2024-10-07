@@ -1,15 +1,15 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] [nixos-24.05] tailscale: 1.66.4 -> 1.74.1
-Date: Mon, 07 Oct 2024 12:06:06 +0000
-Message-ID: <346724.c2396743664@nixpkgs.nixlore.dev>
-In-Reply-To: <346724@nixpkgs.nixlore.dev>
-References: <346724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcaca: fix build on Darwin
+Date: Mon, 07 Oct 2024 12:09:02 +0000
+Message-ID: <347014.c2396750232@nixpkgs.nixlore.dev>
+In-Reply-To: <347014@nixpkgs.nixlore.dev>
+References: <347014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346724#issuecomment-2396743664
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347014#issuecomment-2396750232
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should we also mention that we are bring go1.23 to 24.05 ?
+Off-topic: which tool are you using that generates this name `push-mnntwmkpwqvw` on the fork?

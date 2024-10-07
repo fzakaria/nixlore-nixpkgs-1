@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_webkitgtk:_2.46.0_=E2=86=92_2.46.1?=
-Date: Mon, 07 Oct 2024 03:06:33 +0000
-Message-ID: <345887.merged.1728270393@nixpkgs.nixlore.dev>
-In-Reply-To: <345887@nixpkgs.nixlore.dev>
-References: <345887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gg-jj: init at 0.20.0
+Date: Mon, 07 Oct 2024 03:17:09 +0000
+Message-ID: <345905.c2395812484@nixpkgs.nixlore.dev>
+In-Reply-To: <345905@nixpkgs.nixlore.dev>
+References: <345905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345887
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345905#issuecomment-2395812484
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f2b9d882f942699c93988a8607f65ac290f13c8.
+@Bot-wxt1221 can you please confirm that you tested this and that it was working?

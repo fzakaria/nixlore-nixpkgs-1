@@ -1,30 +1,31 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] ipscan: mark as broken (doesn't really launch)
-Date: Mon, 07 Oct 2024 06:45:48 +0000
-Message-ID: <347022.patch.271e05bbfb2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] vuze: mark as broken
+Date: Mon, 07 Oct 2024 06:45:49 +0000
+Message-ID: <347022.patch.c582a1e5e650@nixpkgs.nixlore.dev>
 In-Reply-To: <347022@nixpkgs.nixlore.dev>
 References: <347022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347022/commits/271e05bbfb2f3d08e548f4d5efc24a76ff705807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347022/commits/c582a1e5e650173bc3abb7b19e6af90c61cbb578
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/ipscan/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/applications/networking/p2p/vuze/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/tools/security/ipscan/default.nix b/pkgs/tools/security/ipscan/default.nix
-index f61944fe63ea..149cd322219b 100644
---- a/pkgs/tools/security/ipscan/default.nix
-+++ b/pkgs/tools/security/ipscan/default.nix
-@@ -51,5 +51,7 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl2Only;
-     platforms = [ "x86_64-linux" ];
-     maintainers = with maintainers; [ kylesferrazza totoroot ];
-+    # Very similar issue to hdfview, see: https://github.com/NixOS/nixpkgs/issues/340048
+diff --git a/pkgs/applications/networking/p2p/vuze/default.nix b/pkgs/applications/networking/p2p/vuze/default.nix
+index e24601757685..0d3ee40236b5 100644
+--- a/pkgs/applications/networking/p2p/vuze/default.nix
++++ b/pkgs/applications/networking/p2p/vuze/default.nix
+@@ -26,5 +26,8 @@ stdenv.mkDerivation rec {
+     license = licenses.unfree;
+     platforms = platforms.all;
+     maintainers = [ ];
++    # Doesn't launch, gives java related incompatibilities errors. Probably
++    # related to swt. Same error happens with swt_jdk8
 +    broken = true;
    };
  }

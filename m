@@ -1,15 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.mtcnn: init at 0.1.1; python3Packages.retinaface: init at 0.0.17; python3Packages.deepface: init at 0.0.92
-Date: Mon, 07 Oct 2024 11:09:32 +0000
-Message-ID: <347052.r2351621816@nixpkgs.nixlore.dev>
-In-Reply-To: <347052@nixpkgs.nixlore.dev>
-References: <347052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dillo-plus: init at 3.3.0, dillong: drop
+Date: Mon, 07 Oct 2024 11:12:35 +0000
+Message-ID: <347054.rc1790015580@nixpkgs.nixlore.dev>
+In-Reply-To: <347054.patch.b4ac8a595e12@nixpkgs.nixlore.dev>
+References: <347054@nixpkgs.nixlore.dev> <347054.patch.b4ac8a595e12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347052#pullrequestreview-2351621816
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347054#discussion_r1790015580
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please run ``, nixfmt 'pkgs/development/python-modules/mtcnn/default.nix'``
+> diff --git a/pkgs/by-name/di/dillo-plus/package.nix b/pkgs/by-name/di/dillo-plus/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +    xorg.libXdmcp
+> +  ];
+> +
+> +  strictDeps = true;
+> +
+> +  makeFlags = [
+> +    "PREFIX=$(out)"
+> +    "DOWNLOADER_TOOL=${wget}/bin/wget"
+
+```suggestion
+    "DOWNLOADER_TOOL=${lib.getExe wget}"
+```

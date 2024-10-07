@@ -1,138 +1,143 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] yodl: refactor
-Date: Mon, 07 Oct 2024 15:16:50 +0000
-Message-ID: <347109.patch.4751325991df@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] flexcpp: migrate to by-name
+Date: Mon, 07 Oct 2024 15:16:51 +0000
+Message-ID: <347109.patch.a45e9b8ceb11@nixpkgs.nixlore.dev>
 In-Reply-To: <347109@nixpkgs.nixlore.dev>
 References: <347109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347109/commits/4751325991dfdd9691f3fa418772854fc6e26e74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347109/commits/a45e9b8ceb1160c64ee10f70862b4179a0abc0b8
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- nixfmt-rfc-style
-- finalAttrs
-- strictDeps
-- hammer
-- no nested with
-- more meta attrs
 ---
- pkgs/by-name/yo/yodl/package.nix | 83 ++++++++++++++++++++++----------
- 1 file changed, 57 insertions(+), 26 deletions(-)
+ pkgs/by-name/fl/flexcpp/package.nix           | 48 +++++++++++++++++++
+ .../tools/parsing/flexc++/default.nix         | 48 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 48 insertions(+), 50 deletions(-)
+ create mode 100644 pkgs/by-name/fl/flexcpp/package.nix
+ delete mode 100644 pkgs/development/tools/parsing/flexc++/default.nix
 
-diff --git a/pkgs/by-name/yo/yodl/package.nix b/pkgs/by-name/yo/yodl/package.nix
-index d8e5bd26b39d..57ce8ae6890e 100644
---- a/pkgs/by-name/yo/yodl/package.nix
-+++ b/pkgs/by-name/yo/yodl/package.nix
-@@ -1,52 +1,83 @@
--{ lib, stdenv, fetchFromGitLab, perl, icmake, util-linux }:
-+{
-+  lib,
-+  fetchFromGitLab,
-+  icmake,
-+  perl,
-+  stdenv,
-+  util-linux,
-+}:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "yodl";
-   version = "4.03.03";
- 
--  nativeBuildInputs = [ icmake ];
--
--  buildInputs = [ perl ];
--
-   src = fetchFromGitLab {
--    hash = "sha256-MeD/jjhwoiWTb/G8pHrnEEX22h+entPr9MhJ6WHO3DM=";
--    rev = version;
--    repo = "yodl";
-     owner = "fbb-git";
-+    repo = "yodl";
-+    rev = finalAttrs.version;
-+    hash = "sha256-MeD/jjhwoiWTb/G8pHrnEEX22h+entPr9MhJ6WHO3DM=";
-   };
- 
--  setSourceRoot = ''
--    sourceRoot=$(echo */yodl)
--  '';
-+  nativeBuildInputs = [
-+    icmake
-+    perl
-+  ];
- 
--  preConfigure = ''
--    patchShebangs ./build
--    patchShebangs scripts/
--    substituteInPlace INSTALL.im --replace /usr $out
--    substituteInPlace macros/rawmacros/startdoc.pl --replace /usr/bin/perl ${perl}/bin/perl
--    substituteInPlace scripts/yodl2whatever.in --replace getopt ${util-linux}/bin/getopt
--  '';
-+  sourceRoot = "${finalAttrs.src.name}/yodl";
- 
-   # Set TERM because icmbuild calls tput.
--  TERM = "xterm";
-+  env.TERM = "xterm";
+diff --git a/pkgs/by-name/fl/flexcpp/package.nix b/pkgs/by-name/fl/flexcpp/package.nix
+new file mode 100644
+index 000000000000..1a56818b4d65
+--- /dev/null
++++ b/pkgs/by-name/fl/flexcpp/package.nix
+@@ -0,0 +1,48 @@
++{ lib, stdenv, fetchFromGitHub, bobcat, icmake, yodl }:
 +
-+  strictDeps = true;
++stdenv.mkDerivation rec {
++  pname = "flexc++";
++  version = "2.05.00";
++
++  src = fetchFromGitHub {
++    sha256 = "0s25d9jsfsqvm34rwf48cxwz23aq1zja3cqlzfz3z33p29wwazwz";
++    rev = version;
++    repo = "flexcpp";
++    owner = "fbb-git";
++  };
++
++  setSourceRoot = ''
++    sourceRoot=$(echo */flexc++)
++  '';
++
++  buildInputs = [ bobcat ];
++  nativeBuildInputs = [ icmake yodl ];
 +
 +  postPatch = ''
-+    patchShebangs ./build ./scripts/
-+    substituteInPlace INSTALL.im \
-+      --replace "/usr" "$out"
-+    substituteInPlace macros/rawmacros/startdoc.pl \
-+      --replace "/usr/bin/perl" "${lib.getExe perl}"
-+    substituteInPlace scripts/yodl2whatever.in \
-+      --replace "getopt" "${lib.getExe' util-linux "getopt"}"
++    substituteInPlace INSTALL.im --replace /usr $out
++    patchShebangs .
 +  '';
- 
-   buildPhase = ''
-+    runHook preBuild
 +
-     ./build programs
-     ./build macros
-     ./build man
++  buildPhase = ''
++    ./build man
++    ./build manual
++    ./build program
++  '';
 +
-+    runHook postBuild
-   '';
- 
-   installPhase = ''
-+    runHook preInstall
++  installPhase = ''
++    ./build install x
++  '';
 +
-     ./build install programs
-     ./build install macros
-     ./build install man
-+
-+    runHook postInstall
-   '';
- 
--  meta = with lib; {
--    description = "Package that implements a pre-document language and tools to process it";
-+  meta = {
-     homepage = "https://fbb-git.gitlab.io/yodl/";
--    license = licenses.gpl3;
--    maintainers = with maintainers; [ pSub ];
--    platforms = platforms.linux;
-+    description = "Pre-document language and tools to process it";
++  meta = with lib; {
++    description = "C++ tool for generating lexical scanners";
++    mainProgram = "flexc++";
 +    longDescription = ''
-+      Yodl implements a pre-document language and tools to process it. The idea
-+      behind Yodl is that you write up a document in a pre-language, then use
-+      the tools (e.g. yodl2html(1)) to convert it to some final document
-+      language. Current converters are for HTML, man, LaTeX, text and a (very)
-+      experimental xml converter. Main document types are "article", "report",
-+      "book" "manpage" and "letter". The Yodl document language was designed to
-+      be easy to use as well as extensible.
++      Flexc++ was designed after `flex'. Flexc++ offers a cleaner class design
++      and requires simpler specification files than offered by flex's C++
++      option.
 +    '';
-+    license = lib.licenses.agpl3Plus;
-+    mainProgram = "yodl";
-+    maintainers = with lib.maintainers; [
-+      pSub
-+      AndersonTorres
-+    ];
-+    platforms = lib.platforms.all;
-   };
++    homepage = "https://fbb-git.github.io/flexcpp/";
++    license = licenses.gpl3;
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/development/tools/parsing/flexc++/default.nix b/pkgs/development/tools/parsing/flexc++/default.nix
+deleted file mode 100644
+index 1a56818b4d65..000000000000
+--- a/pkgs/development/tools/parsing/flexc++/default.nix
++++ /dev/null
+@@ -1,48 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, bobcat, icmake, yodl }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "flexc++";
+-  version = "2.05.00";
+-
+-  src = fetchFromGitHub {
+-    sha256 = "0s25d9jsfsqvm34rwf48cxwz23aq1zja3cqlzfz3z33p29wwazwz";
+-    rev = version;
+-    repo = "flexcpp";
+-    owner = "fbb-git";
+-  };
+-
+-  setSourceRoot = ''
+-    sourceRoot=$(echo */flexc++)
+-  '';
+-
+-  buildInputs = [ bobcat ];
+-  nativeBuildInputs = [ icmake yodl ];
+-
+-  postPatch = ''
+-    substituteInPlace INSTALL.im --replace /usr $out
+-    patchShebangs .
+-  '';
+-
+-  buildPhase = ''
+-    ./build man
+-    ./build manual
+-    ./build program
+-  '';
+-
+-  installPhase = ''
+-    ./build install x
+-  '';
+-
+-  meta = with lib; {
+-    description = "C++ tool for generating lexical scanners";
+-    mainProgram = "flexc++";
+-    longDescription = ''
+-      Flexc++ was designed after `flex'. Flexc++ offers a cleaner class design
+-      and requires simpler specification files than offered by flex's C++
+-      option.
+-    '';
+-    homepage = "https://fbb-git.github.io/flexcpp/";
+-    license = licenses.gpl3;
+-    platforms = platforms.linux;
+-  };
 -}
-+})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 77f98434ac77..9e3544a864e6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17656,8 +17656,6 @@ with pkgs;
+ 
+   flexibee = callPackage ../applications/office/flexibee { };
+ 
+-  flexcpp = callPackage ../development/tools/parsing/flexc++ { };
+-
+   geis = callPackage ../development/libraries/geis { };
+ 
+   gi-docgen = callPackage ../development/tools/documentation/gi-docgen { };

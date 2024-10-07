@@ -1,12 +1,12 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Alternate more flexible code owners mechanism, soon to avoid mass pings
-Date: Mon, 07 Oct 2024 16:20:48 +0000
-Message-ID: <336261.rc1790529717@nixpkgs.nixlore.dev>
+Date: Mon, 07 Oct 2024 16:22:31 +0000
+Message-ID: <336261.rc1790532100@nixpkgs.nixlore.dev>
 In-Reply-To: <336261.patch.369cfa02da5b@nixpkgs.nixlore.dev>
 References: <336261@nixpkgs.nixlore.dev> <336261.patch.369cfa02da5b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336261#discussion_r1790529717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336261#discussion_r1790532100
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/ci/request-reviews/verify-base-branch.sh b/ci/request-reviews/verify-base-branch.sh
 > @@ -0,0 +1,97 @@
 > [...]
-> +cat <"$tmp/pr-commits" >&2
-> +
-> +for testBranch in "${devBranches[@]}"; do
-> +
-> +    if [[ -z "$(git -C "$localRepo" rev-list -1 --since="1 month ago" "$testBranch")" ]]; then
-> +        log "Not checking $testBranch, was inactive for the last month"
-> +        continue
-> +    fi
+> +        echo "The PR's base branch is set to $baseBranch, but $extraCommits commits from the $testBranch branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:"
+> +        echo "- If the changes should go to the $testBranch branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to $testBranch"
+> +        echo "- If the changes should go to the $baseBranch branch, rebase your PR onto the merge base with the $testBranch branch:"
+> +        echo "  \`\`\`"
+> +        echo "  git rebase --onto $prMergeBase $testMergeBase"
+> +        echo "  git push --force-with-lease"
+> +        echo "  \`\`\`"
+> +        log -e "\e[m"
 
-Nice performance optimization!
+I do wish this were a comment on the PR, in addition to the failing action.

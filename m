@@ -1,27 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim: make the derivation more composable
-Date: Sun, 06 Oct 2024 23:07:18 +0000
-Message-ID: <344541.rc1789290553@nixpkgs.nixlore.dev>
-In-Reply-To: <344541.rc1788502235@nixpkgs.nixlore.dev>
-References: <344541@nixpkgs.nixlore.dev> <344541.rc1788502235@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_vimPlugins.cord-nvim_2024-07-19_=E2=86=92_2?= =?utf-8?q?025-09-25?=
+Date: Mon, 07 Oct 2024 02:26:57 +0000
+Message-ID: <344406.c2395765802@nixpkgs.nixlore.dev>
+In-Reply-To: <344406@nixpkgs.nixlore.dev>
+References: <344406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344541#discussion_r1789290553
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344406#issuecomment-2395765802
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/utils.nix b/pkgs/applications/editors/neovim/utils.nix
-> @@ -13,46 +13,11 @@
-> [...]
-> -  makeNeovimConfig =
-> -    { withPython3 ? true
-> -    /* the function you would have passed to python3.withPackages */
-> -    , extraPython3Packages ? (_: [ ])
-> -    , withNodeJs ? false
-> -    , withRuby ? true
-> -    /* the function you would have passed to lua.withPackages */
-> -    , extraLuaPackages ? (_: [ ])
-
-Cool, kicking off another build there
+PR: https://github.com/NixOS/nixpkgs/pull/344478 Merged.

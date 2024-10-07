@@ -1,15 +1,38 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant: 2024.10.0 -> 2024.10.1
-Date: Mon, 07 Oct 2024 18:39:40 +0000
-Message-ID: <346739.merged.1728326380@nixpkgs.nixlore.dev>
-In-Reply-To: <346739@nixpkgs.nixlore.dev>
-References: <346739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langgraph* 20241006 update
+Date: Mon, 07 Oct 2024 18:40:10 +0000
+Message-ID: <346948.c2397628782@nixpkgs.nixlore.dev>
+In-Reply-To: <346948@nixpkgs.nixlore.dev>
+References: <346948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346739
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346948#issuecomment-2397628782
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48bb1e89d6fecff0b857e4bd052607f5d0385a56.
+Result of `nixpkgs-review pr 346948` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  20 packages built:
+
+- python311Packages.langgraph
+- python311Packages.langgraph-checkpoint
+- python311Packages.langgraph-checkpoint-postgres
+- python311Packages.langgraph-checkpoint-postgres.dist
+- python311Packages.langgraph-checkpoint-sqlite
+- python311Packages.langgraph-checkpoint-sqlite.dist
+- python311Packages.langgraph-checkpoint.dist
+- python311Packages.langgraph-sdk
+- python311Packages.langgraph-sdk.dist
+- python311Packages.langgraph.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint
+- python312Packages.langgraph-checkpoint-postgres
+- python312Packages.langgraph-checkpoint-postgres.dist
+- python312Packages.langgraph-checkpoint-sqlite
+- python312Packages.langgraph-checkpoint-sqlite.dist
+- python312Packages.langgraph-checkpoint.dist
+- python312Packages.langgraph-sdk
+- python312Packages.langgraph-sdk.dist
+- python312Packages.langgraph.dist

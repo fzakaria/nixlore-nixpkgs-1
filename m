@@ -1,50 +1,68 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] typstyle: 0.11.34 -> 0.11.35
-Date: Mon, 07 Oct 2024 08:06:44 +0000
-Message-ID: <347042@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] typstyle: 0.11.34 -> 0.11.35
+Date: Mon, 07 Oct 2024 08:06:45 +0000
+Message-ID: <347042.patch.ae1a87b72df9@nixpkgs.nixlore.dev>
+In-Reply-To: <347042@nixpkgs.nixlore.dev>
+References: <347042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347042/commits/ae1a87b72df9d15c4c5daaa164b9db06a46f3157
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/Enter-tainer/typstyle/compare/refs/tags/v0.11.34...v0.11.35
 
-- **typstyle: 0.11.34 -> 0.11.35**
-- **typstyle: format**
-
-cc @drupol
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/Enter-tainer/typstyle/blob/refs/tags/v0.11.35/CHANGELOG.md
 ---
+ pkgs/by-name/ty/typstyle/package.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347042
-base-commit: 7104ba372b84f854c2fcef8573492d712ceecf26
+diff --git a/pkgs/by-name/ty/typstyle/package.nix b/pkgs/by-name/ty/typstyle/package.nix
+index 3749424844e2..8afec5dd7e9b 100644
+--- a/pkgs/by-name/ty/typstyle/package.nix
++++ b/pkgs/by-name/ty/typstyle/package.nix
+@@ -7,22 +7,21 @@
+ , stdenv
+ , darwin
+ , nix-update-script
+-, testers
+-, typstyle
++, versionCheckHook
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "typstyle";
+-  version = "0.11.34";
++  version = "0.11.35";
+ 
+   src = fetchFromGitHub {
+     owner = "Enter-tainer";
+     repo = "typstyle";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-6z2jzs5PxsEsCPSm9+sZnBdzh0edLMylaLBvSSPoPNo=";
++    hash = "sha256-mPppnbgTXJ4ALIHrI0q9UpwGPDoTGitw5KRY8eA/vJg=";
+   };
+ 
+-  cargoHash = "sha256-MaqsAQvh30nDzoxgnFKu7+wvRZ7WvwLgKYM3Fru8qfg=";
++  cargoHash = "sha256-30xinYXS+OGYE1H0Eutwpjgn3OfFtjTUJInDHvn6/E0=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -43,9 +42,14 @@ rustPlatform.buildRustPackage rec {
+     "--skip=e2e"
+   ];
+ 
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgramArg = [ "--version" ];
++  doInstallCheck = true;
++
+   passthru = {
+     updateScript = nix-update-script { };
+-    tests.version = testers.testVersion { package = typstyle; };
+   };
+ 
+   meta = {

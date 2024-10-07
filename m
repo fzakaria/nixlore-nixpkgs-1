@@ -1,43 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.rns: 0.8.1 -> 0.8.2
-Date: Mon, 07 Oct 2024 07:44:53 +0000
-Message-ID: <347040.patch.89a5502c31e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.nomadnet: 0.5.3 -> 0.5.4
+Date: Mon, 07 Oct 2024 07:44:54 +0000
+Message-ID: <347040.patch.ee2208eefa03@nixpkgs.nixlore.dev>
 In-Reply-To: <347040@nixpkgs.nixlore.dev>
 References: <347040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347040/commits/89a5502c31e15530f8e7a20e1f6694e0ca0864d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347040/commits/ee2208eefa037d0b3d98f8fbdfd5b43b372220ee
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/markqvist/Reticulum/compare/refs/tags/0.8.1...0.8.2
-
-Changelog: https://github.com/markqvist/Reticulum/releases/tag/0.8.2
+Changelog: https://github.com/markqvist/NomadNet/releases/tag/0.5.4
 ---
- pkgs/development/python-modules/rns/default.nix | 4 ++--
+ pkgs/development/python-modules/nomadnet/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rns/default.nix b/pkgs/development/python-modules/rns/default.nix
-index 32c195d8bc15..05c294115c14 100644
---- a/pkgs/development/python-modules/rns/default.nix
-+++ b/pkgs/development/python-modules/rns/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/nomadnet/default.nix b/pkgs/development/python-modules/nomadnet/default.nix
+index 34dd91898287..1e0472fb7802 100644
+--- a/pkgs/development/python-modules/nomadnet/default.nix
++++ b/pkgs/development/python-modules/nomadnet/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "rns";
--  version = "0.8.1";
-+  version = "0.8.2";
+   pname = "nomadnet";
+-  version = "0.5.3";
++  version = "0.5.4";
    pyproject = true;
  
    disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
      owner = "markqvist";
-     repo = "Reticulum";
+     repo = "NomadNet";
      rev = "refs/tags/${version}";
--    hash = "sha256-S0IqMlNoOMzA+Dei1D111Jcj41jYNzzUjpTxUWlN3s0=";
-+    hash = "sha256-H3n3TywMkyefX5X6QhjX73dy9xCnLRjJh0cmx8HSdVU=";
+-    hash = "sha256-7LzReT1iuCbZYNJWjDriMaCljLzpyKWfCX6HjTt18ls=";
++    hash = "sha256-4dHxwTHDe8aE/FFtf9jhOO1Wf3uU7KjBa/ngj8o5iMY=";
    };
  
-   patches = [
+   build-system = [ setuptools ];

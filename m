@@ -1,15 +1,16 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] schismtracker: 20240328 -> 20240809
-Date: Mon, 07 Oct 2024 15:02:27 +0000
-Message-ID: <339201.merged.1728313347@nixpkgs.nixlore.dev>
-In-Reply-To: <339201@nixpkgs.nixlore.dev>
-References: <339201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sshfs: 2024.4.1 -> 2024.6.0
+Date: Mon, 07 Oct 2024 21:04:56 +0000
+Message-ID: <339316.c2397893762@nixpkgs.nixlore.dev>
+In-Reply-To: <339316@nixpkgs.nixlore.dev>
+References: <339316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339201
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339316#issuecomment-2397893762
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1f6fe23ac7fc96dbdbbe9d92b0b455fe142c49a.
+Whoops, `pyopenssl` has a similar problem as well (tested all optional attributes now):
+- https://github.com/NixOS/nixpkgs/pull/347172

@@ -1,15 +1,23 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "PowerUser64" <PowerUser64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wpa_supplicant secretsFile changes wrt special characters
-Date: Sun, 06 Oct 2024 17:15:21 +0000
-Message-ID: <342140.closed.1728234921@nixpkgs.nixlore.dev>
-In-Reply-To: <342140@nixpkgs.nixlore.dev>
-References: <342140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.resession-nvim: init at 2024-08-16
+Date: Mon, 07 Oct 2024 05:24:32 +0000
+Message-ID: <342170.rc1789518924@nixpkgs.nixlore.dev>
+In-Reply-To: <342170.rc1788965518@nixpkgs.nixlore.dev>
+References: <342170@nixpkgs.nixlore.dev> <342170.rc1788965518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342140
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342170#discussion_r1789518924
+X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+> @@ -17745,6 +17745,18 @@ final: prev:
+>      meta.homepage = "https://github.com/samodostal/image.nvim/";
+>    };
+>  
+> +  resession-nvim = buildVimPlugin {
+> +    pname = "resession-nvim";
+
+Hmm, I thought these were supposed to have hyphens instead of dots?

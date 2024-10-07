@@ -1,15 +1,31 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [24.05] electron: init at 32.1.2, 30.4.0 -> 30.5.1, 31.4.0 -> 31.6.0, electron-chromedriver_32: init at 32.1.1, bitwarden-desktop: 2024.8.2 -> 2024.9.0
-Date: Mon, 07 Oct 2024 12:49:12 +0000
-Message-ID: <344854.merged.1728305352@nixpkgs.nixlore.dev>
-In-Reply-To: <344854@nixpkgs.nixlore.dev>
-References: <344854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mkdocs-git-committers-plugin-2: init at 2.4.1
+Date: Mon, 07 Oct 2024 13:12:19 +0000
+Message-ID: <344615.rc1790201215@nixpkgs.nixlore.dev>
+In-Reply-To: <344615.patch.c61fc34b47d7@nixpkgs.nixlore.dev>
+References: <344615@nixpkgs.nixlore.dev> <344615.patch.c61fc34b47d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344854
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344615#discussion_r1790201215
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 4a94f9da496d522997713da0571b804e3db99078.
+> diff --git a/pkgs/development/python-modules/mkdocs-git-committers-plugin-2/default.nix b/pkgs/development/python-modules/mkdocs-git-committers-plugin-2/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  mkdocs,
+> +  requests,
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "mkdocs-git-committers-plugin-2";
+> +  version = "2.4.1";
+> +  format = "setuptools";
+
+```suggestion
+  pyproject = true;
+```
+and please set `build-system` to avoid the legacy build.
+see https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#buildpythonpackage-parameters-buildpythonpackage-parameters

@@ -1,36 +1,17 @@
-From: "Panadestein" <Panadestein@users.noreply.github.com>
+From: "alexbakker" <alexbakker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_CBQN_0.7.0_=E2=86=92_0.8.0?=
-Date: Mon, 07 Oct 2024 06:51:57 +0000
-Message-ID: <347025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/libvirtd: add startDelay and shutdownTimeout option
+Date: Mon, 07 Oct 2024 06:54:37 +0000
+Message-ID: <347023.r2351027862@nixpkgs.nixlore.dev>
+In-Reply-To: <347023@nixpkgs.nixlore.dev>
+References: <347023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347025
-X-GitHub-Login: Panadestein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347023#pullrequestreview-2351027862
+X-GitHub-Login: alexbakker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: cbqn, cbqn-replxx
-- Latest released version: 0.8.0
+Approved.
 
-- Current version on the unstable channel: 0.7.0
-- Current version on the stable/release channel: 0.5.0
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-@AndersonTorres @sternenseemann @Synthetica9 @shnarazk @Detegr
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/347025
+Reviewed-by: alexbakker <alexbakker@users.noreply.github.com>

@@ -1,15 +1,28 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "zimeg" <zimeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] katawa-shoujo-re-engineered: 1.4.7 -> 1.4.8
-Date: Mon, 07 Oct 2024 14:59:37 +0000
-Message-ID: <347065.merged.1728313177@nixpkgs.nixlore.dev>
-In-Reply-To: <347065@nixpkgs.nixlore.dev>
-References: <347065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kamp: init at 0.2.1
+Date: Mon, 07 Oct 2024 14:59:41 +0000
+Message-ID: <347089.rc1790394691@nixpkgs.nixlore.dev>
+In-Reply-To: <347089.r2352214229@nixpkgs.nixlore.dev>
+References: <347089@nixpkgs.nixlore.dev> <347089.r2352214229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347065
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347089#discussion_r1790394691
+X-GitHub-Login: zimeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0c62d6b550f552da772c0a2bc587cd05c4ae22e.
+> diff --git a/pkgs/tools/misc/kamp/package.nix b/pkgs/tools/misc/kamp/package.nix
+> @@ -0,0 +1,39 @@
+> +{
+> +  lib,
+> +  rustPlatform,
+> +  fetchFromGitHub,
+> +  replaceVars,
+> +  perl,
+> +  stdenv,
+
+```suggestion
+```
+
+Remove unused inputs when possible

@@ -1,17 +1,17 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sparrow: 1.9.1 -> 2.0.0
-Date: Sun, 06 Oct 2024 15:13:04 +0000
-Message-ID: <343413.c2395474546@nixpkgs.nixlore.dev>
-In-Reply-To: <343413@nixpkgs.nixlore.dev>
-References: <343413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2024-09-21
+Date: Mon, 07 Oct 2024 08:46:43 +0000
+Message-ID: <343421.c2396300586@nixpkgs.nixlore.dev>
+In-Reply-To: <343421@nixpkgs.nixlore.dev>
+References: <343421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343413#issuecomment-2395474546
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343421#issuecomment-2396300586
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested it. It's working just fine.
-
-Thank you.
+- [x] `python3Packages.mlflow` didn't survive update of the default protobuf
+  maintainer: @tbenst
+  https://hydra.nixos.org/build/274530357/nixlog/1/tail

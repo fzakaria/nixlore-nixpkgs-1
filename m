@@ -1,54 +1,40 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "shyuen" <shyuen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aaaaxy: 1.5.202 -> 1.5.208
-Date: Mon, 07 Oct 2024 19:09:19 +0000
-Message-ID: <347152.patch.a9e8b838c813@nixpkgs.nixlore.dev>
-In-Reply-To: <347152@nixpkgs.nixlore.dev>
-References: <347152@nixpkgs.nixlore.dev>
+Subject: Build failure: liquibase
+Date: Mon, 07 Oct 2024 19:09:29 +0000
+Message-ID: <347153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347152/commits/a9e8b838c81380c06616ffe2ff2d2b2cc5b7fb61
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347153
+X-GitHub-Login: shyuen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/divVerent/aaaaxy/releases/tag/v1.5.208
----
- pkgs/by-name/aa/aaaaxy/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/by-name/aa/aaaaxy/package.nix b/pkgs/by-name/aa/aaaaxy/package.nix
-index 4f832429ff6f..67f8ef1a71de 100644
---- a/pkgs/by-name/aa/aaaaxy/package.nix
-+++ b/pkgs/by-name/aa/aaaaxy/package.nix
-@@ -20,17 +20,17 @@
- 
- buildGoModule rec {
-   pname = "aaaaxy";
--  version = "1.5.202";
-+  version = "1.5.208";
- 
-   src = fetchFromGitHub {
-     owner = "divVerent";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-UR6rcdNXrDotakDhUW7EFYKpGEqGVmAPUUwrEG9Fiqs=";
-+    hash = "sha256-VfF8bQP7pFaTezOJpda4N9KbCHr5ST/wCvdNRiojio0=";
-     fetchSubmodules = true;
-   };
- 
--  vendorHash = "sha256-rNCzCSVENwoVTWOEcXBCWgVAwiBZtGsbyz3QBT+WUGw=";
-+  vendorHash = "sha256-PBwI3S8ZvmVD57/ICALe+HvgtbPQpJKNPfkWo+uUeSo=";
- 
-   buildInputs = [
-     alsa-lib
-@@ -71,6 +71,9 @@ buildGoModule rec {
-     # To work around this, use environment variables.
-     postBuild = ''
-       substituteInPlace 'vendor/github.com/hajimehoshi/ebiten/v2/internal/graphicsdriver/opengl/gl/procaddr_linbsd.go' \
-+        --replace-fail \
-+        'import (' \
-+        'import ("os"' \
-         --replace-fail \
-         '{"libGL.so", "libGL.so.2", "libGL.so.1", "libGL.so.0"}' \
-         '{os.Getenv("EBITENGINE_LIBGL")}' \
+Steps to reproduce the behavior:
+1. Use a NixOS Flake that refrences the unstable branch build with `liquibase` as one of the `environment.systemPackages`.
+2. Run a `nixos-rebuild switch`.
+3. Get an error regarding `/nix/store/5qax6r6kxi4spn5bc7qjpgglxb9kvhxp-liquibase-4.29.2.drv`, please see Build log below.
+
+### Build log
+```
+error: builder for '/nix/store/5qax6r6kxi4spn5bc7qjpgglxb9kvhxp-liquibase-4.29.2.drv' failed with exit code 1;
+       last 3 log lines:
+       > Running phase: unpackPhase
+       > unpacking source archive /nix/store/v12lcsjxsq3n4lgi8za3k9mqc8pak59b-liquibase-4.29.2.tar.gz
+       > unpacker produced multiple directories
+       For full logs, run 'nix log /nix/store/5qax6r6kxi4spn5bc7qjpgglxb9kvhxp-liquibase-4.29.2.drv'.
+error: 1 dependencies of derivation '/nix/store/0axj206cqqnd0kqd9qji9704yrrcc10c-system-path.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/kb8yfknl9krrnxs6ddg5bzwk48501kcj-nixos-system-nixos-24.11.20241004.bc947f5.drv' failed to build
+```
+### Additional context
+
+From what I can tell, there's no update to Liquibase since my system already has version `2.29.2` from an earlier `nixos-rebuild switch` that I ran last week.  I can confirm that removing `liquibase`  from `environment.systemPackages` allows me to update my system without errors.
+
+### Notify maintainers
+
+[John Soo](https://github.com/jsoo1) <[jsoo1@asu.edu](mailto:jsoo1@asu.edu)>
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/347153

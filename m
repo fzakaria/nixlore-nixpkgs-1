@@ -1,19 +1,15 @@
-From: "caronc" <caronc@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python312Packages.apprise
-Date: Mon, 07 Oct 2024 08:58:11 +0000
-Message-ID: <346894.c2396328049@nixpkgs.nixlore.dev>
-In-Reply-To: <346894@nixpkgs.nixlore.dev>
-References: <346894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] typstyle: 0.11.34 -> 0.11.35
+Date: Mon, 07 Oct 2024 09:02:41 +0000
+Message-ID: <347042.merged.1728291761@nixpkgs.nixlore.dev>
+In-Reply-To: <347042@nixpkgs.nixlore.dev>
+References: <347042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346894#issuecomment-2396328049
-X-GitHub-Login: caronc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347042
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm curious what makes your environment unique as none of these tests need to be disabled in Fedora, or Rocky Linux which I personal package for (and it works great; tests run fine).  I know it's been adapted into Ubuntu/Debian as well by others. The Git runner also scores a successful/complete test run using the last 5 versions of Python before each commit is merged to master.
-
-Are the tests ran in the Nixos environment running threaded/asynchronous instead of sequential? To achieve 99% code coverage with Apprise i need to dynamically reload modules and repair others pointing to the previously loaded one.
-
-Thoughts?
+Merged into master as c072d363f2fb3a25f65fa5f789752dc55ed9669f.

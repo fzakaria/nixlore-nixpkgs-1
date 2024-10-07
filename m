@@ -1,162 +1,74 @@
 From: "Jack Wilsdon" <jack@wilsdon.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.steam: init at 1.4.4
-Date: Mon, 07 Oct 2024 22:38:02 +0000
-Message-ID: <347186.patch.66c88b6bbeba@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] steamctl: init at 0.9.5
+Date: Mon, 07 Oct 2024 22:38:03 +0000
+Message-ID: <347186.patch.7f1ff0aa68ae@nixpkgs.nixlore.dev>
 In-Reply-To: <347186@nixpkgs.nixlore.dev>
 References: <347186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347186/commits/66c88b6bbeba4bde1ea292add74784ae9c326c95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347186/commits/7f1ff0aa68aef0e7aea1be8dd281061d66fbcac0
 X-GitHub-Login: jackwilsdon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/steam/default.nix          | 90 +++++++++++++++++++
- .../python-modules/steam/fix-vcr-tests.patch  | 25 ++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 117 insertions(+)
- create mode 100644 pkgs/development/python-modules/steam/default.nix
- create mode 100644 pkgs/development/python-modules/steam/fix-vcr-tests.patch
+ pkgs/by-name/st/steamctl/package.nix | 49 ++++++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 pkgs/by-name/st/steamctl/package.nix
 
-diff --git a/pkgs/development/python-modules/steam/default.nix b/pkgs/development/python-modules/steam/default.nix
+diff --git a/pkgs/by-name/st/steamctl/package.nix b/pkgs/by-name/st/steamctl/package.nix
 new file mode 100644
-index 000000000000..dee336f10440
+index 000000000000..e177a04103b6
 --- /dev/null
-+++ b/pkgs/development/python-modules/steam/default.nix
-@@ -0,0 +1,90 @@
++++ b/pkgs/by-name/st/steamctl/package.nix
+@@ -0,0 +1,49 @@
 +{
-+  buildPythonPackage,
-+  cachetools,
 +  fetchFromGitHub,
-+  fetchpatch,
-+  gevent,
-+  gevent-eventemitter,
 +  lib,
-+  mock,
-+  pkgs,
-+  protobuf,
-+  pycryptodomex,
-+  pytestCheckHook,
-+  requests,
-+  setuptools,
-+  six,
-+  stdenv,
-+  vcrpy,
-+  vdf,
++  python3,
 +}:
-+buildPythonPackage rec {
-+  pname = "steam";
-+  version = "1.4.4";
++python3.pkgs.buildPythonApplication rec {
++  pname = "steamctl";
++  version = "0.9.5";
 +
 +  src = fetchFromGitHub {
 +    owner = "ValvePython";
-+    repo = "steam";
++    repo = "steamctl";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-OY04GsX3KMPvpsQl8sUurzFyJu+JKpES8B0iD6Z5uyw=";
++    hash = "sha256-reNch5MP31MxyaeKUlANfizOXZXjtIDeSM1kptsWqkc=";
 +  };
 +
-+  patches = [
-+    # Fixes upstream bug.
-+    #
-+    # https://github.com/ValvePython/steam/pull/437
-+    (fetchpatch {
-+      url = "https://github.com/ValvePython/steam/commit/783f023236b2686afbcd2ad124051dc51c20aff0.patch";
-+      hash = "sha256-9p52Kjc1TWmFLMr7dMuU6n1MeVC8g0G6hYNgERbMoAM=";
-+    })
++  build-system = [ python3.pkgs.setuptools ];
 +
-+    # Fixes tests with latest vcrpy.
-+    ./fix-vcr-tests.patch
-+  ];
++  dependencies =
++    with python3.pkgs;
++    [
++      appdirs
++      argcomplete
++      arrow
++      beautifulsoup4
++      pyqrcode
++      steam
++      tqdm
++      vpk
++    ]
++    ++ steam.optional-dependencies.client;
 +
-+  postPatch = ''
-+    substituteInPlace Makefile \
-+      --replace-fail /bin/bash ${stdenv.shell} \
-+      --replace-fail protoc3 protoc
-+  '';
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    cachetools
-+    pycryptodomex
-+    requests
-+    six
-+    vdf
-+  ];
-+
-+  optional-dependencies.client = [
-+    gevent
-+    gevent-eventemitter
-+    protobuf
-+  ];
-+
-+  nativeBuildInputs = [ pkgs.protobuf ];
-+
-+  # Regenerate protobuf bindings to make compatible with current protobuf
-+  # version.
-+  preBuild = ''
-+    make pb_compile
-+  '';
-+
-+  nativeCheckInputs = [
-+    mock
-+    pytestCheckHook
-+    vcrpy
-+  ] ++ lib.flatten (builtins.attrValues optional-dependencies);
-+
-+  pythonImportsCheck = [ "steam" ];
++  pythonImportsCheck = [ "steamctl" ];
 +
 +  meta = {
-+    description = "Python package for interacting with Steam";
-+    homepage = "https://github.com/ValvePython/steam";
-+    changelog = "https://github.com/ValvePython/steam/blob/master/CHANGES.md";
++    description = "Take control of Steam from your terminal";
++    longDescription = ''
++      steamctl is an open-source CLI utility similar to steamcmd.
++
++      It provides access to a number of Steam features and data from the command line.
++
++      While it is possible to download apps and content from Steam, steamctl is not a game launcher.
++    '';
++    homepage = "https://github.com/ValvePython/steamctl";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ jackwilsdon ];
++    mainProgram = "steamctl";
 +  };
 +}
-diff --git a/pkgs/development/python-modules/steam/fix-vcr-tests.patch b/pkgs/development/python-modules/steam/fix-vcr-tests.patch
-new file mode 100644
-index 000000000000..aa7b86eefe3d
---- /dev/null
-+++ b/pkgs/development/python-modules/steam/fix-vcr-tests.patch
-@@ -0,0 +1,25 @@
-+diff --git a/tests/test_steamid.py b/tests/test_steamid.py
-+index 269a2cf..f4fba3a 100644
-+--- a/tests/test_steamid.py
-++++ b/tests/test_steamid.py
-+@@ -351,7 +351,7 @@ class steamid_functions(unittest.TestCase):
-+                               mode='once',
-+                               serializer='yaml',
-+                               filter_query_parameters=['nocache'],
-+-                              decode_compressed_response=False,
-++                              decode_compressed_response=True,
-+                               before_record_request=scrub_req,
-+                               before_record_response=scrub_resp,
-+                               ):
-+diff --git a/tests/test_webapi.py b/tests/test_webapi.py
-+index 82c70d0..c9d3ea6 100644
-+--- a/tests/test_webapi.py
-++++ b/tests/test_webapi.py
-+@@ -27,6 +27,7 @@ test_vcr = vcr.VCR(
-+     cassette_library_dir='vcr',
-+     before_record_request=scrub_req,
-+     before_record_response=scrub_resp,
-++    decode_compressed_response=True,
-+ )
-+ 
-+ class TCwebapi(unittest.TestCase):
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 14a66e3708d0..15f45f8f6606 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15172,6 +15172,8 @@ self: super: with self; {
- 
-   stdlibs = callPackage ../development/python-modules/stdlibs { };
- 
-+  steam = callPackage ../development/python-modules/steam { };
-+
-   steamodd = callPackage ../development/python-modules/steamodd { };
- 
-   steamship = callPackage ../development/python-modules/steamship { };

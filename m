@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "octodi" <octodi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim: 9.1.0707 -> 9.1.0765
-Date: Mon, 07 Oct 2024 20:33:34 +0000
-Message-ID: <347158.c2397839667@nixpkgs.nixlore.dev>
-In-Reply-To: <347158@nixpkgs.nixlore.dev>
-References: <347158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] muffon: 2.0.3 -> 2.1.0
+Date: Mon, 07 Oct 2024 20:40:35 +0000
+Message-ID: <347100.r2352894870@nixpkgs.nixlore.dev>
+In-Reply-To: <347100@nixpkgs.nixlore.dev>
+References: <347100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347158#issuecomment-2397839667
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347100#pullrequestreview-2352894870
+X-GitHub-Login: octodi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emilazy, I thought we fixed the everything-depend-on-vim problem with #335277. I guess there's more wood to chop.
+Approved.
+
+Reviewed-by: octodi <octodi@users.noreply.github.com>

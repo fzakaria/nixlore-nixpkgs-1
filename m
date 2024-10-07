@@ -1,127 +1,112 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] icmake: refactor
-Date: Mon, 07 Oct 2024 15:16:58 +0000
-Message-ID: <347109.patch.5deaa11deadc@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] bobcat: refactor
+Date: Mon, 07 Oct 2024 15:16:59 +0000
+Message-ID: <347109.patch.0e6fa10deb85@nixpkgs.nixlore.dev>
 In-Reply-To: <347109@nixpkgs.nixlore.dev>
 References: <347109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347109/commits/5deaa11deadc5d1d0accacd0c2a81ef71c794bbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347109/commits/0e6fa10deb85c085e3c093e95fcd013ea104a90b
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- nixfmt-rfc-style
 - finalAttrs
-- strictDeps
 - hammer
-- no nested with
-- more meta attrs
+- nixfmt-rfc-style
+- adoption
 ---
- pkgs/by-name/ic/icmake/package.nix | 71 ++++++++++++++++++++++--------
- 1 file changed, 52 insertions(+), 19 deletions(-)
+ pkgs/by-name/bo/bobcat/package.nix | 57 ++++++++++++++++--------------
+ 1 file changed, 30 insertions(+), 27 deletions(-)
 
-diff --git a/pkgs/by-name/ic/icmake/package.nix b/pkgs/by-name/ic/icmake/package.nix
-index 039d4ee6970c..626544c8cc21 100644
---- a/pkgs/by-name/ic/icmake/package.nix
-+++ b/pkgs/by-name/ic/icmake/package.nix
-@@ -1,46 +1,79 @@
--{ lib, stdenv, fetchFromGitLab, makeWrapper, gcc, ncurses }:
+diff --git a/pkgs/by-name/bo/bobcat/package.nix b/pkgs/by-name/bo/bobcat/package.nix
+index b873862fe7ed..b8a2ee6accb3 100644
+--- a/pkgs/by-name/bo/bobcat/package.nix
++++ b/pkgs/by-name/bo/bobcat/package.nix
+@@ -1,37 +1,30 @@
+-{ lib
+-, stdenv
+-, fetchFromGitLab
+-, icmake
+-, yodl
+-, libmilter
+-, libX11
+-, openssl
+-, readline
+-, util-linux
 +{
 +  lib,
 +  fetchFromGitLab,
-+  makeWrapper,
-+  ncurses,
++  icmake,
++  libX11,
++  libmilter,
++  openssl,
++  readline,
 +  stdenv,
-+}:
++  util-linux,
++  yodl,
+ }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "icmake";
-   version = "9.03.01";
+   pname = "bobcat";
+   version = "5.11.01";
  
    src = fetchFromGitLab {
--    sha256 = "05r0a69w0hv2qhjpb2bxd0lmp2vv5r2d4iggg6ly4miam0i318jy";
--    rev = version;
--    repo = "icmake";
++    name = "bobcat-source-${finalAttrs.version}";
+     domain = "gitlab.com";
      owner = "fbb-git";
-+    repo = "icmake";
+     repo = "bobcat";
+-    rev = version;
 +    rev = finalAttrs.version;
-+    hash = "sha256-XqIwIqgqVuKpee9F0kQue4tbKWh9iXUlxGJDwJNRIBc=";
+     hash = "sha256-JLJKaJmztputIon9JkKzpm3Ch60iwm4Imh9p42crYzA=";
    };
  
-+  nativeBuildInputs = [ makeWrapper ];
- 
--  setSourceRoot = ''
--    sourceRoot=$(echo */icmake)
+-  sourceRoot = "${src.name}/bobcat";
+-
+-  postPatch = ''
+-    substituteInPlace INSTALL.im \
+-      --replace "/usr" "$out"
+-    sed -i "6i #include <cstdint>" logbuf/logbuf
+-    patchShebangs .
 -  '';
-+  sourceRoot = "${finalAttrs.src.name}/icmake";
+-
+-  strictDeps = true;
++  sourceRoot = "${finalAttrs.src.name}/bobcat";
  
--  nativeBuildInputs = [ makeWrapper ];
--  buildInputs = [ gcc ];
+   nativeBuildInputs = [
+     icmake
+@@ -46,6 +39,15 @@ stdenv.mkDerivation rec {
+     util-linux
+   ];
+ 
 +  strictDeps = true;
- 
--  preConfigure = ''
++
 +  postPatch = ''
-     patchShebangs ./
--    substituteInPlace INSTALL.im --replace "usr/" ""
 +    substituteInPlace INSTALL.im \
-+      --replace-fail "usr/" ""
-   '';
- 
++      --replace "/usr" "$out"
++    sed -i "6i #include <cstdint>" logbuf/logbuf
++    patchShebangs .
++  '';
++
    buildPhase = ''
-+    runHook preBuild
-+
-     ./icm_prepare $out
-     ./icm_bootstrap x
-+
-+    runHook postBuild
-   '';
+     runHook preBuild
  
-   installPhase = ''
-+    runHook preInstall
-+
-     ./icm_install all /
- 
-     wrapProgram $out/bin/icmbuild \
--     --prefix PATH : ${ncurses}/bin
-+      --prefix PATH : ${lib.getBin ncurses}/bin
-+
-+    runHook postInstall
+@@ -63,10 +65,11 @@ stdenv.mkDerivation rec {
+     runHook postBuild
    '';
  
 -  meta = with lib; {
--    description = "Program maintenance (make) utility using a C-like grammar";
+-    description = "Brokken's Own Base Classes And Templates";
 +  meta = {
-     homepage = "https://fbb-git.gitlab.io/icmake/";
--    license = licenses.gpl3;
--    maintainers = with maintainers; [ pSub ];
+     homepage = "https://fbb-git.gitlab.io/bobcat/";
+-    license = licenses.gpl3Only;
 -    platforms = platforms.linux;
-+    description = "Program maintenance utility using a C-like grammar";
-+    longDescription = ''
-+      Icmake can be used as an alternative to make(1).
-+
-+      Icmake allows the programmer to use a program language (closely resembling
-+      the well-known C-programming language) to define the actions involved in
-+      (complex) program maintenance. For this, icmake offers various special
-+      operators as well as a set of support functions that have proven to be
-+      useful in program maintenance.
-+
-+      Traditional make-utilities recompile sources once header files are
-+      modified. In the context of C++ program development this is often a bad
-+      idea, as adding a new member to a class does not normally require you to
-+      recompile the class's sources. To handle class dependencies in a more
-+      sensible way, icmake's CLASSES file may define dependencies among
-+      classes. By default, class-dependencies are not interpreted.
-+    '';
-+    license = lib.licenses.gpl3;
-+    mainProgram = "icmake";
-+    maintainers = with lib.maintainers; [
-+      pSub
-+      AndersonTorres
-+    ];
-+    platforms = lib.platforms.all;
++    description = "Brokken's Own Base Classes And Templates";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ AndersonTorres ];
++    platforms = lib.platforms.linux;
    };
 -}
 +})

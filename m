@@ -1,36 +1,57 @@
 From: "Erik Alonso" <erikeah@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add erikeah
-Date: Mon, 07 Oct 2024 13:53:28 +0000
-Message-ID: <347089.patch.1bcd4549ffd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kamp: init at 0.2.1
+Date: Mon, 07 Oct 2024 13:53:29 +0000
+Message-ID: <347089.patch.4fa2c2b5aa9e@nixpkgs.nixlore.dev>
 In-Reply-To: <347089@nixpkgs.nixlore.dev>
 References: <347089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347089/commits/1bcd4549ffd3c81c217e604824526b0614706c24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347089/commits/4fa2c2b5aa9ec73b0abcc3b458cfed0e29e9fd5a
 X-GitHub-Login: erikeah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/ka/kamp/package.nix | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/ka/kamp/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index e568256461f6..ec89e7a895af 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6474,6 +6474,13 @@
-     githubId = 46724898;
-     name = "Erik Backman";
-   };
-+  erikeah = {
-+    email = "erikeah@protonmail.com";
-+    github = "erikeah";
-+    githubId = 11900869;
-+    keys = [ { fingerprint = "4142 0380 C7F8 BCDA CC9E  7ABA 0FF3 076B 71F2 5DEF"; } ];
-+    name = "Erik Alonso";
+diff --git a/pkgs/by-name/ka/kamp/package.nix b/pkgs/by-name/ka/kamp/package.nix
+new file mode 100644
+index 000000000000..954527213054
+--- /dev/null
++++ b/pkgs/by-name/ka/kamp/package.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "kamp";
++  version = "0.2.1";
++
++  src = fetchFromGitHub {
++    owner = "vbauerster";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-9cakFhA9niMZ0jD0ilgCUztk4uL6wDp6zfHUJY/yLYw=";
 +  };
-   erikryb = {
-     email = "erik.rybakken@math.ntnu.no";
-     github = "erikryb";
++
++  cargoHash = "sha256-BnVV0UnXEebq1kbQvv8PkmntLK0BwrOcMxxIODpZrxc=";
++
++  postInstall = ''
++    install scripts/* -Dt $out/bin
++  '';
++
++  meta = {
++    description = "Tool to control Kakoune editor from the command line";
++    homepage = "https://github.com/vbauerster/kamp";
++    license = lib.licenses.unlicense;
++    maintainers = with lib.maintainers; [ erikeah ];
++    mainProgram = "kamp";
++    platforms = lib.platforms.linux;
++  };
++}

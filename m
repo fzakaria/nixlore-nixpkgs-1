@@ -1,13 +1,13 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] darwin.linux-builder: Disable evaluation
-Date: Sun, 06 Oct 2024 08:24:42 +0000
-Message-ID: <268574.rc1788966194@nixpkgs.nixlore.dev>
-In-Reply-To: <268574.patch.f3e9d7f84bfc@nixpkgs.nixlore.dev>
-References: <268574@nixpkgs.nixlore.dev> <268574.patch.f3e9d7f84bfc@nixpkgs.nixlore.dev>
+Date: Mon, 07 Oct 2024 11:19:57 +0000
+Message-ID: <268574.rc1790031045@nixpkgs.nixlore.dev>
+In-Reply-To: <268574.rc1788966194@nixpkgs.nixlore.dev>
+References: <268574@nixpkgs.nixlore.dev> <268574.rc1788966194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268574#discussion_r1788966194
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268574#discussion_r1790031045
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,13 @@ Content-Transfer-Encoding: 8bit
 > +      rm --force $out/bin/{nix-instantiate,nix-build,nix-shell,nix-prefetch*,nix}
 > +    '';
 
-My `linux-builder` has gotten into a bad state and removing these commands makes it very hard to debug the situation
+Which commands do you need to run?
 
-@roberth I wonder if it's better to revert this section
+Would an opt-in option be sufficient for your purposes? Something like:
+```suggestion
+    environment.extraSetup = mkIf (!cfg.nix.evaluator.enable) ''
+      rm --force $out/bin/{nix-instantiate,nix-build,nix-shell,nix-prefetch*,nix}
+    '';
+```
+
+Currently it's meant to simulate a store-only `nix`, so there's little benefit to this code as is, except manage expectations when we can reduce the linux builder's closure by only incorporating a store-only build of `nix`.

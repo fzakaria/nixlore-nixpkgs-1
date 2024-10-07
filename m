@@ -1,19 +1,15 @@
 From: "errnoh" <errnoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] timew-sync-client: init at 1.0.1-unstable-2024-08-05
-Date: Sun, 06 Oct 2024 12:12:14 +0000
-Message-ID: <326945.r2350518348@nixpkgs.nixlore.dev>
+Date: Mon, 07 Oct 2024 10:22:08 +0000
+Message-ID: <326945.c2396521994@nixpkgs.nixlore.dev>
 In-Reply-To: <326945@nixpkgs.nixlore.dev>
 References: <326945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326945#pullrequestreview-2350518348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326945#issuecomment-2396521994
 X-GitHub-Login: errnoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Merging the PR seems to have taken a long time, added suggestions for changes to incorporate commits since the creation of the PR.
-
-Btw the title probably should reflect the actual `version` string?
+And quite often unless there's another interested party with merge rights, you'll get PRs merged faster by advertising the PR on threads like [this](https://discourse.nixos.org/t/prs-ready-for-review/3032/4650) :)

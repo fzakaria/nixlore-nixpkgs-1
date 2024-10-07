@@ -1,27 +1,15 @@
-From: "juliusrickert" <juliusrickert@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] glom: fix build
-Date: Mon, 07 Oct 2024 08:40:28 +0000
-Message-ID: <346684.rc1789781328@nixpkgs.nixlore.dev>
-In-Reply-To: <346684.patch.fb375fdea6ee@nixpkgs.nixlore.dev>
-References: <346684@nixpkgs.nixlore.dev> <346684.patch.fb375fdea6ee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] swt: 4.5 -> 4.33 & more
+Date: Mon, 07 Oct 2024 08:45:29 +0000
+Message-ID: <347022.c2396297584@nixpkgs.nixlore.dev>
+In-Reply-To: <347022@nixpkgs.nixlore.dev>
+References: <347022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346684#discussion_r1789781328
-X-GitHub-Login: juliusrickert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347022#issuecomment-2396297584
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gl/glom/package.nix b/pkgs/by-name/gl/glom/package.nix
-> @@ -0,0 +1,162 @@
-> [...]
-> +      gpl2
-> +    ];
-> +    maintainers =
-> +      lib.teams.gnome.members
-> +      ++ (with lib.maintainers; [
-> +        bot-wxt1221
-> +      ]);
-> +    platforms = lib.platforms.linux;
-
-If it's only available on Linux, why did you request a review from @NixOS/darwin-maintainers?
+Portfolio had the same crash, so I added set to unbreak it. I can test later if portfolio starts with the said changes.

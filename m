@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.opentelemetry-instrumentation-requests: init at 0.47b0
-Date: Mon, 07 Oct 2024 13:01:57 +0000
-Message-ID: <347049.c2396869115@nixpkgs.nixlore.dev>
-In-Reply-To: <347049@nixpkgs.nixlore.dev>
-References: <347049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dillo-plus: init at 3.3.0, dillong: drop
+Date: Mon, 07 Oct 2024 13:04:28 +0000
+Message-ID: <347054.merged.1728306268@nixpkgs.nixlore.dev>
+In-Reply-To: <347054@nixpkgs.nixlore.dev>
+References: <347054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347049#issuecomment-2396869115
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347054
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python312Packages.opentelemetry-instrumentation-requests
+Merged into master as dc774e4d7afe31724839995d7e13a5ad1ce57829.

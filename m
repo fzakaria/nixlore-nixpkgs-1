@@ -1,47 +1,61 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lazyjj: 0.3.1 -> 0.4.0
-Date: Mon, 07 Oct 2024 16:08:44 +0000
-Message-ID: <347120@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lazyjj: 0.3.1 -> 0.4.0
+Date: Mon, 07 Oct 2024 16:08:45 +0000
+Message-ID: <347120.patch.935b6d582871@nixpkgs.nixlore.dev>
+In-Reply-To: <347120@nixpkgs.nixlore.dev>
+References: <347120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347120/commits/935b6d582871e0e8b09cd282bcaf319258b68bb0
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Cretezy/lazyjj/releases/tag/v0.4.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/la/lazyjj/package.nix | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347120
-base-commit: ea35048e5d734c549cff91baa0af8fcc51318885
+diff --git a/pkgs/by-name/la/lazyjj/package.nix b/pkgs/by-name/la/lazyjj/package.nix
+index 611de0ed4ec6..738e7fb546b6 100644
+--- a/pkgs/by-name/la/lazyjj/package.nix
++++ b/pkgs/by-name/la/lazyjj/package.nix
+@@ -6,35 +6,25 @@
+   rustPlatform,
+   testers,
+   lazyjj,
+-  fetchpatch,
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "lazyjj";
+-  version = "0.3.1";
++  version = "0.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Cretezy";
+     repo = "lazyjj";
+     rev = "v${version}";
+-    hash = "sha256-VlGmOdF/XsrZ/9vQ14UuK96LIK8NIkPZk4G4mbS8brg=";
++    hash = "sha256-aglLPEps88D15iv3toNnhRC06gTuM6ITnvZDJg17u6M=";
+   };
+ 
+-  cargoHash = "sha256-TAq9FufGsNVsmqCE41REltYRSSLihWJwTMoj0bTxdFc=";
++  cargoHash = "sha256-P5k7C18PP9/y5P5kKWpQcMnT4BeYpFT6IH+M1AgGaPw=";
+ 
+   postInstall = ''
+     wrapProgram $out/bin/lazyjj \
+       --prefix PATH : ${lib.makeBinPath [ jujutsu ]}
+   '';
+ 
+-  patches = [
+-    # https://github.com/Cretezy/lazyjj/pull/61
+-    (fetchpatch {
+-      name = "adapt_test_traces_to_jj_0.22.0.patch";
+-      url = "https://github.com/Cretezy/lazyjj/commit/d5e949fb0e62bc93969c27011963582e12bbe3f6.patch";
+-      hash = "sha256-u+IMLW4iZxMmpa+dwggMfQ4E7ygc0T4I6lvzBcPJT3s=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ makeWrapper ];
+ 
+   nativeCheckInputs = [ jujutsu ];

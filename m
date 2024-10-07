@@ -1,12 +1,12 @@
 From: "apoelstra" <apoelstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] build-rust-crate: add missing CARGO_PKG env variables
-Date: Sun, 06 Oct 2024 20:07:01 +0000
-Message-ID: <274440.rc1789232201@nixpkgs.nixlore.dev>
-In-Reply-To: <274440.patch.34ad6be1cd23@nixpkgs.nixlore.dev>
-References: <274440@nixpkgs.nixlore.dev> <274440.patch.34ad6be1cd23@nixpkgs.nixlore.dev>
+Date: Mon, 07 Oct 2024 00:06:26 +0000
+Message-ID: <274440.rc1789312690@nixpkgs.nixlore.dev>
+In-Reply-To: <274440.rc1789232201@nixpkgs.nixlore.dev>
+References: <274440@nixpkgs.nixlore.dev> <274440.rc1789232201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274440#discussion_r1789232201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274440#discussion_r1789312690
 X-GitHub-Login: apoelstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,12 @@ Content-Transfer-Encoding: 8bit
 > +  export CARGO_PKG_REPOSITORY="${crateRepository}"
 > +  export CARGO_PKG_RUST_VERSION="${crateRustVersion}"
 
-This unconditionally overrides the environment variable with an empty string in the case that `crate.rust-version` is unset. This is not set anywhere in nixpkgs or in crate2nix. Therefore this just clobbers the environment variable, breaking code that used to work before this change.
+Even if I weren't 9 months late on this, I think this is crate2nix's problem, not buildRustCrate's problem.
+
+Users of crate2nix can override this, assuming they know their MSRV and have it in a `msrv` variable, by doing
+
+```nix
+buildRustCrateForPkgs = pkgs: crate: pkgs.buildRustCrate (crate // { rust-version = msrv; })
+```
+
+which is a little ugly but arguably cleaner than the previous workaround (using `crate.override.preUnpack` to set the environment variables directly).

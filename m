@@ -1,62 +1,59 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libgsf: 1.14.52 -> 1.14.53
-Date: Mon, 07 Oct 2024 19:50:35 +0000
-Message-ID: <347161.patch.d9c6ee2f171a@nixpkgs.nixlore.dev>
-In-Reply-To: <347161@nixpkgs.nixlore.dev>
-References: <347161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.jupyter-book: 1.0.2 -> 1.0.3
+Date: Mon, 07 Oct 2024 19:52:33 +0000
+Message-ID: <347134.c2397764259@nixpkgs.nixlore.dev>
+In-Reply-To: <347134@nixpkgs.nixlore.dev>
+References: <347134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347161/commits/d9c6ee2f171a8ee6664d08c129182728f327c676
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347134#issuecomment-2397764259
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2024-42415.
+## `nixpkgs-review` result
 
-Changes:
-https://gitlab.gnome.org/GNOME/libgsf/-/compare/LIBGSF_1_14_52...LIBGSF_1_14_53?from_project_id=1545&straight=false
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 347134`
+
 ---
- pkgs/development/libraries/libgsf/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/libraries/libgsf/default.nix b/pkgs/development/libraries/libgsf/default.nix
-index dcb460272d16..1f93139eb02d 100644
---- a/pkgs/development/libraries/libgsf/default.nix
-+++ b/pkgs/development/libraries/libgsf/default.nix
-@@ -2,7 +2,6 @@
- , lib
- , stdenv
- , autoreconfHook
--, fetchpatch2
- , gtk-doc
- , pkg-config
- , intltool
-@@ -20,7 +19,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libgsf";
--  version = "1.14.52";
-+  version = "1.14.53";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -29,17 +28,9 @@ stdenv.mkDerivation rec {
-     owner = "GNOME";
-     repo = "libgsf";
-     rev = "LIBGSF_${lib.replaceStrings ["."] ["_"] version}";
--    hash = "sha256-uSi2/pZiST07YutU8SHNoY2LifEQhohQeyaH9spyG2s=";
-+    hash = "sha256-vC/6QEoV6FvFxQ0YlMkBbTmAtqbkvgZf+9BU8epi8yo=";
-   };
- 
--  patches = [
--    # Fixes building when nanohttp is not enabled in libxml2, which is the default since libxml2 2.13.
--    (fetchpatch2 {
--      url = "https://gitlab.gnome.org/GNOME/libgsf/-/commit/5d4bb55095d3d6ef793c1908a88504183e28644c.diff";
--      hash = "sha256-2TF1KDUxJtSMTDze2/dOJQRkW8S1GA9OyFpYzYeKpjQ=";
--    })
--  ];
--
-   postPatch = ''
-     # Fix cross-compilation
-     substituteInPlace configure.ac \
+  :white_check_mark: 4 packages built:
+
+- python311Packages.jupyter-book
+- python311Packages.jupyter-book.dist
+- python312Packages.jupyter-book
+- python312Packages.jupyter-book.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.jupyter-book
+- python311Packages.jupyter-book.dist
+- python312Packages.jupyter-book
+- python312Packages.jupyter-book.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.jupyter-book
+- python311Packages.jupyter-book.dist
+- python312Packages.jupyter-book
+- python312Packages.jupyter-book.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.jupyter-book
+- python311Packages.jupyter-book.dist
+- python312Packages.jupyter-book
+- python312Packages.jupyter-book.dist

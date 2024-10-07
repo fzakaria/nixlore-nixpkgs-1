@@ -1,55 +1,124 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python312Packages.mlflow: 2.14.3 -> 2.16.2
-Date: Mon, 07 Oct 2024 14:57:32 +0000
-Message-ID: <347104@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python312Packages.databricks-sdk: init at 0.34.0
+Date: Mon, 07 Oct 2024 14:57:33 +0000
+Message-ID: <347104.patch.72c657d85e42@nixpkgs.nixlore.dev>
+In-Reply-To: <347104@nixpkgs.nixlore.dev>
+References: <347104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347104/commits/72c657d85e42bc83a244e4f26b0ec8940d63e93e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-I was not able to get the tests working.
--> Should I leave the draft of my attempt in the derivation in case somebody wants to give it a try ?
-
-- **python312Packages.databricks-sdk: init at 0.33.0**
-- **python312Packages.mlflow: 2.14.3 -> 2.16.2**
-- **mlflow-server: 2.14.3 -> 2.16.2**
-- **mlflow-server: format with nixfmt**
-
-cc @tbenst
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/databricks-sdk/default.nix | 85 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 87 insertions(+)
+ create mode 100644 pkgs/development/python-modules/databricks-sdk/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347104
-base-commit: 2d11924c9a56e0f03daa2d665ebf2e857a4eeb28
+diff --git a/pkgs/development/python-modules/databricks-sdk/default.nix b/pkgs/development/python-modules/databricks-sdk/default.nix
+new file mode 100644
+index 000000000000..93292f7eec1e
+--- /dev/null
++++ b/pkgs/development/python-modules/databricks-sdk/default.nix
+@@ -0,0 +1,85 @@
++{
++  lib,
++  stdenv,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  setuptools,
++
++  # dependencies
++  google-auth,
++  requests,
++
++  # tests
++  pyfakefs,
++  pytestCheckHook,
++  pytest-mock,
++  requests-mock,
++}:
++
++buildPythonPackage rec {
++  pname = "databricks-sdk";
++  version = "0.34.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "databricks";
++    repo = "databricks-sdk-py";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-pbOm1aTHtIAwk/TJ5CCT9/CqSTuHTWkRgJuflObkU54=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    google-auth
++    requests
++  ];
++
++  pythonImportsCheck = [
++    "databricks.sdk"
++  ];
++
++  nativeCheckInputs = [
++    pyfakefs
++    pytestCheckHook
++    pytest-mock
++    requests-mock
++  ];
++
++  disabledTests =
++    [
++      # Require internet access
++      # ValueError: default auth: cannot configure default credentials, please chec...
++      "test_azure_cli_does_not_specify_tenant_id_with_msi"
++      "test_azure_cli_fallback"
++      "test_azure_cli_user_no_management_access"
++      "test_azure_cli_user_with_management_access"
++      "test_azure_cli_with_warning_on_stderr"
++      "test_azure_cli_workspace_header_present"
++      "test_config_azure_cli_host"
++      "test_config_azure_cli_host_and_resource_id"
++      "test_config_azure_cli_host_and_resource_i_d_configuration_precedence"
++      "test_load_azure_tenant_id_404"
++      "test_load_azure_tenant_id_happy_path"
++      "test_load_azure_tenant_id_no_location_header"
++      "test_load_azure_tenant_id_unparsable_location_header"
++    ]
++    ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
++      # requests.exceptions.ChunkedEncodingError: ("Connection broken: ConnectionResetError(54, 'Connection reset by peer')", ConnectionResetError(54, 'Connection reset by peer'))
++      "test_github_oidc_flow_works_with_azure"
++    ];
++
++  __darwinAllowLocalNetworking = true;
++
++  meta = {
++    description = "Databricks SDK for Python";
++    homepage = "https://github.com/databricks/databricks-sdk-py";
++    changelog = "https://github.com/databricks/databricks-sdk-py/blob/${src.rev}/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f7d6020211ec..b399ea5c2ea5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2876,6 +2876,8 @@ self: super: with self; {
+ 
+   databricks-sql-connector = callPackage ../development/python-modules/databricks-sql-connector { };
+ 
++  databricks-sdk = callPackage ../development/python-modules/databricks-sdk { };
++
+   dataclass-factory = callPackage ../development/python-modules/dataclass-factory { };
+ 
+   dataclass-wizard = callPackage ../development/python-modules/dataclass-wizard { };

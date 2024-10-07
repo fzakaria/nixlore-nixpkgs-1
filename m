@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcsclite: 2.2.3 -> 2.3.0
-Date: Sun, 06 Oct 2024 20:29:13 +0000
-Message-ID: <332452.merged.1728246553@nixpkgs.nixlore.dev>
-In-Reply-To: <332452@nixpkgs.nixlore.dev>
-References: <332452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: propagate the apple sdk
+Date: Mon, 07 Oct 2024 00:06:01 +0000
+Message-ID: <332146.c2395662709@nixpkgs.nixlore.dev>
+In-Reply-To: <332146@nixpkgs.nixlore.dev>
+References: <332146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332452
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332146#issuecomment-2395662709
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 80da1df1848f13db981d151a5eb0f35a79d8d643.
+The new SDK stuff is at https://github.com/NixOS/nixpkgs/pull/346043. For Go’s purpose, you’ll want to propagate the minimum SDK and deployment target like I did for Swift in https://github.com/NixOS/nixpkgs/pull/346947.

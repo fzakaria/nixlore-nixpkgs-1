@@ -1,15 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_vimPlugins.cord-nvim_2024-07-19_=E2=86=92_2?= =?utf-8?q?025-09-25?=
-Date: Mon, 07 Oct 2024 02:26:57 +0000
-Message-ID: <344406.closed.1728268017@nixpkgs.nixlore.dev>
-In-Reply-To: <344406@nixpkgs.nixlore.dev>
-References: <344406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra: 0-unstable-2024-09-20 -> 0-unstable-2024-09-24
+Date: Mon, 07 Oct 2024 09:57:47 +0000
+Message-ID: <344312.merged.1728295067@nixpkgs.nixlore.dev>
+In-Reply-To: <344312@nixpkgs.nixlore.dev>
+References: <344312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344406
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344312
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as fa62cbb08e0c565b77c9a6e1e1ec886e44e06ca4.

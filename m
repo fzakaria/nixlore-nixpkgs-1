@@ -1,15 +1,15 @@
-From: "SomethingGeneric" <SomethingGeneric@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP]: screen-pipe: 0.1.48 -> 0.1.93; switch remote.
-Date: Mon, 07 Oct 2024 14:07:39 +0000
-Message-ID: <345912.c2397038498@nixpkgs.nixlore.dev>
-In-Reply-To: <345912@nixpkgs.nixlore.dev>
-References: <345912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.backoff: 0.1.0 -> 0.1.1
+Date: Mon, 07 Oct 2024 14:12:10 +0000
+Message-ID: <346028.r2352077964@nixpkgs.nixlore.dev>
+In-Reply-To: <346028@nixpkgs.nixlore.dev>
+References: <346028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345912#issuecomment-2397038498
-X-GitHub-Login: SomethingGeneric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346028#pullrequestreview-2352077964
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like there's more going on here. Probably going to be stale while upstream figures out a cargo dep (https://github.com/mediar-ai/screenpipe/issues/442)
+minimalOCamlVersion = "4.12";

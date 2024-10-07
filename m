@@ -1,17 +1,75 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 11.2.1 -> 11.2.2
-Date: Mon, 07 Oct 2024 13:01:00 +0000
-Message-ID: <347067.c2396866830@nixpkgs.nixlore.dev>
-In-Reply-To: <347067@nixpkgs.nixlore.dev>
-References: <347067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.vector: 1.5.1 -> 1.5.2
+Date: Mon, 07 Oct 2024 13:05:22 +0000
+Message-ID: <347072.c2396877490@nixpkgs.nixlore.dev>
+In-Reply-To: <347072@nixpkgs.nixlore.dev>
+References: <347072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347067#issuecomment-2396866830
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347072#issuecomment-2396877490
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For anyone with merge permissions: please leave this for now.
+## `nixpkgs-review` result
 
-There's a tag, but no release and I don't know if their process broke somewhere in the middle or something. I'd like to clear this up with upstream first (didn't have time so far), before I'll merge this.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 347072`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python311Packages.vector
+- python311Packages.vector.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.vector
+- python312Packages.vector.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python311Packages.vector
+- python311Packages.vector.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.vector
+- python312Packages.vector.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python311Packages.vector
+- python311Packages.vector.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.vector
+- python312Packages.vector.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python311Packages.vector
+- python311Packages.vector.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.vector
+- python312Packages.vector.dist

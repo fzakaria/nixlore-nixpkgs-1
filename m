@@ -1,17 +1,15 @@
-From: "aviallon" <aviallon@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Release Schedule for 24.11
-Date: Mon, 07 Oct 2024 12:20:20 +0000
-Message-ID: <339153.c2396775092@nixpkgs.nixlore.dev>
-In-Reply-To: <339153@nixpkgs.nixlore.dev>
-References: <339153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] Reintroduce Cosmopolitan
+Date: Mon, 07 Oct 2024 13:53:19 +0000
+Message-ID: <339525.c2397001173@nixpkgs.nixlore.dev>
+In-Reply-To: <339525@nixpkgs.nixlore.dev>
+References: <339525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339153#issuecomment-2396775092
-X-GitHub-Login: aviallon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339525#issuecomment-2397001173
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you make this issue only closeable by the release managers? I have the permissions to close this, and I hope no one accidentally closes this.
-
-GitHub permissions model is not very fine grained.
+Hey, is this something you're still working on? If not, I'd update `cosmpolitan` and `cosmocc` to the latest so that they're usable outside of Nix again, but sourced via Nix. (i.e. no `cosmoccStdenv`)

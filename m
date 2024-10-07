@@ -1,36 +1,24 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdns-recursor: 5.0.6 -> 5.0.9
-Date: Mon, 07 Oct 2024 08:32:28 +0000
-Message-ID: <347044.patch.d6874f8b44e9@nixpkgs.nixlore.dev>
-In-Reply-To: <347044@nixpkgs.nixlore.dev>
-References: <347044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.openrgb-python: 0.3.0 -> 0.3.1
+Date: Mon, 07 Oct 2024 08:34:27 +0000
+Message-ID: <347039.c2396271741@nixpkgs.nixlore.dev>
+In-Reply-To: <347039@nixpkgs.nixlore.dev>
+References: <347039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347044/commits/d6874f8b44e923bfeb85e4c33fc98b2a57d97aff
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347039#issuecomment-2396271741
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pd/pdns-recursor/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 347039` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/pd/pdns-recursor/package.nix b/pkgs/by-name/pd/pdns-recursor/package.nix
-index 86de7713cc00..b7b73e5f4d1f 100644
---- a/pkgs/by-name/pd/pdns-recursor/package.nix
-+++ b/pkgs/by-name/pd/pdns-recursor/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pdns-recursor";
--  version = "5.0.6";
-+  version = "5.0.9";
- 
-   src = fetchurl {
-     url = "https://downloads.powerdns.com/releases/pdns-recursor-${finalAttrs.version}.tar.bz2";
--    hash = "sha256-2QiF0qu33f6XQc2Pv1ubppAilsd7L1Ekh3kGZZHvPzI=";
-+    hash = "sha256-KdEgKyw01GrfvKyjXIqR+v6VRhSCay3Zs30BUICmpTE=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
+  6 packages built:
+
+- ledfx
+- ledfx.dist
+- python311Packages.openrgb-python
+- python311Packages.openrgb-python.dist
+- python312Packages.openrgb-python
+- python312Packages.openrgb-python.dist

@@ -1,31 +1,36 @@
-From: "zimeg" <zimeg@users.noreply.github.com>
+From: "jpackardts" <jpackardts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kamp: init at 0.2.1
-Date: Mon, 07 Oct 2024 15:00:38 +0000
-Message-ID: <347089.rc1790396356@nixpkgs.nixlore.dev>
-In-Reply-To: <347089.r2352214229@nixpkgs.nixlore.dev>
-References: <347089@nixpkgs.nixlore.dev> <347089.r2352214229@nixpkgs.nixlore.dev>
+Subject: Package request: lightpack/prismatik
+Date: Mon, 07 Oct 2024 15:00:40 +0000
+Message-ID: <347107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347089#discussion_r1790396356
-X-GitHub-Login: zimeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347107
+X-GitHub-Login: jpackardts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/kamp/package.nix b/pkgs/tools/misc/kamp/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  pname = "kamp";
-> +  version = "0.2.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "vbauerster";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "sha256-9cakFhA9niMZ0jD0ilgCUztk4uL6wDp6zfHUJY/yLYw=";
+**Project description**
 
-```suggestion
-    hash = "sha256-9cakFhA9niMZ0jD0ilgCUztk4uL6wDp6zfHUJY/yLYw=";
-```
+**Lightpack** is a fully open-source and simple hardware implementation of the backlight for any computer. It's a USB content-driven ambient lighting system.
 
-Prefer `hash` to `sha256`
+Prismatik is an open-source software we buid to control Lightpack devices. It grabs the screen, analyzes the picture, calculates resulting colors, and provides soft and gentle lighting with a Lightpack device. Moreover, you can handle other devices with Prismatik such as Adalight, Ardulight, or even Alienware LightFX system.
+
+From what I understand, these two are the "same" or at least bundled together to function as one.
+
+**Metadata**
+
+* homepage URL: https://github.com/psieg/Lightpack
+* source URL: https://github.com/psieg/Lightpack
+* license: gpl2+
+* platforms: unix, linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/347107

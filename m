@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "kradalby" <kradalby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hdfview: exit on startup
-Date: Mon, 07 Oct 2024 07:35:41 +0000
-Message-ID: <340048.c2396147686@nixpkgs.nixlore.dev>
-In-Reply-To: <340048@nixpkgs.nixlore.dev>
-References: <340048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] headscale (module and package): 0.22.3 -> 0.23.0
+Date: Mon, 07 Oct 2024 10:31:43 +0000
+Message-ID: <340054.c2396541841@nixpkgs.nixlore.dev>
+In-Reply-To: <340054@nixpkgs.nixlore.dev>
+References: <340054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340048#issuecomment-2396147686
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340054#issuecomment-2396541841
+X-GitHub-Login: kradalby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another thing I tried which didn't work was to run `HDFView` with `CLASSPATH` and `LD_LIBRARY_PATH` pointing to Nixpkgs' `swt.jar` and other `swt` shared objects, like how `tuxguitar`, which is the only package I could find that actually relies on our swt and is actually functional with it. All swt related improvements that help debugging this are available in:
-
-- https://github.com/NixOS/nixpkgs/issues/219771
+@tecosaur that does not really make any sense given how the application is structured. Node keys are also (or can be) rotated which will make this incredibly hard to keep in a working state.

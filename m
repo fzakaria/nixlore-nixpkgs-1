@@ -1,41 +1,27 @@
-From: "Joshua Manchester" <JManch@protonmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.miele: 2024.3.0 -> 2024.8.1
-Date: Mon, 07 Oct 2024 21:29:28 +0000
-Message-ID: <347176.patch.548d92c29e20@nixpkgs.nixlore.dev>
-In-Reply-To: <347176@nixpkgs.nixlore.dev>
-References: <347176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: expand proxyResolveWhileRunning's description
+Date: Mon, 07 Oct 2024 21:29:53 +0000
+Message-ID: <347164.rc1790900114@nixpkgs.nixlore.dev>
+In-Reply-To: <347164.patch.a155c718d3a2@nixpkgs.nixlore.dev>
+References: <347164@nixpkgs.nixlore.dev> <347164.patch.a155c718d3a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347176/commits/548d92c29e2006525f0fbc2162463974e320a375
-X-GitHub-Login: JManch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347164#discussion_r1790900114
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/astrandb/miele/releases/tag/v2024.5.0
-https://github.com/astrandb/miele/releases/tag/v2024.8.0
-https://github.com/astrandb/miele/releases/tag/v2024.8.1
----
- .../home-assistant/custom-components/miele/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -849,16 +845,6 @@ in
+> [...]
+>  
+> -      proxyResolveWhileRunning = mkOption {
+> -        type = types.bool;
+> -        default = false;
+> -        description = ''
+> -          Resolves domains of proxyPass targets at runtime
+> -          and not only at start, you have to set
+> -          services.nginx.resolver, too.
 
-diff --git a/pkgs/servers/home-assistant/custom-components/miele/default.nix b/pkgs/servers/home-assistant/custom-components/miele/default.nix
-index 408530620548..3b05b714a891 100644
---- a/pkgs/servers/home-assistant/custom-components/miele/default.nix
-+++ b/pkgs/servers/home-assistant/custom-components/miele/default.nix
-@@ -8,13 +8,13 @@
- buildHomeAssistantComponent rec {
-   owner = "astrandb";
-   domain = "miele";
--  version = "2024.3.0";
-+  version = "2024.8.1";
- 
-   src = fetchFromGitHub {
-     inherit owner;
-     repo = domain;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-J9n4PFcd87L301B2YktrLcxp5Vu1HwDeCYnrMEJ0+TA=";
-+    hash = "sha256-XwaOQJvosCUXMZYrKX7sMWJIrMx36RhuVYUq163vvNg=";
-   };
- 
-   propagatedBuildInputs = [
+I think part of the reasoning here was that not resolving it at startup doesn't break nginx entirely which doesn't happen.

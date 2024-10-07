@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] man-db: 2.12.1 -> 2.13.0
-Date: Mon, 07 Oct 2024 21:14:16 +0000
-Message-ID: <340022.c2397909156@nixpkgs.nixlore.dev>
-In-Reply-To: <340022@nixpkgs.nixlore.dev>
-References: <340022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.libXi: 1.8.1 -> 1.8.2
+Date: Mon, 07 Oct 2024 21:14:17 +0000
+Message-ID: <340027.c2397909179@nixpkgs.nixlore.dev>
+In-Reply-To: <340027@nixpkgs.nixlore.dev>
+References: <340027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340022#issuecomment-2397909156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340027#issuecomment-2397909179
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

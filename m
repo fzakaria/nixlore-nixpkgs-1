@@ -1,67 +1,22 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib/systems/architectures: add sapphirerapids/emeraldrapids
-Date: Mon, 07 Oct 2024 10:55:38 +0000
-Message-ID: <347061.patch.95ba21eaab07@nixpkgs.nixlore.dev>
-In-Reply-To: <347061@nixpkgs.nixlore.dev>
-References: <347061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/systems/architectures: add sapphirerapids/emeraldrapids
+Date: Mon, 07 Oct 2024 10:56:48 +0000
+Message-ID: <347061.rc1789993883@nixpkgs.nixlore.dev>
+In-Reply-To: <347061.patch.95ba21eaab07@nixpkgs.nixlore.dev>
+References: <347061@nixpkgs.nixlore.dev> <347061.patch.95ba21eaab07@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347061/commits/95ba21eaab070fdefb811ef0315eab4a01945787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347061#discussion_r1789993883
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference: https://en.wikichip.org/wiki/intel/microarchitectures/sapphire_rapids
+> diff --git a/lib/systems/architectures.nix b/lib/systems/architectures.nix
+> @@ -26,6 +26,7 @@ rec {
+>      cooperlake     = [ "sse3" "ssse3" "sse4_1" "sse4_2"         "aes" "avx" "avx2" "avx512" "fma"        ];
+>      tigerlake      = [ "sse3" "ssse3" "sse4_1" "sse4_2"         "aes" "avx" "avx2" "avx512" "fma"        ];
+>      alderlake      = [ "sse3" "ssse3" "sse4_1" "sse4_2"         "aes" "avx" "avx2"          "fma"        ];
+> +    sapphirerapids = [ "sse3" "ssse3" "sse4_1" "sse4_2"         "aes" "avx" "avx2" "avx512" "fma"        ];
 
-https://www.phoronix.com/news/GCC-13-Initial-Emerald-Rapids
-https://www.phoronix.com/news/LLVM-Adds-Intel-Emerald-Rapids
----
- lib/systems/architectures.nix             | 4 ++++
- pkgs/build-support/cc-wrapper/default.nix | 4 ++++
- 2 files changed, 8 insertions(+)
-
-diff --git a/lib/systems/architectures.nix b/lib/systems/architectures.nix
-index 9be8c80e3f11..df8ff438b17b 100644
---- a/lib/systems/architectures.nix
-+++ b/lib/systems/architectures.nix
-@@ -26,6 +26,8 @@ rec {
-     cooperlake     = [ "sse3" "ssse3" "sse4_1" "sse4_2"         "aes" "avx" "avx2" "avx512" "fma"        ];
-     tigerlake      = [ "sse3" "ssse3" "sse4_1" "sse4_2"         "aes" "avx" "avx2" "avx512" "fma"        ];
-     alderlake      = [ "sse3" "ssse3" "sse4_1" "sse4_2"         "aes" "avx" "avx2"          "fma"        ];
-+    sapphirerapids = [ "sse3" "ssse3" "sse4_1" "sse4_2"         "aes" "avx" "avx2" "avx512" "fma"        ];
-+    emeraldrapids  = [ "sse3" "ssse3" "sse4_1" "sse4_2"         "aes" "avx" "avx2" "avx512" "fma"        ];
-     # x86_64 AMD
-     btver1         = [ "sse3" "ssse3" "sse4_1" "sse4_2"                                                  ];
-     btver2         = [ "sse3" "ssse3" "sse4_1" "sse4_2"         "aes" "avx"                              ];
-@@ -73,6 +75,8 @@ rec {
-     cascadelake    = [ "cannonlake"     ] ++ inferiors.cannonlake;
-     cooperlake     = [ "cascadelake"    ] ++ inferiors.cascadelake;
-     tigerlake      = [ "icelake-server" ] ++ inferiors.icelake-server;
-+    sapphirerapids = [ "tigerlake"      ] ++ inferiors.tigerlake;
-+    emeraldrapids  = [ "sapphirerapids" ] ++ inferiors.sapphirerapids;
- 
-     # CX16 does not exist on alderlake, while it does on nearly all other intel CPUs
-     alderlake      = [ ];
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index 7717c5015cb7..01f91b408e38 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -162,6 +162,8 @@ let
-         tigerlake      = versionAtLeast ccVersion "10.0";
-         knm            = versionAtLeast ccVersion "8.0";
-         alderlake      = versionAtLeast ccVersion "12.0";
-+        sapphirerapids = versionAtLeast ccVersion "11.0";
-+        emeraldrapids  = versionAtLeast ccVersion "13.0";
- 
-         # AMD
-         znver1         = true;
-@@ -181,6 +183,8 @@ let
-         icelake-server = versionAtLeast ccVersion "7.0";
-         knm            = versionAtLeast ccVersion "7.0";
-         alderlake      = versionAtLeast ccVersion "16.0";
-+        sapphirerapids = versionAtLeast ccVersion "12.0";
-+        emeraldrapids  = versionAtLeast ccVersion "16.0";
- 
-         # AMD
-         znver1         = versionAtLeast ccVersion "4.0";
+Will check again for sse4a

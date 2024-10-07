@@ -1,15 +1,19 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] swt: 4.5 -> 4.33 & more
-Date: Mon, 07 Oct 2024 18:27:52 +0000
-Message-ID: <347022.c2397606751@nixpkgs.nixlore.dev>
-In-Reply-To: <347022@nixpkgs.nixlore.dev>
-References: <347022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.awscrt: 0.21.5 -> 0.22.0
+Date: Mon, 07 Oct 2024 18:32:10 +0000
+Message-ID: <346744.r2352665788@nixpkgs.nixlore.dev>
+In-Reply-To: <346744@nixpkgs.nixlore.dev>
+References: <346744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347022#issuecomment-2397606751
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346744#pullrequestreview-2352665788
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-portfolio also still works fine with the pr.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

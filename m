@@ -1,20 +1,38 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] steamtinkerlaunch: add steamcompattool output
-Date: Mon, 07 Oct 2024 18:37:21 +0000
-Message-ID: <346956.r2352674755@nixpkgs.nixlore.dev>
-In-Reply-To: <346956@nixpkgs.nixlore.dev>
-References: <346956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langgraph* 20241006 update
+Date: Mon, 07 Oct 2024 18:37:54 +0000
+Message-ID: <346948.c2397624659@nixpkgs.nixlore.dev>
+In-Reply-To: <346948@nixpkgs.nixlore.dev>
+References: <346948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346956#pullrequestreview-2352674755
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346948#issuecomment-2397624659
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 346948` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-not really using steamtinkerlaunch, but have tested it so far that i tried to launch some games.
-diff kinda looks reasonable to me.
+  20 packages built:
 
-Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>
+- python311Packages.langgraph
+- python311Packages.langgraph-checkpoint
+- python311Packages.langgraph-checkpoint-postgres
+- python311Packages.langgraph-checkpoint-postgres.dist
+- python311Packages.langgraph-checkpoint-sqlite
+- python311Packages.langgraph-checkpoint-sqlite.dist
+- python311Packages.langgraph-checkpoint.dist
+- python311Packages.langgraph-sdk
+- python311Packages.langgraph-sdk.dist
+- python311Packages.langgraph.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint
+- python312Packages.langgraph-checkpoint-postgres
+- python312Packages.langgraph-checkpoint-postgres.dist
+- python312Packages.langgraph-checkpoint-sqlite
+- python312Packages.langgraph-checkpoint-sqlite.dist
+- python312Packages.langgraph-checkpoint.dist
+- python312Packages.langgraph-sdk
+- python312Packages.langgraph-sdk.dist
+- python312Packages.langgraph.dist

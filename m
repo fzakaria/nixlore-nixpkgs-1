@@ -1,45 +1,53 @@
-From: "KSJ2000" <KSJ2000@users.noreply.github.com>
+From: "KSJ2000" <katsho123@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] katawa-shoujo-re-engineered: 1.4.7 -> 1.4.8
-Date: Mon, 07 Oct 2024 11:28:33 +0000
-Message-ID: <347065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] katawa-shoujo-re-engineered: 1.4.7 -> 1.4.8
+Date: Mon, 07 Oct 2024 11:28:34 +0000
+Message-ID: <347065.patch.8a51b88d08d7@nixpkgs.nixlore.dev>
+In-Reply-To: <347065@nixpkgs.nixlore.dev>
+References: <347065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347065/commits/8a51b88d08d705dd74b5c8fc1635e2931541f980
 X-GitHub-Login: KSJ2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347065
-base-commit: 551c0f1ec4efe400c70f33b57c6e8caf23a04b97
+diff --git a/pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix b/pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix
+index e7402d589019..fbf305c26a74 100644
+--- a/pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix
++++ b/pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix
+@@ -6,10 +6,11 @@
+   copyDesktopItems,
+   makeWrapper,
+   renpy,
++  nix-update-script,
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "katawa-shoujo-re-engineered";
+-  version = "1.4.7";
++  version = "1.4.8";
+ 
+   src = fetchFromGitea {
+     # GitHub mirror at fleetingheart/ksre
+@@ -17,7 +18,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     owner = "fhs";
+     repo = "katawa-shoujo-re-engineered";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-E+2G47vWA7o4bFWttoMDfPjAG32K8FDv+OluMjzPDQw=";
++    hash = "sha256-y128bnRZtW5DgiP43OAnkhhq3f5F88jUl1Bku6wef+w=";
+   };
+ 
+   desktopItems = [
+@@ -49,6 +50,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Fan-made modernization of the classic visual novel Katawa Shoujo";
+     homepage = "https://www.fhs.sh/projects";

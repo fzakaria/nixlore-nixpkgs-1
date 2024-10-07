@@ -1,15 +1,15 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "jfchevrette" <jfchevrette@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coroot: init at 1.5.8
-Date: Mon, 07 Oct 2024 12:20:29 +0000
-Message-ID: <346844.r2351783161@nixpkgs.nixlore.dev>
-In-Reply-To: <346844@nixpkgs.nixlore.dev>
-References: <346844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rosa: 1.2.45 -> 1.2.46
+Date: Mon, 07 Oct 2024 12:20:55 +0000
+Message-ID: <347027.c2396776392@nixpkgs.nixlore.dev>
+In-Reply-To: <347027@nixpkgs.nixlore.dev>
+References: <347027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346844#pullrequestreview-2351783161
-X-GitHub-Login: zimward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347027#issuecomment-2396776392
+X-GitHub-Login: jfchevrette
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for consistency with `owner`
+@NixOS/nixpkgs-merge-bot merge

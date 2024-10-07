@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.htmldate: 1.9.0 -> 1.9.1
-Date: Mon, 07 Oct 2024 21:12:57 +0000
-Message-ID: <347136.merged.1728335577@nixpkgs.nixlore.dev>
-In-Reply-To: <347136@nixpkgs.nixlore.dev>
-References: <347136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bisq2: init at 2.1.2
+Date: Mon, 07 Oct 2024 21:20:10 +0000
+Message-ID: <347160.c2397919070@nixpkgs.nixlore.dev>
+In-Reply-To: <347160@nixpkgs.nixlore.dev>
+References: <347160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347136
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347160#issuecomment-2397919070
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57be7ab062f83ce3da7b2d2df10f70426701c508.
+This currently uses JDK 22, which is in the process of being removed due to reaching the end‐of‐life of its upstream support. Do you know if Bisq 2 will work with JDK 21 (preferable as it’s an LTS release) or 23?

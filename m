@@ -1,17 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] util-linux: 2.39.4 -> 2.40.2
-Date: Mon, 07 Oct 2024 05:19:34 +0000
-Message-ID: <333467.c2395932712@nixpkgs.nixlore.dev>
-In-Reply-To: <333467@nixpkgs.nixlore.dev>
-References: <333467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mongodb-7_0: init at 7.0.12
+Date: Mon, 07 Oct 2024 10:13:40 +0000
+Message-ID: <333258.c2396503610@nixpkgs.nixlore.dev>
+In-Reply-To: <333258@nixpkgs.nixlore.dev>
+References: <333258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333467#issuecomment-2395932712
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333258#issuecomment-2396503610
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will need fixes for the Darwin issues reported [last time](https://github.com/NixOS/nixpkgs/pull/309805); applying https://github.com/util-linux/util-linux/pull/3013 and potentially adding `memorymappingHook` for the `fmemopen` issue should do it.
-
-(Happy to help with this & testing builds if needs be.)
+Work has been made, closing this.

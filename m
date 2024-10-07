@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eglexternalplatform: 1.1 -> 1.2
+Subject: Re: [PATCH 0/1] wxGTK32: 3.2.5 -> 3.2.6
 Date: Mon, 07 Oct 2024 21:14:19 +0000
-Message-ID: <340708.c2397909233@nixpkgs.nixlore.dev>
-In-Reply-To: <340708@nixpkgs.nixlore.dev>
-References: <340708@nixpkgs.nixlore.dev>
+Message-ID: <340711.c2397909245@nixpkgs.nixlore.dev>
+In-Reply-To: <340711@nixpkgs.nixlore.dev>
+References: <340711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340708#issuecomment-2397909233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340711#issuecomment-2397909245
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

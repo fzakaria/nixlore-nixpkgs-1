@@ -1,15 +1,17 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "archer-65" <archer-65@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tslib: init at 1.23
-Date: Mon, 07 Oct 2024 10:56:50 +0000
-Message-ID: <345302.merged.1728298610@nixpkgs.nixlore.dev>
-In-Reply-To: <345302@nixpkgs.nixlore.dev>
-References: <345302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] notmuch-mailmover: 0.3.0 -> 0.4.0
+Date: Mon, 07 Oct 2024 11:10:00 +0000
+Message-ID: <345530.r2351624946@nixpkgs.nixlore.dev>
+In-Reply-To: <345530@nixpkgs.nixlore.dev>
+References: <345530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345302
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345530#pullrequestreview-2351624946
+X-GitHub-Login: archer-65
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 291dc4ce26ec61650c14ff192d1b3889b77efd07.
+Approved.
+
+Reviewed-by: archer-65 <archer-65@users.noreply.github.com>

@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] burpsuite: 2024.7.6 -> 2024.8.2
-Date: Mon, 07 Oct 2024 21:22:43 +0000
-Message-ID: <345968.merged.1728336163@nixpkgs.nixlore.dev>
-In-Reply-To: <345968@nixpkgs.nixlore.dev>
-References: <345968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ladybird: update homepage link
+Date: Mon, 07 Oct 2024 23:36:20 +0000
+Message-ID: <346012.r2353113959@nixpkgs.nixlore.dev>
+In-Reply-To: <346012@nixpkgs.nixlore.dev>
+References: <346012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345968
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346012#pullrequestreview-2353113959
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df8a060c473cf49d3d3b0480f892ffcbea7bba41.
+Approved.
+
+Lgtm. Old URL redirects to the new one, and the new URL is referenced in the upstream repository that we use.
+
+Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>

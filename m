@@ -1,43 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pylutron-caseta: 0.21.1 -> 0.22.0
-Date: Mon, 07 Oct 2024 11:56:59 +0000
-Message-ID: <347070.patch.c7d19df42c45@nixpkgs.nixlore.dev>
-In-Reply-To: <347070@nixpkgs.nixlore.dev>
-References: <347070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.deltalake: 0.19.1 -> 0.20.1
+Date: Mon, 07 Oct 2024 11:59:51 +0000
+Message-ID: <347062.c2396730291@nixpkgs.nixlore.dev>
+In-Reply-To: <347062@nixpkgs.nixlore.dev>
+References: <347062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347070/commits/c7d19df42c4597417a30c8c22729c786db5aeaa0
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347062#issuecomment-2396730291
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/gurumitts/pylutron-caseta/compare/refs/tags/v0.21.1...v0.22.0
-
-Changelog: https://github.com/gurumitts/pylutron-caseta/blob/v0.22.0/CHANGELOG.md
----
- pkgs/development/python-modules/pylutron-caseta/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pylutron-caseta/default.nix b/pkgs/development/python-modules/pylutron-caseta/default.nix
-index 94bae7f24eb5..960f1e9afcba 100644
---- a/pkgs/development/python-modules/pylutron-caseta/default.nix
-+++ b/pkgs/development/python-modules/pylutron-caseta/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "pylutron-caseta";
--  version = "0.21.1";
-+  version = "0.22.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "gurumitts";
-     repo = "pylutron-caseta";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-u2FPWDWBSoS5mJPnYAkLTQR6K8YLDs77djdWL+7840o=";
-+    hash = "sha256-8NO1IAm16b5jxjVPSQqOSx5hJjAOAXyOknqwkgPT5Zo=";
-   };
- 
-   nativeBuildInputs = [ hatchling ];
+I believe the version in the commit message doesn't match with the version in the code

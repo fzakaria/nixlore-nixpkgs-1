@@ -1,15 +1,25 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.skia-pathops: fix build on Darwin
-Date: Mon, 07 Oct 2024 04:26:44 +0000
-Message-ID: <346991.r2350814981@nixpkgs.nixlore.dev>
-In-Reply-To: <346991@nixpkgs.nixlore.dev>
-References: <346991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mission-center: 0.6.0 -> 0.6.1
+Date: Mon, 07 Oct 2024 04:26:53 +0000
+Message-ID: <346901.rc1789463453@nixpkgs.nixlore.dev>
+In-Reply-To: <346901.rc1789294275@nixpkgs.nixlore.dev>
+References: <346901@nixpkgs.nixlore.dev> <346901.rc1789294275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346991#pullrequestreview-2350814981
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346901#discussion_r1789463453
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs `nixfmt`.
+> diff --git a/pkgs/by-name/mi/mission-center/package.nix b/pkgs/by-name/mi/mission-center/package.nix
+> @@ -133,6 +145,12 @@ stdenv.mkDerivation rec {
+>      patchShebangs data/hwdb/generate_hwdb.py
+>    '';
+>  
+> +  nativeInstallCheckInputs = [
+> +    versionCheckHook
+> +  ];
+> +  versionCheckProgram = "${builtins.placeholder "out"}/bin/${meta.mainProgram}";
+
+?

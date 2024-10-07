@@ -1,10 +1,12 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libgsf: 1.14.52 -> 1.14.53
-Date: Mon, 07 Oct 2024 19:50:34 +0000
-Message-ID: <347161@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libgsf: 1.14.52 -> 1.14.53
+Date: Mon, 07 Oct 2024 19:50:35 +0000
+Message-ID: <347161.patch.d9c6ee2f171a@nixpkgs.nixlore.dev>
+In-Reply-To: <347161@nixpkgs.nixlore.dev>
+References: <347161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347161/commits/d9c6ee2f171a8ee6664d08c129182728f327c676
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,37 +16,47 @@ Fixes CVE-2024-42415.
 
 Changes:
 https://gitlab.gnome.org/GNOME/libgsf/-/compare/LIBGSF_1_14_52...LIBGSF_1_14_53?from_project_id=1545&straight=false
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libgsf/default.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347161
-base-commit: 5edc9a24b0aec0e002f143202a74fddff1c9b42e
+diff --git a/pkgs/development/libraries/libgsf/default.nix b/pkgs/development/libraries/libgsf/default.nix
+index dcb460272d16..1f93139eb02d 100644
+--- a/pkgs/development/libraries/libgsf/default.nix
++++ b/pkgs/development/libraries/libgsf/default.nix
+@@ -2,7 +2,6 @@
+ , lib
+ , stdenv
+ , autoreconfHook
+-, fetchpatch2
+ , gtk-doc
+ , pkg-config
+ , intltool
+@@ -20,7 +19,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libgsf";
+-  version = "1.14.52";
++  version = "1.14.53";
+ 
+   outputs = [ "out" "dev" ];
+ 
+@@ -29,17 +28,9 @@ stdenv.mkDerivation rec {
+     owner = "GNOME";
+     repo = "libgsf";
+     rev = "LIBGSF_${lib.replaceStrings ["."] ["_"] version}";
+-    hash = "sha256-uSi2/pZiST07YutU8SHNoY2LifEQhohQeyaH9spyG2s=";
++    hash = "sha256-vC/6QEoV6FvFxQ0YlMkBbTmAtqbkvgZf+9BU8epi8yo=";
+   };
+ 
+-  patches = [
+-    # Fixes building when nanohttp is not enabled in libxml2, which is the default since libxml2 2.13.
+-    (fetchpatch2 {
+-      url = "https://gitlab.gnome.org/GNOME/libgsf/-/commit/5d4bb55095d3d6ef793c1908a88504183e28644c.diff";
+-      hash = "sha256-2TF1KDUxJtSMTDze2/dOJQRkW8S1GA9OyFpYzYeKpjQ=";
+-    })
+-  ];
+-
+   postPatch = ''
+     # Fix cross-compilation
+     substituteInPlace configure.ac \

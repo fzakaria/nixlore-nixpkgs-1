@@ -1,91 +1,59 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.propcache: init at 0.1.0
-Date: Mon, 07 Oct 2024 07:52:43 +0000
-Message-ID: <347041.patch.1d11666f6002@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.yalexs: 8.7.1 -> 8.10.0
+Date: Mon, 07 Oct 2024 07:52:44 +0000
+Message-ID: <347041.patch.1d9f3d535f1b@nixpkgs.nixlore.dev>
 In-Reply-To: <347041@nixpkgs.nixlore.dev>
 References: <347041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347041/commits/1d11666f600294e2e91063fba530581b47be7b8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347041/commits/1d9f3d535f1b2c6efa2355d3b1849b8072c12a4e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fast property caching
+Diff: https://github.com/bdraco/yalexs/compare/refs/tags/v8.7.1...v8.10.0
 
-https://github.com/aio-libs/propcache
+Changelog: https://github.com/bdraco/yalexs/blob/refs/tags/v8.10.0/CHANGELOG.md
 ---
- .../python-modules/propcache/default.nix      | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/propcache/default.nix
+ pkgs/development/python-modules/yalexs/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/propcache/default.nix b/pkgs/development/python-modules/propcache/default.nix
-new file mode 100644
-index 000000000000..85d377c4ed82
---- /dev/null
-+++ b/pkgs/development/python-modules/propcache/default.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  cython,
-+  expandvars,
-+  fetchFromGitHub,
-+  pytest-cov-stub,
-+  pytest-xdist,
-+  pytestCheckHook,
-+  pythonOlder,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "propcache";
-+  version = "0.1.0";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.11";
-+
-+  src = fetchFromGitHub {
-+    owner = "aio-libs";
-+    repo = "propcache";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-h6YoBnuzhsFaBNEMM4oRB14ayhE9piTSf9sswl06lz0=";
-+  };
-+
-+  build-system = [
-+    cython
-+    expandvars
-+    setuptools
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytest-cov-stub
-+    pytest-xdist
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "propcache" ];
-+
-+  meta = {
-+    description = "Fast property caching";
-+    homepage = "https://github.com/aio-libs/propcache";
-+    changelog = "https://github.com/aio-libs/propcache/blob/${src.rev}/CHANGES.rst";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f7d6020211ec..dc80fea90efd 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10106,6 +10106,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/yalexs/default.nix b/pkgs/development/python-modules/yalexs/default.nix
+index 7505c8e5449f..f55c4b98416b 100644
+--- a/pkgs/development/python-modules/yalexs/default.nix
++++ b/pkgs/development/python-modules/yalexs/default.nix
+@@ -9,6 +9,7 @@
+   fetchFromGitHub,
+   freenub,
+   poetry-core,
++  propcache,
+   pyjwt,
+   pytest-asyncio,
+   pytest-cov-stub,
+@@ -24,7 +25,7 @@
  
-   prometheus-pandas = callPackage ../development/python-modules/prometheus-pandas { };
+ buildPythonPackage rec {
+   pname = "yalexs";
+-  version = "8.7.1";
++  version = "8.10.0";
+   pyproject = true;
  
-+  propcache = callPackage ../development/python-modules/propcache { };
-+
-   prophet = callPackage ../development/python-modules/prophet { };
+   disabled = pythonOlder "3.9";
+@@ -33,7 +34,7 @@ buildPythonPackage rec {
+     owner = "bdraco";
+     repo = "yalexs";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-+1Ff0VttUm9cwrEWNiKQfBmYjrtA3AZxWVm/iU21XCE=";
++    hash = "sha256-0fC12QsCOgFc6GJk5T7kCjVHe9W4Fhwmtv3dwJVh9mM=";
+   };
  
-   propka = callPackage ../development/python-modules/propka { };
+   build-system = [ poetry-core ];
+@@ -45,6 +46,7 @@ buildPythonPackage rec {
+     aiohttp
+     ciso8601
+     freenub
++    propcache
+     pyjwt
+     python-dateutil
+     python-socketio

@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hdfview: mark as broken
-Date: Mon, 07 Oct 2024 04:49:11 +0000
-Message-ID: <346931.merged.1728276551@nixpkgs.nixlore.dev>
-In-Reply-To: <346931@nixpkgs.nixlore.dev>
-References: <346931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] fcitx5-mozc: 2.26.4220.102 -> 2.30.5544.102
+Date: Mon, 07 Oct 2024 04:50:55 +0000
+Message-ID: <346680.r2350779166@nixpkgs.nixlore.dev>
+In-Reply-To: <346680@nixpkgs.nixlore.dev>
+References: <346680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346931
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346680#pullrequestreview-2350779166
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5509aba82576ed57b1d2f7dca30e9e02637d329f.
+Changes requested.

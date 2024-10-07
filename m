@@ -1,27 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] node-red: move from nodePackages
-Date: Mon, 07 Oct 2024 05:44:50 +0000
-Message-ID: <347018.rc1789535198@nixpkgs.nixlore.dev>
-In-Reply-To: <347018.patch.b129e21ffda6@nixpkgs.nixlore.dev>
-References: <347018@nixpkgs.nixlore.dev> <347018.patch.b129e21ffda6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mission-center: 0.6.0 -> 0.6.1
+Date: Mon, 07 Oct 2024 06:03:40 +0000
+Message-ID: <346901.rc1789552304@nixpkgs.nixlore.dev>
+In-Reply-To: <346901.rc1789294275@nixpkgs.nixlore.dev>
+References: <346901@nixpkgs.nixlore.dev> <346901.rc1789294275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347018#discussion_r1789535198
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346901#discussion_r1789552304
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/node-red/package.nix b/pkgs/by-name/no/node-red/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +
-> +  meta = {
-> +    changelog = "https://github.com/node-red/node-red/blob/${src.rev}/CHANGELOG.md";
-> +    description = "Low-code programming for event-driven applications";
-> +    homepage = "https://nodered.org/";
-> +    license = lib.licenses.asl20;
-> +    mainProgram = "node-red";
-> +    maintainers = with lib.maintainers; [ ];
+> diff --git a/pkgs/by-name/mi/mission-center/package.nix b/pkgs/by-name/mi/mission-center/package.nix
+> @@ -133,6 +145,12 @@ stdenv.mkDerivation rec {
+>      patchShebangs data/hwdb/generate_hwdb.py
+>    '';
+>  
+> +  nativeInstallCheckInputs = [
+> +    versionCheckHook
+> +  ];
+> +  versionCheckProgram = "${builtins.placeholder "out"}/bin/${meta.mainProgram}";
 
-Anyone?
+> placeholder is like map available without any prefix.
+
+Was that a suggestion ?

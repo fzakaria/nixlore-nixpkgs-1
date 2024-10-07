@@ -1,15 +1,49 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "padhia" <padhia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: fix darwin build
-Date: Mon, 07 Oct 2024 00:26:11 +0000
-Message-ID: <346727.merged.1728260771@nixpkgs.nixlore.dev>
-In-Reply-To: <346727@nixpkgs.nixlore.dev>
-References: <346727@nixpkgs.nixlore.dev>
+Subject: Build failure: duckdb.aarch64-linux and duckdb.x86_64-linux
+Date: Mon, 07 Oct 2024 00:31:36 +0000
+Message-ID: <346974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346727
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346974
+X-GitHub-Login: padhia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 792b14b9b99e2af2335fbf80b68de6d7b640c108.
+### Steps To Reproduce
+
+Steps to reproduce the behavior:
+1. build *duckdb*
+
+### Build log
+
+See [hydra log](https://hydra.nixos.org/build/274192646)
+
+### Additional context
+
+Add any other context about the problem here.
+
+### Notify maintainers
+@costrouc  @cpcloud
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-linux"`
+ - host os: `Linux 6.6.52, NixOS, 24.11 (Vicuna), 24.11.20240926.1925c60`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.7`
+ - nixpkgs: `/etc/nix/path/nixpkgs`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/346974

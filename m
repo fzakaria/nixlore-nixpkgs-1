@@ -1,15 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayprompt: fix the wayprompt-ssh-askpass script
-Date: Mon, 07 Oct 2024 09:48:43 +0000
-Message-ID: <342767.merged.1728294523@nixpkgs.nixlore.dev>
-In-Reply-To: <342767@nixpkgs.nixlore.dev>
-References: <342767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] msi-ec-kmods: init at 0-unstable-2024-09-19
+Date: Mon, 07 Oct 2024 12:48:57 +0000
+Message-ID: <343038.r2351854776@nixpkgs.nixlore.dev>
+In-Reply-To: <343038@nixpkgs.nixlore.dev>
+References: <343038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342767
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343038#pullrequestreview-2351854776
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8b39b395e56ca289e1e4348ef44df6788580331.
+Approved.
+
+Reviewed-by: Tungsten842 <Tungsten842@users.noreply.github.com>

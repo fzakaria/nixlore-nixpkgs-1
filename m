@@ -1,79 +1,70 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] python312Packages.mypy-boto3-*: updates
-Date: Mon, 07 Oct 2024 09:04:58 +0000
-Message-ID: <347045.c2396344638@nixpkgs.nixlore.dev>
-In-Reply-To: <347045@nixpkgs.nixlore.dev>
-References: <347045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] magic-wormhole: 0.15.0 -> 0.16.0
+Date: Mon, 07 Oct 2024 09:07:33 +0000
+Message-ID: <347047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347045#issuecomment-2396344638
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347047
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 347045` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  4 packages marked as broken and skipped:
+https://github.com/magic-wormhole/magic-wormhole/blob/0.16.0/NEWS.md
+https://github.com/magic-wormhole/magic-wormhole/compare/refs/tags/0.15.0...refs/tags/0.16.0
 
-- python311Packages.dependency-injector
-- python311Packages.dependency-injector.dist
-- python312Packages.dependency-injector
-- python312Packages.dependency-injector.dist
+## Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  54 packages built:
+`tahoe-lafs` is already broken on master
 
-- aws-sam-cli
-- aws-sam-cli.dist
-- python311Packages.mypy-boto3-appstream
-- python311Packages.mypy-boto3-appstream.dist
-- python311Packages.mypy-boto3-codepipeline
-- python311Packages.mypy-boto3-codepipeline.dist
-- python311Packages.mypy-boto3-connect
-- python311Packages.mypy-boto3-connect.dist
-- python311Packages.mypy-boto3-ec2
-- python311Packages.mypy-boto3-ec2.dist
-- python311Packages.mypy-boto3-iot
-- python311Packages.mypy-boto3-iot-data
-- python311Packages.mypy-boto3-iot-data.dist
-- python311Packages.mypy-boto3-iot.dist
-- python311Packages.mypy-boto3-iotdeviceadvisor
-- python311Packages.mypy-boto3-iotdeviceadvisor.dist
-- python311Packages.mypy-boto3-ivs-realtime
-- python311Packages.mypy-boto3-ivs-realtime.dist
-- python311Packages.mypy-boto3-mediapackagev2
-- python311Packages.mypy-boto3-mediapackagev2.dist
-- python311Packages.mypy-boto3-quicksight
-- python311Packages.mypy-boto3-quicksight.dist
-- python311Packages.mypy-boto3-s3
-- python311Packages.mypy-boto3-s3.dist
-- python311Packages.mypy-boto3-sagemaker
-- python311Packages.mypy-boto3-sagemaker.dist
-- python311Packages.mypy-boto3-workspaces
-- python311Packages.mypy-boto3-workspaces.dist
-- python312Packages.mypy-boto3-appstream
-- python312Packages.mypy-boto3-appstream.dist
-- python312Packages.mypy-boto3-codepipeline
-- python312Packages.mypy-boto3-codepipeline.dist
-- python312Packages.mypy-boto3-connect
-- python312Packages.mypy-boto3-connect.dist
-- python312Packages.mypy-boto3-ec2
-- python312Packages.mypy-boto3-ec2.dist
-- python312Packages.mypy-boto3-iot
-- python312Packages.mypy-boto3-iot-data
-- python312Packages.mypy-boto3-iot-data.dist
-- python312Packages.mypy-boto3-iot.dist
-- python312Packages.mypy-boto3-iotdeviceadvisor
-- python312Packages.mypy-boto3-iotdeviceadvisor.dist
-- python312Packages.mypy-boto3-ivs-realtime
-- python312Packages.mypy-boto3-ivs-realtime.dist
-- python312Packages.mypy-boto3-mediapackagev2
-- python312Packages.mypy-boto3-mediapackagev2.dist
-- python312Packages.mypy-boto3-quicksight
-- python312Packages.mypy-boto3-quicksight.dist
-- python312Packages.mypy-boto3-s3
-- python312Packages.mypy-boto3-s3.dist
-- python312Packages.mypy-boto3-sagemaker
-- python312Packages.mypy-boto3-sagemaker.dist
-- python312Packages.mypy-boto3-workspaces
-- python312Packages.mypy-boto3-workspaces.dist
+  4 packages failed to build:
+
+- tahoe-lafs
+- tahoe-lafs.dist
+- tahoe-lafs.doc
+- tahoe-lafs.info
+
+  6 packages built:
+
+- gnome-keysign
+- gnome-keysign.dist
+- magic-wormhole (python312Packages.magic-wormhole)
+- magic-wormhole.dist (python312Packages.magic-wormhole.dist)
+- python311Packages.magic-wormhole
+- python311Packages.magic-wormhole.dist
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347047
+base-commit: c072d363f2fb3a25f65fa5f789752dc55ed9669f

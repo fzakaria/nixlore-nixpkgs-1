@@ -1,12 +1,12 @@
 From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] fcitx5-mozc: 2.26.4220.102 -> 2.30.5544.102
-Date: Mon, 07 Oct 2024 04:35:56 +0000
-Message-ID: <346680.rc1789470458@nixpkgs.nixlore.dev>
+Date: Mon, 07 Oct 2024 04:41:46 +0000
+Message-ID: <346680.rc1789477987@nixpkgs.nixlore.dev>
 In-Reply-To: <346680.patch.936e9a7d5455@nixpkgs.nixlore.dev>
 References: <346680@nixpkgs.nixlore.dev> <346680.patch.936e9a7d5455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346680#discussion_r1789470458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346680#discussion_r1789477987
 X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,14 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix
 > @@ -1,129 +1,145 @@
 > [...]
-> -  x-ken-all = fetchurl {
-> -    url =
-> -      "https://osdn.net/projects/ponsfoot-aur/storage/mozc/x-ken-all-${zipcode_rel}.zip";
-> -    sha256 = "ExS0Cg3rs0I9IOVbZHLt8UEfk8/LmY9oAHPVVlYuTPw=";
-> -  };
-> -
-> -in clangStdenv.mkDerivation {
-> +{
+> +  python3,
+> +  unzip,
+> +}:
+> +
+> +buildBazelPackage {
+>    pname = "fcitx5-mozc";
+> -  version = "2.26.4220.102";
+> +  version = "2.30.5544.102";
 
-It may be nice to move this file to `pkgs/by-name`.
+Just out of curiosity, does the version need to be in sync with mozc?
+If so, maybe when there's an update to mozc we should wait until `fcitx-mozc` can be updated too, and update all at once.

@@ -1,15 +1,17 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] electron-chromedriver_32: init at 32.1.0, electron-chromedriver_31: 31.4.0 -> 31.6.0, electron-chromedriver_30: 30.4.0 -> 30.5.1
-Date: Mon, 07 Oct 2024 12:58:11 +0000
-Message-ID: <342733.closed.1728305891@nixpkgs.nixlore.dev>
-In-Reply-To: <342733@nixpkgs.nixlore.dev>
-References: <342733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] msi-ec-kmods: init at 0-unstable-2024-09-19
+Date: Mon, 07 Oct 2024 13:07:29 +0000
+Message-ID: <343038.r2351900923@nixpkgs.nixlore.dev>
+In-Reply-To: <343038@nixpkgs.nixlore.dev>
+References: <343038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342733
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343038#pullrequestreview-2351900923
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: GetPsyched <GetPsyched@users.noreply.github.com>

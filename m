@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coroot-node-agent: init at 1.22.2
-Date: Mon, 07 Oct 2024 10:23:14 +0000
-Message-ID: <346845.c2396524210@nixpkgs.nixlore.dev>
-In-Reply-To: <346845@nixpkgs.nixlore.dev>
-References: <346845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] azure-cli-extensions.azure-iot: init at 0.25.0
+Date: Mon, 07 Oct 2024 10:43:16 +0000
+Message-ID: <346752.rc1789974840@nixpkgs.nixlore.dev>
+In-Reply-To: <346752.patch.a4fbdf4c4d03@nixpkgs.nixlore.dev>
+References: <346752@nixpkgs.nixlore.dev> <346752.patch.a4fbdf4c4d03@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346845#issuecomment-2396524210
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346752#discussion_r1789974840
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/azure-iot-device/default.nix b/pkgs/development/python-modules/azure-iot-device/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +    requests
+> +    requests-unixsocket2
+> +    janus
+> +    pysocks
+> +    typing-extensions
+> +  ];
+> +
+> +  doCheck = false;
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4652
+Please leave a comment why we cannot run checks.

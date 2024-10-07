@@ -1,143 +1,139 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] flexcpp: migrate to by-name
-Date: Mon, 07 Oct 2024 15:16:51 +0000
-Message-ID: <347109.patch.a45e9b8ceb11@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] flexcpp: 2.05.00 -> 2.16.00
+Date: Mon, 07 Oct 2024 15:16:52 +0000
+Message-ID: <347109.patch.ec21d0e37239@nixpkgs.nixlore.dev>
 In-Reply-To: <347109@nixpkgs.nixlore.dev>
 References: <347109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347109/commits/a45e9b8ceb1160c64ee10f70862b4179a0abc0b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347109/commits/ec21d0e372399227585ae1577870074a194c2c79
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fl/flexcpp/package.nix           | 48 +++++++++++++++++++
- .../tools/parsing/flexc++/default.nix         | 48 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 48 insertions(+), 50 deletions(-)
- create mode 100644 pkgs/by-name/fl/flexcpp/package.nix
- delete mode 100644 pkgs/development/tools/parsing/flexc++/default.nix
+ pkgs/by-name/fl/flexcpp/package.nix | 92 +++++++++++++++++++++--------
+ 1 file changed, 68 insertions(+), 24 deletions(-)
 
 diff --git a/pkgs/by-name/fl/flexcpp/package.nix b/pkgs/by-name/fl/flexcpp/package.nix
-new file mode 100644
-index 000000000000..1a56818b4d65
---- /dev/null
+index 1a56818b4d65..1e21e751f7d9 100644
+--- a/pkgs/by-name/fl/flexcpp/package.nix
 +++ b/pkgs/by-name/fl/flexcpp/package.nix
-@@ -0,0 +1,48 @@
-+{ lib, stdenv, fetchFromGitHub, bobcat, icmake, yodl }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "flexc++";
-+  version = "2.05.00";
-+
-+  src = fetchFromGitHub {
-+    sha256 = "0s25d9jsfsqvm34rwf48cxwz23aq1zja3cqlzfz3z33p29wwazwz";
-+    rev = version;
-+    repo = "flexcpp";
-+    owner = "fbb-git";
-+  };
-+
-+  setSourceRoot = ''
-+    sourceRoot=$(echo */flexc++)
-+  '';
-+
-+  buildInputs = [ bobcat ];
-+  nativeBuildInputs = [ icmake yodl ];
-+
-+  postPatch = ''
-+    substituteInPlace INSTALL.im --replace /usr $out
-+    patchShebangs .
-+  '';
-+
-+  buildPhase = ''
-+    ./build man
-+    ./build manual
-+    ./build program
-+  '';
-+
-+  installPhase = ''
-+    ./build install x
-+  '';
-+
-+  meta = with lib; {
-+    description = "C++ tool for generating lexical scanners";
-+    mainProgram = "flexc++";
-+    longDescription = ''
-+      Flexc++ was designed after `flex'. Flexc++ offers a cleaner class design
-+      and requires simpler specification files than offered by flex's C++
-+      option.
-+    '';
-+    homepage = "https://fbb-git.github.io/flexcpp/";
-+    license = licenses.gpl3;
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/development/tools/parsing/flexc++/default.nix b/pkgs/development/tools/parsing/flexc++/default.nix
-deleted file mode 100644
-index 1a56818b4d65..000000000000
---- a/pkgs/development/tools/parsing/flexc++/default.nix
-+++ /dev/null
-@@ -1,48 +0,0 @@
+@@ -1,48 +1,92 @@
 -{ lib, stdenv, fetchFromGitHub, bobcat, icmake, yodl }:
--
++{
++  lib,
++  bobcat,
++  fetchFromGitLab,
++  icmake,
++  stdenv,
++  yodl,
++}:
+ 
 -stdenv.mkDerivation rec {
 -  pname = "flexc++";
 -  version = "2.05.00";
--
++stdenv.mkDerivation (finalAttrs: {
++  pname = "flexcpp";
++  version = "2.16.00";
+ 
 -  src = fetchFromGitHub {
 -    sha256 = "0s25d9jsfsqvm34rwf48cxwz23aq1zja3cqlzfz3z33p29wwazwz";
 -    rev = version;
 -    repo = "flexcpp";
--    owner = "fbb-git";
--  };
--
++  src = fetchFromGitLab {
++    name = "flexcpp-source-${finalAttrs.version}";
+     owner = "fbb-git";
++    repo = "flexcpp";
++    rev = finalAttrs.version;
++    hash = "sha256-hnsWJATdA24kxuOmH7x8HMH9nPFXAAThofXvshuWk0s=";
+   };
+ 
 -  setSourceRoot = ''
 -    sourceRoot=$(echo */flexc++)
 -  '';
--
++  buildInputs = [
++    bobcat
++  ];
++
++  nativeBuildInputs = [
++    icmake
++    yodl
++  ];
+ 
 -  buildInputs = [ bobcat ];
 -  nativeBuildInputs = [ icmake yodl ];
--
--  postPatch = ''
++  sourceRoot = "${finalAttrs.src.name}/flexc++";
++
++  strictDeps = true;
+ 
+   postPatch = ''
 -    substituteInPlace INSTALL.im --replace /usr $out
--    patchShebangs .
--  '';
--
--  buildPhase = ''
--    ./build man
--    ./build manual
--    ./build program
--  '';
--
--  installPhase = ''
--    ./build install x
--  '';
--
++    substituteInPlace INSTALL.im --replace-fail /usr $out
+     patchShebangs .
+   '';
+ 
+   buildPhase = ''
++    runHook preBuild
++
+     ./build man
+     ./build manual
+     ./build program
++
++    runHook postBuild
+   '';
+ 
+   installPhase = ''
++    runHook preInstall
++
+     ./build install x
++
++    runHook postInstall
+   '';
+ 
 -  meta = with lib; {
 -    description = "C++ tool for generating lexical scanners";
 -    mainProgram = "flexc++";
--    longDescription = ''
++  meta = {
++    homepage = "https://fbb-git.gitlab.io/flexcpp/";
++    description = "Tool for generating lexical scanners in C++";
+     longDescription = ''
 -      Flexc++ was designed after `flex'. Flexc++ offers a cleaner class design
 -      and requires simpler specification files than offered by flex's C++
 -      option.
--    '';
++      Flexc++ was designed after `flex'. Flexc++ offers as compared to flex's
++      C++ option a cleaner class-design.
++
++      Flexc++ generates a scanner class that is ready for use, as well as a
++      member function producing the lexical scanner tokens (lex()). The class
++      can easily be provided with additional members without the need for
++      polymorphic functions. Consequently, classes generated by flexc++ have no
++      virtual members and actually have but one public member: lex(), replacing
++      the old-style flex and flex++ yylex() function.
++
++      Flexc++ offers many options, among which an option to define classes
++      generated by flexc++ in a separate namespace. This allows developers to
++      define additional symbols, even outside of the class generated by flexc++,
++      without encountering name-collision problems. With flexc++, artificial
++      means to prevent name-collisions, like the yy-conventions used by flex and
++      flex++ are no longer required.  Flexc++ generates C++ code. If C code is
++      required, flex should be used. Flexc++'s grammar requirements are highly
++      compatible with flex's requirements, so converting a flex grammar into a
++      flexc++ grammar should be fairly simple.
++
++      In addition to the flexc++ scanner generator itself and several skeleton
++      files, the package contains an extensive man-page, as well as a full
++      manual rewritten after the original flex manual, and several examples.
+     '';
 -    homepage = "https://fbb-git.github.io/flexcpp/";
 -    license = licenses.gpl3;
 -    platforms = platforms.linux;
--  };
++    changelog = "https://gitlab.com/fbb-git/flexcpp/-/blob/master/flexc++/changelog";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ AndersonTorres ];
++    mainProgram = "flexc++";
++    platforms = lib.platforms.all;
+   };
 -}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 77f98434ac77..9e3544a864e6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17656,8 +17656,6 @@ with pkgs;
- 
-   flexibee = callPackage ../applications/office/flexibee { };
- 
--  flexcpp = callPackage ../development/tools/parsing/flexc++ { };
--
-   geis = callPackage ../development/libraries/geis { };
- 
-   gi-docgen = callPackage ../development/tools/documentation/gi-docgen { };
++})

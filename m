@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buf: 1.42.0 -> 1.44.0
-Date: Mon, 07 Oct 2024 21:32:01 +0000
-Message-ID: <346804.c2397937973@nixpkgs.nixlore.dev>
-In-Reply-To: <346804@nixpkgs.nixlore.dev>
-References: <346804@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_flexcpp_2.05.00_=E2=86=92_2.16.00?=
+Date: Mon, 07 Oct 2024 21:58:52 +0000
+Message-ID: <347051.c2397992970@nixpkgs.nixlore.dev>
+In-Reply-To: <347051@nixpkgs.nixlore.dev>
+References: <347051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346804#issuecomment-2397937973
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347051#issuecomment-2397992970
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-breaks the build on aarch64 https://logs.ofborg.org/?key=nixos/nixpkgs.346804&attempt_id=5fb05a64-26a9-425e-8eae-7f8ab5526e47
+The whole stack needs an update. I will deal with this.

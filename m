@@ -1,65 +1,27 @@
 From: "trueNAHO" <trueNAHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] antora-lunr-extension: init at 1.0.0-alpha.8
-Date: Tue, 08 Oct 2024 13:40:21 +0000
-Message-ID: <332341.c2399881674@nixpkgs.nixlore.dev>
+Date: Tue, 08 Oct 2024 13:43:59 +0000
+Message-ID: <332341.c2399890836@nixpkgs.nixlore.dev>
 In-Reply-To: <332341@nixpkgs.nixlore.dev>
 References: <332341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332341#issuecomment-2399881674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332341#issuecomment-2399890836
 X-GitHub-Login: trueNAHO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Changelog
+The [Vet nixpkgs action](https://github.com/NixOS/nixpkgs/actions/runs/11236691789/job/31237377565?pr=332341) fails with the following error message:
 
-## v5: https://github.com/NixOS/nixpkgs/commit/57d984cae09a4109a98740249e30cbcd519adb3c
+> ```
+> - pkgs/by-name/an/antora: File test/default.nix at line 32 contains the path expression "../../../../build-support/fetchgit/deterministic-git" which may point outside the directory of that package.
+>   This is undesirable because it creates dependencies between internal paths, making it harder to reorganise Nixpkgs in the future.
+>   Alternatives include:
+>   - If you are creating a new version of a package with a common file between versions, consider following the recommendation in https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name#recommendation-for-new-packages-with-multiple-versions.
+>   - If the path being referenced could be considered a stable interface with multiple uses, consider exposing it via a `pkgs` attribute, then taking it as a attribute argument in package.nix.
+>   - If the path being referenced is internal and has multiple uses, consider passing the file as an explicit `callPackage` argument in `pkgs/top-level/all-packages.nix`.
+>   - If the path being referenced is internal and will need to be modified independently of the original, consider copying it into the pkgs/by-name/an/antora directory.
+> ```
 
-- format code with `nixfmt`
-
-## v4: https://github.com/NixOS/nixpkgs/commit/a8b38f52249f80ed7724342c55f2e9f79ad1c55a
-
-- `antora`
-    - improve Git reproducibility of test framework
-    - add `meta` attribute to test framework
-    - sort `meta` entries
-
-- `antora-ui-default`
-    - inline `pname` value
-
-- specify `meta.platforms` for all packages
-- sort attribute declarations according to Nixpkgs conventions
-- rebase on top of commit 8885a1e21ad4 ("lib/systems/architectures: add sapphirerapids/emeraldrapids")
-
-## v3: https://github.com/NixOS/nixpkgs/commit/b63ef6df743c3164c259524875c896273d0008d5
-
-* `antora-lunr-extension`
-    * do not access files outside package
-
-## v2: https://github.com/NixOS/nixpkgs/commit/465f7f2a4c5336268ac3e1ff3912d1ded43f39b7
-
-* `antora`
-    * verify core functionality with a minimal working example
-    * move package into `pkgs/by-name` directory
-    * declare `passthru.updateScript`
-    * add naho as maintainer
-    * minor code style improvements
-
-* `antora-ui-default`
-    * extract inline `antora-lunr-extension` package into its own package
-    * fetch UI bundle from a fork to make the package reproducible
-
-* `antora-lunr-extension`
-    * verify core functionality with a minimal working example
-    * disable NPM tests that are fetching data at runtime
-    * add `longDescription`
-    * declare `passthru.updateScript`
-
-* add `Link: https://github.com/NixOS/nixpkgs/pull/332341` tag to every commit
-
-## v1: https://github.com/NixOS/nixpkgs/commit/827c50d0f793a06c85460c784002054aec07f0be
-
-* Remove unnecessary `callPackage` in `pkgs/top-level/all-packages.nix`
-
-## v0: https://github.com/NixOS/nixpkgs/commit/0fabb0979de2ebd7ae556d1225b6edc2315825ed
+@philiptaron, how should we resolve this?

@@ -1,36 +1,27 @@
-From: "RamReso" <RamReso@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_mavproxy_1.8.70_=E2=86=92_1.8.71?=
-Date: Tue, 08 Oct 2024 20:50:10 +0000
-Message-ID: <347345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegram-desktop: update to git master to fix build with Qt 6.8
+Date: Tue, 08 Oct 2024 20:50:48 +0000
+Message-ID: <347291.rc1792493615@nixpkgs.nixlore.dev>
+In-Reply-To: <347291@nixpkgs.nixlore.dev>
+References: <347291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347345
-X-GitHub-Login: RamReso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347291#discussion_r1792493615
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: mavproxy
-- Latest released version: 1.8.71
+> diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/qt68.patch b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/qt68.patch
+> @@ -0,0 +1,355 @@
+> [...]
+> +index 8c98b96d1..d7692e0be 100644
+> +--- a/Telegram/SourceFiles/lang/lang_cloud_manager.cpp
+> ++++ b/Telegram/SourceFiles/lang/lang_cloud_manager.cpp
+> +@@ -434,7 +434,6 @@ void CloudManager::requestLanguageAndSwitch(
+> + 
+> + void CloudManager::sendSwitchingToLanguageRequest() {
+> + 	if (!_api) {
+> +-		_switchingToLanguageId = -1;
 
-- Current version on the unstable channel: 1.8.70
-- Current version on the stable/release channel: 1.8.70
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-@[Ben Wolsieffer](https://github.com/lopsided98)
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/347345
+The `QChar` constructs are self-explanatory, but what's with this line?

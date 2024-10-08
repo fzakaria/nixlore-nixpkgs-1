@@ -1,17 +1,25 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rhsrvany: init at 1.1
-Date: Tue, 08 Oct 2024 05:48:05 +0000
-Message-ID: <345977.r2353456129@nixpkgs.nixlore.dev>
-In-Reply-To: <345977@nixpkgs.nixlore.dev>
-References: <345977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] xrootd: 5.6.6 -> 5.7.1
+Date: Tue, 08 Oct 2024 05:48:16 +0000
+Message-ID: <345954.rc1791235504@nixpkgs.nixlore.dev>
+In-Reply-To: <345954.rc1789304250@nixpkgs.nixlore.dev>
+References: <345954@nixpkgs.nixlore.dev> <345954.rc1789304250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345977#pullrequestreview-2353456129
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345954#discussion_r1791235504
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2032,7 +2032,7 @@ with pkgs;
+>  
+>    xpaste = callPackage ../tools/text/xpaste { };
+>  
+> -  xrootd = callPackage ../tools/networking/xrootd {
+> +  xrootd = callPackage ../by-name/xr/xrootd/package.nix {
+>      # Workaround systemd static build breakage
+>      systemd = if systemd.meta.broken then null else systemd;
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Using a `lib.optionalAttrs` for instance ?

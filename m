@@ -1,47 +1,69 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mitmproxy: 10.4.2 -> 11.0.0
-Date: Tue, 08 Oct 2024 09:08:39 +0000
-Message-ID: <347259@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.mitmproxy-macos: 0.5.1 -> 0.9.2
+Date: Tue, 08 Oct 2024 09:08:40 +0000
+Message-ID: <347259.patch.50754a99da22@nixpkgs.nixlore.dev>
+In-Reply-To: <347259@nixpkgs.nixlore.dev>
+References: <347259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347259/commits/50754a99da225263c54a2e388754fe9426274905
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mitmproxy/mitmproxy/releases/tag/v11.0.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../mitmproxy-macos/default.nix               | 24 ++++++++-----------
+ 1 file changed, 10 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347259
-base-commit: 00fc0bcff1ef8cc2177fa63ee09a17441b19d548
+diff --git a/pkgs/development/python-modules/mitmproxy-macos/default.nix b/pkgs/development/python-modules/mitmproxy-macos/default.nix
+index 08228102cf1b..34e384015345 100644
+--- a/pkgs/development/python-modules/mitmproxy-macos/default.nix
++++ b/pkgs/development/python-modules/mitmproxy-macos/default.nix
+@@ -1,29 +1,26 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchFromGitHub,
+-  hatchling,
++  fetchPypi,
+   pythonOlder,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "mitmproxy-macos";
+-  version = "0.5.1";
+-  pyproject = true;
++  version = "0.9.2";
++  format = "wheel";
+ 
+   disabled = pythonOlder "3.10";
+ 
+-  src = fetchFromGitHub {
+-    owner = "mitmproxy";
+-    repo = "mitmproxy_rs";
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-nrm1T2yaGVmYsubwNJHPnPDC/A/jYiKVzwBKmuc9MD4=";
++  src = fetchPypi {
++    pname = "mitmproxy_macos";
++    inherit version;
++    format = "wheel";
++    dist = "py3";
++    python = "py3";
++    hash = "sha256-Q19gQF6qnoF0TDmeZIxu90A5/ur7N7sDcoeBi2LaNrg=";
+   };
+ 
+-  sourceRoot = "${src.name}/mitmproxy-macos";
+-
+-  nativeBuildInputs = [ hatchling ];
+-
+   pythonImportsCheck = [ "mitmproxy_macos" ];
+ 
+   meta = with lib; {
+@@ -33,6 +30,5 @@ buildPythonPackage rec {
+     license = licenses.mit;
+     maintainers = with maintainers; [ boltzmannrain ];
+     platforms = platforms.darwin;
+-    broken = true; # last successful build 2023-12-04
+   };
+ }

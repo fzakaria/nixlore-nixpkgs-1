@@ -1,17 +1,15 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "owlxiao" <owlxiao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprland-protocols: 0.3.0 -> 0.4.0
-Date: Tue, 08 Oct 2024 04:23:06 +0000
-Message-ID: <347211.r2353340479@nixpkgs.nixlore.dev>
-In-Reply-To: <347211@nixpkgs.nixlore.dev>
-References: <347211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circt: 1.86.0 -> 1.87.0
+Date: Tue, 08 Oct 2024 04:23:39 +0000
+Message-ID: <347225.c2398798390@nixpkgs.nixlore.dev>
+In-Reply-To: <347225@nixpkgs.nixlore.dev>
+References: <347225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347211#pullrequestreview-2353340479
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347225#issuecomment-2398798390
+X-GitHub-Login: owlxiao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fufexan <fufexan@users.noreply.github.com>
+@ofborg build circt

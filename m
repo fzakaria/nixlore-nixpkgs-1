@@ -1,17 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syndicate-server: 0.46.0 -> 0.48.0
-Date: Tue, 08 Oct 2024 18:26:07 +0000
-Message-ID: <347320.r2355228989@nixpkgs.nixlore.dev>
-In-Reply-To: <347320@nixpkgs.nixlore.dev>
-References: <347320@nixpkgs.nixlore.dev>
+Subject: Re: No hardware acceleration in photoprism
+Date: Tue, 08 Oct 2024 18:27:33 +0000
+Message-ID: <347056.c2400543981@nixpkgs.nixlore.dev>
+In-Reply-To: <347056@nixpkgs.nixlore.dev>
+References: <347056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347320#pullrequestreview-2355228989
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347056#issuecomment-2400543981
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+A suitable approach might be to add a `services.photoprism.gpuAccess` option with `default = true;`.
 
-Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
+Then a user may choose if they want to (not) make the relevant devices available, but gets the “normal” hardware acceleration by default.

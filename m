@@ -1,29 +1,17 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "rayhem" <rayhem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] niri: refactor & cleanup
-Date: Tue, 08 Oct 2024 16:33:41 +0000
-Message-ID: <347232.rc1792189807@nixpkgs.nixlore.dev>
-In-Reply-To: <347232.rc1792109570@nixpkgs.nixlore.dev>
-References: <347232@nixpkgs.nixlore.dev> <347232.rc1792109570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] python312Packages.biothings-client: init at 0.3.1
+Date: Tue, 08 Oct 2024 16:35:59 +0000
+Message-ID: <347311.c2400343508@nixpkgs.nixlore.dev>
+In-Reply-To: <347311@nixpkgs.nixlore.dev>
+References: <347311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347232#discussion_r1792189807
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347311#issuecomment-2400343508
+X-GitHub-Login: rayhem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/niri/package.nix b/pkgs/by-name/ni/niri/package.nix
-> @@ -38,56 +47,76 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> +  postInstall =
-> +    ''
-> +      install -Dm0644 resources/niri.desktop -t $out/share/wayland-sessions
-> +    ''
-> +    + lib.optionalString withSystemd ''
-> +      install -Dm0755 resources/niri-session -t $out/bin
-> +      install -Dm0644 resources/niri{-shutdown.target,.service} -t $out/share/systemd/user
-> +      install -Dm0644 resources/niri-portals.conf -t $out/share/xdg-desktop-portal
+This is a new package, so I believe this meets the backporting criteria in [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/d88425e91ca77d6041fd0c1801012bcbe0fae56b/CONTRIBUTING.md)
 
-> Is xdg-desktop-portal inherently tied to systemd?
-
-There is a close tie, but AFAIK it *might* be able to run with just dbus -- so it'd probably be better gated by `withDbus`
+> Anything that does not cause user or downstream dependency regressions can be backported. This includes: New Packages / Modules...

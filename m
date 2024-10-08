@@ -1,21 +1,15 @@
-From: "crumohr" <crumohr@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rke2: refactor update-script and update rke2 channel versions
-Date: Tue, 08 Oct 2024 08:29:33 +0000
-Message-ID: <344692.rc1791436708@nixpkgs.nixlore.dev>
-In-Reply-To: <344692.rc1783944900@nixpkgs.nixlore.dev>
-References: <344692@nixpkgs.nixlore.dev> <344692.rc1783944900@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 24.11 - Feature Freeze & Release Blockers
+Date: Tue, 08 Oct 2024 08:30:44 +0000
+Message-ID: <344920.c2399200617@nixpkgs.nixlore.dev>
+In-Reply-To: <344920@nixpkgs.nixlore.dev>
+References: <344920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344692#discussion_r1791436708
-X-GitHub-Login: crumohr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344920#issuecomment-2399200617
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/rke2/update-script.sh b/pkgs/applications/networking/cluster/rke2/update-script.sh
-> @@ -1,49 +1,41 @@
->  #!/usr/bin/env nix-shell
-> -#!nix-shell -i bash -p curl git gnugrep gnused yq-go nix-prefetch
-> +#!nix-shell -i bash -p curl git gnugrep gnused yq-go nix-prefetch go
-
-It's needed by the script from the rancher repository.
+If we can't fix https://github.com/NixOS/nixpkgs/issues/345329 then we likely will not have a reproducible minimal iso for this release. That would be sad but realistically I don't think it should be a blocker.

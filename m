@@ -1,27 +1,26 @@
-From: "musjj" <musjj@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] fcitx5-mozc: 2.26.4220.102 -> 2.30.5544.102
-Date: Tue, 08 Oct 2024 15:42:57 +0000
-Message-ID: <346680.rc1792118460@nixpkgs.nixlore.dev>
-In-Reply-To: <346680.rc1789429431@nixpkgs.nixlore.dev>
-References: <346680@nixpkgs.nixlore.dev> <346680.rc1789429431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pynitrokey: 0.4.50 -> 0.6.0
+Date: Tue, 08 Oct 2024 16:06:15 +0000
+Message-ID: <346709.rc1792152517@nixpkgs.nixlore.dev>
+In-Reply-To: <346709.rc1790284221@nixpkgs.nixlore.dev>
+References: <346709@nixpkgs.nixlore.dev> <346709.rc1790284221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346680#discussion_r1792118460
-X-GitHub-Login: musjj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346709#discussion_r1792152517
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix
-> @@ -1,129 +1,145 @@
-> [...]
-> -    sha256 = "R+w0slVFpqtt7PIr1pyupJjRoQsABVZiMdZ9fKGKAqw=";
-> +    fetchSubmodules = true;
-> +    rev = "57e67f2a25e4c0861e0e422da0c7d4c232d89fcc";
-> +    hash = "sha256-1EZjEbMl+LRipH5gEgFpaKP8uEKPfupHmiiTNJc/T1k=";
+> diff --git a/pkgs/development/python-modules/pynitrokey/default.nix b/pkgs/development/python-modules/pynitrokey/default.nix
+> @@ -40,7 +40,7 @@ buildPythonPackage {
+>  
+>    src = fetchPypi {
+>      inherit pname version;
+> -    hash = "sha256-BIBwIYxoUcK7E69REcu/qmrpNlyYwnA7Im3iRSsWlnA=";
+> +    hash = "sha256-pY6ATORZDPGRnkN6dse1s/DzQRpplDbPAGUHU4E7U9M=";
 >    };
 >  
-> -  nativeBuildInputs = [ gyp ninja python pkg-config qt5.wrapQtAppsHook six which unzip ];
-> +  sourceRoot = "source/src";
+>    propagatedBuildInputs = [
 
-Alright, changed it.
+Should `installShellFiles` also be moved to `build-system` or should it remain in `nativeBuildInputs`? I moved it for the moment, but please let me know if that is wrong.

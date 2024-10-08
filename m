@@ -1,31 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] qt{5,6}: update for the new Darwin SDK
-Date: Tue, 08 Oct 2024 15:17:27 +0000
-Message-ID: <347216.rc1792077542@nixpkgs.nixlore.dev>
-In-Reply-To: <347216.rc1791324817@nixpkgs.nixlore.dev>
-References: <347216@nixpkgs.nixlore.dev> <347216.rc1791324817@nixpkgs.nixlore.dev>
+Subject: Re: xpra attach fails with "NameError: name 'xsync' is not defined"
+Date: Tue, 08 Oct 2024 15:22:55 +0000
+Message-ID: <347294.c2400156172@nixpkgs.nixlore.dev>
+In-Reply-To: <347294@nixpkgs.nixlore.dev>
+References: <347294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347216#discussion_r1792077542
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347294#issuecomment-2400156172
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-> @@ -257,40 +238,10 @@ qtModule ({
-> [...]
-> -    CoreML
-> -    OpenDirectory
-> -    Accelerate
-> -
-> -    openbsm
-> -    libunwind
-> -  ];
-> +  ++ lib.optionals stdenv.hostPlatform.isDarwin [ cctools.libtool ];
-
-Ah, I meant this comment that I don’t really understand:
-```nix
-  # FIXME These dependencies shouldn't be needed but can't find a way
-  # around it. Chromium pulls this in while bootstrapping GN.
-```
+I don't really have more time to work on this right now so if someone happens to get to this before me I think the best course of action will just be to revert the commit that causes the problem, probably. Maybe could sneak it in with a 6.1.3 update. I'll try to grab it by the weekend if nobody else gets it.

@@ -1,45 +1,78 @@
-From: "sgvictorino" <sgvictorino@users.noreply.github.com>
+From: "Solomon Victorino" <git@solomonvictorino.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] liboqs: 0.10.1 -> 0.11.0, oqs-provider: 0.6.1 -> 0.7.0
-Date: Tue, 08 Oct 2024 16:46:10 +0000
-Message-ID: <347312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] liboqs: 0.10.1 -> 0.11.0
+Date: Tue, 08 Oct 2024 16:46:11 +0000
+Message-ID: <347312.patch.7caca24a1f47@nixpkgs.nixlore.dev>
+In-Reply-To: <347312@nixpkgs.nixlore.dev>
+References: <347312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347312/commits/7caca24a1f47098e4e643705d1729c93889a0d8c
 X-GitHub-Login: sgvictorino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (`lib/ossl-modules/oqsprovider.so`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/liboqs/fix-openssl-detection.patch | 13 ++++++-------
+ pkgs/by-name/li/liboqs/package.nix                 |  4 ++--
+ 2 files changed, 8 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347312
-base-commit: 8ffe4bbf5e2bd5089c10bebd44f92e68b61468a0
+diff --git a/pkgs/by-name/li/liboqs/fix-openssl-detection.patch b/pkgs/by-name/li/liboqs/fix-openssl-detection.patch
+index 33be7188370f..ea90a5d98685 100644
+--- a/pkgs/by-name/li/liboqs/fix-openssl-detection.patch
++++ b/pkgs/by-name/li/liboqs/fix-openssl-detection.patch
+@@ -6,14 +6,14 @@ Subject: [PATCH] Do not forcibly set OPENSSL_ROOT_DIR.
+ CMake can already find OpenSSL via pkg-config. Setting OPENSSL_ROOT_DIR
+ forcibly to "/usr" breaks this.
+ ---
+- CMakeLists.txt | 11 -----------
+- 1 file changed, 11 deletions(-)
++ CMakeLists.txt | 9 ---------
++ 1 file changed, 9 deletions(-)
+ 
+ diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index 288bcbe8..9750fae6 100644
++index 0564bc8e..7b4c7f47 100644
+ --- a/CMakeLists.txt
+ +++ b/CMakeLists.txt
+-@@ -119,17 +119,6 @@ include(.CMake/compiler_opts.cmake)
++@@ -144,15 +144,6 @@ include(.CMake/compiler_opts.cmake)
+  include(.CMake/alg_support.cmake)
+  
+  if(${OQS_USE_OPENSSL})
+@@ -24,13 +24,12 @@ index 288bcbe8..9750fae6 100644
+ -            elseif(EXISTS "/opt/homebrew/opt/openssl@1.1")
+ -                set(OPENSSL_ROOT_DIR "/opt/homebrew/opt/openssl@1.1")
+ -            endif()
+--        elseif(${CMAKE_HOST_SYSTEM_NAME} STREQUAL "Linux")
+--            set(OPENSSL_ROOT_DIR "/usr")
+ -        endif()
+ -    endif()
+      find_package(OpenSSL 1.1.1 REQUIRED)
+- endif()
+  
++     if(OQS_DLOPEN_OPENSSL)
++
+ -- 
+ 2.42.0
+ 
+diff --git a/pkgs/by-name/li/liboqs/package.nix b/pkgs/by-name/li/liboqs/package.nix
+index 36d9d042ca4e..5da88f18169a 100644
+--- a/pkgs/by-name/li/liboqs/package.nix
++++ b/pkgs/by-name/li/liboqs/package.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "liboqs";
+-  version = "0.10.1";
++  version = "0.11.0";
+ 
+   src = fetchFromGitHub {
+     owner = "open-quantum-safe";
+     repo = "liboqs";
+     rev = finalAttrs.version;
+-    hash = "sha256-zsSKFUs75K0Byxh3KVCZ8lIOf/vpbyMJXfk6fa2u+aE=";
++    hash = "sha256-+Gx1JPrJoeMix9DIF0rJQTivxN1lgaCIYFvJ1pnYZzM=";
+   };
+ 
+   patches = [

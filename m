@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sesh: 2.4.0 -> 2.5.0
-Date: Tue, 08 Oct 2024 19:41:54 +0000
-Message-ID: <347154.merged.1728416514@nixpkgs.nixlore.dev>
-In-Reply-To: <347154@nixpkgs.nixlore.dev>
-References: <347154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.llama-index-core: 0.11.14 -> 0.11.16
+Date: Tue, 08 Oct 2024 19:42:06 +0000
+Message-ID: <347286.merged.1728416526@nixpkgs.nixlore.dev>
+In-Reply-To: <347286@nixpkgs.nixlore.dev>
+References: <347286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347154
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347286
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa152942d46671e52075d943e3cbb6916f7e7083.
+Merged into master as 256d5bae79eaf0692559d91388782b62360c50f8.

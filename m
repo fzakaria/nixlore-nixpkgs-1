@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zzywysm" <zzywysm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emplace: fix build
-Date: Tue, 08 Oct 2024 19:52:08 +0000
-Message-ID: <344984.merged.1728417128@nixpkgs.nixlore.dev>
-In-Reply-To: <344984@nixpkgs.nixlore.dev>
-References: <344984@nixpkgs.nixlore.dev>
+Subject: Re: github-desktop login is broken
+Date: Tue, 08 Oct 2024 20:45:00 +0000
+Message-ID: <344911.c2400788224@nixpkgs.nixlore.dev>
+In-Reply-To: <344911@nixpkgs.nixlore.dev>
+References: <344911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344984
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344911#issuecomment-2400788224
+X-GitHub-Login: zzywysm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b51d302b2c9f49068cbc59658a30996d424d9827.
+I am also seeing this on arm64 NixOS.

@@ -1,133 +1,118 @@
 From: "techknowlogick" <techknowlogick@gitea.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] wangle: nixfmt
-Date: Tue, 08 Oct 2024 21:26:34 +0000
-Message-ID: <347352.patch.61d28d6523db@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] watchman: nixfmt
+Date: Tue, 08 Oct 2024 21:26:35 +0000
+Message-ID: <347352.patch.f0a9f1fa18bc@nixpkgs.nixlore.dev>
 In-Reply-To: <347352@nixpkgs.nixlore.dev>
 References: <347352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347352/commits/61d28d6523db3dd76b0af18c95abce372774f098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347352/commits/f0a9f1fa18bc7f170ec36d3d976ec2b883d49d2d
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/wangle/default.nix | 86 +++++++++++--------
- 1 file changed, 48 insertions(+), 38 deletions(-)
+ pkgs/development/tools/watchman/default.nix | 85 +++++++++++----------
+ 1 file changed, 44 insertions(+), 41 deletions(-)
 
-diff --git a/pkgs/development/libraries/wangle/default.nix b/pkgs/development/libraries/wangle/default.nix
-index d07145641a70..96241da13f76 100644
---- a/pkgs/development/libraries/wangle/default.nix
-+++ b/pkgs/development/libraries/wangle/default.nix
-@@ -1,19 +1,20 @@
--{ stdenv
--, lib
--, fetchFromGitHub
+diff --git a/pkgs/development/tools/watchman/default.nix b/pkgs/development/tools/watchman/default.nix
+index aa915d89c7fa..2cf43ed658e2 100644
+--- a/pkgs/development/tools/watchman/default.nix
++++ b/pkgs/development/tools/watchman/default.nix
+@@ -1,36 +1,37 @@
+-{ boost
+-, cargo
 -, cmake
--, boost
--, libevent
+-, CoreServices
+-, cpptoml
 -, double-conversion
--, glog
--, fmt_8
--, gflags
--, openssl
+-, edencommon
+-, ensureNewerSourcesForZipFilesHook
+-, fb303
+-, fbthrift
+-, fetchFromGitHub
+-, fetchpatch
 -, fizz
+-, fmt_8
 -, folly
+-, glog
 -, gtest
+-, lib
+-, libevent
+-, libiconv
 -, libsodium
+-, libunwind
+-, lz4
+-, openssl
+-, pcre2
+-, pkg-config
+-, rustPlatform
+-, rustc
+-, stateDir ? "/tmp"
+-, stdenv
+-, wangle
 -, zlib
+-, zstd
 +{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  cmake,
 +  boost,
-+  libevent,
++  cargo,
++  cmake,
++  CoreServices,
++  cpptoml,
 +  double-conversion,
-+  glog,
-+  fmt_8,
-+  gflags,
-+  openssl,
++  edencommon,
++  ensureNewerSourcesForZipFilesHook,
++  fb303,
++  fbthrift,
++  fetchFromGitHub,
++  fetchpatch,
 +  fizz,
++  fmt_8,
 +  folly,
++  glog,
 +  gtest,
++  lib,
++  libevent,
++  libiconv,
 +  libsodium,
++  libunwind,
++  lz4,
++  openssl,
++  pcre2,
++  pkg-config,
++  rustPlatform,
++  rustc,
++  stateDir ? "/tmp",
++  stdenv,
++  wangle,
 +  zlib,
++  zstd,
  }:
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -31,12 +32,14 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cmakeDir = "../wangle";
+ stdenv.mkDerivation rec {
+@@ -44,14 +45,16 @@ stdenv.mkDerivation rec {
+     hash = "sha256-cD8mIYCc+8Z2p3rwKVRFcW9sOBbpb5KHU5VpbXHMpeg=";
+   };
  
 -  cmakeFlags = [
--    "-Wno-dev"
--    (lib.cmakeBool "BUILD_TESTS" finalAttrs.finalPackage.doCheck)
+-    "-DBUILD_SHARED_LIBS=ON"
+-    "-DENABLE_EDEN_SUPPORT=NO" # requires sapling (formerly known as eden), which is not packaged in nixpkgs
+-    "-DWATCHMAN_STATE_DIR=${stateDir}"
+-    "-DWATCHMAN_VERSION_OVERRIDE=${version}"
 -  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
 -    "-DCMAKE_OSX_DEPLOYMENT_TARGET=10.14" # For aligned allocation
 -  ];
 +  cmakeFlags =
 +    [
-+      "-Wno-dev"
-+      (lib.cmakeBool "BUILD_TESTS" finalAttrs.finalPackage.doCheck)
++      "-DBUILD_SHARED_LIBS=ON"
++      "-DENABLE_EDEN_SUPPORT=NO" # requires sapling (formerly known as eden), which is not packaged in nixpkgs
++      "-DWATCHMAN_STATE_DIR=${stateDir}"
++      "-DWATCHMAN_VERSION_OVERRIDE=${version}"
 +    ]
 +    ++ lib.optionals stdenv.hostPlatform.isDarwin [
 +      "-DCMAKE_OSX_DEPLOYMENT_TARGET=10.14" # For aligned allocation
 +    ];
  
-   buildInputs = [
-     fmt_8
-@@ -56,22 +59,26 @@ stdenv.mkDerivation (finalAttrs: {
-   checkInputs = [
-     gtest
-   ];
--  preCheck = let
--    disabledTests = [
--      # these depend on example pem files from the folly source tree (?)
--      "SSLContextManagerTest.TestSingleClientCAFileSet"
--      "SSLContextManagerTest.TestMultipleClientCAsSet"
-+  preCheck =
-+    let
-+      disabledTests =
-+        [
-+          # these depend on example pem files from the folly source tree (?)
-+          "SSLContextManagerTest.TestSingleClientCAFileSet"
-+          "SSLContextManagerTest.TestMultipleClientCAsSet"
- 
--      # https://github.com/facebook/wangle/issues/206
--      "SSLContextManagerTest.TestSessionContextCertRemoval"
--    ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
--      # flaky
--      "BroadcastPoolTest.ThreadLocalPool"
--      "Bootstrap.UDPClientServerTest"
--    ];
--  in ''
--    export GTEST_FILTER="-${lib.concatStringsSep ":" disabledTests}"
--  '';
-+          # https://github.com/facebook/wangle/issues/206
-+          "SSLContextManagerTest.TestSessionContextCertRemoval"
-+        ]
-+        ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+          # flaky
-+          "BroadcastPoolTest.ThreadLocalPool"
-+          "Bootstrap.UDPClientServerTest"
-+        ];
-+    in
-+    ''
-+      export GTEST_FILTER="-${lib.concatStringsSep ":" disabledTests}"
-+    '';
- 
-   meta = with lib; {
-     description = "Open-source C++ networking library";
-@@ -83,6 +90,9 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/facebook/wangle";
-     license = licenses.asl20;
-     platforms = platforms.unix;
--    maintainers = with maintainers; [ pierreis kylesferrazza ];
-+    maintainers = with maintainers; [
-+      pierreis
-+      kylesferrazza
-+    ];
-   };
- })
+   nativeBuildInputs = [
+     cmake

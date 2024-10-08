@@ -1,48 +1,29 @@
-From: "Ingo Blechschmidt" <iblech@speicherleck.de>
+From: "matthewpi" <matthewpi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qemacs: 6.1.1b -> 6.3.2
-Date: Tue, 08 Oct 2024 18:56:46 +0000
-Message-ID: <347325.patch.d0cae5de5cd4@nixpkgs.nixlore.dev>
-In-Reply-To: <347325@nixpkgs.nixlore.dev>
-References: <347325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zen-browser: init at 1.0.1-a.22
+Date: Tue, 08 Oct 2024 18:58:33 +0000
+Message-ID: <347222.rc1792366875@nixpkgs.nixlore.dev>
+In-Reply-To: <347222.rc1792264482@nixpkgs.nixlore.dev>
+References: <347222@nixpkgs.nixlore.dev> <347222.rc1792264482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347325/commits/d0cae5de5cd4cb499331309d0c9528d7d92fc197
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#discussion_r1792366875
+X-GitHub-Login: matthewpi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/qemacs/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/ze/zen-browser-unwrapped/package.nix b/pkgs/by-name/ze/zen-browser-unwrapped/package.nix
+> @@ -0,0 +1,396 @@
+> [...]
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "zen-browser";
+> +    repo = "desktop";
+> +    rev = version;
+> +    leaveDotGit = true;
+> +    fetchSubmodules = true;
+> +    hash = "sha256-PMafouipLdd7fYVPUEoZsJxH+XJLt+BhsLW0aQL394Y=";
 
-diff --git a/pkgs/applications/editors/qemacs/default.nix b/pkgs/applications/editors/qemacs/default.nix
-index 67f8f6825aa0..46ecfa025959 100644
---- a/pkgs/applications/editors/qemacs/default.nix
-+++ b/pkgs/applications/editors/qemacs/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "qemacs";
--  version = "6.1.1b";
-+  version = "6.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "qemacs";
-     repo = "qemacs";
--    rev = "06b3d373bbcc52b51ccb438bf3cab38a49492ff0";
--    hash = "sha256-Z4BbA8W3bYdw+cHgI24r55OP1Olr3GwKLlfRxjy45i8=";
-+    rev = "0e90c181078f3d85d0d44d985d541184223668e1";
-+    hash = "sha256-3kq89CoUi9ocR0q2SqYF8S/xNgBpInC4f2d/dJg/nEM=";
-   };
- 
-   postPatch = ''
-@@ -49,7 +49,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     homepage = "https://bellard.org/qemacs/";
-     description = "Very small but powerful UNIX editor";
--    license = licenses.lgpl2Only;
-+    license = licenses.mit;
-     maintainers = with maintainers; [ iblech ];
-   };
- }
+I used some creative problem solving for this one.  I got rid of `leaveDotGit`, but then right at the beginning of the `preConfigure` phase, initialize a git repo and commit all files in the tree. This should basically be the equivalent of what `leaveDotGit` would've had, except missing history and tags obviously, but it should work for our use-case.
+
+I'm currently waiting for it to build on `x86_64-linux` with that latest change.

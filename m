@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hdf5: 1.14.4.3 -> 1.14.5
-Date: Tue, 08 Oct 2024 10:39:06 +0000
-Message-ID: <345946.c2399489094@nixpkgs.nixlore.dev>
-In-Reply-To: <345946@nixpkgs.nixlore.dev>
-References: <345946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] katawa-shoujo: Fetch from archive.org
+Date: Tue, 08 Oct 2024 10:41:40 +0000
+Message-ID: <345932.merged.1728384100@nixpkgs.nixlore.dev>
+In-Reply-To: <345932@nixpkgs.nixlore.dev>
+References: <345932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345946#issuecomment-2399489094
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345932
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks to all for your approvals :clinking_glasses: .
+Merged into master as 4033dced94fdf9fef89a4a0257a6338076178567.

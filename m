@@ -1,27 +1,21 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "itepastra" <itepastra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] niri: refactor & cleanup
-Date: Tue, 08 Oct 2024 16:51:44 +0000
-Message-ID: <347232.rc1792212396@nixpkgs.nixlore.dev>
-In-Reply-To: <347232.rc1792131800@nixpkgs.nixlore.dev>
-References: <347232@nixpkgs.nixlore.dev> <347232.rc1792131800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] liboqs: 0.10.1 -> 0.11.0, oqs-provider: 0.6.1 -> 0.7.0
+Date: Tue, 08 Oct 2024 16:56:27 +0000
+Message-ID: <347312.c2400381424@nixpkgs.nixlore.dev>
+In-Reply-To: <347312@nixpkgs.nixlore.dev>
+References: <347312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347232#discussion_r1792212396
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347312#issuecomment-2400381424
+X-GitHub-Login: itepastra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/niri/package.nix b/pkgs/by-name/ni/niri/package.nix
-> @@ -38,56 +47,76 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> +      mesa # For libgbm
-> +      pango
-> +      seatd
-> +      wayland # For libwayland-client
-> +    ]
-> +    ++ lib.optional (withDbus || withScreencastSupport || withSystemd) dbus
-> +    ++ lib.optional withScreencastSupport pipewire
-> +    ++ lib.optional withSystemd systemd; # Also includes libudev
+Result of `nixpkgs-review pr 347312` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-*Systemd's* libudev is, but yeah we need something when we're not building with that. `eudev` is the alternative AFAIK
+  3 packages built:
+
+- liboqs
+- liboqs.dev
+- oqs-provider

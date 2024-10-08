@@ -1,13 +1,13 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "musjj" <musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] fcitx5-mozc: 2.26.4220.102 -> 2.30.5544.102
-Date: Tue, 08 Oct 2024 14:49:23 +0000
-Message-ID: <346680.rc1792029958@nixpkgs.nixlore.dev>
+Date: Tue, 08 Oct 2024 14:58:07 +0000
+Message-ID: <346680.rc1792045776@nixpkgs.nixlore.dev>
 In-Reply-To: <346680.rc1789470458@nixpkgs.nixlore.dev>
 References: <346680@nixpkgs.nixlore.dev> <346680.rc1789470458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346680#discussion_r1792029958
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346680#discussion_r1792045776
+X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -in clangStdenv.mkDerivation {
 > +{
 
-@musjj Did you add the file to git? I have forgotten this a couple of times.
+Argh, thanks for pointing that out 🤦!

@@ -1,61 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "samueltardieu" <samueltardieu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.minari: 0.5.0 -> 0.5.1
-Date: Tue, 08 Oct 2024 17:47:59 +0000
-Message-ID: <347318.c2400472938@nixpkgs.nixlore.dev>
-In-Reply-To: <347318@nixpkgs.nixlore.dev>
-References: <347318@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xlockmore: set mainprogram to xlock
+Date: Tue, 08 Oct 2024 17:48:52 +0000
+Message-ID: <347319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347318#issuecomment-2400472938
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347319
+X-GitHub-Login: samueltardieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This allows using `nix run nixpkgs#xlockmore`.
+---
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Add a :+1: [reaction] to [pull requests you find important].
 
-Command: `nixpkgs-review pr 347318`
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- minari (python312Packages.minari)
-- minari.dist (python312Packages.minari.dist)
-- python311Packages.minari
-- python311Packages.minari.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- minari (python312Packages.minari)
-- minari.dist (python312Packages.minari.dist)
-- python311Packages.minari
-- python311Packages.minari.dist
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 6 packages marked as broken and skipped:
-
-- minari
-- minari.dist
-- python311Packages.minari
-- python311Packages.minari.dist
-- python312Packages.minari
-- python312Packages.minari.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- minari (python312Packages.minari)
-- minari.dist (python312Packages.minari.dist)
-- python311Packages.minari
-- python311Packages.minari.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/347319
+base-commit: 1366d1af8f58325602280e43ed6233849fb92216

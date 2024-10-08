@@ -1,79 +1,79 @@
 From: "Winston R. Milling" <Winston@Milli.ng>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/67] k3s_1_28: 1.28.13 -> 1.28.14
-Date: Tue, 08 Oct 2024 11:20:16 +0000
-Message-ID: <347274.patch.34923962d6ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/67] k3s_1_29: 1.29.8 -> 1.29.9
+Date: Tue, 08 Oct 2024 11:20:17 +0000
+Message-ID: <347274.patch.87735f2936fd@nixpkgs.nixlore.dev>
 In-Reply-To: <347274@nixpkgs.nixlore.dev>
 References: <347274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347274/commits/34923962d6ada06f942592bd4454aef9efbc42f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347274/commits/87735f2936fd32f26a12a0ee76f1b76a22d59a39
 X-GitHub-Login: KSJ2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/k3s-io/k3s/releases/tag/v1.28.14%2Bk3s1
+https://github.com/k3s-io/k3s/releases/tag/v1.29.9%2Bk3s1
 ---
- .../cluster/k3s/1_28/images-versions.json        | 16 ++++++++--------
- .../networking/cluster/k3s/1_28/versions.nix     | 16 ++++++++--------
+ .../cluster/k3s/1_29/images-versions.json        | 16 ++++++++--------
+ .../networking/cluster/k3s/1_29/versions.nix     | 16 ++++++++--------
  2 files changed, 16 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/k3s/1_28/images-versions.json b/pkgs/applications/networking/cluster/k3s/1_28/images-versions.json
-index 04c0f6616107..a26ec6ae686f 100644
---- a/pkgs/applications/networking/cluster/k3s/1_28/images-versions.json
-+++ b/pkgs/applications/networking/cluster/k3s/1_28/images-versions.json
+diff --git a/pkgs/applications/networking/cluster/k3s/1_29/images-versions.json b/pkgs/applications/networking/cluster/k3s/1_29/images-versions.json
+index ac4b6556128d..ebf397557c07 100644
+--- a/pkgs/applications/networking/cluster/k3s/1_29/images-versions.json
++++ b/pkgs/applications/networking/cluster/k3s/1_29/images-versions.json
 @@ -1,18 +1,18 @@
  {
    "airgap-images-amd64": {
--    "url": "https://github.com/k3s-io/k3s/releases/download/v1.28.13%2Bk3s1/k3s-airgap-images-amd64.tar.zst",
+-    "url": "https://github.com/k3s-io/k3s/releases/download/v1.29.8%2Bk3s1/k3s-airgap-images-amd64.tar.zst",
 -    "sha256": "1v3vyrb86xijyvljs0s0skhxpjbarjqg2sx9m40332dfq9din7xq"
-+    "url": "https://github.com/k3s-io/k3s/releases/download/v1.28.14%2Bk3s1/k3s-airgap-images-amd64.tar.zst",
-+    "sha256": "0rydihys7r9sscl7bv2ixbs3b25jjxr9rsgzz5nwgz6ncsr6nn7v"
++    "url": "https://github.com/k3s-io/k3s/releases/download/v1.29.9%2Bk3s1/k3s-airgap-images-amd64.tar.zst",
++    "sha256": "0z3k4pc5cg75krk391d9h74ankv20mfcswrhwhhfv208rcndd9w9"
    },
    "airgap-images-arm": {
--    "url": "https://github.com/k3s-io/k3s/releases/download/v1.28.13%2Bk3s1/k3s-airgap-images-arm.tar.zst",
+-    "url": "https://github.com/k3s-io/k3s/releases/download/v1.29.8%2Bk3s1/k3s-airgap-images-arm.tar.zst",
 -    "sha256": "0yifpx6vix5bjzkz81i5rsn89hkpp0rhk77ndl1lgy66pq4csbmm"
-+    "url": "https://github.com/k3s-io/k3s/releases/download/v1.28.14%2Bk3s1/k3s-airgap-images-arm.tar.zst",
-+    "sha256": "036inn29k2c0wdbkxxh4fl6gs2g2wckv7856n7dhy791j33v8v0f"
++    "url": "https://github.com/k3s-io/k3s/releases/download/v1.29.9%2Bk3s1/k3s-airgap-images-arm.tar.zst",
++    "sha256": "0iy0xz8ypmgn48jh3b4hbnwl8iszdb35c2f6an115z86lnl7a9a3"
    },
    "airgap-images-arm64": {
--    "url": "https://github.com/k3s-io/k3s/releases/download/v1.28.13%2Bk3s1/k3s-airgap-images-arm64.tar.zst",
+-    "url": "https://github.com/k3s-io/k3s/releases/download/v1.29.8%2Bk3s1/k3s-airgap-images-arm64.tar.zst",
 -    "sha256": "1p8zf47pghhjqhrcvmzdbcfxxy78pjpqwvmhm3wdidsa8xyy375a"
-+    "url": "https://github.com/k3s-io/k3s/releases/download/v1.28.14%2Bk3s1/k3s-airgap-images-arm64.tar.zst",
-+    "sha256": "107s3imimc3gg8hmahihqc8930yzqcgxly7rhjia1z76vskswhpx"
++    "url": "https://github.com/k3s-io/k3s/releases/download/v1.29.9%2Bk3s1/k3s-airgap-images-arm64.tar.zst",
++    "sha256": "1bjfd63jd7a1yhh796nmdh7jvw9mabsw5gajcx8ssqcxd4wwrdxb"
    },
    "images-list": {
--    "url": "https://github.com/k3s-io/k3s/releases/download/v1.28.13%2Bk3s1/k3s-images.txt",
+-    "url": "https://github.com/k3s-io/k3s/releases/download/v1.29.8%2Bk3s1/k3s-images.txt",
 -    "sha256": "1f1d33jn4g5b6zmzdzzm4ffwfrmjwh60v9gnph0ysxjwsq1k0pxp"
-+    "url": "https://github.com/k3s-io/k3s/releases/download/v1.28.14%2Bk3s1/k3s-images.txt",
++    "url": "https://github.com/k3s-io/k3s/releases/download/v1.29.9%2Bk3s1/k3s-images.txt",
 +    "sha256": "1l71xhcj2z9fz3mn89iyyxznrgk59qgng549iq3zc8w3l0hl0qry"
    }
  }
-diff --git a/pkgs/applications/networking/cluster/k3s/1_28/versions.nix b/pkgs/applications/networking/cluster/k3s/1_28/versions.nix
-index 9128fbda8dfb..d83ef9bc8c87 100644
---- a/pkgs/applications/networking/cluster/k3s/1_28/versions.nix
-+++ b/pkgs/applications/networking/cluster/k3s/1_28/versions.nix
+diff --git a/pkgs/applications/networking/cluster/k3s/1_29/versions.nix b/pkgs/applications/networking/cluster/k3s/1_29/versions.nix
+index fd5654980afd..bcc487c7576b 100644
+--- a/pkgs/applications/networking/cluster/k3s/1_29/versions.nix
++++ b/pkgs/applications/networking/cluster/k3s/1_29/versions.nix
 @@ -1,15 +1,15 @@
  {
--  k3sVersion = "1.28.13+k3s1";
--  k3sCommit = "47737e1c4c941325574e8aa14e4a3af2e596f696";
--  k3sRepoSha256 = "1x66n36lxcvi5d9bdz0f1w2p24493rh3vbk1pskqd1f3v3fbv7kn";
--  k3sVendorHash = "sha256-/knBr0l7dZ6lX9QpohyPNrFEi4WQpNM01zOE5bCIB2E=";
-+  k3sVersion = "1.28.14+k3s1";
-+  k3sCommit = "3ef2bdb1e5ba667b735a65cbfa43229fd49230ef";
-+  k3sRepoSha256 = "146xxpldp7bffn8sigfp9xjj8hw793ybp1xrfyb9s0bd85yxiw4x";
-+  k3sVendorHash = "sha256-Y5s5lPP2bVGPHQPma3DJYYP91I3HQQoi+KbjEZpTr6w=";
+-  k3sVersion = "1.29.8+k3s1";
+-  k3sCommit = "33fdc35dd67cf6c07989327e992fd26ed89b2449";
+-  k3sRepoSha256 = "0ky5f039nkhdj6y5v9yr6lk875l29c67j6kqc2dzdb3iqbwskcbr";
+-  k3sVendorHash = "sha256-VxVGBvpeKf/nuw09Llf85d4P8oCD2GvD1f0Mxt6fMj8=";
++  k3sVersion = "1.29.9+k3s1";
++  k3sCommit = "e92d3b3ba7a4810e82e38a3d5c6091a3e18caad5";
++  k3sRepoSha256 = "1i4881nv41dpvxmh20qy121d45431xbhkzlywx1rfwqla8wq6bwh";
++  k3sVendorHash = "sha256-JeX9SJw6U1/FMbv9fVQeQvAZKq+Z99ZrLC2bAy1vUkA=";
    chartVersions = import ./chart-versions.nix;
    imagesVersions = builtins.fromJSON (builtins.readFile ./images-versions.json);
    k3sRootVersion = "0.14.0";
    k3sRootSha256 = "15cs9faw3jishsb5nhgmb5ldjc47hkwf7hz2126fp8ahf80m0fcl";
 -  k3sCNIVersion = "1.4.0-k3s2";
 -  k3sCNISha256 = "17dg6jgjx18nrlyfmkv14dhzxsljz4774zgwz5dchxcf38bvarqa";
--  containerdVersion = "1.7.20-k3s2.28";
--  containerdSha256 = "0jqqa9202d94qd7g8d5zy161snlsc42cdjpmp50w4j3pnp2i1cki";
+-  containerdVersion = "1.7.20-k3s1";
+-  containerdSha256 = "12ihr3z8vcglv5b0v9ris29zkkkdvjbcp3bf7ym71a0xdbg83s8i";
 +  k3sCNIVersion = "1.5.1-k3s1";
 +  k3sCNISha256 = "1bkz78p77aiw64hdvmlgc5zir9x8zha8qprfaab48jxbcsj3dfi7";
-+  containerdVersion = "1.7.21-k3s2.28";
-+  containerdSha256 = "00gdmd617mxf246m3mfz8if8snaciib4zdb7fm12mdhf52w031a6";
-   criCtlVersion = "1.26.0-rc.0-k3s1";
++  containerdVersion = "1.7.21-k3s2";
++  containerdSha256 = "0kp93fhmw2kiy46hw3ag05z8xwhw7kqp4wcbhsxshsdf0929g539";
+   criCtlVersion = "1.29.0-k3s1";
  }

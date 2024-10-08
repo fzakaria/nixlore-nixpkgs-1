@@ -1,17 +1,22 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoom-us: add conditional webview fix
-Date: Tue, 08 Oct 2024 08:27:52 +0000
-Message-ID: <346878.r2353775842@nixpkgs.nixlore.dev>
-In-Reply-To: <346878@nixpkgs.nixlore.dev>
-References: <346878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.elastic-transport: disable async httpbin test
+Date: Tue, 08 Oct 2024 08:38:25 +0000
+Message-ID: <346989.rc1791452183@nixpkgs.nixlore.dev>
+In-Reply-To: <346989.patch.8f41b75149f6@nixpkgs.nixlore.dev>
+References: <346989@nixpkgs.nixlore.dev> <346989.patch.8f41b75149f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346878#pullrequestreview-2353775842
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346989#discussion_r1791452183
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/elastic-transport/default.nix b/pkgs/development/python-modules/elastic-transport/default.nix
+> @@ -77,6 +77,7 @@ buildPythonPackage rec {
+>      "test_debug_logging_no_body"
+>      "test_httpbin"
+>      "test_sniffed_nodes_added_to_pool"
+> +    "test_async_transport_httpbin"
 
-Reviewed-by: liff <liff@users.noreply.github.com>
+This test is passing on x86_64 locally for me. On Hydra all archs are [passing](https://hydra.nixos.org/eval/1809259?filter=elastic-transport&compare=1809254&full=) as well.

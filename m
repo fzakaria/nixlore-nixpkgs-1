@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] drm_info: 2.3.0 -> 2.7.0
-Date: Mon, 07 Oct 2024 15:31:46 +0000
-Message-ID: <344022.c2397258208@nixpkgs.nixlore.dev>
-In-Reply-To: <344022@nixpkgs.nixlore.dev>
-References: <344022@nixpkgs.nixlore.dev>
+Subject: Re: should `system.autoUpgrade` still exist?
+Date: Tue, 08 Oct 2024 20:20:37 +0000
+Message-ID: <343996.c2400748565@nixpkgs.nixlore.dev>
+In-Reply-To: <343996@nixpkgs.nixlore.dev>
+References: <343996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344022#issuecomment-2397258208
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343996#issuecomment-2400748565
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+You raise a fair point, though I do genuinely still think an option like this shouldn't exist. I imagine the overwhelming majority of NixOS users do not use this option.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4654
+Furthermore, given https://github.com/NixOS/nixpkgs/issues/347315, it's fairly evident that this module is not tested for actual "functionality". Who knows when and how long it's been broken, maybe its a user-specific issue, the point is that I don't believe it is given enough attention to warrant keeping it around. If users want to setup automatic upgrades, they should prefer setting up imperative services or timers, and not a module within nixpkgs!

@@ -1,13 +1,13 @@
-From: "matthewpi" <matthewpi@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zen-browser: init at 1.0.1-a.22
-Date: Tue, 08 Oct 2024 18:58:33 +0000
-Message-ID: <347222.rc1792366875@nixpkgs.nixlore.dev>
+Date: Tue, 08 Oct 2024 19:01:03 +0000
+Message-ID: <347222.rc1792369775@nixpkgs.nixlore.dev>
 In-Reply-To: <347222.rc1792264482@nixpkgs.nixlore.dev>
 References: <347222@nixpkgs.nixlore.dev> <347222.rc1792264482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#discussion_r1792366875
-X-GitHub-Login: matthewpi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#discussion_r1792369775
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    fetchSubmodules = true;
 > +    hash = "sha256-PMafouipLdd7fYVPUEoZsJxH+XJLt+BhsLW0aQL394Y=";
 
-I used some creative problem solving for this one.  I got rid of `leaveDotGit`, but then right at the beginning of the `preConfigure` phase, initialize a git repo and commit all files in the tree. This should basically be the equivalent of what `leaveDotGit` would've had, except missing history and tags obviously, but it should work for our use-case.
-
-I'm currently waiting for it to build on `x86_64-linux` with that latest change.
+Building on my laptop (probably will be done in an hour or more haha)

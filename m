@@ -1,19 +1,15 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] styluslabs-write: init at 2024-10-12
-Date: Tue, 08 Oct 2024 05:13:50 +0000
-Message-ID: <346463.r2353384650@nixpkgs.nixlore.dev>
+Date: Tue, 08 Oct 2024 05:18:29 +0000
+Message-ID: <346463.c2398860378@nixpkgs.nixlore.dev>
 In-Reply-To: <346463@nixpkgs.nixlore.dev>
 References: <346463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346463#pullrequestreview-2353384650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346463#issuecomment-2398860378
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Glad to hear they've finally open-sourced it!
-
-Please remove the superflous commented out code now that it's working.
-
-A couple of things I noticed that need to be discussed or looked into:
+Oh one more thing: Compilation is very slow, could you set `enableParallelBuilding = true`?

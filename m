@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_46_=E2=86=92_47?=
-Date: Tue, 08 Oct 2024 14:37:59 +0000
-Message-ID: <333911.c2400040157@nixpkgs.nixlore.dev>
-In-Reply-To: <333911@nixpkgs.nixlore.dev>
-References: <333911@nixpkgs.nixlore.dev>
+Subject: Re: Investigate packaging Rust crates separately
+Date: Tue, 08 Oct 2024 19:33:31 +0000
+Message-ID: <333702.c2400669011@nixpkgs.nixlore.dev>
+In-Reply-To: <333702@nixpkgs.nixlore.dev>
+References: <333702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333911#issuecomment-2400040157
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333702#issuecomment-2400669011
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build xdg-desktop-portal upower
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/what-is-nixpkgs-preferred-programming-language/53848/33

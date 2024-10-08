@@ -1,45 +1,31 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/14] python3Packages.pytest-xdist: use pytestFlags
-Date: Tue, 08 Oct 2024 00:22:05 +0000
-Message-ID: <347194.patch.24729aa86386@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/14] python3Packages.pytest-forked: use pytestFlags
+Date: Tue, 08 Oct 2024 00:22:06 +0000
+Message-ID: <347194.patch.9bf387aa9d4b@nixpkgs.nixlore.dev>
 In-Reply-To: <347194@nixpkgs.nixlore.dev>
 References: <347194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347194/commits/24729aa86386111b5af7e34f70f2f414c0411058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347194/commits/9bf387aa9d4bc4039accab9e301ae2cd9c98b0ca
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytest-xdist/default.nix   | 2 +-
- pkgs/development/python-modules/pytest-xdist/setup-hook.sh | 4 +---
- 2 files changed, 2 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pytest-forked/setup-hook.sh | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-xdist/default.nix b/pkgs/development/python-modules/pytest-xdist/default.nix
-index 972d0bdf23c7..5660820d969c 100644
---- a/pkgs/development/python-modules/pytest-xdist/default.nix
-+++ b/pkgs/development/python-modules/pytest-xdist/default.nix
-@@ -47,7 +47,7 @@ buildPythonPackage rec {
- 
-   # pytest can already use xdist at this point
-   preCheck = ''
--    appendToVar pytestFlagsArray "--numprocesses=$NIX_BUILD_CORES"
-+    appendToVar pytestFlags "--numprocesses=$NIX_BUILD_CORES"
-   '';
- 
-   # access file system
-diff --git a/pkgs/development/python-modules/pytest-xdist/setup-hook.sh b/pkgs/development/python-modules/pytest-xdist/setup-hook.sh
-index 8600ce998acc..30f8af1ba181 100644
---- a/pkgs/development/python-modules/pytest-xdist/setup-hook.sh
-+++ b/pkgs/development/python-modules/pytest-xdist/setup-hook.sh
+diff --git a/pkgs/development/python-modules/pytest-forked/setup-hook.sh b/pkgs/development/python-modules/pytest-forked/setup-hook.sh
+index 88ccd0aac171..360ddfdfdaf5 100644
+--- a/pkgs/development/python-modules/pytest-forked/setup-hook.sh
++++ b/pkgs/development/python-modules/pytest-forked/setup-hook.sh
 @@ -1,7 +1,5 @@
- pytestXdistHook() {
+ pytestForkedHook() {
 -    pytestFlagsArray+=(
--        "--numprocesses=$NIX_BUILD_CORES"
+-        "--forked"
 -    )
-+    appendToVar pytestFlags "--numprocesses=$NIX_BUILD_CORES"
- }
++    appendToVar pytestFlags "--forked"
  
- if [ -z "${dontUsePytestXdist-}" ] && [ -z "${dontUsePytestCheck-}" ]; then
+     # Using --forked on darwin leads to crashes when fork safety is
+     # enabled. This often happens when urllib tries to request proxy

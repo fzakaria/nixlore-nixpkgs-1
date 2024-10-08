@@ -1,15 +1,27 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "mahtaran" <mahtaran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ceph: 18.2.4 -> 19.2.0
-Date: Tue, 08 Oct 2024 23:25:14 +0000
-Message-ID: <344993.merged.1728429914@nixpkgs.nixlore.dev>
-In-Reply-To: <344993@nixpkgs.nixlore.dev>
-References: <344993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mkdocs-git-committers-plugin-2: init at 2.4.1
+Date: Tue, 08 Oct 2024 23:45:44 +0000
+Message-ID: <344615.rc1792624359@nixpkgs.nixlore.dev>
+In-Reply-To: <344615.rc1790204987@nixpkgs.nixlore.dev>
+References: <344615@nixpkgs.nixlore.dev> <344615.rc1790204987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344993
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344615#discussion_r1792624359
+X-GitHub-Login: mahtaran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b061499d34c2f59f957d2ca6c2f4f6557a0f44fa.
+> diff --git a/pkgs/development/python-modules/mkdocs-git-committers-plugin-2/default.nix b/pkgs/development/python-modules/mkdocs-git-committers-plugin-2/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  propagatedBuildInputs = [
+> +    gitpython
+> +    mkdocs
+> +    requests
+> +  ];
+> +
+> +  pythonImportsCheck = [ "mkdocs_git_committers_plugin_2" ];
+> +
+
+Hmmm, the upstream package does not have any test suite, and since it is a plugin that has to do with Git history, mocking one would be pretty complicated I feel. I explicitly disabled the check for now, but if there's any better way to do it, please let me know!

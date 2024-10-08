@@ -1,24 +1,21 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tectonic: fix endless reruns when generating bbl
-Date: Tue, 08 Oct 2024 04:46:10 +0000
-Message-ID: <347087.rc1791178316@nixpkgs.nixlore.dev>
-In-Reply-To: <347087.rc1791115990@nixpkgs.nixlore.dev>
-References: <347087@nixpkgs.nixlore.dev> <347087.rc1791115990@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Wolfram
+Date: Tue, 08 Oct 2024 04:51:52 +0000
+Message-ID: <347090.c2398831329@nixpkgs.nixlore.dev>
+In-Reply-To: <347090@nixpkgs.nixlore.dev>
+References: <347090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347087#discussion_r1791178316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347090#issuecomment-2398831329
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tectonic/default.nix b/pkgs/tools/typesetting/tectonic/default.nix
-> @@ -30,9 +30,17 @@ rustPlatform.buildRustPackage rec {
->      sha256 = "sha256-xZHYiaQ8ASUwu0ieHIXcjRaH06SQoB6OR1y7Ok+FjAs=";
->    };
->  
-> +  patches = [
-> +    (fetchpatch2 {
-> +      name = "1155-fix-endless-reruns-when-generating-bbl";
+Hmm I think the correct thing to do is to simply use an alias. We do have support for this `Wolfram_14.1.0_LINUX.sh`:
 
-Sure go for it.
+https://github.com/NixOS/nixpkgs/blob/5509aba82576ed57b1d2f7dca30e9e02637d329f/pkgs/applications/science/math/mathematica/versions.nix#L10-L16
+
+cc @herberteuler @rafaelrc7 @chewblacka
+
+I personally think that this new name isn't yet so widely used that it justifies even an alias. Even in the website it is still named in some places as "Mathematica". Perhaps in a year or so from now?

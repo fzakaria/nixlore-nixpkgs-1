@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/{assertions,warnings}: implement as tree-like attrs
-Date: Tue, 08 Oct 2024 10:55:15 +0000
-Message-ID: <342372.rc1791655456@nixpkgs.nixlore.dev>
+Date: Tue, 08 Oct 2024 11:49:54 +0000
+Message-ID: <342372.rc1791728583@nixpkgs.nixlore.dev>
 In-Reply-To: <342372.rc1791653970@nixpkgs.nixlore.dev>
 References: <342372@nixpkgs.nixlore.dev> <342372.rc1791653970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342372#discussion_r1791655456
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342372#discussion_r1791728583
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        ${optName} = {
 > +          condition = (cfg.bonds.${bondName}.${optName} or null) != null;
 
-Actually after 7 years it's probably time to remove these legacy options and not waste any more time on them.
+Are you suggesting I remove the change, or do I just delete the deprecation warnings altogether?

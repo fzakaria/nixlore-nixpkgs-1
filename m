@@ -1,27 +1,47 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos-rebuild: init build-image subcommand
-Date: Tue, 08 Oct 2024 13:15:56 +0000
-Message-ID: <347275.rc1791858539@nixpkgs.nixlore.dev>
-In-Reply-To: <347275.patch.453c8f73490c@nixpkgs.nixlore.dev>
-References: <347275@nixpkgs.nixlore.dev> <347275.patch.453c8f73490c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] corerad: 1.3.0 -> 1.3.1, refactors
+Date: Tue, 08 Oct 2024 13:17:18 +0000
+Message-ID: <347280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347275#discussion_r1791858539
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347280
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-> @@ -794,6 +803,41 @@ if [ -z "$rollback" ]; then
-> [...]
->          fi
-> +    elif [ "$action" = build-image ]; then
-> +        if [[ -z $buildingAttribute ]]; then
-> +            variants="$(
-> +                runCmd nix-instantiate --eval --json --expr \
-> +                "let
-> +                    value = import \"$(realpath $buildFile)\";
-> +                    set = if builtins.isFunction value then value {} else value;
+This includes bumping corerad's version to 1.3.1, adding an update script so ryantm can handle automated updates, and moving to by-name with the new nixfmt changes.
 
-Not proud of this and happy for hints on how to improve this. It's meant to support the case where e.g. `default.nix` returns a function where each parameter has a default value, i.e. the common `{pkgs ? import <nixpkgs> {}}:`. nix-build seems to handle it fine, but nix-instantiate does not.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347280
+base-commit: 207c89e2504719893c4b665090abe0850da68891

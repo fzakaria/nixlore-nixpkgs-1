@@ -1,122 +1,53 @@
-From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
+From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/tests/linkwarden: init tests
-Date: Tue, 08 Oct 2024 21:31:24 +0000
-Message-ID: <347353.patch.5ae9c6959e54@nixpkgs.nixlore.dev>
-In-Reply-To: <347353@nixpkgs.nixlore.dev>
-References: <347353@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] python3Packages.plover-lapwing-aio: init at 1.3.4
+Date: Tue, 08 Oct 2024 21:32:28 +0000
+Message-ID: <347354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347353/commits/5ae9c6959e5439e19a960ccd3fd361fa322397ee
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347354
+X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix              |  1 +
- nixos/tests/web-apps/linkwarden.nix    | 60 ++++++++++++++++++++++++++
- pkgs/by-name/li/linkwarden/package.nix |  5 +++
- 3 files changed, 66 insertions(+)
- create mode 100644 nixos/tests/web-apps/linkwarden.nix
+This is the last PR in a series of PRs that:
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index c0d43a9bea5a..12a6ae94221a 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -831,6 +831,7 @@ in
-   lighttpd = runTest ./lighttpd.nix;
-   limesurvey = runTest ./limesurvey.nix;
-   limine = import ./limine { inherit runTest; };
-+  linkwarden = runTest ./web-apps/linkwarden.nix;
-   listmonk = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./listmonk.nix { };
-   litellm = runTest ./litellm.nix;
-   litestream = runTest ./litestream.nix;
-diff --git a/nixos/tests/web-apps/linkwarden.nix b/nixos/tests/web-apps/linkwarden.nix
-new file mode 100644
-index 000000000000..153c7e437599
---- /dev/null
-+++ b/nixos/tests/web-apps/linkwarden.nix
-@@ -0,0 +1,60 @@
-+{ ... }:
-+{
-+  name = "linkwarden-nixos";
-+
-+  nodes.machine =
-+    { pkgs, ... }:
-+    let
-+      secretsFile = pkgs.writeText "linkwarden-secret-env" ''
-+        VERY_SENSITIVE_SECRET
-+      '';
-+      webroot = pkgs.runCommand "webroot" { } ''
-+        mkdir $out
-+        cd $out
-+        echo '<!DOCTYPE html><html><body><h1>HELLO LINKWARDEN</h1></body></html>' > index.html
-+      '';
-+    in
-+    {
-+      services.linkwarden = {
-+        enable = true;
-+        enableRegistration = true;
-+        secretFiles = {
-+          NEXTAUTH_SECRET = toString secretsFile;
-+        };
-+        environment = {
-+          NEXTAUTH_URL = "http://localhost:3000/api/v1/auth";
-+        };
-+      };
-+
-+      services.nginx = {
-+        enable = true;
-+        virtualHosts.localhost.root = webroot;
-+      };
-+    };
-+
-+  testScript = ''
-+    import json
-+
-+    machine.wait_for_unit("linkwarden.service")
-+    machine.wait_for_unit("linkwarden-worker.service")
-+
-+    machine.wait_for_open_port(3000)
-+    machine.succeed("curl --fail -s http://localhost:3000/")
-+
-+    machine.succeed("curl -L --fail -s --data '{\"name\":\"Admin\",\"username\":\"admin\",\"password\":\"adminadmin\"}' -H 'Content-Type: application/json' -X POST http://localhost:3000/api/v1/users")
-+
-+    response = machine.succeed("curl -L --fail -s -c next_cookies.txt -H 'Content-Type: application/json' -X GET http://localhost:3000/api/v1/auth/csrf")
-+    csrfToken = json.loads(response)['csrfToken']
-+
-+    machine.succeed("curl -L --fail -s -b next_cookies.txt -c next_cookies.txt -H 'Content-Type: application/x-www-form-urlencoded' --data-urlencode 'username=admin' --data-urlencode 'password=adminadmin' --data-urlencode 'csrfToken=%s' http://localhost:3000/api/v1/auth/callback/credentials" % csrfToken)
-+
-+    curlCmd = "curl -L --fail -s -b next_cookies.txt -H 'Content-Type: application/json' "
-+
-+    machine.succeed(curlCmd + "--data '{\"url\":\"http://localhost/\"}' -X POST http://localhost:3000/api/v1/links")
-+
-+    machine.succeed(curlCmd + "-X GET http://localhost:3000/api/v1/links")
-+
-+    machine.wait_for_file("/var/lib/linkwarden/archives/1/1.html")
-+    machine.succeed("grep -q '<h1>HELLO LINKWARDEN</h1>' </var/lib/linkwarden/archives/1/1.html")
-+  '';
-+}
-diff --git a/pkgs/by-name/li/linkwarden/package.nix b/pkgs/by-name/li/linkwarden/package.nix
-index 7644788e7a3d..626427b4e66b 100644
---- a/pkgs/by-name/li/linkwarden/package.nix
-+++ b/pkgs/by-name/li/linkwarden/package.nix
-@@ -5,6 +5,7 @@
-   fetchFromGitHub,
-   fetchYarnDeps,
-   makeBinaryWrapper,
-+  nixosTests,
-   yarnConfigHook,
-   fetchpatch,
-   # dependencies
-@@ -188,6 +189,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
-+  passthru.tests = {
-+    inherit (nixosTests) linkwarden;
-+  };
-+
-   meta = {
-     description = "Self-hosted collaborative bookmark manager to collect, organize, and preserve webpages, articles, and more...";
-     homepage = "https://linkwarden.app/";
+- updates `plover` from `4.0.0.dev10` to the more recent `4.0.0rc2`
+- adds a couple of new dependencies to `pythonPackages`
+- moves `plover` from `applications/misc` to `development/python-modules` to allow using it as a dependency for the plugins
+- adds a `withPlugins` function to `plover`
+- adds the `plover-lapwing-aio` plugin and its dependencies
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347354
+base-commit: 82a3aa50439c9604e6dca80a6e82c7f17b178caa

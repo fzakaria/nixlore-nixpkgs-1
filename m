@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flutter: fetching dependencies via `dart pub get` results in TLS error if run in sandbox
-Date: Sun, 06 Oct 2024 21:08:09 +0000
-Message-ID: <307017.c2395585880@nixpkgs.nixlore.dev>
-In-Reply-To: <307017@nixpkgs.nixlore.dev>
-References: <307017@nixpkgs.nixlore.dev>
+Subject: Re: Package request: dsnote
+Date: Tue, 08 Oct 2024 03:28:29 +0000
+Message-ID: <306838.c2398703264@nixpkgs.nixlore.dev>
+In-Reply-To: <306838@nixpkgs.nixlore.dev>
+References: <306838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307017#issuecomment-2395585880
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306838#issuecomment-2398703264
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I've made some further progress, I probably won't have anymore time to work on this, so feel free to pick up from where I left off: https://github.com/Enzime/nixpkgs/blob/add/dsnote/pkgs/by-name/ds/dsnote/package.nix
 
-https://discourse.nixos.org/t/flutter-flake-for-development/54017/1
+The `BUILD`/`DOWNLOAD` CMake flags configure whether `dsnote` tries to download the sources and build them or find the libraries using `pkg_search_module` see: https://github.com/mkiol/dsnote/blob/8c806dabe33a6339603684f4275edacec05ab11f/CMakeLists.txt#L22-L55
+
+For anyone who picks this up in future, the dependencies you'll need to package are listed here: https://github.com/mkiol/dsnote/blob/8c806dabe33a6339603684f4275edacec05ab11f/flatpak/net.mkiol.SpeechNote.yaml

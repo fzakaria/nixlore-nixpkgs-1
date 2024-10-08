@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "crumohr" <crumohr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresql: 16.4 -> 17.0
-Date: Tue, 08 Oct 2024 17:40:59 +0000
-Message-ID: <345260.c2400460837@nixpkgs.nixlore.dev>
-In-Reply-To: <345260@nixpkgs.nixlore.dev>
-References: <345260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rke2: 1.30.4+rke2r1 -> 1.30.5+rke2r1
+Date: Tue, 08 Oct 2024 18:59:41 +0000
+Message-ID: <345335.c2400601825@nixpkgs.nixlore.dev>
+In-Reply-To: <345335@nixpkgs.nixlore.dev>
+References: <345335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345260#issuecomment-2400460837
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345335#issuecomment-2400601825
+X-GitHub-Login: crumohr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fwiw it's on my radar and I'll try to give a review soonish!
+Can be closed, obsolete because of #344692

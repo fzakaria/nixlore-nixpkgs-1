@@ -1,52 +1,68 @@
-From: "Victor Engmark" <victor@engmark.name>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nginx: Create cryptographically secure htpasswd file
-Date: Tue, 08 Oct 2024 10:16:44 +0000
-Message-ID: <347266.patch.7d3b47a0fa58@nixpkgs.nixlore.dev>
-In-Reply-To: <347266@nixpkgs.nixlore.dev>
-References: <347266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] oath-toolkit: 2.6.11 -> 2.6.12, migrate to by-name
+Date: Tue, 08 Oct 2024 10:16:48 +0000
+Message-ID: <347151.c2399445065@nixpkgs.nixlore.dev>
+In-Reply-To: <347151@nixpkgs.nixlore.dev>
+References: <347151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347266/commits/7d3b47a0fa5828525144522f053e7b2edca0cdb4
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347151#issuecomment-2399445065
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Requires the `htpasswd` command available from `pkgs.apacheHttpd`.
----
- .../modules/services/web-servers/nginx/location-options.nix  | 5 +----
- nixos/modules/services/web-servers/nginx/vhost-options.nix   | 5 +----
- 2 files changed, 2 insertions(+), 8 deletions(-)
+#### Review per https://github.com/NixOS/nixpkgs/tree/f6f24b0bbb0461887719d10c77c9fe81e7bea37d/pkgs#package-updates
 
-diff --git a/nixos/modules/services/web-servers/nginx/location-options.nix b/nixos/modules/services/web-servers/nginx/location-options.nix
-index 0638184469f7..da55dc92f596 100644
---- a/nixos/modules/services/web-servers/nginx/location-options.nix
-+++ b/nixos/modules/services/web-servers/nginx/location-options.nix
-@@ -30,10 +30,7 @@ with lib;
-       default = null;
-       description = ''
-         Basic Auth password file for a vhost.
--        Can be created via: {command}`htpasswd -c FILENAME USERNAME`.
--
--        WARNING: The generate file contains the users' passwords in a
--        non-cryptographically-securely hashed way.
-+        Can be created by running {command}`nix-shell --packages apacheHttpd --run 'htpasswd -B -c FILENAME USERNAME'`.
-       '';
-     };
- 
-diff --git a/nixos/modules/services/web-servers/nginx/vhost-options.nix b/nixos/modules/services/web-servers/nginx/vhost-options.nix
-index 51556eed3749..895fa8499715 100644
---- a/nixos/modules/services/web-servers/nginx/vhost-options.nix
-+++ b/nixos/modules/services/web-servers/nginx/vhost-options.nix
-@@ -345,10 +345,7 @@ with lib;
-       default = null;
-       description = ''
-         Basic Auth password file for a vhost.
--        Can be created via: {command}`htpasswd -c FILENAME USERNAME`.
--
--        WARNING: The generate file contains the users' passwords in a
--        non-cryptographically-securely hashed way.
-+        Can be created by running {command}`nix-shell --packages apacheHttpd --run 'htpasswd -B -c FILENAME USERNAME'`.
-       '';
-     };
- 
+##### Reviewed points
+
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package builds on x86-64
+- [x] executables tested on x86-64
+- [x] all depending packages build (see below)
+
+Not applicable:
+
+- [ ] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
+- [ ] patches that are remotely available are fetched rather than vendored
+
+More:
+
+- [x] `nixosTests.pam-oath-login` builds/succeeds
+- [x] `oathtool` command-line tool generates correct codes
+
+Everything has been tested after cherry-picking both commits onto [current nixos-24.05](https://github.com/NixOS/nixpkgs/tree/bc947f541ae55e999ffdb4013441347d83b00feb).
+
+##### Result of `nixpkgs-review --branch release-24.05` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  22 packages built:
+
+- ceph
+- ceph-client
+- ceph-csi
+- ceph.dev
+- ceph.doc
+- libceph (ceph.lib ,libceph.dev ,libceph.doc ,libceph.lib ,libceph.man)
+- ceph.man
+- krunner-pass
+- oath-toolkit
+- passExtensions.pass-otp
+- plasma-pass
+- qemu_full
+- qemu_full.debug
+- qemu_full.ga
+- quickemu
+- quickgui
+- rofi-pass
+- rofi-pass-wayland
+- samba4Full
+- samba4Full.dev
+- samba4Full.man
+- sogo
+
+##### Comments
+
+Notifying maintainer @schnusch .
+
+As with [my pull request for master](https://github.com/NixOS/nixpkgs/pull/346617), I'm not using the pam module of the package and hence can't judge its functionality.  But `nixosTests.pam-oath-login` builds/succeeds (see above), so I guess the pam module is still working.

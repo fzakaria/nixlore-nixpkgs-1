@@ -1,27 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/{assertions,warnings}: implement as tree-like attrs
-Date: Tue, 08 Oct 2024 11:49:54 +0000
-Message-ID: <342372.rc1791728583@nixpkgs.nixlore.dev>
-In-Reply-To: <342372.rc1791653970@nixpkgs.nixlore.dev>
-References: <342372@nixpkgs.nixlore.dev> <342372.rc1791653970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] proj: 9.4.1 -> 9.5.0
+Date: Tue, 08 Oct 2024 14:41:54 +0000
+Message-ID: <342101.r2354727289@nixpkgs.nixlore.dev>
+In-Reply-To: <342101@nixpkgs.nixlore.dev>
+References: <342101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342372#discussion_r1791728583
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342101#pullrequestreview-2354727289
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
-> @@ -44,14 +44,16 @@ let
-> [...]
-> -    in {
-> -      warnings = flatten (mapAttrsToList oneBondWarnings cfg.bonds);
-> -    };
-> +  bondWarnings = {
-> +    warnings.networking.bonds.deprecatedOptions = lib.mapAttrs (bondName: bond:
-> +      lib.mergeAttrsList (map (optName: {
-> +        ${optName} = {
-> +          condition = (cfg.bonds.${bondName}.${optName} or null) != null;
+Approved.
 
-Are you suggesting I remove the change, or do I just delete the deprecation warnings altogether?
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

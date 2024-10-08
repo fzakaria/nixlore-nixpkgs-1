@@ -1,16 +1,29 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "rsniezek" <rsniezek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchgit: fetching the same repo from different places causes a different FOD, incompatible with other fetchers
-Date: Tue, 08 Oct 2024 12:09:09 +0000
-Message-ID: <347212.c2399667919@nixpkgs.nixlore.dev>
-In-Reply-To: <347212@nixpkgs.nixlore.dev>
-References: <347212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.cmp-ctags: init at 2023-05-16
+Date: Tue, 08 Oct 2024 12:10:00 +0000
+Message-ID: <347272.rc1791757552@nixpkgs.nixlore.dev>
+In-Reply-To: <347272.rc1791711340@nixpkgs.nixlore.dev>
+References: <347272@nixpkgs.nixlore.dev> <347272.rc1791711340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347212#issuecomment-2399667919
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347272#discussion_r1791757552
+X-GitHub-Login: rsniezek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I remembered there was a PR that was the opposite of this: https://github.com/NixOS/nixpkgs/pull/153386
-(it proposes to not use "source", even for `fetchFromGitHub`)
+> diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+> @@ -1757,6 +1757,17 @@ final: prev:
+> [...]
+> +      repo = "cmp-ctags";
+> +      rev = "8d9ddae9ea20c303bdc0888b663c0459b0dc72c2";
+> +      sha256 = "1bm2fgl1k2b2sk3dv317ay7ddzbzy2dyiwb8xf1ihpx53853cw8b";
+> +    };
+> +    meta.homepage = "https://github.com/delphinus/cmp-ctags/";
+> +  };
+>    cmp-dap = buildVimPlugin {
+>      pname = "cmp-dap";
+
+> There should be a space between `cmp-ctags` and `cmp-dap`:
+
+done

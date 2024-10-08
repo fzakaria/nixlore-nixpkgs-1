@@ -1,12 +1,12 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnetCorePackages.dotnet_{8,9}: ensure build can find the Swift overlay
-Date: Tue, 08 Oct 2024 03:34:17 +0000
-Message-ID: <346968.reopened.1728358457@nixpkgs.nixlore.dev>
-In-Reply-To: <346968@nixpkgs.nixlore.dev>
-References: <346968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] espanso: fix build on Darwin
+Date: Tue, 08 Oct 2024 03:34:19 +0000
+Message-ID: <347008.reopened.1728358459@nixpkgs.nixlore.dev>
+In-Reply-To: <347008@nixpkgs.nixlore.dev>
+References: <347008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347008
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

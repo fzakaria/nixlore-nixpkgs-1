@@ -1,12 +1,12 @@
 From: "gvolpe" <gvolpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zoom-us: add conditional webview fix
-Date: Tue, 08 Oct 2024 18:47:15 +0000
-Message-ID: <346878.rc1792353975@nixpkgs.nixlore.dev>
+Date: Tue, 08 Oct 2024 18:48:24 +0000
+Message-ID: <346878.rc1792355403@nixpkgs.nixlore.dev>
 In-Reply-To: <346878.rc1792318594@nixpkgs.nixlore.dev>
 References: <346878@nixpkgs.nixlore.dev> <346878.rc1792318594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346878#discussion_r1792353975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346878#discussion_r1792355403
 X-GitHub-Login: gvolpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 >    pname = "zoom";
 >    version = versions.${system} or throwSystem;
 
-I wouldn't know, this was already here
+But I would guess it's needed, in case the `meta.platforms` value and the available packages for each system get out of sync...

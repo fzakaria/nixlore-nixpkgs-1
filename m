@@ -1,22 +1,15 @@
-From: "itepastra" <itepastra@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] phosh: 0.41.1 -> 0.44.0, phoc: 0.41.0 -> 0.44.0, squeekboard: 1.41.0 -> 1.43.1
-Date: Tue, 08 Oct 2024 16:38:59 +0000
-Message-ID: <347307.c2400349063@nixpkgs.nixlore.dev>
-In-Reply-To: <347307@nixpkgs.nixlore.dev>
-References: <347307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] yt-dlp: 2024.9.27 -> 2024.10.7
+Date: Tue, 08 Oct 2024 16:41:27 +0000
+Message-ID: <347290.merged.1728405687@nixpkgs.nixlore.dev>
+In-Reply-To: <347290@nixpkgs.nixlore.dev>
+References: <347290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347307#issuecomment-2400349063
-X-GitHub-Login: itepastra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347290
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 347307` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- phoc
-- phosh
-- phosh-mobile-settings
-- squeekboard
+Merged into release-24.05 as b7909265baf928268b381f23aa3f11bf7228a1d9.

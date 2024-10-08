@@ -1,15 +1,29 @@
-From: "albertodvp" <albertodvp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pulumi-hcloud: init at 1.20.4
-Date: Tue, 08 Oct 2024 09:43:56 +0000
-Message-ID: <346917.c2399370528@nixpkgs.nixlore.dev>
-In-Reply-To: <346917@nixpkgs.nixlore.dev>
-References: <346917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.mtcnn: init at 0.1.1; python3Packages.retinaface: init at 0.0.17; python3Packages.deepface: init at 0.0.92
+Date: Tue, 08 Oct 2024 10:02:19 +0000
+Message-ID: <347052.rc1791586129@nixpkgs.nixlore.dev>
+In-Reply-To: <347052.patch.ac767928f474@nixpkgs.nixlore.dev>
+References: <347052@nixpkgs.nixlore.dev> <347052.patch.ac767928f474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346917#issuecomment-2399370528
-X-GitHub-Login: albertodvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347052#discussion_r1791586129
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review, I see [OfBorg / python312Packages.pulumi-hcloud, python312Packages.pulumi-hcloud.passthru.tests on aarch64-darwin ](https://github.com/NixOS/nixpkgs/pull/346917/checks?check_run_id=31188394376) is still hanging, do you think that could be related to something I've done?
+> diff --git a/pkgs/development/python-modules/mtcnn/default.nix b/pkgs/development/python-modules/mtcnn/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +  ];
+> +
+> +  pythonImportsCheck = [ "mtcnn" ];
+> +
+> +  nativeCheckInputs = [ pytestCheckHook ];
+> +
+> +  meta = {
+> +    description = "MTCNN face detection implementation for TensorFlow, as a PIP package";
+
+```suggestion
+    description = "MTCNN face detection implementation for TensorFlow";
+```

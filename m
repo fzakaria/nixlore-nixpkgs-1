@@ -1,25 +1,15 @@
-From: "gvolpe" <gvolpe@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoom-us: add conditional webview fix
-Date: Tue, 08 Oct 2024 18:48:24 +0000
-Message-ID: <346878.rc1792355403@nixpkgs.nixlore.dev>
-In-Reply-To: <346878.rc1792318594@nixpkgs.nixlore.dev>
-References: <346878@nixpkgs.nixlore.dev> <346878.rc1792318594@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.mathcomp-analysis:_1.1.0_=E2=86=92_?= =?utf-8?q?1.4.0?=
+Date: Tue, 08 Oct 2024 18:58:47 +0000
+Message-ID: <347006.merged.1728413927@nixpkgs.nixlore.dev>
+In-Reply-To: <347006@nixpkgs.nixlore.dev>
+References: <347006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346878#discussion_r1792355403
-X-GitHub-Login: gvolpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347006
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zo/zoom-us/package.nix b/pkgs/by-name/zo/zoom-us/package.nix
-> @@ -115,7 +115,7 @@ let
->  
->    binPath = lib.makeBinPath ([ coreutils glib.dev pciutils procps util-linux ] ++ lib.optional pulseaudioSupport pulseaudio);
->  in
-> -stdenv.mkDerivation rec {
-> +stdenv.mkDerivation {
->    pname = "zoom";
->    version = versions.${system} or throwSystem;
-
-But I would guess it's needed, in case the `meta.platforms` value and the available packages for each system get out of sync...
+Merged into master as 782c8b0451119555e47038daccf7621c5dd67950.

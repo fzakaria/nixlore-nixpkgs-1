@@ -1,17 +1,27 @@
-From: "stasjok" <stasjok@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marksman: 2023-12-09 -> 2024-10-07
-Date: Tue, 08 Oct 2024 09:14:50 +0000
-Message-ID: <347227.r2353906443@nixpkgs.nixlore.dev>
-In-Reply-To: <347227@nixpkgs.nixlore.dev>
-References: <347227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/onlyoffice: add allowLocalConnections option
+Date: Tue, 08 Oct 2024 09:25:10 +0000
+Message-ID: <347209.rc1791530071@nixpkgs.nixlore.dev>
+In-Reply-To: <347209.patch.cd8540da5589@nixpkgs.nixlore.dev>
+References: <347209@nixpkgs.nixlore.dev> <347209.patch.cd8540da5589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347227#pullrequestreview-2353906443
-X-GitHub-Login: stasjok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347209#discussion_r1791530071
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/onlyoffice.nix b/nixos/modules/services/web-apps/onlyoffice.nix
+> @@ -222,6 +228,13 @@ in
+> [...]
+>  
+> +            #Allow LAN-range IPs if set true
+> +            ${lib.optionalString (cfg.allowLocalConnections) ''
+> +            sed -i 's/"allowPrivateIPAddress": false/"allowPrivateIPAddress": true/' /run/onlyoffice/config/default.json
+> +            sed -i 's/"allowMetaIPAddress": false/"allowMetaIPAddress": true/' /run/onlyoffice/config/default.json
+> +            ''}
+> +
+> +
 
-Reviewed-by: stasjok <stasjok@users.noreply.github.com>
+We don't want to use sed here if we have jq below.

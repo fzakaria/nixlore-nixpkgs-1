@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rke2: refactor update-script and update rke2 channel versions
-Date: Tue, 08 Oct 2024 16:40:22 +0000
-Message-ID: <344692.merged.1728405622@nixpkgs.nixlore.dev>
-In-Reply-To: <344692@nixpkgs.nixlore.dev>
-References: <344692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cgal: init at 5.6.1.post202403291426
+Date: Tue, 08 Oct 2024 19:34:51 +0000
+Message-ID: <344966.merged.1728416091@nixpkgs.nixlore.dev>
+In-Reply-To: <344966@nixpkgs.nixlore.dev>
+References: <344966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344692
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344966
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ffe4bbf5e2bd5089c10bebd44f92e68b61468a0.
+Merged into master as 506ab9381e1a2d9fc48588e771c67d227b167d99.

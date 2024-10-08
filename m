@@ -1,49 +1,75 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/37] azure-cli: 2.64.0 -> 2.65.0
-Date: Tue, 08 Oct 2024 06:54:24 +0000
-Message-ID: <347241@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/37] microsoft-security-utilities-secret-masker: init at 1.0.0b3
+Date: Tue, 08 Oct 2024 06:54:25 +0000
+Message-ID: <347241.patch.4552414df11c@nixpkgs.nixlore.dev>
+In-Reply-To: <347241@nixpkgs.nixlore.dev>
+References: <347241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347241/commits/4552414df11c4d1ceec30ba3a6b590ddc61382dc
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/MicrosoftDocs/azure-docs-cli/blob/main/docs-ref-conceptual/release-notes-azure-cli.md
-
-Requires msal update from https://github.com/NixOS/nixpkgs/pull/345326
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
+ .../default.nix                               | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/microsoft-security-utilities-secret-masker/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347241
-base-commit: 4a8faa36ede54195067bb63476d381212146ee78
+diff --git a/pkgs/development/python-modules/microsoft-security-utilities-secret-masker/default.nix b/pkgs/development/python-modules/microsoft-security-utilities-secret-masker/default.nix
+new file mode 100644
+index 000000000000..ef2012371dd3
+--- /dev/null
++++ b/pkgs/development/python-modules/microsoft-security-utilities-secret-masker/default.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools,
++  wheel,
++}:
++
++buildPythonPackage rec {
++  pname = "microsoft-security-utilities-secret-masker";
++  version = "1.0.0b3";
++  pyproject = true;
++
++  src = fetchPypi {
++    pname = "microsoft_security_utilities_secret_masker";
++    inherit version;
++    hash = "sha256-0EVIIwxno70stGCyjnH+bKwWj0jwbXapadnKR732c0M=";
++  };
++
++  build-system = [
++    setuptools
++    wheel
++  ];
++
++  pythonImportsCheck = [
++    "microsoft_security_utilities_secret_masker"
++  ];
++
++  meta = {
++    description = "A tool for detecting and masking secrets";
++    homepage = "https://pypi.org/project/microsoft-security-utilities-secret-masker/";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7ad8f58a3be3..81e8cfd5d835 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7890,6 +7890,8 @@ self: super: with self; {
+ 
+   microsoft-kiota-serialization-text = callPackage ../development/python-modules/microsoft-kiota-serialization-text { };
+ 
++  microsoft-security-utilities-secret-masker = callPackage ../development/python-modules/microsoft-security-utilities-secret-masker { };
++
+   midea-beautiful-air = callPackage ../development/python-modules/midea-beautiful-air { };
+ 
+   midiutil = callPackage ../development/python-modules/midiutil { };

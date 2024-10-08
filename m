@@ -1,56 +1,41 @@
 From: "Donovan Glover" <donovan@dglover.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] phosh: 0.41.1 -> 0.44.0
-Date: Tue, 08 Oct 2024 16:16:31 +0000
-Message-ID: <347307.patch.f2fcce79636e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] phoc: 0.41.0 -> 0.44.0
+Date: Tue, 08 Oct 2024 16:16:32 +0000
+Message-ID: <347307.patch.0bec5b455c25@nixpkgs.nixlore.dev>
 In-Reply-To: <347307@nixpkgs.nixlore.dev>
 References: <347307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347307/commits/f2fcce79636e8749a261c778aabe843d903759e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347307/commits/0bec5b455c2571c380dc45c2a3215adf97f08544
 X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://phosh.mobi/releases/rel-0.42.0/
-- https://phosh.mobi/releases/rel-0.43.0/
-- https://phosh.mobi/releases/rel-0.44.0/
+Diff: https://gitlab.gnome.org/World/Phosh/phoc/-/compare/v0.41.0...v0.44.0
 ---
- pkgs/applications/window-managers/phosh/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/phoc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/phosh/default.nix b/pkgs/applications/window-managers/phosh/default.nix
-index bba1f204da6a..5f3820737308 100644
---- a/pkgs/applications/window-managers/phosh/default.nix
-+++ b/pkgs/applications/window-managers/phosh/default.nix
-@@ -16,6 +16,7 @@
- , pulseaudio
- , evince
- , glib
-+, modemmanager
- , gtk4
- , gnome-bluetooth
- , gnome-control-center
-@@ -41,12 +42,12 @@
+diff --git a/pkgs/applications/misc/phoc/default.nix b/pkgs/applications/misc/phoc/default.nix
+index 494d287364c2..19dc0653c753 100644
+--- a/pkgs/applications/misc/phoc/default.nix
++++ b/pkgs/applications/misc/phoc/default.nix
+@@ -28,7 +28,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "phosh";
--  version = "0.41.1";
+   pname = "phoc";
+-  version = "0.41.0";
 +  version = "0.44.0";
  
-   src = fetchurl {
-     # Release tarball which includes subprojects gvc and libcall-ui
-     url = with finalAttrs; "https://sources.phosh.mobi/releases/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-Oc6Dltjj+2D3LWZz1eYArqEKEJYYqJPSrScEkxyNhX0=";
-+    hash = "sha256-b4yrSC0TzTuh5kl93DeJNh06ZKjvNhTSjhDzmsEuK2g=";
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "Phosh";
+     repo = "phoc";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-T2gKvP3WyrGNOiCwiX93UjMuSTnnZ+nykEAFhq0BF4U=";
++    hash = "sha256-KaCQtORMJUM7/BLD+Jnbunhd/9/3NYWYx/XMYMo27hI=";
    };
  
    nativeBuildInputs = [
-@@ -70,6 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
-     evolution-data-server
-     pulseaudio
-     glib
-+    modemmanager
-     gcr
-     networkmanager
-     polkit

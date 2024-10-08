@@ -1,43 +1,66 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.bleak-retry-connector: 3.5.0 -> 3.6.0
-Date: Tue, 08 Oct 2024 19:39:12 +0000
-Message-ID: <347331.patch.405d51903bf3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.bluetooth-adapters: 0.19.4 -> 0.20.0
+Date: Tue, 08 Oct 2024 19:39:13 +0000
+Message-ID: <347331.patch.6b0baa9a74be@nixpkgs.nixlore.dev>
 In-Reply-To: <347331@nixpkgs.nixlore.dev>
 References: <347331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347331/commits/405d51903bf3cd2b8942014d53394332ee4f06f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347331/commits/6b0baa9a74beba6f1925242dd97c432b1709dd90
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Bluetooth-Devices/bleak-retry-connector/compare/refs/tags/v3.5.0...v3.6.0
+Diff: https://github.com/Bluetooth-Devices/bluetooth-adapters/compare/refs/tags/v0.19.4...v0.20.0
 
-Changelog: https://github.com/bluetooth-devices/bleak-retry-connector/blob/v3.6.0/CHANGELOG.md
+Changelog: https://github.com/bluetooth-devices/bluetooth-adapters/blob/v0.20.0/CHANGELOG.md
 ---
- .../python-modules/bleak-retry-connector/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/bluetooth-adapters/default.nix    | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bleak-retry-connector/default.nix b/pkgs/development/python-modules/bleak-retry-connector/default.nix
-index 1cc552f2aafb..f06a56eb9799 100644
---- a/pkgs/development/python-modules/bleak-retry-connector/default.nix
-+++ b/pkgs/development/python-modules/bleak-retry-connector/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/bluetooth-adapters/default.nix b/pkgs/development/python-modules/bluetooth-adapters/default.nix
+index 4b56028b75d9..515c3f167e91 100644
+--- a/pkgs/development/python-modules/bluetooth-adapters/default.nix
++++ b/pkgs/development/python-modules/bluetooth-adapters/default.nix
+@@ -10,6 +10,7 @@
+   mac-vendor-lookup,
+   myst-parser,
+   poetry-core,
++  pytest-asyncio,
+   pytestCheckHook,
+   pythonOlder,
+   sphinx-rtd-theme,
+@@ -20,7 +21,7 @@
  
  buildPythonPackage rec {
-   pname = "bleak-retry-connector";
--  version = "3.5.0";
-+  version = "3.6.0";
+   pname = "bluetooth-adapters";
+-  version = "0.19.4";
++  version = "0.20.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.9";
+@@ -29,7 +30,7 @@ buildPythonPackage rec {
      owner = "Bluetooth-Devices";
-     repo = "bleak-retry-connector";
+     repo = "bluetooth-adapters";
      rev = "refs/tags/v${version}";
--    hash = "sha256-oqc997siTg43Ulrc539G3utfQvHjcBZJgQ8/CfcSduc=";
-+    hash = "sha256-WjowXfj9kPlMmfs3aJBHIux5/w6te7zpXXqXPaz2pks=";
+-    hash = "sha256-XpPC7FVWzdEki6kdZDu0vV7iD1DZzGbI1f9VKxsjKUQ=";
++    hash = "sha256-dQjoaBK+WMHQss/7nQRRCE8Jv4S0iq6awa/t3SMGUiE=";
    };
  
    postPatch = ''
+@@ -60,9 +61,12 @@ buildPythonPackage rec {
+     usb-devices
+   ];
+ 
+-  pythonImportsCheck = [ "bluetooth_adapters" ];
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  pythonImportsCheck = [ "bluetooth_adapters" ];
+ 
+   meta = with lib; {
+     description = "Tools to enumerate and find Bluetooth Adapters";

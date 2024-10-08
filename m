@@ -1,27 +1,27 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "sodiboo" <sodiboo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] qt{5,6}: update for the new Darwin SDK
-Date: Tue, 08 Oct 2024 15:40:30 +0000
-Message-ID: <347216.rc1792114614@nixpkgs.nixlore.dev>
-In-Reply-To: <347216.rc1791324817@nixpkgs.nixlore.dev>
-References: <347216@nixpkgs.nixlore.dev> <347216.rc1791324817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] niri: refactor & cleanup
+Date: Tue, 08 Oct 2024 15:41:20 +0000
+Message-ID: <347232.rc1792115997@nixpkgs.nixlore.dev>
+In-Reply-To: <347232.patch.9b12b9803339@nixpkgs.nixlore.dev>
+References: <347232@nixpkgs.nixlore.dev> <347232.patch.9b12b9803339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347216#discussion_r1792114614
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347232#discussion_r1792115997
+X-GitHub-Login: sodiboo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-> @@ -257,40 +238,10 @@ qtModule ({
+> diff --git a/pkgs/by-name/ni/niri/package.nix b/pkgs/by-name/ni/niri/package.nix
+> @@ -38,56 +47,76 @@ rustPlatform.buildRustPackage rec {
 > [...]
-> -    CoreML
-> -    OpenDirectory
-> -    Accelerate
-> -
-> -    openbsm
-> -    libunwind
-> -  ];
-> +  ++ lib.optionals stdenv.hostPlatform.isDarwin [ cctools.libtool ];
+> +    RUSTFLAGS = toString (
+> +      map (arg: "-C link-arg=" + arg) [
+> +        "-Wl,--push-state,--no-as-needed"
+> +        "-lEGL"
+> +        "-lwayland-client"
+> +        "-Wl,--pop-state"
+> +      ]
+> +    );
 
-I’m seeing if I can go one step further and delete the whole thing. If not, I’ll drop or change the comment.
+These weren't necessary before in nixpkgs? Why are they necessary now? Was this broken before, or is there some other subtle change along with this diff? Was it covered by `runtimeDependencies`, and if so, why isn't that sufficient still? I know i basically didn't even flinch at similar statements in the upstream flake, but uh, i didn't actually understand the nuances of this difference. Why is it aesthetically worse here now?

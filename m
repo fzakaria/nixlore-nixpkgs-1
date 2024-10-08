@@ -1,22 +1,20 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.elastic-transport: disable async httpbin test
-Date: Tue, 08 Oct 2024 08:38:25 +0000
-Message-ID: <346989.rc1791452183@nixpkgs.nixlore.dev>
-In-Reply-To: <346989.patch.8f41b75149f6@nixpkgs.nixlore.dev>
-References: <346989@nixpkgs.nixlore.dev> <346989.patch.8f41b75149f6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] forbidden: 12.5 -> 12.6
+Date: Tue, 08 Oct 2024 08:44:43 +0000
+Message-ID: <346643.c2399234399@nixpkgs.nixlore.dev>
+In-Reply-To: <346643@nixpkgs.nixlore.dev>
+References: <346643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346989#discussion_r1791452183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346643#issuecomment-2399234399
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/elastic-transport/default.nix b/pkgs/development/python-modules/elastic-transport/default.nix
-> @@ -77,6 +77,7 @@ buildPythonPackage rec {
->      "test_debug_logging_no_body"
->      "test_httpbin"
->      "test_sniffed_nodes_added_to_pool"
-> +    "test_async_transport_httpbin"
+Result of `nixpkgs-review pr 346643` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This test is passing on x86_64 locally for me. On Hydra all archs are [passing](https://hydra.nixos.org/eval/1809259?filter=elastic-transport&compare=1809254&full=) as well.
+  2 packages built:
+
+- forbidden
+- forbidden.dist

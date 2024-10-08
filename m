@@ -1,31 +1,32 @@
-From: "musjj" <musjj@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] fcitx5-mozc: 2.26.4220.102 -> 2.30.5544.102
-Date: Tue, 08 Oct 2024 12:33:30 +0000
-Message-ID: <346680.rc1791792047@nixpkgs.nixlore.dev>
-In-Reply-To: <346680.rc1789477987@nixpkgs.nixlore.dev>
-References: <346680@nixpkgs.nixlore.dev> <346680.rc1789477987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnetCorePackages.dotnet_{8,9}: ensure build can find the Swift overlay
+Date: Tue, 08 Oct 2024 12:36:55 +0000
+Message-ID: <346968.c2399728726@nixpkgs.nixlore.dev>
+In-Reply-To: <346968@nixpkgs.nixlore.dev>
+References: <346968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346680#discussion_r1791792047
-X-GitHub-Login: musjj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346968#issuecomment-2399728726
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix
-> @@ -1,129 +1,145 @@
-> [...]
-> +  python3,
-> +  unzip,
-> +}:
-> +
-> +buildBazelPackage {
->    pname = "fcitx5-mozc";
-> -  version = "2.26.4220.102";
-> +  version = "2.30.5544.102";
+This is the community darwin builder, `aarch64-darwin`.  However, I don't think the linker is crashing.  If I run it in a shell, the failing command seems to be:
 
-It's already in sync with the current `mozc` package in nixpkgs though:
+```
+$ openssl sha256 -binary source/libiconv.xcodeproj/project.pbxproj
+Killed: 9
+```
 
-https://github.com/NixOS/nixpkgs/blob/d74f0ecb14965cde6de0a0718509337ddac9058d/pkgs/by-name/mo/mozc/package.nix#L21
+This seems to be from `pkgs/os-specific/darwin/xcode-project-check-hook/setup-hook.sh:    hash=$(openssl "$hashType" -binary "$sourceRoot/$xcodeProject/project.pbxproj" | base64)`.
 
-Though I believe that it should be generally ok even if it is a bit out-of-sync.
+Also:
+
+```
+[nix-shell:~/nixpkgs]$ which openssl
+/nix/store/7l1sw0303mnia33xk8b6ripmqzpigb16-openssl-3.3.2-bin/bin/openssl
+
+[nix-shell:~/nixpkgs]$ openssl
+Killed: 9
+```

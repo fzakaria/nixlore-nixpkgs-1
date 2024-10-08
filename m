@@ -1,12 +1,12 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnetCorePackages.dotnet_{8,9}: ensure build can find the Swift overlay
+Subject: Re: [PATCH 0/1] xdg-user-dirs: make sure libiconv is linked
 Date: Tue, 08 Oct 2024 03:30:09 +0000
-Message-ID: <346968.closed.1728358209@nixpkgs.nixlore.dev>
-In-Reply-To: <346968@nixpkgs.nixlore.dev>
-References: <346968@nixpkgs.nixlore.dev>
+Message-ID: <346970.closed.1728358209@nixpkgs.nixlore.dev>
+In-Reply-To: <346970@nixpkgs.nixlore.dev>
+References: <346970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346970
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

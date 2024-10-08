@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/dhcpcd: allow jemalloc and mimalloc memory allocators
-Date: Tue, 08 Oct 2024 10:58:38 +0000
-Message-ID: <346938.rc1791659826@nixpkgs.nixlore.dev>
-In-Reply-To: <346938.patch.c3e32a04ae90@nixpkgs.nixlore.dev>
-References: <346938@nixpkgs.nixlore.dev> <346938.patch.c3e32a04ae90@nixpkgs.nixlore.dev>
+Date: Tue, 08 Oct 2024 11:12:52 +0000
+Message-ID: <346938.rc1791679329@nixpkgs.nixlore.dev>
+In-Reply-To: <346938.rc1791659826@nixpkgs.nixlore.dev>
+References: <346938@nixpkgs.nixlore.dev> <346938.rc1791659826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346938#discussion_r1791659826
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346938#discussion_r1791679329
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -          Currently only the `libc` and `scudo` allocators are known to work.
 > +          Currently not support `graphene-hardened` allocator are known to work.
 
-Fix the grammar please: 
-
-```suggestion
-          Currently `graphene-hardened` allocator is known to be broken.
-```
+Thanks, fixed!

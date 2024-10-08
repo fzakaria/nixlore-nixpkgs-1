@@ -1,13 +1,13 @@
-From: "Zh40Le1ZOOB" <Zh40Le1ZOOB@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zen-browser: init at 1.0.1-a.22
-Date: Tue, 08 Oct 2024 18:46:00 +0000
-Message-ID: <347222.rc1792352495@nixpkgs.nixlore.dev>
+Date: Tue, 08 Oct 2024 18:47:45 +0000
+Message-ID: <347222.rc1792354578@nixpkgs.nixlore.dev>
 In-Reply-To: <347222.rc1792264482@nixpkgs.nixlore.dev>
 References: <347222@nixpkgs.nixlore.dev> <347222.rc1792264482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#discussion_r1792352495
-X-GitHub-Login: Zh40Le1ZOOB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#discussion_r1792354578
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    fetchSubmodules = true;
 > +    hash = "sha256-PMafouipLdd7fYVPUEoZsJxH+XJLt+BhsLW0aQL394Y=";
 
-> Should `leaveDotGit = true;` be enabled?
-
-Absolutely sure. Surfer requires a git repo to run `ci` command.
+Never mind then! I'm not to familiar with surfer specifically, just giving general ideas :p

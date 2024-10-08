@@ -1,12 +1,12 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/37] azure-cli-extensions.nginx: 2.0.0b5 -> 2.0.0b6
-Date: Tue, 08 Oct 2024 06:54:52 +0000
-Message-ID: <347241.patch.0d776e9138e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/37] azure-cli-extensions.peering: 0.2.1 -> 1.0.0
+Date: Tue, 08 Oct 2024 06:54:53 +0000
+Message-ID: <347241.patch.b2d25a15a41b@nixpkgs.nixlore.dev>
 In-Reply-To: <347241@nixpkgs.nixlore.dev>
 References: <347241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347241/commits/0d776e9138e6c9245ef8e03ef348e550a1ad9a58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347241/commits/b2d25a15a41b29c0e0a52c9a7e7c67497284028b
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,18 +18,18 @@ Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.nix b/pkgs/by-name/az/azure-cli/extensions-generated.nix
-index 76f0330021af..37353311c580 100644
+index 37353311c580..2dd1fdddda53 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.nix
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.nix
-@@ -752,9 +752,9 @@
+@@ -801,9 +801,9 @@
    };
-   nginx = mkAzExtension rec {
-     pname = "nginx";
--    version = "2.0.0b5";
-+    version = "2.0.0b6";
-     url = "https://azcliprod.blob.core.windows.net/cli-extensions/nginx-${version}-py2.py3-none-any.whl";
--    sha256 = "92e0b817bb863173da129abd3c326e058df3afce0fbb9851e6ff8ccea3c04773";
-+    sha256 = "d94f77c12ce6945c823f7efa84238e398b5aec878156bbdf3112f0def1eb8960";
-     description = "Microsoft Azure Command-Line Tools Nginx Extension";
+   peering = mkAzExtension rec {
+     pname = "peering";
+-    version = "0.2.1";
++    version = "1.0.0";
+     url = "https://azcliprod.blob.core.windows.net/cli-extensions/peering-${version}-py3-none-any.whl";
+-    sha256 = "b068c12b47f17304af51431a2ae975339b7d4601a180e83916efae73d7c42600";
++    sha256 = "fe4e3ba85c1f65966a059291e46ebeb7c956f28da2b15b541b0492765b623992";
+     description = "Microsoft Azure Command-Line Tools PeeringManagementClient Extension";
    };
-   notification-hub = mkAzExtension rec {
+   portal = mkAzExtension rec {

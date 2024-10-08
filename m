@@ -1,31 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.oldestSupportedReleaseIsAtLeast: rename from bad name
-Date: Tue, 08 Oct 2024 23:17:09 +0000
-Message-ID: <347258.rc1792607930@nixpkgs.nixlore.dev>
-In-Reply-To: <347258.patch.729225e355c0@nixpkgs.nixlore.dev>
-References: <347258@nixpkgs.nixlore.dev> <347258.patch.729225e355c0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_git: 20.0.0-git-2024-09-29 -> 20.0.0-git-2024-10-07
+Date: Tue, 08 Oct 2024 23:26:04 +0000
+Message-ID: <347127.merged.1728429964@nixpkgs.nixlore.dev>
+In-Reply-To: <347127@nixpkgs.nixlore.dev>
+References: <347127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347258#discussion_r1792607930
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347127
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-> @@ -2137,6 +2137,6 @@ rec {
->      "lib.zip is a deprecated alias of lib.zipAttrsWith." zipAttrsWith;
->  
->    # DEPRECATED
-> -  cartesianProductOfSets = warnIf (isInOldestRelease 2405)
-> +  cartesianProductOfSets = warnIf (oldestSupportedReleaseIsAtLeast 2405)
->      "lib.cartesianProductOfSets is a deprecated alias of lib.cartesianProduct." cartesianProduct;
-
-This is maybe a _bit_ too long, but I think it's a much better description:
-
-```suggestion
-  cartesianProductOfSets = warnIf (allSupportedReleasesSupportAlternativeOriginallyIntroducedIn 2405)
-    "lib.cartesianProductOfSets is a deprecated alias of lib.cartesianProduct." cartesianProduct;
-```
-
-Hard to remove parts without distorting the meaning though :/
+Merged into master as de4883c853558bce1c3cf89c149fe317159eabe3.

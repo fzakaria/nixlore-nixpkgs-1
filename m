@@ -1,47 +1,90 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.opentelemetry-instrumentation-redis: init at 0.47b0
-Date: Tue, 08 Oct 2024 08:29:31 +0000
-Message-ID: <347253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.opentelemetry-instrumentation-redis: init at 0.47b0
+Date: Tue, 08 Oct 2024 08:29:32 +0000
+Message-ID: <347253.patch.ea495f966f22@nixpkgs.nixlore.dev>
+In-Reply-To: <347253@nixpkgs.nixlore.dev>
+References: <347253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347253/commits/ea495f966f222cd831b73227ca58f1a8aa11c92f
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding Redis instrumentation for the Opentelemetry https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/instrumentation/opentelemetry-instrumentation-redis
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../default.nix                               | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/opentelemetry-instrumentation-redis/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347253
-base-commit: 7f63bcba36ecf2442fbe1caaf64255e6d82aa2e7
+diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-redis/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-redis/default.nix
+new file mode 100644
+index 000000000000..7c86cb48876f
+--- /dev/null
++++ b/pkgs/development/python-modules/opentelemetry-instrumentation-redis/default.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  hatchling,
++  opentelemetry-api,
++  opentelemetry-instrumentation,
++  opentelemetry-semantic-conventions,
++  wrapt,
++  redis,
++  opentelemetry-test-utils,
++  pythonOlder,
++  pytestCheckHook,
++  fakeredis,
++}:
++
++buildPythonPackage rec {
++  inherit (opentelemetry-instrumentation) version src;
++  pname = "opentelemetry-instrumentation-redis";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  sourceRoot = "${opentelemetry-instrumentation.src.name}/instrumentation/opentelemetry-instrumentation-redis";
++
++  build-system = [ hatchling ];
++
++  dependencies = [
++    opentelemetry-api
++    opentelemetry-instrumentation
++    opentelemetry-semantic-conventions
++    wrapt
++  ];
++
++  nativeCheckInputs = [
++    fakeredis
++    opentelemetry-test-utils
++    pytestCheckHook
++  ];
++
++  optional-dependencies = {
++    instruments = [ redis ];
++  };
++
++  pythonImportsCheck = [ "opentelemetry.instrumentation.redis" ];
++
++  meta = opentelemetry-instrumentation.meta // {
++    homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib/blob/main/instrumentation/opentelemetry-instrumentation-redis";
++    description = "Redis instrumentation for OpenTelemetry";
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 644b110716ed..fc3b9b6c1121 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9401,6 +9401,8 @@ self: super: with self; {
+ 
+   opentelemetry-instrumentation-requests = callPackage ../development/python-modules/opentelemetry-instrumentation-requests { };
+ 
++  opentelemetry-instrumentation-redis = callPackage ../development/python-modules/opentelemetry-instrumentation-redis { };
++
+   opentelemetry-instrumentation-wsgi = callPackage ../development/python-modules/opentelemetry-instrumentation-wsgi { };
+ 
+   opentelemetry-proto = callPackage ../development/python-modules/opentelemetry-proto { };

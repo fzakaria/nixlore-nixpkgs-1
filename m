@@ -1,52 +1,17 @@
-From: "itepastra" <itepastra@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyte: 0.8.1 -> 0.8.2
-Date: Tue, 08 Oct 2024 19:54:04 +0000
-Message-ID: <347321.c2400703177@nixpkgs.nixlore.dev>
-In-Reply-To: <347321@nixpkgs.nixlore.dev>
-References: <347321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferdium: 6.7.6 -> 6.7.7
+Date: Tue, 08 Oct 2024 19:56:35 +0000
+Message-ID: <347118.r2355407408@nixpkgs.nixlore.dev>
+In-Reply-To: <347118@nixpkgs.nixlore.dev>
+References: <347118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347321#issuecomment-2400703177
-X-GitHub-Login: itepastra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347118#pullrequestreview-2355407408
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 347321` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages failed to build:
-
-- python311Packages.xonsh
-- python311Packages.xonsh.dist
-
-  29 packages built:
-
-- python311Packages.bpython
-- python311Packages.bpython.dist
-- python311Packages.curtsies
-- python311Packages.curtsies.dist
-- python311Packages.lineedit
-- python311Packages.lineedit.dist
-- python311Packages.pyte
-- python311Packages.pyte.dist
-- python311Packages.radian
-- python311Packages.radian.dist
-- python312Packages.bpython
-- python312Packages.bpython.dist
-- python312Packages.curtsies
-- python312Packages.curtsies.dist
-- python312Packages.lineedit
-- python312Packages.lineedit.dist
-- python312Packages.pyte
-- python312Packages.pyte.dist
-- python312Packages.radian
-- python312Packages.radian.dist
-- python312Packages.xonsh
-- python312Packages.xonsh.dist
-- radianWrapper
-- termtosvg
-- termtosvg.dist
-- thefuck
-- thefuck.dist
-- vscode-extensions.reditorsupport.r
-- xonsh
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

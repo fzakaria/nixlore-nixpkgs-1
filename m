@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/immich should set `MPLCONFIGDIR`
-Date: Tue, 08 Oct 2024 06:21:32 +0000
-Message-ID: <345010.closed.1728368492@nixpkgs.nixlore.dev>
-In-Reply-To: <345010@nixpkgs.nixlore.dev>
-References: <345010@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 24.11 - Feature Freeze & Release Blockers
+Date: Tue, 08 Oct 2024 08:20:52 +0000
+Message-ID: <344920.c2399178768@nixpkgs.nixlore.dev>
+In-Reply-To: <344920@nixpkgs.nixlore.dev>
+References: <344920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345010
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344920#issuecomment-2399178768
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+If possible I'd like for Tcl to become a language ecosystem / package set before 24.11 to make backports easier:
+
+* #344716

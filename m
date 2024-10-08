@@ -1,229 +1,173 @@
 From: "Benedikt Broich" <b.broich@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] citations: move to by-name
-Date: Tue, 08 Oct 2024 10:11:05 +0000
-Message-ID: <347265.patch.2b010161bfa0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] raider: move to by-name
+Date: Tue, 08 Oct 2024 10:11:06 +0000
+Message-ID: <347265.patch.f8d275510068@nixpkgs.nixlore.dev>
 In-Reply-To: <347265@nixpkgs.nixlore.dev>
 References: <347265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347265/commits/2b010161bfa09c02d28678dff0363aa7f513b8a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347265/commits/f8d2755100680e3dc5ff38ea4a8b1bb773338360
 X-GitHub-Login: BenediktBroich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/citations/default.nix | 91 --------------------
- pkgs/by-name/ci/citations/package.nix        | 91 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 -
- 3 files changed, 91 insertions(+), 93 deletions(-)
- delete mode 100644 pkgs/applications/misc/citations/default.nix
- create mode 100644 pkgs/by-name/ci/citations/package.nix
+ pkgs/applications/misc/raider/default.nix | 63 -----------------------
+ pkgs/by-name/ra/raider/package.nix        | 63 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 -
+ 3 files changed, 63 insertions(+), 65 deletions(-)
+ delete mode 100644 pkgs/applications/misc/raider/default.nix
+ create mode 100644 pkgs/by-name/ra/raider/package.nix
 
-diff --git a/pkgs/applications/misc/citations/default.nix b/pkgs/applications/misc/citations/default.nix
+diff --git a/pkgs/applications/misc/raider/default.nix b/pkgs/applications/misc/raider/default.nix
 deleted file mode 100644
-index 178a0e25cbf6..000000000000
---- a/pkgs/applications/misc/citations/default.nix
+index b205e1521c5a..000000000000
+--- a/pkgs/applications/misc/raider/default.nix
 +++ /dev/null
-@@ -1,91 +0,0 @@
--{ cargo
--, darwin
+@@ -1,63 +0,0 @@
+-{ appstream
+-, blueprint-compiler
 -, desktop-file-utils
--, fetchFromGitLab
--, gettext
--, glib
+-, fetchFromGitHub
 -, gtk4
--, gtksourceview5
 -, lib
 -, libadwaita
 -, meson
+-, mesonEmulatorHook
 -, ninja
 -, pkg-config
--, poppler
--, rustPlatform
--, rustc
 -, stdenv
--, testers
 -, wrapGAppsHook4
--, clippy
 -}:
 -
--stdenv.mkDerivation (finalAttrs: {
--  pname = "citations";
--  version = "0.6.2";
+-stdenv.mkDerivation rec {
+-  pname = "raider";
+-  version = "3.0.1";
 -
--  src = fetchFromGitLab {
--    domain = "gitlab.gnome.org";
--    owner = "World";
--    repo = "citations";
--    rev = finalAttrs.version;
--    hash = "sha256-RV9oQcXzRsNcvZc/8Xt7qZ/88DvHofC2Av0ftxzeF6Q=";
--  };
--
--  cargoDeps = rustPlatform.fetchCargoTarball {
--    src = finalAttrs.src;
--    hash = "sha256-XlqwgXuwxR6oEz0+hYAp/3b+XxH+Vd/DGr5j+iKhUjQ=";
+-  src = fetchFromGitHub {
+-    owner = "ADBeveridge";
+-    repo = "raider";
+-    rev = "v${version}";
+-    hash = "sha256-LkGSEUoruWfEq/ttM3LkA/UjHc3ZrlvGF44HsJLntAo=";
 -  };
 -
 -  nativeBuildInputs = [
+-    appstream
+-    blueprint-compiler
 -    desktop-file-utils
--    gettext
--    glib
 -    meson
 -    ninja
 -    pkg-config
--    rustPlatform.cargoSetupHook
--    cargo
--    rustc
 -    wrapGAppsHook4
+-  ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+-    mesonEmulatorHook
 -  ];
 -
 -  buildInputs = [
--    glib
 -    gtk4
--    gtksourceview5
 -    libadwaita
--    poppler
--  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    darwin.apple_sdk.frameworks.Foundation
 -  ];
 -
--  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang (lib.concatStringsSep " " [
--    "-Wno-typedef-redefinition"
--    "-Wno-unused-parameter"
--    "-Wno-missing-field-initializers"
--    "-Wno-incompatible-function-pointer-types"
--  ]);
--
--  doCheck = true;
--
--  nativeCheckInputs = [ clippy ];
--
--  preCheck = ''
--    sed -i -e '/PATH=/d' ../src/meson.build
--  '';
--
--  passthru.tests.version = testers.testVersion {
--    package = finalAttrs.finalPackage;
--    command = "citations --help";
--  };
--
 -  meta = with lib; {
--    description = "Manage your bibliographies using the BibTeX format";
--    homepage = "https://apps.gnome.org/app/org.gnome.World.Citations";
+-    description = "Permanently delete your files (also named File Shredder)";
+-    longDescription = ''
+-      Raider is a shredding program built for the GNOME
+-      desktop. It is meant to remove files from your
+-      computer permanently. Within a certain limit, it is
+-      effective. However, the way data is written physically
+-      to SSDs at the hardware level ensures that shredding
+-      is never perfect, and no software can fix that.
+-      However, top-level agencies are usually the only ones
+-      who can recover such data, due to the time, effort,
+-      money and patience required to extract it effectively.
+-    '';
+-    homepage = "https://apps.gnome.org/Raider";
 -    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ benediktbroich ];
+-    mainProgram = "raider";
+-    maintainers = with maintainers; [ benediktbroich aleksana ];
 -    platforms = platforms.unix;
--    mainProgram = "citations";
 -  };
--})
-diff --git a/pkgs/by-name/ci/citations/package.nix b/pkgs/by-name/ci/citations/package.nix
+-}
+diff --git a/pkgs/by-name/ra/raider/package.nix b/pkgs/by-name/ra/raider/package.nix
 new file mode 100644
-index 000000000000..178a0e25cbf6
+index 000000000000..b205e1521c5a
 --- /dev/null
-+++ b/pkgs/by-name/ci/citations/package.nix
-@@ -0,0 +1,91 @@
-+{ cargo
-+, darwin
++++ b/pkgs/by-name/ra/raider/package.nix
+@@ -0,0 +1,63 @@
++{ appstream
++, blueprint-compiler
 +, desktop-file-utils
-+, fetchFromGitLab
-+, gettext
-+, glib
++, fetchFromGitHub
 +, gtk4
-+, gtksourceview5
 +, lib
 +, libadwaita
 +, meson
++, mesonEmulatorHook
 +, ninja
 +, pkg-config
-+, poppler
-+, rustPlatform
-+, rustc
 +, stdenv
-+, testers
 +, wrapGAppsHook4
-+, clippy
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "citations";
-+  version = "0.6.2";
++stdenv.mkDerivation rec {
++  pname = "raider";
++  version = "3.0.1";
 +
-+  src = fetchFromGitLab {
-+    domain = "gitlab.gnome.org";
-+    owner = "World";
-+    repo = "citations";
-+    rev = finalAttrs.version;
-+    hash = "sha256-RV9oQcXzRsNcvZc/8Xt7qZ/88DvHofC2Av0ftxzeF6Q=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoTarball {
-+    src = finalAttrs.src;
-+    hash = "sha256-XlqwgXuwxR6oEz0+hYAp/3b+XxH+Vd/DGr5j+iKhUjQ=";
++  src = fetchFromGitHub {
++    owner = "ADBeveridge";
++    repo = "raider";
++    rev = "v${version}";
++    hash = "sha256-LkGSEUoruWfEq/ttM3LkA/UjHc3ZrlvGF44HsJLntAo=";
 +  };
 +
 +  nativeBuildInputs = [
++    appstream
++    blueprint-compiler
 +    desktop-file-utils
-+    gettext
-+    glib
 +    meson
 +    ninja
 +    pkg-config
-+    rustPlatform.cargoSetupHook
-+    cargo
-+    rustc
 +    wrapGAppsHook4
++  ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
++    mesonEmulatorHook
 +  ];
 +
 +  buildInputs = [
-+    glib
 +    gtk4
-+    gtksourceview5
 +    libadwaita
-+    poppler
-+  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    darwin.apple_sdk.frameworks.Foundation
 +  ];
 +
-+  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang (lib.concatStringsSep " " [
-+    "-Wno-typedef-redefinition"
-+    "-Wno-unused-parameter"
-+    "-Wno-missing-field-initializers"
-+    "-Wno-incompatible-function-pointer-types"
-+  ]);
-+
-+  doCheck = true;
-+
-+  nativeCheckInputs = [ clippy ];
-+
-+  preCheck = ''
-+    sed -i -e '/PATH=/d' ../src/meson.build
-+  '';
-+
-+  passthru.tests.version = testers.testVersion {
-+    package = finalAttrs.finalPackage;
-+    command = "citations --help";
-+  };
-+
 +  meta = with lib; {
-+    description = "Manage your bibliographies using the BibTeX format";
-+    homepage = "https://apps.gnome.org/app/org.gnome.World.Citations";
++    description = "Permanently delete your files (also named File Shredder)";
++    longDescription = ''
++      Raider is a shredding program built for the GNOME
++      desktop. It is meant to remove files from your
++      computer permanently. Within a certain limit, it is
++      effective. However, the way data is written physically
++      to SSDs at the hardware level ensures that shredding
++      is never perfect, and no software can fix that.
++      However, top-level agencies are usually the only ones
++      who can recover such data, due to the time, effort,
++      money and patience required to extract it effectively.
++    '';
++    homepage = "https://apps.gnome.org/Raider";
 +    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ benediktbroich ];
++    mainProgram = "raider";
++    maintainers = with maintainers; [ benediktbroich aleksana ];
 +    platforms = platforms.unix;
-+    mainProgram = "citations";
 +  };
-+})
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 41ca097f847a..bb24fe1f83cb 100644
+index bb24fe1f83cb..e33d4cbbb665 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2498,8 +2498,6 @@ with pkgs;
+@@ -11651,8 +11651,6 @@ with pkgs;
  
-   cen64 = callPackage ../applications/emulators/cen64 { };
+   quilt = callPackage ../development/tools/quilt { };
  
--  citations = callPackage ../applications/misc/citations { };
+-  raider = callPackage ../applications/misc/raider { };
 -
-   webfontkitgenerator = callPackage ../applications/misc/webfontkitgenerator { };
+   quota = if stdenv.hostPlatform.isLinux then linuxquota else unixtools.quota;
  
-   collapseos-cvm = callPackage ../applications/emulators/collapseos-cvm { };
+   qvge = libsForQt5.callPackage ../applications/graphics/qvge { };

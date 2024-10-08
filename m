@@ -1,22 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs-lib.formats.xml: init
-Date: Tue, 08 Oct 2024 18:32:40 +0000
-Message-ID: <342633.rc1792332965@nixpkgs.nixlore.dev>
-In-Reply-To: <342633.rc1765560825@nixpkgs.nixlore.dev>
-References: <342633@nixpkgs.nixlore.dev> <342633.rc1765560825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bundler: 2.5.16 -> 2.5.21, ruby.rubygems: 3.5.16 -> 3.5.21
+Date: Tue, 08 Oct 2024 18:37:35 +0000
+Message-ID: <342863.merged.1728412655@nixpkgs.nixlore.dev>
+In-Reply-To: <342863@nixpkgs.nixlore.dev>
+References: <342863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342633#discussion_r1792332965
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342863
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-> @@ -517,4 +517,37 @@ rec {
->      '') {};
->    };
->  
-> +  xml = {}: json {} // {
-
-ping @infinisil
+Merged into staging as 4dd40b15d8b5eac7870930f574669560b0630519.

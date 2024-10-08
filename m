@@ -1,27 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] fcitx5-mozc: 2.26.4220.102 -> 2.30.5544.102
-Date: Tue, 08 Oct 2024 17:00:49 +0000
-Message-ID: <346680.rc1792223913@nixpkgs.nixlore.dev>
-In-Reply-To: <346680.patch.b8c086008602@nixpkgs.nixlore.dev>
-References: <346680@nixpkgs.nixlore.dev> <346680.patch.b8c086008602@nixpkgs.nixlore.dev>
+Subject: Re: Package request: openfoam
+Date: Tue, 08 Oct 2024 17:01:08 +0000
+Message-ID: <346976.c2400389968@nixpkgs.nixlore.dev>
+In-Reply-To: <346976@nixpkgs.nixlore.dev>
+References: <346976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346680#discussion_r1792223913
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346976#issuecomment-2400389968
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -6514,18 +6514,7 @@ with pkgs;
-> [...]
-> -      mozcdic-ut-jawiki
-> -      mozcdic-ut-neologd
-> -      mozcdic-ut-personal-names
-> -      mozcdic-ut-place-names
-> -      mozcdic-ut-skk-jisyo
-> -      mozcdic-ut-sudachidict
-> -    ]; };
-> +    inherit mozc mozc-ut;
+This is already addressed as part of #131486 and a PR for this is awaiting review (since 2 months) in #329213. There is also the (not yet marked ready) PR #329527 with OpenFOAM components.
 
-Maybe this can be dropped as well? I believe they should be picked up by the `pkgs/by-name` system automatically
+See also a [forum thread with request for this software](https://discourse.nixos.org/t/package-openfoam-for-nixpkgs/47096)

@@ -1,12 +1,12 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] espanso: fix build on Darwin
-Date: Tue, 08 Oct 2024 03:34:19 +0000
-Message-ID: <347008.reopened.1728358459@nixpkgs.nixlore.dev>
-In-Reply-To: <347008@nixpkgs.nixlore.dev>
-References: <347008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gcc: fix build with new SDK pattern
+Date: Tue, 08 Oct 2024 03:34:21 +0000
+Message-ID: <346949.reopened.1728358461@nixpkgs.nixlore.dev>
+In-Reply-To: <346949@nixpkgs.nixlore.dev>
+References: <346949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346949
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

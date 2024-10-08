@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.python-hcl2: 4.3.5 -> 5.0.0
-Date: Tue, 08 Oct 2024 19:50:58 +0000
-Message-ID: <347140.merged.1728417058@nixpkgs.nixlore.dev>
-In-Reply-To: <347140@nixpkgs.nixlore.dev>
-References: <347140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups-filters: remove support for legacy CUPS browsing and for LDAP
+Date: Tue, 08 Oct 2024 19:51:42 +0000
+Message-ID: <347168.c2400698983@nixpkgs.nixlore.dev>
+In-Reply-To: <347168@nixpkgs.nixlore.dev>
+References: <347168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347140
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347168#issuecomment-2400698983
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61f9db7f5fd65ca7c9932229c0fdda10f823b18b.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/cups-cups-filters-and-libppd-security-issues/52780/1

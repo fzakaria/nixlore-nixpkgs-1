@@ -1,98 +1,79 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] niri: cleanup dependencies
-Date: Tue, 08 Oct 2024 05:40:36 +0000
-Message-ID: <347232.patch.d9aecbc3e0dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] niri: force linking with linker args instead of patchelf
+Date: Tue, 08 Oct 2024 05:40:37 +0000
+Message-ID: <347232.patch.f1cf61e2bf1d@nixpkgs.nixlore.dev>
 In-Reply-To: <347232@nixpkgs.nixlore.dev>
 References: <347232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347232/commits/d9aecbc3e0dca3d3ce34161473469d24c56f9660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347232/commits/f1cf61e2bf1db1ff6a3343717406fecc34089d0e
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some of these were not required, not explicitly listed, or shouldn't
-always be added to the rpath
+We don't need to be patching an already built binary here
 ---
- pkgs/by-name/ni/niri/package.nix | 40 +++++++++++++++-----------------
- 1 file changed, 19 insertions(+), 21 deletions(-)
+ pkgs/by-name/ni/niri/package.nix | 22 +++++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/by-name/ni/niri/package.nix b/pkgs/by-name/ni/niri/package.nix
-index d5bcb5ef987b..ea3c2ed972ba 100644
+index ea3c2ed972ba..2519fe313489 100644
 --- a/pkgs/by-name/ni/niri/package.nix
 +++ b/pkgs/by-name/ni/niri/package.nix
-@@ -1,23 +1,22 @@
+@@ -1,6 +1,5 @@
  {
    lib,
--  rustPlatform,
-+  autoPatchelfHook,
-+  clang,
-+  dbus,
-   fetchFromGitHub,
--  nix-update-script,
--  pkg-config,
-   libdisplay-info,
-+  libglvnd,
-+  libinput,
-   libxkbcommon,
-+  mesa,
-+  nix-update-script,
-   pango,
-   pipewire,
-+  pkg-config,
-+  rustPlatform,
-   seatd,
--  stdenv,
--  wayland,
-   systemd,
--  libinput,
--  mesa,
--  fontconfig,
--  libglvnd,
 -  autoPatchelfHook,
--  clang,
-+  wayland,
- }:
+   clang,
+   dbus,
+   fetchFromGitHub,
+@@ -41,7 +40,6 @@ rustPlatform.buildRustPackage rec {
+   strictDeps = true;
  
- rustPlatform.buildRustPackage rec {
-@@ -39,30 +38,29 @@ rustPlatform.buildRustPackage rec {
-     };
-   };
- 
-+  strictDeps = true;
-+
    nativeBuildInputs = [
--    pkg-config
--    rustPlatform.bindgenHook
-     autoPatchelfHook
+-    autoPatchelfHook
      clang
-+    pkg-config
-+    rustPlatform.bindgenHook
-   ];
- 
+     pkg-config
+     rustPlatform.bindgenHook
+@@ -50,6 +48,7 @@ rustPlatform.buildRustPackage rec {
    buildInputs = [
--    wayland
--    systemd # For libudev
--    seatd # For libseat
-+    dbus
+     dbus
      libdisplay-info
--    libxkbcommon
++    libglvnd # For libEGL
      libinput
-+    libxkbcommon
+     libxkbcommon
      mesa # For libgbm
--    fontconfig
--    stdenv.cc.cc.lib
--    pipewire
-     pango
-+    pipewire
-+    seatd
-+    systemd # Also includes libudev
+@@ -57,11 +56,7 @@ rustPlatform.buildRustPackage rec {
+     pipewire
+     seatd
+     systemd # Also includes libudev
+-  ];
+-
+-  runtimeDependencies = [
+-    wayland
+-    libglvnd # For libEGL
++    wayland # For libwayland-client
    ];
  
-   runtimeDependencies = [
-     wayland
--    mesa
-     libglvnd # For libEGL
-   ];
+   passthru.providedSessions = [ "niri" ];
+@@ -79,6 +74,19 @@ rustPlatform.buildRustPackage rec {
+     install -Dm0644 resources/niri{-shutdown.target,.service} -t $out/share/systemd/user
+   '';
  
++  env = {
++    # Force linking with libEGL and libwayland-client
++    # so they can be discovered by `dlopen()`
++    RUSTFLAGS = toString (
++      map (arg: "-C link-arg=" + arg) [
++        "-Wl,--push-state,--no-as-needed"
++        "-lEGL"
++        "-lwayland-client"
++        "-Wl,--pop-state"
++      ]
++    );
++  };
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = with lib; {

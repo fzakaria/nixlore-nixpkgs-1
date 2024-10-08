@@ -1,12 +1,12 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/37] azure-cli-extensions.azurelargeinstance: 1.0.0b3 -> 1.0.0b4
-Date: Tue, 08 Oct 2024 06:54:39 +0000
-Message-ID: <347241.patch.381ac8f5f3e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/37] azure-cli-extensions.bastion: 1.1.0 -> 1.3.0
+Date: Tue, 08 Oct 2024 06:54:40 +0000
+Message-ID: <347241.patch.49a25fb766d6@nixpkgs.nixlore.dev>
 In-Reply-To: <347241@nixpkgs.nixlore.dev>
 References: <347241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347241/commits/381ac8f5f3e21f22e07ac6aaf430548724c868a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347241/commits/49a25fb766d60b24b0cd7a1855f7fb4593d6b337
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,18 +18,18 @@ Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.nix b/pkgs/by-name/az/azure-cli/extensions-generated.nix
-index 45adc874ed38..822b0245bd90 100644
+index 822b0245bd90..2264225f8704 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.nix
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.nix
-@@ -150,9 +150,9 @@
+@@ -171,9 +171,9 @@
    };
-   azurelargeinstance = mkAzExtension rec {
-     pname = "azurelargeinstance";
--    version = "1.0.0b3";
-+    version = "1.0.0b4";
-     url = "https://azcliprod.blob.core.windows.net/cli-extensions/azurelargeinstance-${version}-py3-none-any.whl";
--    sha256 = "093a2fa900e3df53f8bf15b335156058333efe0eff9584a11db4bac0bccc7b1d";
-+    sha256 = "6fee478bd919922a0532573fdea3b5422925d374ba6649ea015d4d33941e819a";
-     description = "Microsoft Azure Command-Line Tools Azurelargeinstance Extension";
+   bastion = mkAzExtension rec {
+     pname = "bastion";
+-    version = "1.1.0";
++    version = "1.3.0";
+     url = "https://azcliprod.blob.core.windows.net/cli-extensions/bastion-${version}-py3-none-any.whl";
+-    sha256 = "d90bc404d2f9d22435a2bd34bd1fd6094d71d6f1719763c72ee6e4835ec8a99d";
++    sha256 = "151ab25d4dcde10b46c4693cefdaf1d0d5841e15cfe3ec64c089aaaf55e6c8c0";
+     description = "Microsoft Azure Command-Line Tools Bastion Extension";
    };
-   azurestackhci = mkAzExtension rec {
+   billing-benefits = mkAzExtension rec {

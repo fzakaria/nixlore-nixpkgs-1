@@ -1,19 +1,29 @@
-From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No hardware acceleration in photoprism
-Date: Tue, 08 Oct 2024 16:31:03 +0000
-Message-ID: <347056.c2400334208@nixpkgs.nixlore.dev>
-In-Reply-To: <347056@nixpkgs.nixlore.dev>
-References: <347056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] niri: refactor & cleanup
+Date: Tue, 08 Oct 2024 16:33:41 +0000
+Message-ID: <347232.rc1792189807@nixpkgs.nixlore.dev>
+In-Reply-To: <347232.rc1792109570@nixpkgs.nixlore.dev>
+References: <347232@nixpkgs.nixlore.dev> <347232.rc1792109570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347056#issuecomment-2400334208
-X-GitHub-Login: Chaostheorie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347232#discussion_r1792189807
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It may be a bit difficult to achieve this statically, because some cards offer multiple video adapters on their own and/or one can have multiple dedicated video adapters (iGPU + dedicated GPU) available. This would make `DeviceAllow` a bit difficult to use unless we let users specify it for their own setup.
+> diff --git a/pkgs/by-name/ni/niri/package.nix b/pkgs/by-name/ni/niri/package.nix
+> @@ -38,56 +47,76 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> +  postInstall =
+> +    ''
+> +      install -Dm0644 resources/niri.desktop -t $out/share/wayland-sessions
+> +    ''
+> +    + lib.optionalString withSystemd ''
+> +      install -Dm0755 resources/niri-session -t $out/bin
+> +      install -Dm0644 resources/niri{-shutdown.target,.service} -t $out/share/systemd/user
+> +      install -Dm0644 resources/niri-portals.conf -t $out/share/xdg-desktop-portal
 
- For VAAPI and friends, it may be better to instead grant access to `/dev/dri`.
- 
- Note: there is a thread for a similar issue in the [Arch forums](https://bbs.archlinux.org/viewtopic.php?id=236714). They can get away with passing through `char-drm` however, at least on my NixOS systems this device node doesn't appear to be present.
+> Is xdg-desktop-portal inherently tied to systemd?
+
+There is a close tie, but AFAIK it *might* be able to run with just dbus -- so it'd probably be better gated by `withDbus`

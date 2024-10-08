@@ -1,15 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnetCorePackages.dotnet_{8,9}: ensure build can find the Swift overlay
-Date: Tue, 08 Oct 2024 12:22:50 +0000
-Message-ID: <346968.c2399697047@nixpkgs.nixlore.dev>
-In-Reply-To: <346968@nixpkgs.nixlore.dev>
-References: <346968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.opentelemetry-instrumentation-requests: init at 0.47b0
+Date: Tue, 08 Oct 2024 12:23:02 +0000
+Message-ID: <347049.c2399697429@nixpkgs.nixlore.dev>
+In-Reply-To: <347049@nixpkgs.nixlore.dev>
+References: <347049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346968#issuecomment-2399697047
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347049#issuecomment-2399697429
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That’s not good. The linker is crashing building libiconv. Does it happen every time? What architecture?
+@ofborg build python312Packages.opentelemetry-instrumentation-requests

@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptsetup: 2.7.4 -> 2.7.5
-Date: Mon, 07 Oct 2024 21:14:18 +0000
-Message-ID: <340466.c2397909219@nixpkgs.nixlore.dev>
-In-Reply-To: <340466@nixpkgs.nixlore.dev>
-References: <340466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texinfo7: 7.1 -> 7.1.1
+Date: Tue, 08 Oct 2024 07:07:12 +0000
+Message-ID: <340523.r2353584860@nixpkgs.nixlore.dev>
+In-Reply-To: <340523@nixpkgs.nixlore.dev>
+References: <340523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340466#issuecomment-2397909219
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340523#pullrequestreview-2353584860
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4656
+I successfully built `hello` on `aarch64-darwin`. I think the previous build issues are not related to this PR.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

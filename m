@@ -1,17 +1,24 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnetCorePackages.dotnet_{8,9}: ensure build can find the Swift overlay
-Date: Tue, 08 Oct 2024 01:06:32 +0000
-Message-ID: <346968.c2398368091@nixpkgs.nixlore.dev>
-In-Reply-To: <346968@nixpkgs.nixlore.dev>
-References: <346968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chrpath: 0.16 -> 0.17
+Date: Tue, 08 Oct 2024 01:18:08 +0000
+Message-ID: <346921.rc1791056745@nixpkgs.nixlore.dev>
+In-Reply-To: <346921.rc1790217283@nixpkgs.nixlore.dev>
+References: <346921@nixpkgs.nixlore.dev> <346921.rc1790217283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346968#issuecomment-2398368091
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346921#discussion_r1791056745
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, the targets file fix looks like it might also apply to the binary SDKs.
+> diff --git a/pkgs/development/tools/misc/chrpath/default.nix b/pkgs/development/tools/misc/chrpath/default.nix
+> @@ -17,7 +21,7 @@ stdenv.mkDerivation rec {
+>        binary. The rpath, or runpath if it is present, is where the runtime
+>        linker should look for the libraries needed for a program.
+>      '';
+> -    homepage = "https://tracker.debian.org/pkg/chrpath";
+> +    homepage = "https://codeberg.org/pere/chrpath";
+>      license = licenses.gpl2;
 
-I’m not sure whether it’s needed, but it probably doesn’t hurt to apply it. Is there a good candidate package I can test?
+I usually check what other distributions do when uncertain about it: https://packages.fedoraproject.org/pkgs/chrpath/chrpath/

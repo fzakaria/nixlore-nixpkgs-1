@@ -1,45 +1,45 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hamster: fix install
-Date: Tue, 08 Oct 2024 19:03:38 +0000
-Message-ID: <347326.patch.76ec73eaf95c@nixpkgs.nixlore.dev>
-In-Reply-To: <347326@nixpkgs.nixlore.dev>
-References: <347326@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] osc-cli: unpin defusedxml
+Date: Tue, 08 Oct 2024 19:06:14 +0000
+Message-ID: <347327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347326/commits/76ec73eaf95cedcd5adad70447fb0fdeb5e383c2
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347327
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Tell the build system where it can install Python files, with the
-  PYTHONDIR environment variable. Without this it tries to install to
-  the existing python3 store path, which fails:
+## Things done
 
-    waflib.Errors.WafError: Could not create the directory /nix/store/HASH-python3-VERSION/lib/pythonX.Y/site-packages/hamster
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-* Add setuptools as runtime dependency to prevent this fatal runtime
-  error since Python 3.12:
-
-    ModuleNotFoundError: No module named 'distutils'
 ---
- pkgs/applications/misc/hamster/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/applications/misc/hamster/default.nix b/pkgs/applications/misc/hamster/default.nix
-index bdab5d71e9ef..e6e9fbea7722 100644
---- a/pkgs/applications/misc/hamster/default.nix
-+++ b/pkgs/applications/misc/hamster/default.nix
-@@ -35,9 +35,12 @@ python3Packages.buildPythonApplication rec {
-     pygobject3
-     pycairo
-     pyxdg
-+    setuptools
-     dbus-python
-   ];
- 
-+  PYTHONDIR = "${placeholder "out"}/${python3Packages.python.sitePackages}";
-+
-   dontWrapGApps = true;
- 
-   # Arguments to be passed to `makeWrapper`, only used by buildPython*
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347327
+base-commit: 782c8b0451119555e47038daccf7621c5dd67950

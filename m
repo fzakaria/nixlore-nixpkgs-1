@@ -1,15 +1,29 @@
-From: "Saiv46" <Saiv46@users.noreply.github.com>
+From: "Zh40Le1ZOOB" <Zh40Le1ZOOB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-desktop 1.11.79 -> 1.11.80
-Date: Tue, 08 Oct 2024 18:41:09 +0000
-Message-ID: <347322.closed.1728412869@nixpkgs.nixlore.dev>
-In-Reply-To: <347322@nixpkgs.nixlore.dev>
-References: <347322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zen-browser: init at 1.0.1-a.22
+Date: Tue, 08 Oct 2024 18:46:00 +0000
+Message-ID: <347222.rc1792352495@nixpkgs.nixlore.dev>
+In-Reply-To: <347222.rc1792264482@nixpkgs.nixlore.dev>
+References: <347222@nixpkgs.nixlore.dev> <347222.rc1792264482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347322
-X-GitHub-Login: Saiv46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#discussion_r1792352495
+X-GitHub-Login: Zh40Le1ZOOB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/ze/zen-browser-unwrapped/package.nix b/pkgs/by-name/ze/zen-browser-unwrapped/package.nix
+> @@ -0,0 +1,396 @@
+> [...]
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "zen-browser";
+> +    repo = "desktop";
+> +    rev = version;
+> +    leaveDotGit = true;
+> +    fetchSubmodules = true;
+> +    hash = "sha256-PMafouipLdd7fYVPUEoZsJxH+XJLt+BhsLW0aQL394Y=";
+
+> Should `leaveDotGit = true;` be enabled?
+
+Absolutely sure. Surfer requires a git repo to run `ci` command.

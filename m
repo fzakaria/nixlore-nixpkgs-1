@@ -1,17 +1,29 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "matthewpi" <matthewpi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] srcOnly: Fix bug introduced by rewrite
-Date: Tue, 08 Oct 2024 18:13:20 +0000
-Message-ID: <347316.c2400518238@nixpkgs.nixlore.dev>
-In-Reply-To: <347316@nixpkgs.nixlore.dev>
-References: <347316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zen-browser: init at 1.0.1-a.22
+Date: Tue, 08 Oct 2024 18:20:58 +0000
+Message-ID: <347222.rc1792319280@nixpkgs.nixlore.dev>
+In-Reply-To: <347222.rc1792264482@nixpkgs.nixlore.dev>
+References: <347222@nixpkgs.nixlore.dev> <347222.rc1792264482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347316#issuecomment-2400518238
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#discussion_r1792319280
+X-GitHub-Login: matthewpi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> While the diff is small, this may not be as trivial as it seems.
+> diff --git a/pkgs/by-name/ze/zen-browser-unwrapped/package.nix b/pkgs/by-name/ze/zen-browser-unwrapped/package.nix
+> @@ -0,0 +1,396 @@
+> [...]
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "zen-browser";
+> +    repo = "desktop";
+> +    rev = version;
+> +    leaveDotGit = true;
+> +    fetchSubmodules = true;
+> +    hash = "sha256-PMafouipLdd7fYVPUEoZsJxH+XJLt+BhsLW0aQL394Y=";
 
-It re-introduces something that was accidentally removed in a recent commit (https://github.com/NixOS/nixpkgs/pull/345198/commits/0b77f4ad4f3e5b3ed90cd95fc62d88c95910b414, which was intended to be a formatting-only change, and accidentally dropped `outputs = [ "out" ]`). It really is as trivial as it seems.
+Not sure, haven't tested without it.
+
+I have noticed that the main `src` hash seems to have issues with reproducibility.

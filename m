@@ -1,19 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-cli: install completions for all shells
-Date: Tue, 08 Oct 2024 06:17:53 +0000
-Message-ID: <346715.r2353497231@nixpkgs.nixlore.dev>
-In-Reply-To: <346715@nixpkgs.nixlore.dev>
-References: <346715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] hyprland: 0.43.0 -> 0.44.0, hyprpicker: 0.3.0 -> 0.4.1
+Date: Tue, 08 Oct 2024 06:20:48 +0000
+Message-ID: <346906.c2398948579@nixpkgs.nixlore.dev>
+In-Reply-To: <346906@nixpkgs.nixlore.dev>
+References: <346906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346715#pullrequestreview-2353497231
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346906#issuecomment-2398948579
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Changes looks good, if @SFrijters can confirm that cross-builds works we can merge this.
-
-Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
+Could you separate out the reformat part into a separate commit? It's impossible to tell what's going on otherwise.

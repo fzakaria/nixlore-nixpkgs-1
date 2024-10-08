@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mastodon: 4.2.13 -> 4.3.0
-Date: Tue, 08 Oct 2024 22:34:57 +0000
-Message-ID: <337545.rc1792582588@nixpkgs.nixlore.dev>
+Date: Tue, 08 Oct 2024 22:35:07 +0000
+Message-ID: <337545.rc1792582675@nixpkgs.nixlore.dev>
 In-Reply-To: <337545.patch.36a83a3bf1d5@nixpkgs.nixlore.dev>
 References: <337545@nixpkgs.nixlore.dev> <337545.patch.36a83a3bf1d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337545#discussion_r1792582588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337545#discussion_r1792582675
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,8 +15,8 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
 > @@ -324,12 +330,57 @@ in {
 > [...]
-> 
-> +      activeRecordEncryptionDeterministicKeyFile = lib.mkOption {
+> +
+> +      activeRecordEncryptionKeyDerivationSaltFile = lib.mkOption {
 > +        description = ''
 > +          This key must be set to enable the Active Record Encryption feature within
 > +          Rails that Mastodon uses to encrypt and decrypt some database attributes.

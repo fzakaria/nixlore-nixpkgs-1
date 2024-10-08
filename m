@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] katawa-shoujo: Fetch from archive.org
-Date: Tue, 08 Oct 2024 10:42:11 +0000
-Message-ID: <345932.c2399495030@nixpkgs.nixlore.dev>
-In-Reply-To: <345932@nixpkgs.nixlore.dev>
-References: <345932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] xdg-desktop-portal-gtk: Enable all default portals unconditionally
+Date: Tue, 08 Oct 2024 13:35:24 +0000
+Message-ID: <345979.c2399869390@nixpkgs.nixlore.dev>
+In-Reply-To: <345979@nixpkgs.nixlore.dev>
+References: <345979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345932#issuecomment-2399495030
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345979#issuecomment-2399869390
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #347271
+It's a shame that most DEs now draw in a whole bag of gnome dependencies including the entire settings daemon.
+
+Are the gnome specific things of any use on other distro? I doubt it and they increase closure size dramatically.

@@ -1,13 +1,13 @@
-From: "matthewpi" <matthewpi@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zen-browser: init at 1.0.1-a.22
-Date: Tue, 08 Oct 2024 18:20:58 +0000
-Message-ID: <347222.rc1792319280@nixpkgs.nixlore.dev>
+Date: Tue, 08 Oct 2024 18:21:50 +0000
+Message-ID: <347222.rc1792320238@nixpkgs.nixlore.dev>
 In-Reply-To: <347222.rc1792264482@nixpkgs.nixlore.dev>
 References: <347222@nixpkgs.nixlore.dev> <347222.rc1792264482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#discussion_r1792319280
-X-GitHub-Login: matthewpi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#discussion_r1792320238
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    fetchSubmodules = true;
 > +    hash = "sha256-PMafouipLdd7fYVPUEoZsJxH+XJLt+BhsLW0aQL394Y=";
 
-Not sure, haven't tested without it.
-
-I have noticed that the main `src` hash seems to have issues with reproducibility.
+I would disable/remove `leaveDotGit`, this may be included in the calculated hash, impeding reproducibility.

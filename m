@@ -1,47 +1,101 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] qt{5,6}: update for the new Darwin SDK
-Date: Tue, 08 Oct 2024 02:54:10 +0000
-Message-ID: <347216@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] qt5.qtbase: build with the 14.4 SDK
+Date: Tue, 08 Oct 2024 02:54:11 +0000
+Message-ID: <347216.patch.578b04cd1da2@nixpkgs.nixlore.dev>
+In-Reply-To: <347216@nixpkgs.nixlore.dev>
+References: <347216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347216/commits/578b04cd1da289b03feb9d3cd7f2b87baf53759b
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Qt 5.15 needs to know the exact location of the OpenGL framework, so it needs updated for the new SDK pattern. I also updated Qt 6. Both are examples of how the new Darwin SDK can simplify derivations and improve support (e.g., Qt WebEngine builds again on Darwin).
+Per upstream’s supported Darwin versions, built with the 14.4 SDK
+(corresponding to Xcode 15) and a 10.14 deployment target. To ensure
+that users of Qt have a compatible SDK and deployment target, propagate
+the 10.14 SDK and a 10.14 minimum version. Users that need a newer
+version can opt into using it by adding the SDK package to their build
+inputs. aarch64-darwin uses 11.0 and 11.3 because those are the oldest
+supported SDK and deployment target on that platform.
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Note: upstream actually supports 10.13, but 10.14 was chosen as the
+minimum and SDK because it ensures that automatic dark mode switching
+works for x86_64-darwin users.
 ---
+ .../libraries/qt-5/modules/qtbase.nix         | 33 ++++++++++---------
+ 1 file changed, 18 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347216
-base-commit: 72b50cc3dd36d532af76437b25c527d2ba0d2af7
+diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
+index 7aef466b7937..0dadaeeaf916 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtbase.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtbase.nix
+@@ -4,8 +4,7 @@
+ , coreutils, bison, flex, gdb, gperf, lndir, perl, pkg-config, python3
+ , which
+   # darwin support
+-, libiconv, libobjc, xcbuild, AGL, AppKit, ApplicationServices, AVFoundation, Carbon, Cocoa, CoreAudio, CoreBluetooth
+-, CoreLocation, CoreServices, DiskArbitration, Foundation, OpenGL, MetalKit, IOKit
++, darwinMinVersionHook, apple-sdk, apple-sdk_10_14, apple-sdk_14, xcbuild
+ 
+ , dbus, fontconfig, freetype, glib, harfbuzz, icu, libdrm, libX11, libXcomposite
+ , libXcursor, libXext, libXi, libXrender, libinput, libjpeg, libpng , libxcb
+@@ -38,6 +37,13 @@ let
+     if isLinux
+     then "linux-generic-g++"
+     else throw "Please add a qtPlatformCross entry for ${plat.config}";
++
++  # Per https://doc.qt.io/qt-5/macos.html#supported-versions: deployment target = 10.13, build SDK = 14.x.
++  # Note that Qt propagates the 10.14 SDK instead of the 10.13 SDK to make sure that applications linked to Qt
++  # support automatic dark mode on x86_64-darwin (see: https://developer.apple.com/documentation/appkit/nsappearancecustomization/choosing_a_specific_appearance_for_your_macos_app).
++  propagatedAppleSDK = if lib.versionOlder (lib.getVersion apple-sdk) "10.14" then apple-sdk_10_14 else apple-sdk;
++  propagatedMinVersionHook = darwinMinVersionHook "10.13";
++  buildAppleSDK = apple-sdk_14;
+ in
+ 
+ stdenv.mkDerivation (finalAttrs: ({
+@@ -56,10 +62,8 @@ stdenv.mkDerivation (finalAttrs: ({
+     pcre2
+   ] ++ (
+     if stdenv.hostPlatform.isDarwin then [
+-      # TODO: move to buildInputs, this should not be propagated.
+-      AGL AppKit ApplicationServices AVFoundation Carbon Cocoa CoreAudio CoreBluetooth
+-      CoreLocation CoreServices DiskArbitration Foundation OpenGL
+-      libobjc libiconv MetalKit IOKit
++      propagatedAppleSDK
++      propagatedMinVersionHook
+     ] else [
+       dbus glib udev
+ 
+@@ -80,6 +84,7 @@ stdenv.mkDerivation (finalAttrs: ({
+       [ libinput ]
+       ++ lib.optional withGtk3 gtk3
+     )
++    ++ lib.optional stdenv.isDarwin buildAppleSDK
+     ++ lib.optional developerBuild gdb
+     ++ lib.optional (cups != null) cups
+     ++ lib.optional (mysqlSupport) libmysqlclient
+@@ -141,15 +146,13 @@ stdenv.mkDerivation (finalAttrs: ({
+     patchShebangs ./bin
+   '' + (
+     if stdenv.hostPlatform.isDarwin then ''
+-        sed -i \
+-            -e 's|/usr/bin/xcode-select|xcode-select|' \
+-            -e 's|/usr/bin/xcrun|xcrun|' \
+-            -e 's|/usr/bin/xcodebuild|xcodebuild|' \
+-            -e 's|QMAKE_CONF_COMPILER=`getXQMakeConf QMAKE_CXX`|QMAKE_CXX="clang++"\nQMAKE_CONF_COMPILER="clang++"|' \
+-            ./configure
+-            substituteInPlace ./mkspecs/common/mac.conf \
+-                --replace "/System/Library/Frameworks/OpenGL.framework/" "${OpenGL}/Library/Frameworks/OpenGL.framework/" \
+-                --replace "/System/Library/Frameworks/AGL.framework/" "${AGL}/Library/Frameworks/AGL.framework/"
++      substituteInPlace configure \
++        --replace-fail '/usr/bin/xcode-select' '${lib.getBin xcbuild}/bin/xcode-select' \
++        --replace-fail '/usr/bin/xcrun' '${lib.getBin xcbuild}/bin/xcrun' \
++        --replace-fail '/System/Library/Frameworks/Cocoa.framework' "$SDKROOT/System/Library/Frameworks/Cocoa.framework"
++      substituteInPlace ./mkspecs/common/mac.conf \
++        --replace-fail "/System/Library/Frameworks/OpenGL.framework/" "$SDKROOT/System/Library/Frameworks/OpenGL.framework/" \
++        --replace-fail "/System/Library/Frameworks/AGL.framework/" "$SDKROOT/System/Library/Frameworks/AGL.framework/"
+     '' else lib.optionalString libGLSupported ''
+       sed -i mkspecs/common/linux.conf \
+           -e "/^QMAKE_INCDIR_OPENGL/ s|$|${lib.getDev libGL}/include|" \

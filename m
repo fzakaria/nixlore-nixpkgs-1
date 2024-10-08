@@ -1,57 +1,111 @@
-From: "itepastra" <itepastra@users.noreply.github.com>
+From: "Noa Aarts" <noa@voorwaarts.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] kitsas: 4.0.5 -> 5.7
-Date: Tue, 08 Oct 2024 16:19:53 +0000
-Message-ID: <347308@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] kitsas: 4.0.5 -> 5.7
+Date: Tue, 08 Oct 2024 16:19:54 +0000
+Message-ID: <347308.patch.5b78ac752259@nixpkgs.nixlore.dev>
+In-Reply-To: <347308@nixpkgs.nixlore.dev>
+References: <347308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347308/commits/5b78ac752259a38640c9d94dff9a325fda2565b9
 X-GitHub-Login: itepastra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated kitsas to version 5.7,
-also updated it to use qt6 instead of qt5 due to a function needed from qt6's qtpdf module
-removed a replace since it didn't exist in the source anymore
-
-fixes: #346448
-
-I tested running the build result and it started correctly.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-I've opened kitsas from the command line.
-It looked similar to what it looked like before the changes.
-I don't understand Swedish or Finnish, so I cannot navigate deeply into the program.
-
 ---
+ pkgs/applications/office/kitsas/default.nix | 53 +++++++++++++--------
+ pkgs/top-level/all-packages.nix             |  2 +-
+ 2 files changed, 35 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347308
-base-commit: df97754cecc9e31f59259cd042a869adf3e359ec
+diff --git a/pkgs/applications/office/kitsas/default.nix b/pkgs/applications/office/kitsas/default.nix
+index 9821cdd2f2f8..8c2def9fda0e 100644
+--- a/pkgs/applications/office/kitsas/default.nix
++++ b/pkgs/applications/office/kitsas/default.nix
+@@ -1,24 +1,37 @@
+-{ lib, stdenv, fetchFromGitHub, qmake, qtsvg, poppler, libzip, pkg-config, wrapQtAppsHook }:
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  qt6,
++  poppler,
++  libzip,
++  pkg-config,
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "kitsas";
+-  version = "4.0.5";
++  version = "5.7";
+ 
+   src = fetchFromGitHub {
+     owner = "artoh";
+     repo = "kitupiikki";
+     rev = "v${version}";
+-    hash = "sha256-ODl1yrtrCVhuBWbA1AvHl22d+JSdySG/Gi2hlpVW3jg=";
++    hash = "sha256-1TZFw1Q9+FsGHwitErDhwyA941rtb+h9OgJLFLyhV7k=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace kitsas/kitsas.pro \
+-      --replace "LIBS += -L/usr/local/opt/poppler-qt5/lib -lpoppler-qt6" "LIBS += -lpoppler-qt5"
+-  '';
+-
+-  nativeBuildInputs = [ pkg-config qmake wrapQtAppsHook ];
++  nativeBuildInputs = [
++    pkg-config
++    qt6.qmake
++    qt6.wrapQtAppsHook
++  ];
+ 
+-  buildInputs = [ qtsvg poppler libzip ];
++  buildInputs = [
++    libzip
++    poppler
++    qt6.qt5compat
++    qt6.qtsvg
++    qt6.qtwebengine
++  ];
+ 
+   # We use a separate build-dir as otherwise ld seems to get confused between
+   # directory and executable name on buildPhase.
+@@ -28,15 +41,17 @@ stdenv.mkDerivation rec {
+ 
+   qmakeFlags = [ "../kitsas/kitsas.pro" ];
+ 
+-  installPhase = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    mkdir -p $out/Applications
+-    mv kitsas.app $out/Applications
+-  '' + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+-    install -Dm755 kitsas -t $out/bin
+-    install -Dm644 ../kitsas.svg -t $out/share/icons/hicolor/scalable/apps
+-    install -Dm644 ../kitsas.png -t $out/share/icons/hicolor/256x256/apps
+-    install -Dm644 ../kitsas.desktop -t $out/share/applications
+-  '';
++  installPhase =
++    lib.optionalString stdenv.hostPlatform.isDarwin ''
++      mkdir -p $out/Applications
++      mv kitsas.app $out/Applications
++    ''
++    + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
++      install -Dm755 kitsas -t $out/bin
++      install -Dm644 ../kitsas.svg -t $out/share/icons/hicolor/scalable/apps
++      install -Dm644 ../kitsas.png -t $out/share/icons/hicolor/256x256/apps
++      install -Dm644 ../kitsas.desktop -t $out/share/applications
++    '';
+ 
+   meta = with lib; {
+     homepage = "https://github.com/artoh/kitupiikki";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 93f3939af957..bcd0ba6a1d34 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30233,7 +30233,7 @@ with pkgs;
+ 
+   kile = callPackage ../applications/editors/kile { };
+ 
+-  kitsas = libsForQt5.callPackage ../applications/office/kitsas { };
++  kitsas = callPackage ../applications/office/kitsas { };
+ 
+   kiwix = libsForQt5.callPackage ../applications/misc/kiwix { };
+ 

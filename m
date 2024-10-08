@@ -1,45 +1,189 @@
-From: "BenediktBroich" <BenediktBroich@users.noreply.github.com>
+From: "Benedikt Broich" <b.broich@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] treewide: move packages maintained by benediktbroich to by-name
-Date: Tue, 08 Oct 2024 10:11:02 +0000
-Message-ID: <347265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] twitch-cli: move to by-name
+Date: Tue, 08 Oct 2024 10:11:03 +0000
+Message-ID: <347265.patch.38e707918b5b@nixpkgs.nixlore.dev>
+In-Reply-To: <347265@nixpkgs.nixlore.dev>
+References: <347265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347265/commits/38e707918b5bf02d3dfd188bd8785268799cac1b
 X-GitHub-Login: BenediktBroich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tw/twitch-cli/application-name.patch      | 13 +++++
+ pkgs/by-name/tw/twitch-cli/package.nix        | 50 +++++++++++++++++++
+ .../tools/twitch-cli/application-name.patch   | 13 -----
+ pkgs/development/tools/twitch-cli/default.nix | 50 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 5 files changed, 63 insertions(+), 65 deletions(-)
+ create mode 100644 pkgs/by-name/tw/twitch-cli/application-name.patch
+ create mode 100644 pkgs/by-name/tw/twitch-cli/package.nix
+ delete mode 100644 pkgs/development/tools/twitch-cli/application-name.patch
+ delete mode 100644 pkgs/development/tools/twitch-cli/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347265
-base-commit: 146e83d76bd8378bf56c0db8f9a19573e6e74c5d
+diff --git a/pkgs/by-name/tw/twitch-cli/application-name.patch b/pkgs/by-name/tw/twitch-cli/application-name.patch
+new file mode 100644
+index 000000000000..0d80e7252c88
+--- /dev/null
++++ b/pkgs/by-name/tw/twitch-cli/application-name.patch
+@@ -0,0 +1,13 @@
++diff --git a/cmd/root.go b/cmd/root.go
++index 3d85c19..cbbe40c 100644
++--- a/cmd/root.go
+++++ b/cmd/root.go
++@@ -16,7 +16,7 @@ import (
++ var cfgFile string
++ 
++ var rootCmd = &cobra.Command{
++-	Use:   "twitch",
+++	Use:   "twitch-cli",
++ 	Short: "A simple CLI tool for the New Twitch API and Webhook products.",
++ }
++ 
+diff --git a/pkgs/by-name/tw/twitch-cli/package.nix b/pkgs/by-name/tw/twitch-cli/package.nix
+new file mode 100644
+index 000000000000..c8dbc9b42d14
+--- /dev/null
++++ b/pkgs/by-name/tw/twitch-cli/package.nix
+@@ -0,0 +1,50 @@
++{ buildGoModule
++, fetchFromGitHub
++, lib
++, testers
++, twitch-cli
++}:
++
++buildGoModule rec {
++  pname = "twitch-cli";
++  version = "1.1.24";
++
++  src = fetchFromGitHub {
++    owner = "twitchdev";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-kRyJl2SxppVGCO/6wrsb8cO+wpBT1nBsyI/JsPRYzMc=";
++  };
++
++  patches = [
++    ./application-name.patch
++  ];
++
++  vendorHash = "sha256-Z5bWS4oqjkEfOsvBzupKKnF6rJPU0TLVdwxDkIKcBQY=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=main.buildVersion=${version}"
++  ];
++
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
++
++  __darwinAllowLocalNetworking = true;
++
++  passthru.tests.version = testers.testVersion {
++    package = twitch-cli;
++    command = "HOME=$(mktemp -d) ${pname} version";
++    version = "${pname}/${version}";
++  };
++
++  meta = with lib; {
++    description = "Official Twitch CLI to make developing on Twitch easier";
++    mainProgram = "twitch-cli";
++    homepage = "https://github.com/twitchdev/twitch-cli";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ benediktbroich ];
++  };
++}
+diff --git a/pkgs/development/tools/twitch-cli/application-name.patch b/pkgs/development/tools/twitch-cli/application-name.patch
+deleted file mode 100644
+index 0d80e7252c88..000000000000
+--- a/pkgs/development/tools/twitch-cli/application-name.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/cmd/root.go b/cmd/root.go
+-index 3d85c19..cbbe40c 100644
+---- a/cmd/root.go
+-+++ b/cmd/root.go
+-@@ -16,7 +16,7 @@ import (
+- var cfgFile string
+- 
+- var rootCmd = &cobra.Command{
+--	Use:   "twitch",
+-+	Use:   "twitch-cli",
+- 	Short: "A simple CLI tool for the New Twitch API and Webhook products.",
+- }
+- 
+diff --git a/pkgs/development/tools/twitch-cli/default.nix b/pkgs/development/tools/twitch-cli/default.nix
+deleted file mode 100644
+index c8dbc9b42d14..000000000000
+--- a/pkgs/development/tools/twitch-cli/default.nix
++++ /dev/null
+@@ -1,50 +0,0 @@
+-{ buildGoModule
+-, fetchFromGitHub
+-, lib
+-, testers
+-, twitch-cli
+-}:
+-
+-buildGoModule rec {
+-  pname = "twitch-cli";
+-  version = "1.1.24";
+-
+-  src = fetchFromGitHub {
+-    owner = "twitchdev";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-kRyJl2SxppVGCO/6wrsb8cO+wpBT1nBsyI/JsPRYzMc=";
+-  };
+-
+-  patches = [
+-    ./application-name.patch
+-  ];
+-
+-  vendorHash = "sha256-Z5bWS4oqjkEfOsvBzupKKnF6rJPU0TLVdwxDkIKcBQY=";
+-
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X=main.buildVersion=${version}"
+-  ];
+-
+-  preCheck = ''
+-    export HOME=$(mktemp -d)
+-  '';
+-
+-  __darwinAllowLocalNetworking = true;
+-
+-  passthru.tests.version = testers.testVersion {
+-    package = twitch-cli;
+-    command = "HOME=$(mktemp -d) ${pname} version";
+-    version = "${pname}/${version}";
+-  };
+-
+-  meta = with lib; {
+-    description = "Official Twitch CLI to make developing on Twitch easier";
+-    mainProgram = "twitch-cli";
+-    homepage = "https://github.com/twitchdev/twitch-cli";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ benediktbroich ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 787f20384e3c..30f69d6fbd2f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -38136,8 +38136,6 @@ with pkgs;
+ 
+   tvbrowser = callPackage ../applications/misc/tvbrowser { };
+ 
+-  twitch-cli = callPackage ../development/tools/twitch-cli { };
+-
+   uacme = callPackage ../tools/admin/uacme { };
+ 
+   ufiformat = callPackage ../tools/system/ufiformat { };

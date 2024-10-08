@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ceph: 18.2.4 -> 19.2.0
-Date: Tue, 08 Oct 2024 03:29:53 +0000
-Message-ID: <344993.c2398706201@nixpkgs.nixlore.dev>
-In-Reply-To: <344993@nixpkgs.nixlore.dev>
-References: <344993@nixpkgs.nixlore.dev>
+Subject: Re: Package request: wgpu
+Date: Tue, 08 Oct 2024 03:40:27 +0000
+Message-ID: <344689.c2398729072@nixpkgs.nixlore.dev>
+In-Reply-To: <344689@nixpkgs.nixlore.dev>
+References: <344689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344993#issuecomment-2398706201
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344689#issuecomment-2398729072
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@benaryorg Thank you very much, great find!
+Reopening per https://github.com/NixOS/nixpkgs/pull/345248#issuecomment-2398728743.

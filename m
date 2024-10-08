@@ -1,13 +1,13 @@
-From: "Gabriella439" <Gabriella439@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] darwin.linux-builder: Disable evaluation
-Date: Mon, 07 Oct 2024 23:48:59 +0000
-Message-ID: <268574.rc1791011308@nixpkgs.nixlore.dev>
+Date: Tue, 08 Oct 2024 01:43:47 +0000
+Message-ID: <268574.rc1791070036@nixpkgs.nixlore.dev>
 In-Reply-To: <268574.rc1788966194@nixpkgs.nixlore.dev>
 References: <268574@nixpkgs.nixlore.dev> <268574.rc1788966194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268574#discussion_r1791011308
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268574#discussion_r1791070036
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      rm --force $out/bin/{nix-instantiate,nix-build,nix-shell,nix-prefetch*,nix}
 > +    '';
 
-Even the clearing is automated, too (we set `min-free` and `max-free`), but it might still be worth restoring the `nix` command-line tools for debugging purposes
+I was referring to bootstrapping my own Linux builder locally, but I realize now that if you just comment out any custom configuration (if you're using nix-darwin) and use a cached Linux builder from Nixpkgs that should work fine
+
+I've made a PR here: https://github.com/NixOS/nixpkgs/pull/347205

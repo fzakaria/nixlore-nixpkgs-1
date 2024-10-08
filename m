@@ -1,12 +1,12 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/37] azure-cli-extensions.internet-analyzer: 0.1.0rc6 -> 1.0.0b1
-Date: Tue, 08 Oct 2024 06:54:48 +0000
-Message-ID: <347241.patch.eab3e7186ecf@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/37] azure-cli-extensions.k8s-runtime: 1.0.3 -> 1.0.4
+Date: Tue, 08 Oct 2024 06:54:49 +0000
+Message-ID: <347241.patch.faa6e55232e2@nixpkgs.nixlore.dev>
 In-Reply-To: <347241@nixpkgs.nixlore.dev>
 References: <347241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347241/commits/eab3e7186ecf9d3bc35a5161deb6c13486832d34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347241/commits/faa6e55232e2bf06013072513a456a3ed820030f
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,18 +18,18 @@ Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.nix b/pkgs/by-name/az/azure-cli/extensions-generated.nix
-index 8809257f4c33..a36c6d10bd95 100644
+index a36c6d10bd95..c025160afbad 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.nix
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.nix
-@@ -584,9 +584,9 @@
+@@ -605,9 +605,9 @@
    };
-   internet-analyzer = mkAzExtension rec {
-     pname = "internet-analyzer";
--    version = "0.1.0rc6";
-+    version = "1.0.0b1";
-     url = "https://azcliprod.blob.core.windows.net/cli-extensions/internet_analyzer-${version}-py2.py3-none-any.whl";
--    sha256 = "0708d9f598d1618d138eebcf18354d97c7b3a2c90570959df077e04d419d32c3";
-+    sha256 = "4564881a7c90bacfd881c629a4182398007c886d099ea88db97e1ff10053a5c4";
-     description = "Microsoft Azure Command-Line Tools Internet Analyzer Extension";
+   k8s-runtime = mkAzExtension rec {
+     pname = "k8s-runtime";
+-    version = "1.0.3";
++    version = "1.0.4";
+     url = "https://azcliprod.blob.core.windows.net/cli-extensions/k8s_runtime-${version}-py3-none-any.whl";
+-    sha256 = "133dd153979c74d37aa25956ed8a9aa741c334929848cd67c26f268332759d40";
++    sha256 = "aee2d3008d818d78342149e6f1d2c7922abbbe43f323d51e6cd58c73b1c67b3a";
+     description = "Microsoft Azure Command-Line Tools K8sRuntime Extension";
    };
-   ip-group = mkAzExtension rec {
+   kusto = mkAzExtension rec {

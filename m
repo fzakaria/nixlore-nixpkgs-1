@@ -1,20 +1,36 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Connor Glosser" <49202382+rayhem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.05] python312Packages.biothings-client: init at 0.3.1
-Date: Tue, 08 Oct 2024 16:23:13 +0000
-Message-ID: <347311@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add rayhem
+Date: Tue, 08 Oct 2024 16:23:14 +0000
+Message-ID: <347311.patch.d025af54733a@nixpkgs.nixlore.dev>
+In-Reply-To: <347311@nixpkgs.nixlore.dev>
+References: <347311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347311/commits/d025af54733adfcddf8567b75e8169000b567161
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #344340.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit c2862ede74e9113d4ed6a922b6402fccab0f4d21)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/347311
-base-commit: 43aa0741864d25c970441c63d1899a612adee0e2
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e4addbb23e4c..d443f3aff94c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -16458,6 +16458,12 @@
+     githubId = 145816;
+     name = "David McKay";
+   };
++  rayhem = {
++    email = "glosser1@gmail.com";
++    github = "rayhem";
++    githubId = 49202382;
++    name = "Connor Glosser";
++  };
+   raylas = {
+     email = "r@raymond.sh";
+     github = "raylas";

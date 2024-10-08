@@ -1,70 +1,51 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "player131007" <player131007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libblake3: init at 1.5.4
-Date: Tue, 08 Oct 2024 13:30:08 +0000
-Message-ID: <347282.patch.8f1ac5e921ee@nixpkgs.nixlore.dev>
-In-Reply-To: <347282@nixpkgs.nixlore.dev>
-References: <347282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/network-interfaces-systemd: improve default ethernet network matching
+Date: Tue, 08 Oct 2024 13:42:26 +0000
+Message-ID: <347283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347282/commits/8f1ac5e921ee8975a2cdbcf93a8c6033e121312d
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347283
+X-GitHub-Login: player131007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libblake3/package.nix | 45 +++++++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
- create mode 100644 pkgs/by-name/li/libblake3/package.nix
+Reliably match physical ethernet interfaces by using `Kind=!*` with `Type=ether`. This will exclude veth interfaces, which have `Kind=veth`.
 
-diff --git a/pkgs/by-name/li/libblake3/package.nix b/pkgs/by-name/li/libblake3/package.nix
-new file mode 100644
-index 000000000000..bd03de8f4956
---- /dev/null
-+++ b/pkgs/by-name/li/libblake3/package.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  stdenv,
-+  cmake,
-+  fetchFromGitHub,
-+  fetchpatch,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "libblake3";
-+  version = "1.5.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "BLAKE3-team";
-+    repo = "BLAKE3";
-+    rev = "refs/tags/${finalAttrs.version}";
-+    hash = "sha256-WatbhExS0j2neYsrfbNhYxrckLiXHwQBjctuowtQW+U=";
-+  };
-+
-+  sourceRoot = finalAttrs.src.name + "/c";
-+
-+  patches = [
-+    # Fix pkg-config for absolute CMAKE_INSTALL_*DIR
-+    (fetchpatch {
-+      url = "https://github.com/BLAKE3-team/BLAKE3/commit/aa3e8ec32a389461babde3789d6ac50ee3c38662.patch";
-+      hash = "sha256-V8o85EnRoqYvatqYwdr7h2TBwSOSlKrqfJWPPkQhU+c=";
-+      stripLen = 1;
-+    })
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+  ];
-+
-+  meta = {
-+    description = "Official C implementation of BLAKE3";
-+    homepage = "https://github.com/BLAKE3-team/BLAKE3/tree/master/c";
-+    license = with lib.licenses; [
-+      asl20
-+      cc0
-+    ];
-+    maintainers = with lib.maintainers; [ fgaz ];
-+    platforms = lib.platforms.all;
-+  };
-+})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+    - [x] `nixosTests.networking.networkd.dhcpDefault`
+    - [x] `nixosTests.networking.networkd.dhcpSimple`
+    - [x] `nixosTests.networking.networkd.dhcpOneIf`
+    - [x] `nixosTests.networking.networkd.static`
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347283
+base-commit: 01bb58e3dede98f0b0c28645a97f14aca695ce56

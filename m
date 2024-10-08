@@ -1,42 +1,40 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/67] setup-envtest: 0.18.2 -> 0.19.0
-Date: Tue, 08 Oct 2024 11:20:30 +0000
-Message-ID: <347274.patch.14bddce7b04b@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/67] python312Packages.aioairzone-cloud: 0.6.5 -> 0.6.6
+Date: Tue, 08 Oct 2024 11:20:31 +0000
+Message-ID: <347274.patch.1568a8b5335b@nixpkgs.nixlore.dev>
 In-Reply-To: <347274@nixpkgs.nixlore.dev>
 References: <347274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347274/commits/14bddce7b04b8fc89258f379ce86a30ad8b09e56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347274/commits/1568a8b5335be56b4f773eafdb1b55598ed7cd43
 X-GitHub-Login: KSJ2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/se/setup-envtest/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/aioairzone-cloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/se/setup-envtest/package.nix b/pkgs/by-name/se/setup-envtest/package.nix
-index 2fe80013d8ef..a43b97b6a400 100644
---- a/pkgs/by-name/se/setup-envtest/package.nix
-+++ b/pkgs/by-name/se/setup-envtest/package.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/development/python-modules/aioairzone-cloud/default.nix b/pkgs/development/python-modules/aioairzone-cloud/default.nix
+index 06964c3c9cb9..f2e7c88af82d 100644
+--- a/pkgs/development/python-modules/aioairzone-cloud/default.nix
++++ b/pkgs/development/python-modules/aioairzone-cloud/default.nix
+@@ -9,7 +9,7 @@
  
- buildGoModule rec {
-   pname = "setup-envtest";
--  version = "0.18.2";
-+  version = "0.19.0";
+ buildPythonPackage rec {
+   pname = "aioairzone-cloud";
+-  version = "0.6.5";
++  version = "0.6.6";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "kubernetes-sigs";
-     repo = "controller-runtime";
-     rev = "v${version}";
--    hash = "sha256-fQgWwndxzBIi3zsNMYvFDXjetnaQF0NNK+qW8j4Wn/M=";
-+    hash = "sha256-9AqZMiA+OIJD+inmeUc/lq57kV7L85jk1I4ywiSKirg=";
-   } + "/tools/setup-envtest";
+   disabled = pythonOlder "3.11";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "Noltari";
+     repo = "aioairzone-cloud";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-+F1kcs3XBBRNSmiuobFIFHsZOHEFjwYq0oxkHViuWXw=";
++    hash = "sha256-a1UsRmDCieCMblH2SpNujDj98GjqDcMN6+TRAWkkV3I=";
+   };
  
--  vendorHash = "sha256-Xr5b/CRz/DMmoc4bvrEyAZcNufLIZOY5OGQ6yw4/W9k=";
-+  vendorHash = "sha256-sn3HiKTpQzjrFTOVOGFJwoNpxU+XWgkWD2EOcPilePY=";
- 
-   ldflags = [ "-s" "-w" ];
- 
+   build-system = [ setuptools ];

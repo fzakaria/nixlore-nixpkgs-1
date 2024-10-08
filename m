@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Entire ente.io stack
-Date: Tue, 01 Oct 2024 20:39:18 +0000
-Message-ID: <292641.c2387030911@nixpkgs.nixlore.dev>
-In-Reply-To: <292641@nixpkgs.nixlore.dev>
-References: <292641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dokuwiki,nixos/wordpress,nixos/invoiceplane: Remove deprecated isCoercibleToString
+Date: Tue, 08 Oct 2024 10:00:16 +0000
+Message-ID: <292801.c2399408386@nixpkgs.nixlore.dev>
+In-Reply-To: <292801@nixpkgs.nixlore.dev>
+References: <292801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292641#issuecomment-2387030911
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292801#issuecomment-2399408386
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ente-auth` is merged https://github.com/NixOS/nixpkgs/pull/339059
+@ofborg test dokuwiki wordpress

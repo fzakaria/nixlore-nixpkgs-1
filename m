@@ -1,25 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] xrootd: 5.6.6 -> 5.7.1
-Date: Tue, 08 Oct 2024 05:54:12 +0000
-Message-ID: <345954.rc1791240211@nixpkgs.nixlore.dev>
-In-Reply-To: <345954.rc1789304250@nixpkgs.nixlore.dev>
-References: <345954@nixpkgs.nixlore.dev> <345954.rc1789304250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nbdkit: init at 1.40.4
+Date: Tue, 08 Oct 2024 06:24:45 +0000
+Message-ID: <345918.rc1791267744@nixpkgs.nixlore.dev>
+In-Reply-To: <345918.patch.9d0f47a5bb8e@nixpkgs.nixlore.dev>
+References: <345918@nixpkgs.nixlore.dev> <345918.patch.9d0f47a5bb8e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345954#discussion_r1791240211
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345918#discussion_r1791267744
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2032,7 +2032,7 @@ with pkgs;
->  
->    xpaste = callPackage ../tools/text/xpaste { };
->  
-> -  xrootd = callPackage ../tools/networking/xrootd {
-> +  xrootd = callPackage ../by-name/xr/xrootd/package.nix {
->      # Workaround systemd static build breakage
->      systemd = if systemd.meta.broken then null else systemd;
+> diff --git a/pkgs/by-name/nb/nbdkit/package.nix b/pkgs/by-name/nb/nbdkit/package.nix
+> @@ -0,0 +1,97 @@
+> [...]
+> +
+> +  src = fetchurl {
+> +    url = "https://download.libguestfs.org/nbdkit/${lib.versions.majorMinor finalAttrs.version}-stable/nbdkit-${finalAttrs.version}.tar.gz";
+> +    hash = "sha256-hGoc34F7eAvHjdQHxcquNJhpwpL5CLfv2DBZKVmpcpw=";
+> +  };
+> +
+> +  prePatch = ''
+> +    # some scripts hardcore /usr/bin/env which is not available in the build env
 
-Actually, couldn't we simply have this logic within the derivation instead of putting it in `all-packages.nix` ?
+s/hardcore/hardcode/ :smile:

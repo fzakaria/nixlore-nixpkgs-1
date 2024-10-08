@@ -1,12 +1,12 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/37] azure-cli-extensions.fleet: 1.2.1 -> 1.4.0
-Date: Tue, 08 Oct 2024 06:54:46 +0000
-Message-ID: <347241.patch.b1a12ff6f425@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/37] azure-cli-extensions.import-export: 0.1.1 -> 1.0.0b1
+Date: Tue, 08 Oct 2024 06:54:47 +0000
+Message-ID: <347241.patch.104f42e2aed0@nixpkgs.nixlore.dev>
 In-Reply-To: <347241@nixpkgs.nixlore.dev>
 References: <347241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347241/commits/b1a12ff6f42523ccf2eaf63254cc7ea65f45a4ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347241/commits/104f42e2aed047c5ad590a3c59901309d774304d
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,22 +14,23 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
- pkgs/by-name/az/azure-cli/extensions-generated.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/az/azure-cli/extensions-generated.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.nix b/pkgs/by-name/az/azure-cli/extensions-generated.nix
-index 0069fa01eef1..ae442a516818 100644
+index ae442a516818..8809257f4c33 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.nix
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.nix
-@@ -451,9 +451,9 @@
+@@ -563,9 +563,9 @@
    };
-   fleet = mkAzExtension rec {
-     pname = "fleet";
--    version = "1.2.1";
-+    version = "1.4.0";
-     url = "https://azcliprod.blob.core.windows.net/cli-extensions/fleet-${version}-py3-none-any.whl";
--    sha256 = "d7e3525249c0c4e5ae0988500e36847b4363d734f7b16e7a0f9a9e54623081ae";
-+    sha256 = "1d83a9000c879ff1a9a2bff2ea23183ab61e342713dfedb662345593b1658438";
-     description = "Microsoft Azure Command-Line Tools Fleet Extension";
+   import-export = mkAzExtension rec {
+     pname = "import-export";
+-    version = "0.1.1";
+-    url = "https://azurecliprod.blob.core.windows.net/cli-extensions/import_export-${version}-py3-none-any.whl";
+-    sha256 = "0680948362e12138c9582e68e471533482749bd660bfe3c8c2a4d856e90927b0";
++    version = "1.0.0b1";
++    url = "https://azcliprod.blob.core.windows.net/cli-extensions/import_export-${version}-py3-none-any.whl";
++    sha256 = "c4e36f1003031a67615a45cd12592bf5c11c54b7bd957f6c2af90efcb5c517b2";
+     description = "Microsoft Azure Command-Line Tools StorageImportExport Extension";
    };
-   fluid-relay = mkAzExtension rec {
+   informatica = mkAzExtension rec {

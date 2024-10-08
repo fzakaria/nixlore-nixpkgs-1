@@ -1,19 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.cmp-ctags: init at 2023-05-16
-Date: Tue, 08 Oct 2024 11:28:49 +0000
-Message-ID: <347272.r2354207470@nixpkgs.nixlore.dev>
-In-Reply-To: <347272@nixpkgs.nixlore.dev>
-References: <347272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qt6: 6.7.3 -> 6.8.0
+Date: Tue, 08 Oct 2024 11:29:51 +0000
+Message-ID: <347268.r2354209655@nixpkgs.nixlore.dev>
+In-Reply-To: <347268@nixpkgs.nixlore.dev>
+References: <347268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347272#pullrequestreview-2354207470
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347268#pullrequestreview-2354209655
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

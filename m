@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] yt-dlp: 2024.9.27 -> 2024.10.7
-Date: Tue, 08 Oct 2024 14:32:45 +0000
-Message-ID: <347290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yt-dlp: 2024.9.27 -> 2024.10.7
+Date: Tue, 08 Oct 2024 14:32:46 +0000
+Message-ID: <347247.c2400026205@nixpkgs.nixlore.dev>
+In-Reply-To: <347247@nixpkgs.nixlore.dev>
+References: <347247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347247#issuecomment-2400026205
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #347247.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347290
-base-commit: 43aa0741864d25c970441c63d1899a612adee0e2
+Successfully created backport PR for `release-24.05`:
+- #347290

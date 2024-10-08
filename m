@@ -1,66 +1,91 @@
 From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] manual: Add nixos-rebuild build image release note entry
-Date: Tue, 08 Oct 2024 11:31:20 +0000
-Message-ID: <347275.patch.1d0a29c2797a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] manual: add nixos-rebuild build-image section
+Date: Tue, 08 Oct 2024 11:31:21 +0000
+Message-ID: <347275.patch.b79f1c3c99ff@nixpkgs.nixlore.dev>
 In-Reply-To: <347275@nixpkgs.nixlore.dev>
 References: <347275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347275/commits/1d0a29c2797a94c19448f94490dce9817c43a646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347275/commits/b79f1c3c99ff1a93a3e87623d0503cf7f653e9b5
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/release-notes/rl-2505.section.md   | 30 +++++++++++++++++++
- 1 file changed, 30 insertions(+)
+ ...ages-via-nixos-rebuild-build-image.chapter.md | 16 ++++++++++++++++
+ .../installation/building-nixos.chapter.md       |  4 +---
+ nixos/doc/manual/installation/installation.md    |  1 +
+ nixos/doc/manual/redirects.json                  |  3 +++
+ 4 files changed, 21 insertions(+), 3 deletions(-)
+ create mode 100644 nixos/doc/manual/installation/building-images-via-nixos-rebuild-build-image.chapter.md
 
-diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-index 1b33e663a98d..595b6af0e339 100644
---- a/nixos/doc/manual/release-notes/rl-2505.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2505.section.md
-@@ -8,6 +8,10 @@
- 
- - `nixos-rebuild-ng`, a full rewrite of `nixos-rebuild` in Python, is available for testing. You can enable it by setting [system.rebuild.enableNg](options.html#opt-system.rebuild.enableNg) in your configuration (this will replace the old `nixos-rebuild`), or by adding `nixos-rebuild-ng` to your `environment.systemPackages` (in this case, it will live side-by-side with `nixos-rebuild` as `nixos-rebuild-ng`). It is expected that the next major version of NixOS (25.11) will enable `system.rebuild.enableNg` by default.
- 
-+- A `nixos-rebuild build-image` sub-command has been added.
+diff --git a/nixos/doc/manual/installation/building-images-via-nixos-rebuild-build-image.chapter.md b/nixos/doc/manual/installation/building-images-via-nixos-rebuild-build-image.chapter.md
+new file mode 100644
+index 000000000000..378b1163a6e3
+--- /dev/null
++++ b/nixos/doc/manual/installation/building-images-via-nixos-rebuild-build-image.chapter.md
+@@ -0,0 +1,16 @@
++# Building Images with `nixos-rebuild build-image` {#sec-image-nixos-rebuild-build-image}
 +
-+  It allows users to build platform-specific (disk) images from their NixOS configurations. `nixos-rebuild build-image` works similar to the popular [nix-community/nixos-generators](https://github.com/nix-community/nixos-generators) project. See new [section on image building in the nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#sec-image-nixos-rebuild-build-image).
++Nixpkgs contains a variety of modules to build custom images for different virtualization platforms and cloud providers, such as e.g. `amazon-image.nix` and `proxmox-lxc.nix`.
 +
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
++While those can be imported individually, `system.build.images` provides an attribute set mapping variant names to image derivations. Available variants are defined - end extendable - in `image.modules`, an attribute set mapping variant names to a list of NixOS modules.
++
++All of those images can be built via both, their `system.build.image` attribute, and the CLI `nixos-rebuild build-image`. To build i.e. an Amazon image from your existing NixOS configuration:
++
++```ShellSession
++$ nixos-rebuild build-image --image-variant amazon
++$ ls result
++nixos-image-amazon-25.05pre-git-x86_64-linux.vhd  nix-support
++```
++
++To get a list of all variants available, run `nixos-rebuild build-image` without arguments.
++
+diff --git a/nixos/doc/manual/installation/building-nixos.chapter.md b/nixos/doc/manual/installation/building-nixos.chapter.md
+index 3ae951916849..2b4dba57c10f 100644
+--- a/nixos/doc/manual/installation/building-nixos.chapter.md
++++ b/nixos/doc/manual/installation/building-nixos.chapter.md
+@@ -1,7 +1,7 @@
+ # Building a NixOS (Live) ISO {#sec-building-image}
  
- ## New Modules {#sec-release-25.05-new-modules}
-@@ -132,6 +136,32 @@
+ Default live installer configurations are available inside `nixos/modules/installer/cd-dvd`.
+-For building other system images, [nixos-generators] is a good place to start looking at.
++For building other system images, see [Building Images with `nixos-rebuild build-image`](#sec-image-nixos-rebuild-build-image).
  
- - `python3Packages.opentracing` has been removed due to being unmaintained upstream. [OpenTelemetry](https://opentelemetry.io/) is the recommended replacement.
+ You have two options:
  
-+- Default file names of images generated by several builders in `system.build` have been changed as outlined in the table below.
-+
-+  Names are now known at evaluation time and customizable via the new options `image.baseName`, `image.extension`, `image.fileName` and `image.filePath` with the latter returning a path relative to the derivations out path (e.g. `iso/${image.fileName` for iso images).
-+
-+  | `system.build` Option    | Old Filename                                               | New Filename                                                    |
-+  |--------------------------+------------------------------------------------------------+-----------------------------------------------------------------|
-+  | amazonImage              | nixos-amazon-image-25.05pre-git-x86_64-linux.vhd           | nixos-image-amazon-25.05pre-git-x86_64-linux.vhd                |
-+  | azureImage               | disk.vhd                                                   | nixos-image-azure-25.05pre-git-x86_64-linux.vhd                 |
-+  | digitalOceanImage        | nixos.qcow2.gz                                             | nixos-image-digital-ocean-25.05pre-git-x86_64-linux.qcow2.gz    |
-+  | googleComputeImage       | nixos-image-25.05pre-git-x86_64-linux.raw.tar.gz           | nixos-image-google-compute-25.05pre-git-x86_64-linux.raw.tar.gz |
-+  | hypervImage              | nixos-25.05pre-git-x86_64-linux.vhdx                       | nixos-image-hyperv-25.05pre-git-x86_64-linux.vhdx               |
-+  | isoImage (installer)     | nixos-25.05pre-git-x86_64-linux.iso                        | nixos-image-25.05pre-git-x86_64-linux.iso                       |
-+  | isoImage                 | nixos.iso                                                  | nixos-image-25.05pre-git-x86_64-linux.iso                       |
-+  | kubevirtImage            | nixos.qcow2                                                | nixos-image-kubevirt-25.05pre-git-x86_64-linux.qcow2            |
-+  | linodeImage              | nixos-image-25.05pre-git-x86_64-linux.img.gz               | nixos-image-linode-25.05pre-git-x86_64-linux.img.gz             |
-+  | metadata (lxc-container) | nixos-system-x86_64-linux.tar.xz                           | nixos-image-lxc-metadata-25.05pre-git-x86_64-linux.tar.xz       |
-+  | OCIImage                 | nixos.qcow2                                                | nixos-image-oci-25.05pre-git-x86_64-linux.qcow2                 |
-+  | openstackImage (zfs)     | nixos-openstack-image-25.05pre-git-x86_64-linux.root.qcow2 | nixos-image-openstack-zfs-25.05pre-git-x86_64-linux.root.qcow2  |
-+  | openstackImage           | nixos.qcow2                                                | nixos-image-openstack-25.05pre-git-x86_64-linux.qcow2           |
-+  | sdImage                  | nixos-sd-image-25.05pre-git-x86_64-linux.img.zst           | nixos-image-sd-card-25.05pre-git-x86_64-linux.img.zst           |
-+  | tarball (lxc-container)  | nixos-system-x86_64-linux.tar.xz                           | nixos-image-lxc-25.05pre-git-x86_64-linux.tar.xz                |
-+  | tarball (proxmox-lxc)    | nixos-system-x86_64-linux.tar.xz                           | nixos-image-lxc-proxmox-25.05pre-git-x86_64-linux.tar.xz        |
-+  | vagrantVirtualbox        | nixos-25.05pre-git-x86_64-linux.ova                        | nixos-image-virtualbox-25.05pre-git-x86_64-linux.ova            |
-+  | virtualBoxOVA            | virtualbox-vagrant.box                                     | nixos-image-vagrant-virtualbox-25.05pre-git-x86_64-linux.ova    |
-+  | vmwareImage              | nixos-25.05pre-git-x86_64-linux.vmdk                       | nixos-image-vmware-25.05pre-git-x86_64-linux.vmdk               |
-+
- - the notmuch vim plugin now lives in a separate output of the `notmuch`
-   package. Installing `notmuch` will not bring the notmuch vim package anymore,
-   add `vimPlugins.notmuch-vim` to your (Neo)vim configuration if you want the
+@@ -14,8 +14,6 @@ on which they immediately depend in order to work correctly.
+ However, if you are confident, you can opt to override those
+ enforced values with `mkForce`.
+ 
+-[nixos-generators]: https://github.com/nix-community/nixos-generators
+-
+ ## Practical Instructions {#sec-building-image-instructions}
+ 
+ To build an ISO image for the channel `nixos-unstable`:
+diff --git a/nixos/doc/manual/installation/installation.md b/nixos/doc/manual/installation/installation.md
+index f3b1773d865c..04bad5be1d46 100644
+--- a/nixos/doc/manual/installation/installation.md
++++ b/nixos/doc/manual/installation/installation.md
+@@ -8,5 +8,6 @@ installing.chapter.md
+ changing-config.chapter.md
+ upgrading.chapter.md
+ building-nixos.chapter.md
++building-images-via-nixos-rebuild-build-image.chapter.md
+ building-images-via-systemd-repart.chapter.md
+ ```
+diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
+index f792750a1ea4..428dbdcc54c2 100644
+--- a/nixos/doc/manual/redirects.json
++++ b/nixos/doc/manual/redirects.json
+@@ -167,6 +167,9 @@
+   "sec-building-image-tech-notes": [
+     "index.html#sec-building-image-tech-notes"
+   ],
++  "sec-image-nixos-rebuild-build-image": [
++    "index.html#sec-image-nixos-rebuild-build-image"
++  ],
+   "sec-image-repart": [
+     "index.html#sec-image-repart"
+   ],

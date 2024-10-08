@@ -1,12 +1,12 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libredirect: fixes for new Darwin SDK
-Date: Tue, 08 Oct 2024 03:34:27 +0000
-Message-ID: <347012.reopened.1728358467@nixpkgs.nixlore.dev>
-In-Reply-To: <347012@nixpkgs.nixlore.dev>
-References: <347012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] moltenvk: update for the new xcbuild, the new SDK, and the new version plus cleanup
+Date: Tue, 08 Oct 2024 03:34:29 +0000
+Message-ID: <346962.reopened.1728358469@nixpkgs.nixlore.dev>
+In-Reply-To: <346962@nixpkgs.nixlore.dev>
+References: <346962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346962
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

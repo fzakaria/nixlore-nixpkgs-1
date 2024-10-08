@@ -1,12 +1,12 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/37] azure-cli-extensions.microsoft-fabric: init at 1.0.0b1
-Date: Tue, 08 Oct 2024 06:54:31 +0000
-Message-ID: <347241.patch.20fa917956c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/37] azure-cli-extensions.monitor-pipeline-group: init at 1.0.0b1
+Date: Tue, 08 Oct 2024 06:54:32 +0000
+Message-ID: <347241.patch.2b2b2254aa26@nixpkgs.nixlore.dev>
 In-Reply-To: <347241@nixpkgs.nixlore.dev>
 References: <347241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347241/commits/20fa917956c60c9dc7e9e88905760ac9f5bfbc50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347241/commits/2b2b2254aa26c2b5b26d72363bdb7b44a54b9945
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,20 +18,20 @@ Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
  1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.nix b/pkgs/by-name/az/azure-cli/extensions-generated.nix
-index 35e18835cd71..6d8aa70fc1bb 100644
+index 6d8aa70fc1bb..31db9007d68c 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.nix
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.nix
-@@ -680,6 +680,13 @@
-     sha256 = "062ad026d9eaf791b5928c4fb793148d40c6c297cee32f175cd3a155eb24d93f";
-     description = "Microsoft Azure Command-Line Tools Mdp Extension";
+@@ -708,6 +708,13 @@
+     sha256 = "3151a341845d053a4be45d9b7c04e1e15b88503ab6b110163a12b9aee6fd3cd9";
+     description = "Microsoft Azure Command-Line Tools MonitorClient Extension";
    };
-+  microsoft-fabric = mkAzExtension rec {
-+    pname = "microsoft-fabric";
++  monitor-pipeline-group = mkAzExtension rec {
++    pname = "monitor-pipeline-group";
 +    version = "1.0.0b1";
-+    url = "https://azcliprod.blob.core.windows.net/cli-extensions/microsoft_fabric-${version}-py3-none-any.whl";
-+    sha256 = "8ba450a5a3daafa8b9b6b6e9ee8224f468fd972332e905000f2acc7ff00cd9bb";
-+    description = "Microsoft Azure Command-Line Tools Microsoft Fabric Extension";
++    url = "https://azcliprod.blob.core.windows.net/cli-extensions/monitor_pipeline_group-${version}-py3-none-any.whl";
++    sha256 = "cf31f9e3fa9458716f0c3d1c15698ef79b707c5bd7d146773d2b2afe42e64c29";
++    description = "Microsoft Azure Command-Line Tools MonitorPipelineGroup Extension";
 +  };
-   mixed-reality = mkAzExtension rec {
-     pname = "mixed-reality";
-     version = "0.0.5";
+   network-analytics = mkAzExtension rec {
+     pname = "network-analytics";
+     version = "1.0.0b1";

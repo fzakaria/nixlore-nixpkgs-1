@@ -1,31 +1,49 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xpra attach fails with "NameError: name 'xsync' is not defined"
+Subject: [PATCH 0/1] python312Packages.pyeconet: 0.1.22 -> 0.1.23
 Date: Tue, 08 Oct 2024 15:02:08 +0000
-Message-ID: <347294.c2400102223@nixpkgs.nixlore.dev>
-In-Reply-To: <347294@nixpkgs.nixlore.dev>
-References: <347294@nixpkgs.nixlore.dev>
+Message-ID: <347298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347294#issuecomment-2400102223
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347298
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bisect finished.
-```
-2004f7c00f346eca5917c3f1cacaeca347fa2498 is the first bad commit
-commit 2004f7c00f346eca5917c3f1cacaeca347fa2498 (HEAD)
-Author: Daniel Höxtermann <daniel@hxtm.dev>
-Date:   Sun Aug 4 16:58:05 2024 +0200
+Diff: https://github.com/w1ll1am23/pyeconet/compare/refs/tags/v0.1.22...v0.1.23
 
-    xpra: 5.0.9 -> 6.1.2
+Changelog: https://github.com/w1ll1am23/pyeconet/releases/tag/v0.1.23
 
- pkgs/tools/X11/xpra/default.nix      | 11 ++++-------
- pkgs/tools/X11/xpra/fix-122159.patch | 22 ++++++++++++----------
- pkgs/tools/X11/xpra/fix-41106.patch  | 14 +++++++-------
- pkgs/tools/X11/xpra/fix-paths.patch  | 37 -------------------------------------
- 4 files changed, 23 insertions(+), 61 deletions(-)
- delete mode 100644 pkgs/tools/X11/xpra/fix-paths.patch
-```
-So it looks like 2004f7c00f346eca5917c3f1cacaeca347fa2498 is implicated, merged in #332295.
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347298
+base-commit: f0668c1c85700fb155db242e740e4bf0792038fa

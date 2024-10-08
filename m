@@ -1,69 +1,27 @@
 From: "trueNAHO" <trueNAHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] antora-lunr-extension: init at 1.0.0-alpha.8
-Date: Tue, 08 Oct 2024 17:31:09 +0000
-Message-ID: <332341.c2400442710@nixpkgs.nixlore.dev>
+Date: Tue, 08 Oct 2024 17:47:34 +0000
+Message-ID: <332341.c2400472202@nixpkgs.nixlore.dev>
 In-Reply-To: <332341@nixpkgs.nixlore.dev>
 References: <332341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332341#issuecomment-2400442710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332341#issuecomment-2400472202
 X-GitHub-Login: trueNAHO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Changelog
+> We don't need any of that; the repository is empty.
 
-## v6: https://github.com/NixOS/nixpkgs/commit/7a31aa56e8dfdaa623bc897e33cd1570b64da77c
+In that case, should the `deterministic-git` call not also be removed in the `flutter` module, or at least in `pkgs/development/compilers/flutter/flutter.nix`:
 
-- remove redundant `pkgs/build-support/fetchgit/deterministic-git` call
+```console
+$ git checkout --quiet 8885a1e21ad43f8031c738a08029cd1d4dcbc2f7 && rg deterministic-git
+pkgs/development/compilers/flutter/flutter.nix:        (. '${../../../build-support/fetchgit/deterministic-git}'; make_deterministic_repo .)
+pkgs/development/compilers/flutter/engine/source.nix:    source ${../../../../build-support/fetchgit/deterministic-git}
+```
 
-## v5: https://github.com/NixOS/nixpkgs/commit/57d984cae09a4109a98740249e30cbcd519adb3c
+If yes, I can submit a PR for this.
 
-- format code with `nixfmt`
-
-## v4: https://github.com/NixOS/nixpkgs/commit/a8b38f52249f80ed7724342c55f2e9f79ad1c55a
-
-- `antora`
-    - improve Git reproducibility of test framework
-    - add `meta` attribute to test framework
-    - sort `meta` entries
-
-- `antora-ui-default`
-    - inline `pname` value
-
-- specify `meta.platforms` for all packages
-- sort attribute declarations according to Nixpkgs conventions
-- rebase on top of commit 8885a1e21ad4 ("lib/systems/architectures: add sapphirerapids/emeraldrapids")
-
-## v3: https://github.com/NixOS/nixpkgs/commit/b63ef6df743c3164c259524875c896273d0008d5
-
-* `antora-lunr-extension`
-    * do not access files outside package
-
-## v2: https://github.com/NixOS/nixpkgs/commit/465f7f2a4c5336268ac3e1ff3912d1ded43f39b7
-
-* `antora`
-    * verify core functionality with a minimal working example
-    * move package into `pkgs/by-name` directory
-    * declare `passthru.updateScript`
-    * add naho as maintainer
-    * minor code style improvements
-
-* `antora-ui-default`
-    * extract inline `antora-lunr-extension` package into its own package
-    * fetch UI bundle from a fork to make the package reproducible
-
-* `antora-lunr-extension`
-    * verify core functionality with a minimal working example
-    * disable NPM tests that are fetching data at runtime
-    * add `longDescription`
-    * declare `passthru.updateScript`
-
-* add `Link: https://github.com/NixOS/nixpkgs/pull/332341` tag to every commit
-
-## v1: https://github.com/NixOS/nixpkgs/commit/827c50d0f793a06c85460c784002054aec07f0be
-
-* Remove unnecessary `callPackage` in `pkgs/top-level/all-packages.nix`
-
-## v0: https://github.com/NixOS/nixpkgs/commit/0fabb0979de2ebd7ae556d1225b6edc2315825ed
+Here is the PR introducing `deterministic-git`: https://github.com/NixOS/nixpkgs/pull/147107.

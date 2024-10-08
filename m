@@ -1,43 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] just: 1.35.0 -> 1.36.0
-Date: Tue, 08 Oct 2024 00:38:35 +0000
-Message-ID: <347195.patch.76479c203937@nixpkgs.nixlore.dev>
-In-Reply-To: <347195@nixpkgs.nixlore.dev>
-References: <347195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: 1.30.1 -> 1.32.1
+Date: Tue, 08 Oct 2024 00:38:39 +0000
+Message-ID: <347184.r2353160789@nixpkgs.nixlore.dev>
+In-Reply-To: <347184@nixpkgs.nixlore.dev>
+References: <347184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347195/commits/76479c203937e8b589ca485989ef4e9a9a669d2d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347184#pullrequestreview-2353160789
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ju/just/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ju/just/package.nix b/pkgs/by-name/ju/just/package.nix
-index 169829952641..b39954953c26 100644
---- a/pkgs/by-name/ju/just/package.nix
-+++ b/pkgs/by-name/ju/just/package.nix
-@@ -12,17 +12,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "just";
--  version = "1.35.0";
-+  version = "1.36.0";
-   outputs = [ "out" "man" "doc" ];
- 
-   src = fetchFromGitHub {
-     owner = "casey";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-/5UzieioBzltFhzUoPOm6B4QKHFEquXCKo/2SPHkp2M=";
-+    hash = "sha256-4p4otR0W/v0DoWwwcNq/UEDa1V8vlZMpdk33B/9A4Bo=";
-   };
- 
--  cargoHash = "sha256-X3noVDRnnrR6xuOBfoH4JPdcPLOBHbGQb6opNvzK/TE=";
-+  cargoHash = "sha256-y6wBFjBOeymbXUIeflQ35FxQRMPlDvB0Zeo2bQeZjJ0=";
- 
-   nativeBuildInputs = [ installShellFiles mdbook ];
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

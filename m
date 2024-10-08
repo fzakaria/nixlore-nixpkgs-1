@@ -1,27 +1,19 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/{assertions,warnings}: implement as tree-like attrs
-Date: Tue, 08 Oct 2024 10:30:58 +0000
-Message-ID: <342372.rc1791624590@nixpkgs.nixlore.dev>
-In-Reply-To: <342372.rc1761701140@nixpkgs.nixlore.dev>
-References: <342372@nixpkgs.nixlore.dev> <342372.rc1761701140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] git-branchless: 0.9.0 -> 0.10.0 & fix build
+Date: Tue, 08 Oct 2024 10:34:24 +0000
+Message-ID: <342278.c2399480341@nixpkgs.nixlore.dev>
+In-Reply-To: <342278@nixpkgs.nixlore.dev>
+References: <342278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342372#discussion_r1791624590
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342278#issuecomment-2399480341
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
-> @@ -61,11 +61,17 @@ let
-> [...]
-> -  failedAssertions = map (x: x.message) (filter (x: !x.assertion) config.assertions);
-> +  failedAssertions = let
-> +    assertions = lib.collect' (x: builtins.isAttrs x && x ? message && !(x.assertion or true) && (x.enable or false)) config.assertions;
-> +  in map (x: "assertions." + (lib.concatStringsSep "." x.path) + ":\n" + x.value.message) assertions;
-> +
-> +  failedWarnings = let
-> +    warnings = lib.collect' (x: builtins.isAttrs x && x ? message && (x.condition or false) && (x.enable or false)) config.warnings;
-> +  in map (x: "warnings." (lib.concatStringsSep "." x.path) + ":\n" + x.value.message) warnings;
+Result of `nixpkgs-review pr 342278` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I've added a function to deal with this. Could discuss whether it should be part of `lib` at a later time.
+  1 package built:
+
+- git-branchless

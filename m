@@ -1,12 +1,12 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/37] azure-cli-extensions.monitor-pipeline-group: init at 1.0.0b1
-Date: Tue, 08 Oct 2024 06:54:32 +0000
-Message-ID: <347241.patch.2b2b2254aa26@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/37] azure-cli-extensions.multicloud-connector: init at 1.0.0b1
+Date: Tue, 08 Oct 2024 06:54:33 +0000
+Message-ID: <347241.patch.04f2f61a53bd@nixpkgs.nixlore.dev>
 In-Reply-To: <347241@nixpkgs.nixlore.dev>
 References: <347241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347241/commits/2b2b2254aa26c2b5b26d72363bdb7b44a54b9945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347241/commits/04f2f61a53bd83529b7cefe151951f7902addfff
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,19 +18,19 @@ Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
  1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.nix b/pkgs/by-name/az/azure-cli/extensions-generated.nix
-index 6d8aa70fc1bb..31db9007d68c 100644
+index 31db9007d68c..ad8f1d7b4e86 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.nix
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.nix
-@@ -708,6 +708,13 @@
-     sha256 = "3151a341845d053a4be45d9b7c04e1e15b88503ab6b110163a12b9aee6fd3cd9";
-     description = "Microsoft Azure Command-Line Tools MonitorClient Extension";
+@@ -715,6 +715,13 @@
+     sha256 = "cf31f9e3fa9458716f0c3d1c15698ef79b707c5bd7d146773d2b2afe42e64c29";
+     description = "Microsoft Azure Command-Line Tools MonitorPipelineGroup Extension";
    };
-+  monitor-pipeline-group = mkAzExtension rec {
-+    pname = "monitor-pipeline-group";
++  multicloud-connector = mkAzExtension rec {
++    pname = "multicloud-connector";
 +    version = "1.0.0b1";
-+    url = "https://azcliprod.blob.core.windows.net/cli-extensions/monitor_pipeline_group-${version}-py3-none-any.whl";
-+    sha256 = "cf31f9e3fa9458716f0c3d1c15698ef79b707c5bd7d146773d2b2afe42e64c29";
-+    description = "Microsoft Azure Command-Line Tools MonitorPipelineGroup Extension";
++    url = "https://azcliprod.blob.core.windows.net/cli-extensions/multicloud_connector-${version}-py3-none-any.whl";
++    sha256 = "ad84350162ae877287f8a151920b3c4bdc6375dd419dd6101c2702db606a5d19";
++    description = "Microsoft Azure Command-Line Tools MulticloudConnector Extension";
 +  };
    network-analytics = mkAzExtension rec {
      pname = "network-analytics";

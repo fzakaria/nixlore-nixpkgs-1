@@ -1,27 +1,27 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Rename macos-builder.nix -> nix-builder-vm.nix
-Date: Tue, 08 Oct 2024 11:04:47 +0000
-Message-ID: <347255.rc1791668226@nixpkgs.nixlore.dev>
-In-Reply-To: <347255.patch.a034fb50f798@nixpkgs.nixlore.dev>
-References: <347255@nixpkgs.nixlore.dev> <347255.patch.a034fb50f798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astro-language-server: 2.14.2 -> 2.15.0
+Date: Tue, 08 Oct 2024 11:11:23 +0000
+Message-ID: <347261.rc1791677456@nixpkgs.nixlore.dev>
+In-Reply-To: <347261.rc1791547377@nixpkgs.nixlore.dev>
+References: <347261@nixpkgs.nixlore.dev> <347261.rc1791547377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347255#discussion_r1791668226
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347261#discussion_r1791677456
+X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/profiles/nix-builder-vm.nix b/nixos/modules/profiles/nix-builder-vm.nix
-> @@ -0,0 +1,284 @@
-> [...]
-> +      openssh = {
-> +        enable = true;
-> +
-> +        authorizedKeysFiles = [ "${keysDirectory}/%u_${keyType}.pub" ];
-> +      };
-> +    };
-> +
-> +    system.build.macos-builder-installer =
+> diff --git a/pkgs/by-name/as/astro-language-server/package.nix b/pkgs/by-name/as/astro-language-server/package.nix
+> @@ -2,35 +2,35 @@
+>    lib,
+>    stdenv,
+>    fetchFromGitHub,
+> -  pnpm_8,
+> +  pnpm_9,
 
-Not sure if we want to change this attribute as well
+hello, can you clarify your suggestion?
+the `astro-language-server` is not imported in `all-packages.nix` since it uses `by-name`
+
+update:
+nevermind, I think I understand now

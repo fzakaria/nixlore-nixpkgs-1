@@ -1,27 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] qt{5,6}: update for the new Darwin SDK
-Date: Tue, 08 Oct 2024 12:41:07 +0000
-Message-ID: <347216.rc1791803234@nixpkgs.nixlore.dev>
-In-Reply-To: <347216.rc1791324817@nixpkgs.nixlore.dev>
-References: <347216@nixpkgs.nixlore.dev> <347216.rc1791324817@nixpkgs.nixlore.dev>
+Subject: Re: Package request: xp-pen-tablet
+Date: Tue, 08 Oct 2024 13:04:04 +0000
+Message-ID: <347116.c2399791402@nixpkgs.nixlore.dev>
+In-Reply-To: <347116@nixpkgs.nixlore.dev>
+References: <347116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347216#discussion_r1791803234
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347116#issuecomment-2399791402
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-> @@ -257,40 +238,10 @@ qtModule ({
-> [...]
-> -    CoreML
-> -    OpenDirectory
-> -    Accelerate
-> -
-> -    openbsm
-> -    libunwind
-> -  ];
-> +  ++ lib.optionals stdenv.hostPlatform.isDarwin [ cctools.libtool ];
-
-I’m seeing if I can drop it now that xcbuild includes `xcrun`. I also tried dropping the patches as suggested above.
+My tablet, an artist pro (gen 2), is not supported by OpenTabletDriver, but still, thanks for the suggestion. I am hopeful that someone will package it as it is the only package I use that is not on Nix (I currently am running nix in a vm, but I am hoping to make it my main distro when I have more free time to make the change)

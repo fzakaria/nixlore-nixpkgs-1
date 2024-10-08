@@ -1,58 +1,51 @@
-From: "MayNiklas" <info@niklas-steffen.de>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] turbocase: init 1.8.0
-Date: Tue, 08 Oct 2024 09:02:08 +0000
-Message-ID: <347257.patch.94108610fd8a@nixpkgs.nixlore.dev>
-In-Reply-To: <347257@nixpkgs.nixlore.dev>
-References: <347257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lib.oldestSupportedReleaseIsAtLeast: rename from bad name
+Date: Tue, 08 Oct 2024 09:06:58 +0000
+Message-ID: <347258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347257/commits/94108610fd8acf4e3847aace378a593a913743db
-X-GitHub-Login: MayNiklas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347258
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/turbocase/package.nix | 33 +++++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/tu/turbocase/package.nix
+…and deprecate after 24.11
 
-diff --git a/pkgs/by-name/tu/turbocase/package.nix b/pkgs/by-name/tu/turbocase/package.nix
-new file mode 100644
-index 000000000000..cfc46e3c5a27
---- /dev/null
-+++ b/pkgs/by-name/tu/turbocase/package.nix
-@@ -0,0 +1,33 @@
-+{
-+  lib,
-+  python3,
-+  fetchFromGitea,
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "turbocase";
-+  version = "1.8.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitea {
-+    domain = "codeberg.org";
-+    owner = "MartijnBraam";
-+    repo = "TurboCase";
-+    rev = version;
-+    hash = "sha256-mwWN7XYKr/BD9r935oElqoQN87kdrrWjkmhURkAkjj4=";
-+  };
-+
-+  build-system = [ python3.pkgs.setuptools ];
-+
-+  dependencies = [ python3.pkgs.sexpdata ];
-+
-+  pythonImportsCheck = [ "turbocase" ];
-+
-+  meta = {
-+    description = "Generate an OpenSCAD case template from a KiCAD PCB";
-+    homepage = "https://turbocase.org";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ MayNiklas ];
-+    mainProgram = "turbocase";
-+  };
-+}
+It seems impossible to describe this condition more concisely without making it incomprehensible.
+
+I've considered removing the old end-of-life gates, but they're still useful as "comments" that describe when an alias was deprecated, and we could instead remove the aliases altogether. We could set a policy for that, but I'd like to do one thing at a time.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347258
+base-commit: a2eacc0c62c0537bd1a7a60c1f91d1f3a59fd013

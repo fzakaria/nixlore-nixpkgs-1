@@ -1,48 +1,60 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wrangler: 3.72.1 -> 3.80.1
-Date: Tue, 08 Oct 2024 01:13:59 +0000
-Message-ID: <347203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wrangler: 3.72.1 -> 3.80.1
+Date: Tue, 08 Oct 2024 01:14:00 +0000
+Message-ID: <347203.patch.96dfef02283a@nixpkgs.nixlore.dev>
+In-Reply-To: <347203@nixpkgs.nixlore.dev>
+References: <347203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347203/commits/96dfef02283a82b229404d96bb7064ab61082276
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates wrangler to 3.80.1.
-https://github.com/cloudflare/workers-sdk/releases/tag/wrangler@3.80.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wr/wrangler/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347203
-base-commit: 6235ae1ef7b09fe720a7f32bd38f74ccb859305a
+diff --git a/pkgs/by-name/wr/wrangler/package.nix b/pkgs/by-name/wr/wrangler/package.nix
+index 0ad2886cbb69..c18ef2dd972b 100644
+--- a/pkgs/by-name/wr/wrangler/package.nix
++++ b/pkgs/by-name/wr/wrangler/package.nix
+@@ -13,18 +13,18 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "wrangler";
+-  version = "3.72.1";
++  version = "3.80.1";
+ 
+   src = fetchFromGitHub {
+     owner = "cloudflare";
+     repo = "workers-sdk";
+     rev = "wrangler@${finalAttrs.version}";
+-    hash = "sha256-LidJr+sYXArsnHGjR0akFm557SIHP6gzErifYkZqsRk=";
++    hash = "sha256-9ClosoDIT+yP2dvNenHW2RSxLimOT3znXD+Pq+N6cQA=";
+   };
+ 
+   pnpmDeps = pnpm_9.fetchDeps {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-USMDUz+qId6aSoCNxmzPMi3YCiakZ9jyLjEhujhVD8I=";
++    hash = "sha256-ld2+WUVJ2DtiwWmsxkYsU3ft3knHJvjMwSwZlk7reG8=";
+   };
+ 
+   buildInputs = [
+@@ -45,6 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # so I simply removed it
+   postBuild = ''
+     rm -fr packages/vitest-pool-workers
++    NODE_ENV="production" pnpm --filter workers-shared run build
+     NODE_ENV="production" pnpm --filter miniflare run build
+     NODE_ENV="production" pnpm --filter wrangler run build
+   '';
+@@ -62,6 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
+     cp -r node_modules $out/lib
+     cp -r packages/miniflare $out/lib/packages
+     cp -r packages/workers-tsconfig $out/lib/packages
++    cp -r packages/workers-shared $out/lib/packages
+     cp -r packages/wrangler/node_modules $out/lib/packages/wrangler
+     cp -r packages/wrangler/templates $out/lib/packages/wrangler
+     cp -r packages/wrangler/wrangler-dist $out/lib/packages/wrangler

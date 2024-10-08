@@ -1,20 +1,15 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: bitwarden-desktop: work with firefox.nativeMessagingHosts
-Date: Tue, 08 Oct 2024 21:23:05 +0000
-Message-ID: <347350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kine: init at 0.13.2
+Date: Tue, 08 Oct 2024 21:23:43 +0000
+Message-ID: <347349.c2400847342@nixpkgs.nixlore.dev>
+In-Reply-To: <347349@nixpkgs.nixlore.dev>
+References: <347349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347350
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347349#issuecomment-2400847342
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bitwarden-desktop has a native messaging hosst so the firefox extension can communicate with desktop app for biometric authentication.
-
-#339384 fixes the dynamically installed native messaging host file; however, I was wondering if we should actually not be installing that file in the user's home at all, and instead rely on the nativeMessagingHosts argument to the firefox wrapper.
-
-Wanted to ask the firefox maintainers @lovesegfault @mweinelt @jopejoe1 if there's a preferred way to do this.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/347350
+Please ignore the cancelled codeowner check failure, see https://github.com/NixOS/nixpkgs/pull/336261#issuecomment-2400822729 for context

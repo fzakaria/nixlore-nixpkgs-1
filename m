@@ -1,19 +1,27 @@
-From: "herberteuler" <herberteuler@users.noreply.github.com>
+From: "bobberb" <bobberb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Wolfram
-Date: Tue, 08 Oct 2024 13:46:21 +0000
-Message-ID: <347090.c2399896927@nixpkgs.nixlore.dev>
-In-Reply-To: <347090@nixpkgs.nixlore.dev>
-References: <347090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/onlyoffice: add allowLocalConnections option
+Date: Tue, 08 Oct 2024 13:50:29 +0000
+Message-ID: <347209.rc1791919571@nixpkgs.nixlore.dev>
+In-Reply-To: <347209.rc1791530071@nixpkgs.nixlore.dev>
+References: <347209@nixpkgs.nixlore.dev> <347209.rc1791530071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347090#issuecomment-2399896927
-X-GitHub-Login: herberteuler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347209#discussion_r1791919571
+X-GitHub-Login: bobberb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Implementation-wise, the current installer will be reused until `Wolfram_*.sh` becomes incompatible with `Mathematica_*.sh`. This means `generic.nix` can be left untouched.
+> diff --git a/nixos/modules/services/web-apps/onlyoffice.nix b/nixos/modules/services/web-apps/onlyoffice.nix
+> @@ -222,6 +228,13 @@ in
+> [...]
+>  
+> +            #Allow LAN-range IPs if set true
+> +            ${lib.optionalString (cfg.allowLocalConnections) ''
+> +            sed -i 's/"allowPrivateIPAddress": false/"allowPrivateIPAddress": true/' /run/onlyoffice/config/default.json
+> +            sed -i 's/"allowMetaIPAddress": false/"allowMetaIPAddress": true/' /run/onlyoffice/config/default.json
+> +            ''}
+> +
+> +
 
-To maintain conceptual consistency in the naming, the package definition (`default.nix`) can be modified to generate names depending on the version: `mathematica` for version `<= 14.0` and `wolfram` for version `>= 14.1`. However, `mathematica` for version `>= 14.1` probably should be kept for some time due to the great influence of the existing name.
-
-What do you think about this idea?
+Thanks for encouraging me to use the right tool! Done.

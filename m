@@ -1,19 +1,19 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pyfa: init at 2.60.1
-Date: Mon, 07 Oct 2024 23:15:58 +0000
-Message-ID: <314934.c2398117208@nixpkgs.nixlore.dev>
+Date: Tue, 08 Oct 2024 12:37:14 +0000
+Message-ID: <314934.c2399729415@nixpkgs.nixlore.dev>
 In-Reply-To: <314934@nixpkgs.nixlore.dev>
 References: <314934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314934#issuecomment-2398117208
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314934#issuecomment-2399729415
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~God I suck at this, hopefully this works now? I am really noticing that I am missing some experience here :D~~
+Result of `nixpkgs-review pr 314934` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-FML I didnt revert the merges.... can someone ELI5 how i would do a interactive rebase which ignores the merges?
-Edit:
-Got it to work with a new branch and cherry picks... also removed the ExtraCommands as wanted, hopefully this can be merged now
+  1 package built:
+
+- pyfa

@@ -1,31 +1,65 @@
 From: "trueNAHO" <trueNAHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] antora-lunr-extension: init at 1.0.0-alpha.8
-Date: Tue, 08 Oct 2024 10:50:04 +0000
-Message-ID: <332341.rc1791648978@nixpkgs.nixlore.dev>
-In-Reply-To: <332341.rc1790617540@nixpkgs.nixlore.dev>
-References: <332341@nixpkgs.nixlore.dev> <332341.rc1790617540@nixpkgs.nixlore.dev>
+Date: Tue, 08 Oct 2024 13:40:21 +0000
+Message-ID: <332341.c2399881674@nixpkgs.nixlore.dev>
+In-Reply-To: <332341@nixpkgs.nixlore.dev>
+References: <332341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332341#discussion_r1791648978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332341#issuecomment-2399881674
 X-GitHub-Login: trueNAHO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/antora-ui-default/package.nix b/pkgs/by-name/an/antora-ui-default/package.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +}:
-> +let
-> +  srcFetchFromGitLab = {
-> +    hash = "sha256-q2FwkwzjanxTIxjMpCyMpzPt782uYZiWVdZ7Eev79oM=";
-> +    owner = "trueNAHO";
-> +    repo = "antora-ui-default";
-> +    rev = "83bf9bf5f22a6dee397f8b089eb0315c14a278b5";
-> +  };
+# Changelog
 
-According to https://github.com/NixOS/nixpkgs/pull/332341#discussion_r1790617183, I will inline the `pname` value. However, the `srcFetchFromGitLab` values are also used to generate the following documentation URL: 
+## v5: https://github.com/NixOS/nixpkgs/commit/57d984cae09a4109a98740249e30cbcd519adb3c
 
-https://github.com/NixOS/nixpkgs/blob/b63ef6df743c3164c259524875c896273d0008d5/pkgs/by-name/an/antora-ui-default/package.nix#L34
+- format code with `nixfmt`
 
-Should I inline all `srcFetchFromGitLab` instances or only `pname`?
+## v4: https://github.com/NixOS/nixpkgs/commit/a8b38f52249f80ed7724342c55f2e9f79ad1c55a
+
+- `antora`
+    - improve Git reproducibility of test framework
+    - add `meta` attribute to test framework
+    - sort `meta` entries
+
+- `antora-ui-default`
+    - inline `pname` value
+
+- specify `meta.platforms` for all packages
+- sort attribute declarations according to Nixpkgs conventions
+- rebase on top of commit 8885a1e21ad4 ("lib/systems/architectures: add sapphirerapids/emeraldrapids")
+
+## v3: https://github.com/NixOS/nixpkgs/commit/b63ef6df743c3164c259524875c896273d0008d5
+
+* `antora-lunr-extension`
+    * do not access files outside package
+
+## v2: https://github.com/NixOS/nixpkgs/commit/465f7f2a4c5336268ac3e1ff3912d1ded43f39b7
+
+* `antora`
+    * verify core functionality with a minimal working example
+    * move package into `pkgs/by-name` directory
+    * declare `passthru.updateScript`
+    * add naho as maintainer
+    * minor code style improvements
+
+* `antora-ui-default`
+    * extract inline `antora-lunr-extension` package into its own package
+    * fetch UI bundle from a fork to make the package reproducible
+
+* `antora-lunr-extension`
+    * verify core functionality with a minimal working example
+    * disable NPM tests that are fetching data at runtime
+    * add `longDescription`
+    * declare `passthru.updateScript`
+
+* add `Link: https://github.com/NixOS/nixpkgs/pull/332341` tag to every commit
+
+## v1: https://github.com/NixOS/nixpkgs/commit/827c50d0f793a06c85460c784002054aec07f0be
+
+* Remove unnecessary `callPackage` in `pkgs/top-level/all-packages.nix`
+
+## v0: https://github.com/NixOS/nixpkgs/commit/0fabb0979de2ebd7ae556d1225b6edc2315825ed

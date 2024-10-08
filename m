@@ -1,91 +1,45 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] CODEOWNERS: Fix non-matching patterns
-Date: Tue, 08 Oct 2024 21:18:06 +0000
-Message-ID: <347348.patch.dd2808213c54@nixpkgs.nixlore.dev>
-In-Reply-To: <347348@nixpkgs.nixlore.dev>
-References: <347348@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kine: init at 0.13.2
+Date: Tue, 08 Oct 2024 21:18:52 +0000
+Message-ID: <347349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347348/commits/dd2808213c548c50720955fee3d79d13b10bd4a9
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347349
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since https://github.com/NixOS/nixpkgs/pull/336261 we have CI that
-checks that the codeowners file is valid:
+## Things done
 
-https://github.com/NixOS/nixpkgs/actions/runs/11243668280/job/31260095472#step:7:34
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Which files are correct (or whether they were removed) was determined
-using the Git history and some grepping
 ---
- .github/CODEOWNERS | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index c0d2cce73628..f84abe7fc4b2 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -30,7 +30,7 @@
- /lib/cli.nix                @infinisil @Profpatsch
- /lib/debug.nix              @infinisil @Profpatsch
- /lib/asserts.nix            @infinisil @Profpatsch
--/lib/path.*                 @infinisil
-+/lib/path/*                 @infinisil
- /lib/fileset                @infinisil
- ## Libraries / Module system
- /lib/modules.nix            @infinisil @roberth
-@@ -107,7 +107,7 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @NixOS/nix-team @raitobeza
- /nixos/lib/test-driver  @tfc
- 
- # NixOS QEMU virtualisation
--/nixos/virtualisation/qemu-vm.nix           @raitobezarius
-+/nixos/modules/virtualisation/qemu-vm.nix           @raitobezarius
- 
- # ACME
- /nixos/modules/security/acme                @arianvp @flokli @aanderse @emilazy # no merge permission: @m1cr0man
-@@ -172,7 +172,7 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @NixOS/nix-team @raitobeza
- # Audio
- /nixos/modules/services/audio/botamusique.nix @mweinelt
- /nixos/modules/services/audio/snapserver.nix @mweinelt
--/nixos/tests/modules/services/audio/botamusique.nix @mweinelt
-+/nixos/tests/botamusique.nix @mweinelt
- /nixos/tests/snapcast.nix @mweinelt
- 
- # Browsers
-@@ -206,21 +206,20 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
- 
- # PostgreSQL and related stuff
- /pkgs/servers/sql/postgresql @thoughtpolice
--/nixos/modules/services/databases/postgresql.xml @thoughtpolice
-+/nixos/modules/services/databases/postgresql.md @thoughtpolice
- /nixos/modules/services/databases/postgresql.nix @thoughtpolice
- /nixos/tests/postgresql.nix @thoughtpolice
- 
- # Hardened profile & related modules
- /nixos/modules/profiles/hardened.nix @joachifm
--/nixos/modules/security/hidepid.nix @joachifm
- /nixos/modules/security/lock-kernel-modules.nix @joachifm
- /nixos/modules/security/misc.nix @joachifm
- /nixos/tests/hardened.nix @joachifm
--/pkgs/os-specific/linux/kernel/hardened-config.nix @joachifm
-+/pkgs/os-specific/linux/kernel/hardened/config.nix @joachifm
- 
- # Home Automation
--/nixos/modules/services/misc/home-assistant.nix @mweinelt
--/nixos/modules/services/misc/zigbee2mqtt.nix @mweinelt
-+/nixos/modules/services/home-automation/home-assistant.nix @mweinelt
-+/nixos/modules/services/home-automation/zigbee2mqtt.nix @mweinelt
- /nixos/tests/home-assistant.nix @mweinelt
- /nixos/tests/zigbee2mqtt.nix @mweinelt
- /pkgs/servers/home-assistant @mweinelt
-@@ -318,8 +317,6 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
- 
- # nim
- /pkgs/development/compilers/nim   @ehmry
--/pkgs/development/nim-packages    @ehmry
--/pkgs/top-level/nim-packages.nix  @ehmry
- 
- # terraform providers
- /pkgs/applications/networking/cluster/terraform-providers @zowoq
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347349
+base-commit: c00dd85bf8ba809f85854a7ae64b77f97ee8f58f

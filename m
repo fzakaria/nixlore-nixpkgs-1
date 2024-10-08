@@ -1,59 +1,167 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] buildPythonPackage, buildPythonApplication: support `__structuredAttrs = true`
-Date: Tue, 08 Oct 2024 00:22:03 +0000
-Message-ID: <347194@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] pytestCheckHook: support __structuredAttrs
+Date: Tue, 08 Oct 2024 00:22:04 +0000
+Message-ID: <347194.patch.26f09762a843@nixpkgs.nixlore.dev>
+In-Reply-To: <347194@nixpkgs.nixlore.dev>
+References: <347194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347194/commits/26f09762a84387d1891f2effeb6f5071ff921b4f
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR refactors the setup hooks and `wrap.sh` that construct the two build helpers, making `buildPythonPackage` and `buildPythonApplication` support both `__structuredAttrs = true` and `structuredAttrs = false`.
+Add flag pytestFlags as the new, conforming interface
+replacing pytestFlagsArray.
 
-The representation of the flags attributes as shell/environment variables for most Python building setup hooks are now the same as `stdenv.mkDerivation` and other build helpers -- they are space-separated environment variables when `__structuredAttrs = false` and Bash arrays when `__structuredAttrs = true`, and are concatenated to the command without Bash-evaluation. The following behaviour changes are introduced during the conversion:
+Stop Bash-expanding disabledTests and disabledTestPaths.
 
-- The following flags are no longer Bash-expanded before concatenated to the command:
-    - `disabledTests` and `disabledTestPaths` for `pytestCheckHook`. (`disabledTestPaths` used to be expanded twice before concatenation.)
-    - `setupPyBuildFlags` and `setupPyGlobalFlags` for `setuptoolsBuildHook`.
+Handle disabledTestPaths with `pytest --ignore-glob <path>`
+to keep globbing support.
+Check if each path glob matches at least one path
+using the `glob` module from the Python standard library.
 
-- `pytestFlags` and `unittestFlags` replaces `pytestFlagsArray` and `unittestFlagsArray` and become the new and conforming interface.
-
-- `pytestFlagsArray` and `unittestFlagsArray` are kept for compatibility purposes. They continue to be Bash-expanded before concatenated. Such compatibility layer would get removed in future releases.
-
-Almost all the refactored scripts are linted with ShellCheck, except `wrap.sh`, which I don't know how to lint correctly.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also make buildPythonPackage and buildPythonApplication
+stop escaping the elements of disabledTests and disabledTestPaths.
 ---
+ doc/languages-frameworks/python.section.md    | 12 +++--
+ .../python/hooks/pytest-check-hook.sh         | 44 +++++++++++--------
+ .../python/mk-python-derivation.nix           |  8 ++--
+ 3 files changed, 40 insertions(+), 24 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347194
-base-commit: e8f3fe8c6e51d782927787de195870fb50874877
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index 8cb52ba29861..5e2a4d0d56c5 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -1273,7 +1273,7 @@ Using the example above, the analogous `pytestCheckHook` usage would be:
+   ];
+ 
+   # requires additional data
+-  pytestFlagsArray = [
++  pytestFlags = [
+     "tests/"
+     "--ignore=tests/integration"
+   ];
+@@ -2002,7 +2002,7 @@ Occasionally packages don't make use of a common test framework, which may then
+ 
+ * Non-working tests can often be deselected. Most Python modules
+   do follow the standard test protocol where the pytest runner can be used.
+-  `pytest` supports the `-k` and `--ignore` parameters to ignore test
++  `pytest` supports the `-k` and `--ignore-glob` parameters to ignore test
+   methods or classes as well as whole files. For `pytestCheckHook` these are
+   conveniently exposed as `disabledTests` and `disabledTestPaths` respectively.
+ 
+@@ -2019,11 +2019,17 @@ Occasionally packages don't make use of a common test framework, which may then
+     ];
+ 
+     disabledTestPaths = [
+-      "this/file.py"
++      "path/to/performance.py"
++      "path/to/connect-*.py"
+     ];
+   }
+   ```
+ 
++  ::: {.note}
++  If the test path to disable contains characters like `*`, `?`, `[`, and `]`,
++  quote them with square brackets (`[*]`, `[?]`, `[[]`, and `[]]`) to match literally.
++  :::
++
+ * Tests that attempt to access `$HOME` can be fixed by using the following
+   work-around before running tests (e.g. `preCheck`): `export HOME=$(mktemp -d)`
+ * Compiling with Cython causes tests to fail with a `ModuleNotLoadedError`.
+diff --git a/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh b/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh
+index b542398a92b0..3c0bb623b2f9 100644
+--- a/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh
++++ b/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh
+@@ -1,33 +1,41 @@
+ # Setup hook for pytest
+-echo "Sourcing pytest-check-hook"
+ 
+-declare -ar disabledTests
+-declare -a disabledTestPaths
++echo "Sourcing pytest-check-hook"
+ 
+ function pytestCheckPhase() {
+     echo "Executing pytestCheckPhase"
+     runHook preCheck
+ 
+     # Compose arguments
+-    args=" -m pytest"
+-    if [ -n "$disabledTests" ]; then
++    local -a flagsArray=(-m pytest)
++    if [ -n "${disabledTests[*]-}" ]; then
+         disabledTestsString="not $(concatStringsSep " and not " disabledTests)"
+-        args+=" -k \""$disabledTestsString"\""
+-    fi
+-
+-    if [ -n "${disabledTestPaths-}" ]; then
+-        eval "disabledTestPaths=($disabledTestPaths)"
++        flagsArray+=(-k "$disabledTestsString")
+     fi
+ 
+-    for path in ${disabledTestPaths[@]}; do
+-        if [ ! -e "$path" ]; then
+-            echo "Disabled tests path \"$path\" does not exist. Aborting"
+-            exit 1
+-        fi
+-        args+=" --ignore=\"$path\""
++    local -a _pathsArray=()
++    concatTo _pathsArray disabledTestPaths
++    for path in "${_pathsArray[@]}"; do
++        # Check if every path glob matches at least one path
++        @pythonCheckInterpreter@ <(cat <<EOF
++import glob
++import sys
++path_glob=sys.argv[1]
++if not len(path_glob):
++    sys.exit('Got an empty disabled tests path glob. Aborting')
++if next(glob.iglob(path_glob), None) is None:
++    sys.exit('Disabled tests path glob "{}" does not match any paths. Aborting'.format(path_glob))
++EOF
++        ) "$path"
++        flagsArray+=("--ignore-glob=$path")
+     done
+-    args+=" ${pytestFlagsArray[@]}"
+-    eval "@pythonCheckInterpreter@ $args"
++
++    # Compatibility layer to the obsolete pytestFlagsArray
++    eval "flagsArray+=(${pytestFlagsArray[*]-})"
++
++    concatTo flagsArray pytestFlags
++    echoCmd 'pytest flags' "${flagsArray[@]}"
++    @pythonCheckInterpreter@ "${flagsArray[@]}"
+ 
+     runHook postCheck
+     echo "Finished executing pytestCheckPhase"
+diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+index 24791a6c41ea..7b1e212bbaf9 100644
+--- a/pkgs/development/interpreters/python/mk-python-derivation.nix
++++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
+@@ -106,6 +106,7 @@ let
+     "format"
+     "disabledTestPaths"
+     "disabledTests"
++    "pytestFlags"
+     "pytestFlagsArray"
+     "unittestFlagsArray"
+     "outputs"
+@@ -434,13 +435,14 @@ let
+       }
+       // optionalAttrs (attrs.doCheck or true) (
+         optionalAttrs (disabledTestPaths != [ ]) {
+-          disabledTestPaths = escapeShellArgs disabledTestPaths;
++          disabledTestPaths = disabledTestPaths;
+         }
+         // optionalAttrs (attrs ? disabledTests) {
+-          # `escapeShellArgs` should be used as well as `disabledTestPaths`,
+-          # but some packages rely on existing raw strings.
+           disabledTests = attrs.disabledTests;
+         }
++        // optionalAttrs (attrs ? pytestFlags) {
++          pytestFlags = attrs.pytestFlags;
++        }
+         // optionalAttrs (attrs ? pytestFlagsArray) {
+           pytestFlagsArray = attrs.pytestFlagsArray;
+         }

@@ -1,45 +1,50 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/67] python312Packages.argostranslate: mark as broken on x86_64-darwin
-Date: Tue, 08 Oct 2024 11:20:38 +0000
-Message-ID: <347274.patch.453cd7b9d3a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/67] python312Packages.awkward-cpp: 38 -> 39
+Date: Tue, 08 Oct 2024 11:20:39 +0000
+Message-ID: <347274.patch.7c5da9d33853@nixpkgs.nixlore.dev>
 In-Reply-To: <347274@nixpkgs.nixlore.dev>
 References: <347274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347274/commits/453cd7b9d3a001722b749b5b11e59381048e4ca9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347274/commits/7c5da9d3385330ac8ef5337fc26eb7260b7d84a4
 X-GitHub-Login: KSJ2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/argostranslate/default.nix            | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Diff:
+https://github.com/scikit-hep/awkward/compare/refs/tags/v2.6.8...v2.6.9
 
-diff --git a/pkgs/development/python-modules/argostranslate/default.nix b/pkgs/development/python-modules/argostranslate/default.nix
-index 69e3bf1cc0f8..f3121e90dd5b 100644
---- a/pkgs/development/python-modules/argostranslate/default.nix
-+++ b/pkgs/development/python-modules/argostranslate/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchPypi,
-   pytestCheckHook,
-@@ -54,10 +55,12 @@ buildPythonPackage rec {
-     "argostranslate.translate"
-   ];
+Changelog: https://github.com/scikit-hep/awkward/releases/tag/v2.6.9
+---
+ pkgs/development/python-modules/awkward-cpp/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/awkward-cpp/default.nix b/pkgs/development/python-modules/awkward-cpp/default.nix
+index f503f2ad0af5..bebc46bbd89f 100644
+--- a/pkgs/development/python-modules/awkward-cpp/default.nix
++++ b/pkgs/development/python-modules/awkward-cpp/default.nix
+@@ -11,13 +11,13 @@
  
--  meta = with lib; {
-+  meta = {
-     description = "Open-source offline translation library written in Python";
-     homepage = "https://www.argosopentech.com";
--    license = licenses.mit;
--    maintainers = with maintainers; [ misuzu ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ misuzu ];
-+    # Segfaults at import
-+    broken = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64;
+ buildPythonPackage rec {
+   pname = "awkward-cpp";
+-  version = "38";
++  version = "39";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "awkward_cpp";
+     inherit version;
+-    hash = "sha256-l0SVah14fD0hXqE8WqG2EQnIk/Ad0e/i2mj1jt6K0Vs=";
++    hash = "sha256-YdoAEZnqIJRITijKB0WR0uxmDxF+mperieYNpAUnI4U=";
    };
- }
+ 
+   build-system = [
+@@ -36,7 +36,6 @@ buildPythonPackage rec {
+   meta = {
+     description = "CPU kernels and compiled extensions for Awkward Array";
+     homepage = "https://github.com/scikit-hep/awkward";
+-    changelog = "https://github.com/scikit-hep/awkward/releases/tag/v${version}";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ veprbl ];
+   };

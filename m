@@ -1,36 +1,69 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "trueNAHO" <trueNAHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] antora-lunr-extension: init at 1.0.0-alpha.8
-Date: Tue, 08 Oct 2024 14:45:36 +0000
-Message-ID: <332341.c2400060157@nixpkgs.nixlore.dev>
+Date: Tue, 08 Oct 2024 17:31:09 +0000
+Message-ID: <332341.c2400442710@nixpkgs.nixlore.dev>
 In-Reply-To: <332341@nixpkgs.nixlore.dev>
 References: <332341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332341#issuecomment-2400060157
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332341#issuecomment-2400442710
+X-GitHub-Login: trueNAHO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @philiptaron, how should we resolve this?
+# Changelog
 
-Let's take a look at what [the script](https://github.com/NixOS/nixpkgs/blob/9e709603b4f7437c51586b9bd7c69ad905299f14/pkgs/build-support/fetchgit/deterministic-git#L8-L45) is doing for us.
+## v6: https://github.com/NixOS/nixpkgs/commit/7a31aa56e8dfdaa623bc897e33cd1570b64da77c
 
-1. Removing files that contain timestamps or otherwise have non-deterministic properties.
-> https://github.com/NixOS/nixpkgs/blob/9e709603b4f7437c51586b9bd7c69ad905299f14/pkgs/build-support/fetchgit/deterministic-git#L16-L19
+- remove redundant `pkgs/build-support/fetchgit/deterministic-git` call
 
-2. Removing all remote branches.
-> https://github.com/NixOS/nixpkgs/blob/9e709603b4f7437c51586b9bd7c69ad905299f14/pkgs/build-support/fetchgit/deterministic-git#L21-L24
+## v5: https://github.com/NixOS/nixpkgs/commit/57d984cae09a4109a98740249e30cbcd519adb3c
 
-3. Removing tags not reachable from HEAD. If we're exactly on a tag, don't delete it.
-> https://github.com/NixOS/nixpkgs/blob/9e709603b4f7437c51586b9bd7c69ad905299f14/pkgs/build-support/fetchgit/deterministic-git#L28-L33
+- format code with `nixfmt`
 
-4. Do a full repack single-threaded
-> https://github.com/NixOS/nixpkgs/blob/9e709603b4f7437c51586b9bd7c69ad905299f14/pkgs/build-support/fetchgit/deterministic-git#L36-L38
+## v4: https://github.com/NixOS/nixpkgs/commit/a8b38f52249f80ed7724342c55f2e9f79ad1c55a
 
-5. Garbage collect unreferenced objects.
-> https://github.com/NixOS/nixpkgs/blob/9e709603b4f7437c51586b9bd7c69ad905299f14/pkgs/build-support/fetchgit/deterministic-git#L43
+- `antora`
+    - improve Git reproducibility of test framework
+    - add `meta` attribute to test framework
+    - sort `meta` entries
 
-#### We don't need any of that; the repository is empty.
+- `antora-ui-default`
+    - inline `pname` value
 
-So we can resolve it by deleting the line and blaming me for picking an example that wasn't what was needed in this case.
+- specify `meta.platforms` for all packages
+- sort attribute declarations according to Nixpkgs conventions
+- rebase on top of commit 8885a1e21ad4 ("lib/systems/architectures: add sapphirerapids/emeraldrapids")
+
+## v3: https://github.com/NixOS/nixpkgs/commit/b63ef6df743c3164c259524875c896273d0008d5
+
+* `antora-lunr-extension`
+    * do not access files outside package
+
+## v2: https://github.com/NixOS/nixpkgs/commit/465f7f2a4c5336268ac3e1ff3912d1ded43f39b7
+
+* `antora`
+    * verify core functionality with a minimal working example
+    * move package into `pkgs/by-name` directory
+    * declare `passthru.updateScript`
+    * add naho as maintainer
+    * minor code style improvements
+
+* `antora-ui-default`
+    * extract inline `antora-lunr-extension` package into its own package
+    * fetch UI bundle from a fork to make the package reproducible
+
+* `antora-lunr-extension`
+    * verify core functionality with a minimal working example
+    * disable NPM tests that are fetching data at runtime
+    * add `longDescription`
+    * declare `passthru.updateScript`
+
+* add `Link: https://github.com/NixOS/nixpkgs/pull/332341` tag to every commit
+
+## v1: https://github.com/NixOS/nixpkgs/commit/827c50d0f793a06c85460c784002054aec07f0be
+
+* Remove unnecessary `callPackage` in `pkgs/top-level/all-packages.nix`
+
+## v0: https://github.com/NixOS/nixpkgs/commit/0fabb0979de2ebd7ae556d1225b6edc2315825ed

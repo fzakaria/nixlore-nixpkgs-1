@@ -1,27 +1,22 @@
-From: "sodiboo" <sodiboo@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] niri: refactor & cleanup
-Date: Tue, 08 Oct 2024 15:51:37 +0000
-Message-ID: <347232.rc1792131800@nixpkgs.nixlore.dev>
-In-Reply-To: <347232.patch.9b12b9803339@nixpkgs.nixlore.dev>
-References: <347232@nixpkgs.nixlore.dev> <347232.patch.9b12b9803339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astro-language-server: 2.14.2 -> 2.15.0
+Date: Tue, 08 Oct 2024 15:53:45 +0000
+Message-ID: <347261.rc1792134785@nixpkgs.nixlore.dev>
+In-Reply-To: <347261.r2354915559@nixpkgs.nixlore.dev>
+References: <347261@nixpkgs.nixlore.dev> <347261.r2354915559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347232#discussion_r1792131800
-X-GitHub-Login: sodiboo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347261#discussion_r1792134785
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/niri/package.nix b/pkgs/by-name/ni/niri/package.nix
-> @@ -38,56 +47,76 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> +      mesa # For libgbm
-> +      pango
-> +      seatd
-> +      wayland # For libwayland-client
-> +    ]
-> +    ++ lib.optional (withDbus || withScreencastSupport || withSystemd) dbus
-> +    ++ lib.optional withScreencastSupport pipewire
-> +    ++ lib.optional withSystemd systemd; # Also includes libudev
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -3085,6 +3085,8 @@ with pkgs;
+>  
+>    artyFX = callPackage ../applications/audio/artyFX { };
+>  
+> +  astro-language-server = callPackage ../by-name/as/astro-language-server/package.nix { pnpm_8 = pnpm_9; };
 
-isn't udev required to access input devices? like, is this actually an optional dependency?
+Why not just change the dependency in the package.nix?

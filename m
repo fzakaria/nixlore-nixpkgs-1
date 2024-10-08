@@ -1,17 +1,19 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildPython*: Deprecate and remove (buildPython* { ... }).override
-Date: Mon, 07 Oct 2024 17:11:43 +0000
-Message-ID: <333670.c2397469138@nixpkgs.nixlore.dev>
-In-Reply-To: <333670@nixpkgs.nixlore.dev>
-References: <333670@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_46_=E2=86=92_47?=
+Date: Tue, 08 Oct 2024 11:20:57 +0000
+Message-ID: <333911.rc1791690526@nixpkgs.nixlore.dev>
+In-Reply-To: <333911@nixpkgs.nixlore.dev>
+References: <333911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333670#issuecomment-2397469138
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333911#discussion_r1791690526
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for reviewing.
+> diff --git a/pkgs/desktops/gnome/extensions/update-extensions.py b/pkgs/desktops/gnome/extensions/update-extensions.py
+> @@ -22,6 +22,7 @@
+>      "44": "44",
 
-I adjusted some wording in the release note, substituting "is now deprecated" with "is now deprecated and removed."
+Shouldn't we drop some old versions at some point?

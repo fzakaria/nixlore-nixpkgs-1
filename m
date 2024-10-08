@@ -1,12 +1,12 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/37] microsoft-security-utilities-secret-masker: init at 1.0.0b3
-Date: Tue, 08 Oct 2024 06:54:25 +0000
-Message-ID: <347241.patch.4552414df11c@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/37] azure-cli: 2.64.0 -> 2.65.0
+Date: Tue, 08 Oct 2024 06:54:26 +0000
+Message-ID: <347241.patch.bf480e41d2f8@nixpkgs.nixlore.dev>
 In-Reply-To: <347241@nixpkgs.nixlore.dev>
 References: <347241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347241/commits/4552414df11c4d1ceec30ba3a6b590ddc61382dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347241/commits/bf480e41d2f872c641b6743b0da009c0dfc7d081
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,62 +14,40 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
- .../default.nix                               | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/microsoft-security-utilities-secret-masker/default.nix
+ pkgs/by-name/az/azure-cli/package.nix         | 4 ++--
+ pkgs/by-name/az/azure-cli/python-packages.nix | 1 +
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/microsoft-security-utilities-secret-masker/default.nix b/pkgs/development/python-modules/microsoft-security-utilities-secret-masker/default.nix
-new file mode 100644
-index 000000000000..ef2012371dd3
---- /dev/null
-+++ b/pkgs/development/python-modules/microsoft-security-utilities-secret-masker/default.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  setuptools,
-+  wheel,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "microsoft-security-utilities-secret-masker";
-+  version = "1.0.0b3";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    pname = "microsoft_security_utilities_secret_masker";
-+    inherit version;
-+    hash = "sha256-0EVIIwxno70stGCyjnH+bKwWj0jwbXapadnKR732c0M=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+    wheel
-+  ];
-+
-+  pythonImportsCheck = [
-+    "microsoft_security_utilities_secret_masker"
-+  ];
-+
-+  meta = {
-+    description = "A tool for detecting and masking secrets";
-+    homepage = "https://pypi.org/project/microsoft-security-utilities-secret-masker/";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7ad8f58a3be3..81e8cfd5d835 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7890,6 +7890,8 @@ self: super: with self; {
+diff --git a/pkgs/by-name/az/azure-cli/package.nix b/pkgs/by-name/az/azure-cli/package.nix
+index d9bfd888dd7b..f81ddf69c130 100644
+--- a/pkgs/by-name/az/azure-cli/package.nix
++++ b/pkgs/by-name/az/azure-cli/package.nix
+@@ -21,14 +21,14 @@
+ }:
  
-   microsoft-kiota-serialization-text = callPackage ../development/python-modules/microsoft-kiota-serialization-text { };
+ let
+-  version = "2.64.0";
++  version = "2.65.0";
  
-+  microsoft-security-utilities-secret-masker = callPackage ../development/python-modules/microsoft-security-utilities-secret-masker { };
-+
-   midea-beautiful-air = callPackage ../development/python-modules/midea-beautiful-air { };
+   src = fetchFromGitHub {
+     name = "azure-cli-${version}-src";
+     owner = "Azure";
+     repo = "azure-cli";
+     rev = "azure-cli-${version}";
+-    hash = "sha256-1FnrUvRpAkZ0nAxen3seam2S49tBkK5N37ZD99OkvB0=";
++    hash = "sha256-IeiAB0AI6KNpXwx2Iv55LBARcwemakbblFlbfLheuGE=";
+   };
  
-   midiutil = callPackage ../development/python-modules/midiutil { };
+   # put packages that needs to be overridden in the py package scope
+diff --git a/pkgs/by-name/az/azure-cli/python-packages.nix b/pkgs/by-name/az/azure-cli/python-packages.nix
+index 5bde74450419..9b2185bbb22c 100644
+--- a/pkgs/by-name/az/azure-cli/python-packages.nix
++++ b/pkgs/by-name/az/azure-cli/python-packages.nix
+@@ -54,6 +54,7 @@ let
+             humanfriendly
+             jmespath
+             knack
++            microsoft-security-utilities-secret-masker
+             msal-extensions
+             msal
+             msrestazure

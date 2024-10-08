@@ -1,189 +1,47 @@
-From: "Benedikt Broich" <b.broich@posteo.de>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] webfontkitgenerator: move to by-name
-Date: Tue, 08 Oct 2024 10:11:07 +0000
-Message-ID: <347265.patch.648570884aac@nixpkgs.nixlore.dev>
-In-Reply-To: <347265@nixpkgs.nixlore.dev>
-References: <347265@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nginx: Create cryptographically secure htpasswd file
+Date: Tue, 08 Oct 2024 10:16:42 +0000
+Message-ID: <347266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347265/commits/648570884aac32825414d797c73743eaf047f1b1
-X-GitHub-Login: BenediktBroich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347266
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/webfontkitgenerator/default.nix      | 71 -------------------
- .../we/webfontkitgenerator/package.nix        | 71 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 71 insertions(+), 73 deletions(-)
- delete mode 100644 pkgs/applications/misc/webfontkitgenerator/default.nix
- create mode 100644 pkgs/by-name/we/webfontkitgenerator/package.nix
+## Things done
 
-diff --git a/pkgs/applications/misc/webfontkitgenerator/default.nix b/pkgs/applications/misc/webfontkitgenerator/default.nix
-deleted file mode 100644
-index 22f2e5e77b84..000000000000
---- a/pkgs/applications/misc/webfontkitgenerator/default.nix
-+++ /dev/null
-@@ -1,71 +0,0 @@
--{ appstream-glib
--, blueprint-compiler
--, desktop-file-utils
--, fetchFromGitHub
--, gettext
--, glib-networking
--, gobject-introspection
--, gtk4
--, gtksourceview5
--, lib
--, libadwaita
--, libsoup_3
--, meson
--, ninja
--, pkg-config
--, python3
--, python3Packages
--, stdenv
--, wrapGAppsHook4
--}:
--stdenv.mkDerivation (finalAttrs: {
--  pname = "webfont-kit-generator";
--  version = "1.2.0";
--
--  src = fetchFromGitHub {
--    owner = "rafaelmardojai";
--    repo = "webfont-kit-generator";
--    rev = finalAttrs.version;
--    hash = "sha256-ZfyF1Didce88/HaLeMNTw0nGzj3EZnC7V9OzsN21L40=";
--  };
--
--  nativeBuildInputs = [
--    appstream-glib
--    blueprint-compiler
--    desktop-file-utils
--    gettext
--    gobject-introspection
--    gtk4 # For gtk4-update-icon-cache
--    meson
--    ninja
--    pkg-config
--    wrapGAppsHook4
--  ];
--
--  buildInputs = [
--    glib-networking
--    gtk4
--    gtksourceview5
--    libadwaita
--    libsoup_3
--    (python3.withPackages (ps: with ps; [
--      brotli
--      fonttools
--      pygobject3
--    ]))
--  ];
--
--  propagatedBuildInputs = [
--    python3Packages.pygobject3
--    python3Packages.brotli
--  ];
--
--  meta = with lib; {
--    description = "Webfont Kit Generator is a simple utility that allows you to generate woff, woff2 and the necessary CSS boilerplate from non-web font formats (otf & ttf)";
--    mainProgram = "webfontkitgenerator";
--    homepage = "https://apps.gnome.org/app/com.rafaelmardojai.WebfontKitGenerator";
--    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ benediktbroich ];
--    platforms = platforms.unix;
--  };
--})
-diff --git a/pkgs/by-name/we/webfontkitgenerator/package.nix b/pkgs/by-name/we/webfontkitgenerator/package.nix
-new file mode 100644
-index 000000000000..22f2e5e77b84
---- /dev/null
-+++ b/pkgs/by-name/we/webfontkitgenerator/package.nix
-@@ -0,0 +1,71 @@
-+{ appstream-glib
-+, blueprint-compiler
-+, desktop-file-utils
-+, fetchFromGitHub
-+, gettext
-+, glib-networking
-+, gobject-introspection
-+, gtk4
-+, gtksourceview5
-+, lib
-+, libadwaita
-+, libsoup_3
-+, meson
-+, ninja
-+, pkg-config
-+, python3
-+, python3Packages
-+, stdenv
-+, wrapGAppsHook4
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "webfont-kit-generator";
-+  version = "1.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "rafaelmardojai";
-+    repo = "webfont-kit-generator";
-+    rev = finalAttrs.version;
-+    hash = "sha256-ZfyF1Didce88/HaLeMNTw0nGzj3EZnC7V9OzsN21L40=";
-+  };
-+
-+  nativeBuildInputs = [
-+    appstream-glib
-+    blueprint-compiler
-+    desktop-file-utils
-+    gettext
-+    gobject-introspection
-+    gtk4 # For gtk4-update-icon-cache
-+    meson
-+    ninja
-+    pkg-config
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [
-+    glib-networking
-+    gtk4
-+    gtksourceview5
-+    libadwaita
-+    libsoup_3
-+    (python3.withPackages (ps: with ps; [
-+      brotli
-+      fonttools
-+      pygobject3
-+    ]))
-+  ];
-+
-+  propagatedBuildInputs = [
-+    python3Packages.pygobject3
-+    python3Packages.brotli
-+  ];
-+
-+  meta = with lib; {
-+    description = "Webfont Kit Generator is a simple utility that allows you to generate woff, woff2 and the necessary CSS boilerplate from non-web font formats (otf & ttf)";
-+    mainProgram = "webfontkitgenerator";
-+    homepage = "https://apps.gnome.org/app/com.rafaelmardojai.WebfontKitGenerator";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ benediktbroich ];
-+    platforms = platforms.unix;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e33d4cbbb665..95f69cb4353a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2498,8 +2498,6 @@ with pkgs;
- 
-   cen64 = callPackage ../applications/emulators/cen64 { };
- 
--  webfontkitgenerator = callPackage ../applications/misc/webfontkitgenerator { };
--
-   collapseos-cvm = callPackage ../applications/emulators/collapseos-cvm { };
- 
-   coltrane = callPackage ../applications/misc/coltrane { };
+Explain how to create htpasswd file using cryptographically secure bcrypt hashing.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347266
+base-commit: 146e83d76bd8378bf56c0db8f9a19573e6e74c5d

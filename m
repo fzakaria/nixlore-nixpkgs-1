@@ -1,19 +1,20 @@
-From: "soopyc" <soopyc@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] writefreely: 0.15.0 -> 0.15.1
-Date: Tue, 08 Oct 2024 10:40:44 +0000
-Message-ID: <347269.c2399492140@nixpkgs.nixlore.dev>
-In-Reply-To: <347269@nixpkgs.nixlore.dev>
-References: <347269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] katawa-shoujo: Fetch from archive.org
+Date: Tue, 08 Oct 2024 10:42:10 +0000
+Message-ID: <347271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347269#issuecomment-2399492140
-X-GitHub-Login: soopyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347271
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 347269` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-24.05`, triggered by a label in #345932.
 
-  1 package built:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- writefreely
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347271
+base-commit: 43aa0741864d25c970441c63d1899a612adee0e2

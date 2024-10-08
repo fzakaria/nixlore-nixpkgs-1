@@ -1,19 +1,27 @@
-From: "itepastra" <itepastra@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terramate: 0.10.6 -> 0.10.7
-Date: Tue, 08 Oct 2024 16:49:31 +0000
-Message-ID: <347309.c2400368830@nixpkgs.nixlore.dev>
-In-Reply-To: <347309@nixpkgs.nixlore.dev>
-References: <347309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] niri: refactor & cleanup
+Date: Tue, 08 Oct 2024 16:51:44 +0000
+Message-ID: <347232.rc1792212396@nixpkgs.nixlore.dev>
+In-Reply-To: <347232.rc1792131800@nixpkgs.nixlore.dev>
+References: <347232@nixpkgs.nixlore.dev> <347232.rc1792131800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347309#issuecomment-2400368830
-X-GitHub-Login: itepastra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347232#discussion_r1792212396
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 347309` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/ni/niri/package.nix b/pkgs/by-name/ni/niri/package.nix
+> @@ -38,56 +47,76 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> +      mesa # For libgbm
+> +      pango
+> +      seatd
+> +      wayland # For libwayland-client
+> +    ]
+> +    ++ lib.optional (withDbus || withScreencastSupport || withSystemd) dbus
+> +    ++ lib.optional withScreencastSupport pipewire
+> +    ++ lib.optional withSystemd systemd; # Also includes libudev
 
-  1 package built:
-
-- terramate
+*Systemd's* libudev is, but yeah we need something when we're not building with that. `eudev` is the alternative AFAIK

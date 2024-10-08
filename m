@@ -1,237 +1,79 @@
-From: "Sarah Brofeldt" <sarah@qtr.dk>
+From: "Winston R. Milling" <Winston@Milli.ng>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/67] gitlab: 17.2.5 -> 17.2.8
-Date: Tue, 08 Oct 2024 11:20:15 +0000
-Message-ID: <347274.patch.2bac9814ef20@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/67] k3s_1_28: 1.28.13 -> 1.28.14
+Date: Tue, 08 Oct 2024 11:20:16 +0000
+Message-ID: <347274.patch.34923962d6ad@nixpkgs.nixlore.dev>
 In-Reply-To: <347274@nixpkgs.nixlore.dev>
 References: <347274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347274/commits/2bac9814ef201225c9c5d2a8e891680ab577b8f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347274/commits/34923962d6ada06f942592bd4454aef9efbc42f7
 X-GitHub-Login: KSJ2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-17.2.8:
-Fixes CVE-2024-4278
-Fixes CVE-2024-4099
-Fixes CVE-2024-8974
-
-17.2.7:
-
-Fixes CVE-2024-45409
+https://github.com/k3s-io/k3s/releases/tag/v1.28.14%2Bk3s1
 ---
- .../applications/version-management/gitlab/data.json | 12 ++++++------
- .../version-management/gitlab/gitaly/default.nix     |  4 ++--
- .../gitlab/gitlab-container-registry/default.nix     |  6 +++---
- .../gitlab/gitlab-pages/default.nix                  |  4 ++--
- .../gitlab/gitlab-workhorse/default.nix              |  2 +-
- .../version-management/gitlab/rubyEnv/Gemfile        |  4 ++--
- .../version-management/gitlab/rubyEnv/Gemfile.lock   | 12 ++++++------
- .../version-management/gitlab/rubyEnv/gemset.nix     |  8 ++++----
- 8 files changed, 26 insertions(+), 26 deletions(-)
+ .../cluster/k3s/1_28/images-versions.json        | 16 ++++++++--------
+ .../networking/cluster/k3s/1_28/versions.nix     | 16 ++++++++--------
+ 2 files changed, 16 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
-index 8b73993462c7..9b4b7f2ae019 100644
---- a/pkgs/applications/version-management/gitlab/data.json
-+++ b/pkgs/applications/version-management/gitlab/data.json
-@@ -1,15 +1,15 @@
+diff --git a/pkgs/applications/networking/cluster/k3s/1_28/images-versions.json b/pkgs/applications/networking/cluster/k3s/1_28/images-versions.json
+index 04c0f6616107..a26ec6ae686f 100644
+--- a/pkgs/applications/networking/cluster/k3s/1_28/images-versions.json
++++ b/pkgs/applications/networking/cluster/k3s/1_28/images-versions.json
+@@ -1,18 +1,18 @@
  {
--  "version": "17.2.5",
--  "repo_hash": "0l3s3k3v306ihn47lkj49b8vlly7v11clciwpf7ly4c5mwvwjlx6",
-+  "version": "17.2.8",
-+  "repo_hash": "172ba8vlaqphyhi6d5r9j3km7krxcis81dzlr5xch4i0apd0yyag",
-   "yarn_hash": "10y540bxwaz355p9r4q34199aibadrd5p4d9ck2y3n6735k0hm74",
-   "owner": "gitlab-org",
-   "repo": "gitlab",
--  "rev": "v17.2.5-ee",
-+  "rev": "v17.2.8-ee",
-   "passthru": {
--    "GITALY_SERVER_VERSION": "17.2.5",
--    "GITLAB_PAGES_VERSION": "17.2.5",
-+    "GITALY_SERVER_VERSION": "17.2.8",
-+    "GITLAB_PAGES_VERSION": "17.2.8",
-     "GITLAB_SHELL_VERSION": "14.37.0",
-     "GITLAB_ELASTICSEARCH_INDEXER_VERSION": "5.2.0",
--    "GITLAB_WORKHORSE_VERSION": "17.2.5"
-+    "GITLAB_WORKHORSE_VERSION": "17.2.8"
+   "airgap-images-amd64": {
+-    "url": "https://github.com/k3s-io/k3s/releases/download/v1.28.13%2Bk3s1/k3s-airgap-images-amd64.tar.zst",
+-    "sha256": "1v3vyrb86xijyvljs0s0skhxpjbarjqg2sx9m40332dfq9din7xq"
++    "url": "https://github.com/k3s-io/k3s/releases/download/v1.28.14%2Bk3s1/k3s-airgap-images-amd64.tar.zst",
++    "sha256": "0rydihys7r9sscl7bv2ixbs3b25jjxr9rsgzz5nwgz6ncsr6nn7v"
+   },
+   "airgap-images-arm": {
+-    "url": "https://github.com/k3s-io/k3s/releases/download/v1.28.13%2Bk3s1/k3s-airgap-images-arm.tar.zst",
+-    "sha256": "0yifpx6vix5bjzkz81i5rsn89hkpp0rhk77ndl1lgy66pq4csbmm"
++    "url": "https://github.com/k3s-io/k3s/releases/download/v1.28.14%2Bk3s1/k3s-airgap-images-arm.tar.zst",
++    "sha256": "036inn29k2c0wdbkxxh4fl6gs2g2wckv7856n7dhy791j33v8v0f"
+   },
+   "airgap-images-arm64": {
+-    "url": "https://github.com/k3s-io/k3s/releases/download/v1.28.13%2Bk3s1/k3s-airgap-images-arm64.tar.zst",
+-    "sha256": "1p8zf47pghhjqhrcvmzdbcfxxy78pjpqwvmhm3wdidsa8xyy375a"
++    "url": "https://github.com/k3s-io/k3s/releases/download/v1.28.14%2Bk3s1/k3s-airgap-images-arm64.tar.zst",
++    "sha256": "107s3imimc3gg8hmahihqc8930yzqcgxly7rhjia1z76vskswhpx"
+   },
+   "images-list": {
+-    "url": "https://github.com/k3s-io/k3s/releases/download/v1.28.13%2Bk3s1/k3s-images.txt",
+-    "sha256": "1f1d33jn4g5b6zmzdzzm4ffwfrmjwh60v9gnph0ysxjwsq1k0pxp"
++    "url": "https://github.com/k3s-io/k3s/releases/download/v1.28.14%2Bk3s1/k3s-images.txt",
++    "sha256": "1l71xhcj2z9fz3mn89iyyxznrgk59qgng549iq3zc8w3l0hl0qry"
    }
  }
-diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-index 68acfdcf5343..3fe22d7050f0 100644
---- a/pkgs/applications/version-management/gitlab/gitaly/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-@@ -6,7 +6,7 @@
- }:
- 
- let
--  version = "17.2.5";
-+  version = "17.2.8";
-   package_version = "v${lib.versions.major version}";
-   gitaly_package = "gitlab.com/gitlab-org/gitaly/${package_version}";
- 
-@@ -20,7 +20,7 @@ let
-       owner = "gitlab-org";
-       repo = "gitaly";
-       rev = "v${version}";
--      hash = "sha256-R6GmIBU7rzLBsegcXPjc9Dxp9qe3tP6unqOsnyiozgw=";
-+      hash = "sha256-3LaBETnwWmiIi7r68NB8LeJ7fo6oP28fS3TbU5JanOE=";
-     };
- 
-     vendorHash = "sha256-FqnGVRldhevJgBBvJcvGXzRaYWqSHzZiXIQmCNzJv+4=";
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-container-registry/default.nix b/pkgs/applications/version-management/gitlab/gitlab-container-registry/default.nix
-index bbf6c9292206..202944412ca3 100644
---- a/pkgs/applications/version-management/gitlab/gitlab-container-registry/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitlab-container-registry/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "gitlab-container-registry";
--  version = "4.9.0";
-+  version = "4.10.0";
-   rev = "v${version}-gitlab";
- 
-   # nixpkgs-update: no auto update
-@@ -10,10 +10,10 @@ buildGoModule rec {
-     owner = "gitlab-org";
-     repo = "container-registry";
-     inherit rev;
--    hash = "sha256-kBM5ICESRUwHlM9FeJEFQFTM2E2zIF6axOGOHNmloKo=";
-+    hash = "sha256-9OiuA0TqRfnZKfAeLbIcPUw5qH6twWKqt0IP8roaWNg=";
-   };
- 
--  vendorHash = "sha256-nePIExsIWJgBDUrkkVBzc0qsYdfxR7GL1VhdWcVJnLg=";
-+  vendorHash = "sha256-Bzhg5coOrs3JO6Qslr9csUIrnCMJiG89Fio8ziJjH9k=";
- 
-   postPatch = ''
-     # Disable flaky inmemory storage driver test
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix b/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix
-index 30dd1ff03d37..e30dcebfd697 100644
---- a/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix
-@@ -2,14 +2,14 @@
- 
- buildGoModule rec {
-   pname = "gitlab-pages";
--  version = "17.2.5";
-+  version = "17.2.8";
- 
-   # nixpkgs-update: no auto update
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "gitlab-pages";
-     rev = "v${version}";
--    hash = "sha256-5qksHuY7EzCoCMBxF4souvUz8xFstfzOZT3CF5YsV7M=";
-+    hash = "sha256-NaLRCLmgDI4ArJyntkmYICVEpwZtAU6XVTmXAh4kOSc=";
-   };
- 
-   vendorHash = "sha256-yNHeM8MExcLwv2Ga4vtBmPFBt/Rj7Gd4QQYDlnAIo+c=";
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-index 5948a05158b5..ef6709b94540 100644
---- a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-@@ -5,7 +5,7 @@ in
- buildGoModule rec {
-   pname = "gitlab-workhorse";
- 
--  version = "17.2.5";
-+  version = "17.2.8";
- 
-   # nixpkgs-update: no auto update
-   src = fetchFromGitLab {
-diff --git a/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile b/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile
-index 9152b022d52e..2bb3d4092ed8 100644
---- a/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile
-+++ b/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile
-@@ -76,7 +76,7 @@ gem 'doorkeeper', '~> 5.6', '>= 5.6.6' # rubocop:todo Gemfile/MissingFeatureCate
- gem 'doorkeeper-openid_connect', '~> 1.8', '>= 1.8.7' # rubocop:todo Gemfile/MissingFeatureCategory
- gem 'doorkeeper-device_authorization_grant', '~> 1.0.0', feature_category: :system_access
- gem 'rexml', '~> 3.2.6' # rubocop:todo Gemfile/MissingFeatureCategory
--gem 'ruby-saml', '~> 1.15.0' # rubocop:todo Gemfile/MissingFeatureCategory
-+gem 'ruby-saml', '~> 1.17.0', feature_category: :system_access
- gem 'omniauth', '~> 2.1.0' # rubocop:todo Gemfile/MissingFeatureCategory
- gem 'omniauth-auth0', '~> 3.1' # rubocop:todo Gemfile/MissingFeatureCategory
- gem 'omniauth-azure-activedirectory-v2', '~> 2.0' # rubocop:todo Gemfile/MissingFeatureCategory
-@@ -85,7 +85,7 @@ gem 'omniauth-github', '2.0.1' # rubocop:todo Gemfile/MissingFeatureCategory
- gem 'omniauth-gitlab', '~> 4.0.0', path: 'vendor/gems/omniauth-gitlab' # See vendor/gems/omniauth-gitlab/README.md # rubocop:todo Gemfile/MissingFeatureCategory
- gem 'omniauth-google-oauth2', '~> 1.1' # rubocop:todo Gemfile/MissingFeatureCategory
- gem 'omniauth-oauth2-generic', '~> 0.2.2' # rubocop:todo Gemfile/MissingFeatureCategory
--gem 'omniauth-saml', '~> 2.1.0' # rubocop:todo Gemfile/MissingFeatureCategory
-+gem 'omniauth-saml', '~> 2.2.1', feature_category: :system_access
- gem 'omniauth-shibboleth-redux', '~> 2.0', require: 'omniauth-shibboleth' # rubocop:todo Gemfile/MissingFeatureCategory
- gem 'omniauth_crowd', '~> 2.4.0', path: 'vendor/gems/omniauth_crowd' # See vendor/gems/omniauth_crowd/README.md # rubocop:todo Gemfile/MissingFeatureCategory
- gem 'omniauth_openid_connect', '~> 0.6.1' # rubocop:todo Gemfile/MissingFeatureCategory
-diff --git a/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile.lock b/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile.lock
-index c62ad405603a..681d70b50896 100644
---- a/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile.lock
-+++ b/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile.lock
-@@ -1207,9 +1207,9 @@ GEM
-     omniauth-oauth2-generic (0.2.8)
-       omniauth-oauth2 (~> 1.0)
-       rake
--    omniauth-saml (2.1.0)
--      omniauth (~> 2.0)
--      ruby-saml (~> 1.12)
-+    omniauth-saml (2.2.1)
-+      omniauth (~> 2.1)
-+      ruby-saml (~> 1.17)
-     omniauth-shibboleth-redux (2.0.0)
-       omniauth (>= 2.0.0)
-     omniauth_openid_connect (0.6.1)
-@@ -1627,7 +1627,7 @@ GEM
-     ruby-openai (3.7.0)
-       httparty (>= 0.18.1)
-     ruby-progressbar (1.11.0)
--    ruby-saml (1.15.0)
-+    ruby-saml (1.17.0)
-       nokogiri (>= 1.13.10)
-       rexml
-     ruby-statistics (3.0.0)
-@@ -2136,7 +2136,7 @@ DEPENDENCIES
-   omniauth-google-oauth2 (~> 1.1)
-   omniauth-oauth2-generic (~> 0.2.2)
-   omniauth-salesforce (~> 1.0.5)!
--  omniauth-saml (~> 2.1.0)
-+  omniauth-saml (~> 2.2.1)
-   omniauth-shibboleth-redux (~> 2.0)
-   omniauth_crowd (~> 2.4.0)!
-   omniauth_openid_connect (~> 0.6.1)
-@@ -2218,7 +2218,7 @@ DEPENDENCIES
-   ruby-magic (~> 0.6)
-   ruby-openai (~> 3.7)
-   ruby-progressbar (~> 1.10)
--  ruby-saml (~> 1.15.0)
-+  ruby-saml (~> 1.17.0)
-   rubyzip (~> 2.3.2)
-   rugged (~> 1.6)
-   sanitize (~> 6.0.2)
-diff --git a/pkgs/applications/version-management/gitlab/rubyEnv/gemset.nix b/pkgs/applications/version-management/gitlab/rubyEnv/gemset.nix
-index f24b73179060..741336ca7211 100644
---- a/pkgs/applications/version-management/gitlab/rubyEnv/gemset.nix
-+++ b/pkgs/applications/version-management/gitlab/rubyEnv/gemset.nix
-@@ -4428,10 +4428,10 @@ src:
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "01k9rkg97npcgm8r4x3ja8y20hsg4zy0dcjpzafx148q4yxbg74n";
-+      sha256 = "00nn24s74miy7p65y8lwpjfwgcn7fwld61f9ghngal4asgw6pfwa";
-       type = "gem";
-     };
--    version = "2.1.0";
-+    version = "2.2.1";
-   };
-   omniauth-shibboleth-redux = {
-     dependencies = ["omniauth"];
-@@ -6029,10 +6029,10 @@ src:
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "18vnbzin5ypxrgcs9lllg7x311b69dyrdw2w1pwz84438hmxm79s";
-+      sha256 = "1adq06m684gnpjp6qyb8shgj8jjy2npcfg7y6mg2ab9ilfdq6684";
-       type = "gem";
-     };
--    version = "1.15.0";
-+    version = "1.17.0";
-   };
-   ruby-statistics = {
-     groups = ["default" "test"];
+diff --git a/pkgs/applications/networking/cluster/k3s/1_28/versions.nix b/pkgs/applications/networking/cluster/k3s/1_28/versions.nix
+index 9128fbda8dfb..d83ef9bc8c87 100644
+--- a/pkgs/applications/networking/cluster/k3s/1_28/versions.nix
++++ b/pkgs/applications/networking/cluster/k3s/1_28/versions.nix
+@@ -1,15 +1,15 @@
+ {
+-  k3sVersion = "1.28.13+k3s1";
+-  k3sCommit = "47737e1c4c941325574e8aa14e4a3af2e596f696";
+-  k3sRepoSha256 = "1x66n36lxcvi5d9bdz0f1w2p24493rh3vbk1pskqd1f3v3fbv7kn";
+-  k3sVendorHash = "sha256-/knBr0l7dZ6lX9QpohyPNrFEi4WQpNM01zOE5bCIB2E=";
++  k3sVersion = "1.28.14+k3s1";
++  k3sCommit = "3ef2bdb1e5ba667b735a65cbfa43229fd49230ef";
++  k3sRepoSha256 = "146xxpldp7bffn8sigfp9xjj8hw793ybp1xrfyb9s0bd85yxiw4x";
++  k3sVendorHash = "sha256-Y5s5lPP2bVGPHQPma3DJYYP91I3HQQoi+KbjEZpTr6w=";
+   chartVersions = import ./chart-versions.nix;
+   imagesVersions = builtins.fromJSON (builtins.readFile ./images-versions.json);
+   k3sRootVersion = "0.14.0";
+   k3sRootSha256 = "15cs9faw3jishsb5nhgmb5ldjc47hkwf7hz2126fp8ahf80m0fcl";
+-  k3sCNIVersion = "1.4.0-k3s2";
+-  k3sCNISha256 = "17dg6jgjx18nrlyfmkv14dhzxsljz4774zgwz5dchxcf38bvarqa";
+-  containerdVersion = "1.7.20-k3s2.28";
+-  containerdSha256 = "0jqqa9202d94qd7g8d5zy161snlsc42cdjpmp50w4j3pnp2i1cki";
++  k3sCNIVersion = "1.5.1-k3s1";
++  k3sCNISha256 = "1bkz78p77aiw64hdvmlgc5zir9x8zha8qprfaab48jxbcsj3dfi7";
++  containerdVersion = "1.7.21-k3s2.28";
++  containerdSha256 = "00gdmd617mxf246m3mfz8if8snaciib4zdb7fm12mdhf52w031a6";
+   criCtlVersion = "1.26.0-rc.0-k3s1";
+ }

@@ -1,193 +1,229 @@
 From: "Benedikt Broich" <b.broich@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] blueprint-compiler: move to by-name
-Date: Tue, 08 Oct 2024 10:11:04 +0000
-Message-ID: <347265.patch.679619e8a3fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] citations: move to by-name
+Date: Tue, 08 Oct 2024 10:11:05 +0000
+Message-ID: <347265.patch.2b010161bfa0@nixpkgs.nixlore.dev>
 In-Reply-To: <347265@nixpkgs.nixlore.dev>
 References: <347265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347265/commits/679619e8a3fb9e4816345e435f4b763ed732b015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347265/commits/2b010161bfa09c02d28678dff0363aa7f513b8a4
 X-GitHub-Login: BenediktBroich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/bl/blueprint-compiler/package.nix | 73 +++++++++++++++++++
- .../compilers/blueprint/default.nix           | 73 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 73 insertions(+), 75 deletions(-)
- create mode 100644 pkgs/by-name/bl/blueprint-compiler/package.nix
- delete mode 100644 pkgs/development/compilers/blueprint/default.nix
+ pkgs/applications/misc/citations/default.nix | 91 --------------------
+ pkgs/by-name/ci/citations/package.nix        | 91 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 -
+ 3 files changed, 91 insertions(+), 93 deletions(-)
+ delete mode 100644 pkgs/applications/misc/citations/default.nix
+ create mode 100644 pkgs/by-name/ci/citations/package.nix
 
-diff --git a/pkgs/by-name/bl/blueprint-compiler/package.nix b/pkgs/by-name/bl/blueprint-compiler/package.nix
-new file mode 100644
-index 000000000000..95903e2e76d1
---- /dev/null
-+++ b/pkgs/by-name/bl/blueprint-compiler/package.nix
-@@ -0,0 +1,73 @@
-+{ dbus
-+, fetchFromGitLab
-+, gobject-introspection
-+, lib
-+, libadwaita
-+, meson
-+, ninja
-+, python3
-+, stdenv
-+, testers
-+, xvfb-run
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "blueprint-compiler";
-+  version = "0.12.0";
-+
-+  src = fetchFromGitLab {
-+    domain = "gitlab.gnome.org";
-+    owner = "jwestman";
-+    repo = "blueprint-compiler";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-pvYSFCiYynH3E6QOTu4RfG+6eucq++yiRu75qucSlZU=";
-+  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+  ];
-+
-+  buildInputs = [
-+    libadwaita
-+    (python3.withPackages (ps: with ps; [
-+      pygobject3
-+    ]))
-+  ];
-+
-+  propagatedBuildInputs = [
-+    # For setup hook, so that the compiler can find typelib files
-+    gobject-introspection
-+  ];
-+
-+  nativeCheckInputs = [
-+    dbus
-+    xvfb-run
-+  ];
-+
-+  # requires xvfb-run
-+  doCheck = !stdenv.hostPlatform.isDarwin
-+  && false;  # tests time out
-+
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    xvfb-run dbus-run-session \
-+      --config-file=${dbus}/share/dbus-1/session.conf \
-+      meson test --no-rebuild --print-errorlogs
-+
-+    runHook postCheck
-+  '';
-+
-+  passthru.tests.version = testers.testVersion {
-+    package = finalAttrs.finalPackage;
-+  };
-+
-+  meta = with lib; {
-+    description = "Markup language for GTK user interface files";
-+    mainProgram = "blueprint-compiler";
-+    homepage = "https://gitlab.gnome.org/jwestman/blueprint-compiler";
-+    license = licenses.lgpl3Plus;
-+    maintainers = with maintainers; [ benediktbroich ranfdev ];
-+    platforms = platforms.unix;
-+  };
-+})
-diff --git a/pkgs/development/compilers/blueprint/default.nix b/pkgs/development/compilers/blueprint/default.nix
+diff --git a/pkgs/applications/misc/citations/default.nix b/pkgs/applications/misc/citations/default.nix
 deleted file mode 100644
-index 95903e2e76d1..000000000000
---- a/pkgs/development/compilers/blueprint/default.nix
+index 178a0e25cbf6..000000000000
+--- a/pkgs/applications/misc/citations/default.nix
 +++ /dev/null
-@@ -1,73 +0,0 @@
--{ dbus
+@@ -1,91 +0,0 @@
+-{ cargo
+-, darwin
+-, desktop-file-utils
 -, fetchFromGitLab
--, gobject-introspection
+-, gettext
+-, glib
+-, gtk4
+-, gtksourceview5
 -, lib
 -, libadwaita
 -, meson
 -, ninja
--, python3
+-, pkg-config
+-, poppler
+-, rustPlatform
+-, rustc
 -, stdenv
 -, testers
--, xvfb-run
+-, wrapGAppsHook4
+-, clippy
 -}:
+-
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "blueprint-compiler";
--  version = "0.12.0";
+-  pname = "citations";
+-  version = "0.6.2";
 -
 -  src = fetchFromGitLab {
 -    domain = "gitlab.gnome.org";
--    owner = "jwestman";
--    repo = "blueprint-compiler";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-pvYSFCiYynH3E6QOTu4RfG+6eucq++yiRu75qucSlZU=";
+-    owner = "World";
+-    repo = "citations";
+-    rev = finalAttrs.version;
+-    hash = "sha256-RV9oQcXzRsNcvZc/8Xt7qZ/88DvHofC2Av0ftxzeF6Q=";
+-  };
+-
+-  cargoDeps = rustPlatform.fetchCargoTarball {
+-    src = finalAttrs.src;
+-    hash = "sha256-XlqwgXuwxR6oEz0+hYAp/3b+XxH+Vd/DGr5j+iKhUjQ=";
 -  };
 -
 -  nativeBuildInputs = [
+-    desktop-file-utils
+-    gettext
+-    glib
 -    meson
 -    ninja
+-    pkg-config
+-    rustPlatform.cargoSetupHook
+-    cargo
+-    rustc
+-    wrapGAppsHook4
 -  ];
 -
 -  buildInputs = [
+-    glib
+-    gtk4
+-    gtksourceview5
 -    libadwaita
--    (python3.withPackages (ps: with ps; [
--      pygobject3
--    ]))
+-    poppler
+-  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    darwin.apple_sdk.frameworks.Foundation
 -  ];
 -
--  propagatedBuildInputs = [
--    # For setup hook, so that the compiler can find typelib files
--    gobject-introspection
--  ];
+-  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang (lib.concatStringsSep " " [
+-    "-Wno-typedef-redefinition"
+-    "-Wno-unused-parameter"
+-    "-Wno-missing-field-initializers"
+-    "-Wno-incompatible-function-pointer-types"
+-  ]);
 -
--  nativeCheckInputs = [
--    dbus
--    xvfb-run
--  ];
+-  doCheck = true;
 -
--  # requires xvfb-run
--  doCheck = !stdenv.hostPlatform.isDarwin
--  && false;  # tests time out
+-  nativeCheckInputs = [ clippy ];
 -
--  checkPhase = ''
--    runHook preCheck
--
--    xvfb-run dbus-run-session \
--      --config-file=${dbus}/share/dbus-1/session.conf \
--      meson test --no-rebuild --print-errorlogs
--
--    runHook postCheck
+-  preCheck = ''
+-    sed -i -e '/PATH=/d' ../src/meson.build
 -  '';
 -
 -  passthru.tests.version = testers.testVersion {
 -    package = finalAttrs.finalPackage;
+-    command = "citations --help";
 -  };
 -
 -  meta = with lib; {
--    description = "Markup language for GTK user interface files";
--    mainProgram = "blueprint-compiler";
--    homepage = "https://gitlab.gnome.org/jwestman/blueprint-compiler";
--    license = licenses.lgpl3Plus;
--    maintainers = with maintainers; [ benediktbroich ranfdev ];
+-    description = "Manage your bibliographies using the BibTeX format";
+-    homepage = "https://apps.gnome.org/app/org.gnome.World.Citations";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ benediktbroich ];
 -    platforms = platforms.unix;
+-    mainProgram = "citations";
 -  };
 -})
+diff --git a/pkgs/by-name/ci/citations/package.nix b/pkgs/by-name/ci/citations/package.nix
+new file mode 100644
+index 000000000000..178a0e25cbf6
+--- /dev/null
++++ b/pkgs/by-name/ci/citations/package.nix
+@@ -0,0 +1,91 @@
++{ cargo
++, darwin
++, desktop-file-utils
++, fetchFromGitLab
++, gettext
++, glib
++, gtk4
++, gtksourceview5
++, lib
++, libadwaita
++, meson
++, ninja
++, pkg-config
++, poppler
++, rustPlatform
++, rustc
++, stdenv
++, testers
++, wrapGAppsHook4
++, clippy
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "citations";
++  version = "0.6.2";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    owner = "World";
++    repo = "citations";
++    rev = finalAttrs.version;
++    hash = "sha256-RV9oQcXzRsNcvZc/8Xt7qZ/88DvHofC2Av0ftxzeF6Q=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    src = finalAttrs.src;
++    hash = "sha256-XlqwgXuwxR6oEz0+hYAp/3b+XxH+Vd/DGr5j+iKhUjQ=";
++  };
++
++  nativeBuildInputs = [
++    desktop-file-utils
++    gettext
++    glib
++    meson
++    ninja
++    pkg-config
++    rustPlatform.cargoSetupHook
++    cargo
++    rustc
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    glib
++    gtk4
++    gtksourceview5
++    libadwaita
++    poppler
++  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    darwin.apple_sdk.frameworks.Foundation
++  ];
++
++  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang (lib.concatStringsSep " " [
++    "-Wno-typedef-redefinition"
++    "-Wno-unused-parameter"
++    "-Wno-missing-field-initializers"
++    "-Wno-incompatible-function-pointer-types"
++  ]);
++
++  doCheck = true;
++
++  nativeCheckInputs = [ clippy ];
++
++  preCheck = ''
++    sed -i -e '/PATH=/d' ../src/meson.build
++  '';
++
++  passthru.tests.version = testers.testVersion {
++    package = finalAttrs.finalPackage;
++    command = "citations --help";
++  };
++
++  meta = with lib; {
++    description = "Manage your bibliographies using the BibTeX format";
++    homepage = "https://apps.gnome.org/app/org.gnome.World.Citations";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ benediktbroich ];
++    platforms = platforms.unix;
++    mainProgram = "citations";
++  };
++})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 30f69d6fbd2f..41ca097f847a 100644
+index 41ca097f847a..bb24fe1f83cb 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14373,8 +14373,6 @@ with pkgs;
-     inherit (python3Packages) filecheck;
-   };
+@@ -2498,8 +2498,6 @@ with pkgs;
  
--  blueprint-compiler = callPackage ../development/compilers/blueprint { };
+   cen64 = callPackage ../applications/emulators/cen64 { };
+ 
+-  citations = callPackage ../applications/misc/citations { };
 -
-   bluespec = callPackage ../development/compilers/bluespec {
-     gmp-static = gmp.override { withStatic = true; };
-   };
+   webfontkitgenerator = callPackage ../applications/misc/webfontkitgenerator { };
+ 
+   collapseos-cvm = callPackage ../applications/emulators/collapseos-cvm { };

@@ -1,345 +1,122 @@
 From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/linkwarden: init module
-Date: Tue, 08 Oct 2024 21:31:23 +0000
-Message-ID: <347353.patch.0bf693cb0fb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/tests/linkwarden: init tests
+Date: Tue, 08 Oct 2024 21:31:24 +0000
+Message-ID: <347353.patch.5ae9c6959e54@nixpkgs.nixlore.dev>
 In-Reply-To: <347353@nixpkgs.nixlore.dev>
 References: <347353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347353/commits/0bf693cb0fb99291a7a859132d3dc4a54d6f1d5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347353/commits/5ae9c6959e5439e19a960ccd3fd361fa322397ee
 X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/release-notes/rl-2511.section.md   |   2 +
- nixos/modules/module-list.nix                 |   1 +
- .../modules/services/web-apps/linkwarden.nix  | 293 ++++++++++++++++++
- 3 files changed, 296 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/linkwarden.nix
+ nixos/tests/all-tests.nix              |  1 +
+ nixos/tests/web-apps/linkwarden.nix    | 60 ++++++++++++++++++++++++++
+ pkgs/by-name/li/linkwarden/package.nix |  5 +++
+ 3 files changed, 66 insertions(+)
+ create mode 100644 nixos/tests/web-apps/linkwarden.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-index 43633514305d..4b92246005ec 100644
---- a/nixos/doc/manual/release-notes/rl-2511.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2511.section.md
-@@ -76,6 +76,8 @@
- 
- - [yubikey-manager](https://github.com/Yubico/yubikey-manager), a tool for configuring YubiKey devices. Available as [programs.yubikey-manager](#opt-programs.yubikey-manager.enable).
- 
-+- [Linkwarden](https://linkwarden.app/) a self-hosted collaborative bookmark manager to collect, read, annotate, and fully preserve what matters, all in one place. Available as [services.linkwarden](#opt-services.linkwarden.enable).
-+
- - [Draupnir](https://github.com/the-draupnir-project/draupnir), a Matrix moderation bot. Available as [services.draupnir](#opt-services.draupnir.enable).
- 
- - [Pangolin](https://github.com/fosrl/pangolin), a tunneled reverse proxy server with access control. Available as [services.pangolin](#opt-services.pangolin.enable).
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 9507f4472eb9..323e4a15c326 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1631,6 +1631,7 @@
-   ./services/web-apps/lemmy.nix
-   ./services/web-apps/libretranslate.nix
-   ./services/web-apps/limesurvey.nix
-+  ./services/web-apps/linkwarden.nix
-   ./services/web-apps/mainsail.nix
-   ./services/web-apps/mastodon.nix
-   ./services/web-apps/matomo.nix
-diff --git a/nixos/modules/services/web-apps/linkwarden.nix b/nixos/modules/services/web-apps/linkwarden.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index c0d43a9bea5a..12a6ae94221a 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -831,6 +831,7 @@ in
+   lighttpd = runTest ./lighttpd.nix;
+   limesurvey = runTest ./limesurvey.nix;
+   limine = import ./limine { inherit runTest; };
++  linkwarden = runTest ./web-apps/linkwarden.nix;
+   listmonk = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./listmonk.nix { };
+   litellm = runTest ./litellm.nix;
+   litestream = runTest ./litestream.nix;
+diff --git a/nixos/tests/web-apps/linkwarden.nix b/nixos/tests/web-apps/linkwarden.nix
 new file mode 100644
-index 000000000000..a7aa3cb1ee0b
+index 000000000000..153c7e437599
 --- /dev/null
-+++ b/nixos/modules/services/web-apps/linkwarden.nix
-@@ -0,0 +1,293 @@
++++ b/nixos/tests/web-apps/linkwarden.nix
+@@ -0,0 +1,60 @@
++{ ... }:
 +{
-+  lib,
-+  config,
-+  pkgs,
-+  ...
-+}:
++  name = "linkwarden-nixos";
 +
-+let
-+  cfg = config.services.linkwarden;
-+  isPostgresUnixSocket = lib.hasPrefix "/" cfg.database.host;
-+
-+  inherit (lib)
-+    types
-+    mkIf
-+    mkOption
-+    mkEnableOption
-+    ;
-+
-+  commonServiceConfig = {
-+    Type = "simple";
-+    Restart = "on-failure";
-+    RestartSec = 3;
-+
-+    EnvironmentFile = cfg.environmentFile;
-+    StateDirectory = "linkwarden";
-+    CacheDirectory = "linkwarden";
-+    User = cfg.user;
-+    Group = cfg.group;
-+
-+    # Hardening
-+    CapabilityBoundingSet = "";
-+    NoNewPrivileges = true;
-+    PrivateUsers = true;
-+    PrivateTmp = true;
-+    PrivateDevices = true;
-+    PrivateMounts = true;
-+    ProtectClock = true;
-+    ProtectControlGroups = true;
-+    ProtectHome = true;
-+    ProtectHostname = true;
-+    ProtectKernelLogs = true;
-+    ProtectKernelModules = true;
-+    ProtectKernelTunables = true;
-+    RestrictAddressFamilies = [
-+      "AF_INET"
-+      "AF_INET6"
-+      "AF_UNIX"
-+    ];
-+    RestrictNamespaces = true;
-+    RestrictRealtime = true;
-+    RestrictSUIDSGID = true;
-+  };
-+
-+  secret = types.nullOr (
-+    types.str
-+    // {
-+      # We don't want users to be able to pass a path literal here but
-+      # it should look like a path.
-+      check = it: lib.isString it && lib.types.path.check it;
-+    }
-+  );
-+
-+  startupScript =
-+    arg:
-+    if cfg.secretFiles == { } then
-+      "${lib.getExe cfg.package}" + arg
-+    else
-+      pkgs.writeShellScript "linkwarden-env" ''
-+        ${lib.strings.concatStringsSep "\n" (
-+          lib.attrsets.mapAttrsToList (key: path: "export ${key}=$(< \"${path}\")") cfg.secretFiles
-+        )}
-+        ${lib.getExe cfg.package}${arg}
++  nodes.machine =
++    { pkgs, ... }:
++    let
++      secretsFile = pkgs.writeText "linkwarden-secret-env" ''
++        VERY_SENSITIVE_SECRET
 +      '';
-+in
-+{
-+  options.services.linkwarden = {
-+    enable = mkEnableOption "Linkwarden";
-+    package = lib.mkPackageOption pkgs "linkwarden" { };
-+
-+    storageLocation = mkOption {
-+      type = types.path;
-+      default = "/var/lib/linkwarden";
-+      description = "Directory used to store media files. If it is not the default, the directory has to be created manually such that the linkwarden user is able to read and write to it.";
-+    };
-+    cacheLocation = mkOption {
-+      type = types.path;
-+      default = "/var/cache/linkwarden";
-+      description = "Directory used as cache. If it is not the default, the directory has to be created manually such that the linkwarden user is able to read and write to it.";
-+    };
-+
-+    enableRegistration = mkEnableOption "registration for new users";
-+
-+    environment = mkOption {
-+      type = types.attrsOf types.str;
-+      default = { };
-+      example = {
-+        PAGINATION_TAKE_COUNT = "50";
-+      };
-+      description = ''
-+        Extra configuration environment variables. Refer to the [documentation](https://docs.linkwarden.app/self-hosting/environment-variables) for options.
++      webroot = pkgs.runCommand "webroot" { } ''
++        mkdir $out
++        cd $out
++        echo '<!DOCTYPE html><html><body><h1>HELLO LINKWARDEN</h1></body></html>' > index.html
 +      '';
-+    };
-+
-+    environmentFile = mkOption {
-+      type = secret;
-+      example = "/run/secrets/linkwarden";
-+      default = null;
-+      description = ''
-+        Path of a file with extra environment variables to be loaded from disk.
-+        This file is not added to the nix store, so it can be used to pass secrets to linkwarden.
-+        Refer to the [documentation](https://docs.linkwarden.app/self-hosting/environment-variables) for options.
-+
-+        Linkwarden needs at least a nextauth secret. To set a database password use POSTGRES_PASSWORD:
-+        ```
-+        NEXTAUTH_SECRET=<secret>
-+        POSTGRES_PASSWORD=<pass>
-+        ```
-+      '';
-+    };
-+
-+    secretFiles = mkOption {
-+      type = types.attrsOf secret;
-+      example = {
-+        POSTGRES_PASSWORD = "/run/secrets/linkwarden_postgres_passwd";
-+        NEXTAUTH_SECRET = "/run/secrets/linkwarden_secret";
-+      };
-+      default = { };
-+      description = ''
-+        Attribute set containing paths to files to add to the environment of linkwarden.
-+        The files are not added to the nix store, so they can be used to pass secrets to linkwarden.
-+        Refer to the [documentation](https://docs.linkwarden.app/self-hosting/environment-variables) for options.
-+
-+        Linkwarden needs at least a nextauth secret. To set a database password use POSTGRES_PASSWORD:
-+        ```
-+        NEXTAUTH_SECRET=<secret>
-+        POSTGRES_PASSWORD=<pass>
-+        ```
-+      '';
-+    };
-+
-+    host = mkOption {
-+      type = types.str;
-+      default = "localhost";
-+      description = "The host that Linkwarden will listen on.";
-+    };
-+    port = mkOption {
-+      type = types.port;
-+      default = 3000;
-+      description = "The port that Linkwarden will listen on.";
-+    };
-+    openFirewall = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = "Whether to open the Linkwarden port in the firewall";
-+    };
-+    user = mkOption {
-+      type = types.str;
-+      default = "linkwarden";
-+      description = "The user Linkwarden should run as.";
-+    };
-+    group = mkOption {
-+      type = types.str;
-+      default = "linkwarden";
-+      description = "The group Linkwarden should run as.";
-+    };
-+
-+    database = {
-+      createLocally = mkEnableOption "the automatic creation of the database for Linkwarden." // {
-+        default = true;
-+      };
-+      name = mkOption {
-+        type = types.str;
-+        default = "linkwarden";
-+        description = "The name of the Linkwarden database.";
-+      };
-+      host = mkOption {
-+        type = types.str;
-+        default = "/run/postgresql";
-+        example = "localhost";
-+        description = "Hostname or address of the postgresql server. If an absolute path is given here, it will be interpreted as a unix socket path.";
-+      };
-+      port = mkOption {
-+        type = types.port;
-+        default = 5432;
-+        description = "Port of the postgresql server.";
-+      };
-+      user = mkOption {
-+        type = types.str;
-+        default = "linkwarden";
-+        description = "The database user for Linkwarden.";
-+      };
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    assertions = [
-+      {
-+        assertion = cfg.database.createLocally -> cfg.database.name == cfg.database.user;
-+        message = "The postgres module requires the database name and the database user name to be the same.";
-+      }
-+      {
-+        assertion = cfg.environmentFile == null -> cfg.secretFiles ? "NEXTAUTH_SECRET";
-+        message = ''
-+          Linkwarden needs at least a nextauth secret to run.
-+          Use either the environmentFile or secretFiles.NEXTAUTH_SECRET to provide one.
-+        '';
-+      }
-+    ];
-+
-+    services.postgresql = mkIf cfg.database.createLocally {
-+      enable = true;
-+      ensureDatabases = [ cfg.database.name ];
-+      ensureUsers = [
-+        {
-+          name = cfg.database.user;
-+          ensureDBOwnership = true;
-+          ensureClauses.login = true;
-+        }
-+      ];
-+    };
-+
-+    networking.firewall.allowedTCPPorts = mkIf cfg.openFirewall [ cfg.port ];
-+
-+    services.linkwarden.environment = {
-+      LINKWARDEN_HOST = cfg.host;
-+      LINKWARDEN_PORT = toString cfg.port;
-+      LINKWARDEN_CACHE_DIR = cfg.cacheLocation;
-+      STORAGE_FOLDER = cfg.storageLocation;
-+      NEXT_PUBLIC_DISABLE_REGISTRATION = mkIf (!cfg.enableRegistration) "true";
-+      NEXT_TELEMETRY_DISABLED = "1";
-+      DATABASE_URL = mkIf isPostgresUnixSocket "postgresql://${lib.strings.escapeURL cfg.database.user}@localhost/${lib.strings.escapeURL cfg.database.name}?host=${cfg.database.host}";
-+      DATABASE_PORT = toString cfg.database.port;
-+      DATABASE_HOST = mkIf (!isPostgresUnixSocket) cfg.database.host;
-+      DATABASE_NAME = cfg.database.name;
-+      DATABASE_USER = cfg.database.user;
-+    };
-+
-+    systemd.services.linkwarden = {
-+      description = "Linkwarden (Self-hosted collaborative bookmark manager to collect, organize, and preserve webpages, articles, and more...)";
-+      requires = [
-+        "network-online.target"
-+      ]
-+      ++ lib.optionals cfg.database.createLocally [ "postgresql.service" ];
-+      after = [
-+        "network-online.target"
-+      ]
-+      ++ lib.optionals cfg.database.createLocally [ "postgresql.service" ];
-+      wantedBy = [ "multi-user.target" ];
-+      environment = cfg.environment // {
-+        # Required, otherwise chrome dumps core
-+        CHROME_CONFIG_HOME = cfg.cacheLocation;
++    in
++    {
++      services.linkwarden = {
++        enable = true;
++        enableRegistration = true;
++        secretFiles = {
++          NEXTAUTH_SECRET = toString secretsFile;
++        };
++        environment = {
++          NEXTAUTH_URL = "http://localhost:3000/api/v1/auth";
++        };
 +      };
 +
-+      serviceConfig = commonServiceConfig // {
-+        ExecStart = startupScript "";
++      services.nginx = {
++        enable = true;
++        virtualHosts.localhost.root = webroot;
 +      };
 +    };
 +
-+    systemd.services.linkwarden-worker = {
-+      description = "Linkwarden (worker process)";
-+      requires = [
-+        "network-online.target"
-+        "linkwarden.service"
-+      ]
-+      ++ lib.optionals cfg.database.createLocally [ "postgresql.service" ];
-+      after = [
-+        "network-online.target"
-+        "linkwarden.service"
-+      ]
-+      ++ lib.optionals cfg.database.createLocally [ "postgresql.service" ];
-+      wantedBy = [ "multi-user.target" ];
-+      environment = cfg.environment // {
-+        # Required, otherwise chrome dumps core
-+        CHROME_CONFIG_HOME = cfg.cacheLocation;
-+      };
++  testScript = ''
++    import json
 +
-+      serviceConfig = commonServiceConfig // {
-+        ExecStart = startupScript " worker";
-+      };
-+    };
++    machine.wait_for_unit("linkwarden.service")
++    machine.wait_for_unit("linkwarden-worker.service")
 +
-+    users.users = mkIf (cfg.user == "linkwarden") {
-+      linkwarden = {
-+        name = "linkwarden";
-+        group = cfg.group;
-+        isSystemUser = true;
-+      };
-+    };
-+    users.groups = mkIf (cfg.group == "linkwarden") { linkwarden = { }; };
++    machine.wait_for_open_port(3000)
++    machine.succeed("curl --fail -s http://localhost:3000/")
 +
-+    meta.maintainers = with lib.maintainers; [ jvanbruegge ];
-+  };
++    machine.succeed("curl -L --fail -s --data '{\"name\":\"Admin\",\"username\":\"admin\",\"password\":\"adminadmin\"}' -H 'Content-Type: application/json' -X POST http://localhost:3000/api/v1/users")
++
++    response = machine.succeed("curl -L --fail -s -c next_cookies.txt -H 'Content-Type: application/json' -X GET http://localhost:3000/api/v1/auth/csrf")
++    csrfToken = json.loads(response)['csrfToken']
++
++    machine.succeed("curl -L --fail -s -b next_cookies.txt -c next_cookies.txt -H 'Content-Type: application/x-www-form-urlencoded' --data-urlencode 'username=admin' --data-urlencode 'password=adminadmin' --data-urlencode 'csrfToken=%s' http://localhost:3000/api/v1/auth/callback/credentials" % csrfToken)
++
++    curlCmd = "curl -L --fail -s -b next_cookies.txt -H 'Content-Type: application/json' "
++
++    machine.succeed(curlCmd + "--data '{\"url\":\"http://localhost/\"}' -X POST http://localhost:3000/api/v1/links")
++
++    machine.succeed(curlCmd + "-X GET http://localhost:3000/api/v1/links")
++
++    machine.wait_for_file("/var/lib/linkwarden/archives/1/1.html")
++    machine.succeed("grep -q '<h1>HELLO LINKWARDEN</h1>' </var/lib/linkwarden/archives/1/1.html")
++  '';
 +}
+diff --git a/pkgs/by-name/li/linkwarden/package.nix b/pkgs/by-name/li/linkwarden/package.nix
+index 7644788e7a3d..626427b4e66b 100644
+--- a/pkgs/by-name/li/linkwarden/package.nix
++++ b/pkgs/by-name/li/linkwarden/package.nix
+@@ -5,6 +5,7 @@
+   fetchFromGitHub,
+   fetchYarnDeps,
+   makeBinaryWrapper,
++  nixosTests,
+   yarnConfigHook,
+   fetchpatch,
+   # dependencies
+@@ -188,6 +189,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
++  passthru.tests = {
++    inherit (nixosTests) linkwarden;
++  };
++
+   meta = {
+     description = "Self-hosted collaborative bookmark manager to collect, organize, and preserve webpages, articles, and more...";
+     homepage = "https://linkwarden.app/";

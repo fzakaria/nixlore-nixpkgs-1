@@ -1,15 +1,15 @@
-From: "s1341" <s1341@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages.compiler-rt: fix android prebuilt toolchain
-Date: Tue, 08 Oct 2024 13:58:43 +0000
-Message-ID: <347095.c2399932978@nixpkgs.nixlore.dev>
-In-Reply-To: <347095@nixpkgs.nixlore.dev>
-References: <347095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elementary-xfce-icon-theme: 0.19 -> 0.20
+Date: Tue, 08 Oct 2024 13:59:43 +0000
+Message-ID: <347240.merged.1728395983@nixpkgs.nixlore.dev>
+In-Reply-To: <347240@nixpkgs.nixlore.dev>
+References: <347240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347095#issuecomment-2399932978
-X-GitHub-Login: s1341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347240
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.
+Merged into master as af8cdb4eb63c55f82910677a10a2d370c8432c56.

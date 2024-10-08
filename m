@@ -1,36 +1,19 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.tinygrad: patch cuda headers
-Date: Tue, 08 Oct 2024 16:03:53 +0000
-Message-ID: <347305.patch.71091945dc59@nixpkgs.nixlore.dev>
-In-Reply-To: <347305@nixpkgs.nixlore.dev>
-References: <347305@nixpkgs.nixlore.dev>
+Subject: Re: fetchgit: fetching the same repo from different places causes a different FOD, incompatible with other fetchers
+Date: Tue, 08 Oct 2024 16:05:28 +0000
+Message-ID: <347212.c2400253042@nixpkgs.nixlore.dev>
+In-Reply-To: <347212@nixpkgs.nixlore.dev>
+References: <347212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347305/commits/71091945dc59df51c5486f17aca861e095381be5
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347212#issuecomment-2400253042
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tinygrad/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+That would be honestly really annoying for FODs because as Atemu has pointed out, the resulting drv will always be considered different and will force a rebuild. The whole purpose of FODs is to determine content consistency, not consistency of the mirror url.
 
-diff --git a/pkgs/development/python-modules/tinygrad/default.nix b/pkgs/development/python-modules/tinygrad/default.nix
-index 8566c0427112..bb0c6065f0a6 100644
---- a/pkgs/development/python-modules/tinygrad/default.nix
-+++ b/pkgs/development/python-modules/tinygrad/default.nix
-@@ -74,6 +74,13 @@ buildPythonPackage rec {
-       substituteInPlace tinygrad/runtime/ops_clang.py \
-         --replace-fail "'clang'" "'${lib.getExe clang}'"
-     ''
-+    # `cuda_fp16.h` and co. are needed at runtime to compile kernels
-+    + lib.optionalString cudaSupport ''
-+      substituteInPlace tinygrad/runtime/support/compiler_cuda.py \
-+        --replace-fail \
-+        ', "-I/usr/local/cuda/include", "-I/usr/include", "-I/opt/cuda/include/"' \
-+        ', "-I${lib.getDev cudaPackages.cuda_cudart}/include/"'
-+    ''
-     + lib.optionalString rocmSupport ''
-       substituteInPlace tinygrad/runtime/autogen/hip.py \
-         --replace-fail "/opt/rocm/lib/libamdhip64.so" "${rocmPackages.clr}/lib/libamdhip64.so" \
+I do agree that naming it source can oftentimes be very misleading or just plain confusing to see in the /nix/store, but I feel like thats a trivial detail.
+
+What we could do is directly expose the name attribute and allow maintainers to set it. That way, even if the source changes, so long as you provide the right name and content, the FOD should produce identical output.

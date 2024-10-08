@@ -1,17 +1,27 @@
-From: "pacjo" <pacjo@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom quits immediately with `INTERPRETER PANIC - Unable to load font`
-Date: Tue, 08 Oct 2024 18:54:13 +0000
-Message-ID: <341200.c2400592302@nixpkgs.nixlore.dev>
-In-Reply-To: <341200@nixpkgs.nixlore.dev>
-References: <341200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qubes-vmm-xen: init at 4.19.0-5, qubes-seabios: init at 4.0.2
+Date: Tue, 08 Oct 2024 20:27:43 +0000
+Message-ID: <341429.rc1792463393@nixpkgs.nixlore.dev>
+In-Reply-To: <341429.rc1792265234@nixpkgs.nixlore.dev>
+References: <341429@nixpkgs.nixlore.dev> <341429.rc1792265234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341200#issuecomment-2400592302
-X-GitHub-Login: pacjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341429#discussion_r1792463393
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> did you find the solution or a workaround?
+> diff --git a/pkgs/by-name/qu/qubes-seabios/package.nix b/pkgs/by-name/qu/qubes-seabios/package.nix
+> @@ -0,0 +1,110 @@
+> [...]
+> +      config,
+> +      target ? "",
+> +      outBin,
+> +      name,
+> +    }:
+> +    stdenv.mkDerivation {
+> +      inherit version;
+> +      src = seabios.src;
 
-Nah, but I didn't really have time to try.
+It is used, what's wrong? mkBios function is called multiple times

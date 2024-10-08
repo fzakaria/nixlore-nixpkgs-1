@@ -1,34 +1,17 @@
-From: "wenjinnn" <wenjinnn@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: kulala-ls
-Date: Tue, 08 Oct 2024 09:58:53 +0000
-Message-ID: <347263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.awkward: 2.6.8 -> 2.6.9
+Date: Tue, 08 Oct 2024 10:04:58 +0000
+Message-ID: <347119.r2354025370@nixpkgs.nixlore.dev>
+In-Reply-To: <347119@nixpkgs.nixlore.dev>
+References: <347119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347263
-X-GitHub-Login: wenjinnn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347119#pullrequestreview-2354025370
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-A minimal language server for HTTP syntax.
+Approved.
 
-**Metadata**
-
-* homepage URL: https://github.com/mistweaverco/kulala-ls
-* source URL: https://github.com/mistweaverco/kulala-ls
-* license: mit
-* platforms: unix, linux, darwin, windows
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
-**Some thoughts**
-Maybe it should classified to nodePackages?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/347263
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

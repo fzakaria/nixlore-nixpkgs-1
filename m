@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mailchecker: 6.0.9 -> 6.0.11
-Date: Tue, 08 Oct 2024 19:50:29 +0000
-Message-ID: <347285.merged.1728417029@nixpkgs.nixlore.dev>
-In-Reply-To: <347285@nixpkgs.nixlore.dev>
-References: <347285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.python-hcl2: 4.3.5 -> 5.0.0
+Date: Tue, 08 Oct 2024 19:50:58 +0000
+Message-ID: <347140.merged.1728417058@nixpkgs.nixlore.dev>
+In-Reply-To: <347140@nixpkgs.nixlore.dev>
+References: <347140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347285
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347140
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db3b2a953ab57fd054984ddf9ba71da8436e87fe.
+Merged into master as 61f9db7f5fd65ca7c9932229c0fdda10f823b18b.

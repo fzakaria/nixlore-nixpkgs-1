@@ -1,47 +1,65 @@
-From: "ettom" <ettom@users.noreply.github.com>
+From: "ettom" <36895504+ettom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] snapweb: init at 0.8.0
-Date: Wed, 09 Oct 2024 16:28:06 +0000
-Message-ID: <347536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] snapweb: init at 0.8.0
+Date: Wed, 09 Oct 2024 16:28:07 +0000
+Message-ID: <347536.patch.30d0cf4bdeb7@nixpkgs.nixlore.dev>
+In-Reply-To: <347536@nixpkgs.nixlore.dev>
+References: <347536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347536/commits/30d0cf4bdeb793d085cc578d0505e3e211f162a4
 X-GitHub-Login: ettom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add package for [Snapweb](https://github.com/badaix/snapweb), the web client for Snapcast. Additionally, set it as the default for `services.snapserver.http.docRoot`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sn/snapweb/package.nix | 40 +++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/sn/snapweb/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347536
-base-commit: 87dfedb51e34408662c91e8f1305c90319fa6356
+diff --git a/pkgs/by-name/sn/snapweb/package.nix b/pkgs/by-name/sn/snapweb/package.nix
+new file mode 100644
+index 000000000000..e3b1673a9180
+--- /dev/null
++++ b/pkgs/by-name/sn/snapweb/package.nix
+@@ -0,0 +1,40 @@
++{
++  buildNpmPackage,
++  lib,
++  fetchFromGitHub,
++  pkg-config,
++  vips,
++}:
++
++buildNpmPackage rec {
++  pname = "snapweb";
++  version = "0.8.0";
++
++  src = fetchFromGitHub {
++    owner = "badaix";
++    repo = "snapweb";
++    rev = "v${version}";
++    hash = "sha256-rrJmuTFk2dC+GqYmBZ+hu5hx1iknAgSWjr22S7bfmEE=";
++  };
++
++  npmDepsHash = "sha256-n1MmU9zHyuEqtQSfYpQ+0hDM0z6ongcFsGyikPMyNSU=";
++
++  # For 'sharp' dependency, otherwise it will try to build it
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ vips ];
++
++  installPhase = ''
++    runHook preInstall
++
++    cp -r dist $out/
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Web client for Snapcast";
++    homepage = "https://github.com/badaix/snapweb";
++    maintainers = with maintainers; [ ettom ];
++    license = licenses.gpl3Plus;
++  };
++}

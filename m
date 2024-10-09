@@ -1,21 +1,26 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/redmine: Allow importing repositories at startup
-Date: Wed, 09 Oct 2024 23:26:20 +0000
-Message-ID: <347302.c2403613529@nixpkgs.nixlore.dev>
-In-Reply-To: <347302@nixpkgs.nixlore.dev>
-References: <347302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cvs: use ssh instead of rsh.
+Date: Wed, 09 Oct 2024 23:26:39 +0000
+Message-ID: <347374.c2403613749@nixpkgs.nixlore.dev>
+In-Reply-To: <347374@nixpkgs.nixlore.dev>
+References: <347374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347302#issuecomment-2403613529
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347374#issuecomment-2403613749
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> that would still be subject to the timeout limits
+> Just because it's possible to make it work doesn't mean it makes sense to require an extra environment variable be defined just so that cvs will behave the way its own authors describe.
 
-The timeout is coming from systemd. If the import stuff is separated into it's own script, say `redmine-import-repos`, that the user needs to run from the shell, then there are no timeouts. Then users also can decide if they want a systemd service for that on their own.
+There are tutorials on the Internet suggesting to set environment variables in order to use CVS:
+https://alvinalexander.com/blog/post/cvs/login-cvs-server-using-ssh/
 
-> i am not sure but would moving the prestart stuff into it's own (oneshot) service be a good idea at this point?
+And this is supported by the documentation:
+https://www.gnu.org/software/trans-coord/manual/cvs/html_node/Connecting-via-rsh.html
 
-I think that wouldn't make much difference. The part causing the timeout is just moved to a different service, but it still needs to be configured as infinite.
+> I've just migrated my work computer from Ubuntu to NixOS. Ubuntu's cvs package does not attempt to use rsh.
+
+Nice.
+Can I have a look at the build scripts Ubuntu uses to build CVS, so that I can adapt them to Nixpkgs?

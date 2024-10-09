@@ -1,15 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] floorp: 11.18.1 -> 11.19.0
-Date: Wed, 09 Oct 2024 13:05:01 +0000
-Message-ID: <347180.merged.1728479101@nixpkgs.nixlore.dev>
-In-Reply-To: <347180@nixpkgs.nixlore.dev>
-References: <347180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] vimPlugins: add nvimRequireChecks
+Date: Wed, 09 Oct 2024 13:05:07 +0000
+Message-ID: <347398.rc1793491926@nixpkgs.nixlore.dev>
+In-Reply-To: <347398.rc1793067675@nixpkgs.nixlore.dev>
+References: <347398@nixpkgs.nixlore.dev> <347398.rc1793067675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347180
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347398#discussion_r1793491926
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as bab3e7c7d7922d28f594d6767eecba73ec8c5e44.
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -227,7 +249,8 @@ in
+>          substituteInPlace "$out"/plugin/clang_complete.vim \
+>            --replace "let g:clang_library_path = ''
+>        + "''"
+> -      + ''        " "let g:clang_library_path='${llvmPackages.libclang.lib}/lib/libclang.so'"
+> +      + ''
+> +        " "let g:clang_library_path='${llvmPackages.libclang.lib}/lib/libclang.so'"
+
+I would hope a nixfmt change doesn't affect the generated code negatively. I can verify the replaced vim file before and after.

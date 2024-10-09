@@ -1,24 +1,15 @@
-From: "ngerstle" <ngerstle@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/victoriametrics: add storageLocation setting
-Date: Wed, 09 Oct 2024 21:27:30 +0000
-Message-ID: <347597.rc1794249591@nixpkgs.nixlore.dev>
-In-Reply-To: <347597.rc1794244143@nixpkgs.nixlore.dev>
-References: <347597@nixpkgs.nixlore.dev> <347597.rc1794244143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.plotly: disable checks on darwin, unbreak
+Date: Wed, 09 Oct 2024 21:30:52 +0000
+Message-ID: <347567.c2403464389@nixpkgs.nixlore.dev>
+In-Reply-To: <347567@nixpkgs.nixlore.dev>
+References: <347567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347597#discussion_r1794249591
-X-GitHub-Login: ngerstle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347567#issuecomment-2403464389
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/victoriametrics.nix b/nixos/modules/services/databases/victoriametrics.nix
-> @@ -11,6 +11,13 @@ let cfg = config.services.victoriametrics; in
->          The listen address for the http interface.
->        '';
->      };
-> +    storageLocation = mkOption {
-> +      default = "/var/lib/victoriametrics";
-> +      type = types.str;
-
-Fixed
+seems to be a [spike in ofborg eval queue](https://ofborg.org/prometheus/graph?g0.expr=ofborg_queue_evaluator_waiting&g0.tab=0&g0.display_mode=lines&g0.show_exemplars=0&g0.range_input=2w), it might take a while

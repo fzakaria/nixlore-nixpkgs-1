@@ -1,19 +1,27 @@
 From: "gray-heron" <gray-heron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/nat: Match iptables behavior with nftables, add externalIP check
-Date: Wed, 09 Oct 2024 22:03:28 +0000
-Message-ID: <277016.c2403509137@nixpkgs.nixlore.dev>
-In-Reply-To: <277016@nixpkgs.nixlore.dev>
-References: <277016@nixpkgs.nixlore.dev>
+Date: Wed, 09 Oct 2024 22:05:08 +0000
+Message-ID: <277016.rc1794297686@nixpkgs.nixlore.dev>
+In-Reply-To: <277016.patch.12f09489008c@nixpkgs.nixlore.dev>
+References: <277016@nixpkgs.nixlore.dev> <277016.patch.12f09489008c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277016#issuecomment-2403509137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277016#discussion_r1794297686
 X-GitHub-Login: gray-heron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great job! Thank you very much for picking this up.
+> diff --git a/nixos/tests/nat.nix b/nixos/tests/nat.nix
+> @@ -1,100 +1,275 @@
+> [...]
+> +                exit 1
+> +            fi
+> +
+> +            ADDRESS="$1"
+> +            HOSTNAME="$2"
+> +
+> +            function test_icmp() { timeout 3 ping -c 1 $ADDRESS; }
+> +            function test_http() { [[ `timeout 3 curl $ADDRESS` == "$HOSTNAME" ]] || echo "hello world" 1>&2; }
 
-I would suggest adding a note to `networking.nat.enable` that it assumes trusted L2 on all interfaces.
-
-Other than that, I have checked the new behavior extensively and I found the issues preventing me from using the NixOS NAT resolved. I hope this gets reviewed and merged soon.
+remove debug print?

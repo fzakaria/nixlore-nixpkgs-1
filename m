@@ -1,42 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] lazyjj: 0.4.0 -> 0.4.2
-Date: Wed, 09 Oct 2024 08:51:23 +0000
-Message-ID: <347446.patch.638a7db0e28a@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] lib/systems/architectures: add sapphirerapids/emeraldrapids
+Date: Wed, 09 Oct 2024 08:51:24 +0000
+Message-ID: <347446.patch.00088d185f72@nixpkgs.nixlore.dev>
 In-Reply-To: <347446@nixpkgs.nixlore.dev>
 References: <347446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347446/commits/638a7db0e28a898adb33dd5ff1256a374257ac53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347446/commits/00088d185f72b4f54f1448d567613c43c84d1f40
 X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/lazyjj/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+For reference: https://en.wikichip.org/wiki/intel/microarchitectures/sapphire_rapids
 
-diff --git a/pkgs/by-name/la/lazyjj/package.nix b/pkgs/by-name/la/lazyjj/package.nix
-index 738e7fb546b6..b45a4665cdde 100644
---- a/pkgs/by-name/la/lazyjj/package.nix
-+++ b/pkgs/by-name/la/lazyjj/package.nix
-@@ -9,16 +9,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "lazyjj";
--  version = "0.4.0";
-+  version = "0.4.2";
+https://www.phoronix.com/news/GCC-13-Initial-Emerald-Rapids
+https://www.phoronix.com/news/LLVM-Adds-Intel-Emerald-Rapids
+---
+ lib/systems/architectures.nix             | 4 ++++
+ pkgs/build-support/cc-wrapper/default.nix | 4 ++++
+ 2 files changed, 8 insertions(+)
+
+diff --git a/lib/systems/architectures.nix b/lib/systems/architectures.nix
+index 9be8c80e3f11..df8ff438b17b 100644
+--- a/lib/systems/architectures.nix
++++ b/lib/systems/architectures.nix
+@@ -26,6 +26,8 @@ rec {
+     cooperlake     = [ "sse3" "ssse3" "sse4_1" "sse4_2"         "aes" "avx" "avx2" "avx512" "fma"        ];
+     tigerlake      = [ "sse3" "ssse3" "sse4_1" "sse4_2"         "aes" "avx" "avx2" "avx512" "fma"        ];
+     alderlake      = [ "sse3" "ssse3" "sse4_1" "sse4_2"         "aes" "avx" "avx2"          "fma"        ];
++    sapphirerapids = [ "sse3" "ssse3" "sse4_1" "sse4_2"         "aes" "avx" "avx2" "avx512" "fma"        ];
++    emeraldrapids  = [ "sse3" "ssse3" "sse4_1" "sse4_2"         "aes" "avx" "avx2" "avx512" "fma"        ];
+     # x86_64 AMD
+     btver1         = [ "sse3" "ssse3" "sse4_1" "sse4_2"                                                  ];
+     btver2         = [ "sse3" "ssse3" "sse4_1" "sse4_2"         "aes" "avx"                              ];
+@@ -73,6 +75,8 @@ rec {
+     cascadelake    = [ "cannonlake"     ] ++ inferiors.cannonlake;
+     cooperlake     = [ "cascadelake"    ] ++ inferiors.cascadelake;
+     tigerlake      = [ "icelake-server" ] ++ inferiors.icelake-server;
++    sapphirerapids = [ "tigerlake"      ] ++ inferiors.tigerlake;
++    emeraldrapids  = [ "sapphirerapids" ] ++ inferiors.sapphirerapids;
  
-   src = fetchFromGitHub {
-     owner = "Cretezy";
-     repo = "lazyjj";
-     rev = "v${version}";
--    hash = "sha256-aglLPEps88D15iv3toNnhRC06gTuM6ITnvZDJg17u6M=";
-+    hash = "sha256-iT6kRzD+w7cb7ZjMt7NfkqwFJOzbt6kxc5vDjI7By84=";
-   };
+     # CX16 does not exist on alderlake, while it does on nearly all other intel CPUs
+     alderlake      = [ ];
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index 7717c5015cb7..01f91b408e38 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -162,6 +162,8 @@ let
+         tigerlake      = versionAtLeast ccVersion "10.0";
+         knm            = versionAtLeast ccVersion "8.0";
+         alderlake      = versionAtLeast ccVersion "12.0";
++        sapphirerapids = versionAtLeast ccVersion "11.0";
++        emeraldrapids  = versionAtLeast ccVersion "13.0";
  
--  cargoHash = "sha256-P5k7C18PP9/y5P5kKWpQcMnT4BeYpFT6IH+M1AgGaPw=";
-+  cargoHash = "sha256-y7yIgM4pIvqsX7LuLU/6P/9oNxsJrg/o/4CqqJ8uitU=";
+         # AMD
+         znver1         = true;
+@@ -181,6 +183,8 @@ let
+         icelake-server = versionAtLeast ccVersion "7.0";
+         knm            = versionAtLeast ccVersion "7.0";
+         alderlake      = versionAtLeast ccVersion "16.0";
++        sapphirerapids = versionAtLeast ccVersion "12.0";
++        emeraldrapids  = versionAtLeast ccVersion "16.0";
  
-   postInstall = ''
-     wrapProgram $out/bin/lazyjj \
+         # AMD
+         znver1         = versionAtLeast ccVersion "4.0";

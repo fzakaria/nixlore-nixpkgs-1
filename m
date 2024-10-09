@@ -1,29 +1,29 @@
-From: "jlbribeiro" <jlbribeiro@users.noreply.github.com>
+From: "hoh" <hoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_gitea_1.22.2_=E2=86=92_1.22.3?=
-Date: Wed, 09 Oct 2024 15:13:26 +0000
-Message-ID: <347508@nixpkgs.nixlore.dev>
+Subject: Package request: python312Packages.itables
+Date: Wed, 09 Oct 2024 15:15:45 +0000
+Message-ID: <347509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347508
-X-GitHub-Login: jlbribeiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347509
+X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: **gitea**
-- Latest released version: **1.22.3** (**[GitHub release](https://github.com/go-gitea/gitea/releases/tag/v1.22.3)**, **[compare to v1.22.2](https://github.com/go-gitea/gitea/compare/v1.22.2...v1.22.3)**)
+**Project description**
 
-- Current version on the unstable channel: **1.22.2**
-- Current version on the stable/release channel: **1.21.11**
+This packages changes how Pandas and Polars DataFrames are rendered in Jupyter Notebooks. With itables you can display your tables as interactive [DataTables](https://datatables.net/) that you can sort, paginate, scroll or filter.
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+The itables package depends only on numpy, pandas and IPython so it should be pretty easy to package in Nixpkgs (add polars, pyarrow to work with Polars DataFrames).
 
-**Notify maintainers**
-@ma27 @techknowlogick @SuperSandro2000
+![image](https://github.com/user-attachments/assets/aab8ccac-02c6-464e-813c-4de944cf7049)
 
------
+**Metadata**
 
-Note for maintainers: Please tag this issue in your PR.
+* homepage URL: https://mwouts.github.io/itables/
+* source URL: https://github.com/mwouts/itables
+* license: mit
+* platforms: all ?
 
 ---
 
@@ -33,4 +33,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/347508
+GitHub: https://github.com/NixOS/nixpkgs/issues/347509

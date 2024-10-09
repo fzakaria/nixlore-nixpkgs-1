@@ -1,23 +1,31 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duckdb: disable tests that fail on x86_64 && aarch64
-Date: Wed, 09 Oct 2024 10:42:53 +0000
-Message-ID: <347071.rc1793290857@nixpkgs.nixlore.dev>
-In-Reply-To: <347071.rc1793289555@nixpkgs.nixlore.dev>
-References: <347071@nixpkgs.nixlore.dev> <347071.rc1793289555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eza: 0.20.1 -> 0.20.2
+Date: Wed, 09 Oct 2024 10:46:15 +0000
+Message-ID: <347438.r2356770038@nixpkgs.nixlore.dev>
+In-Reply-To: <347438@nixpkgs.nixlore.dev>
+References: <347438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347071#discussion_r1793290857
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347438#pullrequestreview-2356770038
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/duckdb/default.nix b/pkgs/development/libraries/duckdb/default.nix
-> @@ -97,10 +97,13 @@ stdenv.mkDerivation (finalAttrs: {
->          "test/sql/attach/attach_remote.test"
->          "test/sql/copy/csv/test_sniff_httpfs.test"
->          "test/sql/httpfs/internal_issue_2490.test"
-> +        # fails with incorrect result
-> +        "test/sql/copy/file_size_bytes.test"
+Approved.
 
-I do not know why it fails.
+Result of `nixpkgs-review pr 347438` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- eza
+- eza.man
+
+Result of `nixpkgs-review pr 347438` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- eza
+- eza.man
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>

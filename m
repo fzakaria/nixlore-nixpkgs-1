@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unzip: apply patch for CVE-2021-4217
-Date: Wed, 09 Oct 2024 17:49:28 +0000
-Message-ID: <347338.c2402934398@nixpkgs.nixlore.dev>
-In-Reply-To: <347338@nixpkgs.nixlore.dev>
-References: <347338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] granted: 0.34.1 -> 0.35.2
+Date: Wed, 09 Oct 2024 17:53:34 +0000
+Message-ID: <347364.c2402941356@nixpkgs.nixlore.dev>
+In-Reply-To: <347364@nixpkgs.nixlore.dev>
+References: <347364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347338#issuecomment-2402934398
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347364#issuecomment-2402941356
+X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-24.05`:
-- #347556
+> @ivankovnatsky I currently use it at work; would you want me to replace you as a maintainer?
+
+Sure thing, totally makes sense! Thanks.

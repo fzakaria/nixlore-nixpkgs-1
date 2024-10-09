@@ -1,47 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvrh: init at 0.1.8
-Date: Wed, 09 Oct 2024 13:53:00 +0000
-Message-ID: <347486.c2402414733@nixpkgs.nixlore.dev>
-In-Reply-To: <347486@nixpkgs.nixlore.dev>
-References: <347486@nixpkgs.nixlore.dev>
+Subject: Re: dotnet restore fails when building a package with dotnet lockfiles
+Date: Wed, 09 Oct 2024 13:53:51 +0000
+Message-ID: <347310.c2402416780@nixpkgs.nixlore.dev>
+In-Reply-To: <347310@nixpkgs.nixlore.dev>
+References: <347310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347486#issuecomment-2402414733
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347310#issuecomment-2402416780
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> For me restore fails, but with a different error `error NU1403: Package content hash validation failed for <package_name>. The package is different than the last restore.`. I use  regular `deps.nix` generated with nuget-to-nix.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 347486`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nvrh
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nvrh
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- nvrh
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- nvrh
+@anpin Interesting, I recently updated another dotnet app, regenerated deps.nix, and it builds without any issues. Can you share some details how you got that error?

@@ -1,15 +1,15 @@
 From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: pkgs.darling will not allow modification of the filetree
-Date: Wed, 09 Oct 2024 22:47:46 +0000
-Message-ID: <347357.c2403555385@nixpkgs.nixlore.dev>
+Date: Wed, 09 Oct 2024 22:47:50 +0000
+Message-ID: <347357.reopened.1728514070@nixpkgs.nixlore.dev>
 In-Reply-To: <347357@nixpkgs.nixlore.dev>
 References: <347357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347357#issuecomment-2403555385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347357
 X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually re-opening as this could be discussed further in NixOS as well.
+Reopened.

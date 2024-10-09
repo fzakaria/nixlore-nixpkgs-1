@@ -1,40 +1,27 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librewolf-unwrapped: 130.0-3 -> 131.0.2-1
-Date: Wed, 09 Oct 2024 20:55:47 +0000
-Message-ID: <347598.patch.558f659dc048@nixpkgs.nixlore.dev>
-In-Reply-To: <347598@nixpkgs.nixlore.dev>
-References: <347598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Avoid rerequesting reviews with the new codeowners mechanism
+Date: Wed, 09 Oct 2024 20:57:09 +0000
+Message-ID: <347592.rc1794214857@nixpkgs.nixlore.dev>
+In-Reply-To: <347592.patch.1ff83b2c9635@nixpkgs.nixlore.dev>
+References: <347592@nixpkgs.nixlore.dev> <347592.patch.1ff83b2c9635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347598/commits/558f659dc0486299229d7b31f4f36b3d1876d3fe
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347592#discussion_r1794214857
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- .../networking/browsers/librewolf/src.json             | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/ci/request-reviews/get-reviewers.sh b/ci/request-reviews/get-reviewers.sh
+> @@ -59,10 +61,34 @@ for file in "${touchedFiles[@]}"; do
+> [...]
+> +            team=${BASH_REMATCH[2]}
+> +
+> +            # Instead of requesting a review from the team itself,
+> +            # we request reviews from the individual users.
+> +            # This is because once somebody from a team reviewed the PR,
+> +            # the API doesn't expose that the team was already requested for a review,
+> +            # so we wouldn't be able to avoid rerequesting reviews
+> +            # without saving some some extra state somewhere
 
-diff --git a/pkgs/applications/networking/browsers/librewolf/src.json b/pkgs/applications/networking/browsers/librewolf/src.json
-index 575b93651312..fc7600f56fea 100644
---- a/pkgs/applications/networking/browsers/librewolf/src.json
-+++ b/pkgs/applications/networking/browsers/librewolf/src.json
-@@ -1,11 +1,11 @@
- {
--  "packageVersion": "130.0-3",
-+  "packageVersion": "131.0.2-1",
-   "source": {
--    "rev": "130.0-3",
--    "sha256": "0ah6k4637fg3v3l13rk6bw6wxsx0mc41hvi9sld5psbl8l2kyk29"
-+    "rev": "131.0.2-1",
-+    "sha256": "1knx485kdjv8d0rn5ai1x1jp0403dvxz9m7lpim1y2d2ilyi26x7"
-   },
-   "firefox": {
--    "version": "130.0",
--    "sha512": "d0d11b38d9e02fa15298ec13336bb086668b4f36b3ce9ced218a265327fd4822b9fea4303402631947ea3c20490c414de87f8df3e7c23d2e02b70f0456b9af40"
-+    "version": "131.0.2",
-+    "sha512": "fb1a1179a8c62de975c93e1ac6f058cb5492e955bbb7ac2d4b83cdd14ba17bdb2450078bd6f626124b14542f3fda9514bea476aaa34ff4f5a2bee6b1625ec963"
-   }
- }
+I do think that saving some state (maybe in a label?) would make this substantially more flexible; the way it is now as a stateless idempotent task is quite clever though.

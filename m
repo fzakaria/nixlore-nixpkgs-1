@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kcl: 0.9.8 -> 0.10.0
-Date: Wed, 09 Oct 2024 16:01:24 +0000
-Message-ID: <345613.c2402730444@nixpkgs.nixlore.dev>
-In-Reply-To: <345613@nixpkgs.nixlore.dev>
-References: <345613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waveterm: init at 0.8.7
+Date: Wed, 09 Oct 2024 18:45:31 +0000
+Message-ID: <345714.c2403064492@nixpkgs.nixlore.dev>
+In-Reply-To: <345714@nixpkgs.nixlore.dev>
+References: <345714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345613#issuecomment-2402730444
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345714#issuecomment-2403064492
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Indeed we should, but I did not want to block this PR.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2028
+@DontEatOreo Another thing, if 7zz [corrupts](https://github.com/NixOS/nixpkgs/pull/330918#issuecomment-2263667006) the macos package, can we just use hdiutil, Official one is closed source, but there is a third party package that implements some functionality (`attach` and `detach` is all we need) 
+https://github.com/go-darwin/hdiutil . It is pretty old, could you investigate if this still works?

@@ -1,42 +1,45 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] python312Packages.transformers: 4.45.1 -> 4.45.2
-Date: Wed, 09 Oct 2024 08:50:55 +0000
-Message-ID: <347446.patch.b7e50fc2a0e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] python312Packages.argostranslate: mark as broken on x86_64-darwin
+Date: Wed, 09 Oct 2024 08:50:56 +0000
+Message-ID: <347446.patch.ab54fabb6396@nixpkgs.nixlore.dev>
 In-Reply-To: <347446@nixpkgs.nixlore.dev>
 References: <347446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347446/commits/b7e50fc2a0e56bf339bb65c1fed5959bb56211aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347446/commits/ab54fabb63968457267f00ec0ba608271c1d6560
 X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/huggingface/transformers/compare/refs/tags/v4.45.1...v4.45.2
-
-Changelog: https://github.com/huggingface/transformers/releases/tag/v4.45.2
 ---
- pkgs/development/python-modules/transformers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/argostranslate/default.nix            | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/transformers/default.nix b/pkgs/development/python-modules/transformers/default.nix
-index 91253909d565..49cc0f8c5090 100644
---- a/pkgs/development/python-modules/transformers/default.nix
-+++ b/pkgs/development/python-modules/transformers/default.nix
-@@ -58,14 +58,14 @@
+diff --git a/pkgs/development/python-modules/argostranslate/default.nix b/pkgs/development/python-modules/argostranslate/default.nix
+index 69e3bf1cc0f8..f3121e90dd5b 100644
+--- a/pkgs/development/python-modules/argostranslate/default.nix
++++ b/pkgs/development/python-modules/argostranslate/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   buildPythonPackage,
+   fetchPypi,
+   pytestCheckHook,
+@@ -54,10 +55,12 @@ buildPythonPackage rec {
+     "argostranslate.translate"
+   ];
  
- buildPythonPackage rec {
-   pname = "transformers";
--  version = "4.45.1";
-+  version = "4.45.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "huggingface";
-     repo = "transformers";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-5fGEnw4YllQdZV/0vDGXYsCyTw0rtPRD/V7UWoBBZjQ=";
-+    hash = "sha256-5Ric+pEbBf6HswsPb8cdVLdqTRgicFjzcrk0oO2PtC0=";
+-  meta = with lib; {
++  meta = {
+     description = "Open-source offline translation library written in Python";
+     homepage = "https://www.argosopentech.com";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ misuzu ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ misuzu ];
++    # Segfaults at import
++    broken = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64;
    };
- 
-   build-system = [ setuptools ];
+ }

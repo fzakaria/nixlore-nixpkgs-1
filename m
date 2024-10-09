@@ -1,15 +1,17 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dhcpcd: allow jemalloc and mimalloc memory allocators
-Date: Wed, 09 Oct 2024 15:27:26 +0000
-Message-ID: <346938.merged.1728487646@nixpkgs.nixlore.dev>
-In-Reply-To: <346938@nixpkgs.nixlore.dev>
-References: <346938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] chrony: 4.5 -> 4.6.1; move to by-name
+Date: Wed, 09 Oct 2024 15:56:50 +0000
+Message-ID: <346858.r2357575677@nixpkgs.nixlore.dev>
+In-Reply-To: <346858@nixpkgs.nixlore.dev>
+References: <346858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346858#pullrequestreview-2357575677
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca912828ba663fe66282b22f71c04c8154f74722.
+Changes requested.
+
+@GetPsyched's review is valid. Though all the refactoring that doesn't change any outputs like nixfmt and the by-name move can be done in one commit.

@@ -1,33 +1,47 @@
-From: "Shawn8901" <shawn8901@googlemail.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] linux_xanmod_latest: 6.10.11 -> 6.11.2
-Date: Wed, 09 Oct 2024 08:50:47 +0000
-Message-ID: <347446.patch.89b1a1fdd0a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] bazarr: migrate to fetchzip
+Date: Wed, 09 Oct 2024 08:50:48 +0000
+Message-ID: <347446.patch.9754b79fc532@nixpkgs.nixlore.dev>
 In-Reply-To: <347446@nixpkgs.nixlore.dev>
 References: <347446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347446/commits/89b1a1fdd0a971984917db1716002729f224806e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347446/commits/9754b79fc532ffd934893e2e576c83718e99cdb3
 X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/bazarr/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index ba1a79eb5e04..394a22bd8df5 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -11,8 +11,8 @@ let
-       hash = "sha256-i6Rm0Qasgxpw9XcK938IJ+qZ+V2z82zpuly2Au2J18Q=";
-     };
-     main = {
--      version = "6.10.11";
--      hash = "sha256-FDWFpiN0VvzdXcS3nZHm1HFgASazNX5+pL/8UJ3hkI8=";
-+      version = "6.11.2";
-+      hash = "sha256-4BXPZs8lp/O/JGWFIO/J1HyOjByaqWQ9O6/jx76TIDs=";
-     };
+diff --git a/pkgs/servers/bazarr/default.nix b/pkgs/servers/bazarr/default.nix
+index f8b364548248..3e8cac490961 100644
+--- a/pkgs/servers/bazarr/default.nix
++++ b/pkgs/servers/bazarr/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, makeWrapper, unzip, python3, unar, ffmpeg, nixosTests }:
++{ stdenv, lib, fetchzip, makeWrapper, python3, unar, ffmpeg, nixosTests }:
+ 
+ let
+   runtimeProgDeps = [
+@@ -10,14 +10,13 @@ stdenv.mkDerivation rec {
+   pname = "bazarr";
+   version = "1.4.4";
+ 
+-  sourceRoot = ".";
+-
+-  src = fetchurl {
++  src = fetchzip {
+     url = "https://github.com/morpheus65535/bazarr/releases/download/v${version}/bazarr.zip";
+-    sha256 = "sha256-YVg9pHk7KB4FjtmsFV4INSIKdLFiHHN8FHxeVDz2SlU=";
++    hash = "sha256-FZKGHC7CLzIzOXH77iHwSb9+Mw1z+kiz+1rLO6XU/94=";
++    stripRoot = false;
    };
  
+-  nativeBuildInputs = [ unzip makeWrapper ];
++  nativeBuildInputs = [ makeWrapper ];
+ 
+   buildInputs = [
+     (python3.withPackages (ps: [

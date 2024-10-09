@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.sphinx-tabs: 3.4.5 -> 3.4.7
-Date: Wed, 09 Oct 2024 13:11:59 +0000
-Message-ID: <347369.merged.1728479519@nixpkgs.nixlore.dev>
-In-Reply-To: <347369@nixpkgs.nixlore.dev>
-References: <347369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.auroranoaa: 0.0.3 -> 0.0.5
+Date: Wed, 09 Oct 2024 13:12:49 +0000
+Message-ID: <347366.r2357121973@nixpkgs.nixlore.dev>
+In-Reply-To: <347366@nixpkgs.nixlore.dev>
+References: <347366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347366#pullrequestreview-2357121973
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7815caaaafc29928cfa5ec7134c25b381951258.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

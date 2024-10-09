@@ -1,17 +1,23 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-24.05]: web-eid-app: 2.5.0 -> 2.6.0
-Date: Wed, 09 Oct 2024 11:06:52 +0000
-Message-ID: <347462.r2356822227@nixpkgs.nixlore.dev>
-In-Reply-To: <347462@nixpkgs.nixlore.dev>
-References: <347462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.plover-lapwing-aio: init at 1.3.4
+Date: Wed, 09 Oct 2024 11:07:14 +0000
+Message-ID: <347354.rc1793323255@nixpkgs.nixlore.dev>
+In-Reply-To: <347354.rc1792670769@nixpkgs.nixlore.dev>
+References: <347354@nixpkgs.nixlore.dev> <347354.rc1792670769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347462#pullrequestreview-2356822227
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347354#discussion_r1793323255
+X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -31986,7 +31986,7 @@ with pkgs;
+>  
+>    plex-mpv-shim = python3Packages.callPackage ../applications/video/plex-mpv-shim { };
+>  
+> -  plover = recurseIntoAttrs (libsForQt5.callPackage ../applications/misc/plover { });
+> +  plover = throw "`plover` has been removed: use `pythonPackages.plover` instead";
 
-Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
+Good idea, thanks :)

@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ifcopenshell.tests: fix the eval
-Date: Wed, 09 Oct 2024 14:22:49 +0000
-Message-ID: <347439.merged.1728483769@nixpkgs.nixlore.dev>
-In-Reply-To: <347439@nixpkgs.nixlore.dev>
-References: <347439@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_vscode_`1.94.0`_=E2=86=92_`1.94.1`?=
+Date: Wed, 09 Oct 2024 14:24:19 +0000
+Message-ID: <347390.c2402496217@nixpkgs.nixlore.dev>
+In-Reply-To: <347390@nixpkgs.nixlore.dev>
+References: <347390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347439
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347390#issuecomment-2402496217
+X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 133563a13c1a2e773b62d97ed4b04f627a6cf68e.
+already updated in master 0ddbc8c69e745

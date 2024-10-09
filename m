@@ -1,47 +1,128 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dr56ekgbb" <dr56ekgbb@mozmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] waveterm: 0.8.8 -> 0.8.10
-Date: Wed, 09 Oct 2024 18:52:14 +0000
-Message-ID: <347573@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] waveterm: add update script
+Date: Wed, 09 Oct 2024 18:52:15 +0000
+Message-ID: <347573.patch.ecdcdeb29df5@nixpkgs.nixlore.dev>
+In-Reply-To: <347573@nixpkgs.nixlore.dev>
+References: <347573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347573/commits/ecdcdeb29df5f2744ebcb7cfdc3078790dc312a8
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/wavetermdev/waveterm/releases/tag/v0.8.9
-https://github.com/wavetermdev/waveterm/releases/tag/v0.8.10
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wa/waveterm/package.nix | 42 +++++++++++++++-------------
+ pkgs/by-name/wa/waveterm/update.sh   | 25 +++++++++++++++++
+ 2 files changed, 48 insertions(+), 19 deletions(-)
+ create mode 100755 pkgs/by-name/wa/waveterm/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347573
-base-commit: ed42e8fec13d28aca727b5c825908a2035566e1d
+diff --git a/pkgs/by-name/wa/waveterm/package.nix b/pkgs/by-name/wa/waveterm/package.nix
+index cc1053d58fe2..03b8fd2c0732 100644
+--- a/pkgs/by-name/wa/waveterm/package.nix
++++ b/pkgs/by-name/wa/waveterm/package.nix
+@@ -29,35 +29,36 @@
+   wrapGAppsHook3,
+   udev,
+   libGL,
++  gitUpdater,
+ }:
+ 
+ let
+-  inherit (stdenv.hostPlatform) system;
+-  throwSystem = throw "Unsupported system: ${system}";
+-
+   pname = "waveterm";
+   version = "0.8.8";
+ 
+-  suffix =
+-    {
+-      x86_64-linux = "waveterm-linux-x64-${version}.zip";
+-      aarch64-linux = "waveterm-linux-arm64-${version}.zip";
+-      x86_64-darwin = "Wave-darwin-universal-${version}.zip ";
+-      aarch64-darwin = "Wave-darwin-arm64-${version}.zip";
+-    }
+-    .${system} or throwSystem;
+-
+-  src = fetchurl {
+-    url = "https://github.com/wavetermdev/waveterm/releases/download/v${version}/${suffix}";
+-    hash =
+-      {
++  src =
++    let
++      inherit (stdenv.hostPlatform) system;
++      selectSystem = attrs: attrs.${system} or (throw "Unsupported system: ${system}");
++      suffix = selectSystem {
++        x86_64-linux = "waveterm-linux-x64-${version}.zip";
++        aarch64-linux = "waveterm-linux-arm64-${version}.zip";
++        x86_64-darwin = "Wave-darwin-universal-${version}.zip ";
++        aarch64-darwin = "Wave-darwin-arm64-${version}.zip";
++      };
++      hash = selectSystem {
+         x86_64-linux = "sha256-hRpJTFVoBQZyJD06FTRbBPj/1DlYlDWPRjJ1IKeK7Cs=";
+         aarch64-linux = "sha256-T3VqsoHhPYYrAe/dEd0SUH+G4jpHjKpJTrFy8/AgoKI=";
+         x86_64-darwin = "sha256-UlyNl2Qu59L4hnK8rTeUV30YVD45L7ub5SP8f97aJrw=";
+         aarch64-darwin = "sha256-cP+z8DQsNBJc3p57xQdGqqq7jvYcRQRIa+P+6kD3eCc=";
+-      }
+-      .${system} or throwSystem;
+-  };
++      };
++    in
++    fetchurl {
++      url = "https://github.com/wavetermdev/waveterm/releases/download/v${version}/${suffix}";
++      inherit hash;
++    };
++
++  passthru.updateScript = ./update.sh;
+ 
+   desktopItems = [
+     (makeDesktopItem {
+@@ -112,6 +113,8 @@ let
+       src
+       desktopItems
+       unpackPhase
++      meta
++      passthru
+       ;
+ 
+     nativeBuildInputs = [
+@@ -172,6 +175,7 @@ let
+       src
+       unpackPhase
+       meta
++      passthru
+       ;
+ 
+     nativeBuildInputs = [
+diff --git a/pkgs/by-name/wa/waveterm/update.sh b/pkgs/by-name/wa/waveterm/update.sh
+new file mode 100755
+index 000000000000..7950a65e8dfa
+--- /dev/null
++++ b/pkgs/by-name/wa/waveterm/update.sh
+@@ -0,0 +1,25 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p bash curl coreutils jq common-updater-scripts
++
++latestTag=$(curl https://api.github.com/repos/wavetermdev/waveterm/releases/latest | jq -r ".tag_name")
++latestVersion="$(expr "$latestTag" : 'v\(.*\)')"
++currentVersion=$(nix-instantiate --eval -E "with import ./. {}; waveterm.version" | tr -d '"')
++
++echo "latest  version: $latestVersion"
++echo "current version: $currentVersion"
++
++if [[ "$latestVersion" == "$currentVersion" ]]; then
++    echo "package is up-to-date"
++    exit 0
++fi
++for i in \
++    "x86_64-linux waveterm-linux-x64" \
++    "aarch64-linux waveterm-linux-arm64" \
++    "x86_64-darwin Wave-darwin-universal" \
++    "aarch64-darwin Wave-darwin-arm64"; do
++    set -- $i
++    prefetch=$(nix-prefetch-url "https://github.com/wavetermdev/waveterm/releases/download/v$latestVersion/$2-$latestVersion.zip")
++    hash=$(nix-hash --type sha256 --to-sri $prefetch)
++
++    update-source-version waveterm $latestVersion $hash --system=$1 --ignore-same-version
++done

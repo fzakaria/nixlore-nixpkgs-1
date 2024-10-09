@@ -1,27 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openwebrxplus: init at 1.2.70
-Date: Wed, 09 Oct 2024 19:55:21 +0000
-Message-ID: <347566.rc1794148968@nixpkgs.nixlore.dev>
-In-Reply-To: <347566.patch.84733506970a@nixpkgs.nixlore.dev>
-References: <347566@nixpkgs.nixlore.dev> <347566.patch.84733506970a@nixpkgs.nixlore.dev>
+Subject: Improve guidelines on commit separation
+Date: Wed, 09 Oct 2024 19:55:39 +0000
+Message-ID: <347586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347566#discussion_r1794148968
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347586
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openwebrxplus/package.nix b/pkgs/by-name/op/openwebrxplus/package.nix
-> @@ -0,0 +1,204 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/luarvique/openwebrx";
-> +    description =
-> +      "A simple DSP library and command-line tool for Software Defined Radio";
-> +    mainProgram = "openwebrx";
-> +    license = licenses.gpl3Only;
-> +    maintainers = with maintainers; [ arcnmx kittywitch ] ++ teams.c3d2.members;
+In https://github.com/NixOS/nixpkgs/pull/346858 we identified the need for clearer commit guidelines on the degree of commit separation for PRs. Let's use this issue to discuss it.
 
-I don't think we should copy the original maintainers over
+Currently we have these two pieces in [our commit conventions](https://github.com/NixOS/nixpkgs/blob/5c44d7c8bea4b6c38f6d29c3871f7f144a6cb558/CONTRIBUTING.md#commit-conventions):
+
+> Create a commit for each logical unit.
+
+> If you have commits `pkg-name: oh, forgot to insert whitespace`: squash commits in this case. Use `git rebase -i`.
+
+Ping @GetPsyched @fpletz @vifino
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/347586

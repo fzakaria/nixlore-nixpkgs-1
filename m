@@ -1,24 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea 1.22.2 -> 1.22.3
-Date: Wed, 09 Oct 2024 18:49:30 +0000
-Message-ID: <347522.c2403089528@nixpkgs.nixlore.dev>
-In-Reply-To: <347522@nixpkgs.nixlore.dev>
-References: <347522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-credential-manager: inherit argv0
+Date: Wed, 09 Oct 2024 18:49:44 +0000
+Message-ID: <347497.merged.1728499784@nixpkgs.nixlore.dev>
+In-Reply-To: <347497@nixpkgs.nixlore.dev>
+References: <347497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347522#issuecomment-2403089528
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347497
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-347522-to-release-24.05 origin/release-24.05
-cd .worktree/backport-347522-to-release-24.05
-git switch --create backport-347522-to-release-24.05
-git cherry-pick -x 1293e1c4ed97eeb906e7178fc58a52c43e14fa31
-```
+Merged into master as d90f4dcde81aec634095b0c515278c568ceba6dd.

@@ -1,32 +1,22 @@
-From: "ettom" <36895504+ettom@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/snapserver: default http.docRoot to snapweb
-Date: Wed, 09 Oct 2024 16:28:08 +0000
-Message-ID: <347536.patch.4a9538bdbf9a@nixpkgs.nixlore.dev>
-In-Reply-To: <347536@nixpkgs.nixlore.dev>
-References: <347536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cashews: 7.2.0 -> 7.3.2
+Date: Wed, 09 Oct 2024 16:29:03 +0000
+Message-ID: <347521.c2402786140@nixpkgs.nixlore.dev>
+In-Reply-To: <347521@nixpkgs.nixlore.dev>
+References: <347521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347536/commits/4a9538bdbf9ac920b8ab9ce2ccc89041c5cbac2f
-X-GitHub-Login: ettom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347521#issuecomment-2402786140
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/audio/snapserver.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 347521` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/services/audio/snapserver.nix b/nixos/modules/services/audio/snapserver.nix
-index 20186016afd7..c1e5f8cf43e1 100644
---- a/nixos/modules/services/audio/snapserver.nix
-+++ b/nixos/modules/services/audio/snapserver.nix
-@@ -186,7 +186,8 @@ in {
- 
-       http.docRoot = lib.mkOption {
-         type = with lib.types; nullOr path;
--        default = null;
-+        default = pkgs.snapweb;
-+        defaultText = lib.literalExpression "pkgs.snapweb";
-         description = ''
-           Path to serve from the HTTP servers root.
-         '';
+  4 packages built:
+
+- nb-cli
+- nb-cli.dist
+- python312Packages.cashews
+- python312Packages.cashews.dist

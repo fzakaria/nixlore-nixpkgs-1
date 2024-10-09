@@ -1,73 +1,49 @@
-From: =?utf-8?q?James_=E2=80=98Twey=E2=80=99_Kay?= <twey@twey.co.uk>
+From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python3Packages.plover-python-dictionary: init at 1.1.0
-Date: Wed, 09 Oct 2024 16:24:31 +0000
-Message-ID: <347532.patch.ad76c6209624@nixpkgs.nixlore.dev>
-In-Reply-To: <347532@nixpkgs.nixlore.dev>
-References: <347532@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] python3Packages.plover-dict-commands: init at 0.2.5
+Date: Wed, 09 Oct 2024 16:24:56 +0000
+Message-ID: <347533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347532/commits/ad76c62096246f60a30d86cf435cd3f5b4213ff8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347533
 X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../plover-python-dictionary/default.nix      | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/plover-python-dictionary/default.nix
+See https://github.com/NixOS/nixpkgs/pull/347354.
 
-diff --git a/pkgs/development/python-modules/plover-python-dictionary/default.nix b/pkgs/development/python-modules/plover-python-dictionary/default.nix
-new file mode 100644
-index 000000000000..890ca1c3b023
---- /dev/null
-+++ b/pkgs/development/python-modules/plover-python-dictionary/default.nix
-@@ -0,0 +1,34 @@
-+{
-+  lib,
-+  fetchPypi,
-+  python3Packages,
-+  plover,
-+  setuptools,
-+  pytestCheckHook,
-+  pythonImportsCheckHook,
-+}:
-+python3Packages.buildPythonPackage rec {
-+  pname = "plover-python-dictionary";
-+  version = "1.1.0";
-+  pyproject = true;
-+  build-system = [ setuptools ];
-+
-+  meta = with lib; {
-+    description = "Add support for Python dictionaries to Plover.";
-+    maintainers = with maintainers; [ twey ];
-+    license = licenses.gpl2Plus;
-+  };
-+
-+  src = fetchPypi {
-+    pname = "plover_python_dictionary";
-+    inherit version;
-+    hash = "sha256-YlHTmMtKWUadObGbsrsF+PUspCB4Kr+amy57DQ4eCQs=";
-+  };
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pythonImportsCheckHook
-+  ];
-+
-+  propagatedBuildInputs = [ plover ];
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ed6712ea9d90..c8ac9b599c26 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9896,6 +9896,8 @@ self: super: with self; {
-     inherit (pkgs.libsForQt5) wrapQtAppsHook;
-   };
- 
-+  plover-python-dictionary = callPackage ../development/python-modules/plover-python-dictionary { };
-+
-   plover-stroke = callPackage ../development/python-modules/plover-stroke { };
- 
-   micloud = callPackage ../development/python-modules/micloud { };
+Atop https://github.com/NixOS/nixpkgs/pull/347518.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347533
+base-commit: 4f9b30c3ba9b044d3a387c9e1d58ee6251099846

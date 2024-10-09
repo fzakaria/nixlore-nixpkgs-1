@@ -1,49 +1,121 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_bakelite:_unstable-2022-02-12_=E2=86=92_unstable-20?= =?utf-8?q?23-03-30?=
-Date: Wed, 09 Oct 2024 17:41:27 +0000
-Message-ID: <347555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bakelite: unstable-2022-02-12 -> unstable-2023-03-30
+Date: Wed, 09 Oct 2024 17:41:28 +0000
+Message-ID: <347555.patch.36f6b0fd271e@nixpkgs.nixlore.dev>
+In-Reply-To: <347555@nixpkgs.nixlore.dev>
+References: <347555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347555/commits/36f6b0fd271e06dd0eba5ee1e04b093abb31fd4f
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Update package to latest upstream version
-- Move package to `pkgs/by-name`
-- Re‐format according to RFC 166
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ba/bakelite/package.nix   | 39 ++++++++++++++++++++++++++
+ pkgs/tools/backup/bakelite/default.nix | 35 -----------------------
+ pkgs/top-level/all-packages.nix        |  2 --
+ 3 files changed, 39 insertions(+), 37 deletions(-)
+ create mode 100644 pkgs/by-name/ba/bakelite/package.nix
+ delete mode 100644 pkgs/tools/backup/bakelite/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347555
-base-commit: 623c37672fabb405718dec64839fc663d762f978
+diff --git a/pkgs/by-name/ba/bakelite/package.nix b/pkgs/by-name/ba/bakelite/package.nix
+new file mode 100644
+index 000000000000..7eb87f2b5a33
+--- /dev/null
++++ b/pkgs/by-name/ba/bakelite/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "bakelite";
++  version = "unstable-2023-03-30";
++
++  src = fetchFromGitHub {
++    owner = "richfelker";
++    repo = pname;
++    rev = "65d69e88e0972d1493ebbd9bf9d1bfde36272636";
++    hash = "sha256-OjBw9aYD2h7BWYgQzZp03hGCyQcRgmm2AjrcT/QrQAo=";
++  };
++
++  hardeningEnable = [ "pie" ];
++  preBuild = ''
++    # pipe2() is only exposed with _GNU_SOURCE
++    # Upstream makefile explicitly uses -O3 to improve SHA-3 performance
++    makeFlagsArray+=( CFLAGS="-D_GNU_SOURCE -g -O3" )
++  '';
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp bakelite $out/bin
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/richfelker/bakelite";
++    description = "Incremental backup with strong cryptographic confidentality";
++    mainProgram = "bakelite";
++    license = licenses.gpl2Only;
++    maintainers = with maintainers; [ mvs ];
++    # no support for Darwin (yet: https://github.com/richfelker/bakelite/pull/5)
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/tools/backup/bakelite/default.nix b/pkgs/tools/backup/bakelite/default.nix
+deleted file mode 100644
+index d9505562768a..000000000000
+--- a/pkgs/tools/backup/bakelite/default.nix
++++ /dev/null
+@@ -1,35 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "bakelite";
+-  version = "unstable-2022-02-12";
+-
+-  src = fetchFromGitHub {
+-    owner = "richfelker";
+-    repo = pname;
+-    rev = "373901734d114e42aa385e6a7843745674e4ca08";
+-    hash = "sha256-HBnYlUyTkvPTbdsZD02yCq5C7yXOHYK4l4mDRUkcN5I=";
+-  };
+-
+-  hardeningEnable = [ "pie" ];
+-  preBuild = ''
+-    # pipe2() is only exposed with _GNU_SOURCE
+-    # Upstream makefile explicitly uses -O3 to improve SHA-3 performance
+-    makeFlagsArray+=( CFLAGS="-D_GNU_SOURCE -g -O3" )
+-  '';
+-
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    cp bakelite $out/bin
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/richfelker/bakelite";
+-    description = "Incremental backup with strong cryptographic confidentality";
+-    mainProgram = "bakelite";
+-    license = licenses.gpl2Only;
+-    maintainers = with maintainers; [ mvs ];
+-    # no support for Darwin (yet: https://github.com/richfelker/bakelite/pull/5)
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 11c6eeb65b4f..da1b879af9c1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -313,8 +313,6 @@ with pkgs;
+ 
+   beeper = callPackage ../applications/networking/instant-messengers/beeper { };
+ 
+-  bakelite = callPackage ../tools/backup/bakelite { };
+-
+   bearer = callPackage ../development/tools/bearer { };
+ 
+   benthos = callPackage ../development/tools/benthos { };

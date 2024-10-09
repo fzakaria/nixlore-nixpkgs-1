@@ -1,23 +1,27 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Avoid rerequesting reviews with the new codeowners mechanism
-Date: Wed, 09 Oct 2024 21:50:05 +0000
-Message-ID: <347592.rc1794284206@nixpkgs.nixlore.dev>
-In-Reply-To: <347592.rc1794206303@nixpkgs.nixlore.dev>
-References: <347592@nixpkgs.nixlore.dev> <347592.rc1794206303@nixpkgs.nixlore.dev>
+Date: Wed, 09 Oct 2024 21:51:33 +0000
+Message-ID: <347592.rc1794285297@nixpkgs.nixlore.dev>
+In-Reply-To: <347592.rc1794214857@nixpkgs.nixlore.dev>
+References: <347592@nixpkgs.nixlore.dev> <347592.rc1794214857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347592#discussion_r1794284206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347592#discussion_r1794285297
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/request-reviews/request-reviews.sh b/ci/request-reviews/request-reviews.sh
-> @@ -80,7 +80,7 @@ if ! "$SCRIPT_DIR"/verify-base-branch.sh "$tmp/nixpkgs.git" "$headRef" "$baseRep
->  fi
->  
->  log "Getting code owners to request reviews from"
-> -"$SCRIPT_DIR"/get-reviewers.sh "$tmp/nixpkgs.git" "$baseBranch" "$headRef" "$ownersFile" "$prAuthor" > "$tmp/reviewers.json"
-> +"$SCRIPT_DIR"/get-reviewers.sh "$tmp/nixpkgs.git" "$baseBranch" "$headRef" "$ownersFile" "$prAuthor" "$baseRepo" "$prNumber" > "$tmp/reviewers.json"
+> diff --git a/ci/request-reviews/get-reviewers.sh b/ci/request-reviews/get-reviewers.sh
+> @@ -59,10 +61,34 @@ for file in "${touchedFiles[@]}"; do
+> [...]
+> +            team=${BASH_REMATCH[2]}
+> +
+> +            # Instead of requesting a review from the team itself,
+> +            # we request reviews from the individual users.
+> +            # This is because once somebody from a team reviewed the PR,
+> +            # the API doesn't expose that the team was already requested for a review,
+> +            # so we wouldn't be able to avoid rerequesting reviews
+> +            # without saving some some extra state somewhere
 
-Done, but I moved `headRef` before `prNumber` because both are related to the PR :)
+Bringing state into the picture does add a bunch of complexity, I don't think it's worth it just for this, but maybe in the future

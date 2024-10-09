@@ -1,42 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] regal: 0.27.0 -> 0.28.0
-Date: Wed, 09 Oct 2024 08:51:11 +0000
-Message-ID: <347446.patch.2fa81fb7c39c@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] python312Packages.awkward-cpp: 38 -> 39
+Date: Wed, 09 Oct 2024 08:51:12 +0000
+Message-ID: <347446.patch.7e34da80ed62@nixpkgs.nixlore.dev>
 In-Reply-To: <347446@nixpkgs.nixlore.dev>
 References: <347446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347446/commits/2fa81fb7c39cc438527a0c688bfbe31f9f880ff0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347446/commits/7e34da80ed620db7724f62a6d745766c157834fb
 X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/regal/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff:
+https://github.com/scikit-hep/awkward/compare/refs/tags/v2.6.8...v2.6.9
 
-diff --git a/pkgs/by-name/re/regal/package.nix b/pkgs/by-name/re/regal/package.nix
-index 19bf4bbb4b4f..e4d3c262889a 100644
---- a/pkgs/by-name/re/regal/package.nix
-+++ b/pkgs/by-name/re/regal/package.nix
-@@ -2,16 +2,16 @@
+Changelog: https://github.com/scikit-hep/awkward/releases/tag/v2.6.9
+---
+ pkgs/development/python-modules/awkward-cpp/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/awkward-cpp/default.nix b/pkgs/development/python-modules/awkward-cpp/default.nix
+index f503f2ad0af5..bebc46bbd89f 100644
+--- a/pkgs/development/python-modules/awkward-cpp/default.nix
++++ b/pkgs/development/python-modules/awkward-cpp/default.nix
+@@ -11,13 +11,13 @@
  
- buildGoModule rec {
-   name = "regal";
--  version = "0.27.0";
-+  version = "0.28.0";
+ buildPythonPackage rec {
+   pname = "awkward-cpp";
+-  version = "38";
++  version = "39";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "StyraInc";
-     repo = "regal";
-     rev = "v${version}";
--    hash = "sha256-IGf7iIL2q3w7qIJ0oxDILxcNjexuEr4bsYK+v24Ae+c=";
-+    hash = "sha256-bQKVebpDqmwTAbocL10WrvA4HeVjDaGcbX090cX7HPw=";
+   src = fetchPypi {
+     pname = "awkward_cpp";
+     inherit version;
+-    hash = "sha256-l0SVah14fD0hXqE8WqG2EQnIk/Ad0e/i2mj1jt6K0Vs=";
++    hash = "sha256-YdoAEZnqIJRITijKB0WR0uxmDxF+mperieYNpAUnI4U=";
    };
  
--  vendorHash = "sha256-Yl8ZFEiAJRAetc3e2ZdrbTdYhx/Ek9nr3mMQ0H7+aGM=";
-+  vendorHash = "sha256-EaOMIfkaYPXmsqw/Oi3caKjarR5ijwcoK+EXwGfSUqE=";
- 
-   ldflags = [
-     "-s" "-w"
+   build-system = [
+@@ -36,7 +36,6 @@ buildPythonPackage rec {
+   meta = {
+     description = "CPU kernels and compiled extensions for Awkward Array";
+     homepage = "https://github.com/scikit-hep/awkward";
+-    changelog = "https://github.com/scikit-hep/awkward/releases/tag/v${version}";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ veprbl ];
+   };

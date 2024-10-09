@@ -1,55 +1,28 @@
-From: "emilylange" <git@emilylange.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium,chromedriver: 129.0.6668.91 -> 129.0.6668.100
-Date: Wed, 09 Oct 2024 18:54:14 +0000
-Message-ID: <347574.patch.16faf9913e06@nixpkgs.nixlore.dev>
-In-Reply-To: <347574@nixpkgs.nixlore.dev>
-References: <347574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.restrictedpython: 7.3 -> 7.4
+Date: Wed, 09 Oct 2024 18:56:51 +0000
+Message-ID: <347570.c2403135782@nixpkgs.nixlore.dev>
+In-Reply-To: <347570@nixpkgs.nixlore.dev>
+References: <347570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347574/commits/16faf9913e06078a7c31c3ef24c232ea373fc2f0
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347570#issuecomment-2403135782
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2024/10/stable-channel-update-for-desktop_8.html
+Result of `nixpkgs-review pr 347570` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This update includes 3 security fixes.
+  2 packages failed to build:
 
-CVEs:
-CVE-2024-9602 CVE-2024-9603
----
- .../networking/browsers/chromium/upstream-info.nix   | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+- portmod
+- portmod.dist
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 4c2ee8a3c357..5d437695be93 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -1,11 +1,11 @@
- {
-   stable = {
-     chromedriver = {
--      hash_darwin = "sha256-cWY8P3D+PrIlbEdMYPp+4cFQZfOLbGeebC1Glg53Sx4=";
-+      hash_darwin = "sha256-/0mBZCSNULvZSQ/irsQSgNPsuOSWiRRnJA/6ogHYeGk=";
-       hash_darwin_aarch64 =
--        "sha256-Tu11SCTlB+8/ao0uS7AbknB5WuvN+cw/gHiyL6xKH1o=";
--      hash_linux = "sha256-Da+xaXNNP8eRccq87LBxMb+2oXJ4WRGLdWoCAhG2yAQ=";
--      version = "129.0.6668.89";
-+        "sha256-JWcYFYaaXM2KN6oSu7wwxztYPbhql2XYZlvL2ymKgwI=";
-+      hash_linux = "sha256-odFoTWjDa9ilyOrQ0T+0xxedRD7YOe/s7xdAyyku74w=";
-+      version = "129.0.6668.91";
-     };
-     deps = {
-       gn = {
-@@ -15,8 +15,8 @@
-         version = "2024-08-19";
-       };
-     };
--    hash = "sha256-+n9LjRLFvVB/pYkSrRCxln/Xn2paFyoY+mJGD73NtII=";
--    version = "129.0.6668.89";
-+    hash = "sha256-LOZ9EPw7VgBNEV7Wxb8H5WfSYTTWOL8EDP91uCrZAsA=";
-+    version = "129.0.6668.100";
-   };
-   ungoogled-chromium = {
-     deps = {
+  5 packages built:
+
+- home-assistant-component-tests.python_script
+- python311Packages.restrictedpython
+- python311Packages.restrictedpython.dist
+- python312Packages.restrictedpython
+- python312Packages.restrictedpython.dist

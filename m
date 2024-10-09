@@ -1,88 +1,42 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python312Packages.webdataset: fix disabledTestPaths on darwin + clean
-Date: Wed, 09 Oct 2024 08:50:54 +0000
-Message-ID: <347446.patch.cafaa6370b0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] python312Packages.transformers: 4.45.1 -> 4.45.2
+Date: Wed, 09 Oct 2024 08:50:55 +0000
+Message-ID: <347446.patch.b7e50fc2a0e5@nixpkgs.nixlore.dev>
 In-Reply-To: <347446@nixpkgs.nixlore.dev>
 References: <347446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347446/commits/cafaa6370b0c78a1a5f8aae10966624bd985cdd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347446/commits/b7e50fc2a0e56bf339bb65c1fed5959bb56211aa
 X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/webdataset/default.nix     | 26 +++++++++++--------
- 1 file changed, 15 insertions(+), 11 deletions(-)
+Diff: https://github.com/huggingface/transformers/compare/refs/tags/v4.45.1...v4.45.2
 
-diff --git a/pkgs/development/python-modules/webdataset/default.nix b/pkgs/development/python-modules/webdataset/default.nix
-index f0a4497c6944..07c43828b2ab 100644
---- a/pkgs/development/python-modules/webdataset/default.nix
-+++ b/pkgs/development/python-modules/webdataset/default.nix
-@@ -2,18 +2,23 @@
-   lib,
-   stdenv,
-   buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-   braceexpand,
-+  numpy,
-+  pyyaml,
-+
-+  # tests
-   imageio,
-   lmdb,
-   msgpack,
--  numpy,
-   pytestCheckHook,
--  pyyaml,
--  setuptools,
-   torch,
-   torchvision,
--  wheel,
--  fetchFromGitHub,
- }:
+Changelog: https://github.com/huggingface/transformers/releases/tag/v4.45.2
+---
+ pkgs/development/python-modules/transformers/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/transformers/default.nix b/pkgs/development/python-modules/transformers/default.nix
+index 91253909d565..49cc0f8c5090 100644
+--- a/pkgs/development/python-modules/transformers/default.nix
++++ b/pkgs/development/python-modules/transformers/default.nix
+@@ -58,14 +58,14 @@
+ 
  buildPythonPackage rec {
-   pname = "webdataset";
-@@ -29,7 +34,6 @@ buildPythonPackage rec {
+   pname = "transformers";
+-  version = "4.45.1";
++  version = "4.45.2";
+   pyproject = true;
  
-   build-system = [
-     setuptools
--    wheel
-   ];
+   src = fetchFromGitHub {
+     owner = "huggingface";
+     repo = "transformers";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-5fGEnw4YllQdZV/0vDGXYsCyTw0rtPRD/V7UWoBBZjQ=";
++    hash = "sha256-5Ric+pEbBf6HswsPb8cdVLdqTRgicFjzcrk0oO2PtC0=";
+   };
  
-   dependencies = [
-@@ -39,12 +43,12 @@ buildPythonPackage rec {
-   ];
- 
-   nativeCheckInputs = [
--    pytestCheckHook
-     imageio
-+    lmdb
-+    msgpack
-+    pytestCheckHook
-     torch
-     torchvision
--    msgpack
--    lmdb
-   ];
- 
-   pythonImportsCheck = [ "webdataset" ];
-@@ -86,10 +90,10 @@ buildPythonPackage rec {
- 
-   disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
-     # AttributeError: <module 'torch.distributed' from /nix/store/...
--    "tests/test_wids.py"
-+    "tests/wids/test_wids.py"
- 
-     # Issue with creating a temp file in the sandbox
--    "tests/test_wids_mmtar.py"
-+    "tests/wids/test_wids_mmtar.py"
-   ];
- 
-   meta = {
+   build-system = [ setuptools ];

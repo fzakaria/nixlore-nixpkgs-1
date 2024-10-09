@@ -1,47 +1,105 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Tomo" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.django-mdeditor: patch out polyfill.io usage, bump KaTeX
-Date: Wed, 09 Oct 2024 18:32:34 +0000
-Message-ID: <347565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.django-mdeditor: patch out polyfill.io usage, bump KaTeX
+Date: Wed, 09 Oct 2024 18:32:35 +0000
+Message-ID: <347565.patch.ced695af7883@nixpkgs.nixlore.dev>
+In-Reply-To: <347565@nixpkgs.nixlore.dev>
+References: <347565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347565/commits/ced695af7883191ea40a96b5304e5794d3ce8110
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #323379.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Part of #323379
 ---
+ ...eX-and-replace-bootcdn-with-jsdelivr.patch | 63 +++++++++++++++++++
+ .../django-mdeditor/default.nix               |  4 ++
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-mdeditor/Bump-KaTeX-and-replace-bootcdn-with-jsdelivr.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347565
-base-commit: bb752745b2f44ebe6a70d5494af3101c739b3811
+diff --git a/pkgs/development/python-modules/django-mdeditor/Bump-KaTeX-and-replace-bootcdn-with-jsdelivr.patch b/pkgs/development/python-modules/django-mdeditor/Bump-KaTeX-and-replace-bootcdn-with-jsdelivr.patch
+new file mode 100644
+index 000000000000..28f7b182809f
+--- /dev/null
++++ b/pkgs/development/python-modules/django-mdeditor/Bump-KaTeX-and-replace-bootcdn-with-jsdelivr.patch
+@@ -0,0 +1,63 @@
++From c5af641cccf663dffb4a47d32e28404f609badce Mon Sep 17 00:00:00 2001
++From: Tomo <tomodachi94@protonmail.com>
++Date: Sat, 12 Oct 2024 03:39:12 +0000
++Subject: [PATCH 1/2] chore(KaTeX): bump to 0.7.1
++
++Many bugfixes. This KaTeX is still quite old,
++but versions beyond this have backwards-incompatibilities
++(starting in 0.8).
++---
++ mdeditor/static/mdeditor/js/editormd.js | 4 ++--
++ 1 file changed, 2 insertions(+), 2 deletions(-)
++
++diff --git a/mdeditor/static/mdeditor/js/editormd.js b/mdeditor/static/mdeditor/js/editormd.js
++index be0005d..8aacb56 100644
++--- a/mdeditor/static/mdeditor/js/editormd.js
+++++ b/mdeditor/static/mdeditor/js/editormd.js
++@@ -4179,8 +4179,8 @@
++     // 使用国外的CDN，加载速度有时会很慢，或者自定义URL
++     // You can custom KaTeX load url.
++     editormd.katexURL  = {
++-        css : "//cdn.bootcdn.net/ajax/libs/KaTeX/0.3.0/katex.min",
++-        js  : "//cdn.bootcdn.net/ajax/libs/KaTeX/0.3.0/katex.min"
+++        css : "//cdn.bootcdn.net/ajax/libs/KaTeX/0.7.1/katex.min",
+++        js  : "//cdn.bootcdn.net/ajax/libs/KaTeX/0.7.1/katex.min"
++     };
++     
++     editormd.kaTeXLoaded = false;
++-- 
++2.46.2
++
++
++From 3d082a738262b057d33b9aa8c777d50113143952 Mon Sep 17 00:00:00 2001
++From: Tomo <tomodachi94@protonmail.com>
++Date: Mon, 7 Oct 2024 17:44:39 -0700
++Subject: [PATCH 2/2] fix(KaTeX): Use jsdelivr instead of bootcdn
++
++Bootcdn was compromised by a malicious actor:
++https://sansec.io/research/polyfill-supply-chain-attack
++
++KaTeX recommends using jsdelivr, so I used that:
++https://katex.org/docs/browser
++---
++ mdeditor/static/mdeditor/js/editormd.js | 4 ++--
++ 1 file changed, 2 insertions(+), 2 deletions(-)
++
++diff --git a/mdeditor/static/mdeditor/js/editormd.js b/mdeditor/static/mdeditor/js/editormd.js
++index 8aacb56..a31e817 100644
++--- a/mdeditor/static/mdeditor/js/editormd.js
+++++ b/mdeditor/static/mdeditor/js/editormd.js
++@@ -4179,8 +4179,8 @@
++     // 使用国外的CDN，加载速度有时会很慢，或者自定义URL
++     // You can custom KaTeX load url.
++     editormd.katexURL  = {
++-        css : "//cdn.bootcdn.net/ajax/libs/KaTeX/0.7.1/katex.min",
++-        js  : "//cdn.bootcdn.net/ajax/libs/KaTeX/0.7.1/katex.min"
+++        css : "//cdn.jsdelivr.net/npm/katex@0.7.1/dist/katex.min.css",
+++        js  : "//cdn.jsdelivr.net/npm/katex@0.7.1/dist/katex.min.js"
++     };
++     
++     editormd.kaTeXLoaded = false;
++-- 
++2.46.2
++
+diff --git a/pkgs/development/python-modules/django-mdeditor/default.nix b/pkgs/development/python-modules/django-mdeditor/default.nix
+index 96b5c93bae2d..a495b41c892d 100644
+--- a/pkgs/development/python-modules/django-mdeditor/default.nix
++++ b/pkgs/development/python-modules/django-mdeditor/default.nix
+@@ -18,6 +18,10 @@ buildPythonPackage {
+     hash = "sha256-t57j1HhjNQtBwlbqe4mAHQ9WiNcIhMKYmrZkiqh+k5k=";
+   };
+ 
++  patches = [
++    ./Bump-KaTeX-and-replace-bootcdn-with-jsdelivr.patch
++  ];
++
+   propagatedBuildInputs = [ django ];
+ 
+   # no tests

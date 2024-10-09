@@ -1,48 +1,42 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] katawa-shoujo: Fetch from archive.org
-Date: Wed, 09 Oct 2024 08:51:22 +0000
-Message-ID: <347446.patch.62a4a3051f53@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] lazyjj: 0.4.0 -> 0.4.2
+Date: Wed, 09 Oct 2024 08:51:23 +0000
+Message-ID: <347446.patch.638a7db0e28a@nixpkgs.nixlore.dev>
 In-Reply-To: <347446@nixpkgs.nixlore.dev>
 References: <347446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347446/commits/62a4a3051f53bba98ecd22d0583b46e9f5030b42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347446/commits/638a7db0e28a898adb33dd5ff1256a374257ac53
 X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Download speed has been unbearable since the migration to fhs.sh and their CDN. Go via archive.org instead.
-
-Upstream CDN is 30 kB/s for me, 300 kB/s for someone else I asked. archive.org lets me pull at more than 300 kB/s, sometimes up to 1 or 2 MB/s. Not lightning-fast either, but better.
 ---
- pkgs/games/katawa-shoujo/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/la/lazyjj/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/games/katawa-shoujo/default.nix b/pkgs/games/katawa-shoujo/default.nix
-index 8e24966fc9ae..18aa00d0e16e 100644
---- a/pkgs/games/katawa-shoujo/default.nix
-+++ b/pkgs/games/katawa-shoujo/default.nix
-@@ -31,11 +31,13 @@ let
-   stdenv = stdenvNoCC;
-   srcDetails = rec {
-     x86_64-linux = {
-+      archiveDate = "20240825224413";
-       urlSuffix = "%5blinux-x86%5d%5b18161880%5d.tar.bz2";
-       hash = "sha256-7FoFz88dWYHs2/pxkEwnmiFeeb3+slayrWknEJoAB9o=";
-     };
-     i686-linux = x86_64-linux;
-     x86_64-darwin = {
-+      archiveDate = "20240825224411";
-       urlSuffix = "%5bmac%5d%5b1DFC84A6%5d.dmg";
-       hash = "sha256-Sc5BAlpJsffjcNrZ8+VU3n7G10DoqDKQn/leHDW32Y8=";
-     };
-@@ -46,7 +48,7 @@ stdenv.mkDerivation rec {
-   version = "1.3.1";
+diff --git a/pkgs/by-name/la/lazyjj/package.nix b/pkgs/by-name/la/lazyjj/package.nix
+index 738e7fb546b6..b45a4665cdde 100644
+--- a/pkgs/by-name/la/lazyjj/package.nix
++++ b/pkgs/by-name/la/lazyjj/package.nix
+@@ -9,16 +9,16 @@
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "lazyjj";
+-  version = "0.4.0";
++  version = "0.4.2";
  
-   src = fetchurl {
--    url = "https://cdn.fhs.sh/ks/bin/gold_${version}/%5b4ls%5d_katawa_shoujo_${version}-${srcDetails.urlSuffix}";
-+    url = "https://web.archive.org/web/${srcDetails.archiveDate}/https://cdn.fhs.sh/ks/bin/gold_${version}/%5b4ls%5d_katawa_shoujo_${version}-${srcDetails.urlSuffix}";
-     inherit (srcDetails) hash;
+   src = fetchFromGitHub {
+     owner = "Cretezy";
+     repo = "lazyjj";
+     rev = "v${version}";
+-    hash = "sha256-aglLPEps88D15iv3toNnhRC06gTuM6ITnvZDJg17u6M=";
++    hash = "sha256-iT6kRzD+w7cb7ZjMt7NfkqwFJOzbt6kxc5vDjI7By84=";
    };
  
+-  cargoHash = "sha256-P5k7C18PP9/y5P5kKWpQcMnT4BeYpFT6IH+M1AgGaPw=";
++  cargoHash = "sha256-y7yIgM4pIvqsX7LuLU/6P/9oNxsJrg/o/4CqqJ8uitU=";
+ 
+   postInstall = ''
+     wrapProgram $out/bin/lazyjj \

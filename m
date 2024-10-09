@@ -1,47 +1,145 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mediamtx: 1.9.1 -> 1.9.2
-Date: Wed, 09 Oct 2024 15:46:19 +0000
-Message-ID: <347519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mediamtx: move to by-name
+Date: Wed, 09 Oct 2024 15:46:20 +0000
+Message-ID: <347519.patch.c24886ed8a31@nixpkgs.nixlore.dev>
+In-Reply-To: <347519@nixpkgs.nixlore.dev>
+References: <347519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347519/commits/c24886ed8a31263c9580f2e2c3559ffce69fb9e0
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bluenviron/mediamtx/releases/tag/v1.9.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/me/mediamtx/package.nix | 49 ++++++++++++++++++++++++++++
+ pkgs/servers/mediamtx/default.nix    | 49 ----------------------------
+ pkgs/top-level/all-packages.nix      |  2 --
+ 3 files changed, 49 insertions(+), 51 deletions(-)
+ create mode 100644 pkgs/by-name/me/mediamtx/package.nix
+ delete mode 100644 pkgs/servers/mediamtx/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347519
-base-commit: b2324fbcf6508c8ce388cd7531b179524dd017bc
+diff --git a/pkgs/by-name/me/mediamtx/package.nix b/pkgs/by-name/me/mediamtx/package.nix
+new file mode 100644
+index 000000000000..58c3bab2b160
+--- /dev/null
++++ b/pkgs/by-name/me/mediamtx/package.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  fetchFromGitHub,
++  fetchurl,
++  buildGoModule,
++  nixosTests,
++}:
++
++let
++  hlsJs = fetchurl {
++    url = "https://cdn.jsdelivr.net/npm/hls.js@v1.5.15/dist/hls.min.js";
++    hash = "sha256-qRwhj9krOcLJKbGghAC8joXfNKXUdN7OkgEDosUWdd8=";
++  };
++in
++buildGoModule rec {
++  pname = "mediamtx";
++  # check for hls.js version updates in internal/servers/hls/hlsjsdownloader/VERSION
++  version = "1.9.1";
++
++  src = fetchFromGitHub {
++    owner = "bluenviron";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-DCt0P0DHlWFAQ5i4+7U5+Q2XcCPlSZrlj+Ljcyg/Wj0=";
++  };
++
++  vendorHash = "sha256-YKNNQPEdO8K7Lpm/S86GKD3QcNcyvwZSrBspZJMJ78Y=";
++
++  postPatch = ''
++    cp ${hlsJs} internal/servers/hls/hls.min.js
++  '';
++
++  # Tests need docker
++  doCheck = false;
++
++  ldflags = [ "-X github.com/bluenviron/mediamtx/internal/core.version=v${version}" ];
++
++  passthru.tests = {
++    inherit (nixosTests) mediamtx;
++  };
++
++  meta = with lib; {
++    description = "Ready-to-use RTSP server and RTSP proxy that allows to read and publish video and audio streams";
++    inherit (src.meta) homepage;
++    license = licenses.mit;
++    mainProgram = "mediamtx";
++    maintainers = with maintainers; [ fpletz ];
++  };
++}
+diff --git a/pkgs/servers/mediamtx/default.nix b/pkgs/servers/mediamtx/default.nix
+deleted file mode 100644
+index 58c3bab2b160..000000000000
+--- a/pkgs/servers/mediamtx/default.nix
++++ /dev/null
+@@ -1,49 +0,0 @@
+-{
+-  lib,
+-  fetchFromGitHub,
+-  fetchurl,
+-  buildGoModule,
+-  nixosTests,
+-}:
+-
+-let
+-  hlsJs = fetchurl {
+-    url = "https://cdn.jsdelivr.net/npm/hls.js@v1.5.15/dist/hls.min.js";
+-    hash = "sha256-qRwhj9krOcLJKbGghAC8joXfNKXUdN7OkgEDosUWdd8=";
+-  };
+-in
+-buildGoModule rec {
+-  pname = "mediamtx";
+-  # check for hls.js version updates in internal/servers/hls/hlsjsdownloader/VERSION
+-  version = "1.9.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "bluenviron";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-DCt0P0DHlWFAQ5i4+7U5+Q2XcCPlSZrlj+Ljcyg/Wj0=";
+-  };
+-
+-  vendorHash = "sha256-YKNNQPEdO8K7Lpm/S86GKD3QcNcyvwZSrBspZJMJ78Y=";
+-
+-  postPatch = ''
+-    cp ${hlsJs} internal/servers/hls/hls.min.js
+-  '';
+-
+-  # Tests need docker
+-  doCheck = false;
+-
+-  ldflags = [ "-X github.com/bluenviron/mediamtx/internal/core.version=v${version}" ];
+-
+-  passthru.tests = {
+-    inherit (nixosTests) mediamtx;
+-  };
+-
+-  meta = with lib; {
+-    description = "Ready-to-use RTSP server and RTSP proxy that allows to read and publish video and audio streams";
+-    inherit (src.meta) homepage;
+-    license = licenses.mit;
+-    mainProgram = "mediamtx";
+-    maintainers = with maintainers; [ fpletz ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2bf494982ab4..d860f366bdf2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26381,8 +26381,6 @@ with pkgs;
+ 
+   rojo = callPackage ../development/tools/rojo { };
+ 
+-  mediamtx = callPackage ../servers/mediamtx { };
+-
+   rtkit = callPackage ../os-specific/linux/rtkit { };
+ 
+   rt-tests = callPackage ../os-specific/linux/rt-tests { };

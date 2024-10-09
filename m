@@ -1,47 +1,22 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvrh: init at 0.1.8
-Date: Wed, 09 Oct 2024 16:30:36 +0000
-Message-ID: <347486.c2402789123@nixpkgs.nixlore.dev>
-In-Reply-To: <347486@nixpkgs.nixlore.dev>
-References: <347486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zen-browser: init at 1.0.1-a.22
+Date: Wed, 09 Oct 2024 16:44:31 +0000
+Message-ID: <347222.rc1793844898@nixpkgs.nixlore.dev>
+In-Reply-To: <347222.patch.b99959d762c5@nixpkgs.nixlore.dev>
+References: <347222@nixpkgs.nixlore.dev> <347222.patch.b99959d762c5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347486#issuecomment-2402789123
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#discussion_r1793844898
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -13195,7 +13195,6 @@
+>      github = "matthewpi";
+>      githubId = 26559841;
+>      name = "Matthew Penner";
+> -    keys = [ { fingerprint = "5118 F1CC B7B0 6C17 4DD1  5267 3131 1906 AD4C F6D6"; } ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 347486`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nvrh
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nvrh
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- nvrh
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- nvrh
+why?

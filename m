@@ -1,56 +1,80 @@
-From: "chris montgomery" <chmont@proton.me>
+From: "alyaeanyx" <alyaeanyx@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] phpPackages.composer: 2.7.9 -> 2.8.1 (#347113)
-Date: Wed, 09 Oct 2024 08:50:03 +0000
-Message-ID: <347446.patch.eea04b094ec5@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] {libqalculate, qalculate-gtk, qalculate-qt}: 5.2.0 -> 5.3.0
+Date: Wed, 09 Oct 2024 08:50:04 +0000
+Message-ID: <347446.patch.8cc050504203@nixpkgs.nixlore.dev>
 In-Reply-To: <347446@nixpkgs.nixlore.dev>
 References: <347446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347446/commits/eea04b094ec5efc28c40dde651ef1e32e7448c3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347446/commits/8cc0505042033c649bff055fe5a2db1a59b71c07
 X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/composer/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/science/math/qalculate-gtk/default.nix | 4 ++--
+ pkgs/applications/science/math/qalculate-qt/default.nix  | 4 ++--
+ pkgs/development/libraries/libqalculate/default.nix      | 4 ++--
+ 3 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
-index f8838ba83475..1c430e5c2629 100644
---- a/pkgs/development/php-packages/composer/default.nix
-+++ b/pkgs/development/php-packages/composer/default.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/applications/science/math/qalculate-gtk/default.nix b/pkgs/applications/science/math/qalculate-gtk/default.nix
+index 306d6141ac17..35daa00586b7 100644
+--- a/pkgs/applications/science/math/qalculate-gtk/default.nix
++++ b/pkgs/applications/science/math/qalculate-gtk/default.nix
+@@ -2,13 +2,13 @@
  
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "composer";
--  version = "2.7.9";
-+  version = "2.8.1";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "qalculate-gtk";
+-  version = "5.2.0";
++  version = "5.3.0";
  
-   # Hash used by ../../../build-support/php/pkgs/composer-phar.nix to
-   # use together with the version from this package to keep the
-   # bootstrap phar file up-to-date together with the end user composer
-   # package.
--  passthru.pharHash = "sha256-tt5eZcGZ2AuhGJf74TZOBj6FjUg/aoGhdsTWDysdY0c=";
-+  passthru.pharHash = "sha256-kws3b70hR6Yj6ntwTrnTuLDWBymSIHqgU1qiH28FN44=";
- 
-   composer = callPackage ../../../build-support/php/pkgs/composer-phar.nix {
-     inherit (finalAttrs) version;
-@@ -32,7 +32,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     owner = "composer";
-     repo = "composer";
-     rev = finalAttrs.version;
--    hash = "sha256-aVD3hB7a/Ji1sEsfo0EQ7SDBqjVg6+FRi1dpO94VtZs=";
-+    hash = "sha256-5UcbEx1d5jEz73mTFTacifl6ykxm6yQw3wvkJQtINHs=";
+   src = fetchFromGitHub {
+     owner = "qalculate";
+     repo = "qalculate-gtk";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-vH4GZaeQ6Ji9aWh8R5B6PE2fBBW7KTyCsFkpgHu6yg8=";
++    hash = "sha256-0+c6zInEorUH3Fd4qRJD1pXeAGsK6EY53qQAu3ctGKg=";
    };
  
-   nativeBuildInputs = [ makeBinaryWrapper ];
-@@ -86,7 +86,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   hardeningDisable = [ "format" ];
+diff --git a/pkgs/applications/science/math/qalculate-qt/default.nix b/pkgs/applications/science/math/qalculate-qt/default.nix
+index 2cde63449888..a8b4c65ca97e 100644
+--- a/pkgs/applications/science/math/qalculate-qt/default.nix
++++ b/pkgs/applications/science/math/qalculate-qt/default.nix
+@@ -2,13 +2,13 @@
  
-     outputHashMode = "recursive";
-     outputHashAlgo = "sha256";
--    outputHash = "sha256-iNx7AXNsfiDeEaGYKVi+kzzPpMeg+R18WYquful5E0o=";
-+    outputHash = "sha256-FfFwx5E2LVDSqo2P31fqtvk2P30XnTm+TUqhNSHTt/M=";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "qalculate-qt";
+-  version = "5.2.0.1";
++  version = "5.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "qalculate";
+     repo = "qalculate-qt";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-kzOxOCZmu4mYYgegRBU8SMAkTiE4p1AugVAeZa8yDDE=";
++    hash = "sha256-uzcqkx9UiQvv/KFwsOGzIWbdIco8woKIGjjFz2avwe8=";
    };
  
-   installPhase = ''
+   nativeBuildInputs = [ qmake intltool pkg-config qttools wrapQtAppsHook ];
+diff --git a/pkgs/development/libraries/libqalculate/default.nix b/pkgs/development/libraries/libqalculate/default.nix
+index ab206c5dc4bb..2dbaf0a02763 100644
+--- a/pkgs/development/libraries/libqalculate/default.nix
++++ b/pkgs/development/libraries/libqalculate/default.nix
+@@ -18,13 +18,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libqalculate";
+-  version = "5.2.0";
++  version = "5.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "qalculate";
+     repo = "libqalculate";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-puNzw/3oWph76um4eNuEftvWPmjC1cZIXKU9pWB++jE=";
++    hash = "sha256-YNw6oFjrbYifIlAF2fz+htT1PIk9oEn7nBrnIZIR7DE=";
+   };
+ 
+   outputs = [ "out" "dev" "doc" ];

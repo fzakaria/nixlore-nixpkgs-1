@@ -1,26 +1,20 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Avoid rerequesting reviews with the new codeowners mechanism
-Date: Wed, 09 Oct 2024 20:50:32 +0000
-Message-ID: <347592.rc1794208353@nixpkgs.nixlore.dev>
-In-Reply-To: <347592.patch.1ff83b2c9635@nixpkgs.nixlore.dev>
-References: <347592@nixpkgs.nixlore.dev> <347592.patch.1ff83b2c9635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] chromium,chromedriver: 129.0.6668.91 -> 129.0.6668.100
+Date: Wed, 09 Oct 2024 20:50:51 +0000
+Message-ID: <347596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347592#discussion_r1794208353
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347596
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/request-reviews/get-reviewers.sh b/ci/request-reviews/get-reviewers.sh
-> @@ -32,8 +34,8 @@ log "This PR touches ${#touchedFiles[@]} files"
->  # remove code owners to avoid pinging them
->  git -C "$gitRepo" show "$baseRef":"$ownersFile" > "$tmp"/codeowners
->  
-> -# Associative arrays with the team/user as the key for easy deduplication
-> -declare -A teams users
-> +# Associative with the user as the key for easy deduplication
+Bot-based backport to `release-24.05`, triggered by a label in #347574.
 
-```suggestion
-# Associative array with the user as the key for easy de-duplication
-```
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347596
+base-commit: 7e1395464c01adb6be404b315202366f73305ace

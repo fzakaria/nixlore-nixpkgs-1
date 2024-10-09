@@ -1,40 +1,49 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exo: 0-unstable-2024-10-06 -> 0-unstable-2024-10-09
-Date: Wed, 09 Oct 2024 16:54:21 +0000
-Message-ID: <347545.patch.ba4c27841c51@nixpkgs.nixlore.dev>
-In-Reply-To: <347545@nixpkgs.nixlore.dev>
-References: <347545@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zed-editor: 0.155.2 -> 0.156.0
+Date: Wed, 09 Oct 2024 16:57:46 +0000
+Message-ID: <347546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347545/commits/ba4c27841c517a428f5111d6befef82cf3c9fda9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347546
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ex/exo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ex/exo/package.nix b/pkgs/by-name/ex/exo/package.nix
-index 1880b3386ea2..fb2bfbe7b18a 100644
---- a/pkgs/by-name/ex/exo/package.nix
-+++ b/pkgs/by-name/ex/exo/package.nix
-@@ -6,14 +6,14 @@
- }:
- python3Packages.buildPythonApplication {
-   pname = "exo";
--  version = "0-unstable-2024-10-06";
-+  version = "0-unstable-2024-10-09";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "exo-explore";
-     repo = "exo";
--    rev = "7b2a523fd1e5f1281d89bc1f664a29dc2003b787";
--    hash = "sha256-o4tNbU9oa7WsAQ6eiTHqQVhliXbG/Y8d7PeH2TTWgGk=";
-+    rev = "c1a26cd7fa447b2802a4bececfd7cb9d316c0600";
-+    hash = "sha256-jtcfGmk03Yf5IaswIvi6N9oMXzNPYlJBf4WMLkogUVo=";
-   };
- 
-   build-system = with python3Packages; [ setuptools ];
+Changelog: https://github.com/zed-industries/zed/releases/tag/v0.156.0
+
+cc @niklaskorz  @jansol @bbigras
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347546
+base-commit: facdea6901492beef0ed22f5af00f5396f5f76c1

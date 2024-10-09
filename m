@@ -1,42 +1,27 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "samueltardieu" <samueltardieu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libinput: fix eventGUISupport = true builds
-Date: Wed, 09 Oct 2024 07:15:53 +0000
-Message-ID: <347435.patch.53f5ccb1597c@nixpkgs.nixlore.dev>
-In-Reply-To: <347435@nixpkgs.nixlore.dev>
-References: <347435@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_tomato-c:_2023-8-21_=E2=86=92_2024-4-19?=
+Date: Wed, 09 Oct 2024 07:23:42 +0000
+Message-ID: <347360.rc1793002341@nixpkgs.nixlore.dev>
+In-Reply-To: <347360.rc1792647230@nixpkgs.nixlore.dev>
+References: <347360@nixpkgs.nixlore.dev> <347360.rc1792647230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347435/commits/53f5ccb1597c185faca63650a42ed32e05dc7c7b
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347360#discussion_r1793002341
+X-GitHub-Login: samueltardieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By adding required dependency wayland-scanner.
+> diff --git a/pkgs/by-name/to/tomato-c/package.nix b/pkgs/by-name/to/tomato-c/package.nix
+> @@ -1,39 +1,29 @@
+> [...]
+> +  ncurses,
+> +  pkg-config,
+>  }:
+>  
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "tomato-c";
+> -  version = "unstable-2023-08-21";
+> +  version = "unstable-2024-04-19";
 
-It doesn't seem to work at runtime though; `libinput debug-gui` is
-static, not reacting to inputs.
----
- pkgs/development/libraries/libinput/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
-index 0021f08aa5e2..bc8977c70882 100644
---- a/pkgs/development/libraries/libinput/default.nix
-+++ b/pkgs/development/libraries/libinput/default.nix
-@@ -22,6 +22,7 @@
- , valgrind
- , python3
- , nixosTests
-+, wayland-scanner
- }:
- 
- let
-@@ -86,6 +87,7 @@ stdenv.mkDerivation rec {
-     cairo
-     glib
-     gtk3
-+    wayland-scanner
-   ];
- 
-   propagatedBuildInputs = [
+Done.

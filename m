@@ -1,28 +1,36 @@
-From: "s1341" <s1341@users.noreply.github.com>
+From: "IncredibleLaser" <IncredibleLaser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages.compiler-rt: fix android prebuilt toolchain
-Date: Wed, 09 Oct 2024 13:03:10 +0000
-Message-ID: <347095.rc1793489018@nixpkgs.nixlore.dev>
-In-Reply-To: <347095.rc1793045974@nixpkgs.nixlore.dev>
-References: <347095@nixpkgs.nixlore.dev> <347095.rc1793045974@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_svt-av1-psy_2.2.1_=E2=86=92_2.2.1-A?=
+Date: Wed, 09 Oct 2024 13:03:18 +0000
+Message-ID: <347481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347095#discussion_r1793489018
-X-GitHub-Login: s1341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347481
+X-GitHub-Login: IncredibleLaser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
-> @@ -990,6 +1005,8 @@ let
->          stdenv =
->            if stdenv.hostPlatform.isDarwin && stdenv.hostPlatform == stdenv.buildPlatform then
->              stdenv
-> +          else if stdenv.targetPlatform.isAndroid then
-> +            overrideCC stdenv buildLlvmTools.clangLibcNoRt
->            else
->              # TODO: make this branch unconditional next rebuild
->              overrideCC stdenv buildLlvmTools.clangNoLibcNoRt;
+- Package name: svt-av1-psy
+- Latest released version: 2.2.1-A
+- Current version on the unstable channel: 2.2.1
+- Current version on the stable/release channel: none
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-compiler-rt for android needs libc in order to build, which is what this does.
+Currently using the latest version using an overlay with the hash "sha256-oCs8ZSfiqmAv2go6fa51l/Kt2pb1qdvuHtACRT2xGrw=".
 
-The non-prebuilt android toolchain(s) fail to build for another reason...
+**Notify maintainers**
+@JohnRTitor 
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/347481

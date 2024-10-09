@@ -1,31 +1,38 @@
-From: "Nikita Skakun" <nikita@skakun.io>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] ladybird: update homepage link
-Date: Wed, 09 Oct 2024 08:50:21 +0000
-Message-ID: <347446.patch.f123c87fadd0@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] ecapture: 0.8.6 -> 0.8.7
+Date: Wed, 09 Oct 2024 08:50:22 +0000
+Message-ID: <347446.patch.a48e252b98c6@nixpkgs.nixlore.dev>
 In-Reply-To: <347446@nixpkgs.nixlore.dev>
 References: <347446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347446/commits/f123c87fadd034ae5160bc2c437fecea8300868d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347446/commits/a48e252b98c61673b6600ae25d4cb38237180c80
 X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/browsers/ladybird/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ec/ecapture/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/ladybird/default.nix b/pkgs/applications/networking/browsers/ladybird/default.nix
-index 60157ca26282..c205806f8740 100644
---- a/pkgs/applications/networking/browsers/ladybird/default.nix
-+++ b/pkgs/applications/networking/browsers/ladybird/default.nix
-@@ -182,7 +182,7 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/ec/ecapture/package.nix b/pkgs/by-name/ec/ecapture/package.nix
+index 6d97c3fa60ee..25150c2e4310 100644
+--- a/pkgs/by-name/ec/ecapture/package.nix
++++ b/pkgs/by-name/ec/ecapture/package.nix
+@@ -20,13 +20,13 @@
  
-   meta = with lib; {
-     description = "Browser using the SerenityOS LibWeb engine with a Qt or Cocoa GUI";
--    homepage = "https://ladybird.dev";
-+    homepage = "https://ladybird.org";
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ fgaz ];
-     platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
+ buildGoModule rec {
+   pname = "ecapture";
+-  version = "0.8.6";
++  version = "0.8.7";
+ 
+   src = fetchFromGitHub {
+     owner = "gojue";
+     repo = "ecapture";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-xnUgsnz3zUkuLwqgdogEWQh0GMEmS/qmDqqmEQlHhfQ=";
++    hash = "sha256-tkWbX/RGx+SbJn+vqPTgyStBwdhldd5hGuRj8wTwY9M=";
+     fetchSubmodules = true;
+   };
+ 

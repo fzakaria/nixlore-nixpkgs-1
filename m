@@ -1,19 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] vimPlugins: add nvimRequireChecks
-Date: Wed, 09 Oct 2024 05:47:46 +0000
-Message-ID: <347398.r2356075686@nixpkgs.nixlore.dev>
-In-Reply-To: <347398@nixpkgs.nixlore.dev>
-References: <347398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginxMainline: 1.27.1 -> 1.27.2
+Date: Wed, 09 Oct 2024 05:50:27 +0000
+Message-ID: <347419.c2401371879@nixpkgs.nixlore.dev>
+In-Reply-To: <347419@nixpkgs.nixlore.dev>
+References: <347419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347398#pullrequestreview-2356075686
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347419#issuecomment-2401371879
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 347419` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM !
+  4 packages built:
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+- nginxMainline
+- nginxMainline.doc
+- nginxQuic
+- nginxQuic.doc

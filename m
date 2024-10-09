@@ -1,39 +1,39 @@
 From: "Vonfry" <mail@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] fcitx5-skk: 5.1.4 -> 5.1.5
-Date: Wed, 09 Oct 2024 00:46:50 +0000
-Message-ID: <347380.patch.bccbf436e3c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] fcitx5-unikey: 5.1.4 -> 5.1.5
+Date: Wed, 09 Oct 2024 00:46:51 +0000
+Message-ID: <347380.patch.ca170430fc21@nixpkgs.nixlore.dev>
 In-Reply-To: <347380@nixpkgs.nixlore.dev>
 References: <347380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347380/commits/bccbf436e3c2ba34f80ed0e8e27d7902af9edf9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347380/commits/ca170430fc213247ab3180bf95247f25facbc64b
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fcitx/fcitx5-skk/compare/5.1.4...5.1.5
+Diff: https://github.com/fcitx/fcitx5-unikey/compare/5.1.4...5.1.5
 ---
- pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix | 4 ++--
+ pkgs/tools/inputmethods/fcitx5/fcitx5-unikey.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix
-index ae43cd73e510..c2679dbcd71d 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-unikey.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-unikey.nix
+index ef9658570593..23b19f21a05a 100644
+--- a/pkgs/tools/inputmethods/fcitx5/fcitx5-unikey.nix
++++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-unikey.nix
+@@ -11,13 +11,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "fcitx5-skk";
+   pname = "fcitx5-unikey";
 -  version = "5.1.4";
 +  version = "5.1.5";
  
    src = fetchFromGitHub {
      owner = "fcitx";
-     repo = pname;
+     repo = "fcitx5-unikey";
      rev = version;
--    hash = "sha256-K+AblsG/LwE1httvRCukMEa1KEDaAUWNLUl7MWyy2ow=";
-+    hash = "sha256-wv5vX9eFlBUY7x4v9U+OuhKgX6V/b3iTaCvAIwJO10o=";
+-    hash = "sha256-BwKlhb3nIzBgD3XSuDOH6f2sFbtx8cc4R4qC5ZQrZus=";
++    hash = "sha256-CcyDK+knBXh2P+g3aB0Cv8F5BX7uCRbYwHjMEYo9k8A=";
    };
  
    nativeBuildInputs = [

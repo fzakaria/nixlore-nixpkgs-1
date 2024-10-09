@@ -1,17 +1,27 @@
-From: "cterence" <cterence@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-chat-linux: init at 5.29.23-1
-Date: Wed, 09 Oct 2024 18:37:55 +0000
-Message-ID: <346729.rc1793988018@nixpkgs.nixlore.dev>
-In-Reply-To: <346729.rc1793156597@nixpkgs.nixlore.dev>
-References: <346729@nixpkgs.nixlore.dev> <346729.rc1793156597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chrpath: 0.16 -> 0.17
+Date: Wed, 09 Oct 2024 18:39:58 +0000
+Message-ID: <346921.rc1793995082@nixpkgs.nixlore.dev>
+In-Reply-To: <346921.patch.12635d191870@nixpkgs.nixlore.dev>
+References: <346921@nixpkgs.nixlore.dev> <346921.patch.12635d191870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346729#discussion_r1793988018
-X-GitHub-Login: cterence
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346921#discussion_r1793995082
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> diff --git a/pkgs/development/tools/misc/chrpath/default.nix b/pkgs/development/tools/misc/chrpath/default.nix
+> @@ -1,14 +1,18 @@
+> [...]
+> +{ lib, stdenv, fetchurl, autoreconfHook }:
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "chrpath";
+> -  version = "0.16";
+> +  version = "0.17";
+>  
+>    src = fetchurl {
 
-Done
+nit: can we use fetchFromGitea, otherwise LGTM.

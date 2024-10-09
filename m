@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [24.05] linux_xanmod, linux_xanmod_latest: 2024-10-04
-Date: Wed, 09 Oct 2024 01:44:10 +0000
-Message-ID: <347237.c2401107464@nixpkgs.nixlore.dev>
-In-Reply-To: <347237@nixpkgs.nixlore.dev>
-References: <347237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unzip: apply patch for CVE-2021-4217
+Date: Wed, 09 Oct 2024 01:48:38 +0000
+Message-ID: <347338.r2355799651@nixpkgs.nixlore.dev>
+In-Reply-To: <347338@nixpkgs.nixlore.dev>
+References: <347338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347237#issuecomment-2401107464
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347338#pullrequestreview-2355799651
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, we're missing https://github.com/NixOS/nixpkgs/pull/343115 on stable too.
+Approved.
+
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>

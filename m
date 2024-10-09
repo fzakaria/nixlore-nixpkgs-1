@@ -1,304 +1,39 @@
-From: "Astro" <astro@spaceboyz.net>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openwebrxplus: init at 1.2.70
+Subject: [PATCH 1/2] python312Packages.plotly: disable checks on darwin, unbreak
 Date: Wed, 09 Oct 2024 18:36:30 +0000
-Message-ID: <347566.patch.84733506970a@nixpkgs.nixlore.dev>
-In-Reply-To: <347566@nixpkgs.nixlore.dev>
-References: <347566@nixpkgs.nixlore.dev>
+Message-ID: <347567.patch.3059261b31c9@nixpkgs.nixlore.dev>
+In-Reply-To: <347567@nixpkgs.nixlore.dev>
+References: <347567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347566/commits/84733506970adea8811545c6c63a4f01fef413da
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347567/commits/3059261b31c9bc21fc59125afe9e5c89cb1edd99
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openwebrxplus/package.nix | 279 ++++++++++++++++++++++
- 1 file changed, 279 insertions(+)
- create mode 100644 pkgs/by-name/op/openwebrxplus/package.nix
+ pkgs/development/python-modules/plotly/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/op/openwebrxplus/package.nix b/pkgs/by-name/op/openwebrxplus/package.nix
-new file mode 100644
-index 000000000000..7b6b022aee99
---- /dev/null
-+++ b/pkgs/by-name/op/openwebrxplus/package.nix
-@@ -0,0 +1,279 @@
-+{
+diff --git a/pkgs/development/python-modules/plotly/default.nix b/pkgs/development/python-modules/plotly/default.nix
+index 8bd265181aa1..bb44019609dd 100644
+--- a/pkgs/development/python-modules/plotly/default.nix
++++ b/pkgs/development/python-modules/plotly/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
 +  stdenv,
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  pkg-config,
-+  cmake,
-+  ninja,
-+  libsamplerate,
-+  fftwFloat,
-+  rtl-sdr,
-+  soapysdr-with-plugins,
-+  direwolf,
-+  sox,
-+  wsjtx,
-+  codecserver,
-+  openwebrx,
-+  dablin,
-+  dump1090,
-+  hamlib,
-+  imagemagick,
-+  multimon-ng,
-+  nrsc5,
-+  rtl_433,
-+}:
-+let
-+  inherit (python3Packages)
-+    buildPythonPackage
-+    buildPythonApplication
-+    pydigiham
-+    setuptools
-+    python
-+    ;
+   buildPythonPackage,
+   fetchFromGitHub,
+   setuptools,
+@@ -70,6 +71,9 @@ buildPythonPackage rec {
+     scikit-image
+   ];
+ 
++  # the check inputs are broken on darwin
++  doCheck = !stdenv.hostPlatform.isDarwin;
 +
-+  inherit (openwebrx.passthru) js8py;
-+
-+  csdr-eti = stdenv.mkDerivation rec {
-+    pname = "csdr-eti";
-+    version = "0.0.11";
-+
-+    src = fetchFromGitHub {
-+      owner = "luarvique";
-+      repo = "csdr-eti";
-+      rev = version;
-+      hash = "sha256-jft4zi1mLU6zZ+2gsym/3Xu8zkKL0MeoztcyMPM0RYI=";
-+    };
-+
-+    nativeBuildInputs = [
-+      cmake
-+      ninja
-+      pkg-config
-+    ];
-+
-+    propagatedBuildInputs = [
-+      fftwFloat
-+      libsamplerate
-+    ];
-+    buildInputs = [ csdr ];
-+
-+    hardeningDisable = lib.optional stdenv.isAarch64 "format";
-+
-+    meta = with lib; {
-+      homepage = "https://github.com/jketterl/csdr";
-+      description = "Simple DSP library and command-line tool for Software Defined Radio";
-+      license = licenses.gpl3Only;
-+      platforms = platforms.unix;
-+      broken = stdenv.isDarwin;
-+      maintainers = teams.c3d2.members;
-+    };
-+  };
-+
-+  csdr = stdenv.mkDerivation rec {
-+    pname = "csdr";
-+    version = "0.18.23";
-+
-+    src = fetchFromGitHub {
-+      owner = "luarvique";
-+      repo = "csdr";
-+      rev = version;
-+      hash = "sha256-Q7g1OqfpAP6u78zyHjLP2ASGYKNKCAVv8cgGwytZ+cE=";
-+    };
-+
-+    nativeBuildInputs = [
-+      cmake
-+      ninja
-+      pkg-config
-+    ];
-+
-+    propagatedBuildInputs = [
-+      fftwFloat
-+      libsamplerate
-+    ];
-+
-+    hardeningDisable = lib.optional stdenv.isAarch64 "format";
-+
-+    postFixup = ''
-+      substituteInPlace "$out"/lib/pkgconfig/csdr.pc \
-+        --replace-fail '=''${prefix}//' '=/' \
-+        --replace-fail '=''${exec_prefix}//' '=/'
-+    '';
-+
-+    meta = with lib; {
-+      homepage = "https://github.com/jketterl/csdr";
-+      description = "Simple DSP library and command-line tool for Software Defined Radio";
-+      license = licenses.gpl3Only;
-+      platforms = platforms.unix;
-+      broken = stdenv.isDarwin;
-+      maintainers = teams.c3d2.members;
-+    };
-+  };
-+
-+  pycsdr-eti = buildPythonPackage rec {
-+    pname = "pycsdr-eti";
-+    version = "0.0.11";
-+    pyproject = true;
-+
-+    src = fetchFromGitHub {
-+      owner = "luarvique";
-+      repo = "pycsdr-eti";
-+      rev = version;
-+      hash = "sha256-pjY5sxHvuDTUDxpdhWk8U7ibwxHznyywEqj1btAyXBE=";
-+    };
-+
-+    postPatch = ''
-+      substituteInPlace setup.py \
-+        --replace-fail ', "fftw3"' ""
-+    '';
-+
-+    build-system = [ setuptools ];
-+    dependencies = [ pycsdr ];
-+    buildInputs = [
-+      csdr-eti
-+      csdr
-+    ];
-+    NIX_CFLAGS_COMPILE = [ "-I${pycsdr}/include/${python.libPrefix}" ];
-+
-+    # has no tests
-+    doCheck = false;
-+    pythonImportsCheck = [ "csdreti" ];
-+
-+    meta = {
-+      homepage = "https://github.com/jketterl/pycsdr-eti";
-+      description = "Bindings for csdr-eti";
-+      license = lib.licenses.gpl3Only;
-+      maintainers = lib.teams.c3d2.members;
-+    };
-+  };
-+
-+  pycsdr = buildPythonPackage rec {
-+    pname = "pycsdr";
-+    version = "0.18.23";
-+    pyproject = true;
-+
-+    src = fetchFromGitHub {
-+      owner = "luarvique";
-+      repo = "pycsdr";
-+      rev = version;
-+      hash = "sha256-NjRBC7bhq2bMlRI0Q8bcGcneD/HlAO6l/0As3/lk4e8=";
-+    };
-+
-+    build-system = [ setuptools ];
-+
-+    buildInputs = [ csdr ];
-+
-+    # has no tests
-+    doCheck = false;
-+    pythonImportsCheck = [ "pycsdr" ];
-+
-+    meta = {
-+      homepage = "https://github.com/jketterl/pycsdr";
-+      description = "Bindings for the csdr library";
-+      license = lib.licenses.gpl3Only;
-+      maintainers = lib.teams.c3d2.members;
-+    };
-+  };
-+
-+  owrx_connector = stdenv.mkDerivation rec {
-+    pname = "owrx-connector";
-+    version = "0.6.5";
-+
-+    src = fetchFromGitHub {
-+      owner = "luarvique";
-+      repo = "owrx_connector";
-+      rev = version;
-+      sha256 = "sha256-e0VEv9t4gVDxJEbDJm1aKSJeqlmhT/QimC3x4JJ6ke8=";
-+    };
-+
-+    nativeBuildInputs = [
-+      cmake
-+      ninja
-+      pkg-config
-+    ];
-+
-+    buildInputs = [
-+      libsamplerate
-+      fftwFloat
-+      csdr
-+      rtl-sdr
-+      soapysdr-with-plugins
-+    ];
-+
-+    meta = with lib; {
-+      homepage = "https://github.com/jketterl/owrx_connector";
-+      description = "Set of connectors that are used by OpenWebRX to interface with SDR hardware";
-+      license = licenses.gpl3Only;
-+      platforms = platforms.unix;
-+      maintainers = teams.c3d2.members;
-+    };
-+  };
-+in
-+buildPythonApplication rec {
-+  pname = "openwebrxplus";
-+  version = "1.2.70";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "luarvique";
-+    repo = "openwebrx";
-+    rev = version;
-+    sha256 = "sha256-17Ug3xZ2tUMvwn3SUZqz8Y1Dd7UQrEsa5YQ7XV+FId0=";
-+  };
-+
-+  build-dependencies = [ setuptools ];
-+
-+  dependencies = [
-+    dablin
-+    direwolf
-+    dump1090
-+    hamlib
-+    imagemagick
-+    multimon-ng
-+    nrsc5
-+    rtl_433
-+    wsjtx
-+    setuptools
-+    pycsdr
-+    pycsdr-eti
-+    pydigiham
-+    js8py
-+    owrx_connector
-+    soapysdr-with-plugins
-+  ];
-+
-+  buildInputs = [
-+    direwolf
-+    sox
-+    wsjtx
-+    codecserver
-+  ];
-+
-+  pythonImportsCheck = [
-+    "pycsdr"
-+    "owrx"
-+    "test"
-+  ];
-+
-+  passthru = {
-+    inherit
-+      js8py
-+      owrx_connector
-+      pycsdr
-+      csdr
-+      ;
-+  };
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/luarvique/openwebrx";
-+    description = "Simple DSP library and command-line tool for Software Defined Radio";
-+    mainProgram = "openwebrx";
-+    license = licenses.gpl3Only;
-+    maintainers =
-+      with maintainers;
-+      [
-+        arcnmx
-+        kittywitch
-+      ]
-+      ++ teams.c3d2.members;
-+  };
-+}
+   disabledTests = [
+     # FAILED plotly/matplotlylib/mplexporter/tests/test_basic.py::test_legend_dots - AssertionError: assert '3' == '2'
+     "test_legend_dots"

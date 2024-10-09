@@ -1,25 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.imgtool: remove
-Date: Wed, 09 Oct 2024 16:53:06 +0000
-Message-ID: <347346.rc1793855603@nixpkgs.nixlore.dev>
-In-Reply-To: <347346.patch.8c78777bac4d@nixpkgs.nixlore.dev>
-References: <347346@nixpkgs.nixlore.dev> <347346.patch.8c78777bac4d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zen-browser: init at 1.0.1-a.22
+Date: Wed, 09 Oct 2024 16:55:45 +0000
+Message-ID: <347222.rc1793858753@nixpkgs.nixlore.dev>
+In-Reply-To: <347222.rc1793847310@nixpkgs.nixlore.dev>
+References: <347222@nixpkgs.nixlore.dev> <347222.rc1793847310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347346#discussion_r1793855603
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#discussion_r1793858753
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-> @@ -268,6 +268,7 @@ mapAliases ({
->    imdbpy = throw "imdbpy has been renamed to cinemagoer"; # added 2022-08-08
->    image-match = throw "image-match has been removed because it is no longer maintained"; # added 2023-06-10
->    imgaug = throw "imgaug has been removed as it is no longer maintained"; # added 2023-07-10
-> +  imgtool = throw "imgtool has been promoted to a top-level attribute name: `mcuboot-imgtool`"; # added 2024-10-09
+> diff --git a/pkgs/by-name/ze/zen-browser-unwrapped/surfer-dont-check-update.patch b/pkgs/by-name/ze/zen-browser-unwrapped/surfer-dont-check-update.patch
+> @@ -0,0 +1,19 @@
+> [...]
+> + import { registerCommand } from './middleware/register-command'
+> + import { log } from './log'
+> +
+> +@@ -83,7 +82,6 @@ async function middleware(command: commander.Command) {
+> +   // If the program is verbose, store that fact within the logger
+> +   log.isDebug = program.opts().verbose
+> +
+> +-  await updateCheck()
 
-```suggestion
-  imgtool = super.pkgs.mcuboot-imgtool; # added 2024-10-09
-```
-does that work as expected?
+I was just thinking that upstream may change imports then we have to update that part of the patch. I agree with your suggestion to submit a PR upstream though.

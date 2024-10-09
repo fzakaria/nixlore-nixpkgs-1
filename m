@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.mtcnn: init at 0.1.1; python3Packages.retinaface: init at 0.0.17; python3Packages.deepface: init at 0.0.92
-Date: Wed, 09 Oct 2024 00:07:12 +0000
-Message-ID: <347052.merged.1728432432@nixpkgs.nixlore.dev>
-In-Reply-To: <347052@nixpkgs.nixlore.dev>
-References: <347052@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Actual Budget
+Date: Wed, 09 Oct 2024 00:26:08 +0000
+Message-ID: <346655.c2401038354@nixpkgs.nixlore.dev>
+In-Reply-To: <346655@nixpkgs.nixlore.dev>
+References: <346655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347052
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346655#issuecomment-2401038354
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ff900b1bf32d662a916f0a5291b1dca0f8693af.
+Yes, this is a duplicate. Closing in favor of the existing issue

@@ -1,58 +1,40 @@
-From: "jfvillablanca" <31008330+jfvillablanca@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] octosuite: 3.1.0 -> 3.1.1
-Date: Wed, 09 Oct 2024 08:51:05 +0000
-Message-ID: <347446.patch.cb5b6dbe340b@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] python312Packages.aioairzone-cloud: 0.6.5 -> 0.6.6
+Date: Wed, 09 Oct 2024 08:51:06 +0000
+Message-ID: <347446.patch.3184c5231498@nixpkgs.nixlore.dev>
 In-Reply-To: <347446@nixpkgs.nixlore.dev>
 References: <347446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347446/commits/cb5b6dbe340bf8f57460cd6e7a919b7d2f6c3f46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347446/commits/3184c523149892f949b842e44a2b828614f24b44
 X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bellingcat/octosuite/compare/3.1.0...3.1.1
 ---
- pkgs/tools/security/octosuite/default.nix | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/aioairzone-cloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/octosuite/default.nix b/pkgs/tools/security/octosuite/default.nix
-index af4dd9c39740..46a4d44027f4 100644
---- a/pkgs/tools/security/octosuite/default.nix
-+++ b/pkgs/tools/security/octosuite/default.nix
-@@ -5,23 +5,28 @@
+diff --git a/pkgs/development/python-modules/aioairzone-cloud/default.nix b/pkgs/development/python-modules/aioairzone-cloud/default.nix
+index 06964c3c9cb9..f2e7c88af82d 100644
+--- a/pkgs/development/python-modules/aioairzone-cloud/default.nix
++++ b/pkgs/development/python-modules/aioairzone-cloud/default.nix
+@@ -9,7 +9,7 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "octosuite";
--  version = "3.1.0";
--  format = "setuptools";
-+  version = "3.1.1";
-+  pyproject = true;
+ buildPythonPackage rec {
+   pname = "aioairzone-cloud";
+-  version = "0.6.5";
++  version = "0.6.6";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "bellingcat";
-     repo = "octosuite";
+   disabled = pythonOlder "3.11";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "Noltari";
+     repo = "aioairzone-cloud";
      rev = "refs/tags/${version}";
--    hash = "sha256-C73txVtyWTcIrJSApBy4uIKDcuUq0HZrGM6dqDVLkKY=";
-+    hash = "sha256-bgTAGIJbxOa8q8lMsWa8dHwNZ/jXiWGQOp921sd2Vdo=";
+-    hash = "sha256-+F1kcs3XBBRNSmiuobFIFHsZOHEFjwYq0oxkHViuWXw=";
++    hash = "sha256-a1UsRmDCieCMblH2SpNujDj98GjqDcMN6+TRAWkkV3I=";
    };
  
-   postPatch = ''
-     # pyreadline3 is Windows-only
--    substituteInPlace setup.py \
--      --replace ', "pyreadline3"' ""
-+    substituteInPlace pyproject.toml \
-+      --replace-fail '"pyreadline3",' ""
-   '';
- 
--  propagatedBuildInputs = with python3.pkgs; [
-+  build-system = with python3.pkgs; [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-+  dependencies = with python3.pkgs; [
-     psutil
-     requests
-     rich
+   build-system = [ setuptools ];

@@ -1,49 +1,67 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tests/srcOnly: init
-Date: Wed, 09 Oct 2024 17:18:12 +0000
-Message-ID: <347548@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tests/srcOnly: init
+Date: Wed, 09 Oct 2024 17:18:13 +0000
+Message-ID: <347548.patch.1a1a4ebd7dc6@nixpkgs.nixlore.dev>
+In-Reply-To: <347548@nixpkgs.nixlore.dev>
+References: <347548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347548/commits/1a1a4ebd7dc60cbc921f03bfa73cd99f64afb2b4
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a basic test to ensure that `srcOnly` functions correctly.
-
-This is the first NixOS test I've written, and it's likely I've misunderstood something. If so, please let me know what's wrong and needs fixing!
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/src-only/tests.nix | 28 +++++++++++++++++++++++++++
+ pkgs/test/default.nix                 |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/build-support/src-only/tests.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347548
-base-commit: dcb3cca32dad99a90b02a2285b7012b7384b4f60
+diff --git a/pkgs/build-support/src-only/tests.nix b/pkgs/build-support/src-only/tests.nix
+new file mode 100644
+index 000000000000..7ea7c23621be
+--- /dev/null
++++ b/pkgs/build-support/src-only/tests.nix
+@@ -0,0 +1,28 @@
++{
++  runCommand,
++  srcOnly,
++  emptyDirectory,
++  glibc,
++}:
++
++let
++  emptySrc = srcOnly emptyDirectory;
++  glibcSrc = srcOnly glibc;
++in
++
++runCommand "srcOnly-tests" { } ''
++  # Test that emptySrc is empty
++  if [ -n "$(ls -A ${emptySrc})" ]; then
++    echo "emptySrc is not empty"
++    exit 1
++  fi
++
++  # Test that glibcSrc is not empty
++  if [ -z "$(ls -A ${glibcSrc})" ]; then
++    echo "glibcSrc is empty"
++    exit 1
++  fi
++
++  # Make $out exist to avoid build failure
++  mkdir -p $out
++''
+diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
+index adb112fd3668..2c9497712b32 100644
+--- a/pkgs/test/default.nix
++++ b/pkgs/test/default.nix
+@@ -180,6 +180,8 @@ with pkgs;
+ 
+   auto-patchelf-hook = callPackage ./auto-patchelf-hook { };
+ 
++  srcOnly = callPackage ../build-support/src-only/tests.nix { };
++
+   systemd = callPackage ./systemd { };
+ 
+   replaceVars = recurseIntoAttrs (callPackage ./replace-vars { });

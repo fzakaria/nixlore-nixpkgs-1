@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodePackages.npm: drop
-Date: Wed, 09 Oct 2024 19:01:42 +0000
-Message-ID: <346536.merged.1728500502@nixpkgs.nixlore.dev>
-In-Reply-To: <346536@nixpkgs.nixlore.dev>
-References: <346536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.libarcus: mark broken
+Date: Wed, 09 Oct 2024 19:02:02 +0000
+Message-ID: <346506.merged.1728500522@nixpkgs.nixlore.dev>
+In-Reply-To: <346506@nixpkgs.nixlore.dev>
+References: <346506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346506
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db4fd8f4e35d517264bf5fed5875719d23c6821f.
+Merged into master as edaf7dae830fc7390431e70a54a6060490c034f5.

@@ -1,15 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "kittywitch" <kittywitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Mass pings be gone, code owners for all
-Date: Wed, 09 Oct 2024 22:35:53 +0000
-Message-ID: <347610.r2358446398@nixpkgs.nixlore.dev>
-In-Reply-To: <347610@nixpkgs.nixlore.dev>
-References: <347610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openwebrxplus: init at 1.2.70
+Date: Wed, 09 Oct 2024 22:35:58 +0000
+Message-ID: <347566.c2403543917@nixpkgs.nixlore.dev>
+In-Reply-To: <347566@nixpkgs.nixlore.dev>
+References: <347566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347610#pullrequestreview-2358446398
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347566#issuecomment-2403543917
+X-GitHub-Login: kittywitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A shame that we don’t get syntax highlighting any more, I wonder if we could name it `CODEOWNERS` outside of `.github` or something to benefit from the nice colouring (and to avoid stepping on GitHub’s namespace)?
+> I don't think we should copy the original maintainers over
+
+I would be happy to maintain this package & module, for what it's worth. Though I didn't maintain what it was derived from, aside from the package & module taken from gensokyo-zone/infrastructure, I think we extended it from the original openwebrx?
+
+(wah my potential hacktoberfest pr for upstreaming ;;;;)

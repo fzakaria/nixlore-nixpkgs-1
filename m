@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uhk-agent: 4.1.0 -> 4.2.0
-Date: Wed, 09 Oct 2024 12:53:13 +0000
-Message-ID: <347433.c2402240226@nixpkgs.nixlore.dev>
-In-Reply-To: <347433@nixpkgs.nixlore.dev>
-References: <347433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bacon: 2.21.0 -> 3.0.0
+Date: Wed, 09 Oct 2024 12:55:38 +0000
+Message-ID: <347463.r2357074332@nixpkgs.nixlore.dev>
+In-Reply-To: <347463@nixpkgs.nixlore.dev>
+References: <347463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347433#issuecomment-2402240226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347463#pullrequestreview-2357074332
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you retest this: https://github.com/NixOS/nixpkgs/pull/322940#issuecomment-2195507035
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

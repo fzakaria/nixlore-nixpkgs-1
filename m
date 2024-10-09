@@ -1,46 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Lewis Arias" <lewisgarias@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] burpsuite: 2024.7.6 -> 2024.8.2
-Date: Wed, 09 Oct 2024 08:50:15 +0000
-Message-ID: <347446.patch.7f9601c86e77@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] opencv4: properly install Python type-stubs Without these type stubs installed auto-completion for the `cv2` module will not be available and diagnostics may not be accurate. This is especially notable in a devshell using `mkShell` and `python3.withPackages` leading to editors such as Neovim having a poor development experience.
+Date: Wed, 09 Oct 2024 08:50:16 +0000
+Message-ID: <347446.patch.fb62c9171cf3@nixpkgs.nixlore.dev>
 In-Reply-To: <347446@nixpkgs.nixlore.dev>
 References: <347446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347446/commits/7f9601c86e778387e0ad6a7c20a0cd49dd75e535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347446/commits/fb62c9171cf3a4e272cbfcd8aa5949d5caa15efc
 X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/burpsuite/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/opencv/4.x.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/networking/burpsuite/default.nix b/pkgs/tools/networking/burpsuite/default.nix
-index 553328442c2a..8bf1f080f232 100644
---- a/pkgs/tools/networking/burpsuite/default.nix
-+++ b/pkgs/tools/networking/burpsuite/default.nix
-@@ -9,20 +9,20 @@
- }:
+diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
+index 3d5c0ac87067..0a48e4da8563 100644
+--- a/pkgs/development/libraries/opencv/4.x.nix
++++ b/pkgs/development/libraries/opencv/4.x.nix
+@@ -480,7 +480,7 @@ effectiveStdenv.mkDerivation {
+   ] ++ optionals (!effectiveStdenv.hostPlatform.isDarwin) [
+     (cmakeOptionType "path" "OPENCL_LIBRARY" "${ocl-icd}/lib/libOpenCL.so")
+   ] ++ optionals enablePython [
+-    (cmakeBool "OPENCV_SKIP_PYTHON_LOADER" true)
++    (cmakeOptionType "path" "OPENCV_PYTHON_INSTALL_PATH" pythonPackages.python.sitePackages)
+   ] ++ optionals (enabledModules != [ ]) [
+     (cmakeFeature "BUILD_LIST" (concatStringsSep "," enabledModules))
+   ];
+@@ -541,10 +541,6 @@ effectiveStdenv.mkDerivation {
+     pushd dist
+     python -m pip install ./*.whl --no-index --no-warn-script-location --prefix="$out" --no-cache
  
- let
--  version = "2024.7.6";
-+  version = "2024.8.2";
- 
-   product =
-     if proEdition then
-       {
-         productName = "pro";
-         productDesktop = "Burp Suite Professional Edition";
--        hash = "sha256-mQWWRX8Ea0vA/Sw1rjghvnnY5inD0WJILyCSzAyhRQ8=";
-+        hash = "sha256-8CCe/x++0djfLPc/hgDl4hkKexpIcf1tVU7c+kKXdBo=";
-       }
-     else
-       {
-         productName = "community";
-         productDesktop = "Burp Suite Community Edition";
--        hash = "sha256-OrixIA9KfztXwJQxkIe/6U9ZVeL8kMaK7LgLBMMibag=";
-+        hash = "sha256-amaDDHIsdX+8j8ELbFu/etaXWS04XsrHGslJeg04uKU=";
-       };
- 
-   src = fetchurl {
+-    # the cv2/__init__.py just tries to check provide "nice user feedback" if the installation is bad
+-    # however, this also causes infinite recursion when used by other packages
+-    rm -r $out/${pythonPackages.python.sitePackages}/cv2
+-
+     popd
+     popd
+   '';

@@ -1,15 +1,20 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fixing JOE, the fully functional text editor, on macOS
-Date: Wed, 09 Oct 2024 19:47:05 +0000
-Message-ID: <346118.c2403305059@nixpkgs.nixlore.dev>
-In-Reply-To: <346118@nixpkgs.nixlore.dev>
-References: <346118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] odoo: fix tests and update to 18.0
+Date: Wed, 09 Oct 2024 20:02:10 +0000
+Message-ID: <346397.c2403328796@nixpkgs.nixlore.dev>
+In-Reply-To: <346397@nixpkgs.nixlore.dev>
+References: <346397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346118#issuecomment-2403305059
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346397#issuecomment-2403328796
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Squash the commits.
+Result of `nixpkgs-review pr 346397` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- stig
+- stig.dist

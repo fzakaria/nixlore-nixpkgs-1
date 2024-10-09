@@ -1,17 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nvrh: init at 0.1.8
-Date: Wed, 09 Oct 2024 20:48:06 +0000
-Message-ID: <347486.r2358280063@nixpkgs.nixlore.dev>
+Date: Wed, 09 Oct 2024 20:48:31 +0000
+Message-ID: <347486.merged.1728506911@nixpkgs.nixlore.dev>
 In-Reply-To: <347486@nixpkgs.nixlore.dev>
 References: <347486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347486#pullrequestreview-2358280063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347486
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into master as 7b66dd39f8fe850091fe30a0c4485e1c0d74690b.

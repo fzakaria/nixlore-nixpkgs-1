@@ -1,36 +1,875 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Mass pings be gone, code owners for all
-Date: Wed, 09 Oct 2024 22:32:33 +0000
-Message-ID: <347610@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] CODEOWNERS: Switch to alternate mechanism
+Date: Wed, 09 Oct 2024 22:32:34 +0000
+Message-ID: <347610.patch.b01ca00aed65@nixpkgs.nixlore.dev>
+In-Reply-To: <347610@nixpkgs.nixlore.dev>
+References: <347610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347610/commits/b01ca00aed65e4da1b79609cc55f74e731bab90d
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR effectively disables the native GitHub codeowners feature and enables the new alternate codeowners mechanism introduced in https://github.com/NixOS/nixpkgs/pull/336261, meaning that:
-- Targeting the wrong branch won't trigger mass pings anymore, and if the wrong base branch is chosen, a [helpful comment](https://github.com/Infinisil-s-Test-Organization/nixpkgs/pull/28#issuecomment-2403617686) is posted telling you how to fix it, so no need to worry about the wrong base branch anymore! (though it might take some time for this to be propagated to non-master branches)
+This effectively disables the native GitHub codeowners feature
+and enables the new alternate codeowners mechanism introduced in
+https://github.com/NixOS/nixpkgs/pull/336261
+
+This means that:
 - We can now declare users without write access as code owners!
-
-## Things done
-
-- [x] Made sure that reviews wouldn't be rerequested: https://github.com/NixOS/nixpkgs/pull/347592
-- <del>[ ]</del> Checked that it would do the right thing when the wrong base branch is used
-  - It's hard to see that because we'd need somebody to wait for ~2 minutes without fixing the problem nor closing a PR, see https://github.com/NixOS/nixpkgs/pull/336261#issuecomment-2403383085
-- [x] Checked that codeowners would be requested if enabled: https://github.com/NixOS/nixpkgs/pull/347354#event-14570645380 (that we could see this is a bit of a happy accident, see https://github.com/NixOS/nixpkgs/pull/347538)
-- [x] Checked that codeowners problems get detected (https://github.com/NixOS/nixpkgs/pull/347348, https://github.com/NixOS/nixpkgs/pull/346858#issuecomment-2403064093)
-
+- Targeting the wrong branch won't trigger mass pings anymore!
 ---
+ .github/CODEOWNERS               | 393 +------------------------------
+ .github/OWNERS                   |  19 --
+ .github/workflows/codeowners.yml |  11 +-
+ ci/OWNERS                        | 393 +++++++++++++++++++++++++++++++
+ 4 files changed, 399 insertions(+), 417 deletions(-)
+ delete mode 100644 .github/OWNERS
+ create mode 100644 ci/OWNERS
 
-This work is sponsored by [Antithesis](https://antithesis.com/) :sparkles:
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347610
-base-commit: 6422c786dd51f95f66bb2f2ba91798faf08b02ae
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index f84abe7fc4b2..eb8b282c7b36 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -1,391 +1,4 @@
+-# CODEOWNERS file
++# Use ci/OWNERS instead
+ #
+-# This file is used to describe who owns what in this repository. This file does not
+-# replace `meta.maintainers` but is instead used for other things than derivations
+-# and modules, like documentation, package sets, and other assets.
+-#
+-# For documentation on this file, see https://help.github.com/articles/about-codeowners/
+-# Mentioned users will get code review requests.
+-#
+-# IMPORTANT NOTE: in order to actually get pinged, commit access is required.
+-# This also holds true for GitHub teams. Since almost none of our teams have write
+-# permissions, you need to list all members of the team with commit access individually.
+-
+-# CI
+-/.github/workflows @NixOS/Security @Mic92 @zowoq
+-/.github/workflows/check-nix-format.yml @infinisil
+-/.github/workflows/nixpkgs-vet.yml @infinisil @philiptaron
+-/.github/workflows/codeowners.yml @infinisil
+-/.github/OWNERS @infinisil
+-/ci @infinisil @philiptaron @NixOS/Security
+-
+-# Development support
+-/.editorconfig @Mic92 @zowoq
+-/shell.nix @infinisil @NixOS/Security
+-
+-# Libraries
+-/lib                        @infinisil
+-/lib/systems                @alyssais @ericson2314
+-/lib/generators.nix         @infinisil @Profpatsch
+-/lib/cli.nix                @infinisil @Profpatsch
+-/lib/debug.nix              @infinisil @Profpatsch
+-/lib/asserts.nix            @infinisil @Profpatsch
+-/lib/path/*                 @infinisil
+-/lib/fileset                @infinisil
+-## Libraries / Module system
+-/lib/modules.nix            @infinisil @roberth
+-/lib/types.nix              @infinisil @roberth
+-/lib/options.nix            @infinisil @roberth
+-/lib/tests/modules.sh       @infinisil @roberth
+-/lib/tests/modules          @infinisil @roberth
+-
+-# Nixpkgs Internals
+-/default.nix                                     @Ericson2314
+-/pkgs/top-level/default.nix                      @Ericson2314
+-/pkgs/top-level/impure.nix                       @Ericson2314
+-/pkgs/top-level/stage.nix                        @Ericson2314
+-/pkgs/top-level/splice.nix                       @Ericson2314
+-/pkgs/top-level/release-cross.nix                @Ericson2314
+-/pkgs/top-level/by-name-overlay.nix              @infinisil @philiptaron
+-/pkgs/stdenv                                     @philiptaron
+-/pkgs/stdenv/generic                             @Ericson2314
+-/pkgs/stdenv/generic/check-meta.nix              @Ericson2314
+-/pkgs/stdenv/cross                               @Ericson2314
+-/pkgs/build-support                              @philiptaron
+-/pkgs/build-support/cc-wrapper                   @Ericson2314
+-/pkgs/build-support/bintools-wrapper             @Ericson2314
+-/pkgs/build-support/setup-hooks                  @Ericson2314
+-/pkgs/build-support/setup-hooks/auto-patchelf.sh @layus
+-/pkgs/build-support/setup-hooks/auto-patchelf.py @layus
+-/pkgs/pkgs-lib                                   @infinisil
+-## Format generators/serializers
+-/pkgs/pkgs-lib/formats/libconfig                 @h7x4
+-/pkgs/pkgs-lib/formats/hocon                     @h7x4
+-
+-# Nixpkgs build-support
+-/pkgs/build-support/writers @lassulus @Profpatsch
+-
+-# Nixpkgs make-disk-image
+-/doc/build-helpers/images/makediskimage.section.md  @raitobezarius
+-/nixos/lib/make-disk-image.nix                 @raitobezarius
+-
+-# Nix, the package manager
+-# @raitobezarius is not "code owner", but is listed here to be notified of changes
+-# pertaining to the Nix package manager.
+-# i.e. no authority over those files.
+-pkgs/tools/package-management/nix/                    @NixOS/nix-team @raitobezarius
+-nixos/modules/installer/tools/nix-fallback-paths.nix  @NixOS/nix-team @raitobezarius
+-
+-# Nixpkgs documentation
+-/maintainers/scripts/db-to-md.sh @jtojnar @ryantm
+-/maintainers/scripts/doc @jtojnar @ryantm
+-
+-# Contributor documentation
+-/CONTRIBUTING.md @infinisil
+-/.github/PULL_REQUEST_TEMPLATE.md @infinisil
+-/doc/contributing/ @infinisil
+-/doc/contributing/contributing-to-documentation.chapter.md @jtojnar @infinisil
+-/lib/README.md @infinisil
+-/doc/README.md @infinisil
+-/nixos/README.md @infinisil
+-/pkgs/README.md @infinisil
+-/pkgs/by-name/README.md @infinisil
+-/maintainers/README.md @infinisil
+-
+-# User-facing development documentation
+-/doc/development.md @infinisil
+-/doc/development @infinisil
+-
+-# NixOS Internals
+-/nixos/default.nix                                    @infinisil
+-/nixos/lib/from-env.nix                               @infinisil
+-/nixos/lib/eval-config.nix                            @infinisil
+-/nixos/modules/system/activation/bootspec.nix         @grahamc @cole-h @raitobezarius
+-/nixos/modules/system/activation/bootspec.cue         @grahamc @cole-h @raitobezarius
+-
+-# NixOS integration test driver
+-/nixos/lib/test-driver  @tfc
+-
+-# NixOS QEMU virtualisation
+-/nixos/modules/virtualisation/qemu-vm.nix           @raitobezarius
+-
+-# ACME
+-/nixos/modules/security/acme                @arianvp @flokli @aanderse @emilazy # no merge permission: @m1cr0man
+-
+-# Systemd
+-/nixos/modules/system/boot/systemd.nix      @NixOS/systemd
+-/nixos/modules/system/boot/systemd          @NixOS/systemd
+-/nixos/lib/systemd-*.nix                    @NixOS/systemd
+-/pkgs/os-specific/linux/systemd             @NixOS/systemd
+-
+-# Systemd-boot
+-/nixos/modules/system/boot/loader/systemd-boot      @JulienMalka
+-
+-# Images and installer media
+-/nixos/modules/profiles/installation-device.nix @ElvishJerricco
+-/nixos/modules/installer/cd-dvd/                @ElvishJerricco
+-/nixos/modules/installer/sd-card/
+-
+-# Updaters
+-## update.nix
+-/maintainers/scripts/update.nix   @jtojnar
+-/maintainers/scripts/update.py    @jtojnar
+-## common-updater-scripts
+-/pkgs/common-updater/scripts/update-source-version    @jtojnar
+-
+-# Python-related code and docs
+-/doc/languages-frameworks/python.section.md   @mweinelt @natsukium
+-/maintainers/scripts/update-python-libraries            @natsukium
+-/pkgs/development/interpreters/python                   @natsukium
+-/pkgs/top-level/python-packages.nix                     @natsukium
+-/pkgs/top-level/release-python.nix                      @natsukium
+-
+-# Haskell
+-/doc/languages-frameworks/haskell.section.md  @sternenseemann @maralorn
+-/maintainers/scripts/haskell                  @sternenseemann @maralorn
+-/pkgs/development/compilers/ghc               @sternenseemann @maralorn
+-/pkgs/development/haskell-modules             @sternenseemann @maralorn
+-/pkgs/test/haskell                            @sternenseemann @maralorn
+-/pkgs/top-level/release-haskell.nix           @sternenseemann @maralorn
+-/pkgs/top-level/haskell-packages.nix          @sternenseemann @maralorn
+-
+-# Perl
+-/pkgs/development/interpreters/perl @stigtsp @zakame @marcusramberg
+-/pkgs/top-level/perl-packages.nix   @stigtsp @zakame @marcusramberg
+-/pkgs/development/perl-modules      @stigtsp @zakame @marcusramberg
+-
+-# R
+-/pkgs/applications/science/math/R   @jbedo
+-/pkgs/development/r-modules         @jbedo
+-
+-# Rust
+-/pkgs/development/compilers/rust @Mic92 @zowoq @winterqt @figsoda
+-/pkgs/build-support/rust @zowoq @winterqt @figsoda
+-/doc/languages-frameworks/rust.section.md @zowoq @winterqt @figsoda
+-
+-# C compilers
+-/pkgs/development/compilers/gcc
+-/pkgs/development/compilers/llvm @alyssais @RossComputerGuy
+-/pkgs/development/compilers/emscripten @raitobezarius
+-/doc/languages-frameworks/emscripten.section.md @raitobezarius
+-
+-# Audio
+-/nixos/modules/services/audio/botamusique.nix @mweinelt
+-/nixos/modules/services/audio/snapserver.nix @mweinelt
+-/nixos/tests/botamusique.nix @mweinelt
+-/nixos/tests/snapcast.nix @mweinelt
+-
+-# Browsers
+-/pkgs/applications/networking/browsers/firefox @mweinelt
+-/pkgs/applications/networking/browsers/chromium @emilylange
+-/nixos/tests/chromium.nix @emilylange
+-
+-# Certificate Authorities
+-pkgs/data/misc/cacert/ @ajs124 @lukegb @mweinelt
+-pkgs/development/libraries/nss/ @ajs124 @lukegb @mweinelt
+-pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
+-
+-# Jetbrains
+-/pkgs/applications/editors/jetbrains @edwtjo
+-
+-# Licenses
+-/lib/licenses.nix @alyssais
+-
+-# Qt
+-/pkgs/development/libraries/qt-5 @K900 @NickCao @SuperSandro2000 @ttuegel
+-/pkgs/development/libraries/qt-6 @K900 @NickCao @SuperSandro2000 @ttuegel
+-
+-# KDE / Plasma 5
+-/pkgs/applications/kde @K900 @NickCao @SuperSandro2000 @ttuegel
+-/pkgs/desktops/plasma-5 @K900 @NickCao @SuperSandro2000 @ttuegel
+-/pkgs/development/libraries/kde-frameworks @K900 @NickCao @SuperSandro2000 @ttuegel
+-
+-# KDE / Plasma 6
+-/pkgs/kde @K900 @NickCao @SuperSandro2000 @ttuegel
+-/maintainers/scripts/kde @K900 @NickCao @SuperSandro2000 @ttuegel
+-
+-# PostgreSQL and related stuff
+-/pkgs/servers/sql/postgresql @thoughtpolice
+-/nixos/modules/services/databases/postgresql.md @thoughtpolice
+-/nixos/modules/services/databases/postgresql.nix @thoughtpolice
+-/nixos/tests/postgresql.nix @thoughtpolice
+-
+-# Hardened profile & related modules
+-/nixos/modules/profiles/hardened.nix @joachifm
+-/nixos/modules/security/lock-kernel-modules.nix @joachifm
+-/nixos/modules/security/misc.nix @joachifm
+-/nixos/tests/hardened.nix @joachifm
+-/pkgs/os-specific/linux/kernel/hardened/config.nix @joachifm
+-
+-# Home Automation
+-/nixos/modules/services/home-automation/home-assistant.nix @mweinelt
+-/nixos/modules/services/home-automation/zigbee2mqtt.nix @mweinelt
+-/nixos/tests/home-assistant.nix @mweinelt
+-/nixos/tests/zigbee2mqtt.nix @mweinelt
+-/pkgs/servers/home-assistant @mweinelt
+-/pkgs/tools/misc/esphome @mweinelt
+-
+-# Network Time Daemons
+-/pkgs/tools/networking/chrony @thoughtpolice
+-/pkgs/tools/networking/ntp @thoughtpolice
+-/pkgs/tools/networking/openntpd @thoughtpolice
+-/nixos/modules/services/networking/ntp @thoughtpolice
+-
+-# Network
+-/pkgs/tools/networking/kea/default.nix @mweinelt
+-/pkgs/tools/networking/babeld/default.nix @mweinelt
+-/nixos/modules/services/networking/babeld.nix @mweinelt
+-/nixos/modules/services/networking/kea.nix @mweinelt
+-/nixos/modules/services/networking/knot.nix @mweinelt
+-/nixos/modules/services/monitoring/prometheus/exporters/kea.nix @mweinelt
+-/nixos/tests/babeld.nix @mweinelt
+-/nixos/tests/kea.nix @mweinelt
+-/nixos/tests/knot.nix @mweinelt
+-
+-# Web servers
+-/doc/packages/nginx.section.md @raitobezarius
+-/pkgs/servers/http/nginx/ @raitobezarius
+-/nixos/modules/services/web-servers/nginx/ @raitobezarius
+-
+-# Dhall
+-/pkgs/development/dhall-modules      @Gabriella439 @Profpatsch @ehmry
+-/pkgs/development/interpreters/dhall @Gabriella439 @Profpatsch @ehmry
+-
+-# Idris
+-/pkgs/development/idris-modules @Infinisil
+-/pkgs/development/compilers/idris2 @mattpolzin
+-
+-# Bazel
+-/pkgs/development/tools/build-managers/bazel @Profpatsch
+-
+-# NixOS modules for e-mail and dns services
+-/nixos/modules/services/mail/mailman.nix    @peti
+-/nixos/modules/services/mail/postfix.nix    @peti
+-/nixos/modules/services/networking/bind.nix @peti
+-/nixos/modules/services/mail/rspamd.nix     @peti
+-
+-# Emacs
+-/pkgs/applications/editors/emacs/elisp-packages @adisbladis
+-/pkgs/applications/editors/emacs                @adisbladis
+-/pkgs/top-level/emacs-packages.nix              @adisbladis
+-
+-# Kakoune
+-/pkgs/applications/editors/kakoune     @philiptaron
+-
+-# Neovim
+-/pkgs/applications/editors/neovim      @figsoda @teto
+-
+-# VimPlugins
+-/pkgs/applications/editors/vim/plugins         @figsoda
+-
+-# VsCode Extensions
+-/pkgs/applications/editors/vscode/extensions
+-
+-# PHP interpreter, packages, extensions, tests and documentation
+-/doc/languages-frameworks/php.section.md          @aanderse @drupol @globin @ma27 @talyz
+-/nixos/tests/php                                  @aanderse @drupol @globin @ma27 @talyz
+-/pkgs/build-support/php/build-pecl.nix            @aanderse @drupol @globin @ma27 @talyz
+-/pkgs/build-support/php                                     @drupol
+-/pkgs/development/interpreters/php       @jtojnar @aanderse @drupol @globin @ma27 @talyz
+-/pkgs/development/php-packages                    @aanderse @drupol @globin @ma27 @talyz
+-/pkgs/top-level/php-packages.nix         @jtojnar @aanderse @drupol @globin @ma27 @talyz
+-
+-# Docker tools
+-/pkgs/build-support/docker                   @roberth
+-/nixos/tests/docker-tools*                   @roberth
+-/doc/build-helpers/images/dockertools.section.md  @roberth
+-
+-# Blockchains
+-/pkgs/applications/blockchains  @mmahut @RaghavSood
+-
+-# Go
+-/doc/languages-frameworks/go.section.md @kalbasit @katexochen @Mic92 @zowoq
+-/pkgs/build-support/go @kalbasit @katexochen @Mic92 @zowoq
+-/pkgs/development/compilers/go @kalbasit @katexochen @Mic92 @zowoq
+-
+-# GNOME
+-/pkgs/desktops/gnome                              @jtojnar
+-/pkgs/desktops/gnome/extensions                   @jtojnar
+-/pkgs/build-support/make-hardcode-gsettings-patch @jtojnar
+-
+-# Cinnamon
+-/pkgs/by-name/ci/cinnamon-*    @mkg20001
+-/pkgs/by-name/cj/cjs           @mkg20001
+-/pkgs/by-name/mu/muffin        @mkg20001
+-/pkgs/by-name/ne/nemo          @mkg20001
+-/pkgs/by-name/ne/nemo-*        @mkg20001
+-
+-# nim
+-/pkgs/development/compilers/nim   @ehmry
+-
+-# terraform providers
+-/pkgs/applications/networking/cluster/terraform-providers @zowoq
+-
+-# Forgejo
+-nixos/modules/services/misc/forgejo.nix @adamcstephens @bendlas @emilylange
+-pkgs/by-name/fo/forgejo/                @adamcstephens @bendlas @emilylange
+-
+-# Dotnet
+-/pkgs/build-support/dotnet                  @corngood
+-/pkgs/development/compilers/dotnet          @corngood
+-/pkgs/test/dotnet                           @corngood
+-/doc/languages-frameworks/dotnet.section.md @corngood
+-
+-# Node.js
+-/pkgs/build-support/node/build-npm-package      @winterqt
+-/pkgs/build-support/node/fetch-npm-deps         @winterqt
+-/doc/languages-frameworks/javascript.section.md @winterqt
+-
+-# OCaml
+-/pkgs/build-support/ocaml           @ulrikstrid
+-/pkgs/development/compilers/ocaml   @ulrikstrid
+-/pkgs/development/ocaml-modules     @ulrikstrid
+-
+-# ZFS
+-pkgs/os-specific/linux/zfs/2_1.nix        @raitobezarius
+-pkgs/os-specific/linux/zfs/generic.nix    @raitobezarius
+-nixos/modules/tasks/filesystems/zfs.nix   @raitobezarius
+-nixos/tests/zfs.nix                       @raitobezarius
+-
+-# Zig
+-/pkgs/development/compilers/zig @figsoda
+-/doc/hooks/zig.section.md       @figsoda
+-
+-# Buildbot
+-nixos/modules/services/continuous-integration/buildbot @Mic92 @zowoq
+-nixos/tests/buildbot.nix                               @Mic92 @zowoq
+-pkgs/development/tools/continuous-integration/buildbot @Mic92 @zowoq
+-
+-# Pretix
+-pkgs/by-name/pr/pretix/ @mweinelt
+-pkgs/by-name/pr/pretalx/ @mweinelt
+-nixos/modules/services/web-apps/pretix.nix @mweinelt
+-nixos/modules/services/web-apps/pretalx.nix @mweinelt
+-nixos/tests/web-apps/pretix.nix @mweinelt
+-nixos/tests/web-apps/pretalx.nix @mweinelt
+-
+-# incus/lxc
+-nixos/maintainers/scripts/incus/        @adamcstephens
+-nixos/modules/virtualisation/incus.nix  @adamcstephens
+-nixos/modules/virtualisation/lxc*       @adamcstephens
+-nixos/tests/incus/                      @adamcstephens
+-pkgs/by-name/in/incus/                  @adamcstephens
+-pkgs/by-name/lx/lxc*                    @adamcstephens
+-
+-# ExpidusOS, Flutter
+-/pkgs/development/compilers/flutter @RossComputerGuy
+-/pkgs/desktops/expidus              @RossComputerGuy
+-
+-# GNU Tar & Zip
+-/pkgs/tools/archivers/gnutar        @RossComputerGuy
+-/pkgs/tools/archivers/zip           @RossComputerGuy
+-
+-# SELinux
+-/pkgs/os-specific/linux/checkpolicy @RossComputerGuy
+-/pkgs/os-specific/linux/libselinux  @RossComputerGuy
+-/pkgs/os-specific/linux/libsepol    @RossComputerGuy
+-
+-# installShellFiles
+-/pkgs/by-name/in/installShellFiles/*     @Ericson2314
+-/pkgs/test/install-shell-files/*         @Ericson2314
+-/doc/hooks/installShellFiles.section.md  @Ericson2314
++# This file would be for the native code owner feature of GitHub,
++# but is not being used because of its problems, see ci/OWNERS
+diff --git a/.github/OWNERS b/.github/OWNERS
+deleted file mode 100644
+index 94f0ef5b6934..000000000000
+--- a/.github/OWNERS
++++ /dev/null
+@@ -1,19 +0,0 @@
+-#
+-# Currently unused! Use CODEOWNERS for now, see workflows/codeowners.yml
+-#
+-####################
+-#
+-# This file is used to describe who owns what in this repository.
+-# Users/teams will get review requests for PRs that change their files.
+-#
+-# This file does not replace `meta.maintainers`
+-# but is instead used for other things than derivations and modules,
+-# like documentation, package sets, and other assets.
+-#
+-# This file uses the same syntax as the natively supported CODEOWNERS file,
+-# see https://help.github.com/articles/about-codeowners/ for documentation.
+-# However it comes with some notable differences:
+-# - There is no need for user/team listed here to have write access.
+-# - No reviews will be requested for PRs that target the wrong base branch.
+-#
+-# Processing of this file is implemented in workflows/codeowners.yml
+diff --git a/.github/workflows/codeowners.yml b/.github/workflows/codeowners.yml
+index 01409dd57a66..164b5a1136f2 100644
+--- a/.github/workflows/codeowners.yml
++++ b/.github/workflows/codeowners.yml
+@@ -13,14 +13,9 @@ on:
+     types: [opened, ready_for_review, synchronize, reopened, edited]
+ 
+ env:
+-  # TODO: Once confirmed that this works by seeing that the action would request
+-  # reviews from the same people (or refuse for wrong base branches),
+-  # move all entries from CODEOWNERS to OWNERS, remove these two lines and uncomment the ones below
+-  OWNERS_FILE: .github/CODEOWNERS
+-  DRY_MODE: 1
+-  # OWNERS_FILE: .github/OWNERS
+-  # # Don't do anything on draft PRs
+-  # DRY_MODE: ${{ github.event.pull_request.draft && '1' || '' }}
++  OWNERS_FILE: ci/OWNERS
++  # Don't do anything on draft PRs
++  DRY_MODE: ${{ github.event.pull_request.draft && '1' || '' }}
+ 
+ jobs:
+   # Check that code owners is valid
+diff --git a/ci/OWNERS b/ci/OWNERS
+new file mode 100644
+index 000000000000..7c775d469baa
+--- /dev/null
++++ b/ci/OWNERS
+@@ -0,0 +1,393 @@
++# This file is used to describe who owns what in this repository.
++# Users/teams will get review requests for PRs that change their files.
++#
++# This file does not replace `meta.maintainers`
++# but is instead used for other things than derivations and modules,
++# like documentation, package sets, and other assets.
++#
++# This file uses the same syntax as the natively supported CODEOWNERS file,
++# see https://help.github.com/articles/about-codeowners/ for documentation.
++# However it comes with some notable differences:
++# - There is no need for user/team listed here to have write access.
++# - No reviews will be requested for PRs that target the wrong base branch.
++#
++# Processing of this file is implemented in workflows/codeowners.yml
++
++# CI
++/.github/workflows @NixOS/Security @Mic92 @zowoq
++/.github/workflows/check-nix-format.yml @infinisil
++/.github/workflows/nixpkgs-vet.yml @infinisil @philiptaron
++/.github/workflows/codeowners.yml @infinisil
++/ci/OWNERS @infinisil
++/ci @infinisil @philiptaron @NixOS/Security
++
++# Development support
++/.editorconfig @Mic92 @zowoq
++/shell.nix @infinisil @NixOS/Security
++
++# Libraries
++/lib                        @infinisil
++/lib/systems                @alyssais @ericson2314
++/lib/generators.nix         @infinisil @Profpatsch
++/lib/cli.nix                @infinisil @Profpatsch
++/lib/debug.nix              @infinisil @Profpatsch
++/lib/asserts.nix            @infinisil @Profpatsch
++/lib/path/*                 @infinisil
++/lib/fileset                @infinisil
++## Libraries / Module system
++/lib/modules.nix            @infinisil @roberth
++/lib/types.nix              @infinisil @roberth
++/lib/options.nix            @infinisil @roberth
++/lib/tests/modules.sh       @infinisil @roberth
++/lib/tests/modules          @infinisil @roberth
++
++# Nixpkgs Internals
++/default.nix                                     @Ericson2314
++/pkgs/top-level/default.nix                      @Ericson2314
++/pkgs/top-level/impure.nix                       @Ericson2314
++/pkgs/top-level/stage.nix                        @Ericson2314
++/pkgs/top-level/splice.nix                       @Ericson2314
++/pkgs/top-level/release-cross.nix                @Ericson2314
++/pkgs/top-level/by-name-overlay.nix              @infinisil @philiptaron
++/pkgs/stdenv                                     @philiptaron
++/pkgs/stdenv/generic                             @Ericson2314
++/pkgs/stdenv/generic/check-meta.nix              @Ericson2314
++/pkgs/stdenv/cross                               @Ericson2314
++/pkgs/build-support                              @philiptaron
++/pkgs/build-support/cc-wrapper                   @Ericson2314
++/pkgs/build-support/bintools-wrapper             @Ericson2314
++/pkgs/build-support/setup-hooks                  @Ericson2314
++/pkgs/build-support/setup-hooks/auto-patchelf.sh @layus
++/pkgs/build-support/setup-hooks/auto-patchelf.py @layus
++/pkgs/pkgs-lib                                   @infinisil
++## Format generators/serializers
++/pkgs/pkgs-lib/formats/libconfig                 @h7x4
++/pkgs/pkgs-lib/formats/hocon                     @h7x4
++
++# Nixpkgs build-support
++/pkgs/build-support/writers @lassulus @Profpatsch
++
++# Nixpkgs make-disk-image
++/doc/build-helpers/images/makediskimage.section.md  @raitobezarius
++/nixos/lib/make-disk-image.nix                 @raitobezarius
++
++# Nix, the package manager
++# @raitobezarius is not "code owner", but is listed here to be notified of changes
++# pertaining to the Nix package manager.
++# i.e. no authority over those files.
++pkgs/tools/package-management/nix/                    @NixOS/nix-team @raitobezarius
++nixos/modules/installer/tools/nix-fallback-paths.nix  @NixOS/nix-team @raitobezarius
++
++# Nixpkgs documentation
++/maintainers/scripts/db-to-md.sh @jtojnar @ryantm
++/maintainers/scripts/doc @jtojnar @ryantm
++
++# Contributor documentation
++/CONTRIBUTING.md @infinisil
++/.github/PULL_REQUEST_TEMPLATE.md @infinisil
++/doc/contributing/ @infinisil
++/doc/contributing/contributing-to-documentation.chapter.md @jtojnar @infinisil
++/lib/README.md @infinisil
++/doc/README.md @infinisil
++/nixos/README.md @infinisil
++/pkgs/README.md @infinisil
++/pkgs/by-name/README.md @infinisil
++/maintainers/README.md @infinisil
++
++# User-facing development documentation
++/doc/development.md @infinisil
++/doc/development @infinisil
++
++# NixOS Internals
++/nixos/default.nix                                    @infinisil
++/nixos/lib/from-env.nix                               @infinisil
++/nixos/lib/eval-config.nix                            @infinisil
++/nixos/modules/system/activation/bootspec.nix         @grahamc @cole-h @raitobezarius
++/nixos/modules/system/activation/bootspec.cue         @grahamc @cole-h @raitobezarius
++
++# NixOS integration test driver
++/nixos/lib/test-driver  @tfc
++
++# NixOS QEMU virtualisation
++/nixos/modules/virtualisation/qemu-vm.nix           @raitobezarius
++
++# ACME
++/nixos/modules/security/acme                @arianvp @flokli @aanderse @emilazy # no merge permission: @m1cr0man
++
++# Systemd
++/nixos/modules/system/boot/systemd.nix      @NixOS/systemd
++/nixos/modules/system/boot/systemd          @NixOS/systemd
++/nixos/lib/systemd-*.nix                    @NixOS/systemd
++/pkgs/os-specific/linux/systemd             @NixOS/systemd
++
++# Systemd-boot
++/nixos/modules/system/boot/loader/systemd-boot      @JulienMalka
++
++# Images and installer media
++/nixos/modules/profiles/installation-device.nix @ElvishJerricco
++/nixos/modules/installer/cd-dvd/                @ElvishJerricco
++/nixos/modules/installer/sd-card/
++
++# Updaters
++## update.nix
++/maintainers/scripts/update.nix   @jtojnar
++/maintainers/scripts/update.py    @jtojnar
++## common-updater-scripts
++/pkgs/common-updater/scripts/update-source-version    @jtojnar
++
++# Python-related code and docs
++/doc/languages-frameworks/python.section.md   @mweinelt @natsukium
++/maintainers/scripts/update-python-libraries            @natsukium
++/pkgs/development/interpreters/python                   @natsukium
++/pkgs/top-level/python-packages.nix                     @natsukium
++/pkgs/top-level/release-python.nix                      @natsukium
++
++# Haskell
++/doc/languages-frameworks/haskell.section.md  @sternenseemann @maralorn
++/maintainers/scripts/haskell                  @sternenseemann @maralorn
++/pkgs/development/compilers/ghc               @sternenseemann @maralorn
++/pkgs/development/haskell-modules             @sternenseemann @maralorn
++/pkgs/test/haskell                            @sternenseemann @maralorn
++/pkgs/top-level/release-haskell.nix           @sternenseemann @maralorn
++/pkgs/top-level/haskell-packages.nix          @sternenseemann @maralorn
++
++# Perl
++/pkgs/development/interpreters/perl @stigtsp @zakame @marcusramberg
++/pkgs/top-level/perl-packages.nix   @stigtsp @zakame @marcusramberg
++/pkgs/development/perl-modules      @stigtsp @zakame @marcusramberg
++
++# R
++/pkgs/applications/science/math/R   @jbedo
++/pkgs/development/r-modules         @jbedo
++
++# Rust
++/pkgs/development/compilers/rust @Mic92 @zowoq @winterqt @figsoda
++/pkgs/build-support/rust @zowoq @winterqt @figsoda
++/doc/languages-frameworks/rust.section.md @zowoq @winterqt @figsoda
++
++# C compilers
++/pkgs/development/compilers/gcc
++/pkgs/development/compilers/llvm @alyssais @RossComputerGuy
++/pkgs/development/compilers/emscripten @raitobezarius
++/doc/languages-frameworks/emscripten.section.md @raitobezarius
++
++# Audio
++/nixos/modules/services/audio/botamusique.nix @mweinelt
++/nixos/modules/services/audio/snapserver.nix @mweinelt
++/nixos/tests/botamusique.nix @mweinelt
++/nixos/tests/snapcast.nix @mweinelt
++
++# Browsers
++/pkgs/applications/networking/browsers/firefox @mweinelt
++/pkgs/applications/networking/browsers/chromium @emilylange
++/nixos/tests/chromium.nix @emilylange
++
++# Certificate Authorities
++pkgs/data/misc/cacert/ @ajs124 @lukegb @mweinelt
++pkgs/development/libraries/nss/ @ajs124 @lukegb @mweinelt
++pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
++
++# Jetbrains
++/pkgs/applications/editors/jetbrains @edwtjo
++
++# Licenses
++/lib/licenses.nix @alyssais
++
++# Qt
++/pkgs/development/libraries/qt-5 @K900 @NickCao @SuperSandro2000 @ttuegel
++/pkgs/development/libraries/qt-6 @K900 @NickCao @SuperSandro2000 @ttuegel
++
++# KDE / Plasma 5
++/pkgs/applications/kde @K900 @NickCao @SuperSandro2000 @ttuegel
++/pkgs/desktops/plasma-5 @K900 @NickCao @SuperSandro2000 @ttuegel
++/pkgs/development/libraries/kde-frameworks @K900 @NickCao @SuperSandro2000 @ttuegel
++
++# KDE / Plasma 6
++/pkgs/kde @K900 @NickCao @SuperSandro2000 @ttuegel
++/maintainers/scripts/kde @K900 @NickCao @SuperSandro2000 @ttuegel
++
++# PostgreSQL and related stuff
++/pkgs/servers/sql/postgresql @thoughtpolice
++/nixos/modules/services/databases/postgresql.md @thoughtpolice
++/nixos/modules/services/databases/postgresql.nix @thoughtpolice
++/nixos/tests/postgresql.nix @thoughtpolice
++
++# Hardened profile & related modules
++/nixos/modules/profiles/hardened.nix @joachifm
++/nixos/modules/security/lock-kernel-modules.nix @joachifm
++/nixos/modules/security/misc.nix @joachifm
++/nixos/tests/hardened.nix @joachifm
++/pkgs/os-specific/linux/kernel/hardened/config.nix @joachifm
++
++# Home Automation
++/nixos/modules/services/home-automation/home-assistant.nix @mweinelt
++/nixos/modules/services/home-automation/zigbee2mqtt.nix @mweinelt
++/nixos/tests/home-assistant.nix @mweinelt
++/nixos/tests/zigbee2mqtt.nix @mweinelt
++/pkgs/servers/home-assistant @mweinelt
++/pkgs/tools/misc/esphome @mweinelt
++
++# Network Time Daemons
++/pkgs/tools/networking/chrony @thoughtpolice
++/pkgs/tools/networking/ntp @thoughtpolice
++/pkgs/tools/networking/openntpd @thoughtpolice
++/nixos/modules/services/networking/ntp @thoughtpolice
++
++# Network
++/pkgs/tools/networking/kea/default.nix @mweinelt
++/pkgs/tools/networking/babeld/default.nix @mweinelt
++/nixos/modules/services/networking/babeld.nix @mweinelt
++/nixos/modules/services/networking/kea.nix @mweinelt
++/nixos/modules/services/networking/knot.nix @mweinelt
++/nixos/modules/services/monitoring/prometheus/exporters/kea.nix @mweinelt
++/nixos/tests/babeld.nix @mweinelt
++/nixos/tests/kea.nix @mweinelt
++/nixos/tests/knot.nix @mweinelt
++
++# Web servers
++/doc/packages/nginx.section.md @raitobezarius
++/pkgs/servers/http/nginx/ @raitobezarius
++/nixos/modules/services/web-servers/nginx/ @raitobezarius
++
++# Dhall
++/pkgs/development/dhall-modules      @Gabriella439 @Profpatsch @ehmry
++/pkgs/development/interpreters/dhall @Gabriella439 @Profpatsch @ehmry
++
++# Idris
++/pkgs/development/idris-modules @Infinisil
++/pkgs/development/compilers/idris2 @mattpolzin
++
++# Bazel
++/pkgs/development/tools/build-managers/bazel @Profpatsch
++
++# NixOS modules for e-mail and dns services
++/nixos/modules/services/mail/mailman.nix    @peti
++/nixos/modules/services/mail/postfix.nix    @peti
++/nixos/modules/services/networking/bind.nix @peti
++/nixos/modules/services/mail/rspamd.nix     @peti
++
++# Emacs
++/pkgs/applications/editors/emacs/elisp-packages @adisbladis
++/pkgs/applications/editors/emacs                @adisbladis
++/pkgs/top-level/emacs-packages.nix              @adisbladis
++
++# Kakoune
++/pkgs/applications/editors/kakoune     @philiptaron
++
++# Neovim
++/pkgs/applications/editors/neovim      @figsoda @teto
++
++# VimPlugins
++/pkgs/applications/editors/vim/plugins         @figsoda
++
++# VsCode Extensions
++/pkgs/applications/editors/vscode/extensions
++
++# PHP interpreter, packages, extensions, tests and documentation
++/doc/languages-frameworks/php.section.md          @aanderse @drupol @globin @ma27 @talyz
++/nixos/tests/php                                  @aanderse @drupol @globin @ma27 @talyz
++/pkgs/build-support/php/build-pecl.nix            @aanderse @drupol @globin @ma27 @talyz
++/pkgs/build-support/php                                     @drupol
++/pkgs/development/interpreters/php       @jtojnar @aanderse @drupol @globin @ma27 @talyz
++/pkgs/development/php-packages                    @aanderse @drupol @globin @ma27 @talyz
++/pkgs/top-level/php-packages.nix         @jtojnar @aanderse @drupol @globin @ma27 @talyz
++
++# Docker tools
++/pkgs/build-support/docker                   @roberth
++/nixos/tests/docker-tools*                   @roberth
++/doc/build-helpers/images/dockertools.section.md  @roberth
++
++# Blockchains
++/pkgs/applications/blockchains  @mmahut @RaghavSood
++
++# Go
++/doc/languages-frameworks/go.section.md @kalbasit @katexochen @Mic92 @zowoq
++/pkgs/build-support/go @kalbasit @katexochen @Mic92 @zowoq
++/pkgs/development/compilers/go @kalbasit @katexochen @Mic92 @zowoq
++
++# GNOME
++/pkgs/desktops/gnome                              @jtojnar
++/pkgs/desktops/gnome/extensions                   @jtojnar
++/pkgs/build-support/make-hardcode-gsettings-patch @jtojnar
++
++# Cinnamon
++/pkgs/by-name/ci/cinnamon-*    @mkg20001
++/pkgs/by-name/cj/cjs           @mkg20001
++/pkgs/by-name/mu/muffin        @mkg20001
++/pkgs/by-name/ne/nemo          @mkg20001
++/pkgs/by-name/ne/nemo-*        @mkg20001
++
++# nim
++/pkgs/development/compilers/nim   @ehmry
++
++# terraform providers
++/pkgs/applications/networking/cluster/terraform-providers @zowoq
++
++# Forgejo
++nixos/modules/services/misc/forgejo.nix @adamcstephens @bendlas @emilylange
++pkgs/by-name/fo/forgejo/                @adamcstephens @bendlas @emilylange
++
++# Dotnet
++/pkgs/build-support/dotnet                  @corngood
++/pkgs/development/compilers/dotnet          @corngood
++/pkgs/test/dotnet                           @corngood
++/doc/languages-frameworks/dotnet.section.md @corngood
++
++# Node.js
++/pkgs/build-support/node/build-npm-package      @winterqt
++/pkgs/build-support/node/fetch-npm-deps         @winterqt
++/doc/languages-frameworks/javascript.section.md @winterqt
++
++# OCaml
++/pkgs/build-support/ocaml           @ulrikstrid
++/pkgs/development/compilers/ocaml   @ulrikstrid
++/pkgs/development/ocaml-modules     @ulrikstrid
++
++# ZFS
++pkgs/os-specific/linux/zfs/2_1.nix        @raitobezarius
++pkgs/os-specific/linux/zfs/generic.nix    @raitobezarius
++nixos/modules/tasks/filesystems/zfs.nix   @raitobezarius
++nixos/tests/zfs.nix                       @raitobezarius
++
++# Zig
++/pkgs/development/compilers/zig @figsoda
++/doc/hooks/zig.section.md       @figsoda
++
++# Buildbot
++nixos/modules/services/continuous-integration/buildbot @Mic92 @zowoq
++nixos/tests/buildbot.nix                               @Mic92 @zowoq
++pkgs/development/tools/continuous-integration/buildbot @Mic92 @zowoq
++
++# Pretix
++pkgs/by-name/pr/pretix/ @mweinelt
++pkgs/by-name/pr/pretalx/ @mweinelt
++nixos/modules/services/web-apps/pretix.nix @mweinelt
++nixos/modules/services/web-apps/pretalx.nix @mweinelt
++nixos/tests/web-apps/pretix.nix @mweinelt
++nixos/tests/web-apps/pretalx.nix @mweinelt
++
++# incus/lxc
++nixos/maintainers/scripts/incus/        @adamcstephens
++nixos/modules/virtualisation/incus.nix  @adamcstephens
++nixos/modules/virtualisation/lxc*       @adamcstephens
++nixos/tests/incus/                      @adamcstephens
++pkgs/by-name/in/incus/                  @adamcstephens
++pkgs/by-name/lx/lxc*                    @adamcstephens
++
++# ExpidusOS, Flutter
++/pkgs/development/compilers/flutter @RossComputerGuy
++/pkgs/desktops/expidus              @RossComputerGuy
++
++# GNU Tar & Zip
++/pkgs/tools/archivers/gnutar        @RossComputerGuy
++/pkgs/tools/archivers/zip           @RossComputerGuy
++
++# SELinux
++/pkgs/os-specific/linux/checkpolicy @RossComputerGuy
++/pkgs/os-specific/linux/libselinux  @RossComputerGuy
++/pkgs/os-specific/linux/libsepol    @RossComputerGuy
++
++# installShellFiles
++/pkgs/by-name/in/installShellFiles/*     @Ericson2314
++/pkgs/test/install-shell-files/*         @Ericson2314
++/doc/hooks/installShellFiles.section.md  @Ericson2314

@@ -1,39 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python312Packages.particle: 0.25.1 -> 0.25.2
-Date: Wed, 09 Oct 2024 08:50:05 +0000
-Message-ID: <347446.patch.cbfe1ef0c1bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] grails: 6.1.2 -> 6.2.1
+Date: Wed, 09 Oct 2024 08:50:06 +0000
+Message-ID: <347446.patch.2a9b594d3a17@nixpkgs.nixlore.dev>
 In-Reply-To: <347446@nixpkgs.nixlore.dev>
 References: <347446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347446/commits/cbfe1ef0c1bd3972be6e89b437071ee51032e7be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347446/commits/2a9b594d3a172abdfd8b67e5650bb736dcc28778
 X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/particle/default.nix | 4 ++--
+ pkgs/development/web/grails/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/particle/default.nix b/pkgs/development/python-modules/particle/default.nix
-index 112b733ed284..96dbf62e4166 100644
---- a/pkgs/development/python-modules/particle/default.nix
-+++ b/pkgs/development/python-modules/particle/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/web/grails/default.nix b/pkgs/development/web/grails/default.nix
+index 3daeaa7d41b4..b2cae35485b1 100644
+--- a/pkgs/development/web/grails/default.nix
++++ b/pkgs/development/web/grails/default.nix
+@@ -11,11 +11,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "grails";
+-  version = "6.1.2";
++  version = "6.2.1";
  
- buildPythonPackage rec {
-   pname = "particle";
--  version = "0.25.1";
-+  version = "0.25.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-lwZ0jpWnBt/9SUJts5MpgZf+GvgZchxdLG5RV2Sh+wE=";
-+    hash = "sha256-H6S77ji/6u8IpAsnebTDDFzk+ihloQwCrP6QZ5tOYek=";
+   src = fetchurl {
+     url = "https://github.com/grails/grails-core/releases/download/v${version}/grails-${version}.zip";
+-    sha256 = "sha256-PoiXZuAJbKsyBRVaxwsKSDh1BzPYlgAwe/xC0qfeDgs=";
++    sha256 = "sha256-+xwQPd9a7NQcrl0pZNCqktGryLTXXI8V/81a8pk/j48=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [ unzip ];

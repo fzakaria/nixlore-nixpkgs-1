@@ -1,31 +1,31 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/19] guacamole-client: use mirror url
-Date: Wed, 09 Oct 2024 10:08:18 +0000
-Message-ID: <347454.patch.a9664ed82b1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/19] hex-a-hop: use mirror url
+Date: Wed, 09 Oct 2024 10:08:19 +0000
+Message-ID: <347454.patch.de5497df2fd6@nixpkgs.nixlore.dev>
 In-Reply-To: <347454@nixpkgs.nixlore.dev>
 References: <347454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347454/commits/a9664ed82b1fb2fa3d65899d66f185a643574e49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347454/commits/de5497df2fd6702155b814e9a3b41f4817dcce1b
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/guacamole-client/default.nix | 2 +-
+ pkgs/games/hex-a-hop/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/guacamole-client/default.nix b/pkgs/servers/guacamole-client/default.nix
-index e3a142983ad7..cc0202180436 100644
---- a/pkgs/servers/guacamole-client/default.nix
-+++ b/pkgs/servers/guacamole-client/default.nix
-@@ -8,7 +8,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   version = "1.5.5";
+diff --git a/pkgs/games/hex-a-hop/default.nix b/pkgs/games/hex-a-hop/default.nix
+index 98c4c5c03cbb..ea2df3360796 100644
+--- a/pkgs/games/hex-a-hop/default.nix
++++ b/pkgs/games/hex-a-hop/default.nix
+@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
+   version = "1.1.0";
  
-   src = fetchurl {
--    url = "https://archive.apache.org/dist/guacamole/${finalAttrs.version}/binary/guacamole-${finalAttrs.version}.war";
-+    url = "mirror://apache/guacamole/${finalAttrs.version}/binary/guacamole-${finalAttrs.version}.war";
-     hash = "sha256-QmcwfzYAZjcj8kr5LVlumcg1lCUxUTUFKkLUUflSkgA=";
+   src = fetchzip {
+-    url = "https://downloads.sourceforge.net/project/hexahop/${version}/hex-a-hop-${version}.tar.gz";
++    url = "mirror://sourceforge/project/hexahop/${version}/hex-a-hop-${version}.tar.gz";
+     sha256 = "sha256-fBSvNtgNR0aNofbvoYpM1e8ww4ARlXIvrQUvJqVGLlY=";
    };
  

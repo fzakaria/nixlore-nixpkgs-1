@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "gray-heron" <gray-heron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/nat: Match iptables behavior with nftables, add externalIP check
-Date: Sun, 06 Oct 2024 12:31:16 +0000
-Message-ID: <277016.c2395423064@nixpkgs.nixlore.dev>
+Date: Wed, 09 Oct 2024 22:03:28 +0000
+Message-ID: <277016.c2403509137@nixpkgs.nixlore.dev>
 In-Reply-To: <277016@nixpkgs.nixlore.dev>
 References: <277016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277016#issuecomment-2395423064
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277016#issuecomment-2403509137
+X-GitHub-Login: gray-heron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Great job! Thank you very much for picking this up.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4648
+I would suggest adding a note to `networking.nat.enable` that it assumes trusted L2 on all interfaces.
+
+Other than that, I have checked the new behavior extensively and I found the issues preventing me from using the NixOS NAT resolved. I hope this gets reviewed and merged soon.

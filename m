@@ -1,27 +1,17 @@
-From: "lukts30" <lukts30@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] styluslabs-write: init at 2024-10-12
-Date: Wed, 09 Oct 2024 14:14:16 +0000
-Message-ID: <346463.rc1793610228@nixpkgs.nixlore.dev>
-In-Reply-To: <346463.rc1792482916@nixpkgs.nixlore.dev>
-References: <346463@nixpkgs.nixlore.dev> <346463.rc1792482916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] odoo: fix tests and update to 18.0
+Date: Wed, 09 Oct 2024 14:41:32 +0000
+Message-ID: <346397.c2402540423@nixpkgs.nixlore.dev>
+In-Reply-To: <346397@nixpkgs.nixlore.dev>
+References: <346397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346463#discussion_r1793610228
-X-GitHub-Login: lukts30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346397#issuecomment-2402540423
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/styluslabs-write/package.nix b/pkgs/by-name/st/styluslabs-write/package.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +    owner = "styluslabs";
-> +    repo = "Write";
-> +    rev = "7110e5db87c154d28efd9507be4ab768af7403e0";
-> +    hash = "sha256-/IYI/trC14IBYtYn9LkjNrMZoCn6jtQIgq0ZqnsLISs=";
-> +    fetchSubmodules = true;
-> +  };
-> +
-> +  patches = [ ./sdl2_link_dynamic.patch ];
+https://github.com/user-attachments/assets/750c4254-6200-483d-a0cc-d050ae7f6aaa
 
-https://github.com/styluslabs/Write/pull/3
+... still running nixpkgs-review ... 🔢

@@ -1,30 +1,48 @@
 From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdlib: 1.8.35 -> 1.8.37
-Date: Wed, 09 Oct 2024 01:05:50 +0000
-Message-ID: <347381.c2401073363@nixpkgs.nixlore.dev>
-In-Reply-To: <347381@nixpkgs.nixlore.dev>
-References: <347381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] fcitx5: 5.1.10 -> 5.1.11
+Date: Wed, 09 Oct 2024 01:12:19 +0000
+Message-ID: <347380.c2401078766@nixpkgs.nixlore.dev>
+In-Reply-To: <347380@nixpkgs.nixlore.dev>
+References: <347380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347381#issuecomment-2401073363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347380#issuecomment-2401078766
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 347381` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 347380` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package marked as broken and skipped:
+  30 packages built:
 
-- pidginPackages.tdlib-purple
-
-  8 packages built:
-
-- emacsPackages.telega
-- python311Packages.python-telegram
-- python311Packages.python-telegram.dist
-- python312Packages.python-telegram
-- python312Packages.python-telegram.dist
-- tdlib
-- tg
-- tg.dist
+- fcitx5
+- fcitx5-anthy
+- fcitx5-bamboo
+- fcitx5-chewing
+- fcitx5-gtk
+- fcitx5-gtk.dev
+- fcitx5-hangul
+- fcitx5-lua
+- fcitx5-m17n
+- fcitx5-mozc
+- fcitx5-openbangla-keyboard
+- fcitx5-rime
+- fcitx5-skk
+- fcitx5-table-extra
+- fcitx5-table-other
+- kdePackages.fcitx5-chinese-addons
+- kdePackages.fcitx5-configtool
+- kdePackages.fcitx5-qt
+- kdePackages.fcitx5-skk-qt
+- kdePackages.fcitx5-unikey
+- kdePackages.fcitx5-with-addons
+- libime
+- libsForQt5.fcitx5-chinese-addons
+- libsForQt5.fcitx5-configtool
+- libsForQt5.fcitx5-qt
+- libsForQt5.fcitx5-skk-qt
+- libsForQt5.fcitx5-unikey
+- libsForQt5.fcitx5-with-addons
+- mlterm
+- mlterm-wayland

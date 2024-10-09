@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nbdkit: init at 1.40.4
-Date: Wed, 09 Oct 2024 15:08:41 +0000
-Message-ID: <345918.merged.1728486521@nixpkgs.nixlore.dev>
-In-Reply-To: <345918@nixpkgs.nixlore.dev>
-References: <345918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] darwin: change the SDK pattern, update the SDKs, and update source releases
+Date: Wed, 09 Oct 2024 15:47:01 +0000
+Message-ID: <346043.c2402699446@nixpkgs.nixlore.dev>
+In-Reply-To: <346043@nixpkgs.nixlore.dev>
+References: <346043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345918
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043#issuecomment-2402699446
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a5e80ec74495d0dcbaf5cc4fe9b930b5cddb3c3.
+You’ll probably need to merge it with more fixes, e.g. https://github.com/NixOS/nixpkgs/pull/346949 for GCC.

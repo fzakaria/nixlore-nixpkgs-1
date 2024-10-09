@@ -1,76 +1,52 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] bacon: 2.21.0 -> 3.0.0
-Date: Wed, 09 Oct 2024 11:13:48 +0000
-Message-ID: <347463.patch.cda08db3e181@nixpkgs.nixlore.dev>
-In-Reply-To: <347463@nixpkgs.nixlore.dev>
-References: <347463@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests.openresty-lua: simplify
+Date: Wed, 09 Oct 2024 11:14:40 +0000
+Message-ID: <347464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347463/commits/cda08db3e1810631ffdab486ede239ece366f0c5
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347464
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Canop/bacon/compare/refs/tags/v2.21.0...v3.0.0
+There's no point for the intermediate `getPath` function calling `getLuaPath` with the "lua" argument.
+There's also no other nginx test this copies code from.
 
-Changelog: https://github.com/Canop/bacon/blob/v3.0.0/CHANGELOG.md
+We always call `getLuaPath` with "lua", so constant-propagate it in.
+
+Also, camel-case `lualibs` to `luaLibs.`
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/ba/bacon/package.nix | 26 +++++++++++++++++++-------
- 1 file changed, 19 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/ba/bacon/package.nix b/pkgs/by-name/ba/bacon/package.nix
-index 1f9975d26629..adc286ffd7da 100644
---- a/pkgs/by-name/ba/bacon/package.nix
-+++ b/pkgs/by-name/ba/bacon/package.nix
-@@ -4,31 +4,43 @@
-   rustPlatform,
-   fetchFromGitHub,
-   darwin,
-+  versionCheckHook,
-+  nix-update-script,
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "bacon";
--  version = "2.21.0";
-+  version = "3.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "Canop";
--    repo = pname;
-+    repo = "bacon";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-WIjTFP5koNQeHiTcVxQ18eZEdHzmpBFinvfNtirG+pg=";
-+    hash = "sha256-fSlakjZbY8jrFkCqVxPr3UKwf1Oq4yPhLmVbzsksSeg=";
-   };
- 
--  cargoHash = "sha256-YaVnfwf0jyZTe6B35z9Zm9247kGU/G6nu23sHg9lnAk=";
-+  cargoHash = "sha256-WT0uXmchhapss3AU4+e2wA3nBVjzikfRNRyAvQnpJfY=";
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-     darwin.apple_sdk.frameworks.CoreServices
-   ];
- 
--  meta = with lib; {
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  versionCheckProgramArg = [ "--version" ];
-+  doInstallCheck = true;
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-     description = "Background rust code checker";
-     mainProgram = "bacon";
-     homepage = "https://github.com/Canop/bacon";
-     changelog = "https://github.com/Canop/bacon/blob/v${version}/CHANGELOG.md";
--    license = licenses.agpl3Only;
--    maintainers = with maintainers; [ FlorianFranzen ];
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [ FlorianFranzen ];
-   };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347464
+base-commit: 4fa56ac6d86a213b556d4db9b1cb43a51b3e40ec

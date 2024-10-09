@@ -1,49 +1,190 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tinymist: 0.11.28 -> 0.11.32
-Date: Wed, 09 Oct 2024 19:41:16 +0000
-Message-ID: <347584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tinymist: 0.11.28 -> 0.11.32
+Date: Wed, 09 Oct 2024 19:41:17 +0000
+Message-ID: <347584.patch.19777948c283@nixpkgs.nixlore.dev>
+In-Reply-To: <347584@nixpkgs.nixlore.dev>
+References: <347584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347584/commits/19777948c28329f741e7e76721503f503057d3ff
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/Myriad-Dreamin/tinymist/compare/refs/tags/v0.11.28...0.11.32
 
 Changelog: https://github.com/Myriad-Dreamin/tinymist/blob/refs/tags/v0.11.32/CHANGELOG.md
-
-cc @drupol
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../myriad-dreamin.tinymist/default.nix       |  2 +-
+ pkgs/by-name/ti/tinymist/Cargo.lock           | 32 +++++++++----------
+ pkgs/by-name/ti/tinymist/package.nix          |  4 +--
+ 3 files changed, 19 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347584
-base-commit: 5c44d7c8bea4b6c38f6d29c3871f7f144a6cb558
+diff --git a/pkgs/applications/editors/vscode/extensions/myriad-dreamin.tinymist/default.nix b/pkgs/applications/editors/vscode/extensions/myriad-dreamin.tinymist/default.nix
+index 73e603bbde85..d1dcbafac6d1 100644
+--- a/pkgs/applications/editors/vscode/extensions/myriad-dreamin.tinymist/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/myriad-dreamin.tinymist/default.nix
+@@ -11,7 +11,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
+     name = "tinymist";
+     publisher = "myriad-dreamin";
+     inherit (tinymist) version;
+-    hash = "sha256-PcCZkY1+ks9J5JaDJLVgiJuXgRxIvUZHI00gatjeVbA=";
++    hash = "sha256-CQVujtl1SFcUmEG7O1cvN2gr6v3kcWMMZz+oYEkclKI=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/ti/tinymist/Cargo.lock b/pkgs/by-name/ti/tinymist/Cargo.lock
+index 1a6ee19b4075..27b544bcf020 100644
+--- a/pkgs/by-name/ti/tinymist/Cargo.lock
++++ b/pkgs/by-name/ti/tinymist/Cargo.lock
+@@ -3679,7 +3679,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "sync-lsp"
+-version = "0.11.28"
++version = "0.11.32"
+ dependencies = [
+  "anyhow",
+  "clap",
+@@ -3819,7 +3819,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "tests"
+-version = "0.11.28"
++version = "0.11.32"
+ dependencies = [
+  "insta",
+  "lsp-server",
+@@ -3916,7 +3916,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "tinymist"
+-version = "0.11.28"
++version = "0.11.32"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -3956,7 +3956,7 @@ dependencies = [
+  "serde_json",
+  "serde_yaml",
+  "sync-lsp",
+- "tinymist-assets 0.11.28 (registry+https://github.com/rust-lang/crates.io-index)",
++ "tinymist-assets 0.11.32 (registry+https://github.com/rust-lang/crates.io-index)",
+  "tinymist-query",
+  "tinymist-render",
+  "tinymist-world",
+@@ -3982,7 +3982,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "tinymist-analysis"
+-version = "0.11.28"
++version = "0.11.32"
+ dependencies = [
+  "base64 0.22.1",
+  "comemo 0.4.0",
+@@ -3999,17 +3999,17 @@ dependencies = [
+ 
+ [[package]]
+ name = "tinymist-assets"
+-version = "0.11.28"
++version = "0.11.32"
+ 
+ [[package]]
+ name = "tinymist-assets"
+-version = "0.11.28"
++version = "0.11.32"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a08ac1383bf5177ca572a0f88fb2175373ebe591d0c1bde0b85d6e0fa25d2f6b"
++checksum = "ea141357280a85cdacb962dc64b07ae6fa4381df468f6aba1d3dd93483afdc38"
+ 
+ [[package]]
+ name = "tinymist-query"
+-version = "0.11.28"
++version = "0.11.32"
+ dependencies = [
+  "anyhow",
+  "base64 0.22.1",
+@@ -4060,7 +4060,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "tinymist-render"
+-version = "0.11.28"
++version = "0.11.32"
+ dependencies = [
+  "base64 0.22.1",
+  "log",
+@@ -4071,7 +4071,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "tinymist-world"
+-version = "0.11.28"
++version = "0.11.32"
+ dependencies = [
+  "anyhow",
+  "chrono",
+@@ -4086,7 +4086,7 @@ dependencies = [
+  "serde",
+  "serde_json",
+  "tar",
+- "tinymist-assets 0.11.28 (registry+https://github.com/rust-lang/crates.io-index)",
++ "tinymist-assets 0.11.32 (registry+https://github.com/rust-lang/crates.io-index)",
+  "typst-assets",
+ ]
+ 
+@@ -4348,7 +4348,7 @@ checksum = "42ff0bf0c66b8238c6f3b578df37d0b7848e55df8577b3f74f92a69acceeb825"
+ 
+ [[package]]
+ name = "typlite"
+-version = "0.11.28"
++version = "0.11.32"
+ dependencies = [
+  "base64 0.22.1",
+  "comemo 0.4.0",
+@@ -4492,7 +4492,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "typst-preview"
+-version = "0.11.28"
++version = "0.11.32"
+ dependencies = [
+  "clap",
+  "comemo 0.4.0",
+@@ -4505,7 +4505,7 @@ dependencies = [
+  "reflexo-vec2svg",
+  "serde",
+  "serde_json",
+- "tinymist-assets 0.11.28 (registry+https://github.com/rust-lang/crates.io-index)",
++ "tinymist-assets 0.11.32 (registry+https://github.com/rust-lang/crates.io-index)",
+  "tokio",
+  "typst",
+  "typst-assets",
+@@ -4533,7 +4533,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "typst-shim"
+-version = "0.11.28"
++version = "0.11.32"
+ dependencies = [
+  "cfg-if",
+  "typst",
+diff --git a/pkgs/by-name/ti/tinymist/package.nix b/pkgs/by-name/ti/tinymist/package.nix
+index 16d8ba5951c9..0de208f818bd 100644
+--- a/pkgs/by-name/ti/tinymist/package.nix
++++ b/pkgs/by-name/ti/tinymist/package.nix
+@@ -17,13 +17,13 @@ rustPlatform.buildRustPackage rec {
+   pname = "tinymist";
+   # Please update the corresponding vscode extension when updating
+   # this derivation.
+-  version = "0.11.28";
++  version = "0.11.32";
+ 
+   src = fetchFromGitHub {
+     owner = "Myriad-Dreamin";
+     repo = "tinymist";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-Wiuf53HlTMJeYJG815e9PgOtJBRxYRPllus7mmxdvM4=";
++    hash = "sha256-xXrE4LOzcR4TCoBD7jbS1Ba7kBLBPiF3GI0wjq5GXWA=";
+   };
+ 
+   cargoLock = {

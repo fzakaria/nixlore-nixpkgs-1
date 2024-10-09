@@ -1,8 +1,8 @@
 From: "ASHGOLDOFFICIAL" <ASHGOLDOFFICIAL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] firefox-gnome-theme: init at 131
-Date: Wed, 09 Oct 2024 22:25:27 +0000
-Message-ID: <314231.reopened.1728512727@nixpkgs.nixlore.dev>
+Date: Wed, 09 Oct 2024 22:27:47 +0000
+Message-ID: <314231.closed.1728512867@nixpkgs.nixlore.dev>
 In-Reply-To: <314231@nixpkgs.nixlore.dev>
 References: <314231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.

@@ -1,47 +1,48 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] crosvm: 127.0 -> 128.1
-Date: Wed, 09 Oct 2024 12:39:17 +0000
-Message-ID: <347474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] crosvm: 127.0 -> 128.1
+Date: Wed, 09 Oct 2024 12:39:18 +0000
+Message-ID: <347474.patch.ec1a8d57586e@nixpkgs.nixlore.dev>
+In-Reply-To: <347474@nixpkgs.nixlore.dev>
+References: <347474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347474/commits/ec1a8d57586ed91b9a9483f7dee2e854d5de2d7d
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cross-domain virtio-gpu seems to be broken on 129.  I'll work on a fix for that and then upgrade further, but in the meantime it's nice to have 128, which fixes interoperability with virtiofsd.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+cross-domain virtio-gpu seems to be broken on 129.  I'll work on a fix
+for that and then upgrade further, but in the meantime it's nice to
+have 128, which fixes interoperability with virtiofsd.
 ---
+ pkgs/applications/virtualization/crosvm/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347474
-base-commit: 9fd89c03fef50f5915dba2cfa82547f3b9fc643c
+diff --git a/pkgs/applications/virtualization/crosvm/default.nix b/pkgs/applications/virtualization/crosvm/default.nix
+index 96e457b40724..c36ed736176a 100644
+--- a/pkgs/applications/virtualization/crosvm/default.nix
++++ b/pkgs/applications/virtualization/crosvm/default.nix
+@@ -6,18 +6,18 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "crosvm";
+-  version = "127.0";
++  version = "128.1";
+ 
+   src = fetchgit {
+     url = "https://chromium.googlesource.com/chromiumos/platform/crosvm";
+-    rev = "8fdfed12c960850e9d5e809cfd2a40ce3bdd98d6";
+-    hash = "sha256-W0zLYM91xoq9vURgYs2noc9F9RtvoXztIIHMx0HVK5g=";
++    rev = "57702acf01cbd0e560e058dc97d22378d0c49ecc";
++    hash = "sha256-lQStmmTxMC9Iq6vJxJMFIUUtaixJNGuBfAvBo9KKrjU=";
+     fetchSubmodules = true;
+   };
+ 
+   separateDebugInfo = true;
+ 
+-  cargoHash = "sha256-nEJBRlwMqTahaIC9WdtoxGLVfc+U9sJ0ilzLhavcbD0=";
++  cargoHash = "sha256-qKCO9Rkk04HznExgYKJgpssZDjWfhsY2XOBifvtHFos=";
+ 
+   nativeBuildInputs = [
+     pkg-config protobuf python3 rustPlatform.bindgenHook wayland-scanner

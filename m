@@ -1,27 +1,27 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pynitrokey: 0.4.50 -> 0.6.0
-Date: Wed, 09 Oct 2024 00:43:19 +0000
-Message-ID: <346709.rc1792652378@nixpkgs.nixlore.dev>
-In-Reply-To: <346709.rc1790284221@nixpkgs.nixlore.dev>
-References: <346709@nixpkgs.nixlore.dev> <346709.rc1790284221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pulumi-hcloud: init at 1.20.4
+Date: Wed, 09 Oct 2024 00:56:03 +0000
+Message-ID: <346917.rc1792658419@nixpkgs.nixlore.dev>
+In-Reply-To: <346917.rc1790224181@nixpkgs.nixlore.dev>
+References: <346917@nixpkgs.nixlore.dev> <346917.rc1790224181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346709#discussion_r1792652378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346917#discussion_r1792658419
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pynitrokey/default.nix b/pkgs/development/python-modules/pynitrokey/default.nix
-> @@ -40,7 +40,7 @@ buildPythonPackage {
->  
->    src = fetchPypi {
->      inherit pname version;
-> -    hash = "sha256-BIBwIYxoUcK7E69REcu/qmrpNlyYwnA7Im3iRSsWlnA=";
-> +    hash = "sha256-pY6ATORZDPGRnkN6dse1s/DzQRpplDbPAGUHU4E7U9M=";
->    };
->  
->    propagatedBuildInputs = [
+> diff --git a/pkgs/development/python-modules/pulumi-hcloud/default.nix b/pkgs/development/python-modules/pulumi-hcloud/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [
+> +    parver
+> +    pulumi
+> +    semver
+> +  ];
+> +
+> +  doCheck = false;
 
-Thanks! 
-`build-system` and `dependencies` were introduced to separate python dependencies. So, could you leave installShellFiles in nativeBuildInputs?
+Thanks!

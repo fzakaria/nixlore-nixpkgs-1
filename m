@@ -1,15 +1,48 @@
-From: "mahtaran" <mahtaran@users.noreply.github.com>
+From: "zzywysm" <zzywysm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mkdocs-git-committers-plugin-2: init at 2.4.1
-Date: Tue, 08 Oct 2024 23:45:48 +0000
-Message-ID: <344615.c2401000631@nixpkgs.nixlore.dev>
-In-Reply-To: <344615@nixpkgs.nixlore.dev>
-References: <344615@nixpkgs.nixlore.dev>
+Subject: Re: github-desktop login is broken
+Date: Wed, 09 Oct 2024 02:02:24 +0000
+Message-ID: <344911.c2401124814@nixpkgs.nixlore.dev>
+In-Reply-To: <344911@nixpkgs.nixlore.dev>
+References: <344911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344615#issuecomment-2401000631
-X-GitHub-Login: mahtaran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344911#issuecomment-2401124814
+X-GitHub-Login: zzywysm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@natsukium thanks for the review! (and apologies for the rookie mistakes.) I believe I have addressed most (if not all) of your concerns, would you mind having another look?
+> I am also seeing this on arm64 NixOS.
+
+I managed to fix this on my plasma6 machine by adding the following to `configuration.nix`:
+
+```
+  xdg = {
+    autostart.enable = true;
+    portal = {
+      enable = true;
+      extraPortals = [
+        pkgs.xdg-desktop-portal
+        pkgs.xdg-desktop-portal-gtk
+        pkgs.xdg-desktop-portal-kde
+      ];
+    };
+  };
+
+  environment.systemPackages = with pkgs; [
+    ...
+    xdg-utils
+    xdg-desktop-portal
+    xdg-desktop-portal-gtk
+    xdg-desktop-portal-kde
+    ...
+  ];
+
+  environment.sessionVariables = {
+    XDG_SESSION_TYPE = "wayland";
+    XDG_CURRENT_DESKTOP = "KDE";
+    XDG_SESSION_DESKTOP = "KDE";
+    GTK_USE_PORTAL = "1";
+    NIXOS_XDG_OPEN_USE_PORTAL = "1";
+  };
+```

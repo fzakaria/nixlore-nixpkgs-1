@@ -1,15 +1,25 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handheld-daemon: 3.3.15 -> 3.4.1
-Date: Wed, 09 Oct 2024 07:56:30 +0000
-Message-ID: <344794.merged.1728460590@nixpkgs.nixlore.dev>
-In-Reply-To: <344794@nixpkgs.nixlore.dev>
-References: <344794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gmt: adoption by the geospatial team
+Date: Wed, 09 Oct 2024 10:20:25 +0000
+Message-ID: <344941.rc1793261460@nixpkgs.nixlore.dev>
+In-Reply-To: <344941.rc1789796763@nixpkgs.nixlore.dev>
+References: <344941@nixpkgs.nixlore.dev> <344941.rc1789796763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344794
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344941#discussion_r1793261460
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b516675bf9685e368c5e9a755092104259d9599a.
+> diff --git a/pkgs/applications/gis/gmt/default.nix b/pkgs/applications/gis/gmt/default.nix
+> @@ -106,7 +106,7 @@ in stdenv.mkDerivation (finalAttrs: {
+>      '';
+>      platforms = lib.platforms.unix;
+>      license = lib.licenses.lgpl3Plus;
+> -    maintainers = with lib.maintainers; [ tviti ];
+> +    maintainers = with lib.maintainers; teams.geospatial.members ++ [ tviti ];
+
+```nix
+maintainers = lib.teams.geospatial.members ++ (with lib.maintainers; [ tviti ]);
+```

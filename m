@@ -1,38 +1,38 @@
-From: "Michael Hoang" <enzime@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] macos-builder: readd Nix CLI for debugging
-Date: Wed, 09 Oct 2024 08:51:00 +0000
-Message-ID: <347446.patch.4a7f3b492018@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] ngtcp2-gnutls: 1.7.0 -> 1.8.0
+Date: Wed, 09 Oct 2024 08:51:01 +0000
+Message-ID: <347446.patch.c38dfecea81f@nixpkgs.nixlore.dev>
 In-Reply-To: <347446@nixpkgs.nixlore.dev>
 References: <347446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347446/commits/4a7f3b492018b7c58426692fe381e50941db951b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347446/commits/c38dfecea81fc14b7110399bff46e36c75f23ffd
 X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/268574#discussion_r1788966194
 ---
- nixos/modules/profiles/macos-builder.nix | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+ pkgs/development/libraries/ngtcp2/gnutls.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/profiles/macos-builder.nix b/nixos/modules/profiles/macos-builder.nix
-index b65c698d62a1..08b2fce40011 100644
---- a/nixos/modules/profiles/macos-builder.nix
-+++ b/nixos/modules/profiles/macos-builder.nix
-@@ -105,13 +105,7 @@ in
+diff --git a/pkgs/development/libraries/ngtcp2/gnutls.nix b/pkgs/development/libraries/ngtcp2/gnutls.nix
+index 31f69e82198f..74401482119c 100644
+--- a/pkgs/development/libraries/ngtcp2/gnutls.nix
++++ b/pkgs/development/libraries/ngtcp2/gnutls.nix
+@@ -6,13 +6,13 @@
  
-     # The linux builder is a lightweight VM for remote building; not evaluation.
-     nix.channel.enable = false;
--    # remote builder uses `nix-daemon` (ssh-ng:) or `nix-store --serve` (ssh:)
--    # --force: do not complain when missing
--    # TODO: install a store-only nix
--    #       https://github.com/NixOS/rfcs/blob/master/rfcs/0134-nix-store-layer.md#detailed-design
--    environment.extraSetup = ''
--      rm --force $out/bin/{nix-instantiate,nix-build,nix-shell,nix-prefetch*,nix}
--    '';
-+
-     # Deployment is by image.
-     # TODO system.switch.enable = false;?
-     system.disableInstallerTools = true;
+ stdenv.mkDerivation rec {
+   pname = "ngtcp2";
+-  version = "1.7.0";
++  version = "1.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ngtcp2";
+     repo = "ngtcp2";
+     rev = "v${version}";
+-    hash = "sha256-7DesCT8swwk9E1ckYrj3mGsdx37HrJxd+svKpJRrhoI=";
++    hash = "sha256-qBDpNyBxcW/OPnrbmL+NmKWIF69p1OoZFqlP6mwPi9U=";
+   };
+ 
+   outputs = [ "out" "dev" ];

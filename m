@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvrh: init at 0.1.8
-Date: Wed, 09 Oct 2024 20:48:31 +0000
-Message-ID: <347486.merged.1728506911@nixpkgs.nixlore.dev>
-In-Reply-To: <347486@nixpkgs.nixlore.dev>
-References: <347486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] {flexcpp, bisoncpp}: adopt and update
+Date: Wed, 09 Oct 2024 20:59:01 +0000
+Message-ID: <347109.c2403417952@nixpkgs.nixlore.dev>
+In-Reply-To: <347109@nixpkgs.nixlore.dev>
+References: <347109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347486
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347109#issuecomment-2403417952
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b66dd39f8fe850091fe30a0c4485e1c0d74690b.
+I will try to run the review first, then merge everything.
+
+P.S.: It worked! However I can't update it to newer versions for bobcat and icmake.

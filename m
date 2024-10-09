@@ -1,47 +1,254 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] osu-lazer{,-bin}: 2024.906.2 -> 2024.1009.1, refactor
-Date: Wed, 09 Oct 2024 09:27:20 +0000
-Message-ID: <347450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] osu-lazer{,-bin}: format
+Date: Wed, 09 Oct 2024 09:27:21 +0000
+Message-ID: <347450.patch.98b126acbb60@nixpkgs.nixlore.dev>
+In-Reply-To: <347450@nixpkgs.nixlore.dev>
+References: <347450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347450/commits/98b126acbb60a384007f2e8ef60236e341817fbd
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/ppy/osu/releases/tag/2024.1009.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/games/osu-lazer/bin.nix     | 129 ++++++++++++++++++-------------
+ pkgs/games/osu-lazer/default.nix |  58 +++++++-------
+ 2 files changed, 108 insertions(+), 79 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347450
-base-commit: dfdb8a004c9113b84b64498fc84ae455950bc516
+diff --git a/pkgs/games/osu-lazer/bin.nix b/pkgs/games/osu-lazer/bin.nix
+index 89ebe14cb41e..e86d9327865b 100644
+--- a/pkgs/games/osu-lazer/bin.nix
++++ b/pkgs/games/osu-lazer/bin.nix
+@@ -1,31 +1,34 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, fetchzip
+-, appimageTools
+-, makeWrapper
++{
++  lib,
++  stdenv,
++  fetchurl,
++  fetchzip,
++  appimageTools,
++  makeWrapper,
+ }:
+ 
+ let
+   pname = "osu-lazer-bin";
+   version = "2024.906.2";
+ 
+-  src = {
+-    aarch64-darwin = fetchzip {
+-      url = "https://github.com/ppy/osu/releases/download/${version}/osu.app.Apple.Silicon.zip";
+-      hash = "sha256-KyvC8gEqZvXMATxS2513X0WdlR7nF8tHS4R/TPFrHao=";
+-      stripRoot = false;
+-    };
+-    x86_64-darwin = fetchzip {
+-      url = "https://github.com/ppy/osu/releases/download/${version}/osu.app.Intel.zip";
+-      hash = "sha256-ToxDZHL59YPmybvB9tsiOnFEd+FJJE4mNMfaK6btYKo=";
+-      stripRoot = false;
+-    };
+-    x86_64-linux = fetchurl {
+-      url = "https://github.com/ppy/osu/releases/download/${version}/osu.AppImage";
+-      hash = "sha256-zQnR3KwlE1gTWH8f+GDRBsc7Whfn9XpT1D/NLg5TtrU=";
+-    };
+-  }.${stdenv.system} or (throw "${pname}-${version}: ${stdenv.system} is unsupported.");
++  src =
++    {
++      aarch64-darwin = fetchzip {
++        url = "https://github.com/ppy/osu/releases/download/${version}/osu.app.Apple.Silicon.zip";
++        hash = "sha256-KyvC8gEqZvXMATxS2513X0WdlR7nF8tHS4R/TPFrHao=";
++        stripRoot = false;
++      };
++      x86_64-darwin = fetchzip {
++        url = "https://github.com/ppy/osu/releases/download/${version}/osu.app.Intel.zip";
++        hash = "sha256-ToxDZHL59YPmybvB9tsiOnFEd+FJJE4mNMfaK6btYKo=";
++        stripRoot = false;
++      };
++      x86_64-linux = fetchurl {
++        url = "https://github.com/ppy/osu/releases/download/${version}/osu.AppImage";
++        hash = "sha256-zQnR3KwlE1gTWH8f+GDRBsc7Whfn9XpT1D/NLg5TtrU=";
++      };
++    }
++    .${stdenv.system} or (throw "${pname}-${version}: ${stdenv.system} is unsupported.");
+ 
+   meta = {
+     description = "Rhythm is just a *click* away (AppImage version for score submission and multiplayer, and binary distribution for Darwin systems)";
+@@ -36,42 +39,62 @@ let
+       unfreeRedistributable # osu-framework contains libbass.so in repository
+     ];
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    maintainers = with lib.maintainers; [ gepbird stepbrobd ];
++    maintainers = with lib.maintainers; [
++      gepbird
++      stepbrobd
++    ];
+     mainProgram = "osu!";
+-    platforms = [ "aarch64-darwin" "x86_64-darwin" "x86_64-linux" ];
++    platforms = [
++      "aarch64-darwin"
++      "x86_64-darwin"
++      "x86_64-linux"
++    ];
+   };
+ 
+   passthru.updateScript = ./update-bin.sh;
+ in
+-if stdenv.hostPlatform.isDarwin
+-then stdenv.mkDerivation {
+-  inherit pname version src meta passthru;
++if stdenv.hostPlatform.isDarwin then
++  stdenv.mkDerivation {
++    inherit
++      pname
++      version
++      src
++      meta
++      passthru
++      ;
+ 
+-  installPhase = ''
+-    runHook preInstall
+-    APP_DIR="$out/Applications"
+-    mkdir -p "$APP_DIR"
+-    cp -r . "$APP_DIR"
+-    runHook postInstall
+-  '';
+-}
+-else appimageTools.wrapType2 {
+-  inherit pname version src meta passthru;
++    installPhase = ''
++      runHook preInstall
++      APP_DIR="$out/Applications"
++      mkdir -p "$APP_DIR"
++      cp -r . "$APP_DIR"
++      runHook postInstall
++    '';
++  }
++else
++  appimageTools.wrapType2 {
++    inherit
++      pname
++      version
++      src
++      meta
++      passthru
++      ;
+ 
+-  extraPkgs = pkgs: with pkgs; [ icu ];
++    extraPkgs = pkgs: with pkgs; [ icu ];
+ 
+-  extraInstallCommands =
+-    let
+-      contents = appimageTools.extract { inherit pname version src; };
+-    in
+-    ''
+-      . ${makeWrapper}/nix-support/setup-hook
+-      mv -v $out/bin/${pname} $out/bin/osu!
+-      wrapProgram $out/bin/osu! \
+-        --set OSU_EXTERNAL_UPDATE_PROVIDER 1
+-      install -m 444 -D ${contents}/osu!.desktop -t $out/share/applications
+-      for i in 16 32 48 64 96 128 256 512 1024; do
+-        install -D ${contents}/osu!.png $out/share/icons/hicolor/''${i}x$i/apps/osu!.png
+-      done
+-    '';
+-}
++    extraInstallCommands =
++      let
++        contents = appimageTools.extract { inherit pname version src; };
++      in
++      ''
++        . ${makeWrapper}/nix-support/setup-hook
++        mv -v $out/bin/${pname} $out/bin/osu!
++        wrapProgram $out/bin/osu! \
++          --set OSU_EXTERNAL_UPDATE_PROVIDER 1
++        install -m 444 -D ${contents}/osu!.desktop -t $out/share/applications
++        for i in 16 32 48 64 96 128 256 512 1024; do
++          install -D ${contents}/osu!.png $out/share/icons/hicolor/''${i}x$i/apps/osu!.png
++        done
++      '';
++  }
+diff --git a/pkgs/games/osu-lazer/default.nix b/pkgs/games/osu-lazer/default.nix
+index d2826e295ed9..e240f4041abc 100644
+--- a/pkgs/games/osu-lazer/default.nix
++++ b/pkgs/games/osu-lazer/default.nix
+@@ -1,19 +1,20 @@
+-{ lib
+-, stdenvNoCC
+-, buildDotnetModule
+-, fetchFromGitHub
+-, dotnetCorePackages
+-, makeDesktopItem
+-, copyDesktopItems
+-, makeWrapper
+-, ffmpeg
+-, alsa-lib
+-, SDL2
+-, lttng-ust
+-, numactl
+-, libglvnd
+-, xorg
+-, udev
++{
++  lib,
++  stdenvNoCC,
++  buildDotnetModule,
++  fetchFromGitHub,
++  dotnetCorePackages,
++  makeDesktopItem,
++  copyDesktopItems,
++  makeWrapper,
++  ffmpeg,
++  alsa-lib,
++  SDL2,
++  lttng-ust,
++  numactl,
++  libglvnd,
++  xorg,
++  udev,
+ }:
+ 
+ buildDotnetModule rec {
+@@ -76,15 +77,17 @@ buildDotnetModule rec {
+     runHook postFixup
+   '';
+ 
+-  desktopItems = [(makeDesktopItem {
+-    desktopName = "osu!";
+-    name = "osu";
+-    exec = "osu!";
+-    icon = "osu!";
+-    comment = "Rhythm is just a *click* away (no score submission or multiplayer, see osu-lazer-bin)";
+-    type = "Application";
+-    categories = [ "Game" ];
+-  })];
++  desktopItems = [
++    (makeDesktopItem {
++      desktopName = "osu!";
++      name = "osu";
++      exec = "osu!";
++      icon = "osu!";
++      comment = "Rhythm is just a *click* away (no score submission or multiplayer, see osu-lazer-bin)";
++      type = "Application";
++      categories = [ "Game" ];
++    })
++  ];
+ 
+   passthru.updateScript = ./update.sh;
+ 
+@@ -96,7 +99,10 @@ buildDotnetModule rec {
+       cc-by-nc-40
+       unfreeRedistributable # osu-framework contains libbass.so in repository
+     ];
+-    maintainers = with maintainers; [ gepbird thiagokokada ];
++    maintainers = with maintainers; [
++      gepbird
++      thiagokokada
++    ];
+     platforms = [ "x86_64-linux" ];
+     mainProgram = "osu!";
+   };

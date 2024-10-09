@@ -1,17 +1,27 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "tobifroe" <tobifroe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP]: screen-pipe: 0.1.48 -> 0.1.93; switch remote.
-Date: Wed, 09 Oct 2024 06:19:43 +0000
-Message-ID: <345912.c2401409091@nixpkgs.nixlore.dev>
-In-Reply-To: <345912@nixpkgs.nixlore.dev>
-References: <345912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] klog-rs: init at 0.0.3
+Date: Wed, 09 Oct 2024 06:21:21 +0000
+Message-ID: <345863.rc1792907644@nixpkgs.nixlore.dev>
+In-Reply-To: <345863.rc1792341718@nixpkgs.nixlore.dev>
+References: <345863@nixpkgs.nixlore.dev> <345863.rc1792341718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345912#issuecomment-2401409091
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345863#discussion_r1792907644
+X-GitHub-Login: tobifroe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SomethingGeneric Please fix it first.
+> diff --git a/pkgs/by-name/kl/klog-rs/package.nix b/pkgs/by-name/kl/klog-rs/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  cargoHash = "sha256-mOFzlq5AEks9vwjk2FxTGLyw6RkI44kml2t8r1UsdOk=";
+> +  checkFlags = [
+> +    # this integration test depents on a running kubernetes cluster
+> +    "--skip=k8s::tests::test_get_pod_list"
+> +  ];
+> +
+> +  meta = {
+> +    description = "klog is a tool that allows you to tail logs of multiple Kubernetes pods simultaneously.";
 
-> @SomethingGeneric Leave hash as blank and build it. nix will tell you the right hash.
+Adapted the description, thank you!

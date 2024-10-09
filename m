@@ -1,17 +1,15 @@
 From: "blanky0230" <blanky0230@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] tuxedo-keyboard: fix compilation for kernel 6.10 and 6.11
-Date: Wed, 09 Oct 2024 02:38:01 +0000
-Message-ID: <336633.r2355838929@nixpkgs.nixlore.dev>
+Date: Wed, 09 Oct 2024 02:39:31 +0000
+Message-ID: <336633.c2401155841@nixpkgs.nixlore.dev>
 In-Reply-To: <336633@nixpkgs.nixlore.dev>
 References: <336633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336633#pullrequestreview-2355838929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336633#issuecomment-2401155841
 X-GitHub-Login: blanky0230
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: blanky0230 <blanky0230@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

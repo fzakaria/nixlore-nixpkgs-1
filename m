@@ -1,103 +1,47 @@
-From: "nartsisss" <nartsiss+git@proton.me>
+From: "kas2020-commits" <kas2020-commits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbeans: 22 -> 23
-Date: Wed, 09 Oct 2024 23:04:42 +0000
-Message-ID: <347614.patch.6f115a07ce3f@nixpkgs.nixlore.dev>
-In-Reply-To: <347614@nixpkgs.nixlore.dev>
-References: <347614@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.tensorstore: add aarch64-linux support
+Date: Wed, 09 Oct 2024 23:07:04 +0000
+Message-ID: <347615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347614/commits/6f115a07ce3ff2530dd1479310cdaae9a6edec79
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347615
+X-GitHub-Login: kas2020-commits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/netbeans/package.nix | 46 ++++++++++++++++++++++------
- 1 file changed, 36 insertions(+), 10 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ne/netbeans/package.nix b/pkgs/by-name/ne/netbeans/package.nix
-index cfd9e0ae7d46..f0a54453bbff 100644
---- a/pkgs/by-name/ne/netbeans/package.nix
-+++ b/pkgs/by-name/ne/netbeans/package.nix
-@@ -1,9 +1,19 @@
--{ lib, stdenv, fetchurl, makeWrapper, makeDesktopItem, which, unzip, libicns, imagemagick
--, jdk17, perl
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  makeWrapper,
-+  makeDesktopItem,
-+  which,
-+  unzip,
-+  libicns,
-+  imagemagick,
-+  jdk21,
-+  perl,
- }:
- 
- let
--  version = "22";
-+  version = "23";
-   desktopItem = makeDesktopItem {
-     name = "netbeans";
-     exec = "netbeans";
-@@ -19,7 +29,7 @@ stdenv.mkDerivation {
-   inherit version;
-   src = fetchurl {
-     url = "mirror://apache/netbeans/netbeans/${version}/netbeans-${version}-bin.zip";
--    hash = "sha256-uuzC2iiTSn3czWod3aBbNh8mVM5bCvmjKUl0ptNdm3M=";
-+    hash = "sha256-UNTW0K8JlkxOKz9oO3HUBPZ4yZY7uWBkFZd2uenXtZA=";
-   };
- 
-   buildCommand = ''
-@@ -34,9 +44,14 @@ stdenv.mkDerivation {
-     mkdir -pv $out/bin
-     cp -a netbeans $out
-     makeWrapper $out/netbeans/bin/netbeans $out/bin/netbeans \
--      --prefix PATH : ${lib.makeBinPath [ jdk17 which ]} \
--      --prefix JAVA_HOME : ${jdk17.home} \
--      --add-flags "--jdkhome ${jdk17.home} \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          jdk21
-+          which
-+        ]
-+      } \
-+      --prefix JAVA_HOME : ${jdk21.home} \
-+      --add-flags "--jdkhome ${jdk21.home} \
-       -J-Dawt.useSystemAAFontSettings=on -J-Dswing.aatext=true"
- 
-     # Extract pngs from the Apple icon image and create
-@@ -57,8 +72,15 @@ stdenv.mkDerivation {
-     ln -s ${desktopItem}/share/applications/* $out/share/applications
-   '';
- 
--  nativeBuildInputs = [ makeWrapper unzip ];
--  buildInputs = [ perl libicns imagemagick ];
-+  nativeBuildInputs = [
-+    makeWrapper
-+    unzip
-+  ];
-+  buildInputs = [
-+    perl
-+    libicns
-+    imagemagick
-+  ];
- 
-   meta = {
-     description = "Integrated development environment for Java, C, C++ and PHP";
-@@ -68,7 +90,11 @@ stdenv.mkDerivation {
-       binaryBytecode
-       binaryNativeCode
-     ];
--    maintainers = with lib.maintainers; [ sander rszibele kashw2 ];
-+    maintainers = with lib.maintainers; [
-+      sander
-+      rszibele
-+      kashw2
-+    ];
-     platforms = lib.platforms.unix;
-     mainProgram = "netbeans";
-   };
+Tensorstore already ships precompiled whl artifacts for aarch64-linux to pypi. This PR adds the mappings to support fetching these whls.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347615
+base-commit: 6a57be871679f80a5cc3f1c0daa8c4c4713ecc88

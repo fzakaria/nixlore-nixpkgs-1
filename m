@@ -1,15 +1,29 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libblake3: init at 1.5.4
-Date: Wed, 09 Oct 2024 19:02:43 +0000
-Message-ID: <347282.merged.1728500563@nixpkgs.nixlore.dev>
-In-Reply-To: <347282@nixpkgs.nixlore.dev>
-References: <347282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vtsls: init at 0.2.6
+Date: Wed, 09 Oct 2024 19:03:48 +0000
+Message-ID: <347284.rc1794067824@nixpkgs.nixlore.dev>
+In-Reply-To: <347284.patch.3ff18d4c4bb9@nixpkgs.nixlore.dev>
+References: <347284@nixpkgs.nixlore.dev> <347284.patch.3ff18d4c4bb9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347284#discussion_r1794067824
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b5cc5a3ebeb904d2414146a4a7cdcca8afafb58.
+> diff --git a/pkgs/by-name/vt/vtsls/package.nix b/pkgs/by-name/vt/vtsls/package.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +  lib,
+> +  fetchFromGitHub,
+> +  nodejs_20,
+> +  git,
+> +  pnpm_8,
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: rec {
+
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```

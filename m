@@ -1,43 +1,20 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.reflex: 0.6.2 -> 0.6.2.post1
-Date: Wed, 09 Oct 2024 18:23:43 +0000
-Message-ID: <347564.patch.e91dc734d5ed@nixpkgs.nixlore.dev>
-In-Reply-To: <347564@nixpkgs.nixlore.dev>
-References: <347564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ldeep: 1.0.69 -> 1.0.70
+Date: Wed, 09 Oct 2024 18:30:01 +0000
+Message-ID: <347563.c2403006806@nixpkgs.nixlore.dev>
+In-Reply-To: <347563@nixpkgs.nixlore.dev>
+References: <347563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347564/commits/e91dc734d5edf9fab45f3e15c95efaa031aa7889
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347563#issuecomment-2403006806
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/reflex-dev/reflex/compare/refs/tags/v0.6.2...v0.6.2.post1
+Result of `nixpkgs-review pr 347563` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/reflex-dev/reflex/releases/tag/v0.6.2.post1
----
- pkgs/development/python-modules/reflex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  2 packages built:
 
-diff --git a/pkgs/development/python-modules/reflex/default.nix b/pkgs/development/python-modules/reflex/default.nix
-index 1fba1e49f967..a0b7767fd1bb 100644
---- a/pkgs/development/python-modules/reflex/default.nix
-+++ b/pkgs/development/python-modules/reflex/default.nix
-@@ -47,7 +47,7 @@
- 
- buildPythonPackage rec {
-   pname = "reflex";
--  version = "0.6.2";
-+  version = "0.6.2.post1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -56,7 +56,7 @@ buildPythonPackage rec {
-     owner = "reflex-dev";
-     repo = "reflex";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-d/1Pb8jI97pvaKnWwauuyFCMt/35G/30BlAn7nyj61U=";
-+    hash = "sha256-JW1hebcoBMMEirJkJ5Cquh23p9Gv3RU5AxPbXUcwPK4=";
-   };
- 
-   pythonRelaxDeps = [
+- ldeep
+- ldeep.dist

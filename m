@@ -1,20 +1,22 @@
-From: "Vinetos" <Vinetos@users.noreply.github.com>
+From: "samueltardieu" <samueltardieu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zen-browser: init at 1.0.1-a.22
-Date: Wed, 09 Oct 2024 07:14:19 +0000
-Message-ID: <347222.c2401520894@nixpkgs.nixlore.dev>
-In-Reply-To: <347222@nixpkgs.nixlore.dev>
-References: <347222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.imgtool: remove
+Date: Wed, 09 Oct 2024 07:15:06 +0000
+Message-ID: <347346.rc1792991588@nixpkgs.nixlore.dev>
+In-Reply-To: <347346.rc1792644339@nixpkgs.nixlore.dev>
+References: <347346@nixpkgs.nixlore.dev> <347346.rc1792644339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#issuecomment-2401520894
-X-GitHub-Login: Vinetos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347346#discussion_r1792991588
+X-GitHub-Login: samueltardieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey !
-I'm currently building the package on ~5 y/o laptop
-I'll use the browser during this day looking for any bugs
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -728,6 +728,7 @@ mapAliases {
+>    imagemagick7Big = imagemagickBig; # Added 2021-02-22
+>    imagemagick7 = imagemagick; # Added 2021-02-22
+>    imagemagick7_light = imagemagick_light; # Added 2021-02-22
+> +  imgtool = mcuboot-imgtool; # Added 2024-10-08
 
-Could I be added as a maintainer too ?
-I would like to contribute to package and maintain this browser :D
+Done.

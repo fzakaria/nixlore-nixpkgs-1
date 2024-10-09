@@ -1,23 +1,26 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.05] cudnn: Fix referring to deprecated alias
-Date: Wed, 09 Oct 2024 09:45:51 +0000
-Message-ID: <335400.rc1793212600@nixpkgs.nixlore.dev>
-In-Reply-To: <335400.rc1725257984@nixpkgs.nixlore.dev>
-References: <335400@nixpkgs.nixlore.dev> <335400.rc1725257984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monitoring-plugins: 2.3.5 -> 2.4.0
+Date: Wed, 09 Oct 2024 14:21:45 +0000
+Message-ID: <335353.rc1793623392@nixpkgs.nixlore.dev>
+In-Reply-To: <335353.patch.d17488699f04@nixpkgs.nixlore.dev>
+References: <335353@nixpkgs.nixlore.dev> <335353.patch.d17488699f04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335400#discussion_r1793212600
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335353#discussion_r1793623392
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/generic-builders/multiplex.nix b/pkgs/development/cuda-modules/generic-builders/multiplex.nix
-> @@ -127,6 +127,8 @@ let
->              inherit pname;
->              redistName = pname;
->              inherit (shims) redistribRelease featureRelease;
-> +            # get `autoAddDriverRunpath` from pkgs instead of cudaPackages' alias to avoid warning
-> +            inherit (final.callPackage ({ pkgs }: pkgs) { }) autoAddDriverRunpath;
+> diff --git a/pkgs/servers/monitoring/plugins/default.nix b/pkgs/servers/monitoring/plugins/default.nix
+> @@ -76,9 +60,6 @@ stdenv.mkDerivation rec {
+>    # --with-ping-command needs to be done here instead of in
+>    # configureFlags due to the spaces in the argument
+>    postPatch = ''
+> -    substituteInPlace po/Makefile.in.in \
+> -      --replace /bin/sh ${runtimeShell}
+> -
+>      sed -i configure.ac \
+>        -e 's|^DEFAULT_PATH=.*|DEFAULT_PATH=\"${binPath}\"|'
 
-sorry for blacking out, yes it's alright
+the configureFlagsArray can be merged into configureFlags

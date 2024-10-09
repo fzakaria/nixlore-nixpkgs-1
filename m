@@ -1,48 +1,71 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alsa-ucm-conf: 1.2.11 -> 1.2.12
-Date: Wed, 09 Oct 2024 19:54:32 +0000
-Message-ID: <347585@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alsa-ucm-conf: 1.2.11 -> 1.2.12
+Date: Wed, 09 Oct 2024 19:54:33 +0000
+Message-ID: <347585.patch.a226c17c853f@nixpkgs.nixlore.dev>
+In-Reply-To: <347585@nixpkgs.nixlore.dev>
+References: <347585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347585/commits/a226c17c853f8b537a1bf67448749f37673896c6
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- change log (abbrieviated): <https://www.alsa-project.org/wiki/Changes_v1.2.11_v1.2.12#alsa-ucm-conf>
-- change log (detailed): <https://www.alsa-project.org/wiki/Detailed_changes_v1.2.11_v1.2.12#alsa-ucm-conf>
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/al/alsa-ucm-conf/package.nix | 30 +++++++++--------------
+ 1 file changed, 12 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347585
-base-commit: 9448060fd09bb16fdbd7f301c96ce379c4305352
+diff --git a/pkgs/by-name/al/alsa-ucm-conf/package.nix b/pkgs/by-name/al/alsa-ucm-conf/package.nix
+index 6224bafc6c54..462f9d3eea16 100644
+--- a/pkgs/by-name/al/alsa-ucm-conf/package.nix
++++ b/pkgs/by-name/al/alsa-ucm-conf/package.nix
+@@ -1,29 +1,19 @@
+-{ lib, stdenv, fetchurl, fetchpatch }:
++{
++  directoryListingUpdater,
++  fetchurl,
++  lib,
++  stdenv,
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "alsa-ucm-conf";
+-  version = "1.2.11";
++  version = "1.2.12";
+ 
+   src = fetchurl {
+     url = "mirror://alsa/lib/alsa-ucm-conf-${version}.tar.bz2";
+-    hash = "sha256-OHwBzzDioWdte49ysmgc8hmrynDdHsKp4zrdW/P+roE=";
++    hash = "sha256-Fo58BUm3v4mRCS+iv7kDYx33edxMQ+6PQnf8t3LYwDU=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      # TODO: Remove this patch in the next package upgrade
+-      name = "rt1318-fix-one.patch";
+-      url = "https://github.com/alsa-project/alsa-ucm-conf/commit/7e22b7c214d346bd156131f3e6c6a5900bbf116d.patch";
+-      hash = "sha256-5X0ANXTSRnC9jkvMLl7lA5TBV3d1nwWE57DP6TwliII=";
+-    })
+-    (fetchpatch {
+-      # TODO: Remove this patch in the next package upgrade
+-      name = "rt1318-fix-two.patch";
+-      url = "https://github.com/alsa-project/alsa-ucm-conf/commit/4e0fcc79b7d517a957e12f02ecae5f3c69fa94dc.patch";
+-      hash = "sha256-cuZPEEqb8+d1Ak2tA+LVEh6gtGt1X+LiAnfFYMIDCXY=";
+-    })
+-  ];
+-
+   dontBuild = true;
+ 
+   installPhase = ''
+@@ -35,6 +25,10 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
++  passthru.updateScript = directoryListingUpdater {
++    url = "https://www.alsa-project.org/files/pub/lib/";
++  };
++
+   meta = with lib; {
+     homepage = "https://www.alsa-project.org/";
+     description = "ALSA Use Case Manager configuration";

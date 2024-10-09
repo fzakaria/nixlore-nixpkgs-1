@@ -1,34 +1,37 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] icoutils: defining missing target conditions on Darwin
-Date: Wed, 09 Oct 2024 08:50:27 +0000
-Message-ID: <347446.patch.e86635b79307@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] libcaca: fix build on Darwin
+Date: Wed, 09 Oct 2024 08:50:28 +0000
+Message-ID: <347446.patch.b21d13c3aac3@nixpkgs.nixlore.dev>
 In-Reply-To: <347446@nixpkgs.nixlore.dev>
 References: <347446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347446/commits/e86635b793077f4972b21ddaa480e15151fc5555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347446/commits/b21d13c3aac37f138ebbf45c29f27b3a41061b3d
 X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+libcaca tries to access a private API that is no longer available. It
+worked before the SDK changes because no Darwin frameworks were
+available in the build environment, but there is now always an SDK
+available, causing it to try to build Cocoa code that no longer works.
 ---
- pkgs/tools/graphics/icoutils/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/by-name/li/libcaca/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/tools/graphics/icoutils/default.nix b/pkgs/tools/graphics/icoutils/default.nix
-index 8c50ffdce62e..1806699b1c23 100644
---- a/pkgs/tools/graphics/icoutils/default.nix
-+++ b/pkgs/tools/graphics/icoutils/default.nix
-@@ -21,9 +21,8 @@ stdenv.mkDerivation rec {
-   buildInputs = [ libpng perl ];
-   propagatedBuildInputs = [ perlPackages.LWP ];
+diff --git a/pkgs/by-name/li/libcaca/package.nix b/pkgs/by-name/li/libcaca/package.nix
+index bb0d57168766..78b81bf49169 100644
+--- a/pkgs/by-name/li/libcaca/package.nix
++++ b/pkgs/by-name/li/libcaca/package.nix
+@@ -39,6 +39,10 @@ stdenv.mkDerivation rec {
  
--  # Fixes a build failure on aarch64-darwin. Define for all Darwin targets for when x86_64-darwin
--  # upgrades to a newer SDK.
--  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-DTARGET_OS_IPHONE=0";
-+  # Fixes build failures on Darwin. These should be defined in `TargetConditional.h`, but it’s failing anyway.
-+  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-DTARGET_OS_IPHONE=0 -DTARGET_OS_EMBEDDED=0";
+   configureFlags = [
+     (if x11Support then "--enable-x11" else "--disable-x11")
++  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # Suppresses a build failure building Cocoa support due to accessing private ivar `_running`,
++    # which no longer available.
++    (lib.enableFeature false "cocoa")
+   ];
  
-   postPatch = ''
-     patchShebangs extresso/extresso
+   env.NIX_CFLAGS_COMPILE = lib.optionalString (!x11Support) "-DX_DISPLAY_MISSING";

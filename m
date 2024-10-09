@@ -1,32 +1,144 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] librewolf-bin: add CVE-2024-9680 as a known vulnerability
-Date: Wed, 09 Oct 2024 21:07:38 +0000
-Message-ID: <347601.patch.73223431f76e@nixpkgs.nixlore.dev>
-In-Reply-To: <347601@nixpkgs.nixlore.dev>
-References: <347601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.plotly: disable checks on darwin, unbreak
+Date: Wed, 09 Oct 2024 21:19:24 +0000
+Message-ID: <347567.c2403447954@nixpkgs.nixlore.dev>
+In-Reply-To: <347567@nixpkgs.nixlore.dev>
+References: <347567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347601/commits/73223431f76e311407b0e5ede9e8fceb11dc5e50
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347567#issuecomment-2403447954
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- pkgs/by-name/li/librewolf-bin/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Result of `nixpkgs-review pr 347567` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/li/librewolf-bin/package.nix b/pkgs/by-name/li/librewolf-bin/package.nix
-index 80c0875fa69c..221d8092ec6b 100644
---- a/pkgs/by-name/li/librewolf-bin/package.nix
-+++ b/pkgs/by-name/li/librewolf-bin/package.nix
-@@ -31,5 +31,8 @@ appimageTools.wrapType2 {
-     platforms = [ "x86_64-linux" ];
-     mainProgram = "librewolf";
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    knownVulnerabilities = [
-+      "CVE-2024-9680"
-+    ];
-   };
- }
+  28 packages marked as broken and skipped:
+
+- python311Packages.orange3
+- python311Packages.orange3.dist
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+- python311Packages.pymatgen
+- python311Packages.pymatgen.dist
+- python311Packages.skytemple-dtef
+- python311Packages.skytemple-dtef.dist
+- python311Packages.skytemple-files
+- python311Packages.skytemple-files.dist
+- python311Packages.sumo
+- python311Packages.sumo.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- python312Packages.orange3
+- python312Packages.orange3.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.pymatgen
+- python312Packages.pymatgen.dist
+- python312Packages.skytemple-dtef
+- python312Packages.skytemple-dtef.dist
+- python312Packages.skytemple-files
+- python312Packages.skytemple-files.dist
+- python312Packages.sumo
+- python312Packages.sumo.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+
+  21 packages failed to build:
+
+- hp2p
+- python311Packages.compressai
+- python311Packages.compressai.dist
+- python311Packages.dash
+- python311Packages.dash-bootstrap-components
+- python311Packages.dash-bootstrap-components.dist
+- python311Packages.dash.dist
+- python311Packages.niaarm
+- python311Packages.niaarm.dist
+- python311Packages.reflex
+- python311Packages.reflex.dist
+- python311Packages.synergy
+- python311Packages.synergy.dist
+- python312Packages.compressai
+- python312Packages.compressai.dist
+- python312Packages.niaarm
+- python312Packages.niaarm.dist
+- python312Packages.reflex
+- python312Packages.reflex.dist
+- python312Packages.synergy
+- python312Packages.synergy.dist
+
+  71 packages built:
+
+- apkleaks
+- apkleaks.dist
+- checkov
+- checkov.dist
+- cve-bin-tool
+- cve-bin-tool.dist
+- das
+- das.dist
+- deeptools
+- deeptools.dist
+- jadx
+- python311Packages.ax-platform
+- python311Packages.ax-platform.dist
+- python311Packages.catboost
+- python311Packages.catboost.dist
+- python311Packages.chart-studio
+- python311Packages.chart-studio.dist
+- python311Packages.cufflinks
+- python311Packages.cufflinks.dist
+- python311Packages.experiment-utilities
+- python311Packages.experiment-utilities.dist
+- python311Packages.explorerscript
+- python311Packages.explorerscript.dist
+- python311Packages.igraph
+- python311Packages.igraph.dist
+- python311Packages.kmapper
+- python311Packages.kmapper.dist
+- python311Packages.leidenalg
+- python311Packages.leidenalg.dist
+- python311Packages.optuna
+- python311Packages.optuna.dist
+- python311Packages.plotly
+- python311Packages.plotly.dist
+- python311Packages.pyannote-pipeline
+- python311Packages.pyannote-pipeline.dist
+- python311Packages.scikit-tda
+- python311Packages.scikit-tda.dist
+- python312Packages.ax-platform
+- python312Packages.ax-platform.dist
+- python312Packages.catboost
+- python312Packages.catboost.dist
+- python312Packages.chart-studio
+- python312Packages.chart-studio.dist
+- python312Packages.cufflinks
+- python312Packages.cufflinks.dist
+- python312Packages.dash
+- python312Packages.dash-bootstrap-components
+- python312Packages.dash-bootstrap-components.dist
+- python312Packages.dash.dist
+- python312Packages.experiment-utilities
+- python312Packages.experiment-utilities.dist
+- python312Packages.explorerscript
+- python312Packages.explorerscript.dist
+- python312Packages.igraph
+- python312Packages.igraph.dist
+- python312Packages.kmapper
+- python312Packages.kmapper.dist
+- python312Packages.leidenalg
+- python312Packages.leidenalg.dist
+- python312Packages.optuna
+- python312Packages.optuna.dist
+- python312Packages.plotly
+- python312Packages.plotly.dist
+- python312Packages.pyannote-pipeline
+- python312Packages.pyannote-pipeline.dist
+- python312Packages.scikit-tda
+- python312Packages.scikit-tda.dist
+- quark-engine
+- quark-engine.dist
+- theharvester
+- theharvester.dist

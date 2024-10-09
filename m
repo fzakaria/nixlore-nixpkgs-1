@@ -1,27 +1,21 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faiss: 1.8.0->1.9.0
-Date: Wed, 09 Oct 2024 19:33:53 +0000
-Message-ID: <341418.rc1794126742@nixpkgs.nixlore.dev>
-In-Reply-To: <341418.rc1794125209@nixpkgs.nixlore.dev>
-References: <341418@nixpkgs.nixlore.dev> <341418.rc1794125209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] upower: Upgrade to 1.90.6 and extend CriticalPowerActions
+Date: Wed, 09 Oct 2024 19:35:00 +0000
+Message-ID: <341086.r2358139230@nixpkgs.nixlore.dev>
+In-Reply-To: <341086@nixpkgs.nixlore.dev>
+References: <341086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341418#discussion_r1794126742
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341086#pullrequestreview-2358139230
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/faiss/default.nix b/pkgs/development/libraries/science/math/faiss/default.nix
-> @@ -114,32 +94,10 @@ stdenv.mkDerivation {
-> [...]
-> -      cp faiss/python/dist/*.whl "$dist/"
-> -    '';
-> -
-> -  passthru = {
-> -    inherit cudaSupport cudaPackages pythonSupport;
-> -
-> -    tests = {
-> -      runDemos =
+Approved.
 
-Agreed. The demos don't seem to go through their CI, alas.
+Thank you for this change! I just had my laptop die on my for the upteenth time, and decided to finally set up upower.
+
+I don't have hibernation support enabled on my machine, so I want this `Sleep` functionality!
+
+Reviewed-by: jfly <jfly@users.noreply.github.com>

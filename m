@@ -1,253 +1,163 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] clerk: migrate to by-name
-Date: Wed, 09 Oct 2024 02:08:17 +0000
-Message-ID: <347387.patch.bcd149f7a57a@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] nixos/triggerhappy: update and format
+Date: Wed, 09 Oct 2024 02:08:18 +0000
+Message-ID: <347387.patch.178ea7bbd538@nixpkgs.nixlore.dev>
 In-Reply-To: <347387@nixpkgs.nixlore.dev>
 References: <347387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347387/commits/bcd149f7a57a9871cd5b9762e8262f912ee0e700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347387/commits/178ea7bbd53839046cc3dffe400c7fd8cc1064fd
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+mpc-cli is now mpc
 ---
- pkgs/applications/audio/clerk/default.nix | 103 ----------------------
- pkgs/by-name/cl/clerk/package.nix         | 103 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |   2 -
- 3 files changed, 103 insertions(+), 105 deletions(-)
- delete mode 100644 pkgs/applications/audio/clerk/default.nix
- create mode 100644 pkgs/by-name/cl/clerk/package.nix
+ .../services/hardware/triggerhappy.nix        | 98 ++++++++++++-------
+ 1 file changed, 62 insertions(+), 36 deletions(-)
 
-diff --git a/pkgs/applications/audio/clerk/default.nix b/pkgs/applications/audio/clerk/default.nix
-deleted file mode 100644
-index 2470e4c5369c..000000000000
---- a/pkgs/applications/audio/clerk/default.nix
-+++ /dev/null
-@@ -1,103 +0,0 @@
--{
--  lib,
--  fetchFromGitHub,
--  fzf,
--  installShellFiles,
--  libnotify,
--  makeWrapper,
--  mpc,
--  perlPackages,
--  rofi,
--  stdenv,
--  tmux,
--  unstableGitUpdater,
--  util-linux,
--}:
--
--stdenv.mkDerivation {
--  pname = "clerk";
--  version = "4.0.5-unstable-2023-10-07";
--
--  src = fetchFromGitHub {
--    owner = "carnager";
--    repo = "clerk";
--    rev = "907138d8fc2b1709fb49d062d0b663a48eb210bd";
--    hash = "sha256-V2nDLq2ViC5Twve0EILBEYOdEavqgYB/TQq/T+ftfmk=";
--  };
--
--  nativeBuildInputs = [
--    installShellFiles
--    makeWrapper
--  ];
--
--  buildInputs = with perlPackages; [
--    perl
--    DataMessagePack
--    DataSectionSimple
--    ConfigSimple
--    TryTiny
--    IPCRun
--    HTTPDate
--    FileSlurper
--    ArrayUtils
--    NetMPD
--  ];
--
--  dontBuild = true;
--
--  strictDeps = true;
--
--  postPatch = ''
--    substituteInPlace clerk_rating_client.service \
--      --replace "/usr" "$out"
--  '';
--
--  installPhase = ''
--    runHook preInstall
--
--    mv clerk.pl clerk
--    installBin clerk clerk_rating_client
--    install -D clerk_rating_client.service $out/lib/systemd/user/clerk_rating_client.service
--
--    runHook postInstall
--  '';
--
--  postFixup =
--    let
--      binPath = lib.makeBinPath [
--        fzf
--        libnotify
--        mpc
--        rofi
--        tmux
--        util-linux
--      ];
--    in
--    ''
--      pushd $out/bin
--      for f in clerk clerk_rating_client; do
--        wrapProgram $f \
--          --prefix PATH : "${binPath}" \
--          --set PERL5LIB $PERL5LIB
--      done
--      popd
--    '';
--
--  passthru.updateScript = unstableGitUpdater {
--    url = "https://github.com/carnager/clerk.git";
--    hardcodeZeroVersion = true;
--  };
--
--  meta = {
--    homepage = "https://github.com/carnager/clerk";
--    description = "MPD client based on rofi/fzf";
--    license = lib.licenses.mit;
--    mainProgram = "clerk";
--    maintainers = with lib.maintainers; [
--      anderspapitto
--      rewine
--      AndersonTorres
--    ];
--    platforms = lib.platforms.linux;
--  };
--}
-diff --git a/pkgs/by-name/cl/clerk/package.nix b/pkgs/by-name/cl/clerk/package.nix
-new file mode 100644
-index 000000000000..2470e4c5369c
---- /dev/null
-+++ b/pkgs/by-name/cl/clerk/package.nix
-@@ -0,0 +1,103 @@
+diff --git a/nixos/modules/services/hardware/triggerhappy.nix b/nixos/modules/services/hardware/triggerhappy.nix
+index d2137971b3a7..a9bcf250cf69 100644
+--- a/nixos/modules/services/hardware/triggerhappy.nix
++++ b/nixos/modules/services/hardware/triggerhappy.nix
+@@ -1,4 +1,9 @@
+-{ config, lib, pkgs, ... }:
 +{
++  config,
 +  lib,
-+  fetchFromGitHub,
-+  fzf,
-+  installShellFiles,
-+  libnotify,
-+  makeWrapper,
-+  mpc,
-+  perlPackages,
-+  rofi,
-+  stdenv,
-+  tmux,
-+  unstableGitUpdater,
-+  util-linux,
++  pkgs,
++  ...
 +}:
-+
-+stdenv.mkDerivation {
-+  pname = "clerk";
-+  version = "4.0.5-unstable-2023-10-07";
-+
-+  src = fetchFromGitHub {
-+    owner = "carnager";
-+    repo = "clerk";
-+    rev = "907138d8fc2b1709fb49d062d0b663a48eb210bd";
-+    hash = "sha256-V2nDLq2ViC5Twve0EILBEYOdEavqgYB/TQq/T+ftfmk=";
-+  };
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+    makeWrapper
-+  ];
-+
-+  buildInputs = with perlPackages; [
-+    perl
-+    DataMessagePack
-+    DataSectionSimple
-+    ConfigSimple
-+    TryTiny
-+    IPCRun
-+    HTTPDate
-+    FileSlurper
-+    ArrayUtils
-+    NetMPD
-+  ];
-+
-+  dontBuild = true;
-+
-+  strictDeps = true;
-+
-+  postPatch = ''
-+    substituteInPlace clerk_rating_client.service \
-+      --replace "/usr" "$out"
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mv clerk.pl clerk
-+    installBin clerk clerk_rating_client
-+    install -D clerk_rating_client.service $out/lib/systemd/user/clerk_rating_client.service
-+
-+    runHook postInstall
-+  '';
-+
-+  postFixup =
-+    let
-+      binPath = lib.makeBinPath [
-+        fzf
-+        libnotify
-+        mpc
-+        rofi
-+        tmux
-+        util-linux
-+      ];
-+    in
-+    ''
-+      pushd $out/bin
-+      for f in clerk clerk_rating_client; do
-+        wrapProgram $f \
-+          --prefix PATH : "${binPath}" \
-+          --set PERL5LIB $PERL5LIB
-+      done
-+      popd
-+    '';
-+
-+  passthru.updateScript = unstableGitUpdater {
-+    url = "https://github.com/carnager/clerk.git";
-+    hardcodeZeroVersion = true;
-+  };
-+
-+  meta = {
-+    homepage = "https://github.com/carnager/clerk";
-+    description = "MPD client based on rofi/fzf";
-+    license = lib.licenses.mit;
-+    mainProgram = "clerk";
-+    maintainers = with lib.maintainers; [
-+      anderspapitto
-+      rewine
-+      AndersonTorres
-+    ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f3f80d4f01ff..d3cc8a4ac564 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30934,8 +30934,6 @@ with pkgs;
+ let
  
-   mpc-cli = mpc; # green-alias added 2024-10-14
+   cfg = config.services.triggerhappy;
+@@ -6,35 +11,53 @@ let
+   socket = "/run/thd.socket";
  
--  clerk = callPackage ../applications/audio/clerk { };
+   configFile = pkgs.writeText "triggerhappy.conf" ''
+-    ${lib.concatMapStringsSep "\n"
+-      ({ keys, event, cmd, ... }:
+-        ''${lib.concatMapStringsSep "+" (x: "KEY_" + x) keys} ${toString { press = 1; hold = 2; release = 0; }.${event}} ${cmd}''
+-      )
+-      cfg.bindings}
++    ${lib.concatMapStringsSep "\n" (
++      {
++        keys,
++        event,
++        cmd,
++        ...
++      }:
++      ''${lib.concatMapStringsSep "+" (x: "KEY_" + x) keys} ${
++        toString
++          {
++            press = 1;
++            hold = 2;
++            release = 0;
++          }
++          .${event}
++      } ${cmd}''
++    ) cfg.bindings}
+     ${cfg.extraConfig}
+   '';
+ 
+-  bindingCfg = { ... }: {
+-    options = {
 -
-   nbstripout = callPackage ../applications/version-management/nbstripout { };
+-      keys = lib.mkOption {
+-        type = lib.types.listOf lib.types.str;
+-        description = "List of keys to match.  Key names as defined in linux/input-event-codes.h";
+-      };
+-
+-      event = lib.mkOption {
+-        type = lib.types.enum ["press" "hold" "release"];
+-        default = "press";
+-        description = "Event to match.";
+-      };
++  bindingCfg =
++    { ... }:
++    {
++      options = {
++
++        keys = lib.mkOption {
++          type = lib.types.listOf lib.types.str;
++          description = "List of keys to match.  Key names as defined in linux/input-event-codes.h";
++        };
++
++        event = lib.mkOption {
++          type = lib.types.enum [
++            "press"
++            "hold"
++            "release"
++          ];
++          default = "press";
++          description = "Event to match.";
++        };
++
++        cmd = lib.mkOption {
++          type = lib.types.str;
++          description = "What to run.";
++        };
  
-   ncmpc = callPackage ../applications/audio/ncmpc { };
+-      cmd = lib.mkOption {
+-        type = lib.types.str;
+-        description = "What to run.";
+       };
+-
+     };
+-  };
+ 
+ in
+ 
+@@ -65,9 +88,9 @@ in
+ 
+       bindings = lib.mkOption {
+         type = lib.types.listOf (lib.types.submodule bindingCfg);
+-        default = [];
++        default = [ ];
+         example = lib.literalExpression ''
+-          [ { keys = ["PLAYPAUSE"];  cmd = "''${pkgs.mpc-cli}/bin/mpc -q toggle"; } ]
++          [ { keys = ["PLAYPAUSE"];  cmd = "''${lib.getExe pkgs.mpc} -q toggle"; } ]
+         '';
+         description = ''
+           Key bindings for {command}`triggerhappy`.
+@@ -86,7 +109,6 @@ in
+ 
+   };
+ 
+-
+   ###### implementation
+ 
+   config = lib.mkIf cfg.enable {
+@@ -101,18 +123,22 @@ in
+       wantedBy = [ "multi-user.target" ];
+       description = "Global hotkey daemon";
+       serviceConfig = {
+-        ExecStart = "${pkgs.triggerhappy}/bin/thd ${lib.optionalString (cfg.user != "root") "--user ${cfg.user}"} --socket ${socket} --triggers ${configFile} --deviceglob /dev/input/event*";
++        ExecStart = "${pkgs.triggerhappy}/bin/thd ${
++          lib.optionalString (cfg.user != "root") "--user ${cfg.user}"
++        } --socket ${socket} --triggers ${configFile} --deviceglob /dev/input/event*";
+       };
+     };
+ 
+-    services.udev.packages = lib.singleton (pkgs.writeTextFile {
+-      name = "triggerhappy-udev-rules";
+-      destination = "/etc/udev/rules.d/61-triggerhappy.rules";
+-      text = ''
+-        ACTION=="add", SUBSYSTEM=="input", KERNEL=="event[0-9]*", ATTRS{name}!="triggerhappy", \
+-          RUN+="${pkgs.triggerhappy}/bin/th-cmd --socket ${socket} --passfd --udev"
+-      '';
+-    });
++    services.udev.packages = lib.singleton (
++      pkgs.writeTextFile {
++        name = "triggerhappy-udev-rules";
++        destination = "/etc/udev/rules.d/61-triggerhappy.rules";
++        text = ''
++          ACTION=="add", SUBSYSTEM=="input", KERNEL=="event[0-9]*", ATTRS{name}!="triggerhappy", \
++            RUN+="${pkgs.triggerhappy}/bin/th-cmd --socket ${socket} --passfd --udev"
++        '';
++      }
++    );
+ 
+   };
+ 

@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mikutut" <Mikutut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.grpcio-testing: 1.65.4 -> 1.66.2
-Date: Wed, 09 Oct 2024 08:22:43 +0000
-Message-ID: <346855.merged.1728462163@nixpkgs.nixlore.dev>
-In-Reply-To: <346855@nixpkgs.nixlore.dev>
-References: <346855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] azure-cli-extensions.azure-iot: init at 0.25.0
+Date: Wed, 09 Oct 2024 08:29:16 +0000
+Message-ID: <346752.rc1793097942@nixpkgs.nixlore.dev>
+In-Reply-To: <346752.rc1789974840@nixpkgs.nixlore.dev>
+References: <346752@nixpkgs.nixlore.dev> <346752.rc1789974840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346855
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346752#discussion_r1793097942
+X-GitHub-Login: Mikutut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2ee1ea70e4537befbc4255043ac7bdd988d3306.
+> diff --git a/pkgs/development/python-modules/azure-iot-device/default.nix b/pkgs/development/python-modules/azure-iot-device/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +    requests
+> +    requests-unixsocket2
+> +    janus
+> +    pysocks
+> +    typing-extensions
+> +  ];
+> +
+> +  doCheck = false;
+
+Fixed

@@ -1,15 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] lomiri.*: Updates
-Date: Wed, 09 Oct 2024 19:12:20 +0000
-Message-ID: <341377.c2403218900@nixpkgs.nixlore.dev>
-In-Reply-To: <341377@nixpkgs.nixlore.dev>
-References: <341377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] upower: Upgrade to 1.90.6 and extend CriticalPowerActions
+Date: Wed, 09 Oct 2024 19:27:18 +0000
+Message-ID: <341086.rc1794119948@nixpkgs.nixlore.dev>
+In-Reply-To: <341086.patch.e81102472a7e@nixpkgs.nixlore.dev>
+References: <341086@nixpkgs.nixlore.dev> <341086.patch.e81102472a7e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341377#issuecomment-2403218900
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341086#discussion_r1794119948
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test lomiri
+> diff --git a/nixos/modules/services/hardware/upower.nix b/nixos/modules/services/hardware/upower.nix
+> @@ -179,24 +179,59 @@ in
+> [...]
+> -
+>    ###### implementation
+>  
+>    config = lib.mkIf cfg.enable {
+> +    assertions = [
+> +      {
+> +        assertion =
+> +          with builtins;
+
+nit, feel free to ignore: what is `builtins` used for here? Is it just `elem`? I think this would be nicer as just a `inherit (builtins) elem;` in the let block instead.

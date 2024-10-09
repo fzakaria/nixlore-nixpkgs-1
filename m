@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313: 3.13.0.rc3 -> 3.13.0
-Date: Wed, 09 Oct 2024 19:34:20 +0000
-Message-ID: <347215.c2403285399@nixpkgs.nixlore.dev>
-In-Reply-To: <347215@nixpkgs.nixlore.dev>
-References: <347215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/67] git: 2.46.0 -> 2.47.0
+Date: Wed, 09 Oct 2024 20:43:55 +0000
+Message-ID: <347274.r2358273393@nixpkgs.nixlore.dev>
+In-Reply-To: <347274@nixpkgs.nixlore.dev>
+References: <347274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347215#issuecomment-2403285399
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347274#pullrequestreview-2358273393
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #347580
+Changes requested.
+
+@KSJ2000, please remove all commits from this PR that are unrelated to the `git` upgrade.
+
+I suggest also reverting the `nixfmt` changes. A tree-wide reformat is coming, and there's no need to do a formatting change on a minor version bump.

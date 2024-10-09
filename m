@@ -1,13 +1,13 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] qubes-vmm-xen: init at 4.19.0-5, qubes-seabios: init at 4.0.2
-Date: Wed, 09 Oct 2024 09:57:39 +0000
-Message-ID: <341429.rc1793229719@nixpkgs.nixlore.dev>
+Date: Wed, 09 Oct 2024 10:17:33 +0000
+Message-ID: <341429.rc1793257649@nixpkgs.nixlore.dev>
 In-Reply-To: <341429.rc1792265234@nixpkgs.nixlore.dev>
 References: <341429@nixpkgs.nixlore.dev> <341429.rc1792265234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341429#discussion_r1793229719
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341429#discussion_r1793257649
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      inherit version;
 > +      src = seabios.src;
 
-`nixd` tells me there's an error with that `cp` line if I remove the Qubes `src`, while no error occurs if I remove the `seabios.src` `src`. This leads me to believe the latter is unused.
+`src = seabios.src` is an argument of mkDerivation, which will fill $src env var for unpackPhase & others, nixd has no idea if this enviroment variable is used or not, so it can't report an error.
 
-Either that, or we've discovered a bug in `nixd`!
+If you remove `src = seabios.src`, then you will get package build failure.

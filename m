@@ -1,34 +1,21 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "chermnyx" <chermnyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.urwid: fix build on Darwin
-Date: Wed, 09 Oct 2024 08:38:50 +0000
-Message-ID: <347443.patch.f01b0b546874@nixpkgs.nixlore.dev>
-In-Reply-To: <347443@nixpkgs.nixlore.dev>
-References: <347443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uhk-agent: 4.1.0 -> 4.2.0
+Date: Wed, 09 Oct 2024 08:43:45 +0000
+Message-ID: <347433.c2401711641@nixpkgs.nixlore.dev>
+In-Reply-To: <347433@nixpkgs.nixlore.dev>
+References: <347433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347443/commits/f01b0b546874dc34f1f0c98bbf595134946d9efa
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347433#issuecomment-2401711641
+X-GitHub-Login: chermnyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/urwid/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+nix-shell -p nixpkgs-review --run "nixpkgs-review rev --print-result HEAD"
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/urwid/default.nix b/pkgs/development/python-modules/urwid/default.nix
-index f11af5836ca8..49402d76d745 100644
---- a/pkgs/development/python-modules/urwid/default.nix
-+++ b/pkgs/development/python-modules/urwid/default.nix
-@@ -68,6 +68,11 @@ buildPythonPackage rec {
- 
-   pytestFlagsArray = [ "tests" ];
- 
-+  disabledTests = [
-+    # Flaky tests
-+    "TwistedEventLoopTest"
-+  ];
-+
-   disabledTestPaths = [
-     # expect call hangs
-     "tests/test_vterm.py"
+  2 packages built:
+
+- uhk-agent
+- uhk-udev-rules

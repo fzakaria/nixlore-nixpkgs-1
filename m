@@ -1,15 +1,24 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mpich: 4.2.2 -> 4.2.3
-Date: Wed, 09 Oct 2024 11:23:59 +0000
-Message-ID: <346381.merged.1728473039@nixpkgs.nixlore.dev>
-In-Reply-To: <346381@nixpkgs.nixlore.dev>
-References: <346381@nixpkgs.nixlore.dev>
+Subject: Re: freeplane fails on startup
+Date: Wed, 09 Oct 2024 11:24:16 +0000
+Message-ID: <346419.c2402049339@nixpkgs.nixlore.dev>
+In-Reply-To: <346419@nixpkgs.nixlore.dev>
+References: <346419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346381
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346419#issuecomment-2402049339
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dbe006d23283b028b0ef0be515c44e32f040ef47.
+This issue is nondeterminism-related. For some reason the `share/freeplane/core/org.freeplane.core/META-INF/MANIFEST.MF` file is missing in the binary cache. When I build it myself without using the binary cache, it works fine. You may "fix" it for yourself by calling `overrideAttrs` on the `freeplane` and changing any environment variables, like this:
+
+```nix
+freeplane.overrideAttrs (old: {
+  preferLocalBuild = true;
+  allowSubstitutes = false;
+})
+```
+
+Edit: #347517 should fix it

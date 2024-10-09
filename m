@@ -1,15 +1,23 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monitoring-plugins: 2.3.5 -> 2.4.0
-Date: Wed, 09 Oct 2024 07:23:42 +0000
-Message-ID: <335353.c2401537368@nixpkgs.nixlore.dev>
-In-Reply-To: <335353@nixpkgs.nixlore.dev>
-References: <335353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] cudnn: Fix referring to deprecated alias
+Date: Wed, 09 Oct 2024 09:45:51 +0000
+Message-ID: <335400.rc1793212600@nixpkgs.nixlore.dev>
+In-Reply-To: <335400.rc1725257984@nixpkgs.nixlore.dev>
+References: <335400@nixpkgs.nixlore.dev> <335400.rc1725257984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335353#issuecomment-2401537368
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335400#discussion_r1793212600
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@anthonyroussel: As you just merged #298757, addressing similar topics, would you please take a look? Thanks :)
+> diff --git a/pkgs/development/cuda-modules/generic-builders/multiplex.nix b/pkgs/development/cuda-modules/generic-builders/multiplex.nix
+> @@ -127,6 +127,8 @@ let
+>              inherit pname;
+>              redistName = pname;
+>              inherit (shims) redistribRelease featureRelease;
+> +            # get `autoAddDriverRunpath` from pkgs instead of cudaPackages' alias to avoid warning
+> +            inherit (final.callPackage ({ pkgs }: pkgs) { }) autoAddDriverRunpath;
+
+sorry for blacking out, yes it's alright

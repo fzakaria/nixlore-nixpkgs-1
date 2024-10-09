@@ -1,25 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "andrevmatos" <andrevmatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gmt: adoption by the geospatial team
-Date: Wed, 09 Oct 2024 10:20:25 +0000
-Message-ID: <344941.rc1793261460@nixpkgs.nixlore.dev>
-In-Reply-To: <344941.rc1789796763@nixpkgs.nixlore.dev>
-References: <344941@nixpkgs.nixlore.dev> <344941.rc1789796763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glslang: 14.3.0 -> 15.0.0
+Date: Wed, 09 Oct 2024 11:51:29 +0000
+Message-ID: <344568.r2356914697@nixpkgs.nixlore.dev>
+In-Reply-To: <344568@nixpkgs.nixlore.dev>
+References: <344568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344941#discussion_r1793261460
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344568#pullrequestreview-2356914697
+X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/gis/gmt/default.nix b/pkgs/applications/gis/gmt/default.nix
-> @@ -106,7 +106,7 @@ in stdenv.mkDerivation (finalAttrs: {
->      '';
->      platforms = lib.platforms.unix;
->      license = lib.licenses.lgpl3Plus;
-> -    maintainers = with lib.maintainers; [ tviti ];
-> +    maintainers = with lib.maintainers; teams.geospatial.members ++ [ tviti ];
+Approved.
 
-```nix
-maintainers = lib.teams.geospatial.members ++ (with lib.maintainers; [ tviti ]);
-```
+Reviewed-by: andrevmatos <andrevmatos@users.noreply.github.com>

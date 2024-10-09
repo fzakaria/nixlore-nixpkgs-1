@@ -1,15 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snappymail: 2.38.0 -> 2.38.1
-Date: Wed, 09 Oct 2024 08:55:42 +0000
-Message-ID: <347413.merged.1728464142@nixpkgs.nixlore.dev>
-In-Reply-To: <347413@nixpkgs.nixlore.dev>
-References: <347413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.auroranoaa: 0.0.3 -> 0.0.5
+Date: Wed, 09 Oct 2024 09:05:46 +0000
+Message-ID: <347366.c2401760662@nixpkgs.nixlore.dev>
+In-Reply-To: <347366@nixpkgs.nixlore.dev>
+References: <347366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347413
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347366#issuecomment-2401760662
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d71e292c9786cf2c91370b94c52385713069cadd.
+Result of `nixpkgs-review pr 347366` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- home-assistant-component-tests.aurora
+- python311Packages.auroranoaa
+- python311Packages.auroranoaa.dist
+- python312Packages.auroranoaa
+- python312Packages.auroranoaa.dist

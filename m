@@ -1,15 +1,23 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codux: 15.34.0 -> 15.35.2
-Date: Wed, 09 Oct 2024 10:34:24 +0000
-Message-ID: <347405.c2401947804@nixpkgs.nixlore.dev>
-In-Reply-To: <347405@nixpkgs.nixlore.dev>
-References: <347405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckdb: disable tests that fail on x86_64 && aarch64
+Date: Wed, 09 Oct 2024 10:41:45 +0000
+Message-ID: <347071.rc1793289555@nixpkgs.nixlore.dev>
+In-Reply-To: <347071.patch.0b60c7a36208@nixpkgs.nixlore.dev>
+References: <347071@nixpkgs.nixlore.dev> <347071.patch.0b60c7a36208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347405#issuecomment-2401947804
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347071#discussion_r1793289555
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/development/libraries/duckdb/default.nix b/pkgs/development/libraries/duckdb/default.nix
+> @@ -97,10 +97,13 @@ stdenv.mkDerivation (finalAttrs: {
+>          "test/sql/attach/attach_remote.test"
+>          "test/sql/copy/csv/test_sniff_httpfs.test"
+>          "test/sql/httpfs/internal_issue_2490.test"
+> +        # fails with incorrect result
+> +        "test/sql/copy/file_size_bytes.test"
+
+Do we know why this fails with incorrect result? Is this an upstream issue?

@@ -1,45 +1,42 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "Vonfry" <mail@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tdlib: 1.8.35 -> 1.8.37
-Date: Wed, 09 Oct 2024 00:50:30 +0000
-Message-ID: <347381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tdlib: 1.8.35 -> 1.8.37
+Date: Wed, 09 Oct 2024 00:50:31 +0000
+Message-ID: <347381.patch.d3a4b85a2d8f@nixpkgs.nixlore.dev>
+In-Reply-To: <347381@nixpkgs.nixlore.dev>
+References: <347381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347381/commits/d3a4b85a2d8fecfe358a63a09eefc1bfa712b1c6
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/tdlib/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347381
-base-commit: c00dd85bf8ba809f85854a7ae64b77f97ee8f58f
+diff --git a/pkgs/development/libraries/tdlib/default.nix b/pkgs/development/libraries/tdlib/default.nix
+index f9a87aa73b51..e328a4c0f632 100644
+--- a/pkgs/development/libraries/tdlib/default.nix
++++ b/pkgs/development/libraries/tdlib/default.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation {
+   pname = "tdlib";
+-  version = "1.8.35";
++  version = "1.8.37";
+ 
+   src = fetchFromGitHub {
+     owner = "tdlib";
+@@ -11,8 +11,8 @@ stdenv.mkDerivation {
+     # The tdlib authors do not set tags for minor versions, but
+     # external programs depending on tdlib constrain the minor
+     # version, hence we set a specific commit with a known version.
+-    rev = "8d08b34e22a08e58db8341839c4e18ee06c516c5";
+-    hash = "sha256-RxFiOp3QDpLeikPqd8vstvhdglFLtOmwpcfGvvdgI5Y=";
++    rev = "21e5ce0e977fe012e0cee4e6fcfe704b47b00774";
++    hash = "sha256-gQFsdc/FXjuA1WdZ6iF7KxLQX/7+r1I5FcdEAyJSaqU=";
+   };
+ 
+   buildInputs = [ gperf openssl readline zlib ];

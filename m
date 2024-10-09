@@ -1,40 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pyduotecno: 2024.9.0 -> 2024.10.0
-Date: Wed, 09 Oct 2024 20:22:23 +0000
-Message-ID: <347591.patch.9b401f31e98d@nixpkgs.nixlore.dev>
-In-Reply-To: <347591@nixpkgs.nixlore.dev>
-References: <347591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Avoid rerequesting reviews with the new codeowners mechanism
+Date: Wed, 09 Oct 2024 20:26:42 +0000
+Message-ID: <347592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347591/commits/9b401f31e98d160ace8482229a53836f130704fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347592
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyduotecno/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+As a follow-up to https://github.com/NixOS/nixpkgs/pull/336261, the automation should never rerequest reviews from users that already reviewed the changes, which is what was happening before this change: https://github.com/NixOS/nixpkgs/pull/347354#event-14570645380
 
-diff --git a/pkgs/development/python-modules/pyduotecno/default.nix b/pkgs/development/python-modules/pyduotecno/default.nix
-index 7333019c9055..53b034dd80ec 100644
---- a/pkgs/development/python-modules/pyduotecno/default.nix
-+++ b/pkgs/development/python-modules/pyduotecno/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyduotecno";
--  version = "2024.9.0";
-+  version = "2024.10.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "Cereal2nd";
-     repo = "pyDuotecno";
-     rev = "refs/tags/${version}";
--    hash = "sha256-h4OB4V4O645QAPdtO+OtLWffTuA7xlzIveIl+Cyhg3w=";
-+    hash = "sha256-F2f3c6jy3oWPGBOlS0/U0iaHj5jYn2WiK+HoWO8vYaY=";
-   };
- 
-   build-system = [ setuptools ];
+Furthermore, request reviews from individual team members. This makes this alternate codeowner mechanism behave differently than the native GitHub one, but there's no other way to avoid rerequesting reviews from teams when a member already reviewed the PR.
+
+## Things done
+
+- [x] Tested that reviews aren't rerequested: https://github.com/Infinisil-s-Test-Organization/nixpkgs/pull/24 (retriggered CI after the review was requested)
+
+---
+
+This work is sponsored by [Antithesis](https://antithesis.com/) :sparkles:
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347592
+base-commit: a96de161764bd9fca95cdd7c2e98fd8045ad1e82

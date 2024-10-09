@@ -1,15 +1,15 @@
-From: "chermnyx" <chermnyx@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uhk-agent: 4.1.0 -> 4.2.0
-Date: Wed, 09 Oct 2024 15:59:44 +0000
-Message-ID: <347433.closed.1728489584@nixpkgs.nixlore.dev>
-In-Reply-To: <347433@nixpkgs.nixlore.dev>
-References: <347433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckdb: disable tests that fail on x86_64 && aarch64
+Date: Wed, 09 Oct 2024 16:01:20 +0000
+Message-ID: <347071.merged.1728489680@nixpkgs.nixlore.dev>
+In-Reply-To: <347071@nixpkgs.nixlore.dev>
+References: <347071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347433
-X-GitHub-Login: chermnyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347071
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 97b33aa6f1f5b30f3281e9ee5a1cb8b8669ae0ce.

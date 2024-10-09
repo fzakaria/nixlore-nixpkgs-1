@@ -1,27 +1,15 @@
-From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zen-browser: init at 1.0.1-a.22
-Date: Wed, 09 Oct 2024 16:55:45 +0000
-Message-ID: <347222.rc1793858753@nixpkgs.nixlore.dev>
-In-Reply-To: <347222.rc1793847310@nixpkgs.nixlore.dev>
-References: <347222@nixpkgs.nixlore.dev> <347222.rc1793847310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] discord: format, update discord-canary and discord-ptb, refactor meta
+Date: Wed, 09 Oct 2024 17:21:14 +0000
+Message-ID: <347313.c2402885760@nixpkgs.nixlore.dev>
+In-Reply-To: <347313@nixpkgs.nixlore.dev>
+References: <347313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#discussion_r1793858753
-X-GitHub-Login: Titaniumtown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347313#issuecomment-2402885760
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zen-browser-unwrapped/surfer-dont-check-update.patch b/pkgs/by-name/ze/zen-browser-unwrapped/surfer-dont-check-update.patch
-> @@ -0,0 +1,19 @@
-> [...]
-> + import { registerCommand } from './middleware/register-command'
-> + import { log } from './log'
-> +
-> +@@ -83,7 +82,6 @@ async function middleware(command: commander.Command) {
-> +   // If the program is verbose, store that fact within the logger
-> +   log.isDebug = program.opts().verbose
-> +
-> +-  await updateCheck()
-
-I was just thinking that upstream may change imports then we have to update that part of the patch. I agree with your suggestion to submit a PR upstream though.
+Result of `nixpkgs-review pr 347313` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)

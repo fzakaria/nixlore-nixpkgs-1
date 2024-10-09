@@ -1,15 +1,19 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "agilesteel" <agilesteel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LXQt: @NixOS/lxqt
-Date: Wed, 09 Oct 2024 12:41:13 +0000
-Message-ID: <347476.closed.1728477673@nixpkgs.nixlore.dev>
-In-Reply-To: <347476@nixpkgs.nixlore.dev>
-References: <347476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bloop: 2.0.2 -> 2.0.3
+Date: Wed, 09 Oct 2024 12:41:47 +0000
+Message-ID: <347473.c2402215842@nixpkgs.nixlore.dev>
+In-Reply-To: <347473@nixpkgs.nixlore.dev>
+References: <347473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347476
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347473#issuecomment-2402215842
+X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 347473` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- bloop

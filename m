@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2ray: 5.19.0 -> 5.20.0
-Date: Wed, 09 Oct 2024 14:36:14 +0000
-Message-ID: <347457.merged.1728484574@nixpkgs.nixlore.dev>
-In-Reply-To: <347457@nixpkgs.nixlore.dev>
-References: <347457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astro-language-server: 2.14.2 -> 2.15.0
+Date: Wed, 09 Oct 2024 14:36:54 +0000
+Message-ID: <347261.r2357361281@nixpkgs.nixlore.dev>
+In-Reply-To: <347261@nixpkgs.nixlore.dev>
+References: <347261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347457
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347261#pullrequestreview-2357361281
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dfdb8a004c9113b84b64498fc84ae455950bc516.
+Approved.
+
+Reviewed-by: pyrox0 <pyrox0@users.noreply.github.com>

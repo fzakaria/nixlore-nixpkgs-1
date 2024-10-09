@@ -1,15 +1,19 @@
-From: "mikew" <mikew@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvrh: init at 0.1.8
-Date: Wed, 09 Oct 2024 18:34:43 +0000
-Message-ID: <347486.c2403014551@nixpkgs.nixlore.dev>
-In-Reply-To: <347486@nixpkgs.nixlore.dev>
-References: <347486@nixpkgs.nixlore.dev>
+Subject: Re: KiCad Error/Crash when saving Symbol or Footprint Libraries
+Date: Wed, 09 Oct 2024 18:37:23 +0000
+Message-ID: <347150.c2403020809@nixpkgs.nixlore.dev>
+In-Reply-To: <347150@nixpkgs.nixlore.dev>
+References: <347150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347486#issuecomment-2403014551
-X-GitHub-Login: mikew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347150#issuecomment-2403020809
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just chiming in to say thanks for this! Should I do anything when updating nvrh?
+the issue i linked is one of KiCad not taking the decision of what mode a file should be in, and in copying it, maintaining the mode that was set by whatever packager installed the file
+(which conflicts with Nix's read-only mode in the install site)
+
+the issue here is that KiCad is trying to save app state in the footprint library (which with the stock libraries with Nix, are read-only)
+instead of in `~/.config/kicad` or with the project being worked on, or anywhere more appropriate for such state

@@ -1,61 +1,45 @@
-From: "Moraxyc" <i@qaq.li>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/nezha-agent: add some options for new features
-Date: Wed, 09 Oct 2024 16:52:00 +0000
-Message-ID: <347544.patch.61567875e5d1@nixpkgs.nixlore.dev>
-In-Reply-To: <347544@nixpkgs.nixlore.dev>
-References: <347544@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exo: 0-unstable-2024-10-06 -> 0-unstable-2024-10-09
+Date: Wed, 09 Oct 2024 16:54:20 +0000
+Message-ID: <347545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347544/commits/61567875e5d112d5e6708da52d850a0b7a0d0556
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347545
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/monitoring/nezha-agent.nix        | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/nixos/modules/services/monitoring/nezha-agent.nix b/nixos/modules/services/monitoring/nezha-agent.nix
-index 7ebbc7f2f329..6b8d0f58177e 100644
---- a/nixos/modules/services/monitoring/nezha-agent.nix
-+++ b/nixos/modules/services/monitoring/nezha-agent.nix
-@@ -31,6 +31,20 @@ in
-           Enable GPU monitoring.
-         '';
-       };
-+      temperature = lib.mkOption {
-+        type = lib.types.bool;
-+        default = true;
-+        description = ''
-+          Enable temperature monitoring.
-+        '';
-+      };
-+      useIPv6CountryCode = lib.mkOption {
-+        type = lib.types.bool;
-+        default = true;
-+        description = ''
-+          Use ipv6 countrycode to report location.
-+        '';
-+      };
-       disableCommandExecute = lib.mkOption {
-         type = lib.types.bool;
-         default = true;
-@@ -96,7 +110,7 @@ in
-       startLimitBurst = 3;
-       script = lib.concatStringsSep " " (
-         [
--          "${cfg.package}/bin/agent"
-+          "${lib.getExe cfg.package}"
-           "--disable-auto-update"
-           "--disable-force-update"
-           "--password $(cat ${cfg.passwordFile})"
-@@ -109,6 +123,8 @@ in
-         ++ lib.optional cfg.skipProcess "--skip-procs"
-         ++ lib.optional cfg.tls "--tls"
-         ++ lib.optional cfg.gpu "--gpu"
-+        ++ lib.optional cfg.temperature "--temperature"
-+        ++ lib.optional cfg.useIPv6CountryCode "--use-ipv6-countrycode"
-       );
-       wantedBy = [ "multi-user.target" ];
-     };
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347545
+base-commit: 5633bcff0c6162b9e4b5f1264264611e950c8ec7

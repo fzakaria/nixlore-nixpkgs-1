@@ -1,15 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waveterm: init at 0.8.7
-Date: Wed, 09 Oct 2024 18:54:45 +0000
-Message-ID: <345714.c2403123891@nixpkgs.nixlore.dev>
-In-Reply-To: <345714@nixpkgs.nixlore.dev>
-References: <345714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gg-jj: init at 0.20.0
+Date: Wed, 09 Oct 2024 19:11:53 +0000
+Message-ID: <345905.c2403217275@nixpkgs.nixlore.dev>
+In-Reply-To: <345905@nixpkgs.nixlore.dev>
+References: <345905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345714#issuecomment-2403123891
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345905#issuecomment-2403217275
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will take a look. I think maybe a hacky alternative could be to just have a Bash or Python script run `xattr -d com.apple.quarantine` on it, which would remove the warning
+@Bot-wxt1221 Could you clarify whether the application works for you and whether you tested its basic functionality before submitting this PR?

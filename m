@@ -1,51 +1,17 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-chrome: 129.0.6668.89 -> 129.0.6668.100
-Date: Wed, 09 Oct 2024 18:58:15 +0000
-Message-ID: <347575.patch.380478ce0275@nixpkgs.nixlore.dev>
-In-Reply-To: <347575@nixpkgs.nixlore.dev>
-References: <347575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] waveterm: 0.8.8 -> 0.8.10
+Date: Wed, 09 Oct 2024 19:00:51 +0000
+Message-ID: <347573.r2358033003@nixpkgs.nixlore.dev>
+In-Reply-To: <347573@nixpkgs.nixlore.dev>
+References: <347573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347575/commits/380478ce0275e67506c59e7443bd40b832723a07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347573#pullrequestreview-2358033003
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/google-chrome/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Adding update script should be in seperate commit
 
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index d0fa310bcfa1..370ebd6d14e5 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -166,11 +166,11 @@ let
- 
-   linux = stdenv.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "129.0.6668.89";
-+    version = "129.0.6668.100";
- 
-     src = fetchurl {
-       url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_amd64.deb";
--      hash = "sha256-7siTsIW29x4XZ+Zut9b5BFSTtc5tuhxusxnkJPouG1w=";
-+      hash = "sha256-5NITOnDEVd5PeyWT9rPVgFv5W5bP2h+bLM30hjmpgzs=";
-     };
- 
-     # With strictDeps on, some shebangs were not being patched correctly
-@@ -266,11 +266,11 @@ let
- 
-   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "129.0.6668.90";
-+    version = "129.0.6668.101";
- 
-     src = fetchurl {
--      url = "http://dl.google.com/release2/chrome/n4gcpoygckhm4y53qwq7lkpnqu_129.0.6668.90/GoogleChrome-129.0.6668.90.dmg";
--      hash = "sha256-viQSX8ogY5ywPqgVmMToHdZysxLuC8U78UJ9fIUrGCs=";
-+      url = "http://dl.google.com/release2/chrome/j4koa2lwvw3lho34hvastakhfi_129.0.6668.101/GoogleChrome-129.0.6668.101.dmg";
-+      hash = "sha256-rwH7BqOyszmybadZ4gtJHoVxxjcjZLHcOku+YxZH88w=";
-     };
- 
-     dontPatch = true;
+And does `gitUpdater` update the hashes of other platforms as well if only run from linux for instance?

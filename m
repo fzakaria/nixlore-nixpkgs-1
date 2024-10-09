@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "maikelthedev" <maikelthedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.openresty-lua: simplify
-Date: Wed, 09 Oct 2024 11:55:55 +0000
-Message-ID: <347464.merged.1728474955@nixpkgs.nixlore.dev>
-In-Reply-To: <347464@nixpkgs.nixlore.dev>
-References: <347464@nixpkgs.nixlore.dev>
+Subject: Re: Can't use Signal-Desktop because it's outdated.
+Date: Wed, 09 Oct 2024 11:56:06 +0000
+Message-ID: <347465.c2402115912@nixpkgs.nixlore.dev>
+In-Reply-To: <347465@nixpkgs.nixlore.dev>
+References: <347465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347464
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347465#issuecomment-2402115912
+X-GitHub-Login: maikelthedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb9f4a34aec0bfaa4f1b006461013d8b0b33f69d.
+Nevermind, I'm an idiot
+
+![image](https://github.com/user-attachments/assets/81bf1706-5705-4b23-ba67-ab8e6c7a673b)

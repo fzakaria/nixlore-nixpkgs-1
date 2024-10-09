@@ -1,27 +1,17 @@
-From: "Congee" <Congee@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ra-multiplex: 0.2.2 -> 0.2.5
-Date: Wed, 09 Oct 2024 16:09:28 +0000
-Message-ID: <344462.rc1793796891@nixpkgs.nixlore.dev>
-In-Reply-To: <344462.rc1787291537@nixpkgs.nixlore.dev>
-References: <344462@nixpkgs.nixlore.dev> <344462.rc1787291537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/systemd-boot: Simpler windows dual booting
+Date: Wed, 09 Oct 2024 17:30:20 +0000
+Message-ID: <344327.c2402901758@nixpkgs.nixlore.dev>
+In-Reply-To: <344327@nixpkgs.nixlore.dev>
+References: <344327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344462#discussion_r1793796891
-X-GitHub-Login: Congee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344327#issuecomment-2402901758
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/ra-multiplex/default.nix b/pkgs/development/tools/rust/ra-multiplex/default.nix
-> @@ -5,24 +5,24 @@
-> [...]
-> +  version = "0.2.5";
->  
->    src = fetchFromGitHub {
->      owner = "pr2502";
-> -    repo = "ra-multiplex";
-> -    rev = "dcb5f83890cb91016b0a1590cc1b732606bb6ec1";
-> -    hash = "sha256-Hf4Gj9eXEP4gXiqNV4Jq0oiGLX3DtDF9At1feEZ+bUE=";
-> +    repo = pname;
+@ofborg build systemd-boot.edk2-uefi-shell systemd-boot.windows
 
-thank you very much!
+Edit: whoops wrong command :eyes:

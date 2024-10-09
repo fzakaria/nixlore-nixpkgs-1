@@ -1,23 +1,33 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/redmine: Allow importing repositories at startup
-Date: Wed, 09 Oct 2024 23:02:47 +0000
-Message-ID: <347302.c2403574351@nixpkgs.nixlore.dev>
-In-Reply-To: <347302@nixpkgs.nixlore.dev>
-References: <347302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] double-entry-generator: init at 2.7.1
+Date: Wed, 09 Oct 2024 23:08:52 +0000
+Message-ID: <347402.rc1794357585@nixpkgs.nixlore.dev>
+In-Reply-To: <347402.patch.d1adcbf662b2@nixpkgs.nixlore.dev>
+References: <347402@nixpkgs.nixlore.dev> <347402.patch.d1adcbf662b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347302#issuecomment-2403574351
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347402#discussion_r1794357585
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > it's recommended to enable this option only for the initial import and to disable it afterwards.
-> 
-> oof...
+> diff --git a/pkgs/by-name/do/double-entry-generator/package.nix b/pkgs/by-name/do/double-entry-generator/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +  vendorHash = "sha256-Xedva9oGteOnv3rP4Wo3sOHIPyuy2TYwkZV2BAuxY4M=";
+> +
+> +  postInstall = ''
+> +    rm $out/bin/hack
+> +  '';
+> +
+> +  meta = with lib; {
 
-Yeah, that's because of the infinite timeout of the systemd unit. It shouldn't be configured to "infinity" forever. I agree it's a bit of a hack.
+```suggestion
+  passthru.updateScript = nix-update-script { };
 
-Hmm.. What I have just on my mind is a little script, that gets added to the path and basically does the same as the pre-start script. So we could just always install it and remove the option. That allows the user to start an import whenever they want and not just at startup. Though, I don't know if an important can be done that way while Redmine is running, but it's still a bit better I think.
+  meta = with lib; {
+```
 
-What do you think?
+Adding an update script makes @r-ryantm create update PRs for you and ping you to test, verify and even merge.

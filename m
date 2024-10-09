@@ -1,15 +1,17 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.tensorflow: use tensorflow-bin by default
-Date: Wed, 09 Oct 2024 06:07:17 +0000
-Message-ID: <345658.c2401391530@nixpkgs.nixlore.dev>
-In-Reply-To: <345658@nixpkgs.nixlore.dev>
-References: <345658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP]: screen-pipe: 0.1.48 -> 0.1.93; switch remote.
+Date: Wed, 09 Oct 2024 06:19:43 +0000
+Message-ID: <345912.c2401409091@nixpkgs.nixlore.dev>
+In-Reply-To: <345912@nixpkgs.nixlore.dev>
+References: <345912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345658#issuecomment-2401391530
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345912#issuecomment-2401409091
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, I fixed the merge conflict in my existing TF-related PRs (https://github.com/NixOS/nixpkgs/pull/272838 https://github.com/NixOS/nixpkgs/pull/278616) and fixed some issues with deps hash stability. Hope to evolve this further so it may help on some issues this PR aims so solve.
+@SomethingGeneric Please fix it first.
+
+> @SomethingGeneric Leave hash as blank and build it. nix will tell you the right hash.

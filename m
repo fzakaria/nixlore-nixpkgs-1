@@ -1,32 +1,28 @@
-From: "augustebaum" <augustebaum@users.noreply.github.com>
+From: "Vinetos" <Vinetos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: blue-recorder
-Date: Wed, 09 Oct 2024 09:27:41 +0000
-Message-ID: <347451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zen-browser: init at 1.0.1-a.22
+Date: Wed, 09 Oct 2024 09:29:31 +0000
+Message-ID: <347222.c2401813575@nixpkgs.nixlore.dev>
+In-Reply-To: <347222@nixpkgs.nixlore.dev>
+References: <347222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347451
-X-GitHub-Login: augustebaum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#issuecomment-2401813575
+X-GitHub-Login: Vinetos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> > > > If anyone wants to be added as a maintainer to this package, please leave a comment and I will add you.
+> > > 
+> > > 
+> > > Could you please add me as a maintainer? I'm really happy I could be a maintainer in Nixpkgs :D
+> > 
+> > 
+> > In order to be added as a maintainer you need to have an entry in [`maintainers/maintainer-list.nix`](https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix).
+> > I'm not sure if I'm supposed to add you as nixpkgs would likely prefer users add themselves rather than getting someone else to do it for them.
+> 
+> Is it allowed to add others to maintainers list in a pull request? Or may I add my self at next update? 🤔
 
-Simple Screen Recorder written in Rust based on Green Recorder
+It is preferable for users to add themselves. At least, the commit must be authored and signed by the added user. 
 
-**Metadata**
-
-* homepage URL: https://github.com/xlmnxp/blue-recorder
-* source URL: https://github.com/xlmnxp/blue-recorder
-* license:gpl3
-* platforms: linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/347451
+If @matthewpi gives you a write access to its fork's branch, you would be able to add yourself and the change will be in this MR.

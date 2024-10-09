@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openwebrxplus: init at 1.2.70
-Date: Wed, 09 Oct 2024 19:55:57 +0000
-Message-ID: <347566.r2358170844@nixpkgs.nixlore.dev>
-In-Reply-To: <347566@nixpkgs.nixlore.dev>
-References: <347566@nixpkgs.nixlore.dev>
+Subject: Re: Improve guidelines on commit separation
+Date: Wed, 09 Oct 2024 19:56:30 +0000
+Message-ID: <347586.c2403319825@nixpkgs.nixlore.dev>
+In-Reply-To: <347586@nixpkgs.nixlore.dev>
+References: <347586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347566#pullrequestreview-2358170844
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347586#issuecomment-2403319825
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if we should keep the packages local to openwebrx.
+Here's a start:
+
+- Code formatting changes for large amounts of code should be in separate commits
+  - This allows the commit to be added to .git-blame-ignore-revs (not required)
+- Moving sufficiently large amounts of code or files should be done in a separate commit
+  - Mixing moving of code with changes to them makes reviewing very hard
+- Sufficiently large changes should be split up into smaller commits
+  - It's hard to review too big changes
+- Changes that influence derivations should be in separate commits
+  - For easy reverting/bisecting

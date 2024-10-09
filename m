@@ -1,48 +1,23 @@
-From: "zzywysm" <zzywysm@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: github-desktop login is broken
-Date: Wed, 09 Oct 2024 02:02:24 +0000
-Message-ID: <344911.c2401124814@nixpkgs.nixlore.dev>
-In-Reply-To: <344911@nixpkgs.nixlore.dev>
-References: <344911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux: allow building with ld.lld (for LTO)
+Date: Wed, 09 Oct 2024 07:14:24 +0000
+Message-ID: <344665.rc1792990825@nixpkgs.nixlore.dev>
+In-Reply-To: <344665.rc1792152610@nixpkgs.nixlore.dev>
+References: <344665@nixpkgs.nixlore.dev> <344665.rc1792152610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344911#issuecomment-2401124814
-X-GitHub-Login: zzywysm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344665#discussion_r1792990825
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am also seeing this on arm64 NixOS.
+> diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
+> @@ -171,12 +171,23 @@ let
+>        export HOSTAR=$AR_FOR_BUILD
+>        export HOSTLD=$LD_FOR_BUILD
+>  
+> +      # Absolute paths for tools avoid any PATH-clobbering issues.
+> +      export CC=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc
 
-I managed to fix this on my plasma6 machine by adding the following to `configuration.nix`:
-
-```
-  xdg = {
-    autostart.enable = true;
-    portal = {
-      enable = true;
-      extraPortals = [
-        pkgs.xdg-desktop-portal
-        pkgs.xdg-desktop-portal-gtk
-        pkgs.xdg-desktop-portal-kde
-      ];
-    };
-  };
-
-  environment.systemPackages = with pkgs; [
-    ...
-    xdg-utils
-    xdg-desktop-portal
-    xdg-desktop-portal-gtk
-    xdg-desktop-portal-kde
-    ...
-  ];
-
-  environment.sessionVariables = {
-    XDG_SESSION_TYPE = "wayland";
-    XDG_CURRENT_DESKTOP = "KDE";
-    XDG_SESSION_DESKTOP = "KDE";
-    GTK_USE_PORTAL = "1";
-    NIXOS_XDG_OPEN_USE_PORTAL = "1";
-  };
-```
+I would leave it as is.

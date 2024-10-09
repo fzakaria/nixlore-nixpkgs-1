@@ -1,40 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.camel-converter: 4.0.0 -> 4.0.1
-Date: Wed, 09 Oct 2024 03:16:39 +0000
-Message-ID: <347392.patch.9a2c44a943b9@nixpkgs.nixlore.dev>
-In-Reply-To: <347392@nixpkgs.nixlore.dev>
-References: <347392@nixpkgs.nixlore.dev>
+Subject: nixos/wakapi: StateDirectory is not set
+Date: Wed, 09 Oct 2024 03:20:08 +0000
+Message-ID: <347393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347392/commits/9a2c44a943b93f1dc11f6f53a299f94c695f2e4a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347393
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/camel-converter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/camel-converter/default.nix b/pkgs/development/python-modules/camel-converter/default.nix
-index 79ab007d2245..aeaccaee7e21 100644
---- a/pkgs/development/python-modules/camel-converter/default.nix
-+++ b/pkgs/development/python-modules/camel-converter/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "camel-converter";
--  version = "4.0.0";
-+  version = "4.0.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "sanders41";
-     repo = "camel-converter";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-JdONlMTBnZ2QMcsr+GXmfQzxaFOndmG77qbBa9A3m+k=";
-+    hash = "sha256-cHrMaf5PyFWacoi4t+Clow9qFAxbdn71p8ckuYMt27w=";
-   };
- 
-   build-system = [ hatchling ];
+I'm not 100% sure but shouldn't `StateDirectory` be set to `wakapi` so that `/var/lib/wakapi` is created and accessible from the service?
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. ...
+2. ...
+3. ...
+
+### Expected behavior
+A clear and concise description of what you expected to happen.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@isabelroses
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.11.1, NixOS, 24.11 (Vicuna), 24.11.20241004.bc947f5`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.90.0-lixpre20240527-0b91a4b`
+ - nixpkgs: `/run/current-system/nixpkgs`
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/347393

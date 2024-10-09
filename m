@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uxplay: 1.69 -> 1.70
-Date: Wed, 09 Oct 2024 21:20:02 +0000
-Message-ID: <347602.patch.21a7cea0db98@nixpkgs.nixlore.dev>
-In-Reply-To: <347602@nixpkgs.nixlore.dev>
-References: <347602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/victoriametrics: add storageLocation setting
+Date: Wed, 09 Oct 2024 21:21:13 +0000
+Message-ID: <347597.rc1794244143@nixpkgs.nixlore.dev>
+In-Reply-To: <347597.patch.1e8a6fc99cb2@nixpkgs.nixlore.dev>
+References: <347597@nixpkgs.nixlore.dev> <347597.patch.1e8a6fc99cb2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347602/commits/21a7cea0db988f6f546867b71b7788f15827df10
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347597#discussion_r1794244143
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ux/uxplay/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/databases/victoriametrics.nix b/nixos/modules/services/databases/victoriametrics.nix
+> @@ -11,6 +11,13 @@ let cfg = config.services.victoriametrics; in
+>          The listen address for the http interface.
+>        '';
+>      };
+> +    storageLocation = mkOption {
+> +      default = "/var/lib/victoriametrics";
+> +      type = types.str;
 
-diff --git a/pkgs/by-name/ux/uxplay/package.nix b/pkgs/by-name/ux/uxplay/package.nix
-index 225475320ede..007685019d15 100644
---- a/pkgs/by-name/ux/uxplay/package.nix
-+++ b/pkgs/by-name/ux/uxplay/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "uxplay";
--  version = "1.69";
-+  version = "1.70";
- 
-   src = fetchFromGitHub {
-     owner = "FDH2";
-     repo = "UxPlay";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-4QNuM/yMb5wSTSjTbqrTgU+FHFMIyIH8pRBwuGhAJU4=";
-+    hash = "sha256-5nKkQxoLe7g+fw65uVG0kiJHAEBB5B562bT3Smck1iA=";
-   };
- 
-   postPatch = ''
+Is there a reason against using `types.path` here?

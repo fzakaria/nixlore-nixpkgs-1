@@ -1,15 +1,32 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "StrongSand94191" <StrongSand94191@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.rtf-tokenize: init at 1.0.0
-Date: Wed, 09 Oct 2024 16:40:49 +0000
-Message-ID: <347510.c2402811393@nixpkgs.nixlore.dev>
-In-Reply-To: <347510@nixpkgs.nixlore.dev>
-References: <347510@nixpkgs.nixlore.dev>
+Subject: Package request: Private Internet Access VPN
+Date: Wed, 09 Oct 2024 16:41:03 +0000
+Message-ID: <347539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347510#issuecomment-2402811393
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347539
+X-GitHub-Login: StrongSand94191
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see my comment https://github.com/NixOS/nixpkgs/pull/347354#issuecomment-2402784140
+**Project description**
+
+A private VPN
+
+**Metadata**
+
+* homepage URL: https://www.privateinternetaccess.com/
+* source URL: https://github.com/pia-foss/desktop
+* license: GPL3
+* platforms: Windows, MacOS, Linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/347539

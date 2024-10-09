@@ -1,15 +1,15 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git: move credential helpers to exec path
-Date: Wed, 09 Oct 2024 15:20:59 +0000
-Message-ID: <346556.c2402640028@nixpkgs.nixlore.dev>
+Date: Wed, 09 Oct 2024 15:21:06 +0000
+Message-ID: <346556.closed.1728487266@nixpkgs.nixlore.dev>
 In-Reply-To: <346556@nixpkgs.nixlore.dev>
 References: <346556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346556#issuecomment-2402640028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346556
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mass ping, please resubmit.
+Closed without merging.

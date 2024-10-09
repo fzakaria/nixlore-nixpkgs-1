@@ -1,15 +1,21 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minivmac: init at 2024.06.08
-Date: Wed, 09 Oct 2024 11:07:23 +0000
-Message-ID: <343034.merged.1728472043@nixpkgs.nixlore.dev>
-In-Reply-To: <343034@nixpkgs.nixlore.dev>
-References: <343034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] libimobiledevice-drvs: update all with major rebuilds
+Date: Wed, 09 Oct 2024 19:49:42 +0000
+Message-ID: <342961.c2403309125@nixpkgs.nixlore.dev>
+In-Reply-To: <342961@nixpkgs.nixlore.dev>
+References: <342961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343034
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342961#issuecomment-2403309125
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4fa56ac6d86a213b556d4db9b1cb43a51b3e40ec.
+> Not really tbh.
+
+Why? It's 19 commits but it'll be more reliable to test.
+
+> Perhaps we should disable or bump the timeouts on some of the failing tests? Seems awfully annoying if they're going to continue interrupting the build this way.
+
+I don't think we can bump or disable the timeouts on Ofborg.

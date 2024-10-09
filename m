@@ -1,118 +1,70 @@
 From: =?utf-8?q?James_=E2=80=98Twey=E2=80=99_Kay?= <twey@twey.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python3Packages.plover: allow for plugins
-Date: Wed, 09 Oct 2024 16:23:26 +0000
-Message-ID: <347531.patch.cb217abbbf1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python3Packages.plover-modal-dictionary: init at 0.0.3
+Date: Wed, 09 Oct 2024 16:23:27 +0000
+Message-ID: <347531.patch.3ce7530c5c43@nixpkgs.nixlore.dev>
 In-Reply-To: <347531@nixpkgs.nixlore.dev>
 References: <347531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347531/commits/cb217abbbf1b749db1cdb13644c97332e97de140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347531/commits/3ce7530c5c43dafd6941dcdfd8a11f869157d712
 X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/plover/default.nix         | 79 +++++++++++++------
- 1 file changed, 55 insertions(+), 24 deletions(-)
+ .../plover-modal-dictionary/default.nix       | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/plover-modal-dictionary/default.nix
 
-diff --git a/pkgs/development/python-modules/plover/default.nix b/pkgs/development/python-modules/plover/default.nix
-index 2b0ad949724a..04993476eda9 100644
---- a/pkgs/development/python-modules/plover/default.nix
-+++ b/pkgs/development/python-modules/plover/default.nix
-@@ -3,6 +3,7 @@
-   lib,
-   fetchFromGitHub,
-   wmctrl,
+diff --git a/pkgs/development/python-modules/plover-modal-dictionary/default.nix b/pkgs/development/python-modules/plover-modal-dictionary/default.nix
+new file mode 100644
+index 000000000000..4bb434e23aea
+--- /dev/null
++++ b/pkgs/development/python-modules/plover-modal-dictionary/default.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  fetchPypi,
 +  python3Packages,
-   buildPythonPackage,
-   pytest,
-   mock,
-@@ -17,33 +18,63 @@
-   plover-stroke,
-   wrapQtAppsHook,
- }:
--buildPythonPackage rec {
--  pname = "plover";
--  version = "4.0.0rc2";
-+let
-+  plover = python3Packages.buildPythonPackage rec {
-+    pname = "plover";
-+    version = "4.0.0rc2";
-+    pyproject = true;
-+    build-system = [ setuptools ];
- 
--  meta = with lib; {
--    broken = stdenv.hostPlatform.isDarwin;
--    description = "OpenSteno Plover stenography software";
--    maintainers = with maintainers; [ twey kovirobi ];
--    license     = licenses.gpl2;
--  };
-+    meta = with lib; {
-+      broken = stdenv.hostPlatform.isDarwin;
-+      description = "OpenSteno Plover stenography software";
-+      maintainers = with maintainers; [
-+        twey
-+        kovirobi
-+      ];
-+      license = licenses.gpl2;
-+    };
- 
--  src = fetchFromGitHub {
--    owner = "openstenoproject";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-rmMec/BbvOJ92u8Tmp3Kv2YezzJxB/L8UrDntTDSKj4=";
--  };
-+    src = fetchFromGitHub {
-+      owner = "openstenoproject";
-+      repo = pname;
-+      rev = "v${version}";
-+      sha256 = "sha256-rmMec/BbvOJ92u8Tmp3Kv2YezzJxB/L8UrDntTDSKj4=";
-+    };
- 
--  # I'm not sure why we don't find PyQt5 here but there's a similar
--  # sed on many of the platforms Plover builds for
--  postPatch = "sed -i /PyQt5/d setup.cfg";
-+    # I'm not sure why we don't find PyQt5 here but there's a similar
-+    # sed on many of the platforms Plover builds for
-+    postPatch = "sed -i /PyQt5/d setup.cfg";
- 
--  nativeCheckInputs = [ pytest mock ];
--  nativeBuildInputs = [ wrapQtAppsHook ];
--  propagatedBuildInputs = [ babel pyqt5 xlib pyserial appdirs wcwidth setuptools rtf-tokenize plover-stroke ];
-+    nativeCheckInputs = [
-+      pytest
-+      mock
-+    ];
-+    nativeBuildInputs = [ wrapQtAppsHook ];
-+    propagatedBuildInputs = [
-+      babel
-+      pyqt5
-+      xlib
-+      pyserial
-+      appdirs
-+      wcwidth
-+      setuptools
-+      rtf-tokenize
-+      plover-stroke
-+    ];
++  plover,
++  setuptools,
++  pythonImportsCheckHook,
++}:
++python3Packages.buildPythonPackage rec {
++  pname = "plover-modal-dictionary";
++  version = "0.0.3";
++  pyproject = true;
++  build-system = [ setuptools ];
 +
-+    preFixup = ''
-+      makeWrapperArgs+=("''${qtWrapperArgs[@]}")
-+    '';
++  meta = with lib; {
++    description = "Modal Dictionaries for Plover";
++    maintainers = with maintainers; [ twey ];
++    license = licenses.gpl2Plus;
 +  };
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-qLr5H6ZvPhzG4Wa6dK45iReABO0EvA5+2afp2ctnc1A=";
++  };
++
++  nativeCheckInputs = [
++    pythonImportsCheckHook
++  ];
++
++  propagatedBuildInputs = [ plover ];
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ed6712ea9d90..c77109d969a2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9896,6 +9896,8 @@ self: super: with self; {
+     inherit (pkgs.libsForQt5) wrapQtAppsHook;
+   };
  
--  preFixup = ''
--    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
--  '';
-+  plugins = lib.attrsets.mapAttrs' (name: value: {
-+    name = builtins.substring 7 (builtins.stringLength name) name;
-+    inherit value;
-+  }) (lib.attrsets.filterAttrs (k: v: lib.strings.hasPrefix "plover-" k) python3Packages);
-+in
-+plover
-+// {
-+  inherit plugins;
-+  withPlugins = ps: python3Packages.python.withPackages (_: ps plugins);
- }
++  plover-modal-dictionary = callPackage ../development/python-modules/plover-modal-dictionary { };
++
+   plover-stroke = callPackage ../development/python-modules/plover-stroke { };
+ 
+   micloud = callPackage ../development/python-modules/micloud { };

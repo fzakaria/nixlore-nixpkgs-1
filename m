@@ -1,142 +1,47 @@
-From: =?utf-8?q?Pierre-=C3=89tienne_Meunier?= <pe@pijul.org>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetchPypi: if the computed URL doesn't exist, fetch metadata to find a valid URL
-Date: Wed, 09 Oct 2024 16:01:52 +0000
-Message-ID: <347523.patch.954619bf204d@nixpkgs.nixlore.dev>
-In-Reply-To: <347523@nixpkgs.nixlore.dev>
-References: <347523@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/ceph: NixOS manual service documentation
+Date: Wed, 09 Oct 2024 16:03:34 +0000
+Message-ID: <347524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347523/commits/954619bf204dedfdd37ae0a4b636153d09e218cf
-X-GitHub-Login: P-E-Meunier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347524
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/fetchpypi/default.nix | 55 ++++++++++++++++++++----
- pkgs/build-support/fetchurl/builder.sh   |  2 +-
- pkgs/build-support/fetchurl/default.nix  | 12 +++++-
- 3 files changed, 58 insertions(+), 11 deletions(-)
+While far from perfect this offers some guidance for setting up a cluster with Ceph. It is intentionally not a step-by-step guide however. The NixOS Tests can fill the gap of a step-by-step guide, however upstream documentation and recommendations may change. If for instance the permissions required by a service such as an MGR ever tighten in the upstream documentation it would be great if users used that updated upstream documentation even if the tests have not caught on.
 
-diff --git a/pkgs/build-support/fetchpypi/default.nix b/pkgs/build-support/fetchpypi/default.nix
-index ebd277cd2bdf..4ac474d8bcc9 100644
---- a/pkgs/build-support/fetchpypi/default.nix
-+++ b/pkgs/build-support/fetchpypi/default.nix
-@@ -1,8 +1,10 @@
- # `fetchPypi` function for fetching artifacts from PyPI.
--{ fetchurl
--, makeOverridable
-+{
-+  fetchurl,
-+  makeOverridable,
-+  jq,
-+  cacert,
- }:
--
- let
-   computeUrl = {format ? "setuptools", ... } @attrs: let
-     computeWheelUrl = {pname, version, dist ? "py2.py3", python ? "py2.py3", abi ? "none", platform ? "any"}:
-@@ -18,11 +20,48 @@ let
-       else if format == "setuptools" then computeSourceUrl
-       else throw "Unsupported format ${format}");
- 
--  in compute (builtins.removeAttrs attrs ["format"]);
- 
--in makeOverridable( {format ? "setuptools", sha256 ? "", hash ? "", ... } @attrs:
-+  in compute (builtins.removeAttrs attrs ["format"]);
-+in
-+makeOverridable (
-+  {
-+    format ? "setuptools",
-+    sha256 ? "",
-+    hash ? "",
-+    pname,
-+    version,
-+    checkTls ? false,
-+    ...
-+  }@attrs:
-   let
--    url = computeUrl (builtins.removeAttrs attrs ["sha256" "hash"]) ;
--  in fetchurl {
--    inherit url sha256 hash;
-+    url = computeUrl (builtins.removeAttrs attrs ["sha256" "hash" "checkTls"]);
-+    packagetype = if format == "wheel" then "wheel" else "sdist";
-+  in
-+  (fetchurl {
-+    inherit
-+      sha256
-+      hash;
-+      name = baseNameOf url;
-+
-+      urlScript =
-+      ''
-+curl=(
-+    curl
-+    --location
-+    --max-redirs 20
-+    --retry 3
-+    --disable-epsv
-+    --cookie-jar cookies
-+    --user-agent "curl/$curlVersion Nixpkgs/$nixpkgsVersion"
-+)
-+
-+${if checkTls then "SSL_CERT_FILE = ${cacert}/etc/ssl/certs/ca-bundle.crt" else "/no-cert-file.crt"}
-+
-+if ! [ -f "$SSL_CERT_FILE" ]; then
-+    curl+=(--insecure)
-+fi
-+
-+$\{curl[@]\} https://pypi.org/pypi/${pname}/json  | ${jq}/bin/jq -r '.releases."${version}".[] | select(.packagetype == "${packagetype}") .url'
-+'';
-   })
-+)
-diff --git a/pkgs/build-support/fetchurl/builder.sh b/pkgs/build-support/fetchurl/builder.sh
-index a82728ef1025..6591db0e3f94 100644
---- a/pkgs/build-support/fetchurl/builder.sh
-+++ b/pkgs/build-support/fetchurl/builder.sh
-@@ -106,7 +106,7 @@ tryHashedMirrors() {
- set -o noglob
- 
- urls2=
--for url in $urls; do
-+for url in $urls $(eval " $urlScript"); do
-     if test "${url:0:9}" != "mirror://"; then
-         urls2="$urls2 $url"
-     else
-diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
-index e4a70743334b..bf39292d7472 100644
---- a/pkgs/build-support/fetchurl/default.nix
-+++ b/pkgs/build-support/fetchurl/default.nix
-@@ -57,6 +57,11 @@ in
-   # locations.  They are tried in order.
-   urls ? [ ],
- 
-+  # In addition to `url` and `urls`, a bash script that outputs URLs
-+  # on its standard output (one URL per line). They are tried in
-+  # order.
-+  urlScript ? "",
-+
-   # Additional curl options needed for the download to succeed.
-   # Warning: Each space (no matter the escaping) will start a new argument.
-   # If you wish to pass arguments with spaces, use `curlOptsList`
-@@ -127,8 +132,9 @@ let
-       (if lib.isList urls then urls else throw "`urls` is not a list")
-     else if urls == [ ] && url != "" then
-       (if lib.isString url then [ url ] else throw "`url` is not a string")
--    else
--      throw "fetchurl requires either `url` or `urls` to be set";
-+    else if urlScript == "" then
-+      throw "fetchurl requires either `url` or `urls` to be set"
-+    else [];
- 
-   hash_ =
-     if
-@@ -213,6 +219,8 @@ stdenvNoCC.mkDerivation (
- 
-     urls = urls_;
- 
-+    inherit urlScript;
-+
-     # If set, prefer the content-addressable mirrors
-     # (http://tarballs.nixos.org) over the original URLs.
-     preferHashedMirrors = true;
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347524
+base-commit: 97b33aa6f1f5b30f3281e9ee5a1cb8b8669ae0ce

@@ -1,41 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] firefox-esr-115-unwrapped: 115.16.0esr -> 115.16.1esr
-Date: Wed, 09 Oct 2024 16:42:16 +0000
-Message-ID: <347540.patch.890ebb22950f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] firefox-beta-unwrapped: 131.0b9 -> 132.0b5
+Date: Wed, 09 Oct 2024 16:42:17 +0000
+Message-ID: <347540.patch.9012685131e1@nixpkgs.nixlore.dev>
 In-Reply-To: <347540@nixpkgs.nixlore.dev>
 References: <347540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347540/commits/890ebb22950f76aea0b6dcf973d3318b47a538cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347540/commits/9012685131e14b445b8f3280649cf5236be8035e
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mozilla.org/en-US/firefox/115.16.1/releasenotes/
-https://www.mozilla.org/security/advisories/mfsa2024-51/
-
-Fixes: CVE-2024-9680
-(cherry picked from commit 8ef7cb10ba7a0f519772deb935524fbe7b895e0b)
+(cherry picked from commit c4a865cf58932b8c230731cc94902042f8f95262)
 ---
  pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index dd1a5ec56a41..825ab23178fd 100644
+index 825ab23178fd..6301915b1ca4 100644
 --- a/pkgs/applications/networking/browsers/firefox/packages.nix
 +++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -123,11 +123,11 @@
+@@ -33,11 +33,11 @@
  
-   firefox-esr-115 = buildMozillaMach rec {
-     pname = "firefox-esr-115";
--    version = "115.16.0esr";
-+    version = "115.16.1esr";
-     applicationName = "Mozilla Firefox ESR";
+   firefox-beta = buildMozillaMach rec {
+     pname = "firefox-beta";
+-    version = "131.0b9";
++    version = "132.0b5";
+     applicationName = "Mozilla Firefox Beta";
      src = fetchurl {
        url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "b6f93ec3d6acac5df177253c65b833c017e65ed6e78e96ff029098443928d291f6f67164aedb83d80aa28ee9dee305086597798238d3330e35183030e53e3550";
-+      sha512 = "eca42b3494fdab73e67d5c8e8b76520729adb75b5cad85172953dba56b225b0f05dcfea70fe8cc3e1bf1cd3d7103159cc20095d5480bb1b0e6d3ec90588988a8";
+-      sha512 = "043f983a295fa27d3641f6db231da2e3a88d43609f9c1f4fbd0d98356ab902e802b20a81ae8bbf3812d8ae6776fd6ea557f19cc083f09aae42b8cd98424430dc";
++      sha512 = "7b9b3120ce3f5918bb0a6d385b23503ff2dbd0b6171d63ce6310eca43d252537b43cc79ace326d2e29611ae4fb06d815bcaefb63c6942d00e53277deeb0eba70";
      };
  
      meta = {

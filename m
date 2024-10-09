@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.spotifyaio: init at 0.6.0
-Date: Wed, 09 Oct 2024 18:36:46 +0000
-Message-ID: <347568@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.spotifyaio: init at 0.6.0
+Date: Wed, 09 Oct 2024 18:36:47 +0000
+Message-ID: <347568.patch.580543aefde5@nixpkgs.nixlore.dev>
+In-Reply-To: <347568@nixpkgs.nixlore.dev>
+References: <347568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347568/commits/580543aefde5a0afc77965f421c7b11b5cba1a17
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,89 @@ Content-Transfer-Encoding: 8bit
 Module for interacting with for Spotify
 
 https://github.com/joostlek/python-spotify/
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/spotifyaio/default.nix     | 61 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 63 insertions(+)
+ create mode 100644 pkgs/development/python-modules/spotifyaio/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347568
-base-commit: 0dd63d1f6ba89e9a083f7e59176eb591ad494856
+diff --git a/pkgs/development/python-modules/spotifyaio/default.nix b/pkgs/development/python-modules/spotifyaio/default.nix
+new file mode 100644
+index 000000000000..f774c81ed81f
+--- /dev/null
++++ b/pkgs/development/python-modules/spotifyaio/default.nix
+@@ -0,0 +1,61 @@
++{
++  lib,
++  aiohttp,
++  aioresponses,
++  buildPythonPackage,
++  fetchFromGitHub,
++  mashumaro,
++  orjson,
++  poetry-core,
++  pytest-asyncio,
++  pytest-cov-stub,
++  pytestCheckHook,
++  pythonOlder,
++  syrupy,
++  yarl,
++}:
++
++buildPythonPackage rec {
++  pname = "spotifyaio";
++  version = "0.6.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.11";
++
++  src = fetchFromGitHub {
++    owner = "joostlek";
++    repo = "python-spotify";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-petG4uqySkrThs77zp6pl6bdP0Zeea5QEngDhbqdx6Y=";
++  };
++
++  build-system = [ poetry-core ];
++
++  dependencies = [
++    aiohttp
++    mashumaro
++    orjson
++    yarl
++  ];
++
++  # With 0.6.0 the tests are properly mocked
++  doCheck = false;
++
++  nativeCheckInputs = [
++    aioresponses
++    syrupy
++    pytest-asyncio
++    pytest-cov-stub
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "spotifyaio" ];
++
++  meta = {
++    description = "Module for interacting with for Spotify";
++    homepage = "https://github.com/joostlek/python-spotify/";
++    changelog = "https://github.com/joostlek/python-spotify/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1e667c9a029e..68dfb4bfb254 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14834,6 +14834,8 @@ self: super: with self; {
+ 
+   splinter = callPackage ../development/python-modules/splinter { };
+ 
++  spotifyaio = callPackage ../development/python-modules/spotifyaio { };
++
+   spotipy = callPackage ../development/python-modules/spotipy { };
+ 
+   spsdk = callPackage ../development/python-modules/spsdk { };

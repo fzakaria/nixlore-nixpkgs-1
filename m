@@ -1,45 +1,43 @@
-From: "oluceps" <secinia@outlook.com>
+From: "cch000" <cch000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rio: 0.1.16 -> 0.1.17
-Date: Wed, 09 Oct 2024 13:22:51 +0000
-Message-ID: <347489.patch.692e3ee9814b@nixpkgs.nixlore.dev>
-In-Reply-To: <347489@nixpkgs.nixlore.dev>
-References: <347489@nixpkgs.nixlore.dev>
+Subject: Apparmor is broken
+Date: Wed, 09 Oct 2024 13:28:08 +0000
+Message-ID: <347490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347489/commits/692e3ee9814b75c261ad5754e6c67b125aece30c
-X-GitHub-Login: oluceps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347490
+X-GitHub-Login: cch000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/raphamorim/rio/compare/v0.1.16...v0.1.17
+Having enabled the apparmor module with the profiles package,
+`sudo aa-status` results in
+```console
+apparmor module is loaded.
+Failed to get profiles: 2....
+```
+### Notify maintainers
 
-Changelog: https://github.com/raphamorim/rio/blob/v0.1.17/docs/docs/releases.md
+@thoughtpolice
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.53-bore, NixOS, 24.11 (Vicuna), 24.11.20241004.bc947f5`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.8`
+ - nixpkgs: `/nix/store/sdzpqjwx7pdx6lsq6llyfqqf7hspp83c-source`
 ---
- pkgs/applications/terminal-emulators/rio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/terminal-emulators/rio/default.nix b/pkgs/applications/terminal-emulators/rio/default.nix
-index daea4128935c..a59ec5dcc6e9 100644
---- a/pkgs/applications/terminal-emulators/rio/default.nix
-+++ b/pkgs/applications/terminal-emulators/rio/default.nix
-@@ -55,16 +55,16 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "rio";
--  version = "0.1.16";
-+  version = "0.1.17";
- 
-   src = fetchFromGitHub {
-     owner = "raphamorim";
-     repo = "rio";
-     rev = "v${version}";
--    hash = "sha256-3OtPlaYkTPIF98CyaXWGZ/1msWHFdscqZXVviu0/O/o=";
-+    hash = "sha256-10E7tIuix0BGKFbADLhcReRC01FXV/dBivJjfSe/X/c=";
-   };
- 
--  cargoHash = "sha256-VpS3prTmAbWTd+gwAOA0BXso4gkcAFuhMZh8Go3Dlao=";
-+  cargoHash = "sha256-yGOvY5+ThSey/k8ilTTC0CzaOIJtc4hDYmdrHJC3HyE=";
- 
-   nativeBuildInputs = [
-     ncurses
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/347490

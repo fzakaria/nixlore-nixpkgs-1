@@ -1,39 +1,83 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lukts30" <llukas21307@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] picom-pijulius: 8.2-unstable-2024-09-27 -> 8.2-unstable-2024-10-05
-Date: Wed, 09 Oct 2024 08:50:39 +0000
-Message-ID: <347446.patch.8f1fd271a493@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] libnbd: format with nixfmt-rfc-style
+Date: Wed, 09 Oct 2024 08:50:40 +0000
+Message-ID: <347446.patch.8609af903385@nixpkgs.nixlore.dev>
 In-Reply-To: <347446@nixpkgs.nixlore.dev>
 References: <347446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347446/commits/8f1fd271a49358f2266d04d04d1d0c6e21e4b4aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347446/commits/8609af903385049a9201dd086547a96adb758c36
 X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pi/picom-pijulius/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/li/libnbd/package.nix | 36 +++++++++++++++++-------------
+ 1 file changed, 21 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/by-name/pi/picom-pijulius/package.nix b/pkgs/by-name/pi/picom-pijulius/package.nix
-index 686e9c371bb9..a735f2691331 100644
---- a/pkgs/by-name/pi/picom-pijulius/package.nix
-+++ b/pkgs/by-name/pi/picom-pijulius/package.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/by-name/li/libnbd/package.nix b/pkgs/by-name/li/libnbd/package.nix
+index e7b93924b7f5..8eff742e1c47 100644
+--- a/pkgs/by-name/li/libnbd/package.nix
++++ b/pkgs/by-name/li/libnbd/package.nix
+@@ -1,14 +1,16 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, bash-completion
+-, pkg-config
+-, perl
+-, buildPythonBindings ? false, python3
+-, libxml2
+-, fuse
+-, fuse3
+-, gnutls
++{
++  lib,
++  stdenv,
++  fetchurl,
++  bash-completion,
++  pkg-config,
++  perl,
++  buildPythonBindings ? false,
++  python3,
++  libxml2,
++  fuse,
++  fuse3,
++  gnutls,
  }:
- picom.overrideAttrs (previousAttrs: {
-   pname = "picom-pijulius";
--  version = "8.2-unstable-2024-09-27";
-+  version = "8.2-unstable-2024-10-05";
  
-   src = fetchFromGitHub {
-     owner = "pijulius";
-     repo = "picom";
--    rev = "d1d5a32d9ac125e1db1c2235834060fd0535b262";
--    hash = "sha256-1ycxVHaWpqGD1GuWQ8dpKrbmSSSQS8CoaY56wM18bWk=";
-+    rev = "9977760e5ace3b17453e3cd89d14bc0f8de5b5f9";
-+    hash = "sha256-lqmZqEmD/+qZg+8UOOGJB6L0FdUuZFN5qBdL593RC/A=";
+ stdenv.mkDerivation rec {
+@@ -24,8 +26,7 @@ stdenv.mkDerivation rec {
+     bash-completion
+     pkg-config
+     perl
+-  ]
+-    ++ lib.optionals buildPythonBindings [ python3 ];
++  ] ++ lib.optionals buildPythonBindings [ python3 ];
+ 
+   buildInputs = [
+     fuse
+@@ -34,7 +35,9 @@ stdenv.mkDerivation rec {
+     libxml2
+   ];
+ 
+-  configureFlags = lib.optionals buildPythonBindings [ "--with-python-installdir=${placeholder "out"}/${python3.sitePackages}" ];
++  configureFlags = lib.optionals buildPythonBindings [
++    "--with-python-installdir=${placeholder "out"}/${python3.sitePackages}"
++  ];
+ 
+   installFlags = [ "bashcompdir=$(out)/share/bash-completion/completions" ];
+ 
+@@ -63,7 +66,10 @@ stdenv.mkDerivation rec {
+       - Shell (nbdsh) for command line and scripting.
+     '';
+     license = with licenses; lgpl21Plus;
+-    maintainers = with maintainers; [ AndersonTorres humancalico ];
++    maintainers = with maintainers; [
++      AndersonTorres
++      humancalico
++    ];
+     platforms = with platforms; linux;
    };
- 
-   buildInputs = (previousAttrs.buildInputs or [ ]) ++ [ pcre ];
+ }

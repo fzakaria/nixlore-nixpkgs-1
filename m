@@ -1,15 +1,15 @@
-From: "rschulman" <rschulman@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] androidenv: updates for Android API 35
-Date: Wed, 09 Oct 2024 19:48:42 +0000
-Message-ID: <336113.c2403307550@nixpkgs.nixlore.dev>
+Date: Wed, 09 Oct 2024 20:19:06 +0000
+Message-ID: <336113.merged.1728505146@nixpkgs.nixlore.dev>
 In-Reply-To: <336113@nixpkgs.nixlore.dev>
 References: <336113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336113#issuecomment-2403307550
-X-GitHub-Login: rschulman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336113
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can this not be merged for some reason? Looks like approval was given a month ago now.
+Merged into master as facdea6901492beef0ed22f5af00f5396f5f76c1.

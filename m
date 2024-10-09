@@ -1,36 +1,69 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] grails: 6.1.2 -> 6.2.1
-Date: Wed, 09 Oct 2024 08:50:06 +0000
-Message-ID: <347446.patch.2a9b594d3a17@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] vscode-extensions.chrischinchilla.vscode-pandoc: init at 0.4.8 (#347131)
+Date: Wed, 09 Oct 2024 08:50:07 +0000
+Message-ID: <347446.patch.decafa766a83@nixpkgs.nixlore.dev>
 In-Reply-To: <347446@nixpkgs.nixlore.dev>
 References: <347446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347446/commits/2a9b594d3a172abdfd8b67e5650bb736dcc28778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347446/commits/decafa766a8321216c340b0310e443595844a64f
 X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/web/grails/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../chrischinchilla.vscode-pandoc/default.nix | 30 +++++++++++++++++++
+ .../editors/vscode/extensions/default.nix     |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/applications/editors/vscode/extensions/chrischinchilla.vscode-pandoc/default.nix
 
-diff --git a/pkgs/development/web/grails/default.nix b/pkgs/development/web/grails/default.nix
-index 3daeaa7d41b4..b2cae35485b1 100644
---- a/pkgs/development/web/grails/default.nix
-+++ b/pkgs/development/web/grails/default.nix
-@@ -11,11 +11,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "grails";
--  version = "6.1.2";
-+  version = "6.2.1";
+diff --git a/pkgs/applications/editors/vscode/extensions/chrischinchilla.vscode-pandoc/default.nix b/pkgs/applications/editors/vscode/extensions/chrischinchilla.vscode-pandoc/default.nix
+new file mode 100644
+index 000000000000..775206fa0c53
+--- /dev/null
++++ b/pkgs/applications/editors/vscode/extensions/chrischinchilla.vscode-pandoc/default.nix
+@@ -0,0 +1,30 @@
++{
++  lib,
++  vscode-utils,
++  jq,
++  moreutils,
++  pandoc,
++}:
++
++vscode-utils.buildVscodeMarketplaceExtension {
++  mktplcRef = {
++    name = "vscode-pandoc";
++    publisher = "chrischinchilla";
++    version = "0.4.8";
++    hash = "sha256-+U6AtT2wf1mE92IR+mv4aKD9/78ULus2GuwwgxdCvBA=";
++  };
++  nativeBuildInputs = [
++    jq
++    moreutils
++  ];
++  postInstall = ''
++    jq '.contributes.configuration.properties."pandoc.executable".default = "${lib.getExe pandoc}"' $out/$installPrefix/package.json | sponge $out/$installPrefix/package.json
++  '';
++  meta = {
++    description = "Converts Markdown files to pdf, docx, or html files using pandoc";
++    homepage = "https://github.com/ChrisChinchilla/vscode-pandoc#readme";
++    downloadPage = "https://marketplace.visualstudio.com/items?itemName=yzane.markdown-pdf";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ pandapip1 ];
++  };
++}
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index e093d4be1b0f..117a934b6fb5 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -905,6 +905,8 @@ let
+         };
+       };
  
-   src = fetchurl {
-     url = "https://github.com/grails/grails-core/releases/download/v${version}/grails-${version}.zip";
--    sha256 = "sha256-PoiXZuAJbKsyBRVaxwsKSDh1BzPYlgAwe/xC0qfeDgs=";
-+    sha256 = "sha256-+xwQPd9a7NQcrl0pZNCqktGryLTXXI8V/81a8pk/j48=";
-   };
- 
-   nativeBuildInputs = [ unzip ];
++      chrischinchilla.vscode-pandoc = callPackage ./chrischinchilla.vscode-pandoc { };
++
+       christian-kohler.npm-intellisense = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "npm-intellisense";

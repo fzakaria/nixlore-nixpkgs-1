@@ -1,17 +1,24 @@
 From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.telescope-git-conflicts-nvim: init at 2024-01-14
-Date: Wed, 09 Oct 2024 08:05:39 +0000
-Message-ID: <347356.r2356385292@nixpkgs.nixlore.dev>
-In-Reply-To: <347356@nixpkgs.nixlore.dev>
-References: <347356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] vimPlugins: add nvimRequireChecks
+Date: Wed, 09 Oct 2024 08:08:38 +0000
+Message-ID: <347398.rc1793067675@nixpkgs.nixlore.dev>
+In-Reply-To: <347398.patch.37d6ced6f991@nixpkgs.nixlore.dev>
+References: <347398@nixpkgs.nixlore.dev> <347398.patch.37d6ced6f991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347356#pullrequestreview-2356385292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347398#discussion_r1793067675
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -227,7 +249,8 @@ in
+>          substituteInPlace "$out"/plugin/clang_complete.vim \
+>            --replace "let g:clang_library_path = ''
+>        + "''"
+> -      + ''        " "let g:clang_library_path='${llvmPackages.libclang.lib}/lib/libclang.so'"
+> +      + ''
+> +        " "let g:clang_library_path='${llvmPackages.libclang.lib}/lib/libclang.so'"
 
-Please, include only changes related to the plugin
+Doesn't this change AST tree?

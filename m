@@ -1,45 +1,70 @@
-From: "agilesteel" <agilesteel@users.noreply.github.com>
+From: "Vladyslav Pekker" <agilesteel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bloop: 2.0.2 -> 2.0.3
-Date: Wed, 09 Oct 2024 12:35:17 +0000
-Message-ID: <347473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bloop: 2.0.2 -> 2.0.3
+Date: Wed, 09 Oct 2024 12:35:18 +0000
+Message-ID: <347473.patch.a871554f94be@nixpkgs.nixlore.dev>
+In-Reply-To: <347473@nixpkgs.nixlore.dev>
+References: <347473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347473/commits/a871554f94be9c6300e7ae501501e7b5a7a2bc6c
 X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `J. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix                        |  6 ++++++
+ .../development/tools/build-managers/bloop/default.nix | 10 +++++-----
+ 2 files changed, 11 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347473
-base-commit: 9fd89c03fef50f5915dba2cfa82547f3b9fc643c
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3a1645c55170..8f5de02bfa2b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -668,6 +668,12 @@
+     githubId = 19290901;
+     name = "Andrew Brooks";
+   };
++  agilesteel = {
++    email = "agilesteel@gmail.com";
++    github = "agilesteel";
++    githubId = 1141462;
++    name = "Vladyslav Pekker";
++  };
+   aherrmann = {
+     email = "andreash87@gmx.ch";
+     github = "aherrmann";
+diff --git a/pkgs/development/tools/build-managers/bloop/default.nix b/pkgs/development/tools/build-managers/bloop/default.nix
+index b0d9c72ad224..b6db8634c06e 100644
+--- a/pkgs/development/tools/build-managers/bloop/default.nix
++++ b/pkgs/development/tools/build-managers/bloop/default.nix
+@@ -10,7 +10,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "bloop";
+-  version = "2.0.2";
++  version = "2.0.3";
+ 
+   platform =
+     if stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64 then "x86_64-pc-linux"
+@@ -36,9 +36,9 @@ stdenv.mkDerivation rec {
+   bloop-binary = fetchurl rec {
+     url = "https://github.com/scalacenter/bloop/releases/download/v${version}/bloop-${platform}";
+     sha256 =
+-      if stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64 then "sha256-xYVfgi3ANjBiuf4/5FDgSYDL/fPsvuJn4jFxAEVYct4="
+-      else if stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64 then "sha256-lq0S2AsulcUUYDd3qnWonwd/W0/gb7lJwC+QTYTlTdg="
+-      else if stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64 then "sha256-e+9Q7xIEsHloaKOj13vZnGs2vulkOJv7tCOuACobHvk="
++      if stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64 then "sha256-aEsEXGaKi+wziNAuuX3s/LWB6/fIjon9NF3w9c/lTUE="
++      else if stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64 then "sha256-dEVWDwFVsg1eqrAAfuuR5FUFyAt44ev7UP7zxByzW14="
++      else if stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64 then "sha256-0rYdivIas6ECwGPm3bACMzHhS+yxQNLtEPxPQAXkSg0="
+       else throw "unsupported platform";
+   };
+ 
+@@ -70,6 +70,6 @@ stdenv.mkDerivation rec {
+     description = "Scala build server and command-line tool to make the compile and test developer workflows fast and productive in a build-tool-agnostic way";
+     mainProgram = "bloop";
+     platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin" ];
+-    maintainers = with maintainers; [ kubukoz tomahna ];
++    maintainers = with maintainers; [ agilesteel kubukoz tomahna ];
+   };
+ }

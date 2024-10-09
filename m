@@ -1,19 +1,27 @@
 From: "kittywitch" <kittywitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] openwebrxplus: init at 1.2.70
-Date: Wed, 09 Oct 2024 22:35:58 +0000
-Message-ID: <347566.c2403543917@nixpkgs.nixlore.dev>
-In-Reply-To: <347566@nixpkgs.nixlore.dev>
-References: <347566@nixpkgs.nixlore.dev>
+Date: Wed, 09 Oct 2024 22:36:25 +0000
+Message-ID: <347566.rc1794318084@nixpkgs.nixlore.dev>
+In-Reply-To: <347566.rc1794148968@nixpkgs.nixlore.dev>
+References: <347566@nixpkgs.nixlore.dev> <347566.rc1794148968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347566#issuecomment-2403543917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347566#discussion_r1794318084
 X-GitHub-Login: kittywitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't think we should copy the original maintainers over
+> diff --git a/pkgs/by-name/op/openwebrxplus/package.nix b/pkgs/by-name/op/openwebrxplus/package.nix
+> @@ -0,0 +1,204 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/luarvique/openwebrx";
+> +    description =
+> +      "A simple DSP library and command-line tool for Software Defined Radio";
+> +    mainProgram = "openwebrx";
+> +    license = licenses.gpl3Only;
+> +    maintainers = with maintainers; [ arcnmx kittywitch ] ++ teams.c3d2.members;
 
-I would be happy to maintain this package & module, for what it's worth. Though I didn't maintain what it was derived from, aside from the package & module taken from gensokyo-zone/infrastructure, I think we extended it from the original openwebrx?
-
-(wah my potential hacktoberfest pr for upstreaming ;;;;)
+happy to help, tbh

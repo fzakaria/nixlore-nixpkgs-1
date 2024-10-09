@@ -1,15 +1,20 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vencord: 1.10.3 -> 1.10.4
-Date: Wed, 09 Oct 2024 16:06:01 +0000
-Message-ID: <347442.c2402740269@nixpkgs.nixlore.dev>
-In-Reply-To: <347442@nixpkgs.nixlore.dev>
-References: <347442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] go-task: 3.38.0 -> 3.39.2
+Date: Wed, 09 Oct 2024 16:08:14 +0000
+Message-ID: <347340.c2402744818@nixpkgs.nixlore.dev>
+In-Reply-To: <347340@nixpkgs.nixlore.dev>
+References: <347340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347442#issuecomment-2402740269
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347340#issuecomment-2402744818
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> > Just run go mod update on the package.
+> > >
+> 
+> do you mean `go mod vendor` ?
+
+I meant nix-update https://github.com/Mic92/nix-update but probably got distracted while writting

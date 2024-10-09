@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exo: 0-unstable-2024-10-06 -> 0-unstable-2024-10-09
-Date: Wed, 09 Oct 2024 20:41:21 +0000
-Message-ID: <347545.c2403390836@nixpkgs.nixlore.dev>
-In-Reply-To: <347545@nixpkgs.nixlore.dev>
-References: <347545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.155.2 -> 0.156.0
+Date: Wed, 09 Oct 2024 20:49:47 +0000
+Message-ID: <347546.c2403403640@nixpkgs.nixlore.dev>
+In-Reply-To: <347546@nixpkgs.nixlore.dev>
+References: <347546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347545#issuecomment-2403390836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347546#issuecomment-2403403640
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,36 +16,32 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 347545`
+Command: `nixpkgs-review pr 347546`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- exo
-- exo.dist
+- zed-editor
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- exo
-- exo.dist
+- zed-editor
 
 ---
 ### `x86_64-darwin`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+  :fast_forward: 1 package marked as broken and skipped:
 
-- exo
-- exo.dist
+- zed-editor
 
 ---
 ### `aarch64-darwin`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+  :fast_forward: 1 package marked as broken and skipped:
 
-- exo
-- exo.dist
+- zed-editor

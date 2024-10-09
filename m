@@ -1,17 +1,17 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.datasalad: 0.3.0 -> 0.4.0
-Date: Wed, 09 Oct 2024 17:54:03 +0000
-Message-ID: <347505.r2357824219@nixpkgs.nixlore.dev>
-In-Reply-To: <347505@nixpkgs.nixlore.dev>
-References: <347505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deno: 1.46.3 -> 2.0.0, deno_1: init at 1.46.3
+Date: Wed, 09 Oct 2024 18:02:45 +0000
+Message-ID: <347484.c2402957670@nixpkgs.nixlore.dev>
+In-Reply-To: <347484@nixpkgs.nixlore.dev>
+References: <347484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347505#pullrequestreview-2357824219
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347484#issuecomment-2402957670
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Note: might wait a bit for the deno v2 announcement blog
 
-Reviewed-by: gador <gador@users.noreply.github.com>
+Even better, an announcement video/live 2 hrs ago! https://www.youtube.com/watch?v=d35SlRgVxT8

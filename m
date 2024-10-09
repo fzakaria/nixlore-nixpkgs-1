@@ -1,15 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Congee" <Congee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: replace `stdenv.is` in non nix files
-Date: Wed, 09 Oct 2024 15:17:35 +0000
-Message-ID: <344342.merged.1728487055@nixpkgs.nixlore.dev>
-In-Reply-To: <344342@nixpkgs.nixlore.dev>
-References: <344342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ra-multiplex: 0.2.2 -> 0.2.5
+Date: Wed, 09 Oct 2024 16:09:28 +0000
+Message-ID: <344462.rc1793796891@nixpkgs.nixlore.dev>
+In-Reply-To: <344462.rc1787291537@nixpkgs.nixlore.dev>
+References: <344462@nixpkgs.nixlore.dev> <344462.rc1787291537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344342
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344462#discussion_r1793796891
+X-GitHub-Login: Congee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f678d0b7770a59a784d268ae1d4ea4c8f94d71ee.
+> diff --git a/pkgs/development/tools/rust/ra-multiplex/default.nix b/pkgs/development/tools/rust/ra-multiplex/default.nix
+> @@ -5,24 +5,24 @@
+> [...]
+> +  version = "0.2.5";
+>  
+>    src = fetchFromGitHub {
+>      owner = "pr2502";
+> -    repo = "ra-multiplex";
+> -    rev = "dcb5f83890cb91016b0a1590cc1b732606bb6ec1";
+> -    hash = "sha256-Hf4Gj9eXEP4gXiqNV4Jq0oiGLX3DtDF9At1feEZ+bUE=";
+> +    repo = pname;
+
+thank you very much!

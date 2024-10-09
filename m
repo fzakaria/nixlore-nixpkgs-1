@@ -1,87 +1,46 @@
-From: "Jack Wilsdon" <jack@wilsdon.me>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ttop: 1.2.8 -> 1.5.2
-Date: Wed, 09 Oct 2024 19:14:33 +0000
-Message-ID: <347577.patch.ac8c2c28b33b@nixpkgs.nixlore.dev>
-In-Reply-To: <347577@nixpkgs.nixlore.dev>
-References: <347577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dhcpcd: bring back enablePrivSep option, nixos/release-notes: remove duplicate note
+Date: Wed, 09 Oct 2024 19:18:51 +0000
+Message-ID: <347578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347577/commits/ac8c2c28b33be54b95c8ea288d046b3bee41156b
-X-GitHub-Login: jackwilsdon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347578
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tt/ttop/lock.json   | 22 +++++++++++-----------
- pkgs/by-name/tt/ttop/package.nix |  4 ++--
- 2 files changed, 13 insertions(+), 13 deletions(-)
+A couple of fixes of https://github.com/NixOS/nixpkgs/pull/336988
 
-diff --git a/pkgs/by-name/tt/ttop/lock.json b/pkgs/by-name/tt/ttop/lock.json
-index 16c54d52f980..0b93ea7b4e43 100644
---- a/pkgs/by-name/tt/ttop/lock.json
-+++ b/pkgs/by-name/tt/ttop/lock.json
-@@ -10,19 +10,19 @@
-       "rev": "9f51fc4e94d0960ab63fa6ea274518159720aa69",
-       "sha256": "1n8cx5vl26ppjsn889zmfpa37yhlxahy2va4bqp6q4v4r1dl1h14",
-       "srcDir": "src",
--      "url": "https://github.com/Yardanico/asciigraph/archive/9f51fc4e94d0960ab63fa6ea274518159720aa69.tar.gz"
-+      "url": "https://github.com/nimbackup/asciigraph/archive/9f51fc4e94d0960ab63fa6ea274518159720aa69.tar.gz"
-     },
-     {
-       "method": "fetchzip",
-       "packages": [
-         "illwill"
-       ],
--      "path": "/nix/store/3lmm3z36qn4gz7bfa209zv0pqrpm3di9-source",
--      "ref": "v0.3.2",
--      "rev": "1d12cb36ab7b76c31d2d25fa421013ecb382e625",
--      "sha256": "0f9yncl5gbdja18mrqf5ixrdgrh95k0khda923dm1jd1x1b7ar8z",
-+      "path": "/nix/store/k3sxzm7qnkgnwkrfd8hc3gkwzbayb1h1-source",
-+      "ref": "v0.4.1",
-+      "rev": "2736d9e0eb6b2bf32cd2fdb8226407a388362cd1",
-+      "sha256": "0hiic5yjsaw6sgl1jzmfpm5g6a5ckzmd29c3pzg30glchn2g94sk",
-       "srcDir": "",
--      "url": "https://github.com/johnnovak/illwill/archive/1d12cb36ab7b76c31d2d25fa421013ecb382e625.tar.gz"
-+      "url": "https://github.com/johnnovak/illwill/archive/99a120f7f69868b94f5d35ce7e21dd12535de70c.tar.gz"
-     },
-     {
-       "method": "fetchzip",
-@@ -52,12 +52,12 @@
-       "packages": [
-         "zippy"
-       ],
--      "path": "/nix/store/dj520pi1q9xh5gplcjs0jsn5wgnaa0cr-source",
--      "ref": "0.10.11",
--      "rev": "9560f3d20479fb390c97f731ef8d100f1ed54e6c",
--      "sha256": "140r42kgynwsnrga4x2mildx9pflwniyhjjzmid2jvnl4i6jrsr4",
-+      "path": "/nix/store/zcd2hmjxlkp1bpb7c9xrpg153ssj3w0b-source",
-+      "ref": "0.10.16",
-+      "rev": "a99f6a7d8a8e3e0213b3cad0daf0ea974bf58e3f",
-+      "sha256": "16qdnyql8d7nm7nwwpq0maflm3p6cpbb2jfaqx6xkld9xkc9lsbv",
-       "srcDir": "src",
--      "url": "https://github.com/guzba/zippy/archive/9560f3d20479fb390c97f731ef8d100f1ed54e6c.tar.gz"
-+      "url": "https://github.com/guzba/zippy/archive/a99f6a7d8a8e3e0213b3cad0daf0ea974bf58e3f.tar.gz"
-     }
-   ]
- }
-diff --git a/pkgs/by-name/tt/ttop/package.nix b/pkgs/by-name/tt/ttop/package.nix
-index 013bac08fea2..041ecff72011 100644
---- a/pkgs/by-name/tt/ttop/package.nix
-+++ b/pkgs/by-name/tt/ttop/package.nix
-@@ -2,13 +2,13 @@
- 
- buildNimPackage (finalAttrs: {
-   pname = "ttop";
--  version = "1.2.8";
-+  version = "1.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "inv2004";
-     repo = "ttop";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-QMUrA3OjxlDa1OxptJL7T3SPDTzSwVz6zz+ueh9eovM=";
-+    hash = "sha256-/rs5JjTXxptVHXL3fY8qP6Be3r5N871CEbUH7w6zx4A=";
-   };
- 
-   lockFile = ./lock.json;
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested via `dhcpcd.tests`
+- [x] built manual as `nix build -f nixos/release.nix manual.x86_64-linux`
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+cc: @aanderse @izorkin @vcunat
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347578
+base-commit: d671f1fc74c1d5e046964539d3abee514d73dfb8

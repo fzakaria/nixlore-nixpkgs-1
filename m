@@ -1,44 +1,36 @@
-From: "networkException" <git@nwex.de>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ungoogled-chromium: 129.0.6668.89-1 -> 129.0.6668.100-1
-Date: Wed, 09 Oct 2024 22:22:50 +0000
-Message-ID: <347609.patch.d1c465b1114b@nixpkgs.nixlore.dev>
-In-Reply-To: <347609@nixpkgs.nixlore.dev>
-References: <347609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Mass pings be gone, code owners for all
+Date: Wed, 09 Oct 2024 22:32:33 +0000
+Message-ID: <347610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347609/commits/d1c465b1114b318c66b8037e0606592c6e2eb8b2
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347610
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2024/10/stable-channel-update-for-desktop_8.html
+This PR effectively disables the native GitHub codeowners feature and enables the new alternate codeowners mechanism introduced in https://github.com/NixOS/nixpkgs/pull/336261, meaning that:
+- Targeting the wrong branch won't trigger mass pings anymore, and if the wrong base branch is chosen, a [helpful comment](https://github.com/Infinisil-s-Test-Organization/nixpkgs/pull/28#issuecomment-2403617686) is posted telling you how to fix it, so no need to worry about the wrong base branch anymore! (though it might take some time for this to be propagated to non-master branches)
+- We can now declare users without write access as code owners!
 
-This update includes 3 security fixes.
+## Things done
 
-CVEs:
-CVE-2024-9602 CVE-2024-9603
+- [x] Made sure that reviews wouldn't be rerequested: https://github.com/NixOS/nixpkgs/pull/347592
+- <del>[ ]</del> Checked that it would do the right thing when the wrong base branch is used
+  - It's hard to see that because we'd need somebody to wait for ~2 minutes without fixing the problem nor closing a PR, see https://github.com/NixOS/nixpkgs/pull/336261#issuecomment-2403383085
+- [x] Checked that codeowners would be requested if enabled: https://github.com/NixOS/nixpkgs/pull/347354#event-14570645380 (that we could see this is a bit of a happy accident, see https://github.com/NixOS/nixpkgs/pull/347538)
+- [x] Checked that codeowners problems get detected (https://github.com/NixOS/nixpkgs/pull/347348, https://github.com/NixOS/nixpkgs/pull/346858#issuecomment-2403064093)
+
 ---
- .../networking/browsers/chromium/upstream-info.nix        | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 5d437695be93..1dae6fdb4a4b 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -27,11 +27,11 @@
-         version = "2024-08-19";
-       };
-       ungoogled-patches = {
--        hash = "sha256-fKMa/TxQRzteLIYMy+gn5fDvxLyrqtSwXHWxle0bhsE=";
--        rev = "129.0.6668.89-1";
-+        hash = "sha256-kvpLE6SbXFur5xi1C8Ukvm4OoU5YB8PQCJdiakhFSAM=";
-+        rev = "129.0.6668.100-1";
-       };
-     };
--    hash = "sha256-+n9LjRLFvVB/pYkSrRCxln/Xn2paFyoY+mJGD73NtII=";
--    version = "129.0.6668.89";
-+    hash = "sha256-LOZ9EPw7VgBNEV7Wxb8H5WfSYTTWOL8EDP91uCrZAsA=";
-+    version = "129.0.6668.100";
-   };
- }
+This work is sponsored by [Antithesis](https://antithesis.com/) :sparkles:
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347610
+base-commit: 6422c786dd51f95f66bb2f2ba91798faf08b02ae

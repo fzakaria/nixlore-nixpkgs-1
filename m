@@ -1,18 +1,18 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] firefox-esr-128-unwrapped: 128.3.0 -> 128.3.1
-Date: Wed, 09 Oct 2024 14:38:20 +0000
-Message-ID: <347500.patch.955826bf83ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] firefox-esr-115-unwrapped: 115.16.0esr -> 115.16.1esr
+Date: Wed, 09 Oct 2024 14:38:21 +0000
+Message-ID: <347500.patch.8ef7cb10ba7a@nixpkgs.nixlore.dev>
 In-Reply-To: <347500@nixpkgs.nixlore.dev>
 References: <347500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347500/commits/955826bf83ace52371924d94577c2d4bdc645074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347500/commits/8ef7cb10ba7a0f519772deb935524fbe7b895e0b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mozilla.org/en-US/firefox/128.3.1/releasenotes/
+https://www.mozilla.org/en-US/firefox/115.16.1/releasenotes/
 https://www.mozilla.org/security/advisories/mfsa2024-51/
 
 Fixes: CVE-2024-9680
@@ -21,19 +21,20 @@ Fixes: CVE-2024-9680
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index efddcae187a5..106a609b2630 100644
+index 106a609b2630..3b681a451fd6 100644
 --- a/pkgs/applications/networking/browsers/firefox/packages.nix
 +++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -96,10 +96,10 @@
+@@ -125,11 +125,11 @@
  
-   firefox-esr-128 = buildMozillaMach rec {
-     pname = "firefox";
--    version = "128.3.0esr";
-+    version = "128.3.1esr";
+   firefox-esr-115 = (buildMozillaMach rec {
+     pname = "firefox-esr-115";
+-    version = "115.16.0esr";
++    version = "115.16.1esr";
+     applicationName = "Mozilla Firefox ESR";
      src = fetchurl {
        url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "3c6ef272c0fb653d030fe3f7f72aa0e1097b1c6759556166815cde15465330f988b3bc23df4b4eb753daee930edbb1ef72145273cb29d0952bd9d7c547050f9b";
-+      sha512 = "c5c1a2e951e0dbb1259a0f77a26b8678bfa4a4c7e909f8fcd5c6d0f807625926824ed235e114d9bab5e289232efaaf4c6691764db64860161ebc9bece9200f0c";
+-      sha512 = "b6f93ec3d6acac5df177253c65b833c017e65ed6e78e96ff029098443928d291f6f67164aedb83d80aa28ee9dee305086597798238d3330e35183030e53e3550";
++      sha512 = "eca42b3494fdab73e67d5c8e8b76520729adb75b5cad85172953dba56b225b0f05dcfea70fe8cc3e1bf1cd3d7103159cc20095d5480bb1b0e6d3ec90588988a8";
      };
  
      meta = {

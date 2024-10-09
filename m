@@ -1,27 +1,17 @@
-From: "samueltardieu" <samueltardieu@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_tomato-c:_2023-8-21_=E2=86=92_2024-4-19?=
-Date: Wed, 09 Oct 2024 07:23:42 +0000
-Message-ID: <347360.rc1793002341@nixpkgs.nixlore.dev>
-In-Reply-To: <347360.rc1792647230@nixpkgs.nixlore.dev>
-References: <347360@nixpkgs.nixlore.dev> <347360.rc1792647230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] liboqs: 0.10.1 -> 0.11.0, oqs-provider: 0.6.1 -> 0.7.0
+Date: Wed, 09 Oct 2024 07:29:38 +0000
+Message-ID: <347312.r2356285977@nixpkgs.nixlore.dev>
+In-Reply-To: <347312@nixpkgs.nixlore.dev>
+References: <347312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347360#discussion_r1793002341
-X-GitHub-Login: samueltardieu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347312#pullrequestreview-2356285977
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/to/tomato-c/package.nix b/pkgs/by-name/to/tomato-c/package.nix
-> @@ -1,39 +1,29 @@
-> [...]
-> +  ncurses,
-> +  pkg-config,
->  }:
->  
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "tomato-c";
-> -  version = "unstable-2023-08-21";
-> +  version = "unstable-2024-04-19";
+Approved.
 
-Done.
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>

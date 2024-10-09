@@ -1,21 +1,27 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "lukts30" <lukts30@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lxgw-wenkai: move to `pkgs/by-name`, 1.330 -> 1.500, add ryanccn as maintainer
-Date: Wed, 09 Oct 2024 13:55:16 +0000
-Message-ID: <346303.r2357243456@nixpkgs.nixlore.dev>
-In-Reply-To: <346303@nixpkgs.nixlore.dev>
-References: <346303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] styluslabs-write: init at 2024-10-12
+Date: Wed, 09 Oct 2024 14:14:16 +0000
+Message-ID: <346463.rc1793610228@nixpkgs.nixlore.dev>
+In-Reply-To: <346463.rc1792482916@nixpkgs.nixlore.dev>
+References: <346463@nixpkgs.nixlore.dev> <346463.rc1792482916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346303#pullrequestreview-2357243456
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346463#discussion_r1793610228
+X-GitHub-Login: lukts30
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/st/styluslabs-write/package.nix b/pkgs/by-name/st/styluslabs-write/package.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +    owner = "styluslabs";
+> +    repo = "Write";
+> +    rev = "7110e5db87c154d28efd9507be4ab768af7403e0";
+> +    hash = "sha256-/IYI/trC14IBYtYn9LkjNrMZoCn6jtQIgq0ZqnsLISs=";
+> +    fetchSubmodules = true;
+> +  };
+> +
+> +  patches = [ ./sdl2_link_dynamic.patch ];
 
-LGTM. Only nitpick is that it would be better to split the removal of the current maintainer into a separate commit
-
-Also CC @Eliot00 as that current maintainer
-
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+https://github.com/styluslabs/Write/pull/3

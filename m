@@ -1,39 +1,36 @@
 From: "Vonfry" <mail@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] fcitx5: 5.1.10 -> 5.1.11
-Date: Wed, 09 Oct 2024 00:46:41 +0000
-Message-ID: <347380.patch.5405b9ab5777@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] fcitx5-anthy: 5.1.4 -> 5.1.5
+Date: Wed, 09 Oct 2024 00:46:42 +0000
+Message-ID: <347380.patch.24f05c2a4e9b@nixpkgs.nixlore.dev>
 In-Reply-To: <347380@nixpkgs.nixlore.dev>
 References: <347380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347380/commits/5405b9ab5777dd21f53621ffe6c5737accfc9579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347380/commits/24f05c2a4e9b441326433682eead9511bcad4797
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fcitx/fcitx5/compare/5.1.10...5.1.11
 ---
- pkgs/tools/inputmethods/fcitx5/default.nix | 4 ++--
+ pkgs/tools/inputmethods/fcitx5/fcitx5-anthy.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/default.nix b/pkgs/tools/inputmethods/fcitx5/default.nix
-index 7fdee4f166a3..2a591c0d68d0 100644
---- a/pkgs/tools/inputmethods/fcitx5/default.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/default.nix
-@@ -44,13 +44,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "fcitx5";
--  version = "5.1.10";
-+  version = "5.1.11";
+diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-anthy.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-anthy.nix
+index afe410f9e295..ea9a20944110 100644
+--- a/pkgs/tools/inputmethods/fcitx5/fcitx5-anthy.nix
++++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-anthy.nix
+@@ -3,11 +3,11 @@
  
-   src = fetchFromGitHub {
-     owner = "fcitx";
-     repo = pname;
-     rev = version;
--    hash = "sha256-rMtCzFe3imF/uY0kXM2ivyt11r5qNTNab7GkWzdeC/g=";
-+    hash = "sha256-8J2gr2quZvJELd3zzhgwZUowjkOylpM6VZGJ1G3VomI=";
+ stdenv.mkDerivation rec {
+   pname = "fcitx5-anthy";
+-  version = "5.1.4";
++  version = "5.1.5";
+ 
+   src = fetchurl {
+     url = "https://download.fcitx-im.org/fcitx5/fcitx5-anthy/${pname}-${version}.tar.zst";
+-    hash = "sha256-e0X00plXfRgoSkhTDVJfububin8h+NiGzrnOSIaSa7g=";
++    hash = "sha256-heSO2eArdSnOmIg7JG8vOo5y3g5dSPOuXkUfeNqKzSA=";
    };
  
-   prePatch = ''
+   nativeBuildInputs = [ cmake extra-cmake-modules pkg-config zstd ];

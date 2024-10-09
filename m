@@ -1,13 +1,13 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] add support for building fully dm-verity protected images with systemd-repart
-Date: Wed, 09 Oct 2024 14:35:48 +0000
-Message-ID: <343252.rc1793647926@nixpkgs.nixlore.dev>
-In-Reply-To: <343252.patch.942588c6866d@nixpkgs.nixlore.dev>
-References: <343252@nixpkgs.nixlore.dev> <343252.patch.942588c6866d@nixpkgs.nixlore.dev>
+Date: Wed, 09 Oct 2024 14:39:48 +0000
+Message-ID: <343252.rc1793654567@nixpkgs.nixlore.dev>
+In-Reply-To: <343252.rc1793647926@nixpkgs.nixlore.dev>
+References: <343252@nixpkgs.nixlore.dev> <343252.rc1793647926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343252#discussion_r1793647926
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343252#discussion_r1793654567
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              # to the closure that was used to build it
 > +              unsafeDiscardReferences.out = true;
 
-Curious why we couldn't move this into `repart-image.nix`.  Don't we always want to discard references?
+I think it can be moved there

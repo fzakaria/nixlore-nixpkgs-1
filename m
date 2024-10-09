@@ -1,34 +1,17 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nuget-to-nix: add meta.mainProgram
-Date: Wed, 09 Oct 2024 10:34:00 +0000
-Message-ID: <347459.patch.995ee2fa2ca5@nixpkgs.nixlore.dev>
-In-Reply-To: <347459@nixpkgs.nixlore.dev>
-References: <347459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codux: 15.34.0 -> 15.35.2
+Date: Wed, 09 Oct 2024 10:34:03 +0000
+Message-ID: <347405.r2356744014@nixpkgs.nixlore.dev>
+In-Reply-To: <347405@nixpkgs.nixlore.dev>
+References: <347405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347459/commits/995ee2fa2ca54fb6d46f0a03b9ab4172260c2e3e
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347405#pullrequestreview-2356744014
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/dotnet/nuget-to-nix/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/build-support/dotnet/nuget-to-nix/default.nix b/pkgs/build-support/dotnet/nuget-to-nix/default.nix
-index 52f5f9906ba1..6a746d30a8ff 100644
---- a/pkgs/build-support/dotnet/nuget-to-nix/default.nix
-+++ b/pkgs/build-support/dotnet/nuget-to-nix/default.nix
-@@ -28,7 +28,10 @@ runCommandLocal "nuget-to-nix" {
-     ];
-   };
- 
--  meta.description = "Convert a nuget packages directory to a lockfile for buildDotnetModule";
-+  meta = {
-+    description = "Convert a nuget packages directory to a lockfile for buildDotnetModule";
-+    mainProgram = "nuget-to-nix";
-+  };
- } ''
-   install -Dm755 $script $out/bin/nuget-to-nix
- ''
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

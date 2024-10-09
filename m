@@ -1,32 +1,88 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Avoid rerequesting reviews with the new codeowners mechanism
-Date: Wed, 09 Oct 2024 20:26:42 +0000
-Message-ID: <347592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ci/request-reviews: Don't rerequest users that already reviewed
+Date: Wed, 09 Oct 2024 20:26:43 +0000
+Message-ID: <347592.patch.9a054bb9ddf6@nixpkgs.nixlore.dev>
+In-Reply-To: <347592@nixpkgs.nixlore.dev>
+References: <347592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347592/commits/9a054bb9ddf6413ff5252904321a14b5f1afec9d
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a follow-up to https://github.com/NixOS/nixpkgs/pull/336261, the automation should never rerequest reviews from users that already reviewed the changes, which is what was happening before this change: https://github.com/NixOS/nixpkgs/pull/347354#event-14570645380
+The automation should never rerequest reviews from users that already
+reviewed the changes, which is what was happening before this change:
 
-Furthermore, request reviews from individual team members. This makes this alternate codeowner mechanism behave differently than the native GitHub one, but there's no other way to avoid rerequesting reviews from teams when a member already reviewed the PR.
+https://github.com/NixOS/nixpkgs/pull/347354#event-14570645380
 
-## Things done
-
-- [x] Tested that reviews aren't rerequested: https://github.com/Infinisil-s-Test-Organization/nixpkgs/pull/24 (retriggered CI after the review was requested)
-
+Also reorder the arguments to make more sense
 ---
+ ci/request-reviews/get-reviewers.sh   | 28 +++++++++++++++++++++------
+ ci/request-reviews/request-reviews.sh |  2 +-
+ 2 files changed, 23 insertions(+), 7 deletions(-)
 
-This work is sponsored by [Antithesis](https://antithesis.com/) :sparkles:
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347592
-base-commit: a96de161764bd9fca95cdd7c2e98fd8045ad1e82
+diff --git a/ci/request-reviews/get-reviewers.sh b/ci/request-reviews/get-reviewers.sh
+index d5cd9e0a4fd4..6a7b8edd8202 100755
+--- a/ci/request-reviews/get-reviewers.sh
++++ b/ci/request-reviews/get-reviewers.sh
+@@ -10,16 +10,18 @@ log() {
+     echo "$@" >&2
+ }
+ 
+-if (( "$#" < 5 )); then
+-    log "Usage: $0 GIT_REPO BASE_REF HEAD_REF OWNERS_FILE PR_AUTHOR"
++if (( "$#" < 7 )); then
++    log "Usage: $0 GIT_REPO OWNERS_FILE BASE_REPO BASE_REF HEAD_REF PR_NUMBER PR_AUTHOR"
+     exit 1
+ fi
+ 
+ gitRepo=$1
+-baseRef=$2
+-headRef=$3
+-ownersFile=$4
+-prAuthor=$5
++ownersFile=$2
++baseRepo=$3
++baseRef=$4
++headRef=$5
++prNumber=$6
++prAuthor=$7
+ 
+ tmp=$(mktemp -d)
+ trap 'rm -rf "$tmp"' exit
+@@ -77,6 +79,20 @@ if [[ -v users[$prAuthor] ]]; then
+     unset 'users[$prAuthor]'
+ fi
+ 
++gh api \
++    -H "Accept: application/vnd.github+json" \
++    -H "X-GitHub-Api-Version: 2022-11-28" \
++    "/repos/$baseRepo/pulls/$prNumber/reviews" \
++    --jq '.[].user.login' > "$tmp/already-reviewed-by"
++
++# And we don't want to rerequest reviews from people who already reviewed
++while read -r user; do
++    if [[ -v users[$user] ]]; then
++        log "User $user is a code owner but has already left a review, ignoring"
++        unset 'users[$user]'
++    fi
++done < "$tmp/already-reviewed-by"
++
+ # Turn it into a JSON for the GitHub API call to request PR reviewers
+ jq -n \
+     --arg users "${!users[*]}" \
+diff --git a/ci/request-reviews/request-reviews.sh b/ci/request-reviews/request-reviews.sh
+index d62ab309bcc8..a70a95a65b3a 100755
+--- a/ci/request-reviews/request-reviews.sh
++++ b/ci/request-reviews/request-reviews.sh
+@@ -80,7 +80,7 @@ if ! "$SCRIPT_DIR"/verify-base-branch.sh "$tmp/nixpkgs.git" "$headRef" "$baseRep
+ fi
+ 
+ log "Getting code owners to request reviews from"
+-"$SCRIPT_DIR"/get-reviewers.sh "$tmp/nixpkgs.git" "$baseBranch" "$headRef" "$ownersFile" "$prAuthor" > "$tmp/reviewers.json"
++"$SCRIPT_DIR"/get-reviewers.sh "$tmp/nixpkgs.git" "$ownersFile" "$baseRepo" "$baseBranch" "$headRef" "$prNumber" "$prAuthor" > "$tmp/reviewers.json"
+ 
+ log "Requesting reviews from: $(<"$tmp/reviewers.json")"
+ 

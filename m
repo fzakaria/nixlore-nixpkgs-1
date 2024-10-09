@@ -1,29 +1,16 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "andrevmatos" <andrevmatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] inxi: 3.3.35-1 -> 3.3.36-1
-Date: Tue, 08 Oct 2024 18:57:25 +0000
-Message-ID: <343209.rc1792365616@nixpkgs.nixlore.dev>
-In-Reply-To: <343209.patch.d3067155fc51@nixpkgs.nixlore.dev>
-References: <343209@nixpkgs.nixlore.dev> <343209.patch.d3067155fc51@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2024-09-21
+Date: Wed, 09 Oct 2024 00:44:40 +0000
+Message-ID: <343421.c2401054693@nixpkgs.nixlore.dev>
+In-Reply-To: <343421@nixpkgs.nixlore.dev>
+References: <343421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343209#discussion_r1792365616
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343421#issuecomment-2401054693
+X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/inxi/package.nix b/pkgs/by-name/in/inxi/package.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +      system hardware, CPU, drivers, Xorg, Desktop, Kernel, gcc version(s),
-> +      Processes, RAM usage, and a wide variety of other useful information.
-> +    '';
-> +    homepage = "https://smxi.org/docs/inxi.htm";
-> +    changelog = "https://codeberg.org/smxi/inxi/src/tag/${finalAttrs.version}/inxi.changelog";
-> +    license = lib.licenses.gpl3Plus;
-> +    platforms = lib.platforms.unix;
-> +    maintainers = [ ];
-
-Hi, this is more an invitation than a request for change.
-
-If you feel like maintaining this package adding yourself here will allow you to use the merge-bot to merge changes to this package now that it is in by-name
+I think `amdvlk` is broken in staging-next, and may require #344568
+Edit: I can confirm I managed to build staging-next's `amdvlk` after applying that patch to `glslang`

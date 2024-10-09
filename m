@@ -1,47 +1,49 @@
-From: "ngerstle" <ngerstle@gmail.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/victoriametrics: add storageLocation setting
-Date: Wed, 09 Oct 2024 20:54:06 +0000
-Message-ID: <347597.patch.1e8a6fc99cb2@nixpkgs.nixlore.dev>
-In-Reply-To: <347597@nixpkgs.nixlore.dev>
-References: <347597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librewolf-unwrapped: 130.0-3 -> 131.0.2-1
+Date: Wed, 09 Oct 2024 20:55:46 +0000
+Message-ID: <347598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347597/commits/1e8a6fc99cb242ab724538316692ff609fbaf31d
-X-GitHub-Login: ngerstle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347598
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Storing data in locations other than /var/lib/victoriametrics may be
-needed at times- retain the current default, but lift it as an option.
----
- nixos/modules/services/databases/victoriametrics.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Fixes https://www.mozilla.org/en-US/security/advisories/mfsa2024-51/#CVE-2024-9680
 
-diff --git a/nixos/modules/services/databases/victoriametrics.nix b/nixos/modules/services/databases/victoriametrics.nix
-index 923163a8049e..4afef197847a 100644
---- a/nixos/modules/services/databases/victoriametrics.nix
-+++ b/nixos/modules/services/databases/victoriametrics.nix
-@@ -11,6 +11,13 @@ let cfg = config.services.victoriametrics; in
-         The listen address for the http interface.
-       '';
-     };
-+    storageLocation = mkOption {
-+      default = "/var/lib/victoriametrics";
-+      type = types.path;
-+      description = ''
-+        The location for persistent data storage.
-+      '';
-+    };
-     retentionPeriod = mkOption {
-       type = types.int;
-       default = 1;
-@@ -41,7 +48,7 @@ let cfg = config.services.victoriametrics; in
-         DynamicUser = true;
-         ExecStart = ''
-           ${cfg.package}/bin/victoria-metrics \
--              -storageDataPath=/var/lib/victoriametrics \
-+              -storageDataPath=${cfg.storageLocation} \
-               -httpListenAddr ${cfg.listenAddress} \
-               -retentionPeriod ${toString cfg.retentionPeriod} \
-               ${lib.escapeShellArgs cfg.extraOptions}
+CVE-2024-9680
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347598
+base-commit: 48c8d415bee57982a7659fe865fc52e521a18139

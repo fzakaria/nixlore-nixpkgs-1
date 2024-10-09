@@ -1,13 +1,13 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mastodon: 4.2.13 -> 4.3.0
-Date: Wed, 09 Oct 2024 04:51:24 +0000
-Message-ID: <337545.rc1792836252@nixpkgs.nixlore.dev>
+Date: Wed, 09 Oct 2024 12:01:08 +0000
+Message-ID: <337545.rc1793394068@nixpkgs.nixlore.dev>
 In-Reply-To: <337545.rc1792008989@nixpkgs.nixlore.dev>
 References: <337545@nixpkgs.nixlore.dev> <337545.rc1792008989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337545#discussion_r1792836252
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337545#discussion_r1793394068
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    nativeBuildInputs = [ fixup-yarn-lock nodejs-slim yarn mastodonGems mastodonGems.wrappedRuby brotli ];
 > +    nativeBuildInputs = [ nodejs-slim yarn-berry mastodonGems mastodonGems.wrappedRuby brotli python3 ];
 
-Can be seen with the additional parameter `--inline-builds`.
+Try adding setuptools. That often fixed issues with pre-gyp and the like.

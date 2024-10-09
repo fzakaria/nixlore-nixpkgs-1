@@ -1,8 +1,8 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.extract-msg: 0.49.0 -> 0.50.1
-Date: Wed, 09 Oct 2024 08:18:04 +0000
-Message-ID: <347375.closed.1728461884@nixpkgs.nixlore.dev>
+Date: Wed, 09 Oct 2024 08:18:09 +0000
+Message-ID: <347375.reopened.1728461889@nixpkgs.nixlore.dev>
 In-Reply-To: <347375@nixpkgs.nixlore.dev>
 References: <347375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

@@ -1,39 +1,39 @@
 From: "Vonfry" <mail@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] fcitx5-configtool: 5.1.6 -> 5.1.7
-Date: Wed, 09 Oct 2024 00:46:45 +0000
-Message-ID: <347380.patch.1279ee714f31@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] fcitx5-hangul: 5.1.4 -> 5.1.5
+Date: Wed, 09 Oct 2024 00:46:46 +0000
+Message-ID: <347380.patch.c5ae0643de7c@nixpkgs.nixlore.dev>
 In-Reply-To: <347380@nixpkgs.nixlore.dev>
 References: <347380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347380/commits/1279ee714f313955f7a5ee83b019aff47608880d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347380/commits/c5ae0643de7c7bd378fcc2b586ae4d58652979af
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fcitx/fcitx5-configtool/compare/5.1.6...5.1.7
+Diff: https://github.com/fcitx/fcitx5-hangul/compare/5.1.4...5.1.5
 ---
- pkgs/tools/inputmethods/fcitx5/fcitx5-configtool.nix | 4 ++--
+ pkgs/tools/inputmethods/fcitx5/fcitx5-hangul.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-configtool.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-configtool.nix
-index 432ee0a6e73e..a34a2e418f00 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-configtool.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-configtool.nix
-@@ -29,13 +29,13 @@
+diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-hangul.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-hangul.nix
+index 96741f898cda..b2511be8de1d 100644
+--- a/pkgs/tools/inputmethods/fcitx5/fcitx5-hangul.nix
++++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-hangul.nix
+@@ -11,13 +11,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "fcitx5-configtool";
--  version = "5.1.6";
-+  version = "5.1.7";
+   pname = "fcitx5-hangul";
+-  version = "5.1.4";
++  version = "5.1.5";
  
    src = fetchFromGitHub {
      owner = "fcitx";
      repo = pname;
      rev = version;
--    hash = "sha256-ZB0YH5IYYjYunsVQtFaVVBW+zkTn/bgtMEWE376IoiU=";
-+    hash = "sha256-6Slh1uZglRNBLQ1ziKf2xaP+NK6Abug/6TZcYy2HFPQ=";
+-    hash = "sha256-v5XZqsQqA74NSXTPBU77C6GFlnyC/wFFPOOYn8lqidc=";
++    hash = "sha256-+IXsMT87Dc+Ad4r6/U+NLYo+04j+I58Cqz99v4Yr0uc=";
    };
  
-   cmakeFlags = [
+   nativeBuildInputs = [

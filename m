@@ -1,38 +1,70 @@
-From: "dflores1" <dflores1@users.noreply.github.com>
+From: "dflores1" <david.flores@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bustools: init at 0.44.0
-Date: Wed, 09 Oct 2024 21:24:50 +0000
-Message-ID: <347603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bustools: init at 0.44.0
+Date: Wed, 09 Oct 2024 21:24:51 +0000
+Message-ID: <347603.patch.62922959f685@nixpkgs.nixlore.dev>
+In-Reply-To: <347603@nixpkgs.nixlore.dev>
+References: <347603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347603/commits/62922959f68591eb74f10708d9ad36639bb87e0e
 X-GitHub-Login: dflores1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [*] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [*] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [*] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+bustools: nixfmt
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/347603
-base-commit: a96de161764bd9fca95cdd7c2e98fd8045ad1e82
+ pkgs/by-name/bu/bustools/package.nix | 44 ++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/bu/bustools/package.nix
+
+diff --git a/pkgs/by-name/bu/bustools/package.nix b/pkgs/by-name/bu/bustools/package.nix
+new file mode 100644
+index 000000000000..c5b777073078
+--- /dev/null
++++ b/pkgs/by-name/bu/bustools/package.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  zlib,
++  testers,
++  bustools,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "bustools";
++  version = "0.44.0";
++
++  src = fetchFromGitHub {
++    owner = "BUStools";
++    repo = "bustools";
++    rev = "v${version}";
++    sha256 = "sha256-chdHwwnhHFGJLu4KZmFJp3SZ26GFnbelm3Qz0yeKoBs=";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  buildInputs = [ zlib ];
++
++  passthru.tests.version = testers.testVersion {
++    package = bustools;
++    command = "bustools version";
++  };
++
++  meta = {
++    description = "bustools is a program for manipulating BUS files for single cell RNA-Seq datasets";
++    longDescription = ''
++      bustools is a program for manipulating BUS files for single cell RNA-Seq datasets. It can be used to error correct barcodes, collapse UMIs, produce gene count or transcript compatibility count matrices, and is useful for many other tasks. It is also part of the kallisto | bustools workflow for pre-processing single-cell RNA-seq data.
++    '';
++    homepage = "https://www.kallistobus.tools/";
++    downloadPage = "https://bustools.github.io/download";
++    changelog = "https://github.com/BUStools/bustools/releases/tag/v${version}";
++    maintainers = [ lib.maintainers.dflores ];
++    license = lib.licenses.bsd2;
++    mainProgram = "bustools";
++    platforms = lib.platforms.unix;
++  };
++}

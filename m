@@ -1,53 +1,115 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] bacon: 2.21.0 -> 3.0.0
-Date: Wed, 09 Oct 2024 11:13:45 +0000
-Message-ID: <347463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] bacon: move to pkgs/by-name
+Date: Wed, 09 Oct 2024 11:13:46 +0000
+Message-ID: <347463.patch.969e08575668@nixpkgs.nixlore.dev>
+In-Reply-To: <347463@nixpkgs.nixlore.dev>
+References: <347463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347463/commits/969e08575668cf6ad5a7d70fcb183cd637ec865a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Changelog: https://github.com/Canop/bacon/blob/v3.0.0/CHANGELOG.md
-
-- **bacon: move to pkgs/by-name**
-- **bacon: format**
-- **bacon: 2.21.0 -> 3.0.0**
-
-cc @FlorianFranzen
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ba/bacon/package.nix        | 33 ++++++++++++++++++++++++
+ pkgs/development/tools/bacon/default.nix | 33 ------------------------
+ pkgs/top-level/all-packages.nix          |  4 ---
+ 3 files changed, 33 insertions(+), 37 deletions(-)
+ create mode 100644 pkgs/by-name/ba/bacon/package.nix
+ delete mode 100644 pkgs/development/tools/bacon/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347463
-base-commit: 9f0df979fffbe91d17fa2c9ea91654fa18c616ed
+diff --git a/pkgs/by-name/ba/bacon/package.nix b/pkgs/by-name/ba/bacon/package.nix
+new file mode 100644
+index 000000000000..92303370767d
+--- /dev/null
++++ b/pkgs/by-name/ba/bacon/package.nix
+@@ -0,0 +1,33 @@
++{ lib
++, stdenv
++, rustPlatform
++, fetchFromGitHub
++, darwin
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "bacon";
++  version = "2.21.0";
++
++  src = fetchFromGitHub {
++    owner = "Canop";
++    repo = pname;
++    rev = "refs/tags/v${version}";
++    hash = "sha256-WIjTFP5koNQeHiTcVxQ18eZEdHzmpBFinvfNtirG+pg=";
++  };
++
++  cargoHash = "sha256-YaVnfwf0jyZTe6B35z9Zm9247kGU/G6nu23sHg9lnAk=";
++
++  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
++    darwin.apple_sdk.frameworks.CoreServices
++  ];
++
++  meta = with lib; {
++    description = "Background rust code checker";
++    mainProgram = "bacon";
++    homepage = "https://github.com/Canop/bacon";
++    changelog = "https://github.com/Canop/bacon/blob/v${version}/CHANGELOG.md";
++    license = licenses.agpl3Only;
++    maintainers = with maintainers; [ FlorianFranzen ];
++  };
++}
+diff --git a/pkgs/development/tools/bacon/default.nix b/pkgs/development/tools/bacon/default.nix
+deleted file mode 100644
+index 42eff7fface2..000000000000
+--- a/pkgs/development/tools/bacon/default.nix
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{ lib
+-, stdenv
+-, rustPlatform
+-, fetchFromGitHub
+-, CoreServices
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "bacon";
+-  version = "2.21.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "Canop";
+-    repo = pname;
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-WIjTFP5koNQeHiTcVxQ18eZEdHzmpBFinvfNtirG+pg=";
+-  };
+-
+-  cargoHash = "sha256-YaVnfwf0jyZTe6B35z9Zm9247kGU/G6nu23sHg9lnAk=";
+-
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+-    CoreServices
+-  ];
+-
+-  meta = with lib; {
+-    description = "Background rust code checker";
+-    mainProgram = "bacon";
+-    homepage = "https://github.com/Canop/bacon";
+-    changelog = "https://github.com/Canop/bacon/blob/v${version}/CHANGELOG.md";
+-    license = licenses.agpl3Only;
+-    maintainers = with maintainers; [ FlorianFranzen ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8198b782e9a9..5f2e5725137a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6081,10 +6081,6 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) CoreFoundation IOKit Kerberos;
+   };
+ 
+-  bacon = callPackage ../development/tools/bacon {
+-    inherit (darwin.apple_sdk.frameworks) CoreServices;
+-  };
+-
+   bats = callPackage ../development/interpreters/bats { };
+ 
+   bbe = callPackage ../tools/misc/bbe { };

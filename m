@@ -1,606 +1,777 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] darwin.adv_cmds: convert to Meson and use mkAppleDerivation
-Date: Thu, 10 Oct 2024 22:38:07 +0000
-Message-ID: <347814.patch.4624bd7959a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] darwin.AvailabilityVersions: use mkAppleDerivation
+Date: Thu, 10 Oct 2024 22:38:08 +0000
+Message-ID: <347814.patch.78076b3c12fa@nixpkgs.nixlore.dev>
 In-Reply-To: <347814@nixpkgs.nixlore.dev>
 References: <347814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347814/commits/4624bd7959a6d1edac44cdca27a91d48065c7319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347814/commits/78076b3c12fa8f8520325d9e5cb4c2734bae03e7
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../apple-source-releases/adv_cmds/boot.nix   | 101 --------
- .../adv_cmds/default.nix                      |  65 ------
- .../adv_cmds/meson.build.in                   | 220 ++++++++++++++++++
- .../adv_cmds/meson.options                    |   1 +
- .../adv_cmds/package.nix                      | 105 +++++++++
- .../darwin/apple-source-releases/default.nix  |   7 +-
+ ...t-setting-an-upper-bound-on-versions.patch | 244 ------------------
+ .../AvailabilityVersions/default.nix          |  99 -------
+ .../AvailabilityVersions/package.nix          | 113 ++++++++
+ ...t-setting-an-upper-bound-on-versions.patch | 244 ++++++++++++++++++
+ .../darwin/apple-source-releases/default.nix  |   2 +-
  .../apple-source-releases/versions.json       |   4 +
- pkgs/top-level/darwin-packages.nix            |   2 +
- 8 files changed, 334 insertions(+), 171 deletions(-)
- delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/adv_cmds/boot.nix
- delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/adv_cmds/default.nix
- create mode 100644 pkgs/os-specific/darwin/apple-source-releases/adv_cmds/meson.build.in
- create mode 100644 pkgs/os-specific/darwin/apple-source-releases/adv_cmds/meson.options
- create mode 100644 pkgs/os-specific/darwin/apple-source-releases/adv_cmds/package.nix
+ 6 files changed, 362 insertions(+), 344 deletions(-)
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/AvailabilityVersions/0001-Support-setting-an-upper-bound-on-versions.patch
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/AvailabilityVersions/default.nix
+ create mode 100644 pkgs/os-specific/darwin/apple-source-releases/AvailabilityVersions/package.nix
+ create mode 100644 pkgs/os-specific/darwin/apple-source-releases/AvailabilityVersions/patches/0001-Support-setting-an-upper-bound-on-versions.patch
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/boot.nix b/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/boot.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/AvailabilityVersions/0001-Support-setting-an-upper-bound-on-versions.patch b/pkgs/os-specific/darwin/apple-source-releases/AvailabilityVersions/0001-Support-setting-an-upper-bound-on-versions.patch
 deleted file mode 100644
-index 7d1066a25915..000000000000
---- a/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/boot.nix
+index 6dcf8eef3619..000000000000
+--- a/pkgs/os-specific/darwin/apple-source-releases/AvailabilityVersions/0001-Support-setting-an-upper-bound-on-versions.patch
 +++ /dev/null
-@@ -1,101 +0,0 @@
--{ lib, stdenv, buildPackages, appleDerivation, fetchFromGitHub, bsdmake, perl, flex, bison
+@@ -1,244 +0,0 @@
+-From dd3a2378cca465ec783fd792158b2fc11f83722c Mon Sep 17 00:00:00 2001
+-From: Randy Eckenrode <randy@largeandhighquality.com>
+-Date: Tue, 2 Jul 2024 20:04:56 -0400
+-Subject: [PATCH] Support setting an upper bound on versions
+-
+----
+- availability | 94 ++++++++++++++++++++++++++++++++++------------------
+- 1 file changed, 61 insertions(+), 33 deletions(-)
+-
+-diff --git a/availability b/availability
+-index 8ebd250..5bb9edb 100755
+---- a/availability
+-+++ b/availability
+-@@ -17,12 +17,34 @@ MIN_PYTHON = (3, 7) #Required for ordered dictionaries as default
+- if sys.version_info < MIN_PYTHON:
+-     sys.exit("Python %s.%s or later is required.\n" % MIN_PYTHON)
+- 
+-+
+-+def parse_version(ver):
+-+    if hasattr(ver, "string"):
+-+        ver = ver.string()
+-+
+-+    return (tuple(map(int, ver.split("."))) + (0, 0))[:3]
+-+
+-+
+-+def version_older_or_equal(lhs, rhs):
+-+    if not rhs:
+-+        return True
+-+
+-+    lhs_major, lhs_minor, lhs_patch = parse_version(lhs)
+-+    rhs_major, rhs_minor, rhs_patch = parse_version(rhs)
+-+
+-+    return (
+-+        lhs_major < rhs_major
+-+        or (lhs_major == rhs_major and lhs_minor < rhs_minor)
+-+        or (lhs_major == rhs_major and lhs_minor == rhs_minor and lhs_patch <= rhs_patch)
+-+    )  
+-+     
+-+
+- # The build script will embed the DSL content here, otherwise we build it at runtime
+- dslContent = None
+- # @@INSERT_DSL_CONTENT()@@
+- 
+- class VersionSetDSL:
+--    def __init__(self, data):   self.parsedDSL = self.Parser(data)
+-+    def __init__(self, data, threshold):   self.parsedDSL = self.Parser(data, threshold)
+-     def sets(self):             return self.parsedDSL.version_sets
+-     def platforms(self):        return self.parsedDSL.platforms
+- 
+-@@ -104,12 +126,15 @@ class VersionSetDSL:
+-                 self.availability_deprecation_define_name = optionals["availability_deprecation_define_name"]
+-             if "version_define_name" in optionals:
+-                 self.availability_define_prefix = f"__{optionals['version_define_name']}_"
+--        def add_version(self, version): return self.versions.append(version);
+-+        def add_version(self, version, threshold):
+-+            if version_older_or_equal(version, threshold):
+-+                self.versions.append(version)
+-         def add_variant(self, variant): return self.variants.append(variant);
+-     class Parser:
+-         platforms       = {}
+-         version_sets    = []
+--        def __init__(self, data):
+-+        def __init__(self, data, threshold):
+-+            self.threshold = threshold
+-             for line in data.splitlines():
+-                 line = line.strip().split('#',1)[0]
+-                 if not line:
+-@@ -129,7 +154,7 @@ class VersionSetDSL:
+-         def set(self, name, version, uversion):
+-             platforms = {}
+-             for (platformName, platform) in self.platforms.items():
+--                if platform.versioned:
+-+                if platform.versioned and platform.versions:
+-                     platforms[platformName] = platform.versions[-1]
+-             version_set                 = {}
+-             version_set["name"]         = name
+-@@ -138,7 +163,7 @@ class VersionSetDSL:
+-             self.version_sets.append(version_set)
+-             # TODO add error checking for version decrease
+-         def version(self, platform, version):
+--            if platform in self.platforms: self.platforms[platform].add_version(VersionSetDSL.Version(version))
+-+            if platform in self.platforms: self.platforms[platform].add_version(VersionSetDSL.Version(version), self.threshold)
+-             else:
+-                 print(f"Unknown platform \"{platform}\"")
+-                 exit(-1)
+-@@ -165,9 +190,8 @@ if not dslContent:
+-             parts = line.split()
+-             if uversion and parts and parts[0] == "set" and parts[3] == uversion:
+-                 break
+--versions = VersionSetDSL(dslContent)
+- 
+--def print_sets():
+-+def print_sets(versions):
+-     print("---")
+-     for set in versions.sets():
+-         print(f'{set["name"]}:')
+-@@ -178,7 +202,8 @@ def print_versions(platform):
+-     print(" ".join([version.string() for version in versions.platforms()[platform].versions]))
+- 
+- class Preprocessor:
+--    def __init__(self, inputFile, outputFile):
+-+    def __init__(self, versions, inputFile, outputFile):
+-+        self.versions = versions
+-         bufferedOutput = ""
+-         with tempfile.NamedTemporaryFile('w') as tmp:
+-             with open(inputFile, 'r') as input:
+-@@ -207,10 +232,10 @@ class Preprocessor:
+-         output.write("\"\"\"\n")
+-     def VERSION_MAP(self, output):
+-         sets = []
+--        for set in versions.sets():
+-+        for set in self.versions.sets():
+-             set_string = ", ".join(sorted({".{} = {}".format(os,osVersion.hex()) for (os,osVersion) in set["platforms"].items()}))
+-             sets.append("\t{{ .set = {}, {} }}".format(set["version"].hex(), set_string))
+--        platform_string = "\n".join(["    uint32_t {} = 0;".format(name) for name in versions.platforms().keys()])  
+-+        platform_string = "\n".join(["    uint32_t {} = 0;".format(name) for name in self.versions.platforms().keys()])
+-         output.write("""
+- #include <set>
+- #include <array>
+-@@ -229,16 +254,16 @@ static const std::array<VersionSetEntry, {}> sVersionMap = {{{{
+- }};
+- """.format(platform_string, len(sets), ",\n".join(sets)))
+-     def DYLD_HEADER_VERSIONS(self, output):
+--        for (name,platform) in versions.platforms().items():
+-+        for (name,platform) in self.versions.platforms().items():
+-             for version in platform.versions:
+-                 output.write(f"#define {platform.dyld_version_define_name + version.symbol() : <48}{version.hex()}\n");
+-             output.write("\n")
+--        for set in versions.sets():
+-+        for set in self.versions.sets():
+-             set_string = " / ".join(sorted({"{} {}".format(os,osVersion.string()) for(os,osVersion) in set["platforms"].items()}))
+-             output.write("// dyld_{}_os_versions => {}\n".format(set["name"], set_string))
+-             output.write("#define dyld_{}_os_versions".format(set["name"]).ljust(56, ' '))
+-             output.write("({{ (dyld_build_version_t){{0xffffffff, {}}}; }})\n\n".format(set["version"].hex()))
+--        for (name,platform) in versions.platforms().items():
+-+        for (name,platform) in self.versions.platforms().items():
+-             for version in platform.versions:
+-                 output.write("#define dyld_platform_version_{}_{}".format(platform.stylized_name, version.symbol()).ljust(56, ' '))
+-                 output.write("({{ (dyld_build_version_t){{{}, {}{}}}; }})\n".format(platform.platform_define, platform.dyld_version_define_name, version.symbol()))
+-@@ -247,14 +272,14 @@ static const std::array<VersionSetEntry, {}> sVersionMap = {{{{
+-     def ALIAS_VERSION_MACROS(self, output, platformString, newName, oldName, **optionals):
+-         minVersion =  literal_eval(optionals.get("minVersion", "0x00000000"))
+-         maxVersion =  literal_eval(optionals.get("maxVersion", "0xFFFFFFFF"))
+--        platform = versions.platforms()[platformString];
+-+        platform = self.versions.platforms()[platformString];
+-         for version in platform.versions:
+-             if literal_eval(version.hex()) < minVersion: continue
+-             if literal_eval(version.hex()) >= maxVersion: continue
+-             output.write(f'#define {newName + version.symbol() : <48} {oldName + version.symbol()}\n')
+-     def AVAILABILITY_DEFINES(self, output):
+--        for platformString in versions.platforms():
+--            platform = versions.platforms()[platformString];
+-+        for platformString in self.versions.platforms():
+-+            platform = self.versions.platforms()[platformString];
+-             if platform.bleached:
+-                 output.write(f"#ifndef __APPLE_BLEACH_SDK__\n")
+-             output.write(f"#ifndef __API_TO_BE_DEPRECATED_{platform.availability_deprecation_define_name}\n")
+-@@ -268,16 +293,16 @@ static const std::array<VersionSetEntry, {}> sVersionMap = {{{{
+-                 output.write(f"#endif /* __APPLE_BLEACH_SDK__ */\n")
+-             output.write(f"\n");
+-     def AVAILABILITY_VERSION_DEFINES(self, output):
+--        for platformString in versions.platforms():
+--            short = platform = versions.platforms()[platformString].short_version_numbers
+--            platform = versions.platforms()[platformString];
+-+        for platformString in self.versions.platforms():
+-+            short = platform = self.versions.platforms()[platformString].short_version_numbers
+-+            platform = self.versions.platforms()[platformString];
+-             for version in platform.versions:
+-                 output.write(f"#define {platform.availability_define_prefix + version.symbol() : <48}{version.decimal(short)}\n")
+-             output.write(f"/* {platform.availability_define_prefix}_NA is not defined to a value but is used as a token by macros to indicate that the API is unavailable */\n\n")
+-     def AVAILABILITY_MIN_MAX_DEFINES(self, output):
+--        for platformString in versions.platforms():
+--            platform = versions.platforms()[platformString];
+--            if not platform.versioned:
+-+        for platformString in self.versions.platforms():
+-+            platform = self.versions.platforms()[platformString];
+-+            if not platform.versioned or not platform.versions:
+-                 continue
+-             if platform.bleached:
+-                 output.write(f"#ifndef __APPLE_BLEACH_SDK__\n")
+-@@ -310,8 +335,8 @@ static const std::array<VersionSetEntry, {}> sVersionMap = {{{{
+-             output.write(f"   #define __API_UNAVAILABLE_PLATFORM_{displayName} {realName},unavailable\n")
+-         output.write(f"#if defined(__has_feature) && defined(__has_attribute)\n")
+-         output.write(f" #if __has_attribute(availability)\n")
+--        for platformString in versions.platforms():
+--            platform = versions.platforms()[platformString];
+-+        for platformString in self.versions.platforms():
+-+            platform = self.versions.platforms()[platformString];
+-             if platform.bleached:
+-                 output.write(f"#ifndef __APPLE_BLEACH_SDK__\n")
+-             writeDefines(platformString, platformString, platform.versioned)
+-@@ -326,9 +351,9 @@ static const std::array<VersionSetEntry, {}> sVersionMap = {{{{
+-         output.write(f" #endif /* __has_attribute(availability) */\n")
+-         output.write(f"#endif /* defined(__has_feature) && defined(__has_attribute) */\n")
+-     def AVAILABILITY_MACRO_IMPL(self, output, prefix, dispatcher, **optionals):
+--        count = len(versions.platforms())
+--        for platformString in versions.platforms():
+--            platform = versions.platforms()[platformString]
+-+        count = len(self.versions.platforms())
+-+        for platformString in self.versions.platforms():
+-+            platform = self.versions.platforms()[platformString]
+-             count = count + len(platform.variants)
+-         platformList    = []
+-         argList         = []
+-@@ -344,9 +369,9 @@ static const std::array<VersionSetEntry, {}> sVersionMap = {{{{
+-         scoped_availablity = False
+-         if "scoped_availablity" in optionals and optionals["scoped_availablity"] == "TRUE":
+-             scoped_availablity=True
+--        count = len(versions.platforms())
+--        for platformString in versions.platforms():
+--            platform = versions.platforms()[platformString]
+-+        count = len(self.versions.platforms())
+-+        for platformString in self.versions.platforms():
+-+            platform = self.versions.platforms()[platformString]
+-             count = count + len(platform.variants)
+-         argList = ','.join([f'{macroName}{x}' for x in reversed(range(0, count))])
+-         if "argCount" in optionals:
+-@@ -358,8 +383,9 @@ static const std::array<VersionSetEntry, {}> sVersionMap = {{{{
+-             output.write(f"    #define {name}(...) {macroName}_GET_MACRO(__VA_ARGS__,{argList},0)(__VA_ARGS__)\n")
+- 
+- parser = argparse.ArgumentParser()
+-+parser.add_argument("--threshold",                          default=False,                      help='Specifies the maximum version (inclusive) included in pre-processed headers')
+- group = parser.add_mutually_exclusive_group()
+--for (name, platform) in versions.platforms().items():
+-+for (name, platform) in VersionSetDSL(dslContent, threshold=None).platforms().items():
+-     group.add_argument("--{}".format(name), default=False, action='store_true', help="Prints all SDK versions defined for {}".format(name))
+-     for alias in platform.cmd_aliases:
+-         group.add_argument("--{}".format(alias), dest=name, default=False, action='store_true', help="Alias for --{}".format(name))
+-@@ -367,8 +393,10 @@ group.add_argument("--sets",                                default=False, actio
+- group.add_argument("--preprocess",                          nargs=2,                            help=argparse.SUPPRESS)
+- args = parser.parse_args()
+- 
+--if args.sets:                                   print_sets();
+--elif args.preprocess:                           Preprocessor(args.preprocess[0], args.preprocess[1]);
+-+versions = VersionSetDSL(dslContent, threshold=args.threshold)
+-+
+-+if args.sets:                                   print_sets(versions);
+-+elif args.preprocess:                           Preprocessor(versions, args.preprocess[0], args.preprocess[1]);
+- else:
+-     for platform in versions.platforms().keys():
+-         if getattr(args, platform, None):
+--- 
+-2.45.2
+-
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/AvailabilityVersions/default.nix b/pkgs/os-specific/darwin/apple-source-releases/AvailabilityVersions/default.nix
+deleted file mode 100644
+index c80dd6235e41..000000000000
+--- a/pkgs/os-specific/darwin/apple-source-releases/AvailabilityVersions/default.nix
++++ /dev/null
+@@ -1,99 +0,0 @@
+-{
+-  lib,
+-  stdenvNoCC,
+-  appleDerivation',
+-  gnused,
+-  python3,
+-  unifdef,
 -}:
 -
--# this derivation sucks
--# locale data was removed after adv_cmds-118, so our base is that because it's easier than
--# replicating the bizarre bsdmake file structure
--#
--# sadly adv_cmds-118 builds a mklocale and colldef that generate files that our libc can no
--# longer understand
--#
--# the more recent adv_cmds release is used for everything else in this package
+-appleDerivation' stdenvNoCC {
+-  nativeBuildInputs = [ unifdef ];
 -
--let recentAdvCmds = fetchFromGitHub {
--  owner = "apple-oss-distributions";
--  repo = "adv_cmds";
--  rev = "adv_cmds-158";
--  hash = "sha256-1qL69pGHIaefooJJ8eT83XGz9+bW7Yg3k+X9fNkMCHw=";
--};
--
--in appleDerivation {
--  depsBuildBuild = [ buildPackages.stdenv.cc ];
--  nativeBuildInputs = [ bsdmake perl bison flex ];
--  buildInputs = [ flex ];
--
--  patchPhase = ''
--    substituteInPlace BSDmakefile \
--      --replace chgrp true \
--      --replace /Developer/Makefiles/bin/compress-man-pages.pl true \
--      --replace "ps.tproj" "" --replace "gencat.tproj" "" --replace "md.tproj" "" \
--      --replace "tabs.tproj" "" --replace "cap_mkdb.tproj" "" \
--      --replace "!= tconf --test TARGET_OS_EMBEDDED" "= NO"
--
--    substituteInPlace Makefile --replace perl true
--
--    substituteInPlace colldef.tproj/scan.l \
--      --replace 'static orderpass = 0;' 'static int orderpass = 0;'
--
--    for subproject in colldef mklocale monetdef msgdef numericdef timedef; do
--      substituteInPlace usr-share-locale.tproj/$subproject/BSDmakefile \
--        --replace /usr/share/locale "" \
--        --replace '-o ''${BINOWN} -g ''${BINGRP}' "" \
--        --replace "rsync -a" "cp -r"
--    done
--  '';
--
--  preBuild = ''
--    cp -r --no-preserve=all ${recentAdvCmds}/colldef .
--
--    substituteInPlace colldef/scan.l \
--      --replace 'static orderpass = 0;' 'static int orderpass = 0;'
--
--    pushd colldef
--    mv locale/collate.h .
--    flex -t -8 -i scan.l > scan.c
--    yacc -d parse.y
--    clang *.c -o colldef -lfl
--    popd
--    mv colldef/colldef colldef.tproj/colldef
--
--    cp -r --no-preserve=all ${recentAdvCmds}/mklocale .
--    pushd mklocale
--    flex -t -8 -i lex.l > lex.c
--    yacc -d yacc.y
--    clang *.c -o mklocale -lfl
--    popd
--    mv mklocale/mklocale mklocale.tproj/mklocale
--  '';
+-  patches = [ ./0001-Support-setting-an-upper-bound-on-versions.patch ];
 -
 -  buildPhase = ''
 -    runHook preBuild
 -
--    bsdmake -C usr-share-locale.tproj
+-    declare -a unifdef_sources=(
+-      os_availability.modulemap
+-      os_availability_private.modulemap
+-      AvailabilityPrivate.modulemap
+-    )
+-    unifdef -x2 -UBUILD_FOR_DRIVERKIT -m $(for x in "''${unifdef_sources[@]}"; do echo templates/$x; done)
 -
--    ${stdenv.cc.targetPrefix}clang ${recentAdvCmds}/ps/*.c -o ps
+-    runHook postBuild
 -  '';
 -
 -  installPhase = ''
--    bsdmake -C usr-share-locale.tproj install DESTDIR="$locale/share/locale"
+-    runHook preInstall
 -
--    # need to get rid of runtime dependency on flex
--    # install -d 0755 $locale/bin
--    # install -m 0755 colldef.tproj/colldef $locale/bin
--    # install -m 0755 mklocale.tproj/mklocale $locale/bin
+-    mkdir -p "$out/bin" "$out/libexec" "$out/share/availability"
 -
--    install -d 0755 $ps/bin
--    install ps $ps/bin/ps
--    touch "$out"
--  '';
+-    cp -r availability.dsl templates "$out/share/availability/"
 -
--  outputs = [
--    "out"
--    "ps"
--    "locale"
--  ];
--  setOutputFlags = false;
+-    substitute availability "$out/libexec/availability" \
+-      --replace-fail '/usr/bin/env python3' '${lib.getBin python3}/bin/python3' \
+-      --replace-fail 'f"{os.path.abspath(os.path.dirname(sys.argv[0]))}/' "\"$out/share/availability/"
+-    chmod a+x "$out/libexec/availability"
 -
--  meta = {
--    platforms = lib.platforms.darwin;
--    maintainers = with lib.maintainers; [ gridaphobe ];
--  };
--}
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/default.nix b/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/default.nix
-deleted file mode 100644
-index 3ac338d5c619..000000000000
---- a/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/default.nix
-+++ /dev/null
-@@ -1,65 +0,0 @@
--{ stdenv, lib, appleDerivation, xcbuild, ncurses, libutil, Libc }:
+-    cat <<SCRIPT > "$out/bin/gen-headers"
+-    #!/usr/bin/env bash
+-    set -eu
 -
--let
--  # Libc conflicts with libc++ 16, so provide only the header from it that’s needed to build.
--  msgcat = stdenv.mkDerivation {
--    pname = "Libc-msgcat";
--    version = lib.getVersion Libc;
+-    declare -a headers=(
+-      Availability.h
+-      AvailabilityInternal.h
+-      AvailabilityInternalLegacy.h
+-      AvailabilityMacros.h
+-      AvailabilityVersions.h
+-      os/availability.h
+-    )
 -
--    buildCommand = ''
--      mkdir -p "$out/include"
--      ln -s ${lib.getDev Libc}/include/msgcat.h "$out/include/"
--    '';
--  };
--in
--appleDerivation {
--  # We can't just run the root build, because https://github.com/facebook/xcbuild/issues/264
+-    dest=\$2
+-    threshold=\$1
 -
--  patchPhase = ''
--    substituteInPlace adv_cmds.xcodeproj/project.pbxproj \
--      --replace '/usr/lib/libtermcap.dylib' 'libncurses.dylib'
--    substituteInPlace colldef/scan.l \
--      --replace 'static orderpass = 0;' 'static int orderpass = 0;'
--  '';
--
--  # pkill requires special private headers that are unavailable in
--  # NixPkgs. These ones are needed:
--  #  - xpc/xpxc.h
--  #  - os/base_private.h
--  #  - _simple.h
--  # We disable it here for now. TODO: build pkill inside adv_cmds
--  buildPhase = ''
--    targets=$(xcodebuild -list \
--                | awk '/Targets:/{p=1;print;next} p&&/^\s*$/{p=0};p' \
--                | tail -n +2 | sed 's/^[ \t]*//' \
--                | grep -v -e Desktop -e Embedded -e mklocale -e pkill -e pgrep -e colldef)
--
--    for i in $targets; do
--      xcodebuild SYMROOT=$PWD/Products OBJROOT=$PWD/Intermediates -target $i
--    done
--  '';
--
--  # temporary install phase until xcodebuild has "install" support
--  installPhase = ''
--    for f in Products/Release/*; do
--      if [ -f $f ]; then
--        install -D $f $out/bin/$(basename $f)
--      fi
+-    for header in "\''${headers[@]}"; do
+-      header_src=\''${header/\//_}
+-      mkdir -p "\$(dirname "\$dest/include/\$header")"
+-      "$out/libexec/availability" \\
+-        --threshold "\$threshold" \\
+-        --preprocess "$out/share/availability/templates/\$header_src" "\$dest/include/\$header"
 -    done
 -
--    mkdir -p $out/System/Library/LaunchDaemons
--    install fingerd/finger.plist $out/System/Library/LaunchDaemons
+-    # `__ENVIRONMENT_OS_VERSION_MIN_REQUIRED__` is only defined by clang 17+, so define it for older versions.
+-    ${lib.getExe gnused} -E '/#ifndef __MAC_OS_X_VERSION_MIN_REQUIRED/{
+-        i#ifndef __ENVIRONMENT_OS_VERSION_MIN_REQUIRED__
+-        i#define __ENVIRONMENT_OS_VERSION_MIN_REQUIRED__ __ENVIRONMENT_MAC_OS_X_VERSION_MIN_REQUIRED__
+-        i#endif
+-      }' \\
+-      -i "\$dest/include/AvailabilityInternal.h"
 -
--    # from variant_links.sh
--    # ln -s $out/bin/pkill $out/bin/pgrep
--    # ln -s $out/share/man/man1/pkill.1 $out/share/man/man1/pgrep.1
+-    # Remove macros from newer SDKs because they can confuse some programs about the SDK version.
+-    declare -a versionParts=(\''${threshold//./ })
+-    if [ "\''${versionParts[0]}" == "10" ]; then
+-      sdkMajor=\''${versionParts[1]}
+-      sdkMinor=\''${versionParts[2]:-0}
+-      for minor in \$(seq \$(("\$sdkMinor" + 1)) 9); do
+-        ${lib.getExe gnused} \\
+-          -E "/VERSION_10_\''${sdkMajor}_\$minor/,/#endif/c\\ */" \\
+-          -i "\$dest/include/AvailabilityMacros.h"
+-      done
+-      for major in \$(seq \$(("\$sdkMajor" + 1)) 15); do
+-        ${lib.getExe gnused} \\
+-          -E "/VERSION_10_\$major/,/#endif/c\\ */" \\
+-          -i "\$dest/include/AvailabilityMacros.h"
+-      done
+-    fi
+-
+-    cp "$out/share/availability/templates/os_availability.modulemap" "\$dest/include/"
+-    SCRIPT
+-    chmod a+x "$out/bin/gen-headers"
+-
+-    patchShebangs "$out/bin"
+-
+-    runHook postInstall
 -  '';
 -
--  nativeBuildInputs = [ xcbuild ];
--  buildInputs = [ ncurses libutil msgcat ];
--
--  meta = {
--    platforms = lib.platforms.darwin;
--    maintainers = with lib.maintainers; [ matthewbauer ];
--  };
+-  meta.mainProgram = "gen-headers";
 -}
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/meson.build.in
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/AvailabilityVersions/package.nix b/pkgs/os-specific/darwin/apple-source-releases/AvailabilityVersions/package.nix
 new file mode 100644
-index 000000000000..3b6159cabe2d
+index 000000000000..d5737ddd19fd
 --- /dev/null
-+++ b/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/meson.build.in
-@@ -0,0 +1,220 @@
-+# Build settings based on the upstream Xcode project.
-+# See: https://github.com/apple-oss-distributions/adv_cmds/blob/main/adv_cmds.xcodeproj/project.pbxproj
-+
-+# Project settings
-+project('adv_cmds', 'c', 'cpp', version : '@version@')
-+
-+sdk_version = get_option('sdk_version')
-+
-+
-+# Dependencies
-+cc = meson.get_compiler('c')
-+cxx = meson.get_compiler('cpp')
-+
-+dbm = cc.find_library('dbm')
-+ncurses = dependency('ncurses')
-+
-+
-+# Generators
-+bison_bin = find_program('bison', required : true)
-+flex_bin = find_program('flex', required : true)
-+
-+bison = generator(
-+    bison_bin,
-+    arguments : ['@INPUT@', '--header=@OUTPUT0@', '--output=@OUTPUT1@'],
-+    output : [ '@BASENAME@.tab.h', '@BASENAME@.tab.c'],
-+)
-+
-+flex = generator(
-+    flex_bin,
-+    arguments : ['--header-file=@OUTPUT0@', '--outfile=@OUTPUT1@', '@INPUT@'],
-+    output : ['@BASENAME@.yy.h', '@BASENAME@.yy.c'],
-+)
-+
-+
-+# Binaries
-+executable(
-+    'cap_mkdb',
-+    dependencies : dbm,
-+    install : true,
-+    sources : ['cap_mkdb/cap_mkdb.c'],
-+)
-+install_man('cap_mkdb/cap_mkdb.1')
-+
-+executable(
-+    'colldef',
-+    dependencies : dbm,
-+    include_directories : [
-+        'colldef',
-+        'colldef/locale',
-+    ],
-+    install : true,
-+    sources : [
-+        bison.process('colldef/parse.y'),
-+        flex.process('colldef/scan.l'),
-+    ],
-+)
-+install_man('colldef/colldef.1')
-+
-+executable(
-+    'finger',
-+    dependencies : dbm,
-+    install : true,
-+    sources : [
-+        'finger/finger.c',
-+        'finger/lprint.c',
-+        'finger/net.c',
-+        'finger/sprint.c',
-+        'finger/util.c',
-+    ],
-+)
-+install_man(
-+    'finger/finger.1',
-+    'finger/finger.conf.5'
-+)
-+
-+executable(
-+    'gencat',
-+    install : true,
-+    sources : [
-+        'gencat/gencat.c',
-+        'gencat/genlib.c',
-+    ],
-+)
-+install_man('gencat/gencat.1')
-+
-+executable(
-+    'genwrap',
-+    include_directories : 'genwrap',
-+    install : true,
-+    sources : [
-+        'genwrap/genwrap.c',
-+        bison.process('genwrap/genwrap.y'),
-+        flex.process('genwrap/lex.l'),
-+    ],
-+)
-+install_data(
-+    'genwrap/wrapper-head.c',
-+    'genwrap/wrapper-tail.c',
-+    install_dir : get_option('datadir') + '/genwrap'
-+)
-+install_data(
-+    'genwrap/sample.make',
-+    'genwrap/sample.rsync',
-+    install_dir : get_option('datadir') + '/genwrap/examples'
-+)
-+install_man('genwrap/genwrap.8')
-+
-+executable(
-+    'last',
-+    install : true,
-+    sources : ['last/last.c'],
-+)
-+install_man('last/last.1')
-+
-+executable(
-+    'locale',
-+    install : true,
-+    sources : ['locale/locale.cc'],
-+)
-+install_man('locale/locale.1')
-+
-+# TODO(@reckenrode) Requires Perl. Needs separate packaging.
-+custom_target(
-+    'localedef',
-+    command : [ 'cp', '@INPUT@', '@OUTPUT@' ],
-+    install : true,
-+    install_dir : get_option('bindir'),
-+    install_mode : 'r-xr-xr-x',
-+    input : 'localedef/localedef.pl',
-+    output : 'localedef',
-+)
-+install_man('localedef/localedef.1')
-+
-+executable(
-+    'lsvfs',
-+    install : true,
-+    sources : ['lsvfs/lsvfs.c'],
-+)
-+install_man('lsvfs/lsvfs.1')
-+
-+executable(
-+    'mklocale',
-+    include_directories : 'mklocale',
-+    install : true,
-+    sources : [
-+        bison.process('mklocale/yacc.y'),
-+        flex.process('mklocale/lex.l'),
-+    ],
-+)
-+install_man('mklocale/mklocale.1')
-+
-+executable(
-+    'pkill',
-+    # Requires undocumented, private sysmon.h.
-+    build_by_default : false,
-+    install : false,
-+    sources : ['pkill/pkill.c'],
-+)
-+# install_man('pkill/pkill.1')
-+
-+executable(
-+    'ps',
-+    c_args : [
-+        # Needed for `persona.h`
-+        '-DPRIVATE',
-+        # From bsd/sys/event_private.h
-+        '-Dkqueue_id_t=uint64_t'
-+    ],
-+    install : true,
-+    sources : [
-+        'ps/fmt.c',
-+        'ps/keyword.c',
-+        'ps/nlist.c',
-+        'ps/print.c',
-+        'ps/ps.c',
-+        'ps/tasks.c',
-+    ],
-+)
-+install_man('ps/ps.1')
-+
-+executable(
-+    'stty',
-+    build_by_default : sdk_version.version_compare('>=11.3'),
-+    install : sdk_version.version_compare('>=11.3'),
-+    sources : [
-+        'stty/cchar.c',
-+        'stty/gfmt.c',
-+        'stty/key.c',
-+        'stty/modes.c',
-+        'stty/print.c',
-+        'stty/stty.c',
-+        'stty/util.c',
-+    ],
-+)
-+if sdk_version.version_compare('>=11.3')
-+    install_man('stty/stty.1')
-+endif
-+
-+executable(
-+    'tabs',
-+    dependencies : ncurses,
-+    install : true,
-+    sources : ['tabs/tabs.c'],
-+)
-+install_man('tabs/tabs.1')
-+
-+executable(
-+    'tty',
-+    install : true,
-+    sources : ['tty/tty.c'],
-+)
-+install_man('tty/tty.1')
-+
-+executable(
-+    'whois',
-+    install : true,
-+    sources : ['whois/whois.c'],
-+)
-+install_man('whois/whois.1')
-+
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/meson.options b/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/meson.options
-new file mode 100644
-index 000000000000..8c4ce874c64c
---- /dev/null
-+++ b/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/meson.options
-@@ -0,0 +1 @@
-+option('sdk_version', type : 'string')
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/package.nix b/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/package.nix
-new file mode 100644
-index 000000000000..5b190694326d
---- /dev/null
-+++ b/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/package.nix
-@@ -0,0 +1,105 @@
++++ b/pkgs/os-specific/darwin/apple-source-releases/AvailabilityVersions/package.nix
+@@ -0,0 +1,113 @@
 +{
 +  lib,
 +  apple-sdk,
-+  apple-sdk_11,
-+  bison,
-+  flex,
++  buildPackages,
 +  mkAppleDerivation,
-+  ncurses,
-+  perl,
-+  pkg-config,
-+  stdenvNoCC,
++  unifdef,
 +}:
 +
 +let
-+  Libc = apple-sdk_11.sourceRelease "Libc";
-+  libplatform = apple-sdk_11.sourceRelease "libplatform";
-+  xnu = apple-sdk_11.sourceRelease "xnu";
-+
-+  privateHeaders = stdenvNoCC.mkDerivation {
-+    name = "adv_cmds-deps-private-headers";
-+
-+    buildCommand = ''
-+      install -D -m644 -t "$out/include" \
-+        '${libplatform}/private/_simple.h' \
-+        '${Libc}/nls/FreeBSD/msgcat.h'
-+
-+      install -D -m644 -t "$out/include/System/sys" \
-+        '${xnu}/bsd/sys/persona.h' \
-+        '${xnu}/bsd/sys/proc.h'
-+    '';
-+  };
++  inherit (buildPackages) gnused python3;
 +in
-+mkAppleDerivation {
-+  releaseName = "adv_cmds";
++mkAppleDerivation (finalAttrs: {
++  releaseName = "AvailabilityVersions";
 +
-+  outputs = [
-+    "out"
-+    "locale"
-+    "ps"
-+    "man"
++  patches = [
++    # Add support for setting an upper bound, which is needed by the `gen-headers` script.
++    # It avoids having pre-process the DSL to remove unwanted versions.
++    ./patches/0001-Support-setting-an-upper-bound-on-versions.patch
 +  ];
 +
-+  xcodeHash = "sha256-cpoHF++eko3NHGJlKnFONKnGkVRD0zI+bg/XLzWtpN8=";
++  noCC = true;
 +
-+  postPatch = ''
-+    # Meson generators require using @BASENAME@ in the output.
-+    substituteInPlace mklocale/lex.l \
-+      --replace-fail y.tab.h yacc.tab.h
-+    substituteInPlace genwrap/lex.l \
-+      --replace-fail y.tab.h genwrap.tab.h
-+    substituteInPlace colldef/scan.l \
-+      --replace-fail y.tab.h parse.tab.h
++  nativeBuildInputs = [ unifdef ];
 +
-+    # Fix paths to point to the store
-+    for file in genwrap.c genwrap.8; do
-+      substituteInPlace genwrap/$file \
-+        --replace-fail '/usr/local' "$out"
++  buildPhase = ''
++    runHook preBuild
++
++    declare -a unifdef_sources=(
++      os_availability.modulemap
++      os_availability_private.modulemap
++      AvailabilityPrivate.modulemap
++    )
++    unifdef -x2 -UBUILD_FOR_DRIVERKIT -m $(for x in "''${unifdef_sources[@]}"; do echo templates/$x; done)
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p "$out/bin" "$out/libexec" "$out/share/availability"
++
++    cp -r availability.dsl templates "$out/share/availability/"
++
++    substitute availability "$out/libexec/availability" \
++      --replace-fail '/usr/bin/env python3' '${lib.getExe python3}' \
++      --replace-fail 'f"{os.path.abspath(os.path.dirname(sys.argv[0]))}/' "\"$out/share/availability/"
++    chmod a+x "$out/libexec/availability"
++
++    cat <<SCRIPT > "$out/bin/gen-headers"
++    #!/usr/bin/env bash
++    set -eu
++
++    declare -a headers=(
++      Availability.h
++      AvailabilityInternal.h
++      AvailabilityInternalLegacy.h
++      AvailabilityMacros.h
++      AvailabilityVersions.h
++      os/availability.h
++    )
++
++    dest=\$2
++    threshold=\$1
++
++    for header in "\''${headers[@]}"; do
++      header_src=\''${header/\//_}
++      mkdir -p "\$(dirname "\$dest/include/\$header")"
++      "$out/libexec/availability" \\
++        --threshold "\$threshold" \\
++        --preprocess "$out/share/availability/templates/\$header_src" "\$dest/include/\$header"
 +    done
 +
-+    substituteInPlace localedef/localedef.pl \
-+      --replace-fail '/usr/bin/perl' '${lib.getExe perl}' \
-+      --replace-fail '/usr/bin' "$out/bin" \
-+      --replace-fail '/usr/share/locale' "$locale/share/locale"
-+  '';
++    # __ENVIRONMENT_OS_VERSION_MIN_REQUIRED__ is only defined by clang 17+, so define it for older versions.
++    ${lib.getExe gnused} -E '/#ifndef __MAC_OS_X_VERSION_MIN_REQUIRED/{
++        i#ifndef __ENVIRONMENT_OS_VERSION_MIN_REQUIRED__
++        i#define __ENVIRONMENT_OS_VERSION_MIN_REQUIRED__ __ENVIRONMENT_MAC_OS_X_VERSION_MIN_REQUIRED__
++        i#endif
++      }' \\
++      -i "\$dest/include/AvailabilityInternal.h"
 +
-+  env.NIX_CFLAGS_COMPILE = "-I${privateHeaders}/include";
++    # Remove macros from newer SDKs because they can confuse some programs about the SDK version.
++    declare -a versionParts=(\''${threshold//./ })
++    if [ "\''${versionParts[0]}" == "10" ]; then
++      sdkMajor=\''${versionParts[1]}
++      sdkMinor=\''${versionParts[2]:-0}
++      for minor in \$(seq \$(("\$sdkMinor" + 1)) 9); do
++        ${lib.getExe gnused} \\
++          -E "/VERSION_10_\''${sdkMajor}_\$minor/,/#endif/c\\ */" \\
++          -i "\$dest/include/AvailabilityMacros.h"
++      done
++      for major in \$(seq \$(("\$sdkMajor" + 1)) 15); do
++        ${lib.getExe gnused} \\
++          -E "/VERSION_10_\$major/,/#endif/c\\ */" \\
++          -i "\$dest/include/AvailabilityMacros.h"
++      done
++    fi
 +
-+  buildInputs = [
-+    # Use the 11.3 SDK because CMake depends on adv_cmds.ps, so it can’t simply be omitted when using an older SDK.
-+    apple-sdk_11
-+    ncurses
-+  ];
++    cp "$out/share/availability/templates/os_availability.modulemap" "\$dest/include/"
++    SCRIPT
++    chmod a+x "$out/bin/gen-headers"
 +
-+  nativeBuildInputs = [
-+    bison
-+    flex
-+    perl
-+    pkg-config
-+  ];
++    patchShebangs "$out/bin"
 +
-+  mesonFlags = [
-+    # Even though adv_cmds is built with a newer SDK, the default SDK is still the deployment target.
-+    # Don’t build packages that use newer APIs unnecessarily.
-+    (lib.mesonOption "sdk_version" (lib.getVersion apple-sdk))
-+  ];
-+
-+  postBuild = ''
-+    # Build the locales TODO
-+  '';
-+
-+  postInstall = ''
-+    moveToOutput share/locale "$locale"
-+    moveToOutput bin/ps "$ps"
-+    ln -s "$ps/bin/ps" "$out/bin/ps"
-+    mkdir -p "$locale/share/locale"
++    runHook postInstall
 +  '';
 +
 +  meta = {
-+    description = "Advanced commands package for Darwin";
-+    license = [
-+      lib.licenses.apsl10
-+      lib.licenses.apsl20
-+    ];
++    description = "Generates Darwin Availability headers";
++    mainProgram = "gen-headers";
++    platforms = lib.platforms.unix;
 +  };
-+}
++})
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/AvailabilityVersions/patches/0001-Support-setting-an-upper-bound-on-versions.patch b/pkgs/os-specific/darwin/apple-source-releases/AvailabilityVersions/patches/0001-Support-setting-an-upper-bound-on-versions.patch
+new file mode 100644
+index 000000000000..6dcf8eef3619
+--- /dev/null
++++ b/pkgs/os-specific/darwin/apple-source-releases/AvailabilityVersions/patches/0001-Support-setting-an-upper-bound-on-versions.patch
+@@ -0,0 +1,244 @@
++From dd3a2378cca465ec783fd792158b2fc11f83722c Mon Sep 17 00:00:00 2001
++From: Randy Eckenrode <randy@largeandhighquality.com>
++Date: Tue, 2 Jul 2024 20:04:56 -0400
++Subject: [PATCH] Support setting an upper bound on versions
++
++---
++ availability | 94 ++++++++++++++++++++++++++++++++++------------------
++ 1 file changed, 61 insertions(+), 33 deletions(-)
++
++diff --git a/availability b/availability
++index 8ebd250..5bb9edb 100755
++--- a/availability
+++++ b/availability
++@@ -17,12 +17,34 @@ MIN_PYTHON = (3, 7) #Required for ordered dictionaries as default
++ if sys.version_info < MIN_PYTHON:
++     sys.exit("Python %s.%s or later is required.\n" % MIN_PYTHON)
++ 
+++
+++def parse_version(ver):
+++    if hasattr(ver, "string"):
+++        ver = ver.string()
+++
+++    return (tuple(map(int, ver.split("."))) + (0, 0))[:3]
+++
+++
+++def version_older_or_equal(lhs, rhs):
+++    if not rhs:
+++        return True
+++
+++    lhs_major, lhs_minor, lhs_patch = parse_version(lhs)
+++    rhs_major, rhs_minor, rhs_patch = parse_version(rhs)
+++
+++    return (
+++        lhs_major < rhs_major
+++        or (lhs_major == rhs_major and lhs_minor < rhs_minor)
+++        or (lhs_major == rhs_major and lhs_minor == rhs_minor and lhs_patch <= rhs_patch)
+++    )  
+++     
+++
++ # The build script will embed the DSL content here, otherwise we build it at runtime
++ dslContent = None
++ # @@INSERT_DSL_CONTENT()@@
++ 
++ class VersionSetDSL:
++-    def __init__(self, data):   self.parsedDSL = self.Parser(data)
+++    def __init__(self, data, threshold):   self.parsedDSL = self.Parser(data, threshold)
++     def sets(self):             return self.parsedDSL.version_sets
++     def platforms(self):        return self.parsedDSL.platforms
++ 
++@@ -104,12 +126,15 @@ class VersionSetDSL:
++                 self.availability_deprecation_define_name = optionals["availability_deprecation_define_name"]
++             if "version_define_name" in optionals:
++                 self.availability_define_prefix = f"__{optionals['version_define_name']}_"
++-        def add_version(self, version): return self.versions.append(version);
+++        def add_version(self, version, threshold):
+++            if version_older_or_equal(version, threshold):
+++                self.versions.append(version)
++         def add_variant(self, variant): return self.variants.append(variant);
++     class Parser:
++         platforms       = {}
++         version_sets    = []
++-        def __init__(self, data):
+++        def __init__(self, data, threshold):
+++            self.threshold = threshold
++             for line in data.splitlines():
++                 line = line.strip().split('#',1)[0]
++                 if not line:
++@@ -129,7 +154,7 @@ class VersionSetDSL:
++         def set(self, name, version, uversion):
++             platforms = {}
++             for (platformName, platform) in self.platforms.items():
++-                if platform.versioned:
+++                if platform.versioned and platform.versions:
++                     platforms[platformName] = platform.versions[-1]
++             version_set                 = {}
++             version_set["name"]         = name
++@@ -138,7 +163,7 @@ class VersionSetDSL:
++             self.version_sets.append(version_set)
++             # TODO add error checking for version decrease
++         def version(self, platform, version):
++-            if platform in self.platforms: self.platforms[platform].add_version(VersionSetDSL.Version(version))
+++            if platform in self.platforms: self.platforms[platform].add_version(VersionSetDSL.Version(version), self.threshold)
++             else:
++                 print(f"Unknown platform \"{platform}\"")
++                 exit(-1)
++@@ -165,9 +190,8 @@ if not dslContent:
++             parts = line.split()
++             if uversion and parts and parts[0] == "set" and parts[3] == uversion:
++                 break
++-versions = VersionSetDSL(dslContent)
++ 
++-def print_sets():
+++def print_sets(versions):
++     print("---")
++     for set in versions.sets():
++         print(f'{set["name"]}:')
++@@ -178,7 +202,8 @@ def print_versions(platform):
++     print(" ".join([version.string() for version in versions.platforms()[platform].versions]))
++ 
++ class Preprocessor:
++-    def __init__(self, inputFile, outputFile):
+++    def __init__(self, versions, inputFile, outputFile):
+++        self.versions = versions
++         bufferedOutput = ""
++         with tempfile.NamedTemporaryFile('w') as tmp:
++             with open(inputFile, 'r') as input:
++@@ -207,10 +232,10 @@ class Preprocessor:
++         output.write("\"\"\"\n")
++     def VERSION_MAP(self, output):
++         sets = []
++-        for set in versions.sets():
+++        for set in self.versions.sets():
++             set_string = ", ".join(sorted({".{} = {}".format(os,osVersion.hex()) for (os,osVersion) in set["platforms"].items()}))
++             sets.append("\t{{ .set = {}, {} }}".format(set["version"].hex(), set_string))
++-        platform_string = "\n".join(["    uint32_t {} = 0;".format(name) for name in versions.platforms().keys()])  
+++        platform_string = "\n".join(["    uint32_t {} = 0;".format(name) for name in self.versions.platforms().keys()])
++         output.write("""
++ #include <set>
++ #include <array>
++@@ -229,16 +254,16 @@ static const std::array<VersionSetEntry, {}> sVersionMap = {{{{
++ }};
++ """.format(platform_string, len(sets), ",\n".join(sets)))
++     def DYLD_HEADER_VERSIONS(self, output):
++-        for (name,platform) in versions.platforms().items():
+++        for (name,platform) in self.versions.platforms().items():
++             for version in platform.versions:
++                 output.write(f"#define {platform.dyld_version_define_name + version.symbol() : <48}{version.hex()}\n");
++             output.write("\n")
++-        for set in versions.sets():
+++        for set in self.versions.sets():
++             set_string = " / ".join(sorted({"{} {}".format(os,osVersion.string()) for(os,osVersion) in set["platforms"].items()}))
++             output.write("// dyld_{}_os_versions => {}\n".format(set["name"], set_string))
++             output.write("#define dyld_{}_os_versions".format(set["name"]).ljust(56, ' '))
++             output.write("({{ (dyld_build_version_t){{0xffffffff, {}}}; }})\n\n".format(set["version"].hex()))
++-        for (name,platform) in versions.platforms().items():
+++        for (name,platform) in self.versions.platforms().items():
++             for version in platform.versions:
++                 output.write("#define dyld_platform_version_{}_{}".format(platform.stylized_name, version.symbol()).ljust(56, ' '))
++                 output.write("({{ (dyld_build_version_t){{{}, {}{}}}; }})\n".format(platform.platform_define, platform.dyld_version_define_name, version.symbol()))
++@@ -247,14 +272,14 @@ static const std::array<VersionSetEntry, {}> sVersionMap = {{{{
++     def ALIAS_VERSION_MACROS(self, output, platformString, newName, oldName, **optionals):
++         minVersion =  literal_eval(optionals.get("minVersion", "0x00000000"))
++         maxVersion =  literal_eval(optionals.get("maxVersion", "0xFFFFFFFF"))
++-        platform = versions.platforms()[platformString];
+++        platform = self.versions.platforms()[platformString];
++         for version in platform.versions:
++             if literal_eval(version.hex()) < minVersion: continue
++             if literal_eval(version.hex()) >= maxVersion: continue
++             output.write(f'#define {newName + version.symbol() : <48} {oldName + version.symbol()}\n')
++     def AVAILABILITY_DEFINES(self, output):
++-        for platformString in versions.platforms():
++-            platform = versions.platforms()[platformString];
+++        for platformString in self.versions.platforms():
+++            platform = self.versions.platforms()[platformString];
++             if platform.bleached:
++                 output.write(f"#ifndef __APPLE_BLEACH_SDK__\n")
++             output.write(f"#ifndef __API_TO_BE_DEPRECATED_{platform.availability_deprecation_define_name}\n")
++@@ -268,16 +293,16 @@ static const std::array<VersionSetEntry, {}> sVersionMap = {{{{
++                 output.write(f"#endif /* __APPLE_BLEACH_SDK__ */\n")
++             output.write(f"\n");
++     def AVAILABILITY_VERSION_DEFINES(self, output):
++-        for platformString in versions.platforms():
++-            short = platform = versions.platforms()[platformString].short_version_numbers
++-            platform = versions.platforms()[platformString];
+++        for platformString in self.versions.platforms():
+++            short = platform = self.versions.platforms()[platformString].short_version_numbers
+++            platform = self.versions.platforms()[platformString];
++             for version in platform.versions:
++                 output.write(f"#define {platform.availability_define_prefix + version.symbol() : <48}{version.decimal(short)}\n")
++             output.write(f"/* {platform.availability_define_prefix}_NA is not defined to a value but is used as a token by macros to indicate that the API is unavailable */\n\n")
++     def AVAILABILITY_MIN_MAX_DEFINES(self, output):
++-        for platformString in versions.platforms():
++-            platform = versions.platforms()[platformString];
++-            if not platform.versioned:
+++        for platformString in self.versions.platforms():
+++            platform = self.versions.platforms()[platformString];
+++            if not platform.versioned or not platform.versions:
++                 continue
++             if platform.bleached:
++                 output.write(f"#ifndef __APPLE_BLEACH_SDK__\n")
++@@ -310,8 +335,8 @@ static const std::array<VersionSetEntry, {}> sVersionMap = {{{{
++             output.write(f"   #define __API_UNAVAILABLE_PLATFORM_{displayName} {realName},unavailable\n")
++         output.write(f"#if defined(__has_feature) && defined(__has_attribute)\n")
++         output.write(f" #if __has_attribute(availability)\n")
++-        for platformString in versions.platforms():
++-            platform = versions.platforms()[platformString];
+++        for platformString in self.versions.platforms():
+++            platform = self.versions.platforms()[platformString];
++             if platform.bleached:
++                 output.write(f"#ifndef __APPLE_BLEACH_SDK__\n")
++             writeDefines(platformString, platformString, platform.versioned)
++@@ -326,9 +351,9 @@ static const std::array<VersionSetEntry, {}> sVersionMap = {{{{
++         output.write(f" #endif /* __has_attribute(availability) */\n")
++         output.write(f"#endif /* defined(__has_feature) && defined(__has_attribute) */\n")
++     def AVAILABILITY_MACRO_IMPL(self, output, prefix, dispatcher, **optionals):
++-        count = len(versions.platforms())
++-        for platformString in versions.platforms():
++-            platform = versions.platforms()[platformString]
+++        count = len(self.versions.platforms())
+++        for platformString in self.versions.platforms():
+++            platform = self.versions.platforms()[platformString]
++             count = count + len(platform.variants)
++         platformList    = []
++         argList         = []
++@@ -344,9 +369,9 @@ static const std::array<VersionSetEntry, {}> sVersionMap = {{{{
++         scoped_availablity = False
++         if "scoped_availablity" in optionals and optionals["scoped_availablity"] == "TRUE":
++             scoped_availablity=True
++-        count = len(versions.platforms())
++-        for platformString in versions.platforms():
++-            platform = versions.platforms()[platformString]
+++        count = len(self.versions.platforms())
+++        for platformString in self.versions.platforms():
+++            platform = self.versions.platforms()[platformString]
++             count = count + len(platform.variants)
++         argList = ','.join([f'{macroName}{x}' for x in reversed(range(0, count))])
++         if "argCount" in optionals:
++@@ -358,8 +383,9 @@ static const std::array<VersionSetEntry, {}> sVersionMap = {{{{
++             output.write(f"    #define {name}(...) {macroName}_GET_MACRO(__VA_ARGS__,{argList},0)(__VA_ARGS__)\n")
++ 
++ parser = argparse.ArgumentParser()
+++parser.add_argument("--threshold",                          default=False,                      help='Specifies the maximum version (inclusive) included in pre-processed headers')
++ group = parser.add_mutually_exclusive_group()
++-for (name, platform) in versions.platforms().items():
+++for (name, platform) in VersionSetDSL(dslContent, threshold=None).platforms().items():
++     group.add_argument("--{}".format(name), default=False, action='store_true', help="Prints all SDK versions defined for {}".format(name))
++     for alias in platform.cmd_aliases:
++         group.add_argument("--{}".format(alias), dest=name, default=False, action='store_true', help="Alias for --{}".format(name))
++@@ -367,8 +393,10 @@ group.add_argument("--sets",                                default=False, actio
++ group.add_argument("--preprocess",                          nargs=2,                            help=argparse.SUPPRESS)
++ args = parser.parse_args()
++ 
++-if args.sets:                                   print_sets();
++-elif args.preprocess:                           Preprocessor(args.preprocess[0], args.preprocess[1]);
+++versions = VersionSetDSL(dslContent, threshold=args.threshold)
+++
+++if args.sets:                                   print_sets(versions);
+++elif args.preprocess:                           Preprocessor(versions, args.preprocess[0], args.preprocess[1]);
++ else:
++     for platform in versions.platforms().keys():
++         if getattr(args, platform, None):
++-- 
++2.45.2
++
 diff --git a/pkgs/os-specific/darwin/apple-source-releases/default.nix b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-index 192dcd8301a3..ab0313cfb0c3 100644
+index ab0313cfb0c3..47e170e0a142 100644
 --- a/pkgs/os-specific/darwin/apple-source-releases/default.nix
 +++ b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-@@ -253,15 +253,12 @@ let
-     inherit (pkgs.darwin) bootstrapStdenv xcodeProjectCheckHook;
-   };
+@@ -260,7 +260,7 @@ developerToolsPackages_11_3_1 // macosPackages_11_0_1 // {
  
--  # Only used for bootstrapping. It’s convenient because it was the last version to come with a real makefile.
--  adv_cmds-boot = applePackage "adv_cmds/boot.nix" "osx-10.5.8" "sha256-/OJLNpATyS31W5nWfJgSVO5itp8j55TRwG57/QLT5Fg=" {};
--
- in
- 
- developerToolsPackages_11_3_1 // macosPackages_11_0_1 // {
-     # TODO: shorten this list, we should cut down to a minimum set of bootstrap or necessary packages here.
- 
--    inherit (adv_cmds-boot) ps locale;
-+    inherit (self.adv_cmds) ps locale;
+     inherit (self.adv_cmds) ps locale;
      architecture    = applePackage "architecture"      "osx-10.11.6"     "sha256-cUKeMx6mOAxBSRHIdfzsrR65Qv86m7+20XvpKqVfwVI=" {};
-     AvailabilityVersions = applePackage "AvailabilityVersions" "macos-14.4" "sha256-O9/EOsbK5ZXxh6iDSTwGWWrY5GX/viUwdfG3tdvZwcQ=" {};
+-    AvailabilityVersions = applePackage "AvailabilityVersions" "macos-14.4" "sha256-O9/EOsbK5ZXxh6iDSTwGWWrY5GX/viUwdfG3tdvZwcQ=" {};
++    AvailabilityVersions = callPackage ./AvailabilityVersions/package.nix { };
      bsdmake         = applePackage "bsdmake"           "dev-tools-3.2.6" "sha256-CW8zP5QZMhWTGp+rhrm8oHE/vSLsRlv1VRAGe1OUDmI=" {};
-@@ -311,7 +308,7 @@ developerToolsPackages_11_3_1 // macosPackages_11_0_1 // {
-     else macosPackages_11_0_1.xnu;
-     hfs             = applePackage "hfs"               "osx-10.12.6"     "sha256-eGi18HQFJrU5UHoBOE0LqO5gQ0xOf8+OJuAWQljfKE4=" {};
-     Librpcsvc       = applePackage "Librpcsvc"         "osx-10.11.6"     "sha256-YHbGws901xONzAbo6sB5zSea4Wp0sgYUJ8YgwVfWxnE=" {};
--    adv_cmds        = applePackage "adv_cmds"          "osx-10.11.6"     "sha256-Ztp8ALWcviEpthoiY8ttWzGI8OcsLzsULjlqe8GIzw8=" {};
-+    adv_cmds        = callPackage ./adv_cmds/package.nix { };
-     basic_cmds      = applePackage "basic_cmds"        "osx-10.11.6"     "sha256-BYPPTg4/7x6RPs0WwwQlkNiZxxArV+7EVe6bM+a/I6Q=" {};
-     developer_cmds  = applePackage "developer_cmds"    "osx-10.11.6"     "sha256-h0wMVlS6QdRvKOVJ74W9ziHYGApjvnk77AIR6ukYBRo=" {};
-     diskdev_cmds    = applePackage "diskdev_cmds"      "osx-10.11.6"     "sha256-VX+hcZ7JhOA8EhwLloPlM3Yx79RXp9OYHV9Mi10uw3Q=" {
+     CarbonHeaders   = applePackage "CarbonHeaders"     "osx-10.6.2"      "sha256-UNaHvxzYzEBnYYuoMLqWUVprZa6Wqn/3XleoSCco050=" {};
+     CommonCrypto    = applePackage "CommonCrypto"      "osx-10.12.6"     "sha256-FLgODBrfv+XsGaAjddncYAm/BIJJYw6LcwX/z7ncKFM=" {};
 diff --git a/pkgs/os-specific/darwin/apple-source-releases/versions.json b/pkgs/os-specific/darwin/apple-source-releases/versions.json
-index 2c63c0851048..1b5d02c09599 100644
+index 1b5d02c09599..1f50c6ad5dd9 100644
 --- a/pkgs/os-specific/darwin/apple-source-releases/versions.json
 +++ b/pkgs/os-specific/darwin/apple-source-releases/versions.json
-@@ -1,2 +1,6 @@
+@@ -1,4 +1,8 @@
  {
-+  "adv_cmds": {
-+    "hash": "sha256-Ztp8ALWcviEpthoiY8ttWzGI8OcsLzsULjlqe8GIzw8=",
-+    "version": "163"
-+  }
- }
-diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
-index 5317cab970fc..8c7fa67e5204 100644
---- a/pkgs/top-level/darwin-packages.nix
-+++ b/pkgs/top-level/darwin-packages.nix
-@@ -77,6 +77,8 @@ impure-cmds // appleSourcePackages // stubs // {
-     extraBuildInputs = [];
-   };
- 
-+  inherit (self.adv_cmds) locale ps;
-+
-   binutils-unwrapped = callPackage ../os-specific/darwin/binutils {
-     inherit (pkgs) cctools;
-     inherit (pkgs.llvmPackages) clang-unwrapped llvm llvm-manpages;
++  "AvailabilityVersions": {
++    "hash": "sha256-O9/EOsbK5ZXxh6iDSTwGWWrY5GX/viUwdfG3tdvZwcQ=",
++    "version": "140.1"
++  },
+   "adv_cmds": {
+     "hash": "sha256-Ztp8ALWcviEpthoiY8ttWzGI8OcsLzsULjlqe8GIzw8=",
+     "version": "163"

@@ -1,15 +1,27 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_libnvidia-container_1.9.0_=E2=86=92_1.16.1?=
-Date: Thu, 10 Oct 2024 07:40:36 +0000
-Message-ID: <340865.c2404317854@nixpkgs.nixlore.dev>
-In-Reply-To: <340865@nixpkgs.nixlore.dev>
-References: <340865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/etc-overlay: avoid rebuilding the initrd every time the etc contents change
+Date: Thu, 10 Oct 2024 09:03:45 +0000
+Message-ID: <340722.rc1795017020@nixpkgs.nixlore.dev>
+In-Reply-To: <340722.rc1749921960@nixpkgs.nixlore.dev>
+References: <340722@nixpkgs.nixlore.dev> <340722.rc1749921960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340865#issuecomment-2404317854
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340722#discussion_r1795017020
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Working on it as it's a security fix too.
+> diff --git a/nixos/modules/system/etc/etc-activation.nix b/nixos/modules/system/etc/etc-activation.nix
+> @@ -74,20 +76,64 @@
+> [...]
+> +                  echo 'No init= parameter on the kernel command line' >&2
+> +                  exit 1
+> +                fi
+> +
+> +                # Resolve symlinks in the init parameter
+> +                closure="$(chroot /sysroot ${lib.getExe' pkgs.coreutils "realpath"} "$closure")"
+> +                # Assume the directory containing the init script is the closure.
+> +                closure="$(dirname "$closure")"
+
+Done, I put this in a separate commit, let me know if you'd prefer a separate PR instead.

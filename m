@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/81] haskellPackages: update hackage and stackage
-Date: Thu, 10 Oct 2024 08:15:18 +0000
-Message-ID: <346720.c2404398642@nixpkgs.nixlore.dev>
-In-Reply-To: <346720@nixpkgs.nixlore.dev>
-References: <346720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] chrony: 4.5 -> 4.6.1; move to by-name
+Date: Thu, 10 Oct 2024 08:36:05 +0000
+Message-ID: <346858.c2404457646@nixpkgs.nixlore.dev>
+In-Reply-To: <346858@nixpkgs.nixlore.dev>
+References: <346858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346720#issuecomment-2404398642
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346858#issuecomment-2404457646
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I dropped darwin builds from the jobset.  I believe we can put it back when queues on the farm settle down a bit.
+Updated the `ci/OWNERS` file now, following #347610!

@@ -1,60 +1,33 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsStatic.gusb: fix build
-Date: Thu, 10 Oct 2024 09:29:04 +0000
-Message-ID: <347701.patch.e4659cb5e546@nixpkgs.nixlore.dev>
-In-Reply-To: <347701@nixpkgs.nixlore.dev>
-References: <347701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttop: 1.2.8 -> 1.5.2
+Date: Thu, 10 Oct 2024 09:33:19 +0000
+Message-ID: <347577.rc1795062809@nixpkgs.nixlore.dev>
+In-Reply-To: <347577.patch.ac8c2c28b33b@nixpkgs.nixlore.dev>
+References: <347577@nixpkgs.nixlore.dev> <347577.patch.ac8c2c28b33b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347701/commits/e4659cb5e546ef56cfe5fc6ba8462e320a29c277
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347577#discussion_r1795062809
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gusb/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/tt/ttop/package.nix b/pkgs/by-name/tt/ttop/package.nix
+> @@ -2,13 +2,13 @@
+> [...]
+> +  version = "1.5.2";
+>  
+>    src = fetchFromGitHub {
+>      owner = "inv2004";
+>      repo = "ttop";
+>      rev = "v${finalAttrs.version}";
+> -    hash = "sha256-QMUrA3OjxlDa1OxptJL7T3SPDTzSwVz6zz+ueh9eovM=";
+> +    hash = "sha256-4jkVNfyEJ3CdCVe9z+bfj/63AU+HhNYgH4OEj1rl9Xo=";
 
-diff --git a/pkgs/development/libraries/gusb/default.nix b/pkgs/development/libraries/gusb/default.nix
-index 3e75bdecaecd..c49df7fd75fe 100644
---- a/pkgs/development/libraries/gusb/default.nix
-+++ b/pkgs/development/libraries/gusb/default.nix
-@@ -5,6 +5,8 @@
- , meson
- , ninja
- , pkg-config
-+, buildPackages
-+, withIntrospection ? lib.meta.availableOn stdenv.hostPlatform gobject-introspection && stdenv.hostPlatform.emulatorAvailable buildPackages
- , gobject-introspection
- , gi-docgen
- , python3
-@@ -25,7 +27,8 @@ stdenv.mkDerivation rec {
-   pname = "gusb";
-   version = "0.4.9";
- 
--  outputs = [ "bin" "out" "dev" "devdoc" ];
-+  outputs = [ "bin" "out" "dev" ]
-+    ++ lib.optionals withIntrospection [ "devdoc" ];
- 
-   src = fetchFromGitHub {
-     owner = "hughsie";
-@@ -51,6 +54,7 @@ stdenv.mkDerivation rec {
-     meson
-     ninja
-     pkg-config
-+  ] ++ lib.optionals withIntrospection [
-     gobject-introspection
-     gi-docgen
-     vala
-@@ -64,7 +68,10 @@ stdenv.mkDerivation rec {
-   ];
- 
-   mesonFlags = [
-+    (lib.mesonBool "docs" withIntrospection)
-+    (lib.mesonBool "introspection" withIntrospection)
-     (lib.mesonBool "tests" doCheck)
-+    (lib.mesonBool "vapi" withIntrospection)
-     (lib.mesonOption "usb_ids" "${hwdata}/share/hwdata/usb.ids")
-   ];
- 
+I got:
+```
+error: hash mismatch in fixed-output derivation '/nix/store/cr1c7ay8ybglr11fq2xf1kqk8i6vjilp-source.drv':
+         specified: sha256-4jkVNfyEJ3CdCVe9z+bfj/63AU+HhNYgH4OEj1rl9Xo=
+            got:    sha256-/rs5JjTXxptVHXL3fY8qP6Be3r5N871CEbUH7w6zx4A=
+```
+But CI is happy...

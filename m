@@ -1,43 +1,41 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] libpng: build with the bootstrap stdenv on Darwin
-Date: Thu, 10 Oct 2024 22:37:40 +0000
-Message-ID: <347814.patch.f1480a23ece3@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] libuv: Use darwin.libutil on Darwin
+Date: Thu, 10 Oct 2024 22:37:41 +0000
+Message-ID: <347814.patch.1ebcfd575808@nixpkgs.nixlore.dev>
 In-Reply-To: <347814@nixpkgs.nixlore.dev>
 References: <347814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347814/commits/f1480a23ece3d3ae7596235cc3626444e4a62c36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347814/commits/1ebcfd5758083575ecaf172aace1afd3d3d1b8d5
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using the bootstrap stdenv avoids an infinite recursion from xcbuild
-depending on libpng depending on xcrun from xcbuild, which is propagated
-by the non-bootstrap stdenv.
+The Darwin SDK used to provide `libutil.tbd`, but it has been replaced
+by `libutil.dylib` in the darwin.libutil package.
 ---
- pkgs/top-level/all-packages.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/libuv/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 936f30814985..4f3b647767f8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21470,7 +21470,16 @@ with pkgs;
+diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
+index 8d1d36344d7e..7f9aac48e725 100644
+--- a/pkgs/development/libraries/libuv/default.nix
++++ b/pkgs/development/libraries/libuv/default.nix
+@@ -3,6 +3,7 @@
+ , fetchFromGitHub
+ , autoconf
+ , automake
++, darwin
+ , libtool
+ , pkg-config
+ , pkgsStatic
+@@ -86,6 +87,8 @@ stdenv.mkDerivation (finalAttrs: {
  
-   libplacebo = callPackage ../development/libraries/libplacebo { };
+   nativeBuildInputs = [ automake autoconf libtool pkg-config ];
  
--  libpng = callPackage ../development/libraries/libpng { };
-+  libpng = callPackage ../development/libraries/libpng {
-+    stdenv =
-+      # libpng is a dependency of xcbuild. Avoid an infinite recursion by using a bootstrap stdenv
-+      # that does not propagate xcrun.
-+      if stdenv.hostPlatform.isDarwin then
-+        darwin.bootstrapStdenv
-+      else
-+        stdenv;
-+  };
++  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ darwin.libutil ];
 +
-   libpng12 = callPackage ../development/libraries/libpng/12.nix { };
- 
-   libpostal = callPackage ../development/libraries/libpostal { };
+   preConfigure = ''
+     LIBTOOLIZE=libtoolize ./autogen.sh
+   '';

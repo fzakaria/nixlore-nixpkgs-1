@@ -1,23 +1,22 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "heitorPB" <heitorPB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bochs: configure it via module system
-Date: Thu, 10 Oct 2024 01:36:59 +0000
-Message-ID: <342188.c2403723966@nixpkgs.nixlore.dev>
-In-Reply-To: <342188@nixpkgs.nixlore.dev>
-References: <342188@nixpkgs.nixlore.dev>
+Subject: Re: messages about fd8 and fd9 leaking during stage 1
+Date: Thu, 10 Oct 2024 16:30:44 +0000
+Message-ID: <342082.c2405566626@nixpkgs.nixlore.dev>
+In-Reply-To: <342082@nixpkgs.nixlore.dev>
+References: <342082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342188#issuecomment-2403723966
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342082#issuecomment-2405566626
+X-GitHub-Login: heitorPB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would be interesting to know why that is; which executable of SDL gets executed here.
+I see these lines in my `dmesg`:
+```
+[    4.552514] stage-1-init: [Thu Oct 10 11:33:33 UTC 2024] starting device mapper and LVM...
+[    4.553348] stage-1-init: [Thu Oct 10 11:33:33 UTC 2024] File descriptor 8 (/dev/console) leaked on lvm invocation. Parent PID 1: /nix/store/p9sh99fbikahz9l08ry64wpgvcz5qmww-extra-utils/bin/ash
+[    4.554097] stage-1-init: [Thu Oct 10 11:33:33 UTC 2024] File descriptor 9 (/dev/console) leaked on lvm invocation. Parent PID 1: /nix/store/p9sh99fbikahz9l08ry64wpgvcz5qmww-extra-utils/bin/ash
+```
 
-My guess:
-
-SDL has a `sdl-config`, its own `pkg-config`-like utility. This utility goes into its own `bin` output.
-Because of this, packages linking to SDL usually needs SDL in buildInputs (libraries) and nativeBuildInputs too (the config utility).
-Otherwise, errors like `sdl-config not found` happen.
-
-On the other hand, Bochs uses `pkg-config` directly, so no problem here.
+I use ZFS and have explicitly disabled lvm from my system with `services.lvm.enable = false;` ([default](https://search.nixos.org/options?channel=unstable&show=services.lvm.enable&from=0&size=50&sort=relevance&type=packages&query=lvm) is `true`) but it seems it is still used? Or the dmesg message is wrong?

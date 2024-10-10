@@ -1,12 +1,12 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] neovim: make the derivation more composable
-Date: Thu, 10 Oct 2024 22:30:35 +0000
-Message-ID: <344541.rc1796167349@nixpkgs.nixlore.dev>
-In-Reply-To: <344541.patch.2b42c16efb3f@nixpkgs.nixlore.dev>
-References: <344541@nixpkgs.nixlore.dev> <344541.patch.2b42c16efb3f@nixpkgs.nixlore.dev>
+Date: Thu, 10 Oct 2024 22:32:26 +0000
+Message-ID: <344541.rc1796168941@nixpkgs.nixlore.dev>
+In-Reply-To: <344541.rc1796167349@nixpkgs.nixlore.dev>
+References: <344541@nixpkgs.nixlore.dev> <344541.rc1796167349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344541#discussion_r1796167349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344541#discussion_r1796168941
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -   */
 > -  makeNeovimConfig =
 
-Is this removed? Could you add a deprecation stub that throws an appropriate error message for any publicly exposed functions/etc that have been removed?
+Ah, my mistake. This is not removed. Is anything else removed without a `throw`?

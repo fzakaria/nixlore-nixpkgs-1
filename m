@@ -1,37 +1,15 @@
-From: "skissue" <skissue@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_aider-chat_0.57.0_=E2=86=92_0.59.0?=
-Date: Thu, 10 Oct 2024 15:32:44 +0000
-Message-ID: <347759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dhcpcd: bring back enablePrivSep option, nixos/release-notes: remove duplicate note
+Date: Thu, 10 Oct 2024 15:34:26 +0000
+Message-ID: <347578.c2405452561@nixpkgs.nixlore.dev>
+In-Reply-To: <347578@nixpkgs.nixlore.dev>
+References: <347578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347759
-X-GitHub-Login: skissue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347578#issuecomment-2405452561
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: `aider-chat`
-- Latest released version: 0.59.0
-
-- Current version on the unstable channel: 0.57.0
-- Current version on the stable/release channel: N/A
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@taha-yassine
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/347759
+Have you tried comparing `capabilites` between the two options at the dhcpcd processes?

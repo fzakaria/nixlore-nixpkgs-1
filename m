@@ -1,17 +1,27 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exult: 1.8 -> 1.10.1
-Date: Thu, 10 Oct 2024 01:14:36 +0000
-Message-ID: <347623.r2358627713@nixpkgs.nixlore.dev>
-In-Reply-To: <347623@nixpkgs.nixlore.dev>
-References: <347623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sip: 6.8.3 -> 6.8.6
+Date: Thu, 10 Oct 2024 01:20:41 +0000
+Message-ID: <347606.rc1794443777@nixpkgs.nixlore.dev>
+In-Reply-To: <347606.rc1794403307@nixpkgs.nixlore.dev>
+References: <347606@nixpkgs.nixlore.dev> <347606.rc1794403307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347623#pullrequestreview-2358627713
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347606#discussion_r1794443777
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/sip/default.nix b/pkgs/development/python-modules/sip/default.nix
+> @@ -15,19 +16,20 @@
+> [...]
+>  
+>    propagatedBuildInputs = [
+>      packaging
+>      setuptools
+> +    setuptools-scm
+>    ] ++ lib.optionals (pythonOlder "3.11") [ tomli ];
+>  
+>    # There aren't tests
 
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+ah sorry, thought it was a comment on the line addition

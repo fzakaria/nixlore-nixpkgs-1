@@ -1,30 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gshpychka" <gshpychka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] unblob: init at 25.1.8
-Date: Thu, 10 Oct 2024 11:01:12 +0000
-Message-ID: <345554.rc1795208614@nixpkgs.nixlore.dev>
-In-Reply-To: <345554.patch.0d8676b6a426@nixpkgs.nixlore.dev>
-References: <345554@nixpkgs.nixlore.dev> <345554.patch.0d8676b6a426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heimdal: 7.8.0-unstable-2023-11-29 -> 7.8.0-unstable-2024-09-10
+Date: Thu, 10 Oct 2024 14:28:26 +0000
+Message-ID: <345129.c2405251276@nixpkgs.nixlore.dev>
+In-Reply-To: <345129@nixpkgs.nixlore.dev>
+References: <345129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345554#discussion_r1795208614
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345129#issuecomment-2405251276
+X-GitHub-Login: gshpychka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/unblob-native/default.nix b/pkgs/development/python-modules/unblob-native/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +
-> +  nativeBuildInputs = with rustPlatform; [
-> +    maturinBuildHook
-> +    cargoSetupHook
-> +  ];
-> +
-> +  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
-> +  pythonImportsCheck = [ "unblob_native" ];
+Result of `nixpkgs-review pr 345129` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
+  5 packages failed to build:
 
-  pythonImportsCheck = [ "unblob_native" ];
-```
+- heimdal
+- heimdal.dev
+- heimdal.info
+- heimdal.man
+- openvas-smb

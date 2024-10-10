@@ -1,48 +1,72 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] llvmPackages.clang: backport __ENVIRONMENT_OS_VERSION_MIN_REQUIRED__
-Date: Thu, 10 Oct 2024 22:37:43 +0000
-Message-ID: <347814.patch.25c6fe1dc384@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] llvmPackages.clang: use the system libunwind on Darwin
+Date: Thu, 10 Oct 2024 22:37:44 +0000
+Message-ID: <347814.patch.4dc3227d4c46@nixpkgs.nixlore.dev>
 In-Reply-To: <347814@nixpkgs.nixlore.dev>
 References: <347814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347814/commits/25c6fe1dc384173795d50ddbe701f0d87d5049b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347814/commits/4dc3227d4c4646bec09e13c11087b5f89682c0fe
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Newer SDKs use this on Darwin. Without it, using the 14.4 and 15.0 SDKs
-won’t work with clang 16.
+While the Darwin stdenv bootstrap sets up its own clang wrappers and
+doesn’t provide these wrappers in the final stdenv, it does use them
+indirectly via the LLVM bootstrap to build LLVM and its libraries.
+
+Note on using the system libunwind: It is possible to build and use the
+LLVM libunwind on Darwin, but using the system by default one ensures
+everything is using the same unwinder.
 ---
- .../compilers/llvm/common/default.nix           | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ .../compilers/llvm/common/default.nix            | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
-index 72eafab19660..681e563d65a7 100644
+index 681e563d65a7..c863d0d8a82a 100644
 --- a/pkgs/development/compilers/llvm/common/default.nix
 +++ b/pkgs/development/compilers/llvm/common/default.nix
-@@ -540,6 +540,23 @@ let
-               libllvmLibdir = "${tools.libllvm.lib}/lib";
-             })
-           ]
-+          # Backport version logic from Clang 16. This is needed by the following patch.
-+          ++ lib.optional (lib.versionOlder (lib.versions.major metadata.release_version) "16") (fetchpatch {
-+            name = "clang-darwin-Use-consistent-version-define-stringifying-logic.patch";
-+            url = "https://github.com/llvm/llvm-project/commit/60a33ded751c86fff9ac1c4bdd2b341fbe4b0649.patch?full_index=1";
-+            includes = [ "lib/Basic/Targets/OSTargets.cpp" ];
-+            stripLen = 1;
-+            hash = "sha256-YVTSg5eZLz3po2AUczPNXCK26JA3CuTh6Iqp7hAAKIs=";
-+          })
-+          # Backport `__ENVIRONMENT_OS_VERSION_MIN_REQUIRED__` support from Clang 17.
-+          # This is needed by newer SDKs (14+).
-+          ++ lib.optional (lib.versionOlder (lib.versions.major metadata.release_version) "17") (fetchpatch {
-+            name = "clang-darwin-An-OS-version-preprocessor-define.patch";
-+            url = "https://github.com/llvm/llvm-project/commit/c8e2dd8c6f490b68e41fe663b44535a8a21dfeab.patch?full_index=1";
-+            includes = [ "lib/Basic/Targets/OSTargets.cpp" ];
-+            stripLen = 1;
-+            hash = "sha256-Vs32kql7N6qtLqc12FtZHURcbenA7+N3E/nRRX3jdig=";
-+          })
-           ++ lib.optional (lib.versions.major metadata.release_version == "18") (fetchpatch {
-             name = "tweak-tryCaptureVariable-for-unevaluated-lambdas.patch";
-             url = "https://github.com/llvm/llvm-project/commit/3d361b225fe89ce1d8c93639f27d689082bd8dad.patch";
+@@ -781,16 +781,20 @@ let
+           bintools = bintools';
+           extraPackages =
+             [ targetLlvmLibraries.compiler-rt-no-libc ]
+-            ++ lib.optionals (!stdenv.targetPlatform.isWasm && !stdenv.targetPlatform.isFreeBSD) [
+-              targetLlvmLibraries.libunwind
+-            ];
++            ++ lib.optionals
++              (
++                !stdenv.targetPlatform.isWasm && !stdenv.targetPlatform.isFreeBSD && !stdenv.targetPlatform.isDarwin
++              )
++              [
++                targetLlvmLibraries.libunwind
++              ];
+           extraBuildCommands =
+             lib.optionalString (lib.versions.major metadata.release_version == "13") (
+               ''
+                 echo "-rtlib=compiler-rt -Wno-unused-command-line-argument" >> $out/nix-support/cc-cflags
+                 echo "-B${targetLlvmLibraries.compiler-rt-no-libc}/lib" >> $out/nix-support/cc-cflags
+               ''
+-              + lib.optionalString (!stdenv.targetPlatform.isWasm) ''
++              + lib.optionalString (!stdenv.targetPlatform.isWasm && !stdenv.targetPlatform.isDarwin) ''
+                 echo "--unwindlib=libunwind" >> $out/nix-support/cc-cflags
+                 echo "-L${targetLlvmLibraries.libunwind}/lib" >> $out/nix-support/cc-ldflags
+               ''
+@@ -811,7 +815,7 @@ let
+               "-B${targetLlvmLibraries.compiler-rt-no-libc}/lib"
+             ]
+             ++ lib.optional (
+-              !stdenv.targetPlatform.isWasm && !stdenv.targetPlatform.isFreeBSD
++              !stdenv.targetPlatform.isWasm && !stdenv.targetPlatform.isFreeBSD && !stdenv.targetPlatform.isDarwin
+             ) "--unwindlib=libunwind"
+             ++ lib.optional (
+               !stdenv.targetPlatform.isWasm
+@@ -820,7 +824,7 @@ let
+             ) "-lunwind"
+             ++ lib.optional stdenv.targetPlatform.isWasm "-fno-exceptions";
+           nixSupport.cc-ldflags = lib.optionals (
+-            !stdenv.targetPlatform.isWasm && !stdenv.targetPlatform.isFreeBSD
++            !stdenv.targetPlatform.isWasm && !stdenv.targetPlatform.isFreeBSD && !stdenv.targetPlatform.isDarwin
+           ) [ "-L${targetLlvmLibraries.libunwind}/lib" ];
+         }
+       );

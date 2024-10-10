@@ -1,15 +1,21 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_pydantic_2.8.2_=E2=86=92_2.9.2?=
-Date: Thu, 10 Oct 2024 19:44:02 +0000
-Message-ID: <347628.c2405904290@nixpkgs.nixlore.dev>
-In-Reply-To: <347628@nixpkgs.nixlore.dev>
-References: <347628@nixpkgs.nixlore.dev>
+Subject: Re: mangohud: libGL issue with minetest
+Date: Thu, 10 Oct 2024 19:49:05 +0000
+Message-ID: <347777.c2405911987@nixpkgs.nixlore.dev>
+In-Reply-To: <347777@nixpkgs.nixlore.dev>
+References: <347777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347628#issuecomment-2405904290
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347777#issuecomment-2405911987
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you can keep it open, until it reaches master, otherwise maybe some one else will create similar issue
+Huh this is going to be tricky to figure out. I explicitly avoided hard-coding the libGL dependency in mangohud because games should already have libGL or vulkan loaded to render the game... I don't think it's a good idea to force the wrapped game to use a version that could be incompatible.
+
+But from what I'm seeing with minetest, it looks like it uses `libGL` indirectly through IrrlichtMt, and won't have it loaded at the time mangohud hooks into the game.
+
+It seems like mangohud does work if I hardcode libGL, but the font rasterization seems a bit off, and I want to make sure that adding it won't break other games:
+
+![image](https://github.com/user-attachments/assets/15fa59e1-96e6-4a5a-b120-02b8b0892d46)

@@ -1,15 +1,21 @@
-From: "margaretjoanmiller" <margaretjoanmiller@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Added games/gnoll dice roller
-Date: Wed, 18 Sep 2024 00:22:59 +0000
-Message-ID: <266976.closed.1726618979@nixpkgs.nixlore.dev>
-In-Reply-To: <266976@nixpkgs.nixlore.dev>
-References: <266976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.langmapper-nvim: init at 2024-09-19
+Date: Thu, 10 Oct 2024 18:23:42 +0000
+Message-ID: <266661.r2361103810@nixpkgs.nixlore.dev>
+In-Reply-To: <266661@nixpkgs.nixlore.dev>
+References: <266661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266976
-X-GitHub-Login: margaretjoanmiller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266661#pullrequestreview-2361103810
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+LGTM
+
+CC @GaetanLepage
+
+Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>

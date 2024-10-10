@@ -1,31 +1,36 @@
-From: "Rot127" <45763064+Rot127@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Add note about the issue this patch works around.
-Date: Thu, 10 Oct 2024 09:15:16 +0000
-Message-ID: <347699.patch.b6785a0df67c@nixpkgs.nixlore.dev>
-In-Reply-To: <347699@nixpkgs.nixlore.dev>
-References: <347699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tailscale-cert: init
+Date: Thu, 10 Oct 2024 09:17:01 +0000
+Message-ID: <347579.rc1795038640@nixpkgs.nixlore.dev>
+In-Reply-To: <347579.rc1794198723@nixpkgs.nixlore.dev>
+References: <347579@nixpkgs.nixlore.dev> <347579.rc1794198723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347699/commits/b6785a0df67ca3ff01f7cbb0355ccbe1fd5f296d
-X-GitHub-Login: Rot127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347579#discussion_r1795038640
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Jörg Thalheim <Mic92@users.noreply.github.com>
----
- pkgs/development/tools/analysis/rizin/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/nixos/modules/services/networking/tailscale-cert.nix b/nixos/modules/services/networking/tailscale-cert.nix
+> @@ -0,0 +1,143 @@
+> [...]
+> +        Directory name under /var/lib/ where to store certificates and keys.
+> +      '';
+> +    };
+> +
+> +    certFile = lib.mkOption {
+> +      type = lib.types.str;
+> +      default = "${cfg.domain}.crt";
+> +      defaultText = lib.literalExpression "config.${opt.domain}.crt";
 
-diff --git a/pkgs/development/tools/analysis/rizin/default.nix b/pkgs/development/tools/analysis/rizin/default.nix
-index 90b30d28464a..893242aa4f5a 100644
---- a/pkgs/development/tools/analysis/rizin/default.nix
-+++ b/pkgs/development/tools/analysis/rizin/default.nix
-@@ -60,6 +60,7 @@ let rizin = stdenv.mkDerivation rec {
-     ./librz-wrapper-support.patch
- 
-     ./0001-fix-compilation-with-clang.patch
-+    # Can be dropped when upstream fixes this: https://github.com/NixOS/nixpkgs/issues/300056
-     ./0002-disable-pcre2-jit.patch
-   ];
- 
+I hadn't noticed that the value of `defaultText` wasn't correct. Now it looks like this, which I think is correct:
+```
+services.tailscale-cert.certFile
+           File name for cert under <option>services.tailscale-cert.dataDir</option>
+
+           Type: string
+
+           Default: "${config.services.tailscale-cert.domain}.crt"
+```
+Does this make sense?

@@ -1,27 +1,25 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] swift: fix build with the new SDK pattern
-Date: Thu, 10 Oct 2024 17:22:47 +0000
-Message-ID: <346947.rc1795835661@nixpkgs.nixlore.dev>
-In-Reply-To: <346947.rc1795823378@nixpkgs.nixlore.dev>
-References: <346947@nixpkgs.nixlore.dev> <346947.rc1795823378@nixpkgs.nixlore.dev>
+Date: Thu, 10 Oct 2024 17:30:21 +0000
+Message-ID: <346947.rc1795844334@nixpkgs.nixlore.dev>
+In-Reply-To: <346947.rc1795803581@nixpkgs.nixlore.dev>
+References: <346947@nixpkgs.nixlore.dev> <346947.rc1795803581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346947#discussion_r1795835661
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346947#discussion_r1795844334
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/compilers/swift/compiler/default.nix b/pkgs/development/compilers/swift/compiler/default.nix
-> @@ -529,11 +525,11 @@ in stdenv.mkDerivation {
-> [...]
-> -      -DLibEdit_INCLUDE_DIRS=${libedit.dev}/include
-> -      -DLibEdit_LIBRARIES=${libedit}/lib/libedit${stdenv.hostPlatform.extensions.sharedLibrary}
-> -      -DCURSES_INCLUDE_DIRS=${if stdenv.hostPlatform.isDarwin then "/var/empty" else ncurses.dev}/include
-> -      -DCURSES_LIBRARIES=${ncurses}/lib/libncurses${stdenv.hostPlatform.extensions.sharedLibrary}
-> -      -DPANEL_LIBRARIES=${ncurses}/lib/libpanel${stdenv.hostPlatform.extensions.sharedLibrary}
-> +      -DLibEdit_INCLUDE_DIRS=${lib.getInclude libedit}/include
-> +      -DLibEdit_LIBRARIES=${lib.getLib libedit}/lib/libedit${stdenv.hostPlatform.extensions.sharedLibrary}
-> +      -DCURSES_INCLUDE_DIRS=${lib.getInclude ncurses}/include
+> @@ -158,7 +149,9 @@ let
+>      # NOTE: @prog@ needs to be filled elsewhere.
+>    };
+>    swiftWrapper = runCommand "swift-wrapper.sh" wrapperParams ''
+> -    substituteAll '${../wrapper/wrapper.sh}' "$out"
+> +    # Make empty to avoid adding the SDK’s modules in the bootstrap wrapper. Otherwise, the SDK conflicts with the
+> +    # shims the wrapper tries to build.
+> +    darwinMinVersion="" substituteAll '${../wrapper/wrapper.sh}' "$out"
 
-The old SDK included a vendored ncurses, which is built in ncurses 5 compatibility mode. The new one deletes all vendored packages and replaces them with equivalents. ncurses is the same as top-level ncurses package, so the issue requiring the workaround is gone.
+I see, I guess because they expect people to be using the system Swift for bootstrap on macOS?

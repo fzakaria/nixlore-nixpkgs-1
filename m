@@ -1,57 +1,40 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] {bintools,cc}-wrapper: fix static builds on Darwin
-Date: Thu, 10 Oct 2024 22:37:35 +0000
-Message-ID: <347814.patch.826edbf7190c@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] atf: build with the bootstrap stdenv on Darwin
+Date: Thu, 10 Oct 2024 22:37:36 +0000
+Message-ID: <347814.patch.a556a81f121a@nixpkgs.nixlore.dev>
 In-Reply-To: <347814@nixpkgs.nixlore.dev>
 References: <347814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347814/commits/826edbf7190c7249394f9180652bc8969aa8198a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347814/commits/a556a81f121a852a423159422ca619bc82d31e52
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this change, all Darwin platforms mangle to the same suffix
-salt. That is normally not an issue because build = host should mean a
-non-cross build, but it causes issues on Darwin with static builds
-because `DEVELOPER_DIR_FOR_BUILD` and `DEVELOPER_DIR` will refer to
-different SDKs but mangle to the same `DEVELOPER_DIR` with suffix salt.
-
-The fix is to mangle static builds differently from non-static ones on
-Darwin, which allows building for a static Darwin target on a
-same-architecture Darwin host. This fix is applied only to Dariwn
-because the issue does not appear to affect other platforms.
 ---
- pkgs/build-support/bintools-wrapper/default.nix | 3 ++-
- pkgs/build-support/cc-wrapper/default.nix       | 3 ++-
- 2 files changed, 4 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-index 4a6457350102..868bc8cdae1f 100644
---- a/pkgs/build-support/bintools-wrapper/default.nix
-+++ b/pkgs/build-support/bintools-wrapper/default.nix
-@@ -108,7 +108,8 @@ let
-   coreutils_bin = optionalString (!nativeTools) (getBin coreutils);
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 01461c7dcbab..936f30814985 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23761,6 +23761,17 @@ with pkgs;
+       };
+     } ../os-specific/darwin/darwin-min-version-hook/setup-hook.sh;
  
-   # See description in cc-wrapper.
--  suffixSalt = replaceStrings ["-" "."] ["_" "_"] targetPlatform.config;
-+  suffixSalt = replaceStrings ["-" "."] ["_" "_"] targetPlatform.config
-+    + lib.optionalString (targetPlatform.isDarwin && targetPlatform.isStatic) "_static";
++  ### DEVELOPMENT / TESTING TOOLS
++
++  atf = callPackage ../by-name/at/atf/package.nix {
++    stdenv =
++      # atf is a dependency of libiconv. Avoid an infinite recursion with `pkgsStatic` by using a bootstrap stdenv.
++      if stdenv.hostPlatform.isDarwin then
++        darwin.bootstrapStdenv
++      else
++        stdenv;
++  };
++
+   ### DEVELOPMENT / LIBRARIES / AGDA
  
-   # The dynamic linker has different names on different platforms. This is a
-   # shell glob that ought to match it.
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index ed55e37cb76a..34b23acc80e3 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -115,7 +115,8 @@ let
-   # without interfering. For the moment, it is defined as the target triple,
-   # adjusted to be a valid bash identifier. This should be considered an
-   # unstable implementation detail, however.
--  suffixSalt = replaceStrings ["-" "."] ["_" "_"] targetPlatform.config;
-+  suffixSalt = replaceStrings ["-" "."] ["_" "_"] targetPlatform.config
-+    + lib.optionalString (targetPlatform.isDarwin && targetPlatform.isStatic) "_static";
- 
-   useGccForLibs = useCcForLibs
-     && libcxx == null
+   agdaPackages = callPackage ./agda-packages.nix {

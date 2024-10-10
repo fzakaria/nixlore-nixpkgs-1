@@ -1,209 +1,135 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] darwin.copyfile: convert to Meson and use mkAppleDerivation
-Date: Thu, 10 Oct 2024 22:38:14 +0000
-Message-ID: <347814.patch.8574626dbbab@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] darwin.Csu: use mkAppleDerivation
+Date: Thu, 10 Oct 2024 22:38:15 +0000
+Message-ID: <347814.patch.b8dbc16f1b62@nixpkgs.nixlore.dev>
 In-Reply-To: <347814@nixpkgs.nixlore.dev>
 References: <347814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347814/commits/8574626dbbab96b8895bdb12bd9353eba07e5563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347814/commits/b8dbc16f1b625a6fd171e0a56e2b796aa4c66222
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../copyfile/default.nix                      |  9 --
- .../copyfile/meson.build.in                   | 36 +++++++
- .../copyfile/package.nix                      | 94 +++++++++++++++++++
+ .../apple-source-releases/Csu/default.nix     | 29 -----------------
+ .../apple-source-releases/Csu/package.nix     | 31 +++++++++++++++++++
+ .../Csu/setup-hooks/add-Csu-lib-path.sh       |  4 +++
  .../darwin/apple-source-releases/default.nix  |  2 +-
- .../apple-source-releases/versions.json       |  4 +
- 5 files changed, 135 insertions(+), 10 deletions(-)
- delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/copyfile/default.nix
- create mode 100644 pkgs/os-specific/darwin/apple-source-releases/copyfile/meson.build.in
- create mode 100644 pkgs/os-specific/darwin/apple-source-releases/copyfile/package.nix
+ .../apple-source-releases/versions.json       |  4 +++
+ 5 files changed, 40 insertions(+), 30 deletions(-)
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/Csu/default.nix
+ create mode 100644 pkgs/os-specific/darwin/apple-source-releases/Csu/package.nix
+ create mode 100644 pkgs/os-specific/darwin/apple-source-releases/Csu/setup-hooks/add-Csu-lib-path.sh
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/copyfile/default.nix b/pkgs/os-specific/darwin/apple-source-releases/copyfile/default.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/Csu/default.nix b/pkgs/os-specific/darwin/apple-source-releases/Csu/default.nix
 deleted file mode 100644
-index 5e7f38e84d7d..000000000000
---- a/pkgs/os-specific/darwin/apple-source-releases/copyfile/default.nix
+index 8cb478d0874c..000000000000
+--- a/pkgs/os-specific/darwin/apple-source-releases/Csu/default.nix
 +++ /dev/null
-@@ -1,9 +0,0 @@
--{ appleDerivation', stdenvNoCC }:
+@@ -1,29 +0,0 @@
+-{ lib, appleDerivation', stdenv }:
 -
--appleDerivation' stdenvNoCC {
--  dontBuild = true;
--  installPhase = ''
--    mkdir -p $out/include/
--    cp copyfile.h $out/include/
+-appleDerivation' stdenv {
+-
+-  prePatch = ''
+-    substituteInPlace Makefile \
+-      --replace /usr/lib /lib \
+-      --replace /usr/local/lib /lib \
+-      --replace /usr/bin "" \
+-      --replace /bin/ "" \
+-      --replace "CC = " "#" \
+-      --replace "SDK_DIR = " "SDK_DIR = . #" \
+-
+-    # Mac OS didn't support rpaths back before 10.5, but we don't care about it.
+-    substituteInPlace Makefile \
+-      --replace -mmacosx-version-min=10.4 -mmacosx-version-min=10.6 \
+-      --replace -mmacosx-version-min=10.5 -mmacosx-version-min=10.6
 -  '';
+-
+-  installFlags = [ "DSTROOT=$(out)" ];
+-  enableParallelInstalling = false; # cp: cannot create regular file '$out/lib/crt1.10.6.o'
+-
+-  meta = with lib; {
+-    description = "Apple's common startup stubs for darwin";
+-    maintainers = with maintainers; [ copumpkin ];
+-    platforms   = platforms.darwin;
+-    license     = licenses.apple-psl20;
+-  };
 -}
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/copyfile/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/copyfile/meson.build.in
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/Csu/package.nix b/pkgs/os-specific/darwin/apple-source-releases/Csu/package.nix
 new file mode 100644
-index 000000000000..d0e612d986f4
+index 000000000000..32e4a82f7019
 --- /dev/null
-+++ b/pkgs/os-specific/darwin/apple-source-releases/copyfile/meson.build.in
-@@ -0,0 +1,36 @@
-+# Build settings based on the upstream Xcode project.
-+# See: https://github.com/apple-oss-distributions/copyfile/blob/main/copyfile.xcodeproj/project.pbxproj
-+
-+# Project settings
-+project('copyfile', 'c', version : '@version@')
-+
-+
-+# Dependencies
-+cc = meson.get_compiler('c')
-+
-+
-+# Libraries
-+library(
-+    'copyfile',
-+    c_args : [
-+        '-D__DARWIN_NOW_CANCELABLE=1',
-+        # https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/sys/kdebug.h#L691
-+        '-DDBG_DECMP=0x12',
-+        # https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/libkern/os/base.h#L129
-+        '-DOS_FALLTHROUGH=__attribute__((__fallthrough__))',
-+    ],
-+    install : true,
-+    sources : [
-+        'copyfile.c',
-+        'xattr_flags.c',
-+    ],
-+)
-+install_headers(
-+    'copyfile.h',
-+    'xattr_flags.h',
-+    'xattr_properties.h',
-+)
-+install_man(
-+    'copyfile.3',
-+    'xattr_name_with_flags.3',
-+)
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/copyfile/package.nix b/pkgs/os-specific/darwin/apple-source-releases/copyfile/package.nix
-new file mode 100644
-index 000000000000..8b47ecd3b6c0
---- /dev/null
-+++ b/pkgs/os-specific/darwin/apple-source-releases/copyfile/package.nix
-@@ -0,0 +1,94 @@
++++ b/pkgs/os-specific/darwin/apple-source-releases/Csu/package.nix
+@@ -0,0 +1,31 @@
 +{
 +  lib,
-+  apple-sdk,
-+  apple-sdk_10_13,
-+  apple-sdk_11,
++  makeSetupHook,
 +  mkAppleDerivation,
-+  stdenvNoCC,
++  stdenv,
 +}:
 +
-+let
-+  # The 10.12 SDK doesn’t have the files needed in the same places or possibly at all.
-+  # Just use the 11.x SDK to make things easier.
-+  xnu = apple-sdk_11.sourceRelease "xnu";
-+
-+  privateHeaders = stdenvNoCC.mkDerivation {
-+    name = "copyfile-deps-private-headers";
-+
-+    buildCommand = ''
-+      install -D -t "$out/include/Kernel/sys" \
-+        '${xnu}/bsd/sys/decmpfs.h'
-+
-+      install -D -t "$out/include/System/sys" \
-+        '${xnu}/bsd/sys/content_protection.h' \
-+        '${xnu}/bsd/sys/fsctl.h'
-+      substituteInPlace "$out/include/System/sys/content_protection.h" \
-+        --replace-fail '#ifdef PRIVATE' '#if 1'
-+
-+      mkdir -p "$out/include/xpc"
-+      cat <<EOF > "$out/include/xpc/private.h"
-+      #pragma once
-+      extern int _xpc_runtime_is_app_sandboxed();
-+      EOF
-+
-+      # https://github.com/apple-oss-distributions/copyfile/blob/ed3f0a8bf8b6bac6838c92c297afcc826fec75f4/copyfile.c#L64-L74
-+      cat <<EOF > "$out/include/quarantine.h"
-+      #pragma once
-+      typedef void* qtn_file_t;
-+      #define QTN_SERIALIZED_DATA_MAX 4096
-+      #define qtn_file_alloc _qtn_file_alloc
-+      #define qtn_file_init_with_fd _qtn_file_init_with_fd
-+      #define qtn_file_init_with_path _qtn_file_init_with_path
-+      #define qtn_file_init_with_data _qtn_file_init_with_data
-+      #define qtn_file_free _qtn_file_free
-+      #define qtn_file_apply_to_fd _qtn_file_apply_to_fd
-+      #define qtn_error _qtn_error
-+      #define qtn_file_to_data _qtn_file_to_data
-+      #define qtn_file_clone _qtn_file_clone
-+      #define qtn_file_get_flags _qtn_file_get_flags
-+      #define qtn_file_set_flags _qtn_file_set_flags
-+      extern void * qtn_file_alloc(void);
-+      extern int qtn_file_init_with_fd(void *x, int y);
-+      extern int qtn_file_init_with_path(void *x, const char *path);
-+      extern int qtn_file_init_with_data(void *x, const void *data, size_t len);
-+      extern void qtn_file_free(void *);
-+      extern int qtn_file_apply_to_fd(void *x, int y);
-+      extern char *qtn_error(int x);
-+      extern int qtn_file_to_data(void *x, char *y, size_t *z);
-+      extern void *qtn_file_clone(void *x);
-+      extern uint32_t qtn_file_get_flags(void *x);
-+      extern int qtn_file_set_flags(void *x, uint32_t flags);
-+      #define qtn_xattr_name "com.apple.quarantine"
-+      #define QTN_FLAG_DO_NOT_TRANSLOCATE 0x100
-+      EOF
-+    '';
-+  };
-+in
 +mkAppleDerivation {
-+  releaseName = "copyfile";
++  releaseName = "Csu";
 +
-+  outputs = [
-+    "out"
-+    "dev"
-+    "man"
++  makeFlags = [
++    "CC=${stdenv.cc.targetPrefix}clang"
++    "CHMOD=chmod"
++    "MKDIR=mkdir"
++    "USRLIBDIR=/lib"
++    "LOCLIBDIR=/lib"
 +  ];
 +
-+  xcodeHash = "sha256-RClwLwWuieJzKJl1YRCrGBxPgWy0MDwFwN1VZ4GBxGY=";
++  installFlags = [ "DSTROOT=$(out)" ];
 +
-+  postPatch = ''
-+    # Disable experimental bounds safety stuff that’s not available in LLVM 16.
-+    for header in copyfile.h xattr_flags.h; do
-+      substituteInPlace "$header" \
-+        --replace-fail '__ptrcheck_abi_assume_single()' "" \
-+        --replace-fail '__unsafe_indexable' ""
-+    done
-+  '';
-+
-+  env.NIX_CFLAGS_COMPILE = "-I${privateHeaders}/include";
-+
-+  buildInputs = lib.optionals (lib.versionOlder (lib.getVersion apple-sdk) "10.13") [
-+    apple-sdk_10_13
++  setupHooks = [
++    ../../../../build-support/setup-hooks/role.bash
++    # ccWrapper_addCVars doesn’t add Csu to `NIX_LDFLAGS` because it contains objects and no dylibs.
++    ./setup-hooks/add-Csu-lib-path.sh
 +  ];
 +
-+  meta.description = "Darwin file copying library";
++  meta = {
++    description = "Common startup stubs for Darwin";
++    badPlatforms = [ lib.systems.inspect.patterns.isAarch ];
++  };
 +}
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/Csu/setup-hooks/add-Csu-lib-path.sh b/pkgs/os-specific/darwin/apple-source-releases/Csu/setup-hooks/add-Csu-lib-path.sh
+new file mode 100644
+index 000000000000..ddec8444f4c7
+--- /dev/null
++++ b/pkgs/os-specific/darwin/apple-source-releases/Csu/setup-hooks/add-Csu-lib-path.sh
+@@ -0,0 +1,4 @@
++local role_post
++getHostRole
++export NIX_LDFLAGS${role_post}+=" -L@out@/lib"
++unset -v role_post
 diff --git a/pkgs/os-specific/darwin/apple-source-releases/default.nix b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-index d625c50e5b9b..75b3b5445c21 100644
+index 75b3b5445c21..46214524dea8 100644
 --- a/pkgs/os-specific/darwin/apple-source-releases/default.nix
 +++ b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-@@ -267,7 +267,7 @@ developerToolsPackages_11_3_1 // macosPackages_11_0_1 // {
-       Security      = applePackage "Security/boot.nix" "osx-10.9.5"      "sha256-7qr0IamjCXCobIJ6V9KtvbMBkJDfRCy4C5eqpHJlQLI=" {};
+@@ -268,7 +268,7 @@ developerToolsPackages_11_3_1 // macosPackages_11_0_1 // {
        inherit (pkgs.darwin.apple_sdk.libs) xpc;
      };
--    copyfile        = applePackage "copyfile"          "osx-10.12.6"     "sha256-uHqLFOIpXK+n0RHyOZzVsP2DDZcFDivKCnqHBaXvHns=" {};
-+    copyfile        = callPackage ./copyfile/package.nix { };
-     Csu             = applePackage "Csu"               "osx-10.11.6"     "sha256-h6a/sQMEVeFxKNWAPgKBXjWhyL2L2nvX9BQUMaTQ6sY=" {};
+     copyfile        = callPackage ./copyfile/package.nix { };
+-    Csu             = applePackage "Csu"               "osx-10.11.6"     "sha256-h6a/sQMEVeFxKNWAPgKBXjWhyL2L2nvX9BQUMaTQ6sY=" {};
++    Csu             = callPackage ./Csu/package.nix { };
      dtrace          = applePackage "dtrace"            "osx-10.12.6"     "sha256-Icr22ozixHquI0kRB2XZ+LlxD6V46sJHsHy4L/tDXZg=" {};
      dyld            = applePackage "dyld"              "osx-10.12.6"     "sha256-JmKnOZtBPf96zEx7vhYHLBSTOPyKN71IdYE3R0IeJww=" {};
+     eap8021x        = applePackage "eap8021x"          "osx-10.11.6"     "sha256-54P3+YhVhOanoZQoqswDnr/GbR/AdEERse135nyuIQo=" {};
 diff --git a/pkgs/os-specific/darwin/apple-source-releases/versions.json b/pkgs/os-specific/darwin/apple-source-releases/versions.json
-index a109334e1b7e..b67bc6703627 100644
+index b67bc6703627..852f4c6b37e5 100644
 --- a/pkgs/os-specific/darwin/apple-source-releases/versions.json
 +++ b/pkgs/os-specific/darwin/apple-source-releases/versions.json
-@@ -14,5 +14,9 @@
-   "bootstrap_cmds": {
-     "hash": "sha256-dJmwRgUoBilkfgEeebsJBTbB/YqSHPtSrbifLSN/62E=",
-     "version": "121"
+@@ -3,6 +3,10 @@
+     "hash": "sha256-O9/EOsbK5ZXxh6iDSTwGWWrY5GX/viUwdfG3tdvZwcQ=",
+     "version": "140.1"
+   },
++  "Csu": {
++    "hash": "sha256-l8RI8aiin7ovZuoDh54thDmd/b502w+dtjN5ZoISZBg=",
++    "version": "88"
 +  },
-+  "copyfile": {
-+    "hash": "sha256-uHqLFOIpXK+n0RHyOZzVsP2DDZcFDivKCnqHBaXvHns=",
-+    "version": "138"
-   }
- }
+   "adv_cmds": {
+     "hash": "sha256-Ztp8ALWcviEpthoiY8ttWzGI8OcsLzsULjlqe8GIzw8=",
+     "version": "163"

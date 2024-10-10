@@ -1,29 +1,47 @@
-From: "bonds" <bonds@users.noreply.github.com>
+From: "herberteuler" <herberteuler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add bonds
-Date: Thu, 10 Oct 2024 04:09:09 +0000
-Message-ID: <347634.c2403924513@nixpkgs.nixlore.dev>
-In-Reply-To: <347634@nixpkgs.nixlore.dev>
-References: <347634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] wolfram: rename from mathematica for version >= 14.1.0
+Date: Thu, 10 Oct 2024 04:09:56 +0000
+Message-ID: <347648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347634#issuecomment-2403924513
-X-GitHub-Login: bonds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347648
+X-GitHub-Login: herberteuler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes sense. I'm working on a new package for nixos and the docs say to add myself a maintainer:
+## Things done
 
-https://github.com/NixOS/nixpkgs/tree/master/pkgs
-I'm guessing to do that I need to be on the maintainers list:
-https://github.com/NixOS/nixpkgs/tree/master/maintainers
-And I read somewhere that maintainer list modifications should ideally be on their own commit, though I'm not sure where I saw that now. Should I delete this PR and bundle this with the PR for the package I'm working on instead?
-On Oct 9 2024, at 8:37 pm, Atemu ***@***.***> wrote:
->
->
-> Hi, it's cool that you want to help out but, normally, you'd only add yourself to the maintainers list if you're actually going to be maintaining something.
-> If you have components that you want to help maintain, you can participate in reviews without maintainer status first and ask the maintainers of those components whether they would like you to help out with maintenance after a little while. If they agree, you'd then add yourself to the list as part of the PR adding yourself to the component's maintainers.
-> —
-> Reply to this email directly, view it on GitHub (https://github.com/NixOS/nixpkgs/pull/347634#issuecomment-2403871996), or unsubscribe (https://github.com/notifications/unsubscribe-auth/AAANBOSXYC26BQVKYINPNYTZ2XY7ZAVCNFSM6AAAAABPVW5OUWVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZDIMBTHA3TCOJZGY).
-> You are receiving this because you authored the thread.
->
+This is a draft to fix the issue #347090.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347648
+base-commit: 955fb771416a6d65bc3ee868221f86f838b40828

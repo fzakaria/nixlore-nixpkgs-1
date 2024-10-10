@@ -1,47 +1,58 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <git@atemu.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hyprland: 44.0 -> 44.1
-Date: Thu, 10 Oct 2024 00:16:17 +0000
-Message-ID: <347624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hyprland: 44.0 -> 44.1
+Date: Thu, 10 Oct 2024 00:16:18 +0000
+Message-ID: <347624.patch.28c5967cbf6c@nixpkgs.nixlore.dev>
+In-Reply-To: <347624@nixpkgs.nixlore.dev>
+References: <347624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347624/commits/28c5967cbf6c062a41998b213d30a91264e0ebe5
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This also fixes the info.json which was missed in the previous update.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/hy/hyprland/info.json   | 10 +++++-----
+ pkgs/by-name/hy/hyprland/package.nix |  4 ++--
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347624
-base-commit: 9ee9cac8884ba11650ef6946a1bed9c7171f560a
+diff --git a/pkgs/by-name/hy/hyprland/info.json b/pkgs/by-name/hy/hyprland/info.json
+index 850a0cb050db..0f61f205b570 100644
+--- a/pkgs/by-name/hy/hyprland/info.json
++++ b/pkgs/by-name/hy/hyprland/info.json
+@@ -1,7 +1,7 @@
+ {
+-  "branch": "main",
+-  "commit_hash": "0f594732b063a90d44df8c5d402d658f27471dfe",
+-  "commit_message": "props: bump version to 0.43.0",
+-  "date": "2024-09-08",
+-  "tag": "v0.43.0"
++  "branch": "v0.44.1-b",
++  "commit_hash": "4520b30d498daca8079365bdb909a8dea38e8d55",
++  "commit_message": "version: bump to 0.44.1",
++  "date": "2024-10-09",
++  "tag": "v0.44.1"
+ }
+diff --git a/pkgs/by-name/hy/hyprland/package.nix b/pkgs/by-name/hy/hyprland/package.nix
+index a3a7d061dc1f..36219143a9fc 100644
+--- a/pkgs/by-name/hy/hyprland/package.nix
++++ b/pkgs/by-name/hy/hyprland/package.nix
+@@ -82,14 +82,14 @@ assert assertMsg (!hidpiXWayland)
+ 
+ customStdenv.mkDerivation (finalAttrs: {
+   pname = "hyprland" + optionalString debug "-debug";
+-  version = "0.44.0";
++  version = "0.44.1";
+ 
+   src = fetchFromGitHub {
+     owner = "hyprwm";
+     repo = "hyprland";
+     fetchSubmodules = true;
+     rev = "refs/tags/v${finalAttrs.version}";
+-    hash = "sha256-XgDhPx+tKs+2lyWM/ZqIHnMArd/c0LGmwAwu0EG1uJM=";
++    hash = "sha256-hnoPoxMFetuoXQuAMgvopl1kCRQ33FYaVVBgV9FIFkM=";
+   };
+ 
+   postPatch = ''

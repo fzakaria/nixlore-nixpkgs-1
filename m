@@ -1,34 +1,31 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skalibs: 2.14.2.0 -> 2.14.3.0
-Date: Thu, 10 Oct 2024 05:30:01 +0000
-Message-ID: <347670.patch.cdb46a574be2@nixpkgs.nixlore.dev>
-In-Reply-To: <347670@nixpkgs.nixlore.dev>
-References: <347670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eclipses: 2024-06 -> 2024-09
+Date: Thu, 10 Oct 2024 05:30:31 +0000
+Message-ID: <347639.c2404062359@nixpkgs.nixlore.dev>
+In-Reply-To: <347639@nixpkgs.nixlore.dev>
+References: <347639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347670/commits/cdb46a574be24c435b036c1da6669e2c97f86a3c
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347639#issuecomment-2404062359
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://skarnet.org/software/skalibs/upgrade.html
----
- pkgs/development/skaware-packages/skalibs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 347639` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/skaware-packages/skalibs/default.nix b/pkgs/development/skaware-packages/skalibs/default.nix
-index 8af02e348312..f473135c70c5 100644
---- a/pkgs/development/skaware-packages/skalibs/default.nix
-+++ b/pkgs/development/skaware-packages/skalibs/default.nix
-@@ -6,8 +6,8 @@
- 
- skawarePackages.buildPackage {
-   pname = "skalibs";
--  version = "2.14.2.0";
--  sha256 = "sha256-3f7Fcw5bLxnQOB7Pf3lrOabkcyNr2grY03dqP+ewfkM=";
-+  version = "2.14.3.0";
-+  sha256 = "sha256-oUqlWMmwmwYvoWrOxiOyyPk9afXLpNB/bQxYkTBmxCc=";
- 
-   description = "Set of general-purpose C programming libraries";
- 
+  1 package failed to build:
+
+- eclipses.eclipse-dsl
+
+  9 packages built:
+
+- eclipses.eclipse-committers
+- eclipses.eclipse-cpp
+- eclipses.eclipse-embedcpp
+- eclipses.eclipse-java
+- eclipses.eclipse-jee
+- eclipses.eclipse-modeling
+- eclipses.eclipse-platform
+- eclipses.eclipse-rcp
+- eclipses.eclipse-sdk

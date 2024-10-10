@@ -1,13 +1,13 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] niri: refactor & cleanup
-Date: Thu, 10 Oct 2024 20:19:19 +0000
-Message-ID: <347232.rc1796047995@nixpkgs.nixlore.dev>
+Date: Thu, 10 Oct 2024 20:50:23 +0000
+Message-ID: <347232.rc1796078498@nixpkgs.nixlore.dev>
 In-Reply-To: <347232.rc1792119142@nixpkgs.nixlore.dev>
 References: <347232@nixpkgs.nixlore.dev> <347232.rc1792119142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347232#discussion_r1796047995
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347232#discussion_r1796078498
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +    # so they can be discovered by `dlopen()`
 > +    RUSTFLAGS = toString (
 
-I don't mind either way. I am just adding more info in support of @getchoo 
-eg https://nix.dev/manual/nix/2.24/language/derivations 
+> or whether we can just add the more explicit concatStringsSep and get this PR merged
 
-```
-Lists of the previous types are also allowed. They are simply concatenated, separated by spaces.
-```
+I'm a bit confused as to why this would be a blocker? These are functionally identical, and as noted [in the contributing guide](https://github.com/NixOS/nixpkgs/blob/b53cf65876d5b5dd6fc8d0df3f3f3f185fee164a/CONTRIBUTING.md#how-to-review-pull-requests):
 
-https://github.com/NixOS/nixpkgs/tree/master/maintainers#definition-and-role-of-the-maintainer
-as existing maintainer, @sodiboo request should be honored, but we can still have a discussion about choices, pros/cons
+> If you find anything related that could be improved but is not immediately required for acceptance [...] please remember not to make such additional considerations a blocker
+
+If anyone believes there are problems with this practice and would like to discuss it, I'd recommend taking the guide's suggestion of opening a tracking issue -- especially with how it seems `toString` is the default tree-wide

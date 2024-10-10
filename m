@@ -1,47 +1,49 @@
-From: "satoqz" <satoqz@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jfrog-cli: 2.56.1 -> 2.70.0, update go version
-Date: Thu, 10 Oct 2024 15:29:02 +0000
-Message-ID: <347746.c2405440208@nixpkgs.nixlore.dev>
-In-Reply-To: <347746@nixpkgs.nixlore.dev>
-References: <347746@nixpkgs.nixlore.dev>
+Subject: Build failure: ruby 3.3 cross
+Date: Thu, 10 Oct 2024 15:29:06 +0000
+Message-ID: <347758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347746#issuecomment-2405440208
-X-GitHub-Login: satoqz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347758
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Steps To Reproduce
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Steps to reproduce the behavior:
+1. build pkgsCross.armv7l-hf-multiplatform.ruby
 
-Command: `nixpkgs-review pr 347746`
+### Build log
+
+```
+
+[yuka@yuyu:~/proj/nixpkgs]$ nix build -f . pkgsCross.armv7l-hf-multiplatform.ruby
+warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels' does not exist, ignoring
+error: output '/nix/store/nfnr7qrlc9svwlm54w2h9p0spxy36jwb-ruby-armv7l-unknown-linux-gnueabihf-3.3.4' is not allowed to refer to the following paths:
+         /nix/store/2hav806xs6x4hy1z1zln365qfwwn0hq6-ruby-3.3.4
+
+```
+
+### Additional context
+
+The default ruby version was switched from 3.1 to 3.3 in #319558. ruby_3_1 still continues to cross-compile successfully.
+
+### Notify maintainers
+
+@raboof @JoeDupuis @manveru 
+
+### Metadata
+
+5633bcff0c6162b9e4b5f1264264611e950c8ec7 (nixos-unstable)
 
 ---
-### `x86_64-linux`
 
-  :x: 1 package failed to build:
+Add a :+1: [reaction] to [issues you find important].
 
-- jfrog-cli
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- jfrog-cli
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- jfrog-cli
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- jfrog-cli
+GitHub: https://github.com/NixOS/nixpkgs/issues/347758

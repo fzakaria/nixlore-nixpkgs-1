@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] headscale (module and package): 0.22.3 -> 0.23.0
-Date: Thu, 10 Oct 2024 23:03:55 +0000
-Message-ID: <340054.rc1796198435@nixpkgs.nixlore.dev>
+Date: Thu, 10 Oct 2024 23:41:13 +0000
+Message-ID: <340054.rc1796227081@nixpkgs.nixlore.dev>
 In-Reply-To: <340054.rc1796100673@nixpkgs.nixlore.dev>
 References: <340054@nixpkgs.nixlore.dev> <340054.rc1796100673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340054#discussion_r1796198435
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340054#discussion_r1796227081
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            (mkAliasOptionModule ["dns_config" "magic_dns"] ["dns" "magic_dns"])
 > +            (mkAliasOptionModule ["dns_config" "nameservers"] ["dns" "nameservers" "global"])
 
-see https://github.com/NixOS/nixpkgs/pull/340054#discussion_r1747142639 for the previous thread about this
+That thread doesn't explain why it would be acceptable to have both `dns` and `dns_config` in config.

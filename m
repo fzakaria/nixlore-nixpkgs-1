@@ -1,16 +1,17 @@
-From: "honnip" <honnip@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_gnomeExtension.switcher_=E2=86=92_42?=
-Date: Thu, 10 Oct 2024 03:27:03 +0000
-Message-ID: <327157.c2403863577@nixpkgs.nixlore.dev>
-In-Reply-To: <327157@nixpkgs.nixlore.dev>
-References: <327157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/frr: refactor
+Date: Thu, 10 Oct 2024 07:52:46 +0000
+Message-ID: <327099.c2404342869@nixpkgs.nixlore.dev>
+In-Reply-To: <327099@nixpkgs.nixlore.dev>
+References: <327099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327157#issuecomment-2403863577
-X-GitHub-Login: honnip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327099#issuecomment-2404342869
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version 42 doesn't seem to exist? 
-I have checked EGO and source https://github.com/daniellandau/switcher/blob/4fbc637be70bda6222e1c9399b1abb2c47f0cab9/metadata.json
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4663

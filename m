@@ -1,38 +1,34 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/hypridle: make hypridle start with graphical-session.target
-Date: Thu, 10 Oct 2024 05:06:37 +0000
-Message-ID: <347662.patch.5eee20f731a1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hypridle: make hypridle start with graphical-session.target
+Date: Thu, 10 Oct 2024 05:07:27 +0000
+Message-ID: <347662.c2404035021@nixpkgs.nixlore.dev>
 In-Reply-To: <347662@nixpkgs.nixlore.dev>
 References: <347662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347662/commits/5eee20f731a14fa141d4626327b9171ff34171c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347662#issuecomment-2404035021
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we don't add the dependency explicitly, the service won't be pulled in
-at runtime. Link: https://github.com/NixOS/nixpkgs/pull/340874#issuecomment-2365302744
+Tested with my configuration.
 
-Closes: https://github.com/NixOS/nixpkgs/issues/347651
----
- nixos/modules/services/wayland/hypridle.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+```
+❯  systemctl --user status hypridle.service
+● hypridle.service - Hyprland's idle daemon
+     Loaded: loaded (/etc/systemd/user/hypridle.service; enabled; preset: ignored)
+    Drop-In: /nix/store/vbz308lam4ny1j73hnbvsjmzp1z3flyv-user-units/hypridle.service.d
+             └─overrides.conf
+     Active: active (running) since Thu 2024-10-10 10:30:23 IST; 57s ago
+ Invocation: 84a63c9a172a416aa213aeda823c7586
+       Docs: https://wiki.hyprland.org/Hypr-Ecosystem/hypridle
+   Main PID: 2594 (hypridle)
+      Tasks: 2 (limit: 17924)
+     Memory: 616K (peak: 1.4M)
+        CPU: 5ms
+     CGroup: /user.slice/user-1000.slice/user@1000.service/app.slice/hypridle.service
+             └─2594 /nix/store/0bxazkddh9vlf708x3grkxvd8pz1x0li-hypridle-0.1.2/bin/hypridle
 
-diff --git a/nixos/modules/services/wayland/hypridle.nix b/nixos/modules/services/wayland/hypridle.nix
-index ee35812fd440..231a0b7f93ec 100644
---- a/nixos/modules/services/wayland/hypridle.nix
-+++ b/nixos/modules/services/wayland/hypridle.nix
-@@ -17,7 +17,10 @@ in
-   config = lib.mkIf cfg.enable {
-     environment.systemPackages = [ cfg.package ];
- 
--    systemd.packages = [ cfg.package ];
-+    systemd = {
-+      packages = [ cfg.package ];
-+      user.services.hypridle.wantedBy = [ "graphical-session.target" ];
-+    };
-   };
- 
-   meta.maintainers = with lib.maintainers; [ johnrtitor ];
+Oct 10 10:30:23 Ainz-NIX systemd[2088]: Started Hyprland's idle daemon.
+```

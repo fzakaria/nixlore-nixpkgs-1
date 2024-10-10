@@ -1,52 +1,51 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.faiss: skip broken distutils branch on aarch64-linux
-Date: Thu, 10 Oct 2024 13:23:33 +0000
-Message-ID: <347735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] faiss, python312Packages.faiss: remove useless wheel from build-system
+Date: Thu, 10 Oct 2024 13:23:34 +0000
+Message-ID: <347735.patch.44d92674c600@nixpkgs.nixlore.dev>
+In-Reply-To: <347735@nixpkgs.nixlore.dev>
+References: <347735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347735/commits/44d92674c60015b50f3be8f8201fedfd60f52c2a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-https://github.com/facebookresearch/faiss/issues/3936
-
-- **faiss: cleaning**
-- **python312Packages.faiss: mark as broken on aarch64-linux**
-
-cc @SomeoneSerge
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/science/math/faiss/default.nix | 1 -
+ pkgs/development/python-modules/faiss/default.nix         | 2 --
+ 2 files changed, 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347735
-base-commit: 6b185314169c9d42a0aabf90bfe96d8595b807c3
+diff --git a/pkgs/development/libraries/science/math/faiss/default.nix b/pkgs/development/libraries/science/math/faiss/default.nix
+index b5c0f5451c23..073e98bb4355 100644
+--- a/pkgs/development/libraries/science/math/faiss/default.nix
++++ b/pkgs/development/libraries/science/math/faiss/default.nix
+@@ -63,7 +63,6 @@ stdenv.mkDerivation {
+       pythonPackages.python
+       pythonPackages.setuptools
+       pythonPackages.pip
+-      pythonPackages.wheel
+     ];
+ 
+   buildInputs =
+diff --git a/pkgs/development/python-modules/faiss/default.nix b/pkgs/development/python-modules/faiss/default.nix
+index f6eee8cc5e32..39e34a1879e8 100644
+--- a/pkgs/development/python-modules/faiss/default.nix
++++ b/pkgs/development/python-modules/faiss/default.nix
+@@ -7,7 +7,6 @@
+   packaging,
+   setuptools,
+   pip,
+-  wheel,
+ }:
+ 
+ buildPythonPackage {
+@@ -24,7 +23,6 @@ buildPythonPackage {
+   build-system = [
+     setuptools
+     pip
+-    wheel
+   ];
+ 
+   dependencies = [

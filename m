@@ -1,13 +1,13 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] niri: refactor & cleanup
-Date: Thu, 10 Oct 2024 19:54:29 +0000
-Message-ID: <347232.rc1796008067@nixpkgs.nixlore.dev>
+Date: Thu, 10 Oct 2024 20:05:04 +0000
+Message-ID: <347232.rc1796032530@nixpkgs.nixlore.dev>
 In-Reply-To: <347232.rc1792119142@nixpkgs.nixlore.dev>
 References: <347232@nixpkgs.nixlore.dev> <347232.rc1792119142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347232#discussion_r1796008067
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347232#discussion_r1796032530
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # so they can be discovered by `dlopen()`
 > +    RUSTFLAGS = toString (
 
-`toString` of an list shouldn't be unintuitive, that's how `buildInputs, checkInputs....` and others work. interesting that `env` argument doesn't allow list. 
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/stdenv/generic/make-derivation.nix#L584
- `(isString v || isBool v || isInt v || isDerivation v)` but since it allows derivation, my guess list should be valid too
+I guess the real question probably is, whether we really want to go into this discussion, or whether we can just add the more explicit `concatStringsSep` and get this PR merged.

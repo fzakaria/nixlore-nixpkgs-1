@@ -1,26 +1,51 @@
-From: "ngerstle" <ngerstle@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/victoriametrics: add storageLocation setting
-Date: Thu, 10 Oct 2024 22:08:17 +0000
-Message-ID: <347597.c2406125487@nixpkgs.nixlore.dev>
-In-Reply-To: <347597@nixpkgs.nixlore.dev>
-References: <347597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] baddns: init at 1.1.869
+Date: Thu, 10 Oct 2024 22:15:15 +0000
+Message-ID: <347811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347597#issuecomment-2406125487
-X-GitHub-Login: ngerstle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347811
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The systemd service has DynamicUser on, so it's not likely to be able to write outside the state directory. What's your usecase for this?
+Tool to check subdomains for subdomain takeovers and other DNS issues
 
-Good point- I was thinking to set `stateDirectory=${storageLocation}`: I can add that in this PR (I suppose there's no reason not to), but was planning on not embedding that directly in the module. As the `storageDataPath` is passed as part of the exec command, rather than as environment/parameterized, overriding it (and not changing the module) would require keeping in sync with how other flags are set/escaped/formatted (whereas the `stateDirectory` option is additive).
+https://github.com/blacklanternsecurity/baddns/
 
-An alternative might be to deprecate/remove all of `-storageDataPath`, `-retentionPeriod`, and `httpListenAddr`, and expect all of them to  be set through `extraOptions`; that's perhaps most consistent, but less user friendly and breaking to those already using the option.
+Related to https://github.com/NixOS/nixpkgs/issues/81418
 
+## Things done
 
-In my case, specifically, I'm running with an impermanence-style setup, so `/var/lib/victoriametrics` is erased on boot- I'd prefer to specify a safe location over symlinking/overlay mounting, as that sometimes brings unnecessary problems.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
+---
 
+Add a :+1: [reaction] to [pull requests you find important].
 
-What's your preference for solution @yorickvP - set `stateDirectory=${storageLocation}`, remove all parameterized flags, or the PR as is?
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347811
+base-commit: 8cb39ebf286e8cb64e4ffcddb296be0ff6957ca8

@@ -1,15 +1,15 @@
-From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: protonmail-bridge-gui won't accept --minimize argument in xdg.autostart entry
-Date: Thu, 10 Oct 2024 09:09:51 +0000
-Message-ID: <346799.closed.1728551391@nixpkgs.nixlore.dev>
-In-Reply-To: <346799@nixpkgs.nixlore.dev>
-References: <346799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/81] haskellPackages: update hackage and stackage
+Date: Thu, 10 Oct 2024 10:55:28 +0000
+Message-ID: <346720.c2404768450@nixpkgs.nixlore.dev>
+In-Reply-To: <346720@nixpkgs.nixlore.dev>
+References: <346720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346799
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346720#issuecomment-2404768450
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Feel free to disable evals altogether if necessary; I think no one is available to work on anything at least until the weekend.

@@ -1,15 +1,17 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_Breitbandmessung_3.6.0_=E2=86=92_3.7.0?=
-Date: Thu, 10 Oct 2024 20:59:30 +0000
-Message-ID: <347696.c2406027857@nixpkgs.nixlore.dev>
-In-Reply-To: <347696@nixpkgs.nixlore.dev>
-References: <347696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libspatialite: added patch to wrap call to xmlNanoHTTPCleanup()
+Date: Thu, 10 Oct 2024 21:04:09 +0000
+Message-ID: <347724.rc1796091214@nixpkgs.nixlore.dev>
+In-Reply-To: <347724.patch.1f09ed79a4fe@nixpkgs.nixlore.dev>
+References: <347724@nixpkgs.nixlore.dev> <347724.patch.1f09ed79a4fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347696#issuecomment-2406027857
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347724#discussion_r1796091214
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Additionally, `breitbandmessung` currently fails to build on `master` because it depends on Electron 29, which has reached its EOL and is now marked as insecure.
+> diff --git a/pkgs/development/libraries/libspatialite/xmlNanoHTTPCleanup.patch b/pkgs/development/libraries/libspatialite/xmlNanoHTTPCleanup.patch
+
+You will probably also want to make conditional the header include.

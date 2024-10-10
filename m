@@ -1,10 +1,12 @@
-From: "rayhem" <rayhem@users.noreply.github.com>
+From: "Connor Glosser" <49202382+rayhem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.mygene: init at 3.2.2
-Date: Thu, 10 Oct 2024 01:21:31 +0000
-Message-ID: <347629@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.mygene: init at 3.2.2
+Date: Thu, 10 Oct 2024 01:21:32 +0000
+Message-ID: <347629.patch.83b92b30f6af@nixpkgs.nixlore.dev>
+In-Reply-To: <347629@nixpkgs.nixlore.dev>
+References: <347629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347629/commits/83b92b30f6af9cd37d71a62f390a7a4d6b439af2
 X-GitHub-Login: rayhem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,31 +14,86 @@ Content-Transfer-Encoding: 8bit
 
 Resolves #344328
 
-Introduces `mygene` as an available python library to use in gene analysis.
+Update pkgs/development/python-modules/mygene/default.nix
 
-## Things done
+Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+Update pkgs/development/python-modules/mygene/default.nix
 
+Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
+
+Update pkgs/development/python-modules/mygene/default.nix
+
+Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
+
+Use optional-dependencies
+
+Update tests for mygene
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/347629
-base-commit: 779a2855bc39cb6fe2fd3c269100f71dafa4ba1b
+ .../python-modules/mygene/default.nix         | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mygene/default.nix
+
+diff --git a/pkgs/development/python-modules/mygene/default.nix b/pkgs/development/python-modules/mygene/default.nix
+new file mode 100644
+index 000000000000..42da42425495
+--- /dev/null
++++ b/pkgs/development/python-modules/mygene/default.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  pytestCheckHook,
++
++  # Dependencies
++  biothings-client,
++  pandas,
++  requests,
++}:
++buildPythonPackage rec {
++  pname = "mygene";
++  version = "3.2.2";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "biothings";
++    repo = "mygene.py";
++    rev = "v${version}";
++    hash = "sha256-/KxlzOTbZTN5BA0PrJyivVFh4cLtW90/EFwczda61Tg=";
++  };
++
++  optional-dependencies = {
++    complete = [ pandas ];
++  };
++
++  build-system = [ setuptools ];
++  dependencies = [
++    biothings-client
++    requests
++  ];
++  pythonImportsCheck = [ "mygene" ];
++
++  meta = {
++    changelog = "https://github.com/biothings/mygene.py/blob/v${version}/CHANGES.txt";
++    description = "REST web services to query/retrieve gene annotation data";
++    homepage = "https://github.com/biothings/mygene.py";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ rayhem ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1e667c9a029e..7125715898ab 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8314,6 +8314,8 @@ self: super: with self; {
+ 
+   myfitnesspal = callPackage ../development/python-modules/myfitnesspal { };
+ 
++  mygene = callPackage ../development/python-modules/mygene { };
++
+   mygpoclient = callPackage ../development/python-modules/mygpoclient { };
+ 
+   myhdl = callPackage ../development/python-modules/myhdl {

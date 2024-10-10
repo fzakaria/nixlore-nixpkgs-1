@@ -1,26 +1,15 @@
-From: "s1341" <s1341@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages.compiler-rt: fix android prebuilt toolchain
-Date: Thu, 10 Oct 2024 06:35:45 +0000
-Message-ID: <347095.rc1794757070@nixpkgs.nixlore.dev>
-In-Reply-To: <347095.rc1793045974@nixpkgs.nixlore.dev>
-References: <347095@nixpkgs.nixlore.dev> <347095.rc1793045974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-review: 2.10.5 -> 2.11.0
+Date: Thu, 10 Oct 2024 07:46:21 +0000
+Message-ID: <347428.c2404330213@nixpkgs.nixlore.dev>
+In-Reply-To: <347428@nixpkgs.nixlore.dev>
+References: <347428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347095#discussion_r1794757070
-X-GitHub-Login: s1341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347428#issuecomment-2404330213
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
-> @@ -990,6 +1005,8 @@ let
->          stdenv =
->            if stdenv.hostPlatform.isDarwin && stdenv.hostPlatform == stdenv.buildPlatform then
->              stdenv
-> +          else if stdenv.targetPlatform.isAndroid then
-> +            overrideCC stdenv buildLlvmTools.clangLibcNoRt
->            else
->              # TODO: make this branch unconditional next rebuild
->              overrideCC stdenv buildLlvmTools.clangNoLibcNoRt;
-
-Added a comment.
+New version works with `nixpkgs-update`: https://github.com/NixOS/nixpkgs/pull/347683

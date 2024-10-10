@@ -1,127 +1,53 @@
-From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor-browser: 13.5.7 -> 14.0
-Date: Thu, 10 Oct 2024 09:01:42 +0000
-Message-ID: <347698.patch.17f4b88d0181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser: 13.5.7 -> 14.0
+Date: Thu, 10 Oct 2024 09:10:08 +0000
+Message-ID: <347698.c2404537484@nixpkgs.nixlore.dev>
 In-Reply-To: <347698@nixpkgs.nixlore.dev>
 References: <347698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347698/commits/17f4b88d0181e26715a18fea2918d1c5102c8f50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347698#issuecomment-2404537484
 X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://blog.torproject.org/new-release-tor-browser-140/
+I currently get a segfault when trying to run the browsers.
+Since I'm not really experienced in debugging segfaults, I'm sharing my findings so far and hopefully someone can help:
 
-Add --no-clobber-old-sections to patchelf to fix segfault.
+In `journalctl` I see:
+```console
+Oct 10 11:03:44 home-pc systemd-coredump[68167]: [🡕] Process 64009 (firefox) of user 1000 dumped core.
+                                                 
+                                                 Module libgcc_s.so.1 without build-id.
+                                                 Module libstdc++.so.6 without build-id.
+                                                 Stack trace of thread 64009:
+                                                 #0  0x00000000001b41c0 n/a (n/a + 0x0)
+                                                 ELF object binary architecture: AMD x86-64
+Oct 10 11:03:44 home-pc systemd[1]: systemd-coredump@0-68166-0.service: Deactivated successfully.
+```
 
-Also switches from manual patchelf usage to autoPatchelf to make this fix
-work for all binaries.
+and `coredumpctl debug` gives me the following backtrace:
+```console
+(gdb) bt
+#0  0x00000000001b41c0 in ?? ()
+#1  0x00007efd08f7726e in call_init () from /nix/store/3dyw8dzj9ab4m8hv5dpyx7zii8d0w6fi-glibc-2.39-52/lib/ld-linux-x86-64.so.2
+#2  0x00007efd08f7736c in _dl_init () from /nix/store/3dyw8dzj9ab4m8hv5dpyx7zii8d0w6fi-glibc-2.39-52/lib/ld-linux-x86-64.so.2
+#3  0x00007efd08f73586 in _dl_catch_exception () from /nix/store/3dyw8dzj9ab4m8hv5dpyx7zii8d0w6fi-glibc-2.39-52/lib/ld-linux-x86-64.so.2
+#4  0x00007efd08f7dffe in dl_open_worker () from /nix/store/3dyw8dzj9ab4m8hv5dpyx7zii8d0w6fi-glibc-2.39-52/lib/ld-linux-x86-64.so.2
+#5  0x00007efd08f734f1 in _dl_catch_exception () from /nix/store/3dyw8dzj9ab4m8hv5dpyx7zii8d0w6fi-glibc-2.39-52/lib/ld-linux-x86-64.so.2
+#6  0x00007efd08f7e38c in _dl_open () from /nix/store/3dyw8dzj9ab4m8hv5dpyx7zii8d0w6fi-glibc-2.39-52/lib/ld-linux-x86-64.so.2
+#7  0x00007efd08a704dc in dlopen_doit () from /nix/store/3dyw8dzj9ab4m8hv5dpyx7zii8d0w6fi-glibc-2.39-52/lib/libc.so.6
+#8  0x00007efd08f734f1 in _dl_catch_exception () from /nix/store/3dyw8dzj9ab4m8hv5dpyx7zii8d0w6fi-glibc-2.39-52/lib/ld-linux-x86-64.so.2
+#9  0x00007efd08f73623 in _dl_catch_error () from /nix/store/3dyw8dzj9ab4m8hv5dpyx7zii8d0w6fi-glibc-2.39-52/lib/ld-linux-x86-64.so.2
+#10 0x00007efd08a6ff57 in _dlerror_run () from /nix/store/3dyw8dzj9ab4m8hv5dpyx7zii8d0w6fi-glibc-2.39-52/lib/libc.so.6
+#11 0x00007efd08a705b1 in dlopen@GLIBC_2.2.5 () from /nix/store/3dyw8dzj9ab4m8hv5dpyx7zii8d0w6fi-glibc-2.39-52/lib/libc.so.6
+#12 0x0000559a96dca1f2 in ?? ()
+#13 0x0000559a96dc90a1 in ?? ()
+#14 0x0000559a96dc8c8b in ?? ()
+#15 0x00007efd08a0e14e in __libc_start_call_main () from /nix/store/3dyw8dzj9ab4m8hv5dpyx7zii8d0w6fi-glibc-2.39-52/lib/libc.so.6
+#16 0x00007efd08a0e209 in __libc_start_main_impl () from /nix/store/3dyw8dzj9ab4m8hv5dpyx7zii8d0w6fi-glibc-2.39-52/lib/libc.so.6
+#17 0x0000559a96dc8a0a in _start ()
+```
 
-Fixups for obfs & snowflake were removed, as they are no longer required.
----
- pkgs/by-name/to/tor-browser/package.nix | 34 +++++++++++--------------
- 1 file changed, 15 insertions(+), 19 deletions(-)
-
-diff --git a/pkgs/by-name/to/tor-browser/package.nix b/pkgs/by-name/to/tor-browser/package.nix
-index f84198772eeb..e0d96106f792 100644
---- a/pkgs/by-name/to/tor-browser/package.nix
-+++ b/pkgs/by-name/to/tor-browser/package.nix
-@@ -6,6 +6,7 @@
- , makeWrapper
- , writeText
- , autoPatchelfHook
-+, patchelfUnstable # have to use patchelfUnstable to support --no-clobber-old-sections
- , wrapGAppsHook3
- , callPackage
- 
-@@ -101,7 +102,7 @@ lib.warnIf (useHardenedMalloc != null)
-       ++ lib.optionals mediaSupport [ ffmpeg ]
-   );
- 
--  version = "13.5.7";
-+  version = "14.0";
- 
-   sources = {
-     x86_64-linux = fetchurl {
-@@ -111,7 +112,7 @@ lib.warnIf (useHardenedMalloc != null)
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
-       ];
--      hash = "sha256-w+W3J07+7/DERDsX0EubHKZfCr9Bc3dKmnS33UA3sdU=";
-+      hash = "sha256-RNsTj8/HP10ElIjutYCqp50gN7W7Kz+DA94rkkU/VaI=";
-     };
- 
-     i686-linux = fetchurl {
-@@ -121,7 +122,7 @@ lib.warnIf (useHardenedMalloc != null)
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
-       ];
--      hash = "sha256-GZ6tBxnX3Y4Ot71phDYkpiWDecr3AltuAVFWSNhX3CY=";
-+      hash = "sha256-rHInikR2UvsB8A0cC7gqj09CWajJtR9ZhS3WFrv2z94=";
-     };
-   };
- 
-@@ -144,7 +145,13 @@ stdenv.mkDerivation rec {
- 
-   src = sources.${stdenv.hostPlatform.system} or (throw "unsupported system: ${stdenv.hostPlatform.system}");
- 
--  nativeBuildInputs = [ autoPatchelfHook copyDesktopItems makeWrapper wrapGAppsHook3 ];
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    patchelfUnstable
-+    copyDesktopItems
-+    makeWrapper
-+    wrapGAppsHook3
-+  ];
-   buildInputs = [
-     gtk3
-     alsa-lib
-@@ -152,6 +159,9 @@ stdenv.mkDerivation rec {
-     libXtst
-   ];
- 
-+  # Firefox uses "relrhack" to manually process relocations from a fixed offset
-+  patchelfFlags = [ "--no-clobber-old-sections" ];
-+
-   preferLocalBuild = true;
-   allowSubstitutes = false;
- 
-@@ -178,7 +188,6 @@ stdenv.mkDerivation rec {
- 
-     # For convenience ...
-     TBB_IN_STORE=$out/share/tor-browser
--    interp=$(< $NIX_CC/nix-support/dynamic-linker)
- 
-     # Unpack & enter
-     mkdir -p "$TBB_IN_STORE"
-@@ -186,10 +195,7 @@ stdenv.mkDerivation rec {
-     pushd "$TBB_IN_STORE"
- 
-     # Set ELF interpreter
--    for exe in firefox.real TorBrowser/Tor/tor ; do
--      echo "Setting ELF interpreter on $exe ..." >&2
--      patchelf --set-interpreter "$interp" "$exe"
--    done
-+    autoPatchelf firefox.real TorBrowser/Tor
- 
-     # firefox is a wrapper that checks for a more recent libstdc++ & appends it to the ld path
-     mv firefox.real firefox
-@@ -210,16 +216,6 @@ stdenv.mkDerivation rec {
-     substituteInPlace TorBrowser/Data/Tor/torrc-defaults \
-       --replace-fail './TorBrowser' "$TBB_IN_STORE/TorBrowser"
- 
--    # Fixup obfs transport.  Work around patchelf failing to set
--    # interpreter for pre-compiled Go binaries by invoking the interpreter
--    # directly.
--    sed -i TorBrowser/Data/Tor/torrc-defaults \
--        -e "s|\(ClientTransportPlugin meek_lite,obfs2,obfs3,obfs4,scramblesuit\) exec|\1 exec $interp|"
--
--    # Similarly fixup snowflake
--    sed -i TorBrowser/Data/Tor/torrc-defaults \
--        -e "s|\(ClientTransportPlugin snowflake\) exec|\1 exec $interp|"
--
-     # Prepare for autoconfig.
-     #
-     # See https://developer.mozilla.org/en-US/Firefox/Enterprise_deployment
+Some context: I'm running stable NixOS 24.05 with GNOME on Wayland.

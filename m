@@ -1,15 +1,17 @@
-From: "danirukun" <danirukun@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: buf
-Date: Thu, 10 Oct 2024 11:26:23 +0000
-Message-ID: <347479.closed.1728559583@nixpkgs.nixlore.dev>
-In-Reply-To: <347479@nixpkgs.nixlore.dev>
-References: <347479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.opentelemetry-instrumentation-celery: init at 0.47b0
+Date: Thu, 10 Oct 2024 11:32:12 +0000
+Message-ID: <347444.r2360031757@nixpkgs.nixlore.dev>
+In-Reply-To: <347444@nixpkgs.nixlore.dev>
+References: <347444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347479
-X-GitHub-Login: danirukun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347444#pullrequestreview-2360031757
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

@@ -1,27 +1,27 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] swift: fix build with the new SDK pattern
-Date: Thu, 10 Oct 2024 17:20:40 +0000
-Message-ID: <346947.rc1795833396@nixpkgs.nixlore.dev>
-In-Reply-To: <346947.rc1795804047@nixpkgs.nixlore.dev>
-References: <346947@nixpkgs.nixlore.dev> <346947.rc1795804047@nixpkgs.nixlore.dev>
+Date: Thu, 10 Oct 2024 17:22:47 +0000
+Message-ID: <346947.rc1795835661@nixpkgs.nixlore.dev>
+In-Reply-To: <346947.rc1795823378@nixpkgs.nixlore.dev>
+References: <346947@nixpkgs.nixlore.dev> <346947.rc1795823378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346947#discussion_r1795833396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346947#discussion_r1795835661
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/compilers/swift/compiler/default.nix b/pkgs/development/compilers/swift/compiler/default.nix
-> @@ -179,11 +172,20 @@ let
+> @@ -529,11 +525,11 @@ in stdenv.mkDerivation {
 > [...]
-> +        "$SDKROOT/usr/lib/swift/ObjectiveC.swiftmodule" \
-> +        "$SDKROOT/usr/lib/swift/libswiftCore.tbd" \
-> +        "$SDKROOT/usr/lib/swift/libswiftCoreFoundation.tbd" \
-> +        "$SDKROOT/usr/lib/swift/libswiftDispatch.tbd" \
-> +        "$SDKROOT/usr/lib/swift/libswiftFoundation.tbd" \
-> +        "$SDKROOT/usr/lib/swift/libswiftObjectiveC.tbd" \
->          $out/lib/swift/
->      '';
+> -      -DLibEdit_INCLUDE_DIRS=${libedit.dev}/include
+> -      -DLibEdit_LIBRARIES=${libedit}/lib/libedit${stdenv.hostPlatform.extensions.sharedLibrary}
+> -      -DCURSES_INCLUDE_DIRS=${if stdenv.hostPlatform.isDarwin then "/var/empty" else ncurses.dev}/include
+> -      -DCURSES_LIBRARIES=${ncurses}/lib/libncurses${stdenv.hostPlatform.extensions.sharedLibrary}
+> -      -DPANEL_LIBRARIES=${ncurses}/lib/libpanel${stdenv.hostPlatform.extensions.sharedLibrary}
+> +      -DLibEdit_INCLUDE_DIRS=${lib.getInclude libedit}/include
+> +      -DLibEdit_LIBRARIES=${lib.getLib libedit}/lib/libedit${stdenv.hostPlatform.extensions.sharedLibrary}
+> +      -DCURSES_INCLUDE_DIRS=${lib.getInclude ncurses}/include
 
-The Swift bootstrap seems to be sensitive about whether it gets its own files or those from the SDK. Having duplicates causes problems.
+The old SDK included a vendored ncurses, which is built in ncurses 5 compatibility mode. The new one deletes all vendored packages and replaces them with equivalents. ncurses is the same as top-level ncurses package, so the issue requiring the workaround is gone.

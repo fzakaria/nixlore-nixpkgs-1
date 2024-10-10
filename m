@@ -1,16 +1,29 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.marcusolsson-dynamictext-panel: init at 5.4.0
-Date: Thu, 10 Oct 2024 10:30:15 +0000
-Message-ID: <345385.c2404713537@nixpkgs.nixlore.dev>
-In-Reply-To: <345385@nixpkgs.nixlore.dev>
-References: <345385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] unblob: init at 25.1.8
+Date: Thu, 10 Oct 2024 10:41:30 +0000
+Message-ID: <345554.rc1795180228@nixpkgs.nixlore.dev>
+In-Reply-To: <345554.patch.0d8676b6a426@nixpkgs.nixlore.dev>
+References: <345554@nixpkgs.nixlore.dev> <345554.patch.0d8676b6a426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345385#issuecomment-2404713537
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345554#discussion_r1795180228
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #347709
+> diff --git a/pkgs/by-name/un/unblob/package.nix b/pkgs/by-name/un/unblob/package.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +    zstd
+> +    lz4
+> +  ];
+> +in
+> +python3.pkgs.buildPythonApplication rec {
+> +  pname = "unblob";
+> +  version = "24.9.30";
+> +  format = "pyproject";
+
+```suggestion
+  pyproject = true;
+```

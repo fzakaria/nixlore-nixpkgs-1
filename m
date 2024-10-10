@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.miele: 2024.3.0 -> 2024.8.1
-Date: Thu, 10 Oct 2024 13:44:29 +0000
-Message-ID: <346245.merged.1728567869@nixpkgs.nixlore.dev>
-In-Reply-To: <346245@nixpkgs.nixlore.dev>
-References: <346245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wire-desktop: do not force wayland platform in gappsWrapperArgs
+Date: Thu, 10 Oct 2024 14:15:13 +0000
+Message-ID: <346189.c2405217230@nixpkgs.nixlore.dev>
+In-Reply-To: <346189@nixpkgs.nixlore.dev>
+References: <346189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346245
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346189#issuecomment-2405217230
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 099cf20f9e99e1750c5e6a4ddc1f3f2019adf91a.
+@toonn had you tried on X or on wayland?

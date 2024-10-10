@@ -1,49 +1,148 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] darwin.locale: restore locale data
-Date: Thu, 10 Oct 2024 23:32:34 +0000
-Message-ID: <347817@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] darwin.locale: reinit at 118
+Date: Thu, 10 Oct 2024 23:32:35 +0000
+Message-ID: <347817.patch.48ae217cc56c@nixpkgs.nixlore.dev>
+In-Reply-To: <347817@nixpkgs.nixlore.dev>
+References: <347817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347817/commits/48ae217cc56cf6b732326e994f2918ba69df40c5
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a follow up to https://github.com/NixOS/nixpkgs/pull/346043 to add the missing locale data. It’s not exactly the same as the data used on macOS, but it’s close. This is being done separately in case the PR is rejected.
-
-Replacement for https://github.com/NixOS/nixpkgs/pull/347642.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The locale data used on macOS has not been included in a source release
+since adv_cmds-118. Fortunately, that data can be parsed by the current
+version of adv_cmds. It’s a bit old, but other sources of data (such as
+FreeBSD) are not compatible enough and may cause divergent behavior.
 ---
+ .../adv_cmds/package.nix                      |  7 ---
+ .../apple-source-releases/locale/package.nix  | 63 +++++++++++++++++++
+ .../update-source-releases.sh                 |  1 +
+ pkgs/top-level/darwin-packages.nix            |  2 +-
+ 4 files changed, 65 insertions(+), 8 deletions(-)
+ create mode 100644 pkgs/os-specific/darwin/apple-source-releases/locale/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347817
-base-commit: d6ca1f0af36268b7f63220e2cd2a22d0e66a542a
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/package.nix b/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/package.nix
+index a985d0f0da55..646351716678 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/package.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/package.nix
+@@ -35,7 +35,6 @@ mkAppleDerivation {
+ 
+   outputs = [
+     "out"
+-    "locale"
+     "ps"
+     "man"
+   ];
+@@ -86,15 +85,9 @@ mkAppleDerivation {
+     (lib.mesonOption "sdk_version" (lib.getVersion apple-sdk))
+   ];
+ 
+-  postBuild = ''
+-    # Build the locales TODO
+-  '';
+-
+   postInstall = ''
+-    moveToOutput share/locale "$locale"
+     moveToOutput bin/ps "$ps"
+     ln -s "$ps/bin/ps" "$out/bin/ps"
+-    mkdir -p "$locale/share/locale"
+   '';
+ 
+   meta = {
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/locale/package.nix b/pkgs/os-specific/darwin/apple-source-releases/locale/package.nix
+new file mode 100644
+index 000000000000..e9b58462f2c8
+--- /dev/null
++++ b/pkgs/os-specific/darwin/apple-source-releases/locale/package.nix
+@@ -0,0 +1,63 @@
++{
++  lib,
++  adv_cmds,
++  bmake,
++  fetchFromGitHub,
++  stdenvNoCC,
++}:
++
++stdenvNoCC.mkDerivation {
++  pname = "locale";
++  version = "118";
++
++  # This data is old, but it’s closer to what macOS has than FreeBSD. Trying to use the FreeBSD data
++  # results in test failures due to different behavior (e.g., with zh_CN and spaces in gnulib’s `trim` test).
++  # TODO(@reckenrode) Update locale data using https://cldr.unicode.org to match current macOS locale data.
++  src = fetchFromGitHub {
++    owner = "apple-oss-distributions";
++    repo = "adv_cmds";
++    rev = "adv_cmds-118";
++    hash = "sha256-KzaAlqXqfJW2s31qmA0D7qteaZY57Va2o86aZrwyR74=";
++  };
++
++  sourceRoot = "source/usr-share-locale.tproj";
++
++  postPatch = ''
++    # bmake expects `Makefile` not `BSDmakefile`.
++    find . -name Makefile -exec rm {} \; -exec ln -s BSDmakefile {} \;
++
++    # Update `Makefile`s to: get commands from `PATH`, and install to the correct location.
++    # Note: not every `Makefile` has `rsync` or the project name in it.
++    for subproject in colldef mklocale monetdef msgdef numericdef timedef; do
++      substituteInPlace "$subproject/BSDmakefile" \
++        --replace-warn "../../$subproject.tproj/" "" \
++        --replace-fail /usr/share/locale /share/locale \
++        --replace-fail '-o ''${BINOWN} -g ''${BINGRP}' "" \
++        --replace-warn "rsync -a" "cp -r"
++    done
++
++    # Update `bsdmake` references to `bmake`
++    substituteInPlace Makefile \
++      --replace-fail bsdmake bmake
++  '';
++
++  enableParallelBuilding = true;
++
++  nativeBuildInputs = [
++    adv_cmds
++    bmake
++  ];
++
++  enableParallelInstalling = true;
++
++  installFlags = [ "DESTDIR=${placeholder "out"}" ];
++
++  meta = {
++    description = "Locale data for Darwin";
++    license = [
++      lib.licenses.apsl10
++      lib.licenses.apsl20
++    ];
++    maintainers = lib.teams.darwin.members;
++  };
++}
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/update-source-releases.sh b/pkgs/os-specific/darwin/apple-source-releases/update-source-releases.sh
+index 36d82700a4c9..aa852d125a0d 100755
+--- a/pkgs/os-specific/darwin/apple-source-releases/update-source-releases.sh
++++ b/pkgs/os-specific/darwin/apple-source-releases/update-source-releases.sh
+@@ -25,6 +25,7 @@ tag="macos-${sdkVersion//.}"
+ 
+ declare -A ignoredPackages=(
+     [libsbuf]=1
++    [locale]=1
+     [mkAppleDerivation]=1
+     [update-source-releases.sh]=1
+     [versions.json]=1
+diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
+index dafb00befb40..74c5fa443f75 100644
+--- a/pkgs/top-level/darwin-packages.nix
++++ b/pkgs/top-level/darwin-packages.nix
+@@ -118,7 +118,7 @@ impure-cmds // apple-source-packages // apple-source-headers // stubs // {
+     extraBuildInputs = [];
+   };
+ 
+-  inherit (self.adv_cmds) locale ps;
++  inherit (self.adv_cmds) ps;
+ 
+   binutils-unwrapped = callPackage ../os-specific/darwin/binutils {
+     inherit (pkgs) cctools;

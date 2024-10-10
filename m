@@ -1,34 +1,19 @@
-From: =?utf-8?q?Yann_B=C3=BCchau?= <nobodyinperson@posteo.de>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teamviewer: Update download url
-Date: Thu, 10 Oct 2024 22:36:55 +0000
-Message-ID: <347813.patch.6526f72148cb@nixpkgs.nixlore.dev>
-In-Reply-To: <347813@nixpkgs.nixlore.dev>
-References: <347813@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] darwin refactor: attempt at stacked PR
+Date: Thu, 10 Oct 2024 22:37:10 +0000
+Message-ID: <347814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347813/commits/6526f72148cb43461f20e858a205ab6ba7f51ade
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347814
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems the Teamviewer company has changed their download links.
+This is an attempt at using GitHub’s limited stacked PR support to update all the follow up PRs to target staging from the darwin-sdk-refactor branch once https://github.com/NixOS/nixpkgs/pull/346043 is merged.
 
-(cherry picked from commit 1e77c1c6b03a1cb00c983eaab93457d74875183a)
+@emilazy
+
 ---
- pkgs/applications/networking/remote/teamviewer/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
-index edebb6859193..c88f380961de 100644
---- a/pkgs/applications/networking/remote/teamviewer/default.nix
-+++ b/pkgs/applications/networking/remote/teamviewer/default.nix
-@@ -30,7 +30,7 @@ mkDerivation rec {
- 
-   src =
-     let
--       base_url = "https://dl.tvcdn.de/download/linux/version_${lib.versions.major version}x";
-+       base_url = "https://dl.teamviewer.com/download/linux/version_${lib.versions.major version}x";
-     in
-       {
-        x86_64-linux = fetchurl {
+GitHub: https://github.com/NixOS/nixpkgs/pull/347814
+base-commit: 144082b47ef81a80d24c0d0addeef0c8db4c5256

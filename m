@@ -1,15 +1,17 @@
-From: "RoyDubnium" <RoyDubnium@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qdiskinfo: add themes
-Date: Mon, 07 Oct 2024 18:17:10 +0000
-Message-ID: <336023.c2397587501@nixpkgs.nixlore.dev>
-In-Reply-To: <336023@nixpkgs.nixlore.dev>
-References: <336023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Windowmaker: rework
+Date: Thu, 10 Oct 2024 11:55:55 +0000
+Message-ID: <335961.c2404890263@nixpkgs.nixlore.dev>
+In-Reply-To: <335961@nixpkgs.nixlore.dev>
+References: <335961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336023#issuecomment-2397587501
-X-GitHub-Login: RoyDubnium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335961#issuecomment-2404890263
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the help! However, it seems that ofborg does not like the new changes, and the package fails to build. The source of the error appears to be from the definition of "cmakeFlags", but I can't see what the problem is.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4664

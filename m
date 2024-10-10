@@ -1,54 +1,64 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "Christoph Heiss" <christoph@c8h4.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] floorp: 11.19.0 -> 11.19.1
-Date: Thu, 10 Oct 2024 11:22:45 +0000
-Message-ID: <347716@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] floorp: 11.19.0 -> 11.19.1
+Date: Thu, 10 Oct 2024 11:22:46 +0000
+Message-ID: <347716.patch.b0272451081a@nixpkgs.nixlore.dev>
+In-Reply-To: <347716@nixpkgs.nixlore.dev>
+References: <347716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347716/commits/b0272451081a2bdc1725eea8daaf00b9f613e53e
 X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also #347677 for the `master` change.
-
 Git changelog: https://github.com/Floorp-Projects/Floorp/compare/v11.19.0...v11.19.1
 Release notes: https://blog.ablaze.one/4541/2024-09-21/
 
-Fixes https://github.com/advisories/GHSA-hm3j-qgpw-pj98: https://www.mozilla.org/en-US/security/advisories/mfsa2024-51/#CVE-2024-9680
+Fixes CVE-2024-9680: https://www.mozilla.org/en-US/security/advisories/mfsa2024-51/#CVE-2024-9680
 
-The "Check cherry-picks" fails again like last time (https://github.com/NixOS/nixpkgs/pull/344739), since it must be hand-picked due to formatting differences.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Christoph Heiss <christoph@c8h4.io>
 ---
+ pkgs/applications/networking/browsers/floorp/default.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347716
-base-commit: 698f0010bd34c429be7a98d01c82e79d7a3bcd5f
+diff --git a/pkgs/applications/networking/browsers/floorp/default.nix b/pkgs/applications/networking/browsers/floorp/default.nix
+index 705f85baac97..04448618d303 100644
+--- a/pkgs/applications/networking/browsers/floorp/default.nix
++++ b/pkgs/applications/networking/browsers/floorp/default.nix
+@@ -9,7 +9,7 @@
+ 
+ ((buildMozillaMach rec {
+   pname = "floorp";
+-  packageVersion = "11.19.0";
++  packageVersion = "11.19.1";
+   applicationName = "Floorp";
+   binaryName = "floorp";
+   branding = "browser/branding/official";
+@@ -17,14 +17,14 @@
+   allowAddonSideload = true;
+ 
+   # Must match the contents of `browser/config/version.txt` in the source tree
+-  version = "128.3.0";
++  version = "128.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Floorp-Projects";
+     repo = "Floorp";
+     fetchSubmodules = true;
+     rev = "v${packageVersion}";
+-    hash = "sha256-Sk7oMegNr01tLC1BXpUuImg03C6lEEhaVTSjISV9xAE=";
++    hash = "sha256-RFJ3aRbLwCf0qaluqImcF9+6frvJbw8QE3jBpxNxFjE=";
+   };
+ 
+   extraConfigureFlags = [
+@@ -56,9 +56,6 @@
+     maxSilent = 14400; # 4h, double the default of 7200s (c.f. #129212, #129115)
+     license = lib.licenses.mpl20;
+     mainProgram = "floorp";
+-    knownVulnerabilities = [
+-      "CVE-2024-9680"
+-    ];
+   };
+   tests = [ nixosTests.floorp ];
+ }).override {

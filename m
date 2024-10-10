@@ -1,19 +1,35 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/hypridle: hypridle incorrectly starts on other DEs as it is wantedBy `graphical-session.target`
-Date: Thu, 10 Oct 2024 12:09:37 +0000
-Message-ID: <347651.c2404918481@nixpkgs.nixlore.dev>
-In-Reply-To: <347651@nixpkgs.nixlore.dev>
-References: <347651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eclipses: 2024-06 -> 2024-09
+Date: Thu, 10 Oct 2024 12:15:10 +0000
+Message-ID: <347639.c2404929649@nixpkgs.nixlore.dev>
+In-Reply-To: <347639@nixpkgs.nixlore.dev>
+References: <347639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347651#issuecomment-2404918481
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347639#issuecomment-2404929649
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thoughts about the existing https://github.com/hyprwm/Hyprland/blob/main/example/hyprland-session.service? I was planning on configuring it through meson/cmake.
+> 1 package failed to build:
+    eclipses.eclipse-dsl
 
-> Perhaps we can get upstream to make such a `hypr-session.target` an official thing and add logic to the compositor to handle it so that the target works without any hyprland user config similar to the systemd env vars integration.
+Weird, I get:
 
-Will look into this.
+Result of `nixpkgs-review pr 347639` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  10 packages built:
+
+- eclipses.eclipse-committers
+- eclipses.eclipse-cpp
+- eclipses.eclipse-dsl
+- eclipses.eclipse-embedcpp
+- eclipses.eclipse-java
+- eclipses.eclipse-jee
+- eclipses.eclipse-modeling
+- eclipses.eclipse-platform
+- eclipses.eclipse-rcp
+- eclipses.eclipse-sdk
+
+What was the failure for `eclipse-dsl`?

@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "timbertson" <timbertson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argyllcms 3.2.0 -> 3.3.0
-Date: Wed, 09 Oct 2024 22:14:01 +0000
-Message-ID: <345138.merged.1728512041@nixpkgs.nixlore.dev>
-In-Reply-To: <345138@nixpkgs.nixlore.dev>
-References: <345138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cacert: ensure that NIX_SSL_CERT_FILE is readable before using it
+Date: Thu, 10 Oct 2024 09:53:49 +0000
+Message-ID: <345322.r2359696992@nixpkgs.nixlore.dev>
+In-Reply-To: <345322@nixpkgs.nixlore.dev>
+References: <345322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345138
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345322#pullrequestreview-2359696992
+X-GitHub-Login: timbertson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b67a903d9f3b5eb45f7afdbf4e6ee35295882fa.
+Approved.
+
+I think the logging might be a bit verbose, but I believe this should fix the issue.
+
+Reviewed-by: timbertson <timbertson@users.noreply.github.com>

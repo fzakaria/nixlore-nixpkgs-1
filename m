@@ -1,19 +1,17 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Flatpak: NixOS-integrated Flatpak package management
-Date: Thu, 10 Oct 2024 00:34:01 +0000
-Message-ID: <347605.r2358601565@nixpkgs.nixlore.dev>
+Date: Thu, 10 Oct 2024 00:36:48 +0000
+Message-ID: <347605.c2403672717@nixpkgs.nixlore.dev>
 In-Reply-To: <347605@nixpkgs.nixlore.dev>
 References: <347605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347605#pullrequestreview-2358601565
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347605#issuecomment-2403672717
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I really wouldn't call this declarative because package versions automatically update, and are tied to flatpak's servers, not nixpkgs.
 
-Diff LGTM. This is great and I'm glad it's finally getting first-class support. I immediately see the potential for additional features, like sourcing from a repo other than Flathub, but I think that should be a separate PR. This gives us the necessary building blocks to work from in the future.
-
-Reviewed-by: llakala <llakala@users.noreply.github.com>
+I can understand the idea here, but I'm honestly not super for it because it sounds like a very quick maintainer burden. Imagine a random package update suddenly stops working, the first place people will come to is here, not upstream.

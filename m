@@ -1,119 +1,209 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] darwin.bsdmake: add to darwin-aliases.nix
-Date: Thu, 10 Oct 2024 22:38:13 +0000
-Message-ID: <347814.patch.b878c4440414@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] darwin.copyfile: convert to Meson and use mkAppleDerivation
+Date: Thu, 10 Oct 2024 22:38:14 +0000
+Message-ID: <347814.patch.8574626dbbab@nixpkgs.nixlore.dev>
 In-Reply-To: <347814@nixpkgs.nixlore.dev>
 References: <347814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347814/commits/b878c4440414d66dadb67320332cdf6b0c3e2478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347814/commits/8574626dbbab96b8895bdb12bd9353eba07e5563
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use portable bmake instead of Apple’s port of BSD Make.
 ---
- .../apple-source-releases/bsdmake/default.nix | 55 -------------------
- .../darwin/apple-source-releases/default.nix  |  1 -
- pkgs/top-level/darwin-aliases.nix             |  4 +-
- 3 files changed, 3 insertions(+), 57 deletions(-)
- delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/bsdmake/default.nix
+ .../copyfile/default.nix                      |  9 --
+ .../copyfile/meson.build.in                   | 36 +++++++
+ .../copyfile/package.nix                      | 94 +++++++++++++++++++
+ .../darwin/apple-source-releases/default.nix  |  2 +-
+ .../apple-source-releases/versions.json       |  4 +
+ 5 files changed, 135 insertions(+), 10 deletions(-)
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/copyfile/default.nix
+ create mode 100644 pkgs/os-specific/darwin/apple-source-releases/copyfile/meson.build.in
+ create mode 100644 pkgs/os-specific/darwin/apple-source-releases/copyfile/package.nix
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/bsdmake/default.nix b/pkgs/os-specific/darwin/apple-source-releases/bsdmake/default.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/copyfile/default.nix b/pkgs/os-specific/darwin/apple-source-releases/copyfile/default.nix
 deleted file mode 100644
-index 214aa5dfad9e..000000000000
---- a/pkgs/os-specific/darwin/apple-source-releases/bsdmake/default.nix
+index 5e7f38e84d7d..000000000000
+--- a/pkgs/os-specific/darwin/apple-source-releases/copyfile/default.nix
 +++ /dev/null
-@@ -1,55 +0,0 @@
--{ lib, appleDerivation, makeWrapper }:
+@@ -1,9 +0,0 @@
+-{ appleDerivation', stdenvNoCC }:
 -
--appleDerivation {
--  nativeBuildInputs = [ makeWrapper ];
--
--  patchPhase = ''
--    substituteInPlace mk/bsd.prog.mk \
--      --replace '-o ''${BINOWN} -g ''${BINGRP}' "" \
--      --replace '-o ''${SCRIPTSOWN_''${.ALLSRC:T}}' "" \
--      --replace '-g ''${SCRIPTSGRP_''${.ALLSRC:T}}' ""
--    substituteInPlace mk/bsd.lib.mk --replace '-o ''${LIBOWN} -g ''${LIBGRP}' ""
--    substituteInPlace mk/bsd.info.mk --replace '-o ''${INFOOWN} -g ''${INFOGRP}' ""
--    substituteInPlace mk/bsd.doc.mk --replace '-o ''${BINOWN} -g ''${BINGRP}' ""
--    substituteInPlace mk/bsd.man.mk --replace '-o ''${MANOWN} -g ''${MANGRP}' ""
--    substituteInPlace mk/bsd.files.mk \
--      --replace '-o ''${''${group}OWN_''${.ALLSRC:T}}' "" \
--      --replace '-g ''${''${group}GRP_''${.ALLSRC:T}}' "" \
--      --replace '-o ''${''${group}OWN} -g ''${''${group}GRP}' ""
--    substituteInPlace mk/bsd.incs.mk \
--      --replace '-o ''${''${group}OWN_''${.ALLSRC:T}}' "" \
--      --replace '-g ''${''${group}GRP_''${.ALLSRC:T}}' "" \
--      --replace '-o ''${''${group}OWN} -g ''${''${group}GRP}' ""
--
--    # Workaround for https://github.com/NixOS/nixpkgs/issues/103172
--    # Prevents bsdmake from failing on systems that already had default limits
--    # increased.
--    substituteInPlace main.c \
--      --replace 'err(2, "setrlimit");' 'warn("setrlimit");'
--  '';
--
--  buildPhase = ''
--    objs=()
--    for file in $(find . -name '*.c'); do
--      obj="$(basename "$file" .c).o"
--      objs+=("$obj")
--      $CC -c "$file" -o "$obj" -DDEFSHELLNAME='"sh"' -D__FBSDID=__RCSID -mdynamic-no-pic -g
--    done
--    $CC "''${objs[@]}" -o bsdmake
--  '';
--
+-appleDerivation' stdenvNoCC {
+-  dontBuild = true;
 -  installPhase = ''
--    install -d 0644 $out/bin
--    install -m 0755 bsdmake $out/bin
--    install -d 0644 $out/share/mk
--    install -m 0755 mk/* $out/share/mk
+-    mkdir -p $out/include/
+-    cp copyfile.h $out/include/
 -  '';
--
--  preFixup = ''
--    wrapProgram "$out/bin/bsdmake" --add-flags "-m $out/share/mk"
--  '';
--
--  meta = {
--    platforms = lib.platforms.darwin;
--  };
 -}
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/copyfile/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/copyfile/meson.build.in
+new file mode 100644
+index 000000000000..d0e612d986f4
+--- /dev/null
++++ b/pkgs/os-specific/darwin/apple-source-releases/copyfile/meson.build.in
+@@ -0,0 +1,36 @@
++# Build settings based on the upstream Xcode project.
++# See: https://github.com/apple-oss-distributions/copyfile/blob/main/copyfile.xcodeproj/project.pbxproj
++
++# Project settings
++project('copyfile', 'c', version : '@version@')
++
++
++# Dependencies
++cc = meson.get_compiler('c')
++
++
++# Libraries
++library(
++    'copyfile',
++    c_args : [
++        '-D__DARWIN_NOW_CANCELABLE=1',
++        # https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/sys/kdebug.h#L691
++        '-DDBG_DECMP=0x12',
++        # https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/libkern/os/base.h#L129
++        '-DOS_FALLTHROUGH=__attribute__((__fallthrough__))',
++    ],
++    install : true,
++    sources : [
++        'copyfile.c',
++        'xattr_flags.c',
++    ],
++)
++install_headers(
++    'copyfile.h',
++    'xattr_flags.h',
++    'xattr_properties.h',
++)
++install_man(
++    'copyfile.3',
++    'xattr_name_with_flags.3',
++)
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/copyfile/package.nix b/pkgs/os-specific/darwin/apple-source-releases/copyfile/package.nix
+new file mode 100644
+index 000000000000..8b47ecd3b6c0
+--- /dev/null
++++ b/pkgs/os-specific/darwin/apple-source-releases/copyfile/package.nix
+@@ -0,0 +1,94 @@
++{
++  lib,
++  apple-sdk,
++  apple-sdk_10_13,
++  apple-sdk_11,
++  mkAppleDerivation,
++  stdenvNoCC,
++}:
++
++let
++  # The 10.12 SDK doesn’t have the files needed in the same places or possibly at all.
++  # Just use the 11.x SDK to make things easier.
++  xnu = apple-sdk_11.sourceRelease "xnu";
++
++  privateHeaders = stdenvNoCC.mkDerivation {
++    name = "copyfile-deps-private-headers";
++
++    buildCommand = ''
++      install -D -t "$out/include/Kernel/sys" \
++        '${xnu}/bsd/sys/decmpfs.h'
++
++      install -D -t "$out/include/System/sys" \
++        '${xnu}/bsd/sys/content_protection.h' \
++        '${xnu}/bsd/sys/fsctl.h'
++      substituteInPlace "$out/include/System/sys/content_protection.h" \
++        --replace-fail '#ifdef PRIVATE' '#if 1'
++
++      mkdir -p "$out/include/xpc"
++      cat <<EOF > "$out/include/xpc/private.h"
++      #pragma once
++      extern int _xpc_runtime_is_app_sandboxed();
++      EOF
++
++      # https://github.com/apple-oss-distributions/copyfile/blob/ed3f0a8bf8b6bac6838c92c297afcc826fec75f4/copyfile.c#L64-L74
++      cat <<EOF > "$out/include/quarantine.h"
++      #pragma once
++      typedef void* qtn_file_t;
++      #define QTN_SERIALIZED_DATA_MAX 4096
++      #define qtn_file_alloc _qtn_file_alloc
++      #define qtn_file_init_with_fd _qtn_file_init_with_fd
++      #define qtn_file_init_with_path _qtn_file_init_with_path
++      #define qtn_file_init_with_data _qtn_file_init_with_data
++      #define qtn_file_free _qtn_file_free
++      #define qtn_file_apply_to_fd _qtn_file_apply_to_fd
++      #define qtn_error _qtn_error
++      #define qtn_file_to_data _qtn_file_to_data
++      #define qtn_file_clone _qtn_file_clone
++      #define qtn_file_get_flags _qtn_file_get_flags
++      #define qtn_file_set_flags _qtn_file_set_flags
++      extern void * qtn_file_alloc(void);
++      extern int qtn_file_init_with_fd(void *x, int y);
++      extern int qtn_file_init_with_path(void *x, const char *path);
++      extern int qtn_file_init_with_data(void *x, const void *data, size_t len);
++      extern void qtn_file_free(void *);
++      extern int qtn_file_apply_to_fd(void *x, int y);
++      extern char *qtn_error(int x);
++      extern int qtn_file_to_data(void *x, char *y, size_t *z);
++      extern void *qtn_file_clone(void *x);
++      extern uint32_t qtn_file_get_flags(void *x);
++      extern int qtn_file_set_flags(void *x, uint32_t flags);
++      #define qtn_xattr_name "com.apple.quarantine"
++      #define QTN_FLAG_DO_NOT_TRANSLOCATE 0x100
++      EOF
++    '';
++  };
++in
++mkAppleDerivation {
++  releaseName = "copyfile";
++
++  outputs = [
++    "out"
++    "dev"
++    "man"
++  ];
++
++  xcodeHash = "sha256-RClwLwWuieJzKJl1YRCrGBxPgWy0MDwFwN1VZ4GBxGY=";
++
++  postPatch = ''
++    # Disable experimental bounds safety stuff that’s not available in LLVM 16.
++    for header in copyfile.h xattr_flags.h; do
++      substituteInPlace "$header" \
++        --replace-fail '__ptrcheck_abi_assume_single()' "" \
++        --replace-fail '__unsafe_indexable' ""
++    done
++  '';
++
++  env.NIX_CFLAGS_COMPILE = "-I${privateHeaders}/include";
++
++  buildInputs = lib.optionals (lib.versionOlder (lib.getVersion apple-sdk) "10.13") [
++    apple-sdk_10_13
++  ];
++
++  meta.description = "Darwin file copying library";
++}
 diff --git a/pkgs/os-specific/darwin/apple-source-releases/default.nix b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-index 37f1346b9189..d625c50e5b9b 100644
+index d625c50e5b9b..75b3b5445c21 100644
 --- a/pkgs/os-specific/darwin/apple-source-releases/default.nix
 +++ b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-@@ -261,7 +261,6 @@ developerToolsPackages_11_3_1 // macosPackages_11_0_1 // {
-     inherit (self.adv_cmds) ps locale;
-     architecture    = applePackage "architecture"      "osx-10.11.6"     "sha256-cUKeMx6mOAxBSRHIdfzsrR65Qv86m7+20XvpKqVfwVI=" {};
-     AvailabilityVersions = callPackage ./AvailabilityVersions/package.nix { };
--    bsdmake         = applePackage "bsdmake"           "dev-tools-3.2.6" "sha256-CW8zP5QZMhWTGp+rhrm8oHE/vSLsRlv1VRAGe1OUDmI=" {};
-     CarbonHeaders   = applePackage "CarbonHeaders"     "osx-10.6.2"      "sha256-UNaHvxzYzEBnYYuoMLqWUVprZa6Wqn/3XleoSCco050=" {};
-     CommonCrypto    = applePackage "CommonCrypto"      "osx-10.12.6"     "sha256-FLgODBrfv+XsGaAjddncYAm/BIJJYw6LcwX/z7ncKFM=" {};
-     configd         = applePackage "configd"           "osx-10.8.5"      "sha256-6I3FWNjTgds5abEcZrD++s9b+P9a2+qUf8KFAb72DwI=" {
-diff --git a/pkgs/top-level/darwin-aliases.nix b/pkgs/top-level/darwin-aliases.nix
-index e64bb256843d..46a96ce466eb 100644
---- a/pkgs/top-level/darwin-aliases.nix
-+++ b/pkgs/top-level/darwin-aliases.nix
-@@ -50,8 +50,10 @@ mapAliases ({
-   ### B ###
- 
-   builder = throw "'darwin.builder' has been changed and renamed to 'darwin.linux-builder'. The default ssh port is now 31022. Please update your configuration or override the port back to 22. See https://nixos.org/manual/nixpkgs/unstable/#sec-darwin-builder"; # added 2023-07-06
-+  bsdmake = pkgs.bmake; # added 2024-10-03
- 
-   ### C ###
-+
-   cctools = pkgs.cctools; # added 2024-07-17
-   cctools-apple = pkgs.cctools; # added 2024-07-01
-   cctools-llvm = pkgs.cctools; # added 2024-07-01
-@@ -64,7 +66,7 @@ mapAliases ({
-   ### L ###
- 
-   libauto = throw "'darwin.libauto' has been removed, as it was broken and unmaintained"; # added 2024-05-10
--  libiconv = pkgs.libiconv; # 2024-03-27
-+  libtapi = pkgs.libtapi; # 2024-08-16
- 
-   ### O ###
- 
+@@ -267,7 +267,7 @@ developerToolsPackages_11_3_1 // macosPackages_11_0_1 // {
+       Security      = applePackage "Security/boot.nix" "osx-10.9.5"      "sha256-7qr0IamjCXCobIJ6V9KtvbMBkJDfRCy4C5eqpHJlQLI=" {};
+       inherit (pkgs.darwin.apple_sdk.libs) xpc;
+     };
+-    copyfile        = applePackage "copyfile"          "osx-10.12.6"     "sha256-uHqLFOIpXK+n0RHyOZzVsP2DDZcFDivKCnqHBaXvHns=" {};
++    copyfile        = callPackage ./copyfile/package.nix { };
+     Csu             = applePackage "Csu"               "osx-10.11.6"     "sha256-h6a/sQMEVeFxKNWAPgKBXjWhyL2L2nvX9BQUMaTQ6sY=" {};
+     dtrace          = applePackage "dtrace"            "osx-10.12.6"     "sha256-Icr22ozixHquI0kRB2XZ+LlxD6V46sJHsHy4L/tDXZg=" {};
+     dyld            = applePackage "dyld"              "osx-10.12.6"     "sha256-JmKnOZtBPf96zEx7vhYHLBSTOPyKN71IdYE3R0IeJww=" {};
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/versions.json b/pkgs/os-specific/darwin/apple-source-releases/versions.json
+index a109334e1b7e..b67bc6703627 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/versions.json
++++ b/pkgs/os-specific/darwin/apple-source-releases/versions.json
+@@ -14,5 +14,9 @@
+   "bootstrap_cmds": {
+     "hash": "sha256-dJmwRgUoBilkfgEeebsJBTbB/YqSHPtSrbifLSN/62E=",
+     "version": "121"
++  },
++  "copyfile": {
++    "hash": "sha256-uHqLFOIpXK+n0RHyOZzVsP2DDZcFDivKCnqHBaXvHns=",
++    "version": "138"
+   }
+ }

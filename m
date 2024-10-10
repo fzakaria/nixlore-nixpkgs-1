@@ -1,17 +1,26 @@
-From: "eihqnh" <eihqnh@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podlet: init at 0.3.0
-Date: Thu, 10 Oct 2024 03:23:06 +0000
-Message-ID: <347281.c2403860347@nixpkgs.nixlore.dev>
-In-Reply-To: <347281@nixpkgs.nixlore.dev>
-References: <347281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zen-browser: init at 1.0.1-a.22
+Date: Thu, 10 Oct 2024 03:40:29 +0000
+Message-ID: <347222.c2403875063@nixpkgs.nixlore.dev>
+In-Reply-To: <347222@nixpkgs.nixlore.dev>
+References: <347222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347281#issuecomment-2403860347
-X-GitHub-Login: eihqnh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#issuecomment-2403875063
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How hard would it be to add a passthru test? This seems like a good candidate: https://github.com/containers/podlet#generate-from-existing. Or generate and run a trivial container.
+> Hey I seems to have a build failure :
+> 
+> ```shell
+> ➜ nix run nixpkgs#nixpkgs-review -- pr --print-result 347222 --no-shell
+> [...]
+> 
+> [1/0/2 built] building zen-browser-unwrapped-1.0.1-a.7 (buildPhase): 00:22:21 Javascript error: chome://browser/content/parent/ext-browser.js, line: TypeError: currentTab.linkedBrowser is null 
+> ```
+> 
+> Does someone got the same ? The thing is the build seems to be stuck forever in this state
 
-I'm so sorry. I really don't have any experience in writing test suits. It seems quite complex and difficult to me. Any suggestions are welcome.😭
+That is not a build failure. The build continues and succeeds. I saw the same log message, but it had no effect on the success of the build.

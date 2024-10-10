@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] llvmPackages_19: fix building libclc, add aliases
-Date: Thu, 10 Oct 2024 16:36:20 +0000
-Message-ID: <336465.merged.1728578180@nixpkgs.nixlore.dev>
+Date: Thu, 10 Oct 2024 16:51:48 +0000
+Message-ID: <336465.c2405608338@nixpkgs.nixlore.dev>
 In-Reply-To: <336465@nixpkgs.nixlore.dev>
 References: <336465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336465
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336465#issuecomment-2405608338
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2cbc1ca97da4ae931b0c98850c2fa42c516da5e9.
+> Hmm, maybe @alyssais has a better idea of what should be done in that regard?
+
+https://github.com/NixOS/nixpkgs/pull/336465#issuecomment-2395572770

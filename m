@@ -1,27 +1,15 @@
-From: "elikoga" <elikoga@users.noreply.github.com>
+From: "ein-shved" <ein-shved@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild.sh: pass flags to nix-copy-closure whenever possible
-Date: Thu, 10 Oct 2024 17:23:01 +0000
-Message-ID: <341402.rc1795835908@nixpkgs.nixlore.dev>
-In-Reply-To: <341402.rc1788628217@nixpkgs.nixlore.dev>
-References: <341402@nixpkgs.nixlore.dev> <341402.rc1788628217@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_freecad_0.21.2_=E2=86=92_1.0RC?=
+Date: Thu, 10 Oct 2024 18:54:51 +0000
+Message-ID: <341214.c2405825122@nixpkgs.nixlore.dev>
+In-Reply-To: <341214@nixpkgs.nixlore.dev>
+References: <341214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341402#discussion_r1795835908
-X-GitHub-Login: elikoga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341214#issuecomment-2405825122
+X-GitHub-Login: ein-shved
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-> @@ -102,21 +102,32 @@ while [ "$#" -gt 0 ]; do
-> [...]
-> +        j="$1"; shift 1
-> +        extraBuildFlags+=("$i" "$j")
-> +        copyFlags+=("$i" "$j")
-> +        ;;
-> +      --accept-flake-config|-j*|--quiet|--print-build-logs|-L|--no-build-output|-Q|--show-trace|--refresh|--impure|--offline|--no-net)
-> +        extraBuildFlags+=("$i")
-> +        ;;
-> +      --keep-going|-k|--keep-failed|-K|--fallback|--repair)
-
-@Mic92 is this resolved?
+@pinpox I've started to work on packaging of freecad with modules, see #347776

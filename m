@@ -1,17 +1,15 @@
-From: "zzzsyyy" <zzzsyyy@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lutgen: 0.11.0 -> 0.11.2
-Date: Thu, 10 Oct 2024 04:46:55 +0000
-Message-ID: <347659.r2358924918@nixpkgs.nixlore.dev>
-In-Reply-To: <347659@nixpkgs.nixlore.dev>
-References: <347659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dhcpcd: bring back enablePrivSep option, nixos/release-notes: remove duplicate note
+Date: Thu, 10 Oct 2024 04:50:07 +0000
+Message-ID: <347578.c2403999685@nixpkgs.nixlore.dev>
+In-Reply-To: <347578@nixpkgs.nixlore.dev>
+References: <347578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347659#pullrequestreview-2358924918
-X-GitHub-Login: zzzsyyy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347578#issuecomment-2403999685
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: zzzsyyy <zzzsyyy@users.noreply.github.com>
+I thought it was possible to make a default parameter. I use profile hardened and jemalloc memory allocator. The default profile uses the scudo memory allocator, which dhcpcd also works with.

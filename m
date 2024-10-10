@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "HU90m" <HU90m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.txtai: 7.3.0 -> 7.4.0 plus fixes
-Date: Thu, 10 Oct 2024 17:07:18 +0000
-Message-ID: <347622.c2405636853@nixpkgs.nixlore.dev>
-In-Reply-To: <347622@nixpkgs.nixlore.dev>
-References: <347622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sv-lang: updated to version 6.0
+Date: Thu, 10 Oct 2024 17:08:33 +0000
+Message-ID: <347772.c2405639282@nixpkgs.nixlore.dev>
+In-Reply-To: <347772@nixpkgs.nixlore.dev>
+References: <347772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347622#issuecomment-2405636853
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347772#issuecomment-2405639282
+X-GitHub-Login: HU90m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GaetanLepage that's your changes added, except where they couldn't be. I also added comments to preInstall and pytestCheckFlags documenting why this is set up as it is.
+Duplicate of https://github.com/NixOS/nixpkgs/pull/328308

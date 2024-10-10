@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages.compiler-rt: fix android prebuilt toolchain
-Date: Thu, 10 Oct 2024 10:56:34 +0000
-Message-ID: <347095.r2359901019@nixpkgs.nixlore.dev>
-In-Reply-To: <347095@nixpkgs.nixlore.dev>
-References: <347095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] treewide: use mirror urls
+Date: Thu, 10 Oct 2024 11:05:00 +0000
+Message-ID: <347454.r2359941576@nixpkgs.nixlore.dev>
+In-Reply-To: <347454@nixpkgs.nixlore.dev>
+References: <347454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347095#pullrequestreview-2359901019
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347454#pullrequestreview-2359941576
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

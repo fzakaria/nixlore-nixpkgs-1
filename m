@@ -1,57 +1,133 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gssdp: disable introspection if unavailable
-Date: Thu, 10 Oct 2024 12:41:44 +0000
-Message-ID: <347726.patch.133ebd7aaedb@nixpkgs.nixlore.dev>
-In-Reply-To: <347726@nixpkgs.nixlore.dev>
-References: <347726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.torchmetrics: 1.4.2 -> 1.4.3
+Date: Thu, 10 Oct 2024 12:41:48 +0000
+Message-ID: <347723.c2404984083@nixpkgs.nixlore.dev>
+In-Reply-To: <347723@nixpkgs.nixlore.dev>
+References: <347723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347726/commits/133ebd7aaedb4a4158278f5a214284cf8a82465c
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347723#issuecomment-2404984083
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gssdp/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/gssdp/default.nix b/pkgs/development/libraries/gssdp/default.nix
-index c42b6f958092..e353edd59333 100644
---- a/pkgs/development/libraries/gssdp/default.nix
-+++ b/pkgs/development/libraries/gssdp/default.nix
-@@ -12,6 +12,8 @@
- , glib
- , gnome
- , gssdp-tools
-+, buildPackages
-+, withIntrospection ? lib.meta.availableOn stdenv.hostPlatform gobject-introspection && stdenv.hostPlatform.emulatorAvailable buildPackages
- }:
- 
- stdenv.mkDerivation rec {
-@@ -36,10 +38,12 @@ stdenv.mkDerivation rec {
-     meson
-     ninja
-     pkg-config
-+    glib
-+    python3
-+  ] ++ lib.optionals withIntrospection [
-     gobject-introspection
-     vala
-     gi-docgen
--    python3
-   ];
- 
-   buildInputs = [
-@@ -51,8 +55,10 @@ stdenv.mkDerivation rec {
-   ];
- 
-   mesonFlags = [
--    "-Dgtk_doc=${lib.boolToString (stdenv.buildPlatform == stdenv.hostPlatform)}"
-     "-Dsniffer=false"
-+    (lib.mesonBool "gtk_doc" withIntrospection)
-+    (lib.mesonBool "introspection" withIntrospection)
-+    (lib.mesonBool "vapi" withIntrospection)
-   ];
- 
-   # Bail out! GLib-GIO-FATAL-CRITICAL: g_inet_address_to_string: assertion 'G_IS_INET_ADDRESS (address)' failed
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 347723`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- piper-train
+- piper-train.dist
+- python311Packages.elegy
+- python311Packages.elegy.dist
+- python311Packages.treex
+- python311Packages.treex.dist
+
+  :x: 2 packages failed to build:
+
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+
+  :white_check_mark: 16 packages built:
+
+- python311Packages.finetuning-scheduler
+- python311Packages.finetuning-scheduler.dist
+- python311Packages.pytorch-lightning
+- python311Packages.pytorch-lightning.dist
+- python311Packages.torchmetrics
+- python311Packages.torchmetrics.dist
+- python312Packages.finetuning-scheduler
+- python312Packages.finetuning-scheduler.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.pytorch-lightning
+- python312Packages.pytorch-lightning.dist
+- python312Packages.torchmetrics
+- python312Packages.torchmetrics.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- piper-train
+- piper-train.dist
+
+  :x: 6 packages failed to build:
+
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+
+  :white_check_mark: 12 packages built:
+
+- python311Packages.finetuning-scheduler
+- python311Packages.finetuning-scheduler.dist
+- python311Packages.pytorch-lightning
+- python311Packages.pytorch-lightning.dist
+- python311Packages.torchmetrics
+- python311Packages.torchmetrics.dist
+- python312Packages.finetuning-scheduler
+- python312Packages.finetuning-scheduler.dist
+- python312Packages.pytorch-lightning
+- python312Packages.pytorch-lightning.dist
+- python312Packages.torchmetrics
+- python312Packages.torchmetrics.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python311Packages.finetuning-scheduler
+- python311Packages.finetuning-scheduler.dist
+- python312Packages.finetuning-scheduler
+- python312Packages.finetuning-scheduler.dist
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.pytorch-lightning
+- python311Packages.pytorch-lightning.dist
+- python311Packages.torchmetrics
+- python311Packages.torchmetrics.dist
+- python312Packages.pytorch-lightning
+- python312Packages.pytorch-lightning.dist
+- python312Packages.torchmetrics
+- python312Packages.torchmetrics.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 8 packages marked as broken and skipped:
+
+- python311Packages.elegy
+- python311Packages.elegy.dist
+- python311Packages.finetuning-scheduler
+- python311Packages.finetuning-scheduler.dist
+- python311Packages.treex
+- python311Packages.treex.dist
+- python312Packages.finetuning-scheduler
+- python312Packages.finetuning-scheduler.dist
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.pytorch-lightning
+- python311Packages.pytorch-lightning.dist
+- python311Packages.torchmetrics
+- python311Packages.torchmetrics.dist
+- python312Packages.pytorch-lightning
+- python312Packages.pytorch-lightning.dist
+- python312Packages.torchmetrics
+- python312Packages.torchmetrics.dist

@@ -1,15 +1,15 @@
-From: "gshpychka" <gshpychka@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: heimdal
-Date: Thu, 10 Oct 2024 14:29:02 +0000
-Message-ID: <347616.c2405252785@nixpkgs.nixlore.dev>
-In-Reply-To: <347616@nixpkgs.nixlore.dev>
-References: <347616@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: lua-language-server-3.11.1 x86_64-darwin
+Date: Thu, 10 Oct 2024 14:29:17 +0000
+Message-ID: <347742.c2405253460@nixpkgs.nixlore.dev>
+In-Reply-To: <347742@nixpkgs.nixlore.dev>
+References: <347742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347616#issuecomment-2405252785
-X-GitHub-Login: gshpychka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347742#issuecomment-2405253460
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR fails to build for me on `aarch64_darwin`: https://github.com/NixOS/nixpkgs/pull/345129#issuecomment-2405251276
+Might want to just disable tests on darwin until a better solution is found.

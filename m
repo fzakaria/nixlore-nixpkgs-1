@@ -1,15 +1,19 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-browser: 13.5.6 -> 13.5.7
-Date: Thu, 10 Oct 2024 08:51:05 +0000
-Message-ID: <347695.closed.1728550265@nixpkgs.nixlore.dev>
-In-Reply-To: <347695@nixpkgs.nixlore.dev>
-References: <347695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: fix typo chown -> chmod
+Date: Thu, 10 Oct 2024 08:55:06 +0000
+Message-ID: <347678.r2359559490@nixpkgs.nixlore.dev>
+In-Reply-To: <347678@nixpkgs.nixlore.dev>
+References: <347678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347695
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347678#pullrequestreview-2359559490
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Nice!
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

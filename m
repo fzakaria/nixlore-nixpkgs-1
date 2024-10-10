@@ -1,22 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.atenpdu: 0.6.2 -> 0.6.3
+Subject: Re: nixos/hypridle: hypridle incorrectly starts on other DEs as it is wantedBy `graphical-session.target`
 Date: Thu, 10 Oct 2024 06:37:21 +0000
-Message-ID: <347558.c2404166056@nixpkgs.nixlore.dev>
-In-Reply-To: <347558@nixpkgs.nixlore.dev>
-References: <347558@nixpkgs.nixlore.dev>
+Message-ID: <347651.c2404166212@nixpkgs.nixlore.dev>
+In-Reply-To: <347651@nixpkgs.nixlore.dev>
+References: <347651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347558#issuecomment-2404166056
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347651#issuecomment-2404166212
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 347558` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Perhaps we can get upstream to make such a `hypr-session.target` an official thing and add logic to the compositor to handle it so that the target works without any hyprland user config similar to the systemd env vars integration.
 
-  4 packages built:
+That would be a decision of @fufexan and Vaxry. 
 
-- python311Packages.atenpdu
-- python311Packages.atenpdu.dist
-- python312Packages.atenpdu
-- python312Packages.atenpdu.dist
+> I think the hypridle option should simply be removed.
+
+The NixOS option is pretty basic way of installing the package and enabling the service. Of course any customisation should be done via `.config` file by users.
+
+
+> Enabling hypridle is not something NixOS can reasonably handle for the user at this moment.
+
+Nor other distros. A service depending on `graphical-session` will always be run in every DE that start the target.
+
+Perhaps you might consider running the other DEs in specialisation so that they _never_ conflict with each other.

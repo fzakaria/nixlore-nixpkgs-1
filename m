@@ -1,17 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal-gtk: stop depending on gnome-settings-daemon at runtime
-Date: Thu, 10 Oct 2024 19:33:35 +0000
-Message-ID: <347739.rc1795985033@nixpkgs.nixlore.dev>
-In-Reply-To: <347739@nixpkgs.nixlore.dev>
-References: <347739@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ruby 3.3 cross
+Date: Thu, 10 Oct 2024 19:35:52 +0000
+Message-ID: <347758.c2405891598@nixpkgs.nixlore.dev>
+In-Reply-To: <347758@nixpkgs.nixlore.dev>
+References: <347758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347739#discussion_r1795985033
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347758#issuecomment-2405891598
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/xdg-desktop-portal-gtk/default.nix b/pkgs/development/libraries/xdg-desktop-portal-gtk/default.nix
+The references seem to be in `exts.mk` files in debug-1.9.1 and rbs-3.4.0:
+```
+/nix/store/4ribmkavirhcjrq008acbxh2m6xqknwg-ruby-armv7l-unknown-linux-gnueabihf-3.3.4/lib/ruby/gems/3.3.0/gems/debug-1.9.1/exts.mk:       /nix/store/c77wdd4fb0llq37bpmfr73m7s7r1j068-ruby-3.3.4/bin/ruby --disable=gems -I/build/ruby-3.3.4 -rarmv7l-linux-eabihf-fake  \
+/nix/store/4ribmkavirhcjrq008acbxh2m6xqknwg-ruby-armv7l-unknown-linux-gnueabihf-3.3.4/lib/ruby/gems/3.3.0/gems/rbs-3.4.0/exts.mk:       /nix/store/c77wdd4fb0llq37bpmfr73m7s7r1j068-ruby-3.3.4/bin/ruby --disable=gems -I/build/ruby-3.3.4 -rarmv7l-linux-eabihf-fake  \
+```
+It seems like shipping exts.mk is [not intended](https://bugs.ruby-lang.org/issues/13417). They're also there in the non-crossbuilt package (but of course there don't trigger the validation)
 
-Also would be great if you could include context in the g-s-d commit message.
+Updating to 3.3.5 doesn't change anything :)

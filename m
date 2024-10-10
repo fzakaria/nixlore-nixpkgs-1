@@ -1,52 +1,49 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: llvm does not enable `LLVM_ENABLE_ZSTD` for handling zstd compressed debug sections
-Date: Thu, 10 Oct 2024 20:23:01 +0000
-Message-ID: <347795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.plumbum: 1.8.3 -> 1.9.0
+Date: Thu, 10 Oct 2024 20:25:53 +0000
+Message-ID: <347796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347795
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347796
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a Rust program I've compiled with `-Clink-arg=-fuse-ld=mold -Clink-arg=-Wl,--compress-debug-sections=zstd` to keep debug information under control, and I then run `llvm-bolt` on it. However, I get this as a result:
-```
-austin@GANON:~/src/qq$ llvm-bolt ~/tmp/qq -instrument -o ~/tmp/qq.inst
-BOLT-INFO: shared object or position-independent executable detected
-error: failed to decompress '.debug_abbrev', LLVM was not built with LLVM_ENABLE_ZSTD or did not find zstd at build time
-error: failed to decompress '.debug_aranges', LLVM was not built with LLVM_ENABLE_ZSTD or did not find zstd at build time
-error: failed to decompress '.debug_frame', LLVM was not built with LLVM_ENABLE_ZSTD or did not find zstd at build time
-error: failed to decompress '.debug_info', LLVM was not built with LLVM_ENABLE_ZSTD or did not find zstd at build time
-error: failed to decompress '.debug_line', LLVM was not built with LLVM_ENABLE_ZSTD or did not find zstd at build time
-error: failed to decompress '.debug_loc', LLVM was not built with LLVM_ENABLE_ZSTD or did not find zstd at build time
-error: failed to decompress '.debug_ranges', LLVM was not built with LLVM_ENABLE_ZSTD or did not find zstd at build time
-error: failed to decompress '.debug_str', LLVM was not built with LLVM_ENABLE_ZSTD or did not find zstd at build time
-BOLT-INFO: Target architecture: x86_64
-BOLT-INFO: BOLT version: <unknown>
-BOLT-INFO: first alloc address is 0x0
-BOLT-INFO: creating new program header table at address 0x1800000, offset 0x1800000
-...
-```
-This is because mold *itself* is linked with `zstd` as a dependency, so it can produce debug compressed sections from the input object files even if llvm itself doesn't support it. Bolt otherwise works fine, but this seems like a rather clear oversight.
+Diff: https://github.com/tomerfiliba/plumbum/compare/refs/tags/v1.8.3...v1.9.0
 
-Commit b69de56fac8c2b6f8fd27f2eca01dcda8e0a4221:
-```
-austin@GANON:~/src/qq$ nix flake metadata
-Resolved URL:  git+file:///home/austin/src/qq
-Locked URL:    git+file:///home/austin/src/qq?ref=c409e34ab72ebcd28a9c2bf67f53f87fc17a92c5&rev=c409e34ab72ebcd28a9c2bf67f53f87fc17a92c5
-Path:          /nix/store/nb2ppkkn3qra2hckwyr3ggii6zlbd8nm-source
-Revision:      c409e34ab72ebcd28a9c2bf67f53f87fc17a92c5
-Revisions:     2
-Last modified: 2024-10-10 15:19:52
-Inputs:
-├───flake-utils: github:numtide/flake-utils/c1dfcf08411b08f6b8615f7d8971a2bfa81d5e8a
-│   └───systems: github:nix-systems/default/da67096a3b9bf56a91d16901293e51ba5b49a27e
-├───nixpkgs: github:nixos/nixpkgs/b69de56fac8c2b6f8fd27f2eca01dcda8e0a4221
-└───rust-overlay: github:oxalica/rust-overlay/94749eee5a2b351b6893d5bddb0a18f7f01251ac
-    └───nixpkgs follows input 'nixpkgs'
-```
-In a twist of fate, the [rocm packages do turn this on](https://github.com/search?q=repo%3ANixOS%2Fnixpkgs%20LLVM_ENABLE_ZSTD&type=code).
+Changelog: https://github.com/tomerfiliba/plumbum/releases/tag/v1.9.0
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/347795
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347796
+base-commit: b53cf65876d5b5dd6fc8d0df3f3f3f185fee164a

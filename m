@@ -1,15 +1,15 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: vimPlugins.blink-cmp
-Date: Thu, 10 Oct 2024 03:50:50 +0000
-Message-ID: <347276.c2403884002@nixpkgs.nixlore.dev>
-In-Reply-To: <347276@nixpkgs.nixlore.dev>
-References: <347276@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_svt-av1-psy_2.2.1_=E2=86=92_2.2.1-A?=
+Date: Thu, 10 Oct 2024 03:57:46 +0000
+Message-ID: <347481.closed.1728532666@nixpkgs.nixlore.dev>
+In-Reply-To: <347481@nixpkgs.nixlore.dev>
+References: <347481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347276#issuecomment-2403884002
-X-GitHub-Login: vinnymeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347481
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-added MIT license to the proj FYI
+Closed.

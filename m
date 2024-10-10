@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] google-chrome: 129.0.6668.89 -> 129.0.6668.100
-Date: Thu, 10 Oct 2024 07:03:18 +0000
-Message-ID: <347644.merged.1728543798@nixpkgs.nixlore.dev>
-In-Reply-To: <347644@nixpkgs.nixlore.dev>
-References: <347644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmtime: 25.0.1 -> 25.0.2
+Date: Thu, 10 Oct 2024 07:03:37 +0000
+Message-ID: <347617.r2359225954@nixpkgs.nixlore.dev>
+In-Reply-To: <347617@nixpkgs.nixlore.dev>
+References: <347617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347644
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347617#pullrequestreview-2359225954
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 698f0010bd34c429be7a98d01c82e79d7a3bcd5f.
+Approved.
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

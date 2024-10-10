@@ -1,191 +1,185 @@
 From: "Yury Shvedov" <yury.shvedov@kaspersky.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] freecad: take in account module-path argument
-Date: Thu, 10 Oct 2024 17:45:34 +0000
-Message-ID: <347776.patch.063fa684a47f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] freecad: make customizable
+Date: Thu, 10 Oct 2024 17:45:35 +0000
+Message-ID: <347776.patch.d3c8c86ac4b5@nixpkgs.nixlore.dev>
 In-Reply-To: <347776@nixpkgs.nixlore.dev>
 References: <347776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347776/commits/063fa684a47f6d2aa31f2d2cd36f29af0606738e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347776/commits/d3c8c86ac4b5451d259ab19a380e5908dc53ff6f
 X-GitHub-Login: ein-shved
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use paths passed with `--module-path` argument to search for preference
-packs
+FreeCad has addon system with various addons around the net.
 
-Change-Id: Ic64a7190304fc967786f80d1a4cd98827e182c28
+It has an addon-manager which allows to browse through
+registered addons and install them in runtime. But this is not nix-way,
+because you have to install addons again after system configuration
+moving.
+
+Additionally freecad allows you to manually install addons and put them to
+common folder or specify with command arguments.
+
+This patch introduces extra `customize` method to FreeCad derivation
+attrset (inspired from vim) which allows you to inject addons from nix
+configuration.
+
+```nix
+{ freecad
+, fetchFromGitHub
+}:
+let
+  cad-exchanger = fetchFromGitHub {
+    owner = "yorikvanhavre";
+    repo = "CADExchanger";
+    rev = "5c2cd792ddc4581b917ebe7add5ef960bf6c3e2a";
+    hash = "sha256-AST5bwhgMbvW3m8V1cv5PqKjJi2eSE1lbXpVLvRVzM8=";
+  };
+
+  freecad-customized = freecad.customize {
+    modules = [ cad-exchanger ];
+  };
+in
+freecad-customized
+```
+
+Change-Id: I64cea3a5c7c5d08d153424b98dafec4117808d21
 ---
- ...take-in-account-module-path-argument.patch | 149 ++++++++++++++++++
- pkgs/by-name/fr/freecad/package.nix           |   1 +
- 2 files changed, 150 insertions(+)
- create mode 100644 pkgs/by-name/fr/freecad/0003-Gui-take-in-account-module-path-argument.patch
+ pkgs/by-name/fr/freecad/freecad-utils.nix | 98 +++++++++++++++++++++++
+ pkgs/by-name/fr/freecad/package.nix       |  6 +-
+ 2 files changed, 102 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/fr/freecad/freecad-utils.nix
 
-diff --git a/pkgs/by-name/fr/freecad/0003-Gui-take-in-account-module-path-argument.patch b/pkgs/by-name/fr/freecad/0003-Gui-take-in-account-module-path-argument.patch
+diff --git a/pkgs/by-name/fr/freecad/freecad-utils.nix b/pkgs/by-name/fr/freecad/freecad-utils.nix
 new file mode 100644
-index 000000000000..1d274a373e96
+index 000000000000..3fb384705a06
 --- /dev/null
-+++ b/pkgs/by-name/fr/freecad/0003-Gui-take-in-account-module-path-argument.patch
-@@ -0,0 +1,149 @@
-+From 23ddb6ff148ec5c27da050ba0eb7a2e449b8450b Mon Sep 17 00:00:00 2001
-+From: Yury Shvedov <yury.shvedov@kaspersky.com>
-+Date: Mon, 4 Nov 2024 14:22:22 +0300
-+Subject: [PATCH] Gui: take in account module-path argument
++++ b/pkgs/by-name/fr/freecad/freecad-utils.nix
+@@ -0,0 +1,98 @@
++{
++  runCommand,
++  buildEnv,
++  makeWrapper,
++  lib,
++  python311,
++  writeShellScript,
++}:
++let
++  wrapPathsStr =
++    flag: values:
++    builtins.concatStringsSep " " (
++      builtins.concatMap (p: [
++        "--add-flags"
++        flag
++        "--add-flags"
++        p
++      ]) values
++    );
 +
-+Use paths passed with `--module-path` argument to search for preference
-+packs
++  wrapCfgStr =
++    typ: val:
++    let
++      installer = writeShellScript "insteller-${typ}" ''
++        dst="$HOME/.config/FreeCAD/${typ}.cfg"
++        if [ ! -f "$dst" ]; then
++          mkdir -p "$(dirname "$dst")"
++          cp --no-preserve=mode,ownership '${val}' "$dst"
++        fi
++      '';
++    in
++    lib.optionalString (val != null) "--run ${installer}";
 +
-+Change-Id: If168dbd99a826757290ee6b918f5b712305fe2bb
-+---
-+ src/Gui/DlgPreferencePackManagementImp.cpp | 16 +++++----
-+ src/Gui/PreferencePackManager.cpp          | 39 +++++++++++++++++-----
-+ src/Gui/PreferencePackManager.h            |  5 +++
-+ 3 files changed, 44 insertions(+), 16 deletions(-)
++  pythonsProcessed = builtins.map (
++    pyt:
++    if builtins.isString pyt then
++      pyt
++    else if builtins.isFunction pyt then
++      "${(python311.withPackages pyt)}/lib/python3.11/site-packages"
++    else
++      throw "Expected string or function as python paths for freecad"
++  );
 +
-+diff --git a/src/Gui/DlgPreferencePackManagementImp.cpp b/src/Gui/DlgPreferencePackManagementImp.cpp
-+index a1a0dad41a..50f3982f21 100644
-+--- a/src/Gui/DlgPreferencePackManagementImp.cpp
-++++ b/src/Gui/DlgPreferencePackManagementImp.cpp
-+@@ -54,7 +54,7 @@ void DlgPreferencePackManagementImp::showEvent(QShowEvent* event)
-+     // but can only disable individual installed packs (though we can completely uninstall the pack's
-+     // containing Addon by redirecting to the Addon Manager).
-+     auto savedPreferencePacksDirectory = fs::path(App::Application::getUserAppDataDir()) / "SavedPreferencePacks";
-+-    auto modDirectory = fs::path(App::Application::getUserAppDataDir()) / "Mod";
-++    auto modDirectories = Application::Instance->prefPackManager()->modPaths();
-+     auto resourcePath = fs::path(App::Application::getResourceDir()) / "Gui" / "PreferencePacks";
-+ 
-+     // The displayed tree has two levels: at the toplevel is either "User-Saved Packs" or the name
-+@@ -66,12 +66,14 @@ void DlgPreferencePackManagementImp::showEvent(QShowEvent* event)
-+     auto builtinPacks = getPacksFromDirectory(resourcePath);
-+ 
-+     std::map<std::string, std::vector<std::string>> installedPacks;
-+-    if (fs::exists(modDirectory) && fs::is_directory(modDirectory)) {
-+-        for (const auto& mod : fs::directory_iterator(modDirectory)) {
-+-            auto packs = getPacksFromDirectory(mod);
-+-            if (!packs.empty()) {
-+-                auto modName = mod.path().filename().string();
-+-                installedPacks.emplace(modName, packs);
-++    for (const auto& modDirectory : modDirectories) {
-++        if (fs::exists(modDirectory) && fs::is_directory(modDirectory)) {
-++            for (const auto& mod : fs::directory_iterator(modDirectory)) {
-++                auto packs = getPacksFromDirectory(mod);
-++                if (!packs.empty()) {
-++                    auto modName = mod.path().filename().string();
-++                    installedPacks.emplace(modName, packs);
-++                }
-+             }
-+         }
-+     }
-+diff --git a/src/Gui/PreferencePackManager.cpp b/src/Gui/PreferencePackManager.cpp
-+index dfc54240c0..83e32fa05e 100644
-+--- a/src/Gui/PreferencePackManager.cpp
-++++ b/src/Gui/PreferencePackManager.cpp
-+@@ -30,6 +30,7 @@
-+ #endif
-+ 
-+ #include <boost/filesystem.hpp>
-++#include <boost/algorithm/string.hpp>
-+ #include <QDir>
-+ 
-+ #include "PreferencePackManager.h"
-+@@ -134,12 +135,11 @@ void PreferencePack::applyConfigChanges() const
-+ }
-+ 
-+ PreferencePackManager::PreferencePackManager()
-++    : _preferencePackPaths(modPaths())
-+ {
-+-    auto modPath = fs::path(App::Application::getUserAppDataDir()) / "Mod";
-+     auto savedPath = fs::path(App::Application::getUserAppDataDir()) / "SavedPreferencePacks";
-+     auto resourcePath = fs::path(App::Application::getResourceDir()) / "Gui" / "PreferencePacks";
-+-    _preferencePackPaths.push_back(resourcePath);
-+-    _preferencePackPaths.push_back(modPath);
-++    _preferencePackPaths.insert(_preferencePackPaths.begin(), resourcePath);
-+     _preferencePackPaths.push_back(savedPath);
-+     rescan();
-+ 
-+@@ -232,6 +232,26 @@ void Gui::PreferencePackManager::importConfig(const std::string& packName,
-+     rescan();
-+ }
-+ 
-++// TODO(Shvedov): Is this suitable place for this method? It is more generic,
-++// and maybe more suitable place at Application?
-++std::vector<boost::filesystem::path> Gui::PreferencePackManager::modPaths() const
-++{
-++    auto userModPath = fs::path(App::Application::getUserAppDataDir()) / "Mod";
-++
-++    auto& config = App::Application::Config();
-++    auto additionalModules = config.find("AdditionalModulePaths");
-++    std::vector<boost::filesystem::path> result;
-++
-++    if (additionalModules != config.end()) {
-++        boost::split(result,
-++                     additionalModules->second,
-++                     boost::is_any_of(";"),
-++                     boost::token_compress_on);
-++    }
-++    result.emplace_back(userModPath);
-++    return result;
-++}
-++
-+ void Gui::PreferencePackManager::FindPreferencePacksInPackage(const fs::path &mod)
-+ {
-+     try {
-+@@ -528,7 +548,6 @@ std::vector<PreferencePackManager::TemplateFile> PreferencePackManager::template
-+     // (alternate spellings are provided for packages using CamelCase and snake_case, and both major English dialects)
-+ 
-+     auto resourcePath = fs::path(App::Application::getResourceDir()) / "Gui";
-+-    auto modPath = fs::path(App::Application::getUserAppDataDir()) / "Mod";
-+ 
-+     std::string group = "Built-In";
-+     if (fs::exists(resourcePath) && fs::is_directory(resourcePath)) {
-+@@ -536,11 +555,13 @@ std::vector<PreferencePackManager::TemplateFile> PreferencePackManager::template
-+         std::copy(localFiles.begin(), localFiles.end(), std::back_inserter(_templateFiles));
-+     }
-+ 
-+-    if (fs::exists(modPath) && fs::is_directory(modPath)) {
-+-        for (const auto& mod : fs::directory_iterator(modPath)) {
-+-            group = mod.path().filename().string();
-+-            const auto localFiles = scanForTemplateFiles(group, mod);
-+-            std::copy(localFiles.begin(), localFiles.end(), std::back_inserter(_templateFiles));
-++    for (const auto& modPath : modPaths()) {
-++        if (fs::exists(modPath) && fs::is_directory(modPath)) {
-++            for (const auto& mod : fs::directory_iterator(modPath)) {
-++                group = mod.path().filename().string();
-++                const auto localFiles = scanForTemplateFiles(group, mod);
-++                std::copy(localFiles.begin(), localFiles.end(), std::back_inserter(_templateFiles));
-++            }
-+         }
-+     }
-+ 
-+diff --git a/src/Gui/PreferencePackManager.h b/src/Gui/PreferencePackManager.h
-+index 301e160df2..e5776e47a0 100644
-+--- a/src/Gui/PreferencePackManager.h
-++++ b/src/Gui/PreferencePackManager.h
-+@@ -191,6 +191,11 @@ namespace Gui {
-+          */
-+         void importConfig(const std::string &packName, const boost::filesystem::path &path);
-+ 
-++        /**
-++         * Get a list of all mod directories.
-++         */
-++        std::vector<boost::filesystem::path> modPaths() const;
-++
-+     private:
-+ 
-+         void FindPreferencePacksInPackage(const boost::filesystem::path& mod);
-+-- 
-+2.44.1
++  makeCustomizable =
++    freecad:
++    freecad
++    // {
++      customize =
++        {
++          name ? freecad.name,
++          modules ? [ ],
++          pythons ? [ ],
++          makeWrapperFlags ? [ ],
++          userCfg ? null,
++          systemCfg ? null,
++        }:
++        let
++          modulesStr = wrapPathsStr "--module-path" modules;
++          pythonsStr = wrapPathsStr "--python-path" (pythonsProcessed pythons);
++          makeWrapperFlagsStr = builtins.concatStringsSep " " (builtins.map (f: "'${f}'") makeWrapperFlags);
 +
++          userCfgStr = wrapCfgStr "user" userCfg;
++          systemCfgStr = wrapCfgStr "system" systemCfg;
++
++          bin = runCommand "${name}-bin" { nativeBuildInputs = [ makeWrapper ]; } ''
++            mkdir -p "$out/bin"
++            for exe in FreeCAD{,Cmd}; do
++              if [[ ! -e ${freecad}/bin/$exe ]]; then
++                echo "No binary $exe in freecad package"
++                false
++              fi
++              dest="$out/bin/$exe";
++              makeWrapper "${freecad}/bin/$exe" "$dest" \
++                --inherit-argv0                         \
++                ${modulesStr}                           \
++                ${pythonsStr}                           \
++                ${userCfgStr}                           \
++                ${systemCfgStr}                         \
++                ${makeWrapperFlagsStr}
++            done
++            ln -s FreeCAD $out/bin/freecad
++            ln -s FreeCADCmd $out/bin/freecadcmd
++          '';
++        in
++        makeCustomizable (buildEnv {
++          inherit name;
++          paths = [
++            (lib.lowPrio freecad)
++            bin
++          ];
++        });
++      override = f: makeCustomizable (freecad.override f);
++      overrideAttrs = f: makeCustomizable (freecad.overrideAttrs f);
++    };
++in
++{
++  inherit makeCustomizable;
++}
 diff --git a/pkgs/by-name/fr/freecad/package.nix b/pkgs/by-name/fr/freecad/package.nix
-index ba65b6fcc787..2b44c6251bd5 100644
+index 2b44c6251bd5..bae0cc5890e8 100644
 --- a/pkgs/by-name/fr/freecad/package.nix
 +++ b/pkgs/by-name/fr/freecad/package.nix
-@@ -131,6 +131,7 @@ stdenv.mkDerivation (finalAttrs: {
-   patches = [
-     ./0001-NIXOS-don-t-ignore-PYTHONPATH.patch
-     ./0002-FreeCad-OndselSolver-pkgconfig.patch
-+    ./0003-Gui-take-in-account-module-path-argument.patch
-   ];
+@@ -1,4 +1,5 @@
+ { lib
++, callPackage
+ , cmake
+ , coin3d
+ , doxygen
+@@ -60,8 +61,9 @@ let
+     scipy
+     shiboken2
+     ;
++  freecad-utils = callPackage ./freecad-utils.nix { };
+ in
+-stdenv.mkDerivation (finalAttrs: {
++freecad-utils.makeCustomizable (stdenv.mkDerivation (finalAttrs: {
+   pname = "freecad";
+   version = "1.0rc4";
  
-   cmakeFlags = [
+@@ -215,4 +217,4 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = with lib.maintainers; [ gebner srounce ];
+     platforms = lib.platforms.linux;
+   };
+-})
++}))

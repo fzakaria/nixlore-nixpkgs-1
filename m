@@ -1,39 +1,39 @@
 From: "Mihai Fufezan" <mihai@fufexan.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] hyprlandPlugins.hyprscroller: 0-unstable-2024-09-06 -> 0-unstable-2024-10-10
-Date: Thu, 10 Oct 2024 20:41:38 +0000
-Message-ID: <347802.patch.48c438a499d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] hyprlandPlugins.hyprspace: 0-unstable-2024-08-21 -> 0-unstable-2024-09-16
+Date: Thu, 10 Oct 2024 20:41:39 +0000
+Message-ID: <347802.patch.4d38a08737d2@nixpkgs.nixlore.dev>
 In-Reply-To: <347802@nixpkgs.nixlore.dev>
 References: <347802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347802/commits/48c438a499d3e520bffa128ba1a08323f6895ac6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347802/commits/4d38a08737d2a358f7c9597dea51963663b4958f
 X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../hyprwm/hyprland-plugins/hyprscroller.nix                | 6 +++---
+ .../window-managers/hyprwm/hyprland-plugins/hyprspace.nix   | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprscroller.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprscroller.nix
-index 3d39c7d216dd..53618795c7cb 100644
---- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprscroller.nix
-+++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprscroller.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprspace.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprspace.nix
+index ff658d30ce15..e667f55d9cab 100644
+--- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprspace.nix
++++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprspace.nix
+@@ -8,13 +8,13 @@
  
  mkHyprlandPlugin hyprland {
-   pluginName = "hyprscroller";
--  version = "0-unstable-2024-09-06";
-+  version = "0-unstable-2024-10-10";
+   pluginName = "hyprspace";
+-  version = "0-unstable-2024-08-21";
++  version = "0-unstable-2024-09-16";
  
    src = fetchFromGitHub {
-     owner = "dawsers";
-     repo = "hyprscroller";
--    rev = "07671d7d42b92a85fc7e62cd8f02b0d9c52a8dea";
--    hash = "sha256-RLI202fBXz+mDXX5Em70FU+16ChbA/YtpORYiOSX8uc=";
-+    rev = "1a907fd38594ec58a8fe5d68be0dcf2f9e76b0f8";
-+    hash = "sha256-cgwHl2YtqrnS0ThUyycFGYoYozpq7zT9POARrQAoahY=";
+     owner = "KZDKM";
+     repo = "hyprspace";
+-    rev = "743ec37d02bb2b7261f28de16bf404cebfd96105";
+-    hash = "sha256-w0j/3OeSrpx+S8if1M2ONBsZvJQ1hBQkdTQEiMCHy7o=";
++    rev = "8f14fa2e10d24742d713f04c278bc7651037b74b";
++    hash = "sha256-lMIFDORuyMYHtUPrRWU5WjGcS+ZMrR4/wBSO+sgUVSY=";
    };
  
-   nativeBuildInputs = [ cmake ];
+   dontUseCmakeConfigure = true;

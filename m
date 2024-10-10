@@ -1,30 +1,17 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] darwin.stdenv: propagate bmake from stage 1 (for adv_cmds)
-Date: Thu, 10 Oct 2024 03:23:26 +0000
-Message-ID: <347642.patch.1683be0735c4@nixpkgs.nixlore.dev>
-In-Reply-To: <347642@nixpkgs.nixlore.dev>
-References: <347642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add bonds
+Date: Thu, 10 Oct 2024 03:37:10 +0000
+Message-ID: <347634.c2403871996@nixpkgs.nixlore.dev>
+In-Reply-To: <347634@nixpkgs.nixlore.dev>
+References: <347634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347642/commits/1683be0735c4321f6e16f5f3e336cb0d42978970
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347634#issuecomment-2403871996
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/stdenv/darwin/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Hi, it's cool that you want to help out but, normally, you'd only add yourself to the maintainers list if you're actually going to be maintaining something.
 
-diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-index cee3f98e9031..bd3fda029cb6 100644
---- a/pkgs/stdenv/darwin/default.nix
-+++ b/pkgs/stdenv/darwin/default.nix
-@@ -238,6 +238,7 @@ let
-       autoconf
-       automake
-       bison
-+      bmake
-       brotli
-       cmake
-       cpio
+If you have components that you want to help maintain, you can participate in reviews without maintainer status first and ask the maintainers of those components whether they would like you to help out with maintenance after a little while. If they agree, you'd then add yourself to the list as part of the PR adding yourself to the component's maintainers.

@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "BashBandito" <BashBandito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-chat-linux: init at 5.29.23-1
-Date: Thu, 10 Oct 2024 15:46:43 +0000
-Message-ID: <346729.c2405478856@nixpkgs.nixlore.dev>
-In-Reply-To: <346729@nixpkgs.nixlore.dev>
-References: <346729@nixpkgs.nixlore.dev>
+Subject: Re: protonmail-bridge-gui won't accept --minimize argument in xdg.autostart entry
+Date: Thu, 10 Oct 2024 16:29:22 +0000
+Message-ID: <346799.c2405563994@nixpkgs.nixlore.dev>
+In-Reply-To: <346799@nixpkgs.nixlore.dev>
+References: <346799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346729#issuecomment-2405478856
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346799#issuecomment-2405563994
+X-GitHub-Login: BashBandito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Hi @daniel-fahey 
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2030
+I appreciate the suggestion to use the argument `--no-window` and am happy to report that it does precisely what I was hoping it would do. Thank you!

@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/frr: refactor
-Date: Thu, 10 Oct 2024 07:52:46 +0000
-Message-ID: <327099.c2404342869@nixpkgs.nixlore.dev>
+Date: Thu, 10 Oct 2024 10:55:26 +0000
+Message-ID: <327099.r2359897515@nixpkgs.nixlore.dev>
 In-Reply-To: <327099@nixpkgs.nixlore.dev>
 References: <327099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327099#issuecomment-2404342869
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327099#pullrequestreview-2359897515
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4663
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

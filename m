@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] android-studio: fix wayland support
-Date: Thu, 10 Oct 2024 05:07:55 +0000
-Message-ID: <347494.merged.1728536875@nixpkgs.nixlore.dev>
-In-Reply-To: <347494@nixpkgs.nixlore.dev>
-References: <347494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.155.2 -> 0.156.0
+Date: Thu, 10 Oct 2024 05:31:04 +0000
+Message-ID: <347546.merged.1728538264@nixpkgs.nixlore.dev>
+In-Reply-To: <347546@nixpkgs.nixlore.dev>
+References: <347546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347494
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347546
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9e155431a1e01976f7278717b459014db865c83.
+Merged into master as 184f458628f9933c88bea37ccccdf8e7bb45dbd5.

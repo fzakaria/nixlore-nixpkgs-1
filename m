@@ -1,75 +1,49 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.plumbum: 1.8.3 -> 1.9.0
-Date: Thu, 10 Oct 2024 20:44:06 +0000
-Message-ID: <347796.c2406005258@nixpkgs.nixlore.dev>
-In-Reply-To: <347796@nixpkgs.nixlore.dev>
-References: <347796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] upower: fix disabling introspection, systemd
+Date: Thu, 10 Oct 2024 20:44:34 +0000
+Message-ID: <347803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347796#issuecomment-2406005258
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347803
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 347796` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Since #345979, building upower is necessary to build xdg-desktop-portal-gtk, but it wasn't possible for systems that can't use systemd.
 
-  12 packages marked as broken and skipped:
+I've called the option "withSystemd" as it's the most common name for this kind of option in Nixpkgs, and it's consistent with the package's "withIntrospection" argument (though not "useIMobileDevice").
 
-- python311Packages.angr
-- python311Packages.angr.dist
-- python311Packages.angrcli
-- python311Packages.angrcli.dist
-- python311Packages.angrop
-- python311Packages.angrop.dist
-- python312Packages.angr
-- python312Packages.angr.dist
-- python312Packages.angrcli
-- python312Packages.angrcli.dist
-- python312Packages.angrop
-- python312Packages.angrop.dist
+## Things done
 
-  42 packages built:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- adenum
-- copier
-- copier.dist
-- flexget
-- flexget.dist
-- home-assistant-component-tests.habitica
-- linien-gui
-- linien-gui.dist
-- pwndbg
-- pwntools (python312Packages.pwntools)
-- pwntools.dist (python312Packages.pwntools.dist)
-- python311Packages.habitipy
-- python311Packages.habitipy.dist
-- python311Packages.linien-client
-- python311Packages.linien-client.dist
-- python311Packages.linien-common
-- python311Packages.linien-common.dist
-- python311Packages.plumbum
-- python311Packages.plumbum.dist
-- python311Packages.pwndbg
-- python311Packages.pwndbg.dist
-- python311Packages.pwntools
-- python311Packages.pwntools.dist
-- python311Packages.rpyc
-- python311Packages.rpyc.dist
-- python311Packages.streamcontroller-plugin-tools
-- python311Packages.streamcontroller-plugin-tools.dist
-- python312Packages.habitipy
-- python312Packages.habitipy.dist
-- python312Packages.linien-client
-- python312Packages.linien-client.dist
-- python312Packages.linien-common
-- python312Packages.linien-common.dist
-- python312Packages.plumbum
-- python312Packages.plumbum.dist
-- python312Packages.pwndbg
-- python312Packages.pwndbg.dist
-- python312Packages.rpyc
-- python312Packages.rpyc.dist
-- python312Packages.streamcontroller-plugin-tools
-- python312Packages.streamcontroller-plugin-tools.dist
-- streamcontroller
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347803
+base-commit: b53cf65876d5b5dd6fc8d0df3f3f3f185fee164a

@@ -1,368 +1,46 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] cvs: pick patches from their origins instead of vendoring them
-Date: Thu, 10 Oct 2024 15:43:02 +0000
-Message-ID: <347762.patch.b15f30323c82@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] cvs: new options ___forceSSH and ___withEditor
+Date: Thu, 10 Oct 2024 15:43:03 +0000
+Message-ID: <347762.patch.eaaddd4141ab@nixpkgs.nixlore.dev>
 In-Reply-To: <347762@nixpkgs.nixlore.dev>
 References: <347762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347762/commits/b15f30323c8212cfe03a4e70f6d59b70f6509ebf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347762/commits/eaaddd4141ab8795c75744dbb96d724587f6505d
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Joshua baker <joshuakb2@gmail.com>
 ---
- pkgs/by-name/cv/cvs/package.nix               |  22 ++-
- .../cv/cvs/patches/0000-readdir-errno.patch   | 121 ------------
- .../cv/cvs/patches/0001-getcwd-chroot.patch   | 172 ------------------
- 3 files changed, 18 insertions(+), 297 deletions(-)
- delete mode 100644 pkgs/by-name/cv/cvs/patches/0000-readdir-errno.patch
- delete mode 100644 pkgs/by-name/cv/cvs/patches/0001-getcwd-chroot.patch
+ pkgs/by-name/cv/cvs/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/cv/cvs/package.nix b/pkgs/by-name/cv/cvs/package.nix
-index 5df60e97ea74..35c47b44d150 100644
+index 35c47b44d150..742449f1d5b2 100644
 --- a/pkgs/by-name/cv/cvs/package.nix
 +++ b/pkgs/by-name/cv/cvs/package.nix
-@@ -1,6 +1,6 @@
- {
-   lib,
--  fetchpatch,
-+  fetchpatch2,
+@@ -3,7 +3,11 @@
+   fetchpatch2,
    fetchurl,
    nano,
++  openssh,
    stdenv,
-@@ -16,11 +16,25 @@ stdenv.mkDerivation (finalAttrs: {
-   };
++  # Boolean flags
++  ___forceSSH ? true, # Sets SSH (openssh) as the remote shell
++  ___withEditor ? true, # Sets the default editor (nano)
+ }:
  
-   patches = [
--    ./patches/0000-readdir-errno.patch
--    ./patches/0001-getcwd-chroot.patch
-+    (fetchpatch2 {
-+      name = "0000-readdir-errno.patch";
-+      url = "https://git.savannah.gnu.org/gitweb/?p=gnulib.git;a=commitdiff_plain;h=0b78641d85af3b72e3b9d94cb7b94e45f3c08ee5";
-+      includes = [
-+        "lib/getcwd.c"
-+      ];
-+      hash = "sha256-pfvFp335MNeRd8r1ZGHTN7MQfOKLB390WE4MW1cH3Y0=";
-+    })
-+    (fetchpatch2 {
-+      name = "0001-getcwd-chroot.patch";
-+      url = "https://git.savannah.gnu.org/gitweb/?p=gnulib.git;a=commitdiff_plain;h=79c0a43808d9ca85acd04600149fc1a9b75bd1b9";
-+      includes = [
-+        "lib/getcwd.c"
-+      ];
-+      hash = "sha256-u9sziWbZvjUH6flxOexLcn1ZEWTfn/ce6Es9/PxTKSM=";
-+    })
-     ./patches/0002-CVE-2012-0804.patch
-     ./patches/0003-CVE-2017-12836.patch
--    (fetchpatch {
-+    (fetchpatch2 {
-       url = "https://raw.githubusercontent.com/Homebrew/formula-patches/24118ec737c7/cvs/vasnprintf-high-sierra-fix.diff";
-       hash = "sha256-r/pIUzL2a7GCljaA+QVSk3vxRVuFU4j3wG72o6JShuI=";
-     })
-diff --git a/pkgs/by-name/cv/cvs/patches/0000-readdir-errno.patch b/pkgs/by-name/cv/cvs/patches/0000-readdir-errno.patch
-deleted file mode 100644
-index 6fd574f0b4d8..000000000000
---- a/pkgs/by-name/cv/cvs/patches/0000-readdir-errno.patch
-+++ /dev/null
-@@ -1,121 +0,0 @@
--# From Gnulib:
--#   http://git.savannah.gnu.org/gitweb/?p=gnulib.git;a=commitdiff;h=0b78641d85af3b72e3b9d94cb7b94e45f3c08ee5
--# We don't need this directly, but it's required so that 21_getcwd_chroot
--# applies cleanly.
--#
--# 2005-10-29  Paul Eggert  <eggert@cs.ucla.edu>
--#
--# 	* getcwd.c (__getcwd): Don't assume that system calls after readdir
--# 	leave errno alone.  Problem reported by Dmitry V. Levin.
+ stdenv.mkDerivation (finalAttrs: {
+@@ -46,8 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   configureFlags = [
+-    "--with-editor=${nano}/bin/nano"
 -
----- cvs-1.12.13-old/lib/getcwd.c
--+++ cvs-1.12.13/lib/getcwd.c
--@@ -201,6 +201,8 @@ __getcwd (char *buf, size_t size)
--       ino_t dotino;
--       bool mount_point;
--       int parent_status;
--+      size_t dirroom;
--+      size_t namlen;
-- 
--       /* Look at the parent directory.  */
-- #ifdef AT_FDCWD
--@@ -241,11 +243,20 @@ __getcwd (char *buf, size_t size)
-- 	goto lose;
--       dotlist[dotlen++] = '/';
-- #endif
---      /* Clear errno to distinguish EOF from error if readdir returns
---	 NULL.  */
---      __set_errno (0);
---      while ((d = __readdir (dirstream)) != NULL)
--+      for (;;)
-- 	{
--+	  /* Clear errno to distinguish EOF from error if readdir returns
--+	     NULL.  */
--+	  __set_errno (0);
--+	  d = __readdir (dirstream);
--+	  if (d == NULL)
--+	    {
--+	      if (errno == 0)
--+		/* EOF on dirstream, which means that the current directory
--+		   has been removed.  */
--+		__set_errno (ENOENT);
--+	      goto lose;
--+	    }
-- 	  if (d->d_name[0] == '.' &&
-- 	      (d->d_name[1] == '\0' ||
-- 	       (d->d_name[1] == '.' && d->d_name[2] == '\0')))
--@@ -303,48 +314,38 @@ __getcwd (char *buf, size_t size)
-- 		break;
-- 	    }
-- 	}
---      if (d == NULL)
---	{
---	  if (errno == 0)
---	    /* EOF on dirstream, which means that the current directory
---	       has been removed.  */
---	    __set_errno (ENOENT);
---	  goto lose;
---	}
---      else
---	{
---	  size_t dirroom = dirp - dir;
---	  size_t namlen = _D_EXACT_NAMLEN (d);
-- 
---	  if (dirroom <= namlen)
--+      dirroom = dirp - dir;
--+      namlen = _D_EXACT_NAMLEN (d);
--+
--+      if (dirroom <= namlen)
--+	{
--+	  if (size != 0)
-- 	    {
---	      if (size != 0)
---		{
---		  __set_errno (ERANGE);
---		  goto lose;
---		}
---	      else
---		{
---		  char *tmp;
---		  size_t oldsize = allocated;
--+	      __set_errno (ERANGE);
--+	      goto lose;
--+	    }
--+	  else
--+	    {
--+	      char *tmp;
--+	      size_t oldsize = allocated;
-- 
---		  allocated += MAX (allocated, namlen);
---		  if (allocated < oldsize
---		      || ! (tmp = realloc (dir, allocated)))
---		    goto memory_exhausted;
--+	      allocated += MAX (allocated, namlen);
--+	      if (allocated < oldsize
--+		  || ! (tmp = realloc (dir, allocated)))
--+		goto memory_exhausted;
-- 
---		  /* Move current contents up to the end of the buffer.
---		     This is guaranteed to be non-overlapping.  */
---		  dirp = memcpy (tmp + allocated - (oldsize - dirroom),
---				 tmp + dirroom,
---				 oldsize - dirroom);
---		  dir = tmp;
---		}
--+	      /* Move current contents up to the end of the buffer.
--+		 This is guaranteed to be non-overlapping.  */
--+	      dirp = memcpy (tmp + allocated - (oldsize - dirroom),
--+			     tmp + dirroom,
--+			     oldsize - dirroom);
--+	      dir = tmp;
-- 	    }
---	  dirp -= namlen;
---	  memcpy (dirp, d->d_name, namlen);
---	  *--dirp = '/';
-- 	}
--+      dirp -= namlen;
--+      memcpy (dirp, d->d_name, namlen);
--+      *--dirp = '/';
-- 
--       thisdev = dotdev;
--       thisino = dotino;
-diff --git a/pkgs/by-name/cv/cvs/patches/0001-getcwd-chroot.patch b/pkgs/by-name/cv/cvs/patches/0001-getcwd-chroot.patch
-deleted file mode 100644
-index da68c3b4351d..000000000000
---- a/pkgs/by-name/cv/cvs/patches/0001-getcwd-chroot.patch
-+++ /dev/null
-@@ -1,172 +0,0 @@
--# From Gnulib:
--#  http://git.savannah.gnu.org/gitweb/?p=gnulib.git;a=commitdiff;h=79c0a43808d9ca85acd04600149fc1a9b75bd1b9
--#
--# 2006-07-03  Paul Eggert  <eggert@cs.ucla.edu>
--#
--# 	Merge from coreutils.
--#
--# 	2006-03-19  Jim Meyering  <jim@meyering.net>
--#
--# 	Work even in a chroot where d_ino values for entries in "/"
--# 	don't match the stat.st_ino values for the same names.
--# 	* getcwd.c (__getcwd): When no d_ino value matches the target inode
--# 	number, iterate through all entries again, using lstat instead.
--# 	Reported by Kenshi Muto in http://bugs.debian.org/355810, and by
--# 	Zouhir Hafidi in https://bugzilla.redhat.com/bugzilla/190656.
--#
--# 	* getcwd.c (__getcwd): Clarify a comment.
--# 	Use memcpy in place of a call to strcpy.
--
----- cvs-1.12.13-old/lib/getcwd.c
--+++ cvs-1.12.13/lib/getcwd.c
--@@ -211,6 +211,7 @@ __getcwd (char *buf, size_t size)
--       int parent_status;
--       size_t dirroom;
--       size_t namlen;
--+      bool use_d_ino = true;
-- 
--       /* Look at the parent directory.  */
-- #ifdef AT_FDCWD
--@@ -257,11 +258,26 @@ __getcwd (char *buf, size_t size)
-- 	     NULL.  */
-- 	  __set_errno (0);
-- 	  d = __readdir (dirstream);
--+
--+	  /* When we've iterated through all directory entries without finding
--+	     one with a matching d_ino, rewind the stream and consider each
--+	     name again, but this time, using lstat.  This is necessary in a
--+	     chroot on at least one system (glibc-2.3.6 + linux 2.6.12), where
--+	     .., ../.., ../../.., etc. all had the same device number, yet the
--+	     d_ino values for entries in / did not match those obtained
--+	     via lstat.  */
--+	  if (d == NULL && errno == 0 && use_d_ino)
--+	    {
--+	      use_d_ino = false;
--+	      rewinddir (dirstream);
--+	      d = __readdir (dirstream);
--+	    }
--+
-- 	  if (d == NULL)
-- 	    {
-- 	      if (errno == 0)
---		/* EOF on dirstream, which means that the current directory
---		   has been removed.  */
--+		/* EOF on dirstream, which can mean e.g., that the current
--+		   directory has been removed.  */
-- 		__set_errno (ENOENT);
-- 	      goto lose;
-- 	    }
--@@ -269,58 +285,65 @@ __getcwd (char *buf, size_t size)
-- 	      (d->d_name[1] == '\0' ||
-- 	       (d->d_name[1] == '.' && d->d_name[2] == '\0')))
-- 	    continue;
---	  if (MATCHING_INO (d, thisino) || mount_point)
--+
--+	  if (use_d_ino)
-- 	    {
---	      int entry_status;
--+	      bool match = (MATCHING_INO (d, thisino) || mount_point);
--+	      if (! match)
--+		continue;
--+	    }
--+
--+	  {
--+	    int entry_status;
-- #ifdef AT_FDCWD
---	      entry_status = fstatat (fd, d->d_name, &st, AT_SYMLINK_NOFOLLOW);
--+	    entry_status = fstatat (fd, d->d_name, &st, AT_SYMLINK_NOFOLLOW);
-- #else
---	      /* Compute size needed for this file name, or for the file
---		 name ".." in the same directory, whichever is larger.
---	         Room for ".." might be needed the next time through
---		 the outer loop.  */
---	      size_t name_alloc = _D_ALLOC_NAMLEN (d);
---	      size_t filesize = dotlen + MAX (sizeof "..", name_alloc);
---
---	      if (filesize < dotlen)
---		goto memory_exhausted;
---
---	      if (dotsize < filesize)
---		{
---		  /* My, what a deep directory tree you have, Grandma.  */
---		  size_t newsize = MAX (filesize, dotsize * 2);
---		  size_t i;
---		  if (newsize < dotsize)
---		    goto memory_exhausted;
---		  if (dotlist != dots)
---		    free (dotlist);
---		  dotlist = malloc (newsize);
---		  if (dotlist == NULL)
---		    goto lose;
---		  dotsize = newsize;
---
---		  i = 0;
---		  do
---		    {
---		      dotlist[i++] = '.';
---		      dotlist[i++] = '.';
---		      dotlist[i++] = '/';
---		    }
---		  while (i < dotlen);
---		}
---
---	      strcpy (dotlist + dotlen, d->d_name);
---	      entry_status = __lstat (dotlist, &st);
--+	    /* Compute size needed for this file name, or for the file
--+	       name ".." in the same directory, whichever is larger.
--+	       Room for ".." might be needed the next time through
--+	       the outer loop.  */
--+	    size_t name_alloc = _D_ALLOC_NAMLEN (d);
--+	    size_t filesize = dotlen + MAX (sizeof "..", name_alloc);
--+
--+	    if (filesize < dotlen)
--+	      goto memory_exhausted;
--+
--+	    if (dotsize < filesize)
--+	      {
--+		/* My, what a deep directory tree you have, Grandma.  */
--+		size_t newsize = MAX (filesize, dotsize * 2);
--+		size_t i;
--+		if (newsize < dotsize)
--+		  goto memory_exhausted;
--+		if (dotlist != dots)
--+		  free (dotlist);
--+		dotlist = malloc (newsize);
--+		if (dotlist == NULL)
--+		  goto lose;
--+		dotsize = newsize;
--+
--+		i = 0;
--+		do
--+		  {
--+		    dotlist[i++] = '.';
--+		    dotlist[i++] = '.';
--+		    dotlist[i++] = '/';
--+		  }
--+		while (i < dotlen);
--+	      }
--+
--+	    memcpy (dotlist + dotlen, d->d_name, _D_ALLOC_NAMLEN (d));
--+	    entry_status = __lstat (dotlist, &st);
-- #endif
---	      /* We don't fail here if we cannot stat() a directory entry.
---		 This can happen when (network) file systems fail.  If this
---		 entry is in fact the one we are looking for we will find
---		 out soon as we reach the end of the directory without
---		 having found anything.  */
---	      if (entry_status == 0 && S_ISDIR (st.st_mode)
---		  && st.st_dev == thisdev && st.st_ino == thisino)
---		break;
---	    }
--+	    /* We don't fail here if we cannot stat() a directory entry.
--+	       This can happen when (network) file systems fail.  If this
--+	       entry is in fact the one we are looking for we will find
--+	       out soon as we reach the end of the directory without
--+	       having found anything.  */
--+	    if (entry_status == 0 && S_ISDIR (st.st_mode)
--+		&& st.st_dev == thisdev && st.st_ino == thisino)
--+	      break;
--+	  }
-- 	}
-- 
--       dirroom = dirp - dir;
++    (lib.withFeatureAs ___forceSSH "rsh" (lib.getExe openssh))
++    (lib.withFeatureAs ___withEditor "editor" (lib.getExe nano))
+     # Required for cross-compilation.
+     "cvs_cv_func_printf_ptr=yes"
+   ];

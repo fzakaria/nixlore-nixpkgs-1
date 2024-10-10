@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlfluff: 3.2.0 -> 3.2.3
-Date: Thu, 10 Oct 2024 20:37:36 +0000
-Message-ID: <347799.c2405995595@nixpkgs.nixlore.dev>
-In-Reply-To: <347799@nixpkgs.nixlore.dev>
-References: <347799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] muvm: init from krun as 0.2.0
+Date: Thu, 10 Oct 2024 20:38:49 +0000
+Message-ID: <347792.c2405997327@nixpkgs.nixlore.dev>
+In-Reply-To: <347792@nixpkgs.nixlore.dev>
+References: <347792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347799#issuecomment-2405995595
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347792#issuecomment-2405997327
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 347799` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Unfortunately, there's an upstream issue where muvm doesn't run at all.
 
-  2 packages built:
-
-- sqlfluff
-- sqlfluff.dist
+Should this be a draft then?

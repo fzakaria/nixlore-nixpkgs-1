@@ -1,579 +1,206 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] darwin.text_cmds: convert to Meson and use mkAppleDerivation
-Date: Thu, 10 Oct 2024 22:38:32 +0000
-Message-ID: <347814.patch.97da1bdf0953@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] darwin.top: convert to Meson and use mkAppleDerivation
+Date: Thu, 10 Oct 2024 22:38:33 +0000
+Message-ID: <347814.patch.29a87d675134@nixpkgs.nixlore.dev>
 In-Reply-To: <347814@nixpkgs.nixlore.dev>
 References: <347814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347814/commits/97da1bdf095366aa338df005d49e2583a7bd29cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347814/commits/29a87d67513417fa50fe9c5eb63fd2c797153a97
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../darwin/apple-source-releases/default.nix  |   2 +-
- .../text_cmds/default.nix                     |  34 --
- .../text_cmds/meson.build.in                  | 386 ++++++++++++++++++
- .../text_cmds/package.nix                     |  89 ++++
- .../apple-source-releases/versions.json       |   4 +
- 5 files changed, 480 insertions(+), 35 deletions(-)
- delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/text_cmds/default.nix
- create mode 100644 pkgs/os-specific/darwin/apple-source-releases/text_cmds/meson.build.in
- create mode 100644 pkgs/os-specific/darwin/apple-source-releases/text_cmds/package.nix
+ .../darwin/apple-source-releases/default.nix  |  2 +-
+ .../apple-source-releases/top/default.nix     | 19 -----
+ .../apple-source-releases/top/meson.build.in  | 80 +++++++++++++++++++
+ .../apple-source-releases/top/package.nix     | 37 +++++++++
+ .../apple-source-releases/versions.json       |  4 +
+ 5 files changed, 122 insertions(+), 20 deletions(-)
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/top/default.nix
+ create mode 100644 pkgs/os-specific/darwin/apple-source-releases/top/meson.build.in
+ create mode 100644 pkgs/os-specific/darwin/apple-source-releases/top/package.nix
 
 diff --git a/pkgs/os-specific/darwin/apple-source-releases/default.nix b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-index 83d82849d8e5..9593b5bbd86c 100644
+index 9593b5bbd86c..675fda696395 100644
 --- a/pkgs/os-specific/darwin/apple-source-releases/default.nix
 +++ b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-@@ -315,7 +315,7 @@ developerToolsPackages_11_3_1 // macosPackages_11_0_1 // {
-     file_cmds       = callPackage ./file_cmds/package.nix { };
+@@ -316,7 +316,7 @@ developerToolsPackages_11_3_1 // macosPackages_11_0_1 // {
      shell_cmds      = callPackage ./shell_cmds/package.nix { };
      system_cmds     = callPackage ./system_cmds/package.nix { };
--    text_cmds       = applePackage "text_cmds"         "osx-10.11.6"     "sha256-KSebU7ZyUsPeqn51nzuGNaNxs9pvmlIQQdkWXIVzDxw=" {};
-+    text_cmds       = callPackage ./text_cmds/package.nix { };
-     top             = applePackage "top"               "osx-10.11.6"     "sha256-jbz64ODogtpNyLpXGSZj1jCBdFPVXcVcBkL1vc7g5qQ=" {};
+     text_cmds       = callPackage ./text_cmds/package.nix { };
+-    top             = applePackage "top"               "osx-10.11.6"     "sha256-jbz64ODogtpNyLpXGSZj1jCBdFPVXcVcBkL1vc7g5qQ=" {};
++    top             = callPackage ./top/package.nix { };
      PowerManagement = callPackage ./PowerManagement/package.nix { };
  
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/text_cmds/default.nix b/pkgs/os-specific/darwin/apple-source-releases/text_cmds/default.nix
+     # `configdHeaders` can’t use an override because `pkgs.darwin.configd` on aarch64-darwin will
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/top/default.nix b/pkgs/os-specific/darwin/apple-source-releases/top/default.nix
 deleted file mode 100644
-index c6fc00943037..000000000000
---- a/pkgs/os-specific/darwin/apple-source-releases/text_cmds/default.nix
+index 2a47de021dc6..000000000000
+--- a/pkgs/os-specific/darwin/apple-source-releases/top/default.nix
 +++ /dev/null
-@@ -1,34 +0,0 @@
--{ lib, appleDerivation, xcbuildHook, ncurses, bzip2, zlib, xz }:
+@@ -1,19 +0,0 @@
+-{xcbuildHook, appleDerivation, apple_sdk, ncurses, libutil, lib}:
 -
 -appleDerivation {
 -  nativeBuildInputs = [ xcbuildHook ];
--  buildInputs = [ ncurses bzip2 zlib xz ];
--
--  # patches to use ncursees
--  # disables md5
--  patchPhase = ''
--    substituteInPlace text_cmds.xcodeproj/project.pbxproj \
--          --replace 'FC6C98FB149A94EB00DDCC47 /* libcurses.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libcurses.dylib; path = /usr/lib/libcurses.dylib; sourceTree = "<absolute>"; };' 'FC6C98FB149A94EB00DDCC47 /* libncurses.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libncurses.dylib; path = /usr/lib/libncurses.dylib; sourceTree = "<absolute>"; };' \
--      --replace 'FC7A7EB5149875E00086576A /* PBXTargetDependency */,' ""
--  '';
--
+-  buildInputs = [ apple_sdk.frameworks.IOKit ncurses libutil ];
+-  # Workaround build failure on -fno-common toolchains:
+-  #   duplicate symbol '_tsamp' in: main.o top.o
+-  env.NIX_CFLAGS_COMPILE = "-fcommon";
+-  NIX_LDFLAGS = "-lutil";
 -  installPhase = ''
--    for f in Products/Release/*; do
--      if [ -f $f ]; then
--        install -D $f $out/bin/$(basename $f)
--      fi
--    done
+-    install -D Products/Release/libtop.a $out/lib/libtop.a
+-    install -D Products/Release/libtop.h $out/include/libtop.h
+-    install -D Products/Release/top $out/bin/top
 -  '';
--
--  env.NIX_CFLAGS_COMPILE = toString [
--    # hardeningDisable doesn't cut it
--    "-Wno-error=format-security"
--    # Required to build with clang 16
--    "-Wno-error=deprecated-non-prototype"
--  ];
--
 -  meta = {
 -    platforms = lib.platforms.darwin;
 -    maintainers = with lib.maintainers; [ matthewbauer ];
 -  };
 -}
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/text_cmds/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/text_cmds/meson.build.in
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/top/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/top/meson.build.in
 new file mode 100644
-index 000000000000..d9933092fb22
+index 000000000000..59ce121d7650
 --- /dev/null
-+++ b/pkgs/os-specific/darwin/apple-source-releases/text_cmds/meson.build.in
-@@ -0,0 +1,386 @@
++++ b/pkgs/os-specific/darwin/apple-source-releases/top/meson.build.in
+@@ -0,0 +1,80 @@
 +# Build settings based on the upstream Xcode project.
-+# See: https://github.com/apple-oss-distributions/text_cmds/blob/main/text_cmds.xcodeproj/project.pbxproj
++# See: https://github.com/apple-oss-distributions/top/blob/main/top.xcodeproj/project.pbxproj
 +
 +# Project settings
-+project('text_cmds', 'c', version : '@version@')
-+add_global_arguments(
-+    # Many programs use old prototypes
-+    '-Wno-deprecated-non-prototype',
-+    language : 'c',
-+)
++project('top', 'c', version : '@version@')
 +
-+fs = import('fs')
 +
 +# Dependencies
 +cc = meson.get_compiler('c')
 +
-+bzip2 = dependency('bzip2')
-+libbsd = dependency('libbsd-overlay', required : false)
-+libresolv = cc.find_library('resolv')
-+libutil = cc.find_library('util')
-+libxo = dependency('libxo')
-+ncurses = dependency('ncurses')
-+xz = dependency('liblzma')
-+zlib = dependency('zlib')
++libutil = cc.find_library('util', has_headers : 'libutil.h')
++ncurses = [
++    dependency('ncurses'),
++    dependency('form'),
++    dependency('panel'),
++]
++sdk_frameworks = dependency('appleframeworks', modules : ['CoreFoundation', 'IOKit'])
 +
++
++# Libraries
++libtop = static_library(
++    'top',
++    sources : [
++        'libtop.c',
++    ],
++)
++install_headers(
++    'libtop.h',
++)
 +
 +# Binaries
-+executable(
-+    'banner',
++top = executable(
++    'top',
++    dependencies : [libutil, ncurses, sdk_frameworks],
 +    install : true,
-+    sources : [ 'banner/banner.c' ],
-+)
-+install_man('banner/banner.6')
-+
-+executable(
-+    'bintrans',
-+    dependencies : [ libresolv ],
-+    install : true,
++    link_with : libtop,
 +    sources : [
-+        'bintrans/apple_base64.c',
-+        'bintrans/bintrans.c',
-+        'bintrans/qp.c',
-+        'bintrans/uudecode.c',
-+        'bintrans/uuencode.c',
++        'command.c',
++        'cpu.c',
++        'csw.c',
++        'faults.c',
++        'generic.c',
++        'globalstats.c',
++        'layout.c',
++        'log.c',
++        'logging.c',
++        'main.c',
++        'memstats.c',
++        'messages.c',
++        'options.c',
++        'pgrp.c',
++        'pid.c',
++        'ports.c',
++        'power.c',
++        'ppid.c',
++        'preferences.c',
++        'pstate.c',
++        'sig.c',
++        'statistic.c',
++        'syscalls.c',
++        'threads.c',
++        'timestat.c',
++        'top.c',
++        'uid.c',
++        'uinteger.c',
++        'user.c',
++        'userinput.c',
++        'userinput_help.c',
++        'userinput_mode.c',
++        'userinput_order.c',
++        'userinput_secondary_order.c',
++        'userinput_signal.c',
++        'userinput_sleep.c',
++        'userinput_user.c',
++        'workqueue.c',
 +    ],
 +)
 +install_man(
-+    'bintrans/base64.1',
-+    'bintrans/bintrans.1',
-+    'bintrans/uuencode.format.5',
++    'top.1',
 +)
-+install_symlink(
-+    'base64',
-+    install_dir : get_option('bindir'),
-+    pointing_to : 'bintrans',
-+)
-+foreach cmd : [ 'b64decode', 'b64encode', 'uudecode', 'uuencode' ]
-+    install_symlink(
-+        cmd,
-+        install_dir : get_option('bindir'),
-+        pointing_to : 'bintrans',
-+    )
-+    install_symlink(
-+        f'@cmd@.1',
-+        install_dir : get_option('mandir') + '/man1',
-+        pointing_to : 'bintrans.1',
-+    )
-+endforeach
-+
-+executable(
-+    'cat',
-+    install : true,
-+    sources : [ 'cat/cat.c' ],
-+)
-+install_man('cat/cat.1')
-+
-+executable(
-+    'col',
-+    dependencies : [ libbsd ],
-+    install : true,
-+    sources : [ 'col/col.c' ],
-+)
-+install_man('col/col.1')
-+
-+executable(
-+    'colrm',
-+    install : true,
-+    sources : [ 'colrm/colrm.c' ],
-+)
-+install_man('colrm/colrm.1')
-+
-+executable(
-+    'column',
-+    install : true,
-+    sources : [ 'column/column.c' ],
-+)
-+install_man('column/column.1')
-+
-+executable(
-+    'comm',
-+    install : true,
-+    sources : [ 'comm/comm.c' ],
-+)
-+install_man('comm/comm.1')
-+
-+executable(
-+    'csplit',
-+    install : true,
-+    sources : [ 'csplit/csplit.c' ],
-+)
-+install_man('csplit/csplit.1')
-+
-+executable(
-+    'cut',
-+    install : true,
-+    sources : [ 'cut/cut.c' ],
-+)
-+install_man('cut/cut.1')
-+
-+executable(
-+    'ed',
-+    install : true,
-+    sources : [
-+        'ed/buf.c',
-+        'ed/glbl.c',
-+        'ed/io.c',
-+        'ed/main.c',
-+        'ed/re.c',
-+        'ed/sub.c',
-+        'ed/undo.c',
-+    ],
-+)
-+install_man(
-+    'ed/ed.1',
-+    'ed/red.1',
-+)
-+
-+executable(
-+    'ee',
-+    c_args : [ '-Wno-format-security' ],
-+    dependencies : [ ncurses ],
-+    c_args : [
-+        '-DHAS_NCURSES',
-+        '-DHAS_STDARG',
-+        '-DHAS_STDLIB',
-+        '-DHAS_SYS_WAIT',
-+        '-DHAS_UNISTD',
-+        '-DNO_CATGETS',
-+    ],
-+    install : true,
-+    sources : [
-+        'ee/ee.c',
-+        'ee/new_curse.c',
-+    ],
-+)
-+install_man('ee/ee.1')
-+
-+executable(
-+    'expand',
-+    install : true,
-+    sources : [ 'expand/expand.c' ],
-+)
-+install_man('expand/expand.1')
-+
-+executable(
-+    'fmt',
-+    install : true,
-+    sources : [ 'fmt/fmt.c' ],
-+)
-+install_man('fmt/fmt.1')
-+
-+executable(
-+    'fold',
-+    install : true,
-+    sources : [ 'fold/fold.c' ],
-+)
-+install_man('fold/fold.1')
-+
-+executable(
-+    'grep',
-+    dependencies : [ bzip2, xz, zlib ],
-+    install : true,
-+    sources : [
-+        'grep/file.c',
-+        'grep/grep.c',
-+        'grep/queue.c',
-+        'grep/util.c',
-+    ],
-+)
-+install_man('grep/grep.1')
-+
-+install_data(
-+    'grep/zgrep.sh',
-+    install_dir : get_option('bindir'),
-+    install_mode : 'r-xr-xr-x',
-+    rename : 'zgrep',
-+)
-+install_man('grep/zgrep.1')
-+
-+executable(
-+    'head',
-+    install : true,
-+    sources : [ 'head/head.c' ],
-+)
-+install_man('head/head.1')
-+
-+executable(
-+    'join',
-+    install : true,
-+    sources : [ 'join/join.c' ],
-+)
-+install_man('join/join.1')
-+
-+executable(
-+    'lam',
-+    install : true,
-+    sources : [ 'lam/lam.c' ],
-+)
-+install_man('lam/lam.1')
-+
-+executable(
-+    'look',
-+    install : true,
-+    sources : [ 'look/look.c' ],
-+)
-+install_man('look/look.1')
-+
-+executable(
-+    'md5',
-+    install : true,
-+    sources : [
-+        'md5/commoncrypto.c',
-+        'md5/md5.c',
-+    ],
-+)
-+install_man('md5/md5.1')
-+
-+executable(
-+    'nl',
-+    install : true,
-+    sources : [ 'nl/nl.c' ],
-+)
-+install_man('nl/nl.1')
-+
-+executable(
-+    'paste',
-+    install : true,
-+    sources : [ 'paste/paste.c' ],
-+)
-+install_man('paste/paste.1')
-+
-+executable(
-+    'pr',
-+    install : true,
-+    sources : [
-+        'pr/egetopt.c',
-+        'pr/pr.c',
-+    ],
-+)
-+install_man('pr/pr.1')
-+
-+executable(
-+    'rev',
-+    install : true,
-+    sources : [
-+        'rev/rev.c',
-+    ],
-+)
-+install_man('rev/rev.1')
-+
-+executable(
-+    'rs',
-+    install : true,
-+    sources : [ 'rs/rs.c' ],
-+)
-+install_man('rs/rs.1')
-+
-+executable(
-+    'sed',
-+    install : true,
-+    sources : [
-+        'sed/compile.c',
-+        'sed/main.c',
-+        'sed/misc.c',
-+        'sed/process.c',
-+    ],
-+)
-+install_man('sed/sed.1')
-+
-+executable(
-+    'sort',
-+    c_args : [ '-DSORT_VERSION="@version@"' ],
-+    install : true,
-+    sources : [
-+        'sort/bwstring.c',
-+        'sort/coll.c',
-+        'sort/file.c',
-+        'sort/mem.c',
-+        'sort/radixsort.c',
-+        'sort/sort.c',
-+        'sort/vsort.c',
-+    ],
-+)
-+
-+executable(
-+    'split',
-+    dependencies : [ libutil ],
-+    install : true,
-+    sources : [ 'split/split.c' ],
-+)
-+install_man('split/split.1')
-+
-+executable(
-+    'tail',
-+    dependencies : [ libutil ],
-+    install : true,
-+    sources : [
-+        'tail/forward.c',
-+        'tail/misc.c',
-+        'tail/read.c',
-+        'tail/reverse.c',
-+        'tail/tail.c',
-+    ],
-+)
-+install_man('tail/tail.1')
-+
-+executable(
-+    'tr',
-+    install : true,
-+    link_args : [ '-Wl,-undefined,dynamic_lookup' ],
-+    sources : [
-+        'tr/cmap.c',
-+        'tr/cset.c',
-+        'tr/str.c',
-+        'tr/tr.c',
-+        fs.exists('tr/collate-libc.c') ? 'tr/collate-libc.c' : [ ]
-+    ],
-+)
-+install_man('tr/tr.1')
-+
-+executable(
-+    'ul',
-+    dependencies : [ ncurses ],
-+    install : true,
-+    sources : [ 'ul/ul.c' ],
-+)
-+install_man('ul/ul.1')
-+
-+executable(
-+    'unexpand',
-+    install : true,
-+    sources : [ 'unexpand/unexpand.c' ],
-+)
-+
-+executable(
-+    'uniq',
-+    install : true,
-+    sources : [ 'uniq/uniq.c' ],
-+)
-+install_man('uniq/uniq.1')
-+
-+executable(
-+    'unvis',
-+    install : true,
-+    sources : [ 'unvis/unvis.c' ],
-+)
-+install_man('unvis/unvis.1')
-+
-+executable(
-+    'vis',
-+    install : true,
-+    sources : [
-+        'vis/foldit.c',
-+        'vis/vis.c',
-+        fs.exists('vis/vis-libc.c') ? 'vis/vis-libc.c' : [ ],
-+    ],
-+)
-+install_man('vis/vis.1')
-+
-+executable(
-+    'wc',
-+    dependencies : [ libxo ],
-+    install : true,
-+    sources : [ 'wc/wc.c' ],
-+)
-+install_man('wc/wc.1')
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/text_cmds/package.nix b/pkgs/os-specific/darwin/apple-source-releases/text_cmds/package.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/top/package.nix b/pkgs/os-specific/darwin/apple-source-releases/top/package.nix
 new file mode 100644
-index 000000000000..c7bf601df595
+index 000000000000..9267fde52223
 --- /dev/null
-+++ b/pkgs/os-specific/darwin/apple-source-releases/text_cmds/package.nix
-@@ -0,0 +1,89 @@
++++ b/pkgs/os-specific/darwin/apple-source-releases/top/package.nix
+@@ -0,0 +1,37 @@
 +{
-+  lib,
-+  apple-sdk,
 +  apple-sdk_11,
-+  apple-sdk_13,
-+  bzip2,
-+  libbsd,
-+  libresolv,
++  fetchpatch2,
 +  libutil,
-+  libxo,
 +  mkAppleDerivation,
-+  shell_cmds,
 +  ncurses,
 +  pkg-config,
-+  stdenvNoCC,
-+  xz,
-+  zlib,
 +}:
 +
 +let
-+  Libc = apple-sdk.sourceRelease "Libc";
-+  Libc_13 = apple-sdk_13.sourceRelease "Libc";
-+
-+  # The 10.12 SDK doesn’t have the files needed in the same places or possibly at all.
-+  # Just use the 11.0 SDK to make things easier.
-+  CommonCrypto = apple-sdk_11.sourceRelease "CommonCrypto";
-+  libplatform = apple-sdk_11.sourceRelease "libplatform";
 +  xnu = apple-sdk_11.sourceRelease "xnu";
-+
-+  privateHeaders = stdenvNoCC.mkDerivation {
-+    name = "text_cmds-deps-private-headers";
-+
-+    buildCommand = ''
-+      install -D -t "$out/include" \
-+        '${libplatform}/private/_simple.h' \
-+        '${Libc_13}/include/vis.h'
-+      install -D -t "$out/include/os" \
-+        '${Libc}/os/assumes.h' \
-+        '${xnu}/libkern/os/base_private.h'
-+      install -D -t "$out/include/CommonCrypto" \
-+        '${CommonCrypto}/include/Private/CommonDigestSPI.h'
-+
-+      # Prevent an error when using the old availability headers from the 10.12 SDK.
-+      substituteInPlace "$out/include/CommonCrypto/CommonDigestSPI.h" \
-+        --replace-fail 'API_DEPRECATED(CC_DIGEST_DEPRECATION_WARNING, macos(10.4, 10.13), ios(5.0, 11.0))' "" \
-+        --replace-fail 'API_DEPRECATED(CC_DIGEST_DEPRECATION_WARNING, macos(10.4, 10.15), ios(5.0, 13.0))' ""
-+      touch "$out/include/CrashReporterClient.h" # Needed by older SDK `os/assumes.h`
-+    '';
-+  };
 +in
 +mkAppleDerivation {
-+  releaseName = "text_cmds";
++  releaseName = "top";
 +
-+  outputs = [
-+    "out"
-+    "man"
++  xcodeHash = "sha256-TuBdZztwCpNwPP0er+7h6FoPV9AbdZAXpzGcqBAuD5Y=";
++
++  postPatch = ''
++    # Fix duplicate symbol error. `tsamp` is unused in `main.c`.
++    substituteInPlace main.c \
++      --replace-fail 'const libtop_tsamp_t *tsamp;' ""
++
++    # Adding the whole sys folder causes header conflicts, so copy only the private headers that are needed.
++    mkdir sys
++    cp ${xnu}/bsd/sys/{kern_memorystatus.h,reason.h} sys/
++  '';
++
++  buildInputs = [
++    apple-sdk_11
++    libutil
++    ncurses
 +  ];
-+
-+  xcodeHash = "sha256-DzLrQ8CbInXj7PrV9jp3nHfE84A09ZwS729c9WXFV4Y=";
-+
-+  postPatch =
-+    ''
-+      # Fix format security errors
-+      sed -e 's/wprintw(\([^,]*\), \([^)]*\))/wprintw(\1, "%s", \2)/g' -i ee/ee.c
-+    '';
-+
-+  env.NIX_CFLAGS_COMPILE = "-I${privateHeaders}/include";
 +
 +  nativeBuildInputs = [ pkg-config ];
 +
-+  buildInputs = [
-+    bzip2
-+    libresolv
-+    libutil
-+    libxo
-+    ncurses
-+    xz
-+    zlib
-+  ] ++ lib.optionals (lib.versionOlder (lib.getVersion apple-sdk) "11.0") [ libbsd ];
-+
-+  postInstall = ''
-+    # Patch the shebangs to use `sh` from shell_cmds.
-+    HOST_PATH='${lib.getBin shell_cmds}/bin' patchShebangs --host "$out/bin"
-+  '';
-+
-+  meta = {
-+    description = "Text commands for Darwin";
-+  };
++  meta.description = "Display information about processes";
 +}
 diff --git a/pkgs/os-specific/darwin/apple-source-releases/versions.json b/pkgs/os-specific/darwin/apple-source-releases/versions.json
-index 912ca5da4338..82426a816292 100644
+index 82426a816292..c2a837d26b53 100644
 --- a/pkgs/os-specific/darwin/apple-source-releases/versions.json
 +++ b/pkgs/os-specific/darwin/apple-source-releases/versions.json
-@@ -70,5 +70,9 @@
-   "system_cmds": {
-     "hash": "sha256-qFp9nkzsq9uQ7zoyfvO+3gvDlc7kaPvn6luvmO/Io30=",
-     "version": "970.0.4"
+@@ -74,5 +74,9 @@
+   "text_cmds": {
+     "hash": "sha256-KSebU7ZyUsPeqn51nzuGNaNxs9pvmlIQQdkWXIVzDxw=",
+     "version": "99"
 +  },
-+  "text_cmds": {
-+    "hash": "sha256-KSebU7ZyUsPeqn51nzuGNaNxs9pvmlIQQdkWXIVzDxw=",
-+    "version": "99"
++  "top": {
++    "hash": "sha256-jbz64ODogtpNyLpXGSZj1jCBdFPVXcVcBkL1vc7g5qQ=",
++    "version": "108"
    }
  }

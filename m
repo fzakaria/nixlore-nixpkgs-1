@@ -1,77 +1,47 @@
-From: "Petr Kozorezov" <petr.kozorezov@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] couchbase-shell: init at 1.0.0
-Date: Thu, 10 Oct 2024 12:43:52 +0000
-Message-ID: <347727.patch.58d3118e612e@nixpkgs.nixlore.dev>
-In-Reply-To: <347727@nixpkgs.nixlore.dev>
-References: <347727@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [backport release 24.05] vscode: fix darwin build
+Date: Thu, 10 Oct 2024 12:46:08 +0000
+Message-ID: <347728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347727/commits/58d3118e612e65d7a19ad7dd76132b9ed0a20767
-X-GitHub-Login: petrkozorezov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347728
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/couchbase-shell/package.nix | 52 +++++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/co/couchbase-shell/package.nix
+Manual backport of #346727
 
-diff --git a/pkgs/by-name/co/couchbase-shell/package.nix b/pkgs/by-name/co/couchbase-shell/package.nix
-new file mode 100644
-index 000000000000..1b610b641b28
---- /dev/null
-+++ b/pkgs/by-name/co/couchbase-shell/package.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  stdenv,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  openssl,
-+  testers,
-+  nix-update-script,
-+  couchbase-shell,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "couchbase-shell";
-+  version = "1.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "couchbaselabs";
-+    repo = "couchbase-shell";
-+    rev = "v${version}";
-+    hash = "sha256-ksAyi7yMz56de1lA2LYVNdsn02GNrcJVoRLcK1zFppE=";
-+  };
-+
-+  cargoHash = "sha256-efy1M4Q9dBfEq0YYUKn4y1Rz/dPbBYLapcPXJLI9X+Q=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    openssl
-+  ];
-+
-+  # tests need couchbase server
-+  doCheck = false;
-+
-+  passthru = {
-+    tests.version = testers.testVersion {
-+      package = couchbase-shell;
-+    };
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Shell for Couchbase Server and Cloud";
-+    homepage = "https://couchbase.sh/";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ petrkozorezov ];
-+    mainProgram = "cbsh";
-+    platforms = lib.platforms.linux;
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347728
+base-commit: 1365af737ea6d7c1d8d764fc56aaa431e82f6ab1

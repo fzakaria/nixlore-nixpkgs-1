@@ -1,35 +1,35 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] emojipick: refactor
-Date: Thu, 10 Oct 2024 20:16:11 +0000
-Message-ID: <347110.rc1796044843@nixpkgs.nixlore.dev>
-In-Reply-To: <347110.patch.52a49df3369e@nixpkgs.nixlore.dev>
-References: <347110@nixpkgs.nixlore.dev> <347110.patch.52a49df3369e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] niri: refactor & cleanup
+Date: Thu, 10 Oct 2024 20:19:19 +0000
+Message-ID: <347232.rc1796047995@nixpkgs.nixlore.dev>
+In-Reply-To: <347232.rc1792119142@nixpkgs.nixlore.dev>
+References: <347232@nixpkgs.nixlore.dev> <347232.rc1792119142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347110#discussion_r1796044843
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347232#discussion_r1796047995
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/em/emojipick/package.nix b/pkgs/by-name/em/emojipick/package.nix
-> @@ -0,0 +1,79 @@
+> diff --git a/pkgs/by-name/ni/niri/package.nix b/pkgs/by-name/ni/niri/package.nix
+> @@ -38,56 +47,76 @@ rustPlatform.buildRustPackage rec {
 > [...]
-> +  dontBuild = true;
-> +
-> +  strictDeps = true;
-> +
-> +  # notify-send has to be patched in a bash file
-> +  postPatch = ''
-> +    substituteInPlace emojipick \
-> +      --replace "use_rofi=0" "use_rofi=${builtins.toString (lib.boolToInt emojipick-use-rofi)}" \
+> -    install -Dm0644 resources/niri.desktop -t $out/share/wayland-sessions
+> -    install -Dm0644 resources/niri-portals.conf -t $out/share/xdg-desktop-portal
+> -    install -Dm0644 resources/niri{-shutdown.target,.service} -t $out/share/systemd/user
+> -  '';
+> +  env = {
+> +    # Force linking with libEGL and libwayland-client
+> +    # so they can be discovered by `dlopen()`
+> +    RUSTFLAGS = toString (
 
-Looking at the script, it sounds like this should work for all options:
+I don't mind either way. I am just adding more info in support of @getchoo 
+eg https://nix.dev/manual/nix/2.24/language/derivations 
 
-```suggestion
-      --replace "use_rofi=0" "use_rofi=${toString emojipick-use-rofi}" \
+```
+Lists of the previous types are also allowed. They are simply concatenated, separated by spaces.
 ```
 
-This is because `toString` turns `true` to `"1"` and `false` to `""`, which is treated the same as `"0"` by emojipick.
-
-Then there's no need for the new `lib` function
+https://github.com/NixOS/nixpkgs/tree/master/maintainers#definition-and-role-of-the-maintainer
+as existing maintainer, @sodiboo request should be honored, but we can still have a discussion about choices, pros/cons

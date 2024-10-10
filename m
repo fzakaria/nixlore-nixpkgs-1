@@ -1,47 +1,89 @@
-From: "MathiasSven" <MathiasSven@users.noreply.github.com>
+From: "Mathias Sven" <mathiassven2@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] git-sim: init at 0.3.5
-Date: Thu, 10 Oct 2024 02:46:16 +0000
-Message-ID: <347640@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] git-dummy: init at 0.1.2
+Date: Thu, 10 Oct 2024 02:46:17 +0000
+Message-ID: <347640.patch.226f9c8f73ba@nixpkgs.nixlore.dev>
+In-Reply-To: <347640@nixpkgs.nixlore.dev>
+References: <347640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347640/commits/226f9c8f73ba78312519a2070cd0e11b8c47fb59
 X-GitHub-Login: MathiasSven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes: #212680
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/git-dummy/default.nix      | 50 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/git-dummy/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347640
-base-commit: aede1a0f2ef9ee9a649c51aabbdbf5ce35ae877f
+diff --git a/pkgs/development/python-modules/git-dummy/default.nix b/pkgs/development/python-modules/git-dummy/default.nix
+new file mode 100644
+index 000000000000..2fffa2d6e06c
+--- /dev/null
++++ b/pkgs/development/python-modules/git-dummy/default.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  stdenv,
++  buildPythonPackage,
++  fetchFromGitHub,
++  installShellFiles,
++  setuptools,
++  gitpython,
++  typer,
++  pydantic-settings,
++}:
++
++buildPythonPackage rec {
++  pname = "git-dummy";
++  version = "0.1.2";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "initialcommit-com";
++    repo = "git-dummy";
++    rev = "v${version}";
++    hash = "sha256-viybxn2J7SO7NgSvjwlP+tgtm+H6QrACafIy82d9XEk=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    gitpython
++    typer
++    pydantic-settings
++  ];
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  postInstall =
++    # https://github.com/NixOS/nixpkgs/issues/308283
++    lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++      installShellCompletion --cmd git-dummy \
++        --bash <($out/bin/git-dummy --show-completion bash) \
++        --fish <($out/bin/git-dummy --show-completion fish) \
++        --zsh <($out/bin/git-dummy --show-completion zsh)
++    '';
++
++  meta = {
++    homepage = "https://github.com/initialcommit-com/git-dummy";
++    description = "Generate dummy Git repositories populated with the desired number of commits, branches, and structure";
++    license = lib.licenses.gpl2Only;
++    maintainers = with lib.maintainers; [ mathiassven ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c026d04370f7..a34257753850 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5071,6 +5071,8 @@ self: super: with self; {
+ 
+   git-url-parse = callPackage ../development/python-modules/git-url-parse { };
+ 
++  git-dummy = callPackage ../development/python-modules/git-dummy { };
++
+   gitdb = callPackage ../development/python-modules/gitdb { };
+ 
+   githubkit = callPackage ../development/python-modules/githubkit { };

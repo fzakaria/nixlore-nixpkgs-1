@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "matdibu" <matdibu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acme: add TLS ALPN challenge
-Date: Wed, 09 Oct 2024 15:22:38 +0000
-Message-ID: <340136.c2402643971@nixpkgs.nixlore.dev>
-In-Reply-To: <340136@nixpkgs.nixlore.dev>
-References: <340136@nixpkgs.nixlore.dev>
+Subject: Re: Package request: SuperHTML
+Date: Thu, 10 Oct 2024 07:18:25 +0000
+Message-ID: <340482.closed.1728544705@nixpkgs.nixlore.dev>
+In-Reply-To: <340482@nixpkgs.nixlore.dev>
+References: <340482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340136#issuecomment-2402643971
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340482
+X-GitHub-Login: matdibu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4659
+Closed.

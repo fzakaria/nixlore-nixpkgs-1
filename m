@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] unblob: init at 25.1.8
-Date: Thu, 10 Oct 2024 10:41:30 +0000
-Message-ID: <345554.rc1795180228@nixpkgs.nixlore.dev>
+Date: Thu, 10 Oct 2024 10:41:44 +0000
+Message-ID: <345554.rc1795180542@nixpkgs.nixlore.dev>
 In-Reply-To: <345554.patch.0d8676b6a426@nixpkgs.nixlore.dev>
 References: <345554@nixpkgs.nixlore.dev> <345554.patch.0d8676b6a426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345554#discussion_r1795180228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345554#discussion_r1795180542
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/un/unblob/package.nix b/pkgs/by-name/un/unblob/package.nix
 > @@ -0,0 +1,103 @@
 > [...]
-> +    zstd
-> +    lz4
-> +  ];
-> +in
-> +python3.pkgs.buildPythonApplication rec {
-> +  pname = "unblob";
-> +  version = "24.9.30";
 > +  format = "pyproject";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "onekey-sec";
+> +    repo = "unblob";
+> +    rev = version;
+> +    hash = "sha256-r5UGoCOzYO/v7cAkbhOmeX7caspues/k/gokuzh1wsU=";
+> +    forceFetchGit = true;
 
-```suggestion
-  pyproject = true;
-```
+Isn't that forced by lfs?

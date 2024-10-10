@@ -1,47 +1,31 @@
-From: "fnune" <fnune@users.noreply.github.com>
+From: =?utf-8?q?Fausto_N=C3=BA=C3=B1ez_Alberro?= <fausto.nunez@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add fnune as maintainer of tmuxPlugins.extrakto
-Date: Thu, 10 Oct 2024 07:59:37 +0000
-Message-ID: <347687@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add fnune as maintainer of tmuxPlugins.extrakto
+Date: Thu, 10 Oct 2024 07:59:38 +0000
+Message-ID: <347687.patch.beb09958510e@nixpkgs.nixlore.dev>
+In-Reply-To: <347687@nixpkgs.nixlore.dev>
+References: <347687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347687/commits/beb09958510e48c16a4e56fda452467cf27b704a
 X-GitHub-Login: fnune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There have been PRs targeting this plugin that can't be merged because the current maintainer is absent: https://github.com/NixOS/nixpkgs/pull/338786 https://github.com/NixOS/nixpkgs/pull/343088
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/tmux-plugins/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347687
-base-commit: 2c7cf748ece5741e0bf02cb81414693fd359be3f
+diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+index d8da9f10164c..c4fb0fdcf36e 100644
+--- a/pkgs/misc/tmux-plugins/default.nix
++++ b/pkgs/misc/tmux-plugins/default.nix
+@@ -238,7 +238,7 @@ in rec {
+       description = "Fuzzy find your text with fzf instead of selecting it by hand ";
+       license = lib.licenses.mit;
+       platforms = lib.platforms.unix;
+-      maintainers = with lib.maintainers; [ kidd ];
++      maintainers = with lib.maintainers; [ kidd fnune ];
+     };
+   };
+ 

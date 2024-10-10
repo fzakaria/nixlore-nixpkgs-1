@@ -1,15 +1,17 @@
-From: "bmanuel" <bmanuel@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanata: add missing darwin dependencies
-Date: Thu, 10 Oct 2024 13:17:37 +0000
-Message-ID: <334243.c2405072346@nixpkgs.nixlore.dev>
-In-Reply-To: <334243@nixpkgs.nixlore.dev>
-References: <334243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/pr-tracker: init module
+Date: Thu, 10 Oct 2024 16:10:58 +0000
+Message-ID: <334482.c2405528768@nixpkgs.nixlore.dev>
+In-Reply-To: <334482@nixpkgs.nixlore.dev>
+References: <334482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334243#issuecomment-2405072346
-X-GitHub-Login: bmanuel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334482#issuecomment-2405528768
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to build this package by just using `ProductVersion: 14.5` as the output of `sw_vers` since that was the only line actually being used. For a generic stub, we may need something closer to the full output in case other tools are using the rest of the output.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4665

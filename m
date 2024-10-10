@@ -1,49 +1,50 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "Zhong Jianxin" <azuwis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] snet: disable flaky test and other enhancements
-Date: Thu, 10 Oct 2024 03:43:28 +0000
-Message-ID: <347643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] snet: format using nixfmt-rfc-style, remove `with lib` usage
+Date: Thu, 10 Oct 2024 03:43:29 +0000
+Message-ID: <347643.patch.298ab049674b@nixpkgs.nixlore.dev>
+In-Reply-To: <347643@nixpkgs.nixlore.dev>
+References: <347643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347643/commits/298ab049674b4f033aa6242ae849bb97627c6dee
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- format using nixfmt-rfc-style
-- move to pkgs/by-name
-- disable flaky test
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sn/snet/package.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347643
-base-commit: 20e8995972d4e79515d05687e04b2216e1874f49
+diff --git a/pkgs/by-name/sn/snet/package.nix b/pkgs/by-name/sn/snet/package.nix
+index 47f70a21d33b..793c3285bd55 100644
+--- a/pkgs/by-name/sn/snet/package.nix
++++ b/pkgs/by-name/sn/snet/package.nix
+@@ -1,6 +1,10 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
+ 
+-buildGoModule rec {
++buildGoModule {
+   pname = "snet";
+   version = "unstable-2021-11-26";
+ 
+@@ -13,11 +17,11 @@ buildGoModule rec {
+ 
+   vendorHash = "sha256-dubmCLeD8Fwe1msfLN+5WzdbFkfTRnZDU3F49gjWTS4=";
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Transparent proxy works on linux desktop, MacOS, router";
+     homepage = "https://github.com/monsterxx03/snet";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ azuwis ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ azuwis ];
+     mainProgram = "snet";
+   };
+ }

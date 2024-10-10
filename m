@@ -1,75 +1,95 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] {bintools,cc}-wrapper: set up Darwin SDK paths
-Date: Thu, 10 Oct 2024 22:37:33 +0000
-Message-ID: <347814.patch.97d75cb619e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] {bintools,cc}-wrapper: use a fallback SDK when `DEVELOPER_DIR` is not set
+Date: Thu, 10 Oct 2024 22:37:34 +0000
+Message-ID: <347814.patch.51755b0c0088@nixpkgs.nixlore.dev>
 In-Reply-To: <347814@nixpkgs.nixlore.dev>
 References: <347814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347814/commits/97d75cb619e2bd83547ac6a7c899784d97af4401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347814/commits/51755b0c00881bfe1602db0eb689efd2c66bcc20
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some compilers may know to check these paths when `SDKROOT` is set, but
-it’s not assumed they do. `SDKROOT` is instead derived from the
-`DEVELOPER_DIR`, and `NIX_CFLAGS_COMPILE` is set up with the sysroot and
-necessary framework and include search paths.
+It is unusual to invoke a wrapped compiler without setting
+`DEVELOPER_DIR`, but it can happen when a user adds a compiler to their
+installed packages or when a package intentionally invokes the compiler
+without an environment (such as the GHC binary packages).
 ---
- .../add-darwin-ldflags-before.sh               | 10 ++++++++++
- pkgs/build-support/cc-wrapper/add-flags.sh     | 18 +++++++++++++++++-
- 2 files changed, 27 insertions(+), 1 deletion(-)
+ .../bintools-wrapper/add-darwin-ldflags-before.sh             | 2 +-
+ pkgs/build-support/bintools-wrapper/default.nix               | 4 ++++
+ pkgs/build-support/cc-wrapper/add-flags.sh                    | 2 +-
+ pkgs/build-support/cc-wrapper/default.nix                     | 4 ++++
+ 4 files changed, 10 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/build-support/bintools-wrapper/add-darwin-ldflags-before.sh b/pkgs/build-support/bintools-wrapper/add-darwin-ldflags-before.sh
-index 75d9484846a8..afcfce8ea9d5 100644
+index afcfce8ea9d5..79f0546403f7 100644
 --- a/pkgs/build-support/bintools-wrapper/add-darwin-ldflags-before.sh
 +++ b/pkgs/build-support/bintools-wrapper/add-darwin-ldflags-before.sh
-@@ -79,3 +79,13 @@ if [ ! "$havePlatformVersionFlag" ]; then
-         extraBefore+=(-@darwinPlatform@_version_min "${@darwinMinVersionVariable@_@suffixSalt@:-@darwinMinVersion@}")
-     fi
- fi
-+
-+mangleVarSingle DEVELOPER_DIR ${role_suffixes[@]+"${role_suffixes[@]}"}
-+
-+# Allow wrapped bintools to do something useful when no `DEVELOPER_DIR` is set, which can happen when
-+# the compiler is run outside of a stdenv or intentionally in an environment with no environment variables set.
-+DEVELOPER_DIR=${DEVELOPER_DIR_@suffixSalt@}
-+
-+# Darwin looks for frameworks in the SDK located at `DEVELOPER_DIR`.
-+extraBefore+=("-F$DEVELOPER_DIR/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks")
-+extraBefore+=("-L$DEVELOPER_DIR/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib")
+@@ -84,7 +84,7 @@ mangleVarSingle DEVELOPER_DIR ${role_suffixes[@]+"${role_suffixes[@]}"}
+ 
+ # Allow wrapped bintools to do something useful when no `DEVELOPER_DIR` is set, which can happen when
+ # the compiler is run outside of a stdenv or intentionally in an environment with no environment variables set.
+-DEVELOPER_DIR=${DEVELOPER_DIR_@suffixSalt@}
++DEVELOPER_DIR=${DEVELOPER_DIR_@suffixSalt@:-@fallback_sdk@}
+ 
+ # Darwin looks for frameworks in the SDK located at `DEVELOPER_DIR`.
+ extraBefore+=("-F$DEVELOPER_DIR/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks")
+diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
+index b64e97345ab5..4a6457350102 100644
+--- a/pkgs/build-support/bintools-wrapper/default.nix
++++ b/pkgs/build-support/bintools-wrapper/default.nix
+@@ -10,6 +10,7 @@
+ , stdenvNoCC
+ , runtimeShell
+ , bintools ? null, libc ? null, coreutils ? null, gnugrep ? null
++, apple-sdk ? null
+ , netbsd ? null
+ , sharedLibraryLoader ?
+   if libc == null then
+@@ -412,6 +413,9 @@ stdenvNoCC.mkDerivation {
+     inherit dynamicLinker targetPrefix suffixSalt coreutils_bin;
+     inherit bintools_bin libc_bin libc_dev libc_lib;
+     default_hardening_flags_str = builtins.toString defaultHardeningFlags;
++  } // lib.optionalAttrs (apple-sdk != null && stdenvNoCC.targetPlatform.isDarwin) {
++    # Wrapped compilers should do something useful even when no SDK is provided at `DEVELOPER_DIR`.
++    fallback_sdk = apple-sdk.__spliced.buildTarget or apple-sdk;
+   };
+ 
+   meta =
 diff --git a/pkgs/build-support/cc-wrapper/add-flags.sh b/pkgs/build-support/cc-wrapper/add-flags.sh
-index 2c3dc8884023..6683337b77b9 100644
+index 6683337b77b9..cd5396f45f8b 100644
 --- a/pkgs/build-support/cc-wrapper/add-flags.sh
 +++ b/pkgs/build-support/cc-wrapper/add-flags.sh
-@@ -78,12 +78,28 @@ if [ -e @out@/nix-support/cc-cflags-before ]; then
-     NIX_CFLAGS_COMPILE_BEFORE_@suffixSalt@="$(< @out@/nix-support/cc-cflags-before) $NIX_CFLAGS_COMPILE_BEFORE_@suffixSalt@"
- fi
+@@ -90,7 +90,7 @@ if [ "@darwinMinVersion@" ]; then
  
--# Only add darwin min version flag if a default darwin min version is set,
-+# Only add darwin min version flag and set up `DEVELOPER_DIR` if a default darwin min version is set,
- # which is a signal that we're targetting darwin.
- if [ "@darwinMinVersion@" ]; then
-     mangleVarSingle @darwinMinVersionVariable@ ${role_suffixes[@]+"${role_suffixes[@]}"}
+     # Allow wrapped compilers to do something useful when no `DEVELOPER_DIR` is set, which can happen when
+     # the compiler is run outside of a stdenv or intentionally in an environment with no environment variables set.
+-    DEVELOPER_DIR=${DEVELOPER_DIR_@suffixSalt@}
++    DEVELOPER_DIR=${DEVELOPER_DIR_@suffixSalt@:-@fallback_sdk@}
  
-     NIX_CFLAGS_COMPILE_BEFORE_@suffixSalt@="-m@darwinPlatformForCC@-version-min=${@darwinMinVersionVariable@_@suffixSalt@:-@darwinMinVersion@} $NIX_CFLAGS_COMPILE_BEFORE_@suffixSalt@"
-+
-+    # `DEVELOPER_DIR` is used to dynamically locate libSystem (and the SDK frameworks) based on the SDK at that path.
-+    mangleVarSingle DEVELOPER_DIR ${role_suffixes[@]+"${role_suffixes[@]}"}
-+
-+    # Allow wrapped compilers to do something useful when no `DEVELOPER_DIR` is set, which can happen when
-+    # the compiler is run outside of a stdenv or intentionally in an environment with no environment variables set.
-+    DEVELOPER_DIR=${DEVELOPER_DIR_@suffixSalt@}
-+
-+    # xcbuild needs `SDKROOT` to be the name of the SDK, which it sets in its own wrapper,
-+    # but compilers expect it to point to the absolute path.
-+    SDKROOT="$DEVELOPER_DIR/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk"
-+
-+    # Set up various library paths since compilers may not support (or may have disabled) finding them in the sysroot.
-+    NIX_CFLAGS_COMPILE_BEFORE_@suffixSalt@+=" -isysroot $SDKROOT"
-+    NIX_CFLAGS_COMPILE_@suffixSalt@+=" -idirafter $SDKROOT/usr/include"
-+    NIX_CFLAGS_COMPILE_@suffixSalt@+=" -iframework $SDKROOT/System/Library/Frameworks"
- fi
+     # xcbuild needs `SDKROOT` to be the name of the SDK, which it sets in its own wrapper,
+     # but compilers expect it to point to the absolute path.
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index 01f91b408e38..ed55e37cb76a 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -10,6 +10,7 @@
+ , stdenvNoCC
+ , runtimeShell
+ , cc ? null, libc ? null, bintools, coreutils ? null
++, apple-sdk ? null
+ , zlib ? null
+ , nativeTools, noLibc ? false, nativeLibc, nativePrefix ? ""
+ , propagateDoc ? cc != null && cc ? man
+@@ -749,6 +750,9 @@ stdenvNoCC.mkDerivation {
+     inherit libc_bin libc_dev libc_lib;
+     inherit darwinPlatformForCC darwinMinVersion darwinMinVersionVariable;
+     default_hardening_flags_str = builtins.toString defaultHardeningFlags;
++  } // lib.optionalAttrs (apple-sdk != null && stdenvNoCC.targetPlatform.isDarwin) {
++    # Wrapped compilers should do something useful even when no SDK is provided at `DEVELOPER_DIR`.
++    fallback_sdk = apple-sdk.__spliced.buildTarget or apple-sdk;
+   };
  
- # That way forked processes will not extend these environment variables again.
+   meta =

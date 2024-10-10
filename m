@@ -1,52 +1,61 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alpaca: 2.0.6 -> 2.6.0
-Date: Thu, 10 Oct 2024 05:57:28 +0000
-Message-ID: <347673.patch.fba9ad044b02@nixpkgs.nixlore.dev>
-In-Reply-To: <347673@nixpkgs.nixlore.dev>
-References: <347673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mold: 2.34.0 -> 2.34.1
+Date: Thu, 10 Oct 2024 06:08:02 +0000
+Message-ID: <347671.c2404115925@nixpkgs.nixlore.dev>
+In-Reply-To: <347671@nixpkgs.nixlore.dev>
+References: <347671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347673/commits/fba9ad044b021b287d09db7cc163570563eedb31
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347671#issuecomment-2404115925
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/alpaca/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/al/alpaca/package.nix b/pkgs/by-name/al/alpaca/package.nix
-index ab0bb3a83331..88a3dc8fc502 100644
---- a/pkgs/by-name/al/alpaca/package.nix
-+++ b/pkgs/by-name/al/alpaca/package.nix
-@@ -13,18 +13,19 @@
-   gtksourceview5,
-   xdg-utils,
-   ollama,
-+  vte-gtk4,
- }:
- 
- python3Packages.buildPythonApplication rec {
-   pname = "alpaca";
--  version = "2.0.6";
-+  version = "2.6.0";
-   pyproject = false; # Built with meson
- 
-   src = fetchFromGitHub {
-     owner = "Jeffser";
-     repo = "Alpaca";
-     rev = "refs/tags/${version}";
--    hash = "sha256-4c6pisd3o7mycivHd1QZ2N7s8pYzrQXiZMbVvl5ciPA=";
-+    hash = "sha256-XXxfbchQ1l6L8KflqjlGIiyRbG/dI5ok0ExlROavXYg=";
-   };
- 
-   nativeBuildInputs = [
-@@ -40,6 +41,7 @@ python3Packages.buildPythonApplication rec {
-   buildInputs = [
-     libadwaita
-     gtksourceview5
-+    vte-gtk4
-   ];
- 
-   dependencies = with python3Packages; [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 347671`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- hyprlandPlugins.hycov
+
+  :x: 2 packages failed to build:
+
+- hyprlandPlugins.hypr-dynamic-cursors
+- hyprlandPlugins.hyprtrails
+
+  :white_check_mark: 27 packages built:
+
+- grimblast
+- hdrop
+- hyperspeedcube
+- hyprland
+- hyprland.dev
+- hyprland.man
+- hyprlandPlugins.borders-plus-plus
+- hyprlandPlugins.csgo-vulkan-fix
+- hyprlandPlugins.hy3
+- hyprlandPlugins.hyprbars
+- hyprlandPlugins.hyprexpo
+- hyprlandPlugins.hyprfocus
+- hyprlandPlugins.hyprgrass
+- hyprlandPlugins.hyprscroller
+- hyprlandPlugins.hyprspace
+- hyprlandPlugins.hyprsplit
+- hyprlandPlugins.hyprwinwrap
+- hyprshade
+- hyprshade.dist
+- hyprshot
+- mold
+- mold-wrapped
+- nwg-panel
+- nwg-panel.dist
+- universal-android-debloater
+- waybar
+- xdg-desktop-portal-hyprland

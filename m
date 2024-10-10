@@ -1,19 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podlet: init at 0.3.0
-Date: Thu, 10 Oct 2024 17:32:54 +0000
-Message-ID: <347281.c2405682880@nixpkgs.nixlore.dev>
-In-Reply-To: <347281@nixpkgs.nixlore.dev>
-References: <347281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.telescope-git-conflicts-nvim: init at 2024-01-14
+Date: Thu, 10 Oct 2024 18:26:57 +0000
+Message-ID: <347356.r2361111219@nixpkgs.nixlore.dev>
+In-Reply-To: <347356@nixpkgs.nixlore.dev>
+References: <347356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347281#issuecomment-2405682880
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347356#pullrequestreview-2361111219
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 347281` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
 
-  1 package built:
-
-- podlet
+This plugin relies on `telescope-nvim`. Would it be possible to add them as dependencies, similar to [here](https://github.com/NixOS/nixpkgs/blob/bd4f00ac7fa6b641777b5a7fb08911c456b4ed01/pkgs/applications/editors/vim/plugins/overrides.nix#L197-L199)?

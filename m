@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/{bcache,lvm}: enable when using systemd in stage 1 initrd
-Date: Thu, 10 Oct 2024 06:47:23 +0000
-Message-ID: <343760.c2404183052@nixpkgs.nixlore.dev>
-In-Reply-To: <343760@nixpkgs.nixlore.dev>
-References: <343760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 130.0-3 -> 130.0.1-1
+Date: Thu, 10 Oct 2024 08:12:19 +0000
+Message-ID: <343658.closed.1728547939@nixpkgs.nixlore.dev>
+In-Reply-To: <343658@nixpkgs.nixlore.dev>
+References: <343658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343760#issuecomment-2404183052
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343658
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have merged this, `swraid` fix can be figured out later.
+Closed without merging.

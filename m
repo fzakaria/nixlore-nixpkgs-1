@@ -1,17 +1,15 @@
-From: "IncredibleLaser" <IncredibleLaser@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_svt-av1-psy_2.2.1_=E2=86=92_2.2.1-A?=
-Date: Thu, 10 Oct 2024 14:23:15 +0000
-Message-ID: <347481.c2405238017@nixpkgs.nixlore.dev>
-In-Reply-To: <347481@nixpkgs.nixlore.dev>
-References: <347481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.lsp-bridge: 0-unstable-2024-10-04 -> 0-unstable-2024-10-07
+Date: Thu, 10 Oct 2024 16:25:51 +0000
+Message-ID: <347132.merged.1728577551@nixpkgs.nixlore.dev>
+In-Reply-To: <347132@nixpkgs.nixlore.dev>
+References: <347132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347481#issuecomment-2405238017
-X-GitHub-Login: IncredibleLaser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347132
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Of course, less than a day after, a new version is released (2.2.1-B).
-
-Personally, I don't care too much about that update, as the improvements affect me little to none. Just wanted to mention it still.
+Merged into master as 062caf0f2eb81f3943223b06138756ac3226a055.

@@ -1,19 +1,27 @@
-From: "gvolpe" <gvolpe@users.noreply.github.com>
+From: "kototama" <kototama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add cabal chat cli
-Date: Thu, 10 Oct 2024 16:44:20 +0000
-Message-ID: <346496.c2405593819@nixpkgs.nixlore.dev>
-In-Reply-To: <346496@nixpkgs.nixlore.dev>
-References: <346496@nixpkgs.nixlore.dev>
+Date: Thu, 10 Oct 2024 16:46:56 +0000
+Message-ID: <346496.rc1795795564@nixpkgs.nixlore.dev>
+In-Reply-To: <346496.rc1795771417@nixpkgs.nixlore.dev>
+References: <346496@nixpkgs.nixlore.dev> <346496.rc1795771417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346496#issuecomment-2405593819
-X-GitHub-Login: gvolpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346496#discussion_r1795795564
+X-GitHub-Login: kototama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 346496` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/ca/cabal-cli/package.nix b/pkgs/by-name/ca/cabal-cli/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  lib,
+> +  buildNpmPackage,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +buildNpmPackage rec {
+> +  pname = "cabal-cli";
+> +  version = "15.0.2";
 
-  1 package built:
-
-- cabal-cli
+Thanks, I have fixed it

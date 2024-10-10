@@ -1,31 +1,17 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] osu-lazer-bin: fix hash for the second time
-Date: Thu, 10 Oct 2024 19:07:16 +0000
-Message-ID: <347784.patch.c4ade803f1b3@nixpkgs.nixlore.dev>
-In-Reply-To: <347784@nixpkgs.nixlore.dev>
-References: <347784@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: heimdal
+Date: Thu, 10 Oct 2024 19:08:42 +0000
+Message-ID: <347616.c2405847862@nixpkgs.nixlore.dev>
+In-Reply-To: <347616@nixpkgs.nixlore.dev>
+References: <347616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347784/commits/c4ade803f1b34eefc77d5bd7cc2e21e967de7386
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347616#issuecomment-2405847862
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/os/osu-lazer-bin/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+To be fair, I didn't notice the error either after having left ofborg to do its thing for a few days. I feel partially responsible, considering I'm the maintainer and marked a faulty PR as ready without checking it properly first.
 
-diff --git a/pkgs/by-name/os/osu-lazer-bin/package.nix b/pkgs/by-name/os/osu-lazer-bin/package.nix
-index 6425ebe7eb74..3cecd70c66c4 100644
---- a/pkgs/by-name/os/osu-lazer-bin/package.nix
-+++ b/pkgs/by-name/os/osu-lazer-bin/package.nix
-@@ -25,7 +25,7 @@ let
-       };
-       x86_64-linux = fetchurl {
-         url = "https://github.com/ppy/osu/releases/download/${version}/osu.AppImage";
--        hash = "sha256-PAbLw/IVJHe/y7YSyrTK9wJVcN3VIZYhrgDoHzYtjS8=";
-+        hash = "sha256-2H2SPcUm/H/0D9BqBiTFvaCwd0c14/r+oWhyeZdNpoU=";
-       };
-     }
-     .${stdenv.system} or (throw "osu-lazer-bin: ${stdenv.system} is unsupported.");
+Thank you for fixing some parts Sandro. I'll see what I can do about the build failures in the following days. I'm a bit hesitant to revert the commit because of the CVE fix, but I might have to resort to that if the entire package is broken beyond reasonable downstream repair. If so, I'll make sure to mark it as insecure.

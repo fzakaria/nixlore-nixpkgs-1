@@ -1,40 +1,47 @@
-From: "hodlinator" <hodlinator@users.noreply.github.com>
+From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoin: 27.1 -> 28.0
-Date: Thu, 10 Oct 2024 12:57:06 +0000
-Message-ID: <347705.r2360232224@nixpkgs.nixlore.dev>
-In-Reply-To: <347705@nixpkgs.nixlore.dev>
-References: <347705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] appflowy: 0.6.8 -> 0.7.1
+Date: Thu, 10 Oct 2024 12:58:51 +0000
+Message-ID: <347730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347705#pullrequestreview-2360232224
-X-GitHub-Login: hodlinator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347730
+X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Update appflowy to the [latest version](https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.7.1)
 
-ACK 48b4bd8dfa7bdf2a4d8e8a666e42b6ad3dd3ca50
+## Things done
 
-Patch removal appears correct since https://github.com/bitcoin/bitcoin/commit/8acdf66540834b9f9cf28f16d389e8b6a48516d5 was merged in June.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Edited system flake (after checking commit history for added malware compared to NixOS/nixpkgs:master :smiley:  )...
-```
-nixpkgs.url = "github:0xB10C/nixpkgs/2024-10-bitcoin-27-to-28";
-```
-...ran...
-```
-$ nixshell -p bitcoind
-```
-```
-$ which bitcoind
-/nix/store/h8p3c3gdwdgl8xjwyya9xbxpp7s0vj5y-bitcoind-28.0/bin/bitcoind
-```
-```
-$ bitcoind --version
-Bitcoin Core version v28.0.0
-Copyright (C) 2009-2024 The Bitcoin Core developers
-...
-```
+---
 
-Reviewed-by: hodlinator <hodlinator@users.noreply.github.com>
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347730
+base-commit: 7971a4927d5cb5360cf9d9903a9ed6337fa8cc4b

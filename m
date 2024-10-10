@@ -1,45 +1,123 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zegrapher: migrate to by-name
-Date: Thu, 10 Oct 2024 01:37:31 +0000
-Message-ID: <347631@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zegrapher: migrate to by-name
+Date: Thu, 10 Oct 2024 01:37:32 +0000
+Message-ID: <347631.patch.220618e6a940@nixpkgs.nixlore.dev>
+In-Reply-To: <347631@nixpkgs.nixlore.dev>
+References: <347631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347631/commits/220618e6a9403ec60db43346d1c9b8c8f6306020
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../science/math/zegrapher/default.nix        | 37 ------------------
+ pkgs/by-name/ze/zegrapher/package.nix         | 39 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 39 insertions(+), 39 deletions(-)
+ delete mode 100644 pkgs/applications/science/math/zegrapher/default.nix
+ create mode 100644 pkgs/by-name/ze/zegrapher/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347631
-base-commit: cd0356b60f64644dcae43a566e16c6ddbd726166
+diff --git a/pkgs/applications/science/math/zegrapher/default.nix b/pkgs/applications/science/math/zegrapher/default.nix
+deleted file mode 100644
+index ffe337efd7db..000000000000
+--- a/pkgs/applications/science/math/zegrapher/default.nix
++++ /dev/null
+@@ -1,37 +0,0 @@
+-{ lib, stdenv
+-, fetchFromGitHub
+-, qmake
+-, wrapQtAppsHook
+-, boost }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "zegrapher";
+-  version = "3.1.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "AdelKS";
+-    repo = "ZeGrapher";
+-    rev = "v${version}";
+-    sha256 = "sha256-OSQXm0gDI1zM2MBM4iiY43dthJcAZJkprklolsNMEvk=";
+-  };
+-
+-  nativeBuildInputs = [
+-    qmake
+-    wrapQtAppsHook
+-  ];
+-  buildInputs = [
+-    boost
+-  ];
+-
+-  meta = with lib; {
+-    homepage = "https://zegrapher.com/";
+-    description = "Open source math plotter";
+-    mainProgram = "ZeGrapher";
+-    longDescription = ''
+-      An open source, free and easy to use math plotter. It can plot functions,
+-      sequences, parametric equations and data on the plane.
+-    '';
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ AndersonTorres ];
+-  };
+-}
+diff --git a/pkgs/by-name/ze/zegrapher/package.nix b/pkgs/by-name/ze/zegrapher/package.nix
+new file mode 100644
+index 000000000000..88b3f0c8775e
+--- /dev/null
++++ b/pkgs/by-name/ze/zegrapher/package.nix
+@@ -0,0 +1,39 @@
++{ lib, stdenv
++, fetchFromGitHub
++, qt5
++, boost }:
++
++let
++  inherit (qt5) qmake wrapQtAppsHook;
++in
++stdenv.mkDerivation rec {
++  pname = "zegrapher";
++  version = "3.1.1";
++
++  src = fetchFromGitHub {
++    owner = "AdelKS";
++    repo = "ZeGrapher";
++    rev = "v${version}";
++    sha256 = "sha256-OSQXm0gDI1zM2MBM4iiY43dthJcAZJkprklolsNMEvk=";
++  };
++
++  nativeBuildInputs = [
++    qmake
++    wrapQtAppsHook
++  ];
++  buildInputs = [
++    boost
++  ];
++
++  meta = with lib; {
++    homepage = "https://zegrapher.com/";
++    description = "Open source math plotter";
++    mainProgram = "ZeGrapher";
++    longDescription = ''
++      An open source, free and easy to use math plotter. It can plot functions,
++      sequences, parametric equations and data on the plane.
++    '';
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ AndersonTorres ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ac40c890cd23..b8dfaea49976 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -36314,8 +36314,6 @@ with pkgs;
+     fftw = fftwSinglePrec;
+   });
+ 
+-  zegrapher = libsForQt5.callPackage ../applications/science/math/zegrapher { };
+-
+   ### SCIENCE/MEDICINE
+ 
+   dcmtk = callPackage ../applications/science/medicine/dcmtk { };

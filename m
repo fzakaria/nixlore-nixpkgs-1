@@ -1,47 +1,52 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jlbribeiro" <jlbribeiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.156.0 -> 0.156.1
-Date: Thu, 10 Oct 2024 12:24:48 +0000
-Message-ID: <347718.c2404948935@nixpkgs.nixlore.dev>
-In-Reply-To: <347718@nixpkgs.nixlore.dev>
-References: <347718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] feishin: 0.10.1 -> 0.11.1
+Date: Thu, 10 Oct 2024 12:26:59 +0000
+Message-ID: <347725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347718#issuecomment-2404948935
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347725
+X-GitHub-Login: jlbribeiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+**Diff:** https://github.com/jeffvli/feishin/compare/v0.10.1...v0.11.1
+**Changelog:**
+- https://github.com/jeffvli/feishin/releases/tag/v0.11.0
+- https://github.com/jeffvli/feishin/releases/tag/v0.11.1
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Maintainers:** @onny (and @jlbribeiro, me)
 
-Command: `nixpkgs-review pr 347718`
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- zed-editor
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zed-editor
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- zed-editor
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- zed-editor
+GitHub: https://github.com/NixOS/nixpkgs/pull/347725
+base-commit: e7c9fb343e890c6047ff2152c7d04d1567e37f74

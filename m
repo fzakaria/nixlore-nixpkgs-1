@@ -1,102 +1,194 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] darwin: add xcodeProjectCheckHook
-Date: Thu, 10 Oct 2024 22:37:15 +0000
-Message-ID: <347814.patch.121149836ef2@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] darwin.apple-source-releases: add mkAppleDerivation
+Date: Thu, 10 Oct 2024 22:37:16 +0000
+Message-ID: <347814.patch.8f8e240965a7@nixpkgs.nixlore.dev>
 In-Reply-To: <347814@nixpkgs.nixlore.dev>
 References: <347814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347814/commits/121149836ef2c33bb62abd323eb95780ac7d59a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347814/commits/8f8e240965a71cea585b60a7f09281737d6849cf
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This hook is used by source releases that build with Meson to assert
-that the Xcode project has not changed since the previous release. This
-is meant to be a check to force those updating source release packages
-to make sure they have incorporated any changes that were made to the
-Xcode project into the Meson build.
+This is a replacement for the family of `appleDerivation` functions
+currently used. It is patterned after the `mkDerivation` used in the BSD
+package sets. It also provides additional support for using Meson to
+build source releases.
 ---
- .../xcode-project-check-hook/setup-hook.sh    | 55 +++++++++++++++++++
- pkgs/top-level/darwin-packages.nix            |  5 ++
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/os-specific/darwin/xcode-project-check-hook/setup-hook.sh
+ .../darwin/apple-source-releases/default.nix  | 15 +++-
+ .../developer-tools-11.3.1.nix                |  2 +-
+ .../apple-source-releases/macos-11.0.1.nix    |  2 +-
+ .../mkAppleDerivation.nix                     | 89 +++++++++++++++++++
+ .../apple-source-releases/versions.json       |  2 +
+ 5 files changed, 105 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/os-specific/darwin/apple-source-releases/mkAppleDerivation.nix
+ create mode 100644 pkgs/os-specific/darwin/apple-source-releases/versions.json
 
-diff --git a/pkgs/os-specific/darwin/xcode-project-check-hook/setup-hook.sh b/pkgs/os-specific/darwin/xcode-project-check-hook/setup-hook.sh
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/default.nix b/pkgs/os-specific/darwin/apple-source-releases/default.nix
+index 491f2b6675d5..bb85028f1423 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/default.nix
+@@ -228,15 +228,18 @@ in
+ self:
+ 
+ let
+-  macosPackages_11_0_1 = import ./macos-11.0.1.nix { inherit applePackage'; };
+-  developerToolsPackages_11_3_1 = import ./developer-tools-11.3.1.nix { inherit applePackage'; };
++  macosPackages_11_0_1 = import ./macos-11.0.1.nix { inherit applePackage' callPackage; };
++  developerToolsPackages_11_3_1 = import ./developer-tools-11.3.1.nix { inherit applePackage' callPackage; };
+ 
+   applePackage' = namePath: version: sdkName: sha256:
+     let
+       pname = builtins.head (lib.splitString "/" namePath);
+       appleDerivation' = stdenv: appleDerivation'' stdenv pname version sdkName sha256;
+       appleDerivation = appleDerivation' stdenv;
+-      callPackage = self.newScope { inherit appleDerivation' appleDerivation; python3 = pkgs.buildPackages.python3Minimal; };
++      callPackage = self.newScope {
++        inherit appleDerivation' appleDerivation mkAppleDerivation;
++        python3 = pkgs.buildPackages.python3Minimal;
++      };
+     in callPackage (./. + "/${namePath}");
+ 
+   applePackage = namePath: sdkName: sha256: let
+@@ -244,6 +247,12 @@ let
+     version = versions.${sdkName}.${pname};
+   in applePackage' namePath version sdkName sha256;
+ 
++  callPackage = self.newScope { inherit mkAppleDerivation; };
++
++  mkAppleDerivation = pkgs.callPackage ./mkAppleDerivation.nix {
++    inherit (pkgs.darwin) bootstrapStdenv xcodeProjectCheckHook;
++  };
++
+   # Only used for bootstrapping. It’s convenient because it was the last version to come with a real makefile.
+   adv_cmds-boot = applePackage "adv_cmds/boot.nix" "osx-10.5.8" "sha256-/OJLNpATyS31W5nWfJgSVO5itp8j55TRwG57/QLT5Fg=" {};
+ 
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/developer-tools-11.3.1.nix b/pkgs/os-specific/darwin/apple-source-releases/developer-tools-11.3.1.nix
+index 7eeafec34655..88e91ae1250d 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/developer-tools-11.3.1.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/developer-tools-11.3.1.nix
+@@ -1,6 +1,6 @@
+ # Generated using:  ./generate-sdk-packages.sh developer-tools 11.3.1
+ 
+-{ applePackage' }:
++{ applePackage', callPackage }:
+ 
+ {
+ bootstrap_cmds = applePackage' "bootstrap_cmds" "116" "developer-tools-11.3.1" "06nw99ajkd264vdi6n2zv252ppxp3wx3120hqf3jqdh6c1wavy0b" {};
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/macos-11.0.1.nix b/pkgs/os-specific/darwin/apple-source-releases/macos-11.0.1.nix
+index 2de90a023676..4b82b4410fa7 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/macos-11.0.1.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/macos-11.0.1.nix
+@@ -1,6 +1,6 @@
+ # Generated using:  ./generate-sdk-packages.sh macos 11.0.1
+ 
+-{ applePackage' }:
++{ applePackage', callPackage }:
+ 
+ {
+ CommonCrypto = applePackage' "CommonCrypto" "60178.40.2" "macos-11.0.1" "129gsxhhcxqycg0zjrdrz2ay4dv2ih1ckafqh33qrc499z8dam2p" {};
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/mkAppleDerivation.nix b/pkgs/os-specific/darwin/apple-source-releases/mkAppleDerivation.nix
 new file mode 100644
-index 000000000000..a39c50adbeae
+index 000000000000..a200a11799b3
 --- /dev/null
-+++ b/pkgs/os-specific/darwin/xcode-project-check-hook/setup-hook.sh
-@@ -0,0 +1,55 @@
-+# Verify that the Xcode project has not changed unexpectedly. This is only useful for source releases that are
-+# being built with other build systems (e.g., Meson) instead of xcbuild.
++++ b/pkgs/os-specific/darwin/apple-source-releases/mkAppleDerivation.nix
+@@ -0,0 +1,89 @@
++let
++  versions = builtins.fromJSON (builtins.readFile ./versions.json);
++in
 +
-+verifyXcodeProjectHash() {
-+    printHashInstructions() {
-+        echo '1. Set xcodeHash to an empty string: `xcodeHash = "";`'
-+        echo '2. Build the derivation and wait for it to fail with a hash mismatch'
-+        echo '3. Copy the "got: sha256-..." value back into the xcodeHash field'
-+        echo '   You should have: xcodeHash = "sha256-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX=";'
-+    }
++{
++  lib,
++  bootstrapStdenv,
++  fetchFromGitHub,
++  meson,
++  ninja,
++  stdenv,
++  stdenvNoCC,
++  xcodeProjectCheckHook,
++}:
 +
-+    if [ -z "${xcodeHash-}" ]; then
-+        echo "error: xcodeHash missing"
-+        echo
-+        echo "To fix the issue:"
-+        printHashInstructions
-+        exit 1
-+    fi
++let
++  hasBasenamePrefix = prefix: file: lib.hasPrefix prefix (baseNameOf file);
++in
++lib.makeOverridable (
++  attrs:
++  let
++    attrs' = if lib.isFunction attrs then attrs else _: attrs;
++    attrsFixed = lib.fix attrs';
++    stdenv' =
++      if attrsFixed.noCC or false then
++        stdenvNoCC
++      else if attrsFixed.noBootstrap or false then
++        stdenv
++      else
++        bootstrapStdenv;
++  in
++  stdenv'.mkDerivation (
++    lib.extends (
++      self: super:
++      assert super ? releaseName;
++      let
++        inherit (super) releaseName;
++        info = versions.${releaseName};
++        files = lib.filesystem.listFilesRecursive (lib.path.append ./. releaseName);
++        mesonFiles = lib.filter (hasBasenamePrefix "meson") files;
++      in
++      # You have to have at least `meson.build.in` when using xcodeHash to trigger the Meson
++      # build support in `mkAppleDerivation`.
++      assert super ? xcodeHash -> lib.length mesonFiles > 0;
++      {
++        pname = super.pname or releaseName;
++        inherit (info) version;
 +
-+    if [ -z "${xcodeProject-}" ]; then
-+        echo "error: xcodeProject missing"
-+        echo
-+        echo "To fix the issue: Set xcodeProject to the name of the project"
-+        exit 1
-+    fi
++        src = super.src or fetchFromGitHub {
++          owner = "apple-oss-distributions";
++          repo = releaseName;
++          rev = info.rev or "${releaseName}-${info.version}";
++          inherit (info) hash;
++        };
 +
-+    local xcodeHashArr
-+    readarray -t -d - xcodeHashArr < <(printf "$xcodeHash")
++        strictDeps = true;
++        __structuredAttrs = true;
 +
-+    local hashType=${xcodeHashArr[0]}
-+    local expectedHash=${xcodeHashArr[1]}
++        meta = {
++          homepage = "https://opensource.apple.com/releases/";
++          license = lib.licenses.apple-psl20;
++          maintainers = lib.teams.darwin.members;
++          platforms = lib.platforms.darwin;
++        } // super.meta or { };
++      }
++      // lib.optionalAttrs (super ? xcodeHash) {
++        postUnpack =
++          super.postUnpack or ""
++          + lib.concatMapStrings (
++            file:
++            if baseNameOf file == "meson.build.in" then
++              "substitute ${lib.escapeShellArg "${file}"} \"$sourceRoot/meson.build\" --subst-var version\n"
++            else
++              "cp ${lib.escapeShellArg "${file}"} \"$sourceRoot/\"${lib.escapeShellArg (baseNameOf file)}\n"
++          ) mesonFiles;
 +
-+    if [ -z "$hashType" ] || [ -z "$expectedHash" ]; then
-+        echo "error: xcodeHash is in invalid format"
-+        echo
-+        echo "To fix the issue:"
-+        printHashInstructions
-+        exit 1
-+    fi
++        xcodeProject = super.xcodeProject or "${releaseName}.xcodeproj";
 +
-+    local hash
-+    hash=$(openssl "$hashType" -binary "$sourceRoot/$xcodeProject/project.pbxproj" | base64)
++        nativeBuildInputs = super.nativeBuildInputs or [ ] ++ [
++          meson
++          ninja
++          xcodeProjectCheckHook
++        ];
 +
-+    if [ "$hash" != "$expectedHash" ]; then
-+        echo "error: hash mismatch in $xcodeProject/project.pbxproj"
-+        echo "        specified: $xcodeHash"
-+        echo "           got:    $hashType-$hash"
-+        echo
-+        echo 'Upstream Xcode project has changed. Update `meson.build` with any changes, then update `xcodeHash`.'
-+        printHashInstructions
-+        exit 1
-+    fi
++        mesonBuildType = "release";
++      }
++    ) attrs'
++  )
++)
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/versions.json b/pkgs/os-specific/darwin/apple-source-releases/versions.json
+new file mode 100644
+index 000000000000..2c63c0851048
+--- /dev/null
++++ b/pkgs/os-specific/darwin/apple-source-releases/versions.json
+@@ -0,0 +1,2 @@
++{
 +}
-+
-+postUnpackHooks+=(verifyXcodeProjectHash)
-diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
-index 0d3cf4033efa..c47cc3e565e7 100644
---- a/pkgs/top-level/darwin-packages.nix
-+++ b/pkgs/top-level/darwin-packages.nix
-@@ -242,6 +242,11 @@ impure-cmds // appleSourcePackages // chooseLibs // {
-       setupHook = null;
-     });
- 
-+  xcodeProjectCheckHook = pkgs.makeSetupHook {
-+    name = "xcode-project-check-hook";
-+    propagatedBuildInputs = [ pkgs.pkgsBuildHost.openssl ];
-+  } ../os-specific/darwin/xcode-project-check-hook/setup-hook.sh;
-+
-   # Formerly the CF attribute. Use this is you need the open source release.
-   swift-corelibs-foundation = callPackage ../os-specific/darwin/swift-corelibs/corefoundation.nix { };
- 

@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fnune" <fnune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] croc: 10.0.11 -> 10.0.13
-Date: Wed, 09 Oct 2024 15:45:34 +0000
-Message-ID: <338918.r2357546104@nixpkgs.nixlore.dev>
-In-Reply-To: <338918@nixpkgs.nixlore.dev>
-References: <338918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tmuxPlugins.extrakto: unstable-2021-04-04 -> 0-unstable-2024-08-25
+Date: Thu, 10 Oct 2024 07:59:51 +0000
+Message-ID: <338786.c2404363765@nixpkgs.nixlore.dev>
+In-Reply-To: <338786@nixpkgs.nixlore.dev>
+References: <338786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338918#pullrequestreview-2357546104
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338786#issuecomment-2404363765
+X-GitHub-Login: fnune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://github.com/NixOS/nixpkgs/pull/347687
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Trying to get access here

@@ -1,22 +1,17 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "FabianRig" <FabianRig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.reflex: 0.6.1 -> 0.6.2
-Date: Thu, 10 Oct 2024 20:11:43 +0000
-Message-ID: <347564.c2405956107@nixpkgs.nixlore.dev>
-In-Reply-To: <347564@nixpkgs.nixlore.dev>
-References: <347564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] technitium-dns-server: 13.0.1 -> 13.0.2
+Date: Thu, 10 Oct 2024 20:12:07 +0000
+Message-ID: <347721.c2405956629@nixpkgs.nixlore.dev>
+In-Reply-To: <347721@nixpkgs.nixlore.dev>
+References: <347721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347564#issuecomment-2405956107
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347721#issuecomment-2405956629
+X-GitHub-Login: FabianRig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 347564` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I created a new PR which also updates the underlying library: https://github.com/NixOS/nixpkgs/pull/347793
 
-  4 packages built:
-
-- python311Packages.reflex
-- python311Packages.reflex.dist
-- python312Packages.reflex
-- python312Packages.reflex.dist
+If you don't mind, you could check it and approve it.

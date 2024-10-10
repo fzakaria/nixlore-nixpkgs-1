@@ -1,53 +1,34 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gepetto-viewer-corba: 5.8.1 -> 5.8.1
-Date: Thu, 10 Oct 2024 16:15:39 +0000
-Message-ID: <347765.patch.73e2bf788b5a@nixpkgs.nixlore.dev>
-In-Reply-To: <347765@nixpkgs.nixlore.dev>
-References: <347765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.plotly: cleanup, enable checks on darwin
+Date: Thu, 10 Oct 2024 16:17:44 +0000
+Message-ID: <347763.rc1795749578@nixpkgs.nixlore.dev>
+In-Reply-To: <347763.patch.20664a4fb51c@nixpkgs.nixlore.dev>
+References: <347763@nixpkgs.nixlore.dev> <347763.patch.20664a4fb51c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347765/commits/73e2bf788b5a863f45a1ac0b2e5390a58794d4fd
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347763#discussion_r1795749578
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/gepetto/gepetto-viewer-corba/compare/v5.8.1...v5.8.1
----
- pkgs/by-name/ge/gepetto-viewer-corba/package.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+> diff --git a/pkgs/development/python-modules/plotly/default.nix b/pkgs/development/python-modules/plotly/default.nix
+> @@ -75,54 +74,22 @@ buildPythonPackage rec {
+> [...]
+> -    "test_lazy_imports"
+>      # requires vaex and polars, vaex is not packaged
+>      "test_build_df_from_vaex_and_polars"
+>      "test_build_df_with_hover_data_from_vaex_and_polars"
+> +    # lazy loading error, could it be the sandbox PYTHONPATH?
+> +    # AssertionError: assert "plotly" not in sys.modules
+> +    "test_dependencies_not_imported"
+> +    "test_lazy_imports"
 
-diff --git a/pkgs/by-name/ge/gepetto-viewer-corba/package.nix b/pkgs/by-name/ge/gepetto-viewer-corba/package.nix
-index 1760bea79abb..258762c2ad5d 100644
---- a/pkgs/by-name/ge/gepetto-viewer-corba/package.nix
-+++ b/pkgs/by-name/ge/gepetto-viewer-corba/package.nix
-@@ -14,14 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gepetto-viewer-corba";
--  version = "5.8.0";
--  pyproject = false; # CMake
-+  version = "5.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "gepetto";
-     repo = "gepetto-viewer-corba";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-/bpAs4ca/+QjWEGuHhuDT8Ts2Ggg+DZWETZfjho6E0w=";
-+    hash = "sha256-C7xrODoKCcyLPZr0+zZSZ/o5i5EeNsxCPXp2WrP28A4=";
-   };
- 
-   outputs = [
-@@ -29,12 +28,6 @@ stdenv.mkDerivation (finalAttrs: {
-     "doc"
-   ];
- 
--  postPatch = ''
--    substituteInPlace src/CMakeLists.txt \
--      --replace-fail "ARGUMENTS $" "ARGUMENTS -p${python3Packages.omniorbpy}/${python3Packages.python.sitePackages} $" \
--      --replace-fail '$'{CMAKE_SOURCE_DIR}/cmake '$'{JRL_CMAKE_MODULES}
--  '';
--
-   buildInputs = [ libsForQt5.qtbase ];
- 
-   nativeBuildInputs = [
+These fail because the correct libraries aren't available at check time. Put only the `pytestCheckHook` in `nativeCheckInputs` and the rest (save for optional dependencies) into `checkInputs`. That will fix these tests.
+
+From the `stdenv` documentation:
+
+> Dependencies needed only to run tests are similarly classified between native (executed during build) and non-native (executed at runtime):
+> `nativeCheckInputs` for test tools needed on $PATH (such as ctest) and [setup hooks](https://ryantm.github.io/nixpkgs/stdenv/stdenv/#ssec-setup-hooks) (for example [pytestCheckHook](https://ryantm.github.io/nixpkgs/languages-frameworks/python/#python))
+> `checkInputs` for libraries linked into test executables (for example the qcheck OCaml package)
+> These dependencies are only injected when [doCheck](https://ryantm.github.io/nixpkgs/stdenv/stdenv/#var-stdenv-doCheck) is set to true.

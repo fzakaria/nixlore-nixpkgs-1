@@ -1,16 +1,22 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] floorp: 11.19.0 -> 11.19.1
-Date: Thu, 10 Oct 2024 11:24:25 +0000
-Message-ID: <347677.c2404828479@nixpkgs.nixlore.dev>
-In-Reply-To: <347677@nixpkgs.nixlore.dev>
-References: <347677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Rizin/Cutter: Add patch to disable PCRE2 JIT.
+Date: Thu, 10 Oct 2024 11:25:22 +0000
+Message-ID: <347699.rc1795243852@nixpkgs.nixlore.dev>
+In-Reply-To: <347699.patch.b6785a0df67c@nixpkgs.nixlore.dev>
+References: <347699@nixpkgs.nixlore.dev> <347699.patch.b6785a0df67c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347677#issuecomment-2404828479
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347699#discussion_r1795243852
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hand-picked backport for 24.05: https://github.com/NixOS/nixpkgs/pull/347716
-~~Currently building locally.~~ Done, LGTM.
+> diff --git a/pkgs/development/tools/analysis/rizin/default.nix b/pkgs/development/tools/analysis/rizin/default.nix
+> @@ -60,6 +60,7 @@ let rizin = stdenv.mkDerivation rec {
+>      ./librz-wrapper-support.patch
+>  
+>      ./0001-fix-compilation-with-clang.patch
+> +    ./0002-disable-pcre2-jit.patch
+
+Can you link this to an issue, so we know when we can potentially drop this patch?

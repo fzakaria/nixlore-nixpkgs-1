@@ -1,22 +1,73 @@
-From: "heitorPB" <heitorPB@users.noreply.github.com>
+From: "glwbr" <glwbr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: messages about fd8 and fd9 leaking during stage 1
-Date: Thu, 10 Oct 2024 16:30:44 +0000
-Message-ID: <342082.c2405566626@nixpkgs.nixlore.dev>
-In-Reply-To: <342082@nixpkgs.nixlore.dev>
-References: <342082@nixpkgs.nixlore.dev>
+Subject: Re: wpa_supplicant secretsFile changes wrt special characters
+Date: Thu, 10 Oct 2024 17:17:37 +0000
+Message-ID: <342140.c2405655316@nixpkgs.nixlore.dev>
+In-Reply-To: <342140@nixpkgs.nixlore.dev>
+References: <342140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342082#issuecomment-2405566626
-X-GitHub-Login: heitorPB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342140#issuecomment-2405655316
+X-GitHub-Login: glwbr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see these lines in my `dmesg`:
-```
-[    4.552514] stage-1-init: [Thu Oct 10 11:33:33 UTC 2024] starting device mapper and LVM...
-[    4.553348] stage-1-init: [Thu Oct 10 11:33:33 UTC 2024] File descriptor 8 (/dev/console) leaked on lvm invocation. Parent PID 1: /nix/store/p9sh99fbikahz9l08ry64wpgvcz5qmww-extra-utils/bin/ash
-[    4.554097] stage-1-init: [Thu Oct 10 11:33:33 UTC 2024] File descriptor 9 (/dev/console) leaked on lvm invocation. Parent PID 1: /nix/store/p9sh99fbikahz9l08ry64wpgvcz5qmww-extra-utils/bin/ash
+Hi, I'm still experiencing issues, my password also had special characters but even after applying the patch and updating my system, the `wpa_supplicant` is unable to connect using the generated `psk` stored in my secret file. I tested by manually adding the network and using the `psk` directly in `wpa_cli`, and it connects successfully. However, it doesn't work when I try to use the secret file. I'm utilizing `sops-nix`. 
+
+Here’s a snippet from my `secrets.yaml`:
+
+```yaml
+example_entry: example_secret
+wireless: |
+    name_sufix=psk
 ```
 
-I use ZFS and have explicitly disabled lvm from my system with `services.lvm.enable = false;` ([default](https://search.nixos.org/options?channel=unstable&show=services.lvm.enable&from=0&size=50&sort=relevance&type=packages&query=lvm) is `true`) but it seems it is still used? Or the dmesg message is wrong?
+```shell
+$ ls -l
+-r-------- 1 root root 230 out 10 14:02 wireless
+```
+
+Then in my config:
+
+```nix
+# wireless.nix 
+{config, ...}: {
+  sops.secrets.wireless = {
+    sopsFile = ../secrets.yaml;
+    neededForUsers = true;
+  };
+
+  networking.wireless = {
+    enable = true;
+    fallbackToWPA2 = false;
+
+    secretsFile = config.sops.secrets.wireless.path;
+
+    networks = {
+      # ....other networks
+
+      "A_SSID" = {
+        psk = "AnExamplePasswordThatMakesItConnect";
+        # pskRaw = "ext:name_sufix";
+      };
+    };
+
+    # Imperative
+    allowAuxiliaryImperativeNetworks = true;
+    userControlled = {
+      enable = true;
+      group = "network";
+    };
+
+    extraConfig = ''
+      update_config=1
+    '';
+  };
+
+  # Ensure group exists
+  users.groups.network = {};
+  systemd.services.wpa_supplicant.preStart = "touch /etc/wpa_supplicant.conf";
+}
+```
+
+This worked with the old syntax `@name_sufix@` maybe I'm messing up with the new syntax? Can you guide me on this?

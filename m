@@ -1,27 +1,19 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] niri: refactor & cleanup
-Date: Thu, 10 Oct 2024 20:05:04 +0000
-Message-ID: <347232.rc1796032530@nixpkgs.nixlore.dev>
-In-Reply-To: <347232.rc1792119142@nixpkgs.nixlore.dev>
-References: <347232@nixpkgs.nixlore.dev> <347232.rc1792119142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.bleak: 0.22.2 -> 0.22.3, python312Packages.bleak-retry-connector: 3.5.0 -> 3.6.0, python312Packages.bluetooth-adapters: 0.19.4 -> 0.20.0
+Date: Thu, 10 Oct 2024 20:11:09 +0000
+Message-ID: <347331.r2361332020@nixpkgs.nixlore.dev>
+In-Reply-To: <347331@nixpkgs.nixlore.dev>
+References: <347331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347232#discussion_r1796032530
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347331#pullrequestreview-2361332020
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/niri/package.nix b/pkgs/by-name/ni/niri/package.nix
-> @@ -38,56 +47,76 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> -    install -Dm0644 resources/niri.desktop -t $out/share/wayland-sessions
-> -    install -Dm0644 resources/niri-portals.conf -t $out/share/xdg-desktop-portal
-> -    install -Dm0644 resources/niri{-shutdown.target,.service} -t $out/share/systemd/user
-> -  '';
-> +  env = {
-> +    # Force linking with libEGL and libwayland-client
-> +    # so they can be discovered by `dlopen()`
-> +    RUSTFLAGS = toString (
+Approved.
 
-I guess the real question probably is, whether we really want to go into this discussion, or whether we can just add the more explicit `concatStringsSep` and get this PR merged.
+I have successfully built and tested `bleak`, where I have the questionable honor of being maintainer. The other packages - or the hundreds of dependents - were not tested.
+
+Reviewed-by: oxzi <oxzi@users.noreply.github.com>

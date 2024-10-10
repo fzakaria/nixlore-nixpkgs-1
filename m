@@ -1,57 +1,33 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gamemode: use listsAsDuplicateKeys for settings
-Date: Thu, 10 Oct 2024 21:16:45 +0000
-Message-ID: <345121.c2406053386@nixpkgs.nixlore.dev>
-In-Reply-To: <345121@nixpkgs.nixlore.dev>
-References: <345121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib: improve filterAttrs
+Date: Thu, 10 Oct 2024 21:51:55 +0000
+Message-ID: <345547.rc1796138776@nixpkgs.nixlore.dev>
+In-Reply-To: <345547.patch.1de8e072168d@nixpkgs.nixlore.dev>
+References: <345547@nixpkgs.nixlore.dev> <345547.patch.1de8e072168d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345121#issuecomment-2406053386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345547#discussion_r1796138776
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ideally, it would be possible to only enable `listsAsDuplicateKeys` for scripts, but this does not seem to be possible in `pkgs.formats.ini`.
+> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+> @@ -644,8 +644,10 @@ rec {
+> [...]
+>      pred:
+>      set:
+> -    listToAttrs (concatMap (name: let v = set.${name}; in if pred name v then [(nameValuePair name v)] else []) (attrNames set));
+> -
+> +    let
+> +      attrsToRemove = lib.concatMap (name: if pred name set.${name} then [ ] else [ name ]) (attrNames set);
+> +    in
+> +    builtins.removeAttrs set attrsToRemove;
 
-It's a bit unusual, but that can be done using `freeformType`!
-
-```patch
-diff --git a/nixos/modules/programs/gamemode.nix b/nixos/modules/programs/gamemode.nix
-index bd3248c1c5a2..c16bbe35d9d0 100644
---- a/nixos/modules/programs/gamemode.nix
-+++ b/nixos/modules/programs/gamemode.nix
-@@ -2,8 +2,9 @@
- 
- let
-   cfg = config.programs.gamemode;
--  settingsFormat = pkgs.formats.ini { listsAsDuplicateKeys = true; };
--  configFile = settingsFormat.generate "gamemode.ini" cfg.settings;
-+  settingsFormat = pkgs.formats.ini { };
-+  settingsFormatListy = pkgs.formats.ini { listsAsDuplicateKeys = true; };
-+  configFile = settingsFormatListy.generate "gamemode.ini" cfg.settings;
- in
- {
-   options = {
-@@ -15,7 +16,17 @@ in
-       };
- 
-       settings = lib.mkOption {
--        type = settingsFormat.type;
-+        type = lib.types.submodule {
-+          freeformType = settingsFormat.type;
-+          options.custom.start = lib.mkOption {
-+            default = [];
-+            type = with lib.types; coercedTo str lib.singleton (listOf str);
-+          };
-+          options.custom.end = lib.mkOption {
-+            default = [];
-+            type = with lib.types; coercedTo str lib.singleton (listOf str);
-+          };
-+        };
-         default = { };
-         description = ''
-           System-wide configuration for GameMode (/etc/gamemode.ini).
+```suggestion
+    removeAttrs set (concatMap (name: if pred name set.${name} then [ ] else [ name ]) (attrNames set));
 ```
 
-It's a bit odd to be using two versions of `pkgs.formats.ini`, but this seems fine.
+Avoids an additional thunk and some selections :)
+
+You'll need to add `removeAttrs` to the `inherit (builtins)` at the top of this file though.

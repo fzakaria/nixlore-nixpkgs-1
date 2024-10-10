@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "gshpychka" <gshpychka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] ungoogled-chromium: 129.0.6668.89-1 -> 129.0.6668.100-1
-Date: Thu, 10 Oct 2024 14:28:48 +0000
-Message-ID: <347720.merged.1728570528@nixpkgs.nixlore.dev>
-In-Reply-To: <347720@nixpkgs.nixlore.dev>
-References: <347720@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: heimdal
+Date: Thu, 10 Oct 2024 14:29:02 +0000
+Message-ID: <347616.c2405252785@nixpkgs.nixlore.dev>
+In-Reply-To: <347616@nixpkgs.nixlore.dev>
+References: <347616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347720
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347616#issuecomment-2405252785
+X-GitHub-Login: gshpychka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as b77eabd1a282aa08b1759739c0a4b1b19318f088.
+The PR fails to build for me on `aarch64_darwin`: https://github.com/NixOS/nixpkgs/pull/345129#issuecomment-2405251276

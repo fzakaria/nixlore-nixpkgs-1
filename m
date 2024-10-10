@@ -1,51 +1,45 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] argyllcms: use pkg-config for link flags
-Date: Thu, 10 Oct 2024 09:21:55 +0000
-Message-ID: <347700.patch.853eabcf95a9@nixpkgs.nixlore.dev>
-In-Reply-To: <347700@nixpkgs.nixlore.dev>
-References: <347700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgsStatic.gusb: fix build
+Date: Thu, 10 Oct 2024 09:29:03 +0000
+Message-ID: <347701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347700/commits/853eabcf95a9d2b80ace5c993e8c74743a585488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347701
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes building statically, and probably other things.
----
- pkgs/by-name/ar/argyllcms/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/ar/argyllcms/package.nix b/pkgs/by-name/ar/argyllcms/package.nix
-index 6be38192886f..a1c3d3eb4141 100644
---- a/pkgs/by-name/ar/argyllcms/package.nix
-+++ b/pkgs/by-name/ar/argyllcms/package.nix
-@@ -2,6 +2,7 @@
-   stdenv,
-   fetchzip,
-   jam,
-+  pkg-config,
-   unzip,
-   libX11,
-   libXxf86vm,
-@@ -37,6 +38,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [
-     jam
-+    pkg-config
-     unzip
-   ];
- 
-@@ -70,7 +72,10 @@ stdenv.mkDerivation rec {
-       -s HAVE_PNG=true
-       -s HAVE_Z=true
-       -s HAVE_SSL=true
--      -s LINKFLAGS="-ljpeg -ltiff -lpng -lz -lssl"
-+      -s LINKFLAGS="$($PKG_CONFIG --libs libjpeg libtiff-4 libpng zlib libssl)"
-+      -s GUILINKFLAGS="$($PKG_CONFIG --libs x11 xext xxf86vm xinerama xrandr xau xdmcp xscrnsaver)"
-+    )
-+
-     export AR="$AR rusc"
-   '';
- 
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347701
+base-commit: 565db77725e0d5b0b448ecf4998239c3fddd374a

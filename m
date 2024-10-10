@@ -1,47 +1,36 @@
-From: "miampf" <miampf@users.noreply.github.com>
+From: "miampf" <miampf@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] azure-cli-extensions.confcom: init at 1.0.0
-Date: Thu, 10 Oct 2024 13:42:28 +0000
-Message-ID: <347738@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add miampf
+Date: Thu, 10 Oct 2024 13:42:29 +0000
+Message-ID: <347738.patch.5e320bc4e7e0@nixpkgs.nixlore.dev>
+In-Reply-To: <347738@nixpkgs.nixlore.dev>
+References: <347738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347738/commits/5e320bc4e7e0f83575e8ffdc5986a742dae4ed68
 X-GitHub-Login: miampf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the [confcom](https://github.com/Azure/azure-cli-extensions/tree/main/src/confcom) azure CLI extension for generating policies.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347738
-base-commit: 7d0c492dedcd2dd574d935b0813204038a81be74
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5b2f39708c7e..54df38a31a9f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13736,6 +13736,13 @@
+     github = "mi-ael";
+     githubId = 12199265;
+   };
++  miampf = {
++    email = "miampf@proton.me";
++    github = "miampf";
++    githubId = 111570799;
++    name = "Mia Motte Mallon";
++    keys = [ { fingerprint = "7008 92AA 6F32 8CAC 8740  0070 EF03 9364 B5B6 886C"; } ];
++  };
+   miangraham = {
+     github = "miangraham";
+     githubId = 704580;

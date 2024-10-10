@@ -1,22 +1,20 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ruby 3.3 cross
-Date: Thu, 10 Oct 2024 19:35:52 +0000
-Message-ID: <347758.c2405891598@nixpkgs.nixlore.dev>
-In-Reply-To: <347758@nixpkgs.nixlore.dev>
-References: <347758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cvs: adopt and modernize
+Date: Thu, 10 Oct 2024 19:36:25 +0000
+Message-ID: <347762.c2405892488@nixpkgs.nixlore.dev>
+In-Reply-To: <347762@nixpkgs.nixlore.dev>
+References: <347762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347758#issuecomment-2405891598
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347762#issuecomment-2405892488
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The references seem to be in `exts.mk` files in debug-1.9.1 and rbs-3.4.0:
-```
-/nix/store/4ribmkavirhcjrq008acbxh2m6xqknwg-ruby-armv7l-unknown-linux-gnueabihf-3.3.4/lib/ruby/gems/3.3.0/gems/debug-1.9.1/exts.mk:       /nix/store/c77wdd4fb0llq37bpmfr73m7s7r1j068-ruby-3.3.4/bin/ruby --disable=gems -I/build/ruby-3.3.4 -rarmv7l-linux-eabihf-fake  \
-/nix/store/4ribmkavirhcjrq008acbxh2m6xqknwg-ruby-armv7l-unknown-linux-gnueabihf-3.3.4/lib/ruby/gems/3.3.0/gems/rbs-3.4.0/exts.mk:       /nix/store/c77wdd4fb0llq37bpmfr73m7s7r1j068-ruby-3.3.4/bin/ruby --disable=gems -I/build/ruby-3.3.4 -rarmv7l-linux-eabihf-fake  \
-```
-It seems like shipping exts.mk is [not intended](https://bugs.ruby-lang.org/issues/13417). They're also there in the non-crossbuilt package (but of course there don't trigger the validation)
+I don't think it matters so much.
 
-Updating to 3.3.5 doesn't change anything :)
+The current method for customization has some annoying pitfalls; e.g. optional parameters can possibly clash with existing or future packages - https://github.com/NixOS/nixpkgs/pull/342692/files#r1785284171
+
+Besides, I am waiting Atemu's experiments at https://github.com/NixOS/nixpkgs/pull/312432 before trying anything too savage in terms of customization.
+For now the defaults established here are good enough.

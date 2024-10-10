@@ -1,177 +1,51 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.faiss: skip broken distutils branch on aarch64-linux
+Subject: [PATCH 0/1] lua-language-server: disable tests on darwin
 Date: Thu, 10 Oct 2024 16:46:32 +0000
-Message-ID: <347735.c2405598518@nixpkgs.nixlore.dev>
-In-Reply-To: <347735@nixpkgs.nixlore.dev>
-References: <347735@nixpkgs.nixlore.dev>
+Message-ID: <347769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347735#issuecomment-2405598518
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347769
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Fixes https://github.com/NixOS/nixpkgs/issues/347742
+Build times out on hydra during tests but only on x86_64-darwin: https://hydra.nixos.org/build/274693787
 
-Command: `nixpkgs-review pr 347735`
+cc @khaneliman for testing
 
----
-### `x86_64-linux`
+## Things done
 
-  :fast_forward: 3 packages marked as broken and skipped:
-
-- python312Packages.txtai
-- python312Packages.txtai.dist
-- sqlite-vss
-
-  :white_check_mark: 30 packages built:
-
-- faiss
-- faiss.dist
-- faissWithCuda
-- faissWithCuda.dist
-- open-webui
-- open-webui.dist
-- python311Packages.autofaiss
-- python311Packages.autofaiss.dist
-- python311Packages.colbert-ai
-- python311Packages.colbert-ai.dist
-- python311Packages.faiss
-- python311Packages.faiss.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.pytorch-metric-learning
-- python311Packages.pytorch-metric-learning.dist
-- python311Packages.txtai
-- python311Packages.txtai.dist
-- python312Packages.autofaiss
-- python312Packages.autofaiss.dist
-- python312Packages.colbert-ai
-- python312Packages.colbert-ai.dist
-- python312Packages.faiss
-- python312Packages.faiss.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.pytorch-metric-learning
-- python312Packages.pytorch-metric-learning.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux`
 
-  :fast_forward: 5 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- open-webui
-- open-webui.dist
-- python312Packages.txtai
-- python312Packages.txtai.dist
-- sqlite-vss
-
-  :white_check_mark: 28 packages built:
-
-- faiss
-- faiss.dist
-- faissWithCuda
-- faissWithCuda.dist
-- python311Packages.autofaiss
-- python311Packages.autofaiss.dist
-- python311Packages.colbert-ai
-- python311Packages.colbert-ai.dist
-- python311Packages.faiss
-- python311Packages.faiss.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.pytorch-metric-learning
-- python311Packages.pytorch-metric-learning.dist
-- python311Packages.txtai
-- python311Packages.txtai.dist
-- python312Packages.autofaiss
-- python312Packages.autofaiss.dist
-- python312Packages.colbert-ai
-- python312Packages.colbert-ai.dist
-- python312Packages.faiss
-- python312Packages.faiss.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.pytorch-metric-learning
-- python312Packages.pytorch-metric-learning.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-
-  :fast_forward: 5 packages marked as broken and skipped:
-
-- open-webui
-- open-webui.dist
-- python312Packages.txtai
-- python312Packages.txtai.dist
-- sqlite-vss
-
-  :white_check_mark: 20 packages built:
-
-- faiss
-- faiss.dist
-- python311Packages.autofaiss
-- python311Packages.autofaiss.dist
-- python311Packages.colbert-ai
-- python311Packages.colbert-ai.dist
-- python311Packages.faiss
-- python311Packages.faiss.dist
-- python311Packages.pytorch-metric-learning
-- python311Packages.pytorch-metric-learning.dist
-- python311Packages.txtai
-- python311Packages.txtai.dist
-- python312Packages.autofaiss
-- python312Packages.autofaiss.dist
-- python312Packages.colbert-ai
-- python312Packages.colbert-ai.dist
-- python312Packages.faiss
-- python312Packages.faiss.dist
-- python312Packages.pytorch-metric-learning
-- python312Packages.pytorch-metric-learning.dist
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 3 packages marked as broken and skipped:
-
-- python312Packages.txtai
-- python312Packages.txtai.dist
-- sqlite-vss
-
-  :white_check_mark: 28 packages built:
-
-- faiss
-- faiss.dist
-- open-webui
-- open-webui.dist
-- python311Packages.autofaiss
-- python311Packages.autofaiss.dist
-- python311Packages.colbert-ai
-- python311Packages.colbert-ai.dist
-- python311Packages.faiss
-- python311Packages.faiss.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.pytorch-metric-learning
-- python311Packages.pytorch-metric-learning.dist
-- python311Packages.txtai
-- python311Packages.txtai.dist
-- python312Packages.autofaiss
-- python312Packages.autofaiss.dist
-- python312Packages.colbert-ai
-- python312Packages.colbert-ai.dist
-- python312Packages.faiss
-- python312Packages.faiss.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.pytorch-metric-learning
-- python312Packages.pytorch-metric-learning.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/347769
+base-commit: 2cbc1ca97da4ae931b0c98850c2fa42c516da5e9

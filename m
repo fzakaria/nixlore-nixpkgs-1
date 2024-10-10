@@ -1,29 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nesting: init at 0.3.0
-Date: Thu, 10 Oct 2024 11:40:18 +0000
-Message-ID: <338281.rc1795262539@nixpkgs.nixlore.dev>
-In-Reply-To: <338281.patch.321281bb0c94@nixpkgs.nixlore.dev>
-References: <338281@nixpkgs.nixlore.dev> <338281.patch.321281bb0c94@nixpkgs.nixlore.dev>
+Subject: Re: Feature Request: configurable `LLVM_ENABLE_ASSERTIONS` flag
+Date: Thu, 10 Oct 2024 16:25:51 +0000
+Message-ID: <338065.c2405557358@nixpkgs.nixlore.dev>
+In-Reply-To: <338065@nixpkgs.nixlore.dev>
+References: <338065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338281#discussion_r1795262539
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338065#issuecomment-2405557358
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nesting/package.nix b/pkgs/by-name/ne/nesting/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +  versionCheckProgramArg = "version";
-> +
-> +  passthru = {
-> +    updateScript = nix-update-script { };
-> +  };
-> +
-> +  meta = {
-> +    description = "A basic and opinionated daemon that sits in front of virtualization platforms.";
-
-```suggestion
-    description = "Basic and opinionated daemon that sits in front of virtualization platforms";
-```
+Yep, should work.

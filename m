@@ -1,19 +1,17 @@
-From: "TyberiusPrime" <TyberiusPrime@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.shippinglabel: 2.0.0 -> 2.1.0
-Date: Thu, 10 Oct 2024 06:23:16 +0000
-Message-ID: <347551.r2359111344@nixpkgs.nixlore.dev>
-In-Reply-To: <347551@nixpkgs.nixlore.dev>
-References: <347551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fido2-manage: init at 0-unstable-2024-09-24
+Date: Thu, 10 Oct 2024 07:06:27 +0000
+Message-ID: <347516.c2404224086@nixpkgs.nixlore.dev>
+In-Reply-To: <347516@nixpkgs.nixlore.dev>
+References: <347516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347551#pullrequestreview-2359111344
-X-GitHub-Login: TyberiusPrime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347516#issuecomment-2404224086
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-LGTM.
-
-Reviewed-by: TyberiusPrime <TyberiusPrime@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4662

@@ -1,47 +1,175 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] darwin.adv_cmds: add locale data
-Date: Thu, 10 Oct 2024 03:23:24 +0000
-Message-ID: <347642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] darwin.adv_cmds: add locale data
+Date: Thu, 10 Oct 2024 03:23:25 +0000
+Message-ID: <347642.patch.92565df8dffa@nixpkgs.nixlore.dev>
+In-Reply-To: <347642@nixpkgs.nixlore.dev>
+References: <347642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347642/commits/92565df8dffae3307beae691e9e4fa5699be9fd2
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a follow up to https://github.com/NixOS/nixpkgs/pull/346043 to add the missing locale data. It’s not exactly the same as the data used on macOS, but it’s close. This is being done separately in case the PR is rejected.
+The locale data used on macOS has not been included in a source release
+since adv_cmds-118. Unfortunately, that data cannot be parsed by the
+commands in the current version of adv_cmds, and the data produced by
+that version is not compatible with the current libc in macOS.
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Since there is not a source of the actual data, this commit adds a
+source using the locale data from FreeBSD. It’s close but not identical
+to the data used on macOS.
 ---
+ .../adv_cmds/package.nix                      | 100 ++++++++++++++++--
+ 1 file changed, 93 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347642
-base-commit: 4112f1a680a09282bc299c471b77602634d3af46
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/package.nix b/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/package.nix
+index 9be410c0d47f..630edeefae36 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/package.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/package.nix
+@@ -3,6 +3,9 @@
+   apple-sdk,
+   apple-sdk_11,
+   bison,
++  bmake,
++  buildPackages,
++  fetchFromGitHub,
+   flex,
+   libxo,
+   mkAppleDerivation,
+@@ -29,6 +32,16 @@ let
+         '${xnu}/bsd/sys/proc.h'
+     '';
+   };
++
++  # This data is not exactly what macOS has, but it’s close. The actual source does not appear to be part of the
++  # source releases anymore. There is some older data, but it is not compatible with the current version of adv_cmds.
++  localeSrc = fetchFromGitHub {
++    owner = "freebsd";
++    repo = "freebsd-src";
++    rev = "release/14.1.0";
++    hash = "sha256-k4Bs5zR17wHPYrL04aUyPswYGdCWVcRYZOTCDp2VTfk=";
++  };
++
+ in
+ mkAppleDerivation {
+   releaseName = "adv_cmds";
+@@ -63,10 +76,52 @@ mkAppleDerivation {
+       substituteInPlace genwrap/$file \
+         --replace-fail '/usr/local' "$out"
+     done
++
++    # Set up the locale data
++    unpackFile '${localeSrc}'
++    LOCALE_TOPLEVEL=$PWD/source
++    chmod -R u+w "$LOCALE_TOPLEVEL/share"
++
++    # Remove these from `SUBDIRS` with sed because they’re always built otherwise
++    sed -i -e '/keys\|misc\|skel\|tabset\|termcap/d' "$LOCALE_TOPLEVEL/share/Makefile"
++
++    # Don’t set installed locale data ownership to root:wheel (let the builder take care of that).
++    substituteInPlace "$LOCALE_TOPLEVEL/share/mk/bsd.dirs.mk" \
++      --replace-fail '-g ''${''${dir}_GRP}' "" \
++      --replace-fail '-o ''${''${dir}_OWN}' ""
++
++    substituteInPlace "$LOCALE_TOPLEVEL/share/mk/bsd.files.mk" \
++      --replace-fail '-g ''${''${group}GRP_''${file}}' "" \
++      --replace-fail '-o ''${''${group}OWN_''${file}}' ""
++  '';
++
++  dontUpdateAutotoolsGnuConfigScripts = true;
++
++  preConfigure = ''
++    makeFlags+=(-m "$LOCALE_TOPLEVEL/share/mk")
+   '';
+ 
+   env.NIX_CFLAGS_COMPILE = "-I${privateHeaders}/include";
+ 
++  makeFlags = [
++    "-DWITH_LOCALES"
++    "-DWITHOUT_BSNMP"
++    "-DWITHOUT_CDDL"
++    "-DWITHOUT_DICT"
++    "-DWITHOUT_EXAMPLES"
++    "-DWITHOUT_ICONV"
++    "-DWITHOUT_MAKE"
++    "-DWITHOUT_MAN"
++    "-DWITHOUT_SENDMAIL"
++    "-DWITHOUT_SHAREDOCS"
++    "-DWITHOUT_SYSCONS"
++    "-DWITHOUT_TESTS"
++    "-DWITHOUT_VT"
++    "-DWITHOUT_ZONEINFO"
++    "-C"
++    "share"
++  ];
++
+   buildInputs = [
+     # Use the 11.3 SDK because CMake depends on adv_cmds.ps, so it can’t simply be omitted when using an older SDK.
+     apple-sdk_11
+@@ -76,26 +131,57 @@ mkAppleDerivation {
+ 
+   nativeBuildInputs = [
+     bison
++    bmake
+     flex
+     pkg-config
+   ];
+ 
++  enableParallelBuilding = true;
++
+   mesonFlags = [
+     # Even though adv_cmds is built with a newer SDK, the default SDK is still the deployment target.
+     # Don’t built packages that use newer APIs unnecessarily.
+     (lib.mesonOption "sdk_version" (lib.getVersion apple-sdk))
+   ];
+ 
+-  postBuild = ''
+-    # Build the locales TODO
+-  '';
+-  # timedef - grep -v -E '^(#$$|#[ ])' < ${.IMPSRC} > ${.TARGET}
++  buildPhase =
++    ''
++      ninjaBuildPhase
++    ''
++    +
++      # Cross-compilation requires using adv_cmds from the buildPlatform.
++      (
++        if stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform then
++          ''
++            export PATH=$PWD:$PATH
++          ''
++        else
++          ''
++            export PATH=$PWD:${lib.getBin buildPackages.darwin.adv_cmds}/bin
++          ''
++      )
++    + ''
++      pushd "$LOCALE_TOPLEVEL"
++      bmakeBuildPhase
++      popd
++    '';
++
++  enableParallelInstalling = true;
++
++  installFlags = [
++    "SHAREDIR=${placeholder "locale"}/share"
++    "INSTALL_SYMLINK=ln -s"
++    "SYMLINK="
++  ];
++
++  installPhase = ''
++    ninjaInstallPhase
+ 
+-  postInstall = ''
+-    moveToOutput share/locale "$locale"
+     moveToOutput bin/ps "$ps"
+     ln -s "$ps/bin/ps" "$out/bin/ps"
+-    mkdir -p "$locale/share/locale"
++
++    cd "$LOCALE_TOPLEVEL"
++    bmakeInstallPhase
+   '';
+ 
+   meta = {

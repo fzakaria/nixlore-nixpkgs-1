@@ -1,32 +1,27 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gepetto-viewer: 5.1.0 -> 5.2.0, gepetto-viewer-corba: 5.8.0 -> 5.8.1
-Date: Thu, 10 Oct 2024 16:28:13 +0000
-Message-ID: <347765.c2405561765@nixpkgs.nixlore.dev>
-In-Reply-To: <347765@nixpkgs.nixlore.dev>
-References: <347765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.txtai: 7.3.0 -> 7.4.0 plus fixes
+Date: Thu, 10 Oct 2024 16:29:33 +0000
+Message-ID: <347622.rc1795765932@nixpkgs.nixlore.dev>
+In-Reply-To: <347622.rc1794684822@nixpkgs.nixlore.dev>
+References: <347622@nixpkgs.nixlore.dev> <347622.rc1794684822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347765#issuecomment-2405561765
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347622#discussion_r1795765932
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 347765` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/txtai/default.nix b/pkgs/development/python-modules/txtai/default.nix
+> @@ -176,23 +190,49 @@ buildPythonPackage {
+> [...]
+> +    "--deselect=test/python/testapi/testembeddings.py"
+> +    "--deselect=test/python/testapi/testpipelines.py"
+> +    "--deselect=test/python/testapi/testworkflow.py"
+> +    "--deselect=test/python/testdatabase/testclient.py"
+> +    "--deselect=test/python/testdatabase/testduckdb.py"
+> +    "--deselect=test/python/testdatabase/testencoder.py"
+> +    "--deselect=test/python/testworkflow.py"
+> +  ];
 
-  14 packages built:
-
-- gepetto-viewer (python312Packages.gepetto-viewer)
-- gepetto-viewer-corba (python312Packages.gepetto-viewer-corba)
-- gepetto-viewer-corba.doc (python312Packages.gepetto-viewer-corba.doc)
-- gepetto-viewer.bin (python312Packages.gepetto-viewer.bin)
-- gepetto-viewer.dev (python312Packages.gepetto-viewer.dev)
-- gepetto-viewer.doc (python312Packages.gepetto-viewer.doc)
-- python311Packages.gepetto-gui
-- python311Packages.gepetto-viewer
-- python311Packages.gepetto-viewer-corba
-- python311Packages.gepetto-viewer-corba.doc
-- python311Packages.gepetto-viewer.bin
-- python311Packages.gepetto-viewer.dev
-- python311Packages.gepetto-viewer.doc
-- python312Packages.gepetto-gui
+Sadly, no. The failures happen when initializing the classes holding the tests (no way to list those in disabledTests).  Also, `disabledTestPaths` didn't work. I put them here after two hours of trying with disabledTestPaths.

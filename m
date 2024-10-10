@@ -1,15 +1,15 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Orca slicer not working
-Date: Thu, 10 Oct 2024 16:05:50 +0000
-Message-ID: <345590.c2405518523@nixpkgs.nixlore.dev>
-In-Reply-To: <345590@nixpkgs.nixlore.dev>
-References: <345590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] darwin: change the SDK pattern, update the SDKs, and update source releases
+Date: Thu, 10 Oct 2024 23:58:10 +0000
+Message-ID: <346043.merged.1728604690@nixpkgs.nixlore.dev>
+In-Reply-To: <346043@nixpkgs.nixlore.dev>
+References: <346043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345590#issuecomment-2405518523
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please try removing (or backing up somewhere else) the config under `~/.config/OrcaSlicer`. For me it fixed the issue
+Merged into staging as 66d78e097f0350c16987fa7280ca1067aac4c38b.

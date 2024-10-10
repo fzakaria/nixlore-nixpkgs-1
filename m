@@ -1,40 +1,42 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] atf: build with the bootstrap stdenv on Darwin
-Date: Thu, 10 Oct 2024 22:37:36 +0000
-Message-ID: <347814.patch.a556a81f121a@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] cmake: undo `/var/empty` workaround for Darwin SDK paths
+Date: Thu, 10 Oct 2024 22:37:37 +0000
+Message-ID: <347814.patch.54d591b2b4a7@nixpkgs.nixlore.dev>
 In-Reply-To: <347814@nixpkgs.nixlore.dev>
 References: <347814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347814/commits/a556a81f121a852a423159422ca619bc82d31e52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347814/commits/54d591b2b4a7b29479e04ffde0f1338d208a4171
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+With this workaround enabled, CMake looks for SDK headers and libraries
+in `${SDKROOT}/var/empty`, which ensures it will not find them.
+Disabling the workaround in just this case allows CMake’s SDK support to
+work with the SDKs in nixpkgs while still not including other, impure
+paths in its search paths.
 ---
- pkgs/top-level/all-packages.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/by-name/cm/cmake/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 01461c7dcbab..936f30814985 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23761,6 +23761,17 @@ with pkgs;
-       };
-     } ../os-specific/darwin/darwin-min-version-hook/setup-hook.sh;
+diff --git a/pkgs/by-name/cm/cmake/package.nix b/pkgs/by-name/cm/cmake/package.nix
+index 985b07cfb8a6..4ccac7799541 100644
+--- a/pkgs/by-name/cm/cmake/package.nix
++++ b/pkgs/by-name/cm/cmake/package.nix
+@@ -181,6 +181,14 @@ stdenv.mkDerivation (finalAttrs: {
+     sed -i 's|bin/cmake|${buildPackages.cmakeMinimal}/bin/cmake|g' Makefile
+   '';
  
-+  ### DEVELOPMENT / TESTING TOOLS
++  # Undo some of `fixCmakeFiles` for Darwin to make sure that checks for libraries in the SDK find them
++  # (e.g., `find_library(MATH_LIBRARY m)` should find `$SDKROOT/usr/lib/libm.tbd`).
++  postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    substituteInPlace "$out/share/cmake-${lib.versions.majorMinor finalAttrs.version}/Modules/Platform/Darwin.cmake" \
++       --replace-fail '/var/empty/include' '/usr/include' \
++       --replace-fail '/var/empty/lib' '/usr/lib'
++  '';
 +
-+  atf = callPackage ../by-name/at/atf/package.nix {
-+    stdenv =
-+      # atf is a dependency of libiconv. Avoid an infinite recursion with `pkgsStatic` by using a bootstrap stdenv.
-+      if stdenv.hostPlatform.isDarwin then
-+        darwin.bootstrapStdenv
-+      else
-+        stdenv;
-+  };
-+
-   ### DEVELOPMENT / LIBRARIES / AGDA
+   dontUseCmakeConfigure = true;
+   enableParallelBuilding = true;
  
-   agdaPackages = callPackage ./agda-packages.nix {

@@ -1,39 +1,36 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python312Packages.pyside6: 6.7.2 -> 6.8(.0?)
-Date: Thu, 10 Oct 2024 15:24:09 +0000
-Message-ID: <347756.patch.3a1f2c1bb7e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] kirigami-addons: 1.4.0 -> 1.5.0
+Date: Thu, 10 Oct 2024 15:24:10 +0000
+Message-ID: <347756.patch.bc8f19c3ae49@nixpkgs.nixlore.dev>
 In-Reply-To: <347756@nixpkgs.nixlore.dev>
 References: <347756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347756/commits/3a1f2c1bb7e00543c5c185f37515ecfd3dd508ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347756/commits/bc8f19c3ae49807f5880a9e7c422b7922cf0994c
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/shiboken6/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/kde/misc/kirigami-addons/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/shiboken6/default.nix b/pkgs/development/python-modules/shiboken6/default.nix
-index 2c491e193d80..f49739d57c37 100644
---- a/pkgs/development/python-modules/shiboken6/default.nix
-+++ b/pkgs/development/python-modules/shiboken6/default.nix
-@@ -13,12 +13,13 @@ let
- in
- stdenv'.mkDerivation (finalAttrs: {
-   pname = "shiboken6";
--  version = "6.7.2";
-+  version = "6.8";
+diff --git a/pkgs/kde/misc/kirigami-addons/default.nix b/pkgs/kde/misc/kirigami-addons/default.nix
+index d23cc7175baf..4d5bc9363264 100644
+--- a/pkgs/kde/misc/kirigami-addons/default.nix
++++ b/pkgs/kde/misc/kirigami-addons/default.nix
+@@ -7,11 +7,11 @@
+ }:
+ mkKdeDerivation rec {
+   pname = "kirigami-addons";
+-  version = "1.4.0";
++  version = "1.5.0";
  
    src = fetchurl {
-     # https://download.qt.io/official_releases/QtForPython/shiboken6/
--    url = "mirror://qt/official_releases/QtForPython/shiboken6/PySide6-${finalAttrs.version}-src/pyside-setup-everywhere-src-${finalAttrs.version}.tar.xz";
--    hash = "sha256-OisNDW54yapd3H8GyktvEaP+FFYLrrFI7qU7XZjjaMc=";
-+    # FIXME: inconsistent version numbers in directory name and tarball?
-+    url = "mirror://qt/official_releases/QtForPython/shiboken6/PySide6-${finalAttrs.version}.0-src/pyside-setup-everywhere-src-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-XAWtOufnJ51tudyUpG6woF/Qk1NzCfdDnDhnG9clUZA=";
+     url = "mirror://kde/stable/kirigami-addons/kirigami-addons-${version}.tar.xz";
+-    hash = "sha256-VuPOtSBVtWAzIOoIsn02c9MqORqNWGRtmYIn2LUfCpM=";
++    hash = "sha256-+d/RkQIrYz6jNI+Ecw1xWKFZ3+SWaNugqem9Z4rETlQ=";
    };
  
-   sourceRoot = "pyside-setup-everywhere-src-${finalAttrs.version}/sources/shiboken6";
+   extraBuildInputs = [ qtdeclarative ];

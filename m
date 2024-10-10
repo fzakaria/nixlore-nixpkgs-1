@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.opentelemetry-instrumentation-celery: init at 0.47b0
-Date: Thu, 10 Oct 2024 12:22:59 +0000
-Message-ID: <347444.merged.1728562979@nixpkgs.nixlore.dev>
-In-Reply-To: <347444@nixpkgs.nixlore.dev>
-References: <347444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] julia_111{,-bin}: init at 1.11.0
+Date: Thu, 10 Oct 2024 12:34:54 +0000
+Message-ID: <347361.c2404969469@nixpkgs.nixlore.dev>
+In-Reply-To: <347361@nixpkgs.nixlore.dev>
+References: <347361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347444
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347361#issuecomment-2404969469
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4565c4988d45aabdd1d61846430f556d90250b64.
+> Thanks for doing this! I think some of these commits should be consolidated? If this isn't ready to go yet, just let me know when you'd like a review.
+
+It's ready for review, we can squash the commits afterwards.

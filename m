@@ -1,15 +1,15 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] julia_111{,-bin}: init at 1.11.0
-Date: Thu, 10 Oct 2024 03:46:03 +0000
-Message-ID: <347361.c2403879695@nixpkgs.nixlore.dev>
-In-Reply-To: <347361@nixpkgs.nixlore.dev>
-References: <347361@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: buf
+Date: Thu, 10 Oct 2024 03:49:15 +0000
+Message-ID: <347479.c2403882787@nixpkgs.nixlore.dev>
+In-Reply-To: <347479@nixpkgs.nixlore.dev>
+References: <347479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347361#issuecomment-2403879695
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347479#issuecomment-2403882787
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for doing this! I think some of these commits should be consolidated? If this isn't ready to go yet, just let me know when you'd like a review.
+Fixed in #347220

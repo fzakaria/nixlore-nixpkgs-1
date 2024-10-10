@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rawkode" <rawkode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fido2-manage: init at 0-unstable-2024-09-24
-Date: Thu, 10 Oct 2024 07:06:27 +0000
-Message-ID: <347516.c2404224086@nixpkgs.nixlore.dev>
-In-Reply-To: <347516@nixpkgs.nixlore.dev>
-References: <347516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deno: 1.46.3 -> 2.0.0, deno_1: init at 1.46.3
+Date: Thu, 10 Oct 2024 08:58:52 +0000
+Message-ID: <347484.c2404511050@nixpkgs.nixlore.dev>
+In-Reply-To: <347484@nixpkgs.nixlore.dev>
+References: <347484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347516#issuecomment-2404224086
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347484#issuecomment-2404511050
+X-GitHub-Login: rawkode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4662
+hey @06kellyjac ! Looks like you need to run nixfmt 👍🏻

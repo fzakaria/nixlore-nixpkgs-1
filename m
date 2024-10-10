@@ -1,32 +1,32 @@
-From: =?utf-8?q?Yann_B=C3=BCchau?= <nobodyinperson@posteo.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teamviewer: Update download url
-Date: Thu, 10 Oct 2024 14:13:33 +0000
-Message-ID: <347744.patch.1e77c1c6b03a@nixpkgs.nixlore.dev>
-In-Reply-To: <347744@nixpkgs.nixlore.dev>
-References: <347744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-sim: init at 0.3.5
+Date: Thu, 10 Oct 2024 14:13:35 +0000
+Message-ID: <347640.rc1795525606@nixpkgs.nixlore.dev>
+In-Reply-To: <347640.patch.226f9c8f73ba@nixpkgs.nixlore.dev>
+References: <347640@nixpkgs.nixlore.dev> <347640.patch.226f9c8f73ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347744/commits/1e77c1c6b03a1cb00c983eaab93457d74875183a
-X-GitHub-Login: nobodyinperson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347640#discussion_r1795525606
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems the Teamviewer company has changed their download links.
----
- pkgs/applications/networking/remote/teamviewer/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/git-dummy/default.nix b/pkgs/development/python-modules/git-dummy/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  typer,
+> +  pydantic-settings,
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "git-dummy";
+> +  version = "0.1.2";
+> +  format = "setuptools";
 
-diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
-index edebb6859193..c88f380961de 100644
---- a/pkgs/applications/networking/remote/teamviewer/default.nix
-+++ b/pkgs/applications/networking/remote/teamviewer/default.nix
-@@ -30,7 +30,7 @@ mkDerivation rec {
- 
-   src =
-     let
--       base_url = "https://dl.tvcdn.de/download/linux/version_${lib.versions.major version}x";
-+       base_url = "https://dl.teamviewer.com/download/linux/version_${lib.versions.major version}x";
-     in
-       {
-        x86_64-linux = fetchurl {
+```suggestion
+  pyproject = true;
+```
+please use the new style described in language-frameworks/python.
+
+You probably need to add setuptools to build-system

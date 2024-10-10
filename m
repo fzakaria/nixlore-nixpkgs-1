@@ -1,26 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] icu76: init at 76.1rc
-Date: Thu, 10 Oct 2024 03:31:10 +0000
-Message-ID: <345784.rc1794565154@nixpkgs.nixlore.dev>
-In-Reply-To: <345784.rc1788639045@nixpkgs.nixlore.dev>
-References: <345784@nixpkgs.nixlore.dev> <345784.rc1788639045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kcl: 0.9.8 -> 0.10.0
+Date: Thu, 10 Oct 2024 08:27:58 +0000
+Message-ID: <345613.merged.1728548878@nixpkgs.nixlore.dev>
+In-Reply-To: <345613@nixpkgs.nixlore.dev>
+References: <345613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345784#discussion_r1794565154
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345613
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/icu/make-icu.nix b/pkgs/development/libraries/icu/make-icu.nix
-> @@ -8,9 +8,13 @@ let
->  
->    pname = "icu4c";
->  
-> +  release = if lib.hasSuffix "rc" version
-> +            then "${lib.replaceStrings [ "1" ] [ "" ] (lib.replaceStrings [ "." ] [ "-" ] version)}"
-> +            else "${lib.replaceStrings [ "." ] [ "-" ] version}";
-
-Correct, @7c6f434c, given that icu is such a "low-level" package and updating the default icu pckage is likely going to cause a mass-rebuild I wanted to get a head start on the upcoming version.
-
-I'll have a look at previous rc releases to see whether the diverge in the same manner from the official releases.
+Merged into master as b0323d9b89ac4b83483a6cb5c95bd979b5b8af6b.

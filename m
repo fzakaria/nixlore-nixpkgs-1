@@ -1,12 +1,12 @@
 From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] No more mass pings due to the wrong base branch [skip treewide]
-Date: Thu, 10 Oct 2024 00:40:48 +0000
-Message-ID: <347626.c2403675683@nixpkgs.nixlore.dev>
+Date: Thu, 10 Oct 2024 00:41:06 +0000
+Message-ID: <347626.c2403675910@nixpkgs.nixlore.dev>
 In-Reply-To: <347626@nixpkgs.nixlore.dev>
 References: <347626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347626#issuecomment-2403675683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347626#issuecomment-2403675910
 X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

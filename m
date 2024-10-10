@@ -1,17 +1,25 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "zyhe16" <zyhe16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nixos-icons
-Date: Thu, 10 Oct 2024 19:08:48 +0000
-Message-ID: <347780.c2405848033@nixpkgs.nixlore.dev>
-In-Reply-To: <347780@nixpkgs.nixlore.dev>
-References: <347780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Flatpak: NixOS-integrated Flatpak package management
+Date: Thu, 10 Oct 2024 19:09:55 +0000
+Message-ID: <347605.rc1795959845@nixpkgs.nixlore.dev>
+In-Reply-To: <347605.rc1795540862@nixpkgs.nixlore.dev>
+References: <347605@nixpkgs.nixlore.dev> <347605.rc1795540862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347780#issuecomment-2405848033
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347605#discussion_r1795959845
+X-GitHub-Login: zyhe16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixos-icons` build just fine for me on latest unstable.
+> diff --git a/nixos/modules/services/desktops/flatpak.nix b/nixos/modules/services/desktops/flatpak.nix
+> @@ -1,7 +1,47 @@
+>  # flatpak service.
+>  { config, lib, pkgs, ... }:
+> +
+>  let
+>    cfg = config.services.flatpak;
+> +
+> +  flatpakCommand = "${cfg.package}/bin/flatpak";
 
-Could you share more detailed logs?
+Thus, I think I'll change the `flatpakCommand` back to `"${cfg.package}/bin/flatpak"`

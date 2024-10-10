@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Vagahbond" <Vagahbond@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqldef: 0.17.19 -> 0.17.20
-Date: Thu, 10 Oct 2024 22:39:48 +0000
-Message-ID: <347589.merged.1728599988@nixpkgs.nixlore.dev>
-In-Reply-To: <347589@nixpkgs.nixlore.dev>
-References: <347589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/zapret: init
+Date: Thu, 10 Oct 2024 22:40:57 +0000
+Message-ID: <347805.r2361539300@nixpkgs.nixlore.dev>
+In-Reply-To: <347805@nixpkgs.nixlore.dev>
+References: <347805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347589
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347805#pullrequestreview-2361539300
+X-GitHub-Login: Vagahbond
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23b5bb2cd920633e2536147bbd55811f4359a7ff.
+Approved.
+
+Reviewed-by: Vagahbond <Vagahbond@users.noreply.github.com>

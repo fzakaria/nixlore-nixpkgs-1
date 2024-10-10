@@ -1,31 +1,47 @@
-From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttop: 1.2.8 -> 1.5.2
-Date: Thu, 10 Oct 2024 09:44:32 +0000
-Message-ID: <347577.rc1795079088@nixpkgs.nixlore.dev>
-In-Reply-To: <347577.rc1795062809@nixpkgs.nixlore.dev>
-References: <347577@nixpkgs.nixlore.dev> <347577.rc1795062809@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/image/repart: unsafeDiscardReferences.out = true
+Date: Thu, 10 Oct 2024 09:49:51 +0000
+Message-ID: <347702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347577#discussion_r1795079088
-X-GitHub-Login: jackwilsdon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347702
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tt/ttop/package.nix b/pkgs/by-name/tt/ttop/package.nix
-> @@ -2,13 +2,13 @@
-> [...]
-> +  version = "1.5.2";
->  
->    src = fetchFromGitHub {
->      owner = "inv2004";
->      repo = "ttop";
->      rev = "v${finalAttrs.version}";
-> -    hash = "sha256-QMUrA3OjxlDa1OxptJL7T3SPDTzSwVz6zz+ueh9eovM=";
-> +    hash = "sha256-4jkVNfyEJ3CdCVe9z+bfj/63AU+HhNYgH4OEj1rl9Xo=";
+## Things done
 
-It looks like upstream just re-tagged 1.5.2 :grimacing: https://github.com/inv2004/ttop/releases/tag/v1.5.2
+Lets set this in the repart module instead of the verity module
 
-It previously pointed at https://github.com/inv2004/ttop/commit/f0bc9c5663ca7aff679127d3340c77d0133ebe34 but was updated to https://github.com/inv2004/ttop/commit/214fcd123d03798c90b74f3b03b1556678fc7aab (comparison [here](https://github.com/inv2004/ttop/compare/f0bc9c5663ca7aff679127d3340c77d0133ebe34...214fcd123d03798c90b74f3b03b1556678fc7aab)).
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I've updated the hash.
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347702
+base-commit: 565db77725e0d5b0b448ecf4998239c3fddd374a

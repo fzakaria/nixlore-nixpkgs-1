@@ -1,36 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] picard-tools: 3.2.0 -> 3.3.0
-Date: Thu, 10 Oct 2024 04:26:54 +0000
-Message-ID: <347655.patch.8eab3789cb6d@nixpkgs.nixlore.dev>
-In-Reply-To: <347655@nixpkgs.nixlore.dev>
-References: <347655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add bonds
+Date: Thu, 10 Oct 2024 04:26:58 +0000
+Message-ID: <347634.c2403945780@nixpkgs.nixlore.dev>
+In-Reply-To: <347634@nixpkgs.nixlore.dev>
+References: <347634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347655/commits/8eab3789cb6d8f491ebb67477d3570282bf2ecb5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347634#issuecomment-2403945780
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/picard-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> And I read somewhere that maintainer list modifications should ideally be on their own commit
 
-diff --git a/pkgs/applications/science/biology/picard-tools/default.nix b/pkgs/applications/science/biology/picard-tools/default.nix
-index e8786fe4b9c0..5435503e7f14 100644
---- a/pkgs/applications/science/biology/picard-tools/default.nix
-+++ b/pkgs/applications/science/biology/picard-tools/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "picard-tools";
--  version = "3.2.0";
-+  version = "3.3.0";
- 
-   src = fetchurl {
-     url = "https://github.com/broadinstitute/picard/releases/download/${version}/picard.jar";
--    sha256 = "sha256-4lj6Lj9fphzWeZ7I4HP0mpX73OrxY9imCXGyYZuG+kE=";
-+    sha256 = "sha256-WIGadmBka3SzTigvXU0hyNuuoi3e/5bjJYdV2voPhtw=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Their own commit but not their own separate PR.
+
+> though I'm not sure where I saw that now. 
+
+If you find it again, please tell us so we can make this section clearer :)
+
+> Should I delete this PR and bundle this with the PR for the package I'm working on instead?
+
+Yup.

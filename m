@@ -1,29 +1,49 @@
-From: "zyhe16" <zyhe16@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Flatpak: NixOS-integrated Flatpak package management
-Date: Thu, 10 Oct 2024 07:50:58 +0000
-Message-ID: <347605.c2404338968@nixpkgs.nixlore.dev>
-In-Reply-To: <347605@nixpkgs.nixlore.dev>
-References: <347605@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_home-assistant-custom-lovelace-modules.universal-re?= =?utf-8?q?mote-card:_4.0.6_-=E2=80=A6?=
+Date: Thu, 10 Oct 2024 07:53:18 +0000
+Message-ID: <347686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347605#issuecomment-2404338968
-X-GitHub-Login: zyhe16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347686
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I really wouldn't call this declarative because package versions automatically update, and are tied to flatpak's servers, not nixpkgs.
-> 
-> I can understand the idea here, but I'm honestly not super for it because it sounds like a very quick maintainer burden. Imagine a random package update suddenly stops working, the first place people will come to is here, not upstream.
+…> 4.1.0
 
-You're right and I absolutely got your point.
+Diff: https://github.com/Nerwyn/android-tv-card/compare/4.0.6...4.1.0
 
-"Declarative" isn't indeed the most accurate term here, I didn't think of that. "NixOS-integrated Flatpak management" might be more appropriate.
+## Things done
 
-Regarding the maintainer burden, we could:
-1. Add clear documentation directing users to Flatpak upstream for package-specific issues.
-2. Include a warning in the configuration about Flatpak's independent updates.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Also, to address this concern, I can probably add an option to prevent Flatpak's automatic updates, giving users more control and potentially reducing unexpected issues.
+---
 
-My main idea is to improve Flatpak integration with user being able to manage Flatpak packages more conveniently as well as not shifting responsibility to NixOS maintainers. I'm open to suggestions on how to refine this approach to better align with NixOS principles!
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347686
+base-commit: 513edfea64c1367fc84c68b0de5aa818bb14d81a

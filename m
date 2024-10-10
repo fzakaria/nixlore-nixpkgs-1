@@ -1,34 +1,31 @@
 From: "Isidor Zeuner" <nix@quidecco.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] libtensorflow: add gm6k as maintainer
-Date: Thu, 10 Oct 2024 21:29:40 +0000
-Message-ID: <347807.patch.f298f5457c9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.keras: allow syncing ml-dtypes version with tensorflow
+Date: Thu, 10 Oct 2024 21:29:41 +0000
+Message-ID: <347807.patch.b4646372dc6e@nixpkgs.nixlore.dev>
 In-Reply-To: <347807@nixpkgs.nixlore.dev>
 References: <347807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347807/commits/f298f5457c9cd0478bd0a6c17b90766ded80924f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347807/commits/b4646372dc6e124b2644dd80dc8a39046ee683b5
 X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tensorflow/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/keras/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
-index 9fdcb89eaa0c..43bbc5a39d1f 100644
---- a/pkgs/development/python-modules/tensorflow/default.nix
-+++ b/pkgs/development/python-modules/tensorflow/default.nix
-@@ -1115,7 +1115,10 @@ let
-         description = "Computation using data flow graphs for scalable machine learning";
-         homepage = "http://tensorflow.org";
-         license = lib.licenses.asl20;
--        maintainers = with lib.maintainers; [ abbradar ];
-+        maintainers = with lib.maintainers; [
-+          abbradar
-+          gm6k
-+        ];
-         platforms = with lib.platforms; linux ++ darwin;
-         broken =
-           !(xlaSupport -> cudaSupport)
+diff --git a/pkgs/development/python-modules/keras/default.nix b/pkgs/development/python-modules/keras/default.nix
+index 87f241d3b2ab..1c4a75be728e 100644
+--- a/pkgs/development/python-modules/keras/default.nix
++++ b/pkgs/development/python-modules/keras/default.nix
+@@ -50,7 +50,7 @@ buildPythonPackage rec {
+   dependencies = [
+     absl-py
+     h5py
+-    ml-dtypes
++    ({ ml-dtypesTF = ml-dtypes; } // tensorflow).ml-dtypesTF
+     namex
+     numpy
+     optree

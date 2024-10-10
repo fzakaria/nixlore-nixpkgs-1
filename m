@@ -1,194 +1,108 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] darwin.apple-source-releases: add mkAppleDerivation
-Date: Thu, 10 Oct 2024 22:37:16 +0000
-Message-ID: <347814.patch.8f8e240965a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] darwin.apple-source-releases: add update-source-releases.sh
+Date: Thu, 10 Oct 2024 22:37:17 +0000
+Message-ID: <347814.patch.6a54c7f6c92d@nixpkgs.nixlore.dev>
 In-Reply-To: <347814@nixpkgs.nixlore.dev>
 References: <347814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347814/commits/8f8e240965a71cea585b60a7f09281737d6849cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347814/commits/6a54c7f6c92da33bbf330624313551f4a8b3c503
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a replacement for the family of `appleDerivation` functions
-currently used. It is patterned after the `mkDerivation` used in the BSD
-package sets. It also provides additional support for using Meson to
-build source releases.
----
- .../darwin/apple-source-releases/default.nix  | 15 +++-
- .../developer-tools-11.3.1.nix                |  2 +-
- .../apple-source-releases/macos-11.0.1.nix    |  2 +-
- .../mkAppleDerivation.nix                     | 89 +++++++++++++++++++
- .../apple-source-releases/versions.json       |  2 +
- 5 files changed, 105 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/os-specific/darwin/apple-source-releases/mkAppleDerivation.nix
- create mode 100644 pkgs/os-specific/darwin/apple-source-releases/versions.json
+Add a new update script that locks the source releases to the indicated
+macOS version per the version pins in following repo:
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/default.nix b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-index 491f2b6675d5..bb85028f1423 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-@@ -228,15 +228,18 @@ in
- self:
- 
- let
--  macosPackages_11_0_1 = import ./macos-11.0.1.nix { inherit applePackage'; };
--  developerToolsPackages_11_3_1 = import ./developer-tools-11.3.1.nix { inherit applePackage'; };
-+  macosPackages_11_0_1 = import ./macos-11.0.1.nix { inherit applePackage' callPackage; };
-+  developerToolsPackages_11_3_1 = import ./developer-tools-11.3.1.nix { inherit applePackage' callPackage; };
- 
-   applePackage' = namePath: version: sdkName: sha256:
-     let
-       pname = builtins.head (lib.splitString "/" namePath);
-       appleDerivation' = stdenv: appleDerivation'' stdenv pname version sdkName sha256;
-       appleDerivation = appleDerivation' stdenv;
--      callPackage = self.newScope { inherit appleDerivation' appleDerivation; python3 = pkgs.buildPackages.python3Minimal; };
-+      callPackage = self.newScope {
-+        inherit appleDerivation' appleDerivation mkAppleDerivation;
-+        python3 = pkgs.buildPackages.python3Minimal;
-+      };
-     in callPackage (./. + "/${namePath}");
- 
-   applePackage = namePath: sdkName: sha256: let
-@@ -244,6 +247,12 @@ let
-     version = versions.${sdkName}.${pname};
-   in applePackage' namePath version sdkName sha256;
- 
-+  callPackage = self.newScope { inherit mkAppleDerivation; };
-+
-+  mkAppleDerivation = pkgs.callPackage ./mkAppleDerivation.nix {
-+    inherit (pkgs.darwin) bootstrapStdenv xcodeProjectCheckHook;
-+  };
-+
-   # Only used for bootstrapping. It’s convenient because it was the last version to come with a real makefile.
-   adv_cmds-boot = applePackage "adv_cmds/boot.nix" "osx-10.5.8" "sha256-/OJLNpATyS31W5nWfJgSVO5itp8j55TRwG57/QLT5Fg=" {};
- 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/developer-tools-11.3.1.nix b/pkgs/os-specific/darwin/apple-source-releases/developer-tools-11.3.1.nix
-index 7eeafec34655..88e91ae1250d 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/developer-tools-11.3.1.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/developer-tools-11.3.1.nix
-@@ -1,6 +1,6 @@
- # Generated using:  ./generate-sdk-packages.sh developer-tools 11.3.1
- 
--{ applePackage' }:
-+{ applePackage', callPackage }:
- 
- {
- bootstrap_cmds = applePackage' "bootstrap_cmds" "116" "developer-tools-11.3.1" "06nw99ajkd264vdi6n2zv252ppxp3wx3120hqf3jqdh6c1wavy0b" {};
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/macos-11.0.1.nix b/pkgs/os-specific/darwin/apple-source-releases/macos-11.0.1.nix
-index 2de90a023676..4b82b4410fa7 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/macos-11.0.1.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/macos-11.0.1.nix
-@@ -1,6 +1,6 @@
- # Generated using:  ./generate-sdk-packages.sh macos 11.0.1
- 
--{ applePackage' }:
-+{ applePackage', callPackage }:
- 
- {
- CommonCrypto = applePackage' "CommonCrypto" "60178.40.2" "macos-11.0.1" "129gsxhhcxqycg0zjrdrz2ay4dv2ih1ckafqh33qrc499z8dam2p" {};
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/mkAppleDerivation.nix b/pkgs/os-specific/darwin/apple-source-releases/mkAppleDerivation.nix
-new file mode 100644
-index 000000000000..a200a11799b3
+https://github.com/apple-oss-distributions/distribution-macOS
+---
+ .../update-source-releases.sh                 | 79 +++++++++++++++++++
+ 1 file changed, 79 insertions(+)
+ create mode 100755 pkgs/os-specific/darwin/apple-source-releases/update-source-releases.sh
+
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/update-source-releases.sh b/pkgs/os-specific/darwin/apple-source-releases/update-source-releases.sh
+new file mode 100755
+index 000000000000..36d82700a4c9
 --- /dev/null
-+++ b/pkgs/os-specific/darwin/apple-source-releases/mkAppleDerivation.nix
-@@ -0,0 +1,89 @@
-+let
-+  versions = builtins.fromJSON (builtins.readFile ./versions.json);
-+in
++++ b/pkgs/os-specific/darwin/apple-source-releases/update-source-releases.sh
+@@ -0,0 +1,79 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p coreutils curl git gnutar jq moreutils nix
 +
-+{
-+  lib,
-+  bootstrapStdenv,
-+  fetchFromGitHub,
-+  meson,
-+  ninja,
-+  stdenv,
-+  stdenvNoCC,
-+  xcodeProjectCheckHook,
-+}:
++set -eu -o pipefail
 +
-+let
-+  hasBasenamePrefix = prefix: file: lib.hasPrefix prefix (baseNameOf file);
-+in
-+lib.makeOverridable (
-+  attrs:
-+  let
-+    attrs' = if lib.isFunction attrs then attrs else _: attrs;
-+    attrsFixed = lib.fix attrs';
-+    stdenv' =
-+      if attrsFixed.noCC or false then
-+        stdenvNoCC
-+      else if attrsFixed.noBootstrap or false then
-+        stdenv
-+      else
-+        bootstrapStdenv;
-+  in
-+  stdenv'.mkDerivation (
-+    lib.extends (
-+      self: super:
-+      assert super ? releaseName;
-+      let
-+        inherit (super) releaseName;
-+        info = versions.${releaseName};
-+        files = lib.filesystem.listFilesRecursive (lib.path.append ./. releaseName);
-+        mesonFiles = lib.filter (hasBasenamePrefix "meson") files;
-+      in
-+      # You have to have at least `meson.build.in` when using xcodeHash to trigger the Meson
-+      # build support in `mkAppleDerivation`.
-+      assert super ? xcodeHash -> lib.length mesonFiles > 0;
-+      {
-+        pname = super.pname or releaseName;
-+        inherit (info) version;
++if [ ! -v 1 ]; then
++    echo "usage: lock-sdk-deps.sh <macOS version> <Packages>" >&2
++    echo " <macOS version>   Decimal-separated version number." >&2
++    echo "                   Must correspond to a tag in https://github.com/apple-oss-distributions/distribution-macOS" >&2
++    exit 1
++fi
 +
-+        src = super.src or fetchFromGitHub {
-+          owner = "apple-oss-distributions";
-+          repo = releaseName;
-+          rev = info.rev or "${releaseName}-${info.version}";
-+          inherit (info) hash;
-+        };
++pkgdir=$(dirname "$(realpath "$0")")
 +
-+        strictDeps = true;
-+        __structuredAttrs = true;
++lockfile=$pkgdir/versions.json
++if [ -e "$lockfile" ]; then
++    echo '{}' > "$lockfile"
++fi
 +
-+        meta = {
-+          homepage = "https://opensource.apple.com/releases/";
-+          license = lib.licenses.apple-psl20;
-+          maintainers = lib.teams.darwin.members;
-+          platforms = lib.platforms.darwin;
-+        } // super.meta or { };
-+      }
-+      // lib.optionalAttrs (super ? xcodeHash) {
-+        postUnpack =
-+          super.postUnpack or ""
-+          + lib.concatMapStrings (
-+            file:
-+            if baseNameOf file == "meson.build.in" then
-+              "substitute ${lib.escapeShellArg "${file}"} \"$sourceRoot/meson.build\" --subst-var version\n"
-+            else
-+              "cp ${lib.escapeShellArg "${file}"} \"$sourceRoot/\"${lib.escapeShellArg (baseNameOf file)}\n"
-+          ) mesonFiles;
++workdir=$(mktemp -d)
++trap 'rm -rf -- "$workdir"' EXIT
 +
-+        xcodeProject = super.xcodeProject or "${releaseName}.xcodeproj";
++sdkVersion=$1; shift
++tag="macos-${sdkVersion//.}"
 +
-+        nativeBuildInputs = super.nativeBuildInputs or [ ] ++ [
-+          meson
-+          ninja
-+          xcodeProjectCheckHook
-+        ];
-+
-+        mesonBuildType = "release";
-+      }
-+    ) attrs'
-+  )
++declare -A ignoredPackages=(
++    [libsbuf]=1
++    [mkAppleDerivation]=1
++    [update-source-releases.sh]=1
++    [versions.json]=1
 +)
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/versions.json b/pkgs/os-specific/darwin/apple-source-releases/versions.json
-new file mode 100644
-index 000000000000..2c63c0851048
---- /dev/null
-+++ b/pkgs/os-specific/darwin/apple-source-releases/versions.json
-@@ -0,0 +1,2 @@
-+{
-+}
++
++readarray -t packages < <(
++    for file in "$pkgdir"/*; do
++        pkg=$(basename "$file" ".nix")
++        test ! "${ignoredPackages[$pkg]-}" && echo "$pkg"
++    done
++)
++
++echo "Locking versions for macOS $sdkVersion using tag '$tag'..."
++
++pushd "$workdir" > /dev/null
++
++git clone --branch "$tag" https://github.com/apple-oss-distributions/distribution-macOS.git &> /dev/null
++cd distribution-macOS
++
++for package in "${packages[@]}"; do
++    # If the tag exists in `release.json`, use that as an optimization to avoid downloading unnecessarily from Github.
++    packageTag=$(jq -r --arg package "$package" '.projects[] | select(.project == $package) | .tag' release.json)
++    packageCommit=$(git ls-tree -d HEAD "$package" | awk '{print $3}')
++
++    if [ ! -d "$package" ]; then
++        packageCommit=HEAD
++    fi
++
++    # However, sometimes it doesn’t exist. In that case, fall back to cloning the repo and check manually
++    # which tag corresponds to the commit from the submodule.
++    if [ -z "$packageTag" ]; then
++        git clone --no-checkout "https://github.com/apple-oss-distributions/$package.git" ../source &> /dev/null
++        pushd ../source > /dev/null
++        packageTag=$(git tag --points-at "$packageCommit")
++        popd > /dev/null
++        rm -rf ../source
++    fi
++
++    packageVersion=${packageTag##"$package"-}
++
++    curl -OL "https://github.com/apple-oss-distributions/$package/archive/$packageTag.tar.gz" &> /dev/null
++    tar axf "$packageTag.tar.gz"
++
++    packageHash=$(nix --extra-experimental-features nix-command hash path "$package-$packageTag")
++
++    pkgsjson="{\"$package\": {\"version\": \"$packageVersion\", \"hash\": \"$packageHash\"}}"
++
++    echo "   - Locking $package to version $packageVersion with hash '$packageHash'"
++    jq --argjson pkg "$pkgsjson" -S '. * $pkg' "$lockfile" | sponge "$lockfile"
++done
++
++popd > /dev/null

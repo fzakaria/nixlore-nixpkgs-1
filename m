@@ -1,13 +1,13 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "tcheronneau" <tcheronneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/garage: Adding LoadCredential and default rpc_bind_addr
-Date: Wed, 09 Oct 2024 20:04:34 +0000
-Message-ID: <300100.rc1794159668@nixpkgs.nixlore.dev>
-In-Reply-To: <300100.patch.8ea634670dd0@nixpkgs.nixlore.dev>
-References: <300100@nixpkgs.nixlore.dev> <300100.patch.8ea634670dd0@nixpkgs.nixlore.dev>
+Date: Thu, 10 Oct 2024 07:48:00 +0000
+Message-ID: <300100.rc1794896904@nixpkgs.nixlore.dev>
+In-Reply-To: <300100.rc1794159668@nixpkgs.nixlore.dev>
+References: <300100@nixpkgs.nixlore.dev> <300100.rc1794159668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300100#discussion_r1794159668
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300100#discussion_r1794896904
+X-GitHub-Login: tcheronneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,18 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +
 
-If this just passes these values directly to systemd, I don't see too much value with this.
+It's not just passing the value. The point is to be able to pass a file. 
+Here is an example that I'm using : 
+```    
+systemdLoadCredential = [
+      "admin:${config.age.secrets.garage_admin_token.path}"
+      "metrics:${config.age.secrets.garage_metrics_token.path}"
+      "rpc:${config.age.secrets.garage_rpc_secret.path}"
+];
+    extraEnvironment = {
+      GARAGE_RPC_SECRET_FILE = "%d/rpc";
+      GARAGE_ADMIN_TOKEN_FILE = "%d/admin";
+      GARAGE_METRICS_TOKEN_FILE = "%d/metrics";
+    };
+```
+It allows you to pass the credential and the file containing the secrets. I did not find better solution to use agenix for the secrets.

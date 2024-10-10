@@ -1,46 +1,63 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] systemd.meta.pkgConfigModules: init
-Date: Thu, 10 Oct 2024 14:12:38 +0000
-Message-ID: <347743.patch.7017728c9487@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] colord: add enableSystemd option
+Date: Thu, 10 Oct 2024 14:12:39 +0000
+Message-ID: <347743.patch.70ed042b934a@nixpkgs.nixlore.dev>
 In-Reply-To: <347743@nixpkgs.nixlore.dev>
 References: <347743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347743/commits/7017728c9487bf19866e6000f95ab765a97ad626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347743/commits/70ed042b934a05b104f0cbaef6086da543618de8
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/systemd/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Since 7f2a6f17fccf ("xdg-desktop-portal-gtk: Enable all default
+portals unconditionally"), building colord is necessary to build
+xdg-desktop-portal-gtk, but it wasn't possible for systems that can't
+use systemd.
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index e1d681b1a5cd..35c14ecee552 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -4,6 +4,7 @@
- , lib
- , nixosTests
- , pkgsCross
-+, testers
- , fetchFromGitHub
- , fetchzip
- , fetchpatch2
-@@ -795,6 +796,7 @@ stdenv.mkDerivation (finalAttrs: {
-             else "aarch64-multiplatform";
-         in
-         pkgsCross.${systemString}.systemd;
-+      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-     };
-   };
+I've called the option "enableSystemd" for consistency with the
+existing "enableDaemon" option.
+
+As usual in Nixpkgs, the user is responsible for also overriding udev
+to a non-systemd implementation if necessary.
+---
+ pkgs/tools/misc/colord/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/tools/misc/colord/default.nix b/pkgs/tools/misc/colord/default.nix
+index 986babbf2867..da893702d9d5 100644
+--- a/pkgs/tools/misc/colord/default.nix
++++ b/pkgs/tools/misc/colord/default.nix
+@@ -10,7 +10,9 @@
+ , gusb
+ , lcms2
+ , sqlite
++, udev
+ , systemd
++, enableSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd
+ , dbus
+ , gobject-introspection
+ , argyllcms
+@@ -60,6 +62,11 @@ stdenv.mkDerivation rec {
+     "-Dvapi=true"
+     "-Ddaemon=${lib.boolToString enableDaemon}"
+     "-Ddaemon_user=colord"
++    (lib.mesonBool "systemd" enableSystemd)
++
++    # The presence of the "udev" pkg-config module (as opposed to "libudev")
++    # indicates whether rules are supported.
++    (lib.mesonBool "udev_rules" (lib.elem "udev" udev.meta.pkgConfigModules))
+   ];
  
-@@ -830,6 +832,7 @@ stdenv.mkDerivation (finalAttrs: {
-       publicDomain
-     ];
-     maintainers = with lib.maintainers; [ flokli kloenk ];
-+    pkgConfigModules = [ "libsystemd" "libudev" "systemd" "udev" ];
-     # See src/basic/missing_syscall_def.h
-     platforms = with lib.platforms; lib.intersectLists linux
-       (aarch ++ x86 ++ loongarch64 ++ m68k ++ mips ++ power ++ riscv ++ s390);
+   nativeBuildInputs = [
+@@ -90,6 +97,8 @@ stdenv.mkDerivation rec {
+     libgudev
+     sane-backends
+     sqlite
++    udev
++  ] ++ lib.optionals enableSystemd [
+     systemd
+   ] ++ lib.optionals enableDaemon [
+     polkit

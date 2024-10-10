@@ -1,17 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages.compiler-rt: fix android prebuilt toolchain
-Date: Thu, 10 Oct 2024 12:22:29 +0000
-Message-ID: <347095.r2360144329@nixpkgs.nixlore.dev>
-In-Reply-To: <347095@nixpkgs.nixlore.dev>
-References: <347095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.opentelemetry-instrumentation-celery: init at 0.47b0
+Date: Thu, 10 Oct 2024 12:22:59 +0000
+Message-ID: <347444.merged.1728562979@nixpkgs.nixlore.dev>
+In-Reply-To: <347444@nixpkgs.nixlore.dev>
+References: <347444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347095#pullrequestreview-2360144329
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347444
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+Merged into master as 4565c4988d45aabdd1d61846430f556d90250b64.

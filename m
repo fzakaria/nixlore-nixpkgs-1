@@ -1,27 +1,27 @@
-From: "voronind-com" <voronind-com@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/zapret: init
-Date: Thu, 10 Oct 2024 23:12:19 +0000
-Message-ID: <347805.rc1796204009@nixpkgs.nixlore.dev>
-In-Reply-To: <347805.rc1796195356@nixpkgs.nixlore.dev>
-References: <347805@nixpkgs.nixlore.dev> <347805.rc1796195356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wolfram: rename from mathematica for version >= 14.1.0
+Date: Thu, 10 Oct 2024 23:12:28 +0000
+Message-ID: <347648.rc1796204079@nixpkgs.nixlore.dev>
+In-Reply-To: <347648.patch.512b0167478a@nixpkgs.nixlore.dev>
+References: <347648@nixpkgs.nixlore.dev> <347648.patch.512b0167478a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347805#discussion_r1796204009
-X-GitHub-Login: voronind-com
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347648#discussion_r1796204079
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/zapret.nix b/nixos/modules/services/networking/zapret.nix
-> @@ -0,0 +1,159 @@
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -36183,17 +36183,37 @@ with pkgs;
 > [...]
-> +          };
-> +        };
-> +      }
+> +    cudaSupport = true;
+> +  };
 > +
-> +      # Route system traffic via service for specified ports.
-> +      (lib.mkIf cfg.configureFirewall {
-> +        networking.firewall.extraCommands = ''
-> +          iptables -t mangle -I POSTROUTING -p tcp -m multiport --dports ${ports} -m connbytes --connbytes-dir=original --connbytes-mode=packets --connbytes 1:6 -m mark ! --mark 0x40000000/0x40000000 -j NFQUEUE --queue-num ${toString cfg.qnum} --queue-bypass
+> +  mathematica-webdoc-cuda = callPackage ../applications/science/math/wolfram {
+> +    version = "14.0.0";
+> +    webdoc = true;
+> +    cudaSupport = true;
+> +  };
 
-Yes. Otherwise no traffic would be routed via service. Can be disabled tho.
+I tend to dislike adding these attributes. How about using an alias to point to the new `wolfram` attributes?

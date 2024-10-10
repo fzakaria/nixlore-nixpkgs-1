@@ -1,27 +1,24 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gerrit: Apply initial hardening using the systemd unit
-Date: Thu, 10 Oct 2024 08:09:31 +0000
-Message-ID: <347661.rc1794930423@nixpkgs.nixlore.dev>
-In-Reply-To: <347661.patch.3d30811d4ede@nixpkgs.nixlore.dev>
-References: <347661@nixpkgs.nixlore.dev> <347661.patch.3d30811d4ede@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: 1.94.0 -> 1.94.1
+Date: Thu, 10 Oct 2024 08:09:43 +0000
+Message-ID: <347587.c2404384252@nixpkgs.nixlore.dev>
+In-Reply-To: <347587@nixpkgs.nixlore.dev>
+References: <347587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347661#discussion_r1794930423
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347587#issuecomment-2404384252
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/gerrit.nix b/nixos/modules/services/web-apps/gerrit.nix
-> @@ -222,6 +222,27 @@ in
-> [...]
-> +        ProtectKernelModules = true;
-> +        ProtectKernelTunables = true;
-> +        ProtectProc = "noaccess";
-> +        ProtectSystem = "full";
-> +        RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" ];
-> +        RestrictNamespaces = true;
-> +        RestrictRealtime = true;
-> +        RestrictSUIDSGID = true;
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
 
-Does gerrit support sending mail via a `sendmail` executable, or only via an stmp server? I think this would break `sendmail` integration.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-347587-to-release-24.05 origin/release-24.05
+cd .worktree/backport-347587-to-release-24.05
+git switch --create backport-347587-to-release-24.05
+git cherry-pick -x e2f567b753ecbc22af221031e9d143e8f5055db2
+```

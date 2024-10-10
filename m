@@ -1,16 +1,29 @@
-From: "cospectrum" <cospectrum@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feature Request: configurable `LLVM_ENABLE_ASSERTIONS` flag
-Date: Wed, 09 Oct 2024 20:46:33 +0000
-Message-ID: <338065.c2403398728@nixpkgs.nixlore.dev>
-In-Reply-To: <338065@nixpkgs.nixlore.dev>
-References: <338065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nesting: init at 0.3.0
+Date: Thu, 10 Oct 2024 11:40:18 +0000
+Message-ID: <338281.rc1795262539@nixpkgs.nixlore.dev>
+In-Reply-To: <338281.patch.321281bb0c94@nixpkgs.nixlore.dev>
+References: <338281@nixpkgs.nixlore.dev> <338281.patch.321281bb0c94@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338065#issuecomment-2403398728
-X-GitHub-Login: cospectrum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338281#discussion_r1795262539
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed that https://github.com/NixOS/nixpkgs/pull/342040 introduced the way to add extra cmake flags to llvm in `unstable` branch. 
-So now it should possible to pass `LLVM_ENABLE_ASSERTIONS` or any other cmake flag and it will be applied without problems. Am I right? @pwaller
+> diff --git a/pkgs/by-name/ne/nesting/package.nix b/pkgs/by-name/ne/nesting/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  versionCheckProgramArg = "version";
+> +
+> +  passthru = {
+> +    updateScript = nix-update-script { };
+> +  };
+> +
+> +  meta = {
+> +    description = "A basic and opinionated daemon that sits in front of virtualization platforms.";
+
+```suggestion
+    description = "Basic and opinionated daemon that sits in front of virtualization platforms";
+```

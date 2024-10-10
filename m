@@ -1,51 +1,105 @@
-From: "romatthe" <romatthe@users.noreply.github.com>
+From: "Robin Mattheussen" <me@romatthe.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] exult: 1.8 -> 1.10.1
-Date: Thu, 10 Oct 2024 00:00:52 +0000
-Message-ID: <347623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] exult: 1.8 -> 1.10.1
+Date: Thu, 10 Oct 2024 00:00:53 +0000
+Message-ID: <347623.patch.4f6cd4f94a5b@nixpkgs.nixlore.dev>
+In-Reply-To: <347623@nixpkgs.nixlore.dev>
+References: <347623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347623/commits/4f6cd4f94a5b152cd5c4df2445e589823a9fe902
 X-GitHub-Login: romatthe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-1.8 -> 1.10: https://github.com/exult/exult/releases/tag/v1.10
-1.10 -> 1.10.1: https://github.com/exult/exult/releases/tag/v1.10.1
-
-Did a quick test with my GOG Ultima VII copies (both BG and SI), and both seemed to launch just fine.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/games/exult/default.nix    | 24 +++++++++++++++++++-----
+ pkgs/top-level/all-packages.nix |  4 +++-
+ 2 files changed, 22 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347623
-base-commit: ac8b46d1c227faa48d0ce2c55d53d99fa6c10887
+diff --git a/pkgs/games/exult/default.nix b/pkgs/games/exult/default.nix
+index ab09e4efed40..cc32d13617dc 100644
+--- a/pkgs/games/exult/default.nix
++++ b/pkgs/games/exult/default.nix
+@@ -3,6 +3,8 @@
+ , fetchFromGitHub
+ , SDL2
+ , autoconf
++, autoconf-archive
++, autoreconfHook
+ , automake
+ , libogg
+ , libtool
+@@ -10,21 +12,31 @@
+ , pkg-config
+ , zlib
+ , enableTools ? false
++# Darwin-specific
++, AudioUnit
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "exult";
+-  version = "1.8";
++  version = "1.10.1";
+ 
+   src = fetchFromGitHub {
+     owner = "exult";
+     repo = "exult";
+     rev = "v${version}";
+-    hash = "sha256-Y7FpgiGuqR4ZG/PNSfLcNcRWeeC7GebUTighXsCfy+E=";
++    hash = "sha256-NlvtYtmJNYhOC1BtIxIij3NEQHWAGOeD4XgRq7evjzE=";
+   };
+ 
++  # We can't use just DESTDIR because with it we'll have /nix/store/...-exult-1.10.1/nix/store/...-exult-1.10.1/bin
++  postPatch = ''
++    substituteInPlace macosx/macosx.am \
++      --replace-fail DESTDIR NIX_DESTDIR
++  '';
++
+   nativeBuildInputs = [
+     autoconf
++    autoconf-archive
++    autoreconfHook
+     automake
+     libtool
+     pkg-config
+@@ -35,12 +47,13 @@ stdenv.mkDerivation rec {
+     libogg
+     libvorbis
+     zlib
++  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    AudioUnit
+   ];
+ 
+-  preConfigure = ''
+-    ./autogen.sh
+-  '';
++  enableParallelBuilding = true;
+ 
++  makeFlags = [ "NIX_DESTDIR=$(out)" ]; # see postPatch
+   configureFlags = lib.optional (!enableTools) "--disable-tools";
+ 
+   meta = with lib; {
+@@ -58,5 +71,6 @@ stdenv.mkDerivation rec {
+     homepage = "http://exult.info";
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ azahi ];
++    mainProgram = "exult";
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ac40c890cd23..0b7e9ba4810e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34694,7 +34694,9 @@ with pkgs;
+ 
+   extremetuxracer = callPackage ../games/extremetuxracer { };
+ 
+-  exult = callPackage ../games/exult { };
++  exult = callPackage ../games/exult {
++    inherit (darwin.apple_sdk.frameworks) AudioUnit;
++  };
+ 
+   fallout-ce = callPackage ../games/fallout-ce/fallout-ce.nix { };
+   fallout2-ce = callPackage ../games/fallout-ce/fallout2-ce.nix { };

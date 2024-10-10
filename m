@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "toast003" <toast003@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] handheld-daemon-ui: init at 3.2.3
-Date: Tue, 08 Oct 2024 14:39:09 +0000
-Message-ID: <305027.rc1792011992@nixpkgs.nixlore.dev>
-In-Reply-To: <305027.patch.ac8bb4e8ba11@nixpkgs.nixlore.dev>
-References: <305027@nixpkgs.nixlore.dev> <305027.patch.ac8bb4e8ba11@nixpkgs.nixlore.dev>
+Date: Thu, 10 Oct 2024 07:07:19 +0000
+Message-ID: <305027.rc1794809698@nixpkgs.nixlore.dev>
+In-Reply-To: <305027.rc1792011992@nixpkgs.nixlore.dev>
+References: <305027@nixpkgs.nixlore.dev> <305027.rc1792011992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305027#discussion_r1792011992
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305027#discussion_r1794809698
+X-GitHub-Login: toast003
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,8 @@ Content-Transfer-Encoding: 8bit
 > +      path = mkIf cfg.ui.enable [
 > +        pkgs.handheld-daemon-ui
 
-Maybe this should be wrapped inside the UI?
+Accidentally started a review instead of commenting so I'll post my comment again:
+
+I'm not sure what you mean?
+
+Handheld-daemon needs the ui to be in it's PATH, so I would need to wrap handheld-daemon, not the ui

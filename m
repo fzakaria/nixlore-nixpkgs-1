@@ -1,15 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.evalModules: init transformImport, allow users to preprocess imports
-Date: Thu, 10 Oct 2024 22:03:19 +0000
-Message-ID: <344874.c2406118948@nixpkgs.nixlore.dev>
-In-Reply-To: <344874@nixpkgs.nixlore.dev>
-References: <344874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adcskiller: init at 0-unstable-2024-05-19
+Date: Thu, 10 Oct 2024 22:23:08 +0000
+Message-ID: <344732.c2406144896@nixpkgs.nixlore.dev>
+In-Reply-To: <344732@nixpkgs.nixlore.dev>
+References: <344732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344874#issuecomment-2406118948
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344732#issuecomment-2406144896
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The last comment in that issue (https://github.com/NixOS/nixpkgs/issues/196584#issuecomment-1289035272) indicates that there's a better alternative
+Result of `nixpkgs-review pr 344732` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- adcskiller

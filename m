@@ -1,22 +1,15 @@
-From: "SohamG" <SohamG@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add ryzen-ppd: A Power Profiles Daemon driver for AMD Ryzen
-Date: Thu, 10 Oct 2024 16:19:35 +0000
-Message-ID: <347625.rc1795752058@nixpkgs.nixlore.dev>
-In-Reply-To: <347625.rc1794734443@nixpkgs.nixlore.dev>
-References: <347625@nixpkgs.nixlore.dev> <347625.rc1794734443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.plotly: cleanup, enable checks on darwin
+Date: Thu, 10 Oct 2024 16:20:19 +0000
+Message-ID: <347763.r2360829177@nixpkgs.nixlore.dev>
+In-Reply-To: <347763@nixpkgs.nixlore.dev>
+References: <347763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347625#discussion_r1795752058
-X-GitHub-Login: SohamG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347763#pullrequestreview-2360829177
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-> @@ -172,6 +172,8 @@
->  
->  - [Fedimint](https://github.com/fedimint/fedimint), a module based system for building federated applications (Federated E-Cash Mint). Available as [services.fedimintd](#opt-services.fedimintd).
->  
-> +- [Ryzen-ppd](https://github.com/xsmile/ryzen-ppd), a power profiles daemon driver for AMD Ryzen laptops. Available as programs.ryzen-ppd.
-
-@NixOS/documentation-team Please can one of you help me out :)
+Changes requested.

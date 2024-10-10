@@ -1,27 +1,49 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "FabianRig" <FabianRig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.plotly: cleanup, enable checks on darwin
-Date: Thu, 10 Oct 2024 20:08:47 +0000
-Message-ID: <347763.rc1796037639@nixpkgs.nixlore.dev>
-In-Reply-To: <347763.rc1795735585@nixpkgs.nixlore.dev>
-References: <347763@nixpkgs.nixlore.dev> <347763.rc1795735585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] technitium-dns-server: 13.0.1 --> 13.0.2
+Date: Thu, 10 Oct 2024 20:10:56 +0000
+Message-ID: <347793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347763#discussion_r1796037639
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347793
+X-GitHub-Login: FabianRig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/plotly/default.nix b/pkgs/development/python-modules/plotly/default.nix
-> @@ -66,7 +65,7 @@ buildPythonPackage rec {
->      ipython
->      ipywidgets
->      which
-> -    orca
-> +    # orca # unable to locate binary, is this the right package?
+Update Technitium DNS Server to 13.0.2 (https://github.com/TechnitiumSoftware/DnsServer/releases/tag/v13.0.2). Update its underlying library to 13.0.2, as well (https://github.com/TechnitiumSoftware/TechnitiumLibrary/releases/tag/dns-server-v13.0.2).
 
-nice finding that orca is legacy! 
+Since the underlying library now offers version tags, as well, we switch to using them.
 
-`optional-dependencies` is supposed to mirror the optional deps [defined in the package manifest](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#dependencies-and-requirements), which I can't see plotly doing that neither in the code nor in the produced METADATA file.
+## Things done
 
-kaleido is already in `dependencies` and thus need not also be added to check inputs
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347793
+base-commit: f9480b46d51abd07853280bce9bedfbc4c8ed8dc

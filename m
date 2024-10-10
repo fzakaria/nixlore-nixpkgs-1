@@ -1,15 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [wip] suyu: init at 0.0.3
-Date: Thu, 10 Oct 2024 18:08:22 +0000
-Message-ID: <347775.c2405744724@nixpkgs.nixlore.dev>
-In-Reply-To: <347775@nixpkgs.nixlore.dev>
-References: <347775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gsm: fix cross with Clang
+Date: Thu, 10 Oct 2024 18:10:55 +0000
+Message-ID: <347711.r2361081565@nixpkgs.nixlore.dev>
+In-Reply-To: <347711@nixpkgs.nixlore.dev>
+References: <347711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347775#issuecomment-2405744724
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347711#pullrequestreview-2361081565
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this needs `hydraPlatforms = [ ];` at the very least. I don’t think we can risk having cache.nixos.org serve code that has been the subject of (multiple?) DMCA takedowns.
+Approved.
+
+Unfortunate that that array is needed, but LGTM.
+
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>

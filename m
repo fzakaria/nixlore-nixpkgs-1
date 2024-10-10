@@ -1,132 +1,175 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] darwin.PowerManagement: convert to Meson and use mkAppleDerivation
-Date: Thu, 10 Oct 2024 22:38:28 +0000
-Message-ID: <347814.patch.6fca3b4a7072@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] darwin.removefile: convert to Meson and use mkAppleDerivation
+Date: Thu, 10 Oct 2024 22:38:29 +0000
+Message-ID: <347814.patch.149eb5aef468@nixpkgs.nixlore.dev>
 In-Reply-To: <347814@nixpkgs.nixlore.dev>
 References: <347814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347814/commits/6fca3b4a7072a16293c853a9f0f8cf859f88278a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347814/commits/149eb5aef4687e70625eedd10a11c5670775952a
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../PowerManagement/default.nix               | 10 -------
- .../PowerManagement/meson.build.in            | 23 +++++++++++++++
- .../PowerManagement/package.nix               | 28 +++++++++++++++++++
  .../darwin/apple-source-releases/default.nix  |  2 +-
- .../apple-source-releases/versions.json       |  4 +++
- 5 files changed, 56 insertions(+), 11 deletions(-)
- delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/PowerManagement/default.nix
- create mode 100644 pkgs/os-specific/darwin/apple-source-releases/PowerManagement/meson.build.in
- create mode 100644 pkgs/os-specific/darwin/apple-source-releases/PowerManagement/package.nix
+ .../removefile/default.nix                    | 13 -----
+ .../removefile/meson.build.in                 | 43 ++++++++++++++++
+ .../removefile/package.nix                    | 49 +++++++++++++++++++
+ .../apple-source-releases/versions.json       |  4 ++
+ 5 files changed, 97 insertions(+), 14 deletions(-)
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/removefile/default.nix
+ create mode 100644 pkgs/os-specific/darwin/apple-source-releases/removefile/meson.build.in
+ create mode 100644 pkgs/os-specific/darwin/apple-source-releases/removefile/package.nix
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/PowerManagement/default.nix b/pkgs/os-specific/darwin/apple-source-releases/PowerManagement/default.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/default.nix b/pkgs/os-specific/darwin/apple-source-releases/default.nix
+index 75377190cc7f..e996e6e5e584 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/default.nix
+@@ -301,7 +301,7 @@ developerToolsPackages_11_3_1 // macosPackages_11_0_1 // {
+     mDNSResponder   = applePackage "mDNSResponder"     "osx-10.12.6"     "sha256-ddZr6tropkpdMJhq/kUlm3OwO8b0yxtkrMpwec8R4FY=" {};
+     objc4           = applePackage "objc4"             "osx-10.12.6"     "sha256-ZsxRpdsfv3Dxs7yBBCkjbKXKR6aXwkEpxc1XYXz7ueM=" {};
+     ppp             = applePackage "ppp"               "osx-10.12.6"     "sha256-M1zoEjjeKIDUEP6ACbpUJk3OXjobw4g/qzUmxGdX1J0=" {};
+-    removefile      = applePackage "removefile"        "osx-10.12.6"     "sha256-UpNk27kGXnZss1ZXWVJU9jLz/NW63ZAZEDLhyCYoi9M=" {};
++    removefile      = callPackage ./removefile/package.nix { };
+     xnu             = if isSdk10_12 then
+       applePackage "xnu" "osx-10.12.6" "sha256-C8TPQlUT3RbzAy8YnZPNtr70hpaVG9Llv0h42s3NENI=" {}
+     else macosPackages_11_0_1.xnu;
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/removefile/default.nix b/pkgs/os-specific/darwin/apple-source-releases/removefile/default.nix
 deleted file mode 100644
-index 5685d09e54fe..000000000000
---- a/pkgs/os-specific/darwin/apple-source-releases/PowerManagement/default.nix
+index 611f445e1ec9..000000000000
+--- a/pkgs/os-specific/darwin/apple-source-releases/removefile/default.nix
 +++ /dev/null
-@@ -1,10 +0,0 @@
--{ appleDerivation, xcbuildHook, IOKit }:
+@@ -1,13 +0,0 @@
+-{ appleDerivation', stdenvNoCC }:
 -
--appleDerivation {
--  nativeBuildInputs = [ xcbuildHook ];
--  buildInputs = [ IOKit ];
--  xcbuildFlags = [ "-target" "caffeinate" ];
+-appleDerivation' stdenvNoCC {
 -  installPhase = ''
--    install -D Products/Deployment/caffeinate $out/bin/caffeinate
+-    mkdir -p $out/include/
+-    cp removefile.h checkint.h $out/include/
+-  '';
+-
+-  appleHeaders = ''
+-    checkint.h
+-    removefile.h
 -  '';
 -}
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/PowerManagement/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/PowerManagement/meson.build.in
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/removefile/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/removefile/meson.build.in
 new file mode 100644
-index 000000000000..1abdb96c3ca5
+index 000000000000..672a15a40b8e
 --- /dev/null
-+++ b/pkgs/os-specific/darwin/apple-source-releases/PowerManagement/meson.build.in
-@@ -0,0 +1,23 @@
++++ b/pkgs/os-specific/darwin/apple-source-releases/removefile/meson.build.in
+@@ -0,0 +1,43 @@
 +# Build settings based on the upstream Xcode project.
-+# See: https://github.com/apple-oss-distributions/PowerManagement/blob/main/PowerManagement.xcodeproj/project.pbxproj
++# See: https://github.com/apple-oss-distributions/removefile/blob/main/removefile.xcodeproj/project.pbxproj
 +
 +# Project settings
-+project('PowerManagement', 'c', version : '@version@')
++project('removefile', 'c', version : '@version@')
 +
 +
 +# Dependencies
 +cc = meson.get_compiler('c')
 +
 +
-+# Binaries
-+caffeinate = executable(
-+    'caffeinate',
-+    dependencies : dependency('appleframeworks', modules : ['CoreFoundation', 'IOKit']),
++# Libraries
++library(
++    'removefile',
++    c_args : [
++        '-D__DARWIN_NOW_CANCELABLE=1',
++        # Define these flags for the 10.12 SDK assuming that users on older systems can’t encounter dataless files.
++        # https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/sys/stat.h#L520
++        '-DSF_DATALESS=0x40000000',
++        # https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/sys/resource.h#L598
++        '-DIOPOL_TYPE_VFS_MATERIALIZE_DATALESS_FILES=3',
++        # https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/sys/resource.h#L640
++        '-DIOPOL_MATERIALIZE_DATALESS_FILES_OFF=1',
++        # https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/sys/attr.h#L562
++        # '-DATTR_CMNEXT_LINKID=0x00000010',
++    ],
 +    install : true,
 +    sources : [
-+        'caffeinate/caffeinate.c',
++        'removefile.c',
++        'removefile_random.c',
++        'removefile_rename_unlink.c',
++        'removefile_sunlink.c',
++        'removefile_tree_walker.c',
 +    ],
 +)
-+install_man(
-+    'caffeinate/caffeinate.8',
++install_headers(
++    'checkint.h',
++    'removefile.h',
 +)
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/PowerManagement/package.nix b/pkgs/os-specific/darwin/apple-source-releases/PowerManagement/package.nix
++install_man(
++    'checkint.3',
++    'removefile.3',
++)
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/removefile/package.nix b/pkgs/os-specific/darwin/apple-source-releases/removefile/package.nix
 new file mode 100644
-index 000000000000..c6157dbf1c69
+index 000000000000..9eee8232d89f
 --- /dev/null
-+++ b/pkgs/os-specific/darwin/apple-source-releases/PowerManagement/package.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/os-specific/darwin/apple-source-releases/removefile/package.nix
+@@ -0,0 +1,49 @@
 +{
-+  lib,
 +  apple-sdk,
++  apple-sdk_10_13,
++  apple-sdk_11,
 +  mkAppleDerivation,
 +  stdenvNoCC,
 +}:
 +
 +let
-+  iokitUser = apple-sdk.sourceRelease "IOKitUser";
++  # The 10.12 SDK doesn’t have the files needed in the same places or possibly at all.
++  # Just use the 11.x SDK to make things easier.
++  xnu = apple-sdk_11.sourceRelease "xnu";
 +
 +  privateHeaders = stdenvNoCC.mkDerivation {
-+    name = "file_cmds-deps-private-headers";
++    name = "removefile-deps-private-headers";
 +
 +    buildCommand = ''
-+      install -D -t "$out/include/IOKit/pwr_mgt" \
-+        '${iokitUser}/pwr_mgt.subproj/IOPMLibPrivate.h'
++      mkdir -p "$out/include/apfs"
++      # APFS group is 'J' per https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/vfs/vfs_fsevents.c#L1054
++      cat <<EOF > "$out/include/apfs/apfs_fsctl.h"
++      #pragma once
++      #include <stdint.h>
++      #include <sys/ioccom.h>
++      struct xdstream_obj_id {
++        char* xdi_name;
++        uint64_t xdi_xdtream_obj_id;
++      };
++      #define APFS_CLEAR_PURGEABLE 0
++      #define APFSIOC_MARK_PURGEABLE _IOWR('J', 68, uint64_t)
++      #define APFSIOC_XDSTREAM_OBJ_ID _IOR('J', 35, struct xdstream_obj_id)
++      EOF
 +    '';
 +  };
 +in
 +mkAppleDerivation {
-+  releaseName = "PowerManagement";
++  releaseName = "removefile";
 +
-+  xcodeHash = "sha256-Zx3DwooXyY81jve5tSxmT13NKAsnsn6D2PRelh65Q7Q=";
++  outputs = [
++    "out"
++    "dev"
++    "man"
++  ];
++
++  xcodeHash = "sha256-wDm2LECjateIRDQyjJtcdbxHKVfN3Y8JXVd70d37Jy4=";
 +
 +  env.NIX_CFLAGS_COMPILE = "-I${privateHeaders}/include";
 +
-+  meta.description = "Contains the Darwin caffeinate command";
++  meta.description = "Darwin file removing library";
 +}
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/default.nix b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-index cab8fa007772..75377190cc7f 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-@@ -317,7 +317,7 @@ developerToolsPackages_11_3_1 // macosPackages_11_0_1 // {
-     system_cmds     = applePackage "system_cmds"       "macos-14.3"      "sha256-qFp9nkzsq9uQ7zoyfvO+3gvDlc7kaPvn6luvmO/Io30=" {};
-     text_cmds       = applePackage "text_cmds"         "osx-10.11.6"     "sha256-KSebU7ZyUsPeqn51nzuGNaNxs9pvmlIQQdkWXIVzDxw=" {};
-     top             = applePackage "top"               "osx-10.11.6"     "sha256-jbz64ODogtpNyLpXGSZj1jCBdFPVXcVcBkL1vc7g5qQ=" {};
--    PowerManagement = applePackage "PowerManagement"   "osx-10.11.6"     "sha256-bYGtYnBOcE5W03AZzfVTJXPZ6GgryGAMt/LgLPxFkVk=" {};
-+    PowerManagement = callPackage ./PowerManagement/package.nix { };
- 
-     # `configdHeaders` can’t use an override because `pkgs.darwin.configd` on aarch64-darwin will
-     # be replaced by SystemConfiguration.framework from the macOS SDK.
 diff --git a/pkgs/os-specific/darwin/apple-source-releases/versions.json b/pkgs/os-specific/darwin/apple-source-releases/versions.json
-index e5205489f4e9..f8acca90a704 100644
+index f8acca90a704..e1597744be46 100644
 --- a/pkgs/os-specific/darwin/apple-source-releases/versions.json
 +++ b/pkgs/os-specific/darwin/apple-source-releases/versions.json
-@@ -11,6 +11,10 @@
-     "hash": "sha256-p3CYITMljHVuwijeYnUbKaIWp/xPC4/hg1G1lO6PlFU=",
-     "version": "66108"
-   },
-+  "PowerManagement": {
-+    "hash": "sha256-bYGtYnBOcE5W03AZzfVTJXPZ6GgryGAMt/LgLPxFkVk=",
-+    "version": "572.50.1"
+@@ -58,5 +58,9 @@
+   "network_cmds": {
+     "hash": "sha256-PChAbC/4cHa0lbojElR2PHOUo+cDvsoNdiorle0IXss=",
+     "version": "606.40.2"
 +  },
-   "adv_cmds": {
-     "hash": "sha256-Ztp8ALWcviEpthoiY8ttWzGI8OcsLzsULjlqe8GIzw8=",
-     "version": "163"
++  "removefile": {
++    "hash": "sha256-UpNk27kGXnZss1ZXWVJU9jLz/NW63ZAZEDLhyCYoi9M=",
++    "version": "45"
+   }
+ }

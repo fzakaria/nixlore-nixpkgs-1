@@ -1,34 +1,29 @@
-From: "Daniel Fahey" <daniel.fahey@pm.me>
+From: "Rot127" <Rot127@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxKernel.kernels.linux_lqx: 6.10.9-lqx1 -> 6.11.2-lqx1
-Date: Thu, 10 Oct 2024 13:16:15 +0000
-Message-ID: <347734.patch.8fd84a5c85db@nixpkgs.nixlore.dev>
-In-Reply-To: <347734@nixpkgs.nixlore.dev>
-References: <347734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Rizin/Cutter: Add patch to disable PCRE2 JIT.
+Date: Thu, 10 Oct 2024 13:21:27 +0000
+Message-ID: <347699.rc1795420917@nixpkgs.nixlore.dev>
+In-Reply-To: <347699.rc1795243852@nixpkgs.nixlore.dev>
+References: <347699@nixpkgs.nixlore.dev> <347699.rc1795243852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347734/commits/8fd84a5c85dbec4f3b4f2072a287f7a959129a26
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347699#discussion_r1795420917
+X-GitHub-Login: Rot127
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/analysis/rizin/default.nix b/pkgs/development/tools/analysis/rizin/default.nix
+> @@ -60,6 +60,7 @@ let rizin = stdenv.mkDerivation rec {
+>      ./librz-wrapper-support.patch
+>  
+>      ./0001-fix-compilation-with-clang.patch
+> +    ./0002-disable-pcre2-jit.patch
 
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index 66157f6689cb..afca9bb2a44e 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -12,9 +12,9 @@ let
-     };
-     # ./update-zen.py lqx
-     lqx = {
--      version = "6.10.9"; #lqx
-+      version = "6.11.2"; #lqx
-       suffix = "lqx1"; #lqx
--      sha256 = "0y7r55iy7ylddv7yrlwkz7ps82j447a6m3khq2w4sfh8f0xy86p7"; #lqx
-+      sha256 = "0q5zdzb26azshn1n8fc5zy5n2sa7sz3q4khkjivafz6pyli1wfl8"; #lqx
-       isLqx = true;
-     };
-   };
+I think the relevant issue is https://github.com/NixOS/nixpkgs/issues/300056.
+Because for anything else then NixOS it works fine.
+
+If switching to PCRE 10.44 is the fix, it will be done when the new Cutter releases. But this might take a while.
+
+The patch here is more of a blind(!) hotfix. Because it just disables JIT completely.
+
+Can you give me any hint about the build issue? We could also instruct our users to build Cutter for themselves for the time being. But this would require simple build instructions IMHO.

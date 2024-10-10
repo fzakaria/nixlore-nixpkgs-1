@@ -1,58 +1,46 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] libudev-zero.meta.pkgConfigModules: init
-Date: Thu, 10 Oct 2024 14:12:37 +0000
-Message-ID: <347743.patch.b3c1ce8dbd4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] systemd.meta.pkgConfigModules: init
+Date: Thu, 10 Oct 2024 14:12:38 +0000
+Message-ID: <347743.patch.7017728c9487@nixpkgs.nixlore.dev>
 In-Reply-To: <347743@nixpkgs.nixlore.dev>
 References: <347743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347743/commits/b3c1ce8dbd4b8d6d413620b950f239faf232dba1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347743/commits/7017728c9487bf19866e6000f95ab765a97ad626
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libudev-zero/default.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/systemd/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/libraries/libudev-zero/default.nix b/pkgs/development/libraries/libudev-zero/default.nix
-index ffacc906b4ea..82bc25cca57a 100644
---- a/pkgs/development/libraries/libudev-zero/default.nix
-+++ b/pkgs/development/libraries/libudev-zero/default.nix
-@@ -1,13 +1,13 @@
--{ lib, stdenv, fetchFromGitHub }:
-+{ lib, stdenv, fetchFromGitHub, testers }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "libudev-zero";
-   version = "1.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "illiliti";
-     repo = "libudev-zero";
--    rev = version;
-+    rev = finalAttrs.version;
-     sha256 = "sha256-NXDof1tfr66ywYhCBDlPa+8DUfFj6YH0dvSaxHFqsXI=";
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index e1d681b1a5cd..35c14ecee552 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -4,6 +4,7 @@
+ , lib
+ , nixosTests
+ , pkgsCross
++, testers
+ , fetchFromGitHub
+ , fetchzip
+ , fetchpatch2
+@@ -795,6 +796,7 @@ stdenv.mkDerivation (finalAttrs: {
+             else "aarch64-multiplatform";
+         in
+         pkgsCross.${systemString}.systemd;
++      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+     };
    };
  
-@@ -19,12 +19,17 @@ stdenv.mkDerivation rec {
- 
-   installTargets = lib.optionals stdenv.hostPlatform.isStatic "install-static";
- 
-+  passthru.tests = {
-+    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+  };
-+
-   meta = with lib; {
-     homepage = "https://github.com/illiliti/libudev-zero";
-     description = "Daemonless replacement for libudev";
-     changelog = "https://github.com/illiliti/libudev-zero/releases/tag/${version}";
-     maintainers = with maintainers; [ qyliss shamilton ];
-     license = licenses.isc;
-+    pkgConfigModules = [ "libudev" ];
-     platforms = platforms.linux;
-   };
--}
-+})
+@@ -830,6 +832,7 @@ stdenv.mkDerivation (finalAttrs: {
+       publicDomain
+     ];
+     maintainers = with lib.maintainers; [ flokli kloenk ];
++    pkgConfigModules = [ "libsystemd" "libudev" "systemd" "udev" ];
+     # See src/basic/missing_syscall_def.h
+     platforms = with lib.platforms; lib.intersectLists linux
+       (aarch ++ x86 ++ loongarch64 ++ m68k ++ mips ++ power ++ riscv ++ s390);

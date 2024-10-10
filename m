@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprland: 44.0 -> 44.1
-Date: Thu, 10 Oct 2024 00:19:44 +0000
-Message-ID: <347624.c2403658152@nixpkgs.nixlore.dev>
-In-Reply-To: <347624@nixpkgs.nixlore.dev>
-References: <347624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.plotly: disable checks on darwin, unbreak
+Date: Thu, 10 Oct 2024 00:23:25 +0000
+Message-ID: <347567.c2403661567@nixpkgs.nixlore.dev>
+In-Reply-To: <347567@nixpkgs.nixlore.dev>
+References: <347567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347624#issuecomment-2403658152
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347567#issuecomment-2403661567
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Appears to be running fine on my laptop.
+> darwin derivation is now unchanged from before the checkphase was added
+
+It looks like `orca` is the blocker (which has been deprecated in favor of `kaleido`). You'll need to set it up as an optional dependency.

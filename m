@@ -1,185 +1,154 @@
 From: "Yury Shvedov" <yury.shvedov@kaspersky.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] freecad: make customizable
-Date: Thu, 10 Oct 2024 17:45:35 +0000
-Message-ID: <347776.patch.d3c8c86ac4b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] freecad: add tests for modules
+Date: Thu, 10 Oct 2024 17:45:36 +0000
+Message-ID: <347776.patch.71f8956ee40b@nixpkgs.nixlore.dev>
 In-Reply-To: <347776@nixpkgs.nixlore.dev>
 References: <347776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347776/commits/d3c8c86ac4b5451d259ab19a380e5908dc53ff6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347776/commits/71f8956ee40bb4e4bcf330570874926d69fc6488
 X-GitHub-Login: ein-shved
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FreeCad has addon system with various addons around the net.
-
-It has an addon-manager which allows to browse through
-registered addons and install them in runtime. But this is not nix-way,
-because you have to install addons again after system configuration
-moving.
-
-Additionally freecad allows you to manually install addons and put them to
-common folder or specify with command arguments.
-
-This patch introduces extra `customize` method to FreeCad derivation
-attrset (inspired from vim) which allows you to inject addons from nix
-configuration.
-
-```nix
-{ freecad
-, fetchFromGitHub
-}:
-let
-  cad-exchanger = fetchFromGitHub {
-    owner = "yorikvanhavre";
-    repo = "CADExchanger";
-    rev = "5c2cd792ddc4581b917ebe7add5ef960bf6c3e2a";
-    hash = "sha256-AST5bwhgMbvW3m8V1cv5PqKjJi2eSE1lbXpVLvRVzM8=";
-  };
-
-  freecad-customized = freecad.customize {
-    modules = [ cad-exchanger ];
-  };
-in
-freecad-customized
-```
-
-Change-Id: I64cea3a5c7c5d08d153424b98dafec4117808d21
+Change-Id: Ia5b5fb54120555b75fbeba6493f57f07d05dc2fc
 ---
- pkgs/by-name/fr/freecad/freecad-utils.nix | 98 +++++++++++++++++++++++
- pkgs/by-name/fr/freecad/package.nix       |  6 +-
- 2 files changed, 102 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/fr/freecad/freecad-utils.nix
+ pkgs/by-name/fr/freecad/package.nix           | 19 +--------
+ pkgs/by-name/fr/freecad/tests/default.nix     |  7 ++++
+ pkgs/by-name/fr/freecad/tests/modules.nix     | 42 +++++++++++++++++++
+ pkgs/by-name/fr/freecad/tests/python-path.nix | 18 ++++++++
+ 4 files changed, 68 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/by-name/fr/freecad/tests/default.nix
+ create mode 100644 pkgs/by-name/fr/freecad/tests/modules.nix
+ create mode 100644 pkgs/by-name/fr/freecad/tests/python-path.nix
 
-diff --git a/pkgs/by-name/fr/freecad/freecad-utils.nix b/pkgs/by-name/fr/freecad/freecad-utils.nix
-new file mode 100644
-index 000000000000..3fb384705a06
---- /dev/null
-+++ b/pkgs/by-name/fr/freecad/freecad-utils.nix
-@@ -0,0 +1,98 @@
-+{
-+  runCommand,
-+  buildEnv,
-+  makeWrapper,
-+  lib,
-+  python311,
-+  writeShellScript,
-+}:
-+let
-+  wrapPathsStr =
-+    flag: values:
-+    builtins.concatStringsSep " " (
-+      builtins.concatMap (p: [
-+        "--add-flags"
-+        flag
-+        "--add-flags"
-+        p
-+      ]) values
-+    );
-+
-+  wrapCfgStr =
-+    typ: val:
-+    let
-+      installer = writeShellScript "insteller-${typ}" ''
-+        dst="$HOME/.config/FreeCAD/${typ}.cfg"
-+        if [ ! -f "$dst" ]; then
-+          mkdir -p "$(dirname "$dst")"
-+          cp --no-preserve=mode,ownership '${val}' "$dst"
-+        fi
-+      '';
-+    in
-+    lib.optionalString (val != null) "--run ${installer}";
-+
-+  pythonsProcessed = builtins.map (
-+    pyt:
-+    if builtins.isString pyt then
-+      pyt
-+    else if builtins.isFunction pyt then
-+      "${(python311.withPackages pyt)}/lib/python3.11/site-packages"
-+    else
-+      throw "Expected string or function as python paths for freecad"
-+  );
-+
-+  makeCustomizable =
-+    freecad:
-+    freecad
-+    // {
-+      customize =
-+        {
-+          name ? freecad.name,
-+          modules ? [ ],
-+          pythons ? [ ],
-+          makeWrapperFlags ? [ ],
-+          userCfg ? null,
-+          systemCfg ? null,
-+        }:
-+        let
-+          modulesStr = wrapPathsStr "--module-path" modules;
-+          pythonsStr = wrapPathsStr "--python-path" (pythonsProcessed pythons);
-+          makeWrapperFlagsStr = builtins.concatStringsSep " " (builtins.map (f: "'${f}'") makeWrapperFlags);
-+
-+          userCfgStr = wrapCfgStr "user" userCfg;
-+          systemCfgStr = wrapCfgStr "system" systemCfg;
-+
-+          bin = runCommand "${name}-bin" { nativeBuildInputs = [ makeWrapper ]; } ''
-+            mkdir -p "$out/bin"
-+            for exe in FreeCAD{,Cmd}; do
-+              if [[ ! -e ${freecad}/bin/$exe ]]; then
-+                echo "No binary $exe in freecad package"
-+                false
-+              fi
-+              dest="$out/bin/$exe";
-+              makeWrapper "${freecad}/bin/$exe" "$dest" \
-+                --inherit-argv0                         \
-+                ${modulesStr}                           \
-+                ${pythonsStr}                           \
-+                ${userCfgStr}                           \
-+                ${systemCfgStr}                         \
-+                ${makeWrapperFlagsStr}
-+            done
-+            ln -s FreeCAD $out/bin/freecad
-+            ln -s FreeCADCmd $out/bin/freecadcmd
-+          '';
-+        in
-+        makeCustomizable (buildEnv {
-+          inherit name;
-+          paths = [
-+            (lib.lowPrio freecad)
-+            bin
-+          ];
-+        });
-+      override = f: makeCustomizable (freecad.override f);
-+      overrideAttrs = f: makeCustomizable (freecad.overrideAttrs f);
-+    };
-+in
-+{
-+  inherit makeCustomizable;
-+}
 diff --git a/pkgs/by-name/fr/freecad/package.nix b/pkgs/by-name/fr/freecad/package.nix
-index 2b44c6251bd5..bae0cc5890e8 100644
+index bae0cc5890e8..91370dc27e83 100644
 --- a/pkgs/by-name/fr/freecad/package.nix
 +++ b/pkgs/by-name/fr/freecad/package.nix
-@@ -1,4 +1,5 @@
- { lib
-+, callPackage
- , cmake
- , coin3d
- , doxygen
-@@ -60,8 +61,9 @@ let
-     scipy
-     shiboken2
-     ;
-+  freecad-utils = callPackage ./freecad-utils.nix { };
- in
--stdenv.mkDerivation (finalAttrs: {
-+freecad-utils.makeCustomizable (stdenv.mkDerivation (finalAttrs: {
-   pname = "freecad";
-   version = "1.0rc4";
+@@ -6,7 +6,6 @@
+ , eigen
+ , fetchFromGitHub
+ , fmt
+-, freecad
+ , gfortran
+ , gts
+ , hdf5
+@@ -23,7 +22,6 @@
+ , opencascade-occt_7_6
+ , pkg-config
+ , python311Packages
+-, runCommand  # for passthru.tests
+ , spaceNavSupport ? stdenv.hostPlatform.isLinux
+ , stdenv
+ , swig
+@@ -177,22 +175,7 @@ freecad-utils.makeCustomizable (stdenv.mkDerivation (finalAttrs: {
+     ln -s $out/bin/FreeCADCmd $out/bin/freecadcmd
+   '';
  
-@@ -215,4 +217,4 @@ stdenv.mkDerivation (finalAttrs: {
-     maintainers = with lib.maintainers; [ gebner srounce ];
-     platforms = lib.platforms.linux;
-   };
--})
-+}))
+-  passthru.tests = {
+-    # Check that things such as argument parsing still work correctly with
+-    # the above PYTHONPATH patch. Previously the patch used above changed
+-    # the `PyConfig_InitIsolatedConfig` to `PyConfig_InitPythonConfig`,
+-    # which caused the built-in interpreter to attempt (and fail) to doubly
+-    # parse argv. This should catch if that ever regresses and also ensures
+-    # that PYTHONPATH is still respected enough for the FreeCAD console to
+-    # successfully run and check that it was included in `sys.path`.
+-    python-path =
+-      runCommand "freecad-test-console"
+-        {
+-          nativeBuildInputs = [ freecad ];
+-        } ''
+-        HOME="$(mktemp -d)" PYTHONPATH="$(pwd)/test" FreeCADCmd --log-file $out -c "if not '$(pwd)/test' in sys.path: sys.exit(1)" </dev/null
+-      '';
+-  };
++  passthru.tests = callPackage ./tests {};
+ 
+   meta = {
+     homepage = "https://www.freecad.org";
+diff --git a/pkgs/by-name/fr/freecad/tests/default.nix b/pkgs/by-name/fr/freecad/tests/default.nix
+new file mode 100644
+index 000000000000..26fa5db07640
+--- /dev/null
++++ b/pkgs/by-name/fr/freecad/tests/default.nix
+@@ -0,0 +1,7 @@
++{
++  callPackage,
++}:
++{
++  python-path = callPackage ./python-path.nix { };
++  modules = callPackage ./modules.nix { };
++}
+diff --git a/pkgs/by-name/fr/freecad/tests/modules.nix b/pkgs/by-name/fr/freecad/tests/modules.nix
+new file mode 100644
+index 000000000000..44c1d4d5cb74
+--- /dev/null
++++ b/pkgs/by-name/fr/freecad/tests/modules.nix
+@@ -0,0 +1,42 @@
++{
++  freecad,
++  runCommand,
++  writeTextFile,
++}:
++let
++  mkModule =
++    n:
++    writeTextFile {
++      name = "module-${n}";
++      destination = "/Init.py";
++      text = ''
++        import sys
++        import os
++
++        out = os.environ['out']
++        f = open(out + "/module-${n}.touch", "w")
++        f.write("module-${n}");
++        f.close()
++      '';
++    };
++  module-1 = mkModule "1";
++  module-2 = mkModule "2";
++  freecad-customized = freecad.customize {
++    modules = [
++      module-1
++      module-2
++    ];
++  };
++in
++runCommand "freecad-test-modules"
++  {
++    nativeBuildInputs = [ freecad-customized ];
++  }
++  ''
++    mkdir $out
++    HOME="$(mktemp -d)" FreeCADCmd --log-file $out/freecad.log -c "sys.exit(0)" </dev/null
++    test -f $out/module-1.touch
++    test -f $out/module-2.touch
++    grep -q 'Initializing ${module-1}... done' $out/freecad.log
++    grep -q 'Initializing ${module-2}... done' $out/freecad.log
++  ''
+diff --git a/pkgs/by-name/fr/freecad/tests/python-path.nix b/pkgs/by-name/fr/freecad/tests/python-path.nix
+new file mode 100644
+index 000000000000..c8e73e98076a
+--- /dev/null
++++ b/pkgs/by-name/fr/freecad/tests/python-path.nix
+@@ -0,0 +1,18 @@
++{
++  freecad,
++  runCommand,
++}:
++# Check that things such as argument parsing still work correctly with
++# the above PYTHONPATH patch. Previously the patch used above changed
++# the `PyConfig_InitIsolatedConfig` to `PyConfig_InitPythonConfig`,
++# which caused the built-in interpreter to attempt (and fail) to doubly
++# parse argv. This should catch if that ever regresses and also ensures
++# that PYTHONPATH is still respected enough for the FreeCAD console to
++# successfully run and check that it was included in `sys.path`.
++runCommand "freecad-test-console"
++  {
++    nativeBuildInputs = [ freecad ];
++  }
++  ''
++    HOME="$(mktemp -d)" PYTHONPATH="$(pwd)/test" FreeCADCmd --log-file $out -c "if not '$(pwd)/test' in sys.path: sys.exit(1)" </dev/null
++  ''

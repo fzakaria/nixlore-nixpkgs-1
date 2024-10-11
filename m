@@ -1,15 +1,25 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix codeowner workflow for branches starting with "pr"
-Date: Fri, 11 Oct 2024 20:50:43 +0000
-Message-ID: <347831.merged.1728679843@nixpkgs.nixlore.dev>
-In-Reply-To: <347831@nixpkgs.nixlore.dev>
-References: <347831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.plotly: cleanup, enable checks on darwin
+Date: Fri, 11 Oct 2024 20:51:38 +0000
+Message-ID: <347763.rc1797413456@nixpkgs.nixlore.dev>
+In-Reply-To: <347763.rc1795735585@nixpkgs.nixlore.dev>
+References: <347763@nixpkgs.nixlore.dev> <347763.rc1795735585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347831
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347763#discussion_r1797413456
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e857941615688e07a70163fd83a60cf3221bb013.
+> diff --git a/pkgs/development/python-modules/plotly/default.nix b/pkgs/development/python-modules/plotly/default.nix
+> @@ -66,7 +65,7 @@ buildPythonPackage rec {
+>      ipython
+>      ipywidgets
+>      which
+> -    orca
+> +    # orca # unable to locate binary, is this the right package?
+
+They list the optional dependencies in https://github.com/plotly/plotly.py/blob/master/packages/python/plotly/optional-requirements.txt
+
+You have more history with this, so I'll trust your choice.

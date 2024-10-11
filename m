@@ -1,12 +1,12 @@
 From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.inotify: drop nose dependency; modernize
-Date: Fri, 11 Oct 2024 19:10:19 +0000
-Message-ID: <330776.rc1797334917@nixpkgs.nixlore.dev>
+Date: Fri, 11 Oct 2024 19:14:33 +0000
+Message-ID: <330776.rc1797338410@nixpkgs.nixlore.dev>
 In-Reply-To: <330776.rc1727123691@nixpkgs.nixlore.dev>
 References: <330776@nixpkgs.nixlore.dev> <330776.rc1727123691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330776#discussion_r1797334917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330776#discussion_r1797338410
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --replace-fail "['IN_ISDIR', 'IN_CREATE']" "['IN_CREATE', 'IN_ISDIR']" \
 > +      --replace-fail "['IN_ISDIR', 'IN_DELETE']" "['IN_DELETE', 'IN_ISDIR']"
 
-This fell off my radar the last few weeks, let me disable those tests.
+Resolved by disabling the tests.

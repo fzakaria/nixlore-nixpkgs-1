@@ -1,23 +1,38 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "Cal-Nine" <Cal-Nine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] apple-sdk_15: init at 15.0
-Date: Fri, 11 Oct 2024 09:19:20 +0000
-Message-ID: <347862.r2362354479@nixpkgs.nixlore.dev>
-In-Reply-To: <347862@nixpkgs.nixlore.dev>
-References: <347862@nixpkgs.nixlore.dev>
+Subject: Can't enter X11 session from Wayland sddm
+Date: Fri, 11 Oct 2024 09:19:53 +0000
+Message-ID: <347884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347862#pullrequestreview-2362354479
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347884
+X-GitHub-Login: Cal-Nine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Can't enter X11 desktop session (tested Plasma and Cinnamon X11 sessions) from the Wayland-enabled sddm. A black screen appears, then sddm reloads.
 
-LGTM
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Enable sddm as display manager
+2. set `services.displayManager.sddm.wayland.enable = true;`
 
-Quite an amazing improvement required-effort wise.
+### Expected behavior
+Launch any desktop installed including X11
 
-Maybe you can slap most of the contents of your OP in that empty README so there's at least minimal documentation going forward? (Even just a link to this PR would be enough for now.)
+### Additional context
+I believe this is what is happening in issue #340305 but it is hard to tell.
 
-Reviewed-by: toonn <toonn@users.noreply.github.com>
+NixOS 24.11 Unstable
+
+### Notify maintainers
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/347884

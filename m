@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.optimum: 1.22.0 -> 1.23.0
-Date: Fri, 11 Oct 2024 10:19:54 +0000
-Message-ID: <347894.patch.8facc9dcb6c4@nixpkgs.nixlore.dev>
-In-Reply-To: <347894@nixpkgs.nixlore.dev>
-References: <347894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua-language-server: disable tests on darwin
+Date: Fri, 11 Oct 2024 10:19:59 +0000
+Message-ID: <347769.c2407102277@nixpkgs.nixlore.dev>
+In-Reply-To: <347769@nixpkgs.nixlore.dev>
+References: <347769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347894/commits/8facc9dcb6c4794ae9171aaa176fb7d6f2065091
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347769#issuecomment-2407102277
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/optimum/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Just using remote builders to ssh build from a different machine. I tested with personal laptop and the darwin community builder.
 
-diff --git a/pkgs/development/python-modules/optimum/default.nix b/pkgs/development/python-modules/optimum/default.nix
-index d23fe4ab529b..02485462a8b1 100644
---- a/pkgs/development/python-modules/optimum/default.nix
-+++ b/pkgs/development/python-modules/optimum/default.nix
-@@ -31,7 +31,7 @@
- 
- buildPythonPackage rec {
-   pname = "optimum";
--  version = "1.22.0";
-+  version = "1.23.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -40,7 +40,7 @@ buildPythonPackage rec {
-     owner = "huggingface";
-     repo = "optimum";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-fVpSoa6s7puYO8BiA6aSAhSOTfiZJgaX5iwYkd9VdVo=";
-+    hash = "sha256-1A430tvuUsMiVmDbISdj2g5l05D6FswGKsjdUBpZrP0=";
-   };
- 
-   build-system = [ setuptools ];
+Probably I'm misunderstanding ssh building, but when you start a review on your darwin machine, it builds fine. However starting a review on your linux machine that ssh-es into your darwin machine, the build fails.

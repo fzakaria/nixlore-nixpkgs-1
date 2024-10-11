@@ -1,19 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_46_=E2=86=92_47?=
-Date: Fri, 11 Oct 2024 15:22:17 +0000
-Message-ID: <333911.r2363063351@nixpkgs.nixlore.dev>
-In-Reply-To: <333911@nixpkgs.nixlore.dev>
-References: <333911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos-rebuild: Support `system.nix` by default
+Date: Fri, 11 Oct 2024 15:56:45 +0000
+Message-ID: <333788.c2407699924@nixpkgs.nixlore.dev>
+In-Reply-To: <333788@nixpkgs.nixlore.dev>
+References: <333788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333911#pullrequestreview-2363063351
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333788#issuecomment-2407699924
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Perl diff LGTM
-
-Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
+We should probably get this moving if we want to make it before next release right?

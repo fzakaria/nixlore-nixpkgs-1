@@ -1,102 +1,147 @@
 From: "dflores1" <david.flores@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.spectra: init at 0.0.11
-Date: Fri, 11 Oct 2024 20:03:34 +0000
-Message-ID: <347979.patch.ffd03a6c7bc5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] multiqc: init at 1.25.1
+Date: Fri, 11 Oct 2024 20:03:35 +0000
+Message-ID: <347979.patch.428a386b5cf6@nixpkgs.nixlore.dev>
 In-Reply-To: <347979@nixpkgs.nixlore.dev>
 References: <347979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347979/commits/ffd03a6c7bc558865d5c7b554104d449454f224f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347979/commits/428a386b5cf6dad9fe462cccd8f6d89fc539eb6e
 X-GitHub-Login: dflores1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/spectra/default.nix        | 63 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/development/python-modules/spectra/default.nix
+ pkgs/by-name/mu/multiqc/package.nix | 122 ++++++++++++++++++++++++++++
+ 1 file changed, 122 insertions(+)
+ create mode 100644 pkgs/by-name/mu/multiqc/package.nix
 
-diff --git a/pkgs/development/python-modules/spectra/default.nix b/pkgs/development/python-modules/spectra/default.nix
+diff --git a/pkgs/by-name/mu/multiqc/package.nix b/pkgs/by-name/mu/multiqc/package.nix
 new file mode 100644
-index 000000000000..2a184d9cc628
+index 000000000000..c6c1283d3686
 --- /dev/null
-+++ b/pkgs/development/python-modules/spectra/default.nix
-@@ -0,0 +1,63 @@
++++ b/pkgs/by-name/mu/multiqc/package.nix
+@@ -0,0 +1,122 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  python3Packages,
 +  fetchFromGitHub,
-+  setuptools,
-+  pytestCheckHook,
-+  nose,
-+  colormath,
++  procps,
++  testers,
++  multiqc,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "spectra";
-+  version = "0.0.11";
++python3Packages.buildPythonApplication rec {
++  pname = "multiqc";
++  version = "1.25.1";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "jsvine";
-+    repo = "spectra";
-+    rev = "v${version}";
-+    sha256 = "sha256-4A2TWTxYqckJ3DX5cd2KN3KXcmO/lQdXmOEnGi76RsA=";
-+  };
++  disabled = python3Packages.pythonOlder "3.8";
 +
-+  dependencies = [ colormath ];
-+
-+  build-system = [ setuptools ];
-+
-+  postInstall = "install -Dm755 $src/spectra/grapefruit.py $out/bin/grapefruit.py";
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    nose
++  # Two data sources. One for the code, another for the test data
++  # thanks @rkoe. https://discourse.nixos.org/t/how-to-create-package-with-multiple-sources/9308/2
++  srcs = [
++    (fetchFromGitHub {
++      name = pname;
++      owner = "MultiQC";
++      repo = "MultiQC";
++      rev = "v${version}";
++      sha256 = "sha256-N2De/3Z6A3YgitugKrTd0cEeN1J6v1xCovkASjvTF08=";
++    })
++    (fetchFromGitHub {
++      name = "test-data";
++      owner = "ewels";
++      repo = "MultiQC_TestData";
++      rev = "bfecc7365746caba6fd80f20df9cd630db1c6f60";
++      sha256 = "sha256-HPgPgeWf0K5jCVPcQj5ecsMWZixs3Nw5riwD4M1dr9E=";
++    })
 +  ];
 +
-+  pytestFlagsArray = [ "-W 'ignore:pkg_resources is deprecated as an API:DeprecationWarning'" ];
++  sourceRoot = pname;
 +
-+  pythonImportsCheck = [ "spectra" ];
++  build-system = [ python3Packages.setuptools ];
++
++  postPatch = ''
++    substituteInPlace multiqc/plots/plotly/plot.py \
++      --replace-fail '"'ps'"' '"'${procps}/bin/ps'"'
++    substituteInPlace tests/test_cmdline.py \
++      --replace-fail '["'multiqc'"' '["'$out/bin/multiqc'"'
++  '';
++
++  preCheck = ''
++    chmod -R u+w ../test-data
++    ln -s ../test-data .
++  '';
++
++  dependencies = with python3Packages; [
++    click
++    humanize
++    importlib-metadata
++    jinja2
++    kaleido
++    markdown
++    numpy
++    packaging
++    requests
++    pillow
++    plotly
++    pyyaml
++    rich
++    rich-click
++    coloredlogs
++    spectra
++    pydantic
++    typeguard
++    tqdm
++  ];
++
++  optional-dependencies = {
++    dev = with python3Packages; [
++      pre-commit-hooks
++      pdoc3
++      pytest
++      pytest-cov
++      pytest-xdist
++      syrupy
++      pygithub
++      mypy
++      types-pyyaml
++      types-tqdm
++      types-requests
++      types-markdown
++      types-beautifulsoup4
++      types-pillow
++    ];
++  };
++
++  nativeCheckInputs = with python3Packages; [
++    pytest
++    pytest-cov
++    pytest-xdist
++    pytestCheckHook
++    syrupy
++    pygithub
++  ];
++
++  passthru.tests.version = testers.testVersion {
++    package = multiqc;
++  };
 +
 +  meta = {
-+    description = "Spectra is a Python library that makes color math, color scales, and color-space conversion easy";
++    description = "Aggregate bioinformatics results across many samples into a single report";
 +    longDescription = ''
-+      Spectra has support for:
++      MultiQC is a tool to create a single report with interactive plots for multiple bioinformatics analyses across many samples.
 +
-+      * Color scales
-+      * Color ranges
-+      * Color blending
-+      * Brightening/darkening colors
-+      * Saturating/desaturating colors
-+      * Conversion to/from multiple color spaces
-+
-+      Spectra is built on colormath and grapefruit. Spectra is enormously inspired by chroma.js and d3's scales.
++      Reports are generated by scanning given directories for recognised log files. These are parsed and a single HTML report is generated summarising the statistics for all logs found. MultiQC reports can describe multiple analysis steps and large numbers of samples within a single plot, and multiple analysis tools making it ideal for routine fast quality control.
 +    '';
-+    homepage = "https://github.com/jsvine/spectra";
++    homepage = "https://multiqc.info";
++    changelog = "https://github.com/MultiQC/MultiQC/blob/main/CHANGELOG.md";
 +    sourceProvenance = [ lib.sourceTypes.fromSource ];
-+    changelog = "https://github.com/jsvine/spectra/releases/tag/v${version}";
++    license = [ lib.licenses.gpl3Plus ];
 +    maintainers = [ lib.maintainers.dflores ];
-+    license = with lib.licenses; [
-+      mit
-+      asl20 # grapefruit.py
-+    ];
++    mainProgram = "multiqc";
 +    platforms = lib.platforms.unix;
 +  };
 +
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c026d04370f7..63e474825b7c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14680,6 +14680,8 @@ self: super: with self; {
- 
-   speaklater3 = callPackage ../development/python-modules/speaklater3 { };
- 
-+  spectra = callPackage ../development/python-modules/spectra { };
-+
-   spectral-cube = callPackage ../development/python-modules/spectral-cube { };
- 
-   speechbrain = callPackage ../development/python-modules/speechbrain { };

@@ -1,21 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipu6: update packages
-Date: Fri, 11 Oct 2024 13:55:19 +0000
-Message-ID: <347918.rc1796997433@nixpkgs.nixlore.dev>
-In-Reply-To: <347918.patch.f53387e15a15@nixpkgs.nixlore.dev>
-References: <347918@nixpkgs.nixlore.dev> <347918.patch.f53387e15a15@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/zapret: init
+Date: Fri, 11 Oct 2024 13:56:15 +0000
+Message-ID: <347805.c2407471765@nixpkgs.nixlore.dev>
+In-Reply-To: <347805@nixpkgs.nixlore.dev>
+References: <347805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347918#discussion_r1796997433
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347805#issuecomment-2407471765
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/video/webcam/ipu6.nix b/nixos/modules/hardware/video/webcam/ipu6.nix
-> @@ -27,8 +27,7 @@ in
->    config = mkIf cfg.enable {
->  
->      # Module is upstream as of 6.10
+> Just dropping in to ask about OfBorg's checks since I'm not familiar. It's been about 12 hours, why havent the darwin checks been completed yet?
 
-…then this comment isn't accurate anymore.
+Don't worry about it. Darwin checks are optional for Linux/NixOS changes and they usually take days to complete, especially near the final release staging cycles.
+
+Emily has been working on improving the Darwin OfBorg CI situation; hopefully their completion times will approach Linux's soon.

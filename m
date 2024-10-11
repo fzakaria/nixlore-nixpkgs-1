@@ -1,12 +1,12 @@
 From: "matejc" <matejc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ipu6: update packages
-Date: Fri, 11 Oct 2024 15:50:35 +0000
-Message-ID: <347918.rc1797145056@nixpkgs.nixlore.dev>
+Date: Fri, 11 Oct 2024 15:52:29 +0000
+Message-ID: <347918.rc1797147172@nixpkgs.nixlore.dev>
 In-Reply-To: <347918.rc1796997044@nixpkgs.nixlore.dev>
 References: <347918@nixpkgs.nixlore.dev> <347918.rc1796997044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347918#discussion_r1797145056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347918#discussion_r1797147172
 X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -      optional (kernelOlder "6.10") ipu6-drivers;
 > +    boot.extraModulePackages = with config.boot.kernelPackages; [ ipu6-drivers ];
 
-Ok, thats better than what I committed just now
+Pushed, check again please

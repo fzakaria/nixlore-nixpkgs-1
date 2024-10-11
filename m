@@ -1,17 +1,17 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/actual: init at 24.10.1
-Date: Fri, 11 Oct 2024 07:37:41 +0000
-Message-ID: <347825.r2362097921@nixpkgs.nixlore.dev>
-In-Reply-To: <347825@nixpkgs.nixlore.dev>
-References: <347825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.txtai: 7.3.0 -> 7.4.0 plus fixes
+Date: Fri, 11 Oct 2024 07:37:53 +0000
+Message-ID: <347622.c2406735659@nixpkgs.nixlore.dev>
+In-Reply-To: <347622@nixpkgs.nixlore.dev>
+References: <347622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347825#pullrequestreview-2362097921
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347622#issuecomment-2406735659
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> `nixpkgs-review` result
 
-Looks great, Thx for finishing the module.
+`aarch64-linux` failure is caused by `faiss` being broken (fixed in #347735).

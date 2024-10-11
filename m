@@ -1,15 +1,20 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "lumpsoid" <lumpsoid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.network: fix build on x86_64-darwin
-Date: Fri, 11 Oct 2024 07:42:08 +0000
-Message-ID: <346928.merged.1728632528@nixpkgs.nixlore.dev>
-In-Reply-To: <346928@nixpkgs.nixlore.dev>
-References: <346928@nixpkgs.nixlore.dev>
+Subject: Re: starting obsidian causing nvidia gpu process crash on wayland
+Date: Fri, 11 Oct 2024 09:21:41 +0000
+Message-ID: <346881.c2407000534@nixpkgs.nixlore.dev>
+In-Reply-To: <346881@nixpkgs.nixlore.dev>
+References: <346881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346928
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346881#issuecomment-2407000534
+X-GitHub-Login: lumpsoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e49986fbf2c8312df0299f8eefb74f6a3a9cb67d.
+I've been switching to x11 to work on the project.
+Today wanted to check this fact 
+
+> Actually, NIXOS_OZONE_WL = "1"; is what's causing the problem.
+
+but it started normally for some reason, didn't update either flake.lock for this project or nixos configuration, so not really sure what happened, sorry

@@ -1,40 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.dissect-cstruct: 4.1 -> 4.2
-Date: Fri, 11 Oct 2024 10:18:05 +0000
-Message-ID: <347892.patch.b064de6bd6cb@nixpkgs.nixlore.dev>
-In-Reply-To: <347892@nixpkgs.nixlore.dev>
-References: <347892@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wlock: init at 0-unstable-2024-09-13
+Date: Fri, 11 Oct 2024 10:18:45 +0000
+Message-ID: <347893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347892/commits/b064de6bd6cbb09ad3d9276360447632fa070af5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347893
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dissect-cstruct/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+wlock is a session locker for Wayland.
 
-diff --git a/pkgs/development/python-modules/dissect-cstruct/default.nix b/pkgs/development/python-modules/dissect-cstruct/default.nix
-index 05127c50e84d..3f020492ff67 100644
---- a/pkgs/development/python-modules/dissect-cstruct/default.nix
-+++ b/pkgs/development/python-modules/dissect-cstruct/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "dissect-cstruct";
--  version = "4.1";
-+  version = "4.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "fox-it";
-     repo = "dissect.cstruct";
-     rev = "refs/tags/${version}";
--    hash = "sha256-8CEvn2TJTXm0t4GBG9OQo9TgSy1+sTZIusaiiGNu05M=";
-+    hash = "sha256-HYBt1ok2ytqBodHwpBPQqjm9fNPkE6ID2j9Bn2sm7wA=";
-   };
- 
-   build-system = [
+https://codeberg.org/sewn/wlock
+
+Fixes #346111
+cc @yzhou216
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347893
+base-commit: 4a29ed175a7b955c3cc12351ea93ff45cb948abb

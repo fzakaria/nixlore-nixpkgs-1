@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Formalize creation of the stdenv team
-Date: Fri, 11 Oct 2024 19:09:40 +0000
-Message-ID: <347955.c2407984475@nixpkgs.nixlore.dev>
-In-Reply-To: <347955@nixpkgs.nixlore.dev>
-References: <347955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netscanner: 0.5.3 -> 0.6.0
+Date: Fri, 11 Oct 2024 19:11:23 +0000
+Message-ID: <347882.r2363425905@nixpkgs.nixlore.dev>
+In-Reply-To: <347882@nixpkgs.nixlore.dev>
+References: <347882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347955#issuecomment-2407984475
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347882#pullrequestreview-2363425905
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe I'm over-committed already.
+Approved.
+
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>

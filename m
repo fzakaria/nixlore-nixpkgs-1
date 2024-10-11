@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.dissect-cstruct: 4.1 -> 4.2
-Date: Fri, 11 Oct 2024 10:50:20 +0000
-Message-ID: <347892.r2362519328@nixpkgs.nixlore.dev>
-In-Reply-To: <347892@nixpkgs.nixlore.dev>
-References: <347892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/zapret: init
+Date: Fri, 11 Oct 2024 10:51:47 +0000
+Message-ID: <347805.c2407152831@nixpkgs.nixlore.dev>
+In-Reply-To: <347805@nixpkgs.nixlore.dev>
+References: <347805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347892#pullrequestreview-2362519328
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347805#issuecomment-2407152831
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Sorry, I need other maintainers guidance on this. I don't see a reason why nixpkgs should follow flakes from the wild, but I might be wrong. For now it follows consistent logic of all other NixOS package-specific services. Anyway why would anyone use both at the same time?
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+There's no need to care about what other repos do. `services.zapret` is appropriate.

@@ -1,25 +1,27 @@
-From: "0JAY0" <0JAY0@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_discord_0.70_=E2=86=92_0.71?=
-Date: Fri, 11 Oct 2024 07:05:12 +0000
-Message-ID: <347858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/actual: init at 24.10.1
+Date: Fri, 11 Oct 2024 07:07:05 +0000
+Message-ID: <347825.rc1796516361@nixpkgs.nixlore.dev>
+In-Reply-To: <347825.patch.93af2d0523f4@nixpkgs.nixlore.dev>
+References: <347825@nixpkgs.nixlore.dev> <347825.patch.93af2d0523f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347858
-X-GitHub-Login: 0JAY0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347825#discussion_r1796516361
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package name: discord
-Latest released version: 0.0.71
-Current version on the unstable channel: 0.0.70
-Current version on the stable/release channel: 0.0.67
-Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+> diff --git a/nixos/modules/services/web-apps/actual.nix b/nixos/modules/services/web-apps/actual.nix
+> @@ -0,0 +1,154 @@
+> [...]
+> +    systemd.services.actual = {
+> +      description = "Actual server, a local-first personal finance app";
+> +      after = [ "network.target" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +      environment.ACTUAL_CONFIG_PATH = configFile;
+> +      serviceConfig = {
+> +        ExecStart = getExe cfg.package;
+> +        User = cfg.user;
 
-Notify maintainers
-@Scrumplex
-@Artturin
-@jopejoe1
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/347858
+Any reason why we're not using Dynamic User? I don't think the program will have a great amount of data.

@@ -1,23 +1,35 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freshBootstrapTools.bootstrapTools: update for new SDK pattern
-Date: Fri, 11 Oct 2024 22:41:24 +0000
-Message-ID: <348000.rc1797476904@nixpkgs.nixlore.dev>
-In-Reply-To: <348000.rc1797474330@nixpkgs.nixlore.dev>
-References: <348000@nixpkgs.nixlore.dev> <348000.rc1797474330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] legcord: init at 1.0.1, armcord: remove, add throw with migration details
+Date: Fri, 11 Oct 2024 22:41:27 +0000
+Message-ID: <347988.c2408205833@nixpkgs.nixlore.dev>
+In-Reply-To: <347988@nixpkgs.nixlore.dev>
+References: <347988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348000#discussion_r1797476904
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347988#issuecomment-2408205833
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/darwin/test-bootstrap-tools.nix b/pkgs/stdenv/darwin/test-bootstrap-tools.nix
-> @@ -30,7 +31,7 @@ builtins.derivation {
->      mkdir -p $out/bin
->  
->      for exe in $tools/bin/*; do
-> -      [[ $exe =~ bunzip2|codesign.*|false|install_name_tool|ld|lipo|pbzx|ranlib|rewrite-tbd|sigtool ]] && continue
-> +      [[ $exe =~ bunzip2|codesign.*|false|install_name_tool|jq|ld|lipo|pbzx|ranlib|sigtool|tapi ]] && continue
+```
+       … while evaluating attribute 'buildPhase' of derivation 'legcord-1.0.0'
 
-Oh, right. Exclusion list. I’ll drop jq and tapi from it.
+         at /home/emily/.cache/nixpkgs-review/pr-347988/nixpkgs/pkgs/by-name/le/legcord/package.nix:31:3:
+
+           30|
+           31|   buildPhase = ''
+             |   ^
+           32|     runHook preBuild
+
+       error: attribute 'dist' missing
+
+       at /home/emily/.cache/nixpkgs-review/pr-347988/nixpkgs/pkgs/by-name/le/legcord/package.nix:38:26:
+
+           37|       --dir \
+           38|       -c.electronDist="${electron_32.dist}" \
+             |                          ^
+           39|       -c.electronVersion="${electron_32.version}"
+```
+
+Not quite sure what’s going on there (source vs. binary package difference?).

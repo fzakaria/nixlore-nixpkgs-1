@@ -1,46 +1,45 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipu6: update packages
-Date: Fri, 11 Oct 2024 15:46:53 +0000
-Message-ID: <347918.rc1797140583@nixpkgs.nixlore.dev>
-In-Reply-To: <347918.rc1796997044@nixpkgs.nixlore.dev>
-References: <347918@nixpkgs.nixlore.dev> <347918.rc1796997044@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.dissect-cstruct: 4.1 -> 4.2, python312Packages.dissect-cobaltstrike: 1.0.0 -> 1.2.0
+Date: Fri, 11 Oct 2024 15:50:27 +0000
+Message-ID: <347948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347918#discussion_r1797140583
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347948
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/video/webcam/ipu6.nix b/nixos/modules/hardware/video/webcam/ipu6.nix
-> @@ -27,8 +27,7 @@ in
->    config = mkIf cfg.enable {
->  
->      # Module is upstream as of 6.10
-> -    boot.extraModulePackages = with config.boot.kernelPackages;
-> -      optional (kernelOlder "6.10") ipu6-drivers;
-> +    boot.extraModulePackages = with config.boot.kernelPackages; [ ipu6-drivers ];
+## Things done
 
-This brings in the following modules:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```
-./lib/modules/6.11.3/updates/drivers/media/i2c/hi556.ko.xz
-./lib/modules/6.11.3/updates/drivers/media/i2c/hm11b1.ko.xz
-./lib/modules/6.11.3/updates/drivers/media/i2c/hm2170.ko.xz
-./lib/modules/6.11.3/updates/drivers/media/i2c/hm2172.ko.xz
-./lib/modules/6.11.3/updates/drivers/media/i2c/ov01a10.ko.xz
-./lib/modules/6.11.3/updates/drivers/media/i2c/ov01a1s.ko.xz
-./lib/modules/6.11.3/updates/drivers/media/i2c/ov02c10.ko.xz
-./lib/modules/6.11.3/updates/drivers/media/i2c/ov02e10.ko.xz
-./lib/modules/6.11.3/updates/drivers/media/i2c/ov05c10.ko.xz
-./lib/modules/6.11.3/updates/drivers/media/i2c/ov2740.ko.xz
-./lib/modules/6.11.3/updates/drivers/media/pci/intel/ipu6/psys/intel-ipu6-psys.ko.xz
-```
+---
 
-So I guess we can update the comment to say: 
+Add a :+1: [reaction] to [pull requests you find important].
 
-```
-# Still needs various out-of-tree i2c and the `intel-ipu6-psys` kernel driver
-```
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347948
+base-commit: a28d979c007fde3ef0e0103e812c696aeb114450

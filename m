@@ -1,15 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cpplint: 1.7.0 -> 2.0.0
-Date: Fri, 11 Oct 2024 21:49:34 +0000
-Message-ID: <347694.merged.1728683374@nixpkgs.nixlore.dev>
-In-Reply-To: <347694@nixpkgs.nixlore.dev>
-References: <347694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.debugpy: 1.8.6 -> 1.8.7
+Date: Fri, 11 Oct 2024 21:49:44 +0000
+Message-ID: <347996.c2408163905@nixpkgs.nixlore.dev>
+In-Reply-To: <347996@nixpkgs.nixlore.dev>
+References: <347996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347694
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347996#issuecomment-2408163905
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4071a961b6cce17d50a1b3ae7ceca0d8b3e88e5.
+Result of `nixpkgs-review pr 347996` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- home-assistant-component-tests.debugpy
+- python311Packages.debugpy
+- python311Packages.debugpy.dist
+- python312Packages.debugpy
+- python312Packages.debugpy.dist
+- vscode-extensions.ms-python.python

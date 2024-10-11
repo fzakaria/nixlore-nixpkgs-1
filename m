@@ -1,12 +1,12 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lua-language-server: disable tests on darwin
-Date: Fri, 11 Oct 2024 02:09:35 +0000
-Message-ID: <347769.c2406401062@nixpkgs.nixlore.dev>
+Date: Fri, 11 Oct 2024 02:14:58 +0000
+Message-ID: <347769.c2406406032@nixpkgs.nixlore.dev>
 In-Reply-To: <347769@nixpkgs.nixlore.dev>
 References: <347769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347769#issuecomment-2406401062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347769#issuecomment-2406406032
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -61,7 +61,7 @@ Command: `nixpkgs-review pr 347769`
 ---
 ### `aarch64-darwin`
 
-  :x: 7 packages failed to build:
+  :white_check_mark: 7 packages built:
 
 - lua-language-server
 - lua51Packages.llscheck

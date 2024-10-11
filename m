@@ -1,33 +1,35 @@
 From: "Rhys Davies" <rhys@memes.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] microsoft-edge: Remove beta and dev versions
-Date: Fri, 11 Oct 2024 03:44:35 +0000
-Message-ID: <347836.patch.ee546cfe11c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] microsoft-edge: move to by-name
+Date: Fri, 11 Oct 2024 03:44:36 +0000
+Message-ID: <347836.patch.5954aeeacaf7@nixpkgs.nixlore.dev>
 In-Reply-To: <347836@nixpkgs.nixlore.dev>
 References: <347836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347836/commits/ee546cfe11c6909f4c92753be336f692f26c83e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347836/commits/5954aeeacaf77714487d412470748f7edb638024
 X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../browsers/microsoft-edge/browser.nix       | 197 ----------------
- .../browsers/microsoft-edge/default.nix       | 211 ++++++++++++++++--
- .../browsers/microsoft-edge/update.py         |  36 +--
- pkgs/top-level/all-packages.nix               |   4 +-
- 4 files changed, 200 insertions(+), 248 deletions(-)
- delete mode 100644 pkgs/applications/networking/browsers/microsoft-edge/browser.nix
+ .../browsers/microsoft-edge/default.nix       | 197 ------------------
+ .../browsers/microsoft-edge/update.py         |  44 ----
+ pkgs/by-name/mi/microsoft-edge/package.nix    | 197 ++++++++++++++++++
+ pkgs/by-name/mi/microsoft-edge/update.py      |  44 ++++
+ pkgs/top-level/all-packages.nix               |   2 -
+ 5 files changed, 241 insertions(+), 243 deletions(-)
+ delete mode 100644 pkgs/applications/networking/browsers/microsoft-edge/default.nix
+ delete mode 100755 pkgs/applications/networking/browsers/microsoft-edge/update.py
+ create mode 100644 pkgs/by-name/mi/microsoft-edge/package.nix
+ create mode 100755 pkgs/by-name/mi/microsoft-edge/update.py
 
-diff --git a/pkgs/applications/networking/browsers/microsoft-edge/browser.nix b/pkgs/applications/networking/browsers/microsoft-edge/browser.nix
+diff --git a/pkgs/applications/networking/browsers/microsoft-edge/default.nix b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
 deleted file mode 100644
-index 71791ac71180..000000000000
---- a/pkgs/applications/networking/browsers/microsoft-edge/browser.nix
+index a4ed52e16cff..000000000000
+--- a/pkgs/applications/networking/browsers/microsoft-edge/default.nix
 +++ /dev/null
 @@ -1,197 +0,0 @@
--{ channel, version, revision, hash }:
--
 -{ stdenv
 -, fetchurl
 -, lib
@@ -71,6 +73,8 @@ index 71791ac71180..000000000000
 -
 -  baseName = "microsoft-edge";
 -
+-  channel = "stable";
+-
 -  shortName = if channel == "stable"
 -              then "msedge"
 -              else "msedge-" + channel;
@@ -86,11 +90,11 @@ index 71791ac71180..000000000000
 -
 -stdenv.mkDerivation rec {
 -  pname="${baseName}-${channel}";
--  inherit version;
+-  version = "129.0.2792.65";
 -
 -  src = fetchurl {
--    url = "https://packages.microsoft.com/repos/edge/pool/main/m/${baseName}-${channel}/${baseName}-${channel}_${version}-${revision}_amd64.deb";
--    inherit hash;
+-    url = "https://packages.microsoft.com/repos/edge/pool/main/m/${baseName}-${channel}/${baseName}-${channel}_${version}-1_amd64.deb";
+-    hash = "sha256-xuCtHptE2CG4aiY7gu2sWW3Km4qfB0E/L/PBACIaKOc=";
 -  };
 -
 -  nativeBuildInputs = [
@@ -223,28 +227,62 @@ index 71791ac71180..000000000000
 -    maintainers = with maintainers; [ zanculmarktum kuwii rhysmdnz ];
 -  };
 -}
-diff --git a/pkgs/applications/networking/browsers/microsoft-edge/default.nix b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
-index 5721c6e616b9..a4ed52e16cff 100644
---- a/pkgs/applications/networking/browsers/microsoft-edge/default.nix
-+++ b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
-@@ -1,20 +1,197 @@
--{
--  beta = import ./browser.nix {
--    channel = "beta";
--    version = "130.0.2849.5";
--    revision = "1";
--    hash = "sha256-chvB84+zu6/xgRHyUk33aicc44QJLxxdOOu0ngqmsFM=";
--  };
--  dev = import ./browser.nix {
--    channel = "dev";
--    version = "130.0.2849.1";
--    revision = "1";
--    hash = "sha256-JObqtaaUR6J4rZ90WWw7Ku5Ntl/QBWHo23T7Ohu5p1s=";
--  };
--  stable = import ./browser.nix {
--    channel = "stable";
--    version = "129.0.2792.65";
--    revision = "1";
+diff --git a/pkgs/applications/networking/browsers/microsoft-edge/update.py b/pkgs/applications/networking/browsers/microsoft-edge/update.py
+deleted file mode 100755
+index c9a048d504c8..000000000000
+--- a/pkgs/applications/networking/browsers/microsoft-edge/update.py
++++ /dev/null
+@@ -1,44 +0,0 @@
+-#! /usr/bin/env nix-shell
+-#! nix-shell -i python3 -p python3Packages.packaging python3Packages.debian common-updater-scripts
+-
+-import base64
+-import textwrap
+-import os
+-from urllib import request
+-
+-from collections import OrderedDict
+-from debian.deb822 import Packages
+-from debian.debian_support import Version
+-from os.path import abspath, dirname
+-
+-PIN_PATH = dirname(abspath(__file__)) + '/default.nix'
+-
+-def packages():
+-    packages_url = 'https://packages.microsoft.com/repos/edge/dists/stable/main/binary-amd64/Packages'
+-    handle = request.urlopen(packages_url)
+-    return handle
+-
+-
+-def latest_packages(packages: bytes):
+-    latest_packages: OrderedDict[str, Packages] = {}
+-    for package in Packages.iter_paragraphs(packages, use_apt_pkg=False):
+-        name: str = package['Package']
+-        if not name.startswith('microsoft-edge-stable'):
+-            continue
+-        channel = name.replace('microsoft-edge-', '')
+-        if channel not in latest_packages:
+-            latest_packages[channel] = package
+-        else:
+-            old_package = latest_packages[channel]
+-            if old_package.get_version() < package.get_version():  # type: ignore
+-                latest_packages[channel] = package
+-    return OrderedDict(sorted(latest_packages.items(), key=lambda x:x[0]))
+-
+-
+-def write_expression():
+-    latest = latest_packages(packages())
+-    version = Version.re_valid_version.match(latest['stable']['Version']).group('upstream_version')
+-    os.system(f'update-source-version microsoft-edge "{version}"')
+-
+-
+-write_expression()
+diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
+new file mode 100644
+index 000000000000..a4ed52e16cff
+--- /dev/null
++++ b/pkgs/by-name/mi/microsoft-edge/package.nix
+@@ -0,0 +1,197 @@
 +{ stdenv
 +, fetchurl
 +, lib
@@ -309,8 +347,8 @@ index 5721c6e616b9..a4ed52e16cff 100644
 +
 +  src = fetchurl {
 +    url = "https://packages.microsoft.com/repos/edge/pool/main/m/${baseName}-${channel}/${baseName}-${channel}_${version}-1_amd64.deb";
-     hash = "sha256-xuCtHptE2CG4aiY7gu2sWW3Km4qfB0E/L/PBACIaKOc=";
-   };
++    hash = "sha256-xuCtHptE2CG4aiY7gu2sWW3Km4qfB0E/L/PBACIaKOc=";
++  };
 +
 +  nativeBuildInputs = [
 +    makeWrapper
@@ -441,83 +479,67 @@ index 5721c6e616b9..a4ed52e16cff 100644
 +    platforms = [ "x86_64-linux" ];
 +    maintainers = with maintainers; [ zanculmarktum kuwii rhysmdnz ];
 +  };
- }
-diff --git a/pkgs/applications/networking/browsers/microsoft-edge/update.py b/pkgs/applications/networking/browsers/microsoft-edge/update.py
-index 724a83d09d54..c9a048d504c8 100755
---- a/pkgs/applications/networking/browsers/microsoft-edge/update.py
-+++ b/pkgs/applications/networking/browsers/microsoft-edge/update.py
-@@ -1,8 +1,9 @@
- #! /usr/bin/env nix-shell
--#! nix-shell -i python3 -p python3Packages.packaging python3Packages.debian
++}
+diff --git a/pkgs/by-name/mi/microsoft-edge/update.py b/pkgs/by-name/mi/microsoft-edge/update.py
+new file mode 100755
+index 000000000000..c9a048d504c8
+--- /dev/null
++++ b/pkgs/by-name/mi/microsoft-edge/update.py
+@@ -0,0 +1,44 @@
++#! /usr/bin/env nix-shell
 +#! nix-shell -i python3 -p python3Packages.packaging python3Packages.debian common-updater-scripts
- 
- import base64
- import textwrap
++
++import base64
++import textwrap
 +import os
- from urllib import request
- 
- from collections import OrderedDict
-@@ -22,7 +23,7 @@ def latest_packages(packages: bytes):
-     latest_packages: OrderedDict[str, Packages] = {}
-     for package in Packages.iter_paragraphs(packages, use_apt_pkg=False):
-         name: str = package['Package']
--        if not name.startswith('microsoft-edge-'):
++from urllib import request
++
++from collections import OrderedDict
++from debian.deb822 import Packages
++from debian.debian_support import Version
++from os.path import abspath, dirname
++
++PIN_PATH = dirname(abspath(__file__)) + '/default.nix'
++
++def packages():
++    packages_url = 'https://packages.microsoft.com/repos/edge/dists/stable/main/binary-amd64/Packages'
++    handle = request.urlopen(packages_url)
++    return handle
++
++
++def latest_packages(packages: bytes):
++    latest_packages: OrderedDict[str, Packages] = {}
++    for package in Packages.iter_paragraphs(packages, use_apt_pkg=False):
++        name: str = package['Package']
 +        if not name.startswith('microsoft-edge-stable'):
-             continue
-         channel = name.replace('microsoft-edge-', '')
-         if channel not in latest_packages:
-@@ -34,37 +35,10 @@ def latest_packages(packages: bytes):
-     return OrderedDict(sorted(latest_packages.items(), key=lambda x:x[0]))
- 
- 
--def nix_expressions(latest: dict[str, Packages]):
--    channel_strs: list[str] = []
--    for channel, package in latest.items():
--        print(f"Processing {channel} {package['Version']}")
--        match = Version.re_valid_version.match(package['Version'])
--        assert match is not None
--
--        version = match.group('upstream_version')
--        revision = match.group('debian_revision')
--        sri = 'sha256-' + \
--            base64.b64encode(bytes.fromhex(package['SHA256'])).decode('ascii')
--
--        channel_str = textwrap.dedent(
--            f'''\
--            {channel} = import ./browser.nix {{
--              channel = "{channel}";
--              version = "{version}";
--              revision = "{revision}";
--              hash = "{sri}";
--            }};'''
--        )
--        channel_strs.append(channel_str)
--    return channel_strs
--
--
- def write_expression():
-     latest = latest_packages(packages())
--    channel_strs = nix_expressions(latest)
--    nix_expr = '{\n' + textwrap.indent('\n'.join(channel_strs), '  ') + '\n}\n'
--    with open(PIN_PATH, 'w') as f:
--        f.write(nix_expr)
++            continue
++        channel = name.replace('microsoft-edge-', '')
++        if channel not in latest_packages:
++            latest_packages[channel] = package
++        else:
++            old_package = latest_packages[channel]
++            if old_package.get_version() < package.get_version():  # type: ignore
++                latest_packages[channel] = package
++    return OrderedDict(sorted(latest_packages.items(), key=lambda x:x[0]))
++
++
++def write_expression():
++    latest = latest_packages(packages())
 +    version = Version.re_valid_version.match(latest['stable']['Version']).group('upstream_version')
 +    os.system(f'update-source-version microsoft-edge "{version}"')
- 
- 
- write_expression()
++
++
++write_expression()
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5e0f332c6b79..0fb368cc55cf 100644
+index 0fb368cc55cf..a533b203d0f4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -21993,9 +21993,7 @@ with pkgs;
+@@ -21993,8 +21993,6 @@ with pkgs;
  
    microsoft-gsl = callPackage ../development/libraries/microsoft-gsl { };
  
--  microsoft-edge = callPackage (import ../applications/networking/browsers/microsoft-edge).stable { };
--  microsoft-edge-beta = callPackage (import ../applications/networking/browsers/microsoft-edge).beta { };
--  microsoft-edge-dev = callPackage (import ../applications/networking/browsers/microsoft-edge).dev { };
-+  microsoft-edge = callPackage ../applications/networking/browsers/microsoft-edge { };
- 
+-  microsoft-edge = callPackage ../applications/networking/browsers/microsoft-edge { };
+-
    micronucleus = callPackage ../development/tools/misc/micronucleus { };
  
+   markdown-anki-decks = callPackage ../tools/misc/markdown-anki-decks { };

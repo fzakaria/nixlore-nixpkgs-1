@@ -1,15 +1,15 @@
-From: "afermg" <afermg@users.noreply.github.com>
+From: "sleepynix" <sleepynix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazarr: fix unpackPhase error
-Date: Mon, 07 Oct 2024 00:32:57 +0000
-Message-ID: <317780.closed.1728261177@nixpkgs.nixlore.dev>
-In-Reply-To: <317780@nixpkgs.nixlore.dev>
-References: <317780@nixpkgs.nixlore.dev>
+Subject: Re: libreoffice: trying to open the help crashes the application
+Date: Fri, 11 Oct 2024 12:17:12 +0000
+Message-ID: <318018.c2407292328@nixpkgs.nixlore.dev>
+In-Reply-To: <318018@nixpkgs.nixlore.dev>
+References: <318018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317780
-X-GitHub-Login: afermg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318018#issuecomment-2407292328
+X-GitHub-Login: sleepynix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I can confirm, help window works as expected again in current version from stable `nixpkgs` as well (24.2.5.2). Thanks!

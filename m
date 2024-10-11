@@ -1,49 +1,63 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/pam: Check against absolute module paths
-Date: Fri, 11 Oct 2024 15:44:23 +0000
-Message-ID: <347945@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/pam: Check against absolute module paths
+Date: Fri, 11 Oct 2024 15:44:24 +0000
+Message-ID: <347945.patch.ce72a8a27cec@nixpkgs.nixlore.dev>
+In-Reply-To: <347945@nixpkgs.nixlore.dev>
+References: <347945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347945/commits/ce72a8a27cec1fcc79eb138f722c8ffddd9d2ba6
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixosTests.pam-file-contents` fails because it expects relative paths for PAM modules from `pkgs.linux-pam`, while the NixOS module generates absolute paths (cf. https://github.com/NixOS/nixpkgs/pull/347937#issuecomment-2407655591).
-
-This modifies the test to check against absolute paths.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/pam/pam-file-contents.nix |  4 ++--
+ nixos/tests/pam/test_chfn.py          | 14 +++++++-------
+ 2 files changed, 9 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347945
-base-commit: f379c22feea78b389751854f530f88fa94ef6ce6
+diff --git a/nixos/tests/pam/pam-file-contents.nix b/nixos/tests/pam/pam-file-contents.nix
+index 18f61d0b0beb..423b5f1f5207 100644
+--- a/nixos/tests/pam/pam-file-contents.nix
++++ b/nixos/tests/pam/pam-file-contents.nix
+@@ -25,8 +25,8 @@ import ../make-test-python.nix (
+ 
+     testScript =
+       builtins.replaceStrings
+-        [ "@@pam_ccreds@@" "@@pam_krb5@@" ]
+-        [ pkgs.pam_ccreds.outPath pkgs.pam_krb5.outPath ]
++        [ "@@linux-pam@@" "@@pam_ccreds@@" "@@pam_krb5@@" ]
++        [ pkgs.linux-pam.outPath pkgs.pam_ccreds.outPath pkgs.pam_krb5.outPath ]
+         (builtins.readFile ./test_chfn.py);
+   }
+ )
+diff --git a/nixos/tests/pam/test_chfn.py b/nixos/tests/pam/test_chfn.py
+index 3cfbb3908e9d..62e752ad6eae 100644
+--- a/nixos/tests/pam/test_chfn.py
++++ b/nixos/tests/pam/test_chfn.py
+@@ -1,17 +1,17 @@
+ expected_lines = {
+-    "account required pam_unix.so",
++    "account required @@linux-pam@@/lib/security/pam_unix.so",
+     "account sufficient @@pam_krb5@@/lib/security/pam_krb5.so",
+     "auth [default=die success=done] @@pam_ccreds@@/lib/security/pam_ccreds.so action=validate use_first_pass",
+     "auth [default=ignore success=1 service_err=reset] @@pam_krb5@@/lib/security/pam_krb5.so use_first_pass",
+-    "auth required pam_deny.so",
++    "auth required @@linux-pam@@/lib/security/pam_deny.so",
+     "auth sufficient @@pam_ccreds@@/lib/security/pam_ccreds.so action=store use_first_pass",
+-    "auth sufficient pam_rootok.so",
+-    "auth sufficient pam_unix.so likeauth try_first_pass",
++    "auth sufficient @@linux-pam@@/lib/security/pam_rootok.so",
++    "auth sufficient @@linux-pam@@/lib/security/pam_unix.so likeauth try_first_pass",
+     "password sufficient @@pam_krb5@@/lib/security/pam_krb5.so use_first_pass",
+-    "password sufficient pam_unix.so nullok yescrypt",
++    "password sufficient @@linux-pam@@/lib/security/pam_unix.so nullok yescrypt",
+     "session optional @@pam_krb5@@/lib/security/pam_krb5.so",
+-    "session required pam_env.so conffile=/etc/pam/environment readenv=0",
+-    "session required pam_unix.so",
++    "session required @@linux-pam@@/lib/security/pam_env.so conffile=/etc/pam/environment readenv=0",
++    "session required @@linux-pam@@/lib/security/pam_unix.so",
+ }
+ actual_lines = set(machine.succeed("cat /etc/pam.d/chfn").splitlines())
+ 

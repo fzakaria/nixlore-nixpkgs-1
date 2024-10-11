@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] darwin: change the SDK pattern, update the SDKs, and update source releases
-Date: Thu, 10 Oct 2024 23:58:10 +0000
-Message-ID: <346043.merged.1728604690@nixpkgs.nixlore.dev>
+Date: Fri, 11 Oct 2024 01:15:02 +0000
+Message-ID: <346043.c2406339417@nixpkgs.nixlore.dev>
 In-Reply-To: <346043@nixpkgs.nixlore.dev>
 References: <346043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346043#issuecomment-2406339417
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 66d78e097f0350c16987fa7280ca1067aac4c38b.
+![image](https://github.com/user-attachments/assets/cb335dc4-5576-4a24-9dff-8d1f5889e016)
+
+Nice work, Randy!

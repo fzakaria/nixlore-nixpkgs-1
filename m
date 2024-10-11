@@ -1,47 +1,94 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.python-jsonrpc-server: refactor
-Date: Fri, 11 Oct 2024 22:14:34 +0000
-Message-ID: <348005@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.python-jsonrpc-server: refactor
+Date: Fri, 11 Oct 2024 22:14:35 +0000
+Message-ID: <348005.patch.9393653b3054@nixpkgs.nixlore.dev>
+In-Reply-To: <348005@nixpkgs.nixlore.dev>
+References: <348005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348005/commits/9393653b30543198a96e9daa1e7317252fead8ed
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix build (https://hydra.nixos.org/build/272068547)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-jsonrpc-server/default.nix         | 42 +++++++++++--------
+ 1 file changed, 25 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348005
-base-commit: 4798df7b4aed94d941e880ea33e5973b23571e72
+diff --git a/pkgs/development/python-modules/python-jsonrpc-server/default.nix b/pkgs/development/python-modules/python-jsonrpc-server/default.nix
+index dd82fbca2cb4..729d98a9e0ce 100644
+--- a/pkgs/development/python-modules/python-jsonrpc-server/default.nix
++++ b/pkgs/development/python-modules/python-jsonrpc-server/default.nix
+@@ -2,46 +2,54 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  pytestCheckHook,
+   mock,
+-  pytest-cov,
+-  coverage,
+-  future,
++  pytest-cov-stub,
++  pytestCheckHook,
++  pythonOlder,
++  setuptools,
+   ujson,
++  versioneer,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "python-jsonrpc-server";
+   version = "0.4.0";
+-  format = "setuptools";
++  pyproject = true;
++
++  disabled = pythonOlder "3.11";
+ 
+   src = fetchFromGitHub {
+     owner = "palantir";
+     repo = "python-jsonrpc-server";
+-    rev = version;
+-    sha256 = "0pcf50qvcxqnz3db58whqd8z89cdph19pfs1whgfm0zmwbwk0lw6";
++    rev = "refs/tags/${version}";
++    hash = "sha256-hlMw+eL1g+oe5EG7mwK8jSX0UcOQo7La+BZ3tjEojl0=";
+   };
+ 
+   postPatch = ''
+-    sed -i "s/version=versioneer.get_version(),/version=\"$version\",/g" setup.py
++    # Remove vendorized versioneer.py
++    rm versioneer.py
+   '';
+ 
++  build-system = [
++    setuptools
++    versioneer
++  ];
++
++  dependencies = [ ujson ];
++
+   nativeCheckInputs = [
+-    pytestCheckHook
+     mock
+-    pytest-cov
+-    coverage
++    pytest-cov-stub
++    pytestCheckHook
+   ];
+ 
+-  propagatedBuildInputs = [
+-    future
+-    ujson
+-  ];
++  pythonImportsCheck = [ "pyls_jsonrpc" ];
+ 
+   meta = with lib; {
++    description = "Module for erver implementation of the JSON RPC 2.0 protocol";
+     homepage = "https://github.com/palantir/python-jsonrpc-server";
+-    description = "Python 2 and 3 asynchronous JSON RPC server";
++    changelog = "https://github.com/palantir/python-jsonrpc-server/releases/tag/${version}";
+     license = licenses.mit;
+-    maintainers = [ maintainers.mic92 ];
++    maintainers = with maintainers; [ mic92 ];
+   };
+ }

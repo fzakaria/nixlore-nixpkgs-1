@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "voronind-com" <voronind-com@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gaucheBootstrap: unbreak on darwin platform
-Date: Fri, 11 Oct 2024 20:21:48 +0000
-Message-ID: <347967.c2408073457@nixpkgs.nixlore.dev>
-In-Reply-To: <347967@nixpkgs.nixlore.dev>
-References: <347967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/zapret: init
+Date: Fri, 11 Oct 2024 20:26:30 +0000
+Message-ID: <347805.c2408078806@nixpkgs.nixlore.dev>
+In-Reply-To: <347805@nixpkgs.nixlore.dev>
+References: <347805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347967#issuecomment-2408073457
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347805#issuecomment-2408078806
+X-GitHub-Login: voronind-com
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, this will work as‐is after https://github.com/NixOS/nixpkgs/pull/346043 lands in `master`, and the explicit framework dependency (along with `darwin.apple_sdk_11_0.callPackage`) will be deprecated at that point. If you don’t need this urgently, it might be better to wait a few weeks for the `staging-next` cycle to run. Otherwise I’m fine to merge this as a stop‐gap and we can clean it up later.
+> No. I suggest ignoring it.
+
+Then we still need someone who could merge this. Or is it automatic?

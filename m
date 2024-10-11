@@ -1,22 +1,24 @@
-From: "Nishimara" <Nishimara@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/zapret: init
-Date: Fri, 11 Oct 2024 10:54:45 +0000
-Message-ID: <347805.c2407157744@nixpkgs.nixlore.dev>
-In-Reply-To: <347805@nixpkgs.nixlore.dev>
-References: <347805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] czkawka: 7.0.0 -> 8.0.0
+Date: Fri, 11 Oct 2024 10:57:31 +0000
+Message-ID: <347878.rc1796791527@nixpkgs.nixlore.dev>
+In-Reply-To: <347878.rc1796775655@nixpkgs.nixlore.dev>
+References: <347878@nixpkgs.nixlore.dev> <347878.rc1796775655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347805#issuecomment-2407157744
-X-GitHub-Login: Nishimara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347878#discussion_r1796791527
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> In that case, I don't see much advantage of your solution over https://github.com/aca/zapret-flake.nix or nishimara's solution.
+> diff --git a/pkgs/by-name/cz/czkawka/package.nix b/pkgs/by-name/cz/czkawka/package.nix
+> @@ -85,11 +91,14 @@ let
+>        install -Dm444 -t $out/share/metainfo data/com.github.qarmin.czkawka.metainfo.xml
+>      '';
+>  
+> +    nativeInstallCheckInputs = [
+> +      versionCheckHook
 
-If you decide to keep this flake in inputs after merge, you need to disable zapret in nixpkgs
-```nix
-disabledModules = [
-  "services/networking/zapret.nix"
-];
-```
+This has the advantage of being run at build time and thus is less prone to being forgotten.
+It is recommended over `passthru.tests.version` for those reasons by the manual.

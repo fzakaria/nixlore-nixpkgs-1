@@ -1,26 +1,62 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libspatialite: added patch to wrap call to xmlNanoHTTPCleanup()
-Date: Fri, 11 Oct 2024 07:36:12 +0000
-Message-ID: <347724.rc1796548758@nixpkgs.nixlore.dev>
-In-Reply-To: <347724.rc1796097612@nixpkgs.nixlore.dev>
-References: <347724@nixpkgs.nixlore.dev> <347724.rc1796097612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.txtai: 7.3.0 -> 7.4.0 plus fixes
+Date: Fri, 11 Oct 2024 07:36:56 +0000
+Message-ID: <347622.c2406734218@nixpkgs.nixlore.dev>
+In-Reply-To: <347622@nixpkgs.nixlore.dev>
+References: <347622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347724#discussion_r1796548758
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347622#issuecomment-2406734218
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libspatialite/default.nix b/pkgs/development/libraries/libspatialite/default.nix
-> @@ -31,11 +31,15 @@ stdenv.mkDerivation rec {
->      geos # for geos-config
->    ];
->  
-> +  # From: https://www.gaia-gis.it/fossil/libspatialite/info/7c452740fe
-> +  # see also: https://github.com/NixOS/nixpkgs/issues/347085
-> +  patches = [ ./xmlNanoHTTPCleanup.patch ];
+## `nixpkgs-review` result
 
-> Also, patches conventionally belong just after src.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Indeed, it's better! Do you know if there is a document somewhere describing these kinds of convention or is it just a usage thing?
+Command: `nixpkgs-review pr 347622`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.txtai
+- python311Packages.txtai.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- python312Packages.txtai
+- python312Packages.txtai.dist
+
+  :white_check_mark: 2 packages built:
+
+- python311Packages.txtai
+- python311Packages.txtai.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python311Packages.txtai
+- python311Packages.txtai.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.txtai
+- python311Packages.txtai.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist

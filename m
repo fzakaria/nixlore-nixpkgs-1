@@ -1,15 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zegrapher: migrate to by-name
-Date: Fri, 11 Oct 2024 10:24:10 +0000
-Message-ID: <347631.merged.1728642250@nixpkgs.nixlore.dev>
-In-Reply-To: <347631@nixpkgs.nixlore.dev>
-References: <347631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dhcpcd: bring back enablePrivSep option, nixos/release-notes: remove duplicate note
+Date: Fri, 11 Oct 2024 10:29:24 +0000
+Message-ID: <347578.c2407118072@nixpkgs.nixlore.dev>
+In-Reply-To: <347578@nixpkgs.nixlore.dev>
+References: <347578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347631
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347578#issuecomment-2407118072
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7996a7cf4a0fb537246a6f3d7f3df94cd0d344e1.
+You mean building dhcpcd with `enablePrivSep = true`? As I said earlier, it may be useful on other distros without systemd (hardening).

@@ -1,37 +1,18 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update request: pdm 2.19.1 -> 2.19.2
-Date: Fri, 11 Oct 2024 04:54:53 +0000
-Message-ID: <347840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua-language-server: disable tests on darwin
+Date: Fri, 11 Oct 2024 04:55:46 +0000
+Message-ID: <347769.c2406554100@nixpkgs.nixlore.dev>
+In-Reply-To: <347769@nixpkgs.nixlore.dev>
+References: <347769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347840
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347769#issuecomment-2406554100
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: pdm
-- Latest released version: 2.19.2
+@khaneliman Thanks for these report, it's indeed weird. How do you run darwin builds from linux and vice versa, is it just a new version of nixpkgs review, if so how does that work?
 
-- Current version on the unstable channel: 2.15.3
-- Current version on the stable/release channel: 2.19.1
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-@cpcloud @natsukium
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/347840
+Maybe related: https://github.com/NixOS/nixpkgs/pull/319759#pullrequestreview-2118334260
+TLDR: the nix builder on darwin can use user installed homebrew packages, so the same nix package build can differ on on multiple darwin machines.

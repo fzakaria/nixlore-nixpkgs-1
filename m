@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] webkitgtk: refactor top-level to deprecate default ABI version
-Date: Fri, 11 Oct 2024 21:57:44 +0000
-Message-ID: <345611.rc1797454130@nixpkgs.nixlore.dev>
-In-Reply-To: <345611.patch.b9a93b632915@nixpkgs.nixlore.dev>
-References: <345611@nixpkgs.nixlore.dev> <345611.patch.b9a93b632915@nixpkgs.nixlore.dev>
+Date: Fri, 11 Oct 2024 22:38:41 +0000
+Message-ID: <345611.rc1797475806@nixpkgs.nixlore.dev>
+In-Reply-To: <345611.rc1797454130@nixpkgs.nixlore.dev>
+References: <345611@nixpkgs.nixlore.dev> <345611.rc1797454130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345611#discussion_r1797454130
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345611#discussion_r1797475806
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,8 @@ Content-Transfer-Encoding: 8bit
 >  
 > -  webkitgtk = callPackage ../development/libraries/webkitgtk {
 
-Now the first commit does not evaluate. It references `webkitgtk_4_0` but it is only introduced in the second one.
+First commit is now introducing both webkitgtk_4_0 and aliasing on all-packages.nix webkitgtk to webkitgtk_4_0.
+
+Second commit are the treewide changes
+
+Final commit moves the webkitgtk alias into aliases with a warning.

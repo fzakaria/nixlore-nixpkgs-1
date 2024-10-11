@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.hkdf: drop
-Date: Fri, 11 Oct 2024 17:52:56 +0000
-Message-ID: <330769.c2407881297@nixpkgs.nixlore.dev>
+Date: Fri, 11 Oct 2024 18:05:16 +0000
+Message-ID: <330769.c2407898599@nixpkgs.nixlore.dev>
 In-Reply-To: <330769@nixpkgs.nixlore.dev>
 References: <330769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330769#issuecomment-2407881297
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330769#issuecomment-2407898599
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed an update, this doesn't evaluate nicely because there's tahoe-lafs build failures, but the exact same check error counts (`(skips=14, expectedFailures=1, failures=41, errors=4342, successes=724)`) appear by building from the master branch, so I know that this PR does not change that. Should probably investigate fixing or marking that package as broken.
+Thanks for updating this :) An existing build failure is fine and normal; it’ll be dealt with in Zero Hydra Failures before the 24.11 release soon. Is there anything else blocking this or did you want to undraft?

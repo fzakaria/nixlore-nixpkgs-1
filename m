@@ -1,15 +1,17 @@
-From: "hakandarama" <hakandarama@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deno: 1.46.3 -> 2.0.0, deno_1: init at 1.46.3
-Date: Fri, 11 Oct 2024 20:44:02 +0000
-Message-ID: <347484.c2408097764@nixpkgs.nixlore.dev>
-In-Reply-To: <347484@nixpkgs.nixlore.dev>
-References: <347484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tests/srcOnly: init
+Date: Fri, 11 Oct 2024 20:45:57 +0000
+Message-ID: <347548.c2408099845@nixpkgs.nixlore.dev>
+In-Reply-To: <347548@nixpkgs.nixlore.dev>
+References: <347548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347484#issuecomment-2408097764
-X-GitHub-Login: hakandarama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347548#issuecomment-2408099845
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I really need this update!
+> Why are there 0 rebuilds? Shouldn't the test be built by ofborg?
+
+ofBorg says there are eval failures: https://gist.github.com/GrahamcOfBorg/c66cf99db8083d357a67de3e66fbff9b

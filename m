@@ -1,21 +1,17 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `patchShebangs` fails for paths located in `/nix/store` on sandboxed Darwin
-Date: Fri, 11 Oct 2024 21:55:46 +0000
-Message-ID: <343576.c2408168954@nixpkgs.nixlore.dev>
-In-Reply-To: <343576@nixpkgs.nixlore.dev>
-References: <343576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python312Packages.msgpack: 1.0.8 -> 1.1.0
+Date: Fri, 11 Oct 2024 23:27:51 +0000
+Message-ID: <343833.c2408234294@nixpkgs.nixlore.dev>
+In-Reply-To: <343833@nixpkgs.nixlore.dev>
+References: <343833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343576#issuecomment-2408168954
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343833#issuecomment-2408234294
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`update-python-libraries` uses the same pattern which fails in the sandbox: https://github.com/NixOS/nixpkgs/blob/b4071a961b6cce17d50a1b3ae7ceca0d8b3e88e5/pkgs/development/interpreters/python/update-python-libraries/default.nix#L11-L12
+FYI, no specifc [msgpack-related issues](https://github.com/borgbackup/borg/issues?q=is%3Aissue+is%3Aopen+msgpack)  in Borg 1 since msgpack 1.1.0 was enabled last May.
 
-```
-patching script interpreter paths in /nix/store/9m8896qp3q48vx0d2ggflxa1jp0zj50w-update-python-libraries
-/nix/store/9m8896qp3q48vx0d2ggflxa1jp0zj50w-update-python-libraries: interpreter directive changed from "#!/usr/bin/env python3" to "/nix/store/5n69zg6yrzsdfq7rnwf917fnwr32ggf9-python3-3.12.5-env/bin/python3"
-sed: couldn't open temporary file /nix/store/sed22FWjT: Operation not permitted
-```
+(The langchain/langgraph tools depend on msgpack so I'm watching this bug.)

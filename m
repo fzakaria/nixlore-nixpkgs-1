@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phrase-cli: 2.32.0 -> 2.33.1
-Date: Fri, 11 Oct 2024 11:37:49 +0000
-Message-ID: <347912.patch.d51827a264c6@nixpkgs.nixlore.dev>
-In-Reply-To: <347912@nixpkgs.nixlore.dev>
-References: <347912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aioautomower: 2024.9.3 -> 2024.10.0
+Date: Fri, 11 Oct 2024 11:38:06 +0000
+Message-ID: <347902.c2407228828@nixpkgs.nixlore.dev>
+In-Reply-To: <347902@nixpkgs.nixlore.dev>
+References: <347902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347912/commits/d51827a264c64b5e1495fb207a8867b32e2a39df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347902#issuecomment-2407228828
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/phrase-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 347902` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/phrase-cli/default.nix b/pkgs/tools/misc/phrase-cli/default.nix
-index 7ad930221ccc..4eed616d7831 100644
---- a/pkgs/tools/misc/phrase-cli/default.nix
-+++ b/pkgs/tools/misc/phrase-cli/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "phrase-cli";
--  version = "2.32.0";
-+  version = "2.33.1";
- 
-   src = fetchFromGitHub {
-     owner = "phrase";
-     repo = "phrase-cli";
-     rev = version;
--    sha256 = "sha256-UZ+JvjENTxVJ9DQ/04v3rSCo22bW3s9KaKSGOwnr2IQ=";
-+    sha256 = "sha256-F9uFw0SEUS0uH5cPPBFwx7mWQHX53EtQtauauH3/6p8=";
-   };
- 
--  vendorHash = "sha256-+ej8+YXTWGAk/3cBoaCJtOQ6Fk0g5lwMrNmuMjApT6o=";
-+  vendorHash = "sha256-1STRCr8zn6Hhj4Y/QHNo7QX/faN8V8AOmikflv8ipng=";
- 
-   ldflags = [ "-X=github.com/phrase/phrase-cli/cmd.PHRASE_CLIENT_VERSION=${version}" ];
- 
+  5 packages built:
+
+- home-assistant-component-tests.husqvarna_automower
+- python311Packages.aioautomower
+- python311Packages.aioautomower.dist
+- python312Packages.aioautomower
+- python312Packages.aioautomower.dist

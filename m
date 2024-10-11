@@ -1,51 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] czkawka: 7.0.0 -> 8.0.0
-Date: Fri, 11 Oct 2024 09:08:12 +0000
-Message-ID: <347878.c2406974849@nixpkgs.nixlore.dev>
-In-Reply-To: <347878@nixpkgs.nixlore.dev>
-References: <347878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] apple-sdk_15: init at 15.0
+Date: Fri, 11 Oct 2024 09:19:20 +0000
+Message-ID: <347862.r2362354479@nixpkgs.nixlore.dev>
+In-Reply-To: <347862@nixpkgs.nixlore.dev>
+References: <347862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347878#issuecomment-2406974849
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347862#pullrequestreview-2362354479
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM
 
-Command: `nixpkgs-review pr 347878`
+Quite an amazing improvement required-effort wise.
 
----
-### `x86_64-linux`
+Maybe you can slap most of the contents of your OP in that empty README so there's at least minimal documentation going forward? (Even just a link to this PR would be enough for now.)
 
-  :white_check_mark: 2 packages built:
-
-- czkawka
-- czkawka-full
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- czkawka
-- czkawka-full
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- czkawka
-- czkawka-full
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- czkawka
-- czkawka-full
+Reviewed-by: toonn <toonn@users.noreply.github.com>

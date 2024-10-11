@@ -1,19 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-settings-daemon: add withSystemd option
-Date: Fri, 11 Oct 2024 23:33:36 +0000
-Message-ID: <347859.r2363671206@nixpkgs.nixlore.dev>
-In-Reply-To: <347859@nixpkgs.nixlore.dev>
-References: <347859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanata: add a version check using versionCheckHook
+Date: Fri, 11 Oct 2024 23:33:55 +0000
+Message-ID: <347822.r2363673123@nixpkgs.nixlore.dev>
+In-Reply-To: <347822@nixpkgs.nixlore.dev>
+References: <347822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347859#pullrequestreview-2363671206
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347822#pullrequestreview-2363673123
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks okay, systemd only appears to be used for [managing g-r-d](https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/blob/3ecf3dd3e5018bff39daf305c0c6381eda7aefe6/plugins/sharing/gsd-sharing-manager.c#L135-145). Thanks.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>

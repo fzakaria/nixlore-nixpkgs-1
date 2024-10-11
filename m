@@ -1,49 +1,42 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] moltenvk: 1.2.10 -> 1.2.11
-Date: Fri, 11 Oct 2024 13:58:43 +0000
-Message-ID: <347935@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] moltenvk: build with the 15.0 SDK
+Date: Fri, 11 Oct 2024 13:58:44 +0000
+Message-ID: <347935.patch.d8b1a075a965@nixpkgs.nixlore.dev>
+In-Reply-To: <347935@nixpkgs.nixlore.dev>
+References: <347935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347935/commits/d8b1a075a9654dfc95eb04cf155dbf63b88a56f2
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/KhronosGroup/MoltenVK/releases/tag/v1.2.11
-
-This PR also switches MoltenVK to build with the 15.0 SDK, which is supported by upstream; and cherry-picks an upstream patch for the SPIRV-Cross namespace issue.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Per the release notes for MoltenVK 1.2.10, it supports building with
+Xcode 16, which has the 15.0 SDK.
 ---
+ pkgs/by-name/mo/moltenvk/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347935
-base-commit: cff8998266657244a5e97c58c036685895063f15
+diff --git a/pkgs/by-name/mo/moltenvk/package.nix b/pkgs/by-name/mo/moltenvk/package.nix
+index af16cc07adf3..e0de3c5faf22 100644
+--- a/pkgs/by-name/mo/moltenvk/package.nix
++++ b/pkgs/by-name/mo/moltenvk/package.nix
+@@ -3,7 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   gitUpdater,
+-  apple-sdk_14,
++  apple-sdk_15,
+   darwinMinVersionHook,
+   cereal,
+   libcxx,
+@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
+   strictDeps = true;
+ 
+   buildInputs = [
+-    apple-sdk_14
++    apple-sdk_15
+     cereal
+     (darwinMinVersionHook "10.15")
+     glslang

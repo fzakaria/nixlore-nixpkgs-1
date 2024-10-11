@@ -1,51 +1,136 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome-settings-daemon: add withSystemd option
-Date: Fri, 11 Oct 2024 07:23:37 +0000
-Message-ID: <347859@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome-settings-daemon: add withSystemd option
+Date: Fri, 11 Oct 2024 07:23:38 +0000
+Message-ID: <347859.patch.d35a7075b9bf@nixpkgs.nixlore.dev>
+In-Reply-To: <347859@nixpkgs.nixlore.dev>
+References: <347859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347859/commits/d35a7075b9bfdbc7281b26bc1d6d677a58651806
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since #345979, building gnome-settings-daemon is necessary to build xdg-desktop-portal-gtk, but it wasn't possible for systems that can't use systemd.
+Since 7f2a6f17fccf ("xdg-desktop-portal-gtk: Enable all default
+portals unconditionally"), building gnome-settings-daemon is necessary
+to build xdg-desktop-portal-gtk, but it wasn't possible for systems
+that can't use systemd.
 
-I've called the option "withSystemd" as it's the most common name for this kind of option in Nixpkgs.
+I've called the option "withSystemd" as it's the most common name for
+this kind of option in Nixpkgs.
 
-A couple of backports are required for it to build.  They can be removed when we update to GNOME 47.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+A couple of backports are required for it to build.  They can be
+removed when we update to GNOME 47.
 ---
+ .../gn/gnome-settings-daemon/package.nix      | 75 ++++++++++++-------
+ 1 file changed, 48 insertions(+), 27 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347859
-base-commit: 0801558a6599afd56cab0b7fe87f8f543762c4fe
+diff --git a/pkgs/by-name/gn/gnome-settings-daemon/package.nix b/pkgs/by-name/gn/gnome-settings-daemon/package.nix
+index 8f9b06f0dfda..7466859ec72e 100644
+--- a/pkgs/by-name/gn/gnome-settings-daemon/package.nix
++++ b/pkgs/by-name/gn/gnome-settings-daemon/package.nix
+@@ -3,6 +3,7 @@
+   lib,
+   substituteAll,
+   fetchurl,
++  fetchpatch,
+   meson,
+   ninja,
+   pkg-config,
+@@ -37,6 +38,7 @@
+   tzdata,
+   gcr_4,
+   gnome-session-ctl,
++  withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -56,6 +58,18 @@ stdenv.mkDerivation (finalAttrs: {
+       src = ./fix-paths.patch;
+       inherit tzdata;
+     })
++
++    (fetchpatch {
++      name = "backport-no-systemd-fix-1.patch";
++      url = "https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/commit/46f998d7308cb18832666bc34ee54b1d9c27739f.patch";
++      includes = [ "plugins/sharing/gsd-sharing-manager.c" ];
++      hash = "sha256-P5FJUY50Pg3MuwHwGUz28/TMZkT7j+fmGPozWb9rVYo=";
++    })
++    (fetchpatch {
++      name = "backport-no-systemd-fix-2.patch";
++      url = "https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/commit/1a4d50f4ee611bdede6072c0bfd2a1b2e327c5fc.patch";
++      hash = "sha256-pROhnE9GziS9h0nMWZBsd8YtW6RxMrwmaSOe0UtkUJU=";
++    })
+   ];
+ 
+   nativeBuildInputs = [
+@@ -71,34 +85,41 @@ stdenv.mkDerivation (finalAttrs: {
+     python3
+   ];
+ 
+-  buildInputs = [
+-    gtk3
+-    glib
+-    gsettings-desktop-schemas
+-    modemmanager
+-    networkmanager
+-    libnotify
+-    libgnomekbd # for org.gnome.libgnomekbd.keyboard schema
+-    gnome-desktop
+-    libpulseaudio
+-    alsa-lib
+-    libcanberra-gtk3
+-    upower
+-    colord
+-    libgweather
+-    polkit
+-    geocode-glib_2
+-    geoclue2
+-    systemd
+-    libgudev
+-    libwacom
+-    gcr_4
+-  ];
++  buildInputs =
++    [
++      gtk3
++      glib
++      gsettings-desktop-schemas
++      modemmanager
++      networkmanager
++      libnotify
++      libgnomekbd # for org.gnome.libgnomekbd.keyboard schema
++      gnome-desktop
++      libpulseaudio
++      alsa-lib
++      libcanberra-gtk3
++      upower
++      colord
++      libgweather
++      polkit
++      geocode-glib_2
++      geoclue2
++      libgudev
++      libwacom
++      gcr_4
++    ]
++    ++ lib.optionals withSystemd [
++      systemd
++    ];
+ 
+-  mesonFlags = [
+-    "-Dudev_dir=${placeholder "out"}/lib/udev"
+-    "-Dgnome_session_ctl_path=${gnome-session-ctl}/libexec/gnome-session-ctl"
+-  ];
++  mesonFlags =
++    [
++      "-Dudev_dir=${placeholder "out"}/lib/udev"
++      (lib.mesonBool "systemd" withSystemd)
++    ]
++    ++ lib.optionals withSystemd [
++      "-Dgnome_session_ctl_path=${gnome-session-ctl}/libexec/gnome-session-ctl"
++    ];
+ 
+   # Default for release buildtype but passed manually because
+   # we're using plain

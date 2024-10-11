@@ -1,27 +1,21 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "crertel" <crertel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] darwin.locale: restore locale data
-Date: Fri, 11 Oct 2024 07:50:24 +0000
-Message-ID: <347817.rc1796566800@nixpkgs.nixlore.dev>
-In-Reply-To: <347817.patch.48ae217cc56c@nixpkgs.nixlore.dev>
-References: <347817@nixpkgs.nixlore.dev> <347817.patch.48ae217cc56c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: 0.3.3 -> 0.3.4
+Date: Fri, 11 Oct 2024 07:50:25 +0000
+Message-ID: <347599.rc1796566826@nixpkgs.nixlore.dev>
+In-Reply-To: <347599.rc1795618695@nixpkgs.nixlore.dev>
+References: <347599@nixpkgs.nixlore.dev> <347599.rc1795618695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347817#discussion_r1796566800
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347599#discussion_r1796566826
+X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/package.nix b/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/package.nix
-> @@ -76,25 +112,53 @@ mkAppleDerivation {
-> [...]
-> +          ''
-> +            export PATH=$PWD:$PATH
-> +          ''
-> +        else
-> +          ''
-> +            export PATH=$PWD:${lib.getBin buildPackages.darwin.adv_cmds}/bin
-> +          ''
-> +      )
+> diff --git a/pkgs/by-name/lm/lmstudio/darwin.nix b/pkgs/by-name/lm/lmstudio/darwin.nix
+> @@ -10,7 +10,7 @@ stdenv.mkDerivation {
+>  
+>    src = fetchurl {
+>      url = "https://releases.lmstudio.ai/darwin/arm64/${version}/LM-Studio-${version}-arm64.dmg";
 
-Actually, why don’t we just split this locale stuff back into its own package? This clearly just wants a `nativeBuildInputs = [ darwin.adv_cmds ];`, we’re having to compose two separate build systems in one derivation, and one of them goes to a different output anyway. I think it would be a lot nicer to just have a separate package for the locale data.
+Perhaps--but the thing is, they keep changing around the URLs on us (at least for the Linux folks--Mac seems stabler). I'm kinda wondering if we should go the other way and just hardcode the URL every time until they get their act together.

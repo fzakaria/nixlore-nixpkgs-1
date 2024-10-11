@@ -1,17 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tests/srcOnly: init
-Date: Fri, 11 Oct 2024 20:45:57 +0000
-Message-ID: <347548.c2408099845@nixpkgs.nixlore.dev>
-In-Reply-To: <347548@nixpkgs.nixlore.dev>
-References: <347548@nixpkgs.nixlore.dev>
+Subject: Re: Package request: OpenAudible
+Date: Fri, 11 Oct 2024 22:30:23 +0000
+Message-ID: <347502.c2408197971@nixpkgs.nixlore.dev>
+In-Reply-To: <347502@nixpkgs.nixlore.dev>
+References: <347502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347548#issuecomment-2408099845
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347502#issuecomment-2408197971
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why are there 0 rebuilds? Shouldn't the test be built by ofborg?
-
-ofBorg says there are eval failures: https://gist.github.com/GrahamcOfBorg/c66cf99db8083d357a67de3e66fbff9b
+Tested out Libation, which is definitely a nice looking tool can do all i would request to dl my audible library and is also already in nixpkgs

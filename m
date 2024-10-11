@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] baddns: init at 1.1.869
-Date: Fri, 11 Oct 2024 06:44:39 +0000
-Message-ID: <347811.merged.1728629079@nixpkgs.nixlore.dev>
-In-Reply-To: <347811@nixpkgs.nixlore.dev>
-References: <347811@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] slack: 4.39.95 -> 4.40.128
+Date: Fri, 11 Oct 2024 06:44:41 +0000
+Message-ID: <347854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347811
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347854
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 641327d80e59f9334b032114a303847ef52abfb9.
+Bot-based backport to `release-24.05`, triggered by a label in #347064.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347854
+base-commit: c505ebf777526041d792a49d5f6dd4095ea391a7

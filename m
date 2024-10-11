@@ -1,36 +1,54 @@
-From: "Rhys Davies" <rhys@memes.nz>
+From: "Anifyuli" <Anifyuli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] microsoft-edge: 129.0.2792.65 -> 130.0.2849.46
-Date: Fri, 11 Oct 2024 03:44:38 +0000
-Message-ID: <347836.patch.a0dfcc7f1167@nixpkgs.nixlore.dev>
-In-Reply-To: <347836@nixpkgs.nixlore.dev>
-References: <347836@nixpkgs.nixlore.dev>
+Subject: GNOME Power Modes in Quick Settings not appear in latest build & consider updating to GNOME 46.5
+Date: Fri, 11 Oct 2024 03:52:04 +0000
+Message-ID: <347837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347836/commits/a0dfcc7f116747665ee8529c3c352473cb5956a6
-X-GitHub-Login: rhysmdnz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347837
+X-GitHub-Login: Anifyuli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/microsoft-edge/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+GNOME power modes in quick settings not appear in latest build of NixOS unstable channel, and updating to 46.5 for latest bugfix from upstream.
 
-diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
-index ba4d26c18b8c..dff0183db0ab 100644
---- a/pkgs/by-name/mi/microsoft-edge/package.nix
-+++ b/pkgs/by-name/mi/microsoft-edge/package.nix
-@@ -168,11 +168,11 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "microsoft-edge";
--  version = "129.0.2792.65";
-+  version = "130.0.2849.46";
- 
-   src = fetchurl {
-     url = "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_${finalAttrs.version}-1_amd64.deb";
--    hash = "sha256-xuCtHptE2CG4aiY7gu2sWW3Km4qfB0E/L/PBACIaKOc=";
-+    hash = "sha256-QschcHSDoYakjf4oYXIc40SyniCufNmjHJPuvRazdSw=";
-   };
- 
-   # With strictDeps on, some shebangs were not being patched correctly
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Updating to latest build
+2. Open quick settings
+3. Power modes not appear in quick settings
+
+### Expected behavior
+It still appear in latest build
+
+### Screenshots
+![image](https://github.com/user-attachments/assets/c9665895-1b30-4ba2-ab9c-07e56d07168e)
+
+### Additional context
+I wish GNOME maintainer can fix this problem soon & update GNOME in NixOS to 46.5
+
+### Notify maintainers
+@bobby285271 @hedning @jtojnar @dasj19
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[anifyuli@ThinkPad-X280:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.54, NixOS, 24.11 (Vicuna), 24.11.20241009.5633bcf`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.8`
+ - channels(root): `"home-manager, nixos, nixos-hardware"`
+ - nixpkgs: `/nix/store/60sn02zhawl3kwn0r515zff3h6hg6ydz-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/347837

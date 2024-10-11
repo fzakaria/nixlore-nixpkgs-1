@@ -1,45 +1,123 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "Moritz Sanft" <58110325+msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kmod-blacklist-ubuntu: 30+20230519-1ubuntu3 -> 31+20240202-2ubuntu8
-Date: Fri, 11 Oct 2024 13:33:39 +0000
-Message-ID: <347927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kmod-blacklist-ubuntu: 30+20230519-1ubuntu3 -> 31+20240202-2ubuntu8
+Date: Fri, 11 Oct 2024 13:33:40 +0000
+Message-ID: <347927.patch.d15cb70a346e@nixpkgs.nixlore.dev>
+In-Reply-To: <347927@nixpkgs.nixlore.dev>
+References: <347927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347927/commits/d15cb70a346e0087238449a044018b7eb31c2860
 X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../km/kmod-blacklist-ubuntu/package.nix      | 38 +++++++++++++++++++
+ .../linux/kmod-blacklist-ubuntu/default.nix   | 38 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 38 insertions(+), 40 deletions(-)
+ create mode 100644 pkgs/by-name/km/kmod-blacklist-ubuntu/package.nix
+ delete mode 100644 pkgs/os-specific/linux/kmod-blacklist-ubuntu/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347927
-base-commit: fa758a98887c0c3e3f4fa2599695cd47bcb5144b
+diff --git a/pkgs/by-name/km/kmod-blacklist-ubuntu/package.nix b/pkgs/by-name/km/kmod-blacklist-ubuntu/package.nix
+new file mode 100644
+index 000000000000..b127caff4e53
+--- /dev/null
++++ b/pkgs/by-name/km/kmod-blacklist-ubuntu/package.nix
+@@ -0,0 +1,38 @@
++{ lib, stdenv, fetchurl }:
++
++let
++  version = "31+20240202-2ubuntu8"; # Oriole 2024-10-03
++
++in stdenv.mkDerivation {
++  pname = "kmod-blacklist";
++  inherit version;
++
++  src = fetchurl {
++    url = "https://launchpad.net/ubuntu/+archive/primary/+files/kmod_${version}.debian.tar.xz";
++    hash = "sha256-i4XdCRedZIzMBbZL305enz8OAso3X14pdzNIITqK5hE=";
++  };
++
++  installPhase = ''
++    mkdir "$out"
++    for f in modprobe.d/*.conf; do
++      echo "''\n''\n## file: "`basename "$f"`"''\n''\n" >> "$out"/modprobe.conf
++      cat "$f" >> "$out"/modprobe.conf
++      # https://bugs.launchpad.net/ubuntu/+source/kmod/+bug/1475945
++      sed -i '/^blacklist i2c_i801/d' $out/modprobe.conf
++    done
++
++    substituteInPlace "$out"/modprobe.conf \
++      --replace /sbin/lsmod /run/booted-system/sw/bin/lsmod \
++      --replace /sbin/rmmod /run/booted-system/sw/bin/rmmod \
++      --replace /sbin/modprobe /run/booted-system/sw/bin/modprobe \
++      --replace " grep " " /run/booted-system/sw/bin/grep " \
++      --replace " xargs " " /run/booted-system/sw/bin/xargs "
++  '';
++
++  meta = with lib; {
++    homepage = "https://launchpad.net/ubuntu/+source/kmod";
++    description = "Linux kernel module blacklists from Ubuntu";
++    platforms = platforms.linux;
++    license = with licenses; [ gpl2Plus lgpl21Plus ];
++  };
++}
+diff --git a/pkgs/os-specific/linux/kmod-blacklist-ubuntu/default.nix b/pkgs/os-specific/linux/kmod-blacklist-ubuntu/default.nix
+deleted file mode 100644
+index 464b77ce969e..000000000000
+--- a/pkgs/os-specific/linux/kmod-blacklist-ubuntu/default.nix
++++ /dev/null
+@@ -1,38 +0,0 @@
+-{ lib, stdenv, fetchurl }:
+-
+-let
+-  version = "30+20230519-1ubuntu3"; # mantic 2023-08-26
+-
+-in stdenv.mkDerivation {
+-  pname = "kmod-blacklist";
+-  inherit version;
+-
+-  src = fetchurl {
+-    url = "https://launchpad.net/ubuntu/+archive/primary/+files/kmod_${version}.debian.tar.xz";
+-    hash = "sha256-VGw1/rUjl9/j6026ut0dvC0/8maAAz8umb0D3YGf8p4=";
+-  };
+-
+-  installPhase = ''
+-    mkdir "$out"
+-    for f in modprobe.d/*.conf; do
+-      echo "''\n''\n## file: "`basename "$f"`"''\n''\n" >> "$out"/modprobe.conf
+-      cat "$f" >> "$out"/modprobe.conf
+-      # https://bugs.launchpad.net/ubuntu/+source/kmod/+bug/1475945
+-      sed -i '/^blacklist i2c_i801/d' $out/modprobe.conf
+-    done
+-
+-    substituteInPlace "$out"/modprobe.conf \
+-      --replace /sbin/lsmod /run/booted-system/sw/bin/lsmod \
+-      --replace /sbin/rmmod /run/booted-system/sw/bin/rmmod \
+-      --replace /sbin/modprobe /run/booted-system/sw/bin/modprobe \
+-      --replace " grep " " /run/booted-system/sw/bin/grep " \
+-      --replace " xargs " " /run/booted-system/sw/bin/xargs "
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://launchpad.net/ubuntu/+source/kmod";
+-    description = "Linux kernel module blacklists from Ubuntu";
+-    platforms = platforms.linux;
+-    license = with licenses; [ gpl2Plus lgpl21Plus ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fff5e8a232b1..83e59da81bfb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26045,8 +26045,6 @@ with pkgs;
+ 
+   kmod = callPackage ../os-specific/linux/kmod { };
+ 
+-  kmod-blacklist-ubuntu = callPackage ../os-specific/linux/kmod-blacklist-ubuntu { };
+-
+   kmod-debian-aliases = callPackage ../os-specific/linux/kmod-debian-aliases { };
+ 
+   libcap = callPackage ../os-specific/linux/libcap { };

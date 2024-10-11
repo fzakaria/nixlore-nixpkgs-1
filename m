@@ -1,19 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.txtai: 7.3.0 -> 7.4.0 plus fixes
-Date: Fri, 11 Oct 2024 07:34:34 +0000
-Message-ID: <347622.r2362144401@nixpkgs.nixlore.dev>
-In-Reply-To: <347622@nixpkgs.nixlore.dev>
-References: <347622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libspatialite: added patch to wrap call to xmlNanoHTTPCleanup()
+Date: Fri, 11 Oct 2024 07:36:12 +0000
+Message-ID: <347724.rc1796548758@nixpkgs.nixlore.dev>
+In-Reply-To: <347724.rc1796097612@nixpkgs.nixlore.dev>
+References: <347724@nixpkgs.nixlore.dev> <347724.rc1796097612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347622#pullrequestreview-2362144401
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347724#discussion_r1796548758
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/libspatialite/default.nix b/pkgs/development/libraries/libspatialite/default.nix
+> @@ -31,11 +31,15 @@ stdenv.mkDerivation rec {
+>      geos # for geos-config
+>    ];
+>  
+> +  # From: https://www.gaia-gis.it/fossil/libspatialite/info/7c452740fe
+> +  # see also: https://github.com/NixOS/nixpkgs/issues/347085
+> +  patches = [ ./xmlNanoHTTPCleanup.patch ];
 
-LGTM !
+> Also, patches conventionally belong just after src.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Indeed, it's better! Do you know if there is a document somewhere describing these kinds of convention or is it just a usage thing?

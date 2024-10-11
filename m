@@ -1,28 +1,19 @@
-From: "zakame" <zakame@users.noreply.github.com>
+From: "BlaiZephyr" <BlaiZephyr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] catboost: 1.2.5 -> 1.2.7
-Date: Fri, 11 Oct 2024 14:13:03 +0000
-Message-ID: <347888.c2407505070@nixpkgs.nixlore.dev>
-In-Reply-To: <347888@nixpkgs.nixlore.dev>
-References: <347888@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ida-free: https://web.archive.org/ is unreachable
+Date: Fri, 11 Oct 2024 14:13:59 +0000
+Message-ID: <347919.c2407507013@nixpkgs.nixlore.dev>
+In-Reply-To: <347919@nixpkgs.nixlore.dev>
+References: <347919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347888#issuecomment-2407505070
-X-GitHub-Login: zakame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347919#issuecomment-2407507013
+X-GitHub-Login: BlaiZephyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 347888` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Ida-free beeing downloaded straight from their URL, not using web.archive for it, so basically what you mentioned by using hex-rays, website. But I didn't find a mention of ida-free, only their pro variant.
 
-  10 packages built:
+TiL they're experiencing these ddos attacks, sorry I missed that.
 
-- catboost
-- catboost.dev
-- python311Packages.catboost
-- python311Packages.catboost.dist
-- python311Packages.orange3
-- python311Packages.orange3.dist
-- python312Packages.catboost
-- python312Packages.catboost.dist
-- python312Packages.orange3
-- python312Packages.orange3.dist
+What was the reason to use the web archive as a mirror btw ?

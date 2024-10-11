@@ -1,49 +1,168 @@
-From: "wrmilling" <wrmilling@users.noreply.github.com>
+From: "Winston R. Milling" <Winston@Milli.ng>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.05] legcord: init at 1.0.1, armcord: remove, add throw with migration details
-Date: Fri, 11 Oct 2024 20:58:34 +0000
-Message-ID: <347988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] legcord: init at 1.0.1
+Date: Fri, 11 Oct 2024 20:58:35 +0000
+Message-ID: <347988.patch.46ff324c24ff@nixpkgs.nixlore.dev>
+In-Reply-To: <347988@nixpkgs.nixlore.dev>
+References: <347988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347988/commits/46ff324c24ffe729bdeb56fffb8981169d9be7e6
 X-GitHub-Login: wrmilling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-ArmCord was renamed to Legcord and re-versioned to 1.0.0 upstream, see the [release notes](https://github.com/Legcord/Legcord/releases/tag/v1.0.0) for details on this change. Updated to 1.0.1 while waiting on change reviews for this PR. 
-
-Context and discussion can be found on the PR to unstable: https://github.com/NixOS/nixpkgs/pull/347971
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/Legcord/Legcord/releases/tag/v1.0.0
+https://github.com/Legcord/Legcord/releases/tag/v1.0.1
 ---
+ pkgs/by-name/le/legcord/package.nix | 141 ++++++++++++++++++++++++++++
+ 1 file changed, 141 insertions(+)
+ create mode 100644 pkgs/by-name/le/legcord/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347988
-base-commit: a3f9ad65a0bf298ed5847629a57808b97e6e8077
+diff --git a/pkgs/by-name/le/legcord/package.nix b/pkgs/by-name/le/legcord/package.nix
+new file mode 100644
+index 000000000000..453c42c8bbf5
+--- /dev/null
++++ b/pkgs/by-name/le/legcord/package.nix
+@@ -0,0 +1,141 @@
++{ lib
++, stdenv
++, fetchurl
++, autoPatchelfHook
++, dpkg
++, makeBinaryWrapper
++, wrapGAppsHook3
++, alsa-lib
++, at-spi2-atk
++, at-spi2-core
++, atk
++, cairo
++, cups
++, dbus
++, expat
++, ffmpeg
++, fontconfig
++, freetype
++, gdk-pixbuf
++, glib
++, gtk3
++, libappindicator-gtk3
++, libdrm
++, libnotify
++, libpulseaudio
++, libsecret
++, libuuid
++, libxkbcommon
++, mesa
++, nss
++, pango
++, systemd
++, xdg-utils
++, xorg
++, wayland
++, pipewire
++}:
++
++stdenv.mkDerivation rec {
++  pname = "legcord";
++  version = "1.0.1";
++
++  src =
++    let
++      base = "https://github.com/Legcord/Legcord/releases/download";
++    in
++      {
++        x86_64-linux = fetchurl {
++          url = "${base}/v${version}/Legcord-${version}-linux-amd64.deb";
++          hash = "sha256-kZ9dhSJjhYmpZJLbWP8nPP6Lxw+wLe3d9cCahfIomNM=";
++        };
++        aarch64-linux = fetchurl {
++          url = "${base}/v${version}/Legcord-${version}-linux-arm64.deb";
++          hash = "sha256-Ikyjmlt1F7f6WaYWuAgyzLP3zvQPCvMRZ1D9e79umgM=";
++        };
++      }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
++
++  nativeBuildInputs = [ autoPatchelfHook dpkg makeBinaryWrapper wrapGAppsHook3 ];
++
++  dontWrapGApps = true;
++
++  buildInputs = [
++    alsa-lib
++    at-spi2-atk
++    at-spi2-core
++    atk
++    cairo
++    cups
++    dbus
++    expat
++    ffmpeg
++    fontconfig
++    freetype
++    gdk-pixbuf
++    glib
++    gtk3
++    pango
++    systemd
++    mesa # for libgbm
++    nss
++    libuuid
++    libdrm
++    libnotify
++    libsecret
++    libpulseaudio
++    libxkbcommon
++    libappindicator-gtk3
++    xorg.libX11
++    xorg.libxcb
++    xorg.libXcomposite
++    xorg.libXcursor
++    xorg.libXdamage
++    xorg.libXext
++    xorg.libXfixes
++    xorg.libXi
++    xorg.libXrandr
++    xorg.libXrender
++    xorg.libXScrnSaver
++    xorg.libxshmfence
++    xorg.libXtst
++    wayland
++    pipewire
++  ];
++
++  sourceRoot = ".";
++  unpackCmd = "dpkg-deb -x $src .";
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p "$out/bin"
++    cp -R "opt" "$out"
++    cp -R "usr/share" "$out/share"
++    chmod -R g-w "$out"
++
++    # Wrap the startup command
++    makeBinaryWrapper $out/opt/Legcord/legcord $out/bin/legcord \
++      "''${gappsWrapperArgs[@]}" \
++      --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}/" \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland --enable-features=UseOzonePlatform --enable-features=WebRTCPipeWireCapturer }}" \
++      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath buildInputs}" \
++      --suffix PATH : ${lib.makeBinPath [ xdg-utils ]}
++
++    # Fix desktop link
++    substituteInPlace $out/share/applications/legcord.desktop \
++      --replace /opt/Legcord/ $out/bin/
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Lightweight, alternative desktop client for Discord";
++    homepage = "https://legcord.app";
++    downloadPage = "https://github.com/Legcord/Legcord";
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    license = licenses.osl3;
++    maintainers = with maintainers; [ wrmilling ];
++    platforms = [ "x86_64-linux" "aarch64-linux" ];
++    mainProgram = "legcord";
++  };
++}

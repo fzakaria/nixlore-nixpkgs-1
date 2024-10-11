@@ -1,48 +1,34 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rustPlatform: cargo test is now called with the same environment variables as cargo build
-Date: Thu, 10 Oct 2024 14:35:09 +0000
-Message-ID: <298108.c2405269938@nixpkgs.nixlore.dev>
+Date: Fri, 11 Oct 2024 03:07:04 +0000
+Message-ID: <298108.c2406471982@nixpkgs.nixlore.dev>
 In-Reply-To: <298108@nixpkgs.nixlore.dev>
 References: <298108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298108#issuecomment-2405269938
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298108#issuecomment-2406471982
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bisect says 683f97e3781356b3e8251d0ab5e5906c4cdd4ded `rustPlatform: cargo test is now called with the same environment variables as cargo buil` broke `rust-cbindgen` in `staging` as:
+Ah that's not good... I think it's due to the additional `CARGO_BUILD_TARGET` variable:
+```console
+nix-repl> :p pkgs.rust.envVars.setEnv
+env \
+"CC_X86_64_UNKNOWN_LINUX_GNU=/nix/store/zznja5f8v3jafffyah1rk46vpfcn38dv-gcc-wrapper-13.3.0/bin/cc" \
+"CXX_X86_64_UNKNOWN_LINUX_GNU=/nix/store/zznja5f8v3jafffyah1rk46vpfcn38dv-gcc-wrapper-13.3.0/bin/c++" \
+"CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER=/nix/store/zznja5f8v3jafffyah1rk46vpfcn38dv-gcc-wrapper-13.3.0/bin/cc" \
+"CC_X86_64_UNKNOWN_LINUX_GNU=/nix/store/zznja5f8v3jafffyah1rk46vpfcn38dv-gcc-wrapper-13.3.0/bin/cc" \
+"CXX_X86_64_UNKNOWN_LINUX_GNU=/nix/store/zznja5f8v3jafffyah1rk46vpfcn38dv-gcc-wrapper-13.3.0/bin/c++" \
+"CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER=/nix/store/zznja5f8v3jafffyah1rk46vpfcn38dv-gcc-wrapper-13.3.0/bin/cc" \
+"CARGO_BUILD_TARGET=x86_64-unknown-linux-gnu" \
+"HOST_CC=/nix/store/zznja5f8v3jafffyah1rk46vpfcn38dv-gcc-wrapper-13.3.0/bin/cc" \
+"HOST_CXX=/nix/store/zznja5f8v3jafffyah1rk46vpfcn38dv-gcc-wrapper-13.3.0/bin/c++" \
 
 ```
-$ nix build --no-link -f. -L rust-cbindgen
-...
-rust-cbindgen>      Running tests/profile.rs (target/x86_64-unknown-linux-gnu/release/deps/profile-fec32decafabbade)
-rust-cbindgen> running 3 tests
-rust-cbindgen> test bin_explicit_release_build ... FAILED
-rust-cbindgen> test bin_explicit_debug_build ... FAILED
-rust-cbindgen> test bin_default_uses_debug_build ... FAILED
-rust-cbindgen> failures:
-rust-cbindgen> ---- bin_explicit_release_build stdout ----
-rust-cbindgen> thread 'bin_explicit_release_build' panicked at tests/profile.rs:99:5:
-rust-cbindgen> assertion `left == right` failed
-rust-cbindgen>   left: ["release", "x86_64-unknown-linux-gnu"]
-rust-cbindgen>  right: ["release"]
-rust-cbindgen> note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-rust-cbindgen> ---- bin_explicit_debug_build stdout ----
-rust-cbindgen> thread 'bin_explicit_debug_build' panicked at tests/profile.rs:93:5:
-rust-cbindgen> assertion `left == right` failed
-rust-cbindgen>   left: ["debug", "x86_64-unknown-linux-gnu"]
-rust-cbindgen>  right: ["debug"]
-rust-cbindgen> ---- bin_default_uses_debug_build stdout ----
-rust-cbindgen> thread 'bin_default_uses_debug_build' panicked at tests/profile.rs:87:5:
-rust-cbindgen> assertion `left == right` failed
-rust-cbindgen>   left: ["debug", "x86_64-unknown-linux-gnu"]
-rust-cbindgen>  right: ["debug"]
-rust-cbindgen> failures:
-rust-cbindgen>     bin_default_uses_debug_build
-rust-cbindgen>     bin_explicit_debug_build
-rust-cbindgen>     bin_explicit_release_build
-rust-cbindgen> test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.59s
-rust-cbindgen> error: test failed, to rerun pass `--test profile`
-```
+The failing `cbindgen/tests/profile.rs` is here: https://github.com/mozilla/cbindgen/blob/master/tests/profile.rs. I will try to look into this.
+
+> Bisect says [683f97e](https://github.com/NixOS/nixpkgs/commit/683f97e3781356b3e8251d0ab5e5906c4cdd4ded) `rustPlatform: cargo test is now called with the same environment variables as cargo buil` broke `rust-cbindgen` in `staging`
+
+Also, just out of curiosity: how do you know about `staging` breakages so fast? Is there any hydra instance currently running on it?

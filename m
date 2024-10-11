@@ -1,17 +1,22 @@
-From: "voronind-com" <voronind-com@users.noreply.github.com>
+From: "wrmilling" <wrmilling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/zapret: init
-Date: Fri, 11 Oct 2024 20:26:30 +0000
-Message-ID: <347805.c2408078806@nixpkgs.nixlore.dev>
-In-Reply-To: <347805@nixpkgs.nixlore.dev>
-References: <347805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] legcord: init at 1.0.0, armcord: remove, add throw with migration details
+Date: Fri, 11 Oct 2024 20:28:15 +0000
+Message-ID: <347971.rc1797395891@nixpkgs.nixlore.dev>
+In-Reply-To: <347971.rc1797380941@nixpkgs.nixlore.dev>
+References: <347971@nixpkgs.nixlore.dev> <347971.rc1797380941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347805#issuecomment-2408078806
-X-GitHub-Login: voronind-com
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347971#discussion_r1797395891
+X-GitHub-Login: wrmilling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No. I suggest ignoring it.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -127,6 +127,7 @@ mapAliases {
+>    archiveopteryx = throw "archiveopteryx depended on an unsupported version of OpenSSL and was unmaintained"; # Added 2024-01-03
+>    ardour_6 = throw "ardour_6 has been removed in favor of newer versions"; # Added 2023-10-13
+>    aria = aria2; # Added 2024-03-26
+> +  armcord = legcord; # Added 2024-10-11
 
-Then we still need someone who could merge this. Or is it automatic?
+No qualms with going that route, especially given the upstream expectation is an uninstall/reinstall.

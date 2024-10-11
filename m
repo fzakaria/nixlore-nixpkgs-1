@@ -1,20 +1,38 @@
-From: "trim21" <trim21@users.noreply.github.com>
+From: "Anifyuli" <Anifyuli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-task: remove patch from go-task build file
-Date: Fri, 11 Oct 2024 14:42:18 +0000
-Message-ID: <347731.c2407563268@nixpkgs.nixlore.dev>
-In-Reply-To: <347731@nixpkgs.nixlore.dev>
-References: <347731@nixpkgs.nixlore.dev>
+Subject: Re: GNOME Power Modes in Quick Settings not appear in latest build & consider updating to GNOME 46.5
+Date: Fri, 11 Oct 2024 14:43:31 +0000
+Message-ID: <347837.c2407565562@nixpkgs.nixlore.dev>
+In-Reply-To: <347837@nixpkgs.nixlore.dev>
+References: <347837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347731#issuecomment-2407563268
-X-GitHub-Login: trim21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347837#issuecomment-2407565562
+X-GitHub-Login: Anifyuli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Please squash both commits into one.
-> 
-> @trim21 did it already, yay!
+> 1. Did it work for you before?
 
+It work before, but in this month I get this problems, but it not consistent behaviour. But it still persist for now
+>     2. What does `powerprofilesctl` command say?
 
-that's a "requested changes viewer" so I guess it's talking about me? or it's a message want maintainer to merge this PR with squash?
+It say : 
+```shell
+[anifyuli@ThinkPad-X280:~]$ powerprofilesctl 
+  performance:
+    CpuDriver:	intel_pstate
+    Degraded:   no
+
+* balanced:
+    CpuDriver:	intel_pstate
+    PlatformDriver:	placeholder
+
+  power-saver:
+    CpuDriver:	intel_pstate
+    PlatformDriver:	placeholder
+```
+
+>     3. What hardware do you have?
+
+I just use ThinkPad X280 with 8 gigs RAM & 256GB M.2 SATA SSD. It use Intel Core i5 8350U, Intel UHD 620

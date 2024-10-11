@@ -1,15 +1,16 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Lappihuan" <Lappihuan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 24.11 - Feature Freeze & Release Blockers
-Date: Fri, 11 Oct 2024 03:04:14 +0000
-Message-ID: <344920.c2406469768@nixpkgs.nixlore.dev>
-In-Reply-To: <344920@nixpkgs.nixlore.dev>
-References: <344920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evdi: 1.14.6 -> 1.14.7
+Date: Fri, 11 Oct 2024 07:09:11 +0000
+Message-ID: <344700.c2406692303@nixpkgs.nixlore.dev>
+In-Reply-To: <344700@nixpkgs.nixlore.dev>
+References: <344700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344920#issuecomment-2406469768
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344700#issuecomment-2406692303
+X-GitHub-Login: Lappihuan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As per the release schedule, all [release critical packages](https://nixos.github.io/release-wiki/Release-Critical-Packages.html) are blocked.
+sry, only got arround to it now.
+the commit message should be fixed

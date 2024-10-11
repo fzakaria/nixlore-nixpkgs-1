@@ -1,27 +1,19 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotube: 3.8.2 -> 3.8.3
-Date: Fri, 11 Oct 2024 16:47:48 +0000
-Message-ID: <347541.c2407782760@nixpkgs.nixlore.dev>
-In-Reply-To: <347541@nixpkgs.nixlore.dev>
-References: <347541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea 1.22.2 -> 1.22.3
+Date: Fri, 11 Oct 2024 17:03:16 +0000
+Message-ID: <347522.c2407807604@nixpkgs.nixlore.dev>
+In-Reply-To: <347522@nixpkgs.nixlore.dev>
+References: <347522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347541#issuecomment-2407782760
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347522#issuecomment-2407807604
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Application builds with `nix-build -E 'with import <nixpkgs> {}; callPackage ./spotube.nix {}'` and I can play and skip tracks via the systray tooltip, but the gui does not display. I get the following error:
->
-> ```sh
-> ❯ ./result/bin/spotube
-> 
-> (spotube:2672451): Atk-CRITICAL **: 12:31:25.009: atk_socket_embed: assertion 'plug_id != NULL' failed
-> package:media_kit_libs_linux registered.
-> ```
-Can't look into this right now, but I'll try to later today.
+If I'm reading https://github.com/go-gitea/gitea/commit/4d0547e07c17e76721d8d39ee089fd82f0ddcbae correctly, the scope check of tokens for ~all resources is broken, correct?
 
-You could run `nix-build -A spotube` from the root of the repository after checking out to my branch. This way you don't have to use `<nixpkgs>`, which uses your channels instead of the checked out repository.
+Half of the hunks fail when trying to apply this onto 1.21 on 24.05, so I'm inclined to just mark it as insecure there. Wdyt @techknowlogick 
 
-Though I doubt this makes a lot of difference.
+cc @NixOS/security

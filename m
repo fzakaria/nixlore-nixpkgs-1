@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] croc: 10.0.11 -> 10.0.13
-Date: Fri, 11 Oct 2024 09:38:19 +0000
-Message-ID: <338918.merged.1728639499@nixpkgs.nixlore.dev>
-In-Reply-To: <338918@nixpkgs.nixlore.dev>
-References: <338918@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: git-branchless
+Date: Fri, 11 Oct 2024 12:57:58 +0000
+Message-ID: <338971.c2407362235@nixpkgs.nixlore.dev>
+In-Reply-To: <338971@nixpkgs.nixlore.dev>
+References: <338971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338918
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338971#issuecomment-2407362235
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eac17593c18b9b82a0792caf0db9b2240e56a1f9.
+arxanas is preparing the release of 0.10.0: https://github.com/arxanas/git-branchless/pull/1418

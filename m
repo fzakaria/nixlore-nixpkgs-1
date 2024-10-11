@@ -1,54 +1,47 @@
-From: "Kranium Gikos Mendoza" <kranium@gikos.net>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nextjs-ollama-llm-ui: fix nextjs cache dir (#344316)
-Date: Fri, 11 Oct 2024 06:55:26 +0000
-Message-ID: <347856.patch.f385d942e17d@nixpkgs.nixlore.dev>
-In-Reply-To: <347856@nixpkgs.nixlore.dev>
-References: <347856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvrh: 0.1.8 -> 0.1.9
+Date: Fri, 11 Oct 2024 06:56:09 +0000
+Message-ID: <347857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347856/commits/f385d942e17daa1d73375fcfbf5eb8d437ae9c84
-X-GitHub-Login: womfoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347857
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/nextjs-ollama-llm-ui.nix | 3 ++-
- pkgs/by-name/ne/nextjs-ollama-llm-ui/package.nix         | 3 +++
- 2 files changed, 5 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/nixos/modules/services/web-apps/nextjs-ollama-llm-ui.nix b/nixos/modules/services/web-apps/nextjs-ollama-llm-ui.nix
-index 9bd2cf310c0a..cbb0ce813a34 100644
---- a/nixos/modules/services/web-apps/nextjs-ollama-llm-ui.nix
-+++ b/nixos/modules/services/web-apps/nextjs-ollama-llm-ui.nix
-@@ -52,7 +52,7 @@ in
- 
-       ollamaUrl = lib.mkOption {
-         type = lib.types.str;
--        default = "127.0.0.1:11434";
-+        default = "http://127.0.0.1:11434";
-         example = "https://ollama.example.org";
-         description = ''
-           The address (including host and port) under which we can access the Ollama backend server.
-@@ -79,6 +79,7 @@ in
-         serviceConfig = {
-           ExecStart = "${lib.getExe nextjs-ollama-llm-ui}";
-           DynamicUser = true;
-+          CacheDirectory = "nextjs-ollama-llm-ui";
-         };
-       };
-     };
-diff --git a/pkgs/by-name/ne/nextjs-ollama-llm-ui/package.nix b/pkgs/by-name/ne/nextjs-ollama-llm-ui/package.nix
-index 604e9680aea5..866f9b5babfe 100644
---- a/pkgs/by-name/ne/nextjs-ollama-llm-ui/package.nix
-+++ b/pkgs/by-name/ne/nextjs-ollama-llm-ui/package.nix
-@@ -64,6 +64,9 @@ buildNpmPackage {
-     mkdir -p $out/share/homepage/.next
-     cp -r .next/static $out/share/homepage/.next/static
- 
-+    # https://github.com/vercel/next.js/discussions/58864
-+    ln -s /var/cache/nextjs-ollama-llm-ui $out/share/homepage/.next/cache
-+
-     chmod +x $out/share/homepage/server.js
- 
-     # we set a default port to support "nix run ..."
+Changelog: https://github.com/mikew/nvrh/blob/refs/tags/v0.1.9/CHANGELOG.md
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347857
+base-commit: 018c6b1266a0dee8ad9b51efae1e53cf5b60a4fd

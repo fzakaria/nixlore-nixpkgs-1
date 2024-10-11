@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "herberteuler" <herberteuler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fast-downward: 23.06.0 -> 24.06.0
-Date: Fri, 11 Oct 2024 06:11:10 +0000
-Message-ID: <347848.patch.138f466a26af@nixpkgs.nixlore.dev>
-In-Reply-To: <347848@nixpkgs.nixlore.dev>
-References: <347848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wolfram: rename from mathematica for version >= 14.1.0
+Date: Fri, 11 Oct 2024 06:11:30 +0000
+Message-ID: <347648.rc1796468280@nixpkgs.nixlore.dev>
+In-Reply-To: <347648.rc1796204079@nixpkgs.nixlore.dev>
+References: <347648@nixpkgs.nixlore.dev> <347648.rc1796204079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347848/commits/138f466a26afa86584566ec3c5e3d63755a00cfc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347648#discussion_r1796468280
+X-GitHub-Login: herberteuler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/fast-downward/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -36183,17 +36183,37 @@ with pkgs;
+> [...]
+> +    cudaSupport = true;
+> +  };
+> +
+> +  mathematica-webdoc-cuda = callPackage ../applications/science/math/wolfram {
+> +    version = "14.0.0";
+> +    webdoc = true;
+> +    cudaSupport = true;
+> +  };
 
-diff --git a/pkgs/applications/science/logic/fast-downward/default.nix b/pkgs/applications/science/logic/fast-downward/default.nix
-index c18a61046747..790f619c6faf 100644
---- a/pkgs/applications/science/logic/fast-downward/default.nix
-+++ b/pkgs/applications/science/logic/fast-downward/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fast-downward";
--  version = "23.06.0";
-+  version = "24.06.0";
- 
-   src = fetchFromGitHub {
-     owner = "aibasel";
-     repo = "downward";
-     rev = "release-${version}";
--    sha256 = "sha256-yNaMyS47yxc/p5Rs/kHwD/pgjGXnHBdybYdo1GIEmA4=";
-+    sha256 = "sha256-iIBoJZCFd05bKUeftvl2YBTmSQuFvATIQAYMITDywWA=";
-   };
- 
-   nativeBuildInputs = [ cmake python3.pkgs.wrapPython ];
+This is to reserve the name `mathematica` for older versions. Note that the `name` of the derivation, defined in `default.nix`, is dependent on the found `version`. Therefore, the derivations' names will begin with `mathematica` with the above attributes or `wolfram` without them, reflecting the actual rebranding.

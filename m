@@ -1,15 +1,15 @@
-From: "margaretjoanmiller" <margaretjoanmiller@users.noreply.github.com>
+From: "giorgiga" <giorgiga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-24.05] Firefox: 131.0b9 -> 132.0b5; 131.0 -> 131.0.2; 128.3.0esr -> 128.3.1esr; 115.16.0esr -> 115.16.1esr
-Date: Fri, 11 Oct 2024 04:51:38 +0000
-Message-ID: <347540.c2406550921@nixpkgs.nixlore.dev>
-In-Reply-To: <347540@nixpkgs.nixlore.dev>
-References: <347540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotemplate: fix reported version
+Date: Fri, 11 Oct 2024 11:45:57 +0000
+Message-ID: <347503.c2407241492@nixpkgs.nixlore.dev>
+In-Reply-To: <347503@nixpkgs.nixlore.dev>
+References: <347503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347540#issuecomment-2406550921
-X-GitHub-Login: margaretjoanmiller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347503#issuecomment-2407241492
+X-GitHub-Login: giorgiga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh whoops my bad!
+Closing as 3.9.2 was released (will submit a new PR with the updated version and this fix)

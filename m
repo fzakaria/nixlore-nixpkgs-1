@@ -1,23 +1,51 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua-language-server: disable tests on darwin
-Date: Fri, 11 Oct 2024 13:08:45 +0000
-Message-ID: <347769.c2407382124@nixpkgs.nixlore.dev>
-In-Reply-To: <347769@nixpkgs.nixlore.dev>
-References: <347769@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: heimdal
+Date: Fri, 11 Oct 2024 13:09:22 +0000
+Message-ID: <347616.c2407383275@nixpkgs.nixlore.dev>
+In-Reply-To: <347616@nixpkgs.nixlore.dev>
+References: <347616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347769#issuecomment-2407382124
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347616#issuecomment-2407383275
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also it builds on aarch64-linux for me
+The difference in configure script output:
 
-Weird, I can't get it to build on my machine. Seems like it just times out after `Cleaning... 0 files.`.
+The new failing version:
 
-> > Just using remote builders to ssh build from a different machine. I tested with personal laptop and the darwin community builder.
-> 
-> Probably I'm misunderstanding ssh building, but when you start a review on your darwin machine, it builds fine. However starting a review on your linux machine that ssh-es into your darwin machine, the build fails.
+```
+checking /nix/store/7dxg936k24n5g2iiiw00gnmxb35dvpyr-db-5.3.28-dev/include/db.h usability... yes
+checking /nix/store/7dxg936k24n5g2iiiw00gnmxb35dvpyr-db-5.3.28-dev/include/db.h presence... yes
+checking for /nix/store/7dxg936k24n5g2iiiw00gnmxb35dvpyr-db-5.3.28-dev/include/db.h... yes
+checking for db_create... yes, in -ldb-5
+checking for dbopen... yes
+checking for dbm_firstkey... yes
+checking lmdb.h usability... no
+checking lmdb.h presence... no
+checking for lmdb.h... no
+```
 
-Yeah, just seems weird that remote builders still get the ditto error after the change. Looks like it's in the actual build phase and not after the rebuild command. I can play around with it some later.
+The good, previous version:
+
+```
+checking /nix/store/7dxg936k24n5g2iiiw00gnmxb35dvpyr-db-5.3.28-dev/include/db.h usability... yes
+checking /nix/store/7dxg936k24n5g2iiiw00gnmxb35dvpyr-db-5.3.28-dev/include/db.h presence... yes
+checking for /nix/store/7dxg936k24n5g2iiiw00gnmxb35dvpyr-db-5.3.28-dev/include/db.h... yes
+checking for db_create... yes, in -ldb-5
+checking for dbopen... no
+checking for dbm_firstkey... no
+checking lmdb.h usability... no
+checking lmdb.h presence... no
+checking for lmdb.h... no
+checking dbm.h usability... no
+checking dbm.h presence... no
+checking for dbm.h... no
+checking ndbm.h usability... yes
+checking ndbm.h presence... yes
+checking for ndbm.h... yes
+checking for dbm_firstkey... yes
+checking if ndbm is implemented with db... yes
+```

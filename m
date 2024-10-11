@@ -1,19 +1,15 @@
-From: "ruro" <ruro@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] Handling multiple versions of CUDA libraries in the same closure
-Date: Fri, 11 Oct 2024 03:23:08 +0000
-Message-ID: <341650.c2406484229@nixpkgs.nixlore.dev>
-In-Reply-To: <341650@nixpkgs.nixlore.dev>
-References: <341650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nheko: clean up
+Date: Fri, 11 Oct 2024 04:04:32 +0000
+Message-ID: <341831.c2406513731@nixpkgs.nixlore.dev>
+In-Reply-To: <341831@nixpkgs.nixlore.dev>
+References: <341831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341650#issuecomment-2406484229
-X-GitHub-Login: ruro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341831#issuecomment-2406513731
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> hacscred your manner of communication is inappropriate.
-
-Agreed. @SomeoneSerge and @ConnorBaker are major contributors to nixpkgs. They can have whatever tracking issues that they want. And they don't owe anyone their work.
-
-I wanted to take this opportunity to tell you guys that you really are doing God's work in nixpkgs and I hope that you aren't discouraged by such negative interactions. ❤️
+I think the Hydra commit should go in its own PR so it can be reviewed separately by the security and release teams rather than being folded into a clean‐up. It’s also not totally clear to me where the `allowUnfree` and `inHydra` settings are coming from. The rest of the PR LGTM.

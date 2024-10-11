@@ -1,15 +1,20 @@
-From: "cospectrum" <cospectrum@users.noreply.github.com>
+From: "ahydronous" <ahydronous@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feature Request: configurable `LLVM_ENABLE_ASSERTIONS` flag
-Date: Thu, 10 Oct 2024 18:03:21 +0000
-Message-ID: <338065.closed.1728583401@nixpkgs.nixlore.dev>
-In-Reply-To: <338065@nixpkgs.nixlore.dev>
-References: <338065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] `tmp.nix`: mount `/tmp` on a `tmpfs`
+Date: Fri, 11 Oct 2024 11:55:48 +0000
+Message-ID: <338181.c2407256487@nixpkgs.nixlore.dev>
+In-Reply-To: <338181@nixpkgs.nixlore.dev>
+References: <338181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338065
-X-GitHub-Login: cospectrum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338181#issuecomment-2407256487
+X-GitHub-Login: ahydronous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Alright, I changed the commits so we are using a `/tmp` on `/tmpfs` now. 
+I sadly cannot change the title of the PR to `tmp.nix: mount tmp on tmpfs`, so if someone else could do that, please.
+
+I also couldn't figure out a way to change the default tempdir, just for Linux. If someone could point me to the right file to modify, I'll figure that out, and swap the commit order so the release log commit is after the `tmpdir` commit.
+
+Ultimately, for this change we might have to wait for: https://github.com/NixOS/nix/issues/8995?

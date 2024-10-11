@@ -1,17 +1,32 @@
-From: "bddvlpr" <bddvlpr@users.noreply.github.com>
+From: "4r7if3x" <4r7if3x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redocly: 1.18.1 -> 1.25.5
-Date: Fri, 11 Oct 2024 23:07:21 +0000
-Message-ID: <348007.r2363662197@nixpkgs.nixlore.dev>
-In-Reply-To: <348007@nixpkgs.nixlore.dev>
-References: <348007@nixpkgs.nixlore.dev>
+Subject: Package request: GitButler
+Date: Fri, 11 Oct 2024 23:12:46 +0000
+Message-ID: <348014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348007#pullrequestreview-2363662197
-X-GitHub-Login: bddvlpr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348014
+X-GitHub-Login: 4r7if3x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Reviewed-by: bddvlpr <bddvlpr@users.noreply.github.com>
+A Git client for simultaneous branches on top of your existing workflow.
+
+**Metadata**
+
+* homepage URL: https://gitbutler.com
+* source URL: https://github.com/gitbutlerapp/gitbutler
+* license: FSL-1.1-MIT
+* platforms: linux, darwin, windows
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/348014

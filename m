@@ -1,15 +1,25 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "0JAY0" <0JAY0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_heimdal:_remove_absolute_path_to_pwd,_replace_p?= =?utf-8?q?atchPhase_with_postPa=E2=80=A6?=
-Date: Fri, 11 Oct 2024 06:57:05 +0000
-Message-ID: <347760.c2406675394@nixpkgs.nixlore.dev>
-In-Reply-To: <347760@nixpkgs.nixlore.dev>
-References: <347760@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_discord_0.70_=E2=86=92_0.71?=
+Date: Fri, 11 Oct 2024 07:05:12 +0000
+Message-ID: <347858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347760#issuecomment-2406675394
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347858
+X-GitHub-Login: 0JAY0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you rename the commits to be prefixed with `heimdal` instead? `kerberos` could easily be misinterpreted as the MIT variant
+Package name: discord
+Latest released version: 0.0.71
+Current version on the unstable channel: 0.0.70
+Current version on the stable/release channel: 0.0.67
+Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+Notify maintainers
+@Scrumplex
+@Artturin
+@jopejoe1
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/347858

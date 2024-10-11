@@ -1,31 +1,28 @@
-From: "Lin Jian" <me@linj.tech>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] OWNERS: make the Emacs team own Emacs docs
-Date: Fri, 11 Oct 2024 19:20:24 +0000
-Message-ID: <347973.patch.961d9c049c39@nixpkgs.nixlore.dev>
-In-Reply-To: <347973@nixpkgs.nixlore.dev>
-References: <347973@nixpkgs.nixlore.dev>
+Subject: Re: Update request: all firefox forks (CVE-2024-9680)
+Date: Fri, 11 Oct 2024 19:22:10 +0000
+Message-ID: <347960.c2408000040@nixpkgs.nixlore.dev>
+In-Reply-To: <347960@nixpkgs.nixlore.dev>
+References: <347960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347973/commits/961d9c049c39333b28e15becc436c3f761425875
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347960#issuecomment-2408000040
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- ci/OWNERS | 2 ++
- 1 file changed, 2 insertions(+)
+> I figured that if firefox can make it then so can its siblings.
 
-diff --git a/ci/OWNERS b/ci/OWNERS
-index 18b343079155..2ad493fbc279 100644
---- a/ci/OWNERS
-+++ b/ci/OWNERS
-@@ -270,6 +270,8 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
- /pkgs/applications/editors/emacs/elisp-packages @NixOS/emacs
- /pkgs/applications/editors/emacs                @NixOS/emacs
- /pkgs/top-level/emacs-packages.nix              @NixOS/emacs
-+/doc/packages/emacs.section.md                  @NixOS/emacs
-+/nixos/modules/services/editors/emacs.md        @NixOS/emacs
- 
- # Kakoune
- /pkgs/applications/editors/kakoune     @philiptaron
+The backport for Firefox got merged a bit earlier than those for the other forks, that time was enough to have Firefox included in the last successful Hydra build on 2024-10-10T08:45:02Z that advanced the `nixos-24.05` channel.
+
+> How long is "a while"?
+
+It depends. Channels only get updated when all required checks succeed, so if one of those break it can be days until the next release. You can see historic channel age on [Grafana](https://grafana.nixos.org/d/LhIq8iLWk/channel-updates?orgId=1&refresh=10s):
+![image](https://github.com/user-attachments/assets/0e54558c-d85a-4ef4-8f4b-24219f223aa8)
+
+> It's been 2 days since the PRs have been opened. Is >2 days considered a reasonable wait for fixing a critical 0-day that is being exploited in the wild?
+
+I don't like the current situation either. However, the reproducible nature of Nix probably makes this harder than for most other Linux distros. E.g. if a core library like `glibc` gets updated pretty much all packages need to be rebuilt.
+
+I haven't really seen a lot of discussion about this topic. Maybe someone else can point us somewhere?

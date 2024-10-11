@@ -1,12 +1,12 @@
 From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] thunderbird-115: 115.15.0 -> 115.16.0esr
-Date: Fri, 11 Oct 2024 20:58:14 +0000
-Message-ID: <347987.patch.277172463784@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] thunderbird-128: 128.2.3esr -> 128.3.1esr
+Date: Fri, 11 Oct 2024 20:58:15 +0000
+Message-ID: <347987.patch.4456fc5a847d@nixpkgs.nixlore.dev>
 In-Reply-To: <347987@nixpkgs.nixlore.dev>
 References: <347987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347987/commits/2771724637847cebc05cf6009108f9f6b0f1f69a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347987/commits/4456fc5a847d13d747586d08863d9f577efe9ceb
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,28 +15,28 @@ Content-Transfer-Encoding: 8bit
 Fixes CVE-2024-9680.
 https://www.mozilla.org/en-US/security/advisories/mfsa2024-52/
 
-https://www.thunderbird.net/en-US/thunderbird/115.16.0esr/releasenotes/
+Fixes CVE-2024-9392, CVE-2024-9393, CVE-2024-9394, CVE-2024-9396, CVE-2024-9397,
+CVE-2024-9398, CVE-2024-9399, CVE-2024-9400, CVE-2024-9401, CVE-2024-9402.
+https://www.mozilla.org/en-US/security/advisories/mfsa2024-49/
+
+https://www.thunderbird.net/en-US/thunderbird/128.3.1esr/releasenotes/
+https://www.thunderbird.net/en-US/thunderbird/128.3.0esr/releasenotes/
 ---
- .../networking/mailreaders/thunderbird/packages.nix          | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index 41c7c27a1b48..4c7a5bac3884 100644
+index 4c7a5bac3884..09783123a30a 100644
 --- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
 +++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -56,12 +56,13 @@ in rec {
-   thunderbird = thunderbird-128;
- 
-   thunderbird-115 = common {
--    version = "115.15.0";
--    sha512 = "b161b99e09b6d1ba833f77264e35034ad199438b4fc88d244a6b68c84693fa2e90fbab60dafb827a2e23b37c484f9843a58751d93826ba7cdd0391114d253de2";
-+    version = "115.16.0esr";
-+    sha512 = "1c70050a773c92593dca2a34b25e9e6edcef6fbb9b081024e4dba024450219e06aace52d9fb90ccc2e8069b7bba0396258c86cc19848a7ac705b42641f6e36a5";
- 
-     updateScript = callPackage ./update.nix {
-       attrPath = "thunderbirdPackages.thunderbird-115";
-       versionPrefix = "115";
-+      versionSuffix = "esr";
-     };
+@@ -67,8 +67,8 @@ in rec {
    };
  
+   thunderbird-128 = common {
+-    version = "128.2.3esr";
+-    sha512 = "f852d1fe6b8d41aa2f0fbc0fceae93cccf1e5f88d9c0447f504de775283289b82b246b79a01e8eb26e9c87197fb33138fb18c75ecc3f5f1bcfefa3920a7c7512";
++    version = "128.3.1esr";
++    sha512 = "9fef04a0c498eb16688c141cb7d45e803ecc75ea6fc6117ff8ad1e6b049716f49b435f3e5a1baa703fa937e25483137e22256e58572eeacf317de264b961ba6a";
+ 
+     updateScript = callPackage ./update.nix {
+       attrPath = "thunderbirdPackages.thunderbird-128";

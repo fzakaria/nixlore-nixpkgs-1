@@ -1,173 +1,101 @@
-From: "rewine" <luhongxu@deepin.org>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] deepin.dtk6declarative: fix build on qt 6.8
-Date: Fri, 11 Oct 2024 05:57:27 +0000
-Message-ID: <347842.patch.50b7b688a5cd@nixpkgs.nixlore.dev>
-In-Reply-To: <347842@nixpkgs.nixlore.dev>
-References: <347842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wine: restore the eval on linux
+Date: Fri, 11 Oct 2024 06:00:08 +0000
+Message-ID: <347843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347842/commits/50b7b688a5cd4e45cd7685c4392dbd986ca480eb
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347843
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../library/dtk6declarative/default.nix       |   1 +
- .../dtk6declarative/fix-build-on-qt-6.8.patch | 135 ++++++++++++++++++
- 2 files changed, 136 insertions(+)
- create mode 100644 pkgs/desktops/deepin/library/dtk6declarative/fix-build-on-qt-6.8.patch
+Without the change the instantiation in `linux` fails as:
 
-diff --git a/pkgs/desktops/deepin/library/dtk6declarative/default.nix b/pkgs/desktops/deepin/library/dtk6declarative/default.nix
-index ed54eb321cab..1011faf0f199 100644
---- a/pkgs/desktops/deepin/library/dtk6declarative/default.nix
-+++ b/pkgs/desktops/deepin/library/dtk6declarative/default.nix
-@@ -23,6 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
-   patches = [
-     ./fix-pkgconfig-path.patch
-     ./fix-pri-path.patch
-+    ./fix-build-on-qt-6.8.patch
-   ];
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/desktops/deepin/library/dtk6declarative/fix-build-on-qt-6.8.patch b/pkgs/desktops/deepin/library/dtk6declarative/fix-build-on-qt-6.8.patch
-new file mode 100644
-index 000000000000..ab09398c0123
---- /dev/null
-+++ b/pkgs/desktops/deepin/library/dtk6declarative/fix-build-on-qt-6.8.patch
-@@ -0,0 +1,135 @@
-+diff --git a/qt6/src/CMakeLists.txt b/qt6/src/CMakeLists.txt
-+index 4314b72..a7ecaf1 100644
-+--- a/qt6/src/CMakeLists.txt
-++++ b/qt6/src/CMakeLists.txt
-+@@ -25,6 +25,7 @@ dtk_extend_target(${PLUGIN_NAME} EnableCov ${ENABLE_COV})
-+ qt_add_translations(${LIB_NAME}
-+     TS_FILES ${TS_FILES}
-+     QM_FILES_OUTPUT_VARIABLE QM_FILES
-++    IMMEDIATE_CALL
-+ )
-+ 
-+ set_target_properties(${LIB_NAME} PROPERTIES
-+diff --git a/src/private/dbackdropnode.cpp b/src/private/dbackdropnode.cpp
-+index 91c398a..1ed0ad8 100644
-+--- a/src/private/dbackdropnode.cpp
-++++ b/src/private/dbackdropnode.cpp
-+@@ -320,8 +320,8 @@ public:
-+             renderer->setDevicePixelRatio(base->devicePixelRatio());
-+             renderer->setDeviceRect(base->deviceRect());
-+             renderer->setViewportRect(base->viewportRect());
-+-            renderer->setProjectionMatrix(base->projectionMatrix());
-+-            renderer->setProjectionMatrixWithNativeNDC(base->projectionMatrixWithNativeNDC());
-++            renderer->setProjectionMatrix(base->projectionMatrix(0));
-++            renderer->setProjectionMatrixWithNativeNDC(base->projectionMatrixWithNativeNDC(0));
-+         } else {
-+             renderer->setDevicePixelRatio(1.0);
-+             renderer->setDeviceRect(QRect(QPoint(0, 0), pixelSize));
-+@@ -336,8 +336,8 @@ public:
-+         }
-+ 
-+         if (Q_UNLIKELY(!matrix.isIdentity())) {
-+-            renderer->setProjectionMatrix(renderer->projectionMatrix() * matrix);
-+-            renderer->setProjectionMatrixWithNativeNDC(renderer->projectionMatrixWithNativeNDC() * matrix);
-++            renderer->setProjectionMatrix(renderer->projectionMatrix(0) * matrix);
-++            renderer->setProjectionMatrixWithNativeNDC(renderer->projectionMatrixWithNativeNDC(0) * matrix);
-+         }
-+ 
-+         renderer->setRootNode(rootNode);
-+diff --git a/src/private/dmaskeffectnode.cpp b/src/private/dmaskeffectnode.cpp
-+index c4db07d..da1e4ce 100644
-+--- a/src/private/dmaskeffectnode.cpp
-++++ b/src/private/dmaskeffectnode.cpp
-+@@ -35,7 +35,7 @@ protected:
-+ class OpaqueTextureMaterialShader : public QSGOpaqueTextureMaterialRhiShader
-+ {
-+ public:
-+-    OpaqueTextureMaterialShader();
-++    OpaqueTextureMaterialShader(int viewCount);
-+ 
-+     bool updateUniformData(RenderState &state, QSGMaterial *newMaterial, QSGMaterial *oldMaterial)  override;
-+ 
-+@@ -48,7 +48,7 @@ public:
-+ class TextureMaterialShader : public OpaqueTextureMaterialShader
-+ {
-+ public:
-+-    TextureMaterialShader();
-++    TextureMaterialShader(int viewCount);
-+ 
-+ #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-+     void updateState(const RenderState &state, QSGMaterial *newEffect, QSGMaterial *oldEffect) override;
-+@@ -61,7 +61,8 @@ protected:
-+ #endif
-+ };
-+ 
-+-OpaqueTextureMaterialShader::OpaqueTextureMaterialShader()
-++OpaqueTextureMaterialShader::OpaqueTextureMaterialShader(int viewCount)
-++ : QSGOpaqueTextureMaterialRhiShader(viewCount)
-+ {
-+ #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-+ #if QT_CONFIG(opengl)
-+@@ -236,8 +237,8 @@ bool OpaqueTextureMaterialShader::updateGraphicsPipelineState(RenderState &state
-+ }
-+ #endif
-+ 
-+-TextureMaterialShader::TextureMaterialShader()
-+-    : OpaqueTextureMaterialShader()
-++TextureMaterialShader::TextureMaterialShader(int viewCount)
-++    : OpaqueTextureMaterialShader(viewCount)
-+ {
-+ #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0) // TODO qt6
-+ #if QT_CONFIG(opengl)
-+@@ -529,7 +530,7 @@ QSGMaterialShader *TextureMaterial::createShader() const
-+ QSGMaterialShader *TextureMaterial::createShader(QSGRendererInterface::RenderMode renderMode) const
-+ {
-+     Q_UNUSED(renderMode)
-+-    return new TextureMaterialShader;
-++    return new TextureMaterialShader(viewCount());
-+ }
-+ #endif
-+ 
-+@@ -553,7 +554,7 @@ QSGMaterialShader *OpaqueTextureMaterial::createShader() const
-+ QSGMaterialShader *OpaqueTextureMaterial::createShader(QSGRendererInterface::RenderMode renderMode) const
-+ {
-+     Q_UNUSED(renderMode)
-+-    return new OpaqueTextureMaterialShader;
-++    return new OpaqueTextureMaterialShader(viewCount());
-+ }
-+ #endif
-+ 
-+diff --git a/src/private/drectanglenode.cpp b/src/private/drectanglenode.cpp
-+index efeeab6..b961588 100644
-+--- a/src/private/drectanglenode.cpp
-++++ b/src/private/drectanglenode.cpp
-+@@ -72,7 +72,8 @@ void CornerColorShader::initialize()
-+     m_idQtOpacity = program->uniformLocation("qt_Opacity");
-+ }
-+ #else
-+-CornerColorShader::CornerColorShader()
-++CornerColorShader::CornerColorShader(int viewCount)
-++    : QSGOpaqueTextureMaterialRhiShader(viewCount)
-+ {
-+     setShaderFileName(QSGMaterialShader::VertexStage, QStringLiteral(":/dtk/declarative/shaders_ng/cornerscolorshader.vert.qsb"));
-+     setShaderFileName(QSGMaterialShader::FragmentStage, QStringLiteral(":/dtk/declarative/shaders_ng/cornerscolorshader.frag.qsb"));
-+@@ -128,7 +129,7 @@ QSGMaterialShader *CornerColorMaterial::createShader() const
-+ QSGMaterialShader *CornerColorMaterial::createShader(QSGRendererInterface::RenderMode renderMode) const
-+ {
-+     Q_UNUSED(renderMode)
-+-    return new CornerColorShader;
-++    return new CornerColorShader(viewCount());
-+ }
-+ #endif
-+ 
-+diff --git a/src/private/drectanglenode_p.h b/src/private/drectanglenode_p.h
-+index aee5a7c..7962154 100644
-+--- a/src/private/drectanglenode_p.h
-++++ b/src/private/drectanglenode_p.h
-+@@ -37,7 +37,7 @@ private:
-+ class CornerColorShader : public QSGOpaqueTextureMaterialRhiShader
-+ {
-+ public:
-+-    CornerColorShader();
-++    CornerColorShader(int viewCount);
-+     bool updateUniformData(RenderState &state, QSGMaterial *newMaterial, QSGMaterial *oldMaterial);
-+ };
-+ #endif
+    $ nix-instantiate -A wine
+    error:
+       … while calling the 'derivationStrict' builtin
+         at <nix/derivation-internal.nix>:34:12:
+           33|
+           34|   strict = derivationStrict drvAttrs;
+             |            ^
+           35|
+
+       … while evaluating derivation 'wine-9.0'
+         whose name attribute is located at /tmp/z/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:336:7
+
+       … while evaluating attribute 'NIX_LDFLAGS' of derivation 'wine-9.0'
+         at /tmp/z/nixpkgs/pkgs/applications/emulators/wine/base.nix:121:3:
+          120|   # LD_LIBRARY_PATH.
+          121|   NIX_LDFLAGS = toString (map (path: "-rpath " + path) (
+             |   ^
+          122|       map (x: "${lib.getLib x}/lib") ([ stdenv.cc.cc ]
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: Package ‘apple-sdk-14.4’ in /tmp/z/nixpkgs/pkgs/by-name/ap/apple-sdk/package.nix:111 is not available on the requested hostPlatform:
+         hostPlatform.config = "i686-unknown-linux-gnu"
+         package.meta.platforms = [
+           "x86_64-darwin"
+           "i686-darwin"
+           "aarch64-darwin"
+           "armv7a-darwin"
+         ]
+         package.meta.badPlatforms = [
+           {
+             cpu = {
+               bits = 32;
+             };
+           }
+         ]
+       , refusing to evaluate.
+
+       a) To temporarily allow packages that are unsupported for this system, you can use an environment variable
+          for a single invocation of the nix tools.
+
+            $ export NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1
+
+          Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
+                then pass `--impure` in order to allow use of environment variables.
+
+       b) For `nixos-rebuild` you can set
+         { nixpkgs.config.allowUnsupportedSystem = true; }
+       in configuration.nix to override this.
+
+       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+         { allowUnsupportedSystem = true; }
+       to ~/.config/nixpkgs/config.nix.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347843
+base-commit: 05cf0c40b85e6b646a2d4f260202cd96097b1e80

@@ -1,32 +1,20 @@
-From: "developomp" <developomp@users.noreply.github.com>
+From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: godots
-Date: Fri, 11 Oct 2024 01:32:36 +0000
-Message-ID: <347828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] technitium-dns-server: 13.0.1 -> 13.0.2
+Date: Fri, 11 Oct 2024 01:34:04 +0000
+Message-ID: <347721.c2406363748@nixpkgs.nixlore.dev>
+In-Reply-To: <347721@nixpkgs.nixlore.dev>
+References: <347721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347828
-X-GitHub-Login: developomp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347721#issuecomment-2406363748
+X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> I created a new PR which also updates the underlying library: #347793
+> 
+> If you don't mind, you could check it and approve it.
 
-Ultimate go-to hub for managing your Godot versions and projects!
-
-**Metadata**
-
-* homepage URL:
-* source URL: https://github.com/MakovWait/godots
-* license: mit
-* platforms: linux, darwin
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/347828
+no worries, I'd have missed that since the build succeeded and everything seemed to work out of the box :sweat_smile: 
+I'll be closing this and you can take it from here. Thanks for the heads up!

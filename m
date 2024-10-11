@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] headscale (module and package): 0.22.3 -> 0.23.0
-Date: Thu, 10 Oct 2024 23:41:13 +0000
-Message-ID: <340054.rc1796227081@nixpkgs.nixlore.dev>
+Date: Fri, 11 Oct 2024 07:35:42 +0000
+Message-ID: <340054.rc1796548206@nixpkgs.nixlore.dev>
 In-Reply-To: <340054.rc1796100673@nixpkgs.nixlore.dev>
 References: <340054@nixpkgs.nixlore.dev> <340054.rc1796100673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340054#discussion_r1796227081
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340054#discussion_r1796548206
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            (mkAliasOptionModule ["dns_config" "magic_dns"] ["dns" "magic_dns"])
 > +            (mkAliasOptionModule ["dns_config" "nameservers"] ["dns" "nameservers" "global"])
 
-That thread doesn't explain why it would be acceptable to have both `dns` and `dns_config` in config.
+I agree that this behaviour is not ideal but we can't add assertions for all breaking config changes from upstream. Otherwise we would need to copy all configuration validation logic from upstream which defeats the purpose of RFC42. Before updating users need to read the release notes - both ours and of the software they are using.

@@ -1,17 +1,40 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arti: 1.2.7 -> 1.2.8
-Date: Fri, 11 Oct 2024 06:30:27 +0000
-Message-ID: <346202.c2406642343@nixpkgs.nixlore.dev>
-In-Reply-To: <346202@nixpkgs.nixlore.dev>
-References: <346202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] odoo: fix tests and update to 18.0
+Date: Fri, 11 Oct 2024 08:22:18 +0000
+Message-ID: <346397.c2406887323@nixpkgs.nixlore.dev>
+In-Reply-To: <346397@nixpkgs.nixlore.dev>
+References: <346397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346202#issuecomment-2406642343
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346397#issuecomment-2406887323
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4667
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 346397`
+
+---
+### `aarch64-linux`
+
+  :x: 10 packages failed to build:
+
+- odoo15
+- odoo15.dist
+- odoo16
+- odoo16.dist
+- odoo17
+- odoo17.dist
+- pytrainer
+- pytrainer.dist
+- stig
+- stig.dist
+
+  :white_check_mark: 2 packages built:
+
+- odoo
+- odoo.dist

@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] headscale (module and package): 0.22.3 -> 0.23.0
-Date: Fri, 11 Oct 2024 13:35:59 +0000
-Message-ID: <340054.rc1796970044@nixpkgs.nixlore.dev>
+Date: Fri, 11 Oct 2024 13:41:34 +0000
+Message-ID: <340054.rc1796977744@nixpkgs.nixlore.dev>
 In-Reply-To: <340054.rc1796100673@nixpkgs.nixlore.dev>
 References: <340054@nixpkgs.nixlore.dev> <340054.rc1796100673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340054#discussion_r1796970044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340054#discussion_r1796977744
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +            (mkAliasOptionModule ["dns_config" "magic_dns"] ["dns" "magic_dns"])
 > +            (mkAliasOptionModule ["dns_config" "nameservers"] ["dns" "nameservers" "global"])
 
-@fpletz Are you talking about `server_url` and `base_domain`? That's not what this thread is about.
+> That thread doesn't explain why it would be acceptable to have both `dns` and `dns_config` in config.
+
+I want to emphasize that the module creates both of these, even if the user only specifies `dns`.

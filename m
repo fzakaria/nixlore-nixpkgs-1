@@ -1,12 +1,12 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] boost: fix cross-compilation for Darwin
-Date: Fri, 11 Oct 2024 00:05:47 +0000
-Message-ID: <346954.reopened.1728605147@nixpkgs.nixlore.dev>
-In-Reply-To: <346954@nixpkgs.nixlore.dev>
-References: <346954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] curl: fixes for static linking on Darwin
+Date: Fri, 11 Oct 2024 00:06:26 +0000
+Message-ID: <346950.reopened.1728605186@nixpkgs.nixlore.dev>
+In-Reply-To: <346950@nixpkgs.nixlore.dev>
+References: <346950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346950
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,56 +1,23 @@
-From: "jsz4n" <jsz4n@laposte.net>
+From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vlang: 0.4.4 -> 0.4.8
-Date: Fri, 11 Oct 2024 22:52:01 +0000
-Message-ID: <348011.patch.ffbde0e20770@nixpkgs.nixlore.dev>
-In-Reply-To: <348011@nixpkgs.nixlore.dev>
-References: <348011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git: fix darwin to linux cross-compilation
+Date: Fri, 11 Oct 2024 22:52:03 +0000
+Message-ID: <348010.rc1797480722@nixpkgs.nixlore.dev>
+In-Reply-To: <348010.patch.9dab1c76b5cc@nixpkgs.nixlore.dev>
+References: <348010@nixpkgs.nixlore.dev> <348010.patch.9dab1c76b5cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348011/commits/ffbde0e2077042cc4347ad7ce1d5ff133d3414e9
-X-GitHub-Login: jsz4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348010#discussion_r1797480722
+X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/vlang/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/applications/version-management/git/default.nix b/pkgs/applications/version-management/git/default.nix
+> @@ -84,7 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      done
+>    '';
+>  
+> -  nativeBuildInputs = [ gettext perlPackages.perl makeWrapper pkg-config ]
+> +  nativeBuildInputs = [ deterministic-host-uname gettext perlPackages.perl makeWrapper pkg-config ]
 
-diff --git a/pkgs/development/compilers/vlang/default.nix b/pkgs/development/compilers/vlang/default.nix
-index 267f473274a5..62077a7e4f85 100644
---- a/pkgs/development/compilers/vlang/default.nix
-+++ b/pkgs/development/compilers/vlang/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchFromGitHub, glfw, freetype, openssl, makeWrapper, upx, boehmgc, xorg, binaryen, darwin }:
- 
- let
--  version = "0.4.4";
-+  version = "0.4.8";
-   ptraceSubstitution = ''
-     #include <sys/types.h>
-     #include <sys/ptrace.h>
-@@ -10,12 +10,12 @@ let
-   # So we fix its rev to correspond to the V version.
-   vc = stdenv.mkDerivation {
-     pname = "v.c";
--    version = "0.4.4";
-+    version = "0.4.8";
-     src = fetchFromGitHub {
-       owner = "vlang";
-       repo = "vc";
--      rev = "66eb8eae253d31fa5622e35a69580d9ad8efcccb";
--      hash = "sha256-YGlzr0Qq7+NtrnbaFPBuclzjOZBOnTe3BOhsuwdsQ5c=";
-+      rev = "54beb1f416b404a06b894e6883a0e2368d80bc3e";
-+      hash = "sha256-hofganRnWPRCjjsItwF2BKam4dCqzMCrjgWSjZLSrlo=";
-     };
- 
-     # patch the ptrace reference for darwin
-@@ -46,7 +46,7 @@ stdenv.mkDerivation {
-     owner = "vlang";
-     repo = "v";
-     rev = version;
--    hash = "sha256-Aqecw8K+igHx5R34lQiWtdNfeGn+umcjcS4w0vXgpLM=";
-+    hash = "sha256-V4f14TcuKW8unzlo6i/tE6MzSb3HAll478OU2LxiTPQ=";
-   };
- 
-   propagatedBuildInputs = [ glfw freetype openssl ]
+I can also make this optional when `buildPlatform` and `hostPlatform` differ if that's preferred.

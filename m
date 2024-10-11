@@ -1,40 +1,17 @@
-From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] odoo: fix tests and update to 18.0
-Date: Fri, 11 Oct 2024 08:22:18 +0000
-Message-ID: <346397.c2406887323@nixpkgs.nixlore.dev>
-In-Reply-To: <346397@nixpkgs.nixlore.dev>
-References: <346397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vpp: init at 24.06
+Date: Fri, 11 Oct 2024 09:58:21 +0000
+Message-ID: <346281.c2407064790@nixpkgs.nixlore.dev>
+In-Reply-To: <346281@nixpkgs.nixlore.dev>
+References: <346281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346397#issuecomment-2406887323
-X-GitHub-Login: siriobalmelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346281#issuecomment-2407064790
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 346397`
-
----
-### `aarch64-linux`
-
-  :x: 10 packages failed to build:
-
-- odoo15
-- odoo15.dist
-- odoo16
-- odoo16.dist
-- odoo17
-- odoo17.dist
-- pytrainer
-- pytrainer.dist
-- stig
-- stig.dist
-
-  :white_check_mark: 2 packages built:
-
-- odoo
-- odoo.dist
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4668

@@ -1,16 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine64Packages.{stable,unstable,staging}: use the 14.4 SDK
-Date: Fri, 11 Oct 2024 06:02:43 +0000
-Message-ID: <346963.c2406611546@nixpkgs.nixlore.dev>
-In-Reply-To: <346963@nixpkgs.nixlore.dev>
-References: <346963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lutris: fix winetricks pango issue
+Date: Fri, 11 Oct 2024 06:30:28 +0000
+Message-ID: <346932.c2406642369@nixpkgs.nixlore.dev>
+In-Reply-To: <346932@nixpkgs.nixlore.dev>
+References: <346932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346963#issuecomment-2406611546
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346932#issuecomment-2406642369
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Proposed possible `wine` eval fix for `linux` as:
-- https://github.com/NixOS/nixpkgs/pull/347843
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4667

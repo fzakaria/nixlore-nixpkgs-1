@@ -1,19 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gamemode: use listsAsDuplicateKeys for settings
-Date: Fri, 11 Oct 2024 21:10:42 +0000
-Message-ID: <345121.r2363568928@nixpkgs.nixlore.dev>
-In-Reply-To: <345121@nixpkgs.nixlore.dev>
-References: <345121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mihomo-party: init at 1.4.5
+Date: Fri, 11 Oct 2024 21:20:29 +0000
+Message-ID: <345189.c2408134142@nixpkgs.nixlore.dev>
+In-Reply-To: <345189@nixpkgs.nixlore.dev>
+References: <345189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345121#pullrequestreview-2363568928
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345189#issuecomment-2408134142
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-The snippet @infinisil shared does not strike me as particularly complex if I'm honest but it's not up to me to decide that.
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+Sorry for the wait. I've retested it, works well :+1:

@@ -1,47 +1,64 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "XYenon" <i@xyenon.bid>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] globalping-cli: 1.3.0 -> 1.4.0
-Date: Fri, 11 Oct 2024 08:26:41 +0000
-Message-ID: <347877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] globalping-cli: 1.3.0 -> 1.4.0
+Date: Fri, 11 Oct 2024 08:26:42 +0000
+Message-ID: <347877.patch.d5d06e4cbf5f@nixpkgs.nixlore.dev>
+In-Reply-To: <347877@nixpkgs.nixlore.dev>
+References: <347877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347877/commits/d5d06e4cbf5fc10315d5e21a117ad1e900304324
 X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-https://github.com/jsdelivr/globalping-cli/releases/tag/v1.4.0
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/globalping-cli/default.nix     | 23 +++++++++++++++++--
+ 1 file changed, 21 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347877
-base-commit: b7eecde86e1a9c2597804d30c06df8083eb5f5bc
+diff --git a/pkgs/tools/networking/globalping-cli/default.nix b/pkgs/tools/networking/globalping-cli/default.nix
+index 693c98e16ec6..13a399e13fe1 100644
+--- a/pkgs/tools/networking/globalping-cli/default.nix
++++ b/pkgs/tools/networking/globalping-cli/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "globalping-cli";
+-  version = "1.3.0";
++  version = "1.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jsdelivr";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-/W/S+oG/3gD/+8mOWy4oWv7TR3IGKZt4cz0vE4nIzM4=";
++    hash = "sha256-MepnNbRX/smljiR9ysRWExFsfb7Qrz++7Y8S0Xn1Ax8=";
+   };
+ 
+   vendorHash = "sha256-V6DwV2KukFfFK0PK9MacoHH0sB5qNV315jn0T+4rhfA=";
+@@ -18,6 +18,25 @@ buildGoModule rec {
+   CGO_ENABLED = 0;
+   ldflags = [ "-s" "-w" "-X main.version=${version}" ];
+ 
++  preCheck = ''
++    export HOME="$TMPDIR"
++  '';
++
++  checkFlags =
++    let
++      skippedTests = [
++        # Skip tests that require network access
++        "Test_Authorize"
++        "Test_TokenIntrospection"
++        "Test_Logout"
++        "Test_RevokeToken"
++        "Test_Limits"
++        "Test_CreateMeasurement"
++        "Test_GetMeasurement"
++      ];
++    in
++    [ "-skip=^${builtins.concatStringsSep "|^" skippedTests}" ];
++
+   postInstall = ''
+     mv $out/bin/${pname} $out/bin/globalping
+     installShellCompletion --cmd globalping \

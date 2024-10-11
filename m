@@ -1,22 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.python-jsonrpc-server: refactor
-Date: Fri, 11 Oct 2024 22:20:10 +0000
-Message-ID: <348005.c2408189966@nixpkgs.nixlore.dev>
-In-Reply-To: <348005@nixpkgs.nixlore.dev>
-References: <348005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freshBootstrapTools.bootstrapTools: update for new SDK pattern
+Date: Fri, 11 Oct 2024 22:21:47 +0000
+Message-ID: <348000.c2408191223@nixpkgs.nixlore.dev>
+In-Reply-To: <348000@nixpkgs.nixlore.dev>
+References: <348000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348005#issuecomment-2408189966
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348000#issuecomment-2408191223
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 348005` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+The following will build the bootstrap tools then rebuild the stdenv with them. Note that you’ll probably also have to rebuild the stdenv first since this is going to staging due to depending on the new SDK stuff.
 
-  4 packages built:
-
-- python311Packages.python-jsonrpc-server
-- python311Packages.python-jsonrpc-server.dist
-- python312Packages.python-jsonrpc-server
-- python312Packages.python-jsonrpc-server.dist
+```
+nix build 'github:NixOS/nixpkgs?ref=pull/348000/merge#freshBootstrapTools.test-pkgs.stdenv'
+```

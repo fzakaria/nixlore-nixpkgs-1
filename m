@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pytr: init at 0.1.9-unstable-2024-04-01
-Date: Wed, 02 Oct 2024 19:45:10 +0000
-Message-ID: <309342.closed.1727898310@nixpkgs.nixlore.dev>
-In-Reply-To: <309342@nixpkgs.nixlore.dev>
-References: <309342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_{17,18,git}.compiler-rt: revert to dynamic checks on older SDKs
+Date: Fri, 11 Oct 2024 23:19:25 +0000
+Message-ID: <309385.c2408229812@nixpkgs.nixlore.dev>
+In-Reply-To: <309385@nixpkgs.nixlore.dev>
+References: <309385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309342
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309385#issuecomment-2408229812
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I think we won’t need this since we’re bumping the required macOS version in the same release we bump to LLVM 19 – please re‐open if I’m wrong.

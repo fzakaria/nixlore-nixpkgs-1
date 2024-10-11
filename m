@@ -1,17 +1,24 @@
-From: "SohamG" <SohamG@users.noreply.github.com>
+From: "will" <will@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module request: realmd
-Date: Thu, 10 Oct 2024 20:39:54 +0000
-Message-ID: <303144.c2405998893@nixpkgs.nixlore.dev>
-In-Reply-To: <303144@nixpkgs.nixlore.dev>
-References: <303144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] crystal: 1.11 -> 1.14
+Date: Fri, 11 Oct 2024 14:02:07 +0000
+Message-ID: <303173.c2407483379@nixpkgs.nixlore.dev>
+In-Reply-To: <303173@nixpkgs.nixlore.dev>
+References: <303173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303144#issuecomment-2405998893
-X-GitHub-Login: SohamG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303173#issuecomment-2407483379
+X-GitHub-Login: will
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello again, I'm the author of the original [realmd packaging attempt](https://github.com/NixOS/nixpkgs/pull/181145). I just re-discovered this as one of my abandoned projects/ideas. 
+Updated this pr to change to crystal 1.14 now
 
-I was wondering if you had an update on the realmd module? I feel like writing some nix again so I wanted to offer some help potentially.
+
+```
+2 packages marked as broken and skipped:
+rtfm tijolo
+
+19 packages built:
+ameba amqpcat blahaj crystal crystal.bin crystal.lib crystal2nix crystalline gi-crystal icr invidious kakoune-cr lucky-cli mint oq scry shards thicket tmuxPlugins.fingers
+```

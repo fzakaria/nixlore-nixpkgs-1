@@ -1,19 +1,22 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ci/request-reviews: fix headRef to point to the PR head
-Date: Fri, 11 Oct 2024 22:13:44 +0000
-Message-ID: <348004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci/request-reviews: fix headRef to point to the PR head
+Date: Fri, 11 Oct 2024 22:13:45 +0000
+Message-ID: <348004.patch.f4c6e1174c8e@nixpkgs.nixlore.dev>
+In-Reply-To: <348004@nixpkgs.nixlore.dev>
+References: <348004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348004/commits/f4c6e1174c8ece4de32fcee3ab7ccb267b640ea7
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, headRef points to the master branch of Nixpkgs, which basically means no code owner review will be requested.
+Previously, headRef points to the master branch of Nixpkgs, which
+basically means no code owner review will be requested.
 
 The problem can be verified using the following command.
-```console
+
 $ DRY_MODE=1 ./ci/request-reviews/request-reviews.sh NixOS/nixpkgs 347973 ci/OWNERS
 [...]
 This PR touches 0 files
@@ -21,39 +24,25 @@ Requesting reviews from: {
   "reviewers": []
 }
 [...]
-```
-Additionally, the comment about conflicts is removed thanks to the unambiguous way of specifying ref.
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Additionally, the comment about conflicts is removed thanks to the
+unambiguous way of specifying ref.
 ---
+ ci/request-reviews/request-reviews.sh | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348004
-base-commit: 4798df7b4aed94d941e880ea33e5973b23571e72
+diff --git a/ci/request-reviews/request-reviews.sh b/ci/request-reviews/request-reviews.sh
+index 8a3d78a50d5f..b21354560242 100755
+--- a/ci/request-reviews/request-reviews.sh
++++ b/ci/request-reviews/request-reviews.sh
+@@ -60,9 +60,8 @@ git -C "$tmp/nixpkgs.git" remote add fork https://github.com/"$prRepo".git
+ git -C "$tmp/nixpkgs.git" config remote.fork.partialclonefilter tree:0
+ git -C "$tmp/nixpkgs.git" config remote.fork.promisor true
+ 
+-# Our local branches mirror Nixpkgs, so make sure to not try to update any to avoid conflicts
+ git -C "$tmp/nixpkgs.git" fetch --no-tags fork "$prBranch"
+-headRef=$(git -C "$tmp/nixpkgs.git" rev-parse HEAD)
++headRef=$(git -C "$tmp/nixpkgs.git" rev-parse refs/remotes/fork/"$prBranch")
+ 
+ log "Checking correctness of the base branch"
+ if ! "$SCRIPT_DIR"/verify-base-branch.sh "$tmp/nixpkgs.git" "$headRef" "$baseRepo" "$baseBranch" "$prRepo" "$prBranch" | tee "$tmp/invalid-base-error" >&2; then

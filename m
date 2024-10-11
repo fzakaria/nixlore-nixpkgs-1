@@ -1,17 +1,72 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "gg-jj: init at 0.20.0"
-Date: Fri, 11 Oct 2024 02:07:33 +0000
-Message-ID: <347827.r2361805834@nixpkgs.nixlore.dev>
-In-Reply-To: <347827@nixpkgs.nixlore.dev>
-References: <347827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua-language-server: disable tests on darwin
+Date: Fri, 11 Oct 2024 02:09:35 +0000
+Message-ID: <347769.c2406401062@nixpkgs.nixlore.dev>
+In-Reply-To: <347769@nixpkgs.nixlore.dev>
+References: <347769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347827#pullrequestreview-2361805834
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347769#issuecomment-2406401062
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: colemickens <colemickens@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 347769`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- lua-language-server
+- lua51Packages.llscheck
+- luaPackages.llscheck (lua52Packages.llscheck)
+- lua53Packages.llscheck
+- lua54Packages.llscheck
+- luajitPackages.llscheck
+- lunarvim
+- vscode-extensions.sumneko.lua
+
+---
+### `aarch64-linux`
+
+  :x: 7 packages failed to build:
+
+- lua-language-server
+- lua51Packages.llscheck
+- luaPackages.llscheck (lua52Packages.llscheck)
+- lua53Packages.llscheck
+- lua54Packages.llscheck
+- luajitPackages.llscheck
+- lunarvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 7 packages built:
+
+- lua-language-server
+- lua51Packages.llscheck
+- luaPackages.llscheck (lua52Packages.llscheck)
+- lua53Packages.llscheck
+- lua54Packages.llscheck
+- luajitPackages.llscheck
+- lunarvim
+
+---
+### `aarch64-darwin`
+
+  :x: 7 packages failed to build:
+
+- lua-language-server
+- lua51Packages.llscheck
+- luaPackages.llscheck (lua52Packages.llscheck)
+- lua53Packages.llscheck
+- lua54Packages.llscheck
+- luajitPackages.llscheck
+- lunarvim

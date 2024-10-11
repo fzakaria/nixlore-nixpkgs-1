@@ -1,27 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix codeowner workflow for branches starting with "pr"
-Date: Fri, 11 Oct 2024 22:15:04 +0000
-Message-ID: <347831.rc1797463405@nixpkgs.nixlore.dev>
-In-Reply-To: <347831.rc1797419853@nixpkgs.nixlore.dev>
-References: <347831@nixpkgs.nixlore.dev> <347831.rc1797419853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] palemoon-bin: 33.3.1 -> 33.4.0.1
+Date: Fri, 11 Oct 2024 22:15:43 +0000
+Message-ID: <347940.merged.1728684943@nixpkgs.nixlore.dev>
+In-Reply-To: <347940@nixpkgs.nixlore.dev>
+References: <347940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347831#discussion_r1797463405
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347940
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/request-reviews/request-reviews.sh b/ci/request-reviews/request-reviews.sh
-> @@ -60,10 +60,9 @@ git -C "$tmp/nixpkgs.git" remote add fork https://github.com/"$prRepo".git
-> [...]
->  
-> -# This should not conflict with any refs in Nixpkgs
-> -headRef=refs/remotes/fork/pr
-> -# Only fetch into a remote ref, because the local ref namespace is used by Nixpkgs, don't want any conflicts
-> -git -C "$tmp/nixpkgs.git" fetch --no-tags fork "$prBranch":"$headRef"
-> +# Our local branches mirror Nixpkgs, so make sure to not try to update any to avoid conflicts
-> +git -C "$tmp/nixpkgs.git" fetch --no-tags fork "$prBranch"
-> +headRef=$(git -C "$tmp/nixpkgs.git" rev-parse HEAD)
-
-I created https://github.com/NixOS/nixpkgs/pull/348004 :)
+Merged into release-24.05 as 4df12be7ffc4c8d2d4e5e3d62854462aaab9bf81.

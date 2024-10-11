@@ -1,27 +1,15 @@
-From: "herberteuler" <herberteuler@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] wolfram: rename from mathematica for version >= 14.1.0
-Date: Fri, 11 Oct 2024 06:11:30 +0000
-Message-ID: <347648.rc1796468280@nixpkgs.nixlore.dev>
-In-Reply-To: <347648.rc1796204079@nixpkgs.nixlore.dev>
-References: <347648@nixpkgs.nixlore.dev> <347648.rc1796204079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "gg-jj: init at 0.20.0"
+Date: Fri, 11 Oct 2024 06:13:53 +0000
+Message-ID: <347827.merged.1728627233@nixpkgs.nixlore.dev>
+In-Reply-To: <347827@nixpkgs.nixlore.dev>
+References: <347827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347648#discussion_r1796468280
-X-GitHub-Login: herberteuler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347827
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -36183,17 +36183,37 @@ with pkgs;
-> [...]
-> +    cudaSupport = true;
-> +  };
-> +
-> +  mathematica-webdoc-cuda = callPackage ../applications/science/math/wolfram {
-> +    version = "14.0.0";
-> +    webdoc = true;
-> +    cudaSupport = true;
-> +  };
-
-This is to reserve the name `mathematica` for older versions. Note that the `name` of the derivation, defined in `default.nix`, is dependent on the found `version`. Therefore, the derivations' names will begin with `mathematica` with the above attributes or `wolfram` without them, reflecting the actual rebranding.
+Merged into master as 0deb179ec11feb8070df1277129790b604a9ed62.

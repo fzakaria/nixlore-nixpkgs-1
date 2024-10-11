@@ -1,45 +1,62 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@cachix.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cachix: 1.7.4 -> 1.7.5
-Date: Fri, 11 Oct 2024 19:01:05 +0000
-Message-ID: <347969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cachix: 1.7.4 -> 1.7.5
+Date: Fri, 11 Oct 2024 19:01:06 +0000
+Message-ID: <347969.patch.f2b2e2283763@nixpkgs.nixlore.dev>
+In-Reply-To: <347969@nixpkgs.nixlore.dev>
+References: <347969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347969/commits/f2b2e22837635e5d2b25c8db993716de1980c2b6
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../haskell-modules/configuration-common.nix       | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347969
-base-commit: 08c122ae8554acb115eb4f881c5c3dab2018c335
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 01f448cc732c..ac803a879211 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -461,31 +461,33 @@ self: super: {
+ 
+   # Manually maintained
+   cachix-api = overrideCabal (drv: {
+-    version = "1.7.4";
++    version = "1.7.5";
+     src = pkgs.fetchFromGitHub {
+       owner = "cachix";
+       repo = "cachix";
+-      rev = "v1.7.4";
+-      sha256 = "sha256-lHy5kgx6J8uD+16SO47dPrbob98sh+W1tf4ceSqPVK4=";
++      rev = "v1.7.5";
++      sha256 = "sha256-KxuGSoVUFnQLB2ZcYODW7AVPAh9JqRlD5BrfsC/Q4qs=";
+     };
+     postUnpack = "sourceRoot=$sourceRoot/cachix-api";
+   }) super.cachix-api;
+   cachix = (overrideCabal (drv: {
+-    version = "1.7.4";
++    version = "1.7.5";
+     src = pkgs.fetchFromGitHub {
+       owner = "cachix";
+       repo = "cachix";
+-      rev = "v1.7.4";
+-      sha256 = "sha256-lHy5kgx6J8uD+16SO47dPrbob98sh+W1tf4ceSqPVK4=";
++      rev = "v1.7.5";
++      sha256 = "sha256-KxuGSoVUFnQLB2ZcYODW7AVPAh9JqRlD5BrfsC/Q4qs=";
+     };
+     postUnpack = "sourceRoot=$sourceRoot/cachix";
+   }) (lib.pipe
+         (super.cachix.override {
+           nix = self.hercules-ci-cnix-store.nixPackage;
++          hnix-store-core = self.hnix-store-core_0_8_0_0;
+         })
+         [
+          (addBuildTool self.hercules-ci-cnix-store.nixPackage)
+          (addBuildTool pkgs.buildPackages.pkg-config)
++         (addBuildDepend self.hnix-store-nar)
+         ]
+   ));
+ 

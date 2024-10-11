@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.*: fix cgal input
-Date: Fri, 11 Oct 2024 21:30:21 +0000
-Message-ID: <347768.closed.1728682221@nixpkgs.nixlore.dev>
-In-Reply-To: <347768@nixpkgs.nixlore.dev>
-References: <347768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/actual: init at 24.10.1
+Date: Fri, 11 Oct 2024 21:32:12 +0000
+Message-ID: <347825.r2363588870@nixpkgs.nixlore.dev>
+In-Reply-To: <347825@nixpkgs.nixlore.dev>
+References: <347825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347768
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347825#pullrequestreview-2363588870
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: PatrickDaG <PatrickDaG@users.noreply.github.com>

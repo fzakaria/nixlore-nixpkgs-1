@@ -1,26 +1,29 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "rypervenche" <rypervenche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rPackages.{sf, terra, vapour}: fix builds on darwin
-Date: Fri, 11 Oct 2024 12:17:20 +0000
-Message-ID: <344498.c2407292524@nixpkgs.nixlore.dev>
-In-Reply-To: <344498@nixpkgs.nixlore.dev>
-References: <344498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: add zh-TW locale
+Date: Fri, 11 Oct 2024 12:44:23 +0000
+Message-ID: <344294.c2407338520@nixpkgs.nixlore.dev>
+In-Reply-To: <344294@nixpkgs.nixlore.dev>
+References: <344294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344498#issuecomment-2407292524
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344294#issuecomment-2407338520
+X-GitHub-Login: rypervenche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After some testing on a Darwin system it seems there's no issue with `pkg-config`:
-```
-; nix-shell -p proj pkg-config --command 'pkg-config proj --libs'
--L/nix/store/jbaggmcq0gl5ax8h9j66vz46c4kz586g-proj-9.4.1/lib -lproj
-; nix-shell -p proj pkg-config --command 'pkg-config proj --cflags'
--I/nix/store/86xp4sgwkx9gnr00q88hz0z5bv3j2900-proj-9.4.1-dev/include
-```
-Digging into the terra configure script revealed this:
-https://github.com/rspatial/terra/blob/4e62696b86a1cc96c65adb04008c9fc819e1bab2/configure.ac#L398C1-L399C53
-which explains the behaviour (as it adds `--static`).
+Ahhh yes, it does add a little more than double the size. I was mostly wanting this for the zh-TW Chinese locale. I don't expect to you to add that just for one user, but if that's a possibility that would be cool. Otherwise, I'll have to see what I can do given my limited hardware.
 
-I need to check the other packages but if it's a similar case then I'm happy with this PR as is.
+### Current locales
+[nix-shell:/nix/store]# `du -Lsh /nix/store/q5wrcaw5dmfdp9mvpxkj2wpjd58g2g9k-libreoffice-24.2.5.2-wrapped/`
+**416M**	/nix/store/q5wrcaw5dmfdp9mvpxkj2wpjd58g2g9k-libreoffice-24.2.5.2-wrapped/
+
+[nix-shell:/nix/store]# `du -Lsh hzb0iyzwcmvz1yfzy3jk2gq39dqzqam7-libreoffice-24.2.5.2/`
+**1.3G**	hzb0iyzwcmvz1yfzy3jk2gq39dqzqam7-libreoffice-24.2.5.2/
+
+### All locales
+[nix-shell:/nix/store]# `du -Lsh /nix/store/m9mq3dgj94a0y1z8paxnabgw95d4xhi5-libreoffice-24.2.5.2-wrapped`
+**592M**	/nix/store/m9mq3dgj94a0y1z8paxnabgw95d4xhi5-libreoffice-24.2.5.2-wrapped
+
+[nix-shell:/nix/store]# `du -Lsh 6z0ifiyjdrw6kmds0sww9f1cind25pna-libreoffice-24.2.5.2/`
+**2.9G**	6z0ifiyjdrw6kmds0sww9f1cind25pna-libreoffice-24.2.5.2/

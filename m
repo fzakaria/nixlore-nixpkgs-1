@@ -1,49 +1,42 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: =?utf-8?q?Simon_=C5=BDlender?= <pub.git@zlender.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] redocly: 1.18.1 -> 1.25.5
-Date: Fri, 11 Oct 2024 22:31:50 +0000
-Message-ID: <348007@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] redocly: 1.18.1 -> 1.25.5
+Date: Fri, 11 Oct 2024 22:31:51 +0000
+Message-ID: <348007.patch.75e144253792@nixpkgs.nixlore.dev>
+In-Reply-To: <348007@nixpkgs.nixlore.dev>
+References: <348007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348007/commits/75e144253792ace493b218c9be7585fdb70fc43b
 X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manually update to `v1.25.5`. Auto-updates have been quiet lately :/
-
-Diff: https://github.com/Redocly/redocly-cli/compare/%40redocly/cli%401.18.1...%40redocly/cli%401.25.5
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/re/redocly/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348007
-base-commit: 4798df7b4aed94d941e880ea33e5973b23571e72
+diff --git a/pkgs/by-name/re/redocly/package.nix b/pkgs/by-name/re/redocly/package.nix
+index 198d50270259..fe53529c18b9 100644
+--- a/pkgs/by-name/re/redocly/package.nix
++++ b/pkgs/by-name/re/redocly/package.nix
+@@ -8,16 +8,16 @@
+ 
+ buildNpmPackage rec {
+   pname = "redocly";
+-  version = "1.18.1";
++  version = "1.25.5";
+ 
+   src = fetchFromGitHub {
+     owner = "Redocly";
+     repo = "redocly-cli";
+     rev = "@redocly/cli@${version}";
+-    hash = "sha256-Y09tGm3Sje8gd+6tUyBTCt7HjL2CQ/vo/ExLDnywvcQ=";
++    hash = "sha256-pVSmrORa6KcAwllYepwra8QpnlfFoB9+noevLSmoWzY=";
+   };
+ 
+-  npmDepsHash = "sha256-WzMFKMW/YyAH3ZoOeIcXIum15cJmPGp96xSYb9QCaWI=";
++  npmDepsHash = "sha256-nFRKC3xM+vq9SDeIelUqE/ZSSCSke0G0Qm629/s6WO8=";
+ 
+   npmBuildScript = "prepare";
+ 

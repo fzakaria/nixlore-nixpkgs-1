@@ -1,17 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "devvythelopper" <devvythelopper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `Cargo.lock` considered harmful
-Date: Fri, 11 Oct 2024 07:43:05 +0000
-Message-ID: <327063.c2406743600@nixpkgs.nixlore.dev>
-In-Reply-To: <327063@nixpkgs.nixlore.dev>
-References: <327063@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_gnomeExtension.switcher_=E2=86=92_42?=
+Date: Fri, 11 Oct 2024 15:45:23 +0000
+Message-ID: <327157.c2407681393@nixpkgs.nixlore.dev>
+In-Reply-To: <327157@nixpkgs.nixlore.dev>
+References: <327157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327063#issuecomment-2406743600
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327157#issuecomment-2407681393
+X-GitHub-Login: devvythelopper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is not the problem.
+> Version 42 doesn't seem to exist? I have checked EGO and source https://github.com/daniellandau/switcher/blob/4fbc637be70bda6222e1c9399b1abb2c47f0cab9/metadata.json
 
-The problem is that cargo vendor does not promise a stable output format _at all_, for git dependencies or crate tarballs.  The reason it is not allowed for Git dependencies specifically in Nixpkgs is that, since we became aware of this problem, only the representation of Git dependencies has changed in practice.  When that happened, we decided to disallow fetching git dependencies with fetchCargoTarball, as a compromise solution that solved the immediate problem, but at any time a new version of cargo vendor could also change the representation for tarball crates, and then we'd have a big problem.
+Oh sorry, that seems to have been a typo. I must have meant 41 back then.

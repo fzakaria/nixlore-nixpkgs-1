@@ -1,23 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.plotly: cleanup, enable checks on darwin
-Date: Fri, 11 Oct 2024 21:24:09 +0000
-Message-ID: <347763.rc1797434794@nixpkgs.nixlore.dev>
-In-Reply-To: <347763.rc1795735585@nixpkgs.nixlore.dev>
-References: <347763@nixpkgs.nixlore.dev> <347763.rc1795735585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] thunderbird-bin: 128.2.3esr -> 128.3.1esr [Critical security fix]
+Date: Fri, 11 Oct 2024 21:25:41 +0000
+Message-ID: <347986.merged.1728681941@nixpkgs.nixlore.dev>
+In-Reply-To: <347986@nixpkgs.nixlore.dev>
+References: <347986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347763#discussion_r1797434794
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347986
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/plotly/default.nix b/pkgs/development/python-modules/plotly/default.nix
-> @@ -66,7 +65,7 @@ buildPythonPackage rec {
->      ipython
->      ipywidgets
->      which
-> -    orca
-> +    # orca # unable to locate binary, is this the right package?
-
-seem to have glossed over that one. while not a proper `[extras]` group, it is nice to document
+Merged into release-24.05 as 3cb14e7e55bfe487de4b78bef107d2118cca9489.

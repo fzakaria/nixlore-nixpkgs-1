@@ -1,27 +1,28 @@
-From: "mkenigs" <mkenigs@users.noreply.github.com>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] granted: fix wrapping of assume script
-Date: Fri, 11 Oct 2024 14:08:02 +0000
-Message-ID: <347816.rc1797014615@nixpkgs.nixlore.dev>
-In-Reply-To: <347816.rc1796233526@nixpkgs.nixlore.dev>
-References: <347816@nixpkgs.nixlore.dev> <347816.rc1796233526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] catboost: 1.2.5 -> 1.2.7
+Date: Fri, 11 Oct 2024 14:13:03 +0000
+Message-ID: <347888.c2407505070@nixpkgs.nixlore.dev>
+In-Reply-To: <347888@nixpkgs.nixlore.dev>
+References: <347888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347816#discussion_r1797014615
-X-GitHub-Login: mkenigs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347888#issuecomment-2407505070
+X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/granted/package.nix b/pkgs/by-name/gr/granted/package.nix
-> @@ -38,17 +38,39 @@ buildGoModule rec {
-> [...]
-> +      install -Dm755 /dev/null $out/bin/assume
->  
-> -    wrapProgram $out/bin/assume \
-> -      --suffix PATH : ${lib.makeBinPath [ xdg-utils ]}
-> +      # assume is a script that must be sourced
-> +      # We can't wrap it because it inspects $0 and calls return, which can only
-> +      # be done in sourced scripts.
-> +      # Add the following lines the script to add to PATH.
+Result of `nixpkgs-review pr 347888` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reworded the whole sentence
+  10 packages built:
+
+- catboost
+- catboost.dev
+- python311Packages.catboost
+- python311Packages.catboost.dist
+- python311Packages.orange3
+- python311Packages.orange3.dist
+- python312Packages.catboost
+- python312Packages.catboost.dist
+- python312Packages.orange3
+- python312Packages.orange3.dist
